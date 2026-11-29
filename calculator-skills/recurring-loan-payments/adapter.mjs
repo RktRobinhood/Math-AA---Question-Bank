@@ -35,6 +35,7 @@ export function createAdapter(spec, win=window) {
     return e;
   }
   function render(snapshot, interactive) {
+    const restoreInputFocus=interactive&&lcd.contains(doc.activeElement);
     lcd.dataset.page=snapshot.page;
     lcd.replaceChildren();
     if(snapshot.page==="calc") lcd.append(element("p","Calculator"));
@@ -56,6 +57,7 @@ export function createAdapter(spec, win=window) {
       lcd.append(fields,element("small",snapshot.field===3?"Press Enter to solve Pmt":snapshot.field===7?"Choose END or BEGIN with an arrow key":"Use Tab to move to the next field"));
     }
     if(interactive) {
+      if(restoreInputFocus)frame.focus({preventScroll:true});
       status.textContent=feedback(snapshot);
       status.hidden=!status.textContent;
     }
