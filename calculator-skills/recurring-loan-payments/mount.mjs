@@ -12,8 +12,6 @@ function applyCourse() {
  if(!eligible || controller) return;
  window.CalculatorLessonAdapter=createAdapter(spec);
  controller=window.CalculatorWatchLesson.mount(host,spec,window.CalculatorLessonAdapter);
- const previewCaption=host.querySelector(".lw-caption-anchor");
- host.querySelector(".lw-device-panel").append(previewCaption);
 }
 try {
  const response=await fetch(new URL("definition.json",import.meta.url));

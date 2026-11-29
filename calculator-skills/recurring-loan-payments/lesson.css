@@ -7,21 +7,14 @@
 .recurring-lcd button:disabled {opacity:1}
 .recurring-try {width:min(100%,38rem); margin:0 auto; padding-inline:clamp(.25rem,2vw,1rem)}
 .recurring-try > p:first-child {line-height:1.45}
-[data-calculator-watch] .lw-device-panel > .lw-caption-anchor {
-  position:absolute; inset:auto 0 8px; inline-size:auto;
-}
 
-/* The duplicate initial caption is readable in the problem above the player. */
-[data-calculator-watch] .lw-device-panel:has(.lw-feedback[data-initial="true"]:not([hidden])) > .lw-caption-anchor {
-  visibility:hidden;
+/* Room for the solver values and the common Watch caption rail in this route.
+   The caption anchor stays part of the shared stage, directly above transport. */
+[data-calculator-watch] .lw-stage[data-mode="watch"] > .lw-caption-anchor {
+  block-size: 4.5rem;
 }
-
-/* Preview phone caption lane: reserve the space so spoken lines cannot cover values. */
-@media (max-width:780px) {
-  [data-calculator-watch] .lw-stage[data-mode=watch]:not(:fullscreen,.watch-fullscreen-fallback) .lw-device-panel > .lw-caption-anchor {
-    position:relative; inset:auto; block-size:7.5rem; display:grid; grid-template-columns:minmax(0,1fr); place-items:center;
-  }
-  [data-calculator-watch] .lw-stage[data-mode=watch]:not(:fullscreen,.watch-fullscreen-fallback) .lw-device-panel .lw-caption {
-    position:static; translate:none; font-size:.8rem; box-sizing:border-box; width:calc(100% - 16px); min-width:0;
+@media (max-width: 430px) {
+  [data-calculator-watch] .lw-stage[data-mode="watch"] > .lw-caption-anchor {
+    block-size: 6rem;
   }
 }
