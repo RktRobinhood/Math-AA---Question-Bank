@@ -1,0 +1,241 @@
+{
+  "id": "SUP-RECURRING-PAYMENT",
+  "title": "Find a recurring loan payment",
+  "intro": "You borrow $8,400 for three years at 6% nominal annual interest compounded monthly. You repay the loan in equal payments at the end of each quarter. Find the payment to the nearest cent.",
+  "chapters": [
+    {
+      "id": "read",
+      "title": "Read the loan problem"
+    },
+    {
+      "id": "menu",
+      "title": "Open Finance Solver"
+    },
+    {
+      "id": "loan",
+      "title": "Set the number of payments and loan"
+    },
+    {
+      "id": "terms",
+      "title": "Set payoff, frequencies and timing"
+    },
+    {
+      "id": "solve",
+      "title": "Solve for the payment"
+    },
+    {
+      "id": "interpret",
+      "title": "Check the units"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "read",
+      "spoken": "You borrow eight thousand four hundred dollars for three years at six percent nominal annual interest, compounded monthly. You make equal payments at the end of every quarter. Find the payment to the nearest cent.",
+      "coach": "Look for two frequencies: monthly interest and quarterly payments.",
+      "end": 15,
+      "hold": 5,
+      "keys": []
+    },
+    {
+      "chapter": "menu",
+      "spoken": "From a Calculator page, press Menu, then eight for Finance, then one for Finance Solver.",
+      "coach": "Menu → 8 Finance → 1 Finance Solver.",
+      "end": 25,
+      "hold": 6,
+      "keys": [
+        {
+          "id": "menu-key-1",
+          "label": "Menu",
+          "ariaLabel": "Menu",
+          "at": 0.25
+        },
+        {
+          "id": "menu-key-2",
+          "label": "8",
+          "ariaLabel": "8",
+          "at": 0.5
+        },
+        {
+          "id": "menu-key-3",
+          "label": "1",
+          "ariaLabel": "1",
+          "at": 0.75
+        }
+      ]
+    },
+    {
+      "chapter": "loan",
+      "spoken": "Four payments a year for three years gives twelve for N. Enter six for the annual interest rate. Do not divide by twelve; compounds per year handles that. Enter positive eight thousand four hundred for PV: money you receive.",
+      "coach": "N = 12; enter annual I(%) = 6, not 6/12; PV = 8400.",
+      "end": 42,
+      "hold": 8,
+      "keys": [
+        {
+          "id": "loan-key-1",
+          "label": "1",
+          "ariaLabel": "1",
+          "at": 0.1
+        },
+        {
+          "id": "loan-key-2",
+          "label": "2",
+          "ariaLabel": "2",
+          "at": 0.2
+        },
+        {
+          "id": "loan-key-3",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.3
+        },
+        {
+          "id": "loan-key-4",
+          "label": "6",
+          "ariaLabel": "6",
+          "at": 0.4
+        },
+        {
+          "id": "loan-key-5",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.5
+        },
+        {
+          "id": "loan-key-6",
+          "label": "8",
+          "ariaLabel": "8",
+          "at": 0.6
+        },
+        {
+          "id": "loan-key-7",
+          "label": "4",
+          "ariaLabel": "4",
+          "at": 0.7
+        },
+        {
+          "id": "loan-key-8",
+          "label": "0",
+          "ariaLabel": "0",
+          "at": 0.8
+        },
+        {
+          "id": "loan-key-9",
+          "label": "0",
+          "ariaLabel": "0",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "chapter": "terms",
+      "spoken": "Leave the payment unknown. Enter zero for FV so the loan will be paid off. Set payments per year to four and compounds per year to twelve. Check that the timing reads END because you pay after each quarter.",
+      "coach": "FV = 0; PpY = 4; CpY = 12; verify END.",
+      "end": 63,
+      "hold": 10,
+      "keys": [
+        {
+          "id": "terms-key-1",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.1
+        },
+        {
+          "id": "terms-key-2",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.2
+        },
+        {
+          "id": "terms-key-3",
+          "label": "0",
+          "ariaLabel": "0",
+          "at": 0.3
+        },
+        {
+          "id": "terms-key-4",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.4
+        },
+        {
+          "id": "terms-key-5",
+          "label": "4",
+          "ariaLabel": "4",
+          "at": 0.5
+        },
+        {
+          "id": "terms-key-6",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.6
+        },
+        {
+          "id": "terms-key-7",
+          "label": "1",
+          "ariaLabel": "1",
+          "at": 0.7
+        },
+        {
+          "id": "terms-key-8",
+          "label": "2",
+          "ariaLabel": "2",
+          "at": 0.8
+        },
+        {
+          "id": "terms-key-9",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.9
+        }
+      ]
+    },
+    {
+      "chapter": "solve",
+      "spoken": "Keep pressing Tab until Pmt is highlighted, then press Enter. The result is negative because it is money leaving you. The repayment is seven hundred seventy dollars and forty-seven cents each quarter.",
+      "coach": "Pmt ≈ −770.47. Report $770.47 per quarter.",
+      "end": 82,
+      "hold": 8,
+      "keys": [
+        {
+          "id": "solve-key-1",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.16666666666666666
+        },
+        {
+          "id": "solve-key-2",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.3333333333333333
+        },
+        {
+          "id": "solve-key-3",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.5
+        },
+        {
+          "id": "solve-key-4",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.6666666666666666
+        },
+        {
+          "id": "solve-key-5",
+          "label": "Enter",
+          "ariaLabel": "Enter",
+          "at": 0.8333333333333334
+        }
+      ]
+    },
+    {
+      "chapter": "interpret",
+      "spoken": "That is what you pay for each quarter, not each month. The calculator converted the interest rate to match the payment interval; that is why the payment and compounding settings both mattered.",
+      "coach": "Quarterly cash payment; monthly interest.",
+      "end": 95,
+      "hold": 3,
+      "keys": []
+    }
+  ]
+}
