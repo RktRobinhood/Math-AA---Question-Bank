@@ -224,3 +224,10 @@ summary:where(.qb-calculator-lesson, .qb-calculator-lesson *){min-height:43px;pa
 .phase-study p:where(.qb-calculator-lesson, .qb-calculator-lesson *){text-align:center;font:600 .85rem/1.5 var(--mono)}
 .stats-focus .phase-study:where(.qb-calculator-lesson, .qb-calculator-lesson *){visibility:hidden}
 #answer-fields select:where(.qb-calculator-lesson, .qb-calculator-lesson *){white-space:normal;line-height:1.25}
+
+/* Give the complete problem room beside the shared controls on narrow phones. */
+@media(max-width:500px){
+ .ct59-shared .lw-header{display:grid;grid-template-columns:1fr;gap:.48rem;align-items:start}
+ .ct59-shared .lw-header p{max-width:none}
+ .ct59-shared .lw-mode{justify-self:start}
+}

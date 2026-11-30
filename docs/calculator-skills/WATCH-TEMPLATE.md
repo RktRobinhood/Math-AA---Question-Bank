@@ -23,6 +23,14 @@ identified visual-context pass; the full contextual script needs matching audio.
    visual teaching time. Each real key is `{id,label,at,ariaLabel?}`, where
    `at` is a fraction of the teaching hold. Repeated presses have distinct
    occurrence IDs. A screen change or pointer move is not necessarily a key.
+   When porting an existing measured, signed recording with keys synchronized
+   to its original speech clock, use `phase: "voice"` for only those keys;
+   `at` is then a fraction of that exact source slice, before any hold keys
+   in the same beat. Keep measured silence as `silent: true`, with no spoken
+   caption, and add independently authored viewing holds outside spoken slices.
+   Do not infer this timing from words or change the recording. CT59 preserves
+   the digest of the original audio, transcript and cue sheet with 53 measured
+   key events. Newly authored lessons still use teaching-hold keys by default.
 2. Supply a calculator adapter as `window.CalculatorLessonAdapter`.
    `renderWatch(host, state)` receives the selected frame, current beat,
    measured playhead and the complete list of crossed key events. Reconstruct

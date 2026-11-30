@@ -31,13 +31,19 @@ function validate(spec) {
    if (beat.silent!==undefined&&(beat.silent!==true||beat.spoken!==''))
      fail('explicit silent beat must have no spoken text');
    if (!Array.isArray(beat.keys)) fail('a beat needs an explicit key list');
-   if (!beat.hold && beat.keys.length) fail('keys require a teaching hold');
-   let last = -1;
+   // Ordinary authored keys still belong to teaching holds. A measured recording
+   // may opt in to an exact source-clock event without changing the speed of speech.
+   let lastPhase = 0, last = -1;
    for (const key of beat.keys) {
+     const keyPhase = key?.phase === 'voice' ? 0 : 1;
+     if (key?.phase !== undefined && key.phase !== 'voice') fail('invalid key phase');
+     if (keyPhase === 0 && !spec.recording) fail('source-clock keys need a measured recording');
+     if (keyPhase === 1 && !beat.hold) fail('keys require a teaching hold');
+     if (keyPhase > lastPhase) last = -1;
      if (typeof key?.id!=='string' || !token.test(key.id) || keys.has(key.id) || !validText(key.label,22) ||
          (key.ariaLabel !== undefined && !validText(key.ariaLabel,70)) ||
-         !Number.isFinite(key.at) || key.at <= last || key.at < 0 || key.at >= 1) fail('invalid physical key event');
-     keys.add(key.id);last=key.at;
+         !Number.isFinite(key.at) || keyPhase < lastPhase || key.at <= last || key.at < 0 || key.at >= 1) fail('invalid physical key event');
+     keys.add(key.id);lastPhase=keyPhase;last=key.at;
      const event = Object.freeze({...key,beat:i,chapter:beat.chapter});
      events.push(event);chapters.get(beat.chapter).push(event);
    }
@@ -52,7 +58,11 @@ function validate(spec) {
 
 function stateAt(layout, authored, time) {
  const point = layout.at(time);
- const crossed = authored.events.filter(k => k.beat<point.span.i || (k.beat===point.span.i&&!point.speaking&&k.at<=point.fraction));
+ const crossed = authored.events.filter(k => {
+   if(k.beat!==point.span.i)return k.beat<point.span.i;
+   if(k.phase==='voice')return !point.speaking||k.at<=point.fraction+1e-9;
+   return !point.speaking&&k.at<=point.fraction;
+ });
  return {point,crossed,key:crossed.at(-1)??null};
 }
 

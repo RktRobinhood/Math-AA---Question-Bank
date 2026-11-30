@@ -11,26 +11,33 @@
 <script src="../../assets/js/basket.js" defer></script>
 <script src="../../assets/js/generate.js" defer></script>
 
-<link rel="stylesheet" href="../handheld/shell.css"><link rel="stylesheet" href="lesson.css?v=bank-shell-1">
-<script defer src="../handheld/shell.js"></script><script defer src="coupled-math.js"></script><script defer src="config.js?focused-notes=1"></script><link rel="stylesheet" href="../paperclip-audio/recorded-watch.css?v=1"><script src="../paperclip-audio/recorded-watch.js?v=1" data-lesson="CT59" data-cue-sha="c6bcca6832013b19c9bcfd8672450685165494b88a7cc03be6129d3c63e90cd8" data-transcript-sha="8d2a32ebb80a08fb1073036b826d121e879f9a8f2b3a7adb80491a4dc2d838b3" defer></script><script src="lesson.js?v=bank-shell-1&amp;narration=1&amp;focused-notes=1" defer></script>
-</head><body data-base="../../" data-nav="calculator-skills" class="qb-calculator-page"><main class="qb-calculator-lesson">
-<header class="head"><div><p class="trail"><a href="../skills.html">Calculator Skills</a></p><h1 id="title">Coupled Euler steps and phase paths</h1></div>
-</header>
-<div class="calc-tabs" role="tablist" aria-label="Lesson mode"><button id="watch-tab" type="button" role="tab" aria-controls="watch-panel" aria-selected="true">Watch</button><button id="try-tab" type="button" role="tab" aria-controls="try-panel" aria-selected="false" tabindex="-1">Try</button></div>
-<section class="stage" id="stage" data-mode="watch" tabindex="0" aria-label="TI-Nspire CX II-T handheld">
-<div id="watch-message"><p id="caption"></p><p id="takeaway"></p></div>
-<div id="try-header" hidden><nav class="try-nav" aria-label="Try controls"><button type="button" id="return">Return to Watch</button><button type="button" id="reset">Reset Try</button></nav><p id="try-context"></p></div>
-<div class="stage-grid">
+<link rel="stylesheet" href="../handheld/shell.css">
+<link rel="stylesheet" href="lesson.css?v=ct59-shared">
+<link rel="stylesheet" href="../handheld/watch-lesson.css?v=clean-controls-1">
+<link rel="stylesheet" href="../handheld/watch-chapters.css?v=1">
+<script src="../handheld/shell.js" defer></script>
+<script src="../handheld/watch-handset.js?v=1" defer></script>
+<script src="../handheld/watch-player.js?v=solve-player-2" defer></script>
+<script src="../handheld/hold-timeline.js?v=1" defer></script>
+<script src="../handheld/watch-chapters.js?v=1" defer></script>
+<script src="../handheld/watch-lesson.js?v=measured-keys-ct59" defer></script>
+<script src="coupled-math.js" defer></script><script src="config.js?focused-notes=1" defer></script>
+<script src="replay-timing.js" defer></script><script src="lesson.js?v=ct59-shared" defer></script>
+<script src="../handheld/watch-bootstrap.js?v=1" defer></script>
+</head><body data-base="../../" data-nav="calculator-skills" class="qb-calculator-page ct59-shared"><main class="qb-calculator-lesson">
+<nav class="trail" aria-label="Calculator Skills"><a href="../skills.html">Calculator Skills</a> / CT59</nav>
+<div data-calculator-watch></div>
+<section class="stage" id="stage" data-mode="try" tabindex="0" aria-label="Independent TI-Nspire CX II-T practice" hidden>
+<div id="try-header"><nav class="try-nav" aria-label="Try controls"><button type="button" id="return">Return to Watch</button><button type="button" id="reset">Reset Try</button></nav><p id="try-context"></p></div>
+<div class="stage-grid" id="try-grid">
 <div id="handheld-host"><div id="lcd" class="lcd"><div class="lcd-status"><span>1.1</span><span id="lcd-app"></span><strong>RAD</strong><span class="battery"></span></div><div class="lcd-body" id="lcd-body"></div><span id="lcd-text" class="sr" aria-live="off"></span></div>
-<button class="stage-play" id="start-overlay" type="button" aria-label="Play caption rehearsal"><svg width="23" height="25" viewBox="0 0 23 25" aria-hidden="true"><path fill="currentColor" d="M4 2l16 10.5L4 23z"/></svg></button></div>
-<aside class="calc-side" id="watch-panel" role="tabpanel" aria-labelledby="watch-tab"><p class="context" id="intro"></p><ol id="chapters"></ol></aside>
-<aside class="calc-side" id="try-panel" role="tabpanel" aria-labelledby="try-tab" hidden>
+</div>
+<aside class="calc-side" id="try-panel">
 <p id="tool-status" class="feedback" role="status"></p><p class="keys" id="keys-help"></p>
-<p class="context" id="given-list" hidden></p>
 <details id="edit-details"><summary>Edit example inputs</summary><form id="data-form"><div class="field-grid" id="data-fields"></div><button type="submit">Use these inputs</button></form></details>
 <form id="answer" aria-label="Check your work"><p id="assessment">Enter four updates on the handheld, x then y for each step. Record the pairs below; round only the answer boxes (at least three significant figures).</p><div class="answer-grid" id="answer-fields"></div><button type="submit" id="assess">Check answers</button><p class="feedback" id="assess-feedback" role="status"></p></form>
 </aside></div>
-<div id="watch-player" class="player" aria-label="Playback controls"><div class="transport"><button type="button" id="play" class="primary">Play</button><button type="button" id="back" aria-label="Back ten seconds">−10</button><button type="button" id="forward" aria-label="Forward ten seconds">+10</button><button type="button" id="replay" aria-label="Replay from start">↺</button><button type="button" id="focus" aria-pressed="false">Focus</button><button type="button" id="take">Open Try</button></div>
-<div class="timeline"><span id="clock"></span><label><span class="sr">Seek demonstration</span><input id="seek" type="range" min="0" step=".005" value="0"></label><span class="rehearsal">Captions only</span></div></div></section>
+</section>
 <figure id="phase-study" class="notes phase-study" hidden><figcaption><strong id="phase-title">Ordered phase samples</strong><span>Study sketch, not on the TI screen. Arrows show time order; joins are not the exact trajectory.</span></figcaption><svg id="phase-sketch" viewBox="0 0 320 168" role="img"></svg><p id="phase-points"></p></figure>
+<details class="notes"><summary>Transcript</summary><p id="ct59-transcript"></p></details>
 </main></body></html>
