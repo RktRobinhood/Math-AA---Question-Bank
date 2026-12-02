@@ -324,6 +324,11 @@
      "id": "sample-size",
      "asked": "A confidence interval and the sample size for a given width",
      "level": 4
+    },
+    {
+     "id": "paired-time-saving",
+     "asked": "A one-sample confidence interval for the mean of differences within pairs",
+     "level": 4
     }
    ],
    "representations": [
