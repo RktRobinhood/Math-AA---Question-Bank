@@ -1,0 +1,129 @@
+WEBVTT
+
+F01-01-1
+00:00:00.000 --> 00:00:06.500
+Think of a skateboard ramp. A gradient of two means that for
+
+F01-01-2
+00:00:06.500 --> 00:00:13.000
+every one unit to the right, the ramp rises two. A negative
+
+F01-01-3
+00:00:13.000 --> 00:00:19.500
+gradient goes downhill as you move right. One point tells you where
+
+F01-01-4
+00:00:19.500 --> 00:00:26.000
+the ramp starts; the gradient tells you how it continues.
+
+F01-02-1
+00:00:34.000 --> 00:00:42.333
+Subtract the y coordinates, then the x coordinates, in the same order.
+
+F01-02-2
+00:00:42.333 --> 00:00:50.667
+In y equals m x plus c, m is the gradient and
+
+F01-02-3
+00:00:50.667 --> 00:00:59.000
+c is the y-intercept. If you have a point, use point-gradient form.
+
+F01-02-4
+00:00:59.000 --> 00:01:07.333
+Parallel lines have the same gradient. Perpendicular nonvertical lines have gradients whose
+
+F01-02-5
+00:01:07.333 --> 00:01:15.667
+product is negative one. A vertical line has undefined gradient and is
+
+F01-02-6
+00:01:15.667 --> 00:01:24.000
+perpendicular to a horizontal line.
+
+F01-03-1
+00:01:36.000 --> 00:01:44.200
+Find the perpendicular bisector of the segment from two, negative three to
+
+F01-03-2
+00:01:44.200 --> 00:01:52.400
+six, five. From the first point to the second, the rise is
+
+F01-03-3
+00:01:52.400 --> 00:02:00.600
+eight and the run is four. The gradient is two, so the
+
+F01-03-4
+00:02:00.600 --> 00:02:08.800
+perpendicular gradient is negative one half. Average both coordinates to get the
+
+F01-03-5
+00:02:08.800 --> 00:02:17.000
+midpoint, four, one.
+
+F01-04-1
+00:02:28.000 --> 00:02:36.000
+Put the midpoint into point-gradient form with negative a half. Multiply the
+
+F01-04-2
+00:02:36.000 --> 00:02:44.000
+whole equation by two and rearrange with everything on one side. Check
+
+F01-04-3
+00:02:44.000 --> 00:02:52.000
+it: at four, one, the left side is four plus two minus
+
+F01-04-4
+00:02:52.000 --> 00:03:00.000
+six, exactly zero.
+
+F01-05-1
+00:03:10.000 --> 00:03:17.667
+Find the line parallel to three x minus four y plus twelve
+
+F01-05-2
+00:03:17.667 --> 00:03:25.333
+equals zero that passes through eight, negative one. Give the answer in
+
+F01-05-3
+00:03:25.333 --> 00:03:33.000
+gradient-intercept form. Rearrange the original equation first.
+
+F01-07-1
+00:04:24.000 --> 00:04:34.500
+Rearrange to get four y equals three x plus twelve. Dividing by
+
+F01-07-2
+00:04:34.500 --> 00:04:45.000
+four gives a gradient of three quarters. The parallel line has that
+
+F01-07-3
+00:04:45.000 --> 00:04:55.500
+same gradient and goes through eight, negative one. Substitute that point, then
+
+F01-07-4
+00:04:55.500 --> 00:05:06.000
+expand. The new intercept is negative seven. Same tilt, different intercept.
+
+F01-08-1
+00:05:14.000 --> 00:05:19.750
+On a Graphs page, enter the new line. Choose Menu, five for
+
+F01-08-2
+00:05:19.750 --> 00:05:25.500
+Trace, then one for Graph Trace. Type eight and press Enter. The
+
+F01-08-3
+00:05:25.500 --> 00:05:31.250
+second coordinate is negative one, so you have the right point. The
+
+F01-08-4
+00:05:31.250 --> 00:05:37.000
+algebra, not the picture alone, proves that the lines are parallel.
+
+F01-09-1
+00:05:45.000 --> 00:05:51.500
+Find the gradient first. Decide what stays the same or changes, then
+
+F01-09-2
+00:05:51.500 --> 00:05:58.000
+use a point to fix the position of the line.

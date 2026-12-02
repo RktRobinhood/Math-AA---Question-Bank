@@ -1,0 +1,125 @@
+WEBVTT
+
+F03-01-1
+00:00:00.000 --> 00:00:06.000
+Join two function machines on a conveyor. The second machine works on
+
+F03-01-2
+00:00:06.000 --> 00:00:12.000
+what the first machine produced, not on the original input. Swap them,
+
+F03-01-3
+00:00:12.000 --> 00:00:18.000
+and you usually change the answer. An inverse is a special second
+
+F03-01-4
+00:00:18.000 --> 00:00:24.000
+machine that takes you back.
+
+F03-02-1
+00:00:32.000 --> 00:00:41.200
+In f composed with g, g acts first. The input must be
+
+F03-02-2
+00:00:41.200 --> 00:00:50.400
+allowed in g, and its output must be allowed in f. Composing
+
+F03-02-3
+00:00:50.400 --> 00:00:59.600
+with an inverse gives you back the input on the right domain.
+
+F03-02-4
+00:00:59.600 --> 00:01:08.800
+To find the inverse algebraically, write y equals the original expression, swap
+
+F03-02-5
+00:01:08.800 --> 00:01:18.000
+x and y, then isolate y.
+
+F03-03-1
+00:01:29.000 --> 00:01:37.000
+Let f be two x squared minus one, and g be three
+
+F03-03-2
+00:01:37.000 --> 00:01:45.000
+minus x. For f after g, replace every x in f by
+
+F03-03-3
+00:01:45.000 --> 00:01:53.000
+the whole bracket three minus x. Reversing the order means subtracting the
+
+F03-03-4
+00:01:53.000 --> 00:02:01.000
+whole expression two x squared minus one from three. The result is
+
+F03-03-5
+00:02:01.000 --> 00:02:09.000
+four minus two x squared. If this equals negative four, x squared
+
+F03-03-6
+00:02:09.000 --> 00:02:17.000
+is four, so both two and negative two work.
+
+F03-04-1
+00:02:29.000 --> 00:02:37.200
+Write the original square-root function as y, then swap axes. The equation
+
+F03-04-2
+00:02:37.200 --> 00:02:45.400
+now says x minus one equals the square root of two y
+
+F03-04-3
+00:02:45.400 --> 00:02:53.600
+minus six. The original range started at one, so keep x at
+
+F03-04-4
+00:02:53.600 --> 00:03:01.800
+least one. Now square and isolate y. That is the inverse formula,
+
+F03-04-5
+00:03:01.800 --> 00:03:10.000
+valid only for x at least one.
+
+F03-05-1
+00:03:21.000 --> 00:03:28.333
+Your turn. Find the inverse of three x plus two over x
+
+F03-05-2
+00:03:28.333 --> 00:03:35.667
+minus four. State the excluded input of the inverse. After swapping, the
+
+F03-05-3
+00:03:35.667 --> 00:03:43.000
+variable y will appear in two places. Collect its terms before dividing.
+
+F03-07-1
+00:04:33.000 --> 00:04:41.667
+Clear the denominator and gather the y terms: y times x minus
+
+F03-07-2
+00:04:41.667 --> 00:04:50.333
+three equals four x plus two. At x equals three, the left
+
+F03-07-3
+00:04:50.333 --> 00:04:59.000
+side would be zero but the right side is fourteen. So three
+
+F03-07-4
+00:04:59.000 --> 00:05:07.667
+is excluded. Divide by x minus three for every other input. Check
+
+F03-07-5
+00:05:07.667 --> 00:05:16.333
+one pair. Zero goes to negative one half, and the inverse brings
+
+F03-07-6
+00:05:16.333 --> 00:05:25.000
+negative one half back to zero.
+
+F03-08-1
+00:05:34.000 --> 00:05:41.000
+Composition goes inside out. Inversion swaps input and output. In either case,
+
+F03-08-2
+00:05:41.000 --> 00:05:48.000
+check which inputs are allowed before you finish.

@@ -21,5 +21,9 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'N20', title:'Matrices: products, determinants and inverses', topic:'Number and algebra', codes:{'ai-hl':'1.14'}},
  {id:'N21', title:'Eigenvectors and diagonalization', topic:'Number and algebra', codes:{'ai-hl':'1.15'}},
  {id:'N22', title:'Log laws and real purchasing power', topic:'Number and algebra', codes:{'ai-hl':['1.9','1.10']}},
- {id:'N23', title:'Phasors and oscillations (extension)', topic:'Number and algebra', codes:{'ai-hl':['1.12','1.13']}}
+ {id:'N23', title:'Phasors and oscillations (extension)', topic:'Number and algebra', codes:{'ai-hl':['1.12','1.13']}},
+ {id:'F01', title:'Straight lines and gradients', topic:'Functions', codes:{'aa-sl':'2.1','aa-hl':'2.1','ai-sl':'2.1','ai-hl':'2.1'}},
+ {id:'F02', title:'Functions, domain, range and inverse graphs', topic:'Functions', codes:{'aa-sl':'2.2','aa-hl':'2.2','ai-sl':'2.2','ai-hl':'2.2'}},
+ {id:'F03', title:'Composite functions and algebraic inverses', topic:'Functions', codes:{'aa-sl':'2.5','aa-hl':'2.5','ai-hl':'2.7'}},
+ {id:'F04', title:'Graphing and finding key features', topic:'Functions', codes:{'aa-sl':['2.3','2.4'],'aa-hl':['2.3','2.4'],'ai-sl':['2.3','2.4'],'ai-hl':['2.3','2.4']}}
 ], lessons:{}};

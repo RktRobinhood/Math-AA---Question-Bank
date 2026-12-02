@@ -84,6 +84,14 @@
    if(pascal)return pascal;
    const bounds=window.ExplainerBoundsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(bounds)return bounds;
+   const graphFeatures=window.ExplainerGraphFeaturesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(graphFeatures)return graphFeatures;
+   const composition=window.ExplainerCompositionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(composition)return composition;
+   const functionGraph=window.ExplainerFunctionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(functionGraph)return functionGraph;
+   const straight=window.ExplainerStraightArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(straight)return straight;
    const phasor=window.ExplainerPhasorArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(phasor)return phasor;
    const eigen=window.ExplainerEigenArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

@@ -389,6 +389,66 @@ for(const [course,subtopics] of Object.entries(env.QB_EXPLAINER_SYLLABUS.courses
  const labels=new Set(catalogue.filter(row=>row.id!=='N23').flatMap(row=>row.codes[course]??[]));
  for(const part of subtopics.filter(part=>part.topic==='1'))assert.ok(labels.has(part.code),course+' '+part.code+' missing required Number and algebra coverage');
 }
+const straight=lessons.F01;
+assert.equal(straight.beats.filter(b=>b.spoken).length,8);
+assert.ok(Object.values(catalogue.find(r=>r.id==='F01').codes).every(s=>s==='2.1'));
+for(const f of ['calculator-skills/trace-table/math.js','explainers/trace-replay-model.js'])runInNewContext(read(f),env,{filename:f});
+let straightState=env.ExplainerTraceReplay.initial();
+for(const [,key] of straight.calculator.replay)straightState=env.ExplainerTraceReplay.step(straightState,key);
+assert.equal(straightState.state,'trace');
+assert.equal(straightState.cursor,8);
+assert.equal(env.CT09Math.evaluate(straightState.q,8).y,-1);
+assert.equal(env.ExplainerTraceReplay.label(straightState),'Graph Trace f₁: (8, −1)');
+assert.equal(env.CT09Math.evaluate(env.CT09Math.parse('1.5x-2'),3).y,2.5);
+assert.equal(((5-(-3))/(6-2))*(-.5),-1);
+assert.equal(4+2*1-6,0);
+assert.equal(.75*8-7,-1);
+assert.equal(straight.calculator.steps.flatMap(step=>step.slice(0,-1)).length,straight.calculator.replay.length);
+const functions=lessons.F02;
+assert.equal(functions.beats.filter(b=>b.spoken).length,7);
+assert.equal(functions.beats.filter(b=>b.calculator).length,0);
+assert.ok(Object.values(catalogue.find(r=>r.id==='F02').codes).every(s=>s==='2.2'));
+const f=x=>Math.sqrt(2*x-6)+1;
+const inverseF=y=>((y-1)**2+6)/2;
+assert.equal(f(3),1);
+assert.ok(Number.isNaN(f(2.99)));
+for(const x of [3,3.5,4,6,9,10])assert.ok(Math.abs(inverseF(f(x))-x)<1e-12);
+assert.equal((-3)**2,3**2);
+assert.equal(Math.sqrt(9),3);
+const composition=lessons.F03;
+assert.equal(composition.beats.filter(b=>b.spoken).length,7);
+assert.equal(composition.beats.filter(b=>b.calculator).length,0);
+const composRow=catalogue.find(r=>r.id==='F03');
+assert.equal(composRow.codes['aa-sl'],'2.5');
+assert.equal(composRow.codes['aa-hl'],'2.5');
+assert.equal(composRow.codes['ai-hl'],'2.7');
+assert.ok(!Object.hasOwn(composRow.codes,'ai-sl'));
+const cf=x=>2*x*x-1,cg=x=>3-x,r=x=>(3*x+2)/(x-4),rInverse=x=>(4*x+2)/(x-3);
+for(const x of [-3,-2,-1,0,1,2,3,5,9]){
+ assert.equal(cf(cg(x)),2*x*x-12*x+17);
+ assert.equal(cg(cf(x)),4-2*x*x);
+ assert.ok(Math.abs(rInverse(r(x))-x)<1e-11);
+}
+assert.equal(cg(cf(2)),-4);
+assert.equal(cg(cf(-2)),-4);
+assert.equal(r(0),-.5);
+assert.ok(rInverse(-.5)===0);
+assert.ok(!Number.isFinite(rInverse(3)));
+const features=lessons.F04;
+assert.equal(features.beats.filter(b=>b.spoken).length,8);
+assert.ok(Object.values(catalogue.find(r=>r.id==='F04').codes).every(s=>s.join(',')==='2.3,2.4'));
+for(const f of ['calculator-skills/intersection/math.js','explainers/intersection-replay-model.js'])runInNewContext(read(f),env,{filename:f});
+let feat=env.ExplainerIntersectionReplay.initial();
+for(const [,key] of features.calculator.replay)feat=env.ExplainerIntersectionReplay.step(feat,key);
+assert.equal(feat.marked.length,2);
+assert.equal(features.calculator.steps.flatMap(step=>step.slice(0,-1)).length,features.calculator.replay.length);
+for(const [i,s] of [-1,1].entries()){
+ const x=1+s*Math.sqrt(2), y=3+s*2*Math.sqrt(2), got=feat.marked[i];
+ assert.ok(Math.abs(got.x-x)<1e-10&&Math.abs(got.y-y)<1e-10);
+ assert.ok(Math.abs(x*x-y)<1e-10);
+}
+const para=x=>x*x-4*x+3;assert.deepEqual([para(1),para(3),para(0),para(2)],[0,0,3,-1]);
+assert.deepEqual([para(1)-(1-1),para(4)-(4-1)],[0,0]);
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

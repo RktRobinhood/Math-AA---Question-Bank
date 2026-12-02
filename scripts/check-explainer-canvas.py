@@ -30,10 +30,11 @@ metrics = """() => {
     measure(cap,inner,'caption');
     if(st.bottom-box(cap).top>1.5) violations.push(['caption overlap',Math.round(st.bottom-box(cap).top)]);
   }
-  for(const e of s.querySelectorAll('h3,.exp-notes,.exp-line,.katex-html,.exp-ink,.exp-motion-art,.exp-actions,.exp-actions button,.exp-hint,.exp-replay,.exp-replay-guide,.exp-replay-try,.exp-key-steps,.hh-body,.exp-replay-lcd,.exp-lcd-row,.exp-lcd-input')) {
+  for(const e of s.querySelectorAll('h3,.exp-notes,.exp-line,.katex-html,.exp-ink,.exp-motion-art,.exp-actions,.exp-actions button,.exp-hint,.exp-replay,.exp-replay-guide,.exp-replay-try,.exp-key-steps,.hh-body,.exp-replay-lcd,.exp-lcd-row,.exp-lcd-input,.exp-replay-graph')) {
     if(!shown(e)) continue;
     measure(e,inner,e.className?.baseVal ?? e.className ?? e.tagName);
     if(e.matches('.katex-html')) measure(e,box(e.closest('.exp-math')),'math row');
+    if(e.matches('.exp-replay-graph')) measure(e,box(e.closest('.exp-replay-screen')),'Graphs LCD');
     if(e.matches('.exp-lcd-row,.exp-lcd-input')) measure(e,box(e.closest('.exp-replay-lcd')),'LCD row');
   }
   for(const e of [b,s,...s.querySelectorAll('.exp-math,.exp-replay,.exp-replay-lcd,.exp-replay-guide')]) {
