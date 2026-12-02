@@ -7,7 +7,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
 | AA SL | 51 | 51 | 0 | 0 | 605 |
-| AA HL | 83 | 83 | 0 | 0 | 852 |
+| AA HL | 83 | 83 | 0 | 0 | 853 |
 | AI SL | 39 | 39 | 0 | 0 | 438 |
 | AI HL | 78 | 78 | 0 | 0 | 749 |
 
@@ -82,7 +82,7 @@ Generators per level: level 0: 23, level 1: 85, level 2: 172, level 3: 182, leve
 
 ## AA HL
 
-852 generators over 449 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+853 generators over 449 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 9): 1.13 Modulus-argument and Euler forms of complex numbers (5 ways, 1 type); 3.16 The vector product (5 ways, 2 types); 4.13 Bayes' theorem (5 ways, 2 types); 3.11 Relationships between trigonometric functions and the symmetry of their graphs (5 ways, 3 types); 1.15 Proof by induction, by contradiction and by counterexample (6 ways, 2 types); 1.16 Systems of linear equations in up to three unknowns (6 ways, 2 types); 1.11 Partial fractions (6 ways, 3 types); 3.15 Coincident, parallel, intersecting and skew lines (6 ways, 3 types).
@@ -152,7 +152,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 4.11 Formal conditional probability and independence | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 9 | 9 | 29 | no |
 | 4.12 Standardization of normal variables | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 10 | 12 | 12 | no |
 | 4.13 Bayes' theorem | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 5 | 5 | 4 | no |
-| 4.14 Discrete and continuous random variables: pdfs, mean, variance, median and mode | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 8 | 9 | 23 | no |
+| 4.14 Discrete and continuous random variables: pdfs, mean, variance, median and mode | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 9 | 10 | 23 | no |
 | 5.1 Introduction to calculus | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 11 | 9 | no |
 | 5.2 Increasing and decreasing functions | yes | yes | 2 of 2 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 8 | no |
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 1, 2, 3, 4 | 7 | 10 | 10 | 14 | no |
@@ -173,7 +173,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 14 | 14 | 27 | no |
 | 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 8 | 8 | 17 | no |
 
-Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 275, level 4: 172, level 5: 16.
+Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 276, level 4: 172, level 5: 16.
 
 ## AI SL
 
