@@ -210,3 +210,8 @@ body.watch-fullscreen-open{overflow:hidden}
 
 .exp-log-lcd-row{display:flex;justify-content:space-between;align-items:baseline;gap:.45em}
 .exp-log-lcd-row>.exp-lcd-result{flex:none}
+
+.exp-matrix-cells{display:grid;width:max-content;border-inline:1px solid currentColor;border-radius:.2em;column-gap:.22em;padding-inline:.18em;margin:.12em 0;line-height:1;text-align:center}
+.exp-matrix-cells span{padding:.10em .13em}
+.exp-matrix-cells span[data-active="true"]{background:#d0def0}
+.exp-matrix-result{margin-inline-start:auto;font-weight:700}
