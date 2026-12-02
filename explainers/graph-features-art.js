@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  function draw(type,image,{svg,trace,clamp,reduced}){
-   if(!['graph-window-reveal','graph-feature-overview','graph-parabola-features','graph-worked-intersections','graph-try-crossings','graph-solved-crossings'].includes(type))return null;
+   if(!['graph-window-reveal','graph-feature-overview','graph-parabola-features','graph-worked-intersections','graph-try-crossings','graph-solved-crossings','quadratic-same-curve','quadratic-positive-minimum'].includes(type))return null;
    image.setAttribute('viewBox','0 0 220 104');
    const add=(d,cls='exp-scale-axis')=>{const p=svg('path',{d,class:cls});image.append(p);return p;};
    const queue=[];
@@ -34,6 +34,14 @@
      cue(16,6,[...b.axes(),b.curve(-2.4,-.37,x=>1+1/x),b.curve(.52,2.4,x=>1+1/x)]);
      const asym=Array.from({length:8},(_,i)=>b.line(-2.4+i*.6,1,-2.15+i*.6,1,'exp-orbit-loop'));
      cue(23,7,asym);
+   }else if(type.startsWith('quadratic-')){
+     const positive=type==='quadratic-positive-minimum';
+     const a=canvas(38,184,9,92,-.2,6.2,positive?-1:-5,positive?23:9);
+     const model=x=>(positive?2:1)*(x-3)**2+(positive?5:-4);
+     cue(1,4,a.axes());cue(6,7,[a.curve(0,6,model)]);
+     if(positive){
+       cue(14,9,[a.line(3,-1,3,5,'exp-orbit-loop')]);cue(24,7,[a.dot(3,5)]);
+     }else cue(14,4,[a.dot(0,5),a.dot(1,0),a.dot(5,0),a.dot(3,-4)]);
    }else if(type==='graph-parabola-features'||type==='graph-worked-intersections'){
      const a=canvas(36,184,9,92,-.6,4.6,-2,7.3);
      cue(2,5,a.axes());

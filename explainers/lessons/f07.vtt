@@ -1,0 +1,125 @@
+WEBVTT
+
+F07-01-1
+00:00:00.000 --> 00:00:08.000
+Lift an upward parabola. It crosses the axis twice, then touches once,
+
+F07-01-2
+00:00:08.000 --> 00:00:16.000
+then misses the axis. You can tell which picture you have before
+
+F07-01-3
+00:00:16.000 --> 00:00:24.000
+solving for x. The discriminant does that job.
+
+F07-02-1
+00:00:31.000 --> 00:00:38.667
+The discriminant is b squared minus four a c. It is the
+
+F07-02-2
+00:00:38.667 --> 00:00:46.333
+number under the square root in the quadratic formula. If it is
+
+F07-02-3
+00:00:46.333 --> 00:00:54.000
+positive, the plus and minus give two different real results. If it
+
+F07-02-4
+00:00:54.000 --> 00:01:01.667
+is zero, they give the same one. If it is negative, there
+
+F07-02-5
+00:01:01.667 --> 00:01:09.333
+are no real roots. For an inequality, the graph tells you which
+
+F07-02-6
+00:01:09.333 --> 00:01:17.000
+side of the boundaries to use.
+
+F07-03-1
+00:01:28.000 --> 00:01:39.500
+Find the values of k, not zero, for which this quadratic has
+
+F07-03-2
+00:01:39.500 --> 00:01:51.000
+no real roots. Substitute k, k plus three, and four into the
+
+F07-03-3
+00:01:51.000 --> 00:02:02.500
+discriminant. Expand and factor. We need the product of k minus one
+
+F07-03-4
+00:02:02.500 --> 00:02:14.000
+and k minus nine to be strictly negative.
+
+F07-04-1
+00:02:25.000 --> 00:02:35.500
+This is a new graph in k. It opens upwards and crosses
+
+F07-04-2
+00:02:35.500 --> 00:02:46.000
+zero at one and nine. It is negative between them. The endpoints
+
+F07-04-3
+00:02:46.000 --> 00:02:56.500
+give a repeated real root, so do not include either. Check k
+
+F07-04-4
+00:02:56.500 --> 00:03:07.000
+equals five: its discriminant is negative sixteen.
+
+F07-05-1
+00:03:17.000 --> 00:03:25.333
+Solve this inequality: two x squared minus five x minus three is
+
+F07-05-2
+00:03:25.333 --> 00:03:33.667
+at least zero. Find the boundary roots. Then decide which side of
+
+F07-05-3
+00:03:33.667 --> 00:03:42.000
+the axis the graph must be on.
+
+F07-07-1
+00:04:27.000 --> 00:04:35.600
+The roots are negative one half and three. The graph opens upwards.
+
+F07-07-2
+00:04:35.600 --> 00:04:44.200
+It is on or above the axis outside the two roots, including
+
+F07-07-3
+00:04:44.200 --> 00:04:52.800
+the roots themselves. So x is at most negative one half, or
+
+F07-07-4
+00:04:52.800 --> 00:05:01.400
+at least three. Check zero. The expression is negative three, so zero
+
+F07-07-5
+00:05:01.400 --> 00:05:10.000
+does not belong.
+
+F07-08-1
+00:05:20.000 --> 00:05:28.000
+Check the boundaries on a Calculator page. Open Menu, Algebra, Polynomial Tools,
+
+F07-08-2
+00:05:28.000 --> 00:05:36.000
+then Find Roots. Choose degree two and real roots. Enter two, negative
+
+F07-08-3
+00:05:36.000 --> 00:05:44.000
+five, and negative three. The calculator gives both boundary values. You still
+
+F07-08-4
+00:05:44.000 --> 00:05:52.000
+have to decide which side of each boundary satisfies the inequality.
+
+F07-09-1
+00:06:00.000 --> 00:06:05.000
+Find the boundaries first, then choose the regions. Include a root only
+
+F07-09-2
+00:06:05.000 --> 00:06:10.000
+if equality is allowed.
