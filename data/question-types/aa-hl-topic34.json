@@ -116,7 +116,8 @@
           "id": "translated-third-plane",
           "asked": "a new coordinate of the common point and the plane offset for a desired coordinate",
           "level": 3
-        } ],
+        },
+        { "id": "between-parallel-planes", "asked": "the middle plane and two different distances to it", "level": 3 } ],
       "representations": [ { "rep": "equation" } ],
       "situation": "line-plane",
       "misconceptions": [ { "text": "Giving the angle between the line and the normal as the angle with the plane" }, { "text": "Stopping at the foot of the perpendicular for a reflection" }, { "text": "Giving the obtuse angle between two planes" } ] },
