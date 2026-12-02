@@ -1,0 +1,197 @@
+WEBVTT
+
+N04-01-1
+00:00:00.000 --> 00:00:05.750
+Put money into savings and leave a new car on the driveway.
+
+N04-01-2
+00:00:05.750 --> 00:00:11.500
+The money grows and the car loses value, but both follow the
+
+N04-01-3
+00:00:11.500 --> 00:00:17.250
+same rule: multiply by the same factor again and again. The difference
+
+N04-01-4
+00:00:17.250 --> 00:00:23.000
+is which side of one that factor sits on.
+
+N04-02-1
+00:00:29.000 --> 00:00:35.667
+An increase of three percent keeps the whole original amount and adds
+
+N04-02-2
+00:00:35.667 --> 00:00:42.333
+three percent. Multiply by one point zero three. A decrease of fourteen
+
+N04-02-3
+00:00:42.333 --> 00:00:49.000
+percent keeps eighty-six percent, so multiply by zero point eight six. For
+
+N04-02-4
+00:00:49.000 --> 00:00:55.667
+a nominal annual rate, divide the rate by the number of compounding
+
+N04-02-5
+00:00:55.667 --> 00:01:02.333
+periods each year. Then multiply the years by that number to count
+
+N04-02-6
+00:01:02.333 --> 00:01:09.000
+periods. Divide the rate, not the years.
+
+N04-03-1
+00:01:19.000 --> 00:01:25.000
+Maya invests five thousand dollars at three point six percent nominal interest,
+
+N04-03-2
+00:01:25.000 --> 00:01:31.000
+compounded monthly. Six years gives seventy-two monthly growth steps. Divide the annual
+
+N04-03-3
+00:01:31.000 --> 00:01:37.000
+rate by twelve to get zero point three percent per month. That
+
+N04-03-4
+00:01:37.000 --> 00:01:43.000
+is a factor of one point zero zero three. We get six
+
+N04-03-5
+00:01:43.000 --> 00:01:49.000
+thousand two hundred and three dollars and fifty-one cents. Keep the full
+
+N04-03-6
+00:01:49.000 --> 00:01:55.000
+calculator value until the end.
+
+N04-04-1
+00:02:03.000 --> 00:02:09.000
+How many complete years until the balance exceeds seven thousand? Put seven
+
+N04-04-2
+00:02:09.000 --> 00:02:15.000
+thousand on one side of the inequality. On a graph it is
+
+N04-04-3
+00:02:15.000 --> 00:02:21.000
+a horizontal line, and the rising curve crosses it at about nine
+
+N04-04-4
+00:02:21.000 --> 00:02:27.000
+point three six years. At year nine the balance is still too
+
+N04-04-5
+00:02:27.000 --> 00:02:33.000
+low. At year ten it is above the line. Ten is the
+
+N04-04-6
+00:02:33.000 --> 00:02:39.000
+first complete year that qualifies.
+
+N04-05-1
+00:02:49.000 --> 00:02:55.600
+Your turn. A car costs twenty-eight thousand dollars and loses fourteen percent
+
+N04-05-2
+00:02:55.600 --> 00:03:02.200
+of its value each year. Find its value after five years and
+
+N04-05-3
+00:03:02.200 --> 00:03:08.800
+the first complete year when it is below ten thousand. Do not
+
+N04-05-4
+00:03:08.800 --> 00:03:15.400
+subtract fourteen percent of the original price each year. It is fourteen
+
+N04-05-5
+00:03:15.400 --> 00:03:22.000
+percent of whatever the car is worth at the time.
+
+N04-07-1
+00:04:16.000 --> 00:04:22.667
+After five years the car is worth about thirteen thousand one hundred
+
+N04-07-2
+00:04:22.667 --> 00:04:29.333
+and seventy-one dollars and ninety-six cents. For the crossing, divide the inequality
+
+N04-07-3
+00:04:29.333 --> 00:04:36.000
+by twenty-eight thousand and take logs. The log of zero point eight
+
+N04-07-4
+00:04:36.000 --> 00:04:42.667
+six is negative, so dividing by it reverses the inequality. The crossing
+
+N04-07-5
+00:04:42.667 --> 00:04:49.333
+lies between six and seven years. Check both. Year seven is the
+
+N04-07-6
+00:04:49.333 --> 00:04:56.000
+first year below ten thousand.
+
+N04-08-1
+00:05:06.000 --> 00:05:12.500
+On a Graphs page, enter the decay function and the ten-thousand horizontal
+
+N04-08-2
+00:05:12.500 --> 00:05:19.000
+line. Set a window with years zero to ten and values zero
+
+N04-08-3
+00:05:19.000 --> 00:05:25.500
+to thirty thousand. Press Menu, six for Analyze Graph, then four for
+
+N04-08-4
+00:05:25.500 --> 00:05:32.000
+Intersection. Put one bound to the left of the crossing and the
+
+N04-08-5
+00:05:32.000 --> 00:05:38.500
+other to its right. The graph gives a time between years six
+
+N04-08-6
+00:05:38.500 --> 00:05:45.000
+and seven. The first complete year is still seven.
+
+N04-09-1
+00:05:50.000 --> 00:05:56.571
+To check the investment another way, open Finance Solver on the calculator.
+
+N04-09-2
+00:05:56.571 --> 00:06:03.143
+Put seventy-two in N and three point six in the annual rate
+
+N04-09-3
+00:06:03.143 --> 00:06:09.714
+field. The initial deposit is money leaving your hands, so present value
+
+N04-09-4
+00:06:09.714 --> 00:06:16.286
+is negative five thousand. There are no later payments, so payment is
+
+N04-09-5
+00:06:16.286 --> 00:06:22.857
+zero. Set both frequencies to twelve. Move back to future value and
+
+N04-09-6
+00:06:22.857 --> 00:06:29.429
+press Enter. The balance is positive because it is money you get
+
+N04-09-7
+00:06:29.429 --> 00:06:36.000
+back.
+
+N04-10-1
+00:06:42.000 --> 00:06:48.667
+Before calculating, write the factor and count the periods. After calculating, ask
+
+N04-10-2
+00:06:48.667 --> 00:06:55.333
+whether the answer fits the story. The car should be worth less
+
+N04-10-3
+00:06:55.333 --> 00:07:02.000
+than it started at. The growing bank balance should be worth more.

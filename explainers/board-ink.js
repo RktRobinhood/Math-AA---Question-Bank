@@ -72,6 +72,11 @@
    const figure=document.createElement('figure');figure.className='exp-motion-art';
    const image=svg('svg',{viewBox:'0 0 220 124','aria-hidden':'true'});
    figure.append(image);stage.append(figure);
+   const compound=window.ExplainerCompoundArt?.draw(type,image,{
+     svg,trace:strokes.trace,clamp,reduced:()=>motion.matches
+   });
+   if(compound)return compound;
+
    if(type==='electron'){
      const group=svg('g',{transform:'translate(110 57)'});image.append(group);
      group.append(svg('ellipse',{rx:60,ry:27,transform:'rotate(-24)',class:'exp-orbit-loop'}),svg('ellipse',{rx:60,ry:27,transform:'rotate(34)',class:'exp-orbit-loop secondary'}));
