@@ -5,7 +5,7 @@
  const preference='qb-calculator-watch-frame';
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const M=window.CT01Math, Handset=window.CalculatorLessonHandset;
+   const linear=cfg.kind==='linear-system', M=linear?window.CT07:window.CT01Math, Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    const surface=el('div','exp-replay-grid');
    const device=el('div','lw-device exp-replay-device'), guide=el('div','exp-replay-guide');
@@ -34,11 +34,43 @@
    }
    const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);
    guide.append(steps,link);surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const frames=[M.pristine('calc')];
-   cfg.replay.forEach(([,key])=>frames.push(M.pressed(frames.at(-1),key)));
+   const frames=[linear?M.base():M.pristine('calc')];
+   cfg.replay.forEach(([,key])=>frames.push((linear?M.key:M.pressed)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      lcd.replaceChildren();
+     if(linear){
+       const box=el('div','exp-lin-system');
+       if(M.MENUS[s.page]){
+         const rows=M.MENUS[s.page];
+         for(const [i,row] of rows.entries()){
+           const item=el('div','exp-lin-menu',row);
+           if((s.page==='main'&&i===2)||(s.page==='algebra'&&i===1))item.dataset.target='true';
+           box.append(item);
+         }
+       } else if(s.page==='setup'){
+         box.append(el('strong','','Solve System of Linear Equations'),
+           el('div','','Number of equations: '+s.dim),
+           el('div','','Variables: '+s.order),el('div','exp-lin-result','OK'));
+       } else if(s.page==='entry'||s.last){
+         const rows=s.last?.rows??s.rows, order=s.last?s.last.order.join(','):s.order;
+         box.append(el('div','','linSolve({'));
+         for(const [i,row] of rows.entries()){
+           const entry=el('div','exp-lin-equation',M.disp(row)||'□');
+           if(!s.last&&i===s.field){entry.dataset.active='true';entry.append(el('i','exp-lcd-caret'));}
+           box.append(entry);
+         }
+         box.append(el('div','','}, {'+order+'})'));
+         if(s.last){
+           const answer=s.last.result;
+           box.append(el('div','exp-lin-result',answer.kind==='unique'?
+             '{'+s.last.order.map(v=>M.qtext(answer[v])).join(', ')+'}':
+             answer.kind==='none'?'No solution found':'Infinitely many solutions'));
+         }
+       } else box.append(el('i','exp-lcd-caret'));
+       lcd.append(box);
+       return;
+     }
      for(const row of s.rows.slice(-2)){
        const block=el('div','exp-lcd-row');block.append(el('div','',M.show(row.text)),el('div','exp-lcd-result',M.number(row.value)));lcd.append(block);
      }
