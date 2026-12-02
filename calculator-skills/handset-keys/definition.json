@@ -3,6 +3,11 @@
   "title": "Handset keys",
   "initialFraming": "full",
   "intro": "Find keys in Full calculator.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "67d8a347d09cd7699352578730d225e211beb5f647cbc718f29eb64ec6921df3",
+    "scriptSha256": "74baa422c561522a5aafef8d3cc58b8338cbc0ed3be38dcba36b8393c6f4e461"
+  },
   "chapters": [
     {
       "id": "trig",
@@ -28,7 +33,7 @@
   "beats": [
     {
       "chapter": "trig",
-      "end": 7.5,
+      "end": 7.549,
       "hold": 4.3,
       "spoken": "Find trig on the left, beside the equals key. It opens a choice of functions, not a calculation.",
       "coach": "Look left of 7. The trig key opens the palette.",
@@ -44,7 +49,7 @@
     },
     {
       "chapter": "trig",
-      "end": 12.8,
+      "end": 14.669,
       "hold": 6.7,
       "spoken": "With sine highlighted, press Enter. Put zero inside the brackets, then evaluate.",
       "coach": "Select sin. Enter 0 between the brackets.",
@@ -81,7 +86,7 @@
     },
     {
       "chapter": "equals",
-      "end": 19.3,
+      "end": 22.956,
       "hold": 6.5,
       "spoken": "The equals key writes the symbol into the line. It doesn't run anything. Enter is the key that evaluates.",
       "coach": "Press = between the two sides. Clear this example before the next one.",
@@ -125,7 +130,7 @@
     },
     {
       "chapter": "minus",
-      "end": 24.7,
+      "end": 30.023,
       "hold": 5.2,
       "spoken": "For nine minus four, use the subtraction key on the right. That key goes between two numbers.",
       "coach": "Use − on the right, between 9 and 4.",
@@ -162,7 +167,7 @@
     },
     {
       "chapter": "minus",
-      "end": 30.6,
+      "end": 39.146,
       "hold": 6.4,
       "spoken": "Start a fresh entry. To write negative four on its own, choose the key marked minus in brackets. It's down by Enter.",
       "coach": "Clear the entry, then use the separate (−) key before 4.",
@@ -206,7 +211,7 @@
     },
     {
       "chapter": "fraction",
-      "end": 37.8,
+      "end": 47.978,
       "hold": 8,
       "spoken": "To put five over six, use Control and Divide. Type five in the top box. Move down and type six.",
       "coach": "Ctrl + ÷ opens the fraction boxes. Fill the top before the bottom.",
@@ -250,7 +255,7 @@
     },
     {
       "chapter": "result",
-      "end": 45.2,
+      "end": 57.391,
       "hold": 4.5,
       "spoken": "Enter evaluates. With these whole numbers in Auto mode, this example stays as the exact fraction five sixths.",
       "coach": "Enter evaluates using the current settings.",
@@ -266,7 +271,7 @@
     },
     {
       "chapter": "result",
-      "end": 54,
+      "end": 68.843,
       "hold": 8,
       "spoken": "Enter the same division again. This time use Control and Enter to request a decimal approximation. Keep the fraction if the question asks for an exact answer.",
       "coach": "Same value, different form. Ctrl + Enter requests a decimal just this once.",
@@ -310,7 +315,7 @@
     },
     {
       "chapter": "result",
-      "end": 59,
+      "end": 75.649,
       "hold": 3.5,
       "spoken": "Your turn. Try seven over nine both ways. What changes, and what stays the same?",
       "coach": "5/6 is exact; 0.833333… is approximate. Try a new calculation without rounding early.",

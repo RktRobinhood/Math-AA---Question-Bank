@@ -2,6 +2,11 @@
   "id": "SUP-SECOND-DERIVATIVE",
   "title": "Use the numerical second derivative",
   "intro": "The ramp height is f(x) = (x − 1)³ + 2(x − 1) + 3 metres, where x is the horizontal distance in metres and 0.75 ≤ x ≤ 1.25. Is (1, 3) a point of inflection? Is it stationary? Explain.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "180c107fa91ede75fbd66b6f1813c9095e73ca1489d7a468741cb736470194fb",
+    "scriptSha256": "d7ba871c351a86abe68091727fc5aaccf65f8cfd8f8a3180b23674a19f98a548"
+  },
   "chapters": [
     {
       "id": "read",
@@ -41,7 +46,7 @@
       "chapter": "read",
       "spoken": "A ramp is three metres high at one metre along the ground. Does it change concavity there? Does it flatten? Those are two different questions.",
       "coach": "Use the given model to compare concavity on both sides of x = 1, then test the slope at the point.",
-      "end": 12,
+      "end": 9.818,
       "hold": 5,
       "keys": []
     },
@@ -49,7 +54,7 @@
       "chapter": "menu",
       "spoken": "In Calculate, type derivative and open a bracket. We will put the expression, the variable x, then the derivative order inside the bracket.",
       "coach": "Enter the function first, then x, then order 2.",
-      "end": 24,
+      "end": 19.758,
       "hold": 13,
       "keys": [
         {
@@ -124,7 +129,7 @@
       "chapter": "function",
       "spoken": "Type the ramp expression, then comma x and comma two. Close the bracket. The two requests the second derivative, not a square.",
       "coach": "Inside the brackets: the expression, x, then 2.",
-      "end": 33,
+      "end": 29.563,
       "hold": 24,
       "keys": [
         {
@@ -265,7 +270,7 @@
       "chapter": "left",
       "spoken": "Control, Catalog, then select the vertical bar. Type x equals zero point seven five. Press Enter. About negative one point five: concave down.",
       "coach": "After the bar, give x. A negative second derivative means concave down.",
-      "end": 42,
+      "end": 43.043,
       "hold": 13,
       "keys": [
         {
@@ -334,7 +339,7 @@
       "chapter": "centre",
       "spoken": "Up opens history. Left selects the expression, not the result. Enter copies it. Change only the point to one. Zero here does not prove an inflection.",
       "coach": "Leave the second derivative order alone. Change only the point to x = 1.",
-      "end": 54,
+      "end": 53.463,
       "hold": 10,
       "keys": [
         {
@@ -397,7 +402,7 @@
       "chapter": "right",
       "spoken": "Recall the line again and replace the point with one point two five. It is about positive one point five, so the curve is concave up here.",
       "coach": "Compare the signs: negative before, positive after.",
-      "end": 66,
+      "end": 63.951,
       "hold": 10,
       "keys": [
         {
@@ -460,7 +465,7 @@
       "chapter": "slope",
       "spoken": "Recall the line. Set x back to one. Move left to the order and change two to one. The slope is about two, not zero. The ramp is still rising.",
       "coach": "Change both the point and the derivative order. The first derivative is about 2.",
-      "end": 81,
+      "end": 75.86,
       "hold": 12,
       "keys": [
         {
@@ -565,7 +570,7 @@
       "chapter": "conclude",
       "spoken": "The numerics suggest a change of concavity. The exact second derivative is six times the quantity x minus one. Its sign changes at one. This is an inflection, but because the slope is not zero, it is not stationary.",
       "coach": "f″(x) = 6(x − 1) changes sign at 1; f′(1) = 2, so the inflection is nonstationary.",
-      "end": 99,
+      "end": 91.027,
       "hold": 8,
       "keys": []
     }

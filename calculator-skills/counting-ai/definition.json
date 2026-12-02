@@ -2,6 +2,11 @@
   "id": "CT03-ai",
   "title": "Binomial coefficient",
   "intro": "Count success patterns with nCr.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "67239f4929282697b45dee5655aaef494d9949cf0ec4307955ca569bdd4bbf0b",
+    "scriptSha256": "f17d82d39c3e9aebf406810f28170ff2ed6db03da69b8d20bf90f24b3106b807"
+  },
   "chapters": [
     {
       "id": "coefficient",
@@ -23,7 +28,7 @@
   "beats": [
     {
       "chapter": "coefficient",
-      "end": 8.5,
+      "end": 9.94,
       "hold": 8,
       "spoken": "In eight independent attempts, exactly three succeed. The binomial coefficient counts which three of the eight positions are successes.",
       "coach": "What does nCr count?",
@@ -31,7 +36,7 @@
     },
     {
       "chapter": "open-ncr",
-      "end": 17,
+      "end": 19.177,
       "hold": 13,
       "spoken": "On a Calculator page, press Menu. Choose five for Probability, then three for Combinations. This opens the n C r command.",
       "coach": "Menu → 5: Probability → 3: Combinations opens nCr(.",
@@ -55,7 +60,7 @@
     },
     {
       "chapter": "arguments",
-      "end": 28,
+      "end": 29.848,
       "hold": 20,
       "spoken": "Type eight for the total number of trials. Then type a comma and three for the number of successes. Close the parenthesis and press Enter.",
       "coach": "Use nCr(8,3): total trials first, successes second.",
@@ -91,7 +96,7 @@
     },
     {
       "chapter": "result",
-      "end": 38,
+      "end": 39.188,
       "hold": 11,
       "spoken": "The calculator gives fifty-six. That counts the success patterns. It is an exact integer, not the probability of three successes.",
       "coach": "56 success patterns. The coefficient is a count, not a probability.",
