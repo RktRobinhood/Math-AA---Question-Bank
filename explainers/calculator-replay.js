@@ -5,7 +5,7 @@
  const preference='qb-calculator-watch-frame';
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance',
+   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', logs=cfg.kind==='logarithms',
      M=(finance?window.CT05:linear?window.CT07:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    const surface=el('div','exp-replay-grid');
@@ -33,13 +33,23 @@
      for(const key of step.slice(0,-1)){const k=el('kbd','',key);keys.append(k);trail.push(k);}
      line.append(keys,el('span','',step.at(-1)));steps.append(line);
    }
-   const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);
-   guide.append(steps,link);surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const frames=[finance?M.start():linear?M.base():M.pristine('calc')];
-   cfg.replay.forEach(([,key])=>frames.push((finance?M.choose:linear?M.key:M.pressed)(frames.at(-1),key)));
+   guide.append(steps);
+   if(cfg.path){const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);guide.append(link);}
+   surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
+   const LM=window.ExplainerLogReplay, frames=[logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   cfg.replay.forEach(([,key])=>frames.push((logs?LM.step:finance?M.choose:linear?M.key:M.pressed)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      lcd.replaceChildren();
+     if(logs){
+       for(const row of s.rows.slice(-3)){
+         const block=el('div','exp-lcd-row exp-log-lcd-row');block.append(el('div','',row.text),el('div','exp-lcd-result',M.number(row.value)));lcd.append(block);
+       }
+       if(s.fn||s.left){
+         const entry=el('div','exp-lcd-input',LM.printable(s));entry.append(el('i','exp-lcd-caret'));lcd.append(entry);
+       }
+       return;
+     }
      if(finance){
        const box=el('div','exp-lin-system');
        if(s.page==='solver'){

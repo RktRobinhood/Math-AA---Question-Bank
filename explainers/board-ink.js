@@ -76,6 +76,8 @@
      svg,trace:strokes.trace,clamp,reduced:()=>motion.matches
    });
    if(compound)return compound;
+   const lift=window.ExplainerLogArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(lift)return lift;
 
    if(type==='electron'){
      const group=svg('g',{transform:'translate(110 57)'});image.append(group);
