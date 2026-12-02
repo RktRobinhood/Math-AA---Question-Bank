@@ -119,3 +119,43 @@ body.watch-fullscreen-open{overflow:hidden}
  #exp-player:is(:fullscreen,.watch-fullscreen-fallback) .exp-replay-device{max-width:min(100%,calc((100svh - 142px) * 1.1),265px)}
  #exp-player:is(:fullscreen,.watch-fullscreen-fallback) .exp-replay.lw-stage[data-framing=full] .lw-device .hh-body{min-width:0;--handheld-width:clamp(76px,calc((100svh - 150px) * .47774),148px)}
 }
+
+/* Chapters and exact scrubber share one transport strip, including in fullscreen. */
+#exp-timeline{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;padding:2px 12px 0}
+#exp-seek{position:relative;z-index:2;appearance:none;display:block;height:18px;padding:0;margin:0;width:100%;background:transparent;cursor:ew-resize;touch-action:none}
+#exp-seek::-webkit-slider-runnable-track{height:3px;background:transparent;border-radius:8px}
+#exp-seek::-moz-range-track{height:3px;background:transparent;border-radius:8px}
+#exp-seek::-webkit-slider-thumb{appearance:none;margin-top:-9.5px;width:22px;height:22px;background:radial-gradient(circle,var(--accent) 0 4px,var(--surface) 4px 5px,transparent 5px);border:0;border-radius:100%}
+#exp-seek::-moz-range-thumb{width:22px;height:22px;background:radial-gradient(circle,var(--accent) 0 4px,var(--surface) 4px 5px,transparent 5px);border:0;border-radius:100%}
+#exp-seek:focus-visible{outline:2px solid var(--accent);outline-offset:-1px;border-radius:4px}
+#exp-chapters{display:flex;flex-wrap:nowrap;gap:3px;margin:-11px 0 0;min-width:0;width:100%}
+#exp-chapters .exp-chapter{position:relative;flex-basis:0;min-width:0;height:28px;min-height:28px;padding:10px 2px 2px;margin:0;border:0;border-radius:2px;background:transparent;color:var(--muted);font-family:inherit;font-weight:650;font-size:clamp(.62rem,1.22vw,.79rem);line-height:1.1;text-align:center;overflow:hidden}
+#exp-chapters .exp-chapter::before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:2px;background:linear-gradient(to right,var(--accent) var(--chapter-done,0%),var(--line) var(--chapter-done,0%))}
+#exp-chapters .exp-chapter:hover::before,#exp-chapters .exp-chapter:focus-visible::before{height:5px}
+#exp-chapters .exp-chapter[aria-current=step]{background:transparent;border:0;color:var(--ink);font-weight:750}
+#exp-chapters .exp-chapter:hover,#exp-chapters .exp-chapter:focus-visible{background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--ink)}
+#exp-chapters .exp-chapter:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.exp-chapter-label,.exp-chapter-compact{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-chapter-compact{display:none}
+#exp-play{display:grid;place-items:center;min-width:41px;min-height:36px;padding:3px}
+#exp-play svg{display:block;width:24px;height:24px;fill:currentColor}
+#exp-play[data-playing=true] .exp-play-triangle,#exp-play[data-playing=false] .exp-pause-bars{display:none}
+#exp-time{margin-right:0;white-space:nowrap}
+#exp-current{margin-right:auto;min-width:0;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.81rem;font-weight:650;color:var(--muted)}
+.exp-preview{position:absolute;z-index:5;pointer-events:none;bottom:calc(100% + var(--exp-preview-gap,6px));left:clamp(110px,var(--exp-preview-x,110px),calc(100% - 110px));transform:translateX(-50%);width:208px;overflow:hidden;border:1px solid #40516e;border-radius:7px;box-shadow:0 5px 16px #13203349;background:#142039;color:#fff;text-align:left}
+#exp-preview-board{display:grid;gap:4px;background:#f7f1e6;color:#242b33;min-height:76px;padding:8px 10px 9px}
+#exp-preview-board small{font:700 .61rem var(--mono,monospace);letter-spacing:.08em;color:#7d380c}
+#exp-preview-board strong{font:700 .86rem/1.12 Georgia,serif}
+#exp-preview-board p{margin:0;color:#214788;font-size:.72rem;line-height:1.2;overflow-wrap:anywhere}
+#exp-preview-board .katex{font-size:.98em}
+#exp-preview-stamp{padding:5px 10px;font:650 .7rem var(--mono,monospace);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:550px){
+ #exp-timeline{padding-inline:7px}
+ #exp-chapters{gap:2px}
+ .exp-chapter-label{display:none}.exp-chapter-compact{display:block}
+ #exp-chapters .exp-chapter{height:34px;min-height:34px;font-size:.62rem;padding-top:11px}
+ #exp-time,#exp-current{font-size:.69rem}
+ #exp-current{margin-left:1px}
+ .exp-controls{gap:4px;padding-inline:7px}
+ #exp-play{min-width:36px;min-height:34px}
+}

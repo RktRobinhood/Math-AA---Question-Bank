@@ -17,6 +17,15 @@ for(const row of catalogue){
   assert.match(b.id,new RegExp('^'+row.id+'-\\d{2}$'));
   assert.ok(b.at>=end&&b.voiceEnd>=b.at&&b.voiceEnd<=(l.beats[i+1]?.at??l.duration));
   if(b.challenge){assert.equal(b.spoken,'');assert.ok(b.hint);}
+  if(l.board==='pen'&&!b.challenge){
+   const next=l.beats[i+1]?.at??l.duration;
+   const lastWrite=Math.max(0,...b.write.map(([start,duration])=>start+duration));
+   const lastKey=b.calculator ? (l.calculator?.replay?.at(-1)?.[0]??0) : 0;
+   const lastDiagram=b.diagramEnd??0;
+   assert.ok(Number.isFinite(lastDiagram)&&lastDiagram>=0,'diagram end must use a scene-relative time');
+   const endOfTeaching=Math.max(b.voiceEnd,b.at+Math.max(lastWrite,lastKey,lastDiagram));
+   assert.ok(next-endOfTeaching>=3-1e-8,b.id+' must hold its completed board for at least three seconds');
+  }
   for(const [kind,m] of b.lines)if(kind==='m')katex.renderToString(m,{throwOnError:true,strict:'error'});
   end=b.voiceEnd;
  }
@@ -34,6 +43,7 @@ for(const b of n.beats){
 for(const symbol of ['×','−','=','≤','∈','ℤ','fraction-bar'])
  assert.ok(env.ExplainerPenStrokes.has(symbol));
 assert.match(read('explainers/index.html'),/pen-strokes\.js[^\n]*board-ink\.js/);
+assert.match(read('explainers/index.html'),/id="exp-timeline"[\s\S]*id="exp-seek"[\s\S]*id="exp-chapters"[\s\S]*id="exp-play"/);
 assert.equal(n.duration,347);
 assert.equal(n.beats.length,9);
 assert.equal(n.board,'pen');
