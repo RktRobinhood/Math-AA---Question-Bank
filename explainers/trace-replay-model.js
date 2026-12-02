@@ -2,12 +2,13 @@
 (() => {
  'use strict';
  const M=window.CT09Math;
- const initial=()=>({state:'entry',q:null,w:null,raw:'',cursor:0,buffer:'',committed:false});
- const tokens={dot:'.',minus:'-',plus:'+',neg:'-',x:'x'};
+ const initial=({general=false,breaks=[],window:fixedWindow=null}={})=>({state:'entry',q:null,w:fixedWindow,raw:'',cursor:0,buffer:'',committed:false,general,breaks,fixedWindow});
+ const tokens={dot:'.',minus:'-',plus:'+',neg:'-',x:'x',lparen:'(',rparen:')',div:'/',mul:'*'};
  function step(s,key){
    if(s.state==='entry'){
      if(key==='enter'){
-       const q=M.parse(s.raw);return {...s,state:'graph',q,w:M.windowFor(q)};
+       const q=s.general?{raw:s.raw,f:window.TIGraphGeneral.parse(s.raw).evaluate,breaks:s.breaks}:M.parse(s.raw);
+       return {...s,state:'graph',q,w:s.fixedWindow??M.windowFor(q)};
      }
      return /^[0-9]$/.test(key)||tokens[key]?{...s,raw:s.raw+(tokens[key]??key)}:s;
    }
@@ -17,7 +18,7 @@
    if(s.state==='trace'){
      if(key==='enter'){
        const x=M.readX(s.buffer);if(x===null)return s;
-       return {...s,buffer:'',cursor:x,committed:true,w:x<s.w.x0||x>s.w.x1?M.windowFor(s.q,x):s.w};
+       return {...s,buffer:'',cursor:x,committed:true,w:s.fixedWindow??(x<s.w.x0||x>s.w.x1?M.windowFor(s.q,x):s.w)};
      }
      return /^[0-9]$/.test(key)||tokens[key]&&key!=='x'?{...s,buffer:s.buffer+(tokens[key]??key)}:s;
    }

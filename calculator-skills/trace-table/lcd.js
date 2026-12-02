@@ -69,7 +69,14 @@ function screen(display){
     if(zeroY)txt('x',right-9,ax-6,'#333941',9);if(zeroX)txt('y',ay+5,top+9,'#333941',9);
     if(q){
       c.beginPath();c.lineWidth=1.65;c.strokeStyle='#1c55b4';
-      for(let px=left;px<=right;px++){const x=pf.x0+(px-left)/(right-left)*(pf.x1-pf.x0),y=clamp(uy(q.f(x)),-4000,4000);if(px===left)c.moveTo(px,y);else c.lineTo(px,y);}
+      let previous=null;
+      for(let px=left;px<=right;px++){
+        const x=pf.x0+(px-left)/(right-left)*(pf.x1-pf.x0),v=q.f(x);
+        if(!Number.isFinite(v)){previous=null;continue;}
+        const y=clamp(uy(v),-4000,4000);
+        if(previous===null||q.breaks?.some(p=>previous<p&&p<=x))c.moveTo(px,y);else c.lineTo(px,y);
+        previous=x;
+      }
       c.stroke();
     }
     const v=trace&&evaluate(q,cursor);

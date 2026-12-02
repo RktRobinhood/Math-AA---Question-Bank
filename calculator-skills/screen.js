@@ -8,11 +8,11 @@ export const PANEL={main:{x:8,y:24,w:119,h:15,rows:GRAPHMENU,active:5},sub:{x:12
 export const SCREEN_X={l:10,r:310};
 export const pointAt=(q,p)=>{const r=windowFor(q);return r.x0+(p-SCREEN_X.l)/(SCREEN_X.r-SCREEN_X.l)*(r.x1-r.x0)};
 
-export function screen(display){
+export function screen(display,{canvasOnly=false}={}){
   const off=document.createElement('canvas');off.width=640;off.height=480;
   const c=off.getContext('2d',{alpha:false});c.scale(2,2);
   let renderer=null,tex=null,scene=null,cam=null;
-  try{
+  if(!canvasOnly)try{
     const glcanvas=document.createElement('canvas');
     renderer=new WebGLRenderer({canvas:glcanvas,antialias:false,alpha:false,powerPreference:'low-power'});
     renderer.setSize(640,480,false);
@@ -116,7 +116,7 @@ export function screen(display){
       txt(label,10,224,'#22262b',9);
     }
     if(state==='menu'||state==='submenu')panel(state==='menu'?{...PANEL.main,active:0}:PANEL.main,state==='submenu');
-    if(state==='submenu')panel({...PANEL.sub,active:0});
+    if(state==='submenu')panel({...PANEL.sub,active:data.highlightTarget?1:0});
     if(renderer){tex.needsUpdate=true;renderer.render(scene,cam)}else display.getContext('2d',{alpha:false}).drawImage(off,0,0);
   }
   return {draw, get backend(){return renderer?'three':'canvas'}};

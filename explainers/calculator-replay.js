@@ -9,7 +9,7 @@
  window.ExplainerPaletteKey=paletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', graph=cfg.kind==='trace'||isIntersection, matrixDiagonal=cfg.kind==='matrix-diagonal', matrix=cfg.kind==='matrix'||matrixDiagonal,
+   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrix=cfg.kind==='matrix'||matrixDiagonal,
      M=(finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    const surface=el('div','exp-replay-grid');
@@ -17,10 +17,16 @@
    const framing=el('div','exp-replay-frames');framing.setAttribute('role','group');framing.setAttribute('aria-label','Calculator framing');
    const screen=el('div','exp-replay-screen');screen.setAttribute('aria-label','Recreated TI-Nspire Calculator screen');
    const status=el('div','exp-replay-status',complex?'Calculator · RAD':'1.1   Calculator'), lcd=el('div','exp-replay-lcd');
-   let graphSurface;
+   let graphSurface,graphState;
    if(graph){
      const paint=el('canvas','exp-replay-graph');paint.width=640;paint.height=480;paint.setAttribute('aria-hidden','true');
-     graphSurface=(isIntersection?window.CT11Screen:window.CT09Screen).screen(paint);screen.append(paint);
+     screen.append(paint);
+     if(minimum)window.ExplainerMinimumReplay.painter().then(kit=>{
+       if(!paint.isConnected)return;
+       graphSurface=kit.screen(paint,{canvasOnly:true});
+       if(graphState)graphSurface.draw(graphState);
+     }).catch(()=>{paint.setAttribute('aria-hidden','false');paint.textContent='Graph screen could not load.';});
+     else graphSurface=(isIntersection?window.CT11Screen:window.CT09Screen).screen(paint);
    }else screen.append(status,lcd);
    device.append(screen);
    const handset=Handset.mount(device,{screen,label:'TI-Nspire CX II-T Calculator',interactive:false});
@@ -45,13 +51,13 @@
    guide.append(steps);
    if(cfg.path){const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);guide.append(link);}
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[graph?TR.initial():matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[graph?TR.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
    cfg.replay.forEach(([,key])=>frames.push((graph?TR.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      if(graph){
-       graphSurface.draw(s);screen.setAttribute('aria-label',TR.label(s));return;
+       graphState=s;graphSurface?.draw(s);screen.setAttribute('aria-label',TR.label(s));return;
      }
      lcd.replaceChildren();
      if(matrix){
@@ -142,7 +148,7 @@
        } else if(s.page==='coefficients'){
          box.append(el('strong','','Enter coefficients'));
          const fields=el('div','exp-fin-fields');
-         for(const [i,name] of PM.fields.entries()){
+         for(const [i,name] of PM.fieldsFor(s.degree).entries()){
            const field=el('div','exp-fin-field');field.dataset.active=String(i===s.field);
            field.append(el('span','',name),el('span','',pretty(s.values[i])));fields.append(field);
          }

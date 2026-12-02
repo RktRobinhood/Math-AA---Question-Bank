@@ -25,5 +25,9 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'F01', title:'Straight lines and gradients', topic:'Functions', codes:{'aa-sl':'2.1','aa-hl':'2.1','ai-sl':'2.1','ai-hl':'2.1'}},
  {id:'F02', title:'Functions, domain, range and inverse graphs', topic:'Functions', codes:{'aa-sl':'2.2','aa-hl':'2.2','ai-sl':'2.2','ai-hl':'2.2'}},
  {id:'F03', title:'Composite functions and algebraic inverses', topic:'Functions', codes:{'aa-sl':'2.5','aa-hl':'2.5','ai-hl':'2.7'}},
- {id:'F04', title:'Graphing and finding key features', topic:'Functions', codes:{'aa-sl':['2.3','2.4'],'aa-hl':['2.3','2.4'],'ai-sl':['2.3','2.4'],'ai-hl':['2.3','2.4']}}
+ {id:'F04', title:'Graphing and finding key features', topic:'Functions', codes:{'aa-sl':['2.3','2.4'],'aa-hl':['2.3','2.4'],'ai-sl':['2.3','2.4'],'ai-hl':['2.3','2.4']}},
+ {id:'F05', title:'Choosing a model: growth and decay', topic:'Functions', codes:{'ai-sl':['2.5','2.6'],'ai-hl':['2.5','2.6']}},
+ {id:'F06', title:'Quadratics: forms and completing the square', topic:'Functions', codes:{'aa-sl':['2.6','2.7'],'aa-hl':['2.6','2.7']}},
+ {id:'F07', title:'Discriminants and quadratic inequalities', topic:'Functions', codes:{'aa-sl':'2.7','aa-hl':'2.7'}},
+ {id:'F08', title:'Reciprocal and rational functions', topic:'Functions', codes:{'aa-sl':'2.8','aa-hl':'2.8'}}
 ], lessons:{}};
