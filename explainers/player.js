@@ -38,10 +38,10 @@
    if(i!==scene){
      scene=i;if(titleScene!==i)titleScene=-1;prev=-1;setAudio(b);
      calculatorReplay?.destroy();calculatorReplay=null;penDraw=null;
-     const stage=$('stage');
+     const stage=$('stage'), calcConfig=typeof b.calculator==='string'?lesson.calculators?.[b.calculator]:lesson.calculator;
      stage.dataset.board=lesson.board??'';
      stage.dataset.visual=b.visual??'';
-     stage.dataset.calculator=String(Boolean(b.calculator&&lesson.calculator?.replay));
+     stage.dataset.calculator=String(Boolean(b.calculator&&calcConfig?.replay));
      stage.replaceChildren(el('p',b.mark,'exp-eyebrow'),el('h3',b.heading));
      const notes=el('div','','exp-notes');notes.setAttribute('aria-label','Board working');stage.append(notes);
      if(b.art){
@@ -57,10 +57,10 @@
        row.append(button('Hint',()=>{$('hint').hidden=!$('hint').hidden;}),button('Reveal solution',()=>{jump(lesson.beats[i+1].at,false);$('player').focus();}));
        const hint=el('p',b.hint,'exp-hint');hint.id='exp-hint';hint.hidden=true;stage.append(row,hint);
      }
-     if(b.calculator&&lesson.calculator?.replay){
-       calculatorReplay=window.ExplainerCalculatorReplay.mount(stage,lesson.calculator,halt);
-     }else if(b.calculator&&lesson.calculator){
-       const cfg=lesson.calculator;
+     if(b.calculator&&calcConfig?.replay){
+       calculatorReplay=window.ExplainerCalculatorReplay.mount(stage,calcConfig,halt);
+     }else if(b.calculator&&calcConfig){
+       const cfg=calcConfig;
        const steps=el('ol','','exp-key-steps');
        steps.setAttribute('aria-label','TI-Nspire button sequence');
        for(const step of cfg.steps??[]){

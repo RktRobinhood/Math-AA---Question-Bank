@@ -78,6 +78,14 @@
    if(compound)return compound;
    const lift=window.ExplainerLogArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(lift)return lift;
+   const series=window.ExplainerSeriesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(series)return series;
+   const pascal=window.ExplainerBinomialArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(pascal)return pascal;
+   const bounds=window.ExplainerBoundsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(bounds)return bounds;
+   const loan=window.ExplainerLoanArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(loan)return loan;
 
    if(type==='electron'){
      const group=svg('g',{transform:'translate(110 57)'});image.append(group);

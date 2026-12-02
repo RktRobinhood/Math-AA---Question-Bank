@@ -1,0 +1,141 @@
+WEBVTT
+
+N11-01-1
+00:00:00.000 --> 00:00:06.000
+Interest on a loan is not calculated on the original amount forever.
+
+N11-01-2
+00:00:06.000 --> 00:00:12.000
+Each payment changes what you owe, and next month’s interest uses that
+
+N11-01-3
+00:00:12.000 --> 00:00:18.000
+new balance. Think of a tank: interest drips in and payments scoop
+
+N11-01-4
+00:00:18.000 --> 00:00:24.000
+money out.
+
+N11-02-1
+00:00:30.000 --> 00:00:35.333
+In the time-value-of-money solver, N is the total number of payments and
+
+N11-02-2
+00:00:35.333 --> 00:00:40.667
+I percent is the nominal annual rate. PV is present value, Pmt
+
+N11-02-3
+00:00:40.667 --> 00:00:46.000
+is the regular payment, and FV is future value. Payments per year
+
+N11-02-4
+00:00:46.000 --> 00:00:51.333
+and compounds per year set the timing. Cash flowing to you and
+
+N11-02-5
+00:00:51.333 --> 00:00:56.667
+cash flowing away have opposite signs. Use END unless payments are explicitly
+
+N11-02-6
+00:00:56.667 --> 00:01:02.000
+at the start.
+
+N11-03-1
+00:01:12.000 --> 00:01:19.200
+Leo borrows two hundred and fifty thousand dollars at four point two
+
+N11-03-2
+00:01:19.200 --> 00:01:26.400
+percent nominal interest, compounded monthly, over twenty-five years. There are three hundred
+
+N11-03-3
+00:01:26.400 --> 00:01:33.600
+monthly payments. Enter the loan as a positive present value and zero
+
+N11-03-4
+00:01:33.600 --> 00:01:40.800
+future value because the loan is fully repaid. Both frequencies are twelve.
+
+N11-03-5
+00:01:40.800 --> 00:01:48.000
+Solve for payment. The negative sign means money leaving Leo’s account.
+
+N11-04-1
+00:02:00.000 --> 00:02:07.750
+The first month’s interest is eight hundred and seventy-five dollars. Only the
+
+N11-04-2
+00:02:07.750 --> 00:02:15.500
+rest of the payment, about four hundred and seventy-two dollars and thirty-six
+
+N11-04-3
+00:02:15.500 --> 00:02:23.250
+cents, reduces the principal. Later, as the balance falls, the interest portion
+
+N11-04-4
+00:02:23.250 --> 00:02:31.000
+falls too. The full payment itself stays the same.
+
+N11-05-1
+00:02:41.000 --> 00:02:48.667
+After ten years, what does Leo still owe? Ten years is one
+
+N11-05-2
+00:02:48.667 --> 00:02:56.333
+hundred and twenty monthly payments. Keep the interest rate and frequencies unchanged.
+
+N11-05-3
+00:02:56.333 --> 00:03:04.000
+The payment is the same unrounded payment from the first calculation.
+
+N11-07-1
+00:03:53.000 --> 00:04:01.800
+Set N to one hundred and twenty. Keep the original amount, annual
+
+N11-07-2
+00:04:01.800 --> 00:04:10.600
+rate, and the same unrounded payment. Keep both frequencies at twelve. Then
+
+N11-07-3
+00:04:10.600 --> 00:04:19.400
+solve future value, not a new payment. Its sign is negative because
+
+N11-07-4
+00:04:19.400 --> 00:04:28.200
+it represents a payment still owed. Report the positive outstanding balance: one
+
+N11-07-5
+00:04:28.200 --> 00:04:37.000
+hundred seventy-nine thousand seven hundred and seven dollars and twenty-six cents.
+
+N11-08-1
+00:04:49.000 --> 00:04:56.000
+Now deposit one hundred dollars monthly into an empty savings account for
+
+N11-08-2
+00:04:56.000 --> 00:05:03.000
+five years at three percent nominal interest, compounded monthly. Use sixty periods,
+
+N11-08-3
+00:05:03.000 --> 00:05:10.000
+present value zero and a payment of negative one hundred. The money
+
+N11-08-4
+00:05:10.000 --> 00:05:17.000
+leaves you now and is received later. Both frequencies are twelve. Solve
+
+N11-08-5
+00:05:17.000 --> 00:05:24.000
+future value. Use BEGIN only for payments explicitly made at the start.
+
+N11-09-1
+00:05:36.000 --> 00:05:42.667
+Set the signs and the time units, then solve the missing field.
+
+N11-09-2
+00:05:42.667 --> 00:05:49.333
+When you write your answer, say what it means: a monthly payment,
+
+N11-09-3
+00:05:49.333 --> 00:05:56.000
+a future investment value, or an outstanding balance.
