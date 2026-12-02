@@ -54,7 +54,6 @@
 #exp-stage[data-board=pen]>.exp-notes .exp-math .exp-pen-letter{left:-.02em;width:calc(100% + .04em)}
 .exp-motion-art{grid-area:art;margin:0;text-align:center;align-self:center;color:#184859;max-width:380px;justify-self:center;width:100%}
 .exp-motion-art svg{width:100%;display:block}
-.exp-motion-art figcaption{font-size:.72rem;line-height:1.25;color:#5a625b;margin-top:.25em}
 .exp-motion-art text{text-anchor:middle;fill:currentColor;font:600 10px var(--mono,monospace)}
 .exp-motion-art .exp-scale-label{font-size:17px}
 .exp-orbit-loop{fill:none;stroke:#3d6c7d;stroke-width:1.25;stroke-dasharray:3 4;opacity:.72}
