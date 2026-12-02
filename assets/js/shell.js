@@ -83,6 +83,7 @@
     { id: 'calculator-skills', href: 'calculator-skills/skills.html', label: 'Calculator Skills',
       short: 'Calc skills', beta: true,
       icon: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 7h6M9 11h1m4 0h1m-6 4h1m4 0h1m-6 3h1m4 0h1' },
+    { id: 'explainers', href: 'explainers/', label: 'Explainers', alpha: true, icon: 'M3 5h18v14H3zM10 9l5 3-5 3z' },
   ];
   const barClass = name => name + ' with-calc-skills';
 
@@ -94,15 +95,15 @@
 
   function sectionLink(section, compact = false) {
     const { id, href, label, icon, short } = section;
-    const beta = section.beta;
-    const classes = [id === nav && 'on', id === 'calculator-skills' && 'calc-skills-nav', beta && 'nav-preview'];
+    const badge = section.alpha ? 'Alpha' : section.beta ? 'Beta' : '';
+    const classes = [id === nav && 'on', id === 'calculator-skills' && 'calc-skills-nav', badge && 'nav-preview'];
     return h('a', { href: base + href, class: classes.filter(Boolean).join(' '),
       'aria-current': id === nav ? 'page' : null,
       'aria-label': compact && short ? label : null,
-      'aria-description': beta ? 'Beta' : null,
-      title: beta ? label + ' (beta)' : null,
+      'aria-description': badge || null,
+      title: badge ? label + ' (' + badge + ')' : null,
     }, compact && svgIcon(icon), compact && short ? short : label,
-    beta && h('span', { class: 'nav-beta', 'aria-hidden': 'true', text: 'Beta' }));
+    badge && h('span', { class: 'nav-beta' + (section.alpha ? ' nav-alpha' : ''), 'aria-hidden': 'true', text: badge }));
   }
 
   function buildThemeControl() {
