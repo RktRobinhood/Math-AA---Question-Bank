@@ -422,6 +422,19 @@ export default {
   },
   "t5-ai-slope-field/linear-solution/graph": (q, T) => {
     const { p, qq, r, x0, y0 } = q.params, f = (x, y) => p * x - qq * y + r;
+    // Reconstruct each short line from its two domain endpoints. It must pass through
+    // its integer grid center and show the actual gradient, not a capped surrogate.
+    const segments = q.graph.functions;
+    const visited = new Set();
+    T.require(segments.length === 49, "one slope-field segment at each integer point");
+    for (const segment of segments) {
+      const [left, right] = segment.domain, x = Math.round((left + right) / 2);
+      const y = Math.round((T.evalGraph(segment.fn, left) + T.evalGraph(segment.fn, right)) / 2);
+      const gradient = (T.evalGraph(segment.fn, right) - T.evalGraph(segment.fn, left)) / (right - left);
+      T.require(right > left && x >= -3 && x <= 3 && y >= -3 && y <= 3 && !visited.has(x + "," + y), "distinct grid centers remain in the displayed field");
+      T.require(Math.abs(T.evalGraph(segment.fn, x) - y) < 1e-8 && Math.abs(gradient - f(x, y)) < 1e-7, "the segment shows the exact differential-equation gradient");
+      visited.add(x + "," + y);
+    }
     // y = mx + b solves the equation when m = f(x, mx + b) at two values of x: two linear equations for m and b
     const [mm, b] = solve([[1 + qq * 0, qq], [1 + qq * 1, qq]], [p * 0 + r, p * 1 + r]);
     const end = rk4((x, y) => [f(x, y[0])], 0, [b], 2, 4000)[0];

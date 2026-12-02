@@ -98,7 +98,10 @@
         P("Find the sum to infinity, $S_{\\infty}$.", 2, ans.frac(sInf.n, sInf.d), [`$S_{\\infty} = \\dfrac{u_{1}}{1 - r} = ${u1} \\div ${frac(rd - rn, rd)} = ${rat.tex(sInf)}$`]),
         P(`Find the least value of $n$ for which $S_{\\infty} - S_{n} < ${num(eps)}$.`, 4, ans.int(n), [
           `$S_{\\infty} - S_{n} = S_{\\infty} \\times r^{n} = ${rat.tex(sInf)} \\times \\left(${frac(rn, rd)}\\right)^{n}$`,
-          `Solve $${rat.tex(sInf)} \\times \\left(${frac(rn, rd)}\\right)^{n} = ${num(eps)}$ on a calculator: $n = ${sf(raw)}$`, `$n$ is a whole number, so the least value is $n = ${n}$.`])] };
+          "Since $0 < r < 1$, the gap gets smaller with each term. Use a calculator table to compare the gaps on either side of the target.",
+          `$S_{\\infty} - S_{${n - 1}}\\approx ${sf(rat.num(sInf) * Math.pow(r, n - 1))}$, still above $${num(eps)}$.`,
+          `$S_{\\infty} - S_{${n}}\\approx ${sf(rat.num(sInf) * Math.pow(r, n))}$, below $${num(eps)}$.`,
+          `So the least value is $n = ${n}$.`])] };
     } });
   reg({ ...SI, unknown: "r-from-u2-both", levels: [3], skills: ["SL1.8.sum-to-infinity", "SL1.3.find-r-u1"], title: "Ratio from two terms, then the sum to infinity", source: "geo-infinite-from-terms",
     build({ rng }) {
@@ -373,10 +376,10 @@
   reg({ ...GS, unknown: "sigma-evaluate", representation: "notation", levels: [3], skills: ["SL1.3.sigma", "SL1.3.sum"], title: "Sigma notation for a geometric series",
     build({ rng }) {
       const b = rng.pick([2, 3, 4]), a = rng.int(1, 5), n = b === 2 ? rng.int(5, 8) : b === 3 ? rng.int(4, 6) : rng.int(3, 5), u1 = a * b, sum = (u1 * (Math.pow(b, n) - 1)) / (b - 1);
-      const term = a === 1 ? `${b}^{r}` : `${a}\\left(${b}^{r}\\right)`;
-      return { params: { a, b, n }, stem: `Consider the series $\\displaystyle\\sum_{r=1}^{${n}} ${term}$.`, parts: [
-        P("Write down the first term of the series.", 1, ans.int(u1), [`When $r = 1$ the term is $${a === 1 ? b : `${a} \\times ${b} = ${u1}`}$.`]),
-        P("Write down the common ratio of the series.", 1, ans.int(b), [`Each term is $${b}$ times the one before, so the common ratio is $${b}$.`]),
+      const term = a === 1 ? `${b}^{k}` : `${a}\\left(${b}^{k}\\right)`;
+      return { params: { a, b, n }, stem: `Consider the series $\\displaystyle\\sum_{k=1}^{${n}} ${term}$.`, parts: [
+        P("Write down the first term of the series.", 1, ans.int(u1), [`When $k = 1$ the term is $${a === 1 ? b : `${a} \\times ${b} = ${u1}`}$.`]),
+        P("Write down the common ratio of the series.", 1, ans.int(b), [`Divide the second term by the first: $r = \\dfrac{u_{2}}{u_{1}} = \\dfrac{${u1 * b}}{${u1}} = ${b}$.`]),
         P("Find the sum of the series.", 3, ans.int(sum), [`There are $${n}$ terms, so the sum is $S_{${n}} = \\dfrac{u_{1}\\left(r^{n} - 1\\right)}{r - 1} = \\dfrac{${u1}\\left(${b}^{${n}} - 1\\right)}{${b} - 1}$`,
           b === 2 ? `$S_{${n}} = ${u1} \\times ${num(Math.pow(b, n) - 1)}$` : `$S_{${n}} = \\dfrac{${u1} \\times ${num(Math.pow(b, n) - 1)}}{${b - 1}}$`, `$S_{${n}} = ${num(sum)}$`])] };
     } });

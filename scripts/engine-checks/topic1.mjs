@@ -68,6 +68,11 @@ export default {
     while (sInf - geomSum(u1, r, n) >= eps) n++;
     const gap = sInf - geomSum(u1, r, n);
     T.require(Math.abs(gap - eps) > 1e-9 && Math.abs(sInf - geomSum(u1, r, n - 1) - eps) > 1e-9, "the answer does not sit on the boundary");
+    const previous = sInf - geomSum(u1, r, n - 1), work = q.parts[1].working.join(" ");
+    const shown = (k) => Number(work.match(new RegExp("S_\\{" + k + "\\}\\\\approx ([0-9.]+)"))?.[1]);
+    T.require(work.includes("gets smaller with each term"), "explain why checking adjacent terms proves least n");
+    T.require(shown(n - 1) > eps && shown(n) < eps, "show both adjacent gaps on the correct side of the strict threshold");
+    T.require(Math.abs(shown(n - 1) - previous) < 0.006 * previous && Math.abs(shown(n) - gap) < 0.006 * gap, "displayed gaps match independently summed partial sums");
     return { a: T.approx(sInf, 1e-6), b: n };
   },
   "t1-sum-to-infinity/r-from-u2-both/equation": (q, T) => {
@@ -195,6 +200,9 @@ export default {
     const { a, b, n } = q.params;
     let s = 0;
     for (let r = 1; r <= n; r++) s += a * Math.pow(b, r);
+    T.require(q.stem.includes("\\sum_{k=1}") && q.stem.includes("^{k}") && !q.stem.includes("^{r}"), "keep the sigma counter distinct from the common ratio");
+    T.require(q.parts[0].working.some((line) => line.includes("$k = 1$")), "substitute the actual counter to find the first term");
+    T.require(q.parts[1].working.some((line) => line.includes("\\dfrac{u_{2}}{u_{1}}") && line.includes("$r") && line.includes("= " + b + "$")), "derive the common ratio from consecutive terms");
     return { a: a * b, b: (a * b * b) / (a * b), c: s };
   },
   "t1-geometric-in-context/rebound-height/words": (q, T) => {

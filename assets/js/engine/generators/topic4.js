@@ -328,11 +328,11 @@
   const CF_SHAPES = [[0, 1, 3, 6, 9, 11, 12], [0, 1, 2, 3, 6, 9, 11, 12], [0, 1, 3, 5, 6, 9, 11, 12], [0, 1, 2, 3, 6, 9, 10, 11, 12], [0, 1, 3, 6, 9, 10, 11, 12], [0, 2, 3, 6, 9, 11, 12], [0, 1, 3, 4, 6, 9, 11, 12]];
   const CF_CTX = [
     { stem: (n) => `The cumulative frequency graph shows the times, in minutes, that $${n}$ students took to finish a puzzle.`, noun: "students", meas: "time", measP: "times", units: "minutes", x0s: [0, 10, 20], ws: [5, 10],
-      top: (k) => `The $${k}$ students who took the longest are offered extra help. Find the least time, in minutes, taken by a student in this group.` },
+      top: (k) => `The $${k}$ students who took the longest are offered extra help. Use the graph to estimate the time cut-off, in minutes, above which students are offered extra help.` },
     { stem: (n) => `The cumulative frequency graph shows the masses, in grams, of $${n}$ apples picked from one tree.`, noun: "apples", meas: "mass", measP: "masses", units: "grams", x0s: [60, 80, 100], ws: [10, 20],
-      top: (k) => `The $${k}$ heaviest apples are sold as large apples. Find the least mass, in grams, of a large apple.` },
+      top: (k) => `The $${k}$ heaviest apples are sold as large apples. Use the graph to estimate the mass cut-off, in grams, above which apples are sold as large.` },
     { stem: (n) => `The cumulative frequency graph shows the heights, in centimetres, of $${n}$ plants in a greenhouse.`, noun: "plants", meas: "height", measP: "heights", units: "centimetres", x0s: [10, 20, 30], ws: [5, 10],
-      top: (k) => `The $${k}$ tallest plants are moved outside. Find the least height, in centimetres, of a plant that is moved.` }];
+      top: (k) => `The $${k}$ tallest plants are moved outside. Use the graph to estimate the height cut-off, in centimetres, above which plants are moved.` }];
   function cfSit(rng) {
     const ci = rng.int(0, CF_CTX.length - 1), c = CF_CTX[ci], n = rng.pick([24, 36, 48, 60, 72, 84, 96]), shape = rng.pick(CF_SHAPES), x0 = rng.pick(c.x0s), w = rng.pick(c.ws);
     const xs = shape.map((_, i) => x0 + i * w), cf = shape.map((v) => (v * n) / 12);
@@ -347,7 +347,7 @@
       const c = CF_CTX[s.ci], med = cfAt(s, 6);
       return { stem: c.stem(s.n), graph: cfGraph(s), parts: [
         P(`Use the graph to find the median ${c.meas}.`, 1, ans.int(med), [`Half of $${s.n}$ is $${s.n / 2}$. Reading across from $${s.n / 2}$ on the vertical axis to the curve, then down, gives $${med}$.`]),
-        P(`Find the number of ${c.noun} with a ${c.meas} of less than $${s.xs[s.ic]}$ ${c.units}.`, 1, ans.int(s.cf[s.ic]), [`Reading up from $${s.xs[s.ic]}$ to the curve, then across, gives a cumulative frequency of $${s.cf[s.ic]}$.`])] };
+        P(`Find the number of ${c.noun} with a ${c.meas} of at most $${s.xs[s.ic]}$ ${c.units}.`, 1, ans.int(s.cf[s.ic]), [`Reading up from $${s.xs[s.ic]}$ to the curve, then across, gives $${s.cf[s.ic]}$ ${c.noun} at or below that value.`])] };
     } });
   reg({ ...CF, unknown: "iqr-from-graph", levels: [2], skills: ["SL4.2.cumfreq-quartiles", "SL4.2.cumfreq-count"], title: "Median and interquartile range from a cumulative frequency graph",
     build({ sit: s }) {
@@ -364,10 +364,10 @@
       const c = CF_CTX[s.ci], q1 = cfAt(s, 3), a = s.ia, b = s.ib, t = s.it, k = s.n - s.cf[t];
       return { stem: c.stem(s.n), graph: cfGraph(s), parts: [
         P(`Use the graph to find the lower quartile of the ${c.measP}.`, 1, ans.int(q1), [`One quarter of $${s.n}$ is $${s.n / 4}$. Reading across from $${s.n / 4}$ to the curve, then down, gives $${q1}$.`]),
-        P(`Find the number of ${c.noun} with a ${c.meas} between $${s.xs[a]}$ and $${s.xs[b]}$ ${c.units}.`, 2, ans.int(s.cf[b] - s.cf[a]), [
-          `The cumulative frequencies at $${s.xs[a]}$ and $${s.xs[b]}$ are $${s.cf[a]}$ and $${s.cf[b]}$.`, `$${s.cf[b]} - ${s.cf[a]} = ${s.cf[b] - s.cf[a]}$`]),
+        P(`Find the number of ${c.noun} with a ${c.meas} greater than $${s.xs[a]}$ ${c.units} but no greater than $${s.xs[b]}$ ${c.units}.`, 2, ans.int(s.cf[b] - s.cf[a]), [
+          `At or below $${s.xs[b]}$: $${s.cf[b]}$ ${c.noun}. At or below $${s.xs[a]}$: $${s.cf[a]}$ ${c.noun}. Subtract to exclude the lower group.`, `$${s.cf[b]} - ${s.cf[a]} = ${s.cf[b] - s.cf[a]}$`]),
         P(c.top(k), 2, ans.int(s.xs[t]), [
-          `$${s.n} - ${k} = ${s.cf[t]}$ ${c.noun} are below this group.`, `Reading across from a cumulative frequency of $${s.cf[t]}$ to the curve, then down, gives $${s.xs[t]}$.`])] };
+          `$${s.n} - ${k} = ${s.cf[t]}$ ${c.noun} are at or below the cut-off.`, `Reading across from a cumulative frequency of $${s.cf[t]}$ to the curve, then down, gives $${s.xs[t]}$.`])] };
     } });
 
   // A box plot drawn from straight pieces: whiskers, box, median line and end caps.

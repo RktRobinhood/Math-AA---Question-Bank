@@ -299,9 +299,46 @@
     let s = v.trim().replace(/[−–]/g, "-").replace(/\s+/g, "");
     if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
     if (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return Number(s);
+    // Accept a single base-ten scientific number, not an arithmetic expression.
+    const sci = /^([-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+))(?:e([-+]?\d+)|[×x*]10\^(?:([-+]?\d+)|\(([-+]?\d+)\)))$/i.exec(s);
+    if (sci) {
+      const mantissa = sci[1].replace(",", "."), exp = sci[2] ?? sci[3] ?? sci[4];
+      const result = Number(mantissa + "e" + exp);
+      if (Number.isFinite(result) && (result !== 0 || !/[1-9]/.test(mantissa))) return result;
+      return NaN; // Overflow or a nonzero number outside the representable range.
+    }
     const f = /^([-+]?(?:\d+\.?\d*|\.\d+))\/([-+]?(?:\d+\.?\d*|\.\d+))$/.exec(s);
     if (f && Number(f[2]) !== 0) return Number(f[1]) / Number(f[2]);
     return NaN;
+  }
+  // Scope symbolic input to answers displayed as a single signed rational multiple
+  // of pi. In particular, do not treat 1/(4 pi), pi+1 or a decimal-only answer as this form.
+  function acceptsPi(a) {
+    return a.kind === "number" && a.exact &&
+      /^\$-?(?:\d*\\pi|\\d?frac\{\d*\\pi\}\{[1-9]\d*\})\$$/.test(a.display);
+  }
+  function parsePi(v) {
+    if (typeof v !== "string" || v.length > 100) return NaN;
+    const s = v.trim().replace(/[−–]/g, "-");
+    const f = /^([+-]?)\s*(?:(\d+)\s*\*?\s*)?(?:pi|π)(?:\s*\/\s*(\d+))?$/i.exec(s);
+    if (!f) return NaN;
+    const n = Number(f[2] || 1), d = Number(f[3] || 1);
+    if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d) || d === 0) return NaN;
+    return (f[1] === "-" ? -1 : 1) * (n / d) * Math.PI;
+  }
+  // Recognise a single signed square root times a rational coefficient, not arbitrary algebra.
+  function acceptsSquareRoot(a) {
+    return a.kind === "number" && a.exact &&
+      /^\$-?(?:\d*\\sqrt\{[1-9]\d*\}|\\d?frac\{\d*\\sqrt\{[1-9]\d*\}\}\{[1-9]\d*\})\$$/.test(a.display);
+  }
+  function parseSquareRoot(v) {
+    if (typeof v !== "string" || v.length > 100) return NaN;
+    const s = v.trim().replace(/[−–]/g, "-");
+    const f = /^([+-]?)\s*(?:(\d+)\s*\*?\s*)?(?:(?:sqrt|√)\s*\(\s*(\d+)\s*\)|√\s*(\d+))(?:\s*\/\s*(\d+))?$/i.exec(s);
+    if (!f) return NaN;
+    const n = Number(f[2] || 1), root = Number(f[3] || f[4]), d = Number(f[5] || 1);
+    if (![n, root, d].every(Number.isSafeInteger) || d === 0 || root === 0) return NaN;
+    return (f[1] === "-" ? -1 : 1) * (n / d) * Math.sqrt(root);
   }
   // The widest error a number answer forgives.
   function toleranceOf(a) {
@@ -313,6 +350,8 @@
     return (a.tolerance || 0) + 1e-9 * Math.max(1, Math.abs(a.value));
   }
   E.parseNumber = parseNumber;
+  E.acceptsPi = acceptsPi;
+  E.acceptsSquareRoot = acceptsSquareRoot;
   E.toleranceOf = toleranceOf;
 
   E.mark = function (question, partLabel, response) {
@@ -320,10 +359,14 @@
     if (!part) throw new Error(`no part "${partLabel}" in ${question.id}`);
     const a = part.answer;
     if (a.kind === "number") {
-      const r = parseNumber(response);
+      const ordinary = parseNumber(response);
+      const symbolic = !Number.isNaN(ordinary) ? NaN :
+        acceptsPi(a) ? parsePi(response) : acceptsSquareRoot(a) ? parseSquareRoot(response) : NaN;
+      const r = Number.isNaN(symbolic) ? ordinary : symbolic;
       const out = { correct: false, expected: a.display };
       if (!isFinite(r)) { out.invalid = true; return out; }
-      out.correct = Math.abs(r - a.value) <= toleranceOf(a);
+      const tol = Number.isNaN(symbolic) ? toleranceOf(a) : 4 * Number.EPSILON * Math.max(Math.abs(r), Math.abs(a.value));
+      out.correct = Math.abs(r - a.value) <= tol;
       if (!out.correct && a.misconceptions) {
         const hit = a.misconceptions.find((mc) => Math.abs(r - mc.value) <= toleranceOf(Object.assign({}, a, { value: mc.value })));
         if (hit) out.misconception = hit.text;
