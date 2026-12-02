@@ -15,7 +15,7 @@ const docExamples = 'docs/redesign-proposal/mockups/';
 const scratchpadPage = 'calculator-skills/scratchpad/index.html';
 const mainRoutes = new Set(['', 'statistics/', 'syllabus/', 'practice.html', 'calculator-skills/skills.html']
   .map(path => new URL(path, siteURL).href));
-const sectionIds = new Set(['questions', 'statistics', 'syllabus', 'practice', 'calculator-skills']);
+const sectionIds = new Set(['questions', 'statistics', 'syllabus', 'practice', 'calculator-skills', 'explainers']);
 const appPages = new Map([
   ['index.html', 'questions'], ['question-bank/index.html', 'questions'], ['statistics/index.html', 'statistics'],
   ['syllabus/index.html', 'syllabus'], ['practice.html', 'practice'],

@@ -58,3 +58,9 @@ _Avoid_: “Scratchpad” or “full emulator” for the lessons.
 **Try**: The independent exercise in a **Calculator Skills** lesson.
 
 **Scratchpad**: The blank calculator a student operates themselves. It is neither worked help nor the **Try** exercise from a **Calculator Skills** lesson.
+
+## Explainers Alpha
+
+**Explainer**: A course-filtered syllabus lesson built from a sequence of timed teaching beats: concept, worked example, independent attempt, explicit solution reveal and, when useful, a calculator check. It is separate from Practice and the Calculator Skills device lessons.
+
+**Teaching beat**: An individually identifiable scene whose board work, exact caption/voice line and viewing hold stay separate. Audio is optional until the supplied takes are measured and checked.
