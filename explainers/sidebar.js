@@ -1,0 +1,157 @@
+/* A syllabus tree over the released lessons, not a second hand-maintained catalogue. */
+(() => {
+ 'use strict';
+ const syllabus=window.QB_EXPLAINER_SYLLABUS;
+ const $=id=>document.getElementById('exp-'+id);
+ const el=(tag,cls,label)=>{
+   const node=document.createElement(tag);
+   if(cls)node.className=cls;
+   if(label!==undefined)node.textContent=label;
+   return node;
+ };
+ const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+ const count=n=>n+' lesson'+(n===1?'':'s');
+
+ function coverage(lib,course){
+   const rowsByCode=new Map();
+   for(const row of lib.catalogue){
+     const code=row.codes[course];
+     if(!code||!Object.hasOwn(lib.lessons,row.id))continue;
+     if(!rowsByCode.has(code))rowsByCode.set(code,[]);
+     rowsByCode.get(code).push(row);
+   }
+   const byTopic=new Map();
+   for(const subtopic of syllabus.courses[course]??[]){
+     const rows=rowsByCode.get(subtopic.code);
+     if(!rows)continue;
+     const key=subtopic.topic;
+     if(!byTopic.has(key))byTopic.set(key,{id:key,title:syllabus.topics[key],subtopics:[]});
+     byTopic.get(key).subtopics.push({...subtopic,rows});
+   }
+   return [...byTopic.values()];
+ }
+
+ function mount({onPick}){
+   const library=$('library'), search=$('syllabus-search'), status=$('syllabus-status'), empty=$('syllabus-empty');
+   const panel=$('syllabus-panel'), toggle=$('syllabus-toggle'), total=$('syllabus-total');
+   const smallScreen=matchMedia('(max-width: 800px)');
+   let sections=[], expansion=null;
+
+   function setPanel(open){
+     panel.dataset.open=String(open);
+     toggle.setAttribute('aria-expanded',String(open));
+   }
+   toggle.addEventListener('click',()=>setPanel(panel.dataset.open!=='true'));
+   panel.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&smallScreen.matches&&panel.dataset.open==='true'&&!search.value){
+       e.preventDefault();setPanel(false);toggle.focus();
+     }
+   });
+
+   function navCount(){
+     const shown=el('span','exp-syllabus-count');
+     shown.setAttribute('aria-hidden','true');
+     const label=el('span','sr-only');
+     return {shown,label,set(n){shown.textContent=n;label.textContent=' ('+count(n)+')';}};
+   }
+   function disclosure(cls,parts){
+     const details=el('details',cls),summary=el('summary','exp-syllabus-summary');
+     const chevron=el('span','exp-syllabus-chevron');
+     chevron.setAttribute('aria-hidden','true');
+     const tally=navCount();
+     summary.append(chevron,...parts,tally.shown,tally.label);
+     details.append(summary);
+     return {details,tally};
+   }
+
+   function select(id){
+     for(const section of sections)for(const sub of section.subs)for(const entry of sub.links){
+       if(entry.row.id===id){
+         entry.link.setAttribute('aria-current','page');
+         section.details.open=sub.details.open=true;
+         expansion?.set(section.details,true);
+         expansion?.set(sub.details,true);
+       }else entry.link.removeAttribute('aria-current');
+     }
+   }
+   function render(course,groups,selected){
+     expansion=null;
+     sections=groups.map(topic=>{
+       const dot=el('span','dot bg'+topic.id);dot.setAttribute('aria-hidden','true');
+       const part=el('span','exp-syllabus-topic-title',topic.title);
+       const {details,tally}=disclosure('exp-syllabus-topic',[dot,part]);
+       const subs=topic.subtopics.map(sub=>{
+         const code=el('span','exp-syllabus-code',sub.code);
+         const caption=el('span','exp-syllabus-subtitle',sub.title);
+         const subnav=disclosure('exp-syllabus-subtopic',[code,caption]);
+         const list=el('ul','exp-syllabus-lessons');
+         const links=sub.rows.map(row=>{
+           const item=el('li'), link=el('a','exp-syllabus-link');
+           const play=el('span','exp-syllabus-play');play.setAttribute('aria-hidden','true');
+           link.append(play,el('span','',row.title));
+           const href=new URL(location.href);
+           href.searchParams.set('lesson',row.id);href.searchParams.set('course',course);
+           link.href=href;
+           link.addEventListener('click',e=>{
+             if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+             e.preventDefault();
+             const mobile=smallScreen.matches;
+             if(mobile)setPanel(false);
+             onPick(row,link.href,mobile);
+           });
+           item.append(link);list.append(item);
+           return {row,link,item,name:normal(row.title)};
+         });
+         subnav.details.append(list);
+         subnav.details.open=true;
+         details.append(subnav.details);
+         return {...subnav,links,code:sub.code,name:normal(sub.title)};
+       });
+       details.open=subs.some(sub=>sub.links.some(x=>x.row.id===selected));
+       return {details,tally,subs,topic:normal('topic '+topic.id+' '+topic.title)};
+     });
+     library.replaceChildren(...sections.map(s=>s.details));
+     select(selected);
+     filter();
+   }
+   function filter(){
+     const words=normal(search.value.trim()).split(/\s+/).filter(Boolean);
+     if(words.length&&!expansion){
+       expansion=new Map(sections.flatMap(s=>[[s.details,s.details.open],...s.subs.map(sub=>[sub.details,sub.details.open])]));
+     }else if(!words.length&&expansion){
+       for(const [details,open] of expansion)details.open=open;
+       expansion=null;
+     }
+     let found=0,released=0;
+     for(const section of sections){
+       let visible=0;
+       for(const sub of section.subs){
+         let matches=0;
+         for(const entry of sub.links){
+           const text=[section.topic,sub.code,sub.name,entry.name].join(' ');
+           const show=words.every(word=>/^\d+\.\d+$/.test(word)?word===sub.code:text.includes(word));
+           entry.item.hidden=!show;
+           if(show)matches++;
+           released++;
+         }
+         sub.details.hidden=!matches;
+         sub.tally.set(matches);
+         if(words.length&&matches)sub.details.open=true;
+         visible+=matches;
+       }
+       section.details.hidden=!visible;
+       section.tally.set(visible);
+       if(words.length&&visible)section.details.open=true;
+       found+=visible;
+     }
+     total.textContent=count(released);
+     search.disabled=!released;
+     empty.hidden=Boolean(found)||!released;
+     empty.textContent='No matching lessons.';
+     status.textContent=words.length?count(found)+' found.':'';
+   }
+   search.addEventListener('input',filter);
+   return {render,select};
+ }
+ window.ExplainerSidebar=Object.freeze({coverage,mount});
+})();

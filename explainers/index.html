@@ -1,16 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Explainers Alpha | IB Math Question Bank</title>
 <script>try{const t=localStorage.getItem('qb-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}</script>
-<link rel="stylesheet" href="../assets/css/styles.css?v=theme-3"><link rel="stylesheet" href="../assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="../calculator-skills/handheld/shell.css"><link rel="stylesheet" href="../calculator-skills/handheld/watch-lesson.css?v=clean-controls-1"><link rel="stylesheet" href="player.css?v=clean-1">
+<link rel="stylesheet" href="../assets/css/styles.css?v=theme-3"><link rel="stylesheet" href="../assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="../calculator-skills/handheld/shell.css"><link rel="stylesheet" href="../calculator-skills/handheld/watch-lesson.css?v=clean-controls-1"><link rel="stylesheet" href="player.css?v=fit-1"><link rel="stylesheet" href="sidebar.css?v=syllabus-1">
 <script defer src="../assets/js/courses.js"></script><script defer src="../assets/js/course.js"></script><script defer src="../assets/js/shell.js?v=nav-4"></script><script defer src="../assets/js/basket.js"></script><script defer src="../assets/js/generate.js"></script>
-<script defer src="../assets/vendor/katex/katex.min.js"></script><script defer src="../calculator-skills/handheld/freecalc.js"></script><script defer src="../calculator-skills/number-entry/math.js"></script><script defer src="../calculator-skills/linear-system/model.js"></script><script defer src="../calculator-skills/handheld/shell.js"></script><script defer src="../calculator-skills/handheld/watch-handset.js?v=1"></script><script defer src="../calculator-skills/handheld/watch-player.js?v=solve-player-2"></script><script defer src="catalogue.js"></script><script defer src="lessons/n01.js?v=clean-1"></script><script defer src="lessons/n02.js"></script><script defer src="lessons/n03.js"></script><script defer src="pen-strokes.js?v=1"></script><script defer src="board-ink.js?v=clean-1"></script><script defer src="calculator-replay.js?v=1"></script><script defer src="timeline.js?v=1"></script><script defer src="player.js?v=clean-1"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script><script defer src="../calculator-skills/handheld/freecalc.js"></script><script defer src="../calculator-skills/number-entry/math.js"></script><script defer src="../calculator-skills/linear-system/model.js"></script><script defer src="../calculator-skills/handheld/shell.js"></script><script defer src="../calculator-skills/handheld/watch-handset.js?v=1"></script><script defer src="../calculator-skills/handheld/watch-player.js?v=solve-player-2"></script><script defer src="catalogue.js"></script><script defer src="lessons/n01.js?v=clean-1"></script><script defer src="lessons/n02.js?v=pen-1"></script><script defer src="lessons/n03.js?v=pen-2"></script><script defer src="pen-strokes.js?v=geom-1"></script><script defer src="board-ink.js?v=geom-1"></script><script defer src="calculator-replay.js?v=lin-1"></script><script defer src="timeline.js?v=1"></script><script defer src="syllabus-index.js?v=syllabus-1"></script><script defer src="sidebar.js?v=syllabus-1"></script><script defer src="canvas-fit.js?v=1"></script><script defer src="player.js?v=syllabus-1"></script>
 </head><body data-base="../" data-nav="explainers">
 <main class="exp">
  <header class="exp-head"><div class="exp-eyebrow">IB MATHEMATICS <span>ALPHA</span></div><h1>Explainers</h1><p>Watch a method. Try it yourself. Then check your thinking.</p></header>
- <div class="exp-layout">
-  <aside class="exp-library" aria-label="Explainer lessons"><p class="exp-eyebrow"><span data-course-name></span> / LIBRARY</p><nav id="exp-library" aria-label="Lessons"></nav><p class="exp-library-note">Only released lessons appear here.</p></aside>
+ <div class="exp-layout exp-with-syllabus">
+  <aside class="exp-syllabus" aria-label="Explainer syllabus">
+   <button id="exp-syllabus-toggle" class="exp-syllabus-toggle" type="button" aria-expanded="false" aria-controls="exp-syllabus-panel">
+    <span>Browse syllabus</span><span class="exp-syllabus-count" id="exp-syllabus-total"></span><span class="exp-syllabus-chevron" aria-hidden="true"></span>
+   </button>
+   <div id="exp-syllabus-panel" data-open="false">
+    <header class="exp-syllabus-head">
+     <div><h2>Syllabus</h2><span data-course-name></span></div>
+     <label class="sr-only" for="exp-syllabus-search">Find a topic, code or lesson</label>
+     <input id="exp-syllabus-search" class="input" type="search" placeholder="Find a topic, code or lesson…" autocomplete="off" spellcheck="false">
+    </header>
+    <p id="exp-syllabus-status" class="sr-only" role="status"></p>
+    <nav id="exp-library" aria-label="Lessons by subtopic"></nav>
+    <p id="exp-syllabus-empty" class="exp-syllabus-empty" hidden></p>
+   </div>
+  </aside>
   <article id="exp-lesson" aria-labelledby="exp-title" hidden>
-   <div class="exp-title"><p id="exp-code" class="exp-eyebrow"></p><h2 id="exp-title"></h2></div>
+   <div class="exp-title"><p id="exp-code" class="exp-eyebrow"></p><h2 id="exp-title" tabindex="-1"></h2></div>
    <section id="exp-player" aria-label="Lesson player" tabindex="0">
     <div class="exp-board" id="exp-board"><div id="exp-stage"></div><p id="exp-caption" class="exp-caption" hidden></p></div>
     <div class="exp-progress" id="exp-timeline">

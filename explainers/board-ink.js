@@ -83,6 +83,34 @@
        dot.setAttribute('cx',(x*Math.cos(r)-y*Math.sin(r)).toFixed(2));dot.setAttribute('cy',(x*Math.sin(r)+y*Math.cos(r)).toFixed(2));
      };
    }
+   if(type==='geometric-fold'){
+     image.setAttribute('viewBox','0 0 220 86');
+     const sizes=[[1,1],[.5,1],[.5,.5],[.25,.5]], panels=[];
+     for(const [i,[w,h]] of sizes.entries()){
+       const x=11+i*52, y=19, a=38;
+       const boundary=svg('path',{d:'M'+x+' '+y+'h'+a+'v'+a+'h-'+a+'Z',class:'exp-orbit-loop'});
+       const remaining=svg('path',{d:'M'+x+' '+y+'h'+(a*w)+'v'+(a*h)+'h-'+(a*w)+'Z',class:'exp-scale-axis'});
+       image.append(boundary,remaining);
+       panels.push(strokes.trace([boundary,remaining]));
+     }
+     return seconds=>panels.forEach((p,i)=>p.draw(motion.matches?1:clamp((seconds-(3+i*3.4))/2.7)));
+   }
+   if(type==='arithmetic-stairs'){
+     image.setAttribute('viewBox','0 0 220 124');
+     const levels=[[20,101],[66,79],[112,57],[158,35]];
+     const rise=[],points=[];
+     for(let i=0;i<levels.length;i++){
+       const [x,y]=levels[i];
+       rise.push(svg('path',{d:'M'+x+' '+y+'h36'+(i===levels.length-1?'':'h10v-22'),class:'exp-scale-axis'}));
+       const p=svg('circle',{cx:x+15,cy:y,r:3.3,class:'exp-orbit-electron'});points.push(p);
+     }
+     image.append(...rise,...points);const drawn=strokes.trace(rise);
+     return seconds=>{
+       const f=motion.matches?1:clamp((seconds-4)/10);
+       drawn.draw(f);
+       points.forEach((point,i)=>point.style.visibility=(f>=(i+.3)/4)?'visible':'hidden');
+     };
+   }
    if(type==='zoom'){
      image.setAttribute('viewBox','0 0 220 105');
      const label=(x,y,s,cls='')=>{const t=svg('text',{x,y,class:cls});t.textContent=s;image.append(t);return t;};
