@@ -70,15 +70,14 @@
  function art(type,stage) {
    if(!type)return null;
    const figure=document.createElement('figure');figure.className='exp-motion-art';
-   const image=svg('svg',{viewBox:'0 0 220 124','aria-hidden':'true'}); const caption=document.createElement('figcaption');
-   figure.append(image,caption);stage.append(figure);
+   const image=svg('svg',{viewBox:'0 0 220 124','aria-hidden':'true'});
+   figure.append(image);stage.append(figure);
    if(type==='electron'){
      const group=svg('g',{transform:'translate(110 57)'});image.append(group);
      group.append(svg('ellipse',{rx:60,ry:27,transform:'rotate(-24)',class:'exp-orbit-loop'}),svg('ellipse',{rx:60,ry:27,transform:'rotate(34)',class:'exp-orbit-loop secondary'}));
      for(let i=0;i<34;i++){const a=i*2.399963, r=8+Math.sqrt(i/34)*36;group.append(svg('circle',{cx:Math.cos(a)*r,cy:Math.sin(a)*r*.69,r:(i%4===0?1.7:.9),class:'exp-orbit-speck'}));}
      group.append(svg('circle',{r:5,class:'exp-orbit-core'}));
      const dot=svg('circle',{r:4.6,class:'exp-orbit-electron'});group.append(dot);
-     caption.textContent='Illustration only · not a literal orbit or to scale';
      return seconds=>{
        const a=motion.matches ? -.65 : -.65+seconds*.74, x=60*Math.cos(a),y=27*Math.sin(a),r=-.419;
        dot.setAttribute('cx',(x*Math.cos(r)-y*Math.sin(r)).toFixed(2));dot.setAttribute('cy',(x*Math.sin(r)+y*Math.cos(r)).toFixed(2));
@@ -93,7 +92,6 @@
      const axisInk=strokes.trace(axis);
      const ticks=[label(31,90,'0.4'),label(110,90,'4'),label(190,90,'40')];
      const sign=label(110,24,'4 × 10⁰','exp-scale-label'), cursor=svg('circle',{cx:110,cy:70,r:5,class:'exp-orbit-electron'});image.append(cursor);
-     caption.textContent='Each step changes the value by a factor of ten.';
      let previous='';
      return seconds=>{
        axisInk.draw(motion.matches?1:clamp((seconds-7)/3.2));

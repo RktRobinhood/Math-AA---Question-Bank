@@ -8,7 +8,7 @@
  const timeline=window.ExplainerTimeline.mount({root:$('timeline'),seek:$('seek'),chapters:$('chapters'),
    preview:$('preview'),stamp:$('preview-stamp'),mini:$('preview-board'),current:$('current'),
    onJump:(seconds,resume)=>jump(seconds,resume),renderMath:(n,src)=>math(n,src)});
- let lesson, chosen, t=0, running=false, cc=true, scene=-1, titleScene=-1, prev=-1, last=0, frame, penDraw, calculatorReplay;
+ let lesson, chosen, t=0, running=false, cc=false, scene=-1, titleScene=-1, prev=-1, last=0, frame, penDraw, calculatorReplay;
  const cueText=s=>s.match(/(?:\S+\s*){1,12}/g)?.map(x=>x.trim())??[];
  function active(){return Math.max(0,lesson.beats.findLastIndex(b=>b.at<=t));}
  function math(n,src){window.katex.render(src,n,{throwOnError:true,strict:'error'});}
