@@ -5,7 +5,7 @@
  const el=(tag,text,className)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(className)n.className=className;return n;};
  const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const audio=$('audio');
- let lesson, chosen, t=0, running=false, unlocked=false, cc=true, scene=-1, prev=-1, last=0, frame;
+ let lesson, chosen, t=0, running=false, unlocked=false, cc=true, scene=-1, prev=-1, last=0, frame, penDraw, calculatorReplay;
  const cueText=s=>s.match(/(?:\S+\s*){1,12}/g)?.map(x=>x.trim())??[];
  function active(){return Math.max(0,lesson.beats.findLastIndex(b=>b.at<=t));}
  function math(n,src){window.katex.render(src,n,{throwOnError:true,strict:'error'});}
@@ -24,7 +24,12 @@
    const i=active(), b=lesson.beats[i], since=t-b.at;
    if(i!==scene){
      scene=i;prev=-1;setAudio(b);
-     const stage=$('stage');stage.replaceChildren(el('p',b.mark,'exp-eyebrow'),el('h3',b.heading));
+     calculatorReplay?.destroy();calculatorReplay=null;penDraw=null;
+     const stage=$('stage');
+     stage.dataset.board=lesson.board??'';
+     stage.dataset.visual=b.visual??'';
+     stage.dataset.calculator=String(Boolean(b.calculator&&lesson.calculator?.replay));
+     stage.replaceChildren(el('p',b.mark,'exp-eyebrow'),el('h3',b.heading));
      const notes=el('div','','exp-notes');notes.setAttribute('aria-label','Board working');stage.append(notes);
      if(b.art){
        const ink=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -32,13 +37,16 @@
        ink.innerHTML=b.art==='fold'?'<path d="M20 20h126v62H20zM83 20v62m32-62v62m-32-31h63"/><path class="accent" d="M115 20h31v31h-31z"/>':'<ellipse cx="46" cy="50" rx="28" ry="15" transform="rotate(-25 46 50)"/><ellipse cx="46" cy="50" rx="28" ry="15" transform="rotate(58 46 50)"/><circle cx="46" cy="50" r="4" class="dot"/><path d="M88 51h36m-8-7 8 7-8 7M147 25l4 14 13 4-13 4-4 14-4-14-13-4 13-4Z"/><path class="accent" d="M25 86q48 10 126-8"/>';
        stage.append(ink);
      }
-     b.lines.forEach(([kind,content])=>{const line=el('div',kind==='t'?content:'','exp-line '+(kind==='m'?'exp-math':''));if(kind==='m')math(line,content);notes.append(line);});
+     b.lines.forEach(([kind,content])=>{const line=el('div',kind!=='m'?content:'','exp-line '+(kind==='m'?'exp-math':kind==='d'?'exp-decimal':''));if(kind==='m')math(line,content);notes.append(line);});
+     if(lesson.board==='pen')penDraw=window.ExplainerBoardInk.mount(stage,b);
      if(b.challenge){
        const row=el('div','','exp-actions');
        row.append(button('Hint',()=>{$('hint').hidden=!$('hint').hidden;}),button('Reveal solution',()=>{unlocked=true;jump(lesson.beats[i+1].at);$('player').focus();}));
        const hint=el('p',b.hint,'exp-hint');hint.id='exp-hint';hint.hidden=true;stage.append(row,hint);
      }
-     if(b.calculator&&lesson.calculator){
+     if(b.calculator&&lesson.calculator?.replay){
+       calculatorReplay=window.ExplainerCalculatorReplay.mount(stage,lesson.calculator,halt);
+     }else if(b.calculator&&lesson.calculator){
        const cfg=lesson.calculator;
        const steps=el('ol','','exp-key-steps');
        steps.setAttribute('aria-label','TI-Nspire button sequence');
@@ -59,11 +67,17 @@
      }
      [...$('chapters').children].forEach((x,j)=>x.setAttribute('aria-current',j===i?'step':'false'));
    }
-   const rows=$('stage').querySelectorAll('.exp-line');
-   const visible=b.challenge?rows.length:Math.min(rows.length,Math.floor(since/3)+1);
-   rows.forEach((row,j)=>{row.classList.toggle('exp-not-yet',j>=visible&&running);row.setAttribute('aria-hidden',String(j>=visible&&running));});
-   const keyRows=$('stage').querySelectorAll('.exp-key-steps li');
-   keyRows.forEach((row,j)=>row.classList.toggle('exp-key-active',j===Math.min(keyRows.length-1,Math.floor(since/10))));
+   if(penDraw)penDraw(since,{poster:i===0});
+   else{
+     const rows=$('stage').querySelectorAll('.exp-line');
+     const visible=b.challenge?rows.length:Math.min(rows.length,Math.floor(since/3)+1);
+     rows.forEach((row,j)=>{row.classList.toggle('exp-not-yet',j>=visible&&running);row.setAttribute('aria-hidden',String(j>=visible&&running));});
+   }
+   if(calculatorReplay)calculatorReplay.draw(since);
+   else{
+     const keyRows=$('stage').querySelectorAll('.exp-key-steps li');
+     keyRows.forEach((row,j)=>row.classList.toggle('exp-key-active',j===Math.min(keyRows.length-1,Math.floor(since/10))));
+   }
    const spoken=cueText(b.spoken), voiceLength=b.voiceEnd-b.at;
    const ci=voiceLength>0&&since<voiceLength?Math.min(spoken.length-1,Math.floor(since/voiceLength*spoken.length)):-1;
    if(prev!==ci){$('caption').textContent=spoken[ci]??'';prev=ci;}
@@ -86,8 +100,8 @@
  $('next').addEventListener('click',()=>{const b=lesson.beats[active()+1];if(b)jump(b.at);});
  $('seek').addEventListener('input',e=>jump(Number(e.target.value)));
  $('cc').addEventListener('click',()=>{cc=!cc;$('cc').setAttribute('aria-pressed',String(cc));render();});
- $('full').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen?.();else $('player').requestFullscreen?.()?.catch(()=>{});});
- $('player').addEventListener('keydown',e=>{if(e.target!==$('player'))return;if(e.key===' '){e.preventDefault();toggle();}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(t+(e.key==='ArrowRight'?5:-5));}});
+ window.CalculatorWatchPlayer.mount({player:$('player'),surface:$('board'),play:$('play'),seek:$('seek'),
+   expand:$('full'),feedback:$('fullscreen-feedback'),active:()=>Boolean(lesson)});
  function pick(row){
    halt();chosen=row.id;lesson=lib.lessons[chosen];if(!lesson)return;
    t=0;scene=-1;unlocked=false;$('seek').max=lesson.duration;

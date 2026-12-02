@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Explainers Alpha | IB Math Question Bank</title>
 <script>try{const t=localStorage.getItem('qb-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}</script>
-<link rel="stylesheet" href="../assets/css/styles.css?v=theme-3"><link rel="stylesheet" href="../assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="player.css">
+<link rel="stylesheet" href="../assets/css/styles.css?v=theme-3"><link rel="stylesheet" href="../assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="../calculator-skills/handheld/shell.css"><link rel="stylesheet" href="../calculator-skills/handheld/watch-lesson.css?v=clean-controls-1"><link rel="stylesheet" href="player.css?v=pen-strokes-2">
 <script defer src="../assets/js/courses.js"></script><script defer src="../assets/js/course.js"></script><script defer src="../assets/js/shell.js?v=nav-4"></script><script defer src="../assets/js/basket.js"></script><script defer src="../assets/js/generate.js"></script>
-<script defer src="../assets/vendor/katex/katex.min.js"></script><script defer src="../calculator-skills/handheld/freecalc.js"></script><script defer src="../calculator-skills/number-entry/math.js"></script><script defer src="../calculator-skills/linear-system/model.js"></script><script defer src="catalogue.js"></script><script defer src="lessons/n01.js"></script><script defer src="lessons/n02.js"></script><script defer src="lessons/n03.js"></script><script defer src="player.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script><script defer src="../calculator-skills/handheld/freecalc.js"></script><script defer src="../calculator-skills/number-entry/math.js"></script><script defer src="../calculator-skills/linear-system/model.js"></script><script defer src="../calculator-skills/handheld/shell.js"></script><script defer src="../calculator-skills/handheld/watch-handset.js?v=1"></script><script defer src="../calculator-skills/handheld/watch-player.js?v=solve-player-2"></script><script defer src="catalogue.js"></script><script defer src="lessons/n01.js?v=pen-strokes-2"></script><script defer src="lessons/n02.js"></script><script defer src="lessons/n03.js"></script><script defer src="pen-strokes.js?v=1"></script><script defer src="board-ink.js?v=2"></script><script defer src="calculator-replay.js?v=1"></script><script defer src="player.js?v=pen-strokes-2"></script>
 </head><body data-base="../" data-nav="explainers">
 <main class="exp">
  <header class="exp-head"><div class="exp-eyebrow">IB MATHEMATICS <span>ALPHA</span></div><h1>Explainers</h1><p>Watch a method. Try it yourself. Then check your thinking.</p></header>
@@ -15,7 +15,7 @@
     <div class="exp-board" id="exp-board"><div id="exp-stage"></div><p id="exp-caption" class="exp-caption" hidden></p></div>
     <div class="exp-progress"><label for="exp-seek" class="exp-sr">Lesson time</label><input id="exp-seek" type="range" min="0" value="0" step="1"></div>
     <div class="exp-controls"><button type="button" class="exp-primary" id="exp-play">Play</button><button type="button" id="exp-prev" aria-label="Previous scene">‹</button><button type="button" id="exp-next" aria-label="Next scene">›</button><span id="exp-time"></span><button type="button" id="exp-cc" aria-label="Captions" aria-pressed="true">CC</button><button type="button" id="exp-full" aria-label="Fullscreen">⛶</button></div>
-    <audio id="exp-audio" preload="none"></audio>
+    <span id="exp-fullscreen-feedback" hidden aria-hidden="true"></span><audio id="exp-audio" preload="none"></audio>
    </section>
    <div id="exp-chapters" class="exp-chapters" aria-label="Lesson chapters" role="group"></div>
    <details class="exp-transcript"><summary>Transcript</summary><div id="exp-transcript"></div></details>

@@ -25,8 +25,42 @@ for(const row of catalogue){
  if(l.audio.status==='pending')assert.equal(Object.keys(l.audio.clips).length,0);
 }
 const n=lessons.N01;
+runInNewContext(read('explainers/pen-strokes.js'),env,{filename:'pen-strokes.js'});
+for(const b of n.beats){
+ for(const ch of Array.from(b.heading+' '+b.lines.filter(([type])=>type!=='m').map(([,s])=>s).join(' '))){
+  if(!/\s/u.test(ch))assert.ok(env.ExplainerPenStrokes.has(ch),'missing pen stroke for '+ch);
+ }
+}
+for(const symbol of ['×','−','=','≤','∈','ℤ','fraction-bar'])
+ assert.ok(env.ExplainerPenStrokes.has(symbol));
+assert.match(read('explainers/index.html'),/pen-strokes\.js[^\n]*board-ink\.js/);
 assert.equal(n.duration,347);
 assert.equal(n.beats.length,9);
+assert.equal(n.board,'pen');
+for(const [i,b] of n.beats.entries()){
+ assert.equal(b.write.length,b.lines.length);
+ const beatLength=(n.beats[i+1]?.at??n.duration)-b.at;
+ let cursor=0;
+ for(const [at,len] of b.write){
+  assert.ok(Number.isFinite(at)&&Number.isFinite(len)&&at>=0&&len>0&&at+len<beatLength);
+  if(!b.challenge)assert.ok(at>=cursor,'board lines should be written in order');
+  cursor=at+len;
+ }
+}
+const decimal=n.beats[0].lines[0][1];
+assert.match(decimal,/^0\.0{30}911$/);
+assert.equal(Number(decimal),9.11e-31);
+assert.equal(n.beats[0].visual,'electron');assert.equal(n.beats[1].visual,'zoom');
+const M=env.CT01Math;
+let replayTime=-1,replayState=M.pristine('calc');
+const calcBeat=n.beats.find(b=>b.calculator);
+for(const [at,key] of n.calculator.replay){
+ assert.ok(at>replayTime&&at<calcBeat.voiceEnd-calcBeat.at);
+ replayTime=at;replayState=M.pressed(replayState,key);
+}
+assert.equal(replayState.rows.at(-1).text,n.calculator.expr);
+assert.equal(replayState.rows.at(-1).value,405000);
+assert.equal(n.calculator.steps.flatMap(step=>step.slice(0,-1)).length,n.calculator.replay.length);
 assert.equal(n.beats[6].at-n.beats[5].at,40);
 assert.equal(env.CT01Math.evaluate(n.calculator.expr),405000);
 assert.equal(env.CT01Math.linked(new URL(n.calculator.path,'https://localhost/explainers/').searchParams).value,405000);
@@ -42,4 +76,4 @@ assert.equal(catalogue.length,3);
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
-console.log('Explainers: course catalogue, 27 exact cue IDs and gated attempts, strict math, calculator parity and Alpha flag passed.');
+console.log('Explainers: course catalogue, 27 exact cue IDs and gated attempts, strict math, pen timings, calculator replay parity and Alpha flag passed.');

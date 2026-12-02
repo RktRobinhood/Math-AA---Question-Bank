@@ -1,0 +1,127 @@
+/* Actual SVG stroke geometry driven by lesson time, not a cursor or text mask. */
+(() => {
+ 'use strict';
+ const ns='http://www.w3.org/2000/svg', clamp=x=>Math.max(0,Math.min(x,1));
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'), strokes=window.ExplainerPenStrokes;
+ const ink=new WeakMap();
+ const svg=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
+ function glyphs(line) {
+   const visual=line.querySelector('.katex-html')||line;
+   if(visual===line&&!line.classList.contains('exp-decimal')){
+     const words=line.textContent.split(/(\s+)/u);
+     line.replaceChildren(...words.filter(Boolean).map(word=>{
+       if(/^\s+$/u.test(word))return document.createTextNode(word);
+       const unit=document.createElement('span');unit.className='exp-ink-word';unit.textContent=word;return unit;
+     }));
+   }
+   // KaTeX stacks a fraction bottom-up; teach it in pen order: top, bar, bottom.
+   const gather=n=>{
+     if(n.nodeType===3){
+       const chars=Array.from(n.textContent), out=[],frag=document.createDocumentFragment();
+       const math=visual!==line;
+       if(math&&n.parentElement.closest('.vlist-s'))return out;
+       const blackboard=math&&n.parentElement.closest('.mathbb');
+       for(const ch of chars){
+         if(/\s/u.test(ch)){frag.append(ch);continue;}
+         const s=document.createElement('span'),raw=document.createElement('span');
+         s.className='exp-ink-glyph';raw.className='exp-pen-text';raw.textContent=ch;s.append(raw);
+         s.dataset.symbol=ch;s.dataset.pen='fallback';
+         ink.set(s,strokes.mount(s,blackboard&&ch==='Z'?'ℤ':ch));
+         frag.append(s);out.push(s);
+       }
+       n.replaceWith(frag);return out;
+     }
+     if(n.nodeType!==1)return [];
+     if(n.classList.contains('frac-line')){n.classList.add('exp-ink-rule');ink.set(n,strokes.mount(n,'fraction-bar'));return [n];}
+     const kids=Array.from(n.childNodes);
+     if(n.classList.contains('vlist')&&n.parentElement.parentElement.parentElement?.classList.contains('mfrac')&&n.querySelector('.frac-line'))kids.reverse();
+     return kids.flatMap(gather);
+   };
+   return gather(visual);
+ }
+ // Character lengths and little pauses are deliberately uneven, like writing,
+ // while deterministic replay still produces the same result at the same time.
+ function plan(targets){
+   let total=0;
+   const ends=targets.map((node,i)=>{
+     const symbol=node.dataset.symbol??'';
+     const weight=/[.,:;]/.test(symbol) ? .65 : 1+(i%7===4 ? .23 : 0);
+     return total+=i===0&&symbol==='0' ? weight*1.65 : weight;
+   });
+   return {targets,ends,total,done:-1,nib:-1};
+ }
+ function paint(node,f){
+   node.dataset.ink=f===0?'off':f===1?'on':'writing';
+   ink.get(node)?.draw(f);
+ }
+ function draw(row,progress){
+   const p=clamp(progress)*row.total;
+   let done=0;while(done<row.ends.length&&row.ends[done]<=p+1e-8)done++;
+   if(row.done<0)row.targets.forEach(x=>paint(x,0));
+   for(let j=Math.min(done,row.done<0?0:row.done);j<Math.max(done,row.done);j++)paint(row.targets[j],j<done?1:0);
+   if(row.nib>=0)paint(row.targets[row.nib],row.nib<done?1:0);
+   const part=done<row.targets.length&&progress>0&&progress<1 ? done : -1;
+   if(part>=0){
+     const start=row.ends[part-1]??0;
+     paint(row.targets[part],clamp((p-start)/(row.ends[part]-start)));
+   }
+   row.nib=part;row.done=done;
+ }
+ function art(type,stage) {
+   if(!type)return null;
+   const figure=document.createElement('figure');figure.className='exp-motion-art';
+   const image=svg('svg',{viewBox:'0 0 220 124','aria-hidden':'true'}); const caption=document.createElement('figcaption');
+   figure.append(image,caption);stage.append(figure);
+   if(type==='electron'){
+     const group=svg('g',{transform:'translate(110 57)'});image.append(group);
+     group.append(svg('ellipse',{rx:60,ry:27,transform:'rotate(-24)',class:'exp-orbit-loop'}),svg('ellipse',{rx:60,ry:27,transform:'rotate(34)',class:'exp-orbit-loop secondary'}));
+     for(let i=0;i<34;i++){const a=i*2.399963, r=8+Math.sqrt(i/34)*36;group.append(svg('circle',{cx:Math.cos(a)*r,cy:Math.sin(a)*r*.69,r:(i%4===0?1.7:.9),class:'exp-orbit-speck'}));}
+     group.append(svg('circle',{r:5,class:'exp-orbit-core'}));
+     const dot=svg('circle',{r:4.6,class:'exp-orbit-electron'});group.append(dot);
+     caption.textContent='Illustration only · not a literal orbit or to scale';
+     return seconds=>{
+       const a=motion.matches ? -.65 : -.65+seconds*.74, x=60*Math.cos(a),y=27*Math.sin(a),r=-.419;
+       dot.setAttribute('cx',(x*Math.cos(r)-y*Math.sin(r)).toFixed(2));dot.setAttribute('cy',(x*Math.sin(r)+y*Math.cos(r)).toFixed(2));
+     };
+   }
+   if(type==='zoom'){
+     image.setAttribute('viewBox','0 0 220 105');
+     const label=(x,y,s,cls='')=>{const t=svg('text',{x,y,class:cls});t.textContent=s;image.append(t);return t;};
+     const axis=['M31 70H192','M187 65l5 5-5 5','M31 66v8','M110 66v8','M190 66v8']
+       .map(d=>svg('path',{d,class:'exp-scale-axis'}));
+     image.append(...axis);
+     const axisInk=strokes.trace(axis);
+     const ticks=[label(31,90,'0.4'),label(110,90,'4'),label(190,90,'40')];
+     const sign=label(110,24,'4 × 10⁰','exp-scale-label'), cursor=svg('circle',{cx:110,cy:70,r:5,class:'exp-orbit-electron'});image.append(cursor);
+     caption.textContent='Each step changes the value by a factor of ten.';
+     let previous='';
+     return seconds=>{
+       axisInk.draw(motion.matches?1:clamp((seconds-7)/3.2));
+       for(const n of [...ticks,sign,cursor])n.style.visibility=motion.matches||seconds>=10?'visible':'hidden';
+       const key=seconds>=21?'minus':seconds>=15?'plus':'base', from=key==='minus'?190:110, to=key==='plus'?190:key==='minus'?31:110;
+       const start=key==='minus'?21:15, f=motion.matches?1:clamp((seconds-start)/2.4);
+       cursor.setAttribute('cx',(from+(to-from)*f).toFixed(2));
+       if(key!==previous){sign.textContent={base:'4 × 10⁰',minus:'4 × 10⁻¹',plus:'4 × 10¹'}[key];previous=key;}
+     };
+   }
+   return null;
+ }
+ function mount(stage,beat){
+   const heading=stage.querySelector('h3'), headingText=heading.textContent, title=plan(glyphs(heading));
+   heading.setAttribute('aria-label',headingText);
+   // MathML stays intact for assistive tech; we only reveal its visual counterpart.
+   const rows=Array.from(stage.querySelectorAll('.exp-line')).map(n=>({element:n,...plan(glyphs(n))}));
+   const animate=art(beat.visual,stage);
+   return (since,{poster=false}={})=>{
+     const reduced=motion.matches;
+     draw(title,beat.challenge||poster||reduced?1:clamp(since/2.5));
+     for(const [i,row] of rows.entries()){
+       const [at,span]=beat.write[i], p=beat.challenge?1:reduced?Number(since>=at):clamp((since-at)/span);
+       draw(row,p);
+       row.element.setAttribute('aria-hidden',String(p===0));
+     }
+     animate?.(since);
+   };
+ }
+ window.ExplainerBoardInk=Object.freeze({mount});
+})();

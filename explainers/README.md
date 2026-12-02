@@ -1,11 +1,16 @@
 # Explainers Alpha | 2021 syllabus
 
-Explainers teach the syllabus; Calculator Skills teach a device workflow. Reuse the existing calculator evaluator or deep-link to an existing Try. Do not copy the calculator player or its signed narration. Alpha labels the section; Practice and Calculator Skills retain Beta.
+Explainers teach the syllabus; Calculator Skills teach a device workflow. Reuse the existing calculator handset, model, Screen-only and Full calculator presentation, and a linked Try where useful. Do not copy signed narration or start a separate playback clock. Alpha labels the section; Practice and Calculator Skills retain Beta.
 
 ## One lesson at a time
 1. Read the next supplied storyboard, verify its course-specific syllabus codes, and add a single release row to `catalogue.js` plus its own file in `lessons/`. Only implemented lessons appear. Exclude optional enrichment unless explicitly commissioned. Keep real exam questions as references for style; the learner sees original examples.
 2. Keep stable beat IDs, exact spoken lines, board work and visual directions separate. Use strict KaTeX for maths. Lead with the concept and an analytical worked question, then let learners attempt the next question before an explicit reveal. Calculator demos follow the reveal where useful, never replacing an AA Paper 1 method.
 3. Run `node scripts/check-explainers.mjs`, `node scripts/check-calculator-shell.mjs`, and the repository checks. Check the actual route on phone and desktop: course routing, navigation, a hidden solution before reveal, exact captions, calculator links, theme, keyboard, and no broken older route. Use a scoped PR and verify the resulting Pages deployment.
+
+## Reference trial: Scientific notation
+Follow [ADR 0006](../docs/adr/0006-teach-with-a-live-worked-board.md). Author writing windows in seconds relative to the beat, independent of caption and audio times. Draw literal pen geometry in student order, with time to read before the next step. Use the checked-in pen alphabet (or authored SVG paths), not a mask over typeset glyphs. Preserve accessible reading text and mathematical structure separately. The shared pen traces authored SVG path geometry as well as letters: order construction strokes, marks and labels, and keep graph scales, bearings and tangency exact. Tie illustrations to a spoken decision or show what changes; do not make background decoration move in every scene. N01 uses the 2022 [NIST CODATA electron mass](https://physics.nist.gov/cgi-bin/cuu/Value?me), rounded to three significant figures; the animation is not a literal electron path.
+
+Use each calculator model’s native keys, aligned to the actual question and lesson clock. Verify partial entry, final result and both views, and test that pausing or changing the view preserves the current calculator state. Test at phone portrait, phone landscape and desktop fullscreen without changing the existing Calculator Skills lessons. Keep spoken lines, cue IDs and audio paths stable unless the owner explicitly revises the script or attaches matching narration.
 
 ## Narration handoff
 - Beat IDs are filenames, e.g. `N01-01.mp3`; no file for the silent attempt. Read the `spoken` strings (not the screen copy); keep natural 1× delivery. The included VTT is the editorial, pre-recording timing reference, not measured synchronization.
