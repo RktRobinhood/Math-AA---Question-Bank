@@ -9,8 +9,8 @@
  window.ExplainerPaletteKey=paletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three',
-     M=(finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
+   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', matrixDiagonal=cfg.kind==='matrix-diagonal', matrix=cfg.kind==='matrix'||matrixDiagonal,
+     M=(finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    const surface=el('div','exp-replay-grid');
    const device=el('div','lw-device exp-replay-device'), guide=el('div','exp-replay-guide');
@@ -40,12 +40,46 @@
    guide.append(steps);
    if(cfg.path){const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);guide.append(link);}
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,frames=[linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,frames=[matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
-   cfg.replay.forEach(([,key])=>frames.push((linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
+   cfg.replay.forEach(([,key])=>frames.push((matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      lcd.replaceChildren();
+     if(matrix){
+       const box=el('div','exp-lin-system');
+       const pretty=v=>String(v).replaceAll('-', '−');
+       const grid=(rows,highlight=-1)=>{
+         const shape=el('div','exp-matrix-cells');
+         shape.style.gridTemplateColumns='repeat('+rows[0].length+',minmax(1.05em,auto))';
+         for(const [i,v] of rows.flat().entries()){
+           const cell=el('span','',pretty(v)||'□');
+           cell.dataset.active=String(i===highlight);shape.append(cell);
+         }
+         return shape;
+       };
+       if(s.page==='menu'){
+         const choice=[7,1,1][s.menu],rows=M.menus[s.menu];
+         for(const [i,[num,name]] of rows.entries()){
+           if(Math.abs(i-rows.findIndex(([id])=>id===choice))>1)continue;
+           const item=el('div','exp-lin-menu',num+': '+name);item.dataset.target=String(num===choice);box.append(item);
+         }
+       } else if(s.page==='dims'){
+         box.append(el('strong','','Create Matrix'),el('div','','Rows: '+s.dim[0]),el('div','','Columns: '+s.dim[1]));
+       } else if(s.page==='cells'){
+         const n=Number(s.dim[1]);
+         box.append(el('div','',s.input),grid(Array.from({length:Number(s.dim[0])},(_,i)=>s.cells.slice(i*n,(i+1)*n)),s.cell));
+       } else {
+         if(s.input||!s.history.length)box.append(el('div','',pretty(s.input).replace('^−1','⁻¹')));
+         else{
+           const last=s.history.at(-1),value=grid(last.result);
+           box.append(el('div','',pretty(last.name).replace('^−1','⁻¹')),value);
+           if(['inverse','diagonal'].includes(last.kind))value.classList.add('exp-matrix-result');
+         }
+       }
+       lcd.append(box);
+       return;
+     }
      if(linearThree){
        const box=el('div','exp-lin-system'), menus=window.CT07.MENUS;
        if(s.page==='menu'||s.page==='algebra'){

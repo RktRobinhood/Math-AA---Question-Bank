@@ -3,7 +3,7 @@
  'use strict';
  const shorten=x=>Math.round(x*100)/100;
  function draw(type,image,{svg,trace,clamp,reduced}){
-   if(!['compound-contrast','growth-threshold','unmarked-decay','decay-threshold'].includes(type))return null;
+   if(!['compound-contrast','growth-threshold','unmarked-decay','decay-threshold','balance-vs-prices','log-finance-threshold'].includes(type))return null;
    image.setAttribute('viewBox','0 0 220 107');
    const add=(d,cls='exp-scale-axis')=>{const p=svg('path',{d,class:cls});image.append(p);return p;};
    const groups=[];
@@ -25,6 +25,25 @@
        }
      }
      cue(9,7,cars);
+   } else if(type==='balance-vs-prices'||type==='log-finance-threshold'){
+     const compare=type==='balance-vs-prices';
+     const x=t=>shorten(28+163*t/(compare?4:15));
+     const y=v=>shorten(89-71*(v-(compare?90:0))/(compare?35:4000));
+     const path=(fn,duration)=>'M'+Array.from({length:35},(_,i)=>{
+       const t=duration*i/34;return x(t)+' '+y(fn(t));
+     }).join('L');
+     cue(2,5,[add('M28 15V89H193'),add('M25 19l3-4 3 4m158 67l4 3-4 3')]);
+     if(compare){
+       cue(7,7,[add(path(t=>100*1.05**t,4))]);
+       cue(14,7,[add(path(t=>100*1.03**t,4),'exp-orbit-loop')]);
+     }else{
+       const f=t=>2000*1.04**t, target=3000, c=Math.log(1.5)/Math.log(1.04), crossX=x(c),crossY=y(target);
+       cue(7,11,[add(path(f,15))]);
+       cue(18,6,[add('M28 '+crossY+'H191','exp-orbit-loop')]);
+       cue(24,5,[add('M'+crossX+' '+crossY+'V89','exp-orbit-loop'),
+         add('M'+(crossX-3)+' '+(crossY-3)+'l6 6m-6 0l6-6')]);
+       cue(29,3,[10,11].map(t=>add('M'+x(t)+' '+y(f(t))+'V89','exp-orbit-loop')));
+     }
    } else {
      const growth=type==='growth-threshold',withTarget=type!=='unmarked-decay';
      const maxT=growth?12:10, yMin=growth?4500:0, yMax=growth?8200:30000;

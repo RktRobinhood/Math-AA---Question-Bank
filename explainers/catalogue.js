@@ -17,5 +17,9 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'N16', title:'Complex numbers in three forms', topic:'Number and algebra', codes:{'aa-hl':['1.12','1.13'],'ai-hl':['1.12','1.13']}},
  {id:'N17', title:'De Moivre and complex roots', topic:'Number and algebra', codes:{'aa-hl':'1.14'}},
  {id:'N18', title:'Induction, contradiction and counterexample', topic:'Number and algebra', codes:{'aa-hl':'1.15'}},
- {id:'N19', title:'Three-variable linear systems', topic:'Number and algebra', codes:{'aa-hl':'1.16'}}
+ {id:'N19', title:'Three-variable linear systems', topic:'Number and algebra', codes:{'aa-hl':'1.16'}},
+ {id:'N20', title:'Matrices: products, determinants and inverses', topic:'Number and algebra', codes:{'ai-hl':'1.14'}},
+ {id:'N21', title:'Eigenvectors and diagonalization', topic:'Number and algebra', codes:{'ai-hl':'1.15'}},
+ {id:'N22', title:'Log laws and real purchasing power', topic:'Number and algebra', codes:{'ai-hl':['1.9','1.10']}},
+ {id:'N23', title:'Phasors and oscillations (extension)', topic:'Number and algebra', codes:{'ai-hl':['1.12','1.13']}}
 ], lessons:{}};

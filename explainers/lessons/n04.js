@@ -1,7 +1,7 @@
 window.QB_EXPLAINERS.lessons.N04={
  title:'Compound interest, growth and depreciation',duration:428,board:'pen',
  audio:{status:'pending',clipDirectory:'audio/n04/',clips:{}},
- calculator:{"kind":"finance","replay":[[3.5,"menu"],[4.6,"8"],[5.6,"1"],[8,"7"],[8.85,"2"],[9.7,"tab"],[11,"3"],[11.8,"dot"],[12.6,"6"],[13.3,"tab"],[16,"neg"],[16.9,"5"],[17.8,"0"],[18.7,"0"],[19.5,"0"],[20.5,"tab"],[22,"0"],[23,"tab"],[26,"tab"],[27,"1"],[27.8,"2"],[29,"tab"],[30,"1"],[30.8,"2"],[34,"up"],[35.6,"up"],[38,"enter"]],"path":"../calculator-skills/finance-solver/index.html?mode=try&deposit=5000&rate=3.6&years=6&frequency=12","steps":[["Menu","8","1","Open Finance Solver."],["7","2","Tab","3",".","6","Tab","72 periods; 3.6% nominal per year."],["(−)","5","0","0","0","Tab","0","Tab","PV is negative. No regular payments."],["Tab","1","2","Tab","1","2","Set both frequencies to 12."],["↑","↑","Enter","Select FV, then solve."]]},
+ calculator:{"kind":"finance","replay":[[3.5,"menu"],[4.6,"8"],[5.6,"1"],[8,"7"],[8.85,"2"],[9.7,"tab"],[11,"3"],[11.8,"dot"],[12.6,"6"],[13.3,"tab"],[16,"neg"],[16.9,"5"],[17.8,"0"],[18.7,"0"],[19.5,"0"],[20.5,"tab"],[22,"0"],[23,"tab"],[26,"tab"],[27,"1"],[27.8,"2"],[29,"tab"],[30,"1"],[30.8,"2"],[34,"up"],[35.6,"up"],[38,"enter"]],"path":"../calculator-skills/finance-solver/index.html?mode=try","steps":[["Menu","8","1","Open Finance Solver."],["7","2","Tab","3",".","6","Tab","72 periods; 3.6% nominal per year."],["(−)","5","0","0","0","Tab","0","Tab","PV is negative. No regular payments."],["Tab","1","2","Tab","1","2","Set both frequencies to 12."],["↑","↑","Enter","Select FV, then solve."]]},
  beats:[
   {id:'N04-01',at:0,voiceEnd:23,name:'Hook',heading:'Same rule. Opposite directions.',mark:'GROWTH & DECAY',
    visual:'compound-contrast',diagramEnd:16,write:[[5,4],[12,4]],lines:[['m','1+0.03=1.03'],['m','1-0.14=0.86']],
@@ -21,9 +21,9 @@ window.QB_EXPLAINERS.lessons.N04={
   {id:'N04-06',at:206,voiceEnd:206,name:'Think',heading:'Find the yearly factor first.',mark:'PAUSE & SOLVE',
    write:[[0,1],[0,1]],lines:[['m','V_0=28000;\\quad r=14\\%'],['m','V_5=?;\\quad V_n<10000']],
    hint:'Keep 86% of the previous year’s value. Start with Vₙ = 28000(0.86)ⁿ.',challenge:true,spoken:''},
-  {id:'N04-07',at:256,voiceEnd:296,name:'Reveal',heading:'A negative log reverses the sign.',mark:'SOLUTION',
-   write:[[4,8],[14,11],[27,8]],lines:[['m','28000(0.86)^5\\approx13171.96'],['m','n>\\frac{\\ln(10000/28000)}{\\ln(0.86)}\\approx6.83'],['m','V_7<10000<V_6;\\quad n=7']],
-   spoken:'After five years the car is worth about thirteen thousand one hundred and seventy-one dollars and ninety-six cents. For the crossing, divide the inequality by twenty-eight thousand and take logs. The log of zero point eight six is negative, so dividing by it reverses the inequality. The crossing lies between six and seven years. Check both. Year seven is the first year below ten thousand.'},
+  {id:'N04-07',at:256,voiceEnd:296,name:'Reveal',heading:'Check the two whole years.',mark:'SOLUTION',
+   visual:'decay-threshold',diagramEnd:32,write:[[4,9],[15,9],[26,9]],lines:[['m','V_5=28000(0.86)^5\\approx13171.96'],['m','V_6\\approx11327.88>10000'],['m','V_7\\approx9741.98<10000']],
+   spoken:'After five years the car is worth about thirteen thousand one hundred and seventy-one dollars and ninety-six cents. The decay graph crosses ten thousand between six and seven years. Check both whole years: at six it is still above ten thousand, and at seven it is below. The value falls every year, so seven is the first whole year below the threshold.'},
   {id:'N04-08',at:306,voiceEnd:345,name:'Graph the crossing',heading:'Use the intersection, then check.',mark:'TI-NSPIRE GRAPHS',
    visual:'decay-threshold',diagramEnd:32,write:[[5,8],[15,7],[26,7]],lines:[['m','f_1(x)=28000(0.86)^x'],['m','f_2(x)=10000'],['m','x\\approx6.83;\\quad n=7']],
    spoken:'On a Graphs page, enter the decay function and the ten-thousand horizontal line. Set a window with years zero to ten and values zero to thirty thousand. Press Menu, six for Analyze Graph, then four for Intersection. Put one bound to the left of the crossing and the other to its right. The graph gives a time between years six and seven. The first complete year is still seven.'},

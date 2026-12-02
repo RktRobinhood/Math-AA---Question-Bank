@@ -1,0 +1,133 @@
+WEBVTT
+
+N21-01-1
+00:00:00.000 --> 00:00:06.500
+Apply a matrix to two different arrows. One turns. The other stretches
+
+N21-01-2
+00:00:06.500 --> 00:00:13.000
+but stays on the same line. That second arrow points in an
+
+N21-01-3
+00:00:13.000 --> 00:00:19.500
+eigenvector direction. Its scale factor is the eigenvalue. A negative scale factor
+
+N21-01-4
+00:00:19.500 --> 00:00:26.000
+can reverse the arrow and still leave it on the same line.
+
+N21-02-1
+00:00:34.000 --> 00:00:41.800
+Rearrange to get A minus lambda I times v equals zero. The
+
+N21-02-2
+00:00:41.800 --> 00:00:49.600
+zero vector always works, but it does not count as an eigenvector.
+
+N21-02-3
+00:00:49.600 --> 00:00:57.400
+To have a nonzero solution, the new matrix must be singular. Set
+
+N21-02-4
+00:00:57.400 --> 00:01:05.200
+its determinant to zero, solve for lambda, then find a nonzero vector
+
+N21-02-5
+00:01:05.200 --> 00:01:13.000
+for each eigenvalue.
+
+N21-03-1
+00:01:23.000 --> 00:01:33.800
+Subtract lambda only from the diagonal. The determinant becomes four minus lambda
+
+N21-03-2
+00:01:33.800 --> 00:01:44.600
+times three minus lambda, minus two. It factors as lambda minus five
+
+N21-03-3
+00:01:44.600 --> 00:01:55.400
+times lambda minus two. At five, the first row gives y equals
+
+N21-03-4
+00:01:55.400 --> 00:02:06.200
+x; choose one, one. At two, it gives y equals negative two
+
+N21-03-5
+00:02:06.200 --> 00:02:17.000
+x; choose one, negative two. Any nonzero multiple gives the same direction.
+
+N21-04-1
+00:02:30.000 --> 00:02:37.000
+The eigenvectors are independent. Put them into the columns of P. Put
+
+N21-04-2
+00:02:37.000 --> 00:02:44.000
+their matching eigenvalues on the diagonal of D, in the same order.
+
+N21-04-3
+00:02:44.000 --> 00:02:51.000
+Then A equals P D P inverse. When you square A, the
+
+N21-04-4
+00:02:51.000 --> 00:02:58.000
+inner P inverse and P cancel, so only the diagonal entries get
+
+N21-04-5
+00:02:58.000 --> 00:03:05.000
+squared.
+
+N21-05-1
+00:03:16.000 --> 00:03:25.500
+Find A squared times the vector one, one without squaring the whole
+
+N21-05-2
+00:03:25.500 --> 00:03:35.000
+matrix. That vector is already pointing along one of our special directions.
+
+N21-07-1
+00:04:16.000 --> 00:04:23.250
+The first multiplication gives five times the vector. The second scales it
+
+N21-07-2
+00:04:23.250 --> 00:04:30.500
+by five again. That is twenty-five times the original vector. So the
+
+N21-07-3
+00:04:30.500 --> 00:04:37.750
+answer is twenty-five, twenty-five. Along an eigenvector, repeated matrix multiplication is just
+
+N21-07-4
+00:04:37.750 --> 00:04:45.000
+repeated scaling.
+
+N21-08-1
+00:04:55.000 --> 00:05:04.333
+Store the original matrix as a. Store P, with the two eigenvectors
+
+N21-08-2
+00:05:04.333 --> 00:05:13.667
+as columns, as b. Evaluate b inverse times a times b, in
+
+N21-08-3
+00:05:13.667 --> 00:05:23.000
+that exact order. The result should have five and two on the
+
+N21-08-4
+00:05:23.000 --> 00:05:32.333
+diagonal with zeros off it. That is a check on both the
+
+N21-08-5
+00:05:32.333 --> 00:05:41.667
+eigenvectors and their order. If you swap the columns of b, the
+
+N21-08-6
+00:05:41.667 --> 00:05:51.000
+two diagonal entries swap.
+
+N21-09-1
+00:05:59.000 --> 00:06:07.000
+Eigenvectors give directions. Eigenvalues give the scale along them. When there are
+
+N21-09-2
+00:06:07.000 --> 00:06:15.000
+enough independent eigenvectors, diagonalization turns matrix powers into powers of ordinary numbers.
