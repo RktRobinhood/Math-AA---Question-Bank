@@ -103,7 +103,9 @@ function step(old,k){
  return s;
 }
 if(typeof module==="object"&&module.exports){module.exports={row,solve,step,boot,original};return;}
-const M={solve,step,boot};
+const M=Object.freeze({solve,step,boot});
+root.CT07Three=M;
+if(document.currentScript?.dataset.modelOnly==='true')return;
 let current=null, mode="watch", frameStamp="", live=M.boot(), returnToWatch=null;
 const el=(tag,cls="",value)=>{const n=document.createElement(tag);n.className=cls;if(value!==undefined)n.textContent=value;return n;};
 const display=x=>x.replaceAll("-","−").replaceAll("*","·");

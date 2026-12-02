@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 const require=createRequire(import.meta.url), katex=require('../assets/vendor/katex/katex.min.js');
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const env={};env.window=env;
-for(const f of ['explainers/catalogue.js',...Array.from(read('explainers/index.html').matchAll(/src="(lessons\/[a-z][0-9]+\.js)(?:\?[^"]*)?"/g),m=>'explainers/'+m[1]),'calculator-skills/finance-solver/model.js','explainers/log-replay-model.js','calculator-skills/counting/model.js','explainers/binomial-replay-model.js','calculator-skills/handheld/freecalc.js','calculator-skills/number-entry/math.js','calculator-skills/linear-system/model.js'])runInNewContext(read(f),env,{filename:f});
+for(const f of ['explainers/catalogue.js',...Array.from(read('explainers/index.html').matchAll(/src="(lessons\/[a-z][0-9]+\.js)(?:\?[^"]*)?"/g),m=>'explainers/'+m[1]),'calculator-skills/finance-solver/model.js','explainers/log-replay-model.js','calculator-skills/counting/model.js','explainers/binomial-replay-model.js','calculator-skills/handheld/freecalc.js','calculator-skills/number-entry/math.js','calculator-skills/linear-system/model.js','calculator-skills/complex/model.js'])runInNewContext(read(f),env,{filename:f});
 const {catalogue,lessons}=env.QB_EXPLAINERS;
 const ids=new Set();
 for(const row of catalogue){
@@ -251,6 +251,76 @@ for(const x of [-10,-2,-1,0,1,1.5,2,9]){
  assert.equal((x-1)+2*(x+1),3*x+1);
  if(x!==-1&&x!==1.5)assert.ok(Math.abs(8/5/(x+1)+19/5/(2*x-3)-(7*x-1)/((x+1)*(2*x-3)))<1e-12);
  if(x!==1&&x!==-2)assert.ok(Math.abs(3/(x-1)+2/(x+2)-(5*x+4)/((x-1)*(x+2)))<1e-12);
+}
+const complex=lessons.N16;
+const complexRow=catalogue.find(r=>r.id==='N16');
+assert.equal(complex.beats.filter(b=>b.spoken).length,8);
+assert.deepEqual(Object.keys(complexRow.codes),['aa-hl','ai-hl']);
+for(const course of ['aa-hl','ai-hl'])assert.equal(complexRow.codes[course].join(','),'1.12,1.13');
+const ct20=env.CT20;
+let c=ct20.start('rad','rect');
+assert.equal(complex.calculator.steps.flatMap(step=>step.slice(0,-1)).length,complex.calculator.replay.length);
+for(const [,key] of complex.calculator.replay)c=ct20.press(c,key);
+assert.equal(c.hist.length,2);
+assert.equal(c.hist[0].kind,'abs');
+assert.equal(c.hist[0].out,'5');
+assert.equal(c.hist[1].kind,'angle');
+assert.equal(c.hist[1].out,'2.2143');
+assert.equal(c.hist[1].unit,'rad');
+assert.ok(Math.abs(c.hist[1].result-Math.atan2(4,-3))<1e-12);
+const cmul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c];
+const z=[1,-Math.sqrt(3)];
+let w=[1,0];for(let i=0;i<6;i++)w=cmul(w,z);
+assert.ok(Math.abs(w[0]-64)<1e-11&&Math.abs(w[1])<1e-11);
+assert.deepEqual(cmul([1,1],[2,1]),[1,3]);
+for(const dir of [-1,1]){
+ const root=[1,dir*Math.sqrt(3)],sq=cmul(root,root);
+ assert.ok(Math.hypot(sq[0]-2*root[0]+4,sq[1]-2*root[1])<1e-12);
+}
+const deMoivre=lessons.N17;
+assert.equal(deMoivre.beats.filter(b=>b.spoken).length,7);
+assert.equal(deMoivre.beats.filter(b=>b.calculator).length,0);
+assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='N17').codes),['aa-hl']);
+assert.equal(catalogue.find(r=>r.id==='N17').codes['aa-hl'],'1.14');
+const cubeRoots=[[Math.sqrt(3),-1],[0,2],[-Math.sqrt(3),-1]];
+for(const z of cubeRoots){
+ const t=cmul(cmul(z,z),z);
+ assert.ok(Math.hypot(t[0],t[1]+8)<1e-12);
+}
+for(const [i,z] of cubeRoots.entries()){
+ const t=-Math.PI/6+2*Math.PI*i/3;
+ assert.ok(Math.hypot(z[0]-2*Math.cos(t),z[1]-2*Math.sin(t))<1e-12);
+}
+for(const z of [[1,0],[0,1],[-1,0],[0,-1]]){
+ const z2=cmul(z,z);assert.ok(Math.hypot(cmul(z2,z2)[0]-1,cmul(z2,z2)[1])<1e-12);
+}
+const inductionProof=lessons.N18;
+assert.equal(inductionProof.beats.filter(b=>b.spoken).length,6);
+assert.equal(inductionProof.beats.filter(b=>b.calculator).length,0);
+assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='N18').codes),['aa-hl']);
+assert.equal(catalogue.find(r=>r.id==='N18').codes['aa-hl'],'1.15');
+assert.equal((7n-1n)%6n,0n);
+for(let k=1n;k<24n;k++){
+ const left=7n**(k+1n)-1n, previous=7n**k-1n;
+ assert.equal(left,7n*previous+6n);
+ assert.equal(left,6n*(7n*(previous/6n)+1n));
+}
+for(let n=1;n<200;n++)assert.equal(n%2,n*n%2);
+const linearThree=lessons.N19;
+assert.equal(linearThree.beats.filter(b=>b.spoken).length,8);
+assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='N19').codes),['aa-hl']);
+assert.equal(catalogue.find(r=>r.id==='N19').codes['aa-hl'],'1.16');
+assert.equal(linearThree.calculator.steps.flatMap(step=>step.slice(0,-1)).length,linearThree.calculator.replay.length);
+const threeModel=require('../calculator-skills/linear-system-three/adapter.js');
+let threeState=threeModel.boot();
+for(const [,key] of linearThree.calculator.replay)threeState=threeModel.step(threeState,key);
+assert.equal(threeState.result.kind,'unique');
+assert.deepEqual(threeState.result.values,['-2','5','0']);
+assert.equal(threeModel.solve(['x+y+z=3','2x+y-z=1','3x+2y=4']).kind,'many');
+assert.equal(threeModel.solve(['x+y+z=3','2x+y-z=1','3x+2y=5']).kind,'none');
+for(const t of [-1.5,-1,0,1,1.5,2]){
+ const [x,y,z]=[-2+2*t,5-3*t,t];
+ assert.equal(x+y+z,3);assert.equal(2*x+y-z,1);assert.equal(3*x+2*y,4);
 }
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);

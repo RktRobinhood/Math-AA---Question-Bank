@@ -117,7 +117,7 @@
  window.CalculatorWatchPlayer.mount({player:$('player'),surface:$('board'),play:$('play'),seek:$('seek'),
    expand:$('full'),feedback:$('fullscreen-feedback'),active:()=>Boolean(lesson)});
  function lessonMeta(row){
-   $('title').textContent=lesson.title;$('code').textContent=row.id+' / '+row.topic+' / '+course.info().short+' '+row.codes[course.get()];
+   $('title').textContent=lesson.title;$('code').textContent=row.id+' / '+row.topic+' / '+course.info().short+' '+[row.codes[course.get()]].flat().join(' / ');
  }
  function pick(row){
    if(row.id===chosen&&lesson){lessonMeta(row);return;}
