@@ -1,0 +1,165 @@
+WEBVTT
+
+N02-01-1
+00:00:00.000 --> 00:00:06.000
+Picture a staircase where every step rises by exactly the same amount.
+
+N02-01-2
+00:00:06.000 --> 00:00:12.000
+That is an arithmetic sequence. If you skip to step twenty, you
+
+N02-01-3
+00:00:12.000 --> 00:00:18.000
+do not have to climb the first nineteen. The formula is just
+
+N02-01-4
+00:00:18.000 --> 00:00:24.000
+a shortcut for counting the steps.
+
+N02-02-1
+00:00:29.000 --> 00:00:36.000
+The first term is u one, and d is the common difference,
+
+N02-02-2
+00:00:36.000 --> 00:00:43.000
+found by subtracting one term from the next. To reach term n,
+
+N02-02-3
+00:00:43.000 --> 00:00:50.000
+take n minus one steps. A series is different: it adds all
+
+N02-02-4
+00:00:50.000 --> 00:00:57.000
+the terms. Pair the first and last, the second and second last,
+
+N02-02-5
+00:00:57.000 --> 00:01:04.000
+and the sums match. There are n halves of these pairs. That
+
+N02-02-6
+00:01:04.000 --> 00:01:11.000
+is where the sum formula comes from, not a random magic fraction.
+
+N02-03-1
+00:01:23.000 --> 00:01:29.000
+Our first term is seven, our difference is four, and we want
+
+N02-03-2
+00:01:29.000 --> 00:01:35.000
+the first sum above one thousand. That word first matters. Substitute into
+
+N02-03-3
+00:01:35.000 --> 00:01:41.000
+the sum formula, not the term formula. The bracket becomes four n
+
+N02-03-4
+00:01:41.000 --> 00:01:47.000
+plus ten, so the sum is two n squared plus five n.
+
+N02-03-5
+00:01:47.000 --> 00:01:53.000
+To exceed one thousand, we need the expression minus one thousand to
+
+N02-03-6
+00:01:53.000 --> 00:01:59.000
+be positive.
+
+N02-04-1
+00:02:07.000 --> 00:02:13.200
+The positive root is about twenty-one point one four six. But a
+
+N02-04-2
+00:02:13.200 --> 00:02:19.400
+sequence cannot have a fraction of a term. Check the two neighbouring
+
+N02-04-3
+00:02:19.400 --> 00:02:25.600
+integers: twenty-one terms sum to nine hundred and eighty-seven, and twenty-two give
+
+N02-04-4
+00:02:25.600 --> 00:02:31.800
+one thousand and seventy-eight. So twenty-two is the least number. Notice we
+
+N02-04-5
+00:02:31.800 --> 00:02:38.000
+checked, rather than blindly rounding.
+
+N02-05-1
+00:02:47.000 --> 00:02:53.000
+Now the sum of ten terms is one hundred and forty-five, and
+
+N02-05-2
+00:02:53.000 --> 00:02:59.000
+the fifth term is sixteen. Find the first term, the difference, and
+
+N02-05-3
+00:02:59.000 --> 00:03:05.000
+the sum of twenty terms. You need two equations, not guesswork. Which
+
+N02-05-4
+00:03:05.000 --> 00:03:11.000
+equation comes from the fifth term?
+
+N02-07-1
+00:04:05.000 --> 00:04:11.286
+The term equation gives u one plus four d equals sixteen. The
+
+N02-07-2
+00:04:11.286 --> 00:04:17.571
+sum equation, after division by five, gives two u one plus nine
+
+N02-07-3
+00:04:17.571 --> 00:04:23.857
+d equals twenty-nine. Double the first equation and subtract it from the
+
+N02-07-4
+00:04:23.857 --> 00:04:30.143
+second. One d is left, equal to negative three. Substitute back: the
+
+N02-07-5
+00:04:30.143 --> 00:04:36.429
+first term is twenty-eight. The sum of twenty terms is ten times
+
+N02-07-6
+00:04:36.429 --> 00:04:42.714
+the quantity fifty-six minus fifty-seven, which is negative ten. A negative total
+
+N02-07-7
+00:04:42.714 --> 00:04:49.000
+is allowed; the staircase goes down.
+
+N02-08-1
+00:05:01.000 --> 00:05:08.833
+This checks the two equations you already built. On a Calculator page,
+
+N02-08-2
+00:05:08.833 --> 00:05:16.667
+press Menu, then three for Algebra, then two for Solve System of
+
+N02-08-3
+00:05:16.667 --> 00:05:24.500
+Linear Equations. Keep two equations and x, y in that order. Press
+
+N02-08-4
+00:05:24.500 --> 00:05:32.333
+Enter. Type x plus four y equals sixteen, Tab, then two x
+
+N02-08-5
+00:05:32.333 --> 00:05:40.167
+plus nine y equals twenty-nine. Press Enter and read x as the
+
+N02-08-6
+00:05:40.167 --> 00:05:48.000
+first term, twenty-eight, and y as the common difference, negative three.
+
+N02-09-1
+00:06:03.000 --> 00:06:08.000
+Ask yourself: term or total? Constant difference? Then choose the formula. When
+
+N02-09-2
+00:06:08.000 --> 00:06:13.000
+the answer is a number of terms, remember it must be a
+
+N02-09-3
+00:06:13.000 --> 00:06:18.000
+positive integer.

@@ -26,10 +26,10 @@
      scene=i;prev=-1;setAudio(b);
      const stage=$('stage');stage.replaceChildren(el('p',b.mark,'exp-eyebrow'),el('h3',b.heading));
      const notes=el('div','','exp-notes');notes.setAttribute('aria-label','Board working');stage.append(notes);
-     if(b.art==='scale'){
+     if(b.art){
        const ink=document.createElementNS('http://www.w3.org/2000/svg','svg');
        ink.setAttribute('viewBox','0 0 170 100');ink.setAttribute('aria-hidden','true');ink.classList.add('exp-ink');
-       ink.innerHTML='<ellipse cx="46" cy="50" rx="28" ry="15" transform="rotate(-25 46 50)"/><ellipse cx="46" cy="50" rx="28" ry="15" transform="rotate(58 46 50)"/><circle cx="46" cy="50" r="4" class="dot"/><path d="M88 51h36m-8-7 8 7-8 7M147 25l4 14 13 4-13 4-4 14-4-14-13-4 13-4Z"/><path class="accent" d="M25 86q48 10 126-8"/>';
+       ink.innerHTML=b.art==='fold'?'<path d="M20 20h126v62H20zM83 20v62m32-62v62m-32-31h63"/><path class="accent" d="M115 20h31v31h-31z"/>':'<ellipse cx="46" cy="50" rx="28" ry="15" transform="rotate(-25 46 50)"/><ellipse cx="46" cy="50" rx="28" ry="15" transform="rotate(58 46 50)"/><circle cx="46" cy="50" r="4" class="dot"/><path d="M88 51h36m-8-7 8 7-8 7M147 25l4 14 13 4-13 4-4 14-4-14-13-4 13-4Z"/><path class="accent" d="M25 86q48 10 126-8"/>';
        stage.append(ink);
      }
      b.lines.forEach(([kind,content])=>{const line=el('div',kind==='t'?content:'','exp-line '+(kind==='m'?'exp-math':''));if(kind==='m')math(line,content);notes.append(line);});
@@ -39,10 +39,22 @@
        const hint=el('p',b.hint,'exp-hint');hint.id='exp-hint';hint.hidden=true;stage.append(row,hint);
      }
      if(b.calculator&&lesson.calculator){
-       const calc=el('div','','exp-calc');calc.append(el('code',lesson.calculator.expr));
+       const cfg=lesson.calculator;
+       const steps=el('ol','','exp-key-steps');
+       steps.setAttribute('aria-label','TI-Nspire button sequence');
+       for(const step of cfg.steps??[]){
+         const line=el('li');
+         for(const key of step.slice(0,-1)){line.append(el('kbd',key));}
+         line.append(el('span',step.at(-1)));steps.append(line);
+       }
+       stage.append(steps);
+       const calc=el('div','','exp-calc');
        const result=el('output');result.setAttribute('aria-live','polite');
-       const calculate=button('Evaluate',()=>{const v=CT01Math.evaluate(lesson.calculator.expr);result.textContent='= '+CT01Math.number(v)+' = '+String(Number(v.toPrecision(12)).toExponential()).replace(/e\+?/,'E');});
-       const link=el('a','Open full TI-Nspire');link.href=lesson.calculator.path;link.addEventListener('click',()=>halt());
+       const calculate=button('Evaluate',()=>{
+         if(cfg.equations){const q=CT07.solve(...cfg.equations.map(CT07.equation));result.textContent='x = '+CT07.qtext(q.x)+', y = '+CT07.qtext(q.y);}
+         else{const v=CT01Math.evaluate(cfg.expr);result.textContent='= '+CT01Math.number(v)+' = '+String(Number(v.toPrecision(12)).toExponential()).replace(/e\+?/,'E');}
+       });
+       const link=el('a','Open full TI-Nspire');link.href=cfg.path;link.addEventListener('click',()=>halt());
        calc.append(calculate,result,link);stage.append(calc);
      }
      [...$('chapters').children].forEach((x,j)=>x.setAttribute('aria-current',j===i?'step':'false'));
@@ -50,6 +62,8 @@
    const rows=$('stage').querySelectorAll('.exp-line');
    const visible=b.challenge?rows.length:Math.min(rows.length,Math.floor(since/3)+1);
    rows.forEach((row,j)=>{row.classList.toggle('exp-not-yet',j>=visible&&running);row.setAttribute('aria-hidden',String(j>=visible&&running));});
+   const keyRows=$('stage').querySelectorAll('.exp-key-steps li');
+   keyRows.forEach((row,j)=>row.classList.toggle('exp-key-active',j===Math.min(keyRows.length-1,Math.floor(since/10))));
    const spoken=cueText(b.spoken), voiceLength=b.voiceEnd-b.at;
    const ci=voiceLength>0&&since<voiceLength?Math.min(spoken.length-1,Math.floor(since/voiceLength*spoken.length)):-1;
    if(prev!==ci){$('caption').textContent=spoken[ci]??'';prev=ci;}

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 const root=new URL('../',import.meta.url),e={};e.window=e;
-for(const f of ['explainers/catalogue.js','explainers/lessons/n01.js'])runInNewContext(readFileSync(new URL(f,root),'utf8'),e);
+for(const f of ['explainers/catalogue.js','explainers/lessons/n01.js','explainers/lessons/n02.js','explainers/lessons/n03.js'])runInNewContext(readFileSync(new URL(f,root),'utf8'),e);
 const ts=s=>[Math.floor(s/3600),Math.floor(s/60)%60,Math.floor(s)%60].map(n=>String(n).padStart(2,'0')).join(':')+'.'+String(Math.round((s%1)*1000)%1000).padStart(3,'0');
 for(const [id,l] of Object.entries(e.QB_EXPLAINERS.lessons)){
  let rows=['WEBVTT',''];

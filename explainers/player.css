@@ -21,3 +21,6 @@
 .exp-ink{position:absolute;right:5%;top:12%;width:clamp(70px,13vw,150px);height:auto;color:#2455aa;opacity:.65;pointer-events:none}
 .exp-ink :is(path,ellipse){fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.exp-ink .dot{fill:#2455aa}.exp-ink .accent{stroke:#d36217;stroke-width:2}
 @media(max-width:700px){.exp-ink{top:9px;right:9px;width:75px;opacity:.45}}
+.exp-key-steps{display:grid;gap:6px;max-width:100%;margin:12px 0 0;padding-left:22px;font-size:.84rem}
+.exp-key-steps li{padding:3px 4px;line-height:1.75}.exp-key-steps kbd{display:inline-block;margin:0 3px 0 0;padding:0 4px;border:1px solid #82735c;border-radius:4px;background:#fffcf2;color:#253653;font:700 .77rem/1.5 var(--mono,monospace)}
+.exp-key-steps span{margin-left:3px}.exp-key-steps .exp-key-active{background:#e8c08a50;border-radius:4px}
