@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
+import { loadEngine } from './lib/practice-build.mjs';
 const require = createRequire(import.meta.url);
 const { forQuestion } = require('../assets/js/practice-formulas.js');
 const katex = require('../assets/vendor/katex/katex.min.js');
@@ -28,6 +29,16 @@ for (const course of ['aa-sl','aa-hl','ai-sl','ai-hl']) {
     assert.match(katex.renderToString(tex,{throwOnError:true}), /katex/);
   }
   assert.deepEqual(ids({...test,question:{...question,skills:['SL3.2.some-other-skill'],stem:'Cosine rule'}}),[]);
+}
+const engine = loadEngine();
+const courseData = JSON.parse(readFileSync(new URL('../assets/js/question-types.js', import.meta.url), 'utf8').match(/window.QB_TYPES = (.*);/)[1]);
+engine.useCatalogue(courseData);
+for (const course of ['aa-sl', 'aa-hl']) {
+  const turn = engine.make({course, generator:'w4-t3-fraction-turn-to-degrees/result/words', level:0, seed:1});
+  assert.deepEqual(ids({item:{kind:'generated'}, question:turn, course}), [],
+    'A fraction-of-a-turn question about degrees needs no arc-length formula');
+  const sector = engine.make({course, generator:'t3-arc-sector/sector-area/equation', level:3, seed:1});
+  assert.deepEqual(ids({item:{kind:'generated'}, question:sector, course}), ['arc','sector']);
 }
 assert.doesNotMatch(readFileSync(new URL('../index.html',import.meta.url),'utf8'),/practice-formulas\.js/);
 console.log('Practice references: all four courses, 18 parseable formulas, both paper styles, no archive, real fallback, worksheet, or keyword inference.');
