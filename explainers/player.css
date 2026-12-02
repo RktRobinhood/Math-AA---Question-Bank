@@ -207,3 +207,6 @@ body.watch-fullscreen-open{overflow:hidden}
 .exp-fin-field{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .25em;font-variant-numeric:tabular-nums}
 .exp-fin-field[data-active=true]{background:#cfdeed;color:#142d40}
 .exp-fin-result{font-weight:750}
+
+.exp-log-lcd-row{display:flex;justify-content:space-between;align-items:baseline;gap:.45em}
+.exp-log-lcd-row>.exp-lcd-result{flex:none}

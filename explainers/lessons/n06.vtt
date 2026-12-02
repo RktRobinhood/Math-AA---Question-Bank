@@ -1,0 +1,149 @@
+WEBVTT
+
+N06-01-1
+00:00:00.000 --> 00:00:05.600
+The fraction in an exponent is a pair of instructions. The bottom
+
+N06-01-2
+00:00:05.600 --> 00:00:11.200
+says which root to take; the top says which power to raise
+
+N06-01-3
+00:00:11.200 --> 00:00:16.800
+it to. Sixteen to the three quarters is the fourth root of
+
+N06-01-4
+00:00:16.800 --> 00:00:22.400
+sixteen, cubed. Two cubed is eight. Logarithms give us another way to
+
+N06-01-5
+00:00:22.400 --> 00:00:28.000
+reorganise what a power is doing.
+
+N06-02-1
+00:00:34.000 --> 00:00:41.800
+With the same base, a product becomes a sum, a quotient becomes
+
+N06-02-2
+00:00:41.800 --> 00:00:49.600
+a difference, and a power comes out in front. The arguments must
+
+N06-02-3
+00:00:49.600 --> 00:00:57.400
+be positive. Notice where the addition is. It is outside the logarithms.
+
+N06-02-4
+00:00:57.400 --> 00:01:05.200
+A sum inside a logarithm does not split into two logs. Later
+
+N06-02-5
+00:01:05.200 --> 00:01:13.000
+we will change base by dividing two logs with a common base.
+
+N06-03-1
+00:01:25.000 --> 00:01:31.400
+Solve log base two of x plus three, plus log base two
+
+N06-03-2
+00:01:31.400 --> 00:01:37.800
+of x minus one, equals five. Start with the domain, not the
+
+N06-03-3
+00:01:37.800 --> 00:01:44.200
+algebra. Both arguments must be positive, so x is greater than one.
+
+N06-03-4
+00:01:44.200 --> 00:01:50.600
+Combine the two logs into a product, then translate the single logarithm
+
+N06-03-5
+00:01:50.600 --> 00:01:57.000
+into a power equation. The product is thirty-two.
+
+N06-04-1
+00:02:05.000 --> 00:02:11.500
+Expand and move everything to one side. The quadratic factors into x
+
+N06-04-2
+00:02:11.500 --> 00:02:18.000
+plus seven times x minus five. The candidates are negative seven and
+
+N06-04-3
+00:02:18.000 --> 00:02:24.500
+five. Negative seven violates the original domain, since it makes both log
+
+N06-04-4
+00:02:24.500 --> 00:02:31.000
+arguments negative. Only five survives.
+
+N06-05-1
+00:02:40.000 --> 00:02:46.000
+Your turn. Solve three to the power two x plus one equals
+
+N06-05-2
+00:02:46.000 --> 00:02:52.000
+five to the power x minus two. Give an exact expression in
+
+N06-05-3
+00:02:52.000 --> 00:02:58.000
+natural logarithms. The bases do not match, so try an operation that
+
+N06-05-4
+00:02:58.000 --> 00:03:04.000
+lets you bring both exponents down.
+
+N06-07-1
+00:03:57.000 --> 00:04:05.000
+Natural logs bring the two exponents down. Expand. Put both x terms
+
+N06-07-2
+00:04:05.000 --> 00:04:13.000
+on the left, then factor out x. The right side is negative
+
+N06-07-3
+00:04:13.000 --> 00:04:21.000
+two ln five minus ln three. Divide by two ln three minus
+
+N06-07-4
+00:04:21.000 --> 00:04:29.000
+ln five. Combining the logs gives negative ln seventy-five divided by ln
+
+N06-07-5
+00:04:29.000 --> 00:04:37.000
+nine fifths. Exact means leave the logarithms there.
+
+N06-08-1
+00:04:49.000 --> 00:04:54.333
+For a change of base, divide the natural log of seven by
+
+N06-08-2
+00:04:54.333 --> 00:04:59.667
+the natural log of two. It is about two point eight zero
+
+N06-08-3
+00:04:59.667 --> 00:05:05.000
+seven. That makes sense: two squared is four and two cubed is
+
+N06-08-4
+00:05:05.000 --> 00:05:10.333
+eight. For our equation, negative seven point three five is a useful
+
+N06-08-5
+00:05:10.333 --> 00:05:15.667
+decimal check, but keep the exact logarithmic answer when the question asks
+
+N06-08-6
+00:05:15.667 --> 00:05:21.000
+for it.
+
+N06-09-1
+00:05:31.000 --> 00:05:37.000
+Logarithms work with products and powers, not sums. Check that the original
+
+N06-09-2
+00:05:37.000 --> 00:05:43.000
+arguments are positive. When the unknown is in an exponent, a log
+
+N06-09-3
+00:05:43.000 --> 00:05:49.000
+can bring it down where you can work with it.
