@@ -1238,7 +1238,7 @@
     build({ rng }) {
       const qq = rng.int(1, 2), p = rng.nonzero(-2, 2), r = rng.nonzero(-3, 3), x0 = rng.int(-2, 2), y0 = rng.int(-2, 2), rhs = expr([[p, "x"], [-qq, "y"], [r, ""]]);
       const mQ = Q(p, qq), bQ = Q(r * qq - p, qq * qq), f = (x, y) => p * x - qq * y + r;
-      return { params: { p, qq, r, x0, y0 }, stem: `The diagram shows the slope field of the differential equation $${DE("y", "x")} = ${rhs}$.`, graph: slopeField((x, y) => Math.max(-9, Math.min(9, f(x, y))), [-3, 3], [-3, 3], "A slope field whose horizontal segments lie along a straight line"), parts: [
+      return { params: { p, qq, r, x0, y0 }, stem: `The diagram shows the slope field of the differential equation $${DE("y", "x")} = ${rhs}$.`, graph: slopeField(f, [-3, 3], [-3, 3], "A slope field whose horizontal segments lie along a straight line"), parts: [
         P(`Find the gradient at the point $${fmt.point(x0, y0)}$.`, 1, ans.int(f(x0, y0)), [`Substitute $x = ${x0}$ and $y = ${y0}$ into $${rhs}$: the gradient is $${f(x0, y0)}$.`]),
         P("The points at which the gradient is zero lie on a straight line. Find the $y$-intercept of this line.", 2, ans.frac(r, qq), [`$${rhs} = 0$ gives $y = ${expr([[Q(p, qq), "x"], [Q(r, qq), ""]])}$.`, `Its $y$-intercept is $${frac(r, qq)}$.`]),
         P("One solution curve is a straight line, $y = mx + b$. Find the value of $m$.", 2, ans.frac(mQ.n, mQ.d), [`Substitute $y = mx + b$, for which $${DE("y", "x")} = m$: $m = ${coef(p, "x")} - ${qq === 1 ? "" : qq}(mx + b) ${signed(r)}$ for every $x$.`, `The terms in $x$ must cancel: $${p} - ${coef(qq, "m")} = 0$, so $m = ${frac(mQ.n, mQ.d)}$.`]),

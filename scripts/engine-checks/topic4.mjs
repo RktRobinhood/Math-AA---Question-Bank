@@ -126,6 +126,8 @@ export default {
   },
   "t4-cumulative-frequency/median-from-graph/graph": (q, T) => {
     const g = cfRead(q, T), s = q.params.sit;
+    const count = q.parts[1];
+    T.require(count.prompt.includes(`at most $${s.xs[s.ic]}$`) && count.working.join(" ").includes("at or below"), "the count includes the stated upper endpoint");
     return { a: g.inv(g.n / 2), b: g.at(s.xs[s.ic]) };
   },
   "t4-cumulative-frequency/iqr-from-graph/graph": (q, T) => {
@@ -135,6 +137,9 @@ export default {
   "t4-cumulative-frequency/cutoff-top/graph": (q, T) => {
     const g = cfRead(q, T), s = q.params.sit, k = Number(/\$(\d+)\$/.exec(q.parts[2].prompt)[1]);
     T.require(s.ia < s.ib && k > 0 && k < g.n / 2, "the interval is not empty and the top group is less than half");
+    const [, interval, cutoff] = q.parts;
+    T.require(interval.prompt.includes(`greater than $${s.xs[s.ia]}$`) && interval.prompt.includes(`no greater than $${s.xs[s.ib]}$`), "the interval excludes its lower endpoint and includes its upper endpoint");
+    T.require(/estimate the .+ cut-off/.test(cutoff.prompt) && cutoff.working.join(" ").includes("at or below"), "the inverse reading estimates the boundary, with the top group above it");
     return { a: g.inv(g.n / 4), b: g.at(s.xs[s.ib]) - g.at(s.xs[s.ia]), c: g.inv(g.n - k) };
   },
   "t4-box-plot/read-median/graph": (q, T) => { const f = boxRead(q.graph, T); return { a: f[2], b: f[3] }; },

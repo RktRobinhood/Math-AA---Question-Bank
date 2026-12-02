@@ -330,9 +330,9 @@
           `It is the temperature of the surroundings: the temperature ${up} towards $${degC(s.c)}$ and gets closer and closer to it.`])] };
     } });
 
-  const SINE = [{ what: "The depth of water in a harbour, $h$ metres,", t: "hours after midnight", unit: "m", bs: [30], a: [8, 24], d: [35, 60], k: 10, q: "depth of the water", T: "hours", per: "a high tide and the next high tide" },
-    { what: "The height above the ground, $h$ metres, of a seat on a big wheel", t: "seconds after it passes the level of the axle on the way up", unit: "m", bs: [6, 8, 9, 10, 12], a: [60, 250], d: [70, 270], k: 10, q: "height of the seat", T: "seconds", per: "one complete turn" },
-    { what: "The temperature in a greenhouse, $h$ degrees Celsius,", t: "hours after the heating is switched on", unit: "degrees", bs: [15], a: [30, 90], d: [160, 240], k: 10, q: "temperature", T: "hours", per: "one maximum and the next" }];
+  const SINE = [{ what: "The depth of water in a harbour, $h$ metres,", t: "hours after midnight", unit: "m", bs: [30], a: [8, 24], d: [35, 60], k: 10, q: "depth of the water", T: "hours", periodText: "The time from one high tide to the next is" },
+    { what: "The height above the ground, $h$ metres, of a seat on a big wheel", t: "seconds after it passes the level of the axle on the way up", unit: "m", bs: [6, 8, 9, 10, 12], a: [60, 250], d: [70, 270], k: 10, q: "height of the seat", T: "seconds", periodText: "One complete turn takes" },
+    { what: "The temperature in a greenhouse, $h$ degrees Celsius,", t: "hours after the heating is switched on", unit: "degrees", bs: [15], a: [30, 90], d: [160, 240], k: 10, q: "temperature", T: "hours", periodText: "The time from one temperature maximum to the next is" }];
   function sineSit(rng) {
     let c, a, d, b;
     do { c = rng.pick(SINE); a = rng.int(c.a[0], c.a[1]) / c.k; d = rng.int(c.d[0], c.d[1]) / c.k; b = rng.pick(c.bs); } while (d - a < 0.4 || Number.isInteger(a));
@@ -355,12 +355,12 @@
   reg({ ...SIN, unknown: "build-from-max-min-period", representation: "words", levels: [4], skills: ["AI-SL2.5.sinusoidal-model"], title: "Build a sinusoidal model from its maximum, minimum and period",
     build({ sit: s }) {
       const c = SINE[s.ci], mx = Number((s.d + s.a).toFixed(1)), mn = Number((s.d - s.a).toFixed(1)), t1 = Math.asin((s.level - s.d) / s.a) * 180 / Math.PI / s.b;
-      return { params: { mx, mn, period: s.period, t0: s.t0, level: s.level }, stem: `${c.what} is modelled by $h(t) = a\\sin(bt^\\circ) + d$, where $t$ is the time in ${c.t} and $a$ and $b$ are positive. The maximum ${c.q} is $${num(mx)}$, the minimum is $${num(mn)}$, and the time between ${c.per} is $${num(s.period)}$ ${c.T}.`, parts: [
+      return { params: { context: s.ci, mx, mn, period: s.period, t0: s.t0, level: s.level }, stem: `${c.what} is modelled by $h(t) = a\\sin(bt^\\circ) + d$, where $t$ is the time in ${c.t} and $a$ and $b$ are positive. The maximum ${c.q} is $${num(mx)}$, the minimum is $${num(mn)}$, and $t \\ge 0$. ${c.periodText} $${num(s.period)}$ ${c.T}.`, parts: [
         P("Find the value of $a$.", 1, ans.dec(s.a), [`The amplitude is half the difference between the maximum and the minimum: $a = \\dfrac{${num(mx)} - ${num(mn)}}{2} = ${num(s.a)}$`]),
         P("Find the value of $d$.", 1, ans.dec(s.d), [`The principal axis is halfway between them: $d = \\dfrac{${num(mx)} + ${num(mn)}}{2} = ${num(s.d)}$`]),
         P("Find the value of $b$.", 2, ans.int(s.b), [`The period is $${num(s.period)}$, and the period of $\\sin(bt^\\circ)$ is $\\dfrac{360}{b}$.`, `$b = \\dfrac{360}{${num(s.period)}} = ${s.b}$`]),
         P(`Find the ${c.q} when $t = ${s.t0}$.`, 1, ans.sf(sineAt(s, s.t0)), [`$h(${s.t0}) = ${num(s.a)}\\sin(${s.b * s.t0}^\\circ) + ${num(s.d)} = ${sf(sineAt(s, s.t0))}$`]),
-        P(`Find the first value of $t$ for which the ${c.q} is $${num(s.level)}$.`, 2, ans.sf(t1), [`Solve $${sineModel(s)} = ${num(s.level)}$ with the GDC (degree mode), taking the first intersection of the graph with the line $y = ${num(s.level)}$.`, `$t = ${sf(t1)}$`])] };
+        P(`Find the first value of $t$ for which the ${c.q} is $${num(s.level)}$.`, 2, ans.sf(t1), [`Solve $${sineModel(s)} = ${num(s.level)}$ with the GDC (degree mode), taking the first intersection of the graph with $y = ${num(s.level)}$ for $t \\ge 0$.`, `$t = ${sf(t1)}$`])] };
     } });
 
   const VAR = [{ stem: "The time, $T$ hours, taken to fill a tank varies inversely with the rate, $r$ litres per minute, at which water is pumped in", y: "T", x: "r", n: -1, xs: [20, 25, 40, 50, 80], ys: [6, 8, 9, 12, 15], yu: "hours", xu: "litres per minute" },
@@ -687,11 +687,20 @@
     build({ rng }) {
       let r, th, g;
       do { th = rng.pick([30, 40, 45, 60, 72, 90, 120, 135, 150]); r = rng.pick([2, 3, 4, 5, 6, 8, 9, 10, 12]); g = sectorFig(r, th, { radius: `${r} cm` }); } while ((r * th) % 90 !== 0 || (r * r * th) % 180 !== 0 || !figOk(g));
-      const s = { r, th }, arcT = fmt.piFrac(r * th, 180), areaT = fmt.piFrac(r * r * th, 360), fr = frac(th, 360);
-      return { params: { r, th }, stem: `${secStem(s)} Give each answer as an exact multiple of $\\pi$, or in terms of $\\pi$.`, graph: g, parts: [
-        P("Find the length of the arc $\\mathrm{AB}$, in centimetres.", 2, ans.exact(arcOf(s), arcT), [`The sector is $\\dfrac{${th}}{360} = ${fr}$ of the circle.`, `Arc length $= ${fr} \\times 2\\pi${br(r)} = ${arcT}$`]),
-        P("Find the area of the sector, in $\\text{cm}^{2}$.", 2, ans.exact(areaOf(s), areaT), [`Area $= ${fr} \\times \\pi${br(r)}^{2}$`, `Area $= ${areaT}$`]),
-        P("Find the perimeter of the sector, in centimetres.", 1, ans.exact(arcOf(s) + 2 * r, `${2 * r} + ${arcT}`), [`Add the two radii to the arc: $${2 * r} + ${arcT}$`])] };
+      const arcT = fmt.piFrac(r * th, 180), areaT = fmt.piFrac(r * r * th, 360), fr = frac(th, 360);
+      const boundary = (n) => (n ? n + " + " : "") + arcT;
+      const option = (n, why) => ({ text: m(boundary(n)), value: n, why });
+      return { params: { r, th }, stem: secStem({ r, th }), graph: g, parts: [
+        P("The arc length is $k\\pi$ centimetres. Find the exact value of $k$.", 2, ans.frac(r * th, 180), [
+          "The sector is $\\dfrac{" + th + "}{360} = " + fr + "$ of the circle.",
+          "Arc length $= " + fr + " \\times 2\\pi" + br(r) + " = " + arcT + "$. Enter the coefficient $" + frac(r*th,180) + "$."]),
+        P("The sector area is $m\\pi$ square centimetres. Find the exact value of $m$.", 2, ans.frac(r * r * th, 360), [
+          "Area $= " + fr + " \\times \\pi" + br(r) + "^{2} = " + areaT + "$. Enter the coefficient $" + frac(r*r*th,360) + "$."]),
+        P("Which expression gives the exact perimeter of the sector, in centimetres?", 1, ans.choice(rng, option(2*r), [
+          option(0, "The arc is only the curved part. Add both straight radii."),
+          option(r, "You have added one radius. There are two straight radii along the boundary."),
+          option(4*r, "There are two straight radii, not two diameters.")
+        ]), ["The sector boundary includes the arc and two radii, so the exact perimeter is $" + boundary(2*r) + "$ centimetres."])] };
     } });
   reg({ ...SEC, unknown: "segment-area-and-perimeter", levels: [4], skills: ["AI-SL3.4.composite-region", "AI-SL3.4.sector-area", "AI-SL3.4.arc-length"], title: "A segment: sector minus triangle, and its perimeter",
     build({ rng }) {
@@ -967,28 +976,30 @@
           why: k === "perfect" ? "That would need a coefficient of exactly one." : "Look at the sign of the coefficient and at how close it is to one or minus one." }))), [
           `$r_{s} = ${sf(rs)}$ is ${kind === "weak" ? "close to $0$" : kind === "strong-positive" ? "close to $1$" : "close to $-1$"}, so ${texts[kind].charAt(0).toLowerCase()}${texts[kind].slice(1)}`])] };
     } });
-  const RS_CRIT = { 7: 0.714, 8: 0.643, 9: 0.6, 10: 0.564 };
+  // Keep the legacy generator ID so saved learner rotation is carried forward.
   reg({ type: "t4-ai-spearman", unknown: "tied-ranks-and-significance", representation: "table", format: "value", levels: [4],
-    syllabus: ["4.10"], skills: ["AI-SL4.10.calculate-rs", "AI-SL4.10.rank-data", "AI-SL4.10.rs-test", "AI-SL4.10.compare-with-r"], title: "Spearman's coefficient with tied ranks, and what it shows",
+    syllabus: ["4.10"], skills: ["AI-SL4.10.calculate-rs", "AI-SL4.10.rank-data", "AI-SL4.10.compare-with-r"], title: "Compare Spearman and Pearson when measurements change",
     build({ rng }) {
-      const c = rng.pick(SPEAR.filter((k) => !k.neg)), n = rng.int(7, 9), crit = RS_CRIT[n];
-      let d, rs, ti, top;
-      do { d = rng.bool(0.3) ? { xs: distinctInts(rng, n, c.xs[0], c.xs[1]), ys: distinctInts(rng, n, c.ys[0], c.ys[1]) } : monotoneData(rng, n, rng.int(2, 6), false, c.xs, c.ys);
-        const order = d.ys.map((y, i) => i).sort((p, q) => d.ys[p] - d.ys[q]), k = rng.int(1, n - 3); d.ys[order[k]] = d.ys[order[k + 1]]; ti = order[k];   // make one tie, away from the largest value
-        rs = spearman(d.xs, d.ys); top = d.xs.indexOf(Math.max(...d.xs)); } while (Math.abs(rs - crit) < 0.04 || rs < 0.05 || rs > 0.995);
-      const rx = ranksOf(d.xs), ry = ranksOf(d.ys), sig = rs > crit, bigger = Math.round(Math.max(...d.xs) * 1.6);
-      const one = c.who.replace(/s$/, "");
-      const concl = { yes: `$r_{s}$ is greater than the critical value, so there is significant evidence of a positive association.`, no: `$r_{s}$ is less than the critical value, so there is not significant evidence of a positive association.`,
-        yesWrong: `$r_{s}$ is less than the critical value, so there is significant evidence of a positive association.`, noWrong: `$r_{s}$ is greater than the critical value, so there is not significant evidence of a positive association.` };
-      const right = sig ? "yes" : "no";
-      return { params: { xs: d.xs, ys: d.ys, ti, crit }, stem: `The table shows data for $${n}$ ${c.who}. Each variable is ranked, with rank $1$ for the largest value.`, table: dataTable(c, d.xs, d.ys), parts: [
+      const c = rng.pick(SPEAR.filter((k) => !k.neg)), n = rng.int(7, 9);
+      let d, rs, r, ti, top, bigger, corrected;
+      do {
+        d = rng.bool(0.3) ? { xs: distinctInts(rng, n, c.xs[0], c.xs[1]), ys: distinctInts(rng, n, c.ys[0], c.ys[1]) } : monotoneData(rng, n, rng.int(2, 6), false, c.xs, c.ys);
+        const order = d.ys.map((y, i) => i).sort((p, q) => d.ys[p] - d.ys[q]), k = rng.int(1, n - 3);
+        d.ys[order[k]] = d.ys[order[k + 1]]; ti = order[k];
+        rs = spearman(d.xs, d.ys); r = pearson(d.xs, d.ys);
+        top = d.xs.indexOf(Math.max(...d.xs)); bigger = Math.round(d.xs[top] * 1.6);
+        const xs2 = d.xs.slice(); xs2[top] = bigger;
+        corrected = pearson(xs2, d.ys);
+      } while (rs < 0.05 || rs > 0.995 || Math.abs(rs - r) < 0.02 || Math.abs(corrected - r) < 0.025);
+      const rx = ranksOf(d.xs), ry = ranksOf(d.ys), one = c.who.replace(/s$/, "");
+      return { params: { xs: d.xs, ys: d.ys, ti, top, bigger }, stem: `The table shows data for $${n}$ ${c.who}. Each variable is ranked, with rank $1$ for the largest value.`, table: dataTable(c, d.xs, d.ys), parts: [
         P(`Two ${c.who} have the same ${c.sy}. Write down the rank given to each of them for this variable.`, 1, ans.dec(ry[ti]), [`The value $${num(d.ys[ti])}$ appears twice, in positions $${ry[ti] - 0.5}$ and $${ry[ti] + 0.5}$ from the largest.`, `Each gets the mean of these positions: $${num(ry[ti])}$`]),
         P("Find Spearman's rank correlation coefficient, $r_{s}$.", 2, ans.sf(rs), [rankLine(c.sx, rx), rankLine(c.sy, ry), `Enter the two lists of ranks in the GDC and find the correlation coefficient: $r_{s} = ${sf(rs)}$`]),
-        P(`For $${n}$ pairs of data, the critical value of $r_{s}$ for a test at the $5\\%$ level for a positive association is $${num(crit)}$. Which conclusion is correct?`, 2, ans.choice(rng, { text: concl[right], value: right }, ["yes", "no", "yesWrong", "noWrong"].filter((k) => k !== right).map((k) => ({ text: concl[k], value: k,
-          why: "The association is significant only when the coefficient is greater than the critical value." }))), [`$${sf(rs)} ${sig ? ">" : "<"} ${num(crit)}$`, concl[right]]),
+        P("Use technology to find Pearson's correlation coefficient, $r$, for the original paired measurements. Give your answer to three significant figures.", 2, ans.sf(r), [
+          `Use the two original measurement lists rather than their ranks: $r = ${sf(r)}$.`]),
         P(`The ${c.sx} for ${one} $\\mathrm{${LET[top]}}$ was recorded wrongly: it should be $${num(bigger)}$, not $${num(d.xs[top])}$. What happens to $r_{s}$ when this is corrected?`, 1, ans.choice(rng, { text: "It does not change.", value: "same" }, [
           { text: "It increases.", value: "up", why: "Only the ranks matter. The largest value is still the largest." }, { text: "It decreases.", value: "down", why: "Only the ranks matter. The largest value is still the largest." },
-          { text: "It becomes $1$.", value: "one", why: "The ranks do not change, so the coefficient does not change." }]), [`$${num(d.xs[top])}$ was already the largest value, and $${num(bigger)}$ is still the largest, so every rank stays the same and $r_{s}$ does not change.`])] };
+          { text: "It becomes $1$.", value: "one", why: "The ranks do not change, so the coefficient does not change." }]), [`$${num(d.xs[top])}$ was already the largest value, and $${num(bigger)}$ is still the largest, so every rank stays the same and $r_{s}$ does not change.`, `Pearson uses the measurements themselves. For these data its value changes from $${sf(r)}$ to $${sf(corrected)}$.`])] };
     } });
 
   // =====================================================================================

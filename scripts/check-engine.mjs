@@ -312,6 +312,18 @@ if (!ONLY) {
 
   test("catalogue and generators validate", () => assert(!errors.length, errors.slice(0, 3).join("; ")));
 
+  test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
+    const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
+    for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
+      assert(E.mark(question, "a", response).correct, "valid input rejected: " + response);
+    }
+    const wrong = E.mark(question, "a", "-2.4e-5");
+    assert(!wrong.correct && !wrong.invalid, "an incorrect exponent should be graded, not called invalid");
+    for (const response of ["2e3+2", "2x9^3", "2x10^(-6", "1e700", "1e-9999"]) {
+      assert(E.mark(question, "a", response).invalid, "unsupported input accepted: " + response);
+    }
+  });
+
   test("always-correct student climbs to the exam rung", () => {
     assert(withGens.length > 0, "no subtopic has generators");
     const scope = withGens.filter((c) => c.startsWith("2.")).slice(0, 4);

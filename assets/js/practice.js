@@ -553,7 +553,15 @@
   function check() {
     const q = state.question;
     const missing = q.parts.filter(p => p.answer.kind !== 'self' && (state.responses[p.label] === undefined || state.responses[p.label] === ''));
-    if (missing.length) { state.hint = `Answer part${missing.length === 1 ? '' : 's'} ${missing.map(p => `(${p.label})`).join(', ')} first, or type your best attempt.`; render(); return; }
+    if (missing.length) {
+      state.hint = `Answer part${missing.length === 1 ? '' : 's'} ${missing.map(p => `(${p.label})`).join(', ')} first, or try your best answer.`;
+      render();
+      const part = practiceContent.querySelectorAll('.qcard .ppart')[q.parts.indexOf(missing[0])];
+      const field = part?.querySelector('input, button[role="radio"]');
+      field?.setAttribute('aria-describedby', 'practice-answer-hint');
+      field?.focus();
+      return;
+    }
     state.hint = '';
     state.results = {};
     for (const p of q.parts) if (p.answer.kind !== 'self') state.results[p.label] = E.mark(q, p.label, state.responses[p.label]);
@@ -575,13 +583,14 @@
     let input = null;
     if (a.kind === 'number') {
       // These counts may be whole or fractional, but the stem never asks for rounding.
+      const acceptsRoot = E.acceptsSquareRoot(a);
       const placeholder = q.type === 't4-expected-occurrences' && !a.sigfigs
-        ? 'your answer' : a.exact ? 'exact value or 3 s.f.' : a.sigfigs ? 'to 3 s.f.' : 'your answer';
+        ? 'your answer' : E.acceptsPi(a) ? 'e.g. pi/4 or 3 s.f.' : acceptsRoot ? 'e.g. sqrt(2) or 3 s.f.' : a.exact ? 'exact value or 3 s.f.' : a.sigfigs ? 'to 3 s.f.' : 'your answer';
       input = h('div', { class: 'ans-row' },
         h('input', { class: 'input', type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', value: state.responses[p.label] || '', disabled: done,
-          placeholder, 'aria-label': `Answer to part ${p.label}`,
+          placeholder, 'aria-description': E.acceptsPi(a) ? 'Type pi or π for the pi symbol, or use a decimal to 3 significant figures.' : acceptsRoot ? 'Type sqrt(2) or √2 for a square root, or use a decimal to 3 significant figures.' : null, 'aria-label': `Answer to part ${p.label}`,
           oninput: e => { state.responses[p.label] = e.target.value; },
-          onkeydown: e => { if (e.key === 'Enter' && !done) check(); } }),
+          onkeydown: e => { if (e.key === 'Enter' && !done) { e.preventDefault(); check(); } } }),
         a.unit ? mx(a.unit) : null);
     } else if (a.kind === 'choice' || a.kind === 'graph') {
       input = h('div', { class: 'opts', role: 'radiogroup' }, ...a.options.map((o, k) => {
@@ -691,7 +700,7 @@
       q.table ? tableOf(q.table) : null,
       q.graph ? svg(q.graph) : null,
       ...q.parts.map(p => partView(q, p)),
-      state.hint ? h('div', { class: 'verdict info', text: state.hint }) : null,
+      state.hint ? h('div', { id: 'practice-answer-hint', class: 'verdict info', role: 'status', text: state.hint }) : null,
       !state.results ? h('div', { class: 'next-row' },
         h('button', { class: 'btn', type: 'button', text: q.parts.every(p => p.answer.kind === 'self') ? 'Show the worked solution' : 'Check', onclick: check }),
         h('button', { class: 'link', type: 'button', text: 'Skip', onclick: nextQuestion }),
@@ -702,6 +711,7 @@
         h('ul', null,
           h('li', { text: 'Whole numbers, decimals and negatives: 12, 0.75, -3.' }),
           h('li', { text: 'Fractions: type 3/4 or -7/2. An exact fraction is always accepted.' }),
+          h('li', { text: 'Standard form: type 2.4e-6 or 2.4 × 10^-6.' }),
           h('li', { text: 'When the box says "to 3 s.f.", round to three significant figures, for example 2.47.' }),
           h('li', { text: 'Leave out units: they are shown beside the box.' }),
           h('li', { text: 'Press Enter to check.' }))) : null,
