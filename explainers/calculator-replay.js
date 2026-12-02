@@ -5,7 +5,8 @@
  const preference='qb-calculator-watch-frame';
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const linear=cfg.kind==='linear-system', M=linear?window.CT07:window.CT01Math, Handset=window.CalculatorLessonHandset;
+   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance',
+     M=(finance?window.CT05:linear?window.CT07:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    const surface=el('div','exp-replay-grid');
    const device=el('div','lw-device exp-replay-device'), guide=el('div','exp-replay-guide');
@@ -34,11 +35,35 @@
    }
    const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);
    guide.append(steps,link);surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const frames=[linear?M.base():M.pristine('calc')];
-   cfg.replay.forEach(([,key])=>frames.push((linear?M.key:M.pressed)(frames.at(-1),key)));
+   const frames=[finance?M.start():linear?M.base():M.pristine('calc')];
+   cfg.replay.forEach(([,key])=>frames.push((finance?M.choose:linear?M.key:M.pressed)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      lcd.replaceChildren();
+     if(finance){
+       const box=el('div','exp-lin-system');
+       if(s.page==='solver'){
+         box.append(el('strong','','Finance Solver'));
+         const fields=el('div','exp-fin-fields');
+         for(const [i,name] of M.fieldNames.entries()){
+           const field=el('div','exp-fin-field');
+           field.dataset.active=String(i===s.field);
+           const isResult=i===4&&s.result;
+           field.append(el('span','',name),el('span',isResult?'exp-fin-result':'',
+             isResult?new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}).format(s.result.value):
+                      String(s.values[i]).replace('-','−')));
+           fields.append(field);
+         }
+         box.append(fields);
+       } else if(s.page==='menu'||s.page==='finance'){
+         for(const [id,title] of (s.page==='menu'?M.menu0:M.menu1)){
+           const row=el('div','exp-lin-menu',id+': '+title);
+           row.dataset.target=String(id===8||s.page==='finance');box.append(row);
+         }
+       } else box.append(el('i','exp-lcd-caret'));
+       lcd.append(box);
+       return;
+     }
      if(linear){
        const box=el('div','exp-lin-system');
        if(M.MENUS[s.page]){

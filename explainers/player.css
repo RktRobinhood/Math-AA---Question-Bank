@@ -202,3 +202,8 @@ body.watch-fullscreen-open{overflow:hidden}
 .exp-lin-menu[data-target=true],.exp-lin-equation[data-active=true]{background:#cfdeed;color:#142d40}
 .exp-lin-equation{padding-inline:.7em}
 .exp-lin-result{text-align:right;font-weight:700}
+
+.exp-fin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6em;row-gap:.1em;margin-block-start:.35em}
+.exp-fin-field{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .25em;font-variant-numeric:tabular-nums}
+.exp-fin-field[data-active=true]{background:#cfdeed;color:#142d40}
+.exp-fin-result{font-weight:750}
