@@ -591,6 +591,11 @@
      "id": "three-state",
      "asked": "A three-state Markov chain: after n steps and in the long term",
      "level": 4
+    },
+    {
+     "id": "first-visit-versus-location",
+     "asked": "Current location, whether a state has been visited, and the chance of a first visit on a specific step",
+     "level": 4
     }
    ],
    "representations": [
