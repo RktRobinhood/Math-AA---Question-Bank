@@ -105,7 +105,7 @@ add("two-overlapping-circular-sweeps","Combine two unequal segments to measure a
    R`Divide the overlap by the full smaller disk area, $${a}^{2}@pi$, and subtract the percentage from $100@%$. This gives $${s(100-portion)}@%$.`));
 });
 
-add("fraction-turn-to-degrees","Read the degrees in a proper fraction of one turn","3.4","SL3.4.arc-length",0,"words",({rng:r})=>{
+add("fraction-turn-to-degrees","Read the degrees in a proper fraction of one turn","3.4","SL3.4.convert",0,"words",({rng:r})=>{
  const d=r.pick([5,8,9,10,12,15,18,20,24]),u=r.int(1,d-1);
  return Q(R`A wheel rotates through $${Fq(u,d)}$ of one full turn.`, {u,d},
   P("How many degrees does it rotate through?",1,A.int(360*u/d),
