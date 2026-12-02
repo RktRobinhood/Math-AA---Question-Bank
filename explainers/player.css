@@ -215,3 +215,5 @@ body.watch-fullscreen-open{overflow:hidden}
 .exp-matrix-cells span{padding:.10em .13em}
 .exp-matrix-cells span[data-active="true"]{background:#d0def0}
 .exp-matrix-result{margin-inline-start:auto;font-weight:700}
+
+.exp-replay-graph{display:block;width:100%;height:100%;object-fit:contain;background:#fff}

@@ -9,7 +9,7 @@
  window.ExplainerPaletteKey=paletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', matrixDiagonal=cfg.kind==='matrix-diagonal', matrix=cfg.kind==='matrix'||matrixDiagonal,
+   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', graph=cfg.kind==='trace'||isIntersection, matrixDiagonal=cfg.kind==='matrix-diagonal', matrix=cfg.kind==='matrix'||matrixDiagonal,
      M=(finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    const surface=el('div','exp-replay-grid');
@@ -17,7 +17,12 @@
    const framing=el('div','exp-replay-frames');framing.setAttribute('role','group');framing.setAttribute('aria-label','Calculator framing');
    const screen=el('div','exp-replay-screen');screen.setAttribute('aria-label','Recreated TI-Nspire Calculator screen');
    const status=el('div','exp-replay-status',complex?'Calculator · RAD':'1.1   Calculator'), lcd=el('div','exp-replay-lcd');
-   screen.append(status,lcd);device.append(screen);
+   let graphSurface;
+   if(graph){
+     const paint=el('canvas','exp-replay-graph');paint.width=640;paint.height=480;paint.setAttribute('aria-hidden','true');
+     graphSurface=(isIntersection?window.CT11Screen:window.CT09Screen).screen(paint);screen.append(paint);
+   }else screen.append(status,lcd);
+   device.append(screen);
    const handset=Handset.mount(device,{screen,label:'TI-Nspire CX II-T Calculator',interactive:false});
    let mode='screen';try{if(localStorage.getItem(preference)==='full')mode='full';}catch{}
    const buttons=['screen','full'].map((value,i)=>{
@@ -40,11 +45,14 @@
    guide.append(steps);
    if(cfg.path){const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);guide.append(link);}
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,frames=[matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[graph?TR.initial():matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
-   cfg.replay.forEach(([,key])=>frames.push((matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
+   cfg.replay.forEach(([,key])=>frames.push((graph?TR.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
+     if(graph){
+       graphSurface.draw(s);screen.setAttribute('aria-label',TR.label(s));return;
+     }
      lcd.replaceChildren();
      if(matrix){
        const box=el('div','exp-lin-system');
