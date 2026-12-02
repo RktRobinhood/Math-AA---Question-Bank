@@ -19,5 +19,17 @@
     if(!id || !isDedicated(id) || example!=='demo')return null;
     return route(id)+fixtureQueries[id];
   }
-  host.CalculatorLessonLinks=Object.freeze({skillId,isDedicated,lessonHref,tryHref});
+  function publishedHref(code, mode, course) {
+    const id=skillId(code);
+    if(!id || !['http:','https:'].includes(host.location?.protocol))return null;
+    const validCourse=['aa-sl','aa-hl','ai-sl','ai-hl'].includes(course)?course:null;
+    const scope=host.CALCULATOR_COURSE_SCOPE?.skills?.[id]?.scoped?.[validCourse];
+    const path=scope?.path||host.HANDHELD_CATALOG_ROUTES?.skills?.[id]?.path;
+    // Bookmarks can resolve only to a published local document; never forward arbitrary parameters.
+    if(typeof path!=='string'||!/^(?:[a-z][a-z0-9-]*\/)?index\.html$/.test(path))return null;
+    const params=new URLSearchParams(mode==='try'?(fixtureQueries[id]||'mode=try'):'');
+    if(validCourse)params.set('course',validCourse);
+    return path+(params.size?'?'+params:'');
+  }
+  host.CalculatorLessonLinks=Object.freeze({skillId,isDedicated,lessonHref,tryHref,publishedHref});
 })(typeof window==='undefined'?globalThis:window);

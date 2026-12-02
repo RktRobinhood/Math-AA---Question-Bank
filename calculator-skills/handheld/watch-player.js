@@ -62,10 +62,11 @@
       if(e.key==='Escape'&&fallback){e.preventDefault();exit();return;}
       if(!active()||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.defaultPrevented)return;
       const target=e.target, key=e.key.toLowerCase(), inside=player.contains(target);
-      if(target!==document.body&&!inside)return;
+      // Do not take Space/arrow navigation or start narration while the page, rather than the player, has focus.
+      if(!inside)return;
       const interactive=target.closest?.('button,a,input,textarea,select,summary,[contenteditable]');
       const arrow=key==='arrowleft'||key==='arrowright';
-      if(interactive&&!((target===seek&&arrow)||([play,expand,seek].includes(target)&&['f','j','l','k'].includes(key))))return;
+      if(interactive&&!(((target===seek||target===play)&&arrow)||([play,expand,seek].includes(target)&&['f','j','l','k'].includes(key))))return;
       if(arrow){e.preventDefault();jump((key==='arrowleft'?-1:1)*(target===seek?1:5));}
       else if(key==='k'||key===' '){e.preventDefault();toggle();}
       else if(key==='j'||key==='l'){e.preventDefault();jump(key==='j'?-10:10);}

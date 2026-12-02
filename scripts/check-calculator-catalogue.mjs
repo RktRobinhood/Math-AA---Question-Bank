@@ -101,6 +101,25 @@ const context={window:{}};
 vm.runInNewContext(read('calculator-skills/handheld-catalog-routes.js'),context);
 const registry=context.window.HANDHELD_CATALOG_ROUTES;
 assert.deepEqual(Object.keys(registry.skills),[...sourceRows]);
+const aliasWindow={location:{protocol:'https:'},HANDHELD_CATALOG_ROUTES:registry,
+ CALCULATOR_COURSE_SCOPE:{skills}};
+vm.runInNewContext(read('calculator-skills/guide-links.js'),{window:aliasWindow,URLSearchParams});
+const bookmarks=aliasWindow.CalculatorLessonLinks;
+for(const id of sourceRows){
+ const path=registry.skills[id].path;
+ assert.equal(bookmarks.publishedHref(id,'watch'),path,id+' bookmark');
+ assert.equal(new URL(bookmarks.publishedHref(id,'try'),base).searchParams.get('mode'),'try',id+' Try bookmark');
+ assert(fs.existsSync(new URL('calculator-skills/'+path,base)),id+' existing destination');
+}
+assert.equal(bookmarks.publishedHref('ct03','watch','ai-sl'),'counting-ai/index.html?course=ai-sl');
+assert.equal(bookmarks.publishedHref('CT06','try','aa-sl'),'solve/index.html?mode=try&example=demo&course=aa-sl');
+assert.equal(bookmarks.publishedHref('CT12','try'),'index.html?mode=try&example=demo');
+assert.equal(bookmarks.publishedHref('CT38','try'),'binomial/index.html?case=binomial-demo&mode=try');
+assert.equal(bookmarks.publishedHref('https://example.com','watch'),null);
+assert.equal(bookmarks.publishedHref('CT00','try'),null);
+aliasWindow.location.protocol='file:';
+assert.equal(bookmarks.publishedHref('CT01','watch'),null,'preserve the offline guide');
+
 const paths=new Set();
 for(const [id,rows] of Object.entries(registry.companions)){
  for(const row of rows){

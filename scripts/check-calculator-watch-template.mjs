@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 const require=createRequire(import.meta.url);
 const {validate,stateAt,normalizeSeekTime}=require('../calculator-skills/handheld/watch-lesson.js');
 require('../calculator-skills/handheld/hold-timeline.js');
@@ -58,3 +60,41 @@ const outOfOrder=structuredClone(measured);
 outOfOrder.beats[0].keys.push(outOfOrder.beats[0].keys.shift());
 assert.throws(()=>validate(outOfOrder),/invalid physical key/);
 console.log('Watch template: ordered chapter/action validation, deterministic seek, pause remapping, and invalid data guards pass.');
+
+// The document listener must leave ordinary page navigation alone before focus enters Watch.
+{
+ const handlers=new Map(), actions=[];
+ const mock=(inside,interactive=false)=>({
+   inside, closest:()=>interactive?{}:null,
+   addEventListener(){}, setAttribute(){},
+ });
+ const stage=mock(true), body=mock(false), play=mock(true,true), unset={};
+ Object.assign(stage,{contains:t=>t?.inside===true});
+ play.click=()=>actions.push('toggle');
+ const seek=Object.assign(mock(true,true),{min:'0',max:'20',value:'10',dispatchEvent:()=>actions.push('seek')});
+ const window={};
+ const document={body,addEventListener:(key,handler)=>handlers.set(key,handler)};
+ runInNewContext(readFileSync(new URL('../calculator-skills/handheld/watch-player.js',import.meta.url),'utf8'),
+   {window,document,matchMedia:()=>({matches:false}),Event});
+ const player=window.CalculatorWatchPlayer;
+ let active=true;
+ player.mount({player:stage,surface:mock(true),play,seek,expand:mock(true,true),feedback:unset,active:()=>active});
+ const key=(target,key,extra={})=>{
+   let stopped=false;
+   handlers.get('keydown')({target,key,preventDefault:()=>{stopped=true;},...extra});
+   return stopped;
+ };
+ for(const outside of [body,mock(false,true)]){
+   for(const k of [' ','ArrowRight','f','k','j','l'])assert.equal(key(outside,k),false);
+ }
+ assert.deepEqual(actions,[]);
+ assert.equal(key(stage,'ArrowRight'),true);assert.equal(seek.value,'15');
+ assert.equal(key(play,'ArrowLeft'),true);assert.equal(seek.value,'10');
+ assert.equal(key(seek,'ArrowRight'),true);assert.equal(seek.value,'11');
+ assert.equal(key(stage,' '),true);assert.equal(actions.at(-1),'toggle');
+ assert.equal(key(play,' ',{}),false,'native button activation handles space');
+ assert.equal(key(mock(true,true),'ArrowRight'),false,'other controls keep their own arrows');
+ assert.equal(key(stage,'ArrowRight',{ctrlKey:true}),false);
+ active=false;assert.equal(key(stage,'k'),false,'Try does not intercept Watch shortcuts');
+ console.log('Watch keyboard scope: ordinary navigation, focused seek/play, and Try isolation pass.');
+}
