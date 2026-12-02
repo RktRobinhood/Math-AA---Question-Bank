@@ -1,0 +1,117 @@
+WEBVTT
+
+N12-01-1
+00:00:00.000 --> 00:00:06.750
+At a school concert you know how many tickets were sold and
+
+N12-01-2
+00:00:06.750 --> 00:00:13.500
+how much money came in. Either fact alone gives many possibilities. The
+
+N12-01-3
+00:00:13.500 --> 00:00:20.250
+answer has to satisfy both facts. Technology can find that point, once
+
+N12-01-4
+00:00:20.250 --> 00:00:27.000
+you write the two equations.
+
+N12-02-1
+00:00:33.000 --> 00:00:41.500
+Use a simultaneous-equation solver for a system. Decide what x and y
+
+N12-02-2
+00:00:41.500 --> 00:00:50.000
+mean before entering anything, and keep that order. A polynomial equation asks
+
+N12-02-3
+00:00:50.000 --> 00:00:58.500
+for roots. Move everything to one side first. A graph may show
+
+N12-02-4
+00:00:58.500 --> 00:01:07.000
+those roots, but only if the viewing window includes them.
+
+N12-03-1
+00:01:16.000 --> 00:01:23.167
+There are thirty tickets. An adult ticket costs eight dollars and a
+
+N12-03-2
+00:01:23.167 --> 00:01:30.333
+child ticket costs five. The total is one hundred ninety-eight dollars. Let
+
+N12-03-3
+00:01:30.333 --> 00:01:37.500
+x be adult tickets, and y child tickets. Enter x plus y
+
+N12-03-4
+00:01:37.500 --> 00:01:44.667
+equals thirty, and eight x plus five y equals one hundred ninety-eight.
+
+N12-03-5
+00:01:44.667 --> 00:01:51.833
+The solver gives sixteen adults and fourteen children. Check that the counts
+
+N12-03-6
+00:01:51.833 --> 00:01:59.000
+are whole and that both original equations agree.
+
+N12-04-1
+00:02:10.000 --> 00:02:17.667
+Now find all the real solutions of this cubic. Use technology, but
+
+N12-04-2
+00:02:17.667 --> 00:02:25.333
+first ask how many distinct real roots a cubic can have at
+
+N12-04-3
+00:02:25.333 --> 00:02:33.000
+most. A graph can help you decide where to look.
+
+N12-06-1
+00:03:11.000 --> 00:03:19.500
+The roots are one, two, and three. Check by substitution or factorization:
+
+N12-06-2
+00:03:19.500 --> 00:03:28.000
+x minus one, x minus two, times x minus three. If your
+
+N12-06-3
+00:03:28.000 --> 00:03:36.500
+graph only showed one root, check the window. A root outside the
+
+N12-06-4
+00:03:36.500 --> 00:03:45.000
+part of the graph you can see is still a root.
+
+N12-07-1
+00:03:55.000 --> 00:04:01.800
+On the non-CAS calculator, use Menu, three for Algebra, three for Polynomial
+
+N12-07-2
+00:04:01.800 --> 00:04:08.600
+Tools, and one for Find Roots. Choose degree three and real roots.
+
+N12-07-3
+00:04:08.600 --> 00:04:15.400
+Enter one, negative six, eleven and negative six in descending order. Confirm
+
+N12-07-4
+00:04:15.400 --> 00:04:22.200
+and solve. If you graph instead, find each zero in its own
+
+N12-07-5
+00:04:22.200 --> 00:04:29.000
+bracket. Write the equation and all the solutions, not just a screenshot.
+
+N12-08-1
+00:04:41.000 --> 00:04:46.000
+Technology solves the equations you enter, not the problem you meant to
+
+N12-08-2
+00:04:46.000 --> 00:04:51.000
+enter. Write your model, solve it, then check whether the answer fits
+
+N12-08-3
+00:04:51.000 --> 00:04:56.000
+the original context.

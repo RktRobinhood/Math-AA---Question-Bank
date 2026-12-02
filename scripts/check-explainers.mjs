@@ -187,6 +187,71 @@ for(const [id,value,field] of [['loan','-1347.36',3],['balance','-179707.26',4],
  assert.equal(cfg.steps.flatMap(step=>step.slice(0,-1)).length,cfg.replay.length);
 }
 assert.equal(loan.beats.filter(b=>typeof b.calculator==='string').length,3);
+const {ExplainerPolynomialReplay:poly}=await import('../explainers/polynomial-replay.mjs');
+const systems=lessons.N12;
+assert.equal(systems.beats.filter(b=>b.spoken).length,7);
+assert.equal(systems.beats.filter(b=>b.challenge).length,1);
+assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='N12').codes),['ai-sl','ai-hl']);
+assert.equal(catalogue.find(r=>r.id==='N12').codes['ai-sl'],'1.8');
+for(const cfg of Object.values(systems.calculators))
+ assert.equal(cfg.steps.flatMap(step=>step.slice(0,-1)).length,cfg.replay.length);
+let ticket=env.CT07.base();
+for(const [,key] of systems.calculators.tickets.replay)ticket=env.CT07.key(ticket,key);
+assert.equal(ticket.last.result.kind,'unique');
+assert.equal(env.CT07.qtext(ticket.last.result.x),'16');
+assert.equal(env.CT07.qtext(ticket.last.result.y),'14');
+assert.equal(16+14,30);
+assert.equal(8*16+5*14,198);
+let ps=poly.initial();
+for(const [,key] of systems.calculators.polynomial.replay)ps=poly.step(ps,key);
+assert.equal(ps.page,'result');
+assert.deepEqual(ps.roots,[1,2,3]);
+assert.equal(poly.command(ps.values),'polyRoots(x³−6·x²+11·x−6, x)');
+assert.deepEqual(poly.allCubicReal([1,-4,5,-2]),[1,2]);
+assert.deepEqual(poly.allCubicReal([1,0,0,0]),[0]);
+assert.deepEqual(poly.allCubicReal([1,0,1,1]).map(x=>Number(x.toFixed(5))),[-.68233]);
+assert.throws(()=>poly.allCubicReal([0,1,1,1]));
+const committees=lessons.N13;
+assert.equal(committees.beats.filter(b=>b.spoken).length,7);
+assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='N13').codes),['aa-hl']);
+assert.equal(catalogue.find(r=>r.id==='N13').codes['aa-hl'],'1.10');
+assert.equal(committees.calculator.steps.flatMap(step=>step.slice(0,-1)).length,committees.calculator.replay.length);
+let counting=env.ExplainerBinomialReplay.initial();
+for(const [,key] of committees.calculator.replay)counting=env.ExplainerBinomialReplay.step(counting,key);
+assert.equal(counting.count.rows.at(-1).value,'20');
+assert.equal(counting.number.rows.at(-1).value,200);
+const choose=(n,r)=>Number(env.CT03.count(env.CT03.problem('ncr',n,r)));
+assert.equal(choose(8,3)*6,8*7*6);
+assert.equal(choose(6,3)*choose(5,2)+choose(6,4)*choose(5,1)+choose(6,5)*choose(5,0),281);
+let independent=0;
+for(let mask=0;mask<2**11;mask++){
+ const bits=mask.toString(2).padStart(11,'0');
+ if(bits.replaceAll('0','').length===5&&bits.slice(0,6).replaceAll('0','').length>=3)independent++;
+}
+assert.equal(independent,281);
+const generalized=lessons.N14;
+assert.equal(generalized.beats.filter(b=>b.spoken).length,7);
+assert.equal(generalized.beats.filter(b=>b.calculator).length,0);
+assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='N14').codes),['aa-hl']);
+assert.equal(catalogue.find(r=>r.id==='N14').codes['aa-hl'],'1.10');
+const coefficient=(p,k)=>Array.from({length:k},(_,j)=>(p-j)/(j+1)).reduce((prod,x)=>prod*x,1);
+assert.deepEqual([0,1,2].map(k=>coefficient(-.5,k)*(-.25)**k/2),[.5,1/16,3/256]);
+const trunc=[0,1,2,3].map(k=>coefficient(-1,k)*2**k);
+assert.deepEqual(trunc,[1,-2,4,-8]);
+assert.deepEqual(Array.from({length:5},(_,k)=>(trunc[k]??0)+2*(trunc[k-1]??0)),[1,0,0,0,-16]);
+assert.deepEqual([-.5,-.49,0,.49,.5].map(x=>Math.abs(2*x)<1),[false,true,true,true,false]);
+const partial=lessons.N15;
+assert.equal(partial.beats.filter(b=>b.spoken).length,6);
+assert.equal(partial.beats.filter(b=>b.calculator).length,0);
+assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='N15').codes),['aa-hl']);
+assert.equal(catalogue.find(r=>r.id==='N15').codes['aa-hl'],'1.11');
+for(const x of [-10,-2,-1,0,1,1.5,2,9]){
+ assert.ok(Math.abs((8*(2*x-3)+19*(x+1))/5-(7*x-1))<1e-12);
+ assert.equal(3*(x+2)+2*(x-1),5*x+4);
+ assert.equal((x-1)+2*(x+1),3*x+1);
+ if(x!==-1&&x!==1.5)assert.ok(Math.abs(8/5/(x+1)+19/5/(2*x-3)-(7*x-1)/((x+1)*(2*x-3)))<1e-12);
+ if(x!==1&&x!==-2)assert.ok(Math.abs(3/(x-1)+2/(x+2)-(5*x+4)/((x-1)*(x+2)))<1e-12);
+}
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
