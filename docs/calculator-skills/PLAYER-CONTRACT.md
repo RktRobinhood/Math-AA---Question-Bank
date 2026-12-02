@@ -58,6 +58,6 @@ move to shared pieces in verified batches without changing their audio or maths.
 Check the published catalogue entry, direct Watch and linked Try on a small
 phone, a short laptop, and a roomy desktop. Test change of framing while
 playing, persistence after reload, captions with the densest keys, seek and
-fullscreen, unsolicited focus/keyboard shortcuts, return from an unfinished
-Try, and failure without audio. `node scripts/check-calculator-shell.mjs`
+fullscreen, keyboard scope, return from an unfinished
+Try, and failure without audio. Playback shortcuts apply only while the player has focus; before the student enters it, Space and navigation keys keep their ordinary page behavior. `node scripts/check-calculator-shell.mjs`
 guards banner presence; it does not substitute for a browser review.

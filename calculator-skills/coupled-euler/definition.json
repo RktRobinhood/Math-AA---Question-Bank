@@ -470,7 +470,7 @@
       "end": 70.586,
       "hold": 1.7,
       "spoken": "Read the phase samples in arrow order. Neither axis is time. Exit Focus if needed to see the sketch below.",
-      "coach": "(1, 0) → (1, −0.5) → (0.875, −0.875). Approximate, not exact.",
+      "coach": "Exit fullscreen (Focus) to follow the arrows in the sketch below.",
       "keys": []
     },
     {

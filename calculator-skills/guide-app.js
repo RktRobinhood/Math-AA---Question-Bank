@@ -3,6 +3,9 @@
   const $=id=>document.getElementById(id);
   const param=new URLSearchParams(location.search);
   const id=CalculatorLessonLinks.skillId(param.get('id'));
+  const course=param.get('course')||window.QB_COURSE?.get();
+  const published=CalculatorLessonLinks.publishedHref(id,param.get('mode'),course);
+  if(published){location.replace(published);return;}
   const data=Array.isArray(window.CALCULATOR_LESSONS)?window.CALCULATOR_LESSONS:[];
   const lesson=data.find(l=>l.id===id);
   if(id && CalculatorLessonLinks.isDedicated(id)){

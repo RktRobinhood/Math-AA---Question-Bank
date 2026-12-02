@@ -13,6 +13,8 @@ Tracker: [audio rollout #48](https://github.com/RktRobinhood/Math-AA---Question-
 | missing / repair | An established recording is absent or a legacy attachment needs review. Recover the approved take or investigate before recording. |
 | stale / repair | A binding, script, audio hash or decode is invalid, or a loose MP3 needs review. Investigate; do not overwrite. |
 
+The tracker links to earlier rollout batches. If a tracker count or list differs from the current checkout's `generationQueue`, use the machine-readable output for the exact checkout instead. The queue includes listed student lessons and separately listed companions, such as [the numerical second-derivative lesson](../second-derivative/index.html). It excludes unlisted previews, including [recurring loan payments](../recurring-loan-payments/index.html); do not infer recording approval for a preview.
+
 A nonempty attention list exits 1 but still emits valid JSON with affected routes and reasons. Stop if your intended ID is in attention. The queue uses the existing [legacy recording manifest](manifest.json) and [template Watch handoffs](template-watch/manifest.json), not a separately maintained list. Their baseline counts and draft designations are historical. **Migrating a player does not mean new audio is needed.**
 
 ## Record and attach a queued take
