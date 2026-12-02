@@ -1,0 +1,33 @@
+window.QB_EXPLAINERS.lessons.N17={
+ title:'De Moivre and complex roots',duration:296,board:'pen',
+ audio:{status:'pending',clipDirectory:'audio/n17/',clips:{}},
+ beats:[
+  {id:'N17-01',at:0,voiceEnd:24,name:'Run the rotation backward',heading:'Which arrows reach the target?',mark:'HOOK',
+   visual:'rotate-to-target',diagramEnd:18,write:[[4,9]],lines:[['m','z^3=w']],
+   spoken:'Multiplying by a complex number stretches and turns an arrow. Cubing repeats that turn. Solving z cubed equals w asks the reverse question: which starting arrows, when cubed, land at w? More than one arrow can get there.'},
+  {id:'N17-02',at:31,voiceEnd:73,name:'De Moivre’s theorem',heading:'Keep the full turns.',mark:'METHOD',
+   write:[[4,11],[17,11],[29,7]],
+   lines:[['m','(re^{i\\theta})^n=r^ne^{in\\theta}'],['m','z_k=R^{1/n}e^{i(\\phi+2\\pi k)/n}'],['m','k=0,1,\\ldots,n-1']],
+   spoken:'For a power, raise the modulus and multiply the argument. For roots of a nonzero complex number, divide the angle, but add the full turns before you divide. Zero through n minus one gives all n different roots. They are equally spaced, each two pi over n apart.'},
+  {id:'N17-03',at:83,voiceEnd:125,name:'Find the three arguments',heading:'The roots are 120° apart.',mark:'WORKED EXAMPLE',
+   visual:'cube-root-rays',diagramEnd:34,write:[[4,11],[17,10],[28,8]],
+   lines:[['m','-8i=8e^{-i\\pi/2}'],['m','\\theta_k=-\\frac\\pi6+\\frac{2\\pi k}{3}'],['m','-\\frac\\pi6,\\;\\frac\\pi2,\\;\\frac{7\\pi}6']],
+   spoken:'Solve z cubed equals negative eight i. The target points straight down, with modulus eight and argument negative pi over two. The cube root of the modulus is two. Divide the argument by three, but include a full turn before each next division. The root angles are negative pi over six, pi over two and seven pi over six.'},
+  {id:'N17-04',at:136,voiceEnd:168,name:'Convert and check',heading:'The three points make a triangle.',mark:'WORKED EXAMPLE',
+   visual:'cube-root-triangle',diagramEnd:29,write:[[4,11],[17,10]],
+   lines:[['m','\\sqrt3-i,\\quad2i,\\quad-\\sqrt3-i'],['m','(2i)^3=8i^3=-8i']],
+   spoken:'Convert each arrow to rectangular form using the cosine and sine of its angle. We get root three minus i, two i, and negative root three minus i. A quick check: the cube of two i is eight i cubed, which is negative eight i. The other two give the same result.'},
+  {id:'N17-05',at:178,voiceEnd:198,name:'Your turn',heading:'Find all four roots.',mark:'YOUR TURN',
+   visual:'blank-unit-circle',diagramEnd:14,write:[[4,8]],lines:[['m','z^4=1']],
+   spoken:'Find every fourth root of one. Write them in rectangular form and sketch them. One has modulus one and argument zero, but zero is not its only way of describing that direction.'},
+  {id:'N17-06',at:203,voiceEnd:203,name:'Think',heading:'List all four angles.',mark:'PAUSE & SOLVE',
+   write:[[0,1]],lines:[['m','z^4=1']],hint:'The arguments are 2πk/4, for k = 0, 1, 2, 3.',challenge:true,spoken:''},
+  {id:'N17-07',at:243,voiceEnd:273,name:'Reveal the square',heading:'All four satisfy the equation.',mark:'SOLUTION',
+   visual:'fourth-root-square',diagramEnd:29,write:[[3,10],[15,11]],
+   lines:[['m','0,\\;\\frac\\pi2,\\;\\pi,\\;\\frac{3\\pi}2'],['m','1,\\;i,\\;-1,\\;-i']],
+   spoken:'The angles are zero, pi over two, pi, and three pi over two. That gives the four directions along the axes, and all four have modulus one. Join the tips and you see a square. Each point raised to the fourth power gives one.'},
+  {id:'N17-08',at:282,voiceEnd:292,name:'Takeaway',heading:'Find one. Then find the rest.',mark:'KEEP THIS',
+   write:[[2,7]],lines:[['m','\\text{Angle spacing}=\\frac{2\\pi}{n}']],
+   spoken:'Find one correct root. Then step around the circle in gaps of two pi over n until you have all n roots.'}
+ ]
+};

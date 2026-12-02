@@ -9,14 +9,14 @@
  window.ExplainerPaletteKey=paletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial',
-     M=(finance||recurring?window.CT05:linear?window.CT07:window.CT01Math), Handset=window.CalculatorLessonHandset;
+   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three',
+     M=(finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    const surface=el('div','exp-replay-grid');
    const device=el('div','lw-device exp-replay-device'), guide=el('div','exp-replay-guide');
    const framing=el('div','exp-replay-frames');framing.setAttribute('role','group');framing.setAttribute('aria-label','Calculator framing');
    const screen=el('div','exp-replay-screen');screen.setAttribute('aria-label','Recreated TI-Nspire Calculator screen');
-   const status=el('div','exp-replay-status','1.1   Calculator'), lcd=el('div','exp-replay-lcd');
+   const status=el('div','exp-replay-status',complex?'Calculator · RAD':'1.1   Calculator'), lcd=el('div','exp-replay-lcd');
    screen.append(status,lcd);device.append(screen);
    const handset=Handset.mount(device,{screen,label:'TI-Nspire CX II-T Calculator',interactive:false});
    let mode='screen';try{if(localStorage.getItem(preference)==='full')mode='full';}catch{}
@@ -40,12 +40,54 @@
    guide.append(steps);
    if(cfg.path){const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);guide.append(link);}
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,frames=[polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,frames=[linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
-   cfg.replay.forEach(([,key])=>frames.push((polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
+   cfg.replay.forEach(([,key])=>frames.push((linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      lcd.replaceChildren();
+     if(linearThree){
+       const box=el('div','exp-lin-system'), menus=window.CT07.MENUS;
+       if(s.page==='menu'||s.page==='algebra'){
+         const rows=s.page==='menu'?menus.main:menus.algebra,target=s.page==='menu'?2:1;
+         for(const [i,name] of rows.entries()){
+           if(Math.abs(i-target)>1)continue;
+           const item=el('div','exp-lin-menu',name);item.dataset.target=String(i===target);box.append(item);
+         }
+       } else if(s.page==='setup'){
+         box.append(el('strong','','Solve a System of Linear Equations'),
+           el('div','','Number of equations: '+s.dim),
+           el('div','','Variables: '+s.order),el('div','exp-lin-result','OK'));
+       } else if(s.page==='entry'||s.result){
+         box.append(el('div','','linSolve(…, {'+s.order+'})'));
+         for(const [i,row] of s.rows.entries()){
+           const field=el('div','exp-lin-equation',window.CT07.disp(row)||'□');
+           if(!s.result&&i===s.field){field.dataset.active='true';field.append(el('i','exp-lcd-caret'));}
+           box.append(field);
+         }
+         if(s.result)box.append(el('div','exp-lin-result',s.result.kind==='unique'?
+           '{'+s.result.values.join(', ').replaceAll('-', '−')+'}':
+           s.result.kind==='none'?'No solution found':'Infinitely many solutions'));
+       } else box.append(el('i','exp-lcd-caret'));
+       lcd.append(box);
+       return;
+     }
+     if(complex){
+       if(s.page==='symbols'){
+         const palette=el('div','exp-lin-system');
+         for(const [i,symbol] of M.symbol.slice(0,4).entries()){
+           const item=el('div','exp-lin-menu',symbol);item.dataset.target=String(i===s.field);palette.append(item);
+         }
+         lcd.append(palette);
+       } else {
+         for(const row of s.hist.slice(-2)){
+           const block=el('div','exp-lcd-row');
+           block.append(el('div','',row.input.replaceAll('-', '−')),el('div','exp-lcd-result',row.out));lcd.append(block);
+         }
+         if(s.input||!s.hist.length){const entry=el('div','exp-lcd-input',s.input.replaceAll('-', '−'));entry.append(el('i','exp-lcd-caret'));lcd.append(entry);}
+       }
+       return;
+     }
      if(polynomial){
        const box=el('div','exp-lin-system');
        const pretty=v=>String(v).replace('-', '−');

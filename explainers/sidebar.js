@@ -15,10 +15,12 @@
  function coverage(lib,course){
    const rowsByCode=new Map();
    for(const row of lib.catalogue){
-     const code=row.codes[course];
-     if(!code||!Object.hasOwn(lib.lessons,row.id))continue;
-     if(!rowsByCode.has(code))rowsByCode.set(code,[]);
-     rowsByCode.get(code).push(row);
+     const codes=row.codes[course];
+     if(!codes||!Object.hasOwn(lib.lessons,row.id))continue;
+     for(const code of new Set([codes].flat())){
+       if(!rowsByCode.has(code))rowsByCode.set(code,[]);
+       rowsByCode.get(code).push(row);
+     }
    }
    const byTopic=new Map();
    for(const subtopic of syllabus.courses[course]??[]){
@@ -122,33 +124,33 @@
        for(const [details,open] of expansion)details.open=open;
        expansion=null;
      }
-     let found=0,released=0;
+     const found=new Set(),released=new Set();
      for(const section of sections){
-       let visible=0;
+       const visible=new Set();
        for(const sub of section.subs){
          let matches=0;
          for(const entry of sub.links){
            const text=[section.topic,sub.code,sub.name,entry.name].join(' ');
            const show=words.every(word=>/^\d+\.\d+$/.test(word)?word===sub.code:text.includes(word));
            entry.item.hidden=!show;
-           if(show)matches++;
-           released++;
+           if(show){
+             matches++;visible.add(entry.row.id);found.add(entry.row.id);
+           }
+           released.add(entry.row.id);
          }
          sub.details.hidden=!matches;
          sub.tally.set(matches);
          if(words.length&&matches)sub.details.open=true;
-         visible+=matches;
        }
-       section.details.hidden=!visible;
-       section.tally.set(visible);
-       if(words.length&&visible)section.details.open=true;
-       found+=visible;
+       section.details.hidden=!visible.size;
+       section.tally.set(visible.size);
+       if(words.length&&visible.size)section.details.open=true;
      }
-     total.textContent=count(released);
-     search.disabled=!released;
-     empty.hidden=Boolean(found)||!released;
+     total.textContent=count(released.size);
+     search.disabled=!released.size;
+     empty.hidden=Boolean(found.size)||!released.size;
      empty.textContent='No matching lessons.';
-     status.textContent=words.length?count(found)+' found.':'';
+     status.textContent=words.length?count(found.size)+' found.':'';
    }
    search.addEventListener('input',filter);
    return {render,select};

@@ -13,5 +13,9 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'N12', title:'Systems and polynomial equations', topic:'Number and algebra', codes:{'ai-sl':'1.8','ai-hl':'1.8'}},
  {id:'N13', title:'Counting: permutations and combinations', topic:'Number and algebra', codes:{'aa-hl':'1.10'}},
  {id:'N14', title:'Generalized binomial expansion', topic:'Number and algebra', codes:{'aa-hl':'1.10'}},
- {id:'N15', title:'Partial fractions', topic:'Number and algebra', codes:{'aa-hl':'1.11'}}
+ {id:'N15', title:'Partial fractions', topic:'Number and algebra', codes:{'aa-hl':'1.11'}},
+ {id:'N16', title:'Complex numbers in three forms', topic:'Number and algebra', codes:{'aa-hl':['1.12','1.13'],'ai-hl':['1.12','1.13']}},
+ {id:'N17', title:'De Moivre and complex roots', topic:'Number and algebra', codes:{'aa-hl':'1.14'}},
+ {id:'N18', title:'Induction, contradiction and counterexample', topic:'Number and algebra', codes:{'aa-hl':'1.15'}},
+ {id:'N19', title:'Three-variable linear systems', topic:'Number and algebra', codes:{'aa-hl':'1.16'}}
 ], lessons:{}};
