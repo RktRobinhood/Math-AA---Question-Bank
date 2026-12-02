@@ -29,5 +29,9 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'F05', title:'Choosing a model: growth and decay', topic:'Functions', codes:{'ai-sl':['2.5','2.6'],'ai-hl':['2.5','2.6']}},
  {id:'F06', title:'Quadratics: forms and completing the square', topic:'Functions', codes:{'aa-sl':['2.6','2.7'],'aa-hl':['2.6','2.7']}},
  {id:'F07', title:'Discriminants and quadratic inequalities', topic:'Functions', codes:{'aa-sl':'2.7','aa-hl':'2.7'}},
- {id:'F08', title:'Reciprocal and rational functions', topic:'Functions', codes:{'aa-sl':'2.8','aa-hl':'2.8'}}
+ {id:'F08', title:'Reciprocal and rational functions', topic:'Functions', codes:{'aa-sl':'2.8','aa-hl':'2.8'}},
+ {id:'F09', title:'Exponential and logarithmic functions', topic:'Functions', codes:{'aa-sl':['2.9','2.10'],'aa-hl':['2.9','2.10']}},
+ {id:'F10', title:'Graph transformations', topic:'Functions', codes:{'aa-sl':'2.11','aa-hl':'2.11','ai-hl':'2.8'}},
+ {id:'F11', title:'Power and piecewise models', topic:'Functions', codes:{'ai-sl':['2.5','2.6'],'ai-hl':['2.5','2.6']}},
+ {id:'F12', title:'Sinusoidal models: height, period and phase', topic:'Sinusoidal models', codes:{'aa-sl':'3.7','aa-hl':'3.7','ai-sl':'2.5','ai-hl':['2.5','2.9']}}
 ], lessons:{}};
