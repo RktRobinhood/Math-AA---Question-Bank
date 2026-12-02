@@ -3,10 +3,14 @@
 (() => {
  'use strict';
  const preference='qb-calculator-watch-frame';
+ const paletteKey=(M,s,key)=>s.piPalette
+   ? key==='enter'||key==='select'?{...M.pressed(s,'pi'),piPalette:false}:{...s,piPalette:key!=='esc'}
+   : key==='pi'?{...s,piPalette:true}:M.pressed(s,key);
+ window.ExplainerPaletteKey=paletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', logs=cfg.kind==='logarithms',
-     M=(finance?window.CT05:linear?window.CT07:window.CT01Math), Handset=window.CalculatorLessonHandset;
+   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial',
+     M=(finance||recurring?window.CT05:linear?window.CT07:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    const surface=el('div','exp-replay-grid');
    const device=el('div','lw-device exp-replay-device'), guide=el('div','exp-replay-guide');
@@ -36,11 +40,32 @@
    guide.append(steps);
    if(cfg.path){const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);guide.append(link);}
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay, frames=[logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
-   cfg.replay.forEach(([,key])=>frames.push((logs?LM.step:finance?M.choose:linear?M.key:M.pressed)(frames.at(-1),key)));
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,frames=[recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const numberKey=cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
+   cfg.replay.forEach(([,key])=>frames.push((recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      lcd.replaceChildren();
+     if(binomial){
+       const C=window.CT03;
+       if(C.MENU[s.count.page]){
+         const box=el('div','exp-lin-system'), target=s.count.page==='main'?4:2;
+         for(const [i,name] of C.MENU[s.count.page].entries()){
+           if(Math.abs(i-target)>1)continue;
+           const item=el('div','exp-lin-menu',name);item.dataset.target=String(i===target);box.append(item);
+         }
+         lcd.append(box);
+       }else{
+         const rows=[...s.count.rows,...(s.number?.rows??[])];
+         for(const row of rows.slice(-2)){
+           const block=el('div','exp-lcd-row exp-log-lcd-row');
+           block.append(el('div','',M.show(row.text)),el('div','exp-lcd-result',String(row.value)));lcd.append(block);
+         }
+         const entry=s.number?.entry??s.count.entry;
+         if(entry){const input=el('div','exp-lcd-input',M.show(entry));input.append(el('i','exp-lcd-caret'));lcd.append(input);}
+       }
+       return;
+     }
      if(logs){
        for(const row of s.rows.slice(-3)){
          const block=el('div','exp-lcd-row exp-log-lcd-row');block.append(el('div','',row.text),el('div','exp-lcd-result',M.number(row.value)));lcd.append(block);
@@ -50,7 +75,7 @@
        }
        return;
      }
-     if(finance){
+     if(finance||recurring){
        const box=el('div','exp-lin-system');
        if(s.page==='solver'){
          box.append(el('strong','','Finance Solver'));
@@ -58,9 +83,9 @@
          for(const [i,name] of M.fieldNames.entries()){
            const field=el('div','exp-fin-field');
            field.dataset.active=String(i===s.field);
-           const isResult=i===4&&s.result;
+           const isResult=s.result&&i===(s.result.field??4);
            field.append(el('span','',name),el('span',isResult?'exp-fin-result':'',
-             isResult?new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}).format(s.result.value):
+             isResult?new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}).format(s.result.value).replace('-','−'):
                       String(s.values[i]).replace('-','−')));
            fields.append(field);
          }
@@ -106,11 +131,18 @@
        lcd.append(box);
        return;
      }
-     for(const row of s.rows.slice(-2)){
-       const block=el('div','exp-lcd-row');block.append(el('div','',M.show(row.text)),el('div','exp-lcd-result',M.number(row.value)));lcd.append(block);
+     const pretty=v=>cfg.symbolPalette?M.show(v).replace(/pi/g,'π'):M.show(v);
+     if(s.piPalette){
+       const box=el('div','exp-lin-system');
+       const pi=el('div','exp-lin-menu','π');pi.dataset.target='true';
+       box.append(pi,el('div','exp-lin-menu','e    i    ∞    θ'));
+       lcd.append(box);
      }
-     const entry=el('div','exp-lcd-input',M.show(s.entry.slice(0,s.at)));
-     entry.append(el('i','exp-lcd-caret'), M.show(s.entry.slice(s.at)));lcd.append(entry);
+     for(const row of s.rows.slice(-2)){
+       const block=el('div','exp-lcd-row');block.append(el('div','',pretty(row.text)),el('div','exp-lcd-result',M.number(row.value)));lcd.append(block);
+     }
+     const entry=el('div','exp-lcd-input',pretty(s.entry.slice(0,s.at)));
+     entry.append(el('i','exp-lcd-caret'), pretty(s.entry.slice(s.at)));lcd.append(entry);
    }
    return {draw(seconds){
      const count=cfg.replay.findLastIndex(([at])=>at<=seconds)+1, last=cfg.replay[count-1];
