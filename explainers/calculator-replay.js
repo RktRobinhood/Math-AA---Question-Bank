@@ -9,7 +9,7 @@
  window.ExplainerPaletteKey=paletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial',
+   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial',
      M=(finance||recurring?window.CT05:linear?window.CT07:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    const surface=el('div','exp-replay-grid');
@@ -40,12 +40,37 @@
    guide.append(steps);
    if(cfg.path){const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);guide.append(link);}
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,frames=[recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,frames=[polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
-   cfg.replay.forEach(([,key])=>frames.push((recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
+   cfg.replay.forEach(([,key])=>frames.push((polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      lcd.replaceChildren();
+     if(polynomial){
+       const box=el('div','exp-lin-system');
+       const pretty=v=>String(v).replace('-', '−');
+       if(PM.menus[s.page]){
+         for(const [i,name] of PM.menus[s.page].entries()){
+           const item=el('div','exp-lin-menu',name);item.dataset.target=String(i===PM.selected[s.page]);box.append(item);
+         }
+       } else if(s.page==='degree'){
+         box.append(el('strong','','Find Roots of Polynomial'),el('div','','Degree: '+s.degree),el('div','','Root type: Real'));
+       } else if(s.page==='coefficients'){
+         box.append(el('strong','','Enter coefficients'));
+         const fields=el('div','exp-fin-fields');
+         for(const [i,name] of PM.fields.entries()){
+           const field=el('div','exp-fin-field');field.dataset.active=String(i===s.field);
+           field.append(el('span','',name),el('span','',pretty(s.values[i])));fields.append(field);
+         }
+         box.append(fields);
+       } else if(s.page==='confirm'||s.page==='result'){
+         box.append(el('div','',PM.command(s.values)));
+         if(s.roots)box.append(el('div','exp-lin-result',s.roots.length?'{'+s.roots.map(x=>M.number(x)).join(', ')+'}':'No real roots'));
+         else box.append(el('i','exp-lcd-caret'));
+       } else box.append(el('i','exp-lcd-caret'));
+       lcd.append(box);
+       return;
+     }
      if(binomial){
        const C=window.CT03;
        if(C.MENU[s.count.page]){

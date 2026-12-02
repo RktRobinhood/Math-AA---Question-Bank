@@ -9,5 +9,9 @@ window.QB_EXPLAINERS = {catalogue:[
   {id:'N08', title:'Infinite geometric series', topic:'Number and algebra', codes:{'aa-sl':'1.8','aa-hl':'1.8','ai-hl':'1.11'}},
   {id:'N09', title:'The finite binomial theorem', topic:'Number and algebra', codes:{'aa-sl':'1.9','aa-hl':'1.9'}},
   {id:'N10', title:'Accuracy, bounds and percentage error', topic:'Number and algebra', codes:{'ai-sl':'1.6','ai-hl':'1.6'}},
-  {id:'N11', title:'Loans, annuities and the TVM solver', topic:'Number and algebra', codes:{'ai-sl':'1.7','ai-hl':'1.7'}}
+  {id:'N11', title:'Loans, annuities and the TVM solver', topic:'Number and algebra', codes:{'ai-sl':'1.7','ai-hl':'1.7'}},
+ {id:'N12', title:'Systems and polynomial equations', topic:'Number and algebra', codes:{'ai-sl':'1.8','ai-hl':'1.8'}},
+ {id:'N13', title:'Counting: permutations and combinations', topic:'Number and algebra', codes:{'aa-hl':'1.10'}},
+ {id:'N14', title:'Generalized binomial expansion', topic:'Number and algebra', codes:{'aa-hl':'1.10'}},
+ {id:'N15', title:'Partial fractions', topic:'Number and algebra', codes:{'aa-hl':'1.11'}}
 ], lessons:{}};

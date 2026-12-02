@@ -1,0 +1,31 @@
+window.QB_EXPLAINERS.lessons.N15={
+ title:'Partial fractions',duration:279,board:'pen',
+ audio:{status:'pending',clipDirectory:'audio/n15/',clips:{}},
+ beats:[
+  {id:'N15-01',at:0,voiceEnd:23,name:'Undo the common denominator',heading:'Can we take it apart?',mark:'HOOK',
+   visual:'split-fraction-bars',diagramEnd:18,write:[[4,9],[13,7]],
+   lines:[['m','\\frac1{x+1}+\\frac2{x-1}'],['m','=\\frac{3x+1}{(x+1)(x-1)}']],
+   spoken:'You already know how to combine fractions over a common denominator. Partial fractions runs that move backwards. Split one rational expression into simpler pieces. You will be glad those pieces are separate when you start integrating them.'},
+  {id:'N15-02',at:29,voiceEnd:69,name:'Write and clear',heading:'One numerator per factor.',mark:'METHOD',
+   write:[[4,12],[18,10],[30,7]],
+   lines:[['m','\\frac{px+q}{(ax+b)(cx+d)}=\\frac A{ax+b}+\\frac B{cx+d}'],['m','px+q=A(cx+d)+B(ax+b)'],['t','Substitute only after clearing.']],
+   spoken:'For two distinct linear factors, put one constant above each factor. Multiply by the full denominator to get an identity between polynomials. That identity is true even at the roots of the factors. The original rational function is not defined there, so only substitute those values after you clear the denominators.'},
+  {id:'N15-03',at:78,voiceEnd:130,name:'Isolate the constants',heading:'Make one term vanish.',mark:'WORKED EXAMPLE',
+   write:[[4,13],[18,10],[29,7],[37,8]],
+   lines:[['m','\\frac{7x-1}{(x+1)(2x-3)}=\\frac A{x+1}+\\frac B{2x-3}'],['m','7x-1=A(2x-3)+B(x+1)'],['m','x=-1:\\quad -8=-5A\\;\\Rightarrow A=\\frac85'],['m','x=\\frac32:\\quad \\frac{19}2=\\frac52B\\;\\Rightarrow B=\\frac{19}5']],
+   spoken:'Split seven x minus one over the two linear factors. In the cleared identity, set x to negative one. The entire B term disappears. Negative eight equals negative five A, so A is eight fifths. At x equals three halves, the A term disappears. Nineteen over two equals five over two times B, so B is nineteen fifths. Those go back above their own factors.'},
+  {id:'N15-04',at:141,voiceEnd:161,name:'Your turn',heading:'Which values isolate A and B?',mark:'YOUR TURN',
+   write:[[4,11]],lines:[['m','\\frac{5x+4}{(x-1)(x+2)}=\\frac A{x-1}+\\frac B{x+2}']],
+   spoken:'Your turn. Decompose five x plus four over x minus one times x plus two. Write the cleared identity first. Then pick one value that leaves only A, and another that leaves only B.'},
+  {id:'N15-05',at:167,voiceEnd:167,name:'Think',heading:'Clear the denominators first.',mark:'PAUSE & SOLVE',
+   write:[[0,1]],lines:[['m','\\frac{5x+4}{(x-1)(x+2)}']],
+   hint:'In the cleared identity, use x = 1 to isolate A and x = −2 to isolate B.',challenge:true,spoken:''},
+  {id:'N15-06',at:207,voiceEnd:249,name:'Reveal and recombine',heading:'Recombining checks the answer.',mark:'SOLUTION',
+   write:[[4,9],[15,9],[26,9],[37,7]],
+   lines:[['m','5x+4=A(x+2)+B(x-1)'],['m','x=1:\\;9=3A\\qquad x=-2:\\;-6=-3B'],['m','\\frac3{x-1}+\\frac2{x+2}'],['m','3(x+2)+2(x-1)=5x+4']],
+   spoken:'At one, nine equals three A, giving A equals three. At negative two, negative six equals negative three B, giving B equals two. Put three above x minus one and two above x plus two. Now recombine. Three times x plus two, plus two times x minus one, gives five x plus four, exactly the numerator we started with.'},
+  {id:'N15-07',at:258,voiceEnd:274,name:'Takeaway',heading:'Is the fraction proper?',mark:'KEEP THIS',
+   write:[[2,9]],lines:[['t','Numerator degree ≥ denominator degree? Divide first.']],
+   spoken:'Check the degrees before you split the fraction. If the numerator’s degree is at least the denominator’s degree, divide first. Then decompose the proper fraction that remains.'}
+ ]
+};
