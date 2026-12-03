@@ -141,6 +141,8 @@
    if(matrixTransform)return matrixTransform;
    const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(network)return network;
+   const reverseRegression=window.ExplainerReverseRegressionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(reverseRegression)return reverseRegression;
    const regression=window.ExplainerRegressionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(regression)return regression;
    const centreSpread=window.ExplainerCentreSpreadArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
