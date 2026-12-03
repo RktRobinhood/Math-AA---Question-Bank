@@ -1009,6 +1009,24 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
 
 }
 
+{
+ runInNewContext(read('calculator-skills/chi-square-independence/model.js'),env,{filename:'chi-square-independence/model.js'});
+ const m=env.CT47,c=lessons.S13.calculator;
+ let state=m.press(m.prefill(c.counts),'enter');
+ assert.equal(state.page,'calc');
+ assert.equal(c.replay.length,c.steps.flatMap(step=>step.slice(0,-1)).length);
+ for(const [,key] of c.replay)state=m.press(state,key);
+ assert.equal(state.page,'expected');
+ assert.equal(state.result.df,2);
+ assert.ok(Math.abs(state.result.stat-4.214285714285714)<1e-12);
+ assert.ok(Math.abs(state.result.p-.12158485594365534)<1e-12);
+ assert.equal(state.result.expected.map(row=>row.join(',')).join(';'),'20,17.5,12.5;20,17.5,12.5');
+ assert.equal(state.result.small,false);
+ const worked=m.calculate([[27,12,11],[13,22,15]]);
+ assert.ok(Math.abs(worked.p-.014577434283051244)<1e-12);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S13').codes),[['ai-sl','4.11'],['ai-hl','4.11']]);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

@@ -141,6 +141,8 @@
    if(matrixTransform)return matrixTransform;
    const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(network)return network;
+   const chiSquare=window.ExplainerChiSquareArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(chiSquare)return chiSquare;
    const spearman=window.ExplainerSpearmanArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(spearman)return spearman;
    const normalProbability=window.ExplainerNormalProbabilityArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
