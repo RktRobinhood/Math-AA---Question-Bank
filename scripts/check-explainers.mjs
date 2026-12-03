@@ -1083,6 +1083,22 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S17').codes),[['aa-hl','4.14']]);
 }
 
+{
+ runInNewContext(read('calculator-skills/linear-regression/model.js'),env,{filename:'linear-regression/model.js'});
+ const c=lessons.S18.calculator,m=env.CT31;
+ const state=c.replay.reduce((s,[,key])=>m.press(s,key),m.init(c));
+ assert.equal(state.page,'result');
+ assert.equal(state.run.m,3.5);
+ assert.equal(state.run.b,-2);
+ assert.ok(Math.abs(state.run.r2-49/52)<1e-12);
+ const error=ys=>ys.reduce((total,predicted,i)=>total+(c.y[i]-predicted)**2,0);
+ assert.equal(error([3,5,7]),6);
+ assert.equal(error([2,5,8]),2);
+ assert.equal(error([1.5,5,8.5]),1.5);
+ assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='S18').codes),['ai-hl']);
+ assert.equal(catalogue.find(c=>c.id==='S18').codes['ai-hl'].join(','),'4.12,4.13');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

@@ -229,8 +229,8 @@
        }else if(s.run){
          const n=v=>String(Number(v.toPrecision(6)));
          box.append(el('strong','','mx + b'));
-         for(const [key,name] of [['m','m'],['b','b'],['r','r']]){
-           const item=row(name,n(s.run[key]));item.dataset.regressionResult=key;
+         for(const [key,name] of [['m','m'],['b','b'],['r','r'],...(cfg.showRSquared?[['r2','r²']]:[])]){
+           const item=row(name,s.run[key]===null?'—':n(s.run[key]));item.dataset.regressionResult=key;
          }
        }else{
          row('xval','yval');s.x.forEach((v,i)=>{if(v!==null)row(String(v),String(s.y[i]));});
