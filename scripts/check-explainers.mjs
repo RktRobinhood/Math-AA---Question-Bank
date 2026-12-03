@@ -389,6 +389,30 @@ for(const [course,subtopics] of Object.entries(env.QB_EXPLAINER_SYLLABUS.courses
  const labels=new Set(catalogue.filter(row=>row.id!=='N23').flatMap(row=>row.codes[course]??[]));
  for(const part of subtopics.filter(part=>part.topic==='1'))assert.ok(labels.has(part.code),course+' '+part.code+' missing required Number and algebra coverage');
 }
+{
+ const env={};env.window=env;
+ runInNewContext(read('explainers/straight-art.js'),env);
+ const nodes=[];
+ const svg=(tag,attrs)=>({tag,attrs:{...attrs},setAttribute(k,v){this.attrs[k]=v;}});
+ const wire=env.ExplainerStraightArt.draw('straight-ramp',{setAttribute(){},append(n){nodes.push(n);}},{
+  svg,trace:paths=>({draw:f=>paths.forEach(p=>p.f=f)}),
+  clamp:f=>Math.max(0,Math.min(f,1)),reduced:()=>false
+ });
+ assert.deepEqual(nodes.map(n=>n.attrs['data-ramp']),['slope','legs','marker','slope','legs','marker']);
+ for(const [i,slope] of [[0,2],[3,-.75]]){
+  const [x,y,u,v]=nodes[i].attrs.d.match(/-?\d+(?:\.\d+)?/g).map(Number);
+  assert.equal((y-v)/(u-x),slope);
+  assert.equal(nodes[i+1].attrs.d,'M'+x+' '+y+'H'+u+'V'+v);
+  assert.equal((nodes[i].attrs.d.match(/M/g)||[]).length,1);
+ }
+ wire(11);assert.deepEqual(nodes.filter(n=>n.tag==='path').map(n=>n.f),[1,1,0,0]);
+ wire(7);assert.equal(nodes[2].attrs.opacity,'1');
+ assert.equal(Number(nodes[2].attrs.cy),85-2*(Number(nodes[2].attrs.cx)-31));
+ wire(15);assert.equal(nodes[5].attrs.opacity,'1');
+ assert.equal(Number(nodes[5].attrs.cy),34+.75*(Number(nodes[5].attrs.cx)-124));
+ wire(0);assert.ok(nodes.filter(n=>n.tag==='path').every(n=>n.f===0));
+ wire(21);assert.ok(nodes.filter(n=>n.tag==='circle').every(n=>n.attrs.opacity==='0'));
+}
 const straight=lessons.F01;
 assert.equal(straight.beats.filter(b=>b.spoken).length,8);
 assert.ok(Object.values(catalogue.find(r=>r.id==='F01').codes).every(s=>s==='2.1'));
