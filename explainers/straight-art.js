@@ -8,9 +8,24 @@
    const queue=[];
    const cue=(start,duration,paths)=>queue.push([start,duration,trace(paths)]);
    if(type==='straight-ramp'){
-     cue(2,7,[add('M27 72h66L27 81m0-9 66-39'),add('M33 69h51v-31','exp-orbit-loop')]);
-     cue(11,7,[add('M119 26l69 48h-69z'),add('M129 33h49v34','exp-orbit-loop')]);
-     cue(18,3,[add('M73 80h14m-5-3 5 3-5 3M162 80h14m-5-3 5 3-5 3','exp-orbit-loop')]);
+     // Derive the run, rise and moving point from the same two endpoints.
+     // Each timed pen path has one continuous stroke, so a later vertex cannot ink itself early.
+     const ramp=(start,a,b)=>{
+       const [x,y]=a,[u,v]=b;
+       const slope=add('M'+x+' '+y+'L'+u+' '+v);
+       slope.setAttribute('data-ramp','slope');
+       const legs=add('M'+x+' '+y+'H'+u+'V'+v,'exp-orbit-loop');
+       legs.setAttribute('data-ramp','legs');
+       cue(start,3,[slope]);
+       cue(start+3,4,[legs]);
+       const marker=svg('circle',{r:'2.8',fill:'#a9540a',opacity:'0','data-ramp':'marker'});image.append(marker);
+       queue.push([start+3,4,{draw:f=>{
+         marker.setAttribute('cx',String(x+(u-x)*f));marker.setAttribute('cy',String(y+(v-y)*f));
+         marker.setAttribute('opacity',f>0&&f<1?'1':'0');
+       }}]);
+     };
+     ramp(2,[31,85],[65,17]);
+     ramp(11,[124,34],[180,76]);
    }else{
      const X=x=>74+x*6,Y=y=>63-y*6, p=(x,y)=>X(x)+' '+Y(y);
      const line=(x,y,u,v,cls)=>add('M'+p(x,y)+'L'+p(u,v),cls);
