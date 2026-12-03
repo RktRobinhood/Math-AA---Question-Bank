@@ -80,6 +80,7 @@ export function createAdapter(spec, win=window) {
   frame.addEventListener("keydown",keyboard);
   reset.addEventListener("click",()=>{s=initial();render(s,true);frame.focus({preventScroll:true});});
   return Object.freeze({
+    initialMode:new URLSearchParams(win.location.search).get("mode")==="try"?"try":"watch",
     renderWatch(host,{crossed,key,beat,point}) {
       mode="watch";
       if(frame.parentNode!==host) host.append(frame);

@@ -1473,3 +1473,20 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.equal(C.beats[4].spoken,'');
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C17').codes),[['aa-hl','5.14']]);
 }
+{
+ const targets={N05:['scalar-logarithms'],N06:['scalar-logarithms'],N22:['scalar-logarithms'],N11:['recurring-loan-payments','loan'],N12:['polynomial-roots','polynomial']};
+ for(const [id,[route,slot]] of Object.entries(targets)){
+  const l=lessons[id],pathByCourse=(slot?l.calculators[slot]:l.calculator).pathByCourse;
+  assert.deepEqual(Object.keys(pathByCourse).sort(),Object.keys(catalogue.find(c=>c.id===id).codes).sort());
+  for(const [course,path] of Object.entries(pathByCourse)){
+   const u=new URL(path,'https://lesson.invalid/explainers/');
+   assert.equal(u.pathname,'/calculator-skills/'+route+'/index.html');
+   assert.equal(u.searchParams.get('mode'),'try');
+   assert.equal(u.searchParams.get('course'),course);
+   assert.equal(u.searchParams.size,2);
+  }
+  assert.equal(l.audio.status,'ready');
+ }
+ assert.ok(lessons.N12.calculators.tickets.path.includes('eq2='));
+ assert.ok(!lessons.N11.calculators.balance.pathByCourse&&!lessons.N11.calculators.annuity.pathByCourse);
+}

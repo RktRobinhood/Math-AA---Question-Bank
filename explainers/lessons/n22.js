@@ -1,7 +1,7 @@
 window.QB_EXPLAINERS.lessons.N22={
  title:'Log laws and real purchasing power',duration: 223.3,board:'pen',
  audio: {status:'ready', clipDirectory:'audio/n22/', clips:{'N22-01':'N22-01.mp3','N22-02':'N22-02.mp3','N22-03':'N22-03.mp3','N22-04':'N22-04.mp3','N22-06':'N22-06.mp3','N22-07':'N22-07.mp3','N22-08':'N22-08.mp3'}},
- calculator:{"kind":"logarithms","replay":[[2.5,"ctrl"],[2.7,"exp"],[6.8,"1"],[7.1,"dot"],[7.5,"5"],[7.8,"right"],[8.1,"div"],[8.7,"ctrl"],[8.9,"exp"],[9.1,"1"],[9.3,"dot"],[9.6,"0"],[9.8,"4"],[10,"enter"]],"steps":[["Ctrl","eˣ","1",".","5","→","÷","Enter ln(1.5), then divide."],["Ctrl","eˣ","1",".","0","4","Enter","Enter ln(1.04) and solve."]]},
+ calculator:{"pathByCourse":{"ai-hl":"../calculator-skills/scalar-logarithms/index.html?course=ai-hl&mode=try"},"kind":"logarithms","replay":[[2.5,"ctrl"],[2.7,"exp"],[6.8,"1"],[7.1,"dot"],[7.5,"5"],[7.8,"right"],[8.1,"div"],[8.7,"ctrl"],[8.9,"exp"],[9.1,"1"],[9.3,"dot"],[9.6,"0"],[9.8,"4"],[10,"enter"]],"steps":[["Ctrl","eˣ","1",".","5","→","÷","Enter ln(1.5), then divide."],["Ctrl","eˣ","1",".","0","4","Enter","Enter ln(1.04) and solve."]]},
  beats:[
   {id:'N22-01',at:0,voiceEnd:17.4,name:'Can more money buy more?',heading:'Two things can grow at once.',mark:'HOOK',
    visual:'balance-vs-prices',diagramEnd:21,write:[[3.7,10]],lines:[['t','Bank balance ↑   Prices ↑']],
