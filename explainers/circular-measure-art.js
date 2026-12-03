@@ -1,7 +1,7 @@
 /* The bent strip and each shaded region use exact circular geometry. */
 (() => {
  'use strict';
- const types=['arc-unit-wrap','arc-sector-to-segment','arc-worked-segment','arc-perimeter-pieces','arc-two-possible-sectors','arc-three-regions'];
+ const types=['arc-unit-wrap','arc-sector-to-segment','arc-worked-segment','arc-perimeter-pieces','arc-two-possible-sectors','arc-three-regions','arc-degree-pizza','arc-degree-method','arc-degree-worked','arc-degree-try','arc-degree-reveal','arc-degree-recap'];
  const blue='#356c84',amber='#a55c19',quiet='#776e69';
  function draw(type,image,{svg,trace,clamp,reduced}){
   if(!types.includes(type))return null;
@@ -43,7 +43,29 @@
    });
    queue.push([at,len,{draw:f=>writes.forEach((w,i)=>w.draw(clamp(f*writes.length-i)))}]);
   };
-  if(type==='arc-unit-wrap'){
+  if(type.startsWith('arc-degree-')){
+   const intro=type==='arc-degree-pizza', method=type==='arc-degree-method', worked=type==='arc-degree-worked';
+   const exercise=type==='arc-degree-try', reveal=type==='arc-degree-reveal', recap=type==='arc-degree-recap';
+   const O=[104,64],r=49,a=-.51,degrees=exercise||reveal?120:72,theta=degrees*Math.PI/180;
+   const s=polar(O,r,a,theta), small=polar(O,14,a,theta);
+   const full=circle(O,r,quiet);
+   cue(0,5,[full]);
+   const wedge=region(s.sector,blue,{'data-degree-region':'sector'});
+   cue(5,6,[line(O,s.p,blue,{'data-degree-boundary':'radiusA'}),line(O,s.q,blue,{'data-degree-boundary':'radiusB'})]);
+   cue(10,4,[ink(small.curve,blue,{'data-degree-angle':exercise?'unknown':String(degrees)})]);
+   cue(worked?11:exercise?10:recap?9:13,4,[ink(s.curve,amber,{'data-degree-boundary':'arc'})]);
+   fade(worked?22:exercise?11:recap?10:14,3,wedge,0,.24);
+   if(method)cue(21,5,[line(s.p,s.q,'#73539a',{'data-degree-boundary':'chord'})]);
+   const annotate=(at,val,x,y,c)=>{
+    const n=svg('text',{x,y,opacity:0});n.textContent=val;n.style.fill=c;n.style.paintOrder='stroke';n.style.stroke='#f7f1e6';n.style.strokeWidth='3px';image.append(n);fade(at,1,n,0,1);
+   };
+   annotate(exercise?10:14,exercise?'θ':degrees+'°',O[0]+34,O[1]-5,blue);
+   if(worked)annotate(8,'10 cm',116,89,blue);
+   if(exercise||reveal)annotate(8,'6 cm',113,91,blue);
+   if(intro)annotate(22,'arc',171,71,amber);
+   if(recap)annotate(12,'arc',171,71,amber);
+   if(method)annotate(26,'chord',160,31,'#73539a');
+  }else if(type==='arc-unit-wrap'){
    const O=[107,74],r=45,P=on(O,r,0),Q=on(O,r,1);
    cue(0,6,[circle(O,r,quiet)]);
    cue(4,6,[line(O,P,blue,{'data-unit-radius':String(r)})]);
