@@ -14,6 +14,10 @@
      return {...s,raw,state:'entry',closePending:true};
    }
    if(s.closePending&&key==='right')return {...s,closePending:false};
+   if(s.scratchpadGraph&&s.state==='entry'&&!s.closePending&&key==='exp'){
+     const raw=s.raw.slice();raw[s.active]+='e^()';
+     return {...s,raw,closePending:true};
+   }
    if(key==='menu'&&!s.plotOnly&&s.q.every(Boolean))return {...s,state:'menu',cursor:null,low:null,high:null,typed:'',mark:null};
    if(s.state==='menu'&&key==='6')return {...s,state:'submenu'};
    if(s.state==='submenu'&&key==='4')return {...s,state:'lower',cursor:0,typed:''};

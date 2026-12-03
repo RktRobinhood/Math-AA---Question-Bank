@@ -651,6 +651,25 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(state.marked[1].x,6);assert.equal(state.marked[1].y,7);
 }
 
+// F17: exact logistic and half-life math and a crossing calculated from the displayed entry.
+{
+ const logistic=t=>1200/(1+19*Math.exp(-.4*t)),half=Math.log(19)/.4,decay=t=>80*.5**(t/2);
+ assert.equal(logistic(0),60);assert.equal(logistic(half),600);assert.ok(half>7&&half<8&&logistic(10)>600);
+ assert.ok(logistic(30)<1200&&logistic(50)>1199.999);assert.deepEqual([decay(0),decay(2),decay(4)],[80,40,20]);
+ for(const x of [.1,1,2.7,30])assert.ok(Math.abs(Math.log(Math.exp(1.2)*x**2.5)-(1.2+2.5*Math.log(x)))<1e-12);
+ const lesson=lessons.F17,code=catalogue.find(c=>c.id==='F17').codes;
+ assert.deepEqual(Object.keys(code),['ai-hl']);assert.equal(String(code['ai-hl']),'2.9,2.10');
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'F17-05');
+ assert.equal(lesson.beats.find(b=>b.challenge).id,'F17-05');
+ const config=lesson.calculator;
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ let state=env.ExplainerIntersectionReplay.initial(config);
+ for(const [,key] of config.replay)state=env.ExplainerIntersectionReplay.step(state,key);
+ assert.equal(state.state,'result');assert.equal(state.raw.join(','),'1200/(1+19*e^(-0.4*x)),600');
+ assert.equal(state.marked.length,1);
+ assert.ok(Math.abs(state.marked[0].x-half)<1e-10&&Math.abs(state.marked[0].y-600)<1e-10);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
