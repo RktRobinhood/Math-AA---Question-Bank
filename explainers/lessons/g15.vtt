@@ -1,121 +1,121 @@
 WEBVTT
 
 G15-01-1
-00:00:00.000 --> 00:00:06.000
+00:00:00.000 --> 00:00:04.250
 A two-by-two matrix can rotate an entire drawing, reflect it, stretch it
 
 G15-01-2
-00:00:06.000 --> 00:00:12.000
+00:00:04.250 --> 00:00:08.500
 or combine these changes. Instead of moving each point by hand, apply
 
 G15-01-3
-00:00:12.000 --> 00:00:18.000
+00:00:08.500 --> 00:00:12.750
 the same matrix to every coordinate. The columns tell you what happens
 
 G15-01-4
-00:00:18.000 --> 00:00:24.000
+00:00:12.750 --> 00:00:17.000
 to the two coordinate basis arrows.
 
 G15-02-1
-00:00:30.000 --> 00:00:36.333
+00:00:26.500 --> 00:00:31.517
 A rotation by theta about the origin uses cosine, negative sine in
 
 G15-02-2
-00:00:36.333 --> 00:00:42.667
+00:00:31.517 --> 00:00:36.533
 the first row and sine, cosine in the second. Reflection in the
 
 G15-02-3
-00:00:42.667 --> 00:00:49.000
+00:00:36.533 --> 00:00:41.550
 x-axis changes the sign of y; reflection in y-axis changes x. Diagonal
 
 G15-02-4
-00:00:49.000 --> 00:00:55.333
+00:00:41.550 --> 00:00:46.567
 matrices stretch axes. A translation needs an added vector, not just a
 
 G15-02-5
-00:00:55.333 --> 00:01:01.667
+00:00:46.567 --> 00:00:51.583
 two-by-two matrix. Applying M first and N second means N times M.
 
 G15-02-6
-00:01:01.667 --> 00:01:08.000
+00:00:51.583 --> 00:00:56.600
 Area scales by the absolute determinant.
 
 G15-03-1
-00:01:20.000 --> 00:01:26.500
+00:01:09.200 --> 00:01:14.417
 A triangle of area six is transformed by a ninety-degree anticlockwise rotation
 
 G15-03-2
-00:01:26.500 --> 00:01:33.000
+00:01:14.417 --> 00:01:19.633
 M, then a stretch N with horizontal factor three and vertical factor
 
 G15-03-3
-00:01:33.000 --> 00:01:39.500
+00:01:19.633 --> 00:01:24.850
 two. Multiply N by M, not the other way round. The combined
 
 G15-03-4
-00:01:39.500 --> 00:01:46.000
+00:01:24.850 --> 00:01:30.067
 matrix has rows zero, negative three and two, zero. Its determinant is
 
 G15-03-5
-00:01:46.000 --> 00:01:52.500
+00:01:30.067 --> 00:01:35.283
 six. Therefore the transformed area is thirty-six. Rotation alone preserves area; the
 
 G15-03-6
-00:01:52.500 --> 00:01:59.000
+00:01:35.283 --> 00:01:40.500
 stretch multiplies it by three times two.
 
 G15-04-1
-00:02:12.000 --> 00:02:17.667
+00:01:48.700 --> 00:01:53.400
 Rotate point four, negative one ninety degrees anticlockwise about the origin. Then
 
 G15-04-2
-00:02:17.667 --> 00:02:23.333
+00:01:53.400 --> 00:01:58.100
 translate it by vector two, negative three. Find the final image. Predict
 
 G15-04-3
-00:02:23.333 --> 00:02:29.000
+00:01:58.100 --> 00:02:02.800
 the quadrant after the rotation.
 
 G15-06-1
-00:03:12.000 --> 00:03:18.000
+00:02:46.300 --> 00:02:50.940
 Multiply the rotation matrix by the column four, negative one. The first
 
 G15-06-2
-00:03:18.000 --> 00:03:24.000
+00:02:50.940 --> 00:02:55.580
 coordinate is one, and the second is four. Now add the translation
 
 G15-06-3
-00:03:24.000 --> 00:03:30.000
+00:02:55.580 --> 00:03:00.220
 vector: one plus two, four minus three. Final point three, one. A
 
 G15-06-4
-00:03:30.000 --> 00:03:36.000
+00:03:00.220 --> 00:03:04.860
 translation after a rotation is not generally the same as a translation
 
 G15-06-5
-00:03:36.000 --> 00:03:42.000
+00:03:04.860 --> 00:03:09.500
 before it. Order matters.
 
 G15-07-1
-00:03:52.000 --> 00:03:58.750
+00:03:17.800 --> 00:03:23.225
 Enter M and N using matrix templates, store them, and evaluate N
 
 G15-07-2
-00:03:58.750 --> 00:04:05.500
+00:03:23.225 --> 00:03:28.650
 times M. Use determinant of the product to obtain the area scale
 
 G15-07-3
-00:04:05.500 --> 00:04:12.250
+00:03:28.650 --> 00:03:34.075
 factor. For a point, multiply the column vector and then add the
 
 G15-07-4
-00:04:12.250 --> 00:04:19.000
+00:03:34.075 --> 00:03:39.500
 translation. Inspect the dimensions: the point should be a two-by-one matrix.
 
 G15-08-1
-00:04:29.000 --> 00:04:36.000
+00:03:43.000 --> 00:03:49.450
 Matrices transform directions; translations add a displacement. Apply matrices in the correct
 
 G15-08-2
-00:04:36.000 --> 00:04:43.000
+00:03:49.450 --> 00:03:55.900
 order, and use absolute determinant for area, not the signed determinant itself.
