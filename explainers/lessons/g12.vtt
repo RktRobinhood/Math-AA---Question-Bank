@@ -1,129 +1,129 @@
 WEBVTT
 
 G12-01-1
-00:00:00.000 --> 00:00:05.500
+00:00:00.000 --> 00:00:04.075
 Two vectors form a parallelogram. We can calculate its area even when
 
 G12-01-2
-00:00:05.500 --> 00:00:11.000
+00:00:04.075 --> 00:00:08.150
 it is tilted awkwardly in space. The cross product creates a new
 
 G12-01-3
-00:00:11.000 --> 00:00:16.500
+00:00:08.150 --> 00:00:12.225
 vector perpendicular to both original vectors, and its magnitude is exactly the
 
 G12-01-4
-00:00:16.500 --> 00:00:22.000
+00:00:12.225 --> 00:00:16.300
 parallelogram area.
 
 G12-02-1
-00:00:28.000 --> 00:00:34.167
+00:00:25.500 --> 00:00:29.917
 For u cross v, the components are u y v z minus
 
 G12-02-2
-00:00:34.167 --> 00:00:40.333
+00:00:29.917 --> 00:00:34.333
 u z v y, u z v x minus u x v
 
 G12-02-3
-00:00:40.333 --> 00:00:46.500
+00:00:34.333 --> 00:00:38.750
 z, and u x v y minus u y v x. Order
 
 G12-02-4
-00:00:46.500 --> 00:00:52.667
+00:00:38.750 --> 00:00:43.167
 matters: reversing the vectors reverses the normal. Its magnitude is product of
 
 G12-02-5
-00:00:52.667 --> 00:00:58.833
+00:00:43.167 --> 00:00:47.583
 the magnitudes times sine of the included angle. Half the cross-product magnitude
 
 G12-02-6
-00:00:58.833 --> 00:01:05.000
+00:00:47.583 --> 00:00:52.000
 gives a triangle area.
 
 G12-03-1
-00:01:17.000 --> 00:01:23.375
+00:00:56.800 --> 00:01:02.237
 A is one, two, negative one; B three, one, two; C two,
 
 G12-03-2
-00:01:23.375 --> 00:01:29.750
+00:01:02.237 --> 00:01:07.675
 negative one, zero. Subtract A from B and C. AB is two,
 
 G12-03-3
-00:01:29.750 --> 00:01:36.125
+00:01:07.675 --> 00:01:13.112
 negative one, three and AC one, negative three, one. Cross them. First
 
 G12-03-4
-00:01:36.125 --> 00:01:42.500
+00:01:13.112 --> 00:01:18.550
 component: negative one times one minus three times negative three, eight. Second:
 
 G12-03-5
-00:01:42.500 --> 00:01:48.875
+00:01:18.550 --> 00:01:23.987
 three times one minus two times one, one. Third: two times negative
 
 G12-03-6
-00:01:48.875 --> 00:01:55.250
+00:01:23.987 --> 00:01:29.425
 three minus negative one times one, negative five. The magnitude is root
 
 G12-03-7
-00:01:55.250 --> 00:02:01.625
+00:01:29.425 --> 00:01:34.862
 ninety, so the triangle area is root ninety over two, or three
 
 G12-03-8
-00:02:01.625 --> 00:02:08.000
+00:01:34.862 --> 00:01:40.300
 root ten over two.
 
 G12-04-1
-00:02:22.000 --> 00:02:28.000
+00:01:46.600 --> 00:01:50.967
 Find a normal vector to the plane containing directions one, two, zero
 
 G12-04-2
-00:02:28.000 --> 00:02:34.000
+00:01:50.967 --> 00:01:55.333
 and zero, one, three. Then verify it is perpendicular to both. Use
 
 G12-04-3
-00:02:34.000 --> 00:02:40.000
+00:01:55.333 --> 00:01:59.700
 the cross product and two dot products.
 
 G12-06-1
-00:03:23.000 --> 00:03:29.400
+00:02:43.200 --> 00:02:47.780
 The cross product is six, negative three, one. Dot with the first
 
 G12-06-2
-00:03:29.400 --> 00:03:35.800
+00:02:47.780 --> 00:02:52.360
 vector: six minus six equals zero. Dot with the second: negative three
 
 G12-06-3
-00:03:35.800 --> 00:03:42.200
+00:02:52.360 --> 00:02:56.940
 plus three equals zero. Both checks work, so it is perpendicular to
 
 G12-06-4
-00:03:42.200 --> 00:03:48.600
+00:02:56.940 --> 00:03:01.520
 both directions. The opposite vector is also a normal; the sign depends
 
 G12-06-5
-00:03:48.600 --> 00:03:55.000
+00:03:01.520 --> 00:03:06.100
 on the order of the cross product.
 
 G12-07-1
-00:04:05.000 --> 00:04:11.667
+00:03:09.600 --> 00:03:14.933
 If supported, enter column vectors and use the cross-product command. Verify the
 
 G12-07-2
-00:04:11.667 --> 00:04:18.333
+00:03:14.933 --> 00:03:20.267
 three coordinates and magnitude by component arithmetic. Do not confuse dot product,
 
 G12-07-3
-00:04:18.333 --> 00:04:25.000
+00:03:20.267 --> 00:03:25.600
 which gives one scalar, with cross product, which gives a vector.
 
 G12-08-1
-00:04:35.000 --> 00:04:40.667
+00:03:31.000 --> 00:03:34.667
 Cross products give a normal direction and area. Use a dot product
 
 G12-08-2
-00:04:40.667 --> 00:04:46.333
+00:03:34.667 --> 00:03:38.333
 to verify perpendicularity, and remember the one half when the region is
 
 G12-08-3
-00:04:46.333 --> 00:04:52.000
+00:03:38.333 --> 00:03:42.000
 a triangle rather than parallelogram.

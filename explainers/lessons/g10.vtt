@@ -1,113 +1,113 @@
 WEBVTT
 
 G10-01-1
-00:00:00.000 --> 00:00:06.667
+00:00:00.000 --> 00:00:05.500
 A strange angle such as seventy-five degrees can be built from two
 
 G10-01-2
-00:00:06.667 --> 00:00:13.333
+00:00:05.500 --> 00:00:11.000
 familiar angles: forty-five and thirty. Compound-angle identities allow us to calculate exact
 
 G10-01-3
-00:00:13.333 --> 00:00:20.000
+00:00:11.000 --> 00:00:16.500
 values for these angles instead of accepting a decimal approximation.
 
 G10-02-1
-00:00:25.000 --> 00:00:31.667
+00:00:21.500 --> 00:00:26.433
 Sine of a plus b is sine a cosine b plus cosine
 
 G10-02-2
-00:00:31.667 --> 00:00:38.333
+00:00:26.433 --> 00:00:31.367
 a sine b. Cosine of a plus b is cosine a cosine
 
 G10-02-3
-00:00:38.333 --> 00:00:45.000
+00:00:31.367 --> 00:00:36.300
 b minus sine a sine b. For a difference, the signs reverse
 
 G10-02-4
-00:00:45.000 --> 00:00:51.667
+00:00:36.300 --> 00:00:41.233
 appropriately. Tangent of a plus b is tangent a plus tangent b
 
 G10-02-5
-00:00:51.667 --> 00:00:58.333
+00:00:41.233 --> 00:00:46.167
 divided by one minus their product, when defined. Setting a and b
 
 G10-02-6
-00:00:58.333 --> 00:01:05.000
+00:00:46.167 --> 00:00:51.100
 equal gives the double-angle identities, including tangent two x.
 
 G10-03-1
-00:01:17.000 --> 00:01:23.429
+00:00:58.500 --> 00:01:03.186
 Find cosine of seven pi over twelve, which is pi over three
 
 G10-03-2
-00:01:23.429 --> 00:01:29.857
+00:01:03.186 --> 00:01:07.871
 plus pi over four. Apply the cosine sum formula. Cosine pi over
 
 G10-03-3
-00:01:29.857 --> 00:01:36.286
+00:01:07.871 --> 00:01:12.557
 three is a half, cosine pi over four is root two over
 
 G10-03-4
-00:01:36.286 --> 00:01:42.714
+00:01:12.557 --> 00:01:17.243
 two. Sine pi over three is root three over two, sine pi
 
 G10-03-5
-00:01:42.714 --> 00:01:49.143
+00:01:17.243 --> 00:01:21.929
 over four root two over two. The result is root two over
 
 G10-03-6
-00:01:49.143 --> 00:01:55.571
+00:01:21.929 --> 00:01:26.614
 four minus root six over four. The value is negative, sensible because
 
 G10-03-7
-00:01:55.571 --> 00:02:02.000
+00:01:26.614 --> 00:01:31.300
 the angle is in quadrant two.
 
 G10-04-1
-00:02:13.000 --> 00:02:19.333
+00:01:45.000 --> 00:01:50.100
 Find the exact value of tangent fifteen degrees by writing fifteen as
 
 G10-04-2
-00:02:19.333 --> 00:02:25.667
+00:01:50.100 --> 00:01:55.200
 forty-five minus thirty. Use the tangent difference formula, then simplify the resulting
 
 G10-04-3
-00:02:25.667 --> 00:02:32.000
+00:01:55.200 --> 00:02:00.300
 fraction. The answer should be a small positive number.
 
 G10-06-1
-00:03:15.000 --> 00:03:21.500
+00:02:43.800 --> 00:02:48.217
 The numerator is one minus one over root three. The denominator is
 
 G10-06-2
-00:03:21.500 --> 00:03:28.000
+00:02:48.217 --> 00:02:52.633
 one plus one over root three. Multiply top and bottom by root
 
 G10-06-3
-00:03:28.000 --> 00:03:34.500
+00:02:52.633 --> 00:02:57.050
 three to get root three minus one over root three plus one.
 
 G10-06-4
-00:03:34.500 --> 00:03:41.000
+00:02:57.050 --> 00:03:01.467
 Rationalize: multiply by root three minus one over itself. The result simplifies
 
 G10-06-5
-00:03:41.000 --> 00:03:47.500
+00:03:01.467 --> 00:03:05.883
 to two minus root three. It is about zero point two six
 
 G10-06-6
-00:03:47.500 --> 00:03:54.000
+00:03:05.883 --> 00:03:10.300
 eight, which fits a small positive angle.
 
 G10-07-1
-00:04:04.000 --> 00:04:10.333
+00:03:17.000 --> 00:03:21.200
 Build the angle from familiar pieces, choose the correct plus or minus
 
 G10-07-2
-00:04:10.333 --> 00:04:16.667
+00:03:21.200 --> 00:03:25.400
 identity, and use the quadrant to check the sign. Exact trigonometry is
 
 G10-07-3
-00:04:16.667 --> 00:04:23.000
+00:03:25.400 --> 00:03:29.600
 much more manageable when you can assemble angles.
