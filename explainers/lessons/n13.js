@@ -12,7 +12,7 @@ window.QB_EXPLAINERS.lessons.N13={
    visual:'orders-one-group',diagramEnd:34,write:[[3.3,4.2],[7.5,8.2],[15.7,11]],lines:[['m','n!=n(n-1)\\cdots1'],['m','{}^nP_r=\\frac{n!}{(n-r)!}'],['m','\\binom nr=\\frac{{}^nP_r}{r!}']],
    spoken:'For distinct items picked without replacement, multiply the choices at each successive step. If the order counts, stop there. When the order does not count, the same group of r people has r factorial different arrangements. Divide by that number to count each group once.'},
   {id:'N13-03',at:62,voiceEnd:82,name:'Work a pair of examples',heading:'One team. Six orderings.',mark:'WORKED EXAMPLE',
-   write:[[4.1,7.9],[12,10]],lines:[['m','{}^8P_3=8\\cdot7\\cdot6=336'],['m','\\binom83=336/3!=56']],
+   write:[[4.1,7.9],[12,10]],lines:[['m','{}^8P_3=8\\cdot7\\cdot6=336'],['m','\\binom83=\\frac{336}{3!}=56']],
    spoken:'Take three people from eight for a debate team. For three distinct jobs, there are eight choices, then seven, then six, for three hundred thirty-six assignments. For an ordinary team, each trio was counted six times. Divide by six. That gives fifty-six teams.'},
   {id:'N13-04',at:87.5,voiceEnd:100.9,name:'Your turn',heading:'At least three teachers.',mark:'YOUR TURN',
    visual:'committee-five',diagramEnd:15,write:[[2.5,10]],lines:[['t','6 teachers · 5 students']],

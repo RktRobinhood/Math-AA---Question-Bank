@@ -12,7 +12,7 @@ window.QB_EXPLAINERS.lessons.N23={
    spoken:'In rectangular form, add the real components and the imaginary components separately. Once you have the new arrow, its length is the modulus and its direction is the argument. Use a quadrant sketch before reporting an angle. A single inverse tangent cannot tell you the whole story.'},
   {id:'N23-03',at:83,voiceEnd:128,name:'Add two phasors',heading:'Draw the resultant.',mark:'WORKED EXAMPLE',
    visual:'phasor-resultant',diagramEnd:32,write:[[4,12],[18,10],[31,8]],
-   lines:[['m','(3+4i)+(2-i)=5+3i'],['m','r=\\sqrt{34}'],['m','\\theta=\\tan^{-1}(3/5)\\approx0.540\\text{ rad}']],
+   lines:[['m','(3+4i)+(2-i)=5+3i'],['m','r=\\sqrt{34}'],['m','\\theta=\\tan^{-1}\\left(\\frac35\\right)\\approx0.540\\text{ rad}']],
    spoken:'Add three plus four i to two minus i. The horizontal parts add to five. The vertical parts add to three. From the origin, the resultant points to five, three. Its modulus is root thirty-four. This is quadrant one, so inverse tangent of three fifths gives the principal angle, about zero point five four zero radians.'},
   {id:'N23-04',at:139,voiceEnd:160,name:'Your turn',heading:'Which quadrant this time?',mark:'YOUR TURN',
    visual:'phasor-attempt-junction',diagramEnd:16,write:[[4,10]],

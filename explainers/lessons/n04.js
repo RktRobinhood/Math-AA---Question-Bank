@@ -7,7 +7,7 @@ window.QB_EXPLAINERS.lessons.N04={
    visual:'compound-contrast',diagramEnd:16,write:[[4.6,2.4],[7,4]],lines:[['m','1+0.03=1.03'],['m','1-0.14=0.86']],
    spoken:'Put money into savings and leave a new car on the driveway. The money grows and the car loses value, but both follow the same rule: multiply by the same factor again and again. The difference is which side of one that factor sits on.'},
   {id:'N04-02',at:19.7,voiceEnd:47.6,name:'Count the periods',heading:'Rate, then periods.',mark:'MODEL',
-   write:[[5.7,10],[15.9,8]],lines:[['m','FV=PV\\left(1+\\frac{r}{100k}\\right)^{kn}'],['m','V_n=V_0(1-r/100)^n']],
+   write:[[5.7,10],[15.9,8]],lines:[['m','FV=PV\\left(1+\\frac{r}{100k}\\right)^{kn}'],['m','V_n=V_0\\left(1-\\frac{r}{100}\\right)^n']],
    spoken:'An increase of three percent keeps the whole original amount and adds three percent. Multiply by one point zero three. A decrease of fourteen percent keeps eighty-six percent, so multiply by zero point eight six. For a nominal annual rate, divide the rate by the number of compounding periods each year. Then multiply the years by that number to count periods. Divide the rate, not the years.'},
   {id:'N04-03',at:51.1,voiceEnd:76.8,name:'Monthly growth',heading:'Six years means 72 monthly steps.',mark:'WORKED EXAMPLE',
    write:[[7.2,3.4],[10.6,8],[18.8,9]],lines:[['m','N=6\\times12=72'],['m','3.6\\%\\div12=0.3\\%'],['m','5000(1.003)^{72}\\approx6203.51']],
