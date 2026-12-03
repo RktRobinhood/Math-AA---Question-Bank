@@ -254,6 +254,31 @@
     return !ids || ids.includes(generator);
   };
   const nextOpts = () => { const levels = modeLevels(state.mode); return Object.assign({ types: typesOpt(), generatorIdsByCode: generatorFocus(), mixUnits: !explainerPane }, levels ? { levels } : null); };
+  const searchWords = () => state.filter.toLowerCase().split(/\s+/).filter(Boolean);
+  const searchMatches = (words, label) => words.every(w => label.includes(w));
+  let setLuckyEnabled;
+  function luckyFilters() {
+    const words = searchWords(), types = typesOpt();
+    // The dice can sample the course before a student builds a session. This
+    // is not a selection: ordinary Start/Next still use only the checked scope.
+    const active = state.scope.size ? scopeList() : C.statements.map(sub => sub.code);
+    const scope = active.filter(code => {
+      const sub = C.byCode.get(code), own = `${code} ${sub.title}`.toLowerCase();
+      if (searchMatches(words, own)) return true;
+      const matches = C.typesOf(code).filter(t => (!types[code] || types[code].includes(t.id))
+        && searchMatches(words, `${own} ${t.name.toLowerCase()}`));
+      if (!matches.length) return false;
+      types[code] = matches.map(t => t.id);
+      return true;
+    });
+    return { scope, opts: { levels: modeLevels(state.mode), types, mixUnits: true } };
+  }
+  function syncLucky() {
+    if (!setLuckyEnabled) return;
+    if (state.tab !== 'practice') { setLuckyEnabled(false); return; }
+    const { scope, opts } = luckyFilters();
+    setLuckyEnabled(C.learner.luckyAvailable(scope, opts));
+  }
   async function copy(text, btn) {
     const was = btn.textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = 'Link copied'; }
@@ -365,6 +390,7 @@
     CALC?.bind(active ? state.question : null, practiceContent.querySelector('.practice-calc-trigger'));
     const formulaTrigger = practiceContent.querySelector('.practice-formula-trigger');
     formulaPanel?.bind(formulaTrigger ? state.question : null, formulaTrigger, formulaTrigger ? relevantFormulas() : []);
+    syncLucky();
   }
 
   // ── scope: what's the test on? ───────────────────────────────────────────
@@ -452,13 +478,13 @@
       saveScope(); sync();
     }
     function applyFilter() {
-      const words = state.filter.toLowerCase().split(/\s+/).filter(Boolean);
+      const words = searchWords();
       let shown = 0;
       for (const g of groups) {
         let n = 0;
         for (const r of g.rows) {
-          const ownHit = words.every(w => r.own.includes(w));
-          const typeHits = r.types.map(t => words.every(w => `${r.own} ${t.name.toLowerCase()}`.includes(w)));
+          const ownHit = searchMatches(words, r.own);
+          const typeHits = r.types.map(t => searchMatches(words, `${r.own} ${t.name.toLowerCase()}`));
           const hit = ownHit || typeHits.some(Boolean);
           r.node.hidden = !hit;
           if (hit) n++;
@@ -473,6 +499,7 @@
         shown += n;
       }
       none.hidden = shown > 0;
+      syncLucky();
     }
     function sync() {
       for (const g of groups) {
@@ -509,6 +536,7 @@
       start.disabled = !n;
       start.textContent = n === 1 ? 'Start practice on 1 subtopic' : n ? `Start mixed practice on ${n} subtopics` : 'Start practice';
       updateFilterStatus();
+      syncLucky();
     }
     sync(); applyFilter();
     return h('aside', { class: 'side practice-side no-print', 'aria-label': 'Practice filters' },
@@ -556,6 +584,17 @@
     closeFilters(false);
     setQuestion(item, item.kind === 'generated' ? item.question : null, false);
     practiceContent.querySelector('.qcard')?.focus({ preventScroll: true });
+  }
+  function pickLucky() {
+    if (explainerPane || state.tab !== 'practice') return false;
+    const { scope, opts } = luckyFilters();
+    const avoid = state.question ? E.signature(state.question) : undefined;
+    const item = C.learner.pickLucky(scope, { ...opts, avoid });
+    if (item.kind !== 'generated') return false;
+    closeFilters(false);
+    setQuestion(item, item.question, false);
+    practiceContent.querySelector('.qcard')?.focus({ preventScroll: true });
+    return true;
   }
   // Extras begin a new exercise, even though they do not contribute to mastery.
   // Do not let them start a generated type the learner has just deselected.
@@ -941,6 +980,7 @@
 
   // ── start ────────────────────────────────────────────────────────────────
   useCourse(window.QB_COURSE ? window.QB_COURSE.get() : params.get('course') || HOME, params);
+  if (!explainerPane) setLuckyEnabled = window.QBLucky?.register({ pick: pickLucky });
   window.QB_PRACTICE = { state, get learner() { return C.learner; }, get course() { return C.id; } };   // for tests and debugging
   // The course switch in the top bar: the same page, the other course's scope and progress.
   if (window.QB_COURSE && !explainerPane) window.QB_COURSE.onChange(id => { if (id === C.id) return; useCourse(id, null); saveScope(); render(); });

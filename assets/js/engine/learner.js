@@ -270,7 +270,7 @@
     // State: courses[course].rot = {generatorId: [times served, tick of the last time]}, written by
     // served() when next() hands the question out, so a question built and not used does not count.
     const pending = new WeakMap();
-    function generated(pool, level) {
+    function generated(pool, level, avoid) {
       if (!pool.length) return null;
       const c = cs(), rot = c.rot || {};
       const raw = (g) => (rot[g.id] ? rot[g.id][0] : 0), tick = (g) => (rot[g.id] ? rot[g.id][1] : 0);
@@ -286,9 +286,11 @@
       for (const g of cands) {
         for (let t = 0; t < cfg.retrySeeds; t++) {
           const cand = E.make({ course, generator: g.id, level, seed: newSeed() });
+          const signature = E.signature(cand);
+          if (signature === avoid) continue;
           pending.set(cand, times(g) + 1);
           first = first || cand;
-          if (!(c.seen[g.id] || []).includes(E.signature(cand))) return cand;
+          if (!(c.seen[g.id] || []).includes(signature)) return cand;
         }
       }
       return first;
@@ -406,6 +408,46 @@
       }
       return { kind: "none", why: "nothing to practise in this scope yet" };
     }
+
+    // A dice roll is optional generated practice, not a review or a missed answer.
+    // Keep exact fixed bands and use each unit's appropriate level in Adaptive.
+    function luckyPools(scope, { levels, types = {} } = {}) {
+      const units = me.state.courses[course]?.units || {};
+      return new Map([...new Set(scope)].filter(code => stByCode.has(code)).flatMap(code => {
+        const byLevel = new Map();
+        for (let l = cfg.minLevel; l <= cfg.maxLevel; l++) {
+          if (levels?.length && !levels.includes(l)) continue;
+          const pool = gens(code, l, types[code]);
+          if (pool.length) byLevel.set(l, pool);
+        }
+        const choices = [...byLevel.keys()];
+        if (!choices.length) return [];
+        if (!levels?.length) {
+          const u = units[code], at = u?.level ?? cfg.startLevel;
+          const l = u?.rung === "exam" ? choices.at(-1) : choices.includes(at) ? at
+            : types[code] ? nearest(choices, at) : choices.find(l => l >= at) ?? choices.at(-1);
+          return [[code, new Map([[l, byLevel.get(l)]])]];
+        }
+        return [[code, byLevel]];
+      }));
+    }
+    me.luckyAvailable = (scope, opts) => luckyPools(scope, opts).size > 0;
+    me.pickLucky = function (scope, opts = {}) {
+      const pools = luckyPools(scope, opts), codes = [...pools.keys()];
+      const mixed = Boolean(opts.mixUnits && codes.length > 1);
+      const band = opts.levels?.length ? "fixed:" + opts.levels.join(",") : "adaptive";
+      for (const code of mixed ? mixedOrder(codes, band) : codes) {
+        const rank = level => E.hash(`lucky|${me.state.salt}|${me.state.nextSeed}|${level}`);
+        const levels = [...pools.get(code)].sort(([a], [b]) => rank(a) - rank(b));
+        for (const [level, pool] of levels) {
+          const q = generated(pool, level, opts.avoid);
+          if (!q) continue;
+          const it = { course, unit: code, reason: "fixed", kind: "generated", level, request: q.request, question: q, type: q.type };
+          return mixed ? mixedServed(it) : served(it);
+        }
+      }
+      return { kind: "none", why: "no fresh generated question in these filters" };
+    };
 
     // The next thing to ask within a scope (a list of the course's syllabus codes). Returns an item:
     //   {kind: "generated", unit, level, reason, request, question, ...}

@@ -11,6 +11,7 @@ const read = rel => readFileSync(join(site, rel), 'utf8');
 const attr = (tag, name) => tag.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i'))?.slice(1).find(value => value !== undefined);
 const values = (html, tag, name) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>`, 'gi'))].map(m => attr(m[0], name)).filter(Boolean);
 const versionedShell = '?v=nav-4';
+const luckyShellPages = new Set(['index.html', 'question-bank/index.html', 'practice.html', 'calculator-skills/skills.html']);
 const docExamples = 'docs/redesign-proposal/mockups/';
 const scratchpadPage = 'calculator-skills/scratchpad/index.html';
 const mainRoutes = new Set(['', 'statistics/', 'syllabus/', 'practice.html', 'calculator-skills/skills.html']
@@ -68,7 +69,7 @@ function sharedFrame(html, page, expected, cacheVersionRequired) {
     return list[0];
   };
   const shell = exactlyOne('script', 'src', 'assets/js/shell.js');
-  if (cacheVersionRequired) assert.equal(shell.search, versionedShell, page + ' needs the common shell cache revision');
+  if (cacheVersionRequired) assert.equal(shell.search, luckyShellPages.has(page) ? '?v=nav-5-lucky' : versionedShell, page + ' needs the common shell cache revision');
   exactlyOne('script', 'src', 'assets/js/course.js');
   exactlyOne('script', 'src', 'assets/js/courses.js');
   exactlyOne('link', 'href', 'assets/css/styles.css');

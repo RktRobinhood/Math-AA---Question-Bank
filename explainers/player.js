@@ -218,7 +218,16 @@
    if(!a.hasAttribute('href')||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
    e.preventDefault();navigate(a.href,{focusLesson:a===back?chosen:null});
  });
- let renderedCourse, groups=[];
+ let renderedCourse, groups=[], luckyRows=[];
+ const setLuckyEnabled=window.QBLucky?.register({pick:()=>{
+   const shown=$('lesson').hidden?null:chosen;
+   const pool=luckyRows.filter(row=>row.id!==shown);
+   if(!pool.length)return;
+   const row=pool[window.QBLucky.randomIndex(pool.length)],url=new URL(location.href);
+   url.searchParams.set('course',course.get());
+   url.searchParams.set('lesson',row.id);
+   navigate(url.href);
+ }});
  function setParam(url,key,value){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);}
  function navigate(url,{focus=true,replace=false,focusLesson=null}={}){
    if(location.href!==url)history[replace?'replaceState':'pushState'](history.state,'',url);
@@ -268,6 +277,11 @@
      context={title:sub.topic==='prior'?sub.title:sub.code+' '+sub.title,rows:selection.order(sub.rows,mode,ranks)};
    }
    const rowRequested=(context?.rows??rows).find(x=>x.id===requested);
+   if(setLuckyEnabled){
+     // Same result set as Browse all; an empty search must not fall back.
+     luckyRows=context?.rows??selection.results(groups,new Set(),'');
+     setLuckyEnabled(luckyRows.some(row=>row.id!==rowRequested?.id));
+   }
    $('empty').hidden=Boolean(rows.length)||Boolean(context);
    if(context&&!rowRequested){
      halt();$('lesson').hidden=true;
