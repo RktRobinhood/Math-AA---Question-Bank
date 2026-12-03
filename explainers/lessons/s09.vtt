@@ -1,0 +1,145 @@
+WEBVTT
+
+S09-01-1
+00:00:00.000 --> 00:00:06.500
+Guess on a single question and you can work out the chance
+
+S09-01-2
+00:00:06.500 --> 00:00:13.000
+right away. Guess across ten questions and you might want exactly two
+
+S09-01-3
+00:00:13.000 --> 00:00:19.500
+correct, or at least one. The binomial model organizes the different counts
+
+S09-01-4
+00:00:19.500 --> 00:00:26.000
+without listing every possible answer sheet.
+
+S09-02-1
+00:00:32.000 --> 00:00:38.667
+Check four things: a fixed number of trials, two outcomes per trial,
+
+S09-02-2
+00:00:38.667 --> 00:00:45.333
+independent trials, and the same success probability every time. For exactly r
+
+S09-02-3
+00:00:45.333 --> 00:00:52.000
+successes, choose their positions. Each success contributes p and each failure one
+
+S09-02-4
+00:00:52.000 --> 00:00:58.667
+minus p. The mean is n p and the variance is n
+
+S09-02-5
+00:00:58.667 --> 00:01:05.333
+p times one minus p. Counts are integers, so less than four
+
+S09-02-6
+00:01:05.333 --> 00:01:12.000
+is at most three.
+
+S09-03-1
+00:01:24.000 --> 00:01:31.429
+On each of twelve independent journeys, the train is late with probability
+
+S09-03-2
+00:01:31.429 --> 00:01:38.857
+zero point one five. The expected number of late journeys is one
+
+S09-03-3
+00:01:38.857 --> 00:01:46.286
+point eight. For exactly two, use twelve choose two, zero point one
+
+S09-03-4
+00:01:46.286 --> 00:01:53.714
+five squared, and zero point eight five to the power ten. This
+
+S09-03-5
+00:01:53.714 --> 00:02:01.143
+is about zero point two nine two. At least three includes three
+
+S09-03-6
+00:02:01.143 --> 00:02:08.571
+through twelve. It’s one minus the probability of at most two: about
+
+S09-03-7
+00:02:08.571 --> 00:02:16.000
+zero point two six four.
+
+S09-04-1
+00:02:28.000 --> 00:02:33.750
+Ten questions each have four options, with one correct option. The guesses
+
+S09-04-2
+00:02:33.750 --> 00:02:39.500
+are independent. Find the probability of at least one correct answer. You
+
+S09-04-3
+00:02:39.500 --> 00:02:45.250
+could add ten bars, but notice the one bar that isn’t part
+
+S09-04-4
+00:02:45.250 --> 00:02:51.000
+of the event.
+
+S09-06-1
+00:03:34.000 --> 00:03:42.250
+All ten answers are wrong with probability three quarters to the tenth
+
+S09-06-2
+00:03:42.250 --> 00:03:50.500
+power, about zero point zero five six three. Subtract that from one:
+
+S09-06-3
+00:03:50.500 --> 00:03:58.750
+at least one is about zero point nine four four. That doesn’t
+
+S09-06-4
+00:03:58.750 --> 00:04:07.000
+tell us getting a high mark by guessing is likely.
+
+S09-07-1
+00:04:17.000 --> 00:04:24.333
+For one exact count, choose Binomial Pdf under Probability and Distributions. Enter
+
+S09-07-2
+00:04:24.333 --> 00:04:31.667
+ten trials, success probability zero point two five, and X Value zero.
+
+S09-07-3
+00:04:31.667 --> 00:04:39.000
+Press Enter to insert, then Enter to calculate.
+
+S09-08-1
+00:04:48.000 --> 00:04:54.400
+For the full range, choose Binomial Cdf. Keep the same ten trials
+
+S09-08-2
+00:04:54.400 --> 00:05:00.800
+and probability. Enter lower bound one and upper bound ten. Both bounds
+
+S09-08-3
+00:05:00.800 --> 00:05:07.200
+are included. This agrees with the complement. In the train example, use
+
+S09-08-4
+00:05:07.200 --> 00:05:13.600
+the same menu with twelve trials, zero point one five, lower three
+
+S09-08-5
+00:05:13.600 --> 00:05:20.000
+and upper twelve.
+
+S09-09-1
+00:05:31.000 --> 00:05:37.333
+Make sure it’s binomial. Identify n and p, write the integer bounds,
+
+S09-09-2
+00:05:37.333 --> 00:05:43.667
+then choose the calculator tool. Exactly one count uses PDF. An inclusive
+
+S09-09-3
+00:05:43.667 --> 00:05:50.000
+range uses CDF. Sometimes the complement is the quickest path.

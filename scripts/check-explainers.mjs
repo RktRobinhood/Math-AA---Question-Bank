@@ -945,6 +945,26 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S08').codes),['4.7','4.7','4.7','4.7']);
 }
 
+{
+ runInNewContext(read('calculator-skills/binomial-test/binomial-math.js'),env,{filename:'binomial-math.js'});
+ runInNewContext(read('explainers/binomial-distribution-replay.js'),env,{filename:'binomial-distribution-replay.js'});
+ const {pdf,cdf}=lessons.S09.calculators,D=env.ExplainerDistributionReplay;
+ const replay=c=>{
+  assert.equal(c.steps.flatMap(step=>step.slice(0,-1)).length,c.replay.length);
+  const state=c.replay.reduce((s,[,key])=>D.step(s,key),D.initial(c));
+  assert.equal(state.page,'result');
+  return state;
+ };
+ const exact=replay(pdf),tail=replay(cdf);
+ assert.equal(exact.command,'binomPdf(10,0.25,0)');
+ assert.equal(tail.command,'binomCdf(10,0.25,1,10)');
+ assert.ok(Math.abs(exact.value+tail.value-1)<1e-14);
+ assert.ok(Math.abs(tail.value-(1-.75**10))<1e-14);
+ assert.ok(Math.abs(env.BinomialTest.mass(12,.15,2,2)-.292358490445973)<1e-14);
+ assert.ok(Math.abs(env.BinomialTest.mass(12,.15,3,12)-.264181913776549)<1e-14);
+ assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S09').codes),['4.8','4.8','4.8','4.8']);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
