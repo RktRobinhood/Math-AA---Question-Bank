@@ -1,0 +1,133 @@
+WEBVTT
+
+C18-01-1
+00:00:00.000 --> 00:00:04.800
+Imagine a ripple spreading across a pond. In the same amount of
+
+C18-01-2
+00:00:04.800 --> 00:00:09.600
+time, its edge can move the same distance at both of these
+
+C18-01-3
+00:00:09.600 --> 00:00:14.400
+sizes. But the new strip wraps around a longer edge when the
+
+C18-01-4
+00:00:14.400 --> 00:00:19.200
+ripple is bigger. So a constant radius rate does not mean a
+
+C18-01-5
+00:00:19.200 --> 00:00:24.000
+constant area rate.
+
+C18-02-1
+00:00:31.000 --> 00:00:37.800
+The area is pi times radius squared. Both area and radius change
+
+C18-02-2
+00:00:37.800 --> 00:00:44.600
+with time. When you differentiate the squared radius, the chain rule gives
+
+C18-02-3
+00:00:44.600 --> 00:00:51.400
+two pi r times the radius rate. Area is measured in square
+
+C18-02-4
+00:00:51.400 --> 00:00:58.200
+metres; an area rate is measured in square metres per second. Those
+
+C18-02-5
+00:00:58.200 --> 00:01:05.000
+are different quantities.
+
+C18-03-1
+00:01:16.000 --> 00:01:22.000
+The radius grows at point three metres per second. What is the
+
+C18-03-2
+00:01:22.000 --> 00:01:28.000
+area rate when the radius is two metres? Multiply two pi by
+
+C18-03-3
+00:01:28.000 --> 00:01:34.000
+the current radius and the radius rate. That is one point two
+
+C18-03-4
+00:01:34.000 --> 00:01:40.000
+pi, or about three point seven seven square metres per second. At
+
+C18-03-5
+00:01:40.000 --> 00:01:46.000
+one metre, the same radius rate would add area only half as
+
+C18-03-6
+00:01:46.000 --> 00:01:52.000
+fast.
+
+C18-04-1
+00:02:04.000 --> 00:02:09.750
+A pump adds eighteen cubic centimetres of air to a spherical balloon
+
+C18-04-2
+00:02:09.750 --> 00:02:15.500
+every second. Find the rate at which the radius is growing when
+
+C18-04-3
+00:02:15.500 --> 00:02:21.250
+it is three centimetres. Now the known rate belongs to volume. Differentiate
+
+C18-04-4
+00:02:21.250 --> 00:02:27.000
+the volume formula, then rearrange for the radius rate.
+
+C18-06-1
+00:03:12.000 --> 00:03:18.600
+Eighteen equals four pi times three squared times the radius rate. Divide
+
+C18-06-2
+00:03:18.600 --> 00:03:25.200
+by thirty-six pi. The answer is one over two pi centimetres per
+
+C18-06-3
+00:03:25.200 --> 00:03:31.800
+second. At six centimetres the radius would grow one quarter as fast.
+
+C18-06-4
+00:03:31.800 --> 00:03:38.400
+Doubling a radius multiplies the r squared factor by four, and the
+
+C18-06-5
+00:03:38.400 --> 00:03:45.000
+same inflow is spread over a larger surface.
+
+C18-07-1
+00:03:56.000 --> 00:04:01.200
+Use the calculator for the final arithmetic. Enter eighteen divided by the
+
+C18-07-2
+00:04:01.200 --> 00:04:06.400
+product of four, pi and three squared. Keep everything after the division
+
+C18-07-3
+00:04:06.400 --> 00:04:11.600
+in brackets. You should get about point one five nine centimetres per
+
+C18-07-4
+00:04:11.600 --> 00:04:16.800
+second. Notice that the input, eighteen, had cubic centimetres per second, but
+
+C18-07-5
+00:04:16.800 --> 00:04:22.000
+the result does not.
+
+C18-08-1
+00:04:36.000 --> 00:04:41.000
+Write an equation for the quantities. Differentiate with respect to time. Substitute
+
+C18-08-2
+00:04:41.000 --> 00:04:46.000
+the values for that instant, solve for the rate you need, and
+
+C18-08-3
+00:04:46.000 --> 00:04:51.000
+check its units.
