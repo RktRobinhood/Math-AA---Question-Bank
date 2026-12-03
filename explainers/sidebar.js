@@ -9,7 +9,7 @@
    if(label!==undefined)node.textContent=label;
    return node;
  };
- const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+ const selection=window.ExplainerSelection;
  const count=n=>n+' lesson'+(n===1?'':'s');
 
  function coverage(lib,course){
@@ -33,11 +33,12 @@
    return [...byTopic.values()];
  }
 
- function mount({onPick,onBrowse,onSort}){
+ function mount({onPick,onBrowse,onSort,onToggle,onSearch,onClear}){
    const library=$('library'), search=$('syllabus-search'), status=$('syllabus-status'), empty=$('syllabus-empty');
    const panel=$('syllabus-panel'), toggle=$('syllabus-toggle'), total=$('syllabus-total');
    const sort=$('syllabus-sort'), close=$('syllabus-close'), scrim=$('syllabus-scrim'), content=$('content');
    const smallScreen=matchMedia('(max-width: 860px)');
+   const clear=$('syllabus-clear'), selectedCount=$('syllabus-selected');
    let sections=[], expansion=null;
 
    function setPanel(open,returnFocus=false){
@@ -75,6 +76,8 @@
    });
 
    sort.addEventListener('change',()=>onSort(sort.value));
+   clear.addEventListener('click',()=>onClear());
+   $('syllabus-all').addEventListener('click',()=>{if(smallScreen.matches)setPanel(false);onClear(true);});
    function navCount(){
      const shown=el('span','exp-syllabus-count');
      shown.setAttribute('aria-hidden','true');
@@ -88,7 +91,7 @@
      const tally=navCount();
      summary.append(chevron,...parts,tally.shown,tally.label);
      details.append(summary);
-     return {details,tally};
+     return {details,summary,tally};
    }
 
    function select(id,code){
@@ -106,7 +109,7 @@
      const link=el('a','exp-syllabus-summary exp-syllabus-subtopic '+(row?'exp-syllabus-direct':'exp-syllabus-browse'));
      const href=new URL(location.href);
      href.searchParams.set('course',course);
-     href.searchParams.delete('lesson');href.searchParams.delete('subtopic');
+     for(const key of ['lesson','subtopic','scope','q','library'])href.searchParams.delete(key);
      href.searchParams.set(row?'lesson':'subtopic',row?.id??sub.code);
      link.href=href;
      link.addEventListener('click',e=>{
@@ -123,13 +126,35 @@
      play.setAttribute('aria-hidden','true');
      return play;
    }
+   function checkbox(key,label){
+     const target=el('label','exp-syllabus-check');
+     const box=el('input');box.type='checkbox';box.setAttribute('aria-label',label);
+     box.addEventListener('click',e=>e.stopPropagation());
+     box.addEventListener('change',()=>onToggle(key,box.checked));
+     target.append(box);return {target,box};
+   }
+   function syncSelection(codes,query,mode){
+     if(search.value!==query){search.value=query;filter();}
+     sort.value=mode;
+     selectedCount.hidden=!codes.size;
+     clear.hidden=!codes.size&&!query;
+     selectedCount.textContent=codes.size+' subtopic'+(codes.size===1?'':'s')+' selected';
+     for(const section of sections){
+       const checked=section.subs.filter(sub=>codes.has(sub.code)).length;
+       section.box.checked=checked===section.subs.length;
+       section.box.indeterminate=checked>0&&checked<section.subs.length;
+       for(const sub of section.subs)sub.box.checked=codes.has(sub.code);
+     }
+   }
    function render(course,groups){
      const openTopics=new Set(sections.filter(item=>item.details.open).map(item=>item.id));
      expansion=null;
      sections=groups.map(topic=>{
        const dot=el('span','dot bg'+topic.id);dot.setAttribute('aria-hidden','true');
        const part=el('span','exp-syllabus-topic-title',topic.title);
-       const {details,tally}=disclosure('exp-syllabus-topic',[dot,part]);
+       const {details,summary,tally}=disclosure('exp-syllabus-topic',[dot,part]);
+       const topicBox=checkbox(topic.id,'Select all '+topic.title+' explainers');
+       summary.append(topicBox.target);
        const subs=topic.subtopics.map(sub=>{
          const link=subtopicLink(sub,course);
          const code=el('span','exp-syllabus-code',sub.code);
@@ -141,17 +166,19 @@
            badge=navCount();
            link.append(grid,code,caption,badge.shown,badge.label);
          }
-         details.append(link);
-         return {...sub,node:link,name:normal(sub.title),badge};
+         const row=el('div','exp-syllabus-leaf');
+         const subBox=checkbox(sub.code,'Select '+sub.code+' '+sub.title);
+         row.append(link,subBox.target);details.append(row);
+         return {...sub,node:link,wrapper:row,box:subBox.box,badge};
        });
        details.open=openTopics.has(topic.id);
-       return {details,tally,subs,id:topic.id,topic:normal('topic '+topic.id+' '+topic.title)};
+       return {details,tally,subs,id:topic.id,title:topic.title,box:topicBox.box};
      });
      library.replaceChildren(...sections.map(s=>s.details));
      filter();
    }
    function filter(){
-     const words=normal(search.value.trim()).split(/\s+/).filter(Boolean);
+     const words=selection.words(search.value);
      if(words.length&&!expansion){
        expansion=new Map(sections.map(s=>[s.details,s.details.open]));
      }else if(!words.length&&expansion){
@@ -164,14 +191,13 @@
        for(const sub of section.subs){
          let matches=0;
          for(const row of sub.rows){
-           const text=[section.topic,sub.code,sub.name,normal(row.title)].join(' ');
-           const show=words.every(word=>/^\d+\.\d+$/.test(word)?word===sub.code:text.includes(word));
+           const show=selection.matches(words,section,sub,row);
            if(show){
              matches++;visible.add(row.id);found.add(row.id);
            }
            released.add(row.id);
          }
-         sub.node.hidden=!matches;
+         sub.wrapper.hidden=!matches;
          sub.badge?.set(sub.rows.length);
        }
        section.details.hidden=!visible.size;
@@ -184,8 +210,8 @@
      empty.textContent='No matching lessons.';
      status.textContent=words.length?count(found.size)+' found.':'';
    }
-   search.addEventListener('input',filter);
-   return {render,select};
+   search.addEventListener('input',()=>{filter();onSearch(search.value);});
+   return {render,select,syncSelection};
  }
  window.ExplainerSidebar=Object.freeze({coverage,mount});
 })();
