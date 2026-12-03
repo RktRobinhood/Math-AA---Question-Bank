@@ -172,7 +172,9 @@
  window.CalculatorWatchPlayer.mount({player:$('player'),surface:$('board'),play:$('play'),seek:$('seek'),
    expand:$('full'),feedback:$('fullscreen-feedback'),active:()=>Boolean(lesson)});
  function lessonMeta(row){
-   $('title').textContent=lesson.title;$('code').textContent=row.id+' / '+row.topic+' / '+course.info().short+' '+[row.codes[course.get()]].flat().join(' / ');
+   $('title').textContent=lesson.title;
+   $('code').textContent=row.priorCode?'Prior Knowledge / '+row.priorCode
+     :row.id+' / '+row.topic+' / '+course.info().short+' '+[row.codes[course.get()]].flat().join(' / ');
  }
  let pickedBoard;
  function pick(row){
@@ -259,10 +261,11 @@
    let context=null;
    if(filtered){
      const key=selection.encode(groups,codes),topic=groups.find(g=>g.id===key);
-     const title=query.trim()?'Search results':topic?.title??(codes.size?'Selected explainers':'All explainers');
+     const category=subtopics.find(s=>s.topic==='prior'&&s.code===key);
+     const title=query.trim()?'Search results':topic?.title??(category?category.title:codes.size?'Selected explainers':'All explainers');
      context={title,rows:selection.order(selection.results(groups,codes,query),mode,ranks)};
-   }else if(sub?.rows.length>1){
-     context={title:sub.code+' '+sub.title,rows:selection.order(sub.rows,mode,ranks)};
+   }else if(sub&&(sub.rows.length>1||sub.topic==='prior')){
+     context={title:sub.topic==='prior'?sub.title:sub.code+' '+sub.title,rows:selection.order(sub.rows,mode,ranks)};
    }
    const rowRequested=(context?.rows??rows).find(x=>x.id===requested);
    $('empty').hidden=Boolean(rows.length)||Boolean(context);

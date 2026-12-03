@@ -11,12 +11,26 @@
  };
  const selection=window.ExplainerSelection;
  const count=n=>n+' lesson'+(n===1?'':'s');
+ const priorNames=Object.freeze({
+   P1:'Number sense, fractions and percentages',
+   P2:'Algebra and equations',
+   P3:'Coordinates and linear systems',
+   P4:'Geometry and right-triangle trigonometry',
+   P5:'Probability, sets and data'
+ });
 
  function coverage(lib,course){
-   const rowsByCode=new Map();
+   const rowsByCode=new Map(),prior=new Map();
    for(const row of lib.catalogue){
+     if(!Object.hasOwn(lib.lessons,row.id))continue;
+     if(row.priorCode){
+       const code=row.priorCode.split('.')[0];
+       if(!prior.has(code))prior.set(code,{code,title:priorNames[code],topic:'prior',rows:[]});
+       prior.get(code).rows.push({...row,duration:lib.lessons[row.id].duration});
+       continue;
+     }
      const codes=row.codes[course];
-     if(!codes||!Object.hasOwn(lib.lessons,row.id))continue;
+     if(!codes)continue;
      for(const code of new Set([codes].flat())){
        if(!rowsByCode.has(code))rowsByCode.set(code,[]);
        rowsByCode.get(code).push(row);
@@ -30,7 +44,11 @@
      if(!byTopic.has(key))byTopic.set(key,{id:key,title:syllabus.topics[key],subtopics:[]});
      byTopic.get(key).subtopics.push({...subtopic,rows:rows.map(row=>({...row,duration:lib.lessons[row.id].duration}))});
    }
-   return [...byTopic.values()];
+   // Keep the DP course's default lesson. Prior Knowledge is placed first
+   // only in the rail, where it is a single collapsed optional section.
+   const groups=[...byTopic.values()];
+   if(prior.size)groups.push({id:'prior',title:'Prior Knowledge',subtopics:[...prior.values()]});
+   return groups;
  }
 
  function mount({onPick,onBrowse,onToggle,onSearch,onClear}){
@@ -104,7 +122,7 @@
      }
    }
    function subtopicLink(sub,course){
-     const row=sub.rows.length===1?sub.rows[0]:null;
+     const row=sub.topic!=='prior'&&sub.rows.length===1?sub.rows[0]:null;
      const link=el('a','exp-syllabus-summary exp-syllabus-subtopic '+(row?'exp-syllabus-direct':'exp-syllabus-browse'));
      const href=new URL(location.href);
      href.searchParams.set('course',course);
@@ -148,7 +166,7 @@
      const openTopics=new Set(sections.filter(item=>item.details.open).map(item=>item.id));
      expansion=null;
      sections=groups.map(topic=>{
-       const dot=el('span','dot bg'+topic.id);dot.setAttribute('aria-hidden','true');
+       const dot=el('span',topic.id==='prior'?'dot exp-prior-dot':'dot bg'+topic.id);dot.setAttribute('aria-hidden','true');
        const part=el('span','exp-syllabus-topic-title',topic.title);
        const {details,summary,tally}=disclosure('exp-syllabus-topic',[dot,part]);
        const topicBox=checkbox(topic.id,'Select all '+topic.title+' explainers');
@@ -158,7 +176,7 @@
          const code=el('span','exp-syllabus-code',sub.code);
          const caption=el('span','exp-syllabus-subtitle',sub.title);
          let badge=null;
-         if(sub.rows.length===1)link.append(playIcon(),code,caption);
+         if(topic.id!=='prior'&&sub.rows.length===1)link.append(playIcon(),code,caption);
          else {
            const grid=el('span','exp-syllabus-grid','▦');grid.setAttribute('aria-hidden','true');
            badge=navCount();
@@ -172,7 +190,8 @@
        details.open=openTopics.has(topic.id);
        return {details,tally,subs,id:topic.id,title:topic.title,box:topicBox.box};
      });
-     library.replaceChildren(...sections.map(s=>s.details));
+     const prior=sections.find(s=>s.id==='prior');
+     library.replaceChildren(...(prior?[prior,...sections.filter(s=>s!==prior)]:sections).map(s=>s.details));
      filter();
    }
    function filter(){

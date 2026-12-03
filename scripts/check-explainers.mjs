@@ -7,10 +7,17 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const env={};env.window=env;
 for(const f of ['explainers/catalogue.js',...Array.from(read('explainers/index.html').matchAll(/src="(lessons\/[a-z][0-9]+\.js)(?:\?[^"]*)?"/g),m=>'explainers/'+m[1]),'calculator-skills/finance-solver/model.js','explainers/log-replay-model.js','calculator-skills/counting/model.js','explainers/binomial-replay-model.js','calculator-skills/handheld/freecalc.js','calculator-skills/number-entry/math.js','calculator-skills/linear-system/model.js','calculator-skills/complex/model.js'])runInNewContext(read(f),env,{filename:f});
 const {catalogue,lessons}=env.QB_EXPLAINERS;
-const ids=new Set();
+const ids=new Set(),priorCodes=new Set();
 for(const row of catalogue){
  assert.ok(!ids.has(row.id));ids.add(row.id);
- assert.ok(Object.keys(row.codes).length>0);
+ if(row.priorCode){
+  assert.match(row.priorCode,/^P[1-5]\.[1-5]$/);
+  assert.match(row.id,/^P\d{2}$/);
+  assert.equal(row.topic,'Prior Knowledge');
+  assert.equal(Object.keys(row.codes).length,0,'Prior Knowledge must not have DP syllabus codes');
+  assert.ok(!priorCodes.has(row.priorCode),'Duplicate Prior Knowledge code: '+row.priorCode);
+  priorCodes.add(row.priorCode);
+ }else assert.ok(Object.keys(row.codes).length>0);
  const l=lessons[row.id];assert.ok(l);
  let end=0;
  for(const [i,b] of l.beats.entries()){
@@ -1108,6 +1115,27 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(12**2+10**2,244);
  assert.equal(12/Math.sqrt(9),4);
  assert.equal(catalogue.find(c=>c.id==='S19').codes['ai-hl'].join(','),'4.14,4.15');
+}
+
+{
+ for(const name of ['syllabus-index','selection','sidebar','practice-bridge']){
+   runInNewContext(read('explainers/'+name+'.js'),env,{filename:name+'.js'});
+ }
+ for(const course of ['aa-sl','aa-hl','ai-sl','ai-hl']){
+   const groups=env.ExplainerSidebar.coverage(env.QB_EXPLAINERS,course),prior=groups.find(g=>g.id==='prior');
+   if(!priorCodes.size){assert.equal(prior,undefined);continue;}
+   assert.equal(prior.title,'Prior Knowledge');
+   assert.equal(groups[0].id,'1','Do not change the default DP explainer');
+   assert.equal(prior.subtopics.map(sub=>sub.code).join(','),'P1,P2,P3,P4,P5');
+   assert.equal(prior.subtopics.flatMap(sub=>sub.rows).length,priorCodes.size);
+   assert.equal(env.ExplainerSelection.decode(groups,'prior').size,5);
+   const p3=env.ExplainerSelection.decode(groups,'P3');
+   assert.equal(env.ExplainerSelection.results(groups,p3,'').map(row=>row.id).join(','),'P11,P12');
+   for(const sub of prior.subtopics)for(const row of sub.rows){
+     assert.equal(env.ExplainerSelection.results(groups,new Set(),row.priorCode)[0]?.id,row.id);
+     assert.equal(env.ExplainerPracticeBridge.choices(row,course,null).length,0);
+   }
+ }
 }
 
 const shell=read('assets/js/shell.js');

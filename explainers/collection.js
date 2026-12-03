@@ -6,7 +6,7 @@
    const n=document.createElement(tag);if(cls)n.className=cls;if(label!==undefined)n.textContent=label;return n;
  };
  const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
- const MODES=[['syllabus','Recommended (syllabus order)'],['title','Title A–Z'],
+ const MODES=[['syllabus','Recommended order'],['title','Title A–Z'],
    ['title-desc','Title Z–A'],['short','Shortest first']];
  const plain=e=>!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented;
  function sortControl(layout,onOpen){
@@ -94,7 +94,7 @@
      const code=el('div','code');
      code.append(el('span','',row.title),el('span','mk',time(row.duration)));
      const body=el('div','cb');body.append(code);
-     const meta=el('div','meta');meta.append(el('span','x',row.id));
+     const meta=el('div','meta');meta.append(el('span','x',row.priorCode??row.id));
      a.append(thumbnail(row),body,meta);n.append(a);return n;
    }
    function list(rows){
@@ -105,7 +105,7 @@
      for(const row of rows){
        const tr=body.insertRow();tr.className='card';
        const td=tr.insertCell();td.className='qcode';const a=link(row);a.textContent=row.title;td.append(a);
-       tr.insertCell().append(el('span','mono',row.id));
+       tr.insertCell().append(el('span','mono',row.priorCode??row.id));
        const duration=tr.insertCell();duration.className='num';duration.textContent=time(row.duration);
      }
      return table;

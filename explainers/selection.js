@@ -5,8 +5,8 @@
  const words=s=>normal(s).trim().split(/\s+/).filter(Boolean);
  function matches(tokens,topic,sub,row){
    if(!tokens.length)return true;
-   const text=normal([topic.title,sub.code,sub.title,row?.title].join(' '));
-   return tokens.every(word=>/^\d+\.\d+$/.test(word)?word===sub.code:text.includes(word));
+   const text=normal([topic.title,sub.code,sub.title,row?.priorCode,row?.title].join(' '));
+   return tokens.every(word=>/^p?\d+\.\d+$/.test(word)?word===normal(row?.priorCode??sub.code):text.includes(word));
  }
  function decode(groups,raw){
    const keys=new Set(String(raw??'').split(','));
