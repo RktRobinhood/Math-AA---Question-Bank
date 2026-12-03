@@ -69,5 +69,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'S08',title:'Discrete random variables and expected value',topic:'Statistics and Probability',codes:{'aa-sl':'4.7','aa-hl':'4.7','ai-sl':'4.7','ai-hl':'4.7'}},
  {id:'S09',title:'Binomial probabilities and cumulative bounds',topic:'Statistics and Probability',codes:{'aa-sl':'4.8','aa-hl':'4.8','ai-sl':'4.8','ai-hl':'4.8'}},
  {id:'S10',title:'Normal distribution and inverse normal',topic:'Statistics and Probability',codes:{'aa-sl':'4.9','aa-hl':'4.9','ai-sl':'4.9','ai-hl':'4.9'}},
- {id:'S11',title:'Standardizing normal values and finding unknown parameters',topic:'Statistics and Probability',codes:{'aa-sl':'4.12','aa-hl':'4.12'}}
+ {id:'S11',title:'Standardizing normal values and finding unknown parameters',topic:'Statistics and Probability',codes:{'aa-sl':'4.12','aa-hl':'4.12'}},
+ {id:'S12',title:'Spearman rank correlation and monotonic association',topic:'Statistics and Probability',codes:{'ai-sl':'4.10','ai-hl':'4.10'}}
 ], lessons:{}};
