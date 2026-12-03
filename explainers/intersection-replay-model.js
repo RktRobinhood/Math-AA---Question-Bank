@@ -6,12 +6,14 @@
  const literal={dot:'.',minus:'-',neg:'-',plus:'+',x:'x',square:'^2',power:'^',mul:'*',div:'/',lparen:'(',rparen:')'};
  const input=key=>/^[0-9]$/.test(key)?key:(literal[key]??'');
  function step(s,key){
-   if(s.scratchpadGraph&&s.state==='entry'&&key==='catalog')return {...s,state:'catalog'};
-   if(s.state==='catalog'){
+   if(s.scratchpadGraph&&s.state==='entry'&&!s.closePending&&['catalog','trig'].includes(key))return {...s,state:key};
+   if(s.state==='catalog'||s.state==='trig'){
      if(key==='esc')return {...s,state:'entry'};
-     if(key!=='1')return s;
-     const raw=s.raw.slice();raw[s.active]+='abs()';
-     return {...s,raw,state:'entry',closePending:true};
+     const fn=(s.state==='trig'?['sin','cos','tan']:['abs','ln','log','sqrt'])[Number(key)-1];
+     if(!fn)return s;
+     const closePending=s.state==='catalog';
+     const raw=s.raw.slice();raw[s.active]+=fn+(closePending?'()':'(');
+     return {...s,raw,state:'entry',closePending};
    }
    if(s.closePending&&key==='right')return {...s,closePending:false};
    if(s.scratchpadGraph&&s.state==='entry'&&!s.closePending&&key==='exp'){
@@ -62,6 +64,7 @@
  function label(s){
    if(s.mark)return 'Intersection: ('+M.pretty(s.mark.x)+', '+M.pretty(s.mark.y)+')';
    if(s.state==='catalog')return 'Catalog: 1: abs(';
+   if(s.state==='trig')return 'Trigonometry: 1: sin(';
    if(s.state==='lower'||s.state==='upper')return (s.state==='lower'?'Lower':'Upper')+' bound: '+s.typed;
    return 'Graphs: '+s.raw.filter(Boolean).map(M.displayExpr).join(' and ');
  }

@@ -5,6 +5,7 @@ const W=320,H=240;
 const GRAPHMENU=['1: Actions','2: View','3: Graph Entry/Edit','4: Window/Zoom','5: Trace','6: Analyze Graph','7: Table','8: Geometry','9: Settings…'];
 const ANALYZE=['1: Zero','2: Minimum','3: Maximum','4: Intersection','5: dy/dx','6: Integral','7: Bounded Area','8: Analyze Conics'];
 const CATALOG={x:8,y:25,w:92,h:15,rows:['1: abs(','2: ln(','3: log(','4: sqrt('],active:0};
+const TRIG={x:8,y:25,w:92,h:15,rows:['1: sin(','2: cos(','3: tan('],active:0};
 const PANEL={main:{x:8,y:24,w:119,h:15,rows:GRAPHMENU,active:5},sub:{x:128,y:99,w:111,h:15,rows:ANALYZE,active:3}};
 const SCREEN_X={l:10,r:310};
 const pointAt=(q,p,w)=>{const r=w||windowFor(q);return r.x0+(p-SCREEN_X.l)/(SCREEN_X.r-SCREEN_X.l)*(r.x1-r.x0)};
@@ -117,6 +118,7 @@ function screen(display){
     if(state==='menu'||state==='submenu')panel(PANEL.main,state==='submenu');
     if(state==='submenu')panel(PANEL.sub);
     if(state==='catalog')panel(CATALOG);
+    if(state==='trig')panel(TRIG);
     display.getContext('2d',{alpha:false}).drawImage(off,0,0);
   }
   return {draw};
