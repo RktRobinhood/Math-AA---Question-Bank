@@ -84,6 +84,8 @@
    if(pascal)return pascal;
    const bounds=window.ExplainerBoundsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(bounds)return bounds;
+   const oblique=window.ExplainerObliqueArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(oblique)return oblique;
    const polynomialRoots=window.ExplainerPolynomialRootsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(polynomialRoots)return polynomialRoots;
    const sinusoid=window.ExplainerSinusoidArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

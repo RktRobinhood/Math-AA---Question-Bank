@@ -69,10 +69,14 @@ function screen(display){
     q.forEach((curve,i)=>{
       if(!curve)return;
       c.beginPath();c.lineWidth=1.45;c.strokeStyle=colors[i];
+      let prev=null;
       for(let px=left;px<=right;px++){
         const xv=pf.x0+(px-left)/(right-left)*(pf.x1-pf.x0);
-        const y=clamp(uy(curve.f(xv)),-4000,4000);
-        if(px===left)c.moveTo(px,y);else c.lineTo(px,y);
+        const value=curve.f(xv);
+        if(!Number.isFinite(value)){prev=null;continue;}
+        const y=clamp(uy(value),-4000,4000);
+        if(prev===null||curve.breaks?.some(p=>prev<p&&p<=xv))c.moveTo(px,y);else c.lineTo(px,y);
+        prev=xv;
       }
       c.stroke();
       if(['entry','plotted','menu','submenu'].includes(state)){

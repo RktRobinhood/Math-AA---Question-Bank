@@ -575,11 +575,6 @@ for(const t of [0,2,4,5,6,10,12]){
 assert.equal(17-15*Math.cos(0),2);
 assert.equal(17-15*Math.cos(Math.PI),32);
 assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,sineModel.calculator.replay.length);
-const shell=read('assets/js/shell.js');
-assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
-assert.match(shell,/id: 'practice'[^\n]+beta: true/);
-console.log('Explainers: course catalogue, unique cue IDs and gated attempts, strict math, pen timings, calculator replay parity and Alpha flag passed.');
-
 // F13: given remainder and factor, plus the three distinct Vieta relations.
 {
  const a=-1/3,b=22/3,p=x=>2*x**3+a*x*x-5*x+b;
@@ -590,3 +585,33 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
    assert.equal(0+2*(x-roots[0])*(x-roots[1])*(x-roots[2])-2*(x**3-sum*x*x+pair*x-product),0);
  assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='F13').codes),['aa-hl']);
 }
+
+// F14: two exact divisions, two genuine poles, and a native TI graph with a break at x=1.
+{
+ const work=x=>2*x*x+3*x-5, attempt=x=>x*x-4*x+7;
+ for(let x=-20;x<=20;x++){
+   assert.equal(work(x),(x+2)*(2*x-1)-3);
+   assert.equal(attempt(x),(x-1)*(x-3)+4);
+ }
+ assert.equal(work(-2),-3);assert.equal(attempt(1),4);
+ const lesson=lessons.F14, config=lesson.calculator;
+ const code=catalogue.find(c=>c.id==='F14').codes;
+ assert.deepEqual(Object.keys(code),['aa-hl']);assert.equal(String(code['aa-hl']),'2.13');
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'F14-05');
+ assert.equal(lesson.beats.find(b=>b.challenge).id,'F14-05');
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ let state=env.ExplainerIntersectionReplay.initial(config);
+ for(const [,key] of config.replay)state=env.ExplainerIntersectionReplay.step(state,key);
+ assert.equal(state.state,'plotted');assert.equal(state.raw.join(','),'x-3+4/(x-1),x-3');
+ const [curve,line]=state.q;
+ assert.equal(curve.breaks.join(','),'1');assert.equal(line.breaks.length,0);
+ assert.ok(!Number.isFinite(curve.f(1)));
+ for(const x of [-10,-2,0,2,4,12])
+   assert.ok(Math.abs((curve.f(x)-line.f(x))*(x-1)-4)<1e-10);
+ assert.equal(env.ExplainerIntersectionReplay.step(state,'menu').state,'plotted');
+}
+
+const shell=read('assets/js/shell.js');
+assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
+assert.match(shell,/id: 'practice'[^\n]+beta: true/);
+console.log('Explainers: course catalogue, unique cue IDs and gated attempts, strict math, pen timings, calculator replay parity and Alpha flag passed.');

@@ -2,11 +2,11 @@
 (() => {
  'use strict';
  const M=window.CT11Math;
- const initial=({window:bounds={x0:-2,x1:4,y0:-2,y1:10},approximate=false}={})=>({state:'entry',q:[null,null],raw:['',''],active:0,windows:bounds,cursor:null,low:null,high:null,typed:'',mark:null,marked:[],approximate});
+ const initial=({window:bounds={x0:-2,x1:4,y0:-2,y1:10},approximate=false,plotOnly=null}={})=>({state:'entry',q:[null,null],raw:['',''],active:0,windows:bounds,cursor:null,low:null,high:null,typed:'',mark:null,marked:[],approximate,plotOnly});
  const literal={dot:'.',minus:'-',neg:'-',plus:'+',x:'x',square:'^2',power:'^',mul:'*',div:'/',lparen:'(',rparen:')'};
  const input=key=>/^[0-9]$/.test(key)?key:(literal[key]??'');
  function step(s,key){
-   if(key==='menu'&&s.q.every(Boolean))return {...s,state:'menu',cursor:null,low:null,high:null,typed:'',mark:null};
+   if(key==='menu'&&!s.plotOnly&&s.q.every(Boolean))return {...s,state:'menu',cursor:null,low:null,high:null,typed:'',mark:null};
    if(s.state==='menu'&&key==='6')return {...s,state:'submenu'};
    if(s.state==='submenu'&&key==='4')return {...s,state:'lower',cursor:0,typed:''};
    if(s.state==='lower'||s.state==='upper'){
@@ -22,7 +22,11 @@
      return input(key)?{...s,typed:s.typed+input(key),cursor:Number.isFinite(Number(s.typed+input(key)))?Number(s.typed+input(key)):s.cursor}:s;
    }
    if(s.state==='entry'&&key==='enter'){
-     const q=s.q.slice();q[s.active]=(s.approximate?window.ExplainerExponentialGraph:M).parse(s.raw[s.active]);return {...s,state:'plotted',q};
+     const q=s.q.slice(), raw=s.raw[s.active];
+     q[s.active]=s.plotOnly
+       ? {raw,f:window.TIGraphGeneral.parse(raw).evaluate,breaks:s.plotOnly[s.active]||[]}
+       : (s.approximate?window.ExplainerExponentialGraph:M).parse(raw);
+     return {...s,state:'plotted',q};
    }
    if(s.state==='plotted'&&key==='tab')return {...s,state:'entry',active:1-s.active};
    if(s.state==='entry'&&input(key)){
