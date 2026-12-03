@@ -37,8 +37,8 @@
  window.ExplainerTrigPaletteKey=trigPaletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const stats=cfg.kind==='one-variable-stats',linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrixTransform=cfg.kind==='matrix-transform', matrixAdjacency=cfg.kind==='matrix-adjacency', matrix=cfg.kind==='matrix'||matrixDiagonal||matrixTransform||matrixAdjacency,
-     M=(stats?window.CT29:finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
+   const regression=cfg.kind==='linear-regression',stats=cfg.kind==='one-variable-stats',linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrixTransform=cfg.kind==='matrix-transform', matrixAdjacency=cfg.kind==='matrix-adjacency', matrix=cfg.kind==='matrix'||matrixDiagonal||matrixTransform||matrixAdjacency,
+     M=(regression?window.CT31:stats?window.CT29:finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    if(cfg.rootTemplate)panel.dataset.rootTemplate='true';
    if(cfg.trigPalette)panel.dataset.trigPalette='true';
@@ -46,7 +46,7 @@
    const device=el('div','lw-device exp-replay-device'), guide=el('div','exp-replay-guide');
    const framing=el('div','exp-replay-frames');framing.setAttribute('role','group');framing.setAttribute('aria-label','Calculator framing');
    const screen=el('div','exp-replay-screen');screen.setAttribute('aria-label','Recreated TI-Nspire Calculator screen');
-   const status=el('div','exp-replay-status',stats?'1.1   Lists & Spreadsheet':complex||cfg.angleMode==='RAD'?'Calculator · RAD':cfg.trigPalette?'Calculator · DEG':'1.1   Calculator'), lcd=el('div','exp-replay-lcd');
+   const status=el('div','exp-replay-status',(stats||regression)?'1.1   Lists & Spreadsheet':complex||cfg.angleMode==='RAD'?'Calculator · RAD':cfg.trigPalette?'Calculator · DEG':'1.1   Calculator'), lcd=el('div','exp-replay-lcd');
    let graphSurface,graphState;
    if(graph){
      const paint=el('canvas','exp-replay-graph');paint.width=640;paint.height=480;paint.setAttribute('aria-hidden','true');
@@ -86,15 +86,43 @@
      link.addEventListener('click',onLeave);guide.append(row);
    }
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[stats?M.create({values:cfg.values,freq:cfg.freq}):graph?TR.initial(cfg):matrixTransform?window.ExplainerMatrixTransformReplay.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[regression?M.init(cfg):stats?M.create({values:cfg.values,freq:cfg.freq}):graph?TR.initial(cfg):matrixTransform?window.ExplainerMatrixTransformReplay.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.rootTemplate?(s,k)=>rootTemplateKey(M,s,k):cfg.trigPalette?(s,k)=>trigPaletteKey(M,s,k,cfg.angleMode):cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
-   cfg.replay.forEach(([,key])=>frames.push((stats?M.press:graph?TR.step:matrixAdjacency?window.ExplainerAdjacencyReplay.step:matrixTransform?window.ExplainerMatrixTransformReplay.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
+   cfg.replay.forEach(([,key])=>frames.push((regression?M.press:stats?M.press:graph?TR.step:matrixAdjacency?window.ExplainerAdjacencyReplay.step:matrixTransform?window.ExplainerMatrixTransformReplay.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      if(graph){
        graphState=s;graphSurface?.draw(s);screen.setAttribute('aria-label',TR.label(s));return;
      }
      lcd.replaceChildren();
+     if(regression){
+       const box=el('div','exp-lin-system');
+       const row=(name,value,active=false)=>{
+         const item=el('div','exp-fin-field');
+         item.dataset.active=String(active);
+         item.append(el('span','',name),el('span','',value));box.append(item);return item;
+       };
+       if(s.page==='menu'){
+         M.menu[s.menu].forEach((name,i)=>{
+           const item=el('div','exp-lin-menu',name);item.dataset.target=String(i===[3,0,2][s.menu]);box.append(item);
+         });
+       }else if(s.page==='wizard'){
+         row('X List',s.settings[0]||'—',s.field===0);row('Y List',s.settings[1]||'—',s.field===1);
+         if(s.dropdown!==null)['xval','yval','a[]','b[]'].forEach((name,i)=>{
+           const item=el('div','exp-lin-menu',name);item.dataset.target=String(i===s.dropdown);box.append(item);
+         });
+       }else if(s.run){
+         const n=v=>String(Number(v.toPrecision(6)));
+         box.append(el('strong','','mx + b'));
+         for(const [key,name] of [['m','m'],['b','b'],['r','r']]){
+           const item=row(name,n(s.run[key]));item.dataset.regressionResult=key;
+         }
+       }else{
+         row('xval','yval');s.x.forEach((v,i)=>{if(v!==null)row(String(v),String(s.y[i]));});
+       }
+       lcd.append(box);
+       return;
+     }
      if(stats){
        const box=el('div','exp-lin-system');
        const row=(name,value,active=false)=>{

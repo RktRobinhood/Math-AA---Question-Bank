@@ -891,6 +891,24 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S03').codes),['4.3','4.3','4.3','4.3']);
 }
 
+{
+ const config=lessons.S04.calculator;
+ runInNewContext(read('calculator-skills/linear-regression/model.js'),env,{filename:'linear-regression/model.js'});
+ const reg=env.CT31;
+ let state=reg.init(config);
+ for(const [,key] of config.replay)state=reg.press(state,key);
+ assert.equal(state.page,'result');
+ assert.equal(state.run.provenance.join(','),'0,1');
+ assert.ok(Math.abs(state.run.m-1.6)<1e-12 && Math.abs(state.run.b-1.5)<1e-12);
+ assert.ok(Math.abs(state.run.r-8/Math.sqrt(65))<1e-12);
+ const linked=reg.request(new URL(config.path,'https://localhost/explainers/').searchParams);
+ assert.equal(linked.linked,true);
+ assert.equal(linked.data.x.join(','),config.x.join(','));
+ assert.equal(linked.data.y.join(','),config.y.join(','));
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S04').codes),['4.4','4.4','4.4','4.4']);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

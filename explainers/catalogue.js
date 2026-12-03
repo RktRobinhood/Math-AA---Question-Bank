@@ -61,5 +61,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'G20',title:'Trigonometric symmetry: supplementary angles',topic:'Geometry and Trigonometry',codes:{'aa-hl':'3.11'}},
  {id:'S01',title:'Sampling, data types, bias and outliers',topic:'Statistics and Probability',codes:{'aa-sl':'4.1','aa-hl':'4.1','ai-sl':'4.1','ai-hl':'4.1'}},
  {id:'S02',title:'Frequency tables, histograms, cumulative frequency and boxplots',topic:'Statistics and Probability',codes:{'aa-sl':'4.2','aa-hl':'4.2','ai-sl':'4.2','ai-hl':'4.2'}},
- {id:'S03',title:'Centre, spread and transformations',topic:'Statistics and Probability',codes:{'aa-sl':'4.3','aa-hl':'4.3','ai-sl':'4.3','ai-hl':'4.3'}}
+ {id:'S03',title:'Centre, spread and transformations',topic:'Statistics and Probability',codes:{'aa-sl':'4.3','aa-hl':'4.3','ai-sl':'4.3','ai-hl':'4.3'}},
+ {id:'S04',title:'Correlation and regression: predicting y from x',topic:'Statistics and Probability',codes:{'aa-sl':'4.4','aa-hl':'4.4','ai-sl':'4.4','ai-hl':'4.4'}}
 ], lessons:{}};
