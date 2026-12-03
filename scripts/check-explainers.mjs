@@ -1386,3 +1386,21 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.deepEqual(Object.keys(entry.codes),['aa-sl','aa-hl','ai-hl']);
  assert.equal(entry.codes['aa-sl'],'5.10');assert.equal(entry.codes['ai-hl'],'5.11');
 }
+{
+ const C=lessons.C13,t={};t.window=t;
+ for(const f of ['calculator-skills/integral/math.js','explainers/density-integral-replay.js'])runInNewContext(read(f),t,{filename:f});
+ const D=t.ExplainerDensityIntegral,cfg=C.calculator;
+ const state=cfg.replay.reduce((s,[,key])=>D.step(s,key),D.initial(cfg));
+ assert.equal(state.low,0);assert.equal(state.high,1);
+ assert.ok(Math.abs(state.result.total-1/6)<1e-12);
+ const F=x=>x**3/3-x;
+ const signed=[[-2,-1],[-1,1],[1,2]].map(([a,b])=>F(b)-F(a));
+ assert.ok(signed[0]>0 && signed[1]<0 && signed[2]>0);
+ assert.ok(signed.every(v=>Math.abs(Math.abs(v)-4/3)<1e-12));
+ assert.ok(Math.abs(signed.reduce((sum,v)=>sum+Math.abs(v),0)-4)<1e-12);
+ assert.ok(Math.abs(signed.reduce((sum,v)=>sum+v,0)-4/3)<1e-12);
+ assert.equal(C.beats.filter(b=>b.spoken).length,9);
+ assert.equal(C.beats[6].at-C.beats[5].at,45);
+ const entry=catalogue.find(c=>c.id==='C13');
+ assert.deepEqual(Object.entries(entry.codes),[['aa-sl','5.11'],['aa-hl','5.11'],['ai-hl','5.12']]);
+}

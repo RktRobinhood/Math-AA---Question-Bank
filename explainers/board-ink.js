@@ -172,6 +172,8 @@
    if(stationary)return stationary;
    const substitution=window.ExplainerSubstitutionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(substitution)return substitution;
+   const signedArea=window.ExplainerSignedAreaArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(signedArea)return signedArea;
    const kinematics=window.ExplainerKinematicsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(kinematics)return kinematics;
    const curvature=window.ExplainerCurvatureArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
