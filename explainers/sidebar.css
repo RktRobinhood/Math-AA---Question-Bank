@@ -7,8 +7,7 @@
 .exp-content>.exp-head h1{font-size:var(--fs-lg);letter-spacing:-.02em;margin:0;line-height:1.2}
 .exp-content>#exp-lesson,.exp-content>#exp-empty{width:min(100%,1176px);align-self:center;min-width:0}
 .exp-syllabus{min-width:0;min-height:0}
-.exp-syllabus-head .input,.exp-syllabus-sort .select{width:100%;min-height:40px}
-.exp-syllabus-sort{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--s2)}
+.exp-syllabus-head .input{width:100%;min-height:40px}
 .exp-syllabus .tree{flex:1}
 .exp-workspace .sheet-foot{display:none}
 .exp-workspace .filters-btn{display:none}
@@ -122,3 +121,25 @@ details[open]>.exp-syllabus-summary>.exp-syllabus-chevron,
  .exp-syllabus-leaf{grid-template-columns:minmax(0,1fr) 44px}
  .exp-collection-head .vt a,.exp-lesson-sequence .btn{min-height:44px}
 }
+
+/* Keep Sort and the two result layouts together as one toolbar. */
+.exp-collection-tools{position:relative;display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.exp-collection-sort .exp-collection-sort-trigger{
+  display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 9px;border-radius:var(--r);
+  line-height:1;font-size:var(--fs-sm);font-weight:650;
+}
+.exp-collection-sort-trigger svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.exp-collection-sort-trigger[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
+.exp-collection-sort-menu{
+  position:absolute;inset-inline-end:0;top:calc(100% + 5px);z-index:12;
+  width:max-content;max-width:min(calc(100vw - 24px),240px);padding:4px;
+  border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);box-shadow:0 6px 18px var(--shadow);
+}
+.exp-collection-sort-menu a{
+  display:flex;align-items:center;gap:6px;padding:6px 9px;min-height:44px;
+  border-radius:var(--r-sm);color:var(--ink);font-size:var(--fs-sm);text-decoration:none;
+}
+.exp-collection-sort-menu a::before{content:'';width:13px;flex:none;color:var(--accent)}
+.exp-collection-sort-menu a[aria-checked=true]::before{content:'✓'}
+.exp-collection-sort-menu a:is(:hover,:focus-visible){background:var(--accent-soft);text-decoration:none}
+@media(max-width:860px){.exp-collection-sort .exp-collection-sort-trigger{min-height:44px}}
