@@ -58,15 +58,15 @@ seconds. Each sample has five observations. We asked whether mean times differ,
 
 S15-03-4
 00:01:45.500 --> 00:01:53.000
-so use a two-sided test, without assuming equal variances. The p-value is
+so use a two-sided test, with equal population variances assumed, as in
 
 S15-03-5
 00:01:53.000 --> 00:02:00.500
-about zero point zero three three four. At five percent, reject equal
+IB exams. The pooled p-value is about zero point zero two seven
 
 S15-03-6
 00:02:00.500 --> 00:02:08.000
-population means.
+seven. At five percent, reject equal population means.
 
 S15-04-1
 00:02:19.000 --> 00:02:24.750
@@ -122,11 +122,11 @@ for station A; sixty-five, three, five for station B. Keep the not-equal
 
 S15-07-4
 00:04:39.200 --> 00:04:46.600
-alternative and Pooled No. Press Enter. Read the p-value. Do not change
+alternative. Open the Pooled field and choose Yes. Press Enter. Read the
 
 S15-07-5
 00:04:46.600 --> 00:04:54.000
-the direction just to make the p-value smaller.
+p-value. Do not change the direction just to make the p-value smaller.
 
 S15-08-1
 00:05:09.000 --> 00:05:12.500

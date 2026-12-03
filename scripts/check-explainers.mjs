@@ -1054,14 +1054,15 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  const m=env.CT46,c=lessons.S15.calculator;
  const state=c.replay.reduce((s,[,key])=>m.press(s,key),m.start());
  assert.equal(state.page,'result');
- assert.equal(state.result.task.pooled,'no');
+ assert.equal(state.result.task.pooled,'yes');
  assert.equal(state.result.task.alt,'ne');
  assert.ok(Math.abs(state.result.t-2.6843774609657967)<1e-12);
- assert.ok(Math.abs(state.result.df-6.549575070821528)<1e-12);
- assert.ok(Math.abs(state.result.p-.03337296835388638)<1e-12);
+ assert.equal(state.result.df,8);
+ assert.ok(Math.abs(state.result.p-.0277372098806)<1e-10);
  const oneTail=m.calculate({...state.result.task,alt:'gt'});
  assert.ok(Math.abs(oneTail.p*2-state.result.p)<1e-12);
  assert.equal(m.request(new URL(c.path,'https://localhost/explainers/').searchParams).error,'');
+ assert.equal(new URL(c.path,'https://localhost/explainers/').searchParams.get('pooled'),'yes');
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S15').codes),[['ai-sl','4.11'],['ai-hl','4.11']]);
 }
 
