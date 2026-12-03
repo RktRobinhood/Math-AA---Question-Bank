@@ -871,6 +871,26 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  roots.forEach(({x},i)=>assert.ok(Math.abs(x-twice[i])<1e-12));
 }
 
+{
+ const lesson=lessons.S03, config=lesson.calculator;
+ runInNewContext(read('calculator-skills/one-variable-stats/model.js'),env,{filename:'one-variable-stats/model.js'});
+ const stat=env.CT29;
+ let state=stat.create({values:config.values,freq:config.freq});
+ for(const [,key] of config.replay)state=stat.press(state,key);
+ assert.equal(state.page,'result');
+ assert.equal(state.lastRun.freq,'freq');
+ assert.equal(state.result.n,20);
+ assert.equal(state.result.mean,1.6);
+ assert.equal(state.result.median,1.5);
+ assert.ok(state.result.sample>state.result.sd);
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ const linked=stat.request(new URL(config.path,'https://localhost/explainers/').searchParams);
+ assert.equal(linked.linked,true);
+ assert.equal(linked.data.values.join(','),config.values.join(','));
+ assert.equal(linked.data.freq.join(','),config.freq.join(','));
+ assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S03').codes),['4.3','4.3','4.3','4.3']);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
