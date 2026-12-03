@@ -1220,6 +1220,19 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  for(const code of Object.values(catalogue.find(c=>c.id==='C02').codes))assert.equal(code,'5.3');
 }
 
+{
+ const t={window:null};t.window=t;
+ runInNewContext(read('calculator-skills/zeros/math.js'),t);
+ runInNewContext(read('explainers/derivative-sign-replay.js'),t);
+ const D=t.ExplainerDerivativeSignReplay,C=lessons.C03,cfg=C.calculator;
+ const state=cfg.replay.reduce((old,[,key])=>D.step(old,key),D.initial(cfg));
+ assert.equal(JSON.stringify(state.zeros),'[-1,1]');
+ assert.equal(JSON.stringify(state.samples),'[[0,3],[2,-9]]');
+ assert.equal(D.label(state),'Graph Trace: (2, -9)');
+ assert.equal(C.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'C03-05');
+ for(const code of Object.values(catalogue.find(c=>c.id==='C03').codes))assert.equal(code,'5.2');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
