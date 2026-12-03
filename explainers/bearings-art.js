@@ -28,7 +28,10 @@
   const point=([x,y],color)=>ink(`M${x+2.3} ${y}a2.3 2.3 0 1 1-4.6 0a2.3 2.3 0 1 1 4.6 0`,color);
   const arrow=(p,q,color,attrs)=>{
    const a=direction(p,q),left=on(q,5,a+.47),right=on(q,5,a-.47);
-   return ink(path(p,q)+path(left,q,right),color,attrs);
+   return [
+    ink(path(p,q),color,{'data-pen-part':'shaft',...attrs}),
+    ink(path(left,q,right),color,{'data-pen-part':'tip'}),
+   ];
   };
   const dashed=(p,q,color,attrs)=>ink(Array.from({length:12},(_,i)=>{
    const at=v=>p.map((x,j)=>x+(q[j]-x)*v/12);
@@ -49,7 +52,7 @@
   };
   function north(at,p,height,name){
    const tip=[p[0],p[1]-height];
-   cue(at,5,[arrow(p,tip,quiet,{'data-north-at':name})]);
+   cue(at,5,[...arrow(p,tip,quiet,{'data-north-at':name})]);
    labels(at+3,3,'N',[tip[0]+3,tip[1]-4],quiet);
   }
   const heading=(p,bearing,distance)=>on(p,distance,(bearing-90)*rad);
@@ -79,14 +82,14 @@
    const P=[37,83],Q=heading(P,65,58);
    cue(0,5,[line([16,83],[71,83],quiet),line([37,83],[37,103],quiet)]);
    north(1,P,51,'P');
-   cue(5,9,[arrow(P,Q,blue,{'data-course-line':'ship'}),bearing(P,65,18)]);
+   cue(5,9,[...arrow(P,Q,blue,{'data-course-line':'ship'}),bearing(P,65,18)]);
    const vessel=ink('M78 56l10-6 7 3-10 7z',amber,{'data-ship':'true'});
    cue(12,5,[vessel]);
    field([192,91],.78,5,false,false);
   }else if(type==='bearing-and-elevation-method'){
    const P=[20,91],Q=heading(P,65,71);
    north(0,P,49,'P');north(7,Q,37,'Q');
-   cue(5,5,[arrow(P,Q,quiet),bearing(P,65,18)]);
+   cue(5,5,[...arrow(P,Q,quiet),bearing(P,65,18)]);
    cue(12,7,[bearing(Q,245,21)]);
    labels(9,4,'065',[31,66],blue);labels(14,4,'245',[60,91],blue);
    const eye=[121,92],top=[201,45],base=[201,92],left=[121,45];
@@ -95,8 +98,8 @@
      measure(left,top,eye,20,amber,{'data-reference':'depression'})]);
   }else if(type==='bearing-ship-worked'){
    const P=[34,70],Q=heading(P,65,18*4),R=heading(Q,140,24*4);
-   north(0,P,41,'P');cue(5,7,[arrow(P,Q,blue,{'data-leg':'18'}),bearing(P,65,17)]);
-   north(10,Q,27,'Q');cue(13,7,[arrow(Q,R,blue,{'data-leg':'24'}),bearing(Q,140,18)]);
+   north(0,P,41,'P');cue(5,7,[...arrow(P,Q,blue,{'data-leg':'18'}),bearing(P,65,17)]);
+   north(10,Q,27,'Q');cue(13,7,[...arrow(Q,R,blue,{'data-leg':'24'}),bearing(Q,140,18)]);
    cue(20,7,[bearing(Q,245,24)]);
    cue(26,9,[measure(P,Q,R,36,amber,{'data-interior-at':'Q'}),dashed(P,R,amber,{'data-distance':'PR'})]);
    labels(3,3,'P',[P[0]-7,P[1]+3],blue);labels(11,3,'Q',[Q[0]-10,Q[1]-14],blue);
@@ -110,7 +113,7 @@
   }else{
    field([98,92],.86,0,true,true);
    const s=2.55,A=[206,98],T=[206,98-15*s],C=[206-Math.sqrt(544)*s,98];
-   cue(13,5,[arrow([111,76],[135,76],quiet,{'data-extract':'vertical'})]);
+   cue(13,5,[...arrow([111,76],[135,76],quiet,{'data-extract':'vertical'})]);
    cue(18,6,[line(C,A,amber,{'data-flat-adjacent':String(Math.sqrt(544))}),
     line(A,T,blue,{'data-flat-opposite':'15'}),line(T,C,blue),square(C,A,T,5)]);
    cue(24,5,[measure(A,C,T,16,amber,{'data-flat-angle':'elevation'})]);

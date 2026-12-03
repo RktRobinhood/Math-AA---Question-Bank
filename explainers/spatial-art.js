@@ -65,13 +65,13 @@
    cue(7,5,[poly([xyz(...a),xyz(...c)],amber,{'data-box-diagonal':'floor'})]);
    cue(12,5,[poly([xyz(...a),xyz(...C)],blue,{'data-box-diagonal':'space'})]);
    cone(115,89,13,39,false,7,.6);
-   cue(15,4,[ink('M135 63h20m-5-4 5 4-5 4',blue)]);
+   cue(15,4,[ink('M135 63H155',blue,{'data-pen-part':'shaft'}),ink('M150 59L155 63L150 67',blue,{'data-pen-part':'tip'})]);
    sectorDisk(158,47,24,19);
   }else if(type==='space-labelled-cone'||type==='space-labelled-cone-quick'){
    cone(102,96,31,74,false,0,1.3);
   }else if(type==='space-worked-cone'){
    cone(60,97,28,67.2,true,0,1.15);
-   cue(23,4,[ink('M103 65h20m-5-4 5 4-5 4',blue)]);
+   cue(23,4,[ink('M103 65H123',blue,{'data-pen-part':'shaft'}),ink('M118 61L123 65L118 69',blue,{'data-pen-part':'tip'})]);
    sectorDisk(134,58,32,28);
   }else{
    const reveal=type==='space-diameter-reveal';
