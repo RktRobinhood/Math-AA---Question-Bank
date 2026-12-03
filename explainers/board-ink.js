@@ -141,6 +141,8 @@
    if(matrixTransform)return matrixTransform;
    const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(network)return network;
+   const normalProbability=window.ExplainerNormalProbabilityArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(normalProbability)return normalProbability;
    const binomialProbability=window.ExplainerBinomialProbabilityArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(binomialProbability)return binomialProbability;
    const expectation=window.ExplainerExpectationArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

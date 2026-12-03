@@ -37,7 +37,7 @@
  window.ExplainerTrigPaletteKey=trigPaletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const dist=cfg.kind==='binomial-distribution',regression=cfg.kind==='linear-regression',stats=cfg.kind==='one-variable-stats',linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrixTransform=cfg.kind==='matrix-transform', matrixAdjacency=cfg.kind==='matrix-adjacency', matrix=cfg.kind==='matrix'||matrixDiagonal||matrixTransform||matrixAdjacency,
+   const dist=cfg.kind==='binomial-distribution'||cfg.kind==='normal-distribution',regression=cfg.kind==='linear-regression',stats=cfg.kind==='one-variable-stats',linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrixTransform=cfg.kind==='matrix-transform', matrixAdjacency=cfg.kind==='matrix-adjacency', matrix=cfg.kind==='matrix'||matrixDiagonal||matrixTransform||matrixAdjacency,
      M=(regression?window.CT31:stats?window.CT29:finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    if(cfg.rootTemplate)panel.dataset.rootTemplate='true';
@@ -98,20 +98,20 @@
      if(dist){
        const box=el('div','exp-lin-system');
        if(s.page==='menu'){
-         DR.menu[s.menu].forEach((label,i)=>{
+         DR.shelves(s).forEach((label,i)=>{
            const item=el('div','exp-lin-menu',label);
-           item.dataset.target=String(i===(s.menu===0?3:s.menu===1?4:s.cdf?1:0));box.append(item);
+           item.dataset.target=String(i===DR.chosen(s));box.append(item);
          });
        }else if(s.page==='wizard'){
-         box.append(el('strong','',s.cdf?'Binomial Cdf':'Binomial Pdf'));
-         DR.fields(s.cdf).forEach((field,i)=>{
+         box.append(el('strong','',DR.title(s)));
+         DR.fields(s).forEach((field,i)=>{
            const row=el('div','exp-fin-field');
            row.dataset.active=String(i===s.field);row.append(el('span','',field),el('span','',s.values[i]||'—'));
            box.append(row);
          });
        }else if(s.command){
          box.append(el('div','',s.command));
-         if(s.page==='result'){const result=el('div','exp-lcd-result',String(Number(s.value.toPrecision(6))));result.dataset.distributionResult=s.cdf?'cdf':'pdf';box.append(result);}
+         if(s.page==='result'){const result=el('div','exp-lcd-result',String(Number(s.value.toPrecision(s.inverse?13:6))));result.dataset.distributionResult=s.kind==='normal-distribution'?s.inverse?'inverse':'normal':s.cdf?'cdf':'pdf';box.append(result);}
        }
        lcd.append(box);
        return;
