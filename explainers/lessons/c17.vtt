@@ -1,0 +1,121 @@
+WEBVTT
+
+C17-01-1
+00:00:00.000 --> 00:00:06.750
+For the same x on this circle, you can have one point
+
+C17-01-2
+00:00:06.750 --> 00:00:13.500
+above the axis and another below. Those points can have different slopes.
+
+C17-01-3
+00:00:13.500 --> 00:00:20.250
+Instead of rearranging the whole circle into separate functions, we can differentiate
+
+C17-01-4
+00:00:20.250 --> 00:00:27.000
+the equation that connects x and y.
+
+C17-02-1
+00:00:34.000 --> 00:00:41.200
+Think of y as changing with x. The derivative of y squared
+
+C17-02-2
+00:00:41.200 --> 00:00:48.400
+is two y times the derivative of y with respect to x.
+
+C17-02-3
+00:00:48.400 --> 00:00:55.600
+That last factor is the chain rule. If two quantities change in
+
+C17-02-4
+00:00:55.600 --> 00:01:02.800
+time, keep their time rates in the same way. Differentiate first and
+
+C17-02-5
+00:01:02.800 --> 00:01:10.000
+plug in the values for that instant second.
+
+C17-03-1
+00:01:21.000 --> 00:01:28.400
+The circle has radius five. Differentiate x squared plus y squared equals
+
+C17-03-2
+00:01:28.400 --> 00:01:35.800
+twenty-five. The two y term must carry y prime. Isolate that derivative
+
+C17-03-3
+00:01:35.800 --> 00:01:43.200
+and then substitute the point three, four. The tangent slope is negative
+
+C17-03-4
+00:01:43.200 --> 00:01:50.600
+three quarters. The radius slope is four thirds, so the two slopes
+
+C17-03-5
+00:01:50.600 --> 00:01:58.000
+are negative reciprocals.
+
+C17-04-1
+00:02:13.000 --> 00:02:20.333
+A sphere gains twelve cubic centimetres of volume each second. At the
+
+C17-04-2
+00:02:20.333 --> 00:02:27.667
+instant its radius is five centimetres, how fast is that radius increasing?
+
+C17-04-3
+00:02:27.667 --> 00:02:35.000
+Differentiate the volume formula with respect to time before substituting the five.
+
+C17-06-1
+00:03:26.000 --> 00:03:33.000
+After differentiating, the volume rate is four pi r squared times the
+
+C17-06-2
+00:03:33.000 --> 00:03:40.000
+radius rate. At radius five, divide twelve by a hundred pi. That
+
+C17-06-3
+00:03:40.000 --> 00:03:47.000
+is three over twenty-five pi centimetres per second. The radius barely moves:
+
+C17-06-4
+00:03:47.000 --> 00:03:54.000
+at this size, a thin new layer already adds quite a bit
+
+C17-06-5
+00:03:54.000 --> 00:04:01.000
+of volume.
+
+C17-07-1
+00:04:10.000 --> 00:04:15.750
+Use the calculator for the decimal check. Enter three divided by the
+
+C17-07-2
+00:04:15.750 --> 00:04:21.500
+product of twenty-five and pi, with the whole denominator in brackets. You
+
+C17-07-3
+00:04:21.500 --> 00:04:27.250
+should get about zero point zero three eight two centimetres per second.
+
+C17-07-4
+00:04:27.250 --> 00:04:33.000
+Keep the exact answer if the question asks for it.
+
+C17-08-1
+00:04:43.000 --> 00:04:48.750
+When a variable depends on something else, its derivative needs the chain
+
+C17-08-2
+00:04:48.750 --> 00:04:54.500
+rule. For circle slopes, differentiate with respect to x. For changing volumes
+
+C17-08-3
+00:04:54.500 --> 00:05:00.250
+or distances, differentiate with respect to time. Substitute last, then check whether
+
+C17-08-4
+00:05:00.250 --> 00:05:06.000
+the sign and units make sense.
