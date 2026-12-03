@@ -1370,3 +1370,19 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.equal(C.beats.filter(b=>b.spoken).length,9);
  assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='C11').codes),['aa-sl','aa-hl','ai-hl']);
 }
+{
+ const C=lessons.C12,t={};t.window=t;
+ for(const f of ['calculator-skills/integral/math.js','explainers/density-integral-replay.js'])runInNewContext(read(f),t,{filename:f});
+ const D=t.ExplainerDensityIntegral,cfg=C.calculator;
+ const state=cfg.replay.reduce((s,[,key])=>D.step(s,key),D.initial(cfg));
+ assert.equal(state.low,0);assert.equal(state.high,.5);
+ const u=x=>x*x+x+2;
+ assert.deepEqual([u(0),u(.5)],[2,11/4]);
+ assert.equal((u(.5)**2-u(0)**2)/2,57/32);
+ assert.equal(state.result.total,57/32);
+ assert.equal(C.beats.filter(b=>b.spoken).length,9);
+ assert.equal(C.beats.find(b=>b.challenge).spoken,'');
+ const entry=catalogue.find(c=>c.id==='C12');
+ assert.deepEqual(Object.keys(entry.codes),['aa-sl','aa-hl','ai-hl']);
+ assert.equal(entry.codes['aa-sl'],'5.10');assert.equal(entry.codes['ai-hl'],'5.11');
+}

@@ -93,6 +93,7 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'C09',title:'Chain, product and quotient rules',topic:'Calculus',codes:{'aa-sl':'5.6','aa-hl':'5.6','ai-hl':'5.9'}},
  {id:'C10',title:'Second derivatives, concavity and points of inflection',topic:'Calculus',codes:{'aa-sl':['5.7','5.8'],'aa-hl':['5.7','5.8'],'ai-hl':'5.10'}},
  {id:'C11',title:'Kinematics: displacement, velocity, speed and total distance',topic:'Calculus',codes:{'aa-sl':'5.9','aa-hl':'5.9','ai-hl':'5.13'}},
+ {id:'C12',title:'Integration by inspection and substitution',topic:'Calculus',codes:{'aa-sl':'5.10','aa-hl':'5.10','ai-hl':'5.11'}},
  /* Prior Knowledge release entries */
  {"id":"P01","title":"Number sets and directed numbers","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
  {"id":"P02","title":"Fraction operations and exact values","topic":"Prior Knowledge","priorCode":"P1.2","codes":{}},

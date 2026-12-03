@@ -1,0 +1,169 @@
+WEBVTT
+
+C12-01-1
+00:00:00.000 --> 00:00:06.250
+Differentiating a function inside another function gives two pieces: the outside derivative
+
+C12-01-2
+00:00:06.250 --> 00:00:12.500
+and the inside derivative. Integration can run that move backwards. If the
+
+C12-01-3
+00:00:12.500 --> 00:00:18.750
+inside expression and its derivative are both present, rename the inside expression
+
+C12-01-4
+00:00:18.750 --> 00:00:25.000
+u and look for a simpler integral.
+
+C12-02-1
+00:00:32.000 --> 00:00:39.400
+The antiderivative of sine is negative cosine. Check the sign by differentiating
+
+C12-02-2
+00:00:39.400 --> 00:00:46.800
+it. Cosine integrates to sine, and e to the x integrates to
+
+C12-02-3
+00:00:46.800 --> 00:00:54.200
+itself. For one over x the answer is the natural log of
+
+C12-02-4
+00:00:54.200 --> 00:01:01.600
+absolute x, on an interval that stays on one side of zero.
+
+C12-02-5
+00:01:01.600 --> 00:01:09.000
+Each indefinite integral has a constant.
+
+C12-03-1
+00:01:17.000 --> 00:01:23.600
+The differential d u is the inside derivative times d x. If
+
+C12-03-2
+00:01:23.600 --> 00:01:30.200
+the inside of cosine is three x plus two, differentiation brings out
+
+C12-03-3
+00:01:30.200 --> 00:01:36.800
+a three. Include one third in the antiderivative to cancel it. You
+
+C12-03-4
+00:01:36.800 --> 00:01:43.400
+can spot that by inspection or write the substitution explicitly. The same
+
+C12-03-5
+00:01:43.400 --> 00:01:50.000
+chain-rule check works either way.
+
+C12-04-1
+00:01:59.000 --> 00:02:05.167
+Take the definite integral of two x plus one times x squared
+
+C12-04-2
+00:02:05.167 --> 00:02:11.333
+plus x plus two, from zero to one half. Set u to
+
+C12-04-3
+00:02:11.333 --> 00:02:17.500
+x squared plus x plus two. Two x plus one times d
+
+C12-04-4
+00:02:17.500 --> 00:02:23.667
+x is exactly d u. The new lower bound is two. Substituting
+
+C12-04-5
+00:02:23.667 --> 00:02:29.833
+one half gives one quarter plus one half plus two, or eleven
+
+C12-04-6
+00:02:29.833 --> 00:02:36.000
+quarters.
+
+C12-05-1
+00:02:47.000 --> 00:02:52.400
+All the x terms and the old limits are gone. The integral
+
+C12-05-2
+00:02:52.400 --> 00:02:57.800
+is now u d u between two and eleven quarters. Its antiderivative
+
+C12-05-3
+00:02:57.800 --> 00:03:03.200
+is u squared over two. Subtract the value at two from the
+
+C12-05-4
+00:03:03.200 --> 00:03:08.600
+value at eleven quarters: one hundred and twenty-one over thirty-two minus two
+
+C12-05-5
+00:03:08.600 --> 00:03:14.000
+is fifty-seven over thirty-two.
+
+C12-06-1
+00:03:25.000 --> 00:03:30.000
+Now try the indefinite integral of four x times cosine of two
+
+C12-06-2
+00:03:30.000 --> 00:03:35.000
+x squared minus one. Decide what to call u. Is its derivative
+
+C12-06-3
+00:03:35.000 --> 00:03:40.000
+already in the question? When you have your answer, differentiate it to
+
+C12-06-4
+00:03:40.000 --> 00:03:45.000
+check.
+
+C12-08-1
+00:04:33.000 --> 00:04:38.200
+Set u to two x squared minus one, so d u is
+
+C12-08-2
+00:04:38.200 --> 00:04:43.400
+four x d x. The remaining integral is cosine u, which gives
+
+C12-08-3
+00:04:43.400 --> 00:04:48.600
+sine u plus C. Change back to x. Differentiating gives cosine of
+
+C12-08-4
+00:04:48.600 --> 00:04:53.800
+the same inside, times four x. That recovers the original integrand, so
+
+C12-08-5
+00:04:53.800 --> 00:04:59.000
+you know the answer works.
+
+C12-09-1
+00:05:11.000 --> 00:05:15.600
+Graph the original integrand. Use Analyze Graph, then Integral. Enter zero and
+
+C12-09-2
+00:05:15.600 --> 00:05:20.200
+one half. The calculator gives one point seven eight one two five,
+
+C12-09-3
+00:05:20.200 --> 00:05:24.800
+which agrees with fifty-seven over thirty-two. The decimal checks the value. If
+
+C12-09-4
+00:05:24.800 --> 00:05:29.400
+you are asked for an exact answer or for substitution, still show
+
+C12-09-5
+00:05:29.400 --> 00:05:34.000
+the algebra.
+
+C12-10-1
+00:05:42.000 --> 00:05:47.000
+Choose the inside expression. Match its derivative, including any constant factor. Keep
+
+C12-10-2
+00:05:47.000 --> 00:05:52.000
+the limits in the same variable as the integrand. For an indefinite
+
+C12-10-3
+00:05:52.000 --> 00:05:57.000
+integral, differentiate the answer to check it.
