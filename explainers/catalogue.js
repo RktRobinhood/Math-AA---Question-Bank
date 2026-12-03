@@ -45,5 +45,13 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'G04',title:'Bearings, elevation and three-dimensional trigonometry',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.3','aa-hl':'3.3','ai-sl':'3.3','ai-hl':'3.3'}},
  {id:'G05',title:'Radians, arcs, sectors and segments',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.4','aa-hl':'3.4','ai-hl':'3.7'}},
  {id:'G06',title:'The unit circle and exact trigonometric values',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.5','aa-hl':'3.5','ai-hl':'3.8'}},
- {id:'G07',title:'Double-angle identities and solving trigonometric equations',topic:'Geometry and Trigonometry',codes:{'aa-sl':['3.6','3.7'],'aa-hl':['3.6','3.7']}}
+ {id:'G07',title:'Double-angle identities and solving trigonometric equations',topic:'Geometry and Trigonometry',codes:{'aa-sl':['3.6','3.7'],'aa-hl':['3.6','3.7']}},
+ {id:'G08',title:'Perpendicular bisectors and Voronoi diagrams',topic:'Geometry and Trigonometry',codes:{'ai-sl':['3.5','3.6'],'ai-hl':['3.5','3.6']}},
+ {id:'G09',title:'Reciprocal and inverse trigonometric functions',topic:'Geometry and Trigonometry',codes:{'aa-hl':'3.9'}},
+ {id:'G10',title:'Compound-angle identities',topic:'Geometry and Trigonometry',codes:{'aa-hl':'3.10'}},
+ {id:'G11',title:'Vectors, magnitude, unit vectors and dot product',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.12','3.13'],'ai-hl':['3.10','3.13']}},
+ {id:'G12',title:'Cross products and area in three dimensions',topic:'Geometry and Trigonometry',codes:{'aa-hl':'3.16','ai-hl':'3.13'}},
+ {id:'G13',title:'Vector equations of lines and spatial motion',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.14','3.15'],'ai-hl':['3.11','3.12']}},
+ {id:'G14',title:'Planes and intersections of lines and planes',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.17','3.18']}},
+ {id:'G15',title:'Matrix transformations in the plane',topic:'Geometry and Trigonometry',codes:{'ai-hl':'3.9'}}
 ], lessons:{}};
