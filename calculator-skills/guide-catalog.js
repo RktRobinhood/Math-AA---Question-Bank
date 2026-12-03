@@ -53,6 +53,7 @@
     span.setAttribute('aria-hidden','true');
     return span;
   }
+  const dotClass=topic=>'dot '+(topic==='start'||topic==='prior'?'bg-'+topic:'bg'+topic);
   function topicTree(expanded){
     const fragment=document.createDocumentFragment();
     for(const section of sections){
@@ -61,7 +62,7 @@
       const name=el('span',section.title,'skills-topic-title');
       const arrow=el('span',null,'skills-chevron');arrow.setAttribute('aria-hidden','true');
       if(leafless)arrow.style.visibility='hidden';
-      const dot=el('span',null,section.key==='start'?'dot bg-start':'dot bg'+section.key);
+      const dot=el('span',null,dotClass(section.key));
       dot.setAttribute('aria-hidden','true');
       const title=el('button',null,'skills-topic-summary');title.type='button';
       title.append(arrow,dot,name,tally(section.count));
@@ -167,8 +168,8 @@
     card.dataset.catalogueKind=r.companion?'companion':'skill';
     card.dataset.skillTopics=r.topics.join(' ');
     const record=el('div',null,'cb'),title=el('h2'),link=el('a',r.title);
-    const colorTopic=r.topics.find(topic=>filters.has(topic)||r.codes.some(code=>filters.has(code)&&code.split('.')[0]===topic))||r.topics[0];
-    const color=el('span',null,colorTopic==='start'?'dot bg-start':'dot bg'+colorTopic);
+    const colorTopic=r.topics.find(topic=>filters.has(topic)||(topic==='prior'&&r.groups.some(key=>key.startsWith('prior:')&&filters.has(key)))||r.codes.some(code=>filters.has(code)&&code.split('.')[0]===topic))||r.topics[0];
+    const color=el('span',null,dotClass(colorTopic));
     color.setAttribute('aria-hidden','true');
     link.href=skillURL(r);title.append(color,link);record.append(title);
     record.append(el('p',r.description,'catalog-scope'));
@@ -191,7 +192,7 @@
     const expanded=new Set(sections.filter(section=>section.node.querySelector('[aria-expanded=true]')).map(section=>section.key));
     selected=id;visible=courseRows(id);sections=scopes(id,visible);
     // Course codes are course-specific. Retain whole units, never reinterpret an old code.
-    filters=switching?validFilters([...filters].filter(key=>Object.hasOwn(topicText,key))):pageFilters();
+    filters=switching?validFilters([...filters].filter(model.portableFilter)):pageFilters();
     topicTree(expanded);commitFilters(filters,switching);
   }
   search.value=new URLSearchParams(location.search).get('q')??'';

@@ -2,6 +2,7 @@
 /* Match the Explainers rail: unit -> syllabus subtopics, with checkboxes on the right. */
 .skills-shell{--topic-start:#3e6d94}
 [data-theme=dark] .skills-shell{--topic-start:#92b9e1}
+.skills-shell .bg-prior{background:var(--accent)}
 .skills-shell .bg-start{background:var(--topic-start)}
 .skills-shell .side-fixed{padding-bottom:var(--s2)}
 .skills-shell .skills-topic,.skills-shell .skills-topic-leaf{border-top:1px solid var(--line)}
