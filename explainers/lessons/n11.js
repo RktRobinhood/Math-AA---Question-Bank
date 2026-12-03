@@ -13,7 +13,7 @@ window.QB_EXPLAINERS.lessons.N11={
    write:[[9.6,8]],lines:[['m','N=25(12)=300']],
    spoken:'Leo borrows two hundred and fifty thousand dollars at four point two percent nominal interest, compounded monthly, over twenty-five years. There are three hundred monthly payments. Enter the loan as a positive present value and zero future value because the loan is fully repaid. Both frequencies are twelve. Solve for payment. The negative sign means money leaving Leo’s account.'},
   {id:'N11-04',at:80.7,voiceEnd:99.9,name:'Interest vs principal',heading:'The first payment has two jobs.',mark:'WORKED EXAMPLE',visual:'payment-split',diagramEnd:23,
-   write:[[2.5,5.4],[7.9,9]],lines:[['m','250000(0.042/12)=875'],['m','1347.36-875=472.36']],
+   write:[[2.5,5.4],[7.9,9]],lines:[['m','250000\\left(\\frac{0.042}{12}\\right)=875'],['m','1347.36-875=472.36']],
    spoken:'The first month’s interest is eight hundred and seventy-five dollars. Only the rest of the payment, about four hundred and seventy-two dollars and thirty-six cents, reduces the principal. Later, as the balance falls, the interest portion falls too. The full payment itself stays the same.'},
   {id:'N11-05',at:107.2,voiceEnd:122.1,name:'Your turn',heading:'What is left after ten years?',mark:'YOUR TURN',
    write:[[2.5,4.8],[7.3,6]],lines:[['m','PV=250000,\\quad I=4.2\\%'],['m','N=10(12)=120']],
