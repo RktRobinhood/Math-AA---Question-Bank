@@ -90,6 +90,8 @@
 .exp-lcd-input,.exp-lcd-row{padding:1cqw 0;border-bottom:1px solid #bed0e5;overflow-wrap:anywhere}
 .exp-lcd-caret{display:inline-block;width:1px;height:.97em;vertical-align:-.08em;background:#1f5382}
 .exp-lcd-result{text-align:right;font-weight:700}
+.exp-lcd-trig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw;text-align:center;padding:1cqw}
+.exp-lcd-trig span[aria-current=true]{background:#d7e6fb;color:#153a66;font-weight:700}
 .exp-replay[data-root-template] .exp-replay-lcd{font-size:3.85cqw;line-height:1.16}
 .exp-replay[data-root-template] :is(.exp-lcd-input,.exp-lcd-row){padding:.55cqw 0}
 .exp-replay-guide{min-width:0}

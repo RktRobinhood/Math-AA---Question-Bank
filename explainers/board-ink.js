@@ -94,6 +94,8 @@
    if(logistic)return logistic;
    const spatial=window.ExplainerSpatialArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(spatial)return spatial;
+   const triangleRules=window.ExplainerTriangleRulesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(triangleRules)return triangleRules;
    const polynomialRoots=window.ExplainerPolynomialRootsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(polynomialRoots)return polynomialRoots;
    const sinusoid=window.ExplainerSinusoidArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

@@ -15,6 +15,25 @@
    return M.pressed(s,key);
  };
  window.ExplainerRootTemplateKey=rootTemplateKey;
+ const trigNames=['sin','cos','tan','sin⁻¹','cos⁻¹','tan⁻¹'];
+ const trigPaletteKey=(M,s,key)=>{
+   const insert=(fragment,setBack=0)=>{
+     const {entry,at}=s,opened=M.typed(s,entry.slice(0,at)+fragment+entry.slice(at));
+     return {...opened,at:at+fragment.length-setBack,trigPalette:null};
+   };
+   if(Number.isInteger(s.trigPalette)){
+     const i=s.trigPalette,col=i%3,row=Math.floor(i/3);
+     if(['left','right'].includes(key))return {...s,trigPalette:row*3+(col+(key==='right'?1:2))%3};
+     if(['up','down'].includes(key))return {...s,trigPalette:3*(1-row)+col};
+     if(['enter','select','return'].includes(key))return insert(trigNames[i]+'()',1);
+     if(['esc','trig'].includes(key))return {...s,trigPalette:null};
+     return s;
+   }
+   if(key==='trig')return {...s,trigPalette:0};
+   if(s.ctrl&&key==='neg')return insert('Ans');
+   return M.pressed(s,key);
+ };
+ window.ExplainerTrigPaletteKey=trigPaletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
    const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrix=cfg.kind==='matrix'||matrixDiagonal,
@@ -25,7 +44,7 @@
    const device=el('div','lw-device exp-replay-device'), guide=el('div','exp-replay-guide');
    const framing=el('div','exp-replay-frames');framing.setAttribute('role','group');framing.setAttribute('aria-label','Calculator framing');
    const screen=el('div','exp-replay-screen');screen.setAttribute('aria-label','Recreated TI-Nspire Calculator screen');
-   const status=el('div','exp-replay-status',complex?'Calculator · RAD':'1.1   Calculator'), lcd=el('div','exp-replay-lcd');
+   const status=el('div','exp-replay-status',complex?'Calculator · RAD':cfg.trigPalette?'Calculator · DEG':'1.1   Calculator'), lcd=el('div','exp-replay-lcd');
    let graphSurface,graphState;
    if(graph){
      const paint=el('canvas','exp-replay-graph');paint.width=640;paint.height=480;paint.setAttribute('aria-hidden','true');
@@ -66,7 +85,7 @@
    }
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
    const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[graph?TR.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
-   const numberKey=cfg.rootTemplate?(s,k)=>rootTemplateKey(M,s,k):cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
+   const numberKey=cfg.rootTemplate?(s,k)=>rootTemplateKey(M,s,k):cfg.trigPalette?(s,k)=>trigPaletteKey(M,s,k):cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
    cfg.replay.forEach(([,key])=>frames.push((graph?TR.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
@@ -266,6 +285,16 @@
        const pi=el('div','exp-lin-menu','π');pi.dataset.target='true';
        box.append(pi,el('div','exp-lin-menu','e    i    ∞    θ'));
        lcd.append(box);
+     }
+     if(Number.isInteger(s.trigPalette)){
+       const box=el('div','exp-lcd-trig');box.setAttribute('aria-label','Trigonometric functions');
+       trigNames.forEach((name,i)=>{
+         const option=el('span','',name);
+         if(i===s.trigPalette)option.setAttribute('aria-current','true');
+         box.append(option);
+       });
+       lcd.append(box);
+       return;
      }
      for(const row of s.rows.slice(-2)){
        const block=el('div','exp-lcd-row');block.append(el('div','',pretty(row.text)),el('div','exp-lcd-result',M.number(row.value)));lcd.append(block);
