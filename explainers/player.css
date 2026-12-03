@@ -104,6 +104,16 @@
   grid-template-areas:"label" "heading" "art" "notes" "extras" "hint";
  }
 }
+#exp-stage[data-board=pen][data-visual=vector-motion-try]:has(>.exp-actions){
+ grid-template-areas:"label art" "heading art" "notes art" "extras art" "hint hint";
+}
+#exp-stage[data-visual=vector-motion-try]>.exp-hint{grid-area:hint}
+@media(max-width:680px) and (orientation:portrait){
+ #exp-stage[data-board=pen][data-visual=vector-motion-try]:has(>.exp-actions){
+  grid-template-areas:"label art" "heading art" "notes notes" "extras extras" "hint hint";grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+ }
+ #exp-stage[data-visual=vector-motion-try]:has(>.exp-actions) .exp-motion-art{width:100%;margin-bottom:0}
+}
 .exp-lcd-trig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw;text-align:center;padding:1cqw}
 .exp-lcd-trig span[aria-current=true]{background:#d7e6fb;color:#153a66;font-weight:700}
 .exp-replay[data-root-template] .exp-replay-lcd{font-size:3.85cqw;line-height:1.16}

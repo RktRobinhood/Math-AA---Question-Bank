@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const M=window.CT11Math;
- const initial=({window:bounds={x0:-2,x1:4,y0:-2,y1:10},approximate=false,plotOnly=null,scratchpadGraph=false}={})=>({state:'entry',q:[null,null],raw:['',''],active:0,windows:bounds,cursor:null,low:null,high:null,typed:'',mark:null,marked:[],approximate,plotOnly,scratchpadGraph,closePending:false});
+ const initial=({window:bounds={x0:-2,x1:4,y0:-2,y1:10},approximate=false,plotOnly=null,scratchpadGraph=false,graphBreaks=null}={})=>({state:'entry',q:[null,null],raw:['',''],active:0,windows:bounds,cursor:null,low:null,high:null,typed:'',mark:null,marked:[],approximate,plotOnly,scratchpadGraph,graphBreaks,closePending:false});
  const literal={dot:'.',minus:'-',neg:'-',plus:'+',x:'x',square:'^2',power:'^',mul:'*',div:'/',lparen:'(',rparen:')'};
  const input=key=>/^[0-9]$/.test(key)?key:(literal[key]??'');
  function step(s,key){
@@ -47,7 +47,9 @@
      const q=s.q.slice(), raw=s.raw[s.active];
      if(s.scratchpadGraph){
        const model=window.TIScratchpadGraphGeneral.parse(raw,{angle:'RAD'});
-       q[s.active]={raw,f:model.evaluate,model};
+       const breaks=s.graphBreaks?.[s.active];
+       const f=breaks?.length?x=>breaks.some(p=>Math.abs(p-x)<1e-10)?NaN:model.evaluate(x):model.evaluate;
+       q[s.active]={raw,f,model,...(breaks?.length?{breaks}:{})};
      }else q[s.active]=s.plotOnly
        ? {raw,f:window.TIGraphGeneral.parse(raw).evaluate,breaks:s.plotOnly[s.active]||[]}
        : (s.approximate?window.ExplainerExponentialGraph:M).parse(raw);

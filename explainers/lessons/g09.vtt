@@ -1,0 +1,121 @@
+WEBVTT
+
+G09-01-1
+00:00:00.000 --> 00:00:06.667
+We already know sine, cosine and tangent. Their reciprocals give three more
+
+G09-01-2
+00:00:06.667 --> 00:00:13.333
+functions. Their inverses answer a different question entirely. The notation can look
+
+G09-01-3
+00:00:13.333 --> 00:00:20.000
+similar, so we will distinguish the two before solving anything.
+
+G09-02-1
+00:00:25.000 --> 00:00:31.600
+Secant is one over cosine, cosecant one over sine, cotangent one over
+
+G09-02-2
+00:00:31.600 --> 00:00:38.200
+tangent where defined. Dividing the Pythagorean identity by cosine squared gives one
+
+G09-02-3
+00:00:38.200 --> 00:00:44.800
+plus tangent squared equals secant squared; dividing by sine squared gives one
+
+G09-02-4
+00:00:44.800 --> 00:00:51.400
+plus cotangent squared equals cosecant squared. Inverse sine, cosine and tangent return
+
+G09-02-5
+00:00:51.400 --> 00:00:58.000
+principal angles in restricted ranges. They are not reciprocals.
+
+G09-03-1
+00:01:10.000 --> 00:01:16.429
+Solve two secant squared x minus tangent x minus three equals zero
+
+G09-03-2
+00:01:16.429 --> 00:01:22.857
+on zero to pi. Replace secant squared by one plus tangent squared.
+
+G09-03-3
+00:01:22.857 --> 00:01:29.286
+The equation becomes two tangent squared minus tangent minus one equals zero.
+
+G09-03-4
+00:01:29.286 --> 00:01:35.714
+Factor into two tangent plus one times tangent minus one. So tangent
+
+G09-03-5
+00:01:35.714 --> 00:01:42.143
+is negative one half or one. Tangent one gives pi over four.
+
+G09-03-6
+00:01:42.143 --> 00:01:48.571
+Tangent negative one half lies in quadrant two on this interval, giving
+
+G09-03-7
+00:01:48.571 --> 00:01:55.000
+pi minus arctangent of one half.
+
+G09-04-1
+00:02:07.000 --> 00:02:13.000
+Simplify cosecant squared x minus cotangent squared x, then solve secant x
+
+G09-04-2
+00:02:13.000 --> 00:02:19.000
+equals two on zero to two pi. Translate the second equation into
+
+G09-04-3
+00:02:19.000 --> 00:02:25.000
+a cosine equation and find all angles.
+
+G09-06-1
+00:03:08.000 --> 00:03:14.500
+The first expression is one wherever the functions are defined. For secant
+
+G09-06-2
+00:03:14.500 --> 00:03:21.000
+x equals two, cosine must equal one half. The unit circle shows
+
+G09-06-3
+00:03:21.000 --> 00:03:27.500
+cosine positive in quadrants one and four, giving pi over three and
+
+G09-06-4
+00:03:27.500 --> 00:03:34.000
+five pi over three. Both are valid and neither is a cosine
+
+G09-06-5
+00:03:34.000 --> 00:03:40.500
+zero. Note that arc cosine of two is undefined, but secant of
+
+G09-06-6
+00:03:40.500 --> 00:03:47.000
+an angle can equal two perfectly well.
+
+G09-07-1
+00:03:58.000 --> 00:04:04.000
+Graph one divided by cosine x and a horizontal line at two
+
+G09-07-2
+00:04:04.000 --> 00:04:10.000
+in radian mode. Find both intersections. Beware of the vertical asymptotes at
+
+G09-07-3
+00:04:10.000 --> 00:04:16.000
+odd multiples of pi over two. Use the reciprocal definition if your
+
+G09-07-4
+00:04:16.000 --> 00:04:22.000
+calculator has no secant key.
+
+G09-08-1
+00:04:32.000 --> 00:04:39.000
+Reciprocal means one over the function. Inverse means reverse the mapping. Check
+
+G09-08-2
+00:04:39.000 --> 00:04:46.000
+the excluded angles, and use the circle to recover every solution.

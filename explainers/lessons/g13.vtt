@@ -1,0 +1,129 @@
+WEBVTT
+
+G13-01-1
+00:00:00.000 --> 00:00:06.000
+A line in space is a starting point and a direction. Imagine
+
+G13-01-2
+00:00:06.000 --> 00:00:12.000
+a drone travelling at constant velocity. Its position after t seconds is
+
+G13-01-3
+00:00:12.000 --> 00:00:18.000
+initial position plus t times velocity. Exactly the same idea writes a
+
+G13-01-4
+00:00:18.000 --> 00:00:24.000
+vector equation for a line.
+
+G13-02-1
+00:00:30.000 --> 00:00:36.667
+The vector equation is r equals a plus lambda b. Here a
+
+G13-02-2
+00:00:36.667 --> 00:00:43.333
+is a position vector, b a nonzero direction vector and lambda a
+
+G13-02-3
+00:00:43.333 --> 00:00:50.000
+real parameter. Read off each component to get parametric equations. Parallel direction
+
+G13-02-4
+00:00:50.000 --> 00:00:56.667
+vectors are scalar multiples. In three dimensions, nonparallel lines might meet or
+
+G13-02-5
+00:00:56.667 --> 00:01:03.333
+be skew. Solve simultaneous component equations and test all three. For motion,
+
+G13-02-6
+00:01:03.333 --> 00:01:10.000
+time must also be in the given physical domain.
+
+G13-03-1
+00:01:22.000 --> 00:01:28.800
+Line L starts at one, two, zero with direction two, negative one,
+
+G13-03-2
+00:01:28.800 --> 00:01:35.600
+one. At parameter three, its position is one plus six, two minus
+
+G13-03-3
+00:01:35.600 --> 00:01:42.400
+three, zero plus three: seven, negative one, three. Does point five, zero,
+
+G13-03-4
+00:01:42.400 --> 00:01:49.200
+two lie on it? First component gives lambda two. Second gives two
+
+G13-03-5
+00:01:49.200 --> 00:01:56.000
+minus two, zero. Third gives two. All three agree, so yes.
+
+G13-04-1
+00:02:06.000 --> 00:02:12.400
+Two objects move with positions A of t equals one, zero, two
+
+G13-04-2
+00:02:12.400 --> 00:02:18.800
+plus t times two, one, zero, and B of t equals five,
+
+G13-04-3
+00:02:18.800 --> 00:02:25.200
+two, zero plus t times zero, zero, one. Do they collide at
+
+G13-04-4
+00:02:25.200 --> 00:02:31.600
+the same time? A spatial crossing alone is not enough; both need
+
+G13-04-5
+00:02:31.600 --> 00:02:38.000
+to be there at the same time.
+
+G13-06-1
+00:03:22.000 --> 00:03:28.200
+From x, one plus two t equals five, so t is two.
+
+G13-06-2
+00:03:28.200 --> 00:03:34.400
+From y, t equals two, consistent. From z, two equals t, also
+
+G13-06-3
+00:03:34.400 --> 00:03:40.600
+consistent. At t equals two both are at five, two, two. They
+
+G13-06-4
+00:03:40.600 --> 00:03:46.800
+collide. If the third equation had failed, the apparent crossing in a
+
+G13-06-5
+00:03:46.800 --> 00:03:53.000
+two-dimensional view would have been misleading.
+
+G13-07-1
+00:04:04.000 --> 00:04:10.500
+To solve general line intersections, enter two of the component equations in
+
+G13-07-2
+00:04:10.500 --> 00:04:17.000
+a simultaneous solver for the two parameters, then substitute into the third.
+
+G13-07-3
+00:04:17.000 --> 00:04:23.500
+For motion use the same time variable when testing collision, and keep
+
+G13-07-4
+00:04:23.500 --> 00:04:30.000
+separate time variables only when testing paths geometrically.
+
+G13-08-1
+00:04:40.000 --> 00:04:45.000
+A position, a direction and a parameter describe a line. Test every
+
+G13-08-2
+00:04:45.000 --> 00:04:50.000
+component, and in motion questions check whether the parameter really represents the
+
+G13-08-3
+00:04:50.000 --> 00:04:55.000
+same time.

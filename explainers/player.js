@@ -91,6 +91,19 @@
          };
          slider.addEventListener('input',redraw);redraw();
        }
+       if(b.motionControl){
+         const {max,step}=b.motionControl, control=el('label','','exp-angle-control');
+         const slider=el('input');slider.type='range';slider.min='0';slider.max=String(max);slider.step=String(step);slider.value='0';
+         slider.setAttribute('aria-label','Time for both objects');
+         const value=el('output');value.setAttribute('aria-live','polite');control.append(slider,value);row.append(control);
+         const redraw=()=>{
+           const time=Number(slider.value);
+           slider.setAttribute('aria-valuetext',`${time} seconds`);
+           value.textContent=`${time} s`;
+           stage.querySelector('.exp-motion-art svg')?.dispatchEvent(new CustomEvent('explainer-time',{detail:time}));
+         };
+         slider.addEventListener('input',redraw);redraw();
+       }
        row.append(button('Hint',()=>{
          const same=hint.textContent===b.hint;
          hint.hidden=same&&!hint.hidden;

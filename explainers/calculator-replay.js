@@ -37,7 +37,7 @@
  window.ExplainerTrigPaletteKey=trigPaletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrix=cfg.kind==='matrix'||matrixDiagonal,
+   const linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrixTransform=cfg.kind==='matrix-transform', matrix=cfg.kind==='matrix'||matrixDiagonal||matrixTransform,
      M=(finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    if(cfg.rootTemplate)panel.dataset.rootTemplate='true';
@@ -86,9 +86,9 @@
      link.addEventListener('click',onLeave);guide.append(row);
    }
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[graph?TR.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[graph?TR.initial(cfg):matrixTransform?window.ExplainerMatrixTransformReplay.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.rootTemplate?(s,k)=>rootTemplateKey(M,s,k):cfg.trigPalette?(s,k)=>trigPaletteKey(M,s,k,cfg.angleMode):cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
-   cfg.replay.forEach(([,key])=>frames.push((graph?TR.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
+   cfg.replay.forEach(([,key])=>frames.push((graph?TR.step:matrixTransform?window.ExplainerMatrixTransformReplay.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      if(graph){
@@ -108,7 +108,7 @@
          return shape;
        };
        if(s.page==='menu'){
-         const choice=[7,1,1][s.menu],rows=M.menus[s.menu];
+         const choice=matrixTransform&&s.menu===1&&s.history.at(-1)?.kind==='matrix-product'?3:[7,1,1][s.menu],rows=M.menus[s.menu];
          for(const [i,[num,name]] of rows.entries()){
            if(Math.abs(i-rows.findIndex(([id])=>id===choice))>1)continue;
            const item=el('div','exp-lin-menu',num+': '+name);item.dataset.target=String(num===choice);box.append(item);
@@ -121,7 +121,7 @@
        } else {
          if(s.input||!s.history.length)box.append(el('div','',pretty(s.input).replace('^−1','⁻¹')));
          else{
-           const last=s.history.at(-1),value=grid(last.result);
+           const last=s.history.at(-1),value=last.kind==='determinant-scalar'?el('div','exp-lin-result',pretty(last.result)):grid(last.result);
            box.append(el('div','',pretty(last.name).replace('^−1','⁻¹')),value);
            if(['inverse','diagonal'].includes(last.kind))value.classList.add('exp-matrix-result');
          }
