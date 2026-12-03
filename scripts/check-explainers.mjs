@@ -1027,6 +1027,21 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S13').codes),[['ai-sl','4.11'],['ai-hl','4.11']]);
 }
 
+{
+ runInNewContext(read('calculator-skills/chi-square-goodness-of-fit/model.js'),env,{filename:'chi-square-goodness-of-fit/model.js'});
+ const m=env.CT48,c=lessons.S14.calculator;
+ const state=c.replay.reduce((s,[,key])=>m.press(s,key),m.start({obs:c.obs}));
+ assert.equal(state.page,'result');
+ assert.equal(state.result.exp.join(','),'20,20,20,20');
+ assert.ok(Math.abs(state.result.stat-10)<1e-12);
+ assert.equal(state.result.df,3);
+ assert.ok(Math.abs(state.result.p-.01856613546304325)<1e-12);
+ const die=m.calculate([8,12,9,11,10,10],[10,10,10,10,10,10],5);
+ assert.ok(Math.abs(die.stat-1)<1e-12);
+ assert.ok(Math.abs(die.p-.9625657732472964)<1e-12);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S14').codes),[['ai-sl','4.11'],['ai-hl','4.11']]);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
