@@ -1336,3 +1336,19 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  const workedConcavity=x=>Math.exp(-x)*(x-2);
  assert.ok(workedConcavity(1)<0&&workedConcavity(2)===0&&workedConcavity(3)>0);
 }
+{
+ const C=lessons.C11,t={};t.window=t;
+ for(const f of ['calculator-skills/integral/math.js','explainers/density-integral-replay.js'])runInNewContext(read(f),t,{filename:f});
+ const D=t.ExplainerDensityIntegral;
+ for(const [name,value] of [['forward',8],['back',-2]]){
+  const cfg=C.calculators[name];
+  const state=cfg.replay.reduce((s,[,key])=>D.step(s,key),D.initial(cfg));
+  assert.equal(state.result.total,value);
+ }
+ const antiderivative=t=>2*t**3-15*t*t+24*t;
+ const cut=[0,1,4,5].map(antiderivative);
+ assert.deepEqual(cut,[0,11,-16,-5]);
+ assert.equal(cut.slice(1).reduce((a,v,i)=>a+Math.abs(v-cut[i]),0),49);
+ assert.equal(C.beats.filter(b=>b.spoken).length,9);
+ assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='C11').codes),['aa-sl','aa-hl','ai-hl']);
+}
