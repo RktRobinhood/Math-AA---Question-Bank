@@ -1,145 +1,145 @@
 WEBVTT
 
 N05-01-1
-00:00:00.000 --> 00:00:06.250
+00:00:00.000 --> 00:00:04.275
 Imagine a lift with no ordinary floor numbers. Starting at one, it
 
 N05-01-2
-00:00:06.250 --> 00:00:12.500
+00:00:04.275 --> 00:00:08.550
 goes to ten, one hundred, then one thousand. One multiplication by ten
 
 N05-01-3
-00:00:12.500 --> 00:00:18.750
+00:00:08.550 --> 00:00:12.825
 for each floor. The power tells you where you land. The logarithm
 
 N05-01-4
-00:00:18.750 --> 00:00:25.000
+00:00:12.825 --> 00:00:17.100
 tells you which floor you reached.
 
 N05-02-1
-00:00:31.000 --> 00:00:37.600
+00:00:23.000 --> 00:00:27.620
 Multiplying powers with the same base adds exponents. Dividing subtracts. Raising a
 
 N05-02-2
-00:00:37.600 --> 00:00:44.200
+00:00:27.620 --> 00:00:32.240
 power to a power multiplies the exponents. For a nonzero base, the
 
 N05-02-3
-00:00:44.200 --> 00:00:50.800
+00:00:32.240 --> 00:00:36.860
 zero power is one and negative powers are reciprocals. Watch what happens
 
 N05-02-4
-00:00:50.800 --> 00:00:57.400
+00:00:36.860 --> 00:00:41.480
 as you go backwards with base two: eight, four, two, one, one
 
 N05-02-5
-00:00:57.400 --> 00:01:04.000
+00:00:41.480 --> 00:00:46.100
 half, one quarter.
 
 N05-03-1
-00:01:16.000 --> 00:01:22.400
+00:00:49.600 --> 00:00:53.920
 Two to the seventh over two to the tenth gives two to
 
 N05-03-2
-00:01:22.400 --> 00:01:28.800
+00:00:53.920 --> 00:00:58.240
 the negative third, or one eighth. Now reverse a power. Ten to
 
 N05-03-3
-00:01:28.800 --> 00:01:35.200
+00:00:58.240 --> 00:01:02.560
 what power gives one thousand? Three. What power gives one hundredth? Negative
 
 N05-03-4
-00:01:35.200 --> 00:01:41.600
+00:01:02.560 --> 00:01:06.880
 two. The input to a logarithm must be positive, but the answer
 
 N05-03-5
-00:01:41.600 --> 00:01:48.000
+00:01:06.880 --> 00:01:11.200
 can be negative.
 
 N05-04-1
-00:01:57.000 --> 00:02:04.800
+00:01:14.700 --> 00:01:18.720
 Log with no base written often means base ten. L n means
 
 N05-04-2
-00:02:04.800 --> 00:02:12.600
+00:01:18.720 --> 00:01:22.740
 base e, where e is approximately two point seven one eight. Whatever
 
 N05-04-3
-00:02:12.600 --> 00:02:20.400
+00:01:22.740 --> 00:01:26.760
 the base, ask the same question: what power of a gives b?
 
 N05-04-4
-00:02:20.400 --> 00:02:28.200
+00:01:26.760 --> 00:01:30.780
 The real logarithm needs a positive argument and a positive base other
 
 N05-04-5
-00:02:28.200 --> 00:02:36.000
+00:01:30.780 --> 00:01:34.800
 than one.
 
 N05-05-1
-00:02:44.000 --> 00:02:49.500
+00:01:42.300 --> 00:01:46.150
 Try three to the fifth divided by three to the seventh. Then
 
 N05-05-2
-00:02:49.500 --> 00:02:55.000
+00:01:46.150 --> 00:01:50.000
 work out log base ten of zero point zero zero one, and
 
 N05-05-3
-00:02:55.000 --> 00:03:00.500
+00:01:50.000 --> 00:01:53.850
 natural log of e. No calculator yet. In each logarithm, ask what
 
 N05-05-4
-00:03:00.500 --> 00:03:06.000
+00:01:53.850 --> 00:01:57.700
 power you need.
 
 N05-07-1
-00:03:44.000 --> 00:03:51.400
+00:02:36.200 --> 00:02:40.440
 Five minus seven is negative two, so the first expression is one
 
 N05-07-2
-00:03:51.400 --> 00:03:58.800
+00:02:40.440 --> 00:02:44.680
 ninth. One thousandth is ten to the negative third, so its base
 
 N05-07-3
-00:03:58.800 --> 00:04:06.200
+00:02:44.680 --> 00:02:48.920
 ten log is negative three. Finally, e to the first power is
 
 N05-07-4
-00:04:06.200 --> 00:04:13.600
+00:02:48.920 --> 00:02:53.160
 e, which means its natural log is one. A positive argument and
 
 N05-07-5
-00:04:13.600 --> 00:04:21.000
+00:02:53.160 --> 00:02:57.400
 a negative result fit perfectly well together.
 
 N05-08-1
-00:04:30.000 --> 00:04:36.000
+00:03:00.900 --> 00:03:05.340
 On the calculator, use Control and ten to the x for the
 
 N05-08-2
-00:04:36.000 --> 00:04:42.000
+00:03:05.340 --> 00:03:09.780
 log template. Keep base ten and evaluate one thousandth. Control and e
 
 N05-08-3
-00:04:42.000 --> 00:04:48.000
+00:03:09.780 --> 00:03:14.220
 to the x opens natural log. Check e to the first power.
 
 N05-08-4
-00:04:48.000 --> 00:04:54.000
+00:03:14.220 --> 00:03:18.660
 Finally, try log of seven. Seven lies between one and ten, so
 
 N05-08-5
-00:04:54.000 --> 00:05:00.000
+00:03:18.660 --> 00:03:23.100
 the result should lie between zero and one.
 
 N05-09-1
-00:05:10.000 --> 00:05:15.000
+00:03:29.300 --> 00:03:32.833
 A logarithm gives you the exponent. Rewrite a log as a power
 
 N05-09-2
-00:05:15.000 --> 00:05:20.000
+00:03:32.833 --> 00:03:36.367
 when you are unsure. And a negative exponent means reciprocal, not a
 
 N05-09-3
-00:05:20.000 --> 00:05:25.000
+00:03:36.367 --> 00:03:39.900
 negative answer.
