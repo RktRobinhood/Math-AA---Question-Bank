@@ -129,23 +129,62 @@
    lesson.beats.forEach(b=>{if(!b.spoken)return;const p=el('p');p.append(el('strong',time(b.at)+' '+b.name+' · '),document.createTextNode(b.spoken));if(gate&&b.at>gate.at){const box=el('details');box.append(el('summary',time(b.at)+' '+b.name+' (includes solution)'),p);trans.append(box);}else trans.append(p);});
    $('lesson').hidden=false;render();
  }
- const sidebar=window.ExplainerSidebar.mount({onPick(row,url,mobile){
-   history.replaceState(history.state,'',url);
-   pick(row);
-   sidebar.select(row.id);
-   if(mobile)$('title').focus();
- }});
- function sync(){
-   const id=course.get(), url=new URL(location.href), requested=url.searchParams.get('lesson');
-   const groups=window.ExplainerSidebar.coverage(lib,id);
-   const rows=groups.flatMap(topic=>topic.subtopics.flatMap(subtopic=>subtopic.rows));
-   const row=rows.find(x=>x.id===chosen)??rows.find(x=>x.id===requested)??rows[0];
-   sidebar.render(id,groups,row?.id);
-   $('empty').hidden=Boolean(row);
-   if(row){
-     if(requested&&requested!==row.id){url.searchParams.set('lesson',row.id);history.replaceState(history.state,'',url);}
-     pick(row);
-   }else{halt();lesson=null;chosen=null;$('lesson').hidden=true;}
+ const collection=window.ExplainerCollection.mount({lib,onOpen:navigate});
+ const sidebar=window.ExplainerSidebar.mount({
+   onPick(row,url){navigate(url);},onBrowse(sub,url){navigate(url);},
+   onSort(mode){collection.sort(mode);}
+ });
+ const back=$('collection-back');
+ back.addEventListener('click',e=>{
+   if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+   e.preventDefault();navigate(back.href);
+ });
+ let renderedCourse, groups=[];
+ function navigate(url){
+   if(location.href!==url)history.pushState(history.state,'',url);
+   sync(true);
  }
- course.onChange(sync);sync();
+ function sync(focus=false){
+   const id=course.get(),url=new URL(location.href),requested=url.searchParams.get('lesson'),code=url.searchParams.get('subtopic');
+   if(renderedCourse!==id){
+     renderedCourse=id;groups=window.ExplainerSidebar.coverage(lib,id);
+     sidebar.render(id,groups);
+   }
+   const subtopics=groups.flatMap(topic=>topic.subtopics);
+   const sub=subtopics.find(x=>x.code===code),rows=subtopics.flatMap(x=>x.rows);
+   const rowRequested=rows.find(x=>x.id===requested);
+   const showCollection=sub?.rows.length>1&&!rowRequested;
+   $('empty').hidden=Boolean(rows.length);
+   if(showCollection){
+     halt();$('lesson').hidden=true;
+     collection.show(sub,id);sidebar.select(null,sub.code);
+     if(requested){url.searchParams.delete('lesson');history.replaceState(history.state,'',url);}
+     if(focus)collection.focus();
+     return;
+   }
+   collection.hide();
+   const row=rowRequested??(sub?.rows.length===1?sub.rows[0]:null)??rows.find(x=>x.id===chosen)??rows[0];
+   const parent=sub?.rows.length>1&&sub.rows.some(x=>x.id===row?.id)?sub:null;
+   if(code&&!parent)url.searchParams.delete('subtopic');
+   if(row){
+     if((requested||code)&&requested!==row.id)url.searchParams.set('lesson',row.id);
+     pick(row);$('lesson').hidden=false;
+     sidebar.select(row.id,parent?.code);
+     back.hidden=!parent;
+     if(parent){
+       const target=new URL(url);target.searchParams.delete('lesson');back.href=target;
+     }else back.removeAttribute('href');
+     if(focus)$('title').focus();
+   }else{
+     halt();lesson=null;chosen=null;$('lesson').hidden=true;url.searchParams.delete('lesson');
+     sidebar.select(null,null);
+   }
+   if(location.href!==url.href)history.replaceState(history.state,'',url);
+ }
+ window.addEventListener('popstate',()=>{
+   const id=new URL(location.href).searchParams.get('course');
+   if(id&&id!==course.get()){location.reload();return;}
+   sync(true);
+ });
+ course.onChange(()=>sync());sync();
 })();

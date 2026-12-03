@@ -18,4 +18,4 @@ Use the [lesson notes](../../explainers/README.md) to carry this into the next l
 
 **Browse outside the canvas.** Explainers use the same edge-aligned, fixed-width left rail and small-screen filter sheet as Questions. Topic and subtopic filtering and lesson sort belong in that rail; lesson selection, playback and timeline stay separate from the rail. The library may scroll independently; the playback canvas never does.
 
-Within the chosen course, a syllabus entry with one published lesson is a direct link. Show a disclosure only when the entry has multiple published lessons. Do not duplicate the title under a one-lesson entry.
+Within the chosen course the rail stops at topic → syllabus subtopic. A subtopic with one published lesson opens it directly. A subtopic with multiple lessons opens a shareable collection in the main pane, using the Questions image cards and file-list view with the same switch. Use frozen, non-solution frames of the lessons for images. The collection lives outside the canvas; opening it stops playback, and students can return from a lesson without reopening the filter rail. Keep selection and playlists outside this iteration.

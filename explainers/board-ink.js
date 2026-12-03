@@ -222,5 +222,13 @@
      animate?.(since);
    };
  }
- window.ExplainerBoardInk=Object.freeze({mount});
+ // A catalogue poster is a frozen, non-interactive frame of the authored diagram.
+ function poster(target,beat){
+   const drawPoster=art(beat.visual,target);
+   if(!drawPoster){target.replaceChildren();return false;}
+   drawPoster(beat.diagramEnd??Math.max(0,beat.voiceEnd-beat.at));
+   const svg=target.querySelector('svg');
+   return Boolean(svg?.childElementCount);
+ }
+ window.ExplainerBoardInk=Object.freeze({mount,poster});
 })();
