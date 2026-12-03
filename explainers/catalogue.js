@@ -79,6 +79,7 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'S18',title:'Designing valid data collection and assessing regression models',topic:'Statistics and Probability',codes:{'ai-hl':['4.12','4.13']}},
  {id:'S19',title:'Linear combinations, unbiased estimates and sampling distributions',topic:'Statistics and Probability',codes:{'ai-hl':['4.14','4.15']}},
  {id:'S20',title:'Confidence intervals for a population mean',topic:'Statistics and Probability',codes:{'ai-hl':'4.16'}},
+ {id:'S21',title:'Poisson distribution and count models',topic:'Statistics and Probability',codes:{'ai-hl':'4.17'}},
  /* Prior Knowledge release entries */
  {"id":"P01","title":"Number sets and directed numbers","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
  {"id":"P02","title":"Fraction operations and exact values","topic":"Prior Knowledge","priorCode":"P1.2","codes":{}},

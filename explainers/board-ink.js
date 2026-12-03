@@ -152,6 +152,8 @@
    if(priorP4)return priorP4;
    const priorP5=window.ExplainerPriorP5Art?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(priorP5)return priorP5;
+   const poisson=window.ExplainerPoissonArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(poisson)return poisson;
    const samplingDist=window.ExplainerSamplingDistributionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(samplingDist)return samplingDist;
    const intervals=window.ExplainerConfidenceIntervalArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
