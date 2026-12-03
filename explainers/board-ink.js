@@ -122,6 +122,8 @@
    if(linePlane)return linePlane;
    const matrixTransform=window.ExplainerMatrixTransformArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(matrixTransform)return matrixTransform;
+   const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(network)return network;
    const polynomialRoots=window.ExplainerPolynomialRootsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(polynomialRoots)return polynomialRoots;
    const sinusoid=window.ExplainerSinusoidArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

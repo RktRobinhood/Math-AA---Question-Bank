@@ -1,0 +1,145 @@
+WEBVTT
+
+G16-01-1
+00:00:00.000 --> 00:00:06.250
+A map of a railway network does not need to show realistic
+
+G16-01-2
+00:00:06.250 --> 00:00:12.500
+distances or curves to tell us which stations connect. Graph theory keeps
+
+G16-01-3
+00:00:12.500 --> 00:00:18.750
+the essential information: vertices and edges. Once the network is abstracted, we
+
+G16-01-4
+00:00:18.750 --> 00:00:25.000
+can ask different kinds of route questions.
+
+G16-02-1
+00:00:31.000 --> 00:00:37.143
+A walk may repeat vertices and edges. A trail does not repeat
+
+G16-02-2
+00:00:37.143 --> 00:00:43.286
+edges; a path does not repeat vertices. A circuit is a closed
+
+G16-02-3
+00:00:43.286 --> 00:00:49.429
+trail; a cycle is a closed path apart from the repeated starting
+
+G16-02-4
+00:00:49.429 --> 00:00:55.571
+vertex. Eulerian routes use every edge once; Hamiltonian routes visit every vertex
+
+G16-02-5
+00:00:55.571 --> 00:01:01.714
+once. A connected undirected graph has an Euler circuit if every vertex
+
+G16-02-6
+00:01:01.714 --> 00:01:07.857
+degree is even, and an open Euler trail if exactly two vertices
+
+G16-02-7
+00:01:07.857 --> 00:01:14.000
+have odd degree.
+
+G16-03-1
+00:01:26.000 --> 00:01:32.375
+Consider vertices A, B, C with edges AB and BC only. Its
+
+G16-03-2
+00:01:32.375 --> 00:01:38.750
+adjacency matrix, in order A, B, C, has rows zero one zero,
+
+G16-03-3
+00:01:38.750 --> 00:01:45.125
+one zero one, zero one zero. The square of the matrix counts
+
+G16-03-4
+00:01:45.125 --> 00:01:51.500
+two-step walks. Entry A, C is one, corresponding to A to B
+
+G16-03-5
+00:01:51.500 --> 00:01:57.875
+to C. Entry B, B is two, corresponding to B to A
+
+G16-03-6
+00:01:57.875 --> 00:02:04.250
+to B and B to C to B. The degrees are one,
+
+G16-03-7
+00:02:04.250 --> 00:02:10.625
+two, one, so there is an Euler trail from A to C
+
+G16-03-8
+00:02:10.625 --> 00:02:17.000
+but no Euler circuit.
+
+G16-04-1
+00:02:29.000 --> 00:02:34.500
+Add edge AC to the network. Does the new graph have an
+
+G16-04-2
+00:02:34.500 --> 00:02:40.000
+Euler circuit? Does it have a Hamiltonian cycle? Write its new adjacency
+
+G16-04-3
+00:02:40.000 --> 00:02:45.500
+matrix, and find the number of two-step walks from A back to
+
+G16-04-4
+00:02:45.500 --> 00:02:51.000
+A.
+
+G16-06-1
+00:03:34.000 --> 00:03:40.833
+Every vertex has degree two, so the triangle has an Euler circuit
+
+G16-06-2
+00:03:40.833 --> 00:03:47.667
+A-B-C-A. That is also a Hamiltonian cycle, because it visits each vertex
+
+G16-06-3
+00:03:47.667 --> 00:03:54.500
+once before returning. The matrix has zero on its diagonal and one
+
+G16-06-4
+00:03:54.500 --> 00:04:01.333
+in every off-diagonal entry. Two-step walks A to A are A-B-A and
+
+G16-06-5
+00:04:01.333 --> 00:04:08.167
+A-C-A, so the first diagonal entry of its square is two. A
+
+G16-06-6
+00:04:08.167 --> 00:04:15.000
+larger graph can have one route property but not the other.
+
+G16-07-1
+00:04:26.000 --> 00:04:32.750
+Enter the adjacency matrix and square it on the calculator. Select the
+
+G16-07-2
+00:04:32.750 --> 00:04:39.500
+entry corresponding to your start and end vertices. Matrix powers count walks
+
+G16-07-3
+00:04:39.500 --> 00:04:46.250
+of that exact length; they do not automatically count simple paths. For
+
+G16-07-4
+00:04:46.250 --> 00:04:53.000
+directed networks use entries in the chosen from-to orientation consistently.
+
+G16-08-1
+00:05:03.000 --> 00:05:08.667
+Edges versus vertices is the big distinction: Euler uses edges, Hamilton uses
+
+G16-08-2
+00:05:08.667 --> 00:05:14.333
+vertices. Matrix powers count walks, so know what sort of route the
+
+G16-08-3
+00:05:14.333 --> 00:05:20.000
+problem is actually asking for.
