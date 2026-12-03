@@ -350,13 +350,17 @@
     const turns = {};
     const fixedVisits = new Map();
     let turn = 0;
-    function fixed(usable, levels) {
+    function fixed(usable, levels, generatorIdsByCode) {
       const order = usable.slice().sort((a, b) => (turns[a] || 0) - (turns[b] || 0));
       for (const code of order) {
-        const u = unit(code, true), sel = narrow[code], ls = levelsOf(code, sel);
+        const u = unit(code, true), sel = narrow[code];
+        const ids = Object.hasOwn(generatorIdsByCode, code) ? new Set(generatorIdsByCode[code]) : null;
+        const eligible = level => ids ? gens(code, level, sel).filter(g => ids.has(g.id)) : gens(code, level, sel);
+        const ls = levelsOf(code, sel).filter(level => !ids || eligible(level).length);
         let it = null;
         if (ls.length) {
           let want = ls.filter((l) => levels.includes(l));
+          if (!want.length && ids) continue;
           if (!want.length) {
             const gap = (l) => Math.min(...levels.map((w) => Math.abs(w - l)));
             want = [ls.reduce((best, l) => (gap(l) < gap(best) ? l : best), ls[0])];
@@ -364,15 +368,15 @@
           // Each subtopic/range has its own cursor. An answered question increments
           // attempts as well as the global turn, so adding the two can skip a level
           // indefinitely. Advance only when a question in this range is served.
-          const key = code + "|" + want.join(",");
+          const key = code + "|" + want.join(",") + (ids ? "|" + [...ids].sort().join(",") : "");
           const visit = fixedVisits.get(key) ?? 0;
           const level = want[visit % want.length];
-          const q = generated(gens(code, level, sel), level);
+          const q = generated(eligible(level), level);
           if (q) {
             fixedVisits.set(key, visit + 1);
             it = fromQuestion(code, "fixed", q);
           }
-        } else {
+        } else if (!ids) {
           const r = realQuestion(code, u);
           if (r) it = fromReal(code, "fixed", r);
         }
@@ -398,7 +402,9 @@
       const c = cs(), t = now();
       const usable = codes.filter((code) => levelsOf(code).length || (real[code] || []).length);
       if (!usable.length) return { kind: "none", why: codes.length ? "nothing to practise in this scope yet" : "empty scope" };
-      if (opts && Array.isArray(opts.levels) && opts.levels.length) return fixed(usable, opts.levels);
+      // Only fixed sessions can narrow by registered generator ID. An explicit
+      // empty list is empty; it must not fall through to a different or real question.
+      if (opts && Array.isArray(opts.levels) && opts.levels.length) return fixed(usable, opts.levels, opts.generatorIdsByCode || {});
       const st = (code) => c.units[code];
       const started = (code) => st(code) && st(code).started;
       const atExam = (code) => started(code) && st(code).rung === "exam";

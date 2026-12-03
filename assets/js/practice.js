@@ -230,7 +230,19 @@
   const levelsText = ls => (ls.length === 1 ? `level ${ls[0]}` : ls[ls.length - 1] - ls[0] === ls.length - 1 ? `levels ${ls[0]}–${ls[ls.length - 1]}` : `levels ${ls.join(', ')}`);
   // Fixed-level selection has no out-of-scope prerequisite detours.
   const modeLevels = mode => mode === 'focused' ? [1, 2, 3, 4] : MODES[mode][1];
-  const nextOpts = () => { const levels = modeLevels(state.mode); return Object.assign({ types: typesOpt() }, levels ? { levels } : null); };
+  // The current AI HL syllabus shares one code and question type for two
+  // separate explainers. Use authored skill tags only inside those embeds.
+  const lessonSkill = explainerPane ? ({ G11: 'AI-AHL3.13.scalar-product', G12: 'AI-AHL3.13.vector-product' })[params.get('lesson')] : null;
+  let focusPool;
+  const generatorFocus = () => {
+    if (!lessonSkill || C.id !== 'ai-hl' || !state.scope.has('3.13')) return {};
+    return focusPool ??= { '3.13': E.generators({course: C.id, syllabus: '3.13', primary: true, skill: lessonSkill}).map(g => g.id) };
+  };
+  const focusedAlternative = (unit,generator) => {
+    const ids = generatorFocus()[unit];
+    return !ids || ids.includes(generator);
+  };
+  const nextOpts = () => { const levels = modeLevels(state.mode); return Object.assign({ types: typesOpt(), generatorIdsByCode: generatorFocus() }, levels ? { levels } : null); };
   async function copy(text, btn) {
     const was = btn.textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = 'Link copied'; }
@@ -553,7 +565,7 @@
     setQuestion(state.item, q, true);
   }
   function anotherWay(request) {
-    if (!canRepeat() || request.type !== state.question.type) return;
+    if (!canRepeat() || request.type !== state.question.type || !focusedAlternative(state.item.unit, request.generator)) return;
     setQuestion(state.item, E.make(request), true);
   }
 
@@ -638,7 +650,8 @@
   }
 
   function afterBar() {
-    const variants = state.question ? E.variants(state.question, modeLevels(state.itemMode || state.mode) || undefined) : [];
+    const variants = state.question ? E.variants(state.question, modeLevels(state.itemMode || state.mode) || undefined)
+      .filter(v => focusedAlternative(state.item.unit, v.generator)) : [];
     const way = variants.length === 0 ? null : variants.length === 1
       ? h('button', { class: 'btn ghost', type: 'button', text: 'Ask it another way', title: variants[0].title, onclick: () => anotherWay(variants[0].request) })
       : h('select', { class: 'select way-pick', 'aria-label': 'Ask it another way', onchange: e => { if (e.target.value !== '') anotherWay(variants[+e.target.value].request); } },

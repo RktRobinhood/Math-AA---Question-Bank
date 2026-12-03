@@ -115,6 +115,8 @@
      if(destination===href&&frame)return;
      releaseFrame();destination=href;
      const url=new URL(href);url.searchParams.set('embed','explainer');
+     const lessonId=currentLesson.split(':')[1];
+     if(/^[A-Z]\d\d$/.test(lessonId))url.searchParams.set('lesson',lessonId);
      const iframe=make('iframe','','exp-practice-frame');frame=iframe;
      iframe.title='Practice: '+label;iframe.src=url.href;iframe.dataset.ready='false';
      waiting.hidden=false;
