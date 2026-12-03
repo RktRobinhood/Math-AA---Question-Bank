@@ -714,6 +714,37 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(Math.abs(state.rows[0].value-Q)<1e-12&&Math.abs(state.rows[1].value-area)<1e-12);
 }
 
+// G03: calculate both candidates and independently count positive ray intersections.
+{
+ const B=52,rad=Math.PI/180,r=12;
+ const solve=c=>{
+   const ratio=c*Math.sin(B*rad)/r,acute=Math.asin(ratio)/rad;
+   const delta=Math.sqrt(r*r-(c*Math.sin(B*rad))**2),u=c*Math.cos(B*rad);
+   return {ratio,acute,obtuse:180-acute,hits:[u+delta,u-delta]};
+ };
+ const a=solve(14),b=solve(9),none=solve(17);
+ assert.ok(a.hits.every(t=>t>0)&&B+a.obtuse<180);
+ assert.equal(a.acute.toFixed(1),'66.8');assert.equal(a.obtuse.toFixed(1),'113.2');
+ assert.ok(b.hits[0]>0&&b.hits[1]<0&&B+b.obtuse>180);
+ assert.equal(b.acute.toFixed(1),'36.2');assert.equal(b.obtuse.toFixed(1),'143.8');
+ assert.ok(none.ratio>1&&none.hits.every(Number.isNaN));
+ const lesson=lessons.G03,code=catalogue.find(c=>c.id==='G03').codes;
+ assert.deepEqual(Object.keys(code),['aa-sl','aa-hl','ai-hl']);
+ assert.equal(code['aa-sl'],'3.2');assert.equal(code['aa-hl'],'3.2');assert.equal(code['ai-hl'],'3.8');
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G03-05');
+ const gate=lesson.beats.find(x=>x.challenge);
+ assert.equal(gate.id,'G03-05');assert.equal(gate.check.choices.join(','),'0,1,2');
+ assert.equal(gate.check.correct,b.hits.filter(t=>t>0).length);
+ const config=lesson.calculator;
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ const native=env.CT01Math;let state=native.pristine();
+ for(const [,key] of config.replay)state=env.ExplainerTrigPaletteKey(native,state,key);
+ assert.equal(state.error,'');
+ assert.equal(state.rows.map(r=>r.text).join(','),'sin⁻¹(9*sin(52)/12),180-Ans,Ans+52');
+ assert.ok(Math.abs(state.rows[0].value-b.acute)<1e-12&&Math.abs(state.rows[1].value-b.obtuse)<1e-12);
+ assert.ok(Math.abs(state.rows[2].value-(b.obtuse+B))<1e-12);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
