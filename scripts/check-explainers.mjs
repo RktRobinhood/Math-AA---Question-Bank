@@ -1068,6 +1068,21 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S16').codes),[['aa-hl','4.13']]);
 }
 
+{
+ runInNewContext(read('calculator-skills/integral/math.js'),env,{filename:'integral/math.js'});
+ runInNewContext(read('explainers/density-integral-replay.js'),env,{filename:'density-integral-replay.js'});
+ const m=env.CT54Math,M=env.ExplainerDensityIntegral,c=lessons.S17.calculator;
+ const state=c.replay.reduce((s,[,key])=>M.step(s,key),M.initial(c));
+ assert.equal(state.state,'result');
+ assert.ok(Math.abs(state.result.total-.499849)<1e-12);
+ const integral=expr=>m.integrate(m.parse(expr),0,3).total;
+ assert.ok(Math.abs(integral('(2/9)*x*(3-x)')-1)<1e-12);
+ const mean=integral('(2/9)*x^2*(3-x)');
+ assert.ok(Math.abs(mean-1.5)<1e-12);
+ assert.ok(Math.abs(integral('(2/9)*x^3*(3-x)')-mean**2-.45)<1e-12);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S17').codes),[['aa-hl','4.14']]);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
