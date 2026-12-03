@@ -1,121 +1,121 @@
 WEBVTT
 
 F06-01-1
-00:00:00.000 --> 00:00:07.667
+00:00:00.000 --> 00:00:04.533
 The same parabola can wear three outfits. One makes the y-intercept easy
 
 F06-01-2
-00:00:07.667 --> 00:00:15.333
+00:00:04.533 --> 00:00:09.067
 to read. Another shows the roots. A third gives away the turning
 
 F06-01-3
-00:00:15.333 --> 00:00:23.000
+00:00:09.067 --> 00:00:13.600
 point. Changing the form does not change the graph.
 
 F06-02-1
-00:00:30.000 --> 00:00:40.000
+00:00:21.500 --> 00:00:25.920
 In expanded form, c is the y-intercept. The sign of a tells
 
 F06-02-2
-00:00:40.000 --> 00:00:50.000
+00:00:25.920 --> 00:00:30.340
 you whether the parabola opens up or down. When there are real
 
 F06-02-3
-00:00:50.000 --> 00:01:00.000
+00:00:30.340 --> 00:00:34.760
 roots, factored form shows them as p and q. In vertex form,
 
 F06-02-4
-00:01:00.000 --> 00:01:10.000
+00:00:34.760 --> 00:00:39.180
 the turning point is h, k. Completing the square gets you there
 
 F06-02-5
-00:01:10.000 --> 00:01:20.000
+00:00:39.180 --> 00:00:43.600
 by making a perfect square, then compensating for the extra constant.
 
 F06-03-1
-00:01:31.000 --> 00:01:39.667
+00:00:51.500 --> 00:00:55.950
 Take x squared minus six x plus five. Half of negative six
 
 F06-03-2
-00:01:39.667 --> 00:01:48.333
+00:00:55.950 --> 00:01:00.400
 is negative three, and its square is nine. The bracket x minus
 
 F06-03-3
-00:01:48.333 --> 00:01:57.000
+00:01:00.400 --> 00:01:04.850
 three squared already contains that extra nine, so subtract nine. The original
 
 F06-03-4
-00:01:57.000 --> 00:02:05.667
+00:01:04.850 --> 00:01:09.300
 plus five remains. This gives a turning point at three, negative four.
 
 F06-03-5
-00:02:05.667 --> 00:02:14.333
+00:01:09.300 --> 00:01:13.750
 In factored form the roots are one and five, equally spaced around
 
 F06-03-6
-00:02:14.333 --> 00:02:23.000
+00:01:13.750 --> 00:01:18.200
 three.
 
 F06-04-1
-00:02:34.000 --> 00:02:39.750
+00:01:25.600 --> 00:01:29.375
 Write two x squared minus twelve x plus twenty-three in vertex form
 
 F06-04-2
-00:02:39.750 --> 00:02:45.500
+00:01:29.375 --> 00:01:33.150
 and state its minimum value. Factor two out of the x terms
 
 F06-04-3
-00:02:45.500 --> 00:02:51.250
+00:01:33.150 --> 00:01:36.925
 first. Why does that two matter when you compensate for completing the
 
 F06-04-4
-00:02:51.250 --> 00:02:57.000
+00:01:36.925 --> 00:01:40.700
 square?
 
 F06-06-1
-00:03:42.000 --> 00:03:51.400
+00:02:24.200 --> 00:02:28.920
 Inside, replace x squared minus six x by x minus three squared
 
 F06-06-2
-00:03:51.400 --> 00:04:00.800
+00:02:28.920 --> 00:02:33.640
 minus nine. The outside two turns minus nine into minus eighteen. Add
 
 F06-06-3
-00:04:00.800 --> 00:04:10.200
+00:02:33.640 --> 00:02:38.360
 twenty-three and the new constant is five. The square is smallest at
 
 F06-06-4
-00:04:10.200 --> 00:04:19.600
+00:02:38.360 --> 00:02:43.080
 zero, so the minimum is five, at x equals three. The whole
 
 F06-06-5
-00:04:19.600 --> 00:04:29.000
+00:02:43.080 --> 00:02:47.800
 curve is above the x-axis.
 
 F06-07-1
-00:04:41.000 --> 00:04:47.800
+00:02:58.700 --> 00:03:03.060
 Enter the original expression on a Graphs page. Press Menu, six for
 
 F06-07-2
-00:04:47.800 --> 00:04:54.600
+00:03:03.060 --> 00:03:07.420
 Analyze Graph, then two for Minimum. Put one bound to the left
 
 F06-07-3
-00:04:54.600 --> 00:05:01.400
+00:03:07.420 --> 00:03:11.780
 of the turning point, and one to the right. It gives the
 
 F06-07-4
-00:05:01.400 --> 00:05:08.200
+00:03:11.780 --> 00:03:16.140
 point three, five. A coordinate pair checks the answer, but it does
 
 F06-07-5
-00:05:08.200 --> 00:05:15.000
+00:03:16.140 --> 00:03:20.500
 not replace the exact completed-square expression.
 
 F06-08-1
-00:05:23.000 --> 00:05:29.500
+00:03:24.000 --> 00:03:28.700
 Use expanded form for the y-intercept, factors for real roots, and vertex
 
 F06-08-2
-00:05:29.500 --> 00:05:36.000
+00:03:28.700 --> 00:03:33.400
 form for the turning point. It is the same curve each time.

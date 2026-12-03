@@ -1,137 +1,137 @@
 WEBVTT
 
 F04-01-1
-00:00:00.000 --> 00:00:06.500
+00:00:00.000 --> 00:00:03.675
 Think of the calculator screen as a window. From this view, you
 
 F04-01-2
-00:00:06.500 --> 00:00:13.000
+00:00:03.675 --> 00:00:07.350
 can see one crossing. Widen it, and there is a second one.
 
 F04-01-3
-00:00:13.000 --> 00:00:19.500
+00:00:07.350 --> 00:00:11.025
 A huge window can hide detail too. Choose a view that lets
 
 F04-01-4
-00:00:19.500 --> 00:00:26.000
+00:00:11.025 --> 00:00:14.700
 you see the features you need.
 
 F04-02-1
-00:00:34.000 --> 00:00:42.600
+00:00:24.500 --> 00:00:28.620
 An x-intercept is where the graph reaches zero. The y-intercept is the
 
 F04-02-2
-00:00:42.600 --> 00:00:51.200
+00:00:28.620 --> 00:00:32.740
 output at input zero. A local minimum is a valley; a local
 
 F04-02-3
-00:00:51.200 --> 00:00:59.800
+00:00:32.740 --> 00:00:36.860
 maximum is a peak. Two graphs intersect where their outputs match. An
 
 F04-02-4
-00:00:59.800 --> 00:01:08.400
+00:00:36.860 --> 00:00:40.980
 asymptote describes limiting behaviour. On a sketch, label the features your answer
 
 F04-02-5
-00:01:08.400 --> 00:01:17.000
+00:00:40.980 --> 00:00:45.100
 uses.
 
 F04-03-1
-00:01:29.000 --> 00:01:39.200
+00:00:58.000 --> 00:01:02.600
 Take x squared minus four x plus three. Factor to get x
 
 F04-03-2
-00:01:39.200 --> 00:01:49.400
+00:01:02.600 --> 00:01:07.200
 minus one times x minus three, so the x-intercepts are one and
 
 F04-03-3
-00:01:49.400 --> 00:01:59.600
+00:01:07.200 --> 00:01:11.800
 three. The y-intercept is three. The minimum occurs halfway between the roots,
 
 F04-03-4
-00:01:59.600 --> 00:02:09.800
+00:01:11.800 --> 00:01:16.400
 at x equals two. Substitute and get negative one. A good window
 
 F04-03-5
-00:02:09.800 --> 00:02:20.000
+00:01:16.400 --> 00:01:21.000
 shows all four points.
 
 F04-04-1
-00:02:32.000 --> 00:02:40.400
+00:01:37.500 --> 00:01:42.140
 Add the line y equals x minus one. Intersections are where the
 
 F04-04-2
-00:02:40.400 --> 00:02:48.800
+00:01:42.140 --> 00:01:46.780
 outputs match. Subtract the line from the parabola and factor. The expression
 
 F04-04-3
-00:02:48.800 --> 00:02:57.200
+00:01:46.780 --> 00:01:51.420
 is zero at x equals one and x equals four. Substitute back.
 
 F04-04-4
-00:02:57.200 --> 00:03:05.600
+00:01:51.420 --> 00:01:56.060
 The two points are one, zero and four, three. An intersection does
 
 F04-04-5
-00:03:05.600 --> 00:03:14.000
+00:01:56.060 --> 00:02:00.700
 not have to be on an axis.
 
 F04-05-1
-00:03:25.000 --> 00:03:32.667
+00:02:12.000 --> 00:02:16.767
 Find both intersections of y equals x squared and y equals two
 
 F04-05-2
-00:03:32.667 --> 00:03:40.333
+00:02:16.767 --> 00:02:21.533
 x plus one. Before using a tool, predict roughly where they are.
 
 F04-05-3
-00:03:40.333 --> 00:03:48.000
+00:02:21.533 --> 00:02:26.300
 Give both coordinate pairs, not just the two x values.
 
 F04-07-1
-00:04:33.000 --> 00:04:41.000
+00:03:12.500 --> 00:03:16.783
 Set the expressions equal and solve the quadratic. The x values are
 
 F04-07-2
-00:04:41.000 --> 00:04:49.000
+00:03:16.783 --> 00:03:21.067
 one plus or minus root two. Substitute into the line: three plus
 
 F04-07-3
-00:04:49.000 --> 00:04:57.000
+00:03:21.067 --> 00:03:25.350
 or minus twice root two, with matching signs. The left point is
 
 F04-07-4
-00:04:57.000 --> 00:05:05.000
+00:03:25.350 --> 00:03:29.633
 near negative zero point four one four, zero point one seven two.
 
 F04-07-5
-00:05:05.000 --> 00:05:13.000
+00:03:29.633 --> 00:03:33.917
 The right is near two point four one four, five point eight
 
 F04-07-6
-00:05:13.000 --> 00:05:21.000
+00:03:33.917 --> 00:03:38.200
 two eight.
 
 F04-08-1
-00:05:31.000 --> 00:05:39.250
+00:03:48.000 --> 00:03:52.925
 Enter both graphs. Open Menu, six for Analyze Graph, then four for
 
 F04-08-2
-00:05:39.250 --> 00:05:47.500
+00:03:52.925 --> 00:03:57.850
 Intersection. Put the lower and upper bounds on either side of the
 
 F04-08-3
-00:05:47.500 --> 00:05:55.750
+00:03:57.850 --> 00:04:02.775
 left crossing. Read both coordinates. Repeat with bounds around the right crossing.
 
 F04-08-4
-00:05:55.750 --> 00:06:04.000
+00:04:02.775 --> 00:04:07.700
 Report the points, and round only when you write the answer.
 
 F04-09-1
-00:06:13.000 --> 00:06:20.500
+00:04:11.200 --> 00:04:15.150
 Choose a window that shows the feature you need. Then report the
 
 F04-09-2
-00:06:20.500 --> 00:06:28.000
+00:04:15.150 --> 00:04:19.100
 coordinates or behaviour, not just a picture from the calculator.
