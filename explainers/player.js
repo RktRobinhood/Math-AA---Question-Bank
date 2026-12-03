@@ -174,10 +174,16 @@
  function lessonMeta(row){
    $('title').textContent=lesson.title;$('code').textContent=row.id+' / '+row.topic+' / '+course.info().short+' '+[row.codes[course.get()]].flat().join(' / ');
  }
+ let pickedBoard;
  function pick(row){
-   if(row.id===chosen&&lesson){lessonMeta(row);return;}
-   halt();chosen=row.id;lesson=lib.lessons[chosen];if(!lesson)return;
-   t=0;scene=-1;titleScene=-1;timeline.load(lesson);
+   const base=lib.lessons[row.id], board=base?.boardsByCourse?.[course.get()];
+   const same=row.id===chosen&&lesson;
+   if(same&&board===pickedBoard){lessonMeta(row);return;}
+   halt();chosen=row.id;pickedBoard=board;
+   lesson=board?{...base,beats:base.beats.map(beat=>board[beat.id]?{...beat,lines:board[beat.id]}:beat)}:base;
+   if(!lesson)return;
+   if(!same)t=0;
+   scene=-1;titleScene=-1;timeline.load(lesson);
    lessonMeta(row);
    const gate=lesson.beats.find(b=>b.challenge);
    const trans=$('transcript');trans.replaceChildren();

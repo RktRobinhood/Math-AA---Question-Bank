@@ -27,7 +27,13 @@ for(const row of catalogue){
    const endOfTeaching=Math.max(b.voiceEnd,b.at+Math.max(lastWrite,lastKey,lastDiagram));
    assert.ok(next-endOfTeaching>=3-1e-8,b.id+' must hold its completed board for at least three seconds');
   }
-  for(const [kind,m] of b.lines)if(kind==='m')katex.renderToString(m,{throwOnError:true,strict:'error'});
+  const alternates=Object.entries(l.boardsByCourse??{}).map(([course,beatLines])=>{
+   assert.ok(row.codes[course],course+' course board is not in the catalogue');
+   const lines=beatLines[b.id];
+   if(lines)assert.equal(lines.length,b.write.length,b.id+' board keeps the existing stroke timing');
+   return lines??[];
+  });
+  for(const [kind,m] of b.lines.concat(...alternates))if(kind==='m')katex.renderToString(m,{throwOnError:true,strict:'error'});
   end=b.voiceEnd;
  }
  assert.equal(new Set(l.beats.map(b=>b.id)).size,l.beats.length);
