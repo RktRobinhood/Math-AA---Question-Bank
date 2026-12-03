@@ -1,0 +1,133 @@
+WEBVTT
+
+S13-01-1
+00:00:00.000 --> 00:00:05.750
+At two school sites, one group seems to take the bus much
+
+S13-01-2
+00:00:05.750 --> 00:00:11.500
+more often. A few people choosing differently can change the numbers. A
+
+S13-01-3
+00:00:11.500 --> 00:00:17.250
+chi-square test asks whether the whole table differs more than we would
+
+S13-01-4
+00:00:17.250 --> 00:00:23.000
+usually expect if site and travel choice were independent.
+
+S13-02-1
+00:00:29.000 --> 00:00:36.800
+Start with the null hypothesis: the variables are independent. If forty of
+
+S13-02-2
+00:00:36.800 --> 00:00:44.600
+one hundred students take the bus, independence predicts the same proportion at
+
+S13-02-3
+00:00:44.600 --> 00:00:52.400
+each site. A site with fifty students would expect twenty bus riders.
+
+S13-02-4
+00:00:52.400 --> 00:01:00.200
+Compare observed to expected in every cell. Each squared difference is divided
+
+S13-02-5
+00:01:00.200 --> 00:01:08.000
+by its expected count; add those pieces for chi-square.
+
+S13-03-1
+00:01:22.000 --> 00:01:28.143
+For the two sites, the null says site and travel choice are
+
+S13-03-2
+00:01:28.143 --> 00:01:34.286
+independent. The alternative says they are associated. The statistic is about eight
+
+S13-03-3
+00:01:34.286 --> 00:01:40.429
+point four six. With two degrees of freedom, a chi-square at least
+
+S13-03-4
+00:01:40.429 --> 00:01:46.571
+this large has probability about zero point zero one four six if
+
+S13-03-5
+00:01:46.571 --> 00:01:52.714
+the null is true. That is below the five percent significance level.
+
+S13-03-6
+00:01:52.714 --> 00:01:58.857
+Reject the null: there is evidence of association, not evidence that the
+
+S13-03-7
+00:01:58.857 --> 00:02:05.000
+site causes the choice.
+
+S13-04-1
+00:02:19.000 --> 00:02:25.667
+In order: bus, bike, walk. Site A has twenty-five, fifteen, ten. Site
+
+S13-04-2
+00:02:25.667 --> 00:02:32.333
+B has fifteen, twenty, fifteen. Find Site A’s expected bus count. Test
+
+S13-04-3
+00:02:32.333 --> 00:02:39.000
+the same hypotheses at five percent.
+
+S13-06-1
+00:03:27.000 --> 00:03:33.667
+Fifty students are from Site A and forty of the hundred chose
+
+S13-06-2
+00:03:33.667 --> 00:03:40.333
+bus, so the expected bus count for Site A is twenty. The
+
+S13-06-3
+00:03:40.333 --> 00:03:47.000
+smallest expected count is twelve point five, which is large enough here.
+
+S13-06-4
+00:03:47.000 --> 00:03:53.667
+The p-value is about zero point one two two, above zero point
+
+S13-06-5
+00:03:53.667 --> 00:04:00.333
+zero five. There is insufficient evidence of an association. That does not
+
+S13-06-6
+00:04:00.333 --> 00:04:07.000
+prove independence.
+
+S13-07-1
+00:04:19.000 --> 00:04:28.000
+This two-by-three matrix is already stored as A. It contains observed counts
+
+S13-07-2
+00:04:28.000 --> 00:04:37.000
+only, no row totals, column totals or percentages. Open Statistics, Stat Tests,
+
+S13-07-3
+00:04:37.000 --> 00:04:46.000
+then Chi-square two-way Test. Enter A as the observed matrix. Read chi-square,
+
+S13-07-4
+00:04:46.000 --> 00:04:55.000
+P Val and degrees of freedom. Then enter stat dot exp mat
+
+S13-07-5
+00:04:55.000 --> 00:05:04.000
+for expected counts. These are the counts the null model predicts.
+
+S13-08-1
+00:05:19.000 --> 00:05:24.000
+The p-value assumes the null is true. It is not the probability
+
+S13-08-2
+00:05:24.000 --> 00:05:29.000
+that the null is true. Check the expected counts, compare p with
+
+S13-08-3
+00:05:29.000 --> 00:05:34.000
+your significance level, and conclude in the language of the question.
