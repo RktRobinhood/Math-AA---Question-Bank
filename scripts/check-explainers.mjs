@@ -693,6 +693,27 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(state.rows.map(r=>r.value).join(','),'9,4.5');
 }
 
+// G02: keep opposite pairs aligned and reuse the unrounded angle in degree mode.
+{
+ const rad=Math.PI/180,C=Math.asin(9*Math.sin(52*rad)/12)/rad;
+ assert.ok(C<52&&52+(180-C)>180&&Math.abs(C-36.228770411)<.005);
+ const cosQ=(7**2+10**2-13**2)/(2*7*10),Q=Math.acos(cosQ)/rad;
+ assert.equal(cosQ,-1/7);assert.ok(Q>90&&Q.toFixed(1)==='98.2');
+ const area=35*Math.sin(Q*rad);assert.ok(Math.abs(area-20*Math.sqrt(3))<1e-12&&area.toFixed(1)==='34.6');
+ const lesson=lessons.G02,code=catalogue.find(c=>c.id==='G02').codes;
+ assert.deepEqual(Object.keys(code),['aa-sl','aa-hl','ai-sl','ai-hl']);
+ assert.ok(Object.values(code).every(s=>s==='3.2'));
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G02-05');
+ assert.equal(lesson.beats.find(b=>b.challenge).id,'G02-05');
+ const config=lesson.calculator;
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ const native=env.CT01Math;let state=native.pristine();
+ for(const [,key] of config.replay)state=env.ExplainerTrigPaletteKey(native,state,key);
+ assert.equal(state.error,'');
+ assert.equal(state.rows.map(r=>r.text).join(','),'cos⁻¹(-1/7),35*sin(Ans)');
+ assert.ok(Math.abs(state.rows[0].value-Q)<1e-12&&Math.abs(state.rows[1].value-area)<1e-12);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
