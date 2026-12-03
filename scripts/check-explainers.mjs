@@ -1451,3 +1451,15 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
   }
  }
 }
+{
+ const C=lessons.C16,cfg=C.calculator,M=env.CT01Math;
+ const state=cfg.replay.reduce((s,[,key])=>M.pressed(s,key),M.pristine('calc',cfg.initialEntry));
+ assert.ok(!state.error,state.error);
+ const value=x=>(Math.expm1(2*x)-2*x)/(x*x);
+ assert.ok(Math.abs(state.rows.at(-1).value-value(.01))<1e-10);
+ assert.equal(value(-.01).toFixed(5),'1.98673');
+ assert.equal(value(.01).toFixed(5),'2.01340');
+ assert.equal(C.beats[6].at-C.beats[5].at,40);
+ assert.equal(C.beats[5].spoken,'');
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C16').codes),[['aa-hl','5.13']]);
+}
