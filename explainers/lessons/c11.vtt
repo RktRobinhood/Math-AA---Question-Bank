@@ -1,0 +1,145 @@
+WEBVTT
+
+C11-01-1
+00:00:00.000 --> 00:00:06.000
+A toy car rolls forwards, reverses past its start, then rolls forwards
+
+C11-01-2
+00:00:06.000 --> 00:00:12.000
+again. It finishes just five metres to the left of where it
+
+C11-01-3
+00:00:12.000 --> 00:00:18.000
+began, but it travelled much farther. Displacement is where you end compared
+
+C11-01-4
+00:00:18.000 --> 00:00:24.000
+with where you started. Distance counts every leg.
+
+C11-02-1
+00:00:31.000 --> 00:00:39.000
+The derivative of position is velocity. Differentiate velocity to get acceleration. A
+
+C11-02-2
+00:00:39.000 --> 00:00:47.000
+negative velocity says the object moves in the negative direction. Its speed
+
+C11-02-3
+00:00:47.000 --> 00:00:55.000
+is the positive magnitude of the velocity, or zero. Integrate velocity for
+
+C11-02-4
+00:00:55.000 --> 00:01:03.000
+signed displacement. For distance, integrate speed, or split the signed areas where
+
+C11-02-5
+00:01:03.000 --> 00:01:11.000
+the object changes direction.
+
+C11-03-1
+00:01:23.000 --> 00:01:31.600
+The car’s velocity is six times t minus one times t minus
+
+C11-03-2
+00:01:31.600 --> 00:01:40.200
+four. It changes direction at one and four seconds. The graph is
+
+C11-03-3
+00:01:40.200 --> 00:01:48.800
+above the axis, then below, then above again. Expand and integrate to
+
+C11-03-4
+00:01:48.800 --> 00:01:57.400
+get two t cubed minus fifteen t squared plus twenty-four t. Call
+
+C11-03-5
+00:01:57.400 --> 00:02:06.000
+this S. Only differences of S matter, so the integration constant cancels.
+
+C11-04-1
+00:02:17.000 --> 00:02:23.600
+At zero, one, four and five seconds, S is zero, eleven, negative
+
+C11-04-2
+00:02:23.600 --> 00:02:30.200
+sixteen and negative five. The legs move eleven metres forward, twenty-seven back
+
+C11-04-3
+00:02:30.200 --> 00:02:36.800
+and eleven forward again. Add the signed values to get a displacement
+
+C11-04-4
+00:02:36.800 --> 00:02:43.400
+of negative five metres. Add their magnitudes to get a distance of
+
+C11-04-5
+00:02:43.400 --> 00:02:50.000
+forty-nine metres.
+
+C11-05-1
+00:03:03.000 --> 00:03:08.250
+A second car has velocity four minus t for the first six
+
+C11-05-2
+00:03:08.250 --> 00:03:13.500
+seconds. Find its displacement and the distance it travels. Sketch the velocity
+
+C11-05-3
+00:03:13.500 --> 00:03:18.750
+graph first. Which side of the time axis is each triangular area
+
+C11-05-4
+00:03:18.750 --> 00:03:24.000
+on?
+
+C11-07-1
+00:04:15.000 --> 00:04:22.400
+The first triangle has base four and height four, so its signed
+
+C11-07-2
+00:04:22.400 --> 00:04:29.800
+area is positive eight. The second triangle has base two and height
+
+C11-07-3
+00:04:29.800 --> 00:04:37.200
+two below the axis, so its signed area is negative two. The
+
+C11-07-4
+00:04:37.200 --> 00:04:44.600
+displacement is six metres forward. The distance is ten metres, because the
+
+C11-07-5
+00:04:44.600 --> 00:04:52.000
+two metres back still count as travel.
+
+C11-08-1
+00:05:05.000 --> 00:05:11.667
+On the calculator the horizontal variable is x, but it stands for
+
+C11-08-2
+00:05:11.667 --> 00:05:18.333
+time here. Graph four minus x. Use Analyze Graph, Integral, and enter
+
+C11-08-3
+00:05:18.333 --> 00:05:25.000
+zero then four. The first signed area is eight.
+
+C11-09-1
+00:05:34.000 --> 00:05:40.667
+For the second leg use four then six. The calculator gives negative
+
+C11-09-2
+00:05:40.667 --> 00:05:47.333
+two. Add negative two when finding displacement. Add positive two when finding
+
+C11-09-3
+00:05:47.333 --> 00:05:54.000
+distance. Always split at the reversal before adding magnitudes.
+
+C11-10-1
+00:06:01.000 --> 00:06:03.500
+Find the reversals. Keep or ignore signs depending on what the question
+
+C11-10-2
+00:06:03.500 --> 00:06:06.000
+asks.
