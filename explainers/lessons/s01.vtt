@@ -1,121 +1,121 @@
 WEBVTT
 
 S01-01-1
-00:00:00.000 --> 00:00:06.750
+00:00:00.000 --> 00:00:04.375
 Suppose we want to know what every student at a school thinks
 
 S01-01-2
-00:00:06.750 --> 00:00:13.500
+00:00:04.375 --> 00:00:08.750
 about lunch, but we ask only the first ten students leaving the
 
 S01-01-3
-00:00:13.500 --> 00:00:20.250
+00:00:08.750 --> 00:00:13.125
 cafeteria. That is quick, but is it representative? Statistics begins before we
 
 S01-01-4
-00:00:20.250 --> 00:00:27.000
+00:00:13.125 --> 00:00:17.500
 touch a calculator. It begins with how we collect the data.
 
 S01-02-1
-00:00:33.000 --> 00:00:39.250
+00:00:24.500 --> 00:00:29.313
 The population is the whole group we want to describe; a sample
 
 S01-02-2
-00:00:39.250 --> 00:00:45.500
+00:00:29.313 --> 00:00:34.125
 is a subset. Simple random sampling gives every possible sample of a
 
 S01-02-3
-00:00:45.500 --> 00:00:51.750
+00:00:34.125 --> 00:00:38.938
 fixed size an equal chance. Systematic sampling uses a random start and
 
 S01-02-4
-00:00:51.750 --> 00:00:58.000
+00:00:38.938 --> 00:00:43.750
 every kth member. Stratified sampling divides into groups and selects randomly in
 
 S01-02-5
-00:00:58.000 --> 00:01:04.250
+00:00:43.750 --> 00:00:48.563
 proportion to group sizes. Quota sampling fills targets without random selection; convenience
 
 S01-02-6
-00:01:04.250 --> 00:01:10.500
+00:00:48.563 --> 00:00:53.375
 sampling chooses whoever is easy to reach. Counted data are discrete; measured
 
 S01-02-7
-00:01:10.500 --> 00:01:16.750
+00:00:53.375 --> 00:00:58.188
 values such as time are continuous. Be alert to bias, missing data
 
 S01-02-8
-00:01:16.750 --> 00:01:23.000
+00:00:58.188 --> 00:01:03.000
 and unusual values.
 
 S01-03-1
-00:01:36.000 --> 00:01:42.000
+00:01:17.000 --> 00:01:22.443
 A data set has lower quartile twenty-four, median thirty-one and upper quartile
 
 S01-03-2
-00:01:42.000 --> 00:01:48.000
+00:01:22.443 --> 00:01:27.886
 thirty-six. Test five and fifty-five as outliers. The interquartile range is thirty-six
 
 S01-03-3
-00:01:48.000 --> 00:01:54.000
+00:01:27.886 --> 00:01:33.329
 minus twenty-four, twelve. Multiply by one point five, eighteen. Lower fence is
 
 S01-03-4
-00:01:54.000 --> 00:02:00.000
+00:01:33.329 --> 00:01:38.771
 twenty-four minus eighteen, six. Upper fence is thirty-six plus eighteen, fifty-four. Five
 
 S01-03-5
-00:02:00.000 --> 00:02:06.000
+00:01:38.771 --> 00:01:44.214
 is below six, and fifty-five above fifty-four. Both are outliers by this
 
 S01-03-6
-00:02:06.000 --> 00:02:12.000
+00:01:44.214 --> 00:01:49.657
 rule. That does not automatically mean they are mistakes or should be
 
 S01-03-7
-00:02:12.000 --> 00:02:18.000
+00:01:49.657 --> 00:01:55.100
 deleted.
 
 S01-04-1
-00:02:30.000 --> 00:02:36.667
+00:01:59.500 --> 00:02:04.100
 A school has six hundred junior and four hundred senior students. Select
 
 S01-04-2
-00:02:36.667 --> 00:02:43.333
+00:02:04.100 --> 00:02:08.700
 a stratified sample of fifty. How many from each group? Then explain
 
 S01-04-3
-00:02:43.333 --> 00:02:50.000
+00:02:08.700 --> 00:02:13.300
 how you would choose the actual students to avoid selection bias.
 
 S01-06-1
-00:03:33.000 --> 00:03:39.200
+00:02:58.300 --> 00:03:03.060
 There are one thousand students in total. Juniors make up sixty percent,
 
 S01-06-2
-00:03:39.200 --> 00:03:45.400
+00:03:03.060 --> 00:03:07.820
 so sixty percent of fifty is thirty. Seniors make up forty percent,
 
 S01-06-3
-00:03:45.400 --> 00:03:51.600
+00:03:07.820 --> 00:03:12.580
 so twenty. Randomly select thirty from the list of juniors and twenty
 
 S01-06-4
-00:03:51.600 --> 00:03:57.800
+00:03:12.580 --> 00:03:17.340
 from the seniors. Just choosing the first thirty juniors would be quota-like
 
 S01-06-5
-00:03:57.800 --> 00:04:04.000
+00:03:17.340 --> 00:03:22.100
 selection, not random stratified sampling.
 
 S01-07-1
-00:04:14.000 --> 00:04:19.667
+00:03:33.800 --> 00:03:38.200
 A good calculation cannot rescue an unrepresentative sample. Ask who is missing,
 
 S01-07-2
-00:04:19.667 --> 00:04:25.333
+00:03:38.200 --> 00:03:42.600
 how the data were collected, what type of data you have, and
 
 S01-07-3
-00:04:25.333 --> 00:04:31.000
+00:03:42.600 --> 00:03:47.000
 whether unusual observations deserve investigation.

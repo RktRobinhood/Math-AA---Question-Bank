@@ -1,149 +1,149 @@
 WEBVTT
 
 S02-01-1
-00:00:00.000 --> 00:00:06.750
+00:00:00.000 --> 00:00:05.150
 Imagine twenty exam scores written in a messy pile. We could stare
 
 S02-01-2
-00:00:06.750 --> 00:00:13.500
+00:00:05.150 --> 00:00:10.300
 at the pile, or organize it so patterns jump out. Frequency tables
 
 S02-01-3
-00:00:13.500 --> 00:00:20.250
+00:00:10.300 --> 00:00:15.450
 count values; histograms show the distribution’s shape; cumulative graphs show how many
 
 S02-01-4
-00:00:20.250 --> 00:00:27.000
+00:00:15.450 --> 00:00:20.600
 lie at or below a threshold; boxplots summarize the middle and spread.
 
 S02-02-1
-00:00:33.000 --> 00:00:39.000
+00:00:29.500 --> 00:00:34.371
 A grouped table records intervals. Here all three class widths are ten.
 
 S02-02-2
-00:00:39.000 --> 00:00:45.000
+00:00:34.371 --> 00:00:39.243
 Use touching histogram bars with heights four, eight, and eight. For cumulative
 
 S02-02-3
-00:00:45.000 --> 00:00:51.000
+00:00:39.243 --> 00:00:44.114
 frequency use the upper class boundaries and running totals. A score of
 
 S02-02-4
-00:00:51.000 --> 00:00:57.000
+00:00:44.114 --> 00:00:48.986
 ten belongs in the first class, not the second. Quartiles occur at
 
 S02-02-5
-00:00:57.000 --> 00:01:03.000
+00:00:48.986 --> 00:00:53.857
 a quarter, a half, and three quarters of the total. A complete
 
 S02-02-6
-00:01:03.000 --> 00:01:09.000
+00:00:53.857 --> 00:00:58.729
 boxplot uses the minimum, lower quartile, median, upper quartile, and maximum. If
 
 S02-02-7
-00:01:09.000 --> 00:01:15.000
+00:00:58.729 --> 00:01:03.600
 outliers are shown separately, use the specified non-outlier whiskers.
 
 S02-03-1
-00:01:29.000 --> 00:01:36.000
+00:01:11.000 --> 00:01:16.633
 There are twenty observations. Cumulative totals are four, twelve, twenty. For the
 
 S02-03-2
-00:01:36.000 --> 00:01:43.000
+00:01:16.633 --> 00:01:22.267
 median, go to cumulative frequency ten, across to the graph and down
 
 S02-03-3
-00:01:43.000 --> 00:01:50.000
+00:01:22.267 --> 00:01:27.900
 to x. Assuming linear interpolation inside the second class, six of its
 
 S02-03-4
-00:01:50.000 --> 00:01:57.000
+00:01:27.900 --> 00:01:33.533
 eight observations are needed beyond the first class. Six eighths of ten
 
 S02-03-5
-00:01:57.000 --> 00:02:04.000
+00:01:33.533 --> 00:01:39.167
 is seven point five. Add ten: estimated median seventeen point five. We
 
 S02-03-6
-00:02:04.000 --> 00:02:11.000
+00:01:39.167 --> 00:01:44.800
 are estimating because we do not know the individual values.
 
 S02-04-1
-00:02:22.000 --> 00:02:28.000
+00:01:51.800 --> 00:01:56.700
 Using the same cumulative graph, estimate the lower and upper quartiles and
 
 S02-04-2
-00:02:28.000 --> 00:02:34.000
+00:01:56.700 --> 00:02:01.600
 interquartile range. Remember quartiles divide the ordered data into four parts, not
 
 S02-04-3
-00:02:34.000 --> 00:02:40.000
+00:02:01.600 --> 00:02:06.500
 four equally wide sections of the x-axis.
 
 S02-06-1
-00:03:28.000 --> 00:03:33.375
+00:02:55.300 --> 00:02:59.650
 The lower quartile is at five, one above the first cumulative total.
 
 S02-06-2
-00:03:33.375 --> 00:03:38.750
+00:02:59.650 --> 00:03:04.000
 Interpolate one eighth of ten beyond ten, giving eleven point two five.
 
 S02-06-3
-00:03:38.750 --> 00:03:44.125
+00:03:04.000 --> 00:03:08.350
 The upper quartile is at fifteen, three above twelve in the final
 
 S02-06-4
-00:03:44.125 --> 00:03:49.500
+00:03:08.350 --> 00:03:12.700
 class. Three eighths of ten is three point seven five, giving twenty-three
 
 S02-06-5
-00:03:49.500 --> 00:03:54.875
+00:03:12.700 --> 00:03:17.050
 point seven five. Subtract: interquartile range twelve point five. Draw the box
 
 S02-06-6
-00:03:54.875 --> 00:04:00.250
+00:03:17.050 --> 00:03:21.400
 between the quartiles, with the median inside. The class boundaries are not
 
 S02-06-7
-00:04:00.250 --> 00:04:05.625
+00:03:21.400 --> 00:03:25.750
 necessarily the actual minimum and maximum, so do not make up the
 
 S02-06-8
-00:04:05.625 --> 00:04:11.000
+00:03:25.750 --> 00:03:30.100
 whiskers.
 
 S02-07-1
-00:04:23.000 --> 00:04:28.333
+00:03:40.800 --> 00:03:45.917
 Use the Calculator page to check the upper-quartile estimate. Start at the
 
 S02-07-2
-00:04:28.333 --> 00:04:33.667
+00:03:45.917 --> 00:03:51.033
 lower boundary, twenty. In brackets type fifteen minus twelve; close the brackets,
 
 S02-07-3
-00:04:33.667 --> 00:04:39.000
+00:03:51.033 --> 00:03:56.150
 divide by eight and multiply by the class width, ten. Press Enter.
 
 S02-07-4
-00:04:39.000 --> 00:04:44.333
+00:03:56.150 --> 00:04:01.267
 The display is twenty-three point seven five. If you have individual data,
 
 S02-07-5
-00:04:44.333 --> 00:04:49.667
+00:04:01.267 --> 00:04:06.383
 the linked histogram lesson shows the Lists and Spreadsheet and Data and
 
 S02-07-6
-00:04:49.667 --> 00:04:55.000
+00:04:06.383 --> 00:04:11.500
 Statistics workflow. A grouped table does not tell you every score.
 
 S02-08-1
-00:05:07.000 --> 00:05:12.333
+00:04:15.000 --> 00:04:19.767
 Use the graph that answers the question. Histograms show shape, cumulative graphs
 
 S02-08-2
-00:05:12.333 --> 00:05:17.667
+00:04:19.767 --> 00:04:24.533
 locate percentiles, and boxplots summarize spread and centre. With grouped data, be
 
 S02-08-3
-00:05:17.667 --> 00:05:23.000
+00:04:24.533 --> 00:04:29.300
 honest about estimates.

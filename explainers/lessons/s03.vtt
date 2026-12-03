@@ -1,157 +1,157 @@
 WEBVTT
 
 S03-01-1
-00:00:00.000 --> 00:00:07.000
+00:00:00.000 --> 00:00:04.275
 Both classes average sixty-two. But look at the marks: in one class
 
 S03-01-2
-00:00:07.000 --> 00:00:14.000
+00:00:04.275 --> 00:00:08.550
 they hug the mean, in the other they are spread out. The
 
 S03-01-3
-00:00:14.000 --> 00:00:21.000
+00:00:08.550 --> 00:00:12.825
 mean is not wrong. It just answers a different question. Let’s see
 
 S03-01-4
-00:00:21.000 --> 00:00:28.000
+00:00:12.825 --> 00:00:17.100
 what we learn when we look at centre and spread separately.
 
 S03-02-1
-00:00:34.000 --> 00:00:39.750
+00:00:27.500 --> 00:00:32.263
 The mean shares the total equally. In a frequency table, multiply each
 
 S03-02-2
-00:00:39.750 --> 00:00:45.500
+00:00:32.263 --> 00:00:37.025
 value by its count, add, then divide by the number of observations.
 
 S03-02-3
-00:00:45.500 --> 00:00:51.250
+00:00:37.025 --> 00:00:41.787
 The median is the middle ordered value, or the average of the
 
 S03-02-4
-00:00:51.250 --> 00:00:57.000
+00:00:41.787 --> 00:00:46.550
 two middle values. The mode is the most frequent value. Range uses
 
 S03-02-5
-00:00:57.000 --> 00:01:02.750
+00:00:46.550 --> 00:00:51.313
 the two extremes; interquartile range uses the middle half. Population variance averages
 
 S03-02-6
-00:01:02.750 --> 00:01:08.500
+00:00:51.313 --> 00:00:56.075
 squared distances from the mean. Take its square root to get standard
 
 S03-02-7
-00:01:08.500 --> 00:01:14.250
+00:00:56.075 --> 00:01:00.837
 deviation in the original units. For grouped data, use class midpoints to
 
 S03-02-8
-00:01:14.250 --> 00:01:20.000
+00:01:00.837 --> 00:01:05.600
 estimate the mean.
 
 S03-03-1
-00:01:33.000 --> 00:01:39.571
+00:01:21.700 --> 00:01:27.000
 Start with mean sixty-two and standard deviation eight. Multiply every score by
 
 S03-03-2
-00:01:39.571 --> 00:01:46.143
+00:01:27.000 --> 00:01:32.300
 one point two, then add five. Look at the distance between the
 
 S03-03-3
-00:01:46.143 --> 00:01:52.714
+00:01:32.300 --> 00:01:37.600
 dots as they stretch. That distance grows by twenty percent. Now every
 
 S03-03-4
-00:01:52.714 --> 00:01:59.286
+00:01:37.600 --> 00:01:42.900
 dot shifts five units together; the gaps stay the same. The mean
 
 S03-03-5
-00:01:59.286 --> 00:02:05.857
+00:01:42.900 --> 00:01:48.200
 becomes seventy-nine point four. Standard deviation is nine point six, and squaring
 
 S03-03-6
-00:02:05.857 --> 00:02:12.429
+00:01:48.200 --> 00:01:53.500
 it gives variance ninety-two point one six. A negative multiplier reverses the
 
 S03-03-7
-00:02:12.429 --> 00:02:19.000
+00:01:53.500 --> 00:01:58.800
 order, but spread still scales by its absolute value.
 
 S03-04-1
-00:02:31.000 --> 00:02:36.500
+00:02:05.200 --> 00:02:08.775
 These are goals scored across a set of matches. Can you find
 
 S03-04-2
-00:02:36.500 --> 00:02:42.000
+00:02:08.775 --> 00:02:12.350
 the median and mean? Start by counting the matches, then mark the
 
 S03-04-3
-00:02:42.000 --> 00:02:47.500
+00:02:12.350 --> 00:02:15.925
 two middle positions. The five goal values in the table are not
 
 S03-04-4
-00:02:47.500 --> 00:02:53.000
+00:02:15.925 --> 00:02:19.500
 the five observations.
 
 S03-06-1
-00:03:41.000 --> 00:03:46.429
+00:03:09.000 --> 00:03:13.871
 There are twenty matches. The cumulative total reaches ten at one goal,
 
 S03-06-2
-00:03:46.429 --> 00:03:51.857
+00:03:13.871 --> 00:03:18.743
 so the tenth observation is one. The eleventh is the first of
 
 S03-06-3
-00:03:51.857 --> 00:03:57.286
+00:03:18.743 --> 00:03:23.614
 the two-goal matches. The median is their average: one point five. For
 
 S03-06-4
-00:03:57.286 --> 00:04:02.714
+00:03:23.614 --> 00:03:28.486
 the mean, count all the goals. One times seven, two times six,
 
 S03-06-5
-00:04:02.714 --> 00:04:08.143
+00:03:28.486 --> 00:03:33.357
 three times three and four times one gives thirty-two in total. Divide
 
 S03-06-6
-00:04:08.143 --> 00:04:13.571
+00:03:33.357 --> 00:03:38.229
 by twenty: one point six. An individual match cannot have one point
 
 S03-06-7
-00:04:13.571 --> 00:04:19.000
+00:03:38.229 --> 00:03:43.100
 six goals, but an average can.
 
 S03-07-1
-00:04:30.000 --> 00:04:36.000
+00:03:46.600 --> 00:03:51.800
 Put the goal counts in the values list and the matching frequencies
 
 S03-07-2
-00:04:36.000 --> 00:04:42.000
+00:03:51.800 --> 00:03:57.000
 in freq. In Lists and Spreadsheet, press Menu, four, one, one. Confirm
 
 S03-07-3
-00:04:42.000 --> 00:04:48.000
+00:03:57.000 --> 00:04:02.200
 one list. X one List is values. In Frequency List, choose freq
 
 S03-07-4
-00:04:48.000 --> 00:04:54.000
+00:04:02.200 --> 00:04:07.400
 instead of one, then calculate. The mean is one point six and
 
 S03-07-5
-00:04:54.000 --> 00:05:00.000
+00:04:07.400 --> 00:04:12.600
 the median is one point five. The results distinguish sigma x, the
 
 S03-07-6
-00:05:00.000 --> 00:05:06.000
+00:04:12.600 --> 00:04:17.800
 population standard deviation, from s x, the sample standard deviation.
 
 S03-08-1
-00:05:18.000 --> 00:05:22.333
+00:04:21.300 --> 00:04:26.233
 Centre and spread tell different stories. Adding a constant shifts the centre
 
 S03-08-2
-00:05:22.333 --> 00:05:26.667
+00:04:26.233 --> 00:04:31.167
 without changing spread. Multiplying scales the spread by the size of the
 
 S03-08-3
-00:05:26.667 --> 00:05:31.000
+00:04:31.167 --> 00:04:36.100
 multiplier. Give the standard deviation in the original units.
