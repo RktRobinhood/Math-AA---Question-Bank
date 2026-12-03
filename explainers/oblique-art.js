@@ -13,9 +13,19 @@
   const coords=(x,y)=>X(x).toFixed(2)+' '+Y(y).toFixed(2);
   const axes=trace([ink('M'+coords(lo,0)+'L'+coords(hi,0)),ink('M'+coords(0,yl)+'L'+coords(0,yh))]);
   const blue='#356c84',amber='#a55c19';
-  const lines=[ink('M'+coords(pole,yl)+'L'+coords(pole,yh),blue),
-    ink('M'+coords(Math.max(lo,(yl-b)/m),Math.max(yl,target(lo)))+'L'+coords(Math.min(hi,(yh-b)/m),Math.min(yh,target(hi))),blue)];
-  const guidelines=trace(lines);
+  // Real separated marks, rather than a dash styling that competes with the
+  // normalized stroke reveal. Both endpoints still sit on the exact line.
+  const guideline=(x,y,u,v,name)=>{
+   const length=Math.hypot(X(u)-X(x),Y(v)-Y(y));
+   const count=Math.max(2,Math.round((length+4)/9)), width=.57, scale=count-1+width;
+   const p=i=>coords(x+(u-x)*i/scale,y+(v-y)*i/scale);
+   return Array.from({length:count},(_,i)=>{
+    const dash=ink('M'+p(i)+'L'+p(i+width),blue);
+    dash.setAttribute('data-oblique-guide',name);return dash;
+   });
+  };
+  const guidelines=trace([...guideline(pole,yl,pole,yh,'vertical'),
+   ...guideline(Math.max(lo,(yl-b)/m),Math.max(yl,target(lo)),Math.min(hi,(yh-b)/m),Math.min(yh,target(hi)),'slant')]);
   const branch=(l,r)=>{
    const pts=Array.from({length:121},(_,i)=>l+(r-l)*i/120).map(x=>[x,fn(x)]).filter(([,y])=>yl<=y&&y<=yh);
    return ink('M'+pts.map(([x,y])=>coords(x,y)).join('L'),amber);
@@ -26,7 +36,6 @@
   const f=(t,s,d)=>reduced()?1:clamp((t-s)/d);
   return t=>{
    axes.draw(f(t,1,6));guidelines.draw(f(t,5,8));path.draw(f(t,10,13));
-   if(f(t,5,8)===1)lines.forEach(p=>p.setAttribute('stroke-dasharray','4 3'));
    label.setAttribute('opacity',String(f(t,15,4)));
   };
  }

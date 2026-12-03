@@ -13,7 +13,8 @@
   };
   const cue=(at,len,paths)=>queue.push([at,len,trace(paths)]);
   const grid=(l,top,w,h,x0,x1,y0,y1)=>{
-   const p=(x,y)=>(l+w*(x-x0)/(x1-x0)).toFixed(2)+' '+(top+h*(y1-y)/(y1-y0)).toFixed(2);
+   const X=x=>l+w*(x-x0)/(x1-x0),Y=y=>top+h*(y1-y)/(y1-y0);
+   const p=(x,y)=>X(x).toFixed(2)+' '+Y(y).toFixed(2);
    const line=(x,y,a,b,color,attrs)=>ink('M'+p(x,y)+'L'+p(a,b),color,attrs);
    const axes=()=>[line(x0,0,x1,0),line(0,y0,0,y1)];
    const curve=(a,b,f,color,attrs)=>{
@@ -24,7 +25,7 @@
     const u=i/16,v=(i+.55)/16;
     return 'M'+p(x+(a-x)*u,y+(b-y)*u)+'L'+p(x+(a-x)*v,y+(b-y)*v);
    }).join(''),amber,attrs);
-   const point=(x,y,attrs)=>ink('M'+p(x,y)+'a2.1 2.1 0 1 1-4.2 0a2.1 2.1 0 1 1 4.2 0',amber,attrs);
+   const point=(x,y,attrs)=>ink('M'+(X(x)+2.1).toFixed(2)+' '+Y(y).toFixed(2)+'a2.1 2.1 0 1 1-4.2 0a2.1 2.1 0 1 1 4.2 0',amber,attrs);
    return {axes,curve,dashed,point,line};
   };
   const P=x=>1200/(1+19*Math.exp(-.4*x)), half=Math.log(19)/.4;
