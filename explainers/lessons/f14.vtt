@@ -1,137 +1,137 @@
 WEBVTT
 
 F14-01-1
-00:00:00.000 --> 00:00:06.250
+00:00:00.000 --> 00:00:03.825
 At first you notice the break. Look farther to the left and
 
 F14-01-2
-00:00:06.250 --> 00:00:12.500
+00:00:03.825 --> 00:00:07.650
 right, and the curve does something else: it starts to follow the
 
 F14-01-3
-00:00:12.500 --> 00:00:18.750
+00:00:07.650 --> 00:00:11.475
 same slanted line. Polynomial division shows us that line without needing to
 
 F14-01-4
-00:00:18.750 --> 00:00:25.000
+00:00:11.475 --> 00:00:15.300
 guess it from the graph.
 
 F14-02-1
-00:00:38.000 --> 00:00:45.000
+00:00:27.500 --> 00:00:32.320
 Divide the numerator by the denominator. The remainder over the denominator is
 
 F14-02-2
-00:00:45.000 --> 00:00:52.000
+00:00:32.320 --> 00:00:37.140
 a proper fraction, so it tends to zero as x gets very
 
 F14-02-3
-00:00:52.000 --> 00:00:59.000
+00:00:37.140 --> 00:00:41.960
 large in magnitude. If the quotient is linear, its graph is the
 
 F14-02-4
-00:00:59.000 --> 00:01:06.000
+00:00:41.960 --> 00:00:46.780
 oblique asymptote. Separately, check denominator zeros. Cancel common factors first; a cancelled
 
 F14-02-5
-00:01:06.000 --> 00:01:13.000
+00:00:46.780 --> 00:00:51.600
 factor need not give a vertical asymptote.
 
 F14-03-1
-00:01:24.000 --> 00:01:31.571
+00:00:55.100 --> 00:00:59.271
 The leading term of the quotient is two x. Subtract two x
 
 F14-03-2
-00:01:31.571 --> 00:01:39.143
+00:00:59.271 --> 00:01:03.443
 times x plus two and you are left with negative x minus
 
 F14-03-3
-00:01:39.143 --> 00:01:46.714
+00:01:03.443 --> 00:01:07.614
 five. The next term is negative one. Subtract negative one times x
 
 F14-03-4
-00:01:46.714 --> 00:01:54.286
+00:01:07.614 --> 00:01:11.786
 plus two and the remainder is negative three. The line y equals
 
 F14-03-5
-00:01:54.286 --> 00:02:01.857
+00:01:11.786 --> 00:01:15.957
 two x minus one is the oblique asymptote. At x equals negative
 
 F14-03-6
-00:02:01.857 --> 00:02:09.429
+00:01:15.957 --> 00:01:20.129
 two the numerator is negative three, so the denominator zero gives a
 
 F14-03-7
-00:02:09.429 --> 00:02:17.000
+00:01:20.129 --> 00:01:24.300
 vertical asymptote.
 
 F14-04-1
-00:02:32.000 --> 00:02:39.000
+00:01:32.400 --> 00:01:36.300
 Find the vertical and oblique asymptotes of this rational function. Do the
 
 F14-04-2
-00:02:39.000 --> 00:02:46.000
+00:01:36.300 --> 00:01:40.200
 division for the slanted line, and check if the numerator also vanishes
 
 F14-04-3
-00:02:46.000 --> 00:02:53.000
+00:01:40.200 --> 00:01:44.100
 when the denominator is zero.
 
 F14-06-1
-00:03:46.000 --> 00:03:52.000
+00:02:30.400 --> 00:02:34.450
 The quotient is x minus three and the remainder is four. The
 
 F14-06-2
-00:03:52.000 --> 00:03:58.000
+00:02:34.450 --> 00:02:38.500
 numerator is four when x is one, so there is no cancellation
 
 F14-06-3
-00:03:58.000 --> 00:04:04.000
+00:02:38.500 --> 00:02:42.550
 and x equals one is vertical. The extra fraction is positive to
 
 F14-06-4
-00:04:04.000 --> 00:04:10.000
+00:02:42.550 --> 00:02:46.600
 the right of one and negative to the left. Its size shrinks
 
 F14-06-5
-00:04:10.000 --> 00:04:16.000
+00:02:46.600 --> 00:02:50.650
 far from one, so the curve approaches y equals x minus three
 
 F14-06-6
-00:04:16.000 --> 00:04:22.000
+00:02:50.650 --> 00:02:54.700
 from opposite sides.
 
 F14-07-1
-00:04:39.000 --> 00:04:44.667
+00:03:01.200 --> 00:03:05.433
 In Graphs, enter x minus three plus four divided by open bracket
 
 F14-07-2
-00:04:44.667 --> 00:04:50.333
+00:03:05.433 --> 00:03:09.667
 x minus one close bracket. That is the same curve as the
 
 F14-07-3
-00:04:50.333 --> 00:04:56.000
+00:03:09.667 --> 00:03:13.900
 original fraction. Press Tab for the next entry and plot x minus
 
 F14-07-4
-00:04:56.000 --> 00:05:01.667
+00:03:13.900 --> 00:03:18.133
 three. In this wide window, the curve follows the line on both
 
 F14-07-5
-00:05:01.667 --> 00:05:07.333
+00:03:18.133 --> 00:03:22.367
 sides. The split is at x equals one. The algebra tells us
 
 F14-07-6
-00:05:07.333 --> 00:05:13.000
+00:03:22.367 --> 00:03:26.600
 why the gap shrinks.
 
 F14-08-1
-00:05:19.000 --> 00:05:24.333
+00:03:30.100 --> 00:03:33.833
 Divide to see the end behaviour. Then check each zero of the
 
 F14-08-2
-00:05:24.333 --> 00:05:29.667
+00:03:33.833 --> 00:03:37.567
 denominator for cancellation. They are separate checks, and together they tell you
 
 F14-08-3
-00:05:29.667 --> 00:05:35.000
+00:03:37.567 --> 00:03:41.300
 how to sketch the branches.
