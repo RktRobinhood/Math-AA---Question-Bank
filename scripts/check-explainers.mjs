@@ -670,6 +670,29 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(Math.abs(state.marked[0].x-half)<1e-10&&Math.abs(state.marked[0].y-600)<1e-10);
 }
 
+// G01: perpendicular cone height, true cone net, 3D midpoint, and real calculator outputs.
+{
+ const r=5,h=12,l=Math.hypot(r,h),angle=2*Math.PI*r/l;
+ assert.equal(l,13);assert.equal(r*r*h/3,100);assert.equal(r*l+r*r,90);
+ assert.ok(Math.abs(l*angle-2*Math.PI*r)<1e-12);
+ const P=[2,-1,4],Q=[-4,5,1],M=P.map((p,i)=>(p+Q[i])/2);
+ assert.deepEqual(M,[-1,2,2.5]);
+ assert.equal(Math.hypot(...P.map((p,i)=>p-Q[i])),9);
+ assert.equal(Math.hypot(...P.map((p,i)=>p-M[i])),4.5);
+ const lesson=lessons.G01,code=catalogue.find(c=>c.id==='G01').codes;
+ assert.deepEqual(Object.keys(code),['aa-sl','aa-hl','ai-sl','ai-hl']);
+ assert.ok(Object.values(code).every(s=>s==='3.1'));
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G01-05');
+ assert.equal(lesson.beats.find(b=>b.challenge).id,'G01-05');
+ const config=lesson.calculator;
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ const native=env.CT01Math;let state=native.pristine();
+ for(const [,key] of config.replay)state=env.ExplainerRootTemplateKey(native,state,key);
+ assert.equal(state.error,'');
+ assert.equal(state.rows.map(r=>r.text).join(','),'√((2-(-4))^2+(-1-5)^2+(4-1)^2),9/2');
+ assert.equal(state.rows.map(r=>r.value).join(','),'9,4.5');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
