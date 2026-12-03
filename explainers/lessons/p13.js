@@ -1,17 +1,26 @@
 window.QB_EXPLAINERS.lessons.P13={
   "title": "Angles, polygons and circle theorems",
-  "duration": 286,
+  "duration": 238.4,
   "board": "pen",
   "audio": {
-    "status": "pending",
+    "status": "ready",
     "clipDirectory": "audio/p13/",
-    "clips": {}
+    "clips": {
+      "P13-01": "P13-01.mp3",
+      "P13-02": "P13-02.mp3",
+      "P13-03": "P13-03.mp3",
+      "P13-04": "P13-04.mp3",
+      "P13-05": "P13-05.mp3",
+      "P13-06": "P13-06.mp3",
+      "P13-08": "P13-08.mp3",
+      "P13-09": "P13-09.mp3"
+    }
   },
   "beats": [
     {
       "id": "P13-01",
       "at": 0,
-      "voiceEnd": 24,
+      "voiceEnd": 17.9,
       "name": "Angles at a crossing",
       "heading": "What do the other angles have to be?",
       "mark": "ANGLE THEOREMS",
@@ -29,11 +38,11 @@ window.QB_EXPLAINERS.lessons.P13={
       ],
       "write": [
         [
-          2,
+          3.5,
           7
         ],
         [
-          10,
+          13.3,
           7
         ]
       ],
@@ -41,8 +50,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-02",
-      "at": 29,
-      "voiceEnd": 64,
+      "at": 23.8,
+      "voiceEnd": 51.6,
       "name": "Follow the transversal",
       "heading": "Parallel lines give a reason.",
       "mark": "PARALLEL LINES",
@@ -60,11 +69,11 @@ window.QB_EXPLAINERS.lessons.P13={
       ],
       "write": [
         [
-          2,
+          5.9,
           7
         ],
         [
-          10,
+          17.3,
           7
         ]
       ],
@@ -72,8 +81,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-03",
-      "at": 69,
-      "voiceEnd": 96,
+      "at": 55.1,
+      "voiceEnd": 75.9,
       "name": "Split a polygon",
       "heading": "A pentagon is three triangles.",
       "mark": "POLYGONS",
@@ -91,11 +100,11 @@ window.QB_EXPLAINERS.lessons.P13={
       ],
       "write": [
         [
-          2,
-          7
+          8.5,
+          5.1
         ],
         [
-          10,
+          13.6,
           7
         ]
       ],
@@ -103,8 +112,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-04",
-      "at": 101,
-      "voiceEnd": 130,
+      "at": 79.4,
+      "voiceEnd": 104.3,
       "name": "Use a diameter or a tangent",
       "heading": "A right angle needs a reason.",
       "mark": "CIRCLE THEOREMS",
@@ -122,11 +131,11 @@ window.QB_EXPLAINERS.lessons.P13={
       ],
       "write": [
         [
-          2,
-          7
+          7.6,
+          6.5
         ],
         [
-          10,
+          14.1,
           7
         ]
       ],
@@ -134,8 +143,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-05",
-      "at": 135,
-      "voiceEnd": 165,
+      "at": 107.8,
+      "voiceEnd": 129.6,
       "name": "Compare angles on one arc",
       "heading": "The centre angle is twice as big.",
       "mark": "WORKED EXAMPLE",
@@ -153,11 +162,11 @@ window.QB_EXPLAINERS.lessons.P13={
       ],
       "write": [
         [
-          2,
-          7
+          13.6,
+          4.4
         ],
         [
-          10,
+          18,
           7
         ]
       ],
@@ -165,8 +174,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-06",
-      "at": 170,
-      "voiceEnd": 191,
+      "at": 136.3,
+      "voiceEnd": 155.2,
       "name": "Your turn: find the centre angle",
       "heading": "Follow the same arc.",
       "mark": "YOUR TURN",
@@ -184,11 +193,11 @@ window.QB_EXPLAINERS.lessons.P13={
       ],
       "write": [
         [
-          2,
-          7
+          4.3,
+          6.6
         ],
         [
-          10,
+          10.9,
           7
         ]
       ],
@@ -196,8 +205,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-07",
-      "at": 196,
-      "voiceEnd": 196,
+      "at": 158.7,
+      "voiceEnd": 158.7,
       "name": "Think",
       "heading": "Which angle has its vertex at O?",
       "mark": "PAUSE & SOLVE",
@@ -221,8 +230,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-08",
-      "at": 235,
-      "voiceEnd": 257,
+      "at": 197.7,
+      "voiceEnd": 216.1,
       "name": "Double the circumference angle",
       "heading": "Now the centre angle is unknown.",
       "mark": "SOLUTION",
@@ -236,7 +245,7 @@ window.QB_EXPLAINERS.lessons.P13={
       ],
       "write": [
         [
-          2,
+          10.6,
           7
         ]
       ],
@@ -244,8 +253,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-09",
-      "at": 262,
-      "voiceEnd": 281,
+      "at": 219.6,
+      "voiceEnd": 234.9,
       "name": "Choose a reason before a rule",
       "heading": "A sketch helps you see; it does not prove.",
       "mark": "KEEP THIS",
@@ -257,7 +266,7 @@ window.QB_EXPLAINERS.lessons.P13={
       ],
       "write": [
         [
-          2,
+          2.5,
           7
         ]
       ],

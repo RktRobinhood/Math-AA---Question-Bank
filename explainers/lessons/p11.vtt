@@ -1,125 +1,125 @@
 WEBVTT
 
 P11-01-1
-00:00:00.000 --> 00:00:05.000
+00:00:00.000 --> 00:00:04.575
 Think of the axes as directions from home. The first number tells
 
 P11-01-2
-00:00:05.000 --> 00:00:10.000
+00:00:04.575 --> 00:00:09.150
 you how far across, and the second tells you how far up
 
 P11-01-3
-00:00:10.000 --> 00:00:15.000
+00:00:09.150 --> 00:00:13.725
 or down. Watch the signs on these four points. Negative x moves
 
 P11-01-4
-00:00:15.000 --> 00:00:20.000
+00:00:13.725 --> 00:00:18.300
 you left. Negative y moves you down. The order never changes.
 
 P11-02-1
-00:00:25.000 --> 00:00:29.800
+00:00:21.800 --> 00:00:25.560
 Every point on the blue line has height two, so its equation
 
 P11-02-2
-00:00:29.800 --> 00:00:34.600
+00:00:25.560 --> 00:00:29.320
 is y equals two. Its rise is zero. Every point on the
 
 P11-02-3
-00:00:34.600 --> 00:00:39.400
+00:00:29.320 --> 00:00:33.080
 orange line has x equal to negative one. It has no run
 
 P11-02-4
-00:00:39.400 --> 00:00:44.200
+00:00:33.080 --> 00:00:36.840
 at all, so the gradient would involve dividing by zero. It is
 
 P11-02-5
-00:00:44.200 --> 00:00:49.000
+00:00:36.840 --> 00:00:40.600
 undefined, not zero.
 
 P11-03-1
-00:00:54.000 --> 00:00:59.600
+00:00:44.300 --> 00:00:48.740
 Start at A, negative three, negative one, and walk to B, one,
 
 P11-03-2
-00:00:59.600 --> 00:01:05.200
+00:00:48.740 --> 00:00:53.180
 two. That is four steps right and three steps up, so the
 
 P11-03-3
-00:01:05.200 --> 00:01:10.800
+00:00:53.180 --> 00:00:57.620
 gradient is three quarters. The straight-line distance is not four plus three.
 
 P11-03-4
-00:01:10.800 --> 00:01:16.400
+00:00:57.620 --> 00:01:02.060
 It is the hypotenuse of that right triangle: the square root of
 
 P11-03-5
-00:01:16.400 --> 00:01:22.000
+00:01:02.060 --> 00:01:06.500
 sixteen plus nine, which is five.
 
 P11-04-1
-00:01:28.000 --> 00:01:33.000
+00:01:14.500 --> 00:01:18.525
 The midpoint is halfway in both directions. Average the two x coordinates
 
 P11-04-2
-00:01:33.000 --> 00:01:38.000
+00:01:18.525 --> 00:01:22.550
 to get negative one. Average the two y coordinates to get one
 
 P11-04-3
-00:01:38.000 --> 00:01:43.000
+00:01:22.550 --> 00:01:26.575
 half. Notice that one half is allowed: the halfway point need not
 
 P11-04-4
-00:01:43.000 --> 00:01:48.000
+00:01:26.575 --> 00:01:30.600
 land on a grid crossing.
 
 P11-05-1
-00:01:54.000 --> 00:02:00.000
+00:01:34.100 --> 00:01:38.967
 On your own, find the gradient, the straight-line distance and the midpoint
 
 P11-05-2
-00:02:00.000 --> 00:02:06.000
+00:01:38.967 --> 00:01:43.833
 from C, negative two, three, to D, four, negative five. Before calculating
 
 P11-05-3
-00:02:06.000 --> 00:02:12.000
+00:01:43.833 --> 00:01:48.700
 the gradient, predict its sign by looking at the drawing.
 
 P11-07-1
-00:02:54.000 --> 00:02:59.500
+00:02:29.200 --> 00:02:33.683
 The run is six to the right, and the rise is negative
 
 P11-07-2
-00:02:59.500 --> 00:03:05.000
+00:02:33.683 --> 00:02:38.167
 eight: the segment falls. The gradient is negative eight over six, or
 
 P11-07-3
-00:03:05.000 --> 00:03:10.500
+00:02:38.167 --> 00:02:42.650
 negative four thirds. Squaring both changes gives thirty-six and sixty-four. The distance
 
 P11-07-4
-00:03:10.500 --> 00:03:16.000
+00:02:42.650 --> 00:02:47.133
 is ten, never negative. Average the x values to get one and
 
 P11-07-5
-00:03:16.000 --> 00:03:21.500
+00:02:47.133 --> 00:02:51.617
 the y values to get negative one. The point one, negative one
 
 P11-07-6
-00:03:21.500 --> 00:03:27.000
+00:02:51.617 --> 00:02:56.100
 is halfway along the segment.
 
 P11-08-1
-00:03:33.000 --> 00:03:37.000
+00:02:59.600 --> 00:03:03.550
 For tilt, divide the signed rise by the run. For length, use
 
 P11-08-2
-00:03:37.000 --> 00:03:41.000
+00:03:03.550 --> 00:03:07.500
 the right triangle. For halfway, average the coordinates. Try reversing the order
 
 P11-08-3
-00:03:41.000 --> 00:03:45.000
+00:03:07.500 --> 00:03:11.450
 of the points: the two changes both flip, but none of the
 
 P11-08-4
-00:03:45.000 --> 00:03:49.000
+00:03:11.450 --> 00:03:15.400
 three answers changes.
