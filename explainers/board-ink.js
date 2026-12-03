@@ -141,6 +141,8 @@
    if(matrixTransform)return matrixTransform;
    const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(network)return network;
+   const bayes=window.ExplainerBayesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(bayes)return bayes;
    const tTest=window.ExplainerTTestArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(tTest)return tTest;
    const goodnessOfFit=window.ExplainerGoodnessOfFitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

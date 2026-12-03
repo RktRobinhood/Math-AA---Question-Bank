@@ -73,5 +73,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'S12',title:'Spearman rank correlation and monotonic association',topic:'Statistics and Probability',codes:{'ai-sl':'4.10','ai-hl':'4.10'}},
  {id:'S13',title:'Hypothesis tests and chi-square independence',topic:'Statistics and Probability',codes:{'ai-sl':'4.11','ai-hl':'4.11'}},
  {id:'S14',title:'Chi-square goodness of fit',topic:'Statistics and Probability',codes:{'ai-sl':'4.11','ai-hl':'4.11'}},
- {id:'S15',title:'Two-sample t-tests and choosing the test direction',topic:'Statistics and Probability',codes:{'ai-sl':'4.11','ai-hl':'4.11'}}
+ {id:'S15',title:'Two-sample t-tests and choosing the test direction',topic:'Statistics and Probability',codes:{'ai-sl':'4.11','ai-hl':'4.11'}},
+ {id:'S16',title:'Bayes’ theorem: reversing conditional probability',topic:'Statistics and Probability',codes:{'aa-hl':'4.13'}}
 ], lessons:{}};
