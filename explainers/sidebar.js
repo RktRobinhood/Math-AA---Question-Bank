@@ -76,6 +76,7 @@
 
    function reorder(){
      for(const section of sections)for(const sub of section.subs){
+       if(!sub.list)continue;
        const rows=[...sub.links];
        const cmp=(a,b)=>a.row.title.localeCompare(b.row.title,'en',{numeric:true});
        if(sort.value==='title')rows.sort(cmp);
@@ -104,11 +105,33 @@
      for(const section of sections)for(const sub of section.subs)for(const entry of sub.links){
        if(entry.row.id===id){
          entry.link.setAttribute('aria-current','page');
-         section.details.open=sub.details.open=true;
+         section.details.open=true;
          expansion?.set(section.details,true);
-         expansion?.set(sub.details,true);
+         if(sub.details){
+           sub.details.open=true;
+           expansion?.set(sub.details,true);
+         }
        }else entry.link.removeAttribute('aria-current');
      }
+   }
+   function lessonLink(row,course,cls){
+     const link=el('a',cls);
+     const href=new URL(location.href);
+     href.searchParams.set('lesson',row.id);href.searchParams.set('course',course);
+     link.href=href;
+     link.addEventListener('click',e=>{
+       if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+       e.preventDefault();
+       const mobile=smallScreen.matches;
+       if(mobile)setPanel(false);
+       onPick(row,link.href,mobile);
+     });
+     return link;
+   }
+   function playIcon(){
+     const play=el('span','exp-syllabus-play');
+     play.setAttribute('aria-hidden','true');
+     return play;
    }
    function render(course,groups,selected){
      expansion=null;
@@ -119,29 +142,26 @@
        const subs=topic.subtopics.map(sub=>{
          const code=el('span','exp-syllabus-code',sub.code);
          const caption=el('span','exp-syllabus-subtitle',sub.title);
+         const meta={code:sub.code,name:normal(sub.title)};
+         if(sub.rows.length===1){
+           // Keep the syllabus row itself, without repeating the lesson title below it.
+           const row=sub.rows[0];
+           const link=lessonLink(row,course,'exp-syllabus-summary exp-syllabus-subtopic exp-syllabus-direct');
+           link.append(playIcon(),code,caption);
+           details.append(link);
+           return {...meta,node:link,links:[{row,link,item:link,name:normal(row.title)}]};
+         }
          const subnav=disclosure('exp-syllabus-subtopic',[code,caption]);
          const list=el('ul','exp-syllabus-lessons');
          const links=sub.rows.map(row=>{
-           const item=el('li'), link=el('a','exp-syllabus-link');
-           const play=el('span','exp-syllabus-play');play.setAttribute('aria-hidden','true');
-           link.append(play,el('span','',row.title));
-           const href=new URL(location.href);
-           href.searchParams.set('lesson',row.id);href.searchParams.set('course',course);
-           link.href=href;
-           link.addEventListener('click',e=>{
-             if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
-             e.preventDefault();
-             const mobile=smallScreen.matches;
-             if(mobile)setPanel(false);
-             onPick(row,link.href,mobile);
-           });
+           const item=el('li'),link=lessonLink(row,course,'exp-syllabus-link');
+           link.append(playIcon(),el('span','',row.title));
            item.append(link);list.append(item);
            return {row,link,item,duration:row.duration,name:normal(row.title)};
          });
          subnav.details.append(list);
-         subnav.details.open=true;
          details.append(subnav.details);
-         return {...subnav,links,list,code:sub.code,name:normal(sub.title)};
+         return {...meta,...subnav,node:subnav.details,links,list};
        });
        details.open=subs.some(sub=>sub.links.some(x=>x.row.id===selected));
        return {details,tally,subs,topic:normal('topic '+topic.id+' '+topic.title)};
@@ -154,7 +174,7 @@
    function filter(){
      const words=normal(search.value.trim()).split(/\s+/).filter(Boolean);
      if(words.length&&!expansion){
-       expansion=new Map(sections.flatMap(s=>[[s.details,s.details.open],...s.subs.map(sub=>[sub.details,sub.details.open])]));
+       expansion=new Map(sections.flatMap(s=>[[s.details,s.details.open],...s.subs.filter(sub=>sub.details).map(sub=>[sub.details,sub.details.open])]));
      }else if(!words.length&&expansion){
        for(const [details,open] of expansion)details.open=open;
        expansion=null;
@@ -173,9 +193,9 @@
            }
            released.add(entry.row.id);
          }
-         sub.details.hidden=!matches;
-         sub.tally.set(matches);
-         if(words.length&&matches)sub.details.open=true;
+         sub.node.hidden=!matches;
+         sub.tally?.set(matches);
+         if(words.length&&matches&&sub.details)sub.details.open=true;
        }
        section.details.hidden=!visible.size;
        section.tally.set(visible.size);

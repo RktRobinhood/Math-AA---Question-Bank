@@ -17,3 +17,5 @@ Reuse the shared [Calculator Skills handset and presentation](0004-standard-watc
 Use the [lesson notes](../../explainers/README.md) to carry this into the next lesson. Verify pause, seek and replay; no movement for reduced-motion users; visible units, signs and fraction order; native and fallback fullscreen centered on short laptops and phones; calculator framing changes without resetting playback. Do not scale this trial across the catalogue until the teacher has seen it.
 
 **Browse outside the canvas.** Explainers use the same edge-aligned, fixed-width left rail and small-screen filter sheet as Questions. Topic and subtopic filtering and lesson sort belong in that rail; lesson selection, playback and timeline stay separate from the rail. The library may scroll independently; the playback canvas never does.
+
+Within the chosen course, a syllabus entry with one published lesson is a direct link. Show a disclosure only when the entry has multiple published lessons. Do not duplicate the title under a one-lesson entry.
