@@ -4,7 +4,8 @@ window.QB_EXPLAINERS.lessons.N09={
  calculator:{"kind":"binomial","replay":[[3,"menu"],[4,"5"],[5,"3"],[7,"1"],[8,"0"],[9,"comma"],[10,"6"],[11,"rparen"],[12,"enter"],[16,"mul"],[17,"2"],[18,"power"],[19,"6"],[20,"enter"]],"steps":[["Menu","5","3","Probability → Combinations."],["1","0",",","6",")","Enter","Enter n = 10, r = 6."],["×","2","^","6","Enter","Multiply the result by 2⁶."]],"path":"../calculator-skills/counting/index.html?mode=try&op=ncr&n=10&r=6"},
  beats:[
   {id:'N09-01',at:0,voiceEnd:20,name:'Counting choices',heading:'Where does the 3 come from?',mark:'HOOK',
-   write:[[4,7],[13,5]],lines:[['m','(a+b)^3=(a+b)(a+b)(a+b)'],['m','a^2b+a^2b+a^2b=3a^2b']],
+   visual:'binomial-three-choices',diagramEnd:18,write:[[2,4],[15.5,4.5]],
+   lines:[['m','(a+b)^3'],['m','a^2b+a^2b+a^2b=3a^2b']],
    spoken:'In three brackets, pick the b from just one bracket and the a from the other two. You can put that b in the first, second, or third bracket. All three choices make a squared b. So the three is a count, not a coincidence.'},
   {id:'N09-02',at:25,voiceEnd:61,name:'The general term',heading:'Count, then attach the powers.',mark:'METHOD',
    visual:'pascal-rows',diagramEnd:25,write:[[4,8],[17,9]],
