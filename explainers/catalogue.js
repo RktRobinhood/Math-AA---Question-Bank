@@ -66,5 +66,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'S05',title:'Regression of x on y',topic:'Statistics and Probability',codes:{'aa-sl':'4.10','aa-hl':'4.10'}},
  {id:'S06',title:'Probability with Venn diagrams and trees',topic:'Statistics and Probability',codes:{'aa-sl':['4.5','4.6'],'aa-hl':['4.5','4.6'],'ai-sl':['4.5','4.6'],'ai-hl':['4.5','4.6']}},
  {id:'S07',title:'Conditional probability and independence',topic:'Statistics and Probability',codes:{'aa-sl':['4.6','4.11'],'aa-hl':['4.6','4.11'],'ai-sl':'4.6','ai-hl':'4.6'}},
- {id:'S08',title:'Discrete random variables and expected value',topic:'Statistics and Probability',codes:{'aa-sl':'4.7','aa-hl':'4.7','ai-sl':'4.7','ai-hl':'4.7'}}
+ {id:'S08',title:'Discrete random variables and expected value',topic:'Statistics and Probability',codes:{'aa-sl':'4.7','aa-hl':'4.7','ai-sl':'4.7','ai-hl':'4.7'}},
+ {id:'S09',title:'Binomial probabilities and cumulative bounds',topic:'Statistics and Probability',codes:{'aa-sl':'4.8','aa-hl':'4.8','ai-sl':'4.8','ai-hl':'4.8'}}
 ], lessons:{}};
