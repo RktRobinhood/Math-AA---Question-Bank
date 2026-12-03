@@ -1194,6 +1194,20 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(catalogue.find(c=>c.id==='S23').codes['ai-hl'][0],'4.19');
 }
 
+{
+ const t={window:null};t.window=t;
+ runInNewContext(read('calculator-skills/derivative/math.js'),t);
+ runInNewContext(read('explainers/derivative-replay.js'),t);
+ const D=t.ExplainerDerivativeReplay,C=lessons.C01,cfg=C.calculator;
+ const state=cfg.replay.reduce((old,[,key])=>D.step(old,key),D.initial(cfg));
+ assert.equal(state.state,'result');assert.equal(state.cursor,3);
+ assert.equal(state.mark.slope,6);
+ assert.equal(D.label(state),'TI-Nspire graph: dy/dx = 6 at x = 3.');
+ for(const h of [1,.1,.01,-.1,-.01])assert.ok(Math.abs(((2+h)**2-4)/h-(4+h))<1e-12);
+ assert.equal(C.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'C01-05');
+ for(const code of Object.values(catalogue.find(c=>c.id==='C01').codes))assert.equal(code.join(','),'5.1,5.2');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
