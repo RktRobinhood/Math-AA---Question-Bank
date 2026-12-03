@@ -170,6 +170,8 @@
    if(antiderivative)return antiderivative;
    const stationary=window.ExplainerStationaryArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(stationary)return stationary;
+   const family=window.ExplainerDerivativeFamilyArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(family)return family;
    const optimization=window.ExplainerOptimizationArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(optimization)return optimization;
    const samplingDist=window.ExplainerSamplingDistributionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
