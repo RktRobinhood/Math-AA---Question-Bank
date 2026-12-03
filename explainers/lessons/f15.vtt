@@ -1,137 +1,137 @@
 WEBVTT
 
 F15-01-1
-00:00:00.000 --> 00:00:04.000
+00:00:00.000 --> 00:00:03.550
 Hide half a graph. Could you sketch the missing half by holding
 
 F15-01-2
-00:00:04.000 --> 00:00:08.000
+00:00:03.550 --> 00:00:07.100
 up a mirror, or would you have to turn the page upside
 
 F15-01-3
-00:00:08.000 --> 00:00:12.000
+00:00:07.100 --> 00:00:10.650
 down? Try replacing x with negative x. The algebra tells you whether
 
 F15-01-4
-00:00:12.000 --> 00:00:16.000
+00:00:10.650 --> 00:00:14.200
 either move works.
 
 F15-02-1
-00:00:21.000 --> 00:00:26.375
+00:00:19.500 --> 00:00:24.150
 For even and odd, first check that the domain allows x and
 
 F15-02-2
-00:00:26.375 --> 00:00:31.750
+00:00:24.150 --> 00:00:28.800
 negative x together. Even means the output stays the same, so the
 
 F15-02-3
-00:00:31.750 --> 00:00:37.125
+00:00:28.800 --> 00:00:33.450
 graph mirrors across the y-axis. Odd means the output changes sign, so
 
 F15-02-4
-00:00:37.125 --> 00:00:42.500
+00:00:33.450 --> 00:00:38.100
 a half-turn about the origin leaves the graph unchanged. A function can
 
 F15-02-5
-00:00:42.500 --> 00:00:47.875
+00:00:38.100 --> 00:00:42.750
 be neither. Periodic means the graph repeats after a fixed positive shift.
 
 F15-02-6
-00:00:47.875 --> 00:00:53.250
+00:00:42.750 --> 00:00:47.400
 A self-inverse function undoes itself, and its graph mirrors across y equals
 
 F15-02-7
-00:00:53.250 --> 00:00:58.625
+00:00:47.400 --> 00:00:52.050
 x. An inverse must be a function; restrict the original domain if
 
 F15-02-8
-00:00:58.625 --> 00:01:04.000
+00:00:52.050 --> 00:00:56.700
 an output has more than one input.
 
 F15-03-1
-00:01:15.000 --> 00:01:20.143
+00:01:00.200 --> 00:01:04.614
 Is h odd? The denominator is positive for every real x, so
 
 F15-03-2
-00:01:20.143 --> 00:01:25.286
+00:01:04.614 --> 00:01:09.029
 the domain is all real numbers. Now replace every x with negative
 
 F15-03-3
-00:01:25.286 --> 00:01:30.429
+00:01:09.029 --> 00:01:13.443
 x, including the one in the denominator. The cube changes sign, and
 
 F15-03-4
-00:01:30.429 --> 00:01:35.571
+00:01:13.443 --> 00:01:17.857
 the square does not. That leaves exactly the negative of h of
 
 F15-03-5
-00:01:35.571 --> 00:01:40.714
+00:01:17.857 --> 00:01:22.271
 x, so every point x comma y has a partner at negative
 
 F15-03-6
-00:01:40.714 --> 00:01:45.857
+00:01:22.271 --> 00:01:26.686
 x comma negative y. Checking one pair of points could rule out
 
 F15-03-7
-00:01:45.857 --> 00:01:51.000
+00:01:26.686 --> 00:01:31.100
 a symmetry but could never prove it.
 
 F15-04-1
-00:02:01.000 --> 00:02:05.400
+00:01:34.600 --> 00:01:38.720
 Your turn. Find the inverse of x squared minus four x plus
 
 F15-04-2
-00:02:05.400 --> 00:02:09.800
+00:01:38.720 --> 00:01:42.840
 three, restricted to x at least two. Completing the square gives x
 
 F15-04-3
-00:02:09.800 --> 00:02:14.200
+00:01:42.840 --> 00:01:46.960
 minus two squared, then minus one. Swap x and y. Which square
 
 F15-04-4
-00:02:14.200 --> 00:02:18.600
+00:01:46.960 --> 00:01:51.080
 root will take you back to the branch we kept? Give the
 
 F15-04-5
-00:02:18.600 --> 00:02:23.000
+00:01:51.080 --> 00:01:55.200
 domain of your inverse too.
 
 F15-06-1
-00:03:06.000 --> 00:03:12.333
+00:02:38.700 --> 00:02:43.467
 After swapping, x equals y minus two squared, then minus one. So
 
 F15-06-2
-00:03:12.333 --> 00:03:18.667
+00:02:43.467 --> 00:02:48.233
 y minus two is either the positive or negative square root, but
 
 F15-06-3
-00:03:18.667 --> 00:03:25.000
+00:02:48.233 --> 00:02:53.000
 the original branch only accepted inputs at least two. The inverse has
 
 F15-06-4
-00:03:25.000 --> 00:03:31.333
+00:02:53.000 --> 00:02:57.767
 to return values at least two, so keep the positive root. The
 
 F15-06-5
-00:03:31.333 --> 00:03:37.667
+00:02:57.767 --> 00:03:02.533
 endpoint two, negative one reflects to negative one, two. That is where
 
 F15-06-6
-00:03:37.667 --> 00:03:44.000
+00:03:02.533 --> 00:03:07.300
 the inverse starts: at x equals negative one.
 
 F15-07-1
-00:03:54.000 --> 00:03:58.250
+00:03:12.700 --> 00:03:16.450
 Compose to check. The square root of x minus two squared is
 
 F15-07-2
-00:03:58.250 --> 00:04:02.500
+00:03:16.450 --> 00:03:20.200
 the size of x minus two. On our chosen branch x is
 
 F15-07-3
-00:04:02.500 --> 00:04:06.750
+00:03:20.200 --> 00:03:23.950
 at least two, so that is just x minus two. Adding two
 
 F15-07-4
-00:04:06.750 --> 00:04:11.000
+00:03:23.950 --> 00:03:27.700
 takes us right back to x.
