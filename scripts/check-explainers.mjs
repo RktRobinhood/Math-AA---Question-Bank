@@ -1027,6 +1027,78 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S13').codes),[['ai-sl','4.11'],['ai-hl','4.11']]);
 }
 
+{
+ runInNewContext(read('calculator-skills/chi-square-goodness-of-fit/model.js'),env,{filename:'chi-square-goodness-of-fit/model.js'});
+ const m=env.CT48,c=lessons.S14.calculator;
+ const state=c.replay.reduce((s,[,key])=>m.press(s,key),m.start({obs:c.obs}));
+ assert.equal(state.page,'result');
+ assert.equal(state.result.exp.join(','),'20,20,20,20');
+ assert.ok(Math.abs(state.result.stat-10)<1e-12);
+ assert.equal(state.result.df,3);
+ assert.ok(Math.abs(state.result.p-.01856613546304325)<1e-12);
+ const die=m.calculate([8,12,9,11,10,10],[10,10,10,10,10,10],5);
+ assert.ok(Math.abs(die.stat-1)<1e-12);
+ assert.ok(Math.abs(die.p-.9625657732472964)<1e-12);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S14').codes),[['ai-sl','4.11'],['ai-hl','4.11']]);
+}
+
+{
+ runInNewContext(read('calculator-skills/t-tests/model.js'),env,{filename:'t-tests/model.js'});
+ const m=env.CT46,c=lessons.S15.calculator;
+ const state=c.replay.reduce((s,[,key])=>m.press(s,key),m.start());
+ assert.equal(state.page,'result');
+ assert.equal(state.result.task.pooled,'no');
+ assert.equal(state.result.task.alt,'ne');
+ assert.ok(Math.abs(state.result.t-2.6843774609657967)<1e-12);
+ assert.ok(Math.abs(state.result.df-6.549575070821528)<1e-12);
+ assert.ok(Math.abs(state.result.p-.03337296835388638)<1e-12);
+ const oneTail=m.calculate({...state.result.task,alt:'gt'});
+ assert.ok(Math.abs(oneTail.p*2-state.result.p)<1e-12);
+ assert.equal(m.request(new URL(c.path,'https://localhost/explainers/').searchParams).error,'');
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S15').codes),[['ai-sl','4.11'],['ai-hl','4.11']]);
+}
+
+{
+ const branches=[[.5,.02],[.3,.05],[.2,.1]].map(([share,rate])=>share*rate);
+ const total=branches.reduce((a,b)=>a+b,0);
+ assert.ok(Math.abs(total-.045)<1e-14);
+ assert.ok(Math.abs(branches[1]/total-1/3)<1e-14);
+ assert.equal(100*.98+9900*.04,494);
+ assert.equal(lessons.S16.calculator,undefined);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S16').codes),[['aa-hl','4.13']]);
+}
+
+{
+ runInNewContext(read('calculator-skills/integral/math.js'),env,{filename:'integral/math.js'});
+ runInNewContext(read('explainers/density-integral-replay.js'),env,{filename:'density-integral-replay.js'});
+ const m=env.CT54Math,M=env.ExplainerDensityIntegral,c=lessons.S17.calculator;
+ const state=c.replay.reduce((s,[,key])=>M.step(s,key),M.initial(c));
+ assert.equal(state.state,'result');
+ assert.ok(Math.abs(state.result.total-.499849)<1e-12);
+ const integral=expr=>m.integrate(m.parse(expr),0,3).total;
+ assert.ok(Math.abs(integral('(2/9)*x*(3-x)')-1)<1e-12);
+ const mean=integral('(2/9)*x^2*(3-x)');
+ assert.ok(Math.abs(mean-1.5)<1e-12);
+ assert.ok(Math.abs(integral('(2/9)*x^3*(3-x)')-mean**2-.45)<1e-12);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S17').codes),[['aa-hl','4.14']]);
+}
+
+{
+ runInNewContext(read('calculator-skills/linear-regression/model.js'),env,{filename:'linear-regression/model.js'});
+ const c=lessons.S18.calculator,m=env.CT31;
+ const state=c.replay.reduce((s,[,key])=>m.press(s,key),m.init(c));
+ assert.equal(state.page,'result');
+ assert.equal(state.run.m,3.5);
+ assert.equal(state.run.b,-2);
+ assert.ok(Math.abs(state.run.r2-49/52)<1e-12);
+ const error=ys=>ys.reduce((total,predicted,i)=>total+(c.y[i]-predicted)**2,0);
+ assert.equal(error([3,5,7]),6);
+ assert.equal(error([2,5,8]),2);
+ assert.equal(error([1.5,5,8.5]),1.5);
+ assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='S18').codes),['ai-hl']);
+ assert.equal(catalogue.find(c=>c.id==='S18').codes['ai-hl'].join(','),'4.12,4.13');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

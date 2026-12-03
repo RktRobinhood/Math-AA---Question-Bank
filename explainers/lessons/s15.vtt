@@ -1,0 +1,145 @@
+WEBVTT
+
+S15-01-1
+00:00:00.000 --> 00:00:04.800
+At two wrapping stations, one small sample took longer on average. But
+
+S15-01-2
+00:00:04.800 --> 00:00:09.600
+look at the dots: some individual times overlap. A two-sample t-test asks
+
+S15-01-3
+00:00:09.600 --> 00:00:14.400
+how large the difference in sample means is relative to the uncertainty.
+
+S15-01-4
+00:00:14.400 --> 00:00:19.200
+It does not demand that every observation in one group beat the
+
+S15-01-5
+00:00:19.200 --> 00:00:24.000
+other.
+
+S15-02-1
+00:00:30.000 --> 00:00:37.333
+The null says the population means are equal. Ask whether they differ
+
+S15-02-2
+00:00:37.333 --> 00:00:44.667
+if either direction would matter. Choose a greater-than or less-than alternative only
+
+S15-02-3
+00:00:44.667 --> 00:00:52.000
+if the question specifically calls for it, before seeing the results. Here
+
+S15-02-4
+00:00:52.000 --> 00:00:59.333
+the samples are independent, with unknown population standard deviations. For samples this
+
+S15-02-5
+00:00:59.333 --> 00:01:06.667
+small, we also need good reason to model both populations as approximately
+
+S15-02-6
+00:01:06.667 --> 00:01:14.000
+normal.
+
+S15-03-1
+00:01:23.000 --> 00:01:30.500
+Use independent samples from the two stations. The sample means are seventy-two
+
+S15-03-2
+00:01:30.500 --> 00:01:38.000
+and sixty-five seconds, and the sample standard deviations are five and three
+
+S15-03-3
+00:01:38.000 --> 00:01:45.500
+seconds. Each sample has five observations. We asked whether mean times differ,
+
+S15-03-4
+00:01:45.500 --> 00:01:53.000
+so use a two-sided test, without assuming equal variances. The p-value is
+
+S15-03-5
+00:01:53.000 --> 00:02:00.500
+about zero point zero three three four. At five percent, reject equal
+
+S15-03-6
+00:02:00.500 --> 00:02:08.000
+population means.
+
+S15-04-1
+00:02:19.000 --> 00:02:24.750
+In a separate experiment, a researcher predicted lower mean reaction time in
+
+S15-04-2
+00:02:24.750 --> 00:02:30.500
+the training group before collecting data. The one-sided test yields p equal
+
+S15-04-3
+00:02:30.500 --> 00:02:36.250
+to zero point zero six eight. At five percent, what can the
+
+S15-04-4
+00:02:36.250 --> 00:02:42.000
+researcher conclude? Can they say the means are equal?
+
+S15-06-1
+00:03:23.000 --> 00:03:30.167
+Zero point zero six eight is greater than zero point zero five,
+
+S15-06-2
+00:03:30.167 --> 00:03:37.333
+so do not reject the null. There is insufficient evidence that the
+
+S15-06-3
+00:03:37.333 --> 00:03:44.500
+training group has a lower population mean reaction time. That is not
+
+S15-06-4
+00:03:44.500 --> 00:03:51.667
+evidence that the means are equal. Keep the conclusion tied to the
+
+S15-06-5
+00:03:51.667 --> 00:03:58.833
+research question and the population mean, not to the result of one
+
+S15-06-6
+00:03:58.833 --> 00:04:06.000
+individual trial.
+
+S15-07-1
+00:04:17.000 --> 00:04:24.400
+Open Statistics, Stat Tests and Two-Sample t Test. Choose Stats because we
+
+S15-07-2
+00:04:24.400 --> 00:04:31.800
+have sample means, sample standard deviations and sizes. Enter seventy-two, five, five
+
+S15-07-3
+00:04:31.800 --> 00:04:39.200
+for station A; sixty-five, three, five for station B. Keep the not-equal
+
+S15-07-4
+00:04:39.200 --> 00:04:46.600
+alternative and Pooled No. Press Enter. Read the p-value. Do not change
+
+S15-07-5
+00:04:46.600 --> 00:04:54.000
+the direction just to make the p-value smaller.
+
+S15-08-1
+00:05:09.000 --> 00:05:12.500
+Set the direction before the test, compare the p-value with the significance
+
+S15-08-2
+00:05:12.500 --> 00:05:16.000
+level and write a conclusion about population means. Then ask how large
+
+S15-08-3
+00:05:16.000 --> 00:05:19.500
+the observed difference is in useful units. Statistical significance does not answer
+
+S15-08-4
+00:05:19.500 --> 00:05:23.000
+that practical question.

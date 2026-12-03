@@ -141,6 +141,16 @@
    if(matrixTransform)return matrixTransform;
    const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(network)return network;
+   const validity=window.ExplainerValidityArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(validity)return validity;
+   const density=window.ExplainerDensityArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(density)return density;
+   const bayes=window.ExplainerBayesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(bayes)return bayes;
+   const tTest=window.ExplainerTTestArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(tTest)return tTest;
+   const goodnessOfFit=window.ExplainerGoodnessOfFitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(goodnessOfFit)return goodnessOfFit;
    const chiSquare=window.ExplainerChiSquareArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(chiSquare)return chiSquare;
    const spearman=window.ExplainerSpearmanArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
