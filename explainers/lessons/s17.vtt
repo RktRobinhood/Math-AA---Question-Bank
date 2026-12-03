@@ -1,141 +1,141 @@
 WEBVTT
 
 S17-01-1
-00:00:00.000 --> 00:00:05.750
+00:00:00.000 --> 00:00:04.500
 Think of an exact waiting time, down to infinitely many decimal places.
 
 S17-01-2
-00:00:05.750 --> 00:00:11.500
+00:00:04.500 --> 00:00:09.000
 One point has no width, so it has no probability in a
 
 S17-01-3
-00:00:11.500 --> 00:00:17.250
+00:00:09.000 --> 00:00:13.500
 continuous model. Give the point an interval and the region underneath has
 
 S17-01-4
-00:00:17.250 --> 00:00:23.000
+00:00:13.500 --> 00:00:18.000
 an area. That is the probability of landing inside the interval.
 
 S17-02-1
-00:00:29.000 --> 00:00:37.600
+00:00:21.500 --> 00:00:26.580
 A density cannot be negative, and its total area is one. Integrate
 
 S17-02-2
-00:00:37.600 --> 00:00:46.200
+00:00:26.580 --> 00:00:31.660
 the density over an interval for probability. Multiply by x before integrating
 
 S17-02-3
-00:00:46.200 --> 00:00:54.800
+00:00:31.660 --> 00:00:36.740
 to find the mean, and by x squared for the second moment.
 
 S17-02-4
-00:00:54.800 --> 00:01:03.400
+00:00:36.740 --> 00:00:41.820
 Variance is that second moment minus the mean squared. For discrete variables,
 
 S17-02-5
-00:01:03.400 --> 00:01:12.000
+00:00:41.820 --> 00:00:46.900
 the same ideas use sums over values, weighted by their probabilities.
 
 S17-03-1
-00:01:24.000 --> 00:01:30.333
+00:00:57.700 --> 00:01:02.233
 This parabolic density is zero outside zero to three. Inside, it is
 
 S17-03-2
-00:01:30.333 --> 00:01:36.667
+00:01:02.233 --> 00:01:06.767
 k times x times three minus x. Integrating x times three minus
 
 S17-03-3
-00:01:36.667 --> 00:01:43.000
+00:01:06.767 --> 00:01:11.300
 x gives three halves x squared minus x cubed over three. The
 
 S17-03-4
-00:01:43.000 --> 00:01:49.333
+00:01:11.300 --> 00:01:15.833
 area is nine halves times k. Set it to one, so k
 
 S17-03-5
-00:01:49.333 --> 00:01:55.667
+00:01:15.833 --> 00:01:20.367
 is two ninths. The curve is symmetric about one point five, which
 
 S17-03-6
-00:01:55.667 --> 00:02:02.000
+00:01:20.367 --> 00:01:24.900
 gives the mean and median.
 
 S17-04-1
-00:02:15.000 --> 00:02:21.600
+00:01:35.400 --> 00:01:39.520
 Multiply the density by x squared for the second moment. The integrand
 
 S17-04-2
-00:02:21.600 --> 00:02:28.200
+00:01:39.520 --> 00:01:43.640
 is two ninths times three x cubed minus x to the fourth.
 
 S17-04-3
-00:02:28.200 --> 00:02:34.800
+00:01:43.640 --> 00:01:47.760
 The integral is twenty-seven tenths. Subtract the square of the mean to
 
 S17-04-4
-00:02:34.800 --> 00:02:41.400
+00:01:47.760 --> 00:01:51.880
 get nine twentieths. By contrast, the mode comes from the highest density,
 
 S17-04-5
-00:02:41.400 --> 00:02:48.000
+00:01:51.880 --> 00:01:56.000
 not from either moment.
 
 S17-05-1
-00:02:57.000 --> 00:03:03.333
+00:02:06.900 --> 00:02:11.400
 Now Y has density y over two between zero and two, and
 
 S17-05-2
-00:03:03.333 --> 00:03:09.667
+00:02:11.400 --> 00:02:15.900
 zero elsewhere. Find its median. The graph rises, so half the area
 
 S17-05-3
-00:03:09.667 --> 00:03:16.000
+00:02:15.900 --> 00:02:20.400
 is not necessarily halfway along the horizontal axis.
 
 S17-07-1
-00:04:00.000 --> 00:04:07.200
+00:03:04.900 --> 00:03:09.480
 Integrate y over two from zero to m. That gives m squared
 
 S17-07-2
-00:04:07.200 --> 00:04:14.400
+00:03:09.480 --> 00:03:14.060
 over four. Set it to one half, so m squared is two.
 
 S17-07-3
-00:04:14.400 --> 00:04:21.600
+00:03:14.060 --> 00:03:18.640
 Because m lies between zero and two, use the positive square root.
 
 S17-07-4
-00:04:21.600 --> 00:04:28.800
+00:03:18.640 --> 00:03:23.220
 The median is greater than one: more density is packed near the
 
 S17-07-5
-00:04:28.800 --> 00:04:36.000
+00:03:23.220 --> 00:03:27.800
 right end, so the left half needs more horizontal width.
 
 S17-08-1
-00:04:47.000 --> 00:04:53.800
+00:03:33.500 --> 00:03:38.160
 The Graphs page already shows x divided by two. The x is
 
 S17-08-2
-00:04:53.800 --> 00:05:00.600
+00:03:38.160 --> 00:03:42.820
 just the calculator’s name for the horizontal variable. Open Analyze Graph, then
 
 S17-08-3
-00:05:00.600 --> 00:05:07.400
+00:03:42.820 --> 00:03:47.480
 Integral. Set the lower bound to zero and the upper bound to
 
 S17-08-4
-00:05:07.400 --> 00:05:14.200
+00:03:47.480 --> 00:03:52.140
 one point four one four. The area reads just under one half
 
 S17-08-5
-00:05:14.200 --> 00:05:21.000
+00:03:52.140 --> 00:03:56.800
 because we rounded the bound. Keep root two as the exact median.
 
 S17-09-1
-00:05:33.000 --> 00:05:38.500
+00:04:04.300 --> 00:04:09.600
 Normalize the density, integrate for probability, and weight by the right power
 
 S17-09-2
-00:05:38.500 --> 00:05:44.000
+00:04:09.600 --> 00:04:14.900
 for each moment. A median divides area. A mode maximizes the density.

@@ -1,157 +1,157 @@
 WEBVTT
 
 S18-01-1
-00:00:00.000 --> 00:00:05.750
+00:00:00.000 --> 00:00:03.950
 How many hours do you diligently study? Now take out the word
 
 S18-01-2
-00:00:05.750 --> 00:00:11.500
+00:00:03.950 --> 00:00:07.900
 diligently. The numbers might change, even if nobody’s habits did. A beautiful
 
 S18-01-3
-00:00:11.500 --> 00:00:17.250
+00:00:07.900 --> 00:00:11.850
 regression line cannot take that nudge out of the survey. Start by
 
 S18-01-4
-00:00:17.250 --> 00:00:23.000
+00:00:11.850 --> 00:00:15.800
 deciding what you actually want to measure.
 
 S18-02-1
-00:00:30.000 --> 00:00:36.667
+00:00:21.500 --> 00:00:26.367
 A clock that is always ten minutes fast is consistent, but wrong.
 
 S18-02-2
-00:00:36.667 --> 00:00:43.333
+00:00:26.367 --> 00:00:31.233
 Reliability asks whether measurements agree when repeated. Validity asks whether you measured
 
 S18-02-3
-00:00:43.333 --> 00:00:50.000
+00:00:31.233 --> 00:00:36.100
 what you meant to. For model fit, take observed minus predicted and
 
 S18-02-4
-00:00:50.000 --> 00:00:56.667
+00:00:36.100 --> 00:00:40.967
 square those gaps before adding. For least-squares regression with an intercept, R
 
 S18-02-5
-00:00:56.667 --> 00:01:03.333
+00:00:40.967 --> 00:00:45.833
 squared compares that error with predicting the mean every time. Look at
 
 S18-02-6
-00:01:03.333 --> 00:01:10.000
+00:00:45.833 --> 00:00:50.700
 the residuals too. A curved pattern means the model is missing something.
 
 S18-03-1
-00:01:25.000 --> 00:01:30.429
+00:01:00.900 --> 00:01:05.514
 The observed values are two, four, nine. Model A predicts three, five,
 
 S18-03-2
-00:01:30.429 --> 00:01:35.857
+00:01:05.514 --> 00:01:10.129
 seven. The gaps are negative one, negative one, two. Square and add:
 
 S18-03-3
-00:01:35.857 --> 00:01:41.286
+00:01:10.129 --> 00:01:14.743
 one plus one plus four is six. Model B predicts two, five,
 
 S18-03-4
-00:01:41.286 --> 00:01:46.714
+00:01:14.743 --> 00:01:19.357
 eight, giving gaps of zero, negative one, one. Its sum is two,
 
 S18-03-5
-00:01:46.714 --> 00:01:52.143
+00:01:19.357 --> 00:01:23.971
 so it fits these data better. A more flexible model can fit
 
 S18-03-6
-00:01:52.143 --> 00:01:57.571
+00:01:23.971 --> 00:01:28.586
 training noise too. Check how it does on data you did not
 
 S18-03-7
-00:01:57.571 --> 00:02:03.000
+00:01:28.586 --> 00:01:33.200
 use to fit it.
 
 S18-04-1
-00:02:15.000 --> 00:02:20.750
+00:01:36.700 --> 00:01:41.400
 A school wants to estimate daily study hours for all students. It
 
 S18-04-2
-00:02:20.750 --> 00:02:26.500
+00:01:41.400 --> 00:01:46.100
 asks volunteers from a high-performing study club: how many hours do you
 
 S18-04-3
-00:02:26.500 --> 00:02:32.250
+00:01:46.100 --> 00:01:50.800
 diligently study each day? Find two design problems and suggest a fix
 
 S18-04-4
-00:02:32.250 --> 00:02:38.000
+00:01:50.800 --> 00:01:55.500
 for each. Would a high R squared make you trust this sample?
 
 S18-06-1
-00:03:22.000 --> 00:03:26.875
+00:02:42.100 --> 00:02:46.150
 Club volunteers may not represent the school. Randomly sample across year groups
 
 S18-06-2
-00:03:26.875 --> 00:03:31.750
+00:02:46.150 --> 00:02:50.200
 and ask neutrally: how much time did you spend studying yesterday? If
 
 S18-06-3
-00:03:31.750 --> 00:03:36.625
+00:02:50.200 --> 00:02:54.250
 you want a typical day, collect short diaries over several weekdays and
 
 S18-06-4
-00:03:36.625 --> 00:03:41.500
+00:02:54.250 --> 00:02:58.300
 weekends. Note who did not respond and whether a shared factor, like
 
 S18-06-5
-00:03:41.500 --> 00:03:46.375
+00:02:58.300 --> 00:03:02.350
 exam week, could change both study and marks. A high R squared
 
 S18-06-6
-00:03:46.375 --> 00:03:51.250
+00:03:02.350 --> 00:03:06.400
 still describes fit to collected data. It does not show that the
 
 S18-06-7
-00:03:51.250 --> 00:03:56.125
+00:03:06.400 --> 00:03:10.450
 sample was representative, the measure was valid, or that study caused the
 
 S18-06-8
-00:03:56.125 --> 00:04:01.000
+00:03:10.450 --> 00:03:14.500
 change.
 
 S18-07-1
-00:04:10.000 --> 00:04:15.714
+00:03:18.000 --> 00:03:22.386
 Instead of using a pre-chosen model, fit a line to the three
 
 S18-07-2
-00:04:15.714 --> 00:04:21.429
+00:03:22.386 --> 00:03:26.771
 observations at x values one, two, and three. In Lists and Spreadsheet,
 
 S18-07-3
-00:04:21.429 --> 00:04:27.143
+00:03:26.771 --> 00:03:31.157
 open Linear Regression, m x plus b. Choose x val first, then
 
 S18-07-4
-00:04:27.143 --> 00:04:32.857
+00:03:31.157 --> 00:03:35.543
 y val. The slope is three point five, the intercept is negative
 
 S18-07-5
-00:04:32.857 --> 00:04:38.571
+00:03:35.543 --> 00:03:39.929
 two, and R squared is about zero point nine four two. With
 
 S18-07-6
-00:04:38.571 --> 00:04:44.286
+00:03:39.929 --> 00:03:44.314
 only three points, that score tells you very little about how the
 
 S18-07-7
-00:04:44.286 --> 00:04:50.000
+00:03:44.314 --> 00:03:48.700
 model will predict new data.
 
 S18-08-1
-00:04:59.000 --> 00:05:04.667
+00:03:52.200 --> 00:03:56.433
 A solid model needs both a useful measurement and useful predictions. Collect
 
 S18-08-2
-00:05:04.667 --> 00:05:10.333
+00:03:56.433 --> 00:04:00.667
 data that can answer the question, check the residuals, and test the
 
 S18-08-3
-00:05:10.333 --> 00:05:16.000
+00:04:00.667 --> 00:04:04.900
 predictions on new data when you can.

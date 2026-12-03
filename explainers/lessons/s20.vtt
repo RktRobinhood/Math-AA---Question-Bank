@@ -1,201 +1,201 @@
 WEBVTT
 
 S20-01-1
-00:00:00.000 --> 00:00:04.667
+00:00:00.000 --> 00:00:04.467
 Take a random sample. Your average will usually be a little off.
 
 S20-01-2
-00:00:04.667 --> 00:00:09.333
+00:00:04.467 --> 00:00:08.933
 So build an interval around it. Take another sample and you get
 
 S20-01-3
-00:00:09.333 --> 00:00:14.000
+00:00:08.933 --> 00:00:13.400
 another interval. The dashed line marks the same true population mean every
 
 S20-01-4
-00:00:14.000 --> 00:00:18.667
+00:00:13.400 --> 00:00:17.867
 time. Most intervals cross it. This one misses. Ninety-five percent describes the
 
 S20-01-5
-00:00:18.667 --> 00:00:23.333
+00:00:17.867 --> 00:00:22.333
 method over repeated samples, not the chance that the fixed mean is
 
 S20-01-6
-00:00:23.333 --> 00:00:28.000
+00:00:22.333 --> 00:00:26.800
 in one interval we already calculated.
 
 S20-02-1
-00:00:34.000 --> 00:00:39.333
+00:00:30.300 --> 00:00:35.233
 Start with the sample mean. Add and subtract a margin of error.
 
 S20-02-2
-00:00:39.333 --> 00:00:44.667
+00:00:35.233 --> 00:00:40.167
 When the population standard deviation, sigma, is known, use the normal critical
 
 S20-02-3
-00:00:44.667 --> 00:00:50.000
+00:00:40.167 --> 00:00:45.100
 value and divide sigma by root n. When sigma is unknown, use
 
 S20-02-4
-00:00:50.000 --> 00:00:55.333
+00:00:45.100 --> 00:00:50.033
 the sample standard deviation s and a t critical value with n
 
 S20-02-5
-00:00:55.333 --> 00:01:00.667
+00:00:50.033 --> 00:00:54.967
 minus one degrees of freedom. The choice is about which standard deviation
 
 S20-02-6
-00:01:00.667 --> 00:01:06.000
+00:00:54.967 --> 00:00:59.900
 you have, not a rule that changes automatically at thirty observations.
 
 S20-03-1
-00:01:14.000 --> 00:01:20.250
+00:01:03.400 --> 00:01:08.550
 The procedure needs a random sample and independent observations. With a small
 
 S20-03-2
-00:01:20.250 --> 00:01:26.500
+00:01:08.550 --> 00:01:13.700
 sample, it also needs an approximately normal population. Strong skew or outliers
 
 S20-03-3
-00:01:26.500 --> 00:01:32.750
+00:01:13.700 --> 00:01:18.850
 should make you pause. A large sample often makes the mean closer
 
 S20-03-4
-00:01:32.750 --> 00:01:39.000
+00:01:18.850 --> 00:01:24.000
 to normal, but taking more observations does not fix a biased sample.
 
 S20-04-1
-00:01:45.000 --> 00:01:49.111
+00:01:27.500 --> 00:01:31.933
 A random sample of thirty-six packets has an average mass of seventy-two
 
 S20-04-2
-00:01:49.111 --> 00:01:53.222
+00:01:31.933 --> 00:01:36.367
 grams. Suppose the population standard deviation is known to be twelve grams,
 
 S20-04-3
-00:01:53.222 --> 00:01:57.333
+00:01:36.367 --> 00:01:40.800
 and a normal model is appropriate for the sample mean. The standard
 
 S20-04-4
-00:01:57.333 --> 00:02:01.444
+00:01:40.800 --> 00:01:45.233
 error is twelve divided by root thirty-six, or two grams. For ninety-five
 
 S20-04-5
-00:02:01.444 --> 00:02:05.556
+00:01:45.233 --> 00:01:49.667
 percent confidence, the normal curve leaves two and a half percent in
 
 S20-04-6
-00:02:05.556 --> 00:02:09.667
+00:01:49.667 --> 00:01:54.100
 each tail. That gives the multiplier one point nine six. Subtract and
 
 S20-04-7
-00:02:09.667 --> 00:02:13.778
+00:01:54.100 --> 00:01:58.533
 add the margin to seventy-two. Our estimate is from sixty-eight point zero
 
 S20-04-8
-00:02:13.778 --> 00:02:17.889
+00:01:58.533 --> 00:02:02.967
 eight to seventy-five point nine two grams for the population mean, not
 
 S20-04-9
-00:02:17.889 --> 00:02:22.000
+00:02:02.967 --> 00:02:07.400
 for individual packets.
 
 S20-05-1
-00:02:29.000 --> 00:02:34.000
+00:02:10.900 --> 00:02:15.820
 Sixteen randomly sampled users independently complete a task. Their mean time is
 
 S20-05-2
-00:02:34.000 --> 00:02:39.000
+00:02:15.820 --> 00:02:20.740
 twenty minutes and their sample standard deviation is four minutes. Assume an
 
 S20-05-3
-00:02:39.000 --> 00:02:44.000
+00:02:20.740 --> 00:02:25.660
 approximately normal population and an unknown population standard deviation. Find the standard
 
 S20-05-4
-00:02:44.000 --> 00:02:49.000
+00:02:25.660 --> 00:02:30.580
 error. Then use technology to find a ninety-five percent confidence interval for
 
 S20-05-5
-00:02:49.000 --> 00:02:54.000
+00:02:30.580 --> 00:02:35.500
 the population mean time.
 
 S20-07-1
-00:03:38.000 --> 00:03:43.333
+00:03:21.100 --> 00:03:25.583
 Four over root sixteen gives a standard error of one minute. With
 
 S20-07-2
-00:03:43.333 --> 00:03:48.667
+00:03:25.583 --> 00:03:30.067
 fifteen degrees of freedom, the two-sided ninety-five percent t critical value is
 
 S20-07-3
-00:03:48.667 --> 00:03:54.000
+00:03:30.067 --> 00:03:34.550
 about two point one three one four five. The interval is seventeen
 
 S20-07-4
-00:03:54.000 --> 00:03:59.333
+00:03:34.550 --> 00:03:39.033
 point eight seven to twenty-two point one three minutes for the population
 
 S20-07-5
-00:03:59.333 --> 00:04:04.667
+00:03:39.033 --> 00:03:43.517
 mean completion time. At the same confidence and standard error, t gives
 
 S20-07-6
-00:04:04.667 --> 00:04:10.000
+00:03:43.517 --> 00:03:48.000
 a wider interval than z because we estimated sigma.
 
 S20-08-1
-00:04:18.000 --> 00:04:23.800
+00:03:51.500 --> 00:03:57.200
 On a Calculator page, open Menu, Statistics, Confidence Intervals, then t Interval.
 
 S20-08-2
-00:04:23.800 --> 00:04:29.600
+00:03:57.200 --> 00:04:02.900
 Choose Stats because we have summaries, not a list. Enter the sample
 
 S20-08-3
-00:04:29.600 --> 00:04:35.400
+00:04:02.900 --> 00:04:08.600
 mean twenty, then sample standard deviation four, then sixteen for n. Enter
 
 S20-08-4
-00:04:35.400 --> 00:04:41.200
+00:04:08.600 --> 00:04:14.300
 zero point nine five for confidence, not ninety-five. Read C Lower and
 
 S20-08-5
-00:04:41.200 --> 00:04:47.000
+00:04:14.300 --> 00:04:20.000
 C Upper. M E is the margin of error, not another endpoint.
 
 S20-09-1
-00:04:52.000 --> 00:04:57.200
+00:04:25.300 --> 00:04:30.960
 Return to the packet example where we know the population standard deviation.
 
 S20-09-2
-00:04:57.200 --> 00:05:02.400
+00:04:30.960 --> 00:04:36.620
 Choose z Interval and select Stats. This time the population standard deviation,
 
 S20-09-3
-00:05:02.400 --> 00:05:07.600
+00:04:36.620 --> 00:04:42.280
 twelve, comes first. Then enter the sample mean seventy-two and size thirty-six.
 
 S20-09-4
-00:05:07.600 --> 00:05:12.800
+00:04:42.280 --> 00:04:47.940
 Keep zero point nine five for confidence. Read sixty-eight point zero eight
 
 S20-09-5
-00:05:12.800 --> 00:05:18.000
+00:04:47.940 --> 00:04:53.600
 and seventy-five point nine two, to two decimal places.
 
 S20-10-1
-00:05:23.000 --> 00:05:28.250
+00:04:58.600 --> 00:05:03.700
 Higher confidence widens the interval. Increasing sample size generally makes it narrower,
 
 S20-10-2
-00:05:28.250 --> 00:05:33.500
+00:05:03.700 --> 00:05:08.800
 other things equal. In your conclusion, name the population mean, give both
 
 S20-10-3
-00:05:33.500 --> 00:05:38.750
+00:05:08.800 --> 00:05:13.900
 bounds and state the confidence level. The percentage is about how often
 
 S20-10-4
-00:05:38.750 --> 00:05:44.000
+00:05:13.900 --> 00:05:19.000
 the procedure captures the true mean across repeated samples.

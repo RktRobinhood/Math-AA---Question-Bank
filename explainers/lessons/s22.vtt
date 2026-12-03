@@ -1,157 +1,157 @@
 WEBVTT
 
 S22-01-1
-00:00:00.000 --> 00:00:05.000
+00:00:00.000 --> 00:00:03.960
 A production line checks ten items at a time. Set the alarm
 
 S22-01-2
-00:00:05.000 --> 00:00:10.000
+00:00:03.960 --> 00:00:07.920
 too low and a sound process gets stopped. Set it too high
 
 S22-01-3
-00:00:10.000 --> 00:00:15.000
+00:00:07.920 --> 00:00:11.880
 and a real fault can get through. The number of defects can
 
 S22-01-4
-00:00:15.000 --> 00:00:20.000
+00:00:11.880 --> 00:00:15.840
 look similar in both situations. The cutoff is the same; what changes
 
 S22-01-5
-00:00:20.000 --> 00:00:25.000
+00:00:15.840 --> 00:00:19.800
 is the distribution on the other side of it.
 
 S22-02-1
-00:00:33.000 --> 00:00:40.333
+00:00:27.500 --> 00:00:32.583
 The critical region contains the outcomes that make us reject the null.
 
 S22-02-2
-00:00:40.333 --> 00:00:47.667
+00:00:32.583 --> 00:00:37.667
 Type I error means rejecting a true null. The significance level caps
 
 S22-02-3
-00:00:47.667 --> 00:00:55.000
+00:00:37.667 --> 00:00:42.750
 that probability. Type II error means not rejecting a false null, and
 
 S22-02-4
-00:00:55.000 --> 00:01:02.333
+00:00:42.750 --> 00:00:47.833
 its probability is beta for a specified alternative. Power is the probability
 
 S22-02-5
-00:01:02.333 --> 00:01:09.667
+00:00:47.833 --> 00:00:52.917
 of detecting that alternative: one minus beta. For an upper-tail test, use
 
 S22-02-6
-00:01:09.667 --> 00:01:17.000
+00:00:52.917 --> 00:00:58.000
 the smallest whole-number cutoff that stays within the significance level.
 
 S22-03-1
-00:01:29.000 --> 00:01:35.625
+00:01:03.200 --> 00:01:06.975
 Suppose each of ten independent trials has probability point two under the
 
 S22-03-2
-00:01:35.625 --> 00:01:42.250
+00:01:06.975 --> 00:01:10.750
 null. We are testing for an increase, so look to the right.
 
 S22-03-3
-00:01:42.250 --> 00:01:48.875
+00:01:10.750 --> 00:01:14.525
 Four or more occurs about twelve point one percent of the time
 
 S22-03-4
-00:01:48.875 --> 00:01:55.500
+00:01:14.525 --> 00:01:18.300
 under the null. That is too large for a five-percent test. Five
 
 S22-03-5
-00:01:55.500 --> 00:02:02.125
+00:01:18.300 --> 00:01:22.075
 or more occurs about three point three percent of the time. Reject
 
 S22-03-6
-00:02:02.125 --> 00:02:08.750
+00:01:22.075 --> 00:01:25.850
 at five or more. The actual Type I error is that smaller
 
 S22-03-7
-00:02:08.750 --> 00:02:15.375
+00:01:25.850 --> 00:01:29.625
 tail. The bars are discrete, so we cannot always land on exactly
 
 S22-03-8
-00:02:15.375 --> 00:02:22.000
+00:01:29.625 --> 00:01:33.400
 five percent.
 
 S22-04-1
-00:02:31.000 --> 00:02:35.750
+00:01:41.100 --> 00:01:44.600
 Suppose the real success probability has risen to point five. Keep the
 
 S22-04-2
-00:02:35.750 --> 00:02:40.500
+00:01:44.600 --> 00:01:48.100
 same cutoff. Find the probability that the test misses the change, then
 
 S22-04-3
-00:02:40.500 --> 00:02:45.250
+00:01:48.100 --> 00:01:51.600
 find its power. Which counts would make you leave the null in
 
 S22-04-4
-00:02:45.250 --> 00:02:50.000
+00:01:51.600 --> 00:01:55.100
 place?
 
 S22-06-1
-00:03:35.000 --> 00:03:42.600
+00:02:38.900 --> 00:02:43.540
 Zero through four means we do not reject. Under the new binomial
 
 S22-06-2
-00:03:42.600 --> 00:03:50.200
+00:02:43.540 --> 00:02:48.180
 model with probability point five, those bars total about zero point three
 
 S22-06-3
-00:03:50.200 --> 00:03:57.800
+00:02:48.180 --> 00:02:52.820
 seven seven. That is beta. The rest, about zero point six two
 
 S22-06-4
-00:03:57.800 --> 00:04:05.400
+00:02:52.820 --> 00:02:57.460
 three, is the power against this particular alternative. The two errors use
 
 S22-06-5
-00:04:05.400 --> 00:04:13.000
+00:02:57.460 --> 00:03:02.100
 different models and different sides of the same cutoff.
 
 S22-07-1
-00:04:27.000 --> 00:04:34.333
+00:03:11.200 --> 00:03:16.567
 Open Binomial C D F. Use ten trials, probability point two, and
 
 S22-07-2
-00:04:34.333 --> 00:04:41.667
+00:03:16.567 --> 00:03:21.933
 inclusive bounds five and ten. This is the chance of rejecting when
 
 S22-07-3
-00:04:41.667 --> 00:04:49.000
+00:03:21.933 --> 00:03:27.300
 the null is true. Read about zero point zero three two eight.
 
 S22-08-1
-00:05:00.000 --> 00:05:07.000
+00:03:33.200 --> 00:03:37.767
 Open the same Binomial C D F. Change the probability to point
 
 S22-08-2
-00:05:07.000 --> 00:05:14.000
+00:03:37.767 --> 00:03:42.333
 five and use bounds zero and four. This is beta, not power.
 
 S22-08-3
-00:05:14.000 --> 00:05:21.000
+00:03:42.333 --> 00:03:46.900
 Subtract the result from one to get power.
 
 S22-09-1
-00:05:31.000 --> 00:05:34.600
+00:03:51.600 --> 00:03:56.780
 For a count over time, consider Poisson. For a mean, use z
 
 S22-09-2
-00:05:34.600 --> 00:05:38.200
+00:03:56.780 --> 00:04:01.960
 if population variance is known, or t if it must be estimated.
 
 S22-09-3
-00:05:38.200 --> 00:05:41.800
+00:04:01.960 --> 00:04:07.140
 For matched pairs, run a one-sample t-test on the differences. For correlation,
 
 S22-09-4
-00:05:41.800 --> 00:05:45.400
+00:04:07.140 --> 00:04:12.320
 use the significance test for paired measurements. In every case, decide what
 
 S22-09-5
-00:05:45.400 --> 00:05:49.000
+00:04:12.320 --> 00:04:17.500
 would count as rejection before computing the two error probabilities.

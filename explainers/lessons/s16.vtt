@@ -1,113 +1,113 @@
 WEBVTT
 
 S16-01-1
-00:00:00.000 --> 00:00:04.800
+00:00:00.000 --> 00:00:03.820
 A scanner catches almost every faulty part. Does that mean a flagged
 
 S16-01-2
-00:00:04.800 --> 00:00:09.600
+00:00:03.820 --> 00:00:07.640
 part is almost certainly faulty? Not if faults are rare. Most parts
 
 S16-01-3
-00:00:09.600 --> 00:00:14.400
+00:00:07.640 --> 00:00:11.460
 are good, so even a small false-flag rate can produce a lot
 
 S16-01-4
-00:00:14.400 --> 00:00:19.200
+00:00:11.460 --> 00:00:15.280
 of alerts. The question is what fraction of the alerts came from
 
 S16-01-5
-00:00:19.200 --> 00:00:24.000
+00:00:15.280 --> 00:00:19.100
 actual faults.
 
 S16-02-1
-00:00:31.000 --> 00:00:38.000
+00:00:22.600 --> 00:00:26.580
 On the tree, multiply along the path for A and B. That
 
 S16-02-2
-00:00:38.000 --> 00:00:45.000
+00:00:26.580 --> 00:00:30.560
 gives the numerator. The denominator is all of B, not just the
 
 S16-02-3
-00:00:45.000 --> 00:00:52.000
+00:00:30.560 --> 00:00:34.540
 part from A. If the first branches are disjoint and cover every
 
 S16-02-4
-00:00:52.000 --> 00:00:59.000
+00:00:34.540 --> 00:00:38.520
 case, add every path that reaches B. The event after the bar
 
 S16-02-5
-00:00:59.000 --> 00:01:06.000
+00:00:38.520 --> 00:00:42.500
 tells you exactly which group to keep.
 
 S16-03-1
-00:01:17.000 --> 00:01:25.167
+00:00:50.400 --> 00:00:55.467
 One percent of parts are faulty. Think of ten thousand parts. Of
 
 S16-03-2
-00:01:25.167 --> 00:01:33.333
+00:00:55.467 --> 00:01:00.533
 the hundred faulty parts, ninety-eight are flagged. Of the nine thousand nine
 
 S16-03-3
-00:01:33.333 --> 00:01:41.500
+00:01:00.533 --> 00:01:05.600
 hundred good parts, four percent are flagged: three hundred ninety-six. Ignore the
 
 S16-03-4
-00:01:41.500 --> 00:01:49.667
+00:01:05.600 --> 00:01:10.667
 unflagged parts now. There are four hundred ninety-four alerts, and only ninety-eight
 
 S16-03-5
-00:01:49.667 --> 00:01:57.833
+00:01:10.667 --> 00:01:15.733
 came from faults. Given a flag, the probability of a fault is
 
 S16-03-6
-00:01:57.833 --> 00:02:06.000
+00:01:15.733 --> 00:01:20.800
 about nineteen point eight percent, not ninety-eight percent.
 
 S16-04-1
-00:02:19.000 --> 00:02:25.333
+00:01:29.000 --> 00:01:34.333
 Three machines supply fifty, thirty and twenty percent of the bolts. Their
 
 S16-04-2
-00:02:25.333 --> 00:02:31.667
+00:01:34.333 --> 00:01:39.667
 defect rates are two, five and ten percent, respectively. A randomly chosen
 
 S16-04-3
-00:02:31.667 --> 00:02:38.000
+00:01:39.667 --> 00:01:45.000
 bolt is defective. Find the probability it came from machine B.
 
 S16-06-1
-00:03:23.000 --> 00:03:30.500
+00:02:33.600 --> 00:02:38.133
 For A, fifty percent times two percent gives zero point zero one.
 
 S16-06-2
-00:03:30.500 --> 00:03:38.000
+00:02:38.133 --> 00:02:42.667
 For B, thirty percent times five percent gives zero point zero one
 
 S16-06-3
-00:03:38.000 --> 00:03:45.500
+00:02:42.667 --> 00:02:47.200
 five. For C, twenty percent times ten percent gives zero point zero
 
 S16-06-4
-00:03:45.500 --> 00:03:53.000
+00:02:47.200 --> 00:02:51.733
 two. Those three paths add to zero point zero four five. B
 
 S16-06-5
-00:03:53.000 --> 00:04:00.500
+00:02:51.733 --> 00:02:56.267
 contributes zero point zero one five of that, so one third of
 
 S16-06-6
-00:04:00.500 --> 00:04:08.000
+00:02:56.267 --> 00:03:00.800
 the defective bolts came from B.
 
 S16-07-1
-00:04:27.000 --> 00:04:32.333
+00:03:15.600 --> 00:03:19.800
 Defective given B and B given defective are different questions. For the
 
 S16-07-2
-00:04:32.333 --> 00:04:37.667
+00:03:19.800 --> 00:03:24.000
 reverse direction, collect every path to the given event. Then divide the
 
 S16-07-3
-00:04:37.667 --> 00:04:43.000
+00:03:24.000 --> 00:03:28.200
 matching path by their total.
