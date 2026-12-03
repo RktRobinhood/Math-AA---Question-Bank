@@ -39,6 +39,7 @@
  }
  function mount({toolbar,recap,end,stage,focusTransport,halt,replay}){
    let last={recap:false,ended:false}, signature='', available=false;
+   const launch=window.ExplainerPracticeLaunch?.mount(toolbar,halt);
    const final=make('div','','exp-practice-end-card');
    const endTitle=make('h3','Lesson complete');
    const endLinks=make('div','','exp-practice-links exp-practice-end-links');
@@ -60,7 +61,7 @@
      stage.inert=state.ended;
      stage.classList.toggle('exp-stage-ended',state.ended);
    }
-   function link(course,{code,title},label,cls,{newTab=false,header=false}={}){
+   function link(course,{code,title},label,cls,{newTab=false,header=false,pauseOnClick=true}={}){
      const url=new URL('../practice.html',location.href);
      url.searchParams.set('course',course);url.searchParams.set('scope',code);
      const anchor=make('a',label,cls);
@@ -71,17 +72,19 @@
        anchor.setAttribute('aria-label','Open Practice '+code+' in a new tab · '+title);
      }else{
        if(!header&&label!==code+' '+title)anchor.setAttribute('aria-label',label+' · '+(label.endsWith(code)?title:code+' '+title));
-       anchor.addEventListener('click',event=>{
+       if(pauseOnClick)anchor.addEventListener('click',event=>{
          if(!event.button&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&!event.defaultPrevented)halt();
        });
      }
      return anchor;
    }
    function configure(row,course,origin){
+     launch?.route(course+':'+row.id);
      const rows=choices(row,course,origin);
      const state=JSON.stringify([row.id,course,rows]);
      if(state===signature)return;
      signature=state;available=Boolean(rows.length);
+     launch?.reset();
      toolbar.replaceChildren();recap.replaceChildren();endLinks.replaceChildren();
      endActions.replaceChildren(replayButton);
      toolbar.hidden=!available;endLinks.hidden=!available;
@@ -89,7 +92,8 @@
      if(available){
        const multiple=rows.length>1;
        const top=invitation(row,course,rows);
-       toolbar.append(link(course,top,top.label,'link',{header:true}));
+       const primary=link(course,top,top.label,'link',{header:true,pauseOnClick:!launch});
+       toolbar.append(launch?.enhance(primary,top.title)??primary);
        const next=make('div','','exp-practice-links');
        if(multiple)recap.append(make('p','Choose a Practice subtopic'));
        for(const entry of rows){
