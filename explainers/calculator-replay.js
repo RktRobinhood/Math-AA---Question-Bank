@@ -46,7 +46,7 @@
    const device=el('div','lw-device exp-replay-device'), guide=el('div','exp-replay-guide');
    const framing=el('div','exp-replay-frames');framing.setAttribute('role','group');framing.setAttribute('aria-label','Calculator framing');
    const screen=el('div','exp-replay-screen');screen.setAttribute('aria-label','Recreated TI-Nspire Calculator screen');
-   const status=el('div','exp-replay-status',complex?'Calculator · RAD':cfg.trigPalette?'Calculator · DEG':'1.1   Calculator'), lcd=el('div','exp-replay-lcd');
+   const status=el('div','exp-replay-status',complex||cfg.angleMode==='RAD'?'Calculator · RAD':cfg.trigPalette?'Calculator · DEG':'1.1   Calculator'), lcd=el('div','exp-replay-lcd');
    let graphSurface,graphState;
    if(graph){
      const paint=el('canvas','exp-replay-graph');paint.width=640;paint.height=480;paint.setAttribute('aria-hidden','true');

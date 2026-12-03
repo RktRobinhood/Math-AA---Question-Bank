@@ -769,6 +769,33 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(Math.abs(state.rows[0].value-elevation)<1e-12);
 }
 
+// G05: exact minor segment and both feasible sectors, independently of calculator rounding.
+{
+ const theta=2*Math.PI/3,r=8,aSector=r*r*theta/2,aTriangle=r*r*Math.sin(theta)/2;
+ assert.ok(Math.abs(aSector-64*Math.PI/3)<1e-12&&Math.abs(aTriangle-16*Math.sqrt(3))<1e-12);
+ assert.ok(aSector>aTriangle&&aSector-aTriangle<Math.PI*r*r/2);
+ const lesson=lessons.G05,code=catalogue.find(c=>c.id==='G05').codes;
+ assert.deepEqual(Object.keys(code),['aa-sl','aa-hl','ai-hl']);
+ assert.equal(code['aa-sl'],'3.4');assert.equal(code['aa-hl'],'3.4');assert.equal(code['ai-hl'],'3.7');
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G05-05');
+ assert.equal(lesson.beats.find(x=>x.challenge).id,'G05-05');
+ const config=lesson.calculator;
+ assert.equal(config.angleMode,'RAD');
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ const {ExplainerPolynomialReplay:poly}=await import('../explainers/polynomial-replay.mjs');
+ let state=poly.initial();
+ for(const [,key] of config.replay)state=poly.step(state,key);
+ assert.equal(state.page,'result');assert.deepEqual(state.values,['1','-14','40']);
+ assert.deepEqual(state.roots,[4,10]);
+ assert.deepEqual(state.roots.map(r=>(28-2*r)/r),[5,.8]);
+ for(const r of state.roots){
+  const angle=(28-2*r)/r;
+  assert.ok(angle>0&&angle<2*Math.PI);
+  assert.equal(2*r+r*angle,28);
+  assert.equal(r*r*angle/2,40);
+ }
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
