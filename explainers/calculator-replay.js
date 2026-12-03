@@ -50,6 +50,11 @@
    }
    guide.append(steps);
    if(cfg.path){const link=el('a','exp-replay-try','Try it on the TI-Nspire');link.href=cfg.path;link.addEventListener('click',onLeave);guide.append(link);}
+   if(cfg.related){
+     const link=el('a','exp-replay-try',cfg.related.label);link.href=cfg.related.path;
+     const row=el('div','exp-replay-related');row.append(link);
+     link.addEventListener('click',onLeave);guide.append(row);
+   }
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
    const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[graph?TR.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;

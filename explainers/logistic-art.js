@@ -1,0 +1,75 @@
+/* True model curves and transformed coordinates, traced on the shared pen board. */
+(() => {
+ 'use strict';
+ const types=['logistic-lake','logistic-model-shapes','logistic-power-line','logistic-try','logistic-reveal','logistic-summary'];
+ function draw(type,image,{svg,trace,clamp,reduced}){
+  if(!types.includes(type))return null;
+  image.setAttribute('viewBox','0 0 220 124');
+  const queue=[];
+  const blue='#356c84',amber='#a55c19';
+  const ink=(d,color,attrs={})=>{
+   const p=svg('path',{d,class:'exp-scale-axis',fill:'none',...attrs});
+   if(color)p.style.stroke=color;image.append(p);return p;
+  };
+  const cue=(at,len,paths)=>queue.push([at,len,trace(paths)]);
+  const grid=(l,top,w,h,x0,x1,y0,y1)=>{
+   const p=(x,y)=>(l+w*(x-x0)/(x1-x0)).toFixed(2)+' '+(top+h*(y1-y)/(y1-y0)).toFixed(2);
+   const line=(x,y,a,b,color,attrs)=>ink('M'+p(x,y)+'L'+p(a,b),color,attrs);
+   const axes=()=>[line(x0,0,x1,0),line(0,y0,0,y1)];
+   const curve=(a,b,f,color,attrs)=>{
+    const points=Array.from({length:65},(_,i)=>a+(b-a)*i/64).map(x=>p(x,f(x)));
+    return ink('M'+points.join('L'),color,attrs);
+   };
+   const dashed=(x,y,a,b,attrs)=>ink(Array.from({length:16},(_,i)=>{
+    const u=i/16,v=(i+.55)/16;
+    return 'M'+p(x+(a-x)*u,y+(b-y)*u)+'L'+p(x+(a-x)*v,y+(b-y)*v);
+   }).join(''),amber,attrs);
+   const point=(x,y,attrs)=>ink('M'+p(x,y)+'a2.1 2.1 0 1 1-4.2 0a2.1 2.1 0 1 1 4.2 0',amber,attrs);
+   return {axes,curve,dashed,point,line};
+  };
+  const P=x=>1200/(1+19*Math.exp(-.4*x)), half=Math.log(19)/.4;
+  const fish=(x,y)=>{
+   const d=`M${x} ${y}q5 -6 11 0q-6 6 -11 0l-4 -4v8z`;
+   return ink(d,blue);
+  };
+  if(type==='logistic-lake'){
+   cue(0,5,[ink('M7 34Q24 29 42 35T72 33Q70 79 56 94Q35 105 13 83Z',blue)]);
+   cue(5,5,[fish(22,51),fish(44,70),fish(26,81)]);
+   cue(10,6,[fish(43,48),fish(52,57),fish(47,84),fish(20,66)]);
+   const g=grid(80,15,69,90,0,20,0,1300);
+   cue(10,3,g.axes());
+   cue(13,7,[g.curve(0,20,P,blue)]);
+   cue(15,5,[g.dashed(0,1200,20,1200)]);
+   const power=grid(158,12,55,40,0,4,0,22),loglog=grid(158,72,55,40,0,1.4,0,5);
+   cue(16,4,[...power.axes(),power.curve(0,4,x=>.65*x**2.5,amber)]);
+   cue(20,4,[ink('M186 55v13m-3-4 3 4 3-4',amber),...loglog.axes(),loglog.curve(0,1.4,x=>Math.log(.65)+2.5*x,blue)]);
+  }else if(type==='logistic-power-line'){
+   const g=grid(18,9,183,101,-.4,1.3,-.25,4.7);
+   cue(0,5,g.axes());
+   cue(5,12,[g.curve(-.4,1.3,x=>2.5*x+1.2,blue)]);
+   cue(17,11,[g.point(0,1.2,{'data-log-intercept':'1.2'}),g.dashed(0,1.2,1,1.2),g.dashed(1,1.2,1,3.7),g.point(1,3.7)]);
+  }else if(type==='logistic-try'||type==='logistic-reveal'){
+   const g=grid(18,10,186,101,0,20,0,1300);
+   cue(0,4,g.axes());
+   cue(4,8,[g.curve(0,20,P,blue,{'data-population-model':'1200/(1+19e^(-.4t))'})]);
+   if(type==='logistic-reveal'){
+    cue(12,7,[g.dashed(0,1200,20,1200,{'data-ceiling':'1200'}),g.point(0,60,{'data-initial':'60'})]);
+    cue(19,11,[g.dashed(0,600,half,600),g.dashed(half,0,half,600),g.point(half,600,{'data-crossing-month':String(half)})]);
+   }
+  }else{
+   const mode=type==='logistic-summary';
+   const g=grid(6,14,64,92,0,20,0,1300),h=grid(77,14,64,92,0,6,0,82);
+   const power=grid(148,11,64,40,0,4,0,22),loglog=grid(148,73,64,40,0,1.4,0,5);
+   cue(0,3,[...g.axes(),...h.axes(),...power.axes(),...loglog.axes()]);
+   cue(3,8,[g.curve(0,20,P,blue),g.dashed(0,1200,20,1200)]);
+   cue(11,7,[h.curve(0,6,mode?x=>5*1.5**x:x=>80*.5**(x/2),blue)]);
+   cue(18,9,[power.curve(0,4,x=>.65*x**2.5,amber)]);
+   cue(27,11,[ink('M180 55v13m-3-4 3 4 3-4',amber),loglog.curve(0,1.4,x=>Math.log(.65)+2.5*x,blue)]);
+  }
+  return t=>{
+   const scale=type==='logistic-summary'?2.5:1;
+   queue.forEach(([at,len,pen])=>pen.draw(reduced()?1:clamp((t*scale-at)/len)));
+  };
+ }
+ window.ExplainerLogisticArt=Object.freeze({draw});
+})();

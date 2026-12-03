@@ -37,5 +37,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'F13',title:'Polynomials: factors, remainders and roots',topic:'Functions',codes:{'aa-hl':'2.12'}},
  {id:'F14',title:'Rational functions and oblique asymptotes',topic:'Functions',codes:{'aa-hl':'2.13'}},
  {id:'F15',title:'Odd, even, restricted and self-inverse functions',topic:'Functions',codes:{'aa-hl':'2.14'}},
- {id:'F16',title:'Modulus, reciprocal transformations and inequalities',topic:'Functions',codes:{'aa-hl':['2.15','2.16']}}
+ {id:'F16',title:'Modulus, reciprocal transformations and inequalities',topic:'Functions',codes:{'aa-hl':['2.15','2.16']}},
+ {id:'F17',title:'Logistic, half-life and log-linear models',topic:'Functions',codes:{'ai-hl':['2.9','2.10']}}
 ], lessons:{}};
