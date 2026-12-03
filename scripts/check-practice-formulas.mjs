@@ -6,6 +6,7 @@ const require = createRequire(import.meta.url);
 const { forQuestion } = require('../assets/js/practice-formulas.js');
 const katex = require('../assets/vendor/katex/katex.min.js');
 const ids = opts => forQuestion(opts).map(([id]) => id);
+const expectedGeometry = ['cosine-side','cosine-angle','sine','triangle-area','distance','midpoint'];
 for (const course of ['aa-sl','aa-hl','ai-sl','ai-hl']) {
   const item = {kind:'generated'};
   const question = {course, calculator:false, level:3, paper:'P1',
@@ -17,28 +18,67 @@ for (const course of ['aa-sl','aa-hl','ai-sl','ai-hl']) {
   assert.deepEqual(ids({...test, tab:'worksheet'}),[]);
   assert.deepEqual(ids({...test, tab:'progress'}),[]);
   assert.deepEqual(ids({...test, course:'other'}),[]);
-  const fixtures = [
-    'SL1.2.nth-term','SL1.2.sum','SL1.3.nth-term','SL1.3.sum','SL3.2.cosine-rule-side',
-    'SL3.2.cosine-rule-angle','SL3.2.sine-rule','SL3.2.area-sine','SL3.4.arc-length',
-    'SL3.4.sector-area','SL3.1.distance-3d','SL3.1.midpoint-3d','SL2.7.discriminant',
-    'SL4.11.conditional-formula','SL4.8.binomial-in-context','SL5.6.product-rule',
-    'SL5.6.quotient-rule','SL5.6.chain-rule',
-  ];
-  assert.equal(ids({...test,question:{...question,skills:fixtures}}).length,18);
-  for(const [, ,tex] of forQuestion({...test,question:{...question,skills:fixtures}})) {
+  const fixtures=['SL3.2.cosine-rule-side','SL3.2.cosine-rule-angle','SL3.2.sine-rule','SL3.2.area-sine','SL3.1.distance-3d','SL3.1.midpoint-3d'];
+  assert.deepEqual(ids({...test,question:{...question,skills:fixtures}}),expectedGeometry);
+  for(const [, ,tex,,source] of forQuestion({...test,question:{...question,skills:fixtures}})) {
     assert.match(katex.renderToString(tex,{throwOnError:true}), /katex/);
+    assert.equal(source.family,course.slice(0,2));
+    assert.equal(source.pdfPage,7);
   }
   assert.deepEqual(ids({...test,question:{...question,skills:['SL3.2.some-other-skill'],stem:'Cosine rule'}}),[]);
+  assert.deepEqual(ids({...test,question:{...question,skills:['SL3.4.convert'],stem:'Arc length and sector area'}}),[]);
 }
 const engine = loadEngine();
 const courseData = JSON.parse(readFileSync(new URL('../assets/js/question-types.js', import.meta.url), 'utf8').match(/window.QB_TYPES = (.*);/)[1]);
 engine.useCatalogue(courseData);
+const opts=q=>({item:{kind:'generated'},question:q,course:q.course});
+const make=(course,generator,level,seed=1)=>engine.make({course,generator,level,seed});
+const specs=q=>forQuestion(opts(q));
+const all=new Map();
+const expectIds=(q,expected)=>{
+  const entries=specs(q);
+  assert.deepEqual(entries.map(row=>row[0]),expected,q.generator+' '+q.course);
+  for(const row of entries){
+    all.set(row[0],row);
+    assert.match(katex.renderToString(row[2],{throwOnError:true}),/katex/);
+  }
+  return entries;
+};
+for (const course of ['aa-sl','aa-hl','ai-sl','ai-hl']) {
+  expectIds(make(course,'t3-sine-cosine-rule/angle-cosine-rule/words',2), ['cosine-angle']);
+  const linked=expectIds(make(course,'t3-sine-cosine-rule/side-cosine-rule/equation',4),['cosine-side','triangle-area']);
+  assert.deepEqual(linked.map(x=>x[4].section),['SL 3.2','SL 3.2']);
+  expectIds(make(course,'t3-sine-cosine-rule/side-sine-rule/words',2),['sine']);
+  expectIds(make(course,'t3-bearings-elevation/angle-from-bearing/words',2),[]);
+  expectIds(make(course,'t3-bearings-elevation/two-leg-distance/words',4),['cosine-side','sine']);
+  expectIds(make(course,'t3-distance-midpoint/distance-2d/equation',1),['distance-plane']);
+  expectIds(make(course,'t3-distance-midpoint/distance-two-points/words',3),['midpoint','distance']);
+}
 for (const course of ['aa-sl', 'aa-hl']) {
-  const turn = engine.make({course, generator:'w4-t3-fraction-turn-to-degrees/result/words', level:0, seed:1});
-  assert.deepEqual(ids({item:{kind:'generated'}, question:turn, course}), [],
-    'A fraction-of-a-turn question about degrees needs no arc-length formula');
-  const sector = engine.make({course, generator:'t3-arc-sector/sector-area/equation', level:3, seed:1});
-  assert.deepEqual(ids({item:{kind:'generated'}, question:sector, course}), ['arc','sector']);
+  expectIds(make(course,'w4-t3-fraction-turn-to-degrees/result/words',0),[]);
+  const sector=expectIds(make(course,'t3-arc-sector/sector-area/equation',3),['arc','sector']);
+  assert.ok(sector.every(x=>x[3].includes('radians')&&x[4].section==='SL 3.4'));
+}
+for(const course of ['ai-sl','ai-hl']){
+  const sector=expectIds(make(course,'t3-ai-sector-degrees/area-and-perimeter/diagram',2),['sector-degrees','arc-degrees']);
+  assert.ok(sector.every(x=>x[2].includes('{360}')&&x[3].includes('degrees')&&x[4].pdfPage===7));
+}
+const radians=expectIds(make('ai-hl','t3-ai-radian-measure/arc-sector/diagram',2),['arc','sector']);
+assert.ok(radians.every(x=>!x[2].includes('{360}')&&x[3].includes('radians')&&x[4].section==='AHL 3.7'&&x[4].pdfPage===8));
+const variantKinds=new Set();
+for(let seed=1;seed<=25;seed++){
+  const q=make('ai-hl','t5-ai-derivative-rules/product-quotient/equation',3,seed);
+  const id=['lnx','xover'].includes(q.params.fam)?'quotient':'product';
+  variantKinds.add(id);
+  expectIds(q,[id]);
+}
+assert.equal(variantKinds.size,2);
+const changed=make('aa-sl','t3-sine-cosine-rule/side-cosine-rule/equation',4,19);
+assert.deepEqual(specs(changed),specs({...changed,parts:[{prompt:'Quadratic',answer:'do not copy',working:['do not copy']}]}));
+for(const course of ['aa-sl','aa-hl','ai-sl','ai-hl']){
+ const source=specs({course,skills:['SL4.8.binomial-in-context']})[0][4];
+ assert.deepEqual(source,{supplement:true},'The PMF is a useful reference but is not printed as an equation in the booklet.');
 }
 assert.doesNotMatch(readFileSync(new URL('../index.html',import.meta.url),'utf8'),/practice-formulas\.js/);
-console.log('Practice references: all four courses, 18 parseable formulas, both paper styles, no archive, real fallback, worksheet, or keyword inference.');
+assert.doesNotMatch(readFileSync(new URL('../assets/css/practice-formulas.css',import.meta.url),'utf8'),/overflow(?:-[xy])?:\s*auto/);
+console.log('Practice references: task ordering, both AI units, booklet provenance, multi-part and structural cases, no answer inference or formula scrollbar.');

@@ -29,9 +29,11 @@ The engine is plain JavaScript with no DOM access, no `Math.random()` and no net
 
 ## Relevant formulas
 
-Generated Practice can show a reference for a reviewed skill tag, independently of calculator permission. The formula registry in `assets/js/practice-formulas.js` maps exact skill IDs to the general equation and any essential convention; references never take values, worked steps, or answers from the current question. If there is no reviewed match, omit the control. Keep the formula booklet in navigation as the full reference. Real exam fallback/review, progress and worksheets never inherit this panel.
+Generated Practice can show general reference equations independently of calculator permission. The registry in `assets/js/practice-formulas.js` maps exact skill IDs and, where a tag covers several tasks, reviewed generator IDs to task-appropriate equations. A known structural variant can select the right rule, but the panel never copies variables with their generated values, worked steps, or answers. If there is no safe match, omit the control. Keep the formula booklet in navigation as the full reference. Real exam fallback/review, progress and worksheets never inherit this panel.
 
-On a wide desktop the formula reference docks to the left of the question, leaving the calculator on the right. Smaller layouts use an on-demand dialog. Closing it or switching questions does not change the student's answers. Add a tested exact tag when adding reference coverage; do not use a broad topic or a keyword match.
+Start with the first useful formula. Each reviewed additional formula has its own page, labelled as from the same booklet section or useful elsewhere in the question. Use the bundled booklets for provenance: AA 3.4 uses radians (printed p. 6); AI SL 3.4 uses degrees (printed p. 6), including for that shared topic in AI HL; AI HL 3.7 uses radians (printed p. 7). The general binomial probability formula is not printed in either booklet and is labelled separately. Pure angle questions, such as a fraction of a turn in degrees or interpreting bearings without distances, do not acquire an arc or triangle formula simply because of a broader tag.
+
+On a wide desktop the formula reference docks to the left of the question, leaving the calculator on the right. Smaller layouts use an on-demand dialog. Show one complete formula at a time, without an inner scrollbar. Closing it or switching questions does not change the student's answers. Add a tested exact tag or task when extending coverage; do not use broad topics or keyword inference.
 
 ## Courses
 
