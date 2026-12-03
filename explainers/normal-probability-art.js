@@ -2,7 +2,7 @@
  'use strict';
  const blue='#356c84',purple='#6f5495',muted='#706968',accent='#a55c19';
  function draw(type,image,{svg,trace,clamp,reduced}){
-   if(!['stats-normal-area','stats-normal-scale','stats-normal-forward','stats-normal-try','stats-normal-pause','stats-normal-reveal','stats-normal-summary'].includes(type))return null;
+   if(!['stats-standard-hook','stats-standard-pair','stats-standard-try','stats-standard-pause','stats-standard-reveal','stats-normal-area','stats-normal-scale','stats-normal-forward','stats-normal-try','stats-normal-pause','stats-normal-reveal','stats-normal-summary'].includes(type))return null;
    image.setAttribute('viewBox','0 0 220 124');
    const strokes=[],fades=[];
    const x=z=>110+28.6*z,y=z=>96-65*Math.exp(-z*z/2),xy=z=>[x(z),y(z)];
@@ -20,9 +20,42 @@
      const d='M'+x(a)+' 96L'+points(a,b)+'L'+x(b)+' 96Z';
      return show(svg('path',{d,fill:c,'fill-opacity':.28,'data-normal-area':id,'data-z-low':a,'data-z-high':b}),t);
    };
-   line([12,96],[208,96],muted,1,3,'axis');
-   path('M'+points(-3.4,3.4),blue,2,7,'bell');
-   if(type==='stats-normal-scale'){
+   if(type==='stats-standard-hook'){
+     const row=(base,z,t,label)=>{
+       const top=q=>base-31*Math.exp(-q*q/2);
+       line([18,base],[202,base],muted,t,1.8,label+'-axis');
+       path('M'+Array.from({length:47},(_,i)=>{const q=-3.2+i*6.4/46;return x(q)+' '+top(q);}).join('L'),blue,t+1,3,label+'-bell');
+       line([x(z),top(z)],[x(z),base],accent,t+4,2,label+'-score');
+       name([x(z),base+13],'70',accent,t+6,label+'-score');
+       if(z)name([110,base+13],'60',muted,t+6,label+'-mean');
+       name([37,base-10],label,muted,t+2,label);
+     };
+     row(46,0,1,'Test A');row(105,1,8,'Test B');
+   }else{
+    line([12,96],[208,96],muted,1,3,'axis');
+    path('M'+points(-3.4,3.4),blue,2,7,'bell');
+   }
+   if(type==='stats-standard-hook'){
+     // The two scores were drawn against separately centred scales above.
+   }else if(type==='stats-standard-pair'){
+     const a=window.NspireInverseNormal.quantile(.2),b=window.NspireInverseNormal.quantile(.9);
+     shade(-3.4,a,blue,10,'bakery-left');shade(b,3.4,accent,20,'bakery-right');
+     line(xy(a),[x(a),96],blue,11,3,'bakery-lower');
+     line(xy(b),[x(b),96],accent,21,3,'bakery-upper');
+     name([x(a),112],'120',blue,14,'bakery-lower');
+     name([x(b),112],'162',accent,24,'bakery-upper');
+     name([54,85],'20%',blue,15,'bakery-left');
+     name([174,85],'10%',accent,25,'bakery-right');
+   }else if(type.startsWith('stats-standard-')){
+     const z=window.NspireInverseNormal.quantile(.8),reveal=type==='stats-standard-reveal';
+     shade(z,3.4,accent,9,'standard-right');
+     if(reveal)shade(-3.4,z,blue,15,'standard-left');
+     line(xy(z),[x(z),96],accent,10,3,'standard-bound');
+     name([174,76],'20%',accent,13,'standard-right');
+     name([110,112],reveal?'0':'50',muted,12,'standard-centre');
+     name([x(z)+9,112],reveal?'z':'60',accent,13,'standard-bound');
+     if(reveal)name([79,76],'80%',blue,17,'standard-left');
+   }else if(type==='stats-normal-scale'){
      const marker=(z,v,c,at)=>{
        line(xy(z),[x(z),96],c,at,4,'marker-'+z);
        name([x(z),112],v,c,at+3,'label-'+z);

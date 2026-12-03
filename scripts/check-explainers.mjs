@@ -982,6 +982,17 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(Math.abs(bound.value-124.67280440427207)<1e-11);
  assert.equal(env.NspireInverseNormal.exerciseFrom(new URL(inverse.path,'https://localhost/explainers/').searchParams).linked,true);
  assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S10').codes),['4.9','4.9','4.9','4.9']);
+ const standard=lessons.S11.calculators.standard,z80=replay(standard);
+ assert.equal(z80.command,'invNorm(0.8,0,1)');
+ assert.ok(Math.abs(10/z80.value-11.881829498938899)<1e-10);
+ assert.equal(env.NspireInverseNormal.exerciseFrom(new URL(standard.path,'https://localhost/explainers/').searchParams).linked,true);
+ const lo=env.NspireInverseNormal.quantile(.2),hi=env.NspireInverseNormal.quantile(.9);
+ const spread=42/(hi-lo),centre=162-hi*spread;
+ assert.ok(Math.abs(spread-19.781715373076118)<1e-10);
+ assert.ok(Math.abs(centre-136.64871169447662)<1e-10);
+ assert.ok(Math.abs((120-centre)/spread-lo)<1e-12);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S11').codes),[['aa-sl','4.12'],['aa-hl','4.12']]);
+
 }
 
 const shell=read('assets/js/shell.js');
