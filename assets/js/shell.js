@@ -287,7 +287,7 @@
   window.QBLucky = Object.freeze({ register: registerLucky, randomIndex });
   if (window.parent === window && nav === 'calculator-skills' &&
       !/\/calculator-skills\/skills\.html$/.test(location.pathname) && !document.querySelector('[data-qb-lucky-guide]')) {
-    document.head.append(h('script', { src: base + 'calculator-skills/guide-lucky.js?v=recurring-loans-1', 'data-qb-lucky-guide': true }));
+    document.head.append(h('script', { src: base + 'calculator-skills/guide-lucky.js?v=scalar-logs-1', 'data-qb-lucky-guide': true }));
   }
   if (COURSE) COURSE.onChange(syncCourse);
 })();

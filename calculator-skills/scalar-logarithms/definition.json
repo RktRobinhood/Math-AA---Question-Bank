@@ -1,0 +1,234 @@
+{
+  "id": "SUP-SCALAR-LOGARITHMS",
+  "title": "Enter and check a logarithm",
+  "intro": "Use the TI-Nspire log template and verify the result using change of base. Evaluate log base 3 of 50 to 3 significant figures.",
+  "chapters": [
+    {
+      "id": "meaning",
+      "title": "Read the base"
+    },
+    {
+      "id": "common",
+      "title": "Enter a base-ten log"
+    },
+    {
+      "id": "direct",
+      "title": "Enter a different base"
+    },
+    {
+      "id": "compare",
+      "title": "Check with change of base"
+    },
+    {
+      "id": "round",
+      "title": "Round the result"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "meaning",
+      "spoken": "A logarithm asks which exponent gives the number. If you see log without a base, use base ten. L N means base e.",
+      "coach": "The base is the small number, not the argument.",
+      "end": 10,
+      "hold": 3,
+      "keys": []
+    },
+    {
+      "chapter": "common",
+      "spoken": "Press Control, then ten to the x. Type ten in the small box, move right, and enter zero point zero one in the argument. Enter gives negative two.",
+      "coach": "Ctrl → 10ˣ → 10 → Right → 0.01 → Enter.",
+      "end": 22,
+      "hold": 8,
+      "keys": [
+        {
+          "id": "common-0",
+          "key": "ctrl",
+          "label": "Ctrl",
+          "at": 0.0909
+        },
+        {
+          "id": "common-1",
+          "key": "tenpow",
+          "label": "10ˣ",
+          "at": 0.1818
+        },
+        {
+          "id": "common-2",
+          "key": "1",
+          "label": "1",
+          "at": 0.2727
+        },
+        {
+          "id": "common-3",
+          "key": "0",
+          "label": "0",
+          "at": 0.3636
+        },
+        {
+          "id": "common-4",
+          "key": "right",
+          "label": "Right",
+          "at": 0.4545
+        },
+        {
+          "id": "common-5",
+          "key": "0",
+          "label": "0",
+          "at": 0.5455
+        },
+        {
+          "id": "common-6",
+          "key": "dot",
+          "label": ".",
+          "at": 0.6364
+        },
+        {
+          "id": "common-7",
+          "key": "0",
+          "label": "0",
+          "at": 0.7273
+        },
+        {
+          "id": "common-8",
+          "key": "1",
+          "label": "1",
+          "at": 0.8182
+        },
+        {
+          "id": "common-9",
+          "key": "enter",
+          "label": "Enter",
+          "at": 0.9091
+        }
+      ]
+    },
+    {
+      "chapter": "direct",
+      "spoken": "Use the same template for log base three of fifty. Put three in the base box and fifty in the argument. The result is between three and four, since twenty-seven is below fifty and eighty-one is above it.",
+      "coach": "Use base 3 and argument 50. Check that the answer is between 3 and 4.",
+      "end": 35,
+      "hold": 7,
+      "keys": [
+        {
+          "id": "direct-0",
+          "key": "ctrl",
+          "label": "Ctrl",
+          "at": 0.125
+        },
+        {
+          "id": "direct-1",
+          "key": "tenpow",
+          "label": "10ˣ",
+          "at": 0.25
+        },
+        {
+          "id": "direct-2",
+          "key": "3",
+          "label": "3",
+          "at": 0.375
+        },
+        {
+          "id": "direct-3",
+          "key": "right",
+          "label": "Right",
+          "at": 0.5
+        },
+        {
+          "id": "direct-4",
+          "key": "5",
+          "label": "5",
+          "at": 0.625
+        },
+        {
+          "id": "direct-5",
+          "key": "0",
+          "label": "0",
+          "at": 0.75
+        },
+        {
+          "id": "direct-6",
+          "key": "enter",
+          "label": "Enter",
+          "at": 0.875
+        }
+      ]
+    },
+    {
+      "chapter": "compare",
+      "spoken": "Another way is natural log of fifty divided by natural log of three. Press Control, then e to the x, to get L N. Keep the original argument on top, and the original base below. Both methods agree.",
+      "coach": "ln(50) ÷ ln(3) gives the same answer.",
+      "end": 49,
+      "hold": 10,
+      "keys": [
+        {
+          "id": "compare-0",
+          "key": "ctrl",
+          "label": "Ctrl",
+          "at": 0.0909
+        },
+        {
+          "id": "compare-1",
+          "key": "exp",
+          "label": "eˣ",
+          "at": 0.1818
+        },
+        {
+          "id": "compare-2",
+          "key": "5",
+          "label": "5",
+          "at": 0.2727
+        },
+        {
+          "id": "compare-3",
+          "key": "0",
+          "label": "0",
+          "at": 0.3636
+        },
+        {
+          "id": "compare-4",
+          "key": "right",
+          "label": "Right",
+          "at": 0.4545
+        },
+        {
+          "id": "compare-5",
+          "key": "div",
+          "label": "÷",
+          "at": 0.5455
+        },
+        {
+          "id": "compare-6",
+          "key": "ctrl",
+          "label": "Ctrl",
+          "at": 0.6364
+        },
+        {
+          "id": "compare-7",
+          "key": "exp",
+          "label": "eˣ",
+          "at": 0.7273
+        },
+        {
+          "id": "compare-8",
+          "key": "3",
+          "label": "3",
+          "at": 0.8182
+        },
+        {
+          "id": "compare-9",
+          "key": "enter",
+          "label": "Enter",
+          "at": 0.9091
+        }
+      ]
+    },
+    {
+      "chapter": "round",
+      "spoken": "Keep all the calculator digits until the end. Three point five six is the answer to three significant figures.",
+      "coach": "Round only the final value: 3.56 to 3 s.f.",
+      "end": 57,
+      "hold": 3,
+      "keys": []
+    }
+  ]
+}
