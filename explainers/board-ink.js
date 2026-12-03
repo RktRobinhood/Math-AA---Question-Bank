@@ -205,10 +205,11 @@
      const sign=label(110,24,'4 × 10⁰','exp-scale-label'), cursor=svg('circle',{cx:110,cy:70,r:5,class:'exp-orbit-electron'});image.append(cursor);
      let previous='';
      return seconds=>{
-       axisInk.draw(motion.matches?1:clamp((seconds-7)/3.2));
-       for(const n of [...ticks,sign,cursor])n.style.visibility=motion.matches||seconds>=10?'visible':'hidden';
-       const key=seconds>=21?'minus':seconds>=15?'plus':'base', from=key==='minus'?190:110, to=key==='plus'?190:key==='minus'?31:110;
-       const start=key==='minus'?21:15, f=motion.matches?1:clamp((seconds-start)/2.4);
+       // Timed to the N01-02 narration: "think of the power" 9.4 s, "zoom" 10.6, "positive" 12.0, "negative" 14.9.
+       axisInk.draw(motion.matches?1:clamp((seconds-9.4)/1.2));
+       for(const n of [...ticks,sign,cursor])n.style.visibility=motion.matches||seconds>=10.6?'visible':'hidden';
+       const key=seconds>=14.9?'minus':seconds>=12?'plus':'base', from=key==='minus'?190:110, to=key==='plus'?190:key==='minus'?31:110;
+       const start=key==='minus'?14.9:12, f=motion.matches?1:clamp((seconds-start)/2.4);
        cursor.setAttribute('cx',(from+(to-from)*f).toFixed(2));
        if(key!==previous){sign.textContent={base:'4 × 10⁰',minus:'4 × 10⁻¹',plus:'4 × 10¹'}[key];previous=key;}
      };

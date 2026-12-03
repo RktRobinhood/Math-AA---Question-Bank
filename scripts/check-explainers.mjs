@@ -45,7 +45,7 @@ for(const symbol of ['×','−','=','≤','∈','ℤ','fraction-bar'])
  assert.ok(env.ExplainerPenStrokes.has(symbol));
 assert.match(read('explainers/index.html'),/pen-strokes\.js[^\n]*board-ink\.js/);
 assert.match(read('explainers/index.html'),/id="exp-timeline"[\s\S]*id="exp-seek"[\s\S]*id="exp-chapters"[\s\S]*id="exp-play"/);
-assert.equal(n.duration,347);
+assert.equal(n.duration,233.7);
 assert.equal(n.beats.length,9);
 assert.equal(n.board,'pen');
 for(const [i,b] of n.beats.entries()){
