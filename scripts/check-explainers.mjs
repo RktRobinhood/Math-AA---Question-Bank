@@ -216,6 +216,14 @@ for(const [id,value,field] of [['loan','-1347.36',3],['balance','-179707.26',4],
 }
 assert.equal(loan.beats.filter(b=>typeof b.calculator==='string').length,3);
 const {ExplainerPolynomialReplay:poly}=await import('../explainers/polynomial-replay.mjs');
+const standalonePoly=JSON.parse(read('calculator-skills/polynomial-roots/definition.json'));
+const polyKeys=keys=>keys.reduce(poly.step,poly.initial());
+const taughtPoly=polyKeys(standalonePoly.beats.flatMap(beat=>beat.keys.map(action=>action.key)));
+assert.equal(taughtPoly.page,'result');
+assert.deepEqual(taughtPoly.values,['1','0','-7','-6']);
+assert.deepEqual(taughtPoly.roots,[-2,-1,3]);
+const tryPoly=polyKeys(['menu','3','3','1','2','enter','2','tab','neg','5','tab','neg','3','enter','enter']);
+assert.deepEqual(tryPoly.roots,[-.5,3]);
 const systems=lessons.N12;
 assert.equal(systems.beats.filter(b=>b.spoken).length,7);
 assert.equal(systems.beats.filter(b=>b.challenge).length,1);
