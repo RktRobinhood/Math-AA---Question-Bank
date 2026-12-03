@@ -95,3 +95,30 @@ details[open]>.exp-syllabus-summary>.exp-syllabus-chevron,
   #exp-collection-results .qtbl td.num{text-align:right}
   #exp-collection-results .qtbl tr:last-child td{border-bottom:0}
 }
+
+/* Checkbox selects a scope; the adjacent title still opens its original route. */
+.exp-syllabus-selection{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:0 var(--s3) var(--s2)}
+.exp-syllabus-selection .btn{min-height:36px;font-size:var(--fs-xs);padding:4px 8px}
+.exp-syllabus-topic>summary{grid-template-columns:10px auto minmax(0,1fr) auto 34px;padding-inline-end:4px}
+.exp-syllabus-leaf{display:grid;grid-template-columns:minmax(0,1fr) 38px;align-items:center;border-top:1px solid var(--line);background:var(--sunk)}
+.exp-syllabus-leaf>.exp-syllabus-subtopic{border:0;min-width:0}
+.exp-syllabus-check{display:grid;place-items:center;min-height:38px;cursor:pointer}
+.exp-syllabus-check input{appearance:auto;width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.exp-syllabus-check:focus-within{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+/* Real, labelled view links keep working as normal navigation if the click handler is unavailable. */
+.exp-collection-head .vt{position:relative;display:flex}
+.exp-collection-head .vt a{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;min-height:36px;text-decoration:none;color:var(--muted);font-size:var(--fs-sm);font-weight:600;white-space:nowrap}
+.exp-collection-head .vt a.on{background:var(--ink);color:var(--surface)}
+.exp-collection-head .vt a:focus-visible{outline-offset:-3px}
+#exp-collection-results a[data-lesson]{scroll-margin-block-start:calc(var(--top-h) + var(--s4))}
+.exp-results-empty{color:var(--muted);padding:var(--s3) 0}
+.exp-lesson-sequence{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:var(--s2)}
+.exp-sequence-steps{display:flex;gap:6px;align-items:center;font-size:var(--fs-xs)}
+.exp-lesson-sequence .btn{font-size:var(--fs-xs);white-space:nowrap;min-height:34px}
+.exp-lesson-sequence a[aria-disabled=true]{opacity:.38;cursor:default}
+@media(max-width:860px){
+ .exp-syllabus-check,.exp-syllabus-selection .btn{min-height:44px}
+ .exp-syllabus-topic>summary{grid-template-columns:10px auto minmax(0,1fr) auto 44px}
+ .exp-syllabus-leaf{grid-template-columns:minmax(0,1fr) 44px}
+ .exp-collection-head .vt a,.exp-lesson-sequence .btn{min-height:44px}
+}
