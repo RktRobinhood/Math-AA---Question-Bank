@@ -1138,6 +1138,21 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  }
 }
 
+{
+ runInNewContext(read('calculator-skills/poisson/math.js'),env,{filename:'poisson/math.js'});
+ runInNewContext(read('explainers/poisson-command-replay.js'),env,{filename:'poisson-command-replay.js'});
+ const m=env.CT42Math,r=env.ExplainerPoissonCommand,l=lessons.S21;
+ const expected={cdf:['1−poissCdf(4,0,2)',1-13*Math.exp(-4)],pdf:['poissPdf(3.2,4)',Math.exp(-3.2)*3.2**4/24]};
+ for(const [key,cfg] of Object.entries(l.calculators)){
+   const state=cfg.replay.reduce((old,[,key])=>r.press(old,key),r.start());
+   assert.equal(state.result.expression,expected[key][0]);
+   assert.ok(Math.abs(state.result.value-expected[key][1])<1e-14);
+   const p=new URL(cfg.path,'https://localhost/explainers/').searchParams;
+   assert.ok(Math.abs(m.event(Number(p.get('lambda')),p.get('event'),Number(p.get('a')))-state.result.value)<1e-14);
+ }
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S21').codes),[['ai-hl','4.17']]);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
