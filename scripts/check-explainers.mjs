@@ -1171,6 +1171,29 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S22').codes),[['ai-hl','4.18']]);
 }
 
+{
+ const test={window:null,URL,URLSearchParams};test.window=test;
+ runInNewContext(read('calculator-skills/markov-chains/model.js'),test);
+ runInNewContext(read('explainers/markov-art.js'),test);
+ const M=test.ExplainerMarkovModel,S=lessons.S23,T=M.worked.transition;
+ assert.equal(M.KIND,24);
+ const result={week2:[2,0.7,0.3],week10:[10,0.600390625,0.399609375]};
+ for(const [key,cfg] of Object.entries(S.calculators)){
+  const [n,x,y]=result[key],setup=cfg.prefilled?{...M.start(),vars:{t:T,s:[[1],[0]]}}:M.start();
+  const state=cfg.replay.reduce((old,[,key])=>M.press(old,key),setup);
+  const last=state.history.at(-1),q=M.request(new URL(cfg.path,'https://localhost/explainers/').searchParams);
+  assert.equal(state.error,'');
+  assert.equal(last.kind,'prediction');assert.equal(last.k,n);
+  assert.ok(Math.abs(last.result[0][0]-x)<1e-14 && Math.abs(last.result[1][0]-y)<1e-14);
+  assert.equal(q.error,'');assert.equal(M.matches(last,q.target),true);
+ }
+ assert.equal(JSON.stringify(M.stationary(T)),'[[3,5],[2,5]]');
+ for(const p of [0,0.2,0.6,1]) for(const n of [0,1,2,10,20])
+  assert.ok(Math.abs(M.predict(T,[p,1-p],n)[0]-(0.6+(p-0.6)*0.5**n))<1e-14);
+ assert.equal(S.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'S23-05');
+ assert.equal(catalogue.find(c=>c.id==='S23').codes['ai-hl'][0],'4.19');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
