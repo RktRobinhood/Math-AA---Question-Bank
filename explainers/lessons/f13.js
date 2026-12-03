@@ -1,0 +1,28 @@
+window.QB_EXPLAINERS.lessons.F13={
+ title:'Polynomials: factors, remainders and roots',duration:312,board:'pen',
+ audio:{status:'pending',clipDirectory:'audio/f13/',clips:{}},
+ beats:[
+  {id:'F13-01',at:0,voiceEnd:25,name:'Get a remainder without long division',heading:'One substitution is enough.',mark:'HOOK',
+   visual:'poly-remainder',diagramEnd:18,write:[[8,13]],lines:[['m','P(x)=(x-a)Q(x)+R']],
+   spoken:'You can get the remainder without doing the long division. When you divide by x minus a, the quotient is multiplied by x minus a. Substitute x equals a and that whole term vanishes. The only thing left is the remainder, so P of a gives it to you.'},
+  {id:'F13-02',at:37,voiceEnd:82,name:'Connect factors and roots to coefficients',heading:'Match the coefficients.',mark:'METHOD',
+   visual:'poly-pairs',diagramEnd:22,write:[[4,10],[16,11],[30,11],[43,11]],
+   lines:[['m','Ax^3+Bx^2+Cx+D'],['m','\\alpha+\\beta+\\gamma=-\\dfrac BA'],['m','\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=\\dfrac CA'],['m','\\alpha\\beta\\gamma=-\\dfrac DA']],
+   spoken:'For a cubic, call the roots alpha, beta and gamma. Factor as A times x minus each root. To make x squared, choose one of the negative roots and two x terms: that gives minus the sum of the roots. To make x, choose two of the negative roots: that gives the three positive pair products. Choosing all three negative roots gives minus the product.'},
+  {id:'F13-03',at:99,voiceEnd:149,name:'Worked example: build two equations',heading:'Use each clue once.',mark:'WORKED EXAMPLE',
+   write:[[3,10],[15,11],[28,11],[41,11]],
+   lines:[['m','P(x)=2x^3+ax^2-5x+b'],['m','P(1)=4\\ \\Rightarrow\\ a+b=7'],['m','P(-2)=0\\ \\Rightarrow\\ 4a+b=6'],['m','3a=-1\\quad\\Rightarrow\\quad a=-\\dfrac13,\\ b=\\dfrac{22}{3}']],
+   spoken:'Dividing by x minus one leaves a remainder of four. Substitute one: two plus a minus five plus b equals four, so a plus b is seven. The factor x plus two means P of negative two is zero. That gives negative sixteen plus four a plus ten plus b equals zero, so four a plus b is six. Subtract the equations and three a is negative one. This gives a equals negative one third and b equals twenty-two thirds.'},
+  {id:'F13-04',at:165,voiceEnd:189,name:'Your turn: find sum and product',heading:'Which coefficient can you ignore?',mark:'YOUR TURN',
+   write:[[8,13]],lines:[['m','2x^3-6x^2+kx-10=0']],
+   spoken:'Find the sum and the product of the three roots of this cubic, without solving it. Which coefficient can you ignore for those two quantities? Remember that the leading coefficient is two, not one.'},
+  {id:'F13-05',at:201,voiceEnd:201,name:'Think',heading:'Use the leading coefficient.',mark:'PAUSE & SOLVE',
+   write:[[0,1]],lines:[['m','2x^3-6x^2+kx-10=0']],hint:'Compare the quadratic and constant coefficients.',challenge:true,spoken:''},
+  {id:'F13-06',at:241,voiceEnd:277,name:'Reveal: the pairwise sum is different',heading:'The unknown belongs to the pairwise sum.',mark:'SOLUTION',
+   visual:'poly-pairs',diagramEnd:22,write:[[4,10],[17,10],[30,10]],
+   lines:[['m','\\alpha+\\beta+\\gamma=-\\dfrac{-6}{2}=3'],['m','\\alpha\\beta\\gamma=-\\dfrac{-10}{2}=5'],['m','\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=\\dfrac k2']],
+   spoken:'The sum is negative negative six divided by two, which is three. The product is negative negative ten divided by two, which is five. The unknown k would control the sum of the three pairwise products. It has no effect on the two quantities we were asked for.'},
+  {id:'F13-07',at:289,voiceEnd:304,name:'Takeaway: use the clue you have',heading:'No long division. No root-finding.',mark:'KEEP THIS',
+   write:[[3,9],[13,7]],lines:[['t','Remainder: substitute. Factor: get zero.'],['t','Root relationships: match coefficients.']],
+   spoken:'For a remainder, substitute. For a factor, look for a zero remainder. For root relationships, match coefficients. None of those steps needs you to solve the cubic.'}
+ ]};
