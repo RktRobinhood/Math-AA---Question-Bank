@@ -31,6 +31,7 @@
    }
    if(key==='trig')return {...s,trigPalette:0};
    if(s.ctrl&&key==='neg')return insert('Ans');
+   if(s.ctrl&&key==='square')return insert('√()',1);
    return M.pressed(s,key);
  };
  window.ExplainerTrigPaletteKey=trigPaletteKey;

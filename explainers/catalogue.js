@@ -41,5 +41,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'F17',title:'Logistic, half-life and log-linear models',topic:'Functions',codes:{'ai-hl':['2.9','2.10']}},
  {id:'G01',title:'Three-dimensional distance, midpoints and solids',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.1','aa-hl':'3.1','ai-sl':'3.1','ai-hl':'3.1'}},
  {id:'G02',title:'Right triangles, sine rule, cosine rule and area',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.2','aa-hl':'3.2','ai-sl':'3.2','ai-hl':'3.2'}},
- {id:'G03',title:'The ambiguous sine-rule case',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.2','aa-hl':'3.2','ai-hl':'3.8'}}
+ {id:'G03',title:'The ambiguous sine-rule case',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.2','aa-hl':'3.2','ai-hl':'3.8'}},
+ {id:'G04',title:'Bearings, elevation and three-dimensional trigonometry',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.3','aa-hl':'3.3','ai-sl':'3.3','ai-hl':'3.3'}}
 ], lessons:{}};

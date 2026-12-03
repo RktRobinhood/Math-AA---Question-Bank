@@ -745,6 +745,30 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(Math.abs(state.rows[2].value-(b.obtuse+B))<1e-12);
 }
 
+// G04: bearings use the same local north; elevation uses the level ground projection.
+{
+ const rad=Math.PI/180,reverse=(65+180)%360,included=reverse-140;
+ assert.equal(reverse,245);assert.equal(included,105);
+ const leg=(b,d)=>[d*Math.sin(b*rad),d*Math.cos(b*rad)];
+ const u=leg(65,18),v=leg(140,24);
+ const direct=Math.hypot(u[0]+v[0],u[1]+v[1]);
+ assert.ok(Math.abs(direct-Math.sqrt(18**2+24**2-2*18*24*Math.cos(included*rad)))<1e-12);
+ assert.equal(direct.toFixed(1),'33.5');
+ const ground=Math.hypot(20,12),elevation=Math.atan(15/ground)/rad;
+ assert.ok(Math.abs(ground-Math.sqrt(544))<1e-12);assert.equal(elevation.toFixed(1),'32.7');
+ const lesson=lessons.G04,code=catalogue.find(c=>c.id==='G04').codes;
+ assert.deepEqual(Object.keys(code),['aa-sl','aa-hl','ai-sl','ai-hl']);
+ assert.ok(Object.values(code).every(s=>s==='3.3'));
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G04-05');
+ assert.equal(lesson.beats.find(x=>x.challenge).id,'G04-05');
+ const config=lesson.calculator;
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ const native=env.CT01Math;let state=native.pristine();
+ for(const [,key] of config.replay)state=env.ExplainerTrigPaletteKey(native,state,key);
+ assert.equal(state.error,'');assert.equal(state.rows[0].text,'tan⁻¹(15/√(544))');
+ assert.ok(Math.abs(state.rows[0].value-elevation)<1e-12);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

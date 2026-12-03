@@ -1,0 +1,129 @@
+WEBVTT
+
+G04-01-1
+00:00:00.000 --> 00:00:06.500
+A ship’s bearing tells you its direction from north, not the interior
+
+G04-01-2
+00:00:06.500 --> 00:00:13.000
+angle of the triangle you happen to draw. And a flagpole problem
+
+G04-01-3
+00:00:13.000 --> 00:00:19.500
+can hide a right triangle in three dimensions. In both cases the
+
+G04-01-4
+00:00:19.500 --> 00:00:26.000
+challenge is translating the story into the right picture.
+
+G04-02-1
+00:00:32.000 --> 00:00:38.400
+Bearings are clockwise from north, written as three digits. Draw a north
+
+G04-02-2
+00:00:38.400 --> 00:00:44.800
+arrow at every relevant point. Reverse a bearing by adding or subtracting
+
+G04-02-3
+00:00:44.800 --> 00:00:51.200
+one hundred and eighty degrees. Elevation and depression are measured from a
+
+G04-02-4
+00:00:51.200 --> 00:00:57.600
+horizontal line of sight. For a spatial problem, extract the flat vertical
+
+G04-02-5
+00:00:57.600 --> 00:01:04.000
+or horizontal triangle containing the required angle.
+
+G04-03-1
+00:01:15.000 --> 00:01:21.667
+A ship sails eighteen kilometres from P on bearing zero six five
+
+G04-03-2
+00:01:21.667 --> 00:01:28.333
+to Q, then twenty-four kilometres from Q on bearing one four zero
+
+G04-03-3
+00:01:28.333 --> 00:01:35.000
+to R. From Q back to P the bearing is two four
+
+G04-03-4
+00:01:35.000 --> 00:01:41.667
+five. The smaller difference between bearings two four five and one four
+
+G04-03-5
+00:01:41.667 --> 00:01:48.333
+zero is one hundred and five degrees. That is angle PQR. Apply
+
+G04-03-6
+00:01:48.333 --> 00:01:55.000
+cosine rule to the two known sides and included angle.
+
+G04-04-1
+00:02:07.000 --> 00:02:13.000
+A fifteen-metre flagpole stands at one corner of a twenty by twelve
+
+G04-04-2
+00:02:13.000 --> 00:02:19.000
+metre rectangular field. Find the angle of elevation from the opposite corner.
+
+G04-04-3
+00:02:19.000 --> 00:02:25.000
+First locate the horizontal ground distance to the base of the pole,
+
+G04-04-4
+00:02:25.000 --> 00:02:31.000
+not the distance to the top.
+
+G04-06-1
+00:03:19.000 --> 00:03:24.833
+The ground diagonal is square root of twenty squared plus twelve squared,
+
+G04-06-2
+00:03:24.833 --> 00:03:30.667
+or square root five hundred and forty-four. Now extract a vertical triangle:
+
+G04-06-3
+00:03:30.667 --> 00:03:36.500
+opposite side fifteen, adjacent side that ground diagonal. Tangent theta equals fifteen
+
+G04-06-4
+00:03:36.500 --> 00:03:42.333
+over root five hundred and forty-four. Inverse tangent gives approximately thirty-two point
+
+G04-06-5
+00:03:42.333 --> 00:03:48.167
+seven degrees. The angle is measured from the ground, not from the
+
+G04-06-6
+00:03:48.167 --> 00:03:54.000
+pole.
+
+G04-07-1
+00:04:06.000 --> 00:04:12.200
+In degree mode enter inverse tangent of fifteen divided by square root
+
+G04-07-2
+00:04:12.200 --> 00:04:18.400
+of five hundred and forty-four. Keep the radical inside the expression to
+
+G04-07-3
+00:04:18.400 --> 00:04:24.600
+avoid rounding too early. If working with bearings, compute the interior angle
+
+G04-07-4
+00:04:24.600 --> 00:04:30.800
+first, then use the cosine rule. The calculator does not convert bearings
+
+G04-07-5
+00:04:30.800 --> 00:04:37.000
+to triangle angles for you.
+
+G04-08-1
+00:04:47.000 --> 00:04:54.000
+Draw north, identify the angle, or extract the relevant plane. Most errors
+
+G04-08-2
+00:04:54.000 --> 00:05:01.000
+in these problems happen in the diagram before the calculation begins.

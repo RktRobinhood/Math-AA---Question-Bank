@@ -98,6 +98,8 @@
    if(triangleRules)return triangleRules;
    const ambiguousTriangle=window.ExplainerAmbiguousTriangleArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(ambiguousTriangle)return ambiguousTriangle;
+   const bearings=window.ExplainerBearingsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(bearings)return bearings;
    const polynomialRoots=window.ExplainerPolynomialRootsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(polynomialRoots)return polynomialRoots;
    const sinusoid=window.ExplainerSinusoidArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
