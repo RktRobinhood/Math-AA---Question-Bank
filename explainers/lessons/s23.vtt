@@ -1,0 +1,169 @@
+WEBVTT
+
+S23-01-1
+00:00:00.000 --> 00:00:06.500
+Imagine everyone in town starts the week drinking coffee. Some try tea
+
+S23-01-2
+00:00:06.500 --> 00:00:13.000
+next week. After that, some switch back. A Markov chain tracks those
+
+S23-01-3
+00:00:13.000 --> 00:00:19.500
+changes. The surprise is that the town can settle into a steady
+
+S23-01-4
+00:00:19.500 --> 00:00:26.000
+coffee-to-tea split even while individual people keep changing their minds.
+
+S23-02-1
+00:00:34.000 --> 00:00:40.571
+We write the proportions as a column. Then each column of the
+
+S23-02-2
+00:00:40.571 --> 00:00:47.143
+transition matrix is one starting state, and each row is a destination.
+
+S23-02-3
+00:00:47.143 --> 00:00:53.714
+Each column sums to one. Multiply on the left by T for
+
+S23-02-4
+00:00:53.714 --> 00:01:00.286
+one step. Repeat n times and you get T to the n
+
+S23-02-5
+00:01:00.286 --> 00:01:06.857
+times the starting column. A steady state is a column that T
+
+S23-02-6
+00:01:06.857 --> 00:01:13.429
+leaves unchanged. Its entries still sum to one. A steady state can
+
+S23-02-7
+00:01:13.429 --> 00:01:20.000
+exist without every starting column converging to it.
+
+S23-03-1
+00:01:32.000 --> 00:01:38.714
+Coffee is first in both lists. Eighty percent of coffee drinkers stay
+
+S23-03-2
+00:01:38.714 --> 00:01:45.429
+with coffee. The other twenty percent switch to tea. Thirty percent of
+
+S23-03-3
+00:01:45.429 --> 00:01:52.143
+tea drinkers switch to coffee and seventy percent stay with tea. If
+
+S23-03-4
+00:01:52.143 --> 00:01:58.857
+everyone starts with coffee, week one is the first column of T:
+
+S23-03-5
+00:01:58.857 --> 00:02:05.571
+point eight and point two. In week two, coffee gets point eight
+
+S23-03-6
+00:02:05.571 --> 00:02:12.286
+times the current coffee share, plus point three times the current tea
+
+S23-03-7
+00:02:12.286 --> 00:02:19.000
+share. That is point seven; tea is point three.
+
+S23-04-1
+00:02:31.000 --> 00:02:36.000
+What percentage drink coffee at steady state? Call the current coffee share
+
+S23-04-2
+00:02:36.000 --> 00:02:41.000
+c and the tea share one minus c. The next coffee share
+
+S23-04-3
+00:02:41.000 --> 00:02:46.000
+has two contributions. Write them down and set their sum equal to
+
+S23-04-4
+00:02:46.000 --> 00:02:51.000
+c.
+
+S23-06-1
+00:03:40.000 --> 00:03:46.286
+The next coffee share is point eight c plus point three times
+
+S23-06-2
+00:03:46.286 --> 00:03:52.571
+one minus c. Set it equal to c and simplify. That leaves
+
+S23-06-3
+00:03:52.571 --> 00:03:58.857
+point five c equals point three, so c is point six and
+
+S23-06-4
+00:03:58.857 --> 00:04:05.143
+tea gets point four. Multiply the resulting column by T once to
+
+S23-06-5
+00:04:05.143 --> 00:04:11.429
+check that it stays put. Look what happens from opposite starts: both
+
+S23-06-6
+00:04:11.429 --> 00:04:17.714
+approach sixty percent, though one comes down to it and the other
+
+S23-06-7
+00:04:17.714 --> 00:04:24.000
+rises.
+
+S23-07-1
+00:04:37.000 --> 00:04:43.167
+On a Calculator page, use the matrix template to store t as
+
+S23-07-2
+00:04:43.167 --> 00:04:49.333
+a two-by-two matrix. Put point eight and point three across the top
+
+S23-07-3
+00:04:49.333 --> 00:04:55.500
+row, then point two and point seven. Store s as a two-by-one
+
+S23-07-4
+00:04:55.500 --> 00:05:01.667
+column, with one above zero. Type t squared, press right to leave
+
+S23-07-5
+00:05:01.667 --> 00:05:07.833
+the exponent, multiply by s and press Enter. The display confirms our
+
+S23-07-6
+00:05:07.833 --> 00:05:14.000
+two-week prediction.
+
+S23-08-1
+00:05:24.000 --> 00:05:28.000
+Keep the stored matrix and starting column, but change the exponent to
+
+S23-08-2
+00:05:28.000 --> 00:05:32.000
+ten. The coffee share is now very close to point six. This
+
+S23-08-3
+00:05:32.000 --> 00:05:36.000
+is still a finite prediction. The exact steady state came from the
+
+S23-08-4
+00:05:36.000 --> 00:05:40.000
+equation, not a big exponent.
+
+S23-09-1
+00:05:46.000 --> 00:05:49.667
+State your convention. Use a power of T for a finite prediction
+
+S23-09-2
+00:05:49.667 --> 00:05:53.333
+and solve the fixed-point equation for a steady state. Unchanged proportions do
+
+S23-09-3
+00:05:53.333 --> 00:05:57.000
+not mean unchanged people.

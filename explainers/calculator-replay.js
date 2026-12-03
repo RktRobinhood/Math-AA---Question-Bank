@@ -37,8 +37,8 @@
  window.ExplainerTrigPaletteKey=trigPaletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const poisson=cfg.kind==='poisson-command',PC=window.ExplainerPoissonCommand,confidenceInterval=cfg.kind==='confidence-intervals',densityIntegral=cfg.kind==='density-integral',tTest=cfg.kind==='two-sample-t-test',goodnessOfFit=cfg.kind==='chi-square-goodness-of-fit',chiSquare=cfg.kind==='chi-square-independence',dist=cfg.kind==='binomial-distribution'||cfg.kind==='normal-distribution',regression=cfg.kind==='linear-regression',stats=cfg.kind==='one-variable-stats',linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum||densityIntegral, matrixDiagonal=cfg.kind==='matrix-diagonal', matrixTransform=cfg.kind==='matrix-transform', matrixAdjacency=cfg.kind==='matrix-adjacency', matrix=cfg.kind==='matrix'||matrixDiagonal||matrixTransform||matrixAdjacency,
-     M=(confidenceInterval?window.CT49:tTest?window.CT46:goodnessOfFit?window.CT48:chiSquare?window.CT47:regression?window.CT31:stats?window.CT29:finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
+   const poisson=cfg.kind==='poisson-command',PC=window.ExplainerPoissonCommand,confidenceInterval=cfg.kind==='confidence-intervals',densityIntegral=cfg.kind==='density-integral',tTest=cfg.kind==='two-sample-t-test',goodnessOfFit=cfg.kind==='chi-square-goodness-of-fit',chiSquare=cfg.kind==='chi-square-independence',dist=cfg.kind==='binomial-distribution'||cfg.kind==='normal-distribution',regression=cfg.kind==='linear-regression',stats=cfg.kind==='one-variable-stats',linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum||densityIntegral, matrixDiagonal=cfg.kind==='matrix-diagonal', matrixTransform=cfg.kind==='matrix-transform', matrixAdjacency=cfg.kind==='matrix-adjacency', markov=cfg.kind==='markov-chain', matrix=cfg.kind==='matrix'||markov||matrixDiagonal||matrixTransform||matrixAdjacency,
+     M=(confidenceInterval?window.CT49:tTest?window.CT46:goodnessOfFit?window.CT48:chiSquare?window.CT47:regression?window.CT31:stats?window.CT29:finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:markov?window.ExplainerMarkovModel:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    if(cfg.rootTemplate)panel.dataset.rootTemplate='true';
    if(cfg.trigPalette)panel.dataset.trigPalette='true';
@@ -86,7 +86,7 @@
      link.addEventListener('click',onLeave);guide.append(row);
    }
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=densityIntegral?window.ExplainerDensityIntegral:minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,DR=window.ExplainerDistributionReplay,frames=[poisson?PC.start():tTest||confidenceInterval?M.start():goodnessOfFit?M.start({obs:cfg.obs}):chiSquare?M.press(M.prefill(cfg.counts),'enter'):dist?DR.initial(cfg):regression?M.init(cfg):stats?M.create({values:cfg.values,freq:cfg.freq}):graph?TR.initial(cfg):matrixTransform?window.ExplainerMatrixTransformReplay.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=densityIntegral?window.ExplainerDensityIntegral:minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,DR=window.ExplainerDistributionReplay,frames=[poisson?PC.start():tTest||confidenceInterval?M.start():goodnessOfFit?M.start({obs:cfg.obs}):chiSquare?M.press(M.prefill(cfg.counts),'enter'):dist?DR.initial(cfg):regression?M.init(cfg):stats?M.create({values:cfg.values,freq:cfg.freq}):graph?TR.initial(cfg):matrixTransform?window.ExplainerMatrixTransformReplay.initial(cfg):markov&&cfg.prefilled?{...M.start(),vars:{t:M.worked.transition,s:[[1],[0]]}}:matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.rootTemplate?(s,k)=>rootTemplateKey(M,s,k):cfg.trigPalette?(s,k)=>trigPaletteKey(M,s,k,cfg.angleMode):cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
    cfg.replay.forEach(([,key])=>frames.push((poisson?PC.press:tTest||confidenceInterval||goodnessOfFit||chiSquare?M.press:dist?DR.step:regression?M.press:stats?M.press:graph?TR.step:matrixAdjacency?window.ExplainerAdjacencyReplay.step:matrixTransform?window.ExplainerMatrixTransformReplay.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
@@ -312,7 +312,15 @@
      }
      if(matrix){
        const box=el('div','exp-lin-system');
-       const pretty=v=>String(v).replaceAll('-', '−');
+       const pretty=v=>String(markov&&typeof v==='number'?Number(v.toPrecision(6)):v).replaceAll('-', '−');
+       const expression=value=>{
+         const [lead,exp,tail]=/^(.*)\^(\d*)(.*)$/.exec(value)?.slice(1)??[];
+         if(markov&&lead!==undefined){
+           const row=el('div','',lead);
+           row.append(el('sup','',exp),document.createTextNode(tail));return row;
+         }
+         return el('div','',pretty(value).replace('^−1','⁻¹'));
+       };
        const grid=(rows,highlight=-1)=>{
          const shape=el('div','exp-matrix-cells');
          shape.style.gridTemplateColumns='repeat('+rows[0].length+',minmax(1.05em,auto))';
@@ -334,10 +342,11 @@
          const n=Number(s.dim[1]);
          box.append(el('div','',s.input),grid(Array.from({length:Number(s.dim[0])},(_,i)=>s.cells.slice(i*n,(i+1)*n)),s.cell));
        } else {
-         if(s.input||!s.history.length)box.append(el('div','',pretty(s.input).replace('^−1','⁻¹')));
+         if(s.input||!s.history.length)box.append(expression(s.input));
          else{
            const last=s.history.at(-1),value=last.kind==='determinant-scalar'?el('div','exp-lin-result',pretty(last.result)):grid(last.result,last.kind==='adjacency-square'?0:-1);
-           box.append(el('div','',pretty(last.name).replace('^−1','⁻¹')),value);
+           box.append(expression(last.name),value);
+           if(markov&&last.kind==='prediction')value.dataset.markovResult=String(last.k);
            if(['inverse','diagonal'].includes(last.kind))value.classList.add('exp-matrix-result');
          }
        }
