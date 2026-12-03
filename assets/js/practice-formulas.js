@@ -46,6 +46,15 @@
   // Exact generated task overrides: some generators share a broad situation's tags,
   // and a tag can describe a later part rather than the first applicable formula.
   const taskOrder=new Map(Object.entries({
+    // A term and a total are different targets even when both carry the same tag.
+    't1-arithmetic-sequence/two-omitted-records-with-gap/words':['arith-sum','arith-term'],
+    't1-arithmetic-sequence/n-from-term/equation':['arith-term','arith-sum'],
+    't1-arithmetic-sequence/d-from-two-terms/equation':['arith-term','arith-sum'],
+    't1-arithmetic-in-context/first-total-past/words':['arith-term','arith-sum'],
+    't1-arithmetic-sequence/n-from-sum/notation':['arith-sum','arith-term'],
+    't1-scale-alternating-geometric/negative-ratio-from-odd-gap/equation':['geo-term','geo-sum'],
+    // A supplied sum function is differenced; a generic arithmetic term formula does not help find its coefficients.
+    't1-sequence-proof/term-from-sum/equation':[],
     't3-bearings-elevation/angle-from-bearing/words':[],
     't3-bearings-elevation/two-leg-distance/words':['cosine-side','sine'],
     't3-distance-midpoint/distance-2d/equation':['distance-plane'],

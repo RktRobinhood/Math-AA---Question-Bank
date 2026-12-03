@@ -63,6 +63,29 @@ for(const course of ['ai-sl','ai-hl']){
   const sector=expectIds(make(course,'t3-ai-sector-degrees/area-and-perimeter/diagram',2),['sector-degrees','arc-degrees']);
   assert.ok(sector.every(x=>x[2].includes('{360}')&&x[3].includes('degrees')&&x[4].pdfPage===7));
 }
+// Check the real registered exercises for every course that offers each one.
+const seqTasks = new Map([
+ ['t1-arithmetic-sequence/two-omitted-records-with-gap/words',['arith-sum','arith-term']],
+ ['t1-arithmetic-sequence/n-from-term/equation',['arith-term','arith-sum']],
+ ['t1-arithmetic-sequence/d-from-two-terms/equation',['arith-term','arith-sum']],
+ ['t1-arithmetic-in-context/first-total-past/words',['arith-term','arith-sum']],
+ ['t1-arithmetic-sequence/n-from-sum/notation',['arith-sum','arith-term']],
+ ['t1-scale-alternating-geometric/negative-ratio-from-odd-gap/equation',['geo-term','geo-sum']],
+ ['t1-sequence-proof/term-from-sum/equation',[]],
+]);
+const sequenceFixtures = new Set();
+for (const course of ['aa-sl','aa-hl','ai-sl','ai-hl']) {
+ for (const g of engine.generators({course})) {
+  if (!seqTasks.has(g.id)) continue;
+  sequenceFixtures.add(g.id);
+  for (const level of g.levels) for (const seed of [1,15,51]) {
+   const q=make(course,g.id,level,seed);
+   assert.ok(q, g.id+' '+course);
+   expectIds(q,seqTasks.get(g.id));
+  }
+ }
+}
+assert.equal(sequenceFixtures.size,seqTasks.size);
 const radians=expectIds(make('ai-hl','t3-ai-radian-measure/arc-sector/diagram',2),['arc','sector']);
 assert.ok(radians.every(x=>!x[2].includes('{360}')&&x[3].includes('radians')&&x[4].section==='AHL 3.7'&&x[4].pdfPage===8));
 const variantKinds=new Set();
