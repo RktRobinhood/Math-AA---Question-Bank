@@ -13,7 +13,7 @@
    const content=toolbar.closest('#exp-content'),lesson=toolbar.closest('#exp-lesson');
    if(!content||!lesson)return null;
    const desktop=matchMedia('(min-width: 1024px)');
-   let mode='here',groups=[],menuOpen=null,id=0,currentLesson='',open=false,token='',focusBack=null;
+   let mode=null,groups=[],menuOpen=null,menuInvoker=null,id=0,currentLesson='',open=false,token='',focusBack=null;
    let frame=null,destination='',tab='lesson';
    try{const saved=localStorage.getItem(KEY);if(Object.hasOwn(names,saved))mode=saved;}catch{}
    const tabs=make('div','','exp-practice-dock-tabs');tabs.hidden=true;
@@ -40,7 +40,14 @@
      if(mode==='new'){g.anchor.target='_blank';g.anchor.rel='noopener';}
      else{g.anchor.removeAttribute('target');g.anchor.removeAttribute('rel');}
      g.items[0].textContent=desktop.matches?names.side:'Switch Lesson / Practice';
-     g.arrow.title='Practice opens: '+(mode==='side'?g.items[0].textContent:names[mode]);
+     g.arrow.title=mode?'Practice opens: '+(mode==='side'?g.items[0].textContent:names[mode]):'Choose how to open Practice';
+     if(mode===null){
+       g.anchor.setAttribute('aria-haspopup','menu');
+       g.anchor.setAttribute('aria-controls',g.menu.id);
+       g.anchor.setAttribute('aria-expanded',String(menuOpen===g));
+     }else{
+       for(const attribute of ['aria-haspopup','aria-controls','aria-expanded'])g.anchor.removeAttribute(attribute);
+     }
      g.items.forEach(n=>n.setAttribute('aria-checked',String(n.dataset.mode===mode)));
    }
    function remember(value){
@@ -49,11 +56,14 @@
    }
    function closeMenu(restore=false){
      if(!menuOpen)return;
-     const g=menuOpen;menuOpen=null;g.menu.hidden=true;g.arrow.setAttribute('aria-expanded','false');
-     if(restore)g.arrow.focus();
+     const g=menuOpen,invoker=menuInvoker;
+     menuOpen=menuInvoker=null;g.menu.hidden=true;g.arrow.setAttribute('aria-expanded','false');
+     if(mode===null)g.anchor.setAttribute('aria-expanded','false');
+     if(restore)invoker?.focus({preventScroll:true});
    }
-   function showMenu(g,index=Object.keys(names).indexOf(mode)){
-     closeMenu();menuOpen=g;g.menu.hidden=false;g.arrow.setAttribute('aria-expanded','true');
+   function showMenu(g,index=Math.max(0,Object.keys(names).indexOf(mode)),invoker=g.arrow){
+     closeMenu();menuOpen=g;menuInvoker=invoker;g.menu.hidden=false;g.arrow.setAttribute('aria-expanded','true');
+     if(mode===null)g.anchor.setAttribute('aria-expanded','true');
      g.menu.dataset.align='left';
      if(g.menu.getBoundingClientRect().right>innerWidth-8)g.menu.dataset.align='right';
      g.menu.dataset.vertical='down';
@@ -162,7 +172,7 @@
        if(value==='new'){item.target='_blank';item.rel='noopener';}
        item.addEventListener('click',e=>{
          if(!activation(e))return;
-         remember(value);closeMenu();
+         closeMenu(true);remember(value);
          if(value==='side'&&side(anchor,label))e.preventDefault();
          else if(value!=='new')halt();
        });
@@ -173,13 +183,20 @@
      arrow.addEventListener('click',()=>menuOpen===g?closeMenu(true):showMenu(g));
      anchor.addEventListener('click',e=>{
        if(!activation(e))return;
+       if(mode===null){
+         e.preventDefault();
+         if(menuOpen===g)closeMenu(true);else showMenu(g,0,anchor);
+         return;
+       }
        if(mode==='side'&&side(anchor,label))e.preventDefault();
        else if(mode!=='new')halt();
      });
      group.addEventListener('keydown',e=>{
        if(e.key==='Escape'&&menuOpen===g){e.preventDefault();e.stopPropagation();closeMenu(true);return;}
-       if(e.target===arrow&&['ArrowDown','ArrowUp'].includes(e.key)){
-         e.preventDefault();showMenu(g,e.key==='ArrowDown'?0:items.length-1);return;
+       if((e.target===arrow||(e.target===anchor&&mode===null))&&['ArrowDown','ArrowUp',' '].includes(e.key)){
+         e.preventDefault();
+         if(e.key===' '){e.target.click();return;}
+         showMenu(g,e.key==='ArrowDown'?0:items.length-1,e.target);return;
        }
        const i=items.indexOf(e.target);
        if(i<0)return;
