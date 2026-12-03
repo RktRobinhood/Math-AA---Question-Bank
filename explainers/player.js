@@ -5,6 +5,10 @@
  const el=(tag,text,className)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(className)n.className=className;return n;};
  const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
  const audio=$('audio');
+ const practice=window.ExplainerPracticeBridge?.mount({
+   toolbar:$('practice-top'),recap:$('practice'),end:$('practice-end'),stage:$('stage'),
+   focusTransport:()=>$('play').focus({preventScroll:true}),halt,replay:toggle,
+ });
  const timeline=window.ExplainerTimeline.mount({root:$('timeline'),seek:$('seek'),chapters:$('chapters'),
    preview:$('preview'),stamp:$('preview-stamp'),mini:$('preview-board'),current:$('current'),
    onJump:(seconds,resume)=>jump(seconds,resume),renderMath:(n,src)=>math(n,src)});
@@ -133,6 +137,7 @@
    $('caption').hidden=!cc||ci<0;
    timeline.draw(t,i);$('time').textContent=time(t)+' / '+time(lesson.duration);
    $('prev').disabled=i===0;$('next').disabled=i===lesson.beats.length-1;
+   practice?.draw({recap:i===lesson.beats.length-1&&!b.challenge,ended:t>=lesson.duration});
    if(b.challenge&&running)halt();
    playButton();
  }
@@ -255,6 +260,7 @@
    if(code&&!context)url.searchParams.delete('subtopic');
    if(row){
      if((requested||code)&&requested!==row.id)url.searchParams.set('lesson',row.id);
+     practice?.configure(row,id,window.ExplainerPracticeBridge.originOf(row,id,sub?.code,codes));
      pick(row);$('lesson').hidden=false;
      sidebar.select(row.id,filtered?null:sub?.code);
      sequence(row,context,url);
