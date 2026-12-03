@@ -90,6 +90,7 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'C06',title:'Stationary points and the first derivative test',topic:'Calculus',codes:{'aa-sl':['5.7','5.8'],'aa-hl':['5.7','5.8'],'ai-sl':'5.6','ai-hl':'5.6'}},
  {id:'C07',title:'Optimization: build a function before differentiating',topic:'Calculus',codes:{'aa-sl':'5.8','aa-hl':'5.8','ai-sl':'5.7','ai-hl':'5.7'}},
  {id:'C08',title:'Derivatives of powers, trig, exponential and log functions',topic:'Calculus',codes:{'aa-sl':'5.6','aa-hl':'5.6','ai-hl':'5.9'}},
+ {id:'C09',title:'Chain, product and quotient rules',topic:'Calculus',codes:{'aa-sl':'5.6','aa-hl':'5.6','ai-hl':'5.9'}},
  /* Prior Knowledge release entries */
  {"id":"P01","title":"Number sets and directed numbers","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
  {"id":"P02","title":"Fraction operations and exact values","topic":"Prior Knowledge","priorCode":"P1.2","codes":{}},
