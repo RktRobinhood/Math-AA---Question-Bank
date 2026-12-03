@@ -15,6 +15,23 @@
    const exact=mapped.find(s=>s.code===origin);
    return exact?[exact]:mapped;
  }
+ // Keep the header invitation short on phones. Course codes stay in the URL,
+ // while the tooltip can still identify the exact syllabus coverage.
+ const shortTopics=Object.freeze({
+   F02:'functions, domain and range',F06:'quadratics',
+   F16:'modulus and inequalities',G01:'3D geometry',G02:'triangle rules',
+   G04:'bearings and elevation',G06:'the unit circle',G07:'trigonometric identities',
+ });
+ function invitation(row,course,rows){
+   const narrowed=rows.length===1&&[row.codes[course]].flat().length>1;
+   const topic=narrowed?rows[0].title:(shortTopics[row.id]??row.title);
+   const name=/^(Euler|Moivre|Pythagorean|Voronoi)\b/.test(topic)?topic:topic.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase());
+   return {
+     code:rows.map(x=>x.code).join(','),
+     title:rows.map(x=>x.code+' '+x.title).join('; '),
+     label:name.length<=36?'Try questions on '+name:'Try questions like this',
+   };
+ }
  function make(tag,content,className){
    const node=document.createElement(tag);node.textContent=content;
    if(className)node.className=className;
@@ -43,7 +60,7 @@
      stage.inert=state.ended;
      stage.classList.toggle('exp-stage-ended',state.ended);
    }
-   function link(course,{code,title},label,cls,{newTab=false}={}){
+   function link(course,{code,title},label,cls,{newTab=false,header=false}={}){
      const url=new URL('../practice.html',location.href);
      url.searchParams.set('course',course);url.searchParams.set('scope',code);
      const anchor=make('a',label,cls);
@@ -53,7 +70,7 @@
        anchor.target='_blank';anchor.rel='noopener';
        anchor.setAttribute('aria-label','Open Practice '+code+' in a new tab · '+title);
      }else{
-       if(label!==code+' '+title)anchor.setAttribute('aria-label',label+' · '+(label.endsWith(code)?title:code+' '+title));
+       if(!header&&label!==code+' '+title)anchor.setAttribute('aria-label',label+' · '+(label.endsWith(code)?title:code+' '+title));
        anchor.addEventListener('click',event=>{
          if(!event.button&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&!event.defaultPrevented)halt();
        });
@@ -62,7 +79,7 @@
    }
    function configure(row,course,origin){
      const rows=choices(row,course,origin);
-     const state=JSON.stringify([course,rows]);
+     const state=JSON.stringify([row.id,course,rows]);
      if(state===signature)return;
      signature=state;available=Boolean(rows.length);
      toolbar.replaceChildren();recap.replaceChildren();endLinks.replaceChildren();
@@ -71,11 +88,12 @@
      final.dataset.choices=rows.length>1?'multiple':rows.length?'single':'none';
      if(available){
        const multiple=rows.length>1;
+       const top=invitation(row,course,rows);
+       toolbar.append(link(course,top,top.label,'link',{header:true}));
        const next=make('div','','exp-practice-links');
        if(multiple)recap.append(make('p','Choose a Practice subtopic'));
        for(const entry of rows){
          const {code,title}=entry;
-         toolbar.append(link(course,entry,'Practice '+code,'link'));
          next.append(link(course,entry,multiple?code+' '+title:'Practice this subtopic',multiple?'btn ghost':'btn'));
          endLinks.append(link(course,entry,multiple?code+' '+title:'Practice '+code,'btn'));
          if(!multiple){
