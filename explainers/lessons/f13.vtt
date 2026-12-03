@@ -1,113 +1,113 @@
 WEBVTT
 
 F13-01-1
-00:00:00.000 --> 00:00:05.000
+00:00:00.000 --> 00:00:03.600
 You can get the remainder without doing the long division. When you
 
 F13-01-2
-00:00:05.000 --> 00:00:10.000
+00:00:03.600 --> 00:00:07.200
 divide by x minus a, the quotient is multiplied by x minus
 
 F13-01-3
-00:00:10.000 --> 00:00:15.000
+00:00:07.200 --> 00:00:10.800
 a. Substitute x equals a and that whole term vanishes. The only
 
 F13-01-4
-00:00:15.000 --> 00:00:20.000
+00:00:10.800 --> 00:00:14.400
 thing left is the remainder, so P of a gives it to
 
 F13-01-5
-00:00:20.000 --> 00:00:25.000
+00:00:14.400 --> 00:00:18.000
 you.
 
 F13-02-1
-00:00:37.000 --> 00:00:44.500
+00:00:21.500 --> 00:00:25.767
 For a cubic, call the roots alpha, beta and gamma. Factor as
 
 F13-02-2
-00:00:44.500 --> 00:00:52.000
+00:00:25.767 --> 00:00:30.033
 A times x minus each root. To make x squared, choose one
 
 F13-02-3
-00:00:52.000 --> 00:00:59.500
+00:00:30.033 --> 00:00:34.300
 of the negative roots and two x terms: that gives minus the
 
 F13-02-4
-00:00:59.500 --> 00:01:07.000
+00:00:34.300 --> 00:00:38.567
 sum of the roots. To make x, choose two of the negative
 
 F13-02-5
-00:01:07.000 --> 00:01:14.500
+00:00:38.567 --> 00:00:42.833
 roots: that gives the three positive pair products. Choosing all three negative
 
 F13-02-6
-00:01:14.500 --> 00:01:22.000
+00:00:42.833 --> 00:00:47.100
 roots gives minus the product.
 
 F13-03-1
-00:01:39.000 --> 00:01:46.143
+00:00:58.100 --> 00:01:02.871
 Dividing by x minus one leaves a remainder of four. Substitute one:
 
 F13-03-2
-00:01:46.143 --> 00:01:53.286
+00:01:02.871 --> 00:01:07.643
 two plus a minus five plus b equals four, so a plus
 
 F13-03-3
-00:01:53.286 --> 00:02:00.429
+00:01:07.643 --> 00:01:12.414
 b is seven. The factor x plus two means P of negative
 
 F13-03-4
-00:02:00.429 --> 00:02:07.571
+00:01:12.414 --> 00:01:17.186
 two is zero. That gives negative sixteen plus four a plus ten
 
 F13-03-5
-00:02:07.571 --> 00:02:14.714
+00:01:17.186 --> 00:01:21.957
 plus b equals zero, so four a plus b is six. Subtract
 
 F13-03-6
-00:02:14.714 --> 00:02:21.857
+00:01:21.957 --> 00:01:26.729
 the equations and three a is negative one. This gives a equals
 
 F13-03-7
-00:02:21.857 --> 00:02:29.000
+00:01:26.729 --> 00:01:31.500
 negative one third and b equals twenty-two thirds.
 
 F13-04-1
-00:02:45.000 --> 00:02:53.000
+00:01:36.600 --> 00:01:40.900
 Find the sum and the product of the three roots of this
 
 F13-04-2
-00:02:53.000 --> 00:03:01.000
+00:01:40.900 --> 00:01:45.200
 cubic, without solving it. Which coefficient can you ignore for those two
 
 F13-04-3
-00:03:01.000 --> 00:03:09.000
+00:01:45.200 --> 00:01:49.500
 quantities? Remember that the leading coefficient is two, not one.
 
 F13-06-1
-00:04:01.000 --> 00:04:10.000
+00:02:35.600 --> 00:02:40.150
 The sum is negative negative six divided by two, which is three.
 
 F13-06-2
-00:04:10.000 --> 00:04:19.000
+00:02:40.150 --> 00:02:44.700
 The product is negative negative ten divided by two, which is five.
 
 F13-06-3
-00:04:19.000 --> 00:04:28.000
+00:02:44.700 --> 00:02:49.250
 The unknown k would control the sum of the three pairwise products.
 
 F13-06-4
-00:04:28.000 --> 00:04:37.000
+00:02:49.250 --> 00:02:53.800
 It has no effect on the two quantities we were asked for.
 
 F13-07-1
-00:04:49.000 --> 00:04:54.000
+00:03:03.600 --> 00:03:07.533
 For a remainder, substitute. For a factor, look for a zero remainder.
 
 F13-07-2
-00:04:54.000 --> 00:04:59.000
+00:03:07.533 --> 00:03:11.467
 For root relationships, match coefficients. None of those steps needs you to
 
 F13-07-3
-00:04:59.000 --> 00:05:04.000
+00:03:11.467 --> 00:03:15.400
 solve the cubic.
