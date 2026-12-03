@@ -6,11 +6,15 @@
   const launch=window.CALCULATOR_LAUNCH_SCOPE??{};
   const scope=window.CALCULATOR_COURSE_SCOPE,course=window.QB_COURSE;
   const companionTitles={maximum:'maximum maxima optimization',histogram:'histogram frequency bin class width'};
-  const search=document.getElementById('search'),topicButtons=[...document.querySelectorAll('[data-skill-topic]')],
-        results=document.getElementById('results');
-  const topicText=Object.fromEntries(topicButtons.map(b=>[b.dataset.skillTopic,b.textContent.trim().replace(/^\d\s+/, '')]));
-  const initialTopic=new URLSearchParams(location.search).get('topic')||'';
-  let topic=Object.hasOwn(topicText,initialTopic)?initialTopic:'';
+  const search=document.getElementById('search'),groups=document.getElementById('skills-topic-groups'),
+        allTopics=document.getElementById('skills-all-topics'),results=document.getElementById('results');
+  const syllabus=window.QB_EXPLAINER_SYLLABUS??{courses:{},topics:{}};
+  const syllabusScope=window.CALCULATOR_CATALOGUE_SYLLABUS??{skills:{},routes:{}};
+  const topicText={
+    1:'Numbers and Algebra',2:'Functions',3:'Geometry and Trigonometry',4:'Statistics and Probability',5:'Calculus',
+    ...syllabus.topics,start:'Getting started',
+  };
+  let selected='',visible=[],sections=[],filters=new Set();
   function el(tag,text,cls){
     const item=document.createElement(tag);
     if(text!==null && text!==undefined)item.textContent=String(text);
@@ -51,13 +55,134 @@
     for(const [k,v] of Object.entries(params))url.searchParams.set(k,v);
     return url.href;
   }
-  function setTopic(id){
-    topic=id;
-    topicButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skillTopic===topic)));
+  function courseRows(id){
+    const statements=new Map((syllabus.courses[id]??[]).map(part=>[part.code,part]));
+    return rowsFor(id).map(row=>{
+      const links=row.companion?syllabusScope.routes[row.href]:syllabusScope.skills[row.id];
+      const codes=(links?.[id]??[]).filter(code=>row.topics.includes(statements.get(code)?.topic));
+      const general=row.topics.filter(topic=>!codes.some(code=>statements.get(code)?.topic===topic));
+      return {...row,codes,groups:[...codes,...general.map(topic=>topic==='start'?topic:topic+':general')],
+        labels:codes.map(code=>statements.get(code).title)};
+    });
+  }
+  function scopes(id,rows){
+    const codes=new Map();
+    for(const row of rows)for(const key of row.groups)codes.set(key,(codes.get(key)??0)+1);
+    return Object.entries(topicText).flatMap(([key,title])=>{
+      const count=rows.filter(row=>row.topics.includes(key)).length;
+      if(!count)return [];
+      const children=(syllabus.courses[id]??[]).filter(part=>part.topic===key&&codes.has(part.code))
+        .map(part=>({key:part.code,code:part.code,title:part.title,count:codes.get(part.code)}));
+      const general=key+':general';
+      if(children.length&&codes.has(general)){
+        children.push({key:general,title:'Other calculator tools',count:codes.get(general)});
+      }
+      return [{key,title,count,children}];
+    });
+  }
+  function validFilters(keys){
+    const valid=new Set(sections.flatMap(section=>[section.key,...section.children.map(child=>child.key)]));
+    const next=new Set([...keys].filter(key=>valid.has(key)));
+    for(const section of sections){
+      if(section.children.length&&section.children.every(child=>next.has(child.key)))next.add(section.key);
+      if(next.has(section.key))for(const child of section.children)next.delete(child.key);
+    }
+    return next;
+  }
+  function pageFilters(){
+    const params=new URLSearchParams(location.search);
+    return validFilters(params.has('scope')?params.get('scope').split(','):[params.get('topic')]);
+  }
+  function filterURL(values){
     const url=new URL(location.href);
-    if(topic)url.searchParams.set('topic',topic);else url.searchParams.delete('topic');
-    history.replaceState(history.state,'',url);
+    url.searchParams.set('course',selected);
+    url.searchParams.delete('scope');url.searchParams.delete('topic');
+    if(values.size)url.searchParams.set('scope',[...values].sort().join(','));
+    if(search.value.trim())url.searchParams.set('q',search.value.trim());else url.searchParams.delete('q');
+    return url;
+  }
+  function commitFilters(next,write=true){
+    filters=validFilters(next);
+    if(write)history.replaceState(history.state,'',filterURL(filters));
+    for(const section of sections){
+      const entire=filters.has(section.key);
+      section.box.checked=entire;
+      section.box.indeterminate=!entire&&section.children.some(child=>filters.has(child.key));
+      section.node.classList.toggle('has-selection',entire||section.box.indeterminate);
+      for(const child of section.children){
+        child.box.checked=entire||filters.has(child.key);
+        child.node.classList.toggle('has-selection',child.box.checked);
+        child.link.href=filterURL(validFilters(new Set([child.key])));
+      }
+    }
+    allTopics.setAttribute('aria-pressed',String(!filters.size));
     render();
+  }
+  function checkbox(title,changed){
+    const target=el('label',null,'skills-check');
+    const box=el('input');box.type='checkbox';box.setAttribute('aria-label',title);
+    box.setAttribute('aria-controls','results');
+    box.addEventListener('change',()=>changed(box.checked));
+    target.append(box);return {target,box};
+  }
+  function tally(count){
+    const span=el('span',count,'skills-topic-count');
+    span.setAttribute('aria-hidden','true');
+    return span;
+  }
+  function topicTree(expanded){
+    const fragment=document.createDocumentFragment();
+    for(const section of sections){
+      const active=filters.has(section.key)||section.children.some(child=>filters.has(child.key));
+      const leafless=!section.children.length;
+      const name=el('span',section.title,'skills-topic-title');
+      const arrow=el('span',null,'skills-chevron');arrow.setAttribute('aria-hidden','true');
+      if(leafless)arrow.style.visibility='hidden';
+      const dot=el('span',null,section.key==='start'?'dot bg-start':'dot bg'+section.key);
+      dot.setAttribute('aria-hidden','true');
+      const title=el('button',null,'skills-topic-summary');title.type='button';
+      title.append(arrow,dot,name,tally(section.count));
+      const header=el('div',null,'skills-topic-head');
+      const node=el('div',null,'skills-topic');
+      const field=checkbox('Select all '+section.title,checked=>{
+        const next=new Set(filters);
+        for(const child of section.children)next.delete(child.key);
+        if(checked)next.add(section.key);else next.delete(section.key);
+        commitFilters(next);
+      });
+      Object.assign(section,{node,box:field.box});
+      header.append(title,field.target);node.append(header);
+      if(leafless){
+        title.addEventListener('click',()=>{commitFilters(new Set([section.key]));if(compact.matches)setFilters(false,true);});
+      }else{
+        const list=el('div',null,'skills-topic-children');list.id='skills-topic-'+section.key;
+        const show=open=>{title.setAttribute('aria-expanded',String(open));list.hidden=!open;};
+        title.setAttribute('aria-controls',list.id);show(active||expanded.has(section.key));
+        title.addEventListener('click',()=>show(list.hidden));
+        for(const child of section.children){
+          const leaf=el('div',null,'skills-topic-leaf');
+          const link=el('a',null,'skills-topic-subtopic');
+          if(child.code)link.append(el('span',child.code,'skills-syllabus-code'));
+          link.append(el('span',child.title,'skills-syllabus-title'),tally(child.count));
+          link.addEventListener('click',e=>{
+            if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+            e.preventDefault();commitFilters(new Set([child.key]));
+            if(compact.matches)setFilters(false,true);
+          });
+          const field=checkbox('Select '+(child.code?child.code+' '+child.title:section.title+': '+child.title),checked=>{
+            const next=new Set(filters);
+            if(next.delete(section.key))for(const sibling of section.children)next.add(sibling.key);
+            if(checked)next.add(child.key);else next.delete(child.key);
+            commitFilters(next);
+          });
+          Object.assign(child,{node:leaf,box:field.box,link});
+          leaf.append(link,field.target);list.append(leaf);
+        }
+        node.append(list);
+      }
+      fragment.append(node);
+    }
+    groups.replaceChildren(fragment);
   }
   const layoutButtons=[...document.querySelectorAll('.skills-shell .vt button')];
   const viewKey='qb-calculator-skills-view';
@@ -102,8 +227,9 @@
       e.preventDefault();if(compact.matches)setFilters(true);search.focus();
     }
     if(e.key==='Tab'&&document.body.classList.contains('sheet-open')){
-      if(e.shiftKey&&e.target===search){e.preventDefault();close.focus();}
-      else if(!e.shiftKey&&e.target===close){e.preventDefault();search.focus();}
+      const stops=[...sheet.querySelectorAll('input,button,a[href]')].filter(n=>n.getClientRects().length&&!n.disabled);
+      if(e.shiftKey&&e.target===stops[0]){e.preventDefault();stops.at(-1)?.focus();}
+      else if(!e.shiftKey&&e.target===stops.at(-1)){e.preventDefault();stops[0]?.focus();}
     }
   });
 
@@ -113,7 +239,7 @@
     card.dataset.catalogueKind=r.companion?'companion':'skill';
     card.dataset.skillTopics=r.topics.join(' ');
     const record=el('div',null,'cb'),title=el('h2'),link=el('a',r.title);
-    const colorTopic=topic||r.topics[0];
+    const colorTopic=r.topics.find(topic=>filters.has(topic)||r.codes.some(code=>filters.has(code)&&code.split('.')[0]===topic))||r.topics[0];
     const color=el('span',null,colorTopic==='start'?'dot bg-start':'dot bg'+colorTopic);
     color.setAttribute('aria-hidden','true');
     link.href=withCourse(r.href,id,r.limited?.params);title.append(color,link);record.append(title);
@@ -121,21 +247,34 @@
     card.append(record);
     return card;
   }
-  let selected='',visible=[];
   function render(){
     const bits=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const found=visible.filter(r=>(!topic||r.topics.includes(topic))&&bits.every(b=>[r.title,r.description,r.tag,...r.topics.map(t=>topicText[t])].join(' ').toLowerCase().includes(b)));
+    const found=visible.filter(row=>{
+      if(filters.size&&![...row.topics,...row.groups].some(key=>filters.has(key)))return false;
+      const text=[row.title,row.description,row.tag,...row.topics.map(topic=>topicText[topic]),...row.labels,...row.codes].join(' ').toLowerCase();
+      return bits.every(bit=>text.includes(bit));
+    });
     results.replaceChildren(...found.map(r=>makeRow(r,selected)));
     if(!found.length){
       const empty=el('p',scope&&selected?'No matches for this course. Try another search or topic.':'The skill library didn’t load.','hint');
       empty.setAttribute('role','status');results.append(empty);
     }
-    toggle.textContent=search.value.trim()||topic?'Filters · active':'Filters';
+    toggle.textContent=search.value.trim()||filters.size?'Filters · active':'Filters';
   }
-  function change(id){selected=id;visible=rowsFor(id);render();}
-  search.addEventListener('input',render);
-  topicButtons.forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.skillTopic)));
-  topicButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skillTopic===topic)));
+  function change(id){
+    const switching=Boolean(selected);
+    const expanded=new Set(sections.filter(section=>section.node.querySelector('[aria-expanded=true]')).map(section=>section.key));
+    selected=id;visible=courseRows(id);sections=scopes(id,visible);
+    // Course codes are course-specific. Retain whole units, never reinterpret an old code.
+    filters=switching?validFilters([...filters].filter(key=>Object.hasOwn(topicText,key))):pageFilters();
+    topicTree(expanded);commitFilters(filters,switching);
+  }
+  search.value=new URLSearchParams(location.search).get('q')??'';
+  search.addEventListener('input',()=>commitFilters(filters));
+  allTopics.addEventListener('click',()=>{
+    search.value='';commitFilters(new Set());
+    if(compact.matches)setFilters(false,true);
+  });
   course?.onChange(change);
   change(course?.get()||'');
 })();

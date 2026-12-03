@@ -351,6 +351,7 @@
   // filter never loses the focus or the scroll position.
   function scopeView(drawerNotice) {
     const rows = new Map(C.learner.summary(C.statements.map(s => s.code)).map(r => [r.code, r]));
+    const tick = input => h('span', { class: 'scope-check' }, input);
     const groups = C.topics.map(t => {
       const subs = C.statements.filter(s => String(s.topic) === t);
       const can = subs.filter(s => pickable(s.code)).map(s => s.code);
@@ -360,17 +361,18 @@
       g.node = h('details', { class: 'scope-topic', open: !state.closed.has(t),
         ontoggle: e => { if (state.filter) return; e.target.open ? state.closed.delete(t) : state.closed.add(t); } },
         h('summary', { class: 'trow' },
-          h('span', { class: `dot bg${t}` }), h('b', { text: t }), h('span', { class: 'tn', text: topicName(t) }), g.count,
-          h('label', { class: 'whole', title: `Tick or clear every subtopic of topic ${t}`, onclick: e => e.stopPropagation() }, g.all, h('span', { text: 'All' }))),
+          h('span', { class: `dot bg${t}`, 'aria-hidden': 'true' }), h('span', { class: 'tn', text: topicName(t) }), g.count,
+          h('label', { class: 'scope-check', title: `Select or clear every subtopic of ${topicName(t)}`, onclick: e => e.stopPropagation() }, g.all)),
         ...subs.map(s => {
           const types = C.typesOf(s.code);
-          const input = h('input', { type: 'checkbox', disabled: !pickable(s.code), onchange: e => toggle([s.code], e.target.checked) });
+          const input = h('input', { type: 'checkbox', 'aria-label': `Select ${s.code} ${s.title}`, disabled: !pickable(s.code), onchange: e => toggle([s.code], e.target.checked) });
           const r = { s, input, types, own: `${s.code} ${s.title}`.toLowerCase() };
           // Below the subtopic: its question types, each with a tick.
           if (types.length) {
-            r.tins = types.map(t => h('input', { type: 'checkbox', onchange: e => toggleType(s.code, t.id, e.target.checked) }));
-            r.entries = types.map((t, i) => h('label', { class: 'type-row' }, r.tins[i], h('span', { class: 't', text: t.name }),
-              h('span', { class: 'lv', text: `${plural(t.generators, 'way')} to ask · ${levelsText(t.levels)}` })));
+            r.tins = types.map(t => h('input', { type: 'checkbox', 'aria-label': `Select question type: ${t.name}`, onchange: e => toggleType(s.code, t.id, e.target.checked) }));
+            r.entries = types.map((t, i) => h('label', { class: 'type-row' },
+              h('span', { class: 'type-info' }, h('span', { class: 't', text: t.name }),
+                h('span', { class: 'lv', text: `${plural(t.generators, 'way')} to ask · ${levelsText(t.levels)}` })), tick(r.tins[i])));
             r.list = h('div', { class: 'scope-types', id: `types-${C.id}-${s.code}`, hidden: !state.openTypes.has(s.code) },
               ...r.entries,
               h('p', { class: 'type-note', text: types.length > 1 ? 'Untick what you do not want yet. Exam questions and reviews cover the whole subtopic.' : 'This subtopic has one question type so far.' }));
@@ -379,9 +381,10 @@
               title: `Choose question types within ${s.code}`,
               onclick: () => { const open = r.list.hidden; open ? state.openTypes.add(s.code) : state.openTypes.delete(s.code); r.setOpen(open); } });
           }
+          const progress = statusText(rows.get(s.code));
           r.row = h('div', { class: `scope-row sub${pickable(s.code) ? '' : ' off'}` },
-            h('label', { class: 'scope-main' }, input, chip(s.code), h('span', { class: 't', text: s.title })),
-            r.exp, h('span', { class: 'lv', text: statusText(rows.get(s.code)) }));
+            h('label', { class: 'scope-main' }, chip(s.code), h('span', { class: 't', text: s.title }), tick(input)),
+            r.exp || progress ? h('div', { class: 'scope-meta' }, r.exp, progress && h('span', { class: 'lv', text: progress })) : null);
           r.node = h('div', { class: 'scope-sub' }, r.row, r.list);
           g.rows.push(r);
           return r.node;
@@ -477,15 +480,16 @@
     }
     sync(); applyFilter();
     return h('aside', { class: 'side practice-side no-print', 'aria-label': 'Practice filters' },
-      h('div', { class: 'side-fixed' },
-        h('div', { class: 'cap syl-head' }, h('span', { text: 'Syllabus' }), count,
-          h('button', { class: 'practice-drawer-close', type: 'button', 'aria-label': 'Close filters', text: '×', onclick: () => closeFilters() })),
-        h('input', { class: 'input', type: 'search', placeholder: 'Find a subtopic or question type…', 'aria-label': 'Find a subtopic', value: state.filter,
-          oninput: e => { state.filter = e.target.value; applyFilter(); } }),
-        modeSelect(v => { state.mode = v; state.filterNotice = ''; saveScope(); sync(); }),
-        h('div', { class: 'practice-picked-tools' }, clear, copyScope),
-        picked),
-      h('div', { class: 'tree practice-filter-tree' }, ...groups.map(g => g.node), none, note),
+      h('div', { class: 'practice-filter-body' },
+        h('div', { class: 'side-fixed' },
+          h('div', { class: 'cap syl-head' }, h('span', { text: 'Syllabus' }), count,
+            h('button', { class: 'practice-drawer-close', type: 'button', 'aria-label': 'Close filters', text: '×', onclick: () => closeFilters() })),
+          h('input', { class: 'input', type: 'search', placeholder: 'Find a subtopic or question type…', 'aria-label': 'Find a subtopic', value: state.filter,
+            oninput: e => { state.filter = e.target.value; applyFilter(); } }),
+          modeSelect(v => { state.mode = v; state.filterNotice = ''; saveScope(); sync(); }),
+          h('div', { class: 'practice-picked-tools' }, clear, copyScope),
+          picked),
+        h('div', { class: 'tree practice-filter-tree' }, ...groups.map(g => g.node), none, note)),
       h('div', { class: 'practice-side-foot' },
         drawerNotice,
         activeItem() ? h('p', { class: 'muted', text: 'New selections apply to the next question.' }) : start,
