@@ -1,141 +1,141 @@
 WEBVTT
 
 S14-01-1
-00:00:00.000 --> 00:00:06.500
+00:00:00.000 --> 00:00:04.325
 A die lands on two a little more often than on one.
 
 S14-01-2
-00:00:06.500 --> 00:00:13.000
+00:00:04.325 --> 00:00:08.650
 That alone does not make it unfair. Roll it sixty times and
 
 S14-01-3
-00:00:13.000 --> 00:00:19.500
+00:00:08.650 --> 00:00:12.975
 compare the pattern with what a fair die predicts. Goodness of fit
 
 S14-01-4
-00:00:19.500 --> 00:00:26.000
+00:00:12.975 --> 00:00:17.300
 asks whether the whole pattern is unusually far from the claimed model.
 
 S14-02-1
-00:00:33.000 --> 00:00:39.500
+00:00:22.500 --> 00:00:27.050
 The null says the category probabilities are what the model claims. Multiply
 
 S14-02-2
-00:00:39.500 --> 00:00:46.000
+00:00:27.050 --> 00:00:31.600
 each probability by the sample size to get its expected count. Check
 
 S14-02-3
-00:00:46.000 --> 00:00:52.500
+00:00:31.600 --> 00:00:36.150
 that the expected counts are large enough. Square each gap and divide
 
 S14-02-4
-00:00:52.500 --> 00:00:59.000
+00:00:36.150 --> 00:00:40.700
 by its expected count. For k categories with no probabilities estimated from
 
 S14-02-5
-00:00:59.000 --> 00:01:05.500
+00:00:40.700 --> 00:00:45.250
 these data, use k minus one degrees of freedom. Large statistics count
 
 S14-02-6
-00:01:05.500 --> 00:01:12.000
+00:00:45.250 --> 00:00:49.800
 against the model, so read the upper tail.
 
 S14-03-1
-00:01:24.000 --> 00:01:31.167
+00:01:00.600 --> 00:01:04.983
 The counts from face one to face six are eight, twelve, nine,
 
 S14-03-2
-00:01:31.167 --> 00:01:38.333
+00:01:04.983 --> 00:01:09.367
 eleven, ten and ten. Expect ten of each. The four nonzero squared
 
 S14-03-3
-00:01:38.333 --> 00:01:45.500
+00:01:09.367 --> 00:01:13.750
 gaps are four, four, one and one. Divide their sum by ten:
 
 S14-03-4
-00:01:45.500 --> 00:01:52.667
+00:01:13.750 --> 00:01:18.133
 chi-square is one. With five degrees of freedom the p-value is about
 
 S14-03-5
-00:01:52.667 --> 00:01:59.833
+00:01:18.133 --> 00:01:22.517
 zero point nine six three. There is not enough evidence against a
 
 S14-03-6
-00:01:59.833 --> 00:02:07.000
+00:01:22.517 --> 00:01:26.900
 fair die. That does not prove it is fair.
 
 S14-04-1
-00:02:18.000 --> 00:02:23.250
+00:01:34.700 --> 00:01:38.725
 A spinner is claimed to give four equally likely colours. Across eighty
 
 S14-04-2
-00:02:23.250 --> 00:02:28.500
+00:01:38.725 --> 00:01:42.750
 spins we observe thirty-two, eighteen, sixteen and fourteen. Start with the four
 
 S14-04-3
-00:02:28.500 --> 00:02:33.750
+00:01:42.750 --> 00:01:46.775
 expected frequencies, then decide whether the results support rejecting the claim at
 
 S14-04-4
-00:02:33.750 --> 00:02:39.000
+00:01:46.775 --> 00:01:50.800
 five percent.
 
 S14-06-1
-00:03:23.000 --> 00:03:31.200
+00:02:38.200 --> 00:02:43.580
 Expect twenty of each colour. The squared gaps are one hundred forty-four,
 
 S14-06-2
-00:03:31.200 --> 00:03:39.400
+00:02:43.580 --> 00:02:48.960
 four, sixteen and thirty-six. Dividing their sum by twenty gives ten. With
 
 S14-06-3
-00:03:39.400 --> 00:03:47.600
+00:02:48.960 --> 00:02:54.340
 three degrees of freedom, the upper-tail p-value is about zero point zero
 
 S14-06-4
-00:03:47.600 --> 00:03:55.800
+00:02:54.340 --> 00:02:59.720
 one eight six. Reject equal colour probabilities at five percent. This tells
 
 S14-06-5
-00:03:55.800 --> 00:04:04.000
+00:02:59.720 --> 00:03:05.100
 us they are not all equal, not what the replacement probabilities are.
 
 S14-07-1
-00:04:13.000 --> 00:04:19.667
+00:03:10.300 --> 00:03:15.150
 Start in Lists and Spreadsheet with the observed list named obs. Type
 
 S14-07-2
-00:04:19.667 --> 00:04:26.333
+00:03:15.150 --> 00:03:20.000
 twenty in each row of expt in the same colour order. Open
 
 S14-07-3
-00:04:26.333 --> 00:04:33.000
+00:03:20.000 --> 00:03:24.850
 Statistics, Stat Tests and Chi-square Goodness of Fit. Choose obs for Observed
 
 S14-07-4
-00:04:33.000 --> 00:04:39.667
+00:03:24.850 --> 00:03:29.700
 List, expt for Expected List, and three degrees of freedom. Press Enter.
 
 S14-07-5
-00:04:39.667 --> 00:04:46.333
+00:03:29.700 --> 00:03:34.550
 Read the statistic and P Val. Use the p-value, not the statistic
 
 S14-07-6
-00:04:46.333 --> 00:04:53.000
+00:03:34.550 --> 00:03:39.400
 itself, when you compare with five percent.
 
 S14-08-1
-00:05:04.000 --> 00:05:08.000
+00:03:43.400 --> 00:03:47.875
 Use goodness of fit to compare one categorical variable with its claimed
 
 S14-08-2
-00:05:08.000 --> 00:05:12.000
+00:03:47.875 --> 00:03:52.350
 distribution. Use the two-way independence test to ask whether two categorical variables
 
 S14-08-3
-00:05:12.000 --> 00:05:16.000
+00:03:52.350 --> 00:03:56.825
 are associated. The statistic uses the same idea. Where the expected counts
 
 S14-08-4
-00:05:16.000 --> 00:05:20.000
+00:03:56.825 --> 00:04:01.300
 come from is different.
