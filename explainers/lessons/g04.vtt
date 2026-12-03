@@ -1,129 +1,129 @@
 WEBVTT
 
 G04-01-1
-00:00:00.000 --> 00:00:06.500
+00:00:00.000 --> 00:00:04.150
 A ship’s bearing tells you its direction from north, not the interior
 
 G04-01-2
-00:00:06.500 --> 00:00:13.000
+00:00:04.150 --> 00:00:08.300
 angle of the triangle you happen to draw. And a flagpole problem
 
 G04-01-3
-00:00:13.000 --> 00:00:19.500
+00:00:08.300 --> 00:00:12.450
 can hide a right triangle in three dimensions. In both cases the
 
 G04-01-4
-00:00:19.500 --> 00:00:26.000
+00:00:12.450 --> 00:00:16.600
 challenge is translating the story into the right picture.
 
 G04-02-1
-00:00:32.000 --> 00:00:38.400
+00:00:27.500 --> 00:00:32.020
 Bearings are clockwise from north, written as three digits. Draw a north
 
 G04-02-2
-00:00:38.400 --> 00:00:44.800
+00:00:32.020 --> 00:00:36.540
 arrow at every relevant point. Reverse a bearing by adding or subtracting
 
 G04-02-3
-00:00:44.800 --> 00:00:51.200
+00:00:36.540 --> 00:00:41.060
 one hundred and eighty degrees. Elevation and depression are measured from a
 
 G04-02-4
-00:00:51.200 --> 00:00:57.600
+00:00:41.060 --> 00:00:45.580
 horizontal line of sight. For a spatial problem, extract the flat vertical
 
 G04-02-5
-00:00:57.600 --> 00:01:04.000
+00:00:45.580 --> 00:00:50.100
 or horizontal triangle containing the required angle.
 
 G04-03-1
-00:01:15.000 --> 00:01:21.667
+00:00:59.000 --> 00:01:03.617
 A ship sails eighteen kilometres from P on bearing zero six five
 
 G04-03-2
-00:01:21.667 --> 00:01:28.333
+00:01:03.617 --> 00:01:08.233
 to Q, then twenty-four kilometres from Q on bearing one four zero
 
 G04-03-3
-00:01:28.333 --> 00:01:35.000
+00:01:08.233 --> 00:01:12.850
 to R. From Q back to P the bearing is two four
 
 G04-03-4
-00:01:35.000 --> 00:01:41.667
+00:01:12.850 --> 00:01:17.467
 five. The smaller difference between bearings two four five and one four
 
 G04-03-5
-00:01:41.667 --> 00:01:48.333
+00:01:17.467 --> 00:01:22.083
 zero is one hundred and five degrees. That is angle PQR. Apply
 
 G04-03-6
-00:01:48.333 --> 00:01:55.000
+00:01:22.083 --> 00:01:26.700
 cosine rule to the two known sides and included angle.
 
 G04-04-1
-00:02:07.000 --> 00:02:13.000
+00:01:45.300 --> 00:01:48.850
 A fifteen-metre flagpole stands at one corner of a twenty by twelve
 
 G04-04-2
-00:02:13.000 --> 00:02:19.000
+00:01:48.850 --> 00:01:52.400
 metre rectangular field. Find the angle of elevation from the opposite corner.
 
 G04-04-3
-00:02:19.000 --> 00:02:25.000
+00:01:52.400 --> 00:01:55.950
 First locate the horizontal ground distance to the base of the pole,
 
 G04-04-4
-00:02:25.000 --> 00:02:31.000
+00:01:55.950 --> 00:01:59.500
 not the distance to the top.
 
 G04-06-1
-00:03:19.000 --> 00:03:24.833
+00:02:54.800 --> 00:02:59.283
 The ground diagonal is square root of twenty squared plus twelve squared,
 
 G04-06-2
-00:03:24.833 --> 00:03:30.667
+00:02:59.283 --> 00:03:03.767
 or square root five hundred and forty-four. Now extract a vertical triangle:
 
 G04-06-3
-00:03:30.667 --> 00:03:36.500
+00:03:03.767 --> 00:03:08.250
 opposite side fifteen, adjacent side that ground diagonal. Tangent theta equals fifteen
 
 G04-06-4
-00:03:36.500 --> 00:03:42.333
+00:03:08.250 --> 00:03:12.733
 over root five hundred and forty-four. Inverse tangent gives approximately thirty-two point
 
 G04-06-5
-00:03:42.333 --> 00:03:48.167
+00:03:12.733 --> 00:03:17.217
 seven degrees. The angle is measured from the ground, not from the
 
 G04-06-6
-00:03:48.167 --> 00:03:54.000
+00:03:17.217 --> 00:03:21.700
 pole.
 
 G04-07-1
-00:04:06.000 --> 00:04:12.200
+00:03:31.800 --> 00:03:36.240
 In degree mode enter inverse tangent of fifteen divided by square root
 
 G04-07-2
-00:04:12.200 --> 00:04:18.400
+00:03:36.240 --> 00:03:40.680
 of five hundred and forty-four. Keep the radical inside the expression to
 
 G04-07-3
-00:04:18.400 --> 00:04:24.600
+00:03:40.680 --> 00:03:45.120
 avoid rounding too early. If working with bearings, compute the interior angle
 
 G04-07-4
-00:04:24.600 --> 00:04:30.800
+00:03:45.120 --> 00:03:49.560
 first, then use the cosine rule. The calculator does not convert bearings
 
 G04-07-5
-00:04:30.800 --> 00:04:37.000
+00:03:49.560 --> 00:03:54.000
 to triangle angles for you.
 
 G04-08-1
-00:04:47.000 --> 00:04:54.000
+00:03:57.500 --> 00:04:02.500
 Draw north, identify the angle, or extract the relevant plane. Most errors
 
 G04-08-2
-00:04:54.000 --> 00:05:01.000
+00:04:02.500 --> 00:04:07.500
 in these problems happen in the diagram before the calculation begins.
