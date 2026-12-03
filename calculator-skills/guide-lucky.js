@@ -61,11 +61,11 @@
     if(!window.CalculatorGuideModel){
       await Promise.all([
         load('guide-links.js','CalculatorLessonLinks'),load('lessons-data.js','CALCULATOR_INVENTORY'),
-        load('handheld-catalog-routes.js?v=recurring-loans-1','HANDHELD_CATALOG_ROUTES'),
+        load('handheld-catalog-routes.js?v=scalar-logs-1','HANDHELD_CATALOG_ROUTES'),
         load('guide-launch-scope.js?v=course-layout-2','CALCULATOR_LAUNCH_SCOPE'),
-        load('guide-course-scope.js?v=recurring-loans-1','CALCULATOR_COURSE_SCOPE'),
+        load('guide-course-scope.js?v=scalar-logs-1','CALCULATOR_COURSE_SCOPE'),
         load('../explainers/syllabus-index.js?v=syllabus-1','QB_EXPLAINER_SYLLABUS'),
-        load('guide-syllabus-scope.js?v=recurring-loans-1','CALCULATOR_CATALOGUE_SYLLABUS')
+        load('guide-syllabus-scope.js?v=scalar-logs-1','CALCULATOR_CATALOGUE_SYLLABUS')
       ]);
       await load('guide-model.js?v=prior-1','CalculatorGuideModel');
     }
