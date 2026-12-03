@@ -13,12 +13,15 @@
      'Calculator buttons':['Calculator','Calc'],Takeaway:['Recap','Recap']};
    const indexAt=s=>Math.max(0,lesson.beats.findLastIndex(b=>b.at<=s));
    function hide(){clearTimeout(hideTimer);preview.hidden=true;previewKey='';}
+   const bounds=n=>[Number(n.dataset.start),Number(n.dataset.end)];
+   function progress(n,s){const [start,end]=bounds(n);return clamp((s-start)/(end-start),0,1);}
    function look(s){
      if(!lesson)return;
      s=clamp(s,0,lesson.duration);
      const i=indexAt(s),b=lesson.beats[i], since=s-b.at, r=root.getBoundingClientRect();
-     const thumb=11, span=Math.max(1,r.width-2*thumb);
-     preview.style.setProperty('--exp-preview-x',(thumb+s/lesson.duration*span)+'px');
+     const segment=buttons[i].getBoundingClientRect();
+     const x=segment.left-r.left+segment.width*progress(buttons[i],s);
+     preview.style.setProperty('--exp-preview-x',x+'px');
      preview.style.setProperty('--exp-preview-gap',clamp(r.top-157,6,46)+'px');
      stamp.textContent=time(s)+' · '+cleanName(b);
      const isSolution=Boolean(lesson.beats[i-1]?.challenge);
@@ -38,8 +41,14 @@
      preview.hidden=false;
    }
    function fromPointer(event){
-     const r=seek.getBoundingClientRect(), margin=11;
-     return clamp((event.clientX-r.left-margin)/Math.max(1,r.width-2*margin),0,1)*lesson.duration;
+     // Scale against the actual chapter rectangles so the scrub stays under
+     // the visible playhead, even though space is reserved between chapters.
+     for(const n of buttons){
+       const r=n.getBoundingClientRect(),[start,end]=bounds(n);
+       if(event.clientX<=r.left)return start;
+       if(event.clientX<=r.right&&r.width>0)return start+(end-start)*clamp((event.clientX-r.left)/r.width,0,1);
+     }
+     return lesson.duration;
    }
    root.addEventListener('pointerleave',()=>{if(!focusChapter)hide();});
    function scrub(ev){
@@ -91,10 +100,8 @@
        if(!lesson)return;
        seek.value=String(s);
        seek.setAttribute('aria-valuetext',time(s)+' · '+cleanName(lesson.beats[i]));
-       for(const n of buttons){
-         const start=Number(n.dataset.start),end=Number(n.dataset.end);
-         n.style.setProperty('--chapter-done',(100*clamp((s-start)/(end-start),0,1)).toFixed(2)+'%');
-       }
+       // This one fraction drives both the filled segment and its playhead.
+       for(const n of buttons)n.style.setProperty('--chapter-done',(100*progress(n,s)).toFixed(5)+'%');
        if(i!==last){
          last=i;
          buttons.forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
