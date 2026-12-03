@@ -314,6 +314,7 @@ window.HANDHELD_CATALOG_ROUTES={
       }
     ],
     "CT51": [
+      {"path": "numerical-first-derivative/index.html", "label": "Find a numerical first derivative"},
       {"path": "second-derivative/index.html", "label": "Use the numerical second derivative"}
     ]
   }
