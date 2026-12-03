@@ -31,6 +31,15 @@
   border-top:1px solid var(--line);background:var(--sunk);
 }
 .exp-syllabus-subtopic .exp-syllabus-summary{gap:6px;padding-inline-start:calc(var(--s3) + 10px)}
+.exp-syllabus-direct{
+  grid-template-columns:10px auto minmax(0,1fr);gap:6px;
+  padding-inline-start:calc(var(--s3) + 10px);color:var(--ink);
+  box-shadow:inset 3px 0 transparent;
+}
+.exp-syllabus-direct[aria-current=page]{
+  box-shadow:inset 3px 0 var(--accent);background:var(--accent-soft);color:var(--accent);
+}
+.exp-syllabus-direct[aria-current=page] .exp-syllabus-code{color:inherit}
 .exp-syllabus-code{font:650 var(--fs-sm) var(--mono);color:var(--muted)}
 .exp-syllabus-subtitle{font-weight:640;font-size:var(--fs-sm);line-height:1.23}
 .exp-syllabus-chevron{
