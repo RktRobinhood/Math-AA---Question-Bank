@@ -54,6 +54,16 @@
      mode=value;try{localStorage.setItem(KEY,value);}catch{}
      groups.forEach(update);
    }
+   // Another lesson can choose a new default without interrupting this one.
+   window.addEventListener('storage',event=>{
+     if(event.key!==KEY&&event.key!==null)return;
+     try{
+       if(event.storageArea!==window.localStorage)return;
+       const stored=localStorage.getItem(KEY);
+       mode=Object.hasOwn(names,stored)?stored:null;
+     }catch{return;}
+     groups.forEach(update);
+   });
    function closeMenu(restore=false){
      if(!menuOpen)return;
      const g=menuOpen,invoker=menuInvoker;
