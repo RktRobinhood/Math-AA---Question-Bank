@@ -42,7 +42,9 @@
    if(i!==scene){
      scene=i;if(titleScene!==i)titleScene=-1;prev=-1;setAudio(b);
      calculatorReplay?.destroy();calculatorReplay=null;penDraw=null;
-     const stage=$('stage'), calcConfig=typeof b.calculator==='string'?lesson.calculators?.[b.calculator]:lesson.calculator;
+     const stage=$('stage'), authoredCalc=typeof b.calculator==='string'?lesson.calculators?.[b.calculator]:lesson.calculator;
+     const coursePath=authoredCalc?.pathByCourse?.[course.get()];
+     const calcConfig=coursePath?{...authoredCalc,path:coursePath}:authoredCalc;
      stage.dataset.board=lesson.board??'';
      stage.dataset.visual=b.visual??'';
      stage.dataset.calculator=String(Boolean(b.calculator&&calcConfig?.replay));
