@@ -96,6 +96,12 @@
 
   // ── state ────────────────────────────────────────────────────────────────
   const params = new URLSearchParams(location.search);
+  // Only the same-origin explainer pane is scoped and filter-free.
+  // Normal links (including the explainer's same-tab/new-tab links) stay full Practice.
+  const explainerPane = (() => {
+    try { return params.get('embed') === 'explainer' && window.parent !== window && window.parent.location.origin === location.origin; }
+    catch (_) { return false; }
+  })();
   // A scope link without a course is from when Practice was AA SL only.
   if (params.get('scope') && !params.get('course') && window.QB_COURSE && window.QB_COURSE.get() !== HOME) window.QB_COURSE.set(HOME);
   function savedScopes() {
@@ -132,7 +138,7 @@
     state.openTypes = new Set(state.types.keys());
   }
   const state = {
-    tab: params.get('ws') ? 'worksheet' : 'practice',
+    tab: !explainerPane && params.get('ws') ? 'worksheet' : 'practice',
     scope: new Set(), types: new Map(), openTypes: new Set(), title: '', autoStart: false, plan: null, itemTitle: '', filterNotice: '', mode: 'adapt', filter: '', closed: new Set(),
     item: null, itemMode: null, question: null, extra: false, responses: {}, results: null, selfLeft: 0, change: null, startedAt: 0,
     showMs: false, realImages: null, hint: '', note: '',
@@ -150,11 +156,11 @@
     C = courseContext(validCourse(id));
     const fromLink = link ? (link.get('scope') || '').split(',').filter(c => C.byCode.has(c)) : [];
     const saved = (savedScopes()[C.id] || []).filter(c => C.byCode.has(c));
-    state.scope = new Set(fromLink.length ? fromLink : saved);
-    setTypes(fromLink.length ? parseTypes(link.get('types')) : savedTypes()[C.id]);
+    state.scope = new Set(explainerPane || fromLink.length ? fromLink : saved);
+    setTypes(explainerPane ? {} : fromLink.length ? parseTypes(link.get('types')) : savedTypes()[C.id]);
     state.title = fromLink.length ? (link.get('title') || '') : '';
     state.autoStart = Boolean(fromLink.length);
-    state.mode = link && MODES[link.get('level')] ? link.get('level') : 'adapt';
+    state.mode = explainerPane ? 'focused' : link && MODES[link.get('level')] ? link.get('level') : 'adapt';
     state.filter = ''; state.closed = new Set(C.topics.filter(t => !scopeList().some(c => c.split('.')[0] === t))); state.sheet = null; state.note = '';
     clearQuestion();
   }
@@ -203,6 +209,7 @@
   }
   const scopeLink = extra => `${location.origin}${location.pathname}?${query(extra)}`;
   function saveScope() {
+    if(explainerPane) return;
     try {
       localStorage.setItem(SCOPE_KEY, JSON.stringify(Object.assign(savedScopes(), { [C.id]: scopeList() })));
       localStorage.setItem(TYPES_KEY, JSON.stringify(Object.assign(savedTypes(), { [C.id]: typesOpt() })));
@@ -221,7 +228,9 @@
     return `Narrowed to some question types: ${codes.map(c => `${c} (${typeNames(c).join('; ')})`).join(', ')}. Exam questions and reviews cover the whole subtopic.`;
   }
   const levelsText = ls => (ls.length === 1 ? `level ${ls[0]}` : ls[ls.length - 1] - ls[0] === ls.length - 1 ? `levels ${ls[0]}–${ls[ls.length - 1]}` : `levels ${ls.join(', ')}`);
-  const nextOpts = () => { const levels = MODES[state.mode][1]; return Object.assign({ types: typesOpt() }, levels ? { levels } : null); };
+  // Fixed-level selection has no out-of-scope prerequisite detours.
+  const modeLevels = mode => mode === 'focused' ? [1, 2, 3, 4] : MODES[mode][1];
+  const nextOpts = () => { const levels = modeLevels(state.mode); return Object.assign({ types: typesOpt() }, levels ? { levels } : null); };
   async function copy(text, btn) {
     const was = btn.textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = 'Link copied'; }
@@ -285,12 +294,12 @@
     const pending = h('p', { class: 'practice-filter-status no-print', role: 'status', hidden: true });
     const drawerNotice = h('p', { class: 'practice-drawer-message', role: 'status', hidden: true });
     const main = h('main', { class: onPractice ? 'prac practice-work' : 'prac' },
-      h('div', { class: 'page-head no-print' }, h('h1', { text: 'Practice' }), h('span', { class: 'muted', text: (onPractice ? state.itemTitle || state.title : '') || C.short }), onPractice ? filterButton : null),
+      !explainerPane && h('div', { class: 'page-head no-print' }, h('h1', { text: 'Practice' }), h('span', { class: 'muted', text: (onPractice ? state.itemTitle || state.title : '') || C.short }), onPractice ? filterButton : null),
       firstLoad === 'unreadable' ? h('p', { class: 'verdict no no-print', text: 'Your saved progress could not be read. It has been kept aside, not deleted, and a fresh record was started.' }) : null,
-      h('div', { class: 'prac-tabs no-print', role: 'tablist' }, tab('practice', 'Practise'), tab('progress', 'Progress'), tab('worksheet', 'Print a worksheet')),
+      !explainerPane && h('div', { class: 'prac-tabs no-print', role: 'tablist' }, tab('practice', 'Practise'), tab('progress', 'Progress'), tab('worksheet', 'Print a worksheet')),
       onPractice ? pending : null,
       ...body);
-    if (onPractice) {
+    if (onPractice && !explainerPane) {
       updateFilterStatus = () => {
         const text = state.filterNotice || (activeItem() && state.plan !== plan() ? 'Filters updated. They apply to the next question.' : '');
         if (pending.textContent !== text) pending.textContent = text;
@@ -328,7 +337,7 @@
       drawer.addEventListener('close', () => { if (!drawer.open) returnSidebar(); });
       practiceContent.replaceChildren(shell);
     } else practiceContent.replaceChildren(main);
-    app.classList.toggle('practice-with-sidebar', onPractice);
+    app.classList.toggle('practice-with-sidebar', onPractice && !explainerPane);
     const active = CALC?.eligible({ item: state.item, question: state.question, course: C.id, tab: state.tab });
     CALC?.bind(active ? state.question : null, practiceContent.querySelector('.practice-calc-trigger'));
     const formulaTrigger = practiceContent.querySelector('.practice-formula-trigger');
@@ -629,7 +638,7 @@
   }
 
   function afterBar() {
-    const variants = state.question ? E.variants(state.question, MODES[state.itemMode || state.mode][1] || undefined) : [];
+    const variants = state.question ? E.variants(state.question, modeLevels(state.itemMode || state.mode) || undefined) : [];
     const way = variants.length === 0 ? null : variants.length === 1
       ? h('button', { class: 'btn ghost', type: 'button', text: 'Ask it another way', title: variants[0].title, onclick: () => anotherWay(variants[0].request) })
       : h('select', { class: 'select way-pick', 'aria-label': 'Ask it another way', onchange: e => { if (e.target.value !== '') anotherWay(variants[+e.target.value].request); } },
@@ -767,6 +776,9 @@
         if (item.kind === 'real') showReal(item);
       } else state.filterNotice = 'No questions match these filters. Change the selection or level.';
     }
+    if (!activeItem() && explainerPane) return [h('section', { class: 'block qcard practice-empty' },
+      h('h2', { text: 'No matching questions yet' }),
+      h('p', { class: 'muted', text: 'Return to the explainer, or open full Practice to choose another topic.' }))];
     if (!activeItem()) return [h('section', { class: 'block qcard practice-empty' },
       h('h2', { text: 'What are you practising?' }),
       h('p', { class: 'muted', text: 'Choose topics, subtopics or question types in the syllabus filters, then start practice. Your progress is saved in this browser.' }))];
@@ -907,7 +919,7 @@
   useCourse(window.QB_COURSE ? window.QB_COURSE.get() : params.get('course') || HOME, params);
   window.QB_PRACTICE = { state, get learner() { return C.learner; }, get course() { return C.id; } };   // for tests and debugging
   // The course switch in the top bar: the same page, the other course's scope and progress.
-  if (window.QB_COURSE) window.QB_COURSE.onChange(id => { if (id === C.id) return; useCourse(id, null); saveScope(); render(); });
+  if (window.QB_COURSE && !explainerPane) window.QB_COURSE.onChange(id => { if (id === C.id) return; useCourse(id, null); saveScope(); render(); });
   mobileFilters.addEventListener('change', () => closeFilters(false));
   render();
 })();
