@@ -1,17 +1,26 @@
 window.QB_EXPLAINERS.lessons.P16={
   "title": "Pythagoras and right-angled trigonometry",
-  "duration": 288,
+  "duration": 243.8,
   "board": "pen",
   "audio": {
-    "status": "pending",
+    "status": "ready",
     "clipDirectory": "audio/p16/",
-    "clips": {}
+    "clips": {
+      "P16-01": "P16-01.mp3",
+      "P16-02": "P16-02.mp3",
+      "P16-03": "P16-03.mp3",
+      "P16-04": "P16-04.mp3",
+      "P16-05": "P16-05.mp3",
+      "P16-06": "P16-06.mp3",
+      "P16-08": "P16-08.mp3",
+      "P16-09": "P16-09.mp3"
+    }
   },
   "beats": [
     {
       "id": "P16-01",
       "at": 0,
-      "voiceEnd": 24,
+      "voiceEnd": 17.9,
       "name": "Find the hypotenuse first",
       "heading": "Look across from the square corner.",
       "mark": "PYTHAGORAS",
@@ -29,11 +38,11 @@ window.QB_EXPLAINERS.lessons.P16={
       ],
       "write": [
         [
-          2,
-          7
+          5.4,
+          4.2
         ],
         [
-          10,
+          9.6,
           7
         ]
       ],
@@ -41,8 +50,8 @@ window.QB_EXPLAINERS.lessons.P16={
     },
     {
       "id": "P16-02",
-      "at": 29,
-      "voiceEnd": 58,
+      "at": 21.4,
+      "voiceEnd": 41.7,
       "name": "Name sides from the angle",
       "heading": "Opposite and adjacent can swap.",
       "mark": "SOHCAHTOA",
@@ -64,15 +73,15 @@ window.QB_EXPLAINERS.lessons.P16={
       ],
       "write": [
         [
-          2,
-          7
+          13,
+          4.2
         ],
         [
-          10,
-          7
+          17.2,
+          4.2
         ],
         [
-          18,
+          21.4,
           7
         ]
       ],
@@ -80,8 +89,8 @@ window.QB_EXPLAINERS.lessons.P16={
     },
     {
       "id": "P16-03",
-      "at": 63,
-      "voiceEnd": 88,
+      "at": 53.3,
+      "voiceEnd": 75,
       "name": "Solve for the numerator",
       "heading": "Here the unknown is on top.",
       "mark": "WORKED EXAMPLE",
@@ -99,11 +108,11 @@ window.QB_EXPLAINERS.lessons.P16={
       ],
       "write": [
         [
-          2,
-          7
+          8.6,
+          4.4
         ],
         [
-          10,
+          13,
           7
         ]
       ],
@@ -111,8 +120,8 @@ window.QB_EXPLAINERS.lessons.P16={
     },
     {
       "id": "P16-04",
-      "at": 93,
-      "voiceEnd": 120,
+      "at": 78.5,
+      "voiceEnd": 103.3,
       "name": "Solve for the denominator",
       "heading": "Write the equation before moving x.",
       "mark": "WORKED EXAMPLE",
@@ -134,15 +143,15 @@ window.QB_EXPLAINERS.lessons.P16={
       ],
       "write": [
         [
-          2,
-          7
+          7.5,
+          4.4
         ],
         [
-          10,
-          7
+          11.9,
+          4.2
         ],
         [
-          18,
+          16.1,
           7
         ]
       ],
@@ -150,8 +159,8 @@ window.QB_EXPLAINERS.lessons.P16={
     },
     {
       "id": "P16-05",
-      "at": 125,
-      "voiceEnd": 154,
+      "at": 106.8,
+      "voiceEnd": 129.8,
       "name": "Find an angle and check the mode",
       "heading": "Inverse trig gives an angle, not a reciprocal.",
       "mark": "ANGLE AND MODE",
@@ -169,11 +178,11 @@ window.QB_EXPLAINERS.lessons.P16={
       ],
       "write": [
         [
-          2,
+          3.7,
           7
         ],
         [
-          10,
+          15.9,
           7
         ]
       ],
@@ -181,8 +190,8 @@ window.QB_EXPLAINERS.lessons.P16={
     },
     {
       "id": "P16-06",
-      "at": 159,
-      "voiceEnd": 183,
+      "at": 133.3,
+      "voiceEnd": 149,
       "name": "Your turn: find two missing sides",
       "heading": "The opposite side is given this time.",
       "mark": "YOUR TURN",
@@ -200,11 +209,11 @@ window.QB_EXPLAINERS.lessons.P16={
       ],
       "write": [
         [
-          2,
-          7
+          2.5,
+          5.3
         ],
         [
-          10,
+          7.8,
           7
         ]
       ],
@@ -212,8 +221,8 @@ window.QB_EXPLAINERS.lessons.P16={
     },
     {
       "id": "P16-07",
-      "at": 188,
-      "voiceEnd": 188,
+      "at": 152.8,
+      "voiceEnd": 152.8,
       "name": "Think",
       "heading": "What sits across from 25 degrees?",
       "mark": "PAUSE & SOLVE",
@@ -245,8 +254,8 @@ window.QB_EXPLAINERS.lessons.P16={
     },
     {
       "id": "P16-08",
-      "at": 233,
-      "voiceEnd": 261,
+      "at": 197.8,
+      "voiceEnd": 221,
       "name": "Divide to find each length",
       "heading": "Check that hypotenuse is longest.",
       "mark": "SOLUTION",
@@ -264,11 +273,11 @@ window.QB_EXPLAINERS.lessons.P16={
       ],
       "write": [
         [
-          2,
-          7
+          6.2,
+          6
         ],
         [
-          10,
+          12.2,
           7
         ]
       ],
@@ -276,8 +285,8 @@ window.QB_EXPLAINERS.lessons.P16={
     },
     {
       "id": "P16-09",
-      "at": 266,
-      "voiceEnd": 283,
+      "at": 224.5,
+      "voiceEnd": 240.3,
       "name": "Pause before calculating",
       "heading": "Label the sides, then choose the ratio.",
       "mark": "KEEP THIS",
@@ -293,11 +302,11 @@ window.QB_EXPLAINERS.lessons.P16={
       ],
       "write": [
         [
-          2,
-          7
+          2.5,
+          5.4
         ],
         [
-          10,
+          7.9,
           7
         ]
       ],
