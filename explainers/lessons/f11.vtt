@@ -1,0 +1,113 @@
+WEBVTT
+
+F11-01-1
+00:00:00.000 --> 00:00:06.000
+Move away from a lamp and it gets dimmer. Use more mobile
+
+F11-01-2
+00:00:06.000 --> 00:00:12.000
+data and the bill might stay the same for a while, then
+
+F11-01-3
+00:00:12.000 --> 00:00:18.000
+begin to rise. Both are models, but the shapes tell us very
+
+F11-01-4
+00:00:18.000 --> 00:00:24.000
+different things.
+
+F11-02-1
+00:00:32.000 --> 00:00:43.250
+Direct proportion uses y equals k x. More generally, a power model
+
+F11-02-2
+00:00:43.250 --> 00:00:54.500
+uses a fixed power of x. An inverse-square model divides by x
+
+F11-02-3
+00:00:54.500 --> 00:01:05.750
+squared: doubling x divides y by four. A piecewise model uses different
+
+F11-02-4
+00:01:05.750 --> 00:01:17.000
+formulas in different intervals. Always check which rule includes the join.
+
+F11-03-1
+00:01:28.000 --> 00:01:36.800
+Light intensity is inversely proportional to the square of the distance. At
+
+F11-03-2
+00:01:36.800 --> 00:01:45.600
+two metres it is one hundred fifty lux. Substitute to find k
+
+F11-03-3
+00:01:45.600 --> 00:01:54.400
+equals six hundred. At four metres, divide six hundred by sixteen to
+
+F11-03-4
+00:01:54.400 --> 00:02:03.200
+get thirty-seven point five lux. Doubling the distance made the intensity a
+
+F11-03-5
+00:02:03.200 --> 00:02:12.000
+quarter of what it was.
+
+F11-04-1
+00:02:24.000 --> 00:02:30.750
+A mobile plan charges twenty dollars for up to five gigabytes, then
+
+F11-04-2
+00:02:30.750 --> 00:02:37.500
+four dollars per extra gigabyte. Assume partial gigabytes are charged proportionally. Write
+
+F11-04-3
+00:02:37.500 --> 00:02:44.250
+the cost for nonnegative usage, then find the bill at eight point
+
+F11-04-4
+00:02:44.250 --> 00:02:51.000
+five gigabytes.
+
+F11-06-1
+00:03:35.000 --> 00:03:43.600
+The price is twenty from zero to five gigabytes. Above five, keep
+
+F11-06-2
+00:03:43.600 --> 00:03:52.200
+the twenty and charge four times the extra usage. Eight point five
+
+F11-06-3
+00:03:52.200 --> 00:04:00.800
+is three point five extra, which costs fourteen dollars. Add the fixed
+
+F11-06-4
+00:04:00.800 --> 00:04:09.400
+fee to get thirty-four dollars. At the join, the upper rule approaches
+
+F11-06-5
+00:04:09.400 --> 00:04:18.000
+twenty, and the first rule supplies the actual value at five.
+
+F11-07-1
+00:04:28.000 --> 00:04:35.750
+Eight point five is above five, so use the second rule. Enter
+
+F11-07-2
+00:04:35.750 --> 00:04:43.500
+twenty plus four times the bracket eight point five minus five. The
+
+F11-07-3
+00:04:43.500 --> 00:04:51.250
+parenthesis matters. The display gives thirty-four dollars. If you graph the two
+
+F11-07-4
+00:04:51.250 --> 00:04:59.000
+pieces, keep each one on its own interval.
+
+F11-08-1
+00:05:08.000 --> 00:05:13.000
+Choose the model from the behaviour, and check its domain. For a
+
+F11-08-2
+00:05:13.000 --> 00:05:18.000
+piecewise model, pick the right interval before you calculate.
