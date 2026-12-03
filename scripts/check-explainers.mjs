@@ -1208,6 +1208,18 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  for(const code of Object.values(catalogue.find(c=>c.id==='C01').codes))assert.equal(code.join(','),'5.1,5.2');
 }
 
+{
+ const S=lessons.C02, C=env.CT01Math, cfg=S.calculator;
+ const state=cfg.replay.reduce((old,[,key])=>C.pressed(old,key),C.pristine('calc'));
+ assert.equal(state.rows.at(-1).value,17.25);
+ const link=C.linked(new URL(cfg.path,'https://localhost/explainers/').searchParams);
+ assert.equal(link.value,17.25);assert.equal(link.sf,4);
+ const g=x=>(2*x**4-6*x**2+3)/x;
+ assert.ok(Math.abs((g(2+.0001)-g(2-.0001))/.0002-17.25)<1e-7);
+ assert.equal(S.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'C02-05');
+ for(const code of Object.values(catalogue.find(c=>c.id==='C02').codes))assert.equal(code,'5.3');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
