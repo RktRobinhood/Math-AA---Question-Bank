@@ -40,6 +40,7 @@
      M=(finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    if(cfg.rootTemplate)panel.dataset.rootTemplate='true';
+   if(cfg.trigPalette)panel.dataset.trigPalette='true';
    const surface=el('div','exp-replay-grid');
    const device=el('div','lw-device exp-replay-device'), guide=el('div','exp-replay-guide');
    const framing=el('div','exp-replay-frames');framing.setAttribute('role','group');framing.setAttribute('aria-label','Calculator framing');

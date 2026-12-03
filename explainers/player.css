@@ -145,6 +145,8 @@ body.watch-fullscreen-open{overflow:hidden}
  #exp-stage[data-visual=space-labelled-cone-quick] .exp-motion-art{width:min(120px,80%)}
  .exp-replay-device{max-width:min(100%,286px,max(96px,calc((var(--exp-usable-height,212px) - 87px) * 1.33333)))}
  .exp-replay.lw-stage[data-framing=full] .lw-device .hh-body{--handheld-width:clamp(65px,calc((var(--exp-usable-height,212px) - 83px) * .47774),149px)}
+ .exp-replay[data-trig-palette] .exp-replay-lcd{font-size:3.85cqw;line-height:1.16}
+ .exp-replay[data-trig-palette] :is(.exp-lcd-input,.exp-lcd-row){padding:.55cqw 0}
  .exp-replay.lw-stage{margin-top:5px}
  .exp-replay-frames{margin:6px 0}
  .exp-replay-guide .exp-key-steps{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;padding-left:0;list-style:none}

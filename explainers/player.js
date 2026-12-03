@@ -54,8 +54,27 @@
      if(lesson.board==='pen')penDraw=window.ExplainerBoardInk.mount(stage,b);
      if(b.challenge){
        const row=el('div','','exp-actions');
-       row.append(button('Hint',()=>{$('hint').hidden=!$('hint').hidden;}),button('Reveal solution',()=>{jump(lesson.beats[i+1].at,false);$('player').focus();}));
-       const hint=el('p',b.hint,'exp-hint');hint.id='exp-hint';hint.hidden=true;stage.append(row,hint);
+       const hint=el('p',b.hint,'exp-hint');hint.id='exp-hint';hint.hidden=true;
+       if(b.check){
+         hint.setAttribute('role','status');
+         const picks=b.check.choices.map(value=>{
+           const pick=button(String(value),()=>{
+             picks.forEach((choice,n)=>choice.setAttribute('aria-pressed',String(b.check.choices[n]===value)));
+             hint.textContent=value===b.check.correct?b.check.pass:b.check.retry;
+             hint.hidden=false;
+           });
+           pick.setAttribute('aria-label',value+' '+(value===1?'triangle':'triangles'));
+           pick.setAttribute('aria-pressed','false');
+           return pick;
+         });
+         row.append(...picks);
+       }
+       row.append(button('Hint',()=>{
+         const same=hint.textContent===b.hint;
+         hint.hidden=same&&!hint.hidden;
+         if(!same)hint.textContent=b.hint;
+       }),button('Reveal solution',()=>{jump(lesson.beats[i+1].at,false);$('player').focus();}));
+       stage.append(row,hint);
      }
      if(b.calculator&&calcConfig?.replay){
        calculatorReplay=window.ExplainerCalculatorReplay.mount(stage,calcConfig,halt);

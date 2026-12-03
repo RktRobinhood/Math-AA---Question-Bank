@@ -1,0 +1,133 @@
+WEBVTT
+
+G03-01-1
+00:00:00.000 --> 00:00:05.750
+Here is a slightly mischievous triangle: you know two sides and one
+
+G03-01-2
+00:00:05.750 --> 00:00:11.500
+non-included angle, but the third vertex might have two possible positions. The
+
+G03-01-3
+00:00:11.500 --> 00:00:17.250
+calculator gives one inverse-sine answer, yet geometry may allow another. We need
+
+G03-01-4
+00:00:17.250 --> 00:00:23.000
+to check both.
+
+G03-02-1
+00:00:29.000 --> 00:00:35.333
+For angles between zero and one hundred and eighty degrees, sine has
+
+G03-02-2
+00:00:35.333 --> 00:00:41.667
+the same value at theta and one hundred and eighty minus theta.
+
+G03-02-3
+00:00:41.667 --> 00:00:48.000
+If the calculated acute angle is alpha, its obtuse supplement is another
+
+G03-02-4
+00:00:48.000 --> 00:00:54.333
+candidate. But each triangle must have positive angles summing to one hundred
+
+G03-02-5
+00:00:54.333 --> 00:01:00.667
+and eighty. Sometimes one candidate fails, sometimes both work, and sometimes there
+
+G03-02-6
+00:01:00.667 --> 00:01:07.000
+is no triangle at all.
+
+G03-03-1
+00:01:17.000 --> 00:01:23.286
+In triangle ABC, angle B is fifty-two degrees, AC is twelve and
+
+G03-03-2
+00:01:23.286 --> 00:01:29.571
+AB is fourteen. Since AC is opposite B and AB opposite C,
+
+G03-03-3
+00:01:29.571 --> 00:01:35.857
+sine C equals fourteen times sine fifty-two divided by twelve. That is
+
+G03-03-4
+00:01:35.857 --> 00:01:42.143
+about zero point nine one nine. The acute candidate is about sixty-six
+
+G03-03-5
+00:01:42.143 --> 00:01:48.429
+point eight degrees, and the obtuse candidate about one hundred and thirteen
+
+G03-03-6
+00:01:48.429 --> 00:01:54.714
+point two. Adding fifty-two to each gives less than one hundred and
+
+G03-03-7
+00:01:54.714 --> 00:02:01.000
+eighty, so both triangles close.
+
+G03-04-1
+00:02:13.000 --> 00:02:19.333
+Change AB to nine centimetres while AC stays twelve and B stays
+
+G03-04-2
+00:02:19.333 --> 00:02:25.667
+fifty-two degrees. Find the possible values of C. Is there still a
+
+G03-04-3
+00:02:25.667 --> 00:02:32.000
+second triangle? Draw the two candidate shapes before deciding.
+
+G03-06-1
+00:03:15.000 --> 00:03:21.333
+Sine C is nine times sine fifty-two divided by twelve, giving the
+
+G03-06-2
+00:03:21.333 --> 00:03:27.667
+acute angle about thirty-six point two degrees. The supplement is about one
+
+G03-06-3
+00:03:27.667 --> 00:03:34.000
+hundred and forty-three point eight. Add fifty-two: one hundred and ninety-five point
+
+G03-06-4
+00:03:34.000 --> 00:03:40.333
+eight, already larger than one hundred and eighty. That triangle cannot exist.
+
+G03-06-5
+00:03:40.333 --> 00:03:46.667
+Only thirty-six point two degrees is valid. The second answer failed a
+
+G03-06-6
+00:03:46.667 --> 00:03:53.000
+geometric test, not a calculator test.
+
+G03-07-1
+00:04:04.000 --> 00:04:10.200
+Use inverse sine in degree mode to obtain the principal angle, then
+
+G03-07-2
+00:04:10.200 --> 00:04:16.400
+manually calculate one hundred and eighty minus that result. Test both against
+
+G03-07-3
+00:04:16.400 --> 00:04:22.600
+the other known angle. If the sine ratio is outside negative one
+
+G03-07-4
+00:04:22.600 --> 00:04:28.800
+to one, there is no real angle satisfying it. A single calculator
+
+G03-07-5
+00:04:28.800 --> 00:04:35.000
+output does not settle the ambiguity.
+
+G03-08-1
+00:04:45.000 --> 00:04:52.000
+An inverse-sine result is a candidate, not automatically the complete solution. Check
+
+G03-08-2
+00:04:52.000 --> 00:04:59.000
+its supplement and the angle sum. Draw the triangle that actually exists.
