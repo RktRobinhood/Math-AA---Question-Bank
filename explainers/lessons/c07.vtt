@@ -1,0 +1,161 @@
+WEBVTT
+
+C07-01-1
+00:00:00.000 --> 00:00:05.200
+All three boxes hold the same amount. The narrow one is tall,
+
+C07-01-2
+00:00:05.200 --> 00:00:10.400
+so it needs more cardboard for the sides. The broad one has
+
+C07-01-3
+00:00:10.400 --> 00:00:15.600
+large top and bottom panels. Somewhere in between is a box that
+
+C07-01-4
+00:00:15.600 --> 00:00:20.800
+uses less material. Changing the shape changes the area, even when the
+
+C07-01-5
+00:00:20.800 --> 00:00:26.000
+volume is fixed.
+
+C07-02-1
+00:00:33.000 --> 00:00:41.000
+First decide what the question wants you to make largest or smallest.
+
+C07-02-2
+00:00:41.000 --> 00:00:49.000
+That is your objective. A constraint, such as fixed volume, gives a
+
+C07-02-3
+00:00:49.000 --> 00:00:57.000
+way to rewrite the objective using only one variable. State the practical
+
+C07-02-4
+00:00:57.000 --> 00:01:05.000
+domain. Then differentiate, compare candidates, and answer in the original units.
+
+C07-03-1
+00:01:15.000 --> 00:01:21.833
+Use a closed box with square base side x centimetres, height h,
+
+C07-03-2
+00:01:21.833 --> 00:01:28.667
+and volume five hundred cubic centimetres. The volume is x squared times
+
+C07-03-3
+00:01:28.667 --> 00:01:35.500
+h, so h is five hundred divided by x squared. Count two
+
+C07-03-4
+00:01:35.500 --> 00:01:42.333
+square faces and four rectangular sides. Substitute the expression for h to
+
+C07-03-5
+00:01:42.333 --> 00:01:49.167
+get two x squared plus two thousand over x. A positive width
+
+C07-03-6
+00:01:49.167 --> 00:01:56.000
+is the physical domain.
+
+C07-04-1
+00:02:06.000 --> 00:02:12.571
+Differentiate to get four x minus two thousand over x squared. Equate
+
+C07-04-2
+00:02:12.571 --> 00:02:19.143
+it to zero. Since x is positive, multiply by x squared and
+
+C07-04-3
+00:02:19.143 --> 00:02:25.714
+solve x cubed equals five hundred. That is a width of about
+
+C07-04-4
+00:02:25.714 --> 00:02:32.286
+seven point nine four centimetres. Before this point the derivative is negative.
+
+C07-04-5
+00:02:32.286 --> 00:02:38.857
+After it, it is positive, so this is the minimum over positive
+
+C07-04-6
+00:02:38.857 --> 00:02:45.429
+widths. The height equals the width, and the surface area is about
+
+C07-04-7
+00:02:45.429 --> 00:02:52.000
+three hundred seventy-eight square centimetres.
+
+C07-05-1
+00:03:03.000 --> 00:03:09.333
+Forty metres of fencing make all four sides of a rectangle. Which
+
+C07-05-2
+00:03:09.333 --> 00:03:15.667
+dimensions give the largest area? Let x be one side. Use the
+
+C07-05-3
+00:03:15.667 --> 00:03:22.000
+perimeter to express the other side in terms of x before differentiating.
+
+C07-07-1
+00:04:11.000 --> 00:04:16.714
+The other side is twenty minus x, so area is twenty x
+
+C07-07-2
+00:04:16.714 --> 00:04:22.429
+minus x squared. Both lengths have to be positive, which means x
+
+C07-07-3
+00:04:22.429 --> 00:04:28.143
+is strictly between zero and twenty. The derivative is twenty minus two
+
+C07-07-4
+00:04:28.143 --> 00:04:33.857
+x. It is positive before ten and negative after ten, so the
+
+C07-07-5
+00:04:33.857 --> 00:04:39.571
+area is largest there. Both sides are ten metres and the maximum
+
+C07-07-6
+00:04:39.571 --> 00:04:45.286
+area is one hundred square metres. As either side shrinks to zero,
+
+C07-07-7
+00:04:45.286 --> 00:04:51.000
+the area also tends to zero.
+
+C07-08-1
+00:05:04.000 --> 00:05:10.000
+The graph shows area against the width x, from zero to twenty.
+
+C07-08-2
+00:05:10.000 --> 00:05:16.000
+Use Analyze Graph, then Maximum. Bracket the peak and read the pair
+
+C07-08-3
+00:05:16.000 --> 00:05:22.000
+ten, one hundred. The x-coordinate is the width in metres. The y-coordinate
+
+C07-08-4
+00:05:22.000 --> 00:05:28.000
+is the area in square metres. Show the objective and constraint in
+
+C07-08-5
+00:05:28.000 --> 00:05:34.000
+your written work.
+
+C07-09-1
+00:05:47.000 --> 00:05:53.000
+Don’t start by differentiating every equation. Decide what you are optimizing, use
+
+C07-09-2
+00:05:53.000 --> 00:05:59.000
+the constraint to get one variable, then justify why your solution is
+
+C07-09-3
+00:05:59.000 --> 00:06:05.000
+the best one over the practical domain.

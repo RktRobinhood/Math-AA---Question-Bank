@@ -1278,6 +1278,22 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(codes['aa-sl'].join(','),'5.7,5.8');assert.equal(codes['ai-sl'],'5.6');
 }
 
+{
+ const t={window:null};t.window=t;
+ runInNewContext(read('calculator-skills/maximum/math.js'),t);
+ runInNewContext(read('explainers/stationary-replay.js'),t);
+ const D=t.ExplainerStationaryReplay,M=t.CT12MaxMath,C=lessons.C07,cfg=C.calculator;
+ const state=cfg.replay.reduce((old,[,key])=>D.step(old,key),D.initial(cfg));
+ assert.equal(state.state,'result');assert.equal(state.mark.x,10);assert.equal(state.mark.y,100);
+ assert.equal(state.q.f(0),0);assert.equal(state.q.f(20),0);
+ const x=Math.cbrt(500),h=500/(x*x);
+ assert.ok(Math.abs(x-h)<1e-12 && Math.abs(4*x-2000/(x*x))<1e-12);
+ assert.ok(Math.abs(2*x*x+4*x*h-6*500**(2/3))<1e-10);
+ assert.equal(C.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'C07-06');
+ const codes=catalogue.find(c=>c.id==='C07').codes;
+ assert.equal(codes['aa-sl'],'5.8');assert.equal(codes['ai-sl'],'5.7');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
