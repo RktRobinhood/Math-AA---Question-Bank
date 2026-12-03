@@ -1,0 +1,137 @@
+WEBVTT
+
+P12-01-1
+00:00:00.000 --> 00:00:04.750
+A line is a map of all the points that fit one
+
+P12-01-2
+00:00:04.750 --> 00:00:09.500
+rule. If two rules have to work at once, look for a
+
+P12-01-3
+00:00:09.500 --> 00:00:14.250
+point that belongs to both. The crossing is a useful clue. Algebra
+
+P12-01-4
+00:00:14.250 --> 00:00:19.000
+will tell us exactly where it is.
+
+P12-02-1
+00:00:24.000 --> 00:00:29.200
+For y equals x plus one, start at one on the y-axis.
+
+P12-02-2
+00:00:29.200 --> 00:00:34.400
+The gradient is one, so walk one right and one up to
+
+P12-02-3
+00:00:34.400 --> 00:00:39.600
+get a second point. Draw a straight line through both. The plus
+
+P12-02-4
+00:00:39.600 --> 00:00:44.800
+one tells you where you start; it does not tell you how
+
+P12-02-5
+00:00:44.800 --> 00:00:50.000
+steep the line is.
+
+P12-03-1
+00:00:55.000 --> 00:01:01.000
+The second equation is two x plus y equals seven. On the
+
+P12-03-2
+00:01:01.000 --> 00:01:07.000
+y-axis, x is zero: cover up the x term and read y
+
+P12-03-3
+00:01:07.000 --> 00:01:13.000
+equals seven. On the x-axis, y is zero. Two x equals seven,
+
+P12-03-4
+00:01:13.000 --> 00:01:19.000
+so x is seven halves. Join these two intercepts. This line heads
+
+P12-03-5
+00:01:19.000 --> 00:01:25.000
+downhill, and crosses the first line near two, three.
+
+P12-04-1
+00:01:31.000 --> 00:01:36.600
+The first rule already tells us what y is: x plus one.
+
+P12-04-2
+00:01:36.600 --> 00:01:42.200
+Replace y in the other equation with that whole expression. Two x
+
+P12-04-3
+00:01:42.200 --> 00:01:47.800
+plus x plus one equals seven. Three x equals six, so x
+
+P12-04-4
+00:01:47.800 --> 00:01:53.400
+is two. Put two back into y equals x plus one: y
+
+P12-04-5
+00:01:53.400 --> 00:01:59.000
+is three.
+
+P12-05-1
+00:02:04.000 --> 00:02:10.000
+Same system, different method. Rearrange the first rule to negative x plus
+
+P12-05-2
+00:02:10.000 --> 00:02:16.000
+y equals one. Now the y terms match. Subtract the whole first
+
+P12-05-3
+00:02:16.000 --> 00:02:22.000
+equation from the second. Keep the brackets until you change both signs.
+
+P12-05-4
+00:02:22.000 --> 00:02:28.000
+Subtracting negative x adds x; subtracting positive y cancels y. Three x
+
+P12-05-5
+00:02:28.000 --> 00:02:34.000
+equals six again. Both methods agree.
+
+P12-06-1
+00:02:40.000 --> 00:02:45.667
+Find the exact crossing of y equals two x minus three and
+
+P12-06-2
+00:02:45.667 --> 00:02:51.333
+three x plus y equals twelve. Try substitution or elimination. Before you
+
+P12-06-3
+00:02:51.333 --> 00:02:57.000
+call it finished, put your answer back into both equations.
+
+P12-08-1
+00:03:38.000 --> 00:03:43.000
+Substitute two x minus three for y. Five x minus three is
+
+P12-08-2
+00:03:43.000 --> 00:03:48.000
+twelve, so five x is fifteen. That makes x three; the first
+
+P12-08-3
+00:03:48.000 --> 00:03:53.000
+equation gives y three. Check the second: three times three plus three
+
+P12-08-4
+00:03:53.000 --> 00:03:58.000
+is twelve. If you used elimination, you got the same five x
+
+P12-08-5
+00:03:58.000 --> 00:04:03.000
+equals fifteen by subtracting a negative two x.
+
+P12-09-1
+00:04:09.000 --> 00:04:14.000
+If one letter is already alone, substitute. If coefficients match, elimination is
+
+P12-09-2
+00:04:14.000 --> 00:04:19.000
+quick. The method can change; the crossing cannot.

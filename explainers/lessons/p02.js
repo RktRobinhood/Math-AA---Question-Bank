@@ -1,0 +1,33 @@
+window.QB_EXPLAINERS.lessons.P02 = {
+ title: 'Fraction operations and exact values', duration: 279, board: 'pen',
+ audio: {status:'pending', clipDirectory:'audio/p02/', clips:{}},
+ beats: [
+  {id:'P02-01', at:0, voiceEnd:19, name:'Hook', heading:'You can only add the same-sized pieces.', mark:'FRACTIONS', visual:'prior-p1-sixths', diagramEnd:15,
+   lines:[['m','\\frac{1}{2}=\\frac{3}{6}'],['m','\\frac{1}{3}=\\frac{2}{6}']], write:[[4,5],[10,5]],
+   spoken:'Cut two identical bars into six pieces. One half covers three of those pieces. One third covers two. Now both fractions are measured in sixths, and they fit together without changing size. The denominator tells us the size of the pieces.'},
+  {id:'P02-02', at:24, voiceEnd:51, name:'Add and subtract', heading:'Find a small shared denominator.', mark:'WORKED EXAMPLE',
+   lines:[['m','\\frac{5}{12}-\\frac{1}{8}'],['m','=\\frac{10}{24}-\\frac{3}{24}'],['m','=\\frac{7}{24}']], write:[[2,5],[8,7],[16,5]],
+   spoken:'For five twelfths minus one eighth, the smallest shared multiple is twenty-four. Multiply the top and bottom of the first fraction by two, and of the second by three. We have ten twenty-fourths minus three twenty-fourths. Subtract the counts, not the piece size. Seven twenty-fourths remain.'},
+  {id:'P02-03', at:56, voiceEnd:82, name:'Multiply and divide', heading:'Ask how many of the divisor fit.', mark:'WORKED EXAMPLE',
+   lines:[['m','\\frac{3}{4}\\div\\frac{5}{8}=\\frac{3}{4}\\times\\frac{8}{5}'],['m','=\\frac{3\\times2}{1\\times5}=\\frac{6}{5}'],['m','\\frac{6}{5}=1\\frac{1}{5}']], write:[[3,8],[12,7],[20,5]],
+   spoken:'Dividing three quarters by five eighths asks how many five-eighths fit. Multiply both quantities by eight fifths so the divisor becomes one, and their ratio does not change. Before multiplying, divide eight and four by their common factor four. The answer is six fifths, or one and one fifth.'},
+  {id:'P02-04', at:87, voiceEnd:109, name:'Exact answers', heading:'A decimal can be exact. Sometimes.', mark:'REPRESENTATIONS',
+   lines:[['m','1\\frac{3}{8}=\\frac{11}{8}=1.375'],['m','\\frac{1}{3}=0.\\overline{3}'],['m','0.333\\ne\\frac{1}{3}']], write:[[2,6],[9,5],[15,5]],
+   spoken:'One and three eighths is eleven eighths, and the decimal one point three seven five is exact. One third is different: the threes repeat forever. Writing only three threes changes the value. If an exact answer is asked for, keep the fraction instead of rounding it.'},
+  {id:'P02-05', at:114, voiceEnd:130, name:'Cancellation', heading:'Cancel common factors, not added terms.', mark:'COMMON TRAP',
+   lines:[['m','\\frac{3x+3}{3}=\\frac{3(x+1)}{3}=x+1'],['m','\\frac{x+3}{3}=\\frac{x}{3}+1']], write:[[2,8],[10,7]],
+   spoken:'You can cancel three only when it is a factor of the entire numerator. In the first fraction, factor it out first. In the second, the x is still divided by three. Addition makes a term, not a removable factor.'},
+  {id:'P02-06', at:135, voiceEnd:150, name:'Your turn', heading:'What fraction of a batch is left?', mark:'YOUR TURN',
+   lines:[['m','\\text{Have } \\frac34\\text{ of a batch.}'],['m','\\text{Use } \\frac16\\text{ of a full batch.}'],['m','\\frac34-\\frac16']], write:[[1,5],[6,5],[11,4]],
+   spoken:'You have three quarters of a batch of paint. You use one sixth of a full batch. What exact fraction of a full batch remains? Notice we are not taking one sixth of the paint you already had.'},
+  {id:'P02-07', at:155, voiceEnd:155, name:'Think', heading:'Make the pieces match.', mark:'PAUSE & SOLVE',
+   lines:[['m','\\text{Have } \\frac34\\text{ of a batch.}'],['m','\\text{Use } \\frac16\\text{ of a full batch.}'],['m','\\frac34-\\frac16']], write:[[0,1],[0,1],[0,1]],
+   challenge:true, hint:'What is the smallest positive multiple of both 4 and 6?', spoken:''},
+  {id:'P02-08', at:198, voiceEnd:222, name:'Reveal', heading:'Twelfths give us one unit to count.', mark:'SOLUTION',
+   lines:[['m','\\frac34=\\frac9{12},\\quad\\frac16=\\frac2{12}'],['m','\\frac9{12}-\\frac2{12}=\\frac7{12}'],['t','Just over half of a full batch.']], write:[[2,8],[11,7],[18,6]],
+   spoken:'Both denominators divide twelve. Three quarters becomes nine twelfths, and one sixth becomes two twelfths. Subtract two from nine and leave the denominator alone. Seven twelfths of a full batch remain. That is just over half, which makes sense for the amount you started with and used.'},
+  {id:'P02-09', at:231, voiceEnd:271, name:'Takeaway', heading:'Pick the rule for the operation.', mark:'RECAP',
+   lines:[['t','Add or subtract: match denominators.'],['t','Multiply: cancel shared factors if useful.'],['t','Divide: multiply by the divisor’s reciprocal.']], write:[[2,7],[10,8],[19,8]],
+   spoken:'Match denominators before you add or subtract. For multiplication, shared factors can be cancelled if that makes your numbers easier. For division, turn only the divisor upside down, then multiply. Finally, ask whether the form of your answer is exact. A fraction can communicate the value more faithfully than a rounded display. That habit stays useful well beyond this lesson.'}
+ ]
+};

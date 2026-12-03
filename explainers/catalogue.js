@@ -77,5 +77,25 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'S16',title:'Bayes’ theorem: reversing conditional probability',topic:'Statistics and Probability',codes:{'aa-hl':'4.13'}},
  {id:'S17',title:'Continuous random variables: densities and moments',topic:'Statistics and Probability',codes:{'aa-hl':'4.14'}},
  {id:'S18',title:'Designing valid data collection and assessing regression models',topic:'Statistics and Probability',codes:{'ai-hl':['4.12','4.13']}},
- {id:'S19',title:'Linear combinations, unbiased estimates and sampling distributions',topic:'Statistics and Probability',codes:{'ai-hl':['4.14','4.15']}}
+ {id:'S19',title:'Linear combinations, unbiased estimates and sampling distributions',topic:'Statistics and Probability',codes:{'ai-hl':['4.14','4.15']}},
+ /* Prior Knowledge release entries */
+ {"id":"P01","title":"Number sets and directed numbers","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
+ {"id":"P02","title":"Fraction operations and exact values","topic":"Prior Knowledge","priorCode":"P1.2","codes":{}},
+ {"id":"P03","title":"Ratios, percentages and multipliers","topic":"Prior Knowledge","priorCode":"P1.3","codes":{}},
+ {"id":"P04","title":"Integer powers and reading standard form","topic":"Prior Knowledge","priorCode":"P1.4","codes":{}},
+ {"id":"P05","title":"Simplifying surds and rationalising denominators","topic":"Prior Knowledge","priorCode":"P1.5","codes":{}},
+ {"id":"P06","title":"Brackets and binomial products","topic":"Prior Knowledge","priorCode":"P2.1","codes":{}},
+ {"id":"P07","title":"Four patterns for factoring polynomials","topic":"Prior Knowledge","priorCode":"P2.2","codes":{}},
+ {"id":"P08","title":"Algebraic fractions: factors and common denominators","topic":"Prior Knowledge","priorCode":"P2.3","codes":{}},
+ {"id":"P09","title":"Linear equations, inequalities and rearranging formulas","topic":"Prior Knowledge","priorCode":"P2.4","codes":{}},
+ {"id":"P10","title":"Solving quadratics three ways","topic":"Prior Knowledge","priorCode":"P2.5","codes":{}},
+ {"id":"P11","title":"Coordinates, distance, midpoint and gradient","topic":"Prior Knowledge","priorCode":"P3.1","codes":{}},
+ {"id":"P12","title":"Drawing straight lines and solving two equations","topic":"Prior Knowledge","priorCode":"P3.2","codes":{}},
+ {"id":"P13","title":"Angles, polygons and circle theorems","topic":"Prior Knowledge","priorCode":"P4.1","codes":{}},
+ {"id":"P14","title":"Congruence, similarity and scale factors","topic":"Prior Knowledge","priorCode":"P4.2","codes":{}},
+ {"id":"P15","title":"Perimeter, area, surface area and volume","topic":"Prior Knowledge","priorCode":"P4.3","codes":{}},
+ {"id":"P16","title":"Pythagoras and right-angled trigonometry","topic":"Prior Knowledge","priorCode":"P4.4","codes":{}},
+ {"id":"P17","title":"Sets and basic Venn diagrams","topic":"Prior Knowledge","priorCode":"P5.1","codes":{}},
+ {"id":"P18","title":"Sample spaces, experimental probability and trees","topic":"Prior Knowledge","priorCode":"P5.2","codes":{}},
+ {"id":"P19","title":"Descriptive statistics and basic data displays","topic":"Prior Knowledge","priorCode":"P5.3","codes":{}}
 ], lessons:{}};

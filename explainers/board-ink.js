@@ -141,6 +141,17 @@
    if(matrixTransform)return matrixTransform;
    const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(network)return network;
+   /* Prior Knowledge renderer hooks */
+   const priorP1=window.ExplainerPriorP1Art?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(priorP1)return priorP1;
+   const priorP2=window.ExplainerPriorP2Art?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(priorP2)return priorP2;
+   const priorP3=window.ExplainerPriorP3Art?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(priorP3)return priorP3;
+   const priorP4=window.ExplainerPriorP4Art?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(priorP4)return priorP4;
+   const priorP5=window.ExplainerPriorP5Art?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(priorP5)return priorP5;
    const samplingDist=window.ExplainerSamplingDistributionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(samplingDist)return samplingDist;
    const validity=window.ExplainerValidityArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

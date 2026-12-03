@@ -26,8 +26,15 @@
        if(widest>space)expression.style.zoom=String(space/widest);
      }
    }
-   const height=stage.getBoundingClientRect().height;
-   if(usable>0&&height>usable)stage.style.zoom=String(usable/(height+1));
+   // CSS zoom can reflow a wrapped heading or formula. Measure again after
+   // scaling rather than assuming the first unscaled height stays proportional.
+   let scale=1;
+   if(usable>0)for(let pass=0;pass<4;pass++){
+     const height=stage.getBoundingClientRect().height;
+     if(height<=usable)break;
+     scale*=usable/(height+1);
+     stage.style.zoom=String(scale);
+   }
  }
  // Fit before the new image paints: no transient clipped first frame on a seek.
  new ResizeObserver(fit).observe(board);

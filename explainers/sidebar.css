@@ -25,6 +25,7 @@
 .exp-syllabus-summary:focus-visible{outline-offset:-3px}
 .exp-syllabus-summary:hover{background:var(--accent-soft);text-decoration:none}
 .exp-syllabus-topic{border-top:1px solid var(--line)}
+.exp-prior-dot{background:var(--accent)}
 .exp-syllabus-topic-title{font-weight:700;line-height:1.2}
 .exp-syllabus-subtopic{
   border-top:1px solid var(--line);background:var(--sunk);
