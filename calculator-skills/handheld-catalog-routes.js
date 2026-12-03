@@ -313,6 +313,9 @@ window.HANDHELD_CATALOG_ROUTES={
         "label": "Frequency histograms (AI SL/HL) · narrated"
       }
     ],
+    "CT05": [
+      {"path": "recurring-loan-payments/index.html", "label": "Find a recurring loan payment"}
+    ],
     "CT51": [
       {"path": "numerical-first-derivative/index.html", "label": "Find a numerical first derivative"},
       {"path": "second-derivative/index.html", "label": "Use the numerical second derivative"}
