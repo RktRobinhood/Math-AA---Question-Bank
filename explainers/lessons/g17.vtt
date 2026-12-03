@@ -1,0 +1,137 @@
+WEBVTT
+
+G17-01-1
+00:00:00.000 --> 00:00:06.250
+Suppose a town wants to connect every building with as little cable
+
+G17-01-2
+00:00:06.250 --> 00:00:12.500
+as possible. That is a spanning-tree problem. If a street cleaner must
+
+G17-01-3
+00:00:12.500 --> 00:00:18.750
+drive every road and return home, that is a different optimization problem.
+
+G17-01-4
+00:00:18.750 --> 00:00:25.000
+One connects vertices; the other covers edges.
+
+G17-02-1
+00:00:31.000 --> 00:00:37.571
+A minimum spanning tree connects all vertices with no cycles and minimum
+
+G17-02-2
+00:00:37.571 --> 00:00:44.143
+total weight. Kruskal sorts edges from smallest to largest and adds them
+
+G17-02-3
+00:00:44.143 --> 00:00:50.714
+unless they form a cycle. Prim begins at one vertex and repeatedly
+
+G17-02-4
+00:00:50.714 --> 00:00:57.286
+adds the cheapest edge connecting the current tree to a new vertex.
+
+G17-02-5
+00:00:57.286 --> 00:01:03.857
+A tree with n vertices has n minus one edges. For the
+
+G17-02-6
+00:01:03.857 --> 00:01:10.429
+Chinese postman problem, a closed walk must traverse every edge, so odd
+
+G17-02-7
+00:01:10.429 --> 00:01:17.000
+vertices need pairing by duplicate shortest paths.
+
+G17-03-1
+00:01:29.000 --> 00:01:34.833
+For that example, Kruskal chooses BC weight one, AB weight two, and
+
+G17-03-2
+00:01:34.833 --> 00:01:40.667
+CD weight three. All four vertices are now connected with three edges,
+
+G17-03-3
+00:01:40.667 --> 00:01:46.500
+total six. Adding AC would make a cycle and is unnecessary. Prim
+
+G17-03-4
+00:01:46.500 --> 00:01:52.333
+starting at A chooses AB, then BC, then CD, also weight six.
+
+G17-03-5
+00:01:52.333 --> 00:01:58.167
+Different orders can give the same optimum; ties may give different minimum
+
+G17-03-6
+00:01:58.167 --> 00:02:04.000
+trees.
+
+G17-04-1
+00:02:14.000 --> 00:02:20.250
+A connected weighted graph has total edge weight sixty-four. Only B and
+
+G17-04-2
+00:02:20.250 --> 00:02:26.500
+D have odd degree, and their shortest connecting path has weight eleven.
+
+G17-04-3
+00:02:26.500 --> 00:02:32.750
+Find the minimum length of a closed walk traversing every edge at
+
+G17-04-4
+00:02:32.750 --> 00:02:39.000
+least once. Why is extra distance unavoidable?
+
+G17-06-1
+00:03:22.000 --> 00:03:28.333
+The graph needs the odd vertices paired so their degrees become even.
+
+G17-06-2
+00:03:28.333 --> 00:03:34.667
+Duplicate the shortest path between B and D, adding eleven. The total
+
+G17-06-3
+00:03:34.667 --> 00:03:41.000
+is sixty-four plus eleven, seventy-five. With four odd vertices, compare all three
+
+G17-06-4
+00:03:41.000 --> 00:03:47.333
+possible pairings using shortest-path distances and choose the least added total. Then
+
+G17-06-5
+00:03:47.333 --> 00:03:53.667
+the augmented graph has an Euler circuit. It is the shortest possible
+
+G17-06-6
+00:03:53.667 --> 00:04:00.000
+extra distance under these conditions.
+
+G17-07-1
+00:04:12.000 --> 00:04:18.000
+For Prim’s matrix method, use a weighted adjacency table. Mark the current
+
+G17-07-2
+00:04:18.000 --> 00:04:24.000
+tree vertices, inspect edges to unvisited vertices, and choose the smallest available
+
+G17-07-3
+00:04:24.000 --> 00:04:30.000
+weight. The calculator can sum the selected weights; the algorithm choices must
+
+G17-07-4
+00:04:30.000 --> 00:04:36.000
+still be shown. For postman, record the pairing distances before adding the
+
+G17-07-5
+00:04:36.000 --> 00:04:42.000
+minimum extra distance.
+
+G17-08-1
+00:04:52.000 --> 00:04:59.000
+A tree connects all vertices cheaply. A postman tour covers every edge
+
+G17-08-2
+00:04:59.000 --> 00:05:06.000
+and returns. Decide which problem you have before choosing the algorithm.
