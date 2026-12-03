@@ -1,4 +1,4 @@
-import {createAdapter} from "./adapter.mjs";
+import {createAdapter} from "./adapter.mjs?v=linked-try-1";
 const host=document.querySelector("[data-calculator-watch]");
 let controller=null;
 let spec;

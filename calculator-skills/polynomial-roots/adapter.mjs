@@ -88,6 +88,7 @@ function create(host){
 }
 function context(host){if(!contexts.has(host))contexts.set(host,create(host)); return contexts.get(host);}
 window.CalculatorLessonAdapter=Object.freeze({
+ initialMode:new URLSearchParams(location.search).get("mode")==="try"?"try":"watch",
  renderWatch:(host,state)=>context(host).render(state),
  enterTry:host=>context(host).enter(),
  exitTry:host=>context(host).exit()

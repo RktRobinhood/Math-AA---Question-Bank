@@ -1,7 +1,7 @@
 window.QB_EXPLAINERS.lessons.N06={
  title:'Rational powers, logarithm laws and change of base',duration: 248.4,board:'pen',
  audio: {status:'ready', clipDirectory:'audio/n06/', clips:{'N06-01':'N06-01.mp3','N06-02':'N06-02.mp3','N06-03':'N06-03.mp3','N06-04':'N06-04.mp3','N06-05':'N06-05.mp3','N06-07':'N06-07.mp3','N06-08':'N06-08.mp3','N06-09':'N06-09.mp3'}},
- calculator:{"kind":"logarithms","replay":[[2.3,"ctrl"],[2.6,"exp"],[3,"7"],[3.2,"right"],[3.4,"div"],[4,"ctrl"],[4.3,"exp"],[4.7,"2"],[5.5,"enter"]],"steps":[["Ctrl","eˣ","7","→","÷","Enter the numerator ln(7), then divide."],["Ctrl","eˣ","2","Enter","Enter ln(2), then solve."]]},
+ calculator:{"pathByCourse":{"aa-sl":"../calculator-skills/scalar-logarithms/index.html?course=aa-sl&mode=try","aa-hl":"../calculator-skills/scalar-logarithms/index.html?course=aa-hl&mode=try"},"kind":"logarithms","replay":[[2.3,"ctrl"],[2.6,"exp"],[3,"7"],[3.2,"right"],[3.4,"div"],[4,"ctrl"],[4.3,"exp"],[4.7,"2"],[5.5,"enter"]],"steps":[["Ctrl","eˣ","7","→","÷","Enter the numerator ln(7), then divide."],["Ctrl","eˣ","2","Enter","Enter ln(2), then solve."]]},
  beats:[
   {id:'N06-01',at:0,voiceEnd:20.2,name:'Fractional powers',heading:'A root and a power.',mark:'HOOK',
    write:[[9.6,5.4],[15,7]],lines:[['m','16^{3/4}=(\\sqrt[4]{16})^3'],['m','=2^3=8']],
