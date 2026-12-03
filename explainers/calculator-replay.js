@@ -37,8 +37,8 @@
  window.ExplainerTrigPaletteKey=trigPaletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
  function mount(stage,cfg,onLeave){
-   const goodnessOfFit=cfg.kind==='chi-square-goodness-of-fit',chiSquare=cfg.kind==='chi-square-independence',dist=cfg.kind==='binomial-distribution'||cfg.kind==='normal-distribution',regression=cfg.kind==='linear-regression',stats=cfg.kind==='one-variable-stats',linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrixTransform=cfg.kind==='matrix-transform', matrixAdjacency=cfg.kind==='matrix-adjacency', matrix=cfg.kind==='matrix'||matrixDiagonal||matrixTransform||matrixAdjacency,
-     M=(goodnessOfFit?window.CT48:chiSquare?window.CT47:regression?window.CT31:stats?window.CT29:finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
+   const tTest=cfg.kind==='two-sample-t-test',goodnessOfFit=cfg.kind==='chi-square-goodness-of-fit',chiSquare=cfg.kind==='chi-square-independence',dist=cfg.kind==='binomial-distribution'||cfg.kind==='normal-distribution',regression=cfg.kind==='linear-regression',stats=cfg.kind==='one-variable-stats',linear=cfg.kind==='linear-system', finance=cfg.kind==='finance', recurring=cfg.kind==='recurring-tvm', logs=cfg.kind==='logarithms', binomial=cfg.kind==='binomial', polynomial=cfg.kind==='polynomial', complex=cfg.kind==='complex', linearThree=cfg.kind==='linear-three', isIntersection=cfg.kind==='intersection', minimum=cfg.kind==='minimum', graph=cfg.kind==='trace'||isIntersection||minimum, matrixDiagonal=cfg.kind==='matrix-diagonal', matrixTransform=cfg.kind==='matrix-transform', matrixAdjacency=cfg.kind==='matrix-adjacency', matrix=cfg.kind==='matrix'||matrixDiagonal||matrixTransform||matrixAdjacency,
+     M=(tTest?window.CT46:goodnessOfFit?window.CT48:chiSquare?window.CT47:regression?window.CT31:stats?window.CT29:finance||recurring?window.CT05:linear?window.CT07:linearThree?window.CT07Three:matrix?window.CTMatrix:complex?window.CT20:window.CT01Math), Handset=window.CalculatorLessonHandset;
    const panel=el('section','exp-replay lw-stage');panel.dataset.mode='watch';panel.setAttribute('aria-label','TI-Nspire calculator walkthrough');
    if(cfg.rootTemplate)panel.dataset.rootTemplate='true';
    if(cfg.trigPalette)panel.dataset.trigPalette='true';
@@ -86,15 +86,49 @@
      link.addEventListener('click',onLeave);guide.append(row);
    }
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
-   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,DR=window.ExplainerDistributionReplay,frames=[goodnessOfFit?M.start({obs:cfg.obs}):chiSquare?M.press(M.prefill(cfg.counts),'enter'):dist?DR.initial(cfg):regression?M.init(cfg):stats?M.create({values:cfg.values,freq:cfg.freq}):graph?TR.initial(cfg):matrixTransform?window.ExplainerMatrixTransformReplay.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
+   const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,DR=window.ExplainerDistributionReplay,frames=[tTest?M.start():goodnessOfFit?M.start({obs:cfg.obs}):chiSquare?M.press(M.prefill(cfg.counts),'enter'):dist?DR.initial(cfg):regression?M.init(cfg):stats?M.create({values:cfg.values,freq:cfg.freq}):graph?TR.initial(cfg):matrixTransform?window.ExplainerMatrixTransformReplay.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
    const numberKey=cfg.rootTemplate?(s,k)=>rootTemplateKey(M,s,k):cfg.trigPalette?(s,k)=>trigPaletteKey(M,s,k,cfg.angleMode):cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
-   cfg.replay.forEach(([,key])=>frames.push((goodnessOfFit||chiSquare?M.press:dist?DR.step:regression?M.press:stats?M.press:graph?TR.step:matrixAdjacency?window.ExplainerAdjacencyReplay.step:matrixTransform?window.ExplainerMatrixTransformReplay.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
+   cfg.replay.forEach(([,key])=>frames.push((tTest||goodnessOfFit||chiSquare?M.press:dist?DR.step:regression?M.press:stats?M.press:graph?TR.step:matrixAdjacency?window.ExplainerAdjacencyReplay.step:matrixTransform?window.ExplainerMatrixTransformReplay.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){
      if(graph){
        graphState=s;graphSurface?.draw(s);screen.setAttribute('aria-label',TR.label(s));return;
      }
      lcd.replaceChildren();
+     if(tTest){
+       const box=el('div','exp-lin-system');
+       const row=(name,value,id,active=false)=>{
+         const item=el('div','exp-fin-field');
+         if(id)item.dataset.tTestResult=id;
+         item.dataset.active=String(active);
+         item.append(el('span','',name),el('span','',value));box.append(item);return item;
+       };
+       if(M.menu[s.page]){
+         M.menu[s.page].forEach(([key,name])=>{
+           const item=el('div','exp-lin-menu',key+': '+name);
+           item.dataset.target=String(key===({menu:6,stats:7,tests:4})[s.page]);box.append(item);
+         });
+       }else if(s.page==='method'){
+         box.append(el('strong','',M.title(s.test)));
+         row('Data Input Method',s.method,'',true);
+         if(s.list){row('Data','');row('Stats','');}
+       }else if(s.page==='form'){
+         box.append(el('strong','',M.title(s.test)));
+         M.fields(s.test).forEach((key,i)=>{
+           const raw=s.values[key];
+           const v=key==='alt'?M.hypothesis(s.test,raw):key==='pooled'?raw==='yes'?'Yes':'No':raw||'—';
+           row(M.labels[key],v,'',i===s.field);
+         });
+       }else if(s.result){
+         box.append(el('strong','',M.title(s.test)));
+         const fmt=n=>String(Number(n.toPrecision(6)));
+         row('t',fmt(s.result.t),'t');
+         row('PVal',fmt(s.result.p),'p');
+         row('df',fmt(s.result.df),'df');
+       }else box.append(el('div','','Ready'));
+       lcd.append(box);
+       return;
+     }
      if(goodnessOfFit){
        const box=el('div','exp-lin-system');
        const row=(name,value,id)=>{
