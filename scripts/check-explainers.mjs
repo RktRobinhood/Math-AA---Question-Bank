@@ -1324,3 +1324,14 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
   assert.ok(Math.abs(numerical-(4-1/(x+1)**2))<1e-12);
  }
 }
+{
+ const C=lessons.C10;
+ assert.equal(C.calculator.replay.length,lessons.C03.calculator.replay.length);
+ assert.equal(C.beats.find(b=>b.challenge).id,'C10-06');
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='C10').codes),['aa-sl','aa-hl','ai-hl']);
+ const g2=x=>3-3*x*x;
+ assert.ok(g2(-2)<0&&g2(0)>0&&g2(2)<0&&g2(-1)===0&&g2(1)===0);
+ const workedConcavity=x=>Math.exp(-x)*(x-2);
+ assert.ok(workedConcavity(1)<0&&workedConcavity(2)===0&&workedConcavity(3)>0);
+}
