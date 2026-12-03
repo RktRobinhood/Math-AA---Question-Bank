@@ -1311,3 +1311,16 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.equal(M.press({entry:'nderivative(ln(x))'},'enter').result,null);
  assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='C08').codes),['aa-sl','aa-hl','ai-hl']);
 }
+{
+ const f='explainers/numerical-derivative-replay.js';
+ runInNewContext(read(f),env,{filename:f});
+ const M=env.ExplainerNumericalDerivative,C=lessons.C09,cfg=C.calculator;
+ const state=cfg.replay.reduce((s,[,key])=>M.press(s,key),M.start());
+ assert.equal(state.entry,'nderivative(((2*x+3)^2)/(x+1),x=0)');
+ assert.ok(Math.abs(state.result-3)<1e-8);
+ assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='C09').codes),['aa-sl','aa-hl','ai-hl']);
+ for(const x of [-4,-2,0,.5,1,7]){
+  const numerical=(2*x+3)*(2*x+1)/(x+1)**2;
+  assert.ok(Math.abs(numerical-(4-1/(x+1)**2))<1e-12);
+ }
+}
