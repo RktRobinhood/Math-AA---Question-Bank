@@ -965,6 +965,25 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S09').codes),['4.8','4.8','4.8','4.8']);
 }
 
+{
+ runInNewContext(read('calculator-skills/normal/math.js'),env,{filename:'normal/math.js'});
+ runInNewContext(read('calculator-skills/inverse-normal/inverse.js'),env,{filename:'inverse-normal/inverse.js'});
+ const {forward,inverse}=lessons.S10.calculators,D=env.ExplainerDistributionReplay;
+ const replay=c=>{
+  assert.equal(c.steps.flatMap(step=>step.slice(0,-1)).length,c.replay.length);
+  const state=c.replay.reduce((s,[,key])=>D.step(s,key),D.initial(c));
+  assert.equal(state.page,'result');
+  return state;
+ };
+ const area=replay(forward),bound=replay(inverse);
+ assert.equal(area.command,'normCdf(85,120,100,15)');
+ assert.equal(bound.command,'invNorm(0.95,100,15)');
+ assert.ok(Math.abs(area.value-.750133526342675)<1e-14);
+ assert.ok(Math.abs(bound.value-124.67280440427207)<1e-11);
+ assert.equal(env.NspireInverseNormal.exerciseFrom(new URL(inverse.path,'https://localhost/explainers/').searchParams).linked,true);
+ assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S10').codes),['4.9','4.9','4.9','4.9']);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
