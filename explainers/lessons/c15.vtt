@@ -1,0 +1,141 @@
+WEBVTT
+
+C15-01-1
+00:00:00.000 --> 00:00:05.000
+Between two points on a curve, slope is rise over run. Keep
+
+C15-01-2
+00:00:05.000 --> 00:00:10.000
+one point fixed and move the other towards it. If the secant
+
+C15-01-3
+00:00:10.000 --> 00:00:15.000
+slopes approach the same finite value from both sides, that limit is
+
+C15-01-4
+00:00:15.000 --> 00:00:20.000
+the tangent slope. The gap h approaches zero; it is not zero
+
+C15-01-5
+00:00:20.000 --> 00:00:25.000
+in the fraction.
+
+C15-02-1
+00:00:33.000 --> 00:00:38.800
+The rise is f of x plus h minus f of x;
+
+C15-02-2
+00:00:38.800 --> 00:00:44.600
+the run is h. Write their quotient with h nonzero. Then take
+
+C15-02-3
+00:00:44.600 --> 00:00:50.400
+the limit as h tends to zero. A second derivative differentiates the
+
+C15-02-4
+00:00:50.400 --> 00:00:56.200
+first derivative, and superscript n in parentheses means the nth derivative, not
+
+C15-02-5
+00:00:56.200 --> 00:01:02.000
+a power.
+
+C15-03-1
+00:01:12.000 --> 00:01:18.200
+Continuity at a point means the function value agrees with the limit
+
+C15-03-2
+00:01:18.200 --> 00:01:24.400
+from both sides. Differentiability implies continuity, but not the other way round.
+
+C15-03-3
+00:01:24.400 --> 00:01:30.600
+Absolute value is continuous at zero. From the left its slope is
+
+C15-03-4
+00:01:30.600 --> 00:01:36.800
+negative one, and from the right it is positive one. There is
+
+C15-03-5
+00:01:36.800 --> 00:01:43.000
+no single derivative at zero.
+
+C15-04-1
+00:01:53.000 --> 00:02:02.000
+Find the derivative of x squared plus three x. Replace x by
+
+C15-04-2
+00:02:02.000 --> 00:02:11.000
+x plus h in both terms. Subtract the entire original expression. When
+
+C15-04-3
+00:02:11.000 --> 00:02:20.000
+you expand, x squared cancels with x squared, and three x cancels
+
+C15-04-4
+00:02:20.000 --> 00:02:29.000
+with three x. Every remaining term contains h.
+
+C15-05-1
+00:02:36.000 --> 00:02:42.000
+Factor the h in the numerator and cancel it while h is
+
+C15-05-2
+00:02:42.000 --> 00:02:48.000
+nonzero. Now the quotient is two x plus h plus three. Its
+
+C15-05-3
+00:02:48.000 --> 00:02:54.000
+limit as h tends to zero is two x plus three. We
+
+C15-05-4
+00:02:54.000 --> 00:03:00.000
+evaluated a limit, not a fraction at zero.
+
+C15-06-1
+00:03:11.000 --> 00:03:16.000
+Try the same calculation with x cubed. Expand the cube and subtract
+
+C15-06-2
+00:03:16.000 --> 00:03:21.000
+x cubed. Factor the common h before cancelling it. You can compare
+
+C15-06-3
+00:03:21.000 --> 00:03:26.000
+the final result with the power rule, but show the limit argument
+
+C15-06-4
+00:03:26.000 --> 00:03:31.000
+here.
+
+C15-08-1
+00:04:24.000 --> 00:04:30.400
+The x cubed terms cancel, leaving three x squared h plus three
+
+C15-08-2
+00:04:30.400 --> 00:04:36.800
+x h squared plus h cubed. This is h times three x
+
+C15-08-3
+00:04:36.800 --> 00:04:43.200
+squared plus three x h plus h squared. For nonzero h we
+
+C15-08-4
+00:04:43.200 --> 00:04:49.600
+can divide by h. Then let h tend to zero. Only three
+
+C15-08-5
+00:04:49.600 --> 00:04:56.000
+x squared remains.
+
+C15-09-1
+00:05:08.000 --> 00:05:15.000
+Form the difference quotient and simplify at nonzero h. Take the limit
+
+C15-09-2
+00:05:15.000 --> 00:05:22.000
+only after simplifying. If the slopes approach different values from the left
+
+C15-09-3
+00:05:22.000 --> 00:05:29.000
+and right, there is no derivative even when the graph is continuous.

@@ -176,6 +176,8 @@
    if(signedArea)return signedArea;
    const trapezoid=window.ExplainerTrapezoidArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(trapezoid)return trapezoid;
+   const firstPrinciples=window.ExplainerFirstPrinciplesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(firstPrinciples)return firstPrinciples;
    const kinematics=window.ExplainerKinematicsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(kinematics)return kinematics;
    const curvature=window.ExplainerCurvatureArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
