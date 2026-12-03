@@ -63,11 +63,11 @@
         load('guide-links.js','CalculatorLessonLinks'),load('lessons-data.js','CALCULATOR_INVENTORY'),
         load('handheld-catalog-routes.js?v=second-derivative-1','HANDHELD_CATALOG_ROUTES'),
         load('guide-launch-scope.js?v=course-layout-2','CALCULATOR_LAUNCH_SCOPE'),
-        load('guide-course-scope.js?v=2021-7','CALCULATOR_COURSE_SCOPE'),
+        load('guide-course-scope.js?v=2021-prior-1','CALCULATOR_COURSE_SCOPE'),
         load('../explainers/syllabus-index.js?v=syllabus-1','QB_EXPLAINER_SYLLABUS'),
         load('guide-syllabus-scope.js?v=1','CALCULATOR_CATALOGUE_SYLLABUS')
       ]);
-      await load('guide-model.js?v=1','CalculatorGuideModel');
+      await load('guide-model.js?v=prior-1','CalculatorGuideModel');
     }
     const model=window.CalculatorGuideModel;
     if(!model||!course.list.some(c=>model.courseRows(c.id).some(row=>row.href===current)))return;
@@ -78,7 +78,7 @@
       const id=course.get(),rows=model.courseRows(id), sections=model.scopes(id,rows);
       let keys=(context.scope??'').split(',');
       // A subtopic number means something different in a different course; keep only whole units.
-      if(context.course&&context.course!==id)keys=keys.filter(key=>Object.hasOwn(model.topicText,key));
+      if(context.course&&context.course!==id)keys=keys.filter(model.portableFilter);
       const filters=model.validFilters(sections,keys);
       origin={course:id,filters,query:context.query,view:context.view};
       const found=model.matchingRows(rows,filters,origin.query);

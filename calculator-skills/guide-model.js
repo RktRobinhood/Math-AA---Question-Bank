@@ -9,9 +9,11 @@
   const companionTitles={maximum:'maximum maxima optimization',histogram:'histogram frequency bin class width'};
   const syllabus=window.QB_EXPLAINER_SYLLABUS??{courses:{},topics:{}};
   const syllabusScope=window.CALCULATOR_CATALOGUE_SYLLABUS??{skills:{},routes:{}};
+  const prior=scope?.prior??{groups:{},skills:{},routes:{}};
+  const priorGroup=code=>'prior:'+code.split('.')[0];
   const topicText={
     1:'Numbers and Algebra',2:'Functions',3:'Geometry and Trigonometry',4:'Statistics and Probability',5:'Calculus',
-    ...syllabus.topics,start:'Getting started',
+    ...syllabus.topics,start:'Getting Started',prior:'Prior Knowledge',
   };
   const rows=inventory.map(row=>{
     const id=CalculatorLessonLinks.skillId(row.id);
@@ -47,17 +49,25 @@
       const links=row.companion?syllabusScope.routes[row.href]:syllabusScope.skills[row.id];
       const codes=(links?.[id]??[]).filter(code=>row.topics.includes(statements.get(code)?.topic));
       const general=row.topics.filter(topic=>!codes.some(code=>statements.get(code)?.topic===topic));
-      return {...row,codes,groups:[...codes,...general.map(topic=>topic==='start'?topic:topic+':general')],
-        labels:codes.map(code=>statements.get(code).title)};
+      const priorCodes=(row.companion?prior.routes[row.href]:prior.skills[row.id])??[];
+      const priorGroups=[...new Set(priorCodes.map(priorGroup))];
+      return {...row,codes,priorCodes,topics:priorGroups.length?[...row.topics,'prior']:row.topics,
+        groups:[...codes,...general.map(topic=>topic==='start'?topic:topic+':general'),...priorGroups],
+        labels:[...codes.map(code=>statements.get(code).title),...priorGroups.map(key=>prior.groups[key.slice(6)])]};
     });
   }
   function scopes(id,rows){
     const codes=new Map();
     for(const row of rows)for(const key of row.groups)codes.set(key,(codes.get(key)??0)+1);
-    return Object.entries(topicText).flatMap(([key,title])=>{
+    const order=['start',...Object.keys(topicText).filter(key=>key!=='start'&&key!=='prior'),'prior'];
+    return order.flatMap(key=>{
+      const title=topicText[key];
       const count=rows.filter(row=>row.topics.includes(key)).length;
       if(!count)return [];
-      const children=(syllabus.courses[id]??[]).filter(part=>part.topic===key&&codes.has(part.code))
+      const children=key==='prior'?Object.entries(prior.groups)
+        .map(([group,title])=>({key:'prior:'+group,title,count:codes.get('prior:'+group)??0}))
+        .filter(group=>group.count):
+        (syllabus.courses[id]??[]).filter(part=>part.topic===key&&codes.has(part.code))
         .map(part=>({key:part.code,code:part.code,title:part.title,count:codes.get(part.code)}));
       const general=key+':general';
       if(children.length&&codes.has(general)){
@@ -79,9 +89,10 @@
     const bits=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return rows.filter(row=>{
       if(filters.size&&![...row.topics,...row.groups].some(key=>filters.has(key)))return false;
-      const text=[row.title,row.description,row.tag,...row.topics.map(topic=>topicText[topic]),...row.labels,...row.codes].join(' ').toLowerCase();
+      const text=[row.title,row.description,row.tag,...row.topics.map(topic=>topicText[topic]),...row.labels,...row.codes,...row.priorCodes].join(' ').toLowerCase();
       return bits.every(bit=>text.includes(bit));
     });
   }
-  window.CalculatorGuideModel=Object.freeze({scope,topicText,courseRows,scopes,validFilters,matchingRows});
+  const portableFilter=key=>Object.hasOwn(topicText,key)||(key.startsWith('prior:')&&Object.hasOwn(prior.groups,key.slice(6)));
+  window.CalculatorGuideModel=Object.freeze({scope,topicText,courseRows,scopes,validFilters,matchingRows,portableFilter});
 })();
