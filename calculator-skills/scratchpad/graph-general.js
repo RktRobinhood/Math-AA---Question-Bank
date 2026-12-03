@@ -260,5 +260,6 @@
     return found;
   }
   const api=Object.freeze({parse,prepareWindow,sampleCurve,findBoundedMinimum,roots});
-  if(typeof module==='object'&&module.exports)module.exports=api;else global.TIGraphGeneral=api;
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else global.TIScratchpadGraphGeneral=global.TIGraphGeneral=api;
 })(globalThis);

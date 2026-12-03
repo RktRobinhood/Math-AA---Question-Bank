@@ -626,6 +626,31 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(!lesson.calculator,'Do not imply a graph proves parity or branch choice.');
 }
 
+// F16: keep exact strict boundaries, three separate reciprocal branches, and real Graphs results.
+{
+ const a=x=>Math.abs(2*x-5),b=x=>Math.abs(x+1),rec=x=>1/(x*x-4);
+ for(const x of [-10,-2,0,1,1.4,2,2.5,5,6,7,10])
+  assert.equal(a(x)>b(x),x<4/3||x>6);
+ assert.ok(Math.abs(a(4/3)-b(4/3))<1e-12);assert.equal(a(6),b(6));
+ assert.ok(!Number.isFinite(rec(-2))&&!Number.isFinite(rec(2)));
+ assert.equal(rec(0),-.25);assert.equal(rec(-3),rec(3));assert.ok(rec(3)>0&&rec(1)<0);
+ const lesson=lessons.F16,code=catalogue.find(c=>c.id==='F16').codes;
+ assert.deepEqual(Object.keys(code),['aa-hl']);assert.equal(String(code['aa-hl']),'2.15,2.16');
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'F16-06');
+ assert.equal(lesson.beats.find(b=>b.challenge).id,'F16-06');
+ const scratchpadEnv={};scratchpadEnv.window=scratchpadEnv;
+ runInNewContext(read('calculator-skills/scratchpad/graph-general.js'),scratchpadEnv,{filename:'scratchpad/graph-general.js'});
+ env.TIScratchpadGraphGeneral=scratchpadEnv.TIScratchpadGraphGeneral;
+ const config=lesson.calculator;
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ let state=env.ExplainerIntersectionReplay.initial(config);
+ for(const [,key] of config.replay)state=env.ExplainerIntersectionReplay.step(state,key);
+ assert.equal(state.state,'result');assert.equal(state.raw.join(','),'abs(2x-5),abs(x+1)');
+ assert.equal(state.marked.length,2);
+ assert.ok(Math.abs(state.marked[0].x-4/3)<1e-10&&Math.abs(state.marked[0].y-7/3)<1e-10);
+ assert.equal(state.marked[1].x,6);assert.equal(state.marked[1].y,7);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

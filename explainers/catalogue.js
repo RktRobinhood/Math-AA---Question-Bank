@@ -36,5 +36,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'F12', title:'Sinusoidal models: height, period and phase', topic:'Sinusoidal models', codes:{'aa-sl':'3.7','aa-hl':'3.7','ai-sl':'2.5','ai-hl':['2.5','2.9']}},
  {id:'F13',title:'Polynomials: factors, remainders and roots',topic:'Functions',codes:{'aa-hl':'2.12'}},
  {id:'F14',title:'Rational functions and oblique asymptotes',topic:'Functions',codes:{'aa-hl':'2.13'}},
- {id:'F15',title:'Odd, even, restricted and self-inverse functions',topic:'Functions',codes:{'aa-hl':'2.14'}}
+ {id:'F15',title:'Odd, even, restricted and self-inverse functions',topic:'Functions',codes:{'aa-hl':'2.14'}},
+ {id:'F16',title:'Modulus, reciprocal transformations and inequalities',topic:'Functions',codes:{'aa-hl':['2.15','2.16']}}
 ], lessons:{}};
