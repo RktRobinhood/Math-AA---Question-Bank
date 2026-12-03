@@ -1,0 +1,16 @@
+.poly-lesson { width:min(100%,75rem); margin-inline:auto; padding-inline:clamp(.65rem,2vw,1.5rem); }
+.poly-handset { inline-size:100%; min-width:0; }
+.poly-lcd { display:grid; align-content:start; gap:.3em; padding:.45em; min-width:0; min-height:100%; color:#12231f; background:#edf2eb; font:600 clamp(.7rem,2vw,1rem)/1.2 system-ui,sans-serif; }
+.poly-lcd > small { color:#354843; }
+.poly-row { display:flex; flex-wrap:wrap; gap:.15em .5em; justify-content:space-between; }
+.poly-result { margin-inline-start:auto; }
+.poly-slot { display:inline; min-width:.5em; }
+.poly-slot[data-active] { outline:1px solid #275b7c; outline-offset:1px; border-radius:1px; background:#c9e8ef; }
+.poly-feedback { min-block-size:1.5rem; }
+.poly-task { max-inline-size:40rem; margin:.6rem auto; }
+.poly-line, .poly-field { display:block; min-inline-size:0; text-align:start; border:1px solid transparent; border-radius:.2em; padding:.12em .25em; }
+.poly-line:is(button) { font:inherit; color:inherit; background:#edf2eb; cursor:pointer; }
+.poly-line.is-current, .poly-field.is-current { border-color:#275b7c; background:#c9e8ef; }
+.poly-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.12em; }
+.poly-command { overflow-wrap:anywhere; }
+.poly-result { justify-self:end; }
