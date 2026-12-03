@@ -63,7 +63,8 @@
              hint.textContent=value===b.check.correct?b.check.pass:b.check.retry;
              hint.hidden=false;
            });
-           pick.setAttribute('aria-label',value+' '+(value===1?'triangle':'triangles'));
+           const noun=b.check.noun??'triangle';
+           pick.setAttribute('aria-label',value+' '+noun+(value===1?'':'s'));
            pick.setAttribute('aria-pressed','false');
            return pick;
          });

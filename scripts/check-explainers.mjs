@@ -819,6 +819,34 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(Math.abs(native.evaluate('sin(30)')-.5)<1e-12);
 }
 
+// G07: the sine-only substitution preserves the equation; one and two-turn sets are complete.
+{
+ const s=x=>Math.sin(x);
+ for(let i=0;i<=120;i++){
+  const x=i*Math.PI/60;
+  assert.ok(Math.abs((Math.cos(2*x)+3*s(x)-2)+(2*s(x)-1)*(s(x)-1))<1e-12);
+ }
+ const once=[Math.PI/6,Math.PI/2,5*Math.PI/6],twice=[Math.PI/6,Math.PI/3,7*Math.PI/6,4*Math.PI/3];
+ assert.ok(once.every(x=>Math.abs(Math.cos(2*x)+3*s(x)-2)<1e-12));
+ assert.ok(twice.every(x=>x>=0&&x<=2*Math.PI&&Math.abs(Math.sin(2*x)-Math.sqrt(3)/2)<1e-12));
+ const lesson=lessons.G07,code=catalogue.find(c=>c.id==='G07').codes;
+ assert.deepEqual(Object.keys(code),['aa-sl','aa-hl']);
+ assert.equal(String(code['aa-sl']),'3.6,3.7');assert.equal(String(code['aa-hl']),'3.6,3.7');
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G07-06');
+ const gate=lesson.beats.find(x=>x.challenge);
+ assert.equal(gate.id,'G07-06');assert.equal(gate.check.correct,twice.length);
+ const config=lesson.calculator;
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ let state=env.ExplainerIntersectionReplay.initial(config);
+ for(const [,key] of config.replay)state=env.ExplainerIntersectionReplay.step(state,key);
+ assert.equal(state.state,'result');assert.equal(state.raw.join(','),'sin(2*x),sqrt(3)/2');
+ assert.ok(Math.abs(state.marked[0].x-twice[0])<1e-12);
+ const engine=env.TIScratchpadGraphGeneral;
+ const roots=engine.roots(state.q[0].model,state.q[1].model,0,2*Math.PI);
+ assert.equal(roots.length,4);
+ roots.forEach(({x},i)=>assert.ok(Math.abs(x-twice[i])<1e-12));
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
