@@ -611,6 +611,21 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(env.ExplainerIntersectionReplay.step(state,'menu').state,'plotted');
 }
 
+// F15: distinguish parity, then check the restricted inverse in both directions.
+{
+ const h=x=>x**3/(x*x+1),f=x=>(x-2)**2-1,g=x=>2+Math.sqrt(x+1);
+ for(const x of [-10,-2,-1,0,1,2,10])assert.ok(h(-x)===-h(x));
+ for(const x of [2,2.1,3,7,150])assert.ok(Math.abs(g(f(x))-x)<1e-10);
+ for(const x of [-1,-.25,0,2,8,90])assert.ok(Math.abs(f(g(x))-x)<1e-10);
+ assert.equal(f(2),-1);assert.equal(g(-1),2);assert.ok(Number.isNaN(g(-1.001)));
+ const lesson=lessons.F15,code=catalogue.find(c=>c.id==='F15').codes;
+ assert.deepEqual(Object.keys(code),['aa-hl']);assert.equal(String(code['aa-hl']),'2.14');
+ assert.equal(lesson.beats.map(b=>b.id).join(','),'F15-01,F15-02,F15-03,F15-04,F15-05,F15-06,F15-07');
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'F15-05');
+ assert.equal(lesson.beats.find(b=>b.challenge).id,'F15-05');
+ assert.ok(!lesson.calculator,'Do not imply a graph proves parity or branch choice.');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

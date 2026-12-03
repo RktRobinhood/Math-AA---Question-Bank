@@ -86,6 +86,8 @@
    if(bounds)return bounds;
    const oblique=window.ExplainerObliqueArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(oblique)return oblique;
+   const symmetry=window.ExplainerSymmetryArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(symmetry)return symmetry;
    const polynomialRoots=window.ExplainerPolynomialRootsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(polynomialRoots)return polynomialRoots;
    const sinusoid=window.ExplainerSinusoidArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
