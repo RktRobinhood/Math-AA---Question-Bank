@@ -579,3 +579,14 @@ const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
 console.log('Explainers: course catalogue, unique cue IDs and gated attempts, strict math, pen timings, calculator replay parity and Alpha flag passed.');
+
+// F13: given remainder and factor, plus the three distinct Vieta relations.
+{
+ const a=-1/3,b=22/3,p=x=>2*x**3+a*x*x-5*x+b;
+ assert.ok(Math.abs(p(1)-4)<1e-12);assert.ok(Math.abs(p(-2))<1e-12);
+ const roots=[-2,3,4],sum=roots.reduce((a,b)=>a+b),product=roots.reduce((a,b)=>a*b);
+ const pair=roots[0]*roots[1]+roots[1]*roots[2]+roots[2]*roots[0];
+ for(const x of [-3,-2,0,1,3,4,5])
+   assert.equal(0+2*(x-roots[0])*(x-roots[1])*(x-roots[2])-2*(x**3-sum*x*x+pair*x-product),0);
+ assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='F13').codes),['aa-hl']);
+}
