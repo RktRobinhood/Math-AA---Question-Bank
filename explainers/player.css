@@ -90,6 +90,8 @@
 .exp-lcd-input,.exp-lcd-row{padding:1cqw 0;border-bottom:1px solid #bed0e5;overflow-wrap:anywhere}
 .exp-lcd-caret{display:inline-block;width:1px;height:.97em;vertical-align:-.08em;background:#1f5382}
 .exp-lcd-result{text-align:right;font-weight:700}
+.exp-replay[data-root-template] .exp-replay-lcd{font-size:3.85cqw;line-height:1.16}
+.exp-replay[data-root-template] :is(.exp-lcd-input,.exp-lcd-row){padding:.55cqw 0}
 .exp-replay-guide{min-width:0}
 .exp-replay-guide .exp-key-steps{margin:0 0 9px;padding-left:19px}
 .exp-replay-guide .exp-key-steps span{margin-left:0}
@@ -138,6 +140,7 @@ body.watch-fullscreen-open{overflow:hidden}
  .exp-board h3{margin-bottom:9px}
  #exp-stage[data-board=pen]>h3{margin-bottom:.28em}
  .exp-motion-art{max-width:190px}
+ #exp-stage[data-visual=space-labelled-cone-quick] .exp-motion-art{width:min(120px,80%)}
  .exp-replay-device{max-width:min(100%,286px,max(96px,calc((var(--exp-usable-height,212px) - 87px) * 1.33333)))}
  .exp-replay.lw-stage[data-framing=full] .lw-device .hh-body{--handheld-width:clamp(65px,calc((var(--exp-usable-height,212px) - 83px) * .47774),149px)}
  .exp-replay.lw-stage{margin-top:5px}
