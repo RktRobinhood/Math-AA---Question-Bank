@@ -141,6 +141,8 @@
    if(matrixTransform)return matrixTransform;
    const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(network)return network;
+   const tsp=window.ExplainerTspArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(tsp)return tsp;
    const weightedNetwork=window.ExplainerWeightedNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(weightedNetwork)return weightedNetwork;
    const polynomialRoots=window.ExplainerPolynomialRootsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

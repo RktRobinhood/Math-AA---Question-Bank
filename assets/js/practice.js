@@ -237,6 +237,7 @@
     G12: { code: '3.13', include: ['vector-product'] },
     G16: { code: '3.16', include: ['eulerian', 'hamiltonian'], exclude: ['chinese-postman'] },
     G17: { code: '3.16', include: ['kruskal', 'prim', 'chinese-postman'], exclude: ['tsp-upper-bound', 'tsp-lower-bound'] },
+    G18: { code: '3.16', include: ['tsp-upper-bound', 'tsp-lower-bound'], exclude: [] },
   };
   const id = params.get('lesson');
   const lessonFocus = explainerPane && Object.hasOwn(byLesson, id) ? byLesson[id] : null;
