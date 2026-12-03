@@ -1,0 +1,105 @@
+WEBVTT
+
+S06-01-1
+00:00:00.000 --> 00:00:05.500
+If you ask who plays football or basketball, some players might belong
+
+S06-01-2
+00:00:05.500 --> 00:00:11.000
+in both groups. If you ask what happens on two draws from
+
+S06-01-3
+00:00:11.000 --> 00:00:16.500
+a bag, order matters. A Venn diagram shows the overlap. A tree
+
+S06-01-4
+00:00:16.500 --> 00:00:22.000
+keeps the two draws in order.
+
+S06-02-1
+00:00:28.000 --> 00:00:35.600
+The complement of A means A does not happen. The union is
+
+S06-02-2
+00:00:35.600 --> 00:00:43.200
+A or B, including both. The intersection is both. If you add
+
+S06-02-3
+00:00:43.200 --> 00:00:50.800
+the two circles, you count the overlapping part twice. Subtract it once.
+
+S06-02-4
+00:00:50.800 --> 00:00:58.400
+Mutually exclusive events have no overlap. On a tree, multiply probabilities along
+
+S06-02-5
+00:00:58.400 --> 00:01:06.000
+a path and add probabilities for different paths that can’t both happen.
+
+S06-03-1
+00:01:17.000 --> 00:01:24.000
+A is zero point five, B is zero point four, and their
+
+S06-03-2
+00:01:24.000 --> 00:01:31.000
+union is zero point seven. If we add the two event probabilities,
+
+S06-03-3
+00:01:31.000 --> 00:01:38.000
+we get zero point nine because the overlap counted twice. Subtract the
+
+S06-03-4
+00:01:38.000 --> 00:01:45.000
+union: the overlap is zero point two. A only is zero point
+
+S06-03-5
+00:01:45.000 --> 00:01:52.000
+three, B only is zero point two, and neither is zero point
+
+S06-03-6
+00:01:52.000 --> 00:01:59.000
+three. The four regions total one.
+
+S06-04-1
+00:02:09.000 --> 00:02:16.667
+There are five red and three blue marbles. Draw two without replacement.
+
+S06-04-2
+00:02:16.667 --> 00:02:24.333
+Find the probability both are red, then the probability the colours are
+
+S06-04-3
+00:02:24.333 --> 00:02:32.000
+different. On your tree, what changes after the first marble comes out?
+
+S06-06-1
+00:03:20.000 --> 00:03:26.800
+Red then red is five eighths times four sevenths, which simplifies to
+
+S06-06-2
+00:03:26.800 --> 00:03:33.600
+five fourteenths. Red then blue is five eighths times three sevenths. Blue
+
+S06-06-3
+00:03:33.600 --> 00:03:40.400
+then red is three eighths times five sevenths. Each mixed path contributes
+
+S06-06-4
+00:03:40.400 --> 00:03:47.200
+fifteen fifty-sixths. They cannot both describe the same pair of draws, so
+
+S06-06-5
+00:03:47.200 --> 00:03:54.000
+add them. The probability of different colours is fifteen twenty-eighths.
+
+S06-07-1
+00:04:06.000 --> 00:04:12.000
+Fill the intersection first in a Venn diagram. On a tree, multiply
+
+S06-07-2
+00:04:12.000 --> 00:04:18.000
+along each path and add disjoint paths that match the event you
+
+S06-07-3
+00:04:18.000 --> 00:04:24.000
+want. Check that the total probability over all the outcomes is one.
