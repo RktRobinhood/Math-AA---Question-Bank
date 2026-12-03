@@ -141,6 +141,8 @@
    if(matrixTransform)return matrixTransform;
    const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(network)return network;
+   const frequency=window.ExplainerFrequencyArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(frequency)return frequency;
    const sampling=window.ExplainerSamplingArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(sampling)return sampling;
    const trigSymmetry=window.ExplainerTrigSymmetryArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
