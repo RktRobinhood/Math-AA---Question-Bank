@@ -913,6 +913,20 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(linked.data.y.join(','),config.y.join(','));
  assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
  assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S04').codes),['4.4','4.4','4.4','4.4']);
+ const rank=lessons.S12.calculator;
+ runInNewContext(read('calculator-skills/spearman/model.js'),env,{filename:'spearman/model.js'});
+ const rankModel=env.CT35;
+ const final=rank.replay.reduce((state,[,key])=>reg.press(state,key),reg.init(rank));
+ assert.equal(final.page,'result');
+ assert.ok(Math.abs(final.run.r-.8)<1e-14);
+ assert.ok(Math.abs(rankModel.spearman([10,20,30,40,50],[40,35,60,92,81]).r-final.run.r)<1e-14);
+ assert.equal(rankModel.ranks([10,20,20,40]).join(','),'1,2.5,2.5,4');
+ assert.ok(Math.abs(rankModel.spearman([10,20,20,40],[9,7,5,3]).r+Math.sqrt(.9))<1e-14);
+ assert.equal(rankModel.spearman([1,2,3,4],[4,3,2,1]).r,-1);
+ assert.equal(rankModel.spearman([1,2,3,4],[1,4,9,16]).r,1);
+ assert.equal(rank.steps.flatMap(step=>step.slice(0,-1)).length,rank.replay.length);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S12').codes),[['ai-sl','4.10'],['ai-hl','4.10']]);
+
 }
 
 {
