@@ -1,153 +1,153 @@
 WEBVTT
 
 N19-01-1
-00:00:00.000 --> 00:00:05.200
+00:00:00.000 --> 00:00:03.720
 Think of each equation as a plane. Solutions live where all the
 
 N19-01-2
-00:00:05.200 --> 00:00:10.400
+00:00:03.720 --> 00:00:07.440
 planes meet. They may share exactly one point, a whole line, or
 
 N19-01-3
-00:00:10.400 --> 00:00:15.600
+00:00:07.440 --> 00:00:11.160
 no points at all. If the planes all coincide, even the whole
 
 N19-01-4
-00:00:15.600 --> 00:00:20.800
+00:00:11.160 --> 00:00:14.880
 plane is a solution. Elimination tells the difference without needing to draw
 
 N19-01-5
-00:00:20.800 --> 00:00:26.000
+00:00:14.880 --> 00:00:18.600
 them.
 
 N19-02-1
-00:00:34.000 --> 00:00:42.200
+00:00:24.500 --> 00:00:28.800
 We can swap equations, multiply one by a nonzero constant, or add
 
 N19-02-2
-00:00:42.200 --> 00:00:50.400
+00:00:28.800 --> 00:00:33.100
 a multiple of one to another. These moves keep the solution set.
 
 N19-02-3
-00:00:50.400 --> 00:00:58.600
+00:00:33.100 --> 00:00:37.400
 The goal is to remove unknowns one at a time. Zero equals
 
 N19-02-4
-00:00:58.600 --> 00:01:06.800
+00:00:37.400 --> 00:00:41.700
 zero gives no new constraint; a variable can stay free. Zero equals
 
 N19-02-5
-00:01:06.800 --> 00:01:15.000
+00:00:41.700 --> 00:00:46.000
 a nonzero number is a contradiction.
 
 N19-03-1
-00:01:26.000 --> 00:01:35.000
+00:00:54.200 --> 00:00:58.750
 Add the first two equations. The z terms cancel, leaving three x
 
 N19-03-2
-00:01:35.000 --> 00:01:44.000
+00:00:58.750 --> 00:01:03.300
 plus two y equals four. Subtract that from the third equation. Now
 
 N19-03-3
-00:01:44.000 --> 00:01:53.000
+00:01:03.300 --> 00:01:07.850
 k times z equals zero. If k is nonzero, z is zero,
 
 N19-03-4
-00:01:53.000 --> 00:02:02.000
+00:01:07.850 --> 00:01:12.400
 and substitution gives x equals negative two and y equals five. But
 
 N19-03-5
-00:02:02.000 --> 00:02:11.000
+00:01:12.400 --> 00:01:16.950
 dividing by k before separating the cases would throw away k equals
 
 N19-03-6
-00:02:11.000 --> 00:02:20.000
+00:01:16.950 --> 00:01:21.500
 zero.
 
 N19-04-1
-00:02:32.000 --> 00:02:39.667
+00:01:25.000 --> 00:01:29.900
 When k is zero the last equation adds nothing. Let z equal
 
 N19-04-2
-00:02:39.667 --> 00:02:47.333
+00:01:29.900 --> 00:01:34.800
 t. Subtract the first equation from the second. That gives x minus
 
 N19-04-3
-00:02:47.333 --> 00:02:55.000
+00:01:34.800 --> 00:01:39.700
 two z equals negative two, so x is two t minus two.
 
 N19-04-4
-00:02:55.000 --> 00:03:02.667
+00:01:39.700 --> 00:01:44.600
 Substitute back: y is five minus three t. Every real t gives
 
 N19-04-5
-00:03:02.667 --> 00:03:10.333
+00:01:44.600 --> 00:01:49.500
 a different solution. If the right side of the third equation were
 
 N19-04-6
-00:03:10.333 --> 00:03:18.000
+00:01:49.500 --> 00:01:54.400
 five, instead of four, the last row would say zero equals one.
 
 N19-05-1
-00:03:29.000 --> 00:03:35.250
+00:01:59.500 --> 00:02:03.700
 At what value of a do these two planes fail to meet?
 
 N19-05-2
-00:03:35.250 --> 00:03:41.500
+00:02:03.700 --> 00:02:07.900
 The first equation is x plus two y minus z equals three.
 
 N19-05-3
-00:03:41.500 --> 00:03:47.750
+00:02:07.900 --> 00:02:12.100
 The second is two x plus four y plus a z equals
 
 N19-05-4
-00:03:47.750 --> 00:03:54.000
+00:02:12.100 --> 00:02:16.300
 five. Subtract twice the first equation from the second.
 
 N19-07-1
-00:04:39.000 --> 00:04:48.250
+00:03:00.900 --> 00:03:06.375
 Elimination gives a plus two times z equals negative one. At a
 
 N19-07-2
-00:04:48.250 --> 00:04:57.500
+00:03:06.375 --> 00:03:11.850
 equals negative two, the left side is zero whatever z is. Zero
 
 N19-07-3
-00:04:57.500 --> 00:05:06.750
+00:03:11.850 --> 00:03:17.325
 cannot equal negative one. For every other a, z is determined and
 
 N19-07-4
-00:05:06.750 --> 00:05:16.000
+00:03:17.325 --> 00:03:22.800
 a free variable remains. Only a equals negative two gives no solution.
 
 N19-08-1
-00:05:28.000 --> 00:05:36.833
+00:03:30.900 --> 00:03:35.933
 A numerical check is useful after the algebra. Set k equal to
 
 N19-08-2
-00:05:36.833 --> 00:05:45.667
+00:03:35.933 --> 00:03:40.967
 one. In a Calculator page, open Menu, three for Algebra, then two
 
 N19-08-3
-00:05:45.667 --> 00:05:54.500
+00:03:40.967 --> 00:03:46.000
 for Solve System of Linear Equations. Choose three equations and variables x,
 
 N19-08-4
-00:05:54.500 --> 00:06:03.333
+00:03:46.000 --> 00:03:51.033
 y, z. Enter the three rows and solve. Read the answers in
 
 N19-08-5
-00:06:03.333 --> 00:06:12.167
+00:03:51.033 --> 00:03:56.067
 the same variable order: negative two, five, zero. This checks one value
 
 N19-08-6
-00:06:12.167 --> 00:06:21.000
+00:03:56.067 --> 00:04:01.100
 of k; it does not prove what happens at every value.
 
 N19-09-1
-00:06:31.000 --> 00:06:36.000
+00:04:04.600 --> 00:04:07.800
 If a parameter could be zero, separate that case before dividing. Read
 
 N19-09-2
-00:06:36.000 --> 00:06:41.000
+00:04:07.800 --> 00:04:11.000
 the row that remains.

@@ -1,109 +1,109 @@
 WEBVTT
 
 N17-01-1
-00:00:00.000 --> 00:00:06.000
+00:00:00.000 --> 00:00:04.225
 Multiplying by a complex number stretches and turns an arrow. Cubing repeats
 
 N17-01-2
-00:00:06.000 --> 00:00:12.000
+00:00:04.225 --> 00:00:08.450
 that turn. Solving z cubed equals w asks the reverse question: which
 
 N17-01-3
-00:00:12.000 --> 00:00:18.000
+00:00:08.450 --> 00:00:12.675
 starting arrows, when cubed, land at w? More than one arrow can
 
 N17-01-4
-00:00:18.000 --> 00:00:24.000
+00:00:12.675 --> 00:00:16.900
 get there.
 
 N17-02-1
-00:00:31.000 --> 00:00:41.500
+00:00:21.500 --> 00:00:26.400
 For a power, raise the modulus and multiply the argument. For roots
 
 N17-02-2
-00:00:41.500 --> 00:00:52.000
+00:00:26.400 --> 00:00:31.300
 of a nonzero complex number, divide the angle, but add the full
 
 N17-02-3
-00:00:52.000 --> 00:01:02.500
+00:00:31.300 --> 00:00:36.200
 turns before you divide. Zero through n minus one gives all n
 
 N17-02-4
-00:01:02.500 --> 00:01:13.000
+00:00:36.200 --> 00:00:41.100
 different roots. They are equally spaced, each two pi over n apart.
 
 N17-03-1
-00:01:23.000 --> 00:01:31.400
+00:00:47.700 --> 00:00:52.560
 Solve z cubed equals negative eight i. The target points straight down,
 
 N17-03-2
-00:01:31.400 --> 00:01:39.800
+00:00:52.560 --> 00:00:57.420
 with modulus eight and argument negative pi over two. The cube root
 
 N17-03-3
-00:01:39.800 --> 00:01:48.200
+00:00:57.420 --> 00:01:02.280
 of the modulus is two. Divide the argument by three, but include
 
 N17-03-4
-00:01:48.200 --> 00:01:56.600
+00:01:02.280 --> 00:01:07.140
 a full turn before each next division. The root angles are negative
 
 N17-03-5
-00:01:56.600 --> 00:02:05.000
+00:01:07.140 --> 00:01:12.000
 pi over six, pi over two and seven pi over six.
 
 N17-04-1
-00:02:16.000 --> 00:02:22.400
+00:01:25.200 --> 00:01:28.960
 Convert each arrow to rectangular form using the cosine and sine of
 
 N17-04-2
-00:02:22.400 --> 00:02:28.800
+00:01:28.960 --> 00:01:32.720
 its angle. We get root three minus i, two i, and negative
 
 N17-04-3
-00:02:28.800 --> 00:02:35.200
+00:01:32.720 --> 00:01:36.480
 root three minus i. A quick check: the cube of two i
 
 N17-04-4
-00:02:35.200 --> 00:02:41.600
+00:01:36.480 --> 00:01:40.240
 is eight i cubed, which is negative eight i. The other two
 
 N17-04-5
-00:02:41.600 --> 00:02:48.000
+00:01:40.240 --> 00:01:44.000
 give the same result.
 
 N17-05-1
-00:02:58.000 --> 00:03:04.667
+00:01:57.700 --> 00:02:01.767
 Find every fourth root of one. Write them in rectangular form and
 
 N17-05-2
-00:03:04.667 --> 00:03:11.333
+00:02:01.767 --> 00:02:05.833
 sketch them. One has modulus one and argument zero, but zero is
 
 N17-05-3
-00:03:11.333 --> 00:03:18.000
+00:02:05.833 --> 00:02:09.900
 not its only way of describing that direction.
 
 N17-07-1
-00:04:03.000 --> 00:04:10.500
+00:02:55.200 --> 00:02:59.425
 The angles are zero, pi over two, pi, and three pi over
 
 N17-07-2
-00:04:10.500 --> 00:04:18.000
+00:02:59.425 --> 00:03:03.650
 two. That gives the four directions along the axes, and all four
 
 N17-07-3
-00:04:18.000 --> 00:04:25.500
+00:03:03.650 --> 00:03:07.875
 have modulus one. Join the tips and you see a square. Each
 
 N17-07-4
-00:04:25.500 --> 00:04:33.000
+00:03:07.875 --> 00:03:12.100
 point raised to the fourth power gives one.
 
 N17-08-1
-00:04:42.000 --> 00:04:47.000
+00:03:27.700 --> 00:03:32.000
 Find one correct root. Then step around the circle in gaps of
 
 N17-08-2
-00:04:47.000 --> 00:04:52.000
+00:03:32.000 --> 00:03:36.300
 two pi over n until you have all n roots.

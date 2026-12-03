@@ -1,145 +1,145 @@
 WEBVTT
 
 N16-01-1
-00:00:00.000 --> 00:00:06.000
+00:00:00.000 --> 00:00:04.325
 Square any real number and you never get a negative result. Defining
 
 N16-01-2
-00:00:06.000 --> 00:00:12.000
+00:00:04.325 --> 00:00:08.650
 i so that i squared is negative one changes what we can
 
 N16-01-3
-00:00:12.000 --> 00:00:18.000
+00:00:08.650 --> 00:00:12.975
 solve. Real numbers still sit on the horizontal line. Now we have
 
 N16-01-4
-00:00:18.000 --> 00:00:24.000
+00:00:12.975 --> 00:00:17.300
 a second axis, for multiples of i.
 
 N16-02-1
-00:00:31.000 --> 00:00:39.400
+00:00:21.500 --> 00:00:26.040
 In rectangular form, a is the real part and b is the
 
 N16-02-2
-00:00:39.400 --> 00:00:47.800
+00:00:26.040 --> 00:00:30.580
 imaginary part. Changing the sign of b reflects the point across the
 
 N16-02-3
-00:00:47.800 --> 00:00:56.200
+00:00:30.580 --> 00:00:35.120
 real axis. The modulus r is the distance from the origin. The
 
 N16-02-4
-00:00:56.200 --> 00:01:04.600
+00:00:35.120 --> 00:00:39.660
 argument theta is the angle from the positive real axis. Polar and
 
 N16-02-5
-00:01:04.600 --> 00:01:13.000
+00:00:39.660 --> 00:00:44.200
 Euler form describe the same point using that distance and angle.
 
 N16-03-1
-00:01:24.000 --> 00:01:31.600
+00:00:55.000 --> 00:00:59.340
 Take one minus root three i. It sits to the right of
 
 N16-03-2
-00:01:31.600 --> 00:01:39.200
+00:00:59.340 --> 00:01:03.680
 the origin and below the real axis. The modulus is the square
 
 N16-03-3
-00:01:39.200 --> 00:01:46.800
+00:01:03.680 --> 00:01:08.020
 root of one plus three, which is two. The reference angle is
 
 N16-03-4
-00:01:46.800 --> 00:01:54.400
+00:01:08.020 --> 00:01:12.360
 pi over three; clockwise makes the principal argument negative. So the Euler
 
 N16-03-5
-00:01:54.400 --> 00:02:02.000
+00:01:12.360 --> 00:01:16.700
 form is two e to the power negative i pi over three.
 
 N16-04-1
-00:02:13.000 --> 00:02:21.250
+00:01:25.500 --> 00:01:30.500
 For addition and subtraction, work separately with the two components. For division,
 
 N16-04-2
-00:02:21.250 --> 00:02:29.500
+00:01:30.500 --> 00:01:35.500
 multiply top and bottom by the conjugate of the denominator. The imaginary
 
 N16-04-3
-00:02:29.500 --> 00:02:37.750
+00:01:35.500 --> 00:01:40.500
 terms downstairs cancel and i squared becomes negative one. The denominator is
 
 N16-04-4
-00:02:37.750 --> 00:02:46.000
+00:01:40.500 --> 00:01:45.500
 five. The numerator becomes one plus three i.
 
 N16-05-1
-00:02:57.000 --> 00:03:05.000
+00:01:57.000 --> 00:02:00.867
 Find the sixth power of one minus root three i. Then solve
 
 N16-05-2
-00:03:05.000 --> 00:03:13.000
+00:02:00.867 --> 00:02:04.733
 the quadratic over the complex numbers. Use the Euler form for the
 
 N16-05-3
-00:03:13.000 --> 00:03:21.000
+00:02:04.733 --> 00:02:08.600
 power, and the quadratic formula for the equation.
 
 N16-07-1
-00:04:10.000 --> 00:04:17.667
+00:03:01.400 --> 00:03:06.100
 Raise two to the sixth power and multiply negative pi over three
 
 N16-07-2
-00:04:17.667 --> 00:04:25.333
+00:03:06.100 --> 00:03:10.800
 by six. Negative two pi is exactly one full clockwise turn. We
 
 N16-07-3
-00:04:25.333 --> 00:04:33.000
+00:03:10.800 --> 00:03:15.500
 end on the positive real axis at sixty-four. The discriminant of the
 
 N16-07-4
-00:04:33.000 --> 00:04:40.667
+00:03:15.500 --> 00:03:20.200
 quadratic is negative twelve. Its two square roots are plus and minus
 
 N16-07-5
-00:04:40.667 --> 00:04:48.333
+00:03:20.200 --> 00:03:24.900
 two root three i. Divide by two. The solutions, one plus or
 
 N16-07-6
-00:04:48.333 --> 00:04:56.000
+00:03:24.900 --> 00:03:29.600
 minus root three i, are mirror points.
 
 N16-08-1
-00:05:08.000 --> 00:05:14.667
+00:03:38.900 --> 00:03:43.183
 Here is another check, with negative three plus four i. In Radian
 
 N16-08-2
-00:05:14.667 --> 00:05:21.333
+00:03:43.183 --> 00:03:47.467
 and Rectangular mode, choose abs for the modulus and angle for the
 
 N16-08-3
-00:05:21.333 --> 00:05:28.000
+00:03:47.467 --> 00:03:51.750
 principal argument. Use the imaginary unit from the symbol palette, not the
 
 N16-08-4
-00:05:28.000 --> 00:05:34.667
+00:03:51.750 --> 00:03:56.033
 letter i. The distance is five. The argument is about two point
 
 N16-08-5
-00:05:34.667 --> 00:05:41.333
+00:03:56.033 --> 00:04:00.317
 two one four radians. That is above pi over two, as it
 
 N16-08-6
-00:05:41.333 --> 00:05:48.000
+00:04:00.317 --> 00:04:04.600
 should be in quadrant two.
 
 N16-09-1
-00:05:55.000 --> 00:05:59.667
+00:04:08.100 --> 00:04:11.700
 Use rectangular form to add or subtract. For multiplication, the moduli multiply
 
 N16-09-2
-00:05:59.667 --> 00:06:04.333
+00:04:11.700 --> 00:04:15.300
 and the arguments add. Choose the form that does the work for
 
 N16-09-3
-00:06:04.333 --> 00:06:09.000
+00:04:15.300 --> 00:04:18.900
 you.
