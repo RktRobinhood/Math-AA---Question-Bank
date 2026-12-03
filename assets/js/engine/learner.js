@@ -359,9 +359,9 @@
         Number(a === mix.last) - Number(b === mix.last) ||
         rank(a) - rank(b) || (a < b ? -1 : 1));
     }
-    function mixedServed(it, priority = false) {
+    function mixedServed(it) {
       // If unused codes could not produce a question, restart rather than stall.
-      if (!priority && mix.used.has(it.unit)) { mix.round++; mix.used.clear(); }
+      if (mix.used.has(it.unit)) { mix.round++; mix.used.clear(); }
       mix.used.add(it.unit); mix.last = it.unit;
       return served(it);
     }
@@ -431,6 +431,9 @@
       if (opts?.mixUnits && !mixed) { mix.key = ""; mix.last = usable[0]; }
       if (opts && Array.isArray(opts.levels) && opts.levels.length) return fixed(usable, opts.levels, opts.generatorIdsByCode || {}, mixed);
       const mixedCandidates = mixed ? mixedOrder(usable, "adaptive") : null;
+      // Reviews and synoptic items still get priority, but a Skip must not let
+      // an unchanged due date or counter jump the same area back to the front.
+      const canPrioritize = code => !mixed || (!mix.used.has(code) && code !== mix.last);
       const st = (code) => c.units[code];
       const started = (code) => st(code) && st(code).started;
       const atExam = (code) => started(code) && st(code).rung === "exam";
@@ -440,8 +443,9 @@
       const unstarted = usable.filter((code) => !started(code));
       const work = inProgress.length + unstarted.length;
       if (due.length && (!work || c.sinceReview >= cfg.reviewEvery)) {
-        const it = build(due[0], "review");
-        if (it) return mixed ? mixedServed(it, true) : served(it);
+        const code = mixed ? mixedCandidates.find(code => due.includes(code) && canPrioritize(code)) : due[0];
+        const it = code && build(code, "review");
+        if (it) return mixed ? mixedServed(it) : served(it);
       }
       if (work && mixed) {
         for (const code of mixedCandidates) {
@@ -466,9 +470,9 @@
         // A remembered exam rung outside the student's current taught scope
         // does not authorize a mixed task, nor does a narrowed type selection.
         const ready = new Set(exam.filter((code) => !narrow[code]));
-        const pool = E.generators({ course, level: 5 }).filter((g) => g.syllabus.every((code) => ready.has(code)));
+        const pool = E.generators({ course, level: 5 }).filter((g) => canPrioritize(g.syllabus[0]) && g.syllabus.every((code) => ready.has(code)));
         const q = generated(pool, 5);
-        if (q) { const it = fromQuestion(q.syllabus[0], "synoptic", q); return mixed ? mixedServed(it, true) : served(it); }
+        if (q) { const it = fromQuestion(q.syllabus[0], "synoptic", q); return mixed ? mixedServed(it) : served(it); }
       }
       for (const code of mixed ? mixedCandidates.filter(atExam) : exam) {
         const it = build(code, "exam");
