@@ -1099,6 +1099,17 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(catalogue.find(c=>c.id==='S18').codes['ai-hl'].join(','),'4.12,4.13');
 }
 
+{
+ const c=lessons.S19.calculator,D=env.ExplainerDistributionReplay;
+ const state=c.replay.reduce((s,[,key])=>D.step(s,key),D.initial(c));
+ assert.equal(state.page,'result');
+ assert.equal(state.command,'normCdf(84,116,80,4)');
+ assert.ok(Math.abs(state.value-.158655253931457)<1e-14);
+ assert.equal(12**2+10**2,244);
+ assert.equal(12/Math.sqrt(9),4);
+ assert.equal(catalogue.find(c=>c.id==='S19').codes['ai-hl'].join(','),'4.14,4.15');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
