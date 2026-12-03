@@ -1298,3 +1298,16 @@ const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
 console.log('Explainers: course catalogue, unique cue IDs and gated attempts, strict math, pen timings, calculator replay parity and Alpha flag passed.');
+{
+ const f='explainers/numerical-derivative-replay.js';
+ runInNewContext(read(f),env,{filename:f});
+ const M=env.ExplainerNumericalDerivative,C=lessons.C08,cfg=C.calculator;
+ const state=cfg.replay.reduce((s,[,key])=>M.press(s,key),M.start());
+ assert.equal(state.entry,'nderivative(2sin(x)-3cos(x)+4e^(x)+5ln(x),x=1)');
+ const expected=2*Math.cos(1)+3*Math.sin(1)+4*Math.E+5;
+ assert.ok(Math.abs(state.result-expected)<1e-8);
+ assert.equal(state.result.toFixed(4),'19.4781');
+ assert.equal(M.press({entry:'nderivative(ln(x),x=-1)'},'enter').result,null);
+ assert.equal(M.press({entry:'nderivative(ln(x))'},'enter').result,null);
+ assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='C08').codes),['aa-sl','aa-hl','ai-hl']);
+}
