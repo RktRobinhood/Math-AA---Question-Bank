@@ -6,10 +6,10 @@
    image.setAttribute('viewBox','0 0 220 104');
    const add=(d,cls='exp-scale-axis')=>{const p=svg('path',{d,class:cls});image.append(p);return p;};
    if(type==='transform-translation'){
-     const axis=trace([add('M36 62H190m-5-3 5 3-5 3M110 94V10m-3 5 3-5 3 5','exp-orbit-loop')]);
+     const axis=trace([...['M36 62H190','M185 59L190 62L185 65','M110 94V10','M107 15L110 10L113 15'].map(d=>add(d,'exp-orbit-loop'))]);
      const points=Array.from({length:61},(_,i)=>{const x=-2.7+5.4*i/60;return (110+8*x).toFixed(2)+' '+(62-6*x*x).toFixed(2);});
      const path='M'+points.join('L'),reference=trace([add(path,'exp-orbit-loop')]),shown=add(path),ink=trace([shown]);
-     const guide=trace([add('M107 62H78v18m-3-4 3 4 3-4','exp-orbit-loop')]);
+     const guide=trace([add('M110 62H78V80','exp-orbit-loop'),add('M75 76L78 80L81 76','exp-orbit-loop')]);
      const a=svg('circle',{cy:62,cx:110,r:2.5,class:'exp-orbit-core'}),b=svg('circle',{cy:62,cx:110,r:2.5,class:'exp-orbit-core'});image.append(a,b);
      return sec=>{
        const skip=reduced(),f=skip?1:clamp((sec-11)/8),slide=f<.5?2*f:1,fall=f<.5?0:2*f-1;
@@ -25,10 +25,10 @@
    const dot=(x,y)=>add('M'+(X(x)+2.5)+' '+Y(y)+'a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0');
    const x=4/3;
    const cues=[
-    [2,6,trace([add('M42 68h145m-5-3 5 3-5 3M75 98V10','exp-orbit-loop')])],
+    [2,6,trace([...['M42 68H187','M182 65L187 68L182 71','M75 98V10'].map(d=>add(d,'exp-orbit-loop'))])],
     [8,6,trace([dot(4,-6)])],
-    [15,8,trace([add('M'+p(4,-6)+'L'+p(x,-6)+'m4-3-4 3 4 3','exp-orbit-loop')])],
-    [23,8,trace([add('M'+p(x,-6)+'L'+p(x,17)+'m-3 4 3-4 3 4','exp-orbit-loop')])],
+    [15,8,trace([add('M'+p(4,-6)+'L'+p(x,-6),'exp-orbit-loop'),add('M'+(X(x)+4)+' '+(Y(-6)-3)+'L'+p(x,-6)+'L'+(X(x)+4)+' '+(Y(-6)+3),'exp-orbit-loop')])],
+    [23,8,trace([add('M'+p(x,-6)+'L'+p(x,17),'exp-orbit-loop'),add('M'+(X(x)-3)+' '+(Y(17)+4)+'L'+p(x,17)+'L'+(X(x)+3)+' '+(Y(17)+4),'exp-orbit-loop')])],
     [31,3,trace([dot(x,17)])]
    ];
    return sec=>cues.forEach(([at,len,ink])=>ink.draw(reduced()?1:clamp((sec-at)/len)));

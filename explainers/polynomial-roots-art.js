@@ -9,7 +9,7 @@
   const text=(x,y,s)=>{const p=el('text',{x,y,fill:'currentColor','text-anchor':'middle','font-size':'13'});p.textContent=s;return p;};
   const f=(t,s,d)=>reduced()?1:clamp((t-s)/d),blue='#356c84',amber='#a55c19';
   if(type==='poly-remainder'){
-   const arrow=trace([ink('M54 55H160m-7 -7 7 7 -7 7',blue)]);
+   const arrow=trace([ink('M54 55H160',blue),ink('M153 48L160 55L153 62',blue)]);
    const source=text(35,59,'x = a'),dest=text(184,59,'P(a)'),zero=text(107,83,'x − a = 0');
    return t=>{arrow.draw(f(t,4,8));for(const [e,s] of [[source,3],[dest,10],[zero,14]])e.setAttribute('opacity',String(f(t,s,3)));};
   }

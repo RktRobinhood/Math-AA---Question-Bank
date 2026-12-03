@@ -6,6 +6,7 @@
    image.setAttribute('viewBox','0 0 220 104');
    const add=(d,cls='exp-scale-axis')=>{const p=svg('path',{d,class:cls});image.append(p);return p;};
    const queue=[];
+   let earlierTest;
    const cue=(start,duration,paths)=>queue.push([start,duration,trace(paths)]);
    if(type==='function-machine'){
      cue(2,7,[add('M69 32h53v38H69Z M87 44h16v13H87Z M103 50h20l8-5','exp-orbit-loop')]);
@@ -27,7 +28,9 @@
      cue(2,5,[add('M49 83h135m-5-3 5 3-5 3M85 98V8m-3 5 3-5 3 5','exp-orbit-loop')]);
      if(type==='function-line-tests'){
        cue(7,9,[curve(-3.3,3.3,x=>x*x)]);
-       cue(17,7,[line(2,0,2,9,'exp-orbit-loop'),dot(2,4)]);
+       const vertical=[line(2,0,2,9,'exp-orbit-loop'),dot(2,4)];
+       earlierTest=svg('g');earlierTest.append(...vertical);image.append(earlierTest);
+       cue(17,7,vertical);
        cue(25,10,[line(-4,9,4,9),dot(-3,9),dot(3,9)]);
      }else if(type.startsWith('function-radical')){
        const f=x=>1+Math.sqrt(2*x-6);
@@ -43,7 +46,11 @@
        }
      }
    }
-   return sec=>queue.forEach(([at,len,ink])=>ink.draw(reduced()?1:clamp((sec-at)/len)));
+   return sec=>{
+     const skip=reduced();
+     queue.forEach(([at,len,ink])=>ink.draw(skip?1:clamp((sec-at)/len)));
+     if(earlierTest)earlierTest.style.opacity=skip?0:1-clamp((sec-25)/2);
+   };
  }
  window.ExplainerFunctionArt=Object.freeze({draw});
 })();
