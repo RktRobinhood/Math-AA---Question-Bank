@@ -33,10 +33,10 @@
    return [...byTopic.values()];
  }
 
- function mount({onPick,onBrowse,onSort,onToggle,onSearch,onClear}){
+ function mount({onPick,onBrowse,onToggle,onSearch,onClear}){
    const library=$('library'), search=$('syllabus-search'), status=$('syllabus-status'), empty=$('syllabus-empty');
    const panel=$('syllabus-panel'), toggle=$('syllabus-toggle'), total=$('syllabus-total');
-   const sort=$('syllabus-sort'), close=$('syllabus-close'), scrim=$('syllabus-scrim'), content=$('content');
+   const close=$('syllabus-close'), scrim=$('syllabus-scrim'), content=$('content');
    const smallScreen=matchMedia('(max-width: 860px)');
    const clear=$('syllabus-clear'), selectedCount=$('syllabus-selected');
    let sections=[], expansion=null;
@@ -75,7 +75,6 @@
      }
    });
 
-   sort.addEventListener('change',()=>onSort(sort.value));
    clear.addEventListener('click',()=>onClear());
    $('syllabus-all').addEventListener('click',()=>{if(smallScreen.matches)setPanel(false);onClear(true);});
    function navCount(){
@@ -133,9 +132,8 @@
      box.addEventListener('change',()=>onToggle(key,box.checked));
      target.append(box);return {target,box};
    }
-   function syncSelection(codes,query,mode){
+   function syncSelection(codes,query){
      if(search.value!==query){search.value=query;filter();}
-     sort.value=mode;
      selectedCount.hidden=!codes.size;
      clear.hidden=!codes.size&&!query;
      selectedCount.textContent=codes.size+' subtopic'+(codes.size===1?'':'s')+' selected';

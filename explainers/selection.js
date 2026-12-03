@@ -30,10 +30,11 @@
    }
    return [...found.values()];
  }
- const sortMode=s=>s==='title'||s==='short'?s:'syllabus';
+ const sortMode=s=>['title','title-desc','short'].includes(s)?s:'syllabus';
  function order(rows,mode,ranks){
    const list=[...rows],cmp=(a,b)=>a.title.localeCompare(b.title,'en',{numeric:true});
    if(mode==='title')return list.sort(cmp);
+   if(mode==='title-desc')return list.sort((a,b)=>cmp(b,a));
    if(mode==='short')return list.sort((a,b)=>a.duration-b.duration||cmp(a,b));
    return list.sort((a,b)=>ranks.get(a.id)-ranks.get(b.id));
  }
