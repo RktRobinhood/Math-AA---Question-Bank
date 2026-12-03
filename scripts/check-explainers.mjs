@@ -909,6 +909,26 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S04').codes),['4.4','4.4','4.4','4.4']);
 }
 
+{
+ const reg=env.CT31, {forward,reverse}=lessons.S05.calculators;
+ const fit=c=>{
+  assert.equal(c.steps.flatMap(step=>step.slice(0,-1)).length,c.replay.length);
+  const state=c.replay.reduce((s,[,key])=>reg.press(s,key),reg.init(c));
+  assert.equal(state.page,'result');
+  const linked=reg.request(new URL(c.path,'https://localhost/explainers/').searchParams);
+  assert.equal(linked.linked,true);
+  assert.equal(linked.data.x.join(','),(c===reverse?c.y:c.x).join(','));
+  assert.equal(state.run.provenance.join(','),c===reverse?'1,0':'0,1');
+  return state.run;
+ };
+ const f=fit(forward),r=fit(reverse);
+ assert.ok(Math.abs(f.m-1.6)<1e-12 && Math.abs(f.b-1.5)<1e-12);
+ assert.ok(Math.abs(r.m-8/13)<1e-12 && Math.abs(r.b+23/26)<1e-12);
+ assert.ok(Math.abs(f.m*2.5+f.b-5.5)<1e-12 && Math.abs(r.m*5.5+r.b-2.5)<1e-12);
+ assert.ok(Math.abs(r.m-1/f.m)>0.009);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S05').codes),[['aa-sl','4.10'],['aa-hl','4.10']]);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
