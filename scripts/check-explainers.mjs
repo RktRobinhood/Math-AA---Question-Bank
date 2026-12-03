@@ -935,6 +935,16 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S05').codes),[['aa-sl','4.10'],['aa-hl','4.10']]);
 }
 
+{
+ const config=lessons.S08.calculator;
+ const state=config.replay.reduce((s,[,key])=>env.CT01Math.pressed(s,key),env.CT01Math.pristine('calc'));
+ assert.equal(state.rows.at(-1).value,0);
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ const probs=[.2,.15,.3,.35];
+ assert.ok(Math.abs(probs.reduce((s,n,i)=>s+(i+1)*n,0)-2.8)<1e-12);
+ assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S08').codes),['4.7','4.7','4.7','4.7']);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

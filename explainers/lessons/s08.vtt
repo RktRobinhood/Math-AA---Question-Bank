@@ -1,0 +1,117 @@
+WEBVTT
+
+S08-01-1
+00:00:00.000 --> 00:00:05.750
+You can win on the first roll and lose on the next
+
+S08-01-2
+00:00:05.750 --> 00:00:11.500
+three. The next result is still uncertain. Look at the running average
+
+S08-01-3
+00:00:11.500 --> 00:00:17.250
+of one set of rolls. As more results go into the average,
+
+S08-01-4
+00:00:17.250 --> 00:00:23.000
+a single win makes less difference.
+
+S08-02-1
+00:00:29.000 --> 00:00:36.500
+A discrete random variable takes separate possible values. The probabilities must add
+
+S08-02-2
+00:00:36.500 --> 00:00:44.000
+to one. Multiply each value by its probability, then add all those
+
+S08-02-3
+00:00:44.000 --> 00:00:51.500
+products. That gives the expectation. For a fair game the expected net
+
+S08-02-4
+00:00:51.500 --> 00:00:59.000
+gain is zero. Net means after subtracting the cost of entry.
+
+S08-03-1
+00:01:09.000 --> 00:01:16.833
+The known probabilities add to zero point five five. The other two
+
+S08-03-2
+00:01:16.833 --> 00:01:24.667
+add to three k. Together they make one, so k is zero
+
+S08-03-3
+00:01:24.667 --> 00:01:32.500
+point one five. Now multiply each outcome by its probability: zero point
+
+S08-03-4
+00:01:32.500 --> 00:01:40.333
+two, zero point three, zero point nine and one point four. Add
+
+S08-03-5
+00:01:40.333 --> 00:01:48.167
+to get two point eight. The average does not have to be
+
+S08-03-6
+00:01:48.167 --> 00:01:56.000
+one of the possible outcomes.
+
+S08-04-1
+00:02:07.000 --> 00:02:13.000
+It costs five dollars to roll a fair die. A six pays
+
+S08-04-2
+00:02:13.000 --> 00:02:19.000
+eighteen dollars. A four or five pays six. The other rolls pay
+
+S08-04-3
+00:02:19.000 --> 00:02:25.000
+nothing. Find the expected profit. Which group of faces goes with each
+
+S08-04-4
+00:02:25.000 --> 00:02:31.000
+payout?
+
+S08-06-1
+00:03:14.000 --> 00:03:20.400
+A six has probability one sixth. Four or five has probability two
+
+S08-06-2
+00:03:20.400 --> 00:03:26.800
+sixths. The other three faces contribute zero dollars. The expected payout is
+
+S08-06-3
+00:03:26.800 --> 00:03:33.200
+three plus two: five dollars. Subtract the five dollar fee and expected
+
+S08-06-4
+00:03:33.200 --> 00:03:39.600
+profit is zero. The game is fair in this sense even though
+
+S08-06-5
+00:03:39.600 --> 00:03:46.000
+the possible profits are thirteen, one and negative five.
+
+S08-07-1
+00:03:57.000 --> 00:04:04.250
+On the Calculator page, enter eighteen divided by six, plus twelve divided
+
+S08-07-2
+00:04:04.250 --> 00:04:11.500
+by six, minus five. The twelve comes from two faces that each
+
+S08-07-3
+00:04:11.500 --> 00:04:18.750
+pay six. The remaining faces pay nothing. Press Enter. The display confirms
+
+S08-07-4
+00:04:18.750 --> 00:04:26.000
+zero expected profit.
+
+S08-08-1
+00:04:36.000 --> 00:04:41.500
+Expected value weights each possible result by its probability. It describes the
+
+S08-08-2
+00:04:41.500 --> 00:04:47.000
+long-run average, not the result you will get next.

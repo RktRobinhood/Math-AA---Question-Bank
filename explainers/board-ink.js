@@ -141,6 +141,8 @@
    if(matrixTransform)return matrixTransform;
    const network=window.ExplainerNetworkArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(network)return network;
+   const expectation=window.ExplainerExpectationArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(expectation)return expectation;
    const conditional=window.ExplainerConditionalArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(conditional)return conditional;
    const eventSets=window.ExplainerEventSetsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
