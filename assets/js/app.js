@@ -197,10 +197,13 @@
     document.body.classList.remove("sheet-open");
     app.textContent = "";
     if (TAB === "syllabus") renderSyllabus();
-    else if (!allQuestions.length) app.append(el("div", { class: "page" }, el("div", { class: "block" }, el("div", { class: "block-head" },
+    else if (!allQuestions.length) {
+      results = [];
+      setLuckyEnabled?.(false);
+      app.append(el("div", { class: "page" }, el("div", { class: "block" }, el("div", { class: "block-head" },
       el("h2", { text: `${course.fullName}: coming soon` }),
       el("p", { text: `The ${course.short} papers are being cropped and tagged. The ${course.short} syllabus is already on the Syllabus page.` })))));
-    else if (TAB === "statistics") renderStatistics();
+    } else if (TAB === "statistics") renderStatistics();
     else renderQuestions();
   }
 
@@ -209,6 +212,18 @@
   // ════════════════════════════════════════════════════════════════════════
   let refs = {};
   let results = [];
+
+  let setLuckyEnabled;
+  function pickLuckyQuestion() {
+    // Use the full current result model (not the first 30 rendered cards).
+    const index = window.QBLucky?.randomIndex(results.length);
+    if (index == null) return;
+    const q = results[index];
+    saveListContext(true);
+    const target = new URL(q.url || `questions/${q.id}/`, document.baseURI);
+    target.searchParams.set("course", course.id);
+    location.href = target.href;
+  }
 
   function renderQuestions() {
     refs = {};
@@ -276,6 +291,7 @@
     const marks = results.reduce((t, q) => t + q.marks, 0);
     refs.count.textContent = `${fmt(results.length)} question${results.length === 1 ? "" : "s"}`;
     refs.marks.textContent = `${fmt(marks)} marks`;
+    setLuckyEnabled?.(results.length > 0);
     refs.sheetBtn.textContent = `Show ${fmt(results.length)} question${results.length === 1 ? "" : "s"}`;
     const nFilters = activeFilters().length;
     refs.filtersBtn.textContent = nFilters ? `Filters · ${nFilters}` : "Filters";
@@ -529,10 +545,12 @@
   }
 
   // The question page reads this to offer "Back to N results" and Prev / Next in list order.
-  function saveListContext() {
+  function saveListContext(pinCourse = false) {
     try {
+      const url = new URL(location.href);
+      if (pinCourse) url.searchParams.set("course", course.id);
       sessionStorage.setItem("qb-list", JSON.stringify({
-        url: location.href, ids: results.map(q => q.id),
+        url: url.href, course: course.id, ids: results.map(q => q.id),
         label: activeFilters().map(f => (f.group === "NOT" ? "not " : "") + (f.short || f.text)).join(" · "),
       }));
     } catch (_) {}
@@ -1149,6 +1167,7 @@
   // ── boot ─────────────────────────────────────────────────────────────────
   loadCourse();
   readUrl();
+  if (TAB === "questions") setLuckyEnabled = window.QBLucky?.register({ pick: pickLuckyQuestion });
   render();
 
   COURSE?.onChange(() => {

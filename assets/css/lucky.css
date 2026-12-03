@@ -1,0 +1,90 @@
+/* Only registered pages load the banner dice styles. */
+.top .qb-lucky-control { position: relative; flex: none; }
+.qb-lucky-control[hidden], .qb-lucky-tip[hidden] { display: none; }
+.qb-lucky-btn i { display: grid; place-items: center; }
+.qb-lucky-btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qb-lucky-btn[aria-disabled=true] { color: var(--faint); cursor: not-allowed; }
+.qb-lucky-tip {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  display: grid;
+  gap: 4px;
+  inline-size: max-content;
+  max-inline-size: min(230px, calc(100vw - 32px));
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--surface);
+  text-align: start;
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+.qb-lucky-tip strong { font-weight: 750; }
+.qb-lucky-tip span:empty { display: none; }
+@media (max-width: 860px) {
+  .top:has(.qb-lucky-control:not([hidden])) { gap: var(--s2); }
+  .qb-lucky-btn { width: 44px; height: 44px; }
+}
+@media (max-width: 360px) {
+  .top:has(.qb-lucky-control:not([hidden])) { gap: 6px; padding-inline: 8px; }
+  .top:has(.qb-lucky-control:not([hidden])) .brand { gap: 5px; font-size: .82rem; }
+}
+@media (1024px <= width < 1280px) {
+  /* Use the existing compact bank navigation before the extra button makes
+     the desktop links overflow; the current course and booklet stay up top. */
+  body:has(.qb-lucky-control:not([hidden])) {
+    --practice-bottom-dock: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--practice-bottom-dock);
+  }
+  .top:has(.qb-lucky-control:not([hidden])) :is(.paperbtn,.nav a:not([data-formula-booklet])) { display: none; }
+  body:has(.qb-lucky-control:not([hidden])) .tabbar.with-calc-skills {
+    position: fixed; z-index: 45; inset: auto 0 0 0;
+    height: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--surface); border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(7,minmax(0,1fr));
+  }
+  body:has(.qb-lucky-control:not([hidden])) .tabbar :is(a,button) {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; color: var(--muted); font-size: 11.5px; font-weight: 600;
+  }
+  body:has(.qb-lucky-control:not([hidden])) .tabbar .on { color: var(--accent); }
+  body:has(.qb-lucky-control:not([hidden])) .tabbar i {
+    display: grid; place-items: center; height: 20px; font-style: normal;
+  }
+  body:has(.qb-lucky-control:not([hidden])) .tabbar svg {
+    width: 20px; height: 20px; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  }
+  body:has(.qb-lucky-control:not([hidden])) .tabbar b {
+    min-width: 20px; height: 20px; padding: 0 5px; text-align: center;
+    color: var(--accent-ink); background: var(--accent); border-radius: var(--r-pill);
+    font: 700 11px/20px var(--mono);
+  }
+  body:has(.qb-lucky-control:not([hidden])) .tabbar .nav-preview { position: relative; }
+  body:has(.qb-lucky-control:not([hidden])) .tabbar .nav-beta {
+    position: absolute; top: 5px; left: calc(50% + 7px); padding: 1px 2px; font-size: 7px;
+  }
+}
+@media (1280px <= width <= 1640px) {
+  .top:has(.qb-lucky-control:not([hidden])) { gap: 8px; padding-inline: 10px; }
+  .top:has(.qb-lucky-control:not([hidden])) .nav a { padding-inline: 6px; font-size: .88rem; }
+  .top:has(.qb-lucky-control:not([hidden])) .course-seg { display: none; }
+  .top:has(.qb-lucky-control:not([hidden])) .course-pick { display: block; }
+}
+@media (1280px <= width < 1360px) {
+  .top:has(.qb-lucky-control:not([hidden])) .brand span { display: none; }
+  .top:has(.qb-lucky-control:not([hidden])) .brand::after { content: "Question Bank"; }
+}

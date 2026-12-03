@@ -1,93 +1,16 @@
 (() => {
   'use strict';
-  const inventory=Array.isArray(window.CALCULATOR_INVENTORY)?window.CALCULATOR_INVENTORY:[];
-  const staged=window.HANDHELD_CATALOG_ROUTES??{skills:{},companions:{}};
-  const safeRoute=path=>typeof path==='string'&&/^(?:[a-z][a-z0-9-]*\/)?index\.html$/.test(path)?path:null;
-  const launch=window.CALCULATOR_LAUNCH_SCOPE??{};
-  const scope=window.CALCULATOR_COURSE_SCOPE,course=window.QB_COURSE;
-  const companionTitles={maximum:'maximum maxima optimization',histogram:'histogram frequency bin class width'};
+  const model=window.CalculatorGuideModel,course=window.QB_COURSE;
+  const {scope,topicText,courseRows,scopes}=model;
   const search=document.getElementById('search'),groups=document.getElementById('skills-topic-groups'),
         allTopics=document.getElementById('skills-all-topics'),results=document.getElementById('results');
-  const syllabus=window.QB_EXPLAINER_SYLLABUS??{courses:{},topics:{}};
-  const syllabusScope=window.CALCULATOR_CATALOGUE_SYLLABUS??{skills:{},routes:{}};
-  const topicText={
-    1:'Numbers and Algebra',2:'Functions',3:'Geometry and Trigonometry',4:'Statistics and Probability',5:'Calculus',
-    ...syllabus.topics,start:'Getting started',
-  };
-  let selected='',visible=[],sections=[],filters=new Set();
+  let selected='',visible=[],sections=[],filters=new Set(),currentResults=[];
+  const validFilters=keys=>model.validFilters(sections,keys);
   function el(tag,text,cls){
     const item=document.createElement(tag);
     if(text!==null && text!==undefined)item.textContent=String(text);
     if(cls)item.className=cls;
     return item;
-  }
-  const rows=inventory.map(row=>{
-    const id=CalculatorLessonLinks.skillId(row.id);
-    if(!id)return null;
-    const title=launch[id]?.title||row.title;
-    const simulator=safeRoute(staged.skills?.[id]?.path);
-    return title?{id,title,href:simulator||CalculatorLessonLinks.lessonHref(id)}:null;
-  }).filter(Boolean).sort((a,b)=>a.id.localeCompare(b.id));
-  const companionRows=rows.flatMap(parent=>(staged.companions?.[parent.id]??[]).flatMap(c=>{
-    const href=safeRoute(c.path),part=href&&scope?.companions?.[href];
-    if(!part||part.parent!==parent.id)return [];
-    return [{id:parent.id,href,title:part.title,topics:part.topics,description:part.description||part.note,companion:true,
-      tag:part.keywords||companionTitles[href.split('/')[0]]||'',direct:part.direct}];
-  }));
-  const foundations=Object.entries(scope?.foundations??{}).flatMap(([route,row])=>{
-    const href=safeRoute(route);
-    return href?[{id:row.id,href,title:row.title,topics:row.topics,description:row.note,
-      companion:true,direct:row.direct}]:[];
-  });
-  function rowsFor(id){
-    const primary=rows.flatMap(r=>{
-      const entry=scope?.skills?.[r.id], limited=entry?.scoped?.[id];
-      if(!entry?.direct?.includes(id)&&!limited)return [];
-      return [{...r,title:limited?.title||r.title,topics:limited?.topics||entry.topics,description:limited?.note||entry.description,href:safeRoute(limited?.path)||r.href,limited}];
-    });
-    const curriculum=[...primary,...companionRows.filter(c=>c.direct.includes(id))];
-    curriculum.sort((a,b)=>a.id.localeCompare(b.id)||Number(!!a.companion)-Number(!!b.companion));
-    return [...foundations.filter(c=>c.direct.includes(id)),...curriculum];
-  }
-  function withCourse(href,id,params={}){
-    const url=new URL(href,document.baseURI);
-    url.searchParams.set('course',id);
-    for(const [k,v] of Object.entries(params))url.searchParams.set(k,v);
-    return url.href;
-  }
-  function courseRows(id){
-    const statements=new Map((syllabus.courses[id]??[]).map(part=>[part.code,part]));
-    return rowsFor(id).map(row=>{
-      const links=row.companion?syllabusScope.routes[row.href]:syllabusScope.skills[row.id];
-      const codes=(links?.[id]??[]).filter(code=>row.topics.includes(statements.get(code)?.topic));
-      const general=row.topics.filter(topic=>!codes.some(code=>statements.get(code)?.topic===topic));
-      return {...row,codes,groups:[...codes,...general.map(topic=>topic==='start'?topic:topic+':general')],
-        labels:codes.map(code=>statements.get(code).title)};
-    });
-  }
-  function scopes(id,rows){
-    const codes=new Map();
-    for(const row of rows)for(const key of row.groups)codes.set(key,(codes.get(key)??0)+1);
-    return Object.entries(topicText).flatMap(([key,title])=>{
-      const count=rows.filter(row=>row.topics.includes(key)).length;
-      if(!count)return [];
-      const children=(syllabus.courses[id]??[]).filter(part=>part.topic===key&&codes.has(part.code))
-        .map(part=>({key:part.code,code:part.code,title:part.title,count:codes.get(part.code)}));
-      const general=key+':general';
-      if(children.length&&codes.has(general)){
-        children.push({key:general,title:'Other calculator tools',count:codes.get(general)});
-      }
-      return [{key,title,count,children}];
-    });
-  }
-  function validFilters(keys){
-    const valid=new Set(sections.flatMap(section=>[section.key,...section.children.map(child=>child.key)]));
-    const next=new Set([...keys].filter(key=>valid.has(key)));
-    for(const section of sections){
-      if(section.children.length&&section.children.every(child=>next.has(child.key)))next.add(section.key);
-      if(next.has(section.key))for(const child of section.children)next.delete(child.key);
-    }
-    return next;
   }
   function pageFilters(){
     const params=new URLSearchParams(location.search);
@@ -202,6 +125,7 @@
       const url=new URL(location.href);
       url.searchParams.set('view',view);
       history.replaceState(history.state,'',url);
+      render();
     }
   }
   layoutButtons.forEach(button=>button.addEventListener('click',()=>{view=button.dataset.view;applyView(true);}));
@@ -233,7 +157,11 @@
     }
   });
 
-  function makeRow(r,id){
+  const lucky=window.QBCalculatorLucky;
+  const origin=()=>({course:selected,filters,query:search.value.trim(),view});
+  const skillURL=r=>lucky.skillURL(r,origin());
+  const setLucky=lucky.mountCatalogue({rows:()=>currentResults,origin});
+  function makeRow(r){
     const card=el('article',null,'card catalog-entry');
     card.dataset.skill=r.id;
     card.dataset.catalogueKind=r.companion?'companion':'skill';
@@ -242,19 +170,16 @@
     const colorTopic=r.topics.find(topic=>filters.has(topic)||r.codes.some(code=>filters.has(code)&&code.split('.')[0]===topic))||r.topics[0];
     const color=el('span',null,colorTopic==='start'?'dot bg-start':'dot bg'+colorTopic);
     color.setAttribute('aria-hidden','true');
-    link.href=withCourse(r.href,id,r.limited?.params);title.append(color,link);record.append(title);
+    link.href=skillURL(r);title.append(color,link);record.append(title);
     record.append(el('p',r.description,'catalog-scope'));
     card.append(record);
     return card;
   }
   function render(){
-    const bits=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const found=visible.filter(row=>{
-      if(filters.size&&![...row.topics,...row.groups].some(key=>filters.has(key)))return false;
-      const text=[row.title,row.description,row.tag,...row.topics.map(topic=>topicText[topic]),...row.labels,...row.codes].join(' ').toLowerCase();
-      return bits.every(bit=>text.includes(bit));
-    });
-    results.replaceChildren(...found.map(r=>makeRow(r,selected)));
+    const found=model.matchingRows(visible,filters,search.value);
+    currentResults=found;
+    setLucky?.(found.length>0);
+    results.replaceChildren(...found.map(makeRow));
     if(!found.length){
       const empty=el('p',scope&&selected?'No matches for this course. Try another search or topic.':'The skill library didn’t load.','hint');
       empty.setAttribute('role','status');results.append(empty);
