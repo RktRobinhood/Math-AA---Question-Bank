@@ -164,6 +164,8 @@
    if(powerRule)return powerRule;
    const signArt=window.ExplainerDerivativeSignArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(signArt)return signArt;
+   const normalLines=window.ExplainerNormalLinesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(normalLines)return normalLines;
    const samplingDist=window.ExplainerSamplingDistributionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(samplingDist)return samplingDist;
    const intervals=window.ExplainerConfidenceIntervalArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

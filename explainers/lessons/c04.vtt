@@ -1,0 +1,141 @@
+WEBVTT
+
+C04-01-1
+00:00:00.000 --> 00:00:06.000
+Freeze a bicycle wheel touching the road. At the point of contact,
+
+C04-01-2
+00:00:06.000 --> 00:00:12.000
+the tangent follows the road. A normal goes through the same point
+
+C04-01-3
+00:00:12.000 --> 00:00:18.000
+and points towards the centre of the wheel. They meet at a
+
+C04-01-4
+00:00:18.000 --> 00:00:24.000
+right angle. On a curve, we can get those two directions with
+
+C04-01-5
+00:00:24.000 --> 00:00:30.000
+a derivative and write down both line equations.
+
+C04-02-1
+00:00:38.000 --> 00:00:44.000
+At x equals a, the point is a, f of a. The
+
+C04-02-2
+00:00:44.000 --> 00:00:50.000
+tangent gradient is f prime of a. For a finite, nonzero tangent
+
+C04-02-3
+00:00:50.000 --> 00:00:56.000
+gradient, the normal gradient is its negative reciprocal. Use the same point
+
+C04-02-4
+00:00:56.000 --> 00:01:02.000
+in point-gradient form. If the tangent is horizontal, the normal is vertical,
+
+C04-02-5
+00:01:02.000 --> 00:01:08.000
+x equals a. Don’t try to divide by zero. The derivative gives
+
+C04-02-6
+00:01:08.000 --> 00:01:14.000
+the gradient, not the whole line equation.
+
+C04-03-1
+00:01:26.000 --> 00:01:33.333
+Find the normal to x cubed minus four x plus one at
+
+C04-03-2
+00:01:33.333 --> 00:01:40.667
+x equals two. First substitute two into the original function: eight minus
+
+C04-03-3
+00:01:40.667 --> 00:01:48.000
+eight plus one is one. The point is two, one. Differentiate and
+
+C04-03-4
+00:01:48.000 --> 00:01:55.333
+substitute two again. Twelve minus four is eight, so the normal gradient
+
+C04-03-5
+00:01:55.333 --> 00:02:02.667
+is negative one eighth. Substitute the point. Expanding gives negative x over
+
+C04-03-6
+00:02:02.667 --> 00:02:10.000
+eight plus five quarters.
+
+C04-04-1
+00:02:22.000 --> 00:02:27.250
+The tangent to x squared plus k x plus five, at x
+
+C04-04-2
+00:02:27.250 --> 00:02:32.500
+equals three, is parallel to y equals four x minus one. Find
+
+C04-04-3
+00:02:32.500 --> 00:02:37.750
+k. Parallel lines have the same gradient, not necessarily the same intercept.
+
+C04-04-4
+00:02:37.750 --> 00:02:43.000
+Which expression should equal four?
+
+C04-06-1
+00:03:28.000 --> 00:03:35.200
+The derivative is two x plus k. At three, that gives six
+
+C04-06-2
+00:03:35.200 --> 00:03:42.400
+plus k. The given line has gradient four, so six plus k
+
+C04-06-3
+00:03:42.400 --> 00:03:49.600
+equals four. Therefore k is negative two. We did not need the
+
+C04-06-4
+00:03:49.600 --> 00:03:56.800
+tangent’s intercept, or even the point’s y-coordinate. For this question, matching the
+
+C04-06-5
+00:03:56.800 --> 00:04:04.000
+gradients was enough.
+
+C04-07-1
+00:04:16.000 --> 00:04:22.200
+Plot the cubic. Open Analyze Graph, choose d y by d x,
+
+C04-07-2
+00:04:22.200 --> 00:04:28.400
+and select x equals two. The calculator shows eight, the tangent gradient.
+
+C04-07-3
+00:04:28.400 --> 00:04:34.600
+Take its negative reciprocal for the normal. If you graph the two
+
+C04-07-4
+00:04:34.600 --> 00:04:40.800
+lines to check the right angle, use equal scales on both axes.
+
+C04-07-5
+00:04:40.800 --> 00:04:47.000
+Stretching a graph can make perpendicular lines look wrong.
+
+C04-08-1
+00:05:00.000 --> 00:05:03.750
+Find the point from the function, and get the tangent gradient from
+
+C04-08-2
+00:05:03.750 --> 00:05:07.500
+the derivative. Only take the negative reciprocal if you need the normal
+
+C04-08-3
+00:05:07.500 --> 00:05:11.250
+and the gradient isn’t zero. Write the line equation if the question
+
+C04-08-4
+00:05:11.250 --> 00:05:15.000
+asks for it.

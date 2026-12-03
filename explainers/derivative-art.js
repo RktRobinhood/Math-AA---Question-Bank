@@ -28,7 +28,7 @@
    const tangent=stroke(bounds.map((x,i)=>(i?'L':'M')+X(x)+' '+Y(y0+slope*(x-focus))).join(' '),purple,scene==='hook'?23:scene==='solution'?17:28,4);
    tangent.dataset.rateTangent=String(slope);
    move=t=>{
-    const f=clamp((t-11)/(scene==='method'?17:12)),h=1.15*(1-f)**2+.013;
+    const f=clamp((t-11)/(scene==='method'?17:12)),h=.987*(1-f)**2+.013;
     const [x,y]=point(focus+h);
     moving.dataset.rateMoving=String(h);
     moving.setAttribute('cx',x);moving.setAttribute('cy',y);
