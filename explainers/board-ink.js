@@ -178,6 +178,8 @@
    if(trapezoid)return trapezoid;
    const firstPrinciples=window.ExplainerFirstPrinciplesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(firstPrinciples)return firstPrinciples;
+   const implicit=window.ExplainerImplicitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(implicit)return implicit;
    const limits=window.ExplainerLimitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(limits)return limits;
    const kinematics=window.ExplainerKinematicsArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
