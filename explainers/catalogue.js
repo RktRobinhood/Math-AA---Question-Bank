@@ -57,5 +57,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'G16',title:'Graphs, adjacency matrices and Euler or Hamilton routes',topic:'Geometry and Trigonometry',codes:{'ai-hl':['3.14','3.15','3.16']}},
  {id:'G17',title:'Minimum spanning trees and the Chinese postman problem',topic:'Geometry and Trigonometry',codes:{'ai-hl':'3.16'}},
  {id:'G18',title:'Travelling salesperson: upper and lower bounds',topic:'Geometry and Trigonometry',codes:{'ai-hl':'3.16'}},
- {id:'G19',title:'Circle arcs and sectors in degrees',topic:'Geometry and Trigonometry',codes:{'ai-sl':'3.4','ai-hl':'3.4'}}
+ {id:'G19',title:'Circle arcs and sectors in degrees',topic:'Geometry and Trigonometry',codes:{'ai-sl':'3.4','ai-hl':'3.4'}},
+ {id:'G20',title:'Trigonometric symmetry: supplementary angles',topic:'Geometry and Trigonometry',codes:{'aa-hl':'3.11'}}
 ], lessons:{}};
