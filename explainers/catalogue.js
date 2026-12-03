@@ -43,5 +43,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'G02',title:'Right triangles, sine rule, cosine rule and area',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.2','aa-hl':'3.2','ai-sl':'3.2','ai-hl':'3.2'}},
  {id:'G03',title:'The ambiguous sine-rule case',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.2','aa-hl':'3.2','ai-hl':'3.8'}},
  {id:'G04',title:'Bearings, elevation and three-dimensional trigonometry',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.3','aa-hl':'3.3','ai-sl':'3.3','ai-hl':'3.3'}},
- {id:'G05',title:'Radians, arcs, sectors and segments',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.4','aa-hl':'3.4','ai-hl':'3.7'}}
+ {id:'G05',title:'Radians, arcs, sectors and segments',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.4','aa-hl':'3.4','ai-hl':'3.7'}},
+ {id:'G06',title:'The unit circle and exact trigonometric values',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.5','aa-hl':'3.5','ai-hl':'3.8'}}
 ], lessons:{}};

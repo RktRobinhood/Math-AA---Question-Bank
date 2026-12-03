@@ -1,0 +1,125 @@
+WEBVTT
+
+G06-01-1
+00:00:00.000 --> 00:00:05.500
+Sine and cosine are not just buttons on a calculator. Imagine a
+
+G06-01-2
+00:00:05.500 --> 00:00:11.000
+point travelling around a circle of radius one. Its horizontal coordinate is
+
+G06-01-3
+00:00:11.000 --> 00:00:16.500
+cosine, its vertical coordinate sine. Every familiar trigonometric graph comes from this
+
+G06-01-4
+00:00:16.500 --> 00:00:22.000
+simple motion.
+
+G06-02-1
+00:00:28.000 --> 00:00:35.000
+Measure positive angles anticlockwise from the positive x-axis. Cosine is the x-coordinate,
+
+G06-02-2
+00:00:35.000 --> 00:00:42.000
+sine the y-coordinate, tangent is sine divided by cosine when cosine is
+
+G06-02-3
+00:00:42.000 --> 00:00:49.000
+nonzero. Pythagoras gives sine squared plus cosine squared equals one. In quadrant
+
+G06-02-4
+00:00:49.000 --> 00:00:56.000
+one both coordinates are positive; in two only sine is positive; in
+
+G06-02-5
+00:00:56.000 --> 00:01:03.000
+three both are negative and tangent positive; in four cosine is positive.
+
+G06-02-6
+00:01:03.000 --> 00:01:10.000
+For AA exact values, use the special right triangles rather than rounding.
+
+G06-03-1
+00:01:23.000 --> 00:01:28.833
+Suppose sine theta is negative three fifths and theta is in quadrant
+
+G06-03-2
+00:01:28.833 --> 00:01:34.667
+three. The identity gives cosine squared equals one minus nine twenty-fifths, or
+
+G06-03-3
+00:01:34.667 --> 00:01:40.500
+sixteen twenty-fifths. Its square root gives four fifths in magnitude. But quadrant
+
+G06-03-4
+00:01:40.500 --> 00:01:46.333
+three has negative x, so cosine is negative four fifths. Tangent is
+
+G06-03-5
+00:01:46.333 --> 00:01:52.167
+the quotient of two negatives, positive three quarters. The quadrant is essential
+
+G06-03-6
+00:01:52.167 --> 00:01:58.000
+information.
+
+G06-04-1
+00:02:09.000 --> 00:02:15.000
+Without a calculator, find sine and cosine of five pi over six,
+
+G06-04-2
+00:02:15.000 --> 00:02:21.000
+then tangent. Use the reference angle pi over six. Which coordinates should
+
+G06-04-3
+00:02:21.000 --> 00:02:27.000
+be positive in the second quadrant? AI HL viewers may instead read
+
+G06-04-4
+00:02:27.000 --> 00:02:33.000
+approximate values from the calculator.
+
+G06-06-1
+00:03:16.000 --> 00:03:22.800
+Five pi over six is in quadrant two, with reference angle pi
+
+G06-06-2
+00:03:22.800 --> 00:03:29.600
+over six. Sine is one half, cosine is negative root three over
+
+G06-06-3
+00:03:29.600 --> 00:03:36.400
+two. Tangent is one half divided by negative root three over two,
+
+G06-06-4
+00:03:36.400 --> 00:03:43.200
+or negative one over root three, equivalently negative root three over three.
+
+G06-06-5
+00:03:43.200 --> 00:03:50.000
+Signs come from the coordinates, not from memorizing a table blindly.
+
+G06-07-1
+00:04:00.000 --> 00:04:06.750
+Set radian mode and evaluate sin, cos and tan of five pi
+
+G06-07-2
+00:04:06.750 --> 00:04:13.500
+over six. Approximate values should be zero point five, negative zero point
+
+G06-07-3
+00:04:13.500 --> 00:04:20.250
+eight six six, and negative zero point five seven seven. For an
+
+G06-07-4
+00:04:20.250 --> 00:04:27.000
+exact AA answer, use the radicals. The calculator confirms their values.
+
+G06-08-1
+00:04:37.000 --> 00:04:43.000
+The unit circle explains the signs, identities and repeated values. Remember coordinates
+
+G06-08-2
+00:04:43.000 --> 00:04:49.000
+first; let the special triangles supply the exact magnitudes.
