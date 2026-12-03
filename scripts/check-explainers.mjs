@@ -796,6 +796,29 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  }
 }
 
+// G06: circle signs, exact values, the slider target and actual RAD button replay.
+{
+ const s=-3/5,c=-Math.sqrt(1-s*s),angle=5*Math.PI/6;
+ assert.ok(Math.abs(c+4/5)<1e-12&&Math.abs(s/c-3/4)<1e-12);
+ const lesson=lessons.G06,code=catalogue.find(c=>c.id==='G06').codes;
+ assert.deepEqual(Object.keys(code),['aa-sl','aa-hl','ai-hl']);
+ assert.equal(code['aa-sl'],'3.5');assert.equal(code['aa-hl'],'3.5');assert.equal(code['ai-hl'],'3.8');
+ assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G06-05');
+ const gate=lesson.beats.find(x=>x.challenge);
+ assert.equal(gate.id,'G06-05');assert.ok(Math.abs(gate.angleControl.target/gate.angleControl.turns*2*Math.PI-angle)<1e-12);
+ const config=lesson.calculator;
+ assert.equal(config.angleMode,'RAD');
+ assert.equal(config.steps.flatMap(step=>step.slice(0,-1)).length,config.replay.length);
+ const native=env.CT01Math;let state=native.pristine();
+ for(const [,key] of config.replay)state=env.ExplainerTrigPaletteKey(native,state,key,config.angleMode);
+ assert.equal(state.error,'');
+ assert.equal(state.rows.map(r=>r.text).join(','),'sin(5*pi/6),cos(5*pi/6),tan(5*pi/6)');
+ assert.ok(Math.abs(state.rows[0].value-.5)<1e-12);
+ assert.ok(Math.abs(state.rows[1].value+Math.sqrt(3)/2)<1e-12);
+ assert.ok(Math.abs(state.rows[2].value+Math.sqrt(3)/3)<1e-12);
+ assert.ok(Math.abs(native.evaluate('sin(30)')-.5)<1e-12);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);

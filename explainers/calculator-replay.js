@@ -16,7 +16,7 @@
  };
  window.ExplainerRootTemplateKey=rootTemplateKey;
  const trigNames=['sin','cos','tan','sin⁻¹','cos⁻¹','tan⁻¹'];
- const trigPaletteKey=(M,s,key)=>{
+ const trigPaletteKey=(M,s,key,mode='DEG')=>{
    const insert=(fragment,setBack=0)=>{
      const {entry,at}=s,opened=M.typed(s,entry.slice(0,at)+fragment+entry.slice(at));
      return {...opened,at:at+fragment.length-setBack,trigPalette:null};
@@ -32,7 +32,7 @@
    if(key==='trig')return {...s,trigPalette:0};
    if(s.ctrl&&key==='neg')return insert('Ans');
    if(s.ctrl&&key==='square')return insert('√()',1);
-   return M.pressed(s,key);
+   return M.pressed(s,key,mode);
  };
  window.ExplainerTrigPaletteKey=trigPaletteKey;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
@@ -87,7 +87,7 @@
    }
    surface.append(device,guide);panel.append(framing,surface);stage.append(panel);
    const LM=window.ExplainerLogReplay,BM=window.ExplainerBinomialReplay,TM=window.ExplainerRecurringTVM,PM=window.ExplainerPolynomialReplay,TR=minimum?window.ExplainerMinimumReplay:isIntersection?window.ExplainerIntersectionReplay:window.ExplainerTraceReplay,frames=[graph?TR.initial(cfg):matrix?M.start():linearThree?M.boot():complex?M.start('rad','rect'):polynomial?PM.initial():recurring?TM.initial(cfg.seed):binomial?BM.initial():logs?LM.initial():finance?M.start():linear?M.base():M.pristine('calc')];
-   const numberKey=cfg.rootTemplate?(s,k)=>rootTemplateKey(M,s,k):cfg.trigPalette?(s,k)=>trigPaletteKey(M,s,k):cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
+   const numberKey=cfg.rootTemplate?(s,k)=>rootTemplateKey(M,s,k):cfg.trigPalette?(s,k)=>trigPaletteKey(M,s,k,cfg.angleMode):cfg.symbolPalette?(s,k)=>paletteKey(M,s,k):M.pressed;
    cfg.replay.forEach(([,key])=>frames.push((graph?TR.step:matrixDiagonal?window.ExplainerDiagonalReplay.step:matrix?M.press:linearThree?M.step:complex?M.press:polynomial?PM.step:recurring?TM.step:binomial?BM.step:logs?LM.step:finance?M.choose:linear?M.key:numberKey)(frames.at(-1),key)));
    let seen=-1,lit=-1,litKey;
    function display(s){

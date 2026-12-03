@@ -69,6 +69,23 @@
          });
          row.append(...picks);
        }
+       if(b.angleControl){
+         const {turns,target}=b.angleControl, control=el('label','','exp-angle-control');
+         const slider=el('input');slider.type='range';slider.min='0';slider.max=String(turns);slider.step='1';slider.value='0';
+         slider.setAttribute('aria-label','Turn the radius');
+         const result=el('output');result.setAttribute('aria-live','polite');control.append(slider,result);row.append(control);
+         const gcd=(a,b)=>b?gcd(b,a%b):a;
+         const redraw=()=>{
+           const chosen=Number(slider.value),number=2*chosen,divisor=gcd(number,turns);
+           const n=number/divisor,d=turns/divisor;
+           const angle=n?(n===1?'':String(n))+'π'+(d===1?'':'/'+d):'0';
+           slider.setAttribute('aria-valuetext',angle+' radians');
+           result.textContent=(chosen===target?'✓ ':'')+angle;
+           result.setAttribute('aria-label',chosen===target?'Target reached: '+angle+' radians':angle+' radians');
+           stage.querySelector('.exp-motion-art svg')?.dispatchEvent(new CustomEvent('explainer-angle',{detail:chosen/turns*Math.PI*2}));
+         };
+         slider.addEventListener('input',redraw);redraw();
+       }
        row.append(button('Hint',()=>{
          const same=hint.textContent===b.hint;
          hint.hidden=same&&!hint.hidden;

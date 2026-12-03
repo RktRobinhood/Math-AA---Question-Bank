@@ -90,6 +90,20 @@
 .exp-lcd-input,.exp-lcd-row{padding:1cqw 0;border-bottom:1px solid #bed0e5;overflow-wrap:anywhere}
 .exp-lcd-caret{display:inline-block;width:1px;height:.97em;vertical-align:-.08em;background:#1f5382}
 .exp-lcd-result{text-align:right;font-weight:700}
+.exp-angle-control{display:flex;align-items:center;gap:7px;flex:0 1 11rem;min-width:8rem}
+.exp-angle-control input{flex:1;min-width:0;accent-color:#356c84}
+.exp-angle-control output{flex:none;min-width:3.3rem;font:.8rem var(--mono,monospace)}
+#exp-stage[data-board=pen][data-visual=unit-circle-adjustable]:not([data-calculator=true]){
+ grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+ grid-template-areas:"label art" "heading art" "notes art" "extras art" "hint art";
+}
+#exp-stage[data-visual=unit-circle-adjustable]>.exp-hint{grid-area:hint}
+@media(max-width:680px) and (orientation:portrait){
+ #exp-stage[data-board=pen][data-visual=unit-circle-adjustable]:not([data-calculator=true]){
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"label" "heading" "art" "notes" "extras" "hint";
+ }
+}
 .exp-lcd-trig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw;text-align:center;padding:1cqw}
 .exp-lcd-trig span[aria-current=true]{background:#d7e6fb;color:#153a66;font-weight:700}
 .exp-replay[data-root-template] .exp-replay-lcd{font-size:3.85cqw;line-height:1.16}

@@ -10,14 +10,14 @@ const number=v=>{
  if(v!==0&&(Math.abs(v)<.001||Math.abs(v)>=1e10))return show(Number(v.toPrecision(12)).toExponential().replace(/e\+/,"E"));
  return show(String(Number(v.toPrecision(12))));
 };
-function evaluate(text,ans){
- return E.evaluate(canonical(text),{mode:"DEG",ans});
+function evaluate(text,ans,mode="DEG"){
+ return E.evaluate(canonical(text),{mode,ans});
 }
 function typed(s,text){
  text=canonical(text).trim().slice(0,120);
  return {...s,app:"calc",entry:text,at:text.length,frac:null,error:"",value:null,ctrl:false};
 }
-function pressed(s,k){
+function pressed(s,k,mode="DEG"){
  k=String(k).toLowerCase();
  const r={...s,ctrl:false,error:"",frac:s.frac&&{...s.frac}};
  if(k==="home")return {...r,app:"home"};
@@ -42,7 +42,7 @@ function pressed(s,k){
   const text=input(s);
   if(s.frac&&(!s.frac.top||!s.frac.bottom))return {...r,error:"Complete both parts of the fraction."};
   try{
-   const value=evaluate(text,s.value??s.rows.at(-1)?.value);
+   const value=evaluate(text,s.value??s.rows.at(-1)?.value,mode);
    return {...r,value,frac:null,entry:"",at:0,rows:[...s.rows,{text,value,frac:s.frac&&{...s.frac}}].slice(-6)};
   }catch(e){return {...r,error:e.message};}
  }
