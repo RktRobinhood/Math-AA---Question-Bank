@@ -8,7 +8,7 @@ window.QB_EXPLAINERS.lessons.N22={
    spoken:'More money does not necessarily mean more shopping. If your balance goes up while groceries get more expensive, the balance and what it buys tell different stories. And if you ask when a balance hits a target, the unknown is in the exponent. That is where a logarithm helps.'},
   {id:'N22-02',at:34,voiceEnd:82,name:'Rational powers and log laws',heading:'A power can come down.',mark:'METHOD',
    write:[[4,11],[17,9],[28,9],[40,9]],
-   lines:[['m','8^{2/3}=(\\sqrt[3]{8})^2=4'],['m','\\log(ab)=\\log a+\\log b'],['m','\\log(a/b)=\\log a-\\log b'],['m','\\log(a^k)=k\\log a']],
+   lines:[['m','8^{2/3}=(\\sqrt[3]{8})^2=4'],['m','\\log(ab)=\\log a+\\log b'],['m','\\log(\\frac{a}{b})=\\log a-\\log b'],['m','\\log(a^k)=k\\log a']],
    spoken:'A rational exponent can give a root and a power. Eight to the two-thirds means take the cube root, then square. For positive arguments and the same log base, a product becomes a sum of logs, a quotient becomes a difference, and a power brings its exponent out in front. You cannot do that with addition inside the log.'},
   {id:'N22-03',at:93,voiceEnd:138,name:'Find the real value',heading:'Divide by the price growth.',mark:'WORKED EXAMPLE',
    visual:'balance-vs-prices',diagramEnd:21,write:[[4,10],[16,12],[30,9]],

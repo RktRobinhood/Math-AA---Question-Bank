@@ -14,7 +14,7 @@ window.QB_EXPLAINERS.lessons.G09={
  beats:[
   {id:'G09-01',at:0,voiceEnd:20,name:'Two symbols that do different jobs',heading:'Flip the output or reverse the mapping?',mark:'HOOK',
    visual:'g09-notation',diagramEnd:19,write:[[4,8],[12,8]],
-   lines:[['m','\\sec x=1/\\cos x'],['m','\\arccos(\\cos x)=x,\\quad x\\in[0,\\pi]']],
+   lines:[['m','\\sec x=\\frac{1}{\\cos x}'],['m','\\arccos(\\cos x)=x,\\quad x\\in[0,\\pi]']],
    spoken:'We already know sine, cosine and tangent. Their reciprocals give three more functions. Their inverses answer a different question entirely. The notation can look similar, so we will distinguish the two before solving anything.'},
   {id:'G09-02',at:25,voiceEnd:58,name:'Reciprocals and principal angles',heading:'The inverse returns an angle.',mark:'METHOD',
    visual:'g09-principal',diagramEnd:32,write:[[2,9],[12,8],[22,9],[32,9]],
@@ -43,6 +43,6 @@ window.QB_EXPLAINERS.lessons.G09={
    calculator:true,write:[],lines:[],
    spoken:'Graph one divided by cosine x and a horizontal line at two in radian mode. Find both intersections. Beware of the vertical asymptotes at odd multiples of pi over two. Use the reciprocal definition if your calculator has no secant key.'},
   {id:'G09-08',at:272,voiceEnd:286,name:'Flip the ratio or return the angle',heading:'The reciprocal is not the inverse.',mark:'KEEP THIS',
-   visual:'g09-notation',diagramEnd:14,write:[[2,6],[8,6]],lines:[['m','\\sec x=1/\\cos x'],['m','\\arccos(\\cos x)=x\\quad(0\\le x\\le\\pi)']],
+   visual:'g09-notation',diagramEnd:14,write:[[2,6],[8,6]],lines:[['m','\\sec x=\\frac{1}{\\cos x}'],['m','\\arccos(\\cos x)=x\\quad(0\\le x\\le\\pi)']],
    spoken:'Reciprocal means one over the function. Inverse means reverse the mapping. Check the excluded angles, and use the circle to recover every solution.'}
  ]};

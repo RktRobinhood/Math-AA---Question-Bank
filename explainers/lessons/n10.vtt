@@ -1,137 +1,137 @@
 WEBVTT
 
 N10-01-1
-00:00:00.000 --> 00:00:06.000
+00:00:00.000 --> 00:00:04.350
 The ruler reads twelve point four centimetres. That does not mean the
 
 N10-01-2
-00:00:06.000 --> 00:00:12.000
+00:00:04.350 --> 00:00:08.700
 length was exactly twelve point four. Rounding hides an interval. A length
 
 N10-01-3
-00:00:12.000 --> 00:00:18.000
+00:00:08.700 --> 00:00:13.050
 just above twelve point three five and one just below twelve point
 
 N10-01-4
-00:00:18.000 --> 00:00:24.000
+00:00:13.050 --> 00:00:17.400
 four five both give the same reading.
 
 N10-02-1
-00:00:29.000 --> 00:00:35.500
+00:00:22.700 --> 00:00:26.633
 To one decimal place, we are rounding to the nearest tenth. Under
 
 N10-02-2
-00:00:35.500 --> 00:00:42.000
+00:00:26.633 --> 00:00:30.567
 the usual half-up convention, the lower endpoint rounds to the displayed value
 
 N10-02-3
-00:00:42.000 --> 00:00:48.500
+00:00:30.567 --> 00:00:34.500
 and the upper endpoint rounds up to the next tenth. For a
 
 N10-02-4
-00:00:48.500 --> 00:00:55.000
+00:00:34.500 --> 00:00:38.433
 product of positive lengths, pair the two lower bounds and the two
 
 N10-02-5
-00:00:55.000 --> 00:01:01.500
+00:00:38.433 --> 00:00:42.367
 upper bounds. For a quotient, a larger numerator and a smaller positive
 
 N10-02-6
-00:01:01.500 --> 00:01:08.000
+00:00:42.367 --> 00:00:46.300
 denominator make a larger result.
 
 N10-03-1
-00:01:17.000 --> 00:01:25.400
+00:00:52.200 --> 00:00:57.220
 A rectangle measures twelve point four by eight point two centimetres, each
 
 N10-03-2
-00:01:25.400 --> 00:01:33.800
+00:00:57.220 --> 00:01:02.240
 to one decimal place. The lower product is one hundred point six
 
 N10-03-3
-00:01:33.800 --> 00:01:42.200
+00:01:02.240 --> 00:01:07.260
 five two five. The upper product is one hundred and two point
 
 N10-03-4
-00:01:42.200 --> 00:01:50.600
+00:01:07.260 --> 00:01:12.280
 seven one two five. This upper value is a bound, not an
 
 N10-03-5
-00:01:50.600 --> 00:01:59.000
+00:01:12.280 --> 00:01:17.300
 attainable maximum. Keep the full endpoints rather than rounding the interval inward.
 
 N10-04-1
-00:02:09.000 --> 00:02:16.750
+00:01:22.100 --> 00:01:26.075
 Percentage error measures the size of the difference relative to a nonzero
 
 N10-04-2
-00:02:16.750 --> 00:02:24.500
+00:01:26.075 --> 00:01:30.050
 exact or accepted value. Take the absolute difference, divide by the magnitude
 
 N10-04-3
-00:02:24.500 --> 00:02:32.250
+00:01:30.050 --> 00:01:34.025
 of the accepted value, and multiply by a hundred. The denominator is
 
 N10-04-4
-00:02:32.250 --> 00:02:40.000
+00:01:34.025 --> 00:01:38.000
 not the approximation.
 
 N10-05-1
-00:02:48.000 --> 00:02:54.333
+00:01:45.300 --> 00:01:49.800
 Twenty-two sevenths is a little bigger than pi. Find the percentage error
 
 N10-05-2
-00:02:54.333 --> 00:03:00.667
+00:01:49.800 --> 00:01:54.300
 to three significant figures. Estimate its size first: the two numbers are
 
 N10-05-3
-00:03:00.667 --> 00:03:07.000
+00:01:54.300 --> 00:01:58.800
 close, so the percentage should be small and positive.
 
 N10-07-1
-00:03:45.000 --> 00:03:51.000
+00:02:37.300 --> 00:02:41.860
 Subtract pi from twenty-two sevenths. Take the absolute value, divide by pi,
 
 N10-07-2
-00:03:51.000 --> 00:03:57.000
+00:02:41.860 --> 00:02:46.420
 and multiply by a hundred. The percentage is about zero point zero
 
 N10-07-3
-00:03:57.000 --> 00:04:03.000
+00:02:46.420 --> 00:02:50.980
 four zero two four nine nine. To three significant figures it is
 
 N10-07-4
-00:04:03.000 --> 00:04:09.000
+00:02:50.980 --> 00:02:55.540
 zero point zero four zero two percent. Start counting significant figures at
 
 N10-07-5
-00:04:09.000 --> 00:04:15.000
+00:02:55.540 --> 00:03:00.100
 the first nonzero digit.
 
 N10-08-1
-00:04:24.000 --> 00:04:29.750
+00:03:03.600 --> 00:03:08.375
 Open the pi palette and choose pi both times. Here twenty-two sevenths
 
 N10-08-2
-00:04:29.750 --> 00:04:35.500
+00:03:08.375 --> 00:03:13.150
 is already above pi, so its difference is positive. Enter the whole
 
 N10-08-3
-00:04:35.500 --> 00:04:41.250
+00:03:13.150 --> 00:03:17.925
 calculation with the numerator grouped. If you type three point one four,
 
 N10-08-4
-00:04:41.250 --> 00:04:47.000
+00:03:17.925 --> 00:03:22.700
 you are comparing two approximations instead of measuring the error against pi.
 
 N10-09-1
-00:04:55.000 --> 00:05:00.333
+00:03:28.200 --> 00:03:32.533
 Bounds show the interval that rounding hides. Percentage error says how far
 
 N10-09-2
-00:05:00.333 --> 00:05:05.667
+00:03:32.533 --> 00:03:36.867
 an approximation is from an accepted value, relative to that value. A
 
 N10-09-3
-00:05:05.667 --> 00:05:11.000
+00:03:36.867 --> 00:03:41.200
 rounded answer is not an exact measurement.

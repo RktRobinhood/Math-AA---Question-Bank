@@ -30,7 +30,7 @@ window.QB_EXPLAINERS.lessons.G10={
    challenge:true,spoken:''},
   {id:'G10-06',at:195,voiceEnd:234,name:'Simplify the exact fraction',heading:'Clear the fractions first.',mark:'SOLUTION',
    write:[[1,8],[10,7],[18,12],[31,8]],
-   lines:[['m','\\tan15^\\circ=\\frac{1-1/\\sqrt3}{1+1/\\sqrt3}'],
+   lines:[['m','\\tan15^\\circ=\\frac{1-\\tfrac{1}{\\sqrt3}}{1+\\tfrac{1}{\\sqrt3}}'],
     ['m','=\\frac{\\sqrt3-1}{\\sqrt3+1}'],
     ['m','=\\frac{(\\sqrt3-1)^2}{3-1}'],
     ['m','=2-\\sqrt3\\approx0.268']],

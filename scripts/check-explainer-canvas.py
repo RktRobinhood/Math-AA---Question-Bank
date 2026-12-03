@@ -44,6 +44,16 @@ metrics = """() => {
     if(['auto','scroll'].includes(styles.overflowY) && e.scrollHeight>e.clientHeight+1)
       violations.push([e.className||e.id,'vertical scroller',e.clientHeight,e.scrollHeight]);
   }
+  for(const bar of s.querySelectorAll('.frac-line.exp-ink-rule[data-ink="on"]')){
+    const frac=bar.getBoundingClientRect(),style=getComputedStyle(bar);
+    if(bar.querySelector('svg')||style.clipPath!=='none'||style.borderBottomStyle!=='solid'||style.visibility!=='visible')
+      violations.push(['fraction rule','completed fraction is not a continuous KaTeX rule']);
+    const cells=[...bar.closest('.vlist').children].filter(e=>e.firstElementChild?.classList.contains('pstrut')&&!e.contains(bar));
+    for(const cell of cells){
+      const range=document.createRange();range.selectNodeContents(cell);
+      if(range.getBoundingClientRect().width-frac.width>2)violations.push(['fraction rule','rule is shorter than its contents']);
+    }
+  }
   const controls=document.querySelector('.exp-controls'), player=document.querySelector('#exp-player');
   measure(controls,box(player),'transport');
   for(const item of controls.children) if(shown(item)) measure(item,box(player),item.id);
@@ -73,11 +83,12 @@ with sync_playwright() as pw:
         page=browser.new_page(viewport={'width':w,'height':h},color_scheme=theme,has_touch='phone' in name)
         js_errors=[]
         page.on('pageerror',lambda error: js_errors.append(str(error)))
-        if not args.lessons:
-            page.goto(args.base.rstrip('/')+'/explainers/',wait_until='load')
-            lessons=page.evaluate("QB_EXPLAINERS.catalogue.filter(row=>QB_EXPLAINERS.lessons[row.id]).map(row=>[row.id,Object.keys(row.codes)[0]])")
-        else:
-            lessons=[(lesson, '') for lesson in args.lessons.split(',')]
+        page.goto(args.base.rstrip('/')+'/explainers/',wait_until='load')
+        lessons=page.evaluate("QB_EXPLAINERS.catalogue.filter(row=>QB_EXPLAINERS.lessons[row.id]).map(row=>[row.id,Object.keys(row.codes)[0]])")
+        if args.lessons:
+            requested=set(args.lessons.split(','))
+            lessons=[(ident,course) for ident,course in lessons if ident in requested]
+            assert {ident for ident,_ in lessons}==requested,'Unknown requested lesson IDs'
         assert lessons,'No explainer lessons found'
         for lesson,course in lessons:
             page.goto(f'{args.base.rstrip("/")}/explainers/?lesson={lesson}'+(f'&course={course}' if course else ''),wait_until='load')

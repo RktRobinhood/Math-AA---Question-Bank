@@ -14,6 +14,9 @@
        const unit=document.createElement('span');unit.className='exp-ink-word';unit.textContent=word;return unit;
      }));
    }
+   // Let KaTeX draw multi-level notation at its own baselines and weights.
+   // Keep the actual stylus strokes for prose and simple board arithmetic.
+   const typeset=visual!==line&&Boolean(visual.querySelector('.mfrac,.msupsub,.sqrt,.op-limits,.op-symbol,.mtable,.delimsizing,.accent,.overline,.underline'));
    // KaTeX stacks a fraction bottom-up; teach it in pen order: top, bar, bottom.
    const gather=n=>{
      if(n.nodeType===3){
@@ -24,17 +27,31 @@
        for(const ch of chars){
          if(/\s/u.test(ch)){frag.append(ch);continue;}
          const s=document.createElement('span'),raw=document.createElement('span');
-         s.className='exp-ink-glyph';raw.className='exp-pen-text';raw.textContent=ch;s.append(raw);
-         s.dataset.symbol=ch;s.dataset.pen='fallback';
-         ink.set(s,strokes.mount(s,blackboard&&ch==='Z'?'ℤ':ch));
+         s.className=typeset?'exp-ink-typeset':'exp-ink-glyph';
+         s.dataset.symbol=ch;
+         if(typeset){
+           s.textContent=ch;
+         }else{
+           raw.className='exp-pen-text';raw.textContent=ch;s.append(raw);
+           s.dataset.pen='fallback';
+           ink.set(s,strokes.mount(s,blackboard&&ch==='Z'?'ℤ':ch));
+         }
          frag.append(s);out.push(s);
        }
        n.replaceWith(frag);return out;
      }
      if(n.nodeType!==1)return [];
-     if(n.classList.contains('frac-line')){n.classList.add('exp-ink-rule');ink.set(n,strokes.mount(n,'fraction-bar'));return [n];}
+     if(n.classList.contains('frac-line')){
+       // Draw the actual rule, not an SVG dash shortened by the rule's aspect ratio.
+       n.classList.add('exp-ink-rule');n.dataset.symbol='bar';
+       ink.set(n,{draw:f=>{n.style.clipPath=f===1?'none':`inset(0 ${100*(1-f)}% 0 0)`;}});
+       return [n];
+     }
      const kids=Array.from(n.childNodes);
      if(n.classList.contains('vlist')&&n.parentElement.parentElement.parentElement?.classList.contains('mfrac')&&n.querySelector('.frac-line'))kids.reverse();
+     // KaTeX's radicals and scalable delimiters can be stroked SVG glyphs rather
+     // than text. Reveal them as units instead of leaving them on an empty board.
+     if(typeset&&n.matches('svg')&&n.ownerSVGElement===null){n.classList.add('exp-ink-typeset');return [n];}
      return kids.flatMap(gather);
    };
    return gather(visual);

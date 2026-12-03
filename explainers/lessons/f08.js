@@ -8,7 +8,7 @@ window.QB_EXPLAINERS.lessons.F08={
    spoken:'The graph of one over x approaches two invisible fences. It hugs the horizontal axis far from zero and shoots steeply near the vertical axis. Shift or stretch the graph and the fences move too. Find those first, then sketch the branches.'},
   {id:'F08-02',at:33,voiceEnd:84,name:'Check for cancellation first',heading:'A missing point is not a fence.',mark:'METHOD',
    visual:'rational-hole',diagramEnd:26,write:[[4,12],[18,10],[30,11]],
-   lines:[['m','f(x)=\\frac{ax+b}{cx+d},\\quad c\\ne0'],['m','x=-d/c,\\qquad y=a/c'],['m','\\frac{x-1}{x-1}=1,\\quad x\\ne1']],
+   lines:[['m','f(x)=\\frac{ax+b}{cx+d},\\quad c\\ne0'],['m','x=-\\frac{d}{c},\\qquad y=\\frac{a}{c}'],['m','\\frac{x-1}{x-1}=1,\\quad x\\ne1']],
    spoken:'With a linear numerator and denominator, write down the excluded input first. If the numerator is nonzero there, that gives the vertical asymptote. The ratio of leading coefficients gives the horizontal asymptote. If both factors cancel, you may get a hole instead. Here everything lies on y equals one, except the missing point at x equals one.'},
   {id:'F08-03',at:95,voiceEnd:151,name:'Find the sketching anchors',heading:'Draw the asymptotes first.',mark:'WORKED EXAMPLE',
    visual:'rational-worked',diagramEnd:41,write:[[4,12],[19,10],[32,11]],
