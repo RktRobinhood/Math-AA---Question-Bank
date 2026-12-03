@@ -188,6 +188,60 @@ body.watch-fullscreen-open{overflow:hidden}
  #exp-stage[data-calculator=true] .exp-replay-grid{gap:clamp(6px,1.3vw,12px)}
 }
 
+/* Calculator beats share one board: the device owns a full-height column.
+   Put the working and keystrokes beside it, never above the handset. */
+#exp-stage[data-board=pen][data-calculator=true]{
+ grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+ grid-template-areas:"label device" "heading device" "notes device" "guide device" "frames device";
+ align-items:start;column-gap:clamp(8px,2.4vw,36px);row-gap:clamp(3px,.75svh,8px);
+}
+#exp-stage[data-calculator=true] :is(.exp-replay.lw-stage,.exp-replay-grid){display:contents}
+#exp-stage[data-calculator=true]>.exp-eyebrow{margin-bottom:0}
+#exp-stage[data-calculator=true] .exp-replay-guide{grid-area:guide}
+#exp-stage[data-calculator=true] .exp-replay-frames{grid-area:frames;justify-content:flex-start;margin:0}
+#exp-stage[data-calculator=true] .exp-replay-device{
+ grid-area:device;align-self:center;max-width:min(100%,520px,calc((var(--exp-usable-height,348px) - 2px) * 1.33333));
+}
+#exp-stage[data-calculator=true] .exp-replay.lw-stage[data-framing=full] .exp-replay-device{max-width:100%}
+#exp-stage[data-calculator=true] .exp-replay.lw-stage[data-framing=full] .lw-device .hh-body{
+ --handheld-width:clamp(52px,calc((var(--exp-usable-height,348px) - 2px) * .47774),320px);
+ max-width:100%;
+}
+#exp-stage[data-calculator=true] .exp-replay-frames button:not(:where(.hh-key)){min-height:36px}
+@media(max-width:680px){
+ #exp-stage[data-board=pen][data-calculator=true]{column-gap:9px;row-gap:4px}
+ #exp-stage[data-board=pen][data-calculator=true]>h3{font-size:clamp(1.13rem,4.7vw,1.55rem);margin-bottom:0}
+ #exp-stage[data-board=pen][data-calculator=true]>.exp-notes{gap:4px}
+ #exp-stage[data-board=pen][data-calculator=true] .exp-line:not(.exp-math){font-size:1rem}
+ #exp-stage[data-calculator=true] .exp-replay-frames{gap:4px}
+ #exp-stage[data-calculator=true] .exp-replay-frames button:not(:where(.hh-key)){font-size:.73rem;padding:4px 5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #exp-stage[data-board=pen][data-calculator=true]{row-gap:2px}
+ #exp-stage[data-board=pen][data-calculator=true]>h3{font-size:1.16rem;margin:0}
+ #exp-stage[data-board=pen][data-calculator=true]>.exp-notes{gap:2px}
+ #exp-stage[data-board=pen][data-calculator=true] .exp-line:not(.exp-math){font-size:.94rem}
+ #exp-stage[data-board=pen][data-calculator=true] .exp-math{font-size:1.02rem;padding:0}
+}
+
+@media(max-width:500px){
+ #exp-stage[data-board=pen][data-calculator=true]>.exp-eyebrow{font-size:.62rem;letter-spacing:.085em}
+ #exp-stage[data-board=pen][data-calculator=true]>.exp-notes{gap:2px}
+ #exp-stage[data-board=pen][data-calculator=true] .exp-line:not(.exp-math){font-size:.91rem}
+ #exp-stage[data-board=pen][data-calculator=true] .exp-math{font-size:.94rem;padding:0}
+ #exp-stage[data-calculator=true] .exp-replay-guide .exp-key-steps{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 3px;padding-left:0;list-style:none}
+ #exp-stage[data-calculator=true] .exp-replay-guide .exp-key-steps li{display:contents}
+ #exp-stage[data-calculator=true] .exp-replay-guide .exp-key-steps li:not(.exp-key-active)>span{display:none}
+ #exp-stage[data-calculator=true] .exp-replay-guide .exp-key-steps .exp-key-active>span{order:1;flex-basis:100%}
+}
+@media(min-width:560px) and (max-height:520px) and (orientation:landscape){
+ #exp-player .exp-board:has(>#exp-stage[data-calculator=true]){padding-block-end:52px}
+ #exp-stage[data-board=pen][data-calculator=true]{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr) minmax(0,1.06fr);
+  grid-template-areas:"label guide device" "heading guide device" "notes guide device" "notes frames device";
+ }
+}
+
 /* Chapters and exact scrubber share one transport strip, including in fullscreen. */
 #exp-timeline{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;padding:2px 12px 0}
 #exp-seek{position:relative;z-index:2;appearance:none;display:block;height:18px;padding:0;margin:0;width:100%;background:transparent;cursor:ew-resize;touch-action:none}
