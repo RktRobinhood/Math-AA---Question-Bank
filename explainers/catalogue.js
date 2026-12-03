@@ -96,6 +96,7 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'C12',title:'Integration by inspection and substitution',topic:'Calculus',codes:{'aa-sl':'5.10','aa-hl':'5.10','ai-hl':'5.11'}},
  {id:'C13',title:'Signed area and area between curves',topic:'Calculus',codes:{'aa-sl':'5.11','aa-hl':'5.11','ai-hl':'5.12'}},
  {id:'C14',title:'The trapezoidal rule and numerical integration',topic:'Calculus',codes:{'ai-sl':'5.8','ai-hl':'5.8'}},
+ {id:'C15',title:'First principles, continuity and differentiability',topic:'Calculus',codes:{'aa-hl':'5.12'}},
  /* Prior Knowledge release entries */
  {"id":"P01","title":"Number sets and directed numbers","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
  {"id":"P02","title":"Fraction operations and exact values","topic":"Prior Knowledge","priorCode":"P1.2","codes":{}},

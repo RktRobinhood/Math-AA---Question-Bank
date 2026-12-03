@@ -1416,3 +1416,16 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.equal(C.beats[6].spoken,'');
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C14').codes),[['ai-sl','5.8'],['ai-hl','5.8']]);
 }
+{
+ const C=lessons.C15;
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C15').codes),[['aa-hl','5.12']]);
+ assert.equal(C.beats[7].at-C.beats[6].at,45);
+ assert.equal(C.beats[6].spoken,'');
+ assert.ok(!C.calculator&&C.beats.every(b=>!b.calculator));
+ const f=x=>x*x+3*x,g=x=>x**3;
+ for(const x of [-3,-1,0,1,3])for(const h of [-.5,-.25,.25,.5]){
+  assert.equal((f(x+h)-f(x))/h,2*x+h+3);
+  assert.equal((g(x+h)-g(x))/h,3*x*x+3*x*h+h*h);
+ }
+ assert.equal(Math.abs(-.25)/-.25,-1);assert.equal(Math.abs(.25)/.25,1);
+}
