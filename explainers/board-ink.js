@@ -166,6 +166,8 @@
    if(signArt)return signArt;
    const normalLines=window.ExplainerNormalLinesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(normalLines)return normalLines;
+   const antiderivative=window.ExplainerAntiderivativeArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(antiderivative)return antiderivative;
    const samplingDist=window.ExplainerSamplingDistributionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(samplingDist)return samplingDist;
    const intervals=window.ExplainerConfidenceIntervalArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

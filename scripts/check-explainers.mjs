@@ -1249,6 +1249,19 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  for(const code of Object.values(catalogue.find(c=>c.id==='C04').codes))assert.equal(code,'5.4');
 }
 
+{
+ const t={window:null};t.window=t;
+ runInNewContext(read('calculator-skills/integral/math.js'),t);
+ runInNewContext(read('explainers/density-integral-replay.js'),t);
+ const D=t.ExplainerDensityIntegral,C=lessons.C05,cfg=C.calculator;
+ const state=cfg.replay.reduce((old,[,key])=>D.step(old,key),D.initial(cfg));
+ assert.equal(state.state,'result');assert.equal(state.low,0);assert.equal(state.high,4);
+ assert.ok(Math.abs(state.result.total-32/3)<1e-12);
+ assert.equal(1+1/2+17/2,10);
+ assert.equal(C.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'C05-05');
+ for(const code of Object.values(catalogue.find(c=>c.id==='C05').codes))assert.equal(code,'5.5');
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
