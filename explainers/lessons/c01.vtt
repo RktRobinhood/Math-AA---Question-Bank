@@ -1,0 +1,149 @@
+WEBVTT
+
+C01-01-1
+00:00:00.000 --> 00:00:05.600
+A cyclist covers more ground each second as they speed up. Over
+
+C01-01-2
+00:00:05.600 --> 00:00:11.200
+a whole interval, distance divided by time gives the average speed. But
+
+C01-01-3
+00:00:11.200 --> 00:00:16.800
+a speedometer reports something happening now, not across the whole road. On
+
+C01-01-4
+00:00:16.800 --> 00:00:22.400
+the distance-time graph, watch what happens when we measure over shorter and
+
+C01-01-5
+00:00:22.400 --> 00:00:28.000
+shorter intervals.
+
+C01-02-1
+00:00:36.000 --> 00:00:41.625
+The secant connects two points on a curve. Its gradient is the
+
+C01-02-2
+00:00:41.625 --> 00:00:47.250
+change in height divided by the horizontal change, h. Keep one point
+
+C01-02-3
+00:00:47.250 --> 00:00:52.875
+fixed and move the other towards it. If the secant gradients approach
+
+C01-02-4
+00:00:52.875 --> 00:00:58.500
+the same finite value from both sides, that value is the derivative
+
+C01-02-5
+00:00:58.500 --> 00:01:04.125
+and gives the tangent gradient. Do not divide by zero: h gets
+
+C01-02-6
+00:01:04.125 --> 00:01:09.750
+close to zero but never equals it in the fraction. Positive means
+
+C01-02-7
+00:01:09.750 --> 00:01:15.375
+the curve rises there; negative means it falls. A zero gradient means
+
+C01-02-8
+00:01:15.375 --> 00:01:21.000
+a horizontal tangent, not necessarily a turning point.
+
+C01-03-1
+00:01:40.000 --> 00:01:47.167
+For x squared at x equals two, start with the point three.
+
+C01-03-2
+00:01:47.167 --> 00:01:54.333
+The gradient is nine minus four over one, which is five. With
+
+C01-03-3
+00:01:54.333 --> 00:02:01.500
+the second point at two point one, it drops to four point
+
+C01-03-4
+00:02:01.500 --> 00:02:08.667
+one. With two point zero one, it is four point zero one.
+
+C01-03-5
+00:02:08.667 --> 00:02:15.833
+From the left the gradients are just below four instead. Both sides
+
+C01-03-6
+00:02:15.833 --> 00:02:23.000
+approach four. The tangent goes through two, four with gradient four.
+
+C01-04-1
+00:02:37.000 --> 00:02:42.750
+Now use x equals three as the fixed point. Work out the
+
+C01-04-2
+00:02:42.750 --> 00:02:48.500
+secant gradients for h equals point one and point zero one. What
+
+C01-04-3
+00:02:48.500 --> 00:02:54.250
+gradient do they seem to approach? What does it tell you about
+
+C01-04-4
+00:02:54.250 --> 00:03:00.000
+the curve at three?
+
+C01-06-1
+00:03:44.000 --> 00:03:51.167
+Three squared is nine. The first new height is nine point six
+
+C01-06-2
+00:03:51.167 --> 00:03:58.333
+one, giving gradient six point one. The second is nine point zero
+
+C01-06-3
+00:03:58.333 --> 00:04:05.500
+six zero one, giving six point zero one. The tangent gradient is
+
+C01-06-4
+00:04:05.500 --> 00:04:12.667
+six. Around three, a very small change in x produces about six
+
+C01-06-5
+00:04:12.667 --> 00:04:19.833
+times that change in y. The line goes through three, nine, so
+
+C01-06-6
+00:04:19.833 --> 00:04:27.000
+its equation is y minus nine equals six times x minus three.
+
+C01-07-1
+00:04:38.000 --> 00:04:45.750
+Plot x squared on a Graphs page. Open Menu, Analyze Graph, then
+
+C01-07-2
+00:04:45.750 --> 00:04:53.500
+d y by d x. Move to x equals three and select
+
+C01-07-3
+00:04:53.500 --> 00:05:01.250
+that one point. Read the slope, six. The height is nine. The
+
+C01-07-4
+00:05:01.250 --> 00:05:09.000
+calculator can check both numbers, but they describe different things.
+
+C01-08-1
+00:05:26.000 --> 00:05:30.500
+A secant gives the average rate across an interval. A tangent gives
+
+C01-08-2
+00:05:30.500 --> 00:05:35.000
+the instantaneous rate at one point. Find or estimate the derivative, then
+
+C01-08-3
+00:05:35.000 --> 00:05:39.500
+read its sign to decide whether the curve is rising or falling
+
+C01-08-4
+00:05:39.500 --> 00:05:44.000
+there.
