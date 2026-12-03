@@ -28,7 +28,7 @@
      if(!rows)continue;
      const key=subtopic.topic;
      if(!byTopic.has(key))byTopic.set(key,{id:key,title:syllabus.topics[key],subtopics:[]});
-     byTopic.get(key).subtopics.push({...subtopic,rows});
+     byTopic.get(key).subtopics.push({...subtopic,rows:rows.map(row=>({...row,duration:lib.lessons[row.id].duration}))});
    }
    return [...byTopic.values()];
  }
@@ -36,20 +36,54 @@
  function mount({onPick}){
    const library=$('library'), search=$('syllabus-search'), status=$('syllabus-status'), empty=$('syllabus-empty');
    const panel=$('syllabus-panel'), toggle=$('syllabus-toggle'), total=$('syllabus-total');
-   const smallScreen=matchMedia('(max-width: 800px)');
+   const sort=$('syllabus-sort'), close=$('syllabus-close'), scrim=$('syllabus-scrim'), content=$('content');
+   const smallScreen=matchMedia('(max-width: 860px)');
    let sections=[], expansion=null;
 
-   function setPanel(open){
-     panel.dataset.open=String(open);
-     toggle.setAttribute('aria-expanded',String(open));
+   function setPanel(open,returnFocus=false){
+     const visible=Boolean(open&&smallScreen.matches);
+     panel.dataset.open=String(visible);
+     toggle.setAttribute('aria-expanded',String(visible));
+     document.body.classList.toggle('sheet-open',visible);
+     content.inert=visible;
+     panel.inert=smallScreen.matches&&!visible;
+     if(visible){
+       panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
+       close.focus({preventScroll:true});
+     }else{
+       panel.removeAttribute('role');panel.removeAttribute('aria-modal');
+       if(returnFocus&&smallScreen.matches)toggle.focus({preventScroll:true});
+     }
    }
-   toggle.addEventListener('click',()=>setPanel(panel.dataset.open!=='true'));
+   setPanel(false);
+   smallScreen.addEventListener('change',()=>setPanel(false));
+   toggle.addEventListener('click',()=>setPanel(true));
+   close.addEventListener('click',()=>setPanel(false,true));
+   scrim.addEventListener('click',()=>setPanel(false,true));
    panel.addEventListener('keydown',e=>{
-     if(e.key==='Escape'&&smallScreen.matches&&panel.dataset.open==='true'&&!search.value){
-       e.preventDefault();setPanel(false);toggle.focus();
+     if(panel.dataset.open!=='true')return;
+     if(e.key==='Escape'){
+       e.preventDefault();setPanel(false,true);return;
+     }
+     if(e.key==='Tab'){
+       const stops=[...panel.querySelectorAll('input,select,summary,a,button')].filter(n=>n.getClientRects().length&&!n.disabled);
+       const edge=e.shiftKey?stops[0]:stops.at(-1);
+       if(document.activeElement===edge){
+         e.preventDefault();(e.shiftKey?stops.at(-1):stops[0])?.focus();
+       }
      }
    });
 
+   function reorder(){
+     for(const section of sections)for(const sub of section.subs){
+       const rows=[...sub.links];
+       const cmp=(a,b)=>a.row.title.localeCompare(b.row.title,'en',{numeric:true});
+       if(sort.value==='title')rows.sort(cmp);
+       if(sort.value==='short')rows.sort((a,b)=>a.duration-b.duration||cmp(a,b));
+       sub.list.append(...rows.map(e=>e.item));
+     }
+   }
+   sort.addEventListener('change',reorder);
    function navCount(){
      const shown=el('span','exp-syllabus-count');
      shown.setAttribute('aria-hidden','true');
@@ -102,18 +136,19 @@
              onPick(row,link.href,mobile);
            });
            item.append(link);list.append(item);
-           return {row,link,item,name:normal(row.title)};
+           return {row,link,item,duration:row.duration,name:normal(row.title)};
          });
          subnav.details.append(list);
          subnav.details.open=true;
          details.append(subnav.details);
-         return {...subnav,links,code:sub.code,name:normal(sub.title)};
+         return {...subnav,links,list,code:sub.code,name:normal(sub.title)};
        });
        details.open=subs.some(sub=>sub.links.some(x=>x.row.id===selected));
        return {details,tally,subs,topic:normal('topic '+topic.id+' '+topic.title)};
      });
      library.replaceChildren(...sections.map(s=>s.details));
      select(selected);
+     reorder();
      filter();
    }
    function filter(){
