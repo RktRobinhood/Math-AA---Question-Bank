@@ -1153,6 +1153,24 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S21').codes),[['ai-hl','4.17']]);
 }
 
+{
+ const D=env.ExplainerDistributionReplay,S=lessons.S22,m=env.BinomialTest;
+ const exact={alpha:['binomCdf(10,0.2,5,10)',0.0327934976],beta:['binomCdf(10,0.5,0,4)',386/1024]};
+ for(const [key,cfg] of Object.entries(S.calculators)){
+  const state=cfg.replay.reduce((old,[,key])=>D.step(old,key),D.initial(cfg));
+  assert.equal(state.page,'result');
+  assert.equal(state.command,exact[key][0]);
+  assert.ok(Math.abs(state.value-exact[key][1])<1e-14);
+  const p=new URL(cfg.path,'https://localhost/explainers/').searchParams;
+  assert.equal(p.get('p'),key==='alpha'?'0.2':'0.5');
+  assert.equal(p.get('event'),key==='alpha'?'ge':'le');
+ }
+ assert.ok(m.mass(10,.2,4,10)>.05 && exact.alpha[1]<.05);
+ assert.ok(Math.abs((1-exact.beta[1])-638/1024)<1e-14);
+ assert.equal(S.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'S22-05');
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S22').codes),[['ai-hl','4.18']]);
+}
+
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
 assert.match(shell,/id: 'practice'[^\n]+beta: true/);
