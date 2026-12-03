@@ -689,6 +689,39 @@ if (!ONLY) {
     }
   });
 
+  test("Skipping due reviews in mixed Practice still lets other selected areas through", () => {
+    const scope = ["1.1", "1.2", "2.1"];
+    for (const dueCodes of [scope.slice(0, 1), scope]) {
+      const fixture = learnerFor("aa-sl");
+      for (const code of scope) fixture.lr.next([code]);
+      const state = fixture.lr.state.courses["aa-sl"];
+      for (const code of scope) {
+        const unit = state.units[code];
+        unit.started = true;
+        unit.rung = "exam";
+        unit.nextReview = fixture.clock.t + (dueCodes.includes(code) ? -1000 : DAY);
+      }
+      fixture.backend.setItem(L.CONFIG.storageKey, JSON.stringify(fixture.lr.state));
+      const lr = L.createLearner({ course: "aa-sl", catalogue: QB, backend: fixture.backend, now: () => fixture.clock.t });
+      assert(lr.loadStatus === "loaded", "expected saved progress");
+      const opts = { mixUnits: true };
+      const baseline = JSON.stringify(lr.summary(scope));
+      const served = [];
+      for (let i = 0; i < 9; i++) served.push(lr.next(scope, opts));
+      assert(dueCodes.includes(served[0].unit) && served[0].reason === "review", "due review lost first priority");
+      for (let i = 0; i < served.length; i += scope.length) {
+        assert(new Set(served.slice(i, i + scope.length).map(it => it.unit)).size === scope.length,
+          "a skipped due review crowded out other areas: " + served.map(it => it.unit).join(","));
+      }
+      assert(served.every((it, i) => !i || it.unit !== served[i - 1].unit), "consecutive review area after Skip");
+      assert(JSON.stringify(lr.summary(scope)) === baseline && !lr.state.attempts.length, "skipping changed progress");
+      const review = served.findLast(it => it.reason === "review");
+      const result = lr.record(review, { correct: true, selfMarked: true });
+      assert(result.change.kind === "review-passed" && lr.summary([review.unit])[0].nextReview > fixture.clock.t,
+        "an answered review did not advance");
+    }
+  });
+
   test("fixed-level practice: the chosen levels, mixed over the scope, and no level moves", () => {
     for (const c of COURSES) {
       const cov = E.coverage(c);
