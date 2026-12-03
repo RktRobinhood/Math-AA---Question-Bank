@@ -1,0 +1,20 @@
+/* A derivative command needs its own line so the result never splits mid-number. */
+.neutral-watch-calc .neutral-row { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+.neutral-watch-calc .neutral-result { max-width: none; }
+.neutral-watch-task math { white-space: nowrap; }
+.derivative-check { margin-block: .6rem; }
+.derivative-check label { display: inline-flex; gap: .4rem; align-items: center; }
+.derivative-check input,
+.derivative-check button {
+  min-height: 44px;
+  padding: .35rem .55rem;
+  border: 1px solid var(--lw-line, #8093ad);
+  border-radius: .4rem;
+  color: inherit;
+  background: var(--lw-bg, Canvas);
+  font: inherit;
+}
+.derivative-check input { width: min(35vw, 8rem); }
+.derivative-check button { cursor: pointer; margin-inline-start: .2rem; background: var(--lw-selected, ButtonFace); }
+.derivative-check output:not(:empty) { display: block; margin-block: .45rem; }
+.derivative-check summary { min-height: 30px; cursor: pointer; margin-block-start: .45rem; }

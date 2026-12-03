@@ -49,6 +49,7 @@
     'linear-system-three/index.html':{...hl('aa','1.16'),...applications('1.8')},
     'maximum/index.html':skills.CT12,
     'histogram/index.html':applications('4.2'),
+    'numerical-first-derivative/index.html':{...analysis('5.6'),...hl('ai','5.9')},
     'second-derivative/index.html':{...analysis('5.7 5.8'),...hl('ai','5.10')}
   };
   window.CALCULATOR_CATALOGUE_SYLLABUS={skills,routes};
