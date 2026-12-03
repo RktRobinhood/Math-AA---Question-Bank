@@ -9,6 +9,11 @@ window.QB_EXPLAINERS.lessons.C13={
  },
  "calculator": {
   "kind": "density-integral",
+  "pathByCourse": {
+   "aa-sl": "../calculator-skills/area-between/index.html?course=aa-sl&mode=try&f=x%5E2-1&g=0&lower=-2&upper=2",
+   "aa-hl": "../calculator-skills/area-between/index.html?course=aa-hl&mode=try&f=x%5E2-1&g=0&lower=-2&upper=2",
+   "ai-hl": "../calculator-skills/integral/index.html?course=ai-hl&mode=try&expr=x%5E2-1&lower=-2&upper=2"
+  },
   "expr": "x-x^2",
   "bounds": [
    0,

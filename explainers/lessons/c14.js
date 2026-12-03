@@ -9,6 +9,10 @@ window.QB_EXPLAINERS.lessons.C14={
  },
  "calculator": {
   "kind": "number",
+  "pathByCourse": {
+   "ai-sl": "../calculator-skills/trapezoidal/index.html?course=ai-sl&mode=try",
+   "ai-hl": "../calculator-skills/trapezoidal/index.html?course=ai-hl&mode=try"
+  },
   "replay": [
    [
     3.0,
@@ -111,8 +115,7 @@ window.QB_EXPLAINERS.lessons.C14={
     "Enter",
     "Double only the sum of the interior heights."
    ]
-  ],
-  "path": "../calculator-skills/scratchpad/index.html"
+  ]
  },
  "beats": [
   {

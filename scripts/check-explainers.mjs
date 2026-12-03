@@ -1429,3 +1429,25 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  }
  assert.equal(Math.abs(-.25)/-.25,-1);assert.equal(Math.abs(.25)/.25,1);
 }
+{
+ for(const id of ['C13','C14']){
+  const l=lessons[id],entry=catalogue.find(c=>c.id===id);
+  assert.deepEqual(Object.keys(l.calculator.pathByCourse),Object.keys(entry.codes));
+  for(const [course,path] of Object.entries(l.calculator.pathByCourse)){
+   const u=new URL(path,'https://lesson.invalid/explainers/');
+   assert.equal(u.searchParams.get('mode'),'try');
+   assert.equal(u.searchParams.get('course'),course);
+   if(id==='C14'){
+    assert.equal(u.pathname,'/calculator-skills/trapezoidal/index.html');
+    assert.equal(u.searchParams.size,2);
+   }else{
+    const ai=course==='ai-hl';
+    assert.equal(u.pathname,'/calculator-skills/'+(ai?'integral':'area-between')+'/index.html');
+    assert.equal(u.searchParams.get(ai?'expr':'f'),'x^2-1');
+    assert.equal(u.searchParams.get('g'),ai?null:'0');
+    assert.equal(u.searchParams.get('lower'),'-2');
+    assert.equal(u.searchParams.get('upper'),'2');
+   }
+  }
+ }
+}
