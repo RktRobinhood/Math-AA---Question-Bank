@@ -253,7 +253,7 @@
     const ids = generatorFocus()[unit];
     return !ids || ids.includes(generator);
   };
-  const nextOpts = () => { const levels = modeLevels(state.mode); return Object.assign({ types: typesOpt(), generatorIdsByCode: generatorFocus() }, levels ? { levels } : null); };
+  const nextOpts = () => { const levels = modeLevels(state.mode); return Object.assign({ types: typesOpt(), generatorIdsByCode: generatorFocus(), mixUnits: !explainerPane }, levels ? { levels } : null); };
   async function copy(text, btn) {
     const was = btn.textContent;
     try { await navigator.clipboard.writeText(text); btn.textContent = 'Link copied'; }

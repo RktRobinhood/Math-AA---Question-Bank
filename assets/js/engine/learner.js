@@ -344,14 +344,36 @@
       return q ? fromQuestion(code, u.started ? "progress" : "new", q) : null;
     }
 
+    // The full Practice page treats a multi-subtopic selection as a shuffle bag.
+    // Count cards when served, not when marked: Skip must advance without changing mastery.
+    // This state is session-only and uses seeded ranks, so it needs no save migration.
+    const mix = { key: "", round: 0, used: new Set(), last: null };
+    function mixedOrder(codes, mode) {
+      const key = mode + "|" + codes.slice().sort().join(",");
+      if (key !== mix.key || codes.every(code => mix.used.has(code))) {
+        mix.key = key; mix.round++; mix.used.clear();
+      }
+      const rank = code => E.hash(`mix|${me.state.salt}|${course}|${key}|${mix.round}|${code}`);
+      return codes.slice().sort((a, b) =>
+        Number(mix.used.has(a)) - Number(mix.used.has(b)) ||
+        Number(a === mix.last) - Number(b === mix.last) ||
+        rank(a) - rank(b) || (a < b ? -1 : 1));
+    }
+    function mixedServed(it, priority = false) {
+      // If unused codes could not produce a question, restart rather than stall.
+      if (!priority && mix.used.has(it.unit)) { mix.round++; mix.used.clear(); }
+      mix.used.add(it.unit); mix.last = it.unit;
+      return served(it);
+    }
+
     // Fixed-level practice: the student chose a level range instead of "adapt to me". Subtopics
     // take turns; each gets a question at one of the wanted levels it has generators for (the
     // nearest level when it has none of them), or a real question when it has no generator.
     const turns = {};
     const fixedVisits = new Map();
     let turn = 0;
-    function fixed(usable, levels, generatorIdsByCode) {
-      const order = usable.slice().sort((a, b) => (turns[a] || 0) - (turns[b] || 0));
+    function fixed(usable, levels, generatorIdsByCode, mixed) {
+      const order = mixed ? mixedOrder(usable, "fixed:" + levels.join(",")) : usable.slice().sort((a, b) => (turns[a] || 0) - (turns[b] || 0));
       for (const code of order) {
         const u = unit(code, true), sel = narrow[code];
         const ids = Object.hasOwn(generatorIdsByCode, code) ? new Set(generatorIdsByCode[code]) : null;
@@ -380,7 +402,7 @@
           const r = realQuestion(code, u);
           if (r) it = fromReal(code, "fixed", r);
         }
-        if (it) { turns[code] = ++turn; return served(it); }
+        if (it) { turns[code] = ++turn; return mixed ? mixedServed(it) : served(it); }
       }
       return { kind: "none", why: "nothing to practise in this scope yet" };
     }
@@ -392,6 +414,7 @@
     // reason is one of new, progress, refresh, review, exam, synoptic, real-only, fixed.
     // opts.levels ([1, 2]) asks for fixed-level practice: questions at those levels, mixed over the
     // scope, whatever the student's own level is. Those answers are logged and change no level.
+    // opts.mixUnits shuffles the page’s selected subtopics, without changing how answers are marked.
     // opts.types ({"2.7": ["fn-discriminant", ...]}) narrows a subtopic to some of its question types
     // (see typesOf): its generated questions then come from those types only, at the student's
     // level or the nearest level those types have. Real questions (a subtopic without generators,
@@ -404,7 +427,10 @@
       if (!usable.length) return { kind: "none", why: codes.length ? "nothing to practise in this scope yet" : "empty scope" };
       // Only fixed sessions can narrow by registered generator ID. An explicit
       // empty list is empty; it must not fall through to a different or real question.
-      if (opts && Array.isArray(opts.levels) && opts.levels.length) return fixed(usable, opts.levels, opts.generatorIdsByCode || {});
+      const mixed = Boolean(opts?.mixUnits && usable.length > 1);
+      if (opts?.mixUnits && !mixed) { mix.key = ""; mix.last = usable[0]; }
+      if (opts && Array.isArray(opts.levels) && opts.levels.length) return fixed(usable, opts.levels, opts.generatorIdsByCode || {}, mixed);
+      const mixedCandidates = mixed ? mixedOrder(usable, "adaptive") : null;
       const st = (code) => c.units[code];
       const started = (code) => st(code) && st(code).started;
       const atExam = (code) => started(code) && st(code).rung === "exam";
@@ -415,9 +441,15 @@
       const work = inProgress.length + unstarted.length;
       if (due.length && (!work || c.sinceReview >= cfg.reviewEvery)) {
         const it = build(due[0], "review");
-        if (it) return served(it);
+        if (it) return mixed ? mixedServed(it, true) : served(it);
       }
-      if (work) {
+      if (work && mixed) {
+        for (const code of mixedCandidates) {
+          const it = build(code);
+          if (it) return mixedServed(it);
+        }
+      }
+      if (work && !mixed) {
         const cands = unstarted.slice(0, Math.max(0, cfg.activeUnits - inProgress.length)).concat(inProgress);
         let fallback = null;
         for (const code of cands) {
@@ -436,9 +468,12 @@
         const ready = new Set(exam.filter((code) => !narrow[code]));
         const pool = E.generators({ course, level: 5 }).filter((g) => g.syllabus.every((code) => ready.has(code)));
         const q = generated(pool, 5);
-        if (q) return served(fromQuestion(q.syllabus[0], "synoptic", q));
+        if (q) { const it = fromQuestion(q.syllabus[0], "synoptic", q); return mixed ? mixedServed(it, true) : served(it); }
       }
-      for (const code of exam) { const it = build(code, "exam"); if (it) return served(it); }
+      for (const code of mixed ? mixedCandidates.filter(atExam) : exam) {
+        const it = build(code, "exam");
+        if (it) return mixed ? mixedServed(it) : served(it);
+      }
       return { kind: "none", why: "nothing to practise in this scope yet" };
     };
 

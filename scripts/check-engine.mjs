@@ -657,6 +657,38 @@ if (!ONLY) {
     assert(JSON.stringify(aa.summary(scope)) === aaBefore && !aa.state.attempts.some((a) => a.course === "ai-sl"), "resetting AI SL touched AA SL");
   });
 
+  test("Practice shuffles all selected units on Skip and Next, without counting skips", () => {
+    for (const c of COURSES) {
+      const byCode = E.coverage(c);
+      const scope = Object.keys(byCode).filter(k => byCode[k].levels.includes(2)).slice(0, 5);
+      assert(scope.length === 5, "test requires more than the old three-unit cap");
+      for (const mode of [{}, { levels: [1, 2] }]) {
+        const { lr, clock } = learnerFor(c);
+        const firstType = lr.typesOf(scope[0]).find(t => t.levels.includes(2));
+        const opts = { ...mode, mixUnits: true, types: { [scope[0]]: [firstType.id] } };
+        const before = lr.state.attempts.length, order = [];
+        for (let i = 0; i < 3 * scope.length; i++) {
+          const it = lr.next(i % 2 ? scope.slice().reverse() : scope, opts);
+          assert(it.kind === "generated" && scope.includes(it.unit), `${c}: question left the selected units`);
+          assert(it.unit !== order.at(-1), `${c}: repeated a unit while others were available`);
+          if (it.unit === scope[0]) assert(it.type === firstType.id, `${c}: lost narrowing after shuffle`);
+          if (mode.levels) assert(mode.levels.includes(it.level), "changed fixed difficulty");
+          order.push(it.unit);
+          if (i >= scope.length && i % 2 === 0) { lr.record(it, answer(it, true)); clock.t += 1000; }
+        }
+        for (let i = 0; i < order.length; i += scope.length) {
+          assert(new Set(order.slice(i, i + scope.length)).size === scope.length, `${c}: a round missed a selected unit: ${order}`);
+        }
+        assert(lr.state.attempts.length - before === 5, "a Skip was recorded as an attempt");
+        const changed = scope.filter(code => code !== order.at(-1)).slice(1, 3);
+        const after = [lr.next(changed, opts).unit, lr.next(changed, opts).unit];
+        assert(changed.every(code => after.includes(code)), "an edited scope served a removed unit");
+        assert(lr.next([changed[0]], opts).unit === changed[0], "single-subtopic scope stopped working");
+        assert(lr.next(changed, opts).unit !== changed[0], "re-expanding scope repeated the single unit");
+      }
+    }
+  });
+
   test("fixed-level practice: the chosen levels, mixed over the scope, and no level moves", () => {
     for (const c of COURSES) {
       const cov = E.coverage(c);
