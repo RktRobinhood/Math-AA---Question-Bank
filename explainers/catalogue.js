@@ -54,5 +54,6 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'G13',title:'Vector equations of lines and spatial motion',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.14','3.15'],'ai-hl':['3.11','3.12']}},
  {id:'G14',title:'Planes and intersections of lines and planes',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.17','3.18']}},
  {id:'G15',title:'Matrix transformations in the plane',topic:'Geometry and Trigonometry',codes:{'ai-hl':'3.9'}},
- {id:'G16',title:'Graphs, adjacency matrices and Euler or Hamilton routes',topic:'Geometry and Trigonometry',codes:{'ai-hl':['3.14','3.15','3.16']}}
+ {id:'G16',title:'Graphs, adjacency matrices and Euler or Hamilton routes',topic:'Geometry and Trigonometry',codes:{'ai-hl':['3.14','3.15','3.16']}},
+ {id:'G17',title:'Minimum spanning trees and the Chinese postman problem',topic:'Geometry and Trigonometry',codes:{'ai-hl':'3.16'}}
 ], lessons:{}};

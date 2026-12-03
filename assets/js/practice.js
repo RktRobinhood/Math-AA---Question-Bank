@@ -230,13 +230,23 @@
   const levelsText = ls => (ls.length === 1 ? `level ${ls[0]}` : ls[ls.length - 1] - ls[0] === ls.length - 1 ? `levels ${ls[0]}–${ls[ls.length - 1]}` : `levels ${ls.join(', ')}`);
   // Fixed-level selection has no out-of-scope prerequisite detours.
   const modeLevels = mode => mode === 'focused' ? [1, 2, 3, 4] : MODES[mode][1];
-  // The current AI HL syllabus shares one code and question type for two
-  // separate explainers. Use authored skill tags only inside those embeds.
-  const lessonSkill = explainerPane ? ({ G11: 'AI-AHL3.13.scalar-product', G12: 'AI-AHL3.13.vector-product' })[params.get('lesson')] : null;
+  // Some AI HL codes cover several separate explainers. Match the taught
+  // skills in the embed, while preserving all of that code in full Practice.
+  const byLesson = {
+    G11: { code: '3.13', include: ['scalar-product'], exclude: ['vector-product'] },
+    G12: { code: '3.13', include: ['vector-product'] },
+    G16: { code: '3.16', include: ['eulerian', 'hamiltonian'], exclude: ['chinese-postman'] },
+    G17: { code: '3.16', include: ['kruskal', 'prim', 'chinese-postman'], exclude: ['tsp-upper-bound', 'tsp-lower-bound'] },
+  };
+  const id = params.get('lesson');
+  const lessonFocus = explainerPane && Object.hasOwn(byLesson, id) ? byLesson[id] : null;
   let focusPool;
   const generatorFocus = () => {
-    if (!lessonSkill || C.id !== 'ai-hl' || !state.scope.has('3.13')) return {};
-    return focusPool ??= { '3.13': E.generators({course: C.id, syllabus: '3.13', primary: true, skill: lessonSkill}).map(g => g.id) };
+    if (!lessonFocus || C.id !== 'ai-hl' || !state.scope.has(lessonFocus.code)) return {};
+    const { code, include, exclude = [] } = lessonFocus;
+    const tagged = (g, key) => g.skills.includes(`AI-AHL${code}.${key}`);
+    return focusPool ??= { [code]: E.generators({course: C.id, syllabus: code, primary: true})
+      .filter(g => include.some(k => tagged(g,k)) && !exclude.some(k => tagged(g,k))).map(g => g.id) };
   };
   const focusedAlternative = (unit,generator) => {
     const ids = generatorFocus()[unit];
