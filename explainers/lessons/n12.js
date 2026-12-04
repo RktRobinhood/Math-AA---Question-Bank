@@ -1,32 +1,415 @@
 window.QB_EXPLAINERS.lessons.N12={
- title:'Systems and polynomial equations',duration: 203,board:'pen',
- audio: {status:'ready', clipDirectory:'audio/n12/', clips:{'N12-01':'N12-01.mp3','N12-02':'N12-02.mp3','N12-03':'N12-03.mp3','N12-04':'N12-04.mp3','N12-06':'N12-06.mp3','N12-07':'N12-07.mp3','N12-08':'N12-08.mp3'}},
- calculators:{"tickets":{"kind":"linear-system","replay":[[10.2,"menu"],[11.3,"3"],[12.4,"2"],[13.5,"enter"],[14.5,"x"],[14.9,"plus"],[15.4,"y"],[15.9,"eq"],[16.3,"3"],[16.5,"0"],[16.7,"tab"],[16.9,"8"],[17.4,"x"],[17.9,"plus"],[18.4,"5"],[18.9,"y"],[19.4,"eq"],[19.8,"1"],[20.4,"9"],[21,"8"],[21.7,"enter"]],"steps":[["Menu","3","2","Enter","Open the wizard. Keep two equations and x, y."],["x","+","y","=","3","0","Enter the ticket count."],["Tab","8","x","+","5","y","=","1","9","8","Enter the total revenue."],["Enter","Read x = 16 and y = 14."]],"path":"../calculator-skills/linear-system/index.html?mode=try&eq1=x%2By%3D30&eq2=8x%2B5y%3D198"},"polynomial":{"pathByCourse":{"ai-sl":"../calculator-skills/polynomial-roots/index.html?course=ai-sl&mode=try","ai-hl":"../calculator-skills/polynomial-roots/index.html?course=ai-hl&mode=try"},"kind":"polynomial","replay":[[2.5,"menu"],[3,"3"],[4.2,"3"],[6.1,"1"],[8.3,"3"],[9.1,"enter"],[11,"1"],[11.4,"tab"],[11.9,"neg"],[12.3,"6"],[12.7,"tab"],[13.1,"1"],[13.4,"1"],[13.7,"tab"],[14,"neg"],[15.1,"6"],[16.7,"enter"],[17.4,"enter"]],"steps":[["Menu","3","3","1","Algebra → Polynomial Tools → Find Roots."],["3","Enter","Set degree 3; keep Real."],["1","Tab","(−)","6","Tab","1","1","Tab","(−)","6","Enter coefficients in descending order."],["Enter","Enter","Confirm and read all three roots."]]}},
- beats:[
-  {id:'N12-01',at:0,voiceEnd:15.6,name:'Two facts, one answer',heading:'Where do the facts agree?',mark:'HOOK',
-   write:[[2.5,6],[8.5,8]],lines:[['t','One equation for tickets.'],['t','One equation for revenue.']],
-   spoken:'At a school concert you know how many tickets were sold and how much money came in. Either fact alone gives many possibilities. The answer has to satisfy both facts. Technology can find that point, once you write the two equations.'},
-  {id:'N12-02',at:20,voiceEnd:39.8,name:'Choose the solver',heading:'Model first. Solve second.',mark:'METHOD',
-   write:[[2.5,7.1],[9.6,9]],lines:[['m','ax+by=c'],['m','p(x)=0']],
-   spoken:'Use a simultaneous-equation solver for a system. Decide what x and y mean before entering anything, and keep that order. A polynomial equation asks for roots. Move everything to one side first. A graph may show those roots, but only if the viewing window includes them.'},
-  {id:'N12-03',at:43.3,voiceEnd:73,name:'Solve the ticket system',heading:'Tickets and revenue.',mark:'TI-NSPIRE LINEAR SYSTEM',calculator:'tickets',
-   write:[[14.5,4.8],[19.3,8]],lines:[['m','x+y=30'],['m','8x+5y=198']],
-   spoken:'There are thirty tickets. An adult ticket costs eight dollars and a child ticket costs five. The total is one hundred ninety-eight dollars. Let x be adult tickets, and y child tickets. Enter x plus y equals thirty, and eight x plus five y equals one hundred ninety-eight. The solver gives sixteen adults and fourteen children. Check that the counts are whole and that both original equations agree.'},
-  {id:'N12-04',at:76.5,voiceEnd:88.4,name:'Your turn',heading:'Find every real root.',mark:'YOUR TURN',
-   write:[[2.5,9]],lines:[['m','x^3-6x^2+11x-6=0']],
-   spoken:'Now find all the real solutions of this cubic. Use technology, but first ask how many distinct real roots a cubic can have at most. A graph can help you decide where to look.'},
-  {id:'N12-05',at:91.9,voiceEnd:91.9,name:'Think',heading:'Put coefficients in order.',mark:'PAUSE & SOLVE',
-   write:[[0,1]],lines:[['m','x^3-6x^2+11x-6=0']],
-   hint:'The descending coefficients are 1, −6, 11, −6.',challenge:true,spoken:''},
-  {id:'N12-06',at:126.9,voiceEnd:144.8,name:'Check three zeros',heading:'A cubic can cross three times.',mark:'SOLUTION',
-   visual:'cubic-three-roots',diagramEnd:25,write:[[3.4,9],[12.9,6]],
-   lines:[['m','(x-1)(x-2)(x-3)=0'],['m','x=1,2,3']],
-   spoken:'The roots are one, two, and three. Check by substitution or factorization: x minus one, x minus two, times x minus three. If your graph only showed one root, check the window. A root outside the part of the graph you can see is still a root.'},
-  {id:'N12-07',at:155.4,voiceEnd:182.6,name:'Polynomial solver',heading:'Enter descending coefficients.',mark:'TI-NSPIRE CALCULATOR',calculator:'polynomial',
-   write:[[11,7]],lines:[['m','1,\\;-6,\\;11,\\;-6']],
-   spoken:'On the non-CAS calculator, use Menu, three for Algebra, three for Polynomial Tools, and one for Find Roots. Choose degree three and real roots. Enter one, negative six, eleven and negative six in descending order. Confirm and solve. If you graph instead, find each zero in its own bracket. Write the equation and all the solutions, not just a screenshot.'},
-  {id:'N12-08',at:186.1,voiceEnd:197.1,name:'Takeaway',heading:'Model. Solve. Check.',mark:'KEEP THIS',
-   write:[[5.4,8]],lines:[['t','Check the answer in the original problem.']],
-   spoken:'Technology solves the equations you enter, not the problem you meant to enter. Write your model, solve it, then check whether the answer fits the original context.'}
+ "title": "Solve simultaneous linear equations",
+ "duration": 224,
+ "board": "pen",
+ "audio": {
+  "status": "partial",
+  "clipDirectory": "audio/n12/",
+  "clips": {
+   "N12-01": "N12-01.mp3",
+   "N12-03": "N12-03.mp3",
+   "N12-08": "N12-08.mp3"
+  }
+ },
+ "calculators": {
+  "tickets": {
+   "kind": "linear-system",
+   "replay": [
+    [
+     10.2,
+     "menu"
+    ],
+    [
+     11.3,
+     "3"
+    ],
+    [
+     12.4,
+     "2"
+    ],
+    [
+     13.5,
+     "enter"
+    ],
+    [
+     14.5,
+     "x"
+    ],
+    [
+     14.9,
+     "plus"
+    ],
+    [
+     15.4,
+     "y"
+    ],
+    [
+     15.9,
+     "eq"
+    ],
+    [
+     16.3,
+     "3"
+    ],
+    [
+     16.5,
+     "0"
+    ],
+    [
+     16.7,
+     "tab"
+    ],
+    [
+     16.9,
+     "8"
+    ],
+    [
+     17.4,
+     "x"
+    ],
+    [
+     17.9,
+     "plus"
+    ],
+    [
+     18.4,
+     "5"
+    ],
+    [
+     18.9,
+     "y"
+    ],
+    [
+     19.4,
+     "eq"
+    ],
+    [
+     19.8,
+     "1"
+    ],
+    [
+     20.4,
+     "9"
+    ],
+    [
+     21,
+     "8"
+    ],
+    [
+     21.7,
+     "enter"
+    ]
+   ],
+   "steps": [
+    [
+     "Menu",
+     "3",
+     "2",
+     "Enter",
+     "Open the wizard. Keep two equations and x, y."
+    ],
+    [
+     "x",
+     "+",
+     "y",
+     "=",
+     "3",
+     "0",
+     "Enter the ticket count."
+    ],
+    [
+     "Tab",
+     "8",
+     "x",
+     "+",
+     "5",
+     "y",
+     "=",
+     "1",
+     "9",
+     "8",
+     "Enter the total revenue."
+    ],
+    [
+     "Enter",
+     "Read x = 16 and y = 14."
+    ]
+   ],
+   "pathByCourse": {
+    "ai-sl": "../calculator-skills/linear-system/index.html?mode=try&eq1=x%2By%3D30&eq2=8x%2B5y%3D198&course=ai-sl",
+    "ai-hl": "../calculator-skills/linear-system/index.html?mode=try&eq1=x%2By%3D30&eq2=8x%2B5y%3D198&course=ai-hl"
+   }
+  }
+ },
+ "beats": [
+  {
+   "id": "N12-01",
+   "at": 0,
+   "voiceEnd": 15.6,
+   "name": "Two facts, one answer",
+   "heading": "Where do the facts agree?",
+   "mark": "HOOK",
+   "write": [
+    [
+     2.5,
+     6
+    ],
+    [
+     8.5,
+     8
+    ]
+   ],
+   "lines": [
+    [
+     "t",
+     "One equation for tickets."
+    ],
+    [
+     "t",
+     "One equation for revenue."
+    ]
+   ],
+   "spoken": "At a school concert you know how many tickets were sold and how much money came in. Either fact alone gives many possibilities. The answer has to satisfy both facts. Technology can find that point, once you write the two equations."
+  },
+  {
+   "id": "N12-09",
+   "at": 20,
+   "voiceEnd": 39,
+   "name": "Write what each letter counts",
+   "heading": "Translate each fact on its own.",
+   "mark": "METHOD",
+   "spoken": "Name the unknowns first. Let x count adult tickets and y count child tickets. The number of tickets is one fact. Revenue is another: multiply each number of tickets by its price. Keep the letters in the same order when you enter both equations.",
+   "lines": [
+    [
+     "m",
+     "x:\\text{ adult tickets}"
+    ],
+    [
+     "m",
+     "y:\\text{ child tickets}"
+    ]
+   ],
+   "write": [
+    [
+     1,
+     8
+    ],
+    [
+     9,
+     9
+    ]
+   ]
+  },
+  {
+   "id": "N12-03",
+   "at": 43.3,
+   "voiceEnd": 73,
+   "name": "Solve the ticket system",
+   "heading": "Tickets and revenue.",
+   "mark": "TI-NSPIRE LINEAR SYSTEM",
+   "calculator": "tickets",
+   "write": [
+    [
+     14.5,
+     4.8
+    ],
+    [
+     19.3,
+     8
+    ]
+   ],
+   "lines": [
+    [
+     "m",
+     "x+y=30"
+    ],
+    [
+     "m",
+     "8x+5y=198"
+    ]
+   ],
+   "spoken": "There are thirty tickets. An adult ticket costs eight dollars and a child ticket costs five. The total is one hundred ninety-eight dollars. Let x be adult tickets, and y child tickets. Enter x plus y equals thirty, and eight x plus five y equals one hundred ninety-eight. The solver gives sixteen adults and fourteen children. Check that the counts are whole and that both original equations agree."
+  },
+  {
+   "id": "N12-10",
+   "at": 78,
+   "voiceEnd": 102,
+   "name": "Your turn: another ticket type",
+   "heading": "Write the three equations before solving.",
+   "mark": "YOUR TURN",
+   "spoken": "The next concert has three ticket types: eight dollars for adults, five for children, six for students. Thirty tickets bring in two hundred and two dollars. Four adult tickets are sold for every student ticket. Call the counts x, y and z in that order. Write a model that uses all three facts.",
+   "lines": [
+    [
+     "t",
+     "Adult $8, child $5, student $6"
+    ],
+    [
+     "t",
+     "30 tickets, $202 revenue"
+    ],
+    [
+     "t",
+     "4 adults for every 1 student"
+    ]
+   ],
+   "write": [
+    [
+     2,
+     7
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     17,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "N12-05",
+   "at": 108,
+   "voiceEnd": 108,
+   "name": "Choose the ratio equation",
+   "heading": "Four adults for every one student.",
+   "mark": "PAUSE & SOLVE",
+   "spoken": "",
+   "lines": [
+    [
+     "m",
+     "x+y+z=30"
+    ],
+    [
+     "m",
+     "8x+5y+6z=202"
+    ]
+   ],
+   "write": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "challenge": true,
+   "hint": "Try one student ticket. How many adult tickets go with it?",
+   "check": {
+    "choices": [
+     "x = 4z",
+     "4x = z",
+     "x = z + 4"
+    ],
+    "correct": "x = 4z",
+    "pass": "Yes. One student ticket goes with four adult tickets.",
+    "retry": "A four-to-one ratio means multiply the student count by four, not the adult count."
+   }
+  },
+  {
+   "id": "N12-11",
+   "at": 145,
+   "voiceEnd": 176,
+   "name": "Solve the three-equation system",
+   "heading": "Eliminate one letter, then use the ratio.",
+   "mark": "SOLUTION",
+   "spoken": "Multiply the ticket-count equation by five and subtract it from the revenue equation. The child term disappears, and the result is three x plus z equals fifty-two. Replace x by four z. Then thirteen z equals fifty-two, so there are four student tickets, sixteen adult tickets, and ten child tickets.",
+   "lines": [
+    [
+     "m",
+     "x-4z=0"
+    ],
+    [
+     "m",
+     "3x+z=52"
+    ],
+    [
+     "m",
+     "13z=52"
+    ],
+    [
+     "m",
+     "(x,y,z)=(16,10,4)"
+    ]
+   ],
+   "write": [
+    [
+     1,
+     7
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     24.5,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "N12-12",
+   "at": 182,
+   "voiceEnd": 199,
+   "name": "Check the original facts",
+   "heading": "The answer needs all three checks.",
+   "mark": "CHECK",
+   "spoken": "Sixteen plus ten plus four gives thirty tickets. Their prices give one hundred and twenty-eight, fifty, and twenty-four dollars: two hundred and two altogether. And sixteen is four times four, so the ratio agrees too.",
+   "lines": [
+    [
+     "m",
+     "16+10+4=30"
+    ],
+    [
+     "m",
+     "8(16)+5(10)+6(4)=202"
+    ],
+    [
+     "m",
+     "16=4(4)"
+    ]
+   ],
+   "write": [
+    [
+     1,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     15,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "N12-08",
+   "at": 207,
+   "voiceEnd": 218,
+   "name": "Takeaway",
+   "heading": "Model. Solve. Check.",
+   "mark": "KEEP THIS",
+   "write": [
+    [
+     5.4,
+     8
+    ]
+   ],
+   "lines": [
+    [
+     "t",
+     "Check the answer in the original problem."
+    ]
+   ],
+   "spoken": "Technology solves the equations you enter, not the problem you meant to enter. Write your model, solve it, then check whether the answer fits the original context."
+  }
  ]
 };

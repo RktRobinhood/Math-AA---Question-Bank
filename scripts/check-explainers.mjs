@@ -269,8 +269,22 @@ assert.equal(env.CT07.qtext(ticket.last.result.x),'16');
 assert.equal(env.CT07.qtext(ticket.last.result.y),'14');
 assert.equal(16+14,30);
 assert.equal(8*16+5*14,198);
+const cubic = lessons.N24;
+const n24codes = catalogue.find(r => r.id === 'N24').codes;
+assert.equal(n24codes['ai-sl'], '1.8');
+assert.equal(n24codes['ai-hl'], '1.8');
+assert.deepEqual(Object.keys(n24codes).sort(), ['ai-hl','ai-sl']);
+assert.equal(cubic.calculator.steps.flatMap(step => step.slice(0,-1)).length, cubic.calculator.replay.length);
+assert.deepEqual(poly.allCubicReal([2,0,-18,0]), [-3,0,3]);
+const matchingTicketCounts=[];
+for(let x=0;x<=30;x++)for(let y=0;y<=30-x;y++){
+ const z=30-x-y;
+ if(8*x+5*y+6*z===202 && x===4*z)matchingTicketCounts.push([x,y,z]);
+}
+assert.deepEqual(matchingTicketCounts,[[16,10,4]]);
+assert.equal(systems.beats.find(b=>b.challenge).check.correct,'x = 4z');
 let ps=poly.initial();
-for(const [,key] of systems.calculators.polynomial.replay)ps=poly.step(ps,key);
+for(const [,key] of cubic.calculator.replay)ps=poly.step(ps,key);
 assert.equal(ps.page,'result');
 assert.deepEqual(ps.roots,[1,2,3]);
 assert.equal(poly.command(ps.values),'polyRoots(x³−6·x²+11·x−6, x)');
@@ -1619,7 +1633,7 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C17').codes),[['aa-hl','5.14']]);
 }
 {
- const targets={N05:['scalar-logarithms'],N06:['scalar-logarithms'],N22:['scalar-logarithms'],N11:['recurring-loan-payments','loan'],N12:['polynomial-roots','polynomial']};
+ const targets={N05:['scalar-logarithms'],N06:['scalar-logarithms'],N22:['scalar-logarithms'],N11:['recurring-loan-payments','loan'],F07:['polynomial-roots']};
  for(const [id,[route,slot]] of Object.entries(targets)){
   const l=lessons[id],pathByCourse=(slot?l.calculators[slot]:l.calculator).pathByCourse;
   assert.deepEqual(Object.keys(pathByCourse).sort(),Object.keys(catalogue.find(c=>c.id===id).codes).sort());
@@ -1632,7 +1646,14 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
   }
   assert.equal(l.audio.status,'ready');
  }
- assert.ok(lessons.N12.calculators.tickets.path.includes('eq2='));
+ for(const cc of ['ai-sl','ai-hl']){
+  const u=new URL(lessons.N12.calculators.tickets.pathByCourse[cc],'https://lesson.invalid/explainers/');
+  assert.equal(u.pathname,'/calculator-skills/linear-system/index.html');
+  assert.equal(u.searchParams.get('mode'),'try');
+  assert.equal(u.searchParams.get('course'),cc);
+  assert.equal(u.searchParams.get('eq1'),'x+y=30');
+  assert.equal(u.searchParams.get('eq2'),'8x+5y=198');
+ }
  assert.ok(!lessons.N11.calculators.balance.pathByCourse&&!lessons.N11.calculators.annuity.pathByCourse);
 }
 {

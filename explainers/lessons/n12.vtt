@@ -16,21 +16,21 @@ N12-01-4
 00:00:11.700 --> 00:00:15.600
 you write the two equations.
 
-N12-02-1
-00:00:20.000 --> 00:00:24.950
-Use a simultaneous-equation solver for a system. Decide what x and y
+N12-09-1
+00:00:20.000 --> 00:00:24.750
+Name the unknowns first. Let x count adult tickets and y count
 
-N12-02-2
-00:00:24.950 --> 00:00:29.900
-mean before entering anything, and keep that order. A polynomial equation asks
+N12-09-2
+00:00:24.750 --> 00:00:29.500
+child tickets. The number of tickets is one fact. Revenue is another:
 
-N12-02-3
-00:00:29.900 --> 00:00:34.850
-for roots. Move everything to one side first. A graph may show
+N12-09-3
+00:00:29.500 --> 00:00:34.250
+multiply each number of tickets by its price. Keep the letters in
 
-N12-02-4
-00:00:34.850 --> 00:00:39.800
-those roots, but only if the viewing window includes them.
+N12-09-4
+00:00:34.250 --> 00:00:39.000
+the same order when you enter both equations.
 
 N12-03-1
 00:00:43.300 --> 00:00:48.250
@@ -56,62 +56,66 @@ N12-03-6
 00:01:08.050 --> 00:01:13.000
 are whole and that both original equations agree.
 
-N12-04-1
-00:01:16.500 --> 00:01:20.467
-Now find all the real solutions of this cubic. Use technology, but
+N12-10-1
+00:01:18.000 --> 00:01:22.800
+The next concert has three ticket types: eight dollars for adults, five
 
-N12-04-2
-00:01:20.467 --> 00:01:24.433
-first ask how many distinct real roots a cubic can have at
+N12-10-2
+00:01:22.800 --> 00:01:27.600
+for children, six for students. Thirty tickets bring in two hundred and
 
-N12-04-3
-00:01:24.433 --> 00:01:28.400
-most. A graph can help you decide where to look.
+N12-10-3
+00:01:27.600 --> 00:01:32.400
+two dollars. Four adult tickets are sold for every student ticket. Call
 
-N12-06-1
-00:02:06.900 --> 00:02:11.375
-The roots are one, two, and three. Check by substitution or factorization:
+N12-10-4
+00:01:32.400 --> 00:01:37.200
+the counts x, y and z in that order. Write a model
 
-N12-06-2
-00:02:11.375 --> 00:02:15.850
-x minus one, x minus two, times x minus three. If your
+N12-10-5
+00:01:37.200 --> 00:01:42.000
+that uses all three facts.
 
-N12-06-3
-00:02:15.850 --> 00:02:20.325
-graph only showed one root, check the window. A root outside the
+N12-11-1
+00:02:25.000 --> 00:02:31.200
+Multiply the ticket-count equation by five and subtract it from the revenue
 
-N12-06-4
-00:02:20.325 --> 00:02:24.800
-part of the graph you can see is still a root.
+N12-11-2
+00:02:31.200 --> 00:02:37.400
+equation. The child term disappears, and the result is three x plus
 
-N12-07-1
-00:02:35.400 --> 00:02:40.840
-On the non-CAS calculator, use Menu, three for Algebra, three for Polynomial
+N12-11-3
+00:02:37.400 --> 00:02:43.600
+z equals fifty-two. Replace x by four z. Then thirteen z equals
 
-N12-07-2
-00:02:40.840 --> 00:02:46.280
-Tools, and one for Find Roots. Choose degree three and real roots.
+N12-11-4
+00:02:43.600 --> 00:02:49.800
+fifty-two, so there are four student tickets, sixteen adult tickets, and ten
 
-N12-07-3
-00:02:46.280 --> 00:02:51.720
-Enter one, negative six, eleven and negative six in descending order. Confirm
+N12-11-5
+00:02:49.800 --> 00:02:56.000
+child tickets.
 
-N12-07-4
-00:02:51.720 --> 00:02:57.160
-and solve. If you graph instead, find each zero in its own
+N12-12-1
+00:03:02.000 --> 00:03:07.667
+Sixteen plus ten plus four gives thirty tickets. Their prices give one
 
-N12-07-5
-00:02:57.160 --> 00:03:02.600
-bracket. Write the equation and all the solutions, not just a screenshot.
+N12-12-2
+00:03:07.667 --> 00:03:13.333
+hundred and twenty-eight, fifty, and twenty-four dollars: two hundred and two altogether.
+
+N12-12-3
+00:03:13.333 --> 00:03:19.000
+And sixteen is four times four, so the ratio agrees too.
 
 N12-08-1
-00:03:06.100 --> 00:03:09.767
+00:03:27.000 --> 00:03:30.667
 Technology solves the equations you enter, not the problem you meant to
 
 N12-08-2
-00:03:09.767 --> 00:03:13.433
+00:03:30.667 --> 00:03:34.333
 enter. Write your model, solve it, then check whether the answer fits
 
 N12-08-3
-00:03:13.433 --> 00:03:17.100
+00:03:34.333 --> 00:03:38.000
 the original context.
