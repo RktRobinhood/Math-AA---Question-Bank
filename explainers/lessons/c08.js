@@ -7,7 +7,9 @@
  const tryQuestion=[['m','g(x)=2\\sin x-3\\cos x+4e^x+5\\ln x'],['t','Find the derivative and state the domain of g.']];
  window.QB_EXPLAINERS.lessons.C08={
    title,duration: 248.2,board:'pen',audio: {status:'ready', clipDirectory:'audio/c08/', clips:{'C08-01':'C08-01.mp3','C08-02':'C08-02.mp3','C08-03':'C08-03.mp3','C08-04':'C08-04.mp3','C08-06':'C08-06.mp3','C08-07':'C08-07.mp3','C08-08':'C08-08.mp3'}},
-   calculator:{kind:'numerical-derivative-command',angleMode:'RAD',replay:keys.map((key,i)=>[[2.5,2.7,2.9,3.2,3.4,3.6,3.8,4,4.2,4.5,4.7,4.9,5.1,5.2,5.4,5.5,5.7,5.8,5.9,6.1,6.2,6.3,6.5,6.6,6.8,6.9,7,7.2,7.3,7.5,7.6,7.7,7.9,8,8.2,8.3,8.4,8.6,8.7,8.8,9,9.1,9.3,9.4][i],key]),
+   calculator:{kind:'numerical-derivative-command',angleMode:'RAD',
+   pathByCourse:Object.fromEntries(['aa-sl','aa-hl','ai-hl'].map(course=>[course,'../calculator-skills/numerical-first-derivative/index.html?mode=try&course='+course])),
+   replay:keys.map((key,i)=>[[2.5,2.7,2.9,3.2,3.4,3.6,3.8,4,4.2,4.5,4.7,4.9,5.1,5.2,5.4,5.5,5.7,5.8,5.9,6.1,6.2,6.3,6.5,6.6,6.8,6.9,7,7.2,7.3,7.5,7.6,7.7,7.9,8,8.2,8.3,8.4,8.6,8.7,8.8,9,9.1,9.3,9.4][i],key]),
     steps:[['nDerivative(', 'Calculator page. Check that the document uses radians.'],
       ['2 sin(x) − 3 cos(x)', 'Enter both trig terms, keeping the negative sign.'],
       ['+ 4eˣ + 5 ln(x)', 'Use the e to the x key; use Ctrl then that key for ln.'],

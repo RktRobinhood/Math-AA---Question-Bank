@@ -13,6 +13,9 @@
     'cosine-side':['Cosine rule',R`c^2=a^2+b^2-2ab\cos C`,'Angle C is between sides a and b, opposite c.'],
     'cosine-angle':['Cosine rule',R`\cos C=\frac{a^2+b^2-c^2}{2ab}`,'Angle C is opposite side c.'],
     'sine':['Sine rule',R`\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}`,'Each side is paired with its opposite angle.'],
+    'pythagoras':['Pythagoras’ theorem',R`c^2=a^2+b^2`,'For a right triangle, c is the hypotenuse.'],
+    'right-sine':['Sine in a right triangle',R`\sin\theta=\frac{\text{opposite}}{\text{hypotenuse}}`,'The opposite side is across from the angle.'],
+    'right-tangent':['Tangent in a right triangle',R`\tan\theta=\frac{\text{opposite}}{\text{adjacent}}`,'The adjacent side meets the angle and is not the hypotenuse.'],
     'triangle-area':['Triangle area',R`\text{Area}=\tfrac12 ab\sin C`,'Angle C is between sides a and b.'],
     'arc':['Arc length',R`l=r\theta`,'Use radians for θ.'],
     'sector':['Sector area',R`\text{Area}=\tfrac12 r^2\theta`,'Use radians for θ.'],
@@ -59,6 +62,9 @@
     't3-bearings-elevation/two-leg-distance/words':['cosine-side','sine'],
     't3-distance-midpoint/distance-2d/equation':['distance-plane'],
     't3-distance-midpoint/distance-two-points/words':['midpoint','distance'],
+    't3-ambiguous-case/triangle-count-threshold/words':['right-sine','sine'],
+    't3-3d-angle/cuboid-diagonal-base/words':['pythagoras','right-tangent'],
+    't3-ext-rung-drone-lines-of-sight/connect-bearing-elevation-and-space-angle/words':['right-tangent','pythagoras','distance','cosine-angle'],
     't3-arc-sector/sector-area/equation':['arc','sector'],
     't3-scale-sector-reverse/solve/words':['sector','arc'],
     'w4-t3-two-overlapping-circular-sweeps/result/words':['cosine-angle','sector','triangle-area'],
@@ -85,7 +91,7 @@
     if(id==='arc'||id==='sector')ref=family==='aa'?['SL 3.4',7,0]:['AHL 3.7',0,hl?8:0];
     if(id==='discriminant')ref=family==='aa'?['SL 2.7',6,0]:['AHL 1.12',0,hl?5:0];
     if(['product','quotient','chain'].includes(id))ref=family==='aa'?['SL 5.6',12,0]:['AHL 5.9',0,hl?12:0];
-    if(id==='binomial')return {supplement:true};
+    if(['binomial','pythagoras','right-sine','right-tangent'].includes(id))return {supplement:true};
     const page=ref?.[family==='aa'?1:2];
     return page?{family,section:ref[0],pdfPage:page}:null;
   };
