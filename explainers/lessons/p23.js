@@ -181,6 +181,7 @@ window.QB_EXPLAINERS.lessons.P23={
       "challenge": true,
       "hint": "Use the opposite sign between the terms in the denominator. Multiply the top and the bottom by that same factor.",
       "check": {
+        "noun": "answer choice",
         "choices": [
           "(4+√5)/11",
           "(4−√5)/11",
