@@ -6,7 +6,7 @@
  const marks=[50,58,62,66,74];
  const values=w.map(d=>62+d),narrow=w.map(d=>62+d/3);
  function draw(type,image,{svg,trace,clamp,reduced}){
-  if(!['stats-centre-spread','stats-centre-transform','stats-centre-median','stats-centre-summary','stats-marks-transform','stats-marks-summary'].includes(type))return null;
+  if(!['stats-centre-spread','stats-centre-transform','stats-centre-median','stats-centre-summary','stats-marks-transform','stats-marks-summary','stats-goal-seasons','stats-goal-seasons-final'].includes(type))return null;
   const drawAt=[],fade=[],move=[];
   image.setAttribute('viewBox','0 0 220 124');
   const line=(x,y,x2,y2,c,a,d)=>{
@@ -21,7 +21,25 @@
     const node=svg('circle',{cx:x,cy:y,r:3.3,fill:c,opacity:0,'data-stat-index':number,'data-stat-series':series});
     image.append(node);fade.push([a,node]);return node;
   };
-  if(type==='stats-centre-median'){
+  if(type==='stats-goal-seasons'||type==='stats-goal-seasons-final'){
+    const x=g=>43+38*g;
+    const seasons=[[3,7,6,3,1],[1,8,9,2,0]];
+    const [top,bottom]=[54,107];
+    const bins=[top,bottom];
+    seasons.forEach((f,i)=>{
+      const y=bins[i],c=[blue,purple][i],at=2+6*i;
+      label(12,y-8,i?'B':'A',c,at);
+      line(30,y+1,209,y+1,muted,at,2);
+      f.forEach((n,g)=>{
+        for(let k=0;k<n;k++){
+          const point=dot(x(g),y-6-4.2*k,c,at+.55*g+.18*k,g,'season-'+(i?'b':'a'));
+          point.setAttribute('r','1.65');
+        }
+      });
+    });
+    for(let g=0;g<=4;g++)label(x(g),121,String(g),muted,10);
+    line(x(1.6),13,x(1.6),106,accent,13,4);
+  }else if(type==='stats-centre-median'){
     const matches=[3,7,6,3,1].flatMap((f,x)=>Array(f).fill(x));
     const x=i=>13+10.2*i;
     line(8,78,214,78,muted,2,4);
@@ -52,7 +70,7 @@
     });
   }
   return seconds=>{
-    const t=reduced()||type==='stats-centre-summary'||type==='stats-marks-summary'?100:seconds;
+    const t=reduced()||type==='stats-centre-summary'||type==='stats-marks-summary'||type==='stats-goal-seasons-final'?100:seconds;
     const k=clamp((t-8)/9),shift=clamp((t-19)/8);
     drawAt.forEach(([a,d,p])=>p.draw(clamp((t-a)/d)));
     fade.forEach(([a,node])=>node.setAttribute('opacity',String(clamp(t-a))));

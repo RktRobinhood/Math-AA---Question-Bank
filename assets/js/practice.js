@@ -235,6 +235,7 @@
   const byLesson = {
     N12: { courses: ["ai-sl","ai-hl"], prefix: "AI-SL", code: "1.8", include: ["set-up-system", "solve-system"] },
     N24: { courses: ["ai-sl","ai-hl"], prefix: "AI-SL", code: "1.8", include: ["polynomial-equation", "select-roots"] },
+    S03: { courses: ["aa-sl","aa-hl","ai-sl","ai-hl"], prefix: "SL", code: "4.3", exclude: ["constant-changes"] },
     S25: { courses: ["aa-sl","aa-hl","ai-sl","ai-hl"], prefix: "SL", code: "4.3", include: ["constant-changes"] },
     G11: { code: '3.13', include: ['scalar-product'], exclude: ['vector-product'] },
     G12: { code: '3.13', include: ['vector-product'] },
