@@ -1,129 +1,129 @@
 WEBVTT
 
 F17-09-1
-00:00:00.000 --> 00:00:05.000
+00:00:00.000 --> 00:00:04.450
 At first, this pond has room for more fish. As the numbers
 
 F17-09-2
-00:00:05.000 --> 00:00:10.000
+00:00:04.450 --> 00:00:08.900
 rise, there is less food and space to go around. Growth slows.
 
 F17-09-3
-00:00:10.000 --> 00:00:15.000
+00:00:08.900 --> 00:00:13.350
 Watch the curve level out. Our question is how to read that
 
 F17-09-4
-00:00:15.000 --> 00:00:20.000
+00:00:13.350 --> 00:00:17.800
 limit, and how to tell when the pond reaches half of it.
 
 F17-10-1
-00:00:27.500 --> 00:00:34.600
+00:00:26.500 --> 00:00:31.640
 In this model the numerator is five hundred, but the pond does
 
 F17-10-2
-00:00:34.600 --> 00:00:41.700
+00:00:31.640 --> 00:00:36.780
 not start with five hundred fish. At time zero the exponential is
 
 F17-10-3
-00:00:41.700 --> 00:00:48.800
+00:00:36.780 --> 00:00:41.920
 one. The denominator is five, so the population starts at one hundred.
 
 F17-10-4
-00:00:48.800 --> 00:00:55.900
+00:00:41.920 --> 00:00:47.060
 As time increases, the exponential falls toward zero and the denominator approaches
 
 F17-10-5
-00:00:55.900 --> 00:01:03.000
+00:00:47.060 --> 00:00:52.200
 one. That is why the population approaches five hundred, its carrying capacity.
 
 F17-11-1
-00:01:09.000 --> 00:01:14.833
+00:00:55.700 --> 00:01:00.600
 Half the pond’s carrying capacity is two hundred and fifty fish. Five
 
 F17-11-2
-00:01:14.833 --> 00:01:20.667
+00:01:00.600 --> 00:01:05.500
 hundred divided by two is two hundred and fifty, so the denominator
 
 F17-11-3
-00:01:20.667 --> 00:01:26.500
+00:01:05.500 --> 00:01:10.400
 must be two. Subtract one, then divide by four. The exponential equals
 
 F17-11-4
-00:01:26.500 --> 00:01:32.333
+00:01:10.400 --> 00:01:15.300
 one quarter. Take natural logs and divide by negative zero point five.
 
 F17-11-5
-00:01:32.333 --> 00:01:38.167
+00:01:15.300 --> 00:01:20.200
 That is two times ln four, about two point seven seven months.
 
 F17-11-6
-00:01:38.167 --> 00:01:44.000
+00:01:20.200 --> 00:01:25.100
 On the graph, that is where the curve crosses the halfway line.
 
 F17-04-1
-00:01:51.400 --> 00:01:56.325
+00:01:29.200 --> 00:01:34.125
 A fish population follows twelve hundred divided by one plus nineteen e
 
 F17-04-2
-00:01:56.325 --> 00:02:01.250
+00:01:34.125 --> 00:01:39.050
 to the negative zero point four t. Find the initial population, carrying
 
 F17-04-3
-00:02:01.250 --> 00:02:06.175
+00:01:39.050 --> 00:01:43.975
 capacity and the time when the population reaches six hundred. First predict
 
 F17-04-4
-00:02:06.175 --> 00:02:11.100
+00:01:43.975 --> 00:01:48.900
 whether the six hundred mark is before or after ten months.
 
 F17-06-1
-00:02:59.600 --> 00:03:04.700
+00:02:37.400 --> 00:02:42.500
 At zero the denominator is twenty, so sixty fish. As time increases,
 
 F17-06-2
-00:03:04.700 --> 00:03:09.800
+00:02:42.500 --> 00:02:47.600
 the exponential tends to zero, so carrying capacity is twelve hundred. To
 
 F17-06-3
-00:03:09.800 --> 00:03:14.900
+00:02:47.600 --> 00:02:52.700
 reach six hundred, denominator must be two. Nineteen e to the negative
 
 F17-06-4
-00:03:14.900 --> 00:03:20.000
+00:02:52.700 --> 00:02:57.800
 zero point four t equals one. Taking logs gives t equal to
 
 F17-06-5
-00:03:20.000 --> 00:03:25.100
+00:02:57.800 --> 00:03:02.900
 ln nineteen divided by zero point four, approximately seven point three six
 
 F17-06-6
-00:03:25.100 --> 00:03:30.200
+00:03:02.900 --> 00:03:08.000
 months. The midpoint is reached before ten months.
 
 F17-12-1
-00:03:35.900 --> 00:03:40.375
+00:03:13.700 --> 00:03:17.925
 Let the calculator check the same lake. Enter the population model and
 
 F17-12-2
-00:03:40.375 --> 00:03:44.850
+00:03:17.925 --> 00:03:22.150
 y equals six hundred. The crossing is between seven and eight months,
 
 F17-12-3
-00:03:44.850 --> 00:03:49.325
+00:03:22.150 --> 00:03:26.375
 so use those as the intersection bounds. The x-coordinate is about seven
 
 F17-12-4
-00:03:49.325 --> 00:03:53.800
+00:03:26.375 --> 00:03:30.600
 point three six months, just as before.
 
 F17-13-1
-00:03:57.000 --> 00:03:59.667
+00:03:34.100 --> 00:03:37.833
 At zero, substitute one for the exponential. In the long run the
 
 F17-13-2
-00:03:59.667 --> 00:04:02.333
+00:03:37.833 --> 00:03:41.567
 denominator tends to one. At half the carrying capacity the denominator is
 
 F17-13-3
-00:04:02.333 --> 00:04:05.000
+00:03:41.567 --> 00:03:45.300
 two.

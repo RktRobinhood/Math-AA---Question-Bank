@@ -1,17 +1,25 @@
 window.QB_EXPLAINERS.lessons.C31={
  "title": "Maclaurin series from a differential equation",
- "duration": 197,
+ "duration": 175.9,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c31/",
-  "clips": {}
+  "clips": {
+   "C31-01": "C31-01.mp3",
+   "C31-02": "C31-02.mp3",
+   "C31-03": "C31-03.mp3",
+   "C31-04": "C31-04.mp3",
+   "C31-05": "C31-05.mp3",
+   "C31-07": "C31-07.mp3",
+   "C31-08": "C31-08.mp3"
+  }
  },
  "beats": [
   {
    "id": "C31-01",
    "at": 0,
-   "voiceEnd": 17,
+   "voiceEnd": 15.4,
    "name": "Start with a slope rule",
    "heading": "We have a slope, not a formula.",
    "mark": "HOOK",
@@ -27,11 +35,11 @@ window.QB_EXPLAINERS.lessons.C31={
    ],
    "write": [
     [
-     2,
+     2.7,
      7
     ],
     [
-     9,
+     11.8,
      4
     ]
    ],
@@ -41,8 +49,8 @@ window.QB_EXPLAINERS.lessons.C31={
   },
   {
    "id": "C31-02",
-   "at": 21,
-   "voiceEnd": 36,
+   "at": 19.3,
+   "voiceEnd": 32.4,
    "name": "Get the first derivative",
    "heading": "The equation gives the first slope.",
    "mark": "WORKED EXAMPLE",
@@ -58,11 +66,11 @@ window.QB_EXPLAINERS.lessons.C31={
    ],
    "write": [
     [
-     2,
-     6
+     3.1,
+     5
     ],
     [
-     8,
+     8.1,
      6
     ]
    ],
@@ -70,8 +78,8 @@ window.QB_EXPLAINERS.lessons.C31={
   },
   {
    "id": "C31-03",
-   "at": 40,
-   "voiceEnd": 63,
+   "at": 36.9,
+   "voiceEnd": 55.3,
    "name": "Differentiate before substituting",
    "heading": "The missing quadratic term.",
    "mark": "WORKED EXAMPLE",
@@ -91,15 +99,15 @@ window.QB_EXPLAINERS.lessons.C31={
    ],
    "write": [
     [
-     2,
-     6
+     6.7,
+     4.3
     ],
     [
-     8,
-     7
+     11,
+     4.2
     ],
     [
-     15,
+     15.2,
      5
     ]
    ],
@@ -107,8 +115,8 @@ window.QB_EXPLAINERS.lessons.C31={
   },
   {
    "id": "C31-04",
-   "at": 67,
-   "voiceEnd": 92,
+   "at": 60.6,
+   "voiceEnd": 78.5,
    "name": "Find the cubic term",
    "heading": "Use the product rule again.",
    "mark": "WORKED EXAMPLE",
@@ -128,15 +136,15 @@ window.QB_EXPLAINERS.lessons.C31={
    ],
    "write": [
     [
-     2,
-     8
+     2.5,
+     7.4
     ],
     [
-     10,
-     8
+     9.9,
+     4.8
     ],
     [
-     18,
+     14.7,
      6
     ]
    ],
@@ -144,8 +152,8 @@ window.QB_EXPLAINERS.lessons.C31={
   },
   {
    "id": "C31-05",
-   "at": 96,
-   "voiceEnd": 113,
+   "at": 84.8,
+   "voiceEnd": 100.7,
    "name": "Estimate the solution",
    "heading": "A polynomial that works near zero.",
    "mark": "CHECK",
@@ -161,11 +169,11 @@ window.QB_EXPLAINERS.lessons.C31={
    ],
    "write": [
     [
-     2,
-     7
+     2.5,
+     4.2
     ],
     [
-     9,
+     6.7,
      7
     ]
    ],
@@ -173,8 +181,8 @@ window.QB_EXPLAINERS.lessons.C31={
   },
   {
    "id": "C31-06",
-   "at": 117,
-   "voiceEnd": 117,
+   "at": 104.2,
+   "voiceEnd": 104.2,
    "name": "Your turn: a different slope rule",
    "heading": "Find the cubic coefficient.",
    "mark": "PAUSE & SOLVE",
@@ -216,8 +224,8 @@ window.QB_EXPLAINERS.lessons.C31={
   },
   {
    "id": "C31-07",
-   "at": 150,
-   "voiceEnd": 173,
+   "at": 137.2,
+   "voiceEnd": 154.7,
    "name": "Check your cubic coefficient",
    "heading": "One term changes the answer.",
    "mark": "SOLUTION",
@@ -237,15 +245,15 @@ window.QB_EXPLAINERS.lessons.C31={
    ],
    "write": [
     [
-     2,
-     6
+     2.5,
+     5.6
     ],
     [
-     8,
-     8
+     8.1,
+     6.3
     ],
     [
-     16,
+     14.4,
      5
     ]
    ],
@@ -253,8 +261,8 @@ window.QB_EXPLAINERS.lessons.C31={
   },
   {
    "id": "C31-08",
-   "at": 177,
-   "voiceEnd": 192,
+   "at": 160.1,
+   "voiceEnd": 171.8,
    "name": "Three moves to remember",
    "heading": "Differentiate, substitute, divide.",
    "mark": "KEEP THIS",
@@ -274,15 +282,15 @@ window.QB_EXPLAINERS.lessons.C31={
    ],
    "write": [
     [
-     1,
-     4
+     2.5,
+     2.4
     ],
     [
-     5,
-     4
+     4.9,
+     2.4
     ],
     [
-     9,
+     7.3,
      5
     ]
    ],

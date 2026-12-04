@@ -805,8 +805,8 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(logistic(30)<1200&&logistic(50)>1199.999);
  const lesson=lessons.F17,code=catalogue.find(c=>c.id==='F17').codes;
  assert.deepEqual(Object.entries(code),[['ai-hl','2.9']]);
- assert.equal(lesson.audio.status,'partial');
- assert.deepEqual(Object.keys(lesson.audio.clips),['F17-04','F17-06']);
+ assert.equal(lesson.audio.status,'ready');
+ assert.deepEqual(Object.keys(lesson.audio.clips),['F17-09','F17-10','F17-11','F17-04','F17-06','F17-12','F17-13']);
  assert.equal(lesson.calculator.related,undefined);
  assert.ok(lesson.beats.some(b=>b.visual==='logistic-pond-target'));
  assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'F17-05');
