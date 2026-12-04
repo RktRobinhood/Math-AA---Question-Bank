@@ -1228,6 +1228,17 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(error([1.5,5,8.5]),1.5);
  assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='S18').codes),['ai-hl']);
  assert.equal(catalogue.find(c=>c.id==='S18').codes['ai-hl'].join(','),'4.12,4.13');
+ const validation=lessons.S24;
+ assert.deepEqual(Object.entries(catalogue.find(row=>row.id==='S24').codes),[['ai-hl','4.13']]);
+ assert.equal(validation.beats.find(b=>b.challenge).check.correct,'The line');
+ const L=x=>3.5*x-2,Q=x=>1.5*x*x-2.5*x+3;
+ assert.deepEqual([L(2.5),Q(2.5)],[6.75,6.125]);
+ assert.deepEqual([Math.abs(L(2.5)-7),Math.abs(Q(2.5)-7)],[0.25,0.875]);
+ assert.equal(error([1,2,3].map(x=>Q(x))),0);
+ const checked=validation.calculator.replay.reduce((s,[,key])=>m.press(s,key),m.init(validation.calculator));
+ assert.equal(checked.page,'result');
+ assert.equal(checked.run.m,3.5);assert.equal(checked.run.b,-2);
+ assert.ok(Math.abs(checked.run.r2-49/52)<1e-12);
 }
 
 {
