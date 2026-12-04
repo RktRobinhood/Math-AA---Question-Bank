@@ -233,6 +233,7 @@
   // Some syllabus codes cover separate explainers. Match the taught
   // skills in the embed, while preserving all of that code in full Practice.
   const byLesson = {
+    N24: { courses: ["ai-sl","ai-hl"], prefix: "AI-SL", code: "1.8", include: ["polynomial-equation", "select-roots"] },
     G11: { code: '3.13', include: ['scalar-product'], exclude: ['vector-product'] },
     G12: { code: '3.13', include: ['vector-product'] },
     G16: { code: '3.16', include: ['eulerian', 'hamiltonian'], exclude: ['chinese-postman'] },
@@ -246,7 +247,7 @@
   const lessonFocus = explainerPane && Object.hasOwn(byLesson, id) ? byLesson[id] : null;
   let focusPool;
   const generatorFocus = () => {
-    if (!lessonFocus || C.id !== (lessonFocus.course ?? 'ai-hl') || !state.scope.has(lessonFocus.code)) return {};
+    if (!lessonFocus || !(lessonFocus.courses ?? [lessonFocus.course ?? 'ai-hl']).includes(C.id) || !state.scope.has(lessonFocus.code)) return {};
     const { code, include, exclude = [], prefix = 'AI-AHL' } = lessonFocus;
     const tagged = (g, key) => g.skills.includes(`${prefix}${code}.${key}`);
     return focusPool ??= { [code]: E.generators({course: C.id, syllabus: code, primary: true})
