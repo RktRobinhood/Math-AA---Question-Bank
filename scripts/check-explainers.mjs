@@ -1686,7 +1686,7 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
 {
  const L=lessons.G21, C=L.calculator, I=env.ExplainerIntersectionReplay;
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='G21').codes),[['ai-hl','3.8']]);
- assert.equal(L.audio.status,'pending');
+ assert.equal(L.audio.status,'ready');
  assert.equal(L.beats[5].at-L.beats[4].at,40);
  assert.equal(L.beats[4].spoken,'');
  const end=C.replay.reduce((s,[,k])=>I.step(s,k),I.initial(C));
