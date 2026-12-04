@@ -268,6 +268,29 @@
         P(`Use the better model to predict the value of $y$ when $x = ${s.xp}$.`, 2, ans.dec(pred / 10), [`Model ${best}: $y = ${num(s.q[0] / 10)}${br(s.xp)}^{2} ${signed(s.q[1] / 10)}${br(s.xp)} ${signed(s.q[2] / 10)}$`, `$y = ${t10(pred)}$`])] };
     } });
 
+  reg({ type: "t4-ai-regression-residuals", unknown: "prediction-boundary", representation: "table", format: "value", levels: [4], syllabus: ["4.13"],
+    skills: ["AI-AHL4.13.compare-models", "AI-AHL4.13.r-squared", "AI-AHL4.13.ssres"],
+    title: "Find where the better prediction switches",
+    build({ rng }) {
+      const b=rng.int(13,27), c=rng.int(40,80), k=rng.int(1,4), x=rng.pick([1,3]);
+      const L=t=>b*t+c, Q=t=>L(t)+3*k*(t-2)**2-8*k;
+      const xs=[0,2,4], ys=xs.map(Q), p=L(x), q=Q(x), midpoint=(p+q)/2;
+      const y=(rng.bool()?p:q)+rng.pick([-0.75,-0.25,0.25,0.75]), eL=y-p, eQ=y-q;
+      const line=Math.abs(eL)<Math.abs(eQ), best=line?"L":"Q", other=line?"Q":"L";
+      const r2=b*b/(b*b+12*k*k);
+      const eqL=expr([[b,"x"],[c,""]]), eqQ=expr([[3*k,"x^{2}"],[b-12*k,"x"],[c+4*k,""]]);
+      return { params:{xs,ys,x,y}, table:{head:["$x$",...xs.map(t=>m(num(t)))],rows:[["$y$",...ys.map(t=>m(num(t)))]]},
+        stem:"An optical counter is calibrated at three settings. The table shows the original observations. Model $L(x)="+eqL+"$ has training $R^2\\approx "+sf(r2)+"$; model $Q(x)="+eqQ+"$ has training $R^2=1$. A separate reading at $x="+x+"$ gave $y="+num(y)+"$. Neither model was fitted using this separate reading.",
+        parts:[
+          P("Which model fits the three original readings better, judged by $R^2$?",1,ans.choice(rng,{text:"Model Q",value:"Q"},[{text:"Model L",value:"L",why:"Compare the two training values of $R^2$."},{text:"They fit equally well",value:"tie",why:"The two training values of $R^2$ are not equal."}]),["On the original data $R^2=1$ for Q, higher than the value for L."]),
+          P("Find the residual (observed minus predicted) of model L for the separate reading.",1,ans.dec(eL),["Model L predicts $"+num(p)+"$, so the residual is $"+num(y)+"-"+br(p)+"="+num(eL)+"$."]),
+          P("Find the residual of model Q for the same reading.",1,ans.dec(eQ),["Model Q predicts $"+num(q)+"$, so the residual is $"+num(y)+"-"+br(q)+"="+num(eQ)+"$."]),
+          P("Which prediction is closer to the separate reading?",1,ans.choice(rng,{text:"Model "+best,value:best},[{text:"Model "+other,value:other,why:"Smaller absolute residual means closer prediction."},{text:"The predictions are equally close",value:"tie",why:"The two absolute residuals differ."}]),["Compare $|"+num(eL)+"|="+num(Math.abs(eL))+"$ with $|"+num(eQ)+"|="+num(Math.abs(eQ))+"$. This observation favours model "+best+"."]),
+          P("Keep the same setting. At what observed value $y$ would the predictions be equally close?",2,ans.dec(midpoint),["Equal distances occur halfway between the two predictions: $\\dfrac{"+num(p)+"+"+num(q)+"}{2}="+num(midpoint)+"$."]),
+          P("On which side of that boundary is model L closer?",1,ans.choice(rng,{text:"Above the boundary",value:"above"},[{text:"Below the boundary",value:"below",why:"Model L gives the higher prediction at this setting."},{text:"Neither side",value:"neither",why:"The predictions have different values."}]),["Model L predicts the larger value, so it is closer above the midpoint. Below that midpoint, Q is closer."])
+        ] };
+    } });
+
   const FIT_CTX = [
     { x: "t", y: "h", stem: "A ball is thrown into the air. The table shows its height, $h$ metres, at time $t$ seconds.", xs: [0, 0.5, 1, 1.5, 2, 2.5, 3], a: [-52, -46], b: [130, 165], c: [10, 22], noise: 0.5, dp: 1 },
     { x: "x", y: "P", stem: "A bakery tries different prices for a loaf. The table shows the weekly profit, $P$ hundred euros, when the price is $x$ euros.", xs: [2, 3, 4, 5, 6, 7, 8], a: [-14, -8], b: [100, 130], c: [-150, -90], noise: 0.6, dp: 1 },
