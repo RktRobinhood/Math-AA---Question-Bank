@@ -1,0 +1,121 @@
+WEBVTT
+
+F20-01-1
+00:00:00.000 --> 00:00:04.000
+At first, an extra minute on this practice puzzle makes a noticeable
+
+F20-01-2
+00:00:04.000 --> 00:00:08.000
+difference. Later, an extra minute adds less. In this example, doubling your
+
+F20-01-3
+00:00:08.000 --> 00:00:12.000
+time is what adds the same number of points. Look at the
+
+F20-01-4
+00:00:12.000 --> 00:00:16.000
+times one, two, four and eight.
+
+F20-02-1
+00:00:22.000 --> 00:00:27.200
+Our model logs the time and then predicts the score. That is
+
+F20-02-2
+00:00:27.200 --> 00:00:32.400
+different from logging the scores to linearise an exponential model. One minute
+
+F20-02-3
+00:00:32.400 --> 00:00:37.600
+gives twenty-two points because ln one is zero. Zero minutes is not
+
+F20-02-4
+00:00:37.600 --> 00:00:42.800
+in this model. A natural log needs a positive input, and we
+
+F20-02-5
+00:00:42.800 --> 00:00:48.000
+were only given results from one to eight minutes.
+
+F20-03-1
+00:00:52.000 --> 00:00:56.833
+The score at twice the time minus the current score is six
+
+F20-03-2
+00:00:56.833 --> 00:01:01.667
+times ln two, about four point one six points. It is the
+
+F20-03-3
+00:01:01.667 --> 00:01:06.500
+same gain from one to two, two to four, or four to
+
+F20-03-4
+00:01:06.500 --> 00:01:11.333
+eight. But adding a minute is different. Going from one to two
+
+F20-03-5
+00:01:11.333 --> 00:01:16.167
+adds four point one six. Going from four to five adds only
+
+F20-03-6
+00:01:16.167 --> 00:01:21.000
+one point three four.
+
+F20-04-1
+00:01:25.000 --> 00:01:30.333
+For a second puzzle the model is twenty-five plus eight ln t,
+
+F20-04-2
+00:01:30.333 --> 00:01:35.667
+for one to eight minutes. When does its score reach thirty-seven? Start
+
+F20-04-3
+00:01:35.667 --> 00:01:41.000
+by getting the logarithm on its own.
+
+F20-06-1
+00:02:25.000 --> 00:02:30.600
+Subtract twenty-five from thirty-seven, then divide by eight. Ln t is one
+
+F20-06-2
+00:02:30.600 --> 00:02:36.200
+point five. Raise e to that power and you get roughly four
+
+F20-06-3
+00:02:36.200 --> 00:02:41.800
+point four eight minutes. Four minutes is still below the target, and
+
+F20-06-4
+00:02:41.800 --> 00:02:47.400
+five minutes is above it. That checks both the size of the
+
+F20-06-5
+00:02:47.400 --> 00:02:53.000
+answer and that it is inside the model range.
+
+F20-07-1
+00:02:58.000 --> 00:03:02.400
+On Graphs enter twenty-five plus eight ln x, where x stands for
+
+F20-07-2
+00:03:02.400 --> 00:03:06.800
+time. Choose Graph Trace and type four point four eight. The score
+
+F20-07-3
+00:03:06.800 --> 00:03:11.200
+is almost thirty-seven. We rounded the time, so do not expect an
+
+F20-07-4
+00:03:11.200 --> 00:03:15.600
+exact match. The exact time is still e to the one point
+
+F20-07-5
+00:03:15.600 --> 00:03:20.000
+five.
+
+F20-08-1
+00:03:24.000 --> 00:03:27.500
+A logarithmic model adds equal amounts when the input is multiplied by
+
+F20-08-2
+00:03:27.500 --> 00:03:31.000
+the same factor. Check the valid time range.

@@ -41,6 +41,7 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'F17',title:'Logistic, half-life and log-linear models',topic:'Functions',codes:{'ai-hl':['2.9','2.10']}},
  {id:'F18',title:'Linearising exponential and power models',topic:'Functions',codes:{'ai-hl':'2.10'}},
  {id:'F19',title:'Half-life: modelling decay',topic:'Functions',codes:{'ai-hl':'2.9'}},
+ {id:'F20',title:'Logarithmic models and diminishing gains',topic:'Functions',codes:{'ai-hl':'2.9'}},
  {id:'G01',title:'Three-dimensional distance, midpoints and solids',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.1','aa-hl':'3.1','ai-sl':'3.1','ai-hl':'3.1'}},
  {id:'G02',title:'Right triangles, sine rule, cosine rule and area',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.2','aa-hl':'3.2','ai-sl':'3.2','ai-hl':'3.2'}},
  {id:'G03',title:'The ambiguous sine-rule case',topic:'Geometry and Trigonometry',codes:{'aa-sl':'3.5','aa-hl':'3.5','ai-hl':'3.8'}},
