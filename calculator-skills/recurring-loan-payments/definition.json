@@ -2,6 +2,11 @@
   "id": "SUP-RECURRING-PAYMENT",
   "title": "Find a recurring loan payment",
   "intro": "You borrow $8,400 for three years at 6% nominal annual interest compounded monthly. You repay the loan in equal payments at the end of each quarter. Find the payment to the nearest cent.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "67dcfdf69e8b5b1b0f0f694e53f20e222d345a2828752084cf862486134770b8",
+    "scriptSha256": "a0947c034c59e06a306bafdc1a4e9c37d0195737aa66813fb22ca34aca3b4523"
+  },
   "chapters": [
     {
       "id": "read",
@@ -33,7 +38,7 @@
       "chapter": "read",
       "spoken": "You borrow eight thousand four hundred dollars for three years at six percent nominal annual interest, compounded monthly. You make equal payments at the end of every quarter. Find the payment to the nearest cent.",
       "coach": "Look for two frequencies: monthly interest and quarterly payments.",
-      "end": 15,
+      "end": 14.21,
       "hold": 5,
       "keys": []
     },
@@ -41,7 +46,7 @@
       "chapter": "menu",
       "spoken": "From a Calculator page, press Menu, then eight for Finance, then one for Finance Solver.",
       "coach": "Menu → 8 Finance → 1 Finance Solver.",
-      "end": 25,
+      "end": 20.977,
       "hold": 6,
       "keys": [
         {
@@ -68,7 +73,7 @@
       "chapter": "loan",
       "spoken": "Four payments a year for three years gives twelve for N. Enter six for the annual interest rate. Do not divide by twelve; compounds per year handles that. Enter positive eight thousand four hundred for PV: money you receive.",
       "coach": "N = 12; enter annual I(%) = 6, not 6/12; PV = 8400.",
-      "end": 42,
+      "end": 37.395,
       "hold": 8,
       "keys": [
         {
@@ -131,7 +136,7 @@
       "chapter": "terms",
       "spoken": "Leave the payment unknown. Enter zero for FV so the loan will be paid off. Set payments per year to four and compounds per year to twelve. Check that the timing reads END because you pay after each quarter.",
       "coach": "FV = 0; PpY = 4; CpY = 12; verify END.",
-      "end": 63,
+      "end": 52.909,
       "hold": 10,
       "keys": [
         {
@@ -194,7 +199,7 @@
       "chapter": "solve",
       "spoken": "Keep pressing Tab until Pmt is highlighted, then press Enter. The result is negative because it is money leaving you. The repayment is seven hundred seventy dollars and forty-seven cents each quarter.",
       "coach": "Pmt ≈ −770.47. Report $770.47 per quarter.",
-      "end": 82,
+      "end": 67.169,
       "hold": 8,
       "keys": [
         {
@@ -233,7 +238,7 @@
       "chapter": "interpret",
       "spoken": "That is what you pay for each quarter, not each month. The calculator converted the interest rate to match the payment interval; that is why the payment and compounding settings both mattered.",
       "coach": "Quarterly cash payment; monthly interest.",
-      "end": 95,
+      "end": 79.419,
       "hold": 3,
       "keys": []
     }

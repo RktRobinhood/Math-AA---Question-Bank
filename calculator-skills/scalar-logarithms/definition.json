@@ -2,6 +2,11 @@
   "id": "SUP-SCALAR-LOGARITHMS",
   "title": "Enter and check a logarithm",
   "intro": "Use the TI-Nspire log template and verify the result using change of base. Evaluate log base 3 of 50 to 3 significant figures.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "f65968cc7b96ac9b2be9a0585e9fbf4dc699500ced36b56ab74b9a6d9a3a7fa7",
+    "scriptSha256": "d300dff6225d34c7bb6d2efc55fcf2e0673ff8ee007405c5ed67a9bd87a28728"
+  },
   "chapters": [
     {
       "id": "meaning",
@@ -29,7 +34,7 @@
       "chapter": "meaning",
       "spoken": "A logarithm asks which exponent gives the number. If you see log without a base, use base ten. L N means base e.",
       "coach": "The base is the small number, not the argument.",
-      "end": 10,
+      "end": 10.165,
       "hold": 3,
       "keys": []
     },
@@ -37,7 +42,7 @@
       "chapter": "common",
       "spoken": "Press Control, then ten to the x. Type ten in the small box, move right, and enter zero point zero one in the argument. Enter gives negative two.",
       "coach": "Ctrl → 10ˣ → 10 → Right → 0.01 → Enter.",
-      "end": 22,
+      "end": 21.972,
       "hold": 8,
       "keys": [
         {
@@ -106,7 +111,7 @@
       "chapter": "direct",
       "spoken": "Use the same template for log base three of fifty. Put three in the base box and fifty in the argument. The result is between three and four, since twenty-seven is below fifty and eighty-one is above it.",
       "coach": "Use base 3 and argument 50. Check that the answer is between 3 and 4.",
-      "end": 35,
+      "end": 36.462,
       "hold": 7,
       "keys": [
         {
@@ -157,7 +162,7 @@
       "chapter": "compare",
       "spoken": "Another way is natural log of fifty divided by natural log of three. Press Control, then e to the x, to get L N. Keep the original argument on top, and the original base below. Both methods agree.",
       "coach": "ln(50) ÷ ln(3) gives the same answer.",
-      "end": 49,
+      "end": 53.122,
       "hold": 10,
       "keys": [
         {
@@ -226,7 +231,7 @@
       "chapter": "round",
       "spoken": "Keep all the calculator digits until the end. Three point five six is the answer to three significant figures.",
       "coach": "Round only the final value: 3.56 to 3 s.f.",
-      "end": 57,
+      "end": 60.814,
       "hold": 3,
       "keys": []
     }
