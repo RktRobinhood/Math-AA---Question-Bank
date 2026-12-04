@@ -62,6 +62,7 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'G18',title:'Travelling salesperson: upper and lower bounds',topic:'Geometry and Trigonometry',codes:{'ai-hl':'3.16'}},
  {id:'G19',title:'Circle arcs and sectors in degrees',topic:'Geometry and Trigonometry',codes:{'ai-sl':'3.4','ai-hl':'3.4'}},
  {id:'G20',title:'Trigonometric symmetry: supplementary angles',topic:'Geometry and Trigonometry',codes:{'aa-hl':'3.11'}},
+ {id:'G22',title:'Route inspection with four odd vertices',topic:'Geometry and Trigonometry',codes:{'ai-hl':'3.16'}},
  {id:'G21',title:'Find every trigonometric solution on a graph',topic:'Geometry and Trigonometry',codes:{'ai-hl':'3.8'}},
  {id:'S01',title:'Sampling, data types, bias and outliers',topic:'Statistics and Probability',codes:{'aa-sl':'4.1','aa-hl':'4.1','ai-sl':'4.1','ai-hl':'4.1'}},
  {id:'S02',title:'Frequency tables, histograms, cumulative frequency and boxplots',topic:'Statistics and Probability',codes:{'aa-sl':'4.2','aa-hl':'4.2','ai-sl':'4.2','ai-hl':'4.2'}},
