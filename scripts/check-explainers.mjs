@@ -1576,6 +1576,8 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
 }
 {
  const C=lessons.C12,t={};t.window=t;
+ assert.equal(C.beats.findIndex(b=>b.id==='C12-05')+1,C.beats.findIndex(b=>b.id==='C12-09'));
+ assert.equal(C.beats.findIndex(b=>b.id==='C12-09')+1,C.beats.findIndex(b=>b.id==='C12-06'));
  for(const f of ['calculator-skills/integral/math.js','explainers/density-integral-replay.js'])runInNewContext(read(f),t,{filename:f});
  const D=t.ExplainerDensityIntegral,cfg=C.calculator;
  const state=cfg.replay.reduce((s,[,key])=>D.step(s,key),D.initial(cfg));
@@ -1657,14 +1659,17 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
 }
 {
  const C=lessons.C16,cfg=C.calculator,M=env.CT01Math;
+ assert.equal(C.beats.findIndex(b=>b.id==='C16-04')+1,C.beats.findIndex(b=>b.id==='C16-08'));
+ assert.equal(C.beats.findIndex(b=>b.id==='C16-08')+1,C.beats.findIndex(b=>b.id==='C16-05'));
  const state=cfg.replay.reduce((s,[,key])=>M.pressed(s,key),M.pristine('calc',cfg.initialEntry));
  assert.ok(!state.error,state.error);
  const value=x=>(Math.expm1(2*x)-2*x)/(x*x);
  assert.ok(Math.abs(state.rows.at(-1).value-value(.01))<1e-10);
  assert.equal(value(-.01).toFixed(5),'1.98673');
  assert.equal(value(.01).toFixed(5),'2.01340');
- assert.equal(C.beats[6].at-C.beats[5].at,40);
- assert.equal(C.beats[5].spoken,'');
+ const pause=C.beats.find(b=>b.id==='C16-06'),reveal=C.beats.find(b=>b.id==='C16-07');
+ assert.equal(reveal.at-pause.at,40);
+ assert.equal(pause.spoken,'');
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C16').codes),[['aa-hl','5.13']]);
 }
 {

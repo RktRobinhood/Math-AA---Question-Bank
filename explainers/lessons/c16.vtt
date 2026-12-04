@@ -84,61 +84,61 @@ C16-04-5
 00:01:41.280 --> 00:01:45.100
 be evaluated.
 
-C16-05-1
-00:01:48.600 --> 00:01:52.833
-Find the limit of natural log x over x as x tends
-
-C16-05-2
-00:01:52.833 --> 00:01:57.067
-to infinity. Before differentiating, check what happens to each part. Which of
-
-C16-05-3
-00:01:57.067 --> 00:02:01.300
-the two functions do you expect to grow faster?
-
-C16-07-1
-00:02:51.100 --> 00:02:55.220
-Both natural log x and x increase without bound, so the quotient
-
-C16-07-2
-00:02:55.220 --> 00:02:59.340
-has the form infinity over infinity. Their derivatives are one over x
-
-C16-07-3
-00:02:59.340 --> 00:03:03.460
-and one. The new quotient tends to zero. The graph suggests that
-
-C16-07-4
-00:03:03.460 --> 00:03:07.580
-the denominator wins; the limit of the ratio of derivatives gives the
-
-C16-07-5
-00:03:07.580 --> 00:03:11.700
-justification.
-
 C16-08-1
-00:03:15.200 --> 00:03:19.417
+00:01:48.600 --> 00:01:52.817
 For a numerical check, enter the original exponential quotient at x equals
 
 C16-08-2
-00:03:19.417 --> 00:03:23.633
+00:01:52.817 --> 00:01:57.033
 point zero one. The display gives about two point zero one three.
 
 C16-08-3
-00:03:23.633 --> 00:03:27.850
+00:01:57.033 --> 00:02:01.250
 On the other side, at negative point zero one, it gives about
 
 C16-08-4
-00:03:27.850 --> 00:03:32.067
+00:02:01.250 --> 00:02:05.467
 one point nine eight seven. If x is extremely small, subtracting nearly
 
 C16-08-5
-00:03:32.067 --> 00:03:36.283
+00:02:05.467 --> 00:02:09.683
 equal numbers can lose precision. Use the analytic limit for your final
 
 C16-08-6
-00:03:36.283 --> 00:03:40.500
+00:02:09.683 --> 00:02:13.900
 answer.
+
+C16-05-1
+00:02:17.400 --> 00:02:21.633
+Find the limit of natural log x over x as x tends
+
+C16-05-2
+00:02:21.633 --> 00:02:25.867
+to infinity. Before differentiating, check what happens to each part. Which of
+
+C16-05-3
+00:02:25.867 --> 00:02:30.100
+the two functions do you expect to grow faster?
+
+C16-07-1
+00:03:19.900 --> 00:03:24.020
+Both natural log x and x increase without bound, so the quotient
+
+C16-07-2
+00:03:24.020 --> 00:03:28.140
+has the form infinity over infinity. Their derivatives are one over x
+
+C16-07-3
+00:03:28.140 --> 00:03:32.260
+and one. The new quotient tends to zero. The graph suggests that
+
+C16-07-4
+00:03:32.260 --> 00:03:36.380
+the denominator wins; the limit of the ratio of derivatives gives the
+
+C16-07-5
+00:03:36.380 --> 00:03:40.500
+justification.
 
 C16-09-1
 00:03:44.000 --> 00:03:48.433
