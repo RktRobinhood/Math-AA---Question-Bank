@@ -1,6 +1,16 @@
 (() => {
  'use strict';
  function draw(kind,image,{svg,trace,clamp,reduced}){
+  if(kind==='maclaurin-de-initial'){
+   image.setAttribute('viewBox','0 0 280 120');
+   const add=(name,attrs)=>{const n=svg(name,attrs);image.append(n);return n;};
+   const ink=(path,color)=>{const n=add('path',{d:path,class:'exp-scale-axis'});n.style.stroke=color;n.style.strokeWidth=1.8;return trace([n]);};
+   const axes=ink('M28 103H250M140 107V14','#687b8c');
+   const tangent=ink('M77 67L203 35','#235c86');
+   const dot=add('circle',{cx:140,cy:51,r:4,fill:'#963c20'});
+   const label=add('text',{x:147,y:67,'text-anchor':'start'});label.textContent='(0, 1)';label.style.fontSize='12px';
+   return time=>{const t=reduced()?100:time;axes.draw(clamp(t/4));dot.setAttribute('opacity',clamp(t-4));label.setAttribute('opacity',clamp(t-5));tangent.draw(clamp((t-7)/7));};
+  }
   if(!['maclaurin-exp','maclaurin-sin'].includes(kind))return null;
   image.setAttribute('viewBox','0 0 280 120');
   const sin=kind==='maclaurin-sin',xmin=sin?-1.65:-1.6,xmax=-xmin,ymin=sin?-2.25:-.8,ymax=sin?-ymin:5.2;

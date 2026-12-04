@@ -1,0 +1,105 @@
+WEBVTT
+
+C31-01-1
+00:00:00.000 --> 00:00:04.250
+We know where this curve starts and how its slope works, but
+
+C31-01-2
+00:00:04.250 --> 00:00:08.500
+we do not have a formula for the curve. A Maclaurin polynomial
+
+C31-01-3
+00:00:08.500 --> 00:00:12.750
+gives us a usable approximation near zero. It starts with the information
+
+C31-01-4
+00:00:12.750 --> 00:00:17.000
+the equation already gives us.
+
+C31-02-1
+00:00:21.000 --> 00:00:26.000
+At zero, y is one. Substitute both values into the differential equation
+
+C31-02-2
+00:00:26.000 --> 00:00:31.000
+and the slope is one. So the constant and linear terms are
+
+C31-02-3
+00:00:31.000 --> 00:00:36.000
+already fixed: one plus x.
+
+C31-03-1
+00:00:40.000 --> 00:00:45.750
+Here is the order that matters: differentiate the equation first, then substitute
+
+C31-03-2
+00:00:45.750 --> 00:00:51.500
+zero. The derivative of y squared is two y times y prime.
+
+C31-03-3
+00:00:51.500 --> 00:00:57.250
+At zero that makes two minus two. The quadratic term disappears, but
+
+C31-03-4
+00:00:57.250 --> 00:01:03.000
+the curve does not have to be a straight line.
+
+C31-04-1
+00:01:07.000 --> 00:01:13.250
+Use the product rule on two y times y prime. One term
+
+C31-04-2
+00:01:13.250 --> 00:01:19.500
+squares the first derivative; the other uses the second derivative. At zero
+
+C31-04-3
+00:01:19.500 --> 00:01:25.750
+the second term drops out. Divide two by three factorial, and the
+
+C31-04-4
+00:01:25.750 --> 00:01:32.000
+cubic coefficient is one third.
+
+C31-05-1
+00:01:36.000 --> 00:01:40.250
+At one tenth we can now estimate the solution without solving the
+
+C31-05-2
+00:01:40.250 --> 00:01:44.500
+entire equation. It is about one point one zero zero three three.
+
+C31-05-3
+00:01:44.500 --> 00:01:48.750
+The first line is the polynomial; its value is an approximation to
+
+C31-05-4
+00:01:48.750 --> 00:01:53.000
+the solution.
+
+C31-07-1
+00:02:30.000 --> 00:02:35.750
+The second derivative changes because plus x differentiates to plus one. That
+
+C31-07-2
+00:02:35.750 --> 00:02:41.500
+gives three at zero. The third derivative is two times one squared
+
+C31-07-3
+00:02:41.500 --> 00:02:47.250
+plus two times one times three, which is eight. Divide eight by
+
+C31-07-4
+00:02:47.250 --> 00:02:53.000
+six to get four thirds.
+
+C31-08-1
+00:02:57.000 --> 00:03:02.000
+Carry the initial value forward. Each time, differentiate the equation before you
+
+C31-08-2
+00:03:02.000 --> 00:03:07.000
+plug in zero. The derivative values are not the coefficients until you
+
+C31-08-3
+00:03:07.000 --> 00:03:12.000
+divide by their factorials.
