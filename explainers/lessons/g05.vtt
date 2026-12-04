@@ -16,29 +16,25 @@ G05-01-4
 00:00:12.450 --> 00:00:16.600
 of turning. That makes arc and sector formulas beautifully simple.
 
-G05-02-1
-00:00:27.500 --> 00:00:31.633
-A full turn is two pi radians, or three hundred and sixty
+G05-09-1
+00:00:27.500 --> 00:00:34.000
+A hundred and eighty degrees is pi radians. Use radians for arc
 
-G05-02-2
-00:00:31.633 --> 00:00:35.767
-degrees. Convert degrees to radians by multiplying by pi over one hundred
+G05-09-2
+00:00:34.000 --> 00:00:40.500
+length and sector area. Arc length is radius times the angle. Sector
 
-G05-02-3
-00:00:35.767 --> 00:00:39.900
-and eighty, and reverse for degrees. Arc length is radius times angle,
+G05-09-3
+00:00:40.500 --> 00:00:47.000
+area is half the radius squared times the angle. For the smaller
 
-G05-02-4
-00:00:39.900 --> 00:00:44.033
-and sector area is half radius squared times angle, provided the angle
+G05-09-4
+00:00:47.000 --> 00:00:53.500
+segment, subtract the triangle from the smaller sector. For the larger segment,
 
-G05-02-5
-00:00:44.033 --> 00:00:48.167
-is in radians. A circular segment is the sector minus the triangle
-
-G05-02-6
-00:00:48.167 --> 00:00:52.300
-enclosed by the two radii and chord.
+G05-09-5
+00:00:53.500 --> 00:01:00.000
+subtract that smaller segment from the whole circle.
 
 G05-03-1
 00:01:09.000 --> 00:01:13.943
