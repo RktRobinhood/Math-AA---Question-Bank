@@ -1,0 +1,5 @@
+We want the gradient of the tangent at x equals one. That is one number, not a formula for the derivative and not the height of the curve.
+Check for R A D at the top. That means radians. Type n derivative, then an opening parenthesis.
+Type three times sine of x, close the sine argument, then add two to the power x. Use the right arrow to leave the exponent on your TI-Nspire.
+After the comma, enter x equals one. With no order specified, the calculator finds the first derivative. Close the parenthesis and press Enter.
+The slope is about three point zero one to three significant figures. It is positive, so the curve is rising at that point. Keep the unrounded result if you need it for another step.

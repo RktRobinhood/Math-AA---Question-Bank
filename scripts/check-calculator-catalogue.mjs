@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 
 const base=new URL('../',import.meta.url);
 const read=path=>fs.readFileSync(new URL(path,base),'utf8');
@@ -194,3 +196,14 @@ for(const course of courses){
  assert(catalogueModel.portableFilter('prior:P3'));
  assert(!catalogueModel.portableFilter('3.2'));
 }
+
+// A visible lesson can safely start captions-only, but may never escape the
+// signed narration inventory. Use the same course rows students browse.
+const catalogueRoutes=new Set(courses.flatMap(course=>catalogueModel.courseRows(course).map(row=>
+ new URL(row.href,'https://catalogue.invalid/calculator-skills/').pathname.slice(1))));
+const voiceAudit=JSON.parse(execFileSync(process.execPath,[
+ fileURLToPath(new URL('scripts/check-calculator-narration.mjs',base)), '--audit'
+],{encoding:'utf8'}));
+const queuedRoutes=new Set(voiceAudit.routes.map(row=>row.route));
+const untracked=[...catalogueRoutes].filter(route=>!queuedRoutes.has(route)).sort();
+assert.deepEqual(untracked,[],'Every listed Calculator Skills route needs a narration inventory entry');
