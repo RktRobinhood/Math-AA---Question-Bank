@@ -1,141 +1,141 @@
 WEBVTT
 
 C06-01-1
-00:00:00.000 --> 00:00:06.400
+00:00:00.000 --> 00:00:04.160
 A road is flat for an instant at the top of a
 
 C06-01-2
-00:00:06.400 --> 00:00:12.800
+00:00:04.160 --> 00:00:08.320
 hill and again in a valley. It can also flatten out before
 
 C06-01-3
-00:00:12.800 --> 00:00:19.200
+00:00:08.320 --> 00:00:12.480
 carrying on uphill. All three are stationary in these sketches: the tangent
 
 C06-01-4
-00:00:19.200 --> 00:00:25.600
+00:00:12.480 --> 00:00:16.640
 is horizontal. The clue is what happens on each side. Do the
 
 C06-01-5
-00:00:25.600 --> 00:00:32.000
+00:00:16.640 --> 00:00:20.800
 slopes change sign, or do they keep the same sign?
 
 C06-02-1
-00:00:40.000 --> 00:00:46.500
+00:00:35.500 --> 00:00:40.300
 Solve f prime equals zero, then substitute each x into f to
 
 C06-02-2
-00:00:46.500 --> 00:00:53.000
+00:00:40.300 --> 00:00:45.100
 get its height. A change from positive to negative gives a local
 
 C06-02-3
-00:00:53.000 --> 00:00:59.500
+00:00:45.100 --> 00:00:49.900
 maximum. Negative to positive gives a local minimum. If the sign stays
 
 C06-02-4
-00:00:59.500 --> 00:01:06.000
+00:00:49.900 --> 00:00:54.700
 the same, this isn’t a turning point; it may be a stationary
 
 C06-02-5
-00:01:06.000 --> 00:01:12.500
+00:00:54.700 --> 00:00:59.500
 point of inflection. On a closed interval, check the endpoints too: an
 
 C06-02-6
-00:01:12.500 --> 00:01:19.000
+00:00:59.500 --> 00:01:04.300
 endpoint can give the absolute maximum or minimum without being stationary.
 
 C06-03-1
-00:01:33.000 --> 00:01:41.000
+00:01:10.100 --> 00:01:14.517
 Differentiate the cubic. Three x squared minus twelve x plus nine factors
 
 C06-03-2
-00:01:41.000 --> 00:01:49.000
+00:01:14.517 --> 00:01:18.933
 into three times x minus one times x minus three. The stationary
 
 C06-03-3
-00:01:49.000 --> 00:01:57.000
+00:01:18.933 --> 00:01:23.350
 x-values are one and three. The original function gives six at one
 
 C06-03-4
-00:01:57.000 --> 00:02:05.000
+00:01:23.350 --> 00:01:27.767
 and two at three. The derivative signs are positive, negative, positive. So
 
 C06-03-5
-00:02:05.000 --> 00:02:13.000
+00:01:27.767 --> 00:01:32.183
 one, six is a local maximum, and three, two is a local
 
 C06-03-6
-00:02:13.000 --> 00:02:21.000
+00:01:32.183 --> 00:01:36.600
 minimum.
 
 C06-04-1
-00:02:36.000 --> 00:02:43.000
+00:01:47.100 --> 00:01:52.367
 Take x cubed minus three x squared, from negative one to three
 
 C06-04-2
-00:02:43.000 --> 00:02:50.000
+00:01:52.367 --> 00:01:57.633
 inclusive. Find and classify the stationary points. Then find the absolute maximum
 
 C06-04-3
-00:02:50.000 --> 00:02:57.000
+00:01:57.633 --> 00:02:02.900
 and all x-values where it occurs. Don’t leave out the two endpoints.
 
 C06-06-1
-00:03:46.000 --> 00:03:52.143
+00:02:51.500 --> 00:02:56.086
 The derivative is three x times x minus two. Its zeros are
 
 C06-06-2
-00:03:52.143 --> 00:03:58.286
+00:02:56.086 --> 00:03:00.671
 zero and two. The signs go positive, negative, positive: zero, zero is
 
 C06-06-3
-00:03:58.286 --> 00:04:04.429
+00:03:00.671 --> 00:03:05.257
 the local maximum, and two, negative four is the local minimum. At
 
 C06-06-4
-00:04:04.429 --> 00:04:10.571
+00:03:05.257 --> 00:03:09.843
 the left endpoint the function is negative four. At the right endpoint
 
 C06-06-5
-00:04:10.571 --> 00:04:16.714
+00:03:09.843 --> 00:03:14.429
 it is zero. So zero is the absolute maximum, reached both at
 
 C06-06-6
-00:04:16.714 --> 00:04:22.857
+00:03:14.429 --> 00:03:19.014
 zero and at three. Three matters even though the slope there isn’t
 
 C06-06-7
-00:04:22.857 --> 00:04:29.000
+00:03:19.014 --> 00:03:23.600
 zero.
 
 C06-07-1
-00:04:41.000 --> 00:04:46.600
+00:03:32.000 --> 00:03:36.720
 With the cubic plotted, choose Analyze Graph, then Maximum. Bracket the peak
 
 C06-07-2
-00:04:46.600 --> 00:04:52.200
+00:03:36.720 --> 00:03:41.440
 and read zero, zero. For an absolute maximum, still compare the endpoints.
 
 C06-07-3
-00:04:52.200 --> 00:04:57.800
+00:03:41.440 --> 00:03:46.160
 Substitute them into g or read their heights using Graph Trace. The
 
 C06-07-4
-00:04:57.800 --> 00:05:03.400
+00:03:46.160 --> 00:03:50.880
 calculator found the local peak. The comparison tells you the final answer
 
 C06-07-5
-00:05:03.400 --> 00:05:09.000
+00:03:50.880 --> 00:03:55.600
 on this domain.
 
 C06-08-1
-00:05:17.000 --> 00:05:21.000
+00:03:59.100 --> 00:04:02.767
 Find stationary points from the derivative. Classify them with changes in its
 
 C06-08-2
-00:05:21.000 --> 00:05:25.000
+00:04:02.767 --> 00:04:06.433
 sign. For the absolute answer on a closed interval, compare their heights
 
 C06-08-3
-00:05:25.000 --> 00:05:29.000
+00:04:06.433 --> 00:04:10.100
 with both endpoint heights.

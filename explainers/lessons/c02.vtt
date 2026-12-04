@@ -1,133 +1,133 @@
 WEBVTT
 
 C02-01-1
-00:00:00.000 --> 00:00:06.000
+00:00:00.000 --> 00:00:04.225
 A big expression can look like a lot of differentiation. Often it’s
 
 C02-01-2
-00:00:06.000 --> 00:00:12.000
+00:00:04.225 --> 00:00:08.450
 one little move, repeated. Watch the four on x to the fourth
 
 C02-01-3
-00:00:12.000 --> 00:00:18.000
+00:00:08.450 --> 00:00:12.675
 become a multiplier. The exponent left behind is one smaller. The trick
 
 C02-01-4
-00:00:18.000 --> 00:00:24.000
+00:00:12.675 --> 00:00:16.900
 is knowing what counts as a term before you start.
 
 C02-02-1
-00:00:31.000 --> 00:00:38.333
+00:00:27.500 --> 00:00:32.167
 For a nonzero integer power, multiply by the exponent, then reduce the
 
 C02-02-2
-00:00:38.333 --> 00:00:45.667
+00:00:32.167 --> 00:00:36.833
 exponent by one. Keep any multiplier the term already has. A constant
 
 C02-02-3
-00:00:45.667 --> 00:00:53.000
+00:00:36.833 --> 00:00:41.500
 has gradient zero. For a sum or difference, differentiate the terms separately.
 
 C02-02-4
-00:00:53.000 --> 00:01:00.333
+00:00:41.500 --> 00:00:46.167
 Negative integer powers obey the same rule wherever defined. Rewrite a variable
 
 C02-02-5
-00:01:00.333 --> 00:01:07.667
+00:00:46.167 --> 00:00:50.833
 in a denominator as a negative power first, and remember that zero
 
 C02-02-6
-00:01:07.667 --> 00:01:15.000
+00:00:50.833 --> 00:00:55.500
 is still excluded.
 
 C02-03-1
-00:01:28.000 --> 00:01:34.833
+00:01:01.300 --> 00:01:06.250
 Three over x squared is three x to the negative two. Multiply
 
 C02-03-2
-00:01:34.833 --> 00:01:41.667
+00:01:06.250 --> 00:01:11.200
 three by negative two, then reduce negative two by one to get
 
 C02-03-3
-00:01:41.667 --> 00:01:48.500
+00:01:11.200 --> 00:01:16.150
 negative three. The first derivative term is negative six x to the
 
 C02-03-4
-00:01:48.500 --> 00:01:55.333
+00:01:16.150 --> 00:01:21.100
 negative three. Four x cubed becomes twelve x squared. Negative five x
 
 C02-03-5
-00:01:55.333 --> 00:02:02.167
+00:01:21.100 --> 00:01:26.050
 becomes negative five. We can write the negative power as a reciprocal
 
 C02-03-6
-00:02:02.167 --> 00:02:09.000
+00:01:26.050 --> 00:01:31.000
 again. Nothing here makes x equals zero valid.
 
 C02-04-1
-00:02:23.000 --> 00:02:29.333
+00:01:37.800 --> 00:01:42.733
 Differentiate two x to the fourth, minus six x squared, plus three,
 
 C02-04-2
-00:02:29.333 --> 00:02:35.667
+00:01:42.733 --> 00:01:47.667
 all over x. Before you differentiate, divide every numerator term by x.
 
 C02-04-3
-00:02:35.667 --> 00:02:42.000
+00:01:47.667 --> 00:01:52.600
 Pay special attention to what the three becomes.
 
 C02-06-1
-00:03:31.000 --> 00:03:37.333
+00:02:41.100 --> 00:02:45.683
 Divide the three terms to get two x cubed, minus six x,
 
 C02-06-2
-00:03:37.333 --> 00:03:43.667
+00:02:45.683 --> 00:02:50.267
 plus three x to the negative one. Differentiate term by term to
 
 C02-06-3
-00:03:43.667 --> 00:03:50.000
+00:02:50.267 --> 00:02:54.850
 get six x squared, minus six, minus three x to the negative
 
 C02-06-4
-00:03:50.000 --> 00:03:56.333
+00:02:54.850 --> 00:02:59.433
 two. Written as a fraction, the last term is negative three over
 
 C02-06-5
-00:03:56.333 --> 00:04:02.667
+00:02:59.433 --> 00:03:04.017
 x squared. Zero is still outside the domain. Simplifying first made this
 
 C02-06-6
-00:04:02.667 --> 00:04:09.000
+00:03:04.017 --> 00:03:08.600
 a power-rule question.
 
 C02-07-1
-00:04:19.000 --> 00:04:25.600
+00:03:12.100 --> 00:03:17.500
 Check your derivative at two. Type six times two squared, minus six,
 
 C02-07-2
-00:04:25.600 --> 00:04:32.200
+00:03:17.500 --> 00:03:22.900
 minus three divided by two squared. The result is seventeen point two
 
 C02-07-3
-00:04:32.200 --> 00:04:38.800
+00:03:22.900 --> 00:03:28.300
 five. To check it independently on a TI-Nspire, use n Derivative on
 
 C02-07-4
-00:04:38.800 --> 00:04:45.400
+00:03:28.300 --> 00:03:33.700
 the original g at x equals two. A numerical derivative gives a
 
 C02-07-5
-00:04:45.400 --> 00:04:52.000
+00:03:33.700 --> 00:03:39.100
 slope at one point. It doesn’t replace the expression you just found.
 
 C02-08-1
-00:05:05.000 --> 00:05:10.667
+00:03:42.600 --> 00:03:47.200
 Rewrite first, differentiate each term, and simplify last. Preserve the original domain.
 
 C02-08-2
-00:05:10.667 --> 00:05:16.333
+00:03:47.200 --> 00:03:51.800
 A negative exponent follows the same integer power rule. Just check the
 
 C02-08-3
-00:05:16.333 --> 00:05:22.000
+00:03:51.800 --> 00:03:56.400
 sign again before moving on.
