@@ -8,10 +8,22 @@ const env={};env.window=env;
 for(const f of ['explainers/catalogue.js',...Array.from(read('explainers/index.html').matchAll(/src="(lessons\/[a-z][0-9]+\.js)(?:\?[^"]*)?"/g),m=>'explainers/'+m[1]),'calculator-skills/finance-solver/model.js','explainers/log-replay-model.js','calculator-skills/counting/model.js','explainers/binomial-replay-model.js','calculator-skills/handheld/freecalc.js','calculator-skills/number-entry/math.js','calculator-skills/linear-system/model.js','calculator-skills/complex/model.js'])runInNewContext(read(f),env,{filename:f});
 const {catalogue,lessons}=env.QB_EXPLAINERS;
 const ids=new Set(),priorCodes=new Set();
+for(const [id,code,challenge,clipNames] of [
+ ['P13','P4.1','P13-07',['P13-04','P13-05','P13-06','P13-08']],
+ ['P20','P4.5','P20-04',['P13-01','P13-02']],
+ ['P21','P4.6','P21-04',['P13-03']]
+]){
+ const row=catalogue.find(r=>r.id===id), lesson=lessons[id];
+ assert.equal(row.priorCode,code);
+ assert.equal(lesson.beats.find(b=>b.challenge)?.id,challenge);
+ assert.equal(lesson.audio.clipDirectory,'audio/p13/');
+ assert.deepEqual(Object.values(lesson.audio.clips),clipNames.map(c=>c+'.mp3'));
+}
+
 for(const row of catalogue){
  assert.ok(!ids.has(row.id));ids.add(row.id);
  if(row.priorCode){
-  assert.match(row.priorCode,/^P[1-5]\.[1-5]$/);
+  assert.match(row.priorCode,/^P[1-5]\.[1-9]\d*$/);
   assert.match(row.id,/^P\d{2}$/);
   assert.equal(row.topic,'Prior Knowledge');
   assert.equal(Object.keys(row.codes).length,0,'Prior Knowledge must not have DP syllabus codes');

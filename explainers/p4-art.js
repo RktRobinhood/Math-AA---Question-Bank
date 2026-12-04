@@ -13,7 +13,7 @@
  const path=(...pts)=>'M'+pts.map(point).join('L');
  const direction=(o,p)=>Math.atan2(o[1]-p[1],p[0]-o[0]);
  const views=new Set(['crossing','parallel','pentagon','semicircle','circle-worked','circle-try','circle-solve',
-   'congruent','similar','shadows','scale','crate-try','crate-solve','dimensions','polygons','disk','prism','cylinder','unit-cubes',
+   'rail-try','rail-solve','cut-pentagon','cut-worked','cut-try','cut-solve','congruent','similar','shadows','scale','crate-try','crate-solve','dimensions','polygons','disk','prism','cylinder','unit-cubes',
    'tank-try','tank-solve','pythagoras','side-names','numerator','denominator','inverse','trig-try','trig-solve']);
  function draw(type,image,{svg,trace,clamp,reduced}){
   if(!type.startsWith(prefix))return null;
@@ -105,6 +105,31 @@
    arc(a,15,0,rad(62),7);arc(o,16,0,rad(62),8);arc(a,15,Math.PI,rad(62),9,blue);
    label('62°',plus(a,[35,-8]),8,gold);label('62°',plus(o,[34,-8]),10,gold);label('62°',plus(a,[-32,15]),10);
    arc(a,23,Math.PI+rad(62),rad(118),11,muted);label('118°',plus(a,[18,33]),12,muted);
+  }else if(name.startsWith('rail-')){
+   const y1=44,y2=92,lower=[88,y2],angle=rad(68);
+   const x=y=>lower[0]+(y2-y)/Math.tan(angle),upper=[x(y1),y1];
+   [y1,y2].forEach((y,i)=>{
+    line([23,y],[196,y],i*2,4);
+    stroke(path([164,y-4],[171,y],[164,y+4]),4+i,2,blue);
+   });
+   line([x(112),112],[x(17),17],4,4);
+   arc(lower,16,0,angle,7,gold,{'data-angle-degrees':68});
+   arc(upper,21,Math.PI+angle,Math.PI-angle,9,blue,{'data-angle-degrees':112});
+   label('68\u00b0',plus(lower,[34,-9]),9,gold);
+   label(name==='rail-solve'?'112\u00b0':'x',plus(upper,[22,32]),12,blue);
+  }else if(name.startsWith('cut-')){
+   const symmetric=name==='cut-try'||name==='cut-solve',a=symmetric?45:35;
+   const ps=[[56,17],[156-30*Math.tan(rad(a)),17],[156,47],[156,107],[56,107]], [p,q,r,s,t]=ps;
+   closed(ps,0,6);
+   if(name==='cut-pentagon'){
+    [p,q,r].forEach((v,i)=>shade([t,v,ps[i+1]],6+i*2,i===1?gold:blue));
+    line(t,q,5,4,blue);line(t,r,8,4,blue);
+   }else{
+    square(t,p,q,6);square(r,s,t,7);square(s,t,p,8);
+    arcAt(p,q,r,12,8);arcAt(q,r,s,12,9,blue);
+    label(symmetric?'135\u00b0':'125\u00b0',plus(q,[-2,27]),10,gold);
+    label(name==='cut-solve'?'135\u00b0':'x',plus(r,[-20,10]),12,blue);
+   }
   }else if(name==='pentagon'){
    const o=[111,64], ps=Array.from({length:5},(_,i)=>polar(o,48,rad(90-i*72)));
    closed(ps,0,6);
