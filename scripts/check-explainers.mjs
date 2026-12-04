@@ -1490,3 +1490,15 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.ok(lessons.N12.calculators.tickets.path.includes('eq2='));
  assert.ok(!lessons.N11.calculators.balance.pathByCourse&&!lessons.N11.calculators.annuity.pathByCourse);
 }
+{
+ const C=lessons.C18,cfg=C.calculator,M=env.CT01Math;
+ const state=cfg.replay.reduce((s,[,key])=>M.pressed(s,key),M.pristine('calc',cfg.initialEntry));
+ const rate=r=>18/(4*Math.PI*r**2);
+ assert.ok(!state.error,state.error);
+ assert.ok(Math.abs(state.rows.at(-1).value-rate(3))<1e-12);
+ assert.equal(state.rows.at(-1).value.toPrecision(3),'0.159');
+ assert.equal(rate(6),rate(3)/4);
+ assert.equal(C.beats[5].at-C.beats[4].at,40);
+ assert.equal(C.beats[4].spoken,'');
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C18').codes),[['ai-hl','5.9']]);
+}
