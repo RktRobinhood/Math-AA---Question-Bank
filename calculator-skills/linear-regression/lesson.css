@@ -169,3 +169,9 @@ summary:where(.qb-calculator-lesson, .qb-calculator-lesson *){min-height:43px;pa
 .lw-device #handheld-host{width:100%;--handheld-width:100%}
 .lw-device .lcd-sheet.result td:nth-child(2){width:38%}
 .stage[data-mode=try] #handheld-host{--handheld-width:min(307px,100%)}
+
+.ct31-direction{margin:0 0 .75rem;padding:.55rem .8rem;border:1px solid var(--line,#8591a3);border-radius:.65rem}
+.ct31-direction summary{cursor:pointer;font-weight:650}
+.ct31-direction p,.ct31-direction ul,.ct31-direction-answer{margin:.65rem 0 0}
+.ct31-direction ul{padding-inline-start:1.35rem}
+.ct31-direction li+li{margin-block-start:.45rem}

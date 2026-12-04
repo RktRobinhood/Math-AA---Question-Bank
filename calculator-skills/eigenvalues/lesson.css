@@ -28,3 +28,10 @@
 .arithmetic-in{flex:none;min-height:11%;border-top:1px solid #a4b7cb;padding:.4cqw 2cqw;font:650 clamp(6px,4.7cqw,19px)/1.13 ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden}
 .arithmetic-caret{display:inline-block;width:1px;height:.9em;vertical-align:middle;background:#275878}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.ct25-diagonal{margin:0 0 .75rem;padding:.55rem .8rem;border:1px solid var(--line,#8591a3);border-radius:.65rem}
+.ct25-diagonal summary{cursor:pointer;font-weight:650}
+.ct25-diagonal p,.ct25-diagonal ol,.ct25-diagonal-answer{margin:.65rem 0 0}
+.ct25-diagonal ol{padding-inline-start:1.35rem}
+.ct25-diagonal li+li{margin-block-start:.45rem}
+.ct25-matrix-steps{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-block-start:.6rem}

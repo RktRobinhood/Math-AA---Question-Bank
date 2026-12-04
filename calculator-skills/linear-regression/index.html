@@ -14,7 +14,7 @@
 <script src="../../assets/js/generate.js" defer></script>
 
 <link rel="stylesheet" href="../handheld/shell.css">
-<link rel="stylesheet" href="lesson.css?v=shared-watch-1">
+<link rel="stylesheet" href="lesson.css?v=regression-direction-1">
 <link rel="stylesheet" href="../handheld/watch-lesson.css?v=clean-controls-1">
 <link rel="stylesheet" href="../handheld/watch-chapters.css?v=1">
 <script defer src="../handheld/shell.js"></script>
@@ -30,6 +30,23 @@
 </head>
 <body data-base="../../" data-nav="calculator-skills" class="qb-calculator-page"><main class="qb-calculator-lesson">
 <nav class="reg-trail" aria-label="Calculator Skills"><a href="../skills.html">Calculator Skills</a> / CT31</nav>
+<details class="ct31-direction">
+<summary>Choose which variable to predict</summary>
+<p>Choose the observed quantity as <strong>X List</strong> and the quantity you want to predict as <strong>Y List</strong>. Swapping the lists changes the prediction line, even though Pearson’s <i>r</i> stays the same.</p>
+<p><strong>Worked pairs</strong> (<i>x</i>, <i>y</i>): (1, 1), (2, 4), (3, 2), (4, 5). Run both fits with Menu → 4 → 1 → 3 and select <code>xval</code> as X List, <code>yval</code> as Y List. The second link has already swapped the data columns for you.</p>
+<ul>
+<li><a href="index.html?mode=try&amp;x=1%2C2%2C3%2C4&amp;y=1%2C4%2C2%2C5&amp;at=3">Predict y from x</a>: <math><mover><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>x</mi><mo>+</mo><mn>0.5</mn></math>. When <i>x</i> = 3, the prediction is 3.5.</li>
+<li><a href="index.html?mode=try&amp;x=1%2C4%2C2%2C5&amp;y=1%2C2%2C3%2C4&amp;at=4">Predict x from y</a>: <math><mover><mi>x</mi><mo>^</mo></mover><mo>=</mo><mn>0.5</mn><mi>y</mi><mo>+</mo><mn>1</mn></math>. When <i>y</i> = 4, the prediction is 3. Rearranging the first line would give 3.5, not 3.</li>
+</ul>
+<p><strong>Try:</strong> Use (1, 2), (2, 5), (4, 3), (5, 6). Find each prediction line. Then predict <i>x</i> when <i>y</i> = 5.</p>
+<ul>
+<li><a href="index.html?mode=try&amp;x=1%2C2%2C4%2C5&amp;y=2%2C5%2C3%2C6&amp;at=3">Try the y-from-x fit</a></li>
+<li><a href="index.html?mode=try&amp;x=2%2C5%2C3%2C6&amp;y=1%2C2%2C4%2C5&amp;at=5">Try the x-from-y fit</a></li>
+</ul>
+<details class="ct31-direction-answer"><summary>Check your answer</summary>
+<p><math><mover><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>0.6</mn><mi>x</mi><mo>+</mo><mn>2.2</mn></math> and <math><mover><mi>x</mi><mo>^</mo></mover><mo>=</mo><mn>0.6</mn><mi>y</mi><mo>+</mo><mn>0.6</mn></math>. Use the second line for <i>y</i> = 5 to get <i>x</i> = 3.6. Both fits have <i>r</i> = 0.6.</p>
+</details>
+</details>
 <div data-calculator-watch></div>
 <details id="watch-study" class="reg-study"><summary>Worked example chart</summary><div id="watch-picture" class="plot"></div></details>
 <section class="stage" id="stage" data-mode="try" tabindex="0" aria-label="Independent TI-Nspire CX II-T practice" hidden>

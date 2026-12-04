@@ -67,3 +67,13 @@
  #screen .trig-cell{min-height:0;padding:0}
  .lcd-grid{grid-template-columns:minmax(36px,1.6fr) minmax(12px,.65fr)}
 }
+
+.ct19-test-method{margin:0 0 .75rem;padding:.55rem .8rem;border:1px solid var(--line,#8591a3);border-radius:.65rem}
+.ct19-test-method summary{cursor:pointer;font-weight:650}
+.ct19-test-method p,.ct19-test-method ol{margin:.65rem 0 0}
+.ct19-test-method ol{padding-inline-start:1.35rem}
+.ct19-test-method li+li{margin-block-start:.45rem}
+.ct19-test-method code{overflow-wrap:anywhere}
+.ct19-test-source{font-size:.875rem}
+
+.ct19-cross-check{margin-block-start:.65rem}
