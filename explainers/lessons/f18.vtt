@@ -1,0 +1,133 @@
+WEBVTT
+
+F18-01-1
+00:00:00.000 --> 00:00:04.000
+The points on the left curve upwards. The points on the right
+
+F18-01-2
+00:00:04.000 --> 00:00:08.000
+are the same observations, with both axes changed. A line makes it
+
+F18-01-3
+00:00:08.000 --> 00:00:12.000
+easier to read the model. The first decision is which values to
+
+F18-01-4
+00:00:12.000 --> 00:00:16.000
+log.
+
+F18-02-1
+00:00:23.000 --> 00:00:28.800
+With an exponential model, take the natural log of y and leave
+
+F18-02-2
+00:00:28.800 --> 00:00:34.600
+x alone. The slope of the new line is k. With a
+
+F18-02-3
+00:00:34.600 --> 00:00:40.400
+power model, take the natural log of both x and y. Now
+
+F18-02-4
+00:00:40.400 --> 00:00:46.200
+the slope is the power n. In both cases the intercept is
+
+F18-02-5
+00:00:46.200 --> 00:00:52.000
+the natural log of a. A logarithm only accepts a positive input.
+
+F18-03-1
+00:00:56.000 --> 00:01:00.500
+A plot of ln y against ln x has gradient two point
+
+F18-03-2
+00:01:00.500 --> 00:01:05.000
+five and intercept one point two. The gradient is the power, so
+
+F18-03-3
+00:01:05.000 --> 00:01:09.500
+leave it alone. The intercept is ln a. Undo that log: a
+
+F18-03-4
+00:01:09.500 --> 00:01:14.000
+is e to the one point two, about three point three two.
+
+F18-03-5
+00:01:14.000 --> 00:01:18.500
+The original model is e to the one point two times x
+
+F18-03-6
+00:01:18.500 --> 00:01:23.000
+to the power two point five.
+
+F18-04-1
+00:01:29.000 --> 00:01:34.000
+Now use these three points. Which axes would make them a straight
+
+F18-04-2
+00:01:34.000 --> 00:01:39.000
+line, and what is the original equation? Start by watching what happens
+
+F18-04-3
+00:01:39.000 --> 00:01:44.000
+to y every time x goes up by one.
+
+F18-06-1
+00:02:28.000 --> 00:02:32.833
+We cannot log x at zero, and we do not need to.
+
+F18-06-2
+00:02:32.833 --> 00:02:37.667
+Each step in x adds ln two to ln y. The intercept
+
+F18-06-3
+00:02:37.667 --> 00:02:42.500
+is ln five, the log of the output at x equals zero.
+
+F18-06-4
+00:02:42.500 --> 00:02:47.333
+The line is ln y equals ln five plus x ln two.
+
+F18-06-5
+00:02:47.333 --> 00:02:52.167
+Back in the original coordinates, y is five times two to the
+
+F18-06-6
+00:02:52.167 --> 00:02:57.000
+x. At x equals two that gives twenty.
+
+F18-07-1
+00:03:02.000 --> 00:03:06.333
+Keep the original x list. The second list here already contains the
+
+F18-07-2
+00:03:06.333 --> 00:03:10.667
+natural logs of five, ten and twenty. Run linear regression using x
+
+F18-07-3
+00:03:10.667 --> 00:03:15.000
+and that log list. The slope is about zero point six nine
+
+F18-07-4
+00:03:15.000 --> 00:03:19.333
+three one and the intercept about one point six zero nine four.
+
+F18-07-5
+00:03:19.333 --> 00:03:23.667
+Raise e to the unrounded intercept to recover five. Raise e to
+
+F18-07-6
+00:03:23.667 --> 00:03:28.000
+the slope only if you want the multiplier two.
+
+F18-08-1
+00:03:32.000 --> 00:03:35.667
+For an exponential model, log y. For a power model, log both
+
+F18-08-2
+00:03:35.667 --> 00:03:39.333
+axes. Undo the log on the intercept, then check a prediction in
+
+F18-08-3
+00:03:39.333 --> 00:03:43.000
+the original units.

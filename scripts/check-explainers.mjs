@@ -737,6 +737,33 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(state.marked[1].x,6);assert.equal(state.marked[1].y,7);
 }
 
+// F18: the replay fits transformed readings; the independent Try starts with the raw readings.
+{
+ const lesson=lessons.F18, cfg=lesson.calculator;
+ assert.equal(lesson.calculatorTry.path,cfg.path);
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='F18').codes),[['ai-hl','2.10']]);
+ runInNewContext(read('calculator-skills/linear-regression/model.js'),env,{filename:'linear-regression/model.js'});
+ runInNewContext(read('calculator-skills/log-linearization/model.js'),env,{filename:'log-linearization/model.js'});
+ const reg=env.CT31, log=env.CT34;
+ const request=log.request(new URL(cfg.path,'https://localhost/explainers/').searchParams);
+ assert.equal(request.linked,true);
+ assert.equal(request.data.x.join(','),cfg.x.join(','));
+ assert.equal(request.data.y.map(Math.log).join(','),cfg.y.join(','));
+ assert.equal(cfg.steps.flatMap(step=>step.slice(0,-1)).length,cfg.replay.length);
+ const line=cfg.replay.reduce((s,[,key])=>reg.press(s,key),reg.init(cfg));
+ assert.equal(line.page,'result');
+ assert.equal(line.run.provenance.join(','),'0,1');
+ assert.ok(Math.abs(line.run.m-Math.log(2))<1e-12 && Math.abs(line.run.b-Math.log(5))<1e-12);
+ const result=log.fit(request.data.x,request.data.y);
+ assert.ok(Math.abs(result.a-5)<1e-12 && Math.abs(result.b-2)<1e-12);
+ assert.ok(Math.abs(log.value(result,3)-40)<1e-12);
+ runInNewContext(read('calculator-skills/log-linearization/key-tape.js'),env,{filename:'log-linearization/key-tape.js'});
+ const opened=env.CT34Tape.keys.reduce((s,[,key])=>log.press(s,key==="rparen"?")":key),log.init(request.data));
+ assert.equal(opened.page,'result');
+ assert.equal(opened.run.provenance.join(','),'0,2');
+ assert.equal(log.grade(opened,['5','2','40','extra','inter']),'');
+}
+
 // F17: exact logistic and half-life math and a crossing calculated from the displayed entry.
 {
  const logistic=t=>1200/(1+19*Math.exp(-.4*t)),half=Math.log(19)/.4,decay=t=>80*.5**(t/2);
