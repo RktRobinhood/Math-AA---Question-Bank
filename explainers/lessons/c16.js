@@ -135,84 +135,9 @@ window.QB_EXPLAINERS.lessons.C16={
    ]
   },
   {
-   "id": "C16-05",
-   "at": 108.6,
-   "voiceEnd": 121.3,
-   "name": "Your turn: compare two growth rates",
-   "heading": "Which grows faster?",
-   "mark": "YOUR TURN",
-   "spoken": "Find the limit of natural log x over x as x tends to infinity. Before differentiating, check what happens to each part. Which of the two functions do you expect to grow faster?",
-   "lines": [
-    [
-     "m",
-     "\\lim_{x\\to\\infty}\\dfrac{\\ln x}{x}"
-    ]
-   ],
-   "write": [
-    [
-     2.5,
-     8
-    ]
-   ],
-   "visual": "limit-growth",
-   "diagramEnd": 19
-  },
-  {
-   "id": "C16-06",
-   "at": 131.1,
-   "voiceEnd": 131.1,
-   "name": "Try it yourself",
-   "heading": "Check the form first.",
-   "mark": "PAUSE & SOLVE",
-   "spoken": "",
-   "lines": [
-    [
-     "m",
-     "\\lim_{x\\to\\infty}\\dfrac{\\ln x}{x}"
-    ]
-   ],
-   "write": [
-    [
-     0,
-     1
-    ]
-   ],
-   "challenge": true,
-   "hint": "Both expressions tend to infinity. The derivatives are 1/x and 1."
-  },
-  {
-   "id": "C16-07",
-   "at": 171.1,
-   "voiceEnd": 191.7,
-   "name": "Reveal the derivative ratio",
-   "heading": "The logarithm grows more slowly.",
-   "mark": "SOLUTION",
-   "spoken": "Both natural log x and x increase without bound, so the quotient has the form infinity over infinity. Their derivatives are one over x and one. The new quotient tends to zero. The graph suggests that the denominator wins; the limit of the ratio of derivatives gives the justification.",
-   "lines": [
-    [
-     "m",
-     "\\lim_{x\\to\\infty}\\dfrac{\\ln x}{x}"
-    ],
-    [
-     "m",
-     "\\lim_{x\\to\\infty}\\dfrac{1/x}{1}=\\lim_{x\\to\\infty}\\dfrac1x=0"
-    ]
-   ],
-   "write": [
-    [
-     2.5,
-     5.8
-    ],
-    [
-     8.3,
-     8
-    ]
-   ]
-  },
-  {
    "id": "C16-08",
-   "at": 195.2,
-   "voiceEnd": 220.5,
+   "at": 108.6,
+   "voiceEnd": 133.9,
    "name": "TI-Nspire: check one nearby value",
    "heading": "Check the trend, not the proof.",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -238,6 +163,81 @@ window.QB_EXPLAINERS.lessons.C16={
     ]
    ],
    "calculator": true
+  },
+  {
+   "id": "C16-05",
+   "at": 137.4,
+   "voiceEnd": 150.1,
+   "name": "Your turn: compare two growth rates",
+   "heading": "Which grows faster?",
+   "mark": "YOUR TURN",
+   "spoken": "Find the limit of natural log x over x as x tends to infinity. Before differentiating, check what happens to each part. Which of the two functions do you expect to grow faster?",
+   "lines": [
+    [
+     "m",
+     "\\lim_{x\\to\\infty}\\dfrac{\\ln x}{x}"
+    ]
+   ],
+   "write": [
+    [
+     2.5,
+     8
+    ]
+   ],
+   "visual": "limit-growth",
+   "diagramEnd": 19
+  },
+  {
+   "id": "C16-06",
+   "at": 159.9,
+   "voiceEnd": 159.9,
+   "name": "Try it yourself",
+   "heading": "Check the form first.",
+   "mark": "PAUSE & SOLVE",
+   "spoken": "",
+   "lines": [
+    [
+     "m",
+     "\\lim_{x\\to\\infty}\\dfrac{\\ln x}{x}"
+    ]
+   ],
+   "write": [
+    [
+     0,
+     1
+    ]
+   ],
+   "challenge": true,
+   "hint": "Both expressions tend to infinity. The derivatives are 1/x and 1."
+  },
+  {
+   "id": "C16-07",
+   "at": 199.9,
+   "voiceEnd": 220.5,
+   "name": "Reveal the derivative ratio",
+   "heading": "The logarithm grows more slowly.",
+   "mark": "SOLUTION",
+   "spoken": "Both natural log x and x increase without bound, so the quotient has the form infinity over infinity. Their derivatives are one over x and one. The new quotient tends to zero. The graph suggests that the denominator wins; the limit of the ratio of derivatives gives the justification.",
+   "lines": [
+    [
+     "m",
+     "\\lim_{x\\to\\infty}\\dfrac{\\ln x}{x}"
+    ],
+    [
+     "m",
+     "\\lim_{x\\to\\infty}\\dfrac{1/x}{1}=\\lim_{x\\to\\infty}\\dfrac1x=0"
+    ]
+   ],
+   "write": [
+    [
+     2.5,
+     5.8
+    ],
+    [
+     8.3,
+     8
+    ]
+   ]
   },
   {
    "id": "C16-09",

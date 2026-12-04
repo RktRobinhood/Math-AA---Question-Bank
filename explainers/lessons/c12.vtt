@@ -100,61 +100,61 @@ C12-05-5
 00:02:26.580 --> 00:02:30.800
 is fifty-seven over thirty-two.
 
-C12-06-1
-00:02:40.100 --> 00:02:43.650
-Now try the indefinite integral of four x times cosine of two
-
-C12-06-2
-00:02:43.650 --> 00:02:47.200
-x squared minus one. Decide what to call u. Is its derivative
-
-C12-06-3
-00:02:47.200 --> 00:02:50.750
-already in the question? When you have your answer, differentiate it to
-
-C12-06-4
-00:02:50.750 --> 00:02:54.300
-check.
-
-C12-08-1
-00:03:44.500 --> 00:03:49.080
-Set u to two x squared minus one, so d u is
-
-C12-08-2
-00:03:49.080 --> 00:03:53.660
-four x d x. The remaining integral is cosine u, which gives
-
-C12-08-3
-00:03:53.660 --> 00:03:58.240
-sine u plus C. Change back to x. Differentiating gives cosine of
-
-C12-08-4
-00:03:58.240 --> 00:04:02.820
-the same inside, times four x. That recovers the original integrand, so
-
-C12-08-5
-00:04:02.820 --> 00:04:07.400
-you know the answer works.
-
 C12-09-1
-00:04:13.400 --> 00:04:17.980
+00:02:40.100 --> 00:02:44.680
 Graph the original integrand. Use Analyze Graph, then Integral. Enter zero and
 
 C12-09-2
-00:04:17.980 --> 00:04:22.560
+00:02:44.680 --> 00:02:49.260
 one half. The calculator gives one point seven eight one two five,
 
 C12-09-3
-00:04:22.560 --> 00:04:27.140
+00:02:49.260 --> 00:02:53.840
 which agrees with fifty-seven over thirty-two. The decimal checks the value. If
 
 C12-09-4
-00:04:27.140 --> 00:04:31.720
+00:02:53.840 --> 00:02:58.420
 you are asked for an exact answer or for substitution, still show
 
 C12-09-5
-00:04:31.720 --> 00:04:36.300
+00:02:58.420 --> 00:03:03.000
 the algebra.
+
+C12-06-1
+00:03:06.500 --> 00:03:10.050
+Now try the indefinite integral of four x times cosine of two
+
+C12-06-2
+00:03:10.050 --> 00:03:13.600
+x squared minus one. Decide what to call u. Is its derivative
+
+C12-06-3
+00:03:13.600 --> 00:03:17.150
+already in the question? When you have your answer, differentiate it to
+
+C12-06-4
+00:03:17.150 --> 00:03:20.700
+check.
+
+C12-08-1
+00:04:10.900 --> 00:04:15.480
+Set u to two x squared minus one, so d u is
+
+C12-08-2
+00:04:15.480 --> 00:04:20.060
+four x d x. The remaining integral is cosine u, which gives
+
+C12-08-3
+00:04:20.060 --> 00:04:24.640
+sine u plus C. Change back to x. Differentiating gives cosine of
+
+C12-08-4
+00:04:24.640 --> 00:04:29.220
+the same inside, times four x. That recovers the original integrand, so
+
+C12-08-5
+00:04:29.220 --> 00:04:33.800
+you know the answer works.
 
 C12-10-1
 00:04:39.800 --> 00:04:44.433
