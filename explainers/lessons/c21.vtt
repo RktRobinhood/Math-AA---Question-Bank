@@ -1,0 +1,121 @@
+WEBVTT
+
+C21-01-1
+00:00:00.000 --> 00:00:04.000
+Picture the shaded region turning around the x-axis. A short vertical line
+
+C21-01-2
+00:00:04.000 --> 00:00:08.000
+goes all the way around and fills a disk. Its radius is
+
+C21-01-3
+00:00:08.000 --> 00:00:12.000
+the line’s height. Imagine stacking thin versions of those disks along the
+
+C21-01-4
+00:00:12.000 --> 00:00:16.000
+axis. Their total volume is an integral.
+
+C21-02-1
+00:00:28.500 --> 00:00:32.875
+Each disk has area pi times its radius squared, and thickness d
+
+C21-02-2
+00:00:32.875 --> 00:00:37.250
+x. If the region doesn’t touch the axis, its slice leaves a
+
+C21-02-3
+00:00:37.250 --> 00:00:41.625
+hole. Subtract the inner disk from the outer one. The order matters:
+
+C21-02-4
+00:00:41.625 --> 00:00:46.000
+a difference of squares is not the square of the gap.
+
+C21-03-1
+00:00:54.000 --> 00:00:57.860
+Rotate the region under square root of x, from zero to three,
+
+C21-03-2
+00:00:57.860 --> 00:01:01.720
+around the x-axis. The radius is square root x, so its square
+
+C21-03-3
+00:01:01.720 --> 00:01:05.580
+is x. The lower bound gives zero and the upper bound gives
+
+C21-03-4
+00:01:05.580 --> 00:01:09.440
+nine halves. Multiply by pi to get nine pi over two cubic
+
+C21-03-5
+00:01:09.440 --> 00:01:13.300
+units.
+
+C21-04-1
+00:01:22.500 --> 00:01:26.500
+Now rotate the region under x squared from zero to two about
+
+C21-04-2
+00:01:26.500 --> 00:01:30.500
+the x-axis. Find its volume. Write the radius, square it to find
+
+C21-04-3
+00:01:30.500 --> 00:01:34.500
+the cross-sectional area, then integrate. Don’t confuse the volume with the area
+
+C21-04-4
+00:01:34.500 --> 00:01:38.500
+under the original curve.
+
+C21-06-1
+00:02:27.000 --> 00:02:31.060
+The radius is x squared, so its square is x to the
+
+C21-06-2
+00:02:31.060 --> 00:02:35.120
+fourth. An antiderivative is x to the fifth over five. Substituting two
+
+C21-06-3
+00:02:35.120 --> 00:02:39.180
+and zero gives thirty-two fifths, and pi makes the volume thirty-two pi
+
+C21-06-4
+00:02:39.180 --> 00:02:43.240
+over five. The units are cubic because each disk has an area
+
+C21-06-5
+00:02:43.240 --> 00:02:47.300
+and a thickness.
+
+C21-07-1
+00:02:50.800 --> 00:02:55.060
+Here’s a Graphs check. Plot x to the fourth, not the original
+
+C21-07-2
+00:02:55.060 --> 00:02:59.320
+radius. Choose Analyze Graph, then Integral. Set the lower bound zero and
+
+C21-07-3
+00:02:59.320 --> 00:03:03.580
+upper bound two. The screen gives six point four. Multiply that result
+
+C21-07-4
+00:03:03.580 --> 00:03:07.840
+by pi on Calculator to get the volume, about twenty point one
+
+C21-07-5
+00:03:07.840 --> 00:03:12.100
+cubic units.
+
+C21-08-1
+00:03:16.200 --> 00:03:20.100
+Sketch a cross-section perpendicular to the rotation axis. Use its disk area,
+
+C21-08-2
+00:03:20.100 --> 00:03:24.000
+or subtract the hole if it’s a washer. Then integrate along the
+
+C21-08-3
+00:03:24.000 --> 00:03:27.900
+axis and report cubic units.

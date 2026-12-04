@@ -2,6 +2,11 @@
   "id": "SUP-POLYNOMIAL-ROOTS",
   "title": "Find the real roots of a polynomial",
   "intro": "Find all real solutions of x³ − 7x = 6. Use Polynomial Tools to find the full set of roots, not just one solution.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "7efb72b021d7cf23d2f81b976ed8909a57f0c355dc002c0c144986bc5fb46818",
+    "scriptSha256": "56c5a977241eb07c2bf958eff84055beefb638730b0f12af99ba3e98bbf07a3d"
+  },
   "chapters": [
     {
       "id": "standard",
@@ -33,7 +38,7 @@
       "chapter": "standard",
       "spoken": "We are finding every real solution, not just the first one the calculator sees. Move the six across. The x squared term is missing, so its coefficient is zero.",
       "coach": "Enter the coefficients of x³ + 0x² − 7x − 6 = 0.",
-      "end": 15,
+      "end": 11.881,
       "hold": 4,
       "keys": []
     },
@@ -41,7 +46,7 @@
       "chapter": "menu",
       "spoken": "From Calculator, press Menu. In Algebra choose Polynomial Tools, then Find Roots of a Polynomial.",
       "coach": "Menu → 3 Algebra → 3 Polynomial Tools → 1 Find Roots.",
-      "end": 27,
+      "end": 19.951,
       "hold": 5,
       "keys": [
         {
@@ -74,7 +79,7 @@
       "chapter": "degree",
       "spoken": "The highest power is three, so the degree is three. Keep Roots set to Real for this problem. Press Enter to open the coefficient boxes.",
       "coach": "Degree 3, Roots: Real. Then Enter.",
-      "end": 39,
+      "end": 30.405,
       "hold": 4,
       "keys": [
         {
@@ -95,7 +100,7 @@
       "chapter": "coeffs",
       "spoken": "Enter one, zero, negative seven, negative six. Use the negative key for each negative coefficient. Tab steps from the highest power to the constant.",
       "coach": "a₃ = 1, a₂ = 0, a₁ = −7, a₀ = −6.",
-      "end": 55,
+      "end": 42.269,
       "hold": 10,
       "keys": [
         {
@@ -158,7 +163,7 @@
       "chapter": "solve",
       "spoken": "Press Enter to paste poly Roots. Press Enter again to evaluate it. The list contains all three real solutions: negative two, negative one, and three.",
       "coach": "First Enter pastes the command. Second Enter solves.",
-      "end": 69,
+      "end": 54.648,
       "hold": 5,
       "keys": [
         {
@@ -179,7 +184,7 @@
       "chapter": "check",
       "spoken": "Try three in the original equation. Twenty-seven minus twenty-one is six, so three is a solution. In context, check that each real root is allowed before reporting it.",
       "coach": "Check x = 3: 27 − 21 = 6.",
-      "end": 83,
+      "end": 66.978,
       "hold": 4,
       "keys": []
     }

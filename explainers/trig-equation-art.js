@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const types=['trig-equation-hook','trig-equation-three','trig-equation-two-turns-blank',
-  'trig-equation-two-turns-reveal','trig-equation-four-outside'];
+  'trig-equation-two-turns-reveal','trig-equation-four-outside','trig-interval-buoy-sweep','trig-interval-cosine-check'];
  const blue='#356c84',amber='#a55c19',quiet='#776e69',tau=2*Math.PI;
  function draw(type,image,{svg,trace,clamp,reduced}){
   if(!types.includes(type))return null;
@@ -36,7 +36,21 @@
    queue.push([at,len,{draw:q=>writes.forEach((w,i)=>w.draw(clamp(q*writes.length-i)))}]);
   };
   const poly=(go,a,b)=>path(...Array.from({length:91},(_,i)=>go(a+(b-a)*i/90)));
-  if(type==='trig-equation-hook'||type==='trig-equation-three'){
+  if(type==='trig-interval-buoy-sweep'||type==='trig-interval-cosine-check'){
+   const buoy=type==='trig-interval-buoy-sweep',end=buoy?8:11,left=20,right=204;
+   const low=buoy?7:0,high=buoy?17:6,target=buoy?14:4;
+   const value=x=>buoy?12+4*Math.sin(x):3+2*Math.cos(x);
+   const p=(x,y)=>[left+(right-left)*x/end,105-87*(y-low)/(high-low)];
+   const cross=(buoy?[1,5,13]:[1,5,7]).map(n=>n*Math.PI/(buoy?6:3));
+   cue(0,3,[line(p(0,low),p(end,low),quiet),line(p(0,low),p(0,high),quiet),dash(p(end,low),p(end,high),quiet)]);
+   cue(2,3,[dash(p(0,target),p(end,target),amber,{'data-interval-target':String(target)})]);
+   cue(4,8,[ink(poly(x=>p(x,value(x)),0,end),blue,{'data-interval-model':type})]);
+   labels(3,3,'0',[17,107],quiet);
+   labels(3,3,String(end),[end<10?201:196,107],quiet);
+   labels(4,3,String(target),[target>=10?1:7,p(0,target)[1]-5],amber);
+   cross.forEach((x,i)=>cue(6+i*2.7,3,[circle(p(x,target),2.6,amber,{'data-interval-crossing':String(x)}),
+    dash(p(x,low),p(x,target),quiet)]));
+  }else if(type==='trig-equation-hook'||type==='trig-equation-three'){
    const O=[53,64],r=37,L=113,R=208,spot=u=>[L+(R-L)*u/tau,O[1]-r*Math.sin(u)];
    const lower=[L,spot(Math.PI/6)[1]],one=[L,O[1]-r];
    const base=[circle(O,r,quiet),

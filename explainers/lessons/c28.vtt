@@ -1,0 +1,133 @@
+WEBVTT
+
+C28-01-1
+00:00:00.000 --> 00:00:04.125
+A spring can pass the same point going left or going right.
+
+C28-01-2
+00:00:04.125 --> 00:00:08.250
+Knowing the position alone will not tell us what happens next. We
+
+C28-01-3
+00:00:08.250 --> 00:00:12.375
+need position and velocity. That is why a second-order equation needs two
+
+C28-01-4
+00:00:12.375 --> 00:00:16.500
+initial values.
+
+C28-02-1
+00:00:29.500 --> 00:00:34.650
+Call the velocity v. The first equation says position changes at rate
+
+C28-02-2
+00:00:34.650 --> 00:00:39.800
+v. The second says velocity changes at the given acceleration. For a
+
+C28-02-3
+00:00:39.800 --> 00:00:44.950
+linear equation, read the coefficients into the matrix: no x term in
+
+C28-02-4
+00:00:44.950 --> 00:00:50.100
+the first equation, and negative b and negative a in the second.
+
+C28-03-1
+00:00:56.100 --> 00:01:00.960
+Consider x double prime plus four x prime plus three x equals
+
+C28-03-2
+00:01:00.960 --> 00:01:05.820
+zero. The first equation is x prime equals v, and the second
+
+C28-03-3
+00:01:05.820 --> 00:01:10.680
+is v prime equals negative three x minus four v. The characteristic
+
+C28-03-4
+00:01:10.680 --> 00:01:15.540
+polynomial factors into lambda plus one and lambda plus three. Both eigenvalues
+
+C28-03-5
+00:01:15.540 --> 00:01:20.400
+are negative, so the origin is a sink.
+
+C28-04-1
+00:01:32.100 --> 00:01:37.300
+Start two units from equilibrium with zero velocity. Position is a sum
+
+C28-04-2
+00:01:37.300 --> 00:01:42.500
+of the two decaying exponentials. Differentiate it to find v. At zero
+
+C28-04-3
+00:01:42.500 --> 00:01:47.700
+the coefficients add to two, and negative the first minus three times
+
+C28-04-4
+00:01:47.700 --> 00:01:52.900
+the second equals zero. Solving gives three and negative one.
+
+C28-05-1
+00:02:06.600 --> 00:02:11.267
+Now there is no damping. Acceleration is negative four times position. Start
+
+C28-05-2
+00:02:11.267 --> 00:02:15.933
+from rest at position one. Write the two first-order equations and use
+
+C28-05-3
+00:02:15.933 --> 00:02:20.600
+an Euler step of point one to find the next pair.
+
+C28-07-1
+00:03:04.100 --> 00:03:08.600
+At the old pair, position changes at rate zero and velocity changes
+
+C28-07-2
+00:03:08.600 --> 00:03:13.100
+at rate negative four. Therefore the next position is still one, and
+
+C28-07-3
+00:03:13.100 --> 00:03:17.600
+the next velocity is negative point four. Only after finding both can
+
+C28-07-4
+00:03:17.600 --> 00:03:22.100
+we use the new pair for the next step.
+
+C28-08-1
+00:03:28.500 --> 00:03:33.160
+In a spreadsheet, the next position is old x plus point one
+
+C28-08-2
+00:03:33.160 --> 00:03:37.820
+times old v. The next velocity is old v minus point four
+
+C28-08-3
+00:03:37.820 --> 00:03:42.480
+times old x. In the exact model the path closes. But the
+
+C28-08-4
+00:03:42.480 --> 00:03:47.140
+Euler points slowly spiral out. Try reducing the step size over the
+
+C28-08-5
+00:03:47.140 --> 00:03:51.800
+same time interval: the numerical drift shrinks.
+
+C28-09-1
+00:04:03.000 --> 00:04:07.350
+Introduce velocity to turn a second-order equation into a first-order pair. Check
+
+C28-09-2
+00:04:07.350 --> 00:04:11.700
+both initial values. For exact behaviour, use the system itself. If a
+
+C28-09-3
+00:04:11.700 --> 00:04:16.050
+numerical trajectory shows a surprise, compare steps of different size before interpreting
+
+C28-09-4
+00:04:16.050 --> 00:04:20.400
+it.

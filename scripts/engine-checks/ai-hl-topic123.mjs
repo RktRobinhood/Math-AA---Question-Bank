@@ -557,6 +557,36 @@ export default {
     const extra = Math.min(...pairings.map((pr) => T.sum(pr, ([a, b]) => shortest(a, b))));
     return { a: total, b: odd.length, c: total + extra };
   },
+  "t3-ai-graph-algorithms/chinese-postman-new-road/diagram": (q, T) => {
+    const { edges, length } = q.params;
+    const updated = [...edges, [0, 2, length]];
+    // Search all (station, traversed edge set) states in increasing time, not odd-pair shortest paths.
+    const closed = network => {
+      const bound = 2 * network.reduce((s, edge) => s + edge[2], 0);
+      const all = (1 << network.length) - 1, stride = all + 1;
+      const best = new Int32Array(6 * stride).fill(bound + 1);
+      const bins = Array.from({ length: bound + 1 }, () => []);
+      const neighbours = Array.from({ length: 6 }, () => []);
+      network.forEach(([a, b, w], i) => {const mark=1<<i;neighbours[a].push([b,w,mark]);neighbours[b].push([a,w,mark]);});
+      best[0]=0;bins[0].push(0);
+      for(let time=0;time<=bound;time++)for(const state of bins[time]){
+        if(best[state]!==time)continue;
+        if(state===all)return time;
+        const at=Math.floor(state/stride),mask=state%stride;
+        for(const [to,w,mark] of neighbours[at]){
+          const next=to*stride+(mask|mark),arrival=time+w;
+          if(arrival<best[next]&&arrival<=bound){best[next]=arrival;bins[arrival].push(next);}
+        }
+      }
+      throw Error("The doubled network should provide a closed route.");
+    };
+    const degree = Array(6).fill(0);
+    updated.forEach(([a,b])=>{degree[a]++;degree[b]++;});
+    const odd = degree.flatMap((d,i)=>d%2?String.fromCharCode(65+i):[]).join("");
+    const before=closed(edges),after=closed(updated);
+    T.require(before!==after, "the route-change case is decisive");
+    return { a:before, b:T.option(odd), c:after };
+  },
   "t3-ai-graph-algorithms/tsp-bounds/table": (q, T) => {
     const { upper, mst, lower } = verifyTspBounds(q, T);
     return { a: upper, b: mst, c: lower };

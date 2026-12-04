@@ -1,0 +1,6 @@
+You borrow eight thousand four hundred dollars for three years at six percent nominal annual interest, compounded monthly. You make equal payments at the end of every quarter. Find the payment to the nearest cent.
+From a Calculator page, press Menu, then eight for Finance, then one for Finance Solver.
+Four payments a year for three years gives twelve for N. Enter six for the annual interest rate. Do not divide by twelve; compounds per year handles that. Enter positive eight thousand four hundred for PV: money you receive.
+Leave the payment unknown. Enter zero for FV so the loan will be paid off. Set payments per year to four and compounds per year to twelve. Check that the timing reads END because you pay after each quarter.
+Keep pressing Tab until Pmt is highlighted, then press Enter. The result is negative because it is money leaving you. The repayment is seven hundred seventy dollars and forty-seven cents each quarter.
+That is what you pay for each quarter, not each month. The calculator converted the interest rate to match the payment interval; that is why the payment and compounding settings both mattered.

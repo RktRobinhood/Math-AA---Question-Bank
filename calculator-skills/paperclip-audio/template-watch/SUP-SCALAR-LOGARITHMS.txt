@@ -1,0 +1,5 @@
+A logarithm asks which exponent gives the number. If you see log without a base, use base ten. L N means base e.
+Press Control, then ten to the x. Type ten in the small box, move right, and enter zero point zero one in the argument. Enter gives negative two.
+Use the same template for log base three of fifty. Put three in the base box and fifty in the argument. The result is between three and four, since twenty-seven is below fifty and eighty-one is above it.
+Another way is natural log of fifty divided by natural log of three. Press Control, then e to the x, to get L N. Keep the original argument on top, and the original base below. Both methods agree.
+Keep all the calculator digits until the end. Three point five six is the answer to three significant figures.

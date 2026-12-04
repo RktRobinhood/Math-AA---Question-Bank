@@ -99,5 +99,8 @@
   }
   context.trial.calc.focus();
  }
- window.CalculatorLessonAdapter = Object.freeze({renderWatch, enterTry});
+ window.CalculatorLessonAdapter = Object.freeze({
+  initialMode: new URLSearchParams(location.search).get('mode') === 'try' ? 'try' : 'watch',
+  renderWatch, enterTry
+ });
 })();
