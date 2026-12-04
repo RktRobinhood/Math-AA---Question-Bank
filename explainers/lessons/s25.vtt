@@ -1,0 +1,129 @@
+WEBVTT
+
+S25-01-1
+00:00:00.000 --> 00:00:05.333
+Five students scored fifty, fifty-eight, sixty-two, sixty-six, and seventy-four. A teacher multiplies
+
+S25-01-2
+00:00:05.333 --> 00:00:10.667
+each mark by one point two, then adds five. The average will
+
+S25-01-3
+00:00:10.667 --> 00:00:16.000
+change. But do students also get closer together or farther apart?
+
+S25-02-1
+00:00:22.000 --> 00:00:27.300
+Start with mean sixty-two and standard deviation eight. Multiply every score by
+
+S25-02-2
+00:00:27.300 --> 00:00:32.600
+one point two, then add five. Look at the distance between the
+
+S25-02-3
+00:00:32.600 --> 00:00:37.900
+dots as they stretch. That distance grows by twenty percent. Now every
+
+S25-02-4
+00:00:37.900 --> 00:00:43.200
+dot shifts five units together; the gaps stay the same. The mean
+
+S25-02-5
+00:00:43.200 --> 00:00:48.500
+becomes seventy-nine point four. Standard deviation is nine point six, and squaring
+
+S25-02-6
+00:00:48.500 --> 00:00:53.800
+it gives variance ninety-two point one six. A negative multiplier reverses the
+
+S25-02-7
+00:00:53.800 --> 00:00:59.100
+order, but spread still scales by its absolute value.
+
+S25-03-1
+00:01:08.000 --> 00:01:12.400
+The new mean is a times the old mean plus b. Subtract
+
+S25-03-2
+00:01:12.400 --> 00:01:16.800
+that new mean from a transformed score and the plus b cancels.
+
+S25-03-3
+00:01:16.800 --> 00:01:21.200
+Every distance from the mean is multiplied by the size of a.
+
+S25-03-4
+00:01:21.200 --> 00:01:25.600
+Squaring the distances for variance loses the sign, so variance is multiplied
+
+S25-03-5
+00:01:25.600 --> 00:01:30.000
+by a squared.
+
+S25-04-1
+00:01:41.000 --> 00:01:46.000
+The values list shows the five transformed marks, each entered once. Open
+
+S25-04-2
+00:01:46.000 --> 00:01:51.000
+One-Variable Statistics and leave the frequency as one. Read the mean, seventy-nine
+
+S25-04-3
+00:01:51.000 --> 00:01:56.000
+point four, and sigma x, nine point six. Use the population output
+
+S25-04-4
+00:01:56.000 --> 00:02:01.000
+because these five marks are the entire set being described.
+
+S25-05-1
+00:02:09.000 --> 00:02:13.400
+Now another display gives the same five students a mean of seventy-six
+
+S25-05-2
+00:02:13.400 --> 00:02:17.800
+and a standard deviation of sixteen. A student who scored fifty is
+
+S25-05-3
+00:02:17.800 --> 00:02:22.200
+shown above the student who scored seventy-four. Find a and b. Before
+
+S25-05-4
+00:02:22.200 --> 00:02:26.600
+you choose, ask what the change in spread can tell you, and
+
+S25-05-5
+00:02:26.600 --> 00:02:31.000
+what it cannot.
+
+S25-07-1
+00:03:15.000 --> 00:03:20.200
+The standard deviation doubles, so the multiplier has size two. The order
+
+S25-07-2
+00:03:20.200 --> 00:03:25.400
+reverses, so the multiplier is negative. Use the mean to find the
+
+S25-07-3
+00:03:25.400 --> 00:03:30.600
+shift: seventy-six equals negative two times sixty-two plus b, so b is
+
+S25-07-4
+00:03:30.600 --> 00:03:35.800
+two hundred. Fifty maps to one hundred and seventy-four maps to fifty-two,
+
+S25-07-5
+00:03:35.800 --> 00:03:41.000
+as required.
+
+S25-08-1
+00:03:50.000 --> 00:03:54.933
+Centre and spread tell different stories. Adding a constant shifts the centre
+
+S25-08-2
+00:03:54.933 --> 00:03:59.867
+without changing spread. Multiplying scales the spread by the size of the
+
+S25-08-3
+00:03:59.867 --> 00:04:04.800
+multiplier. Give the standard deviation in the original units.

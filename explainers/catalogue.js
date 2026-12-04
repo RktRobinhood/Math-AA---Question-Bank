@@ -68,6 +68,7 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'S01',title:'Sampling, data types, bias and outliers',topic:'Statistics and Probability',codes:{'aa-sl':'4.1','aa-hl':'4.1','ai-sl':'4.1','ai-hl':'4.1'}},
  {id:'S02',title:'Frequency tables, histograms, cumulative frequency and boxplots',topic:'Statistics and Probability',codes:{'aa-sl':'4.2','aa-hl':'4.2','ai-sl':'4.2','ai-hl':'4.2'}},
  {id:'S03',title:'Centre, spread and transformations',topic:'Statistics and Probability',codes:{'aa-sl':'4.3','aa-hl':'4.3','ai-sl':'4.3','ai-hl':'4.3'}},
+ {id:'S25',title:'How scaling and shifting change data',topic:'Statistics and Probability',codes:{'aa-sl':'4.3','aa-hl':'4.3','ai-sl':'4.3','ai-hl':'4.3'}},
  {id:'S04',title:'Correlation and regression: predicting y from x',topic:'Statistics and Probability',codes:{'aa-sl':'4.4','aa-hl':'4.4','ai-sl':'4.4','ai-hl':'4.4'}},
  {id:'S05',title:'Regression of x on y',topic:'Statistics and Probability',codes:{'aa-sl':'4.10','aa-hl':'4.10'}},
  {id:'S06',title:'Probability with Venn diagrams and trees',topic:'Statistics and Probability',codes:{'aa-sl':['4.5','4.6'],'aa-hl':['4.5','4.6'],'ai-sl':['4.5','4.6'],'ai-hl':['4.5','4.6']}},

@@ -3,9 +3,10 @@
  'use strict';
  const blue='#356c84',purple='#6f5495',muted='#706968',accent='#a55c19';
  const w=[-Math.sqrt(120),-Math.sqrt(40),0,Math.sqrt(40),Math.sqrt(120)];
+ const marks=[50,58,62,66,74];
  const values=w.map(d=>62+d),narrow=w.map(d=>62+d/3);
  function draw(type,image,{svg,trace,clamp,reduced}){
-  if(!['stats-centre-spread','stats-centre-transform','stats-centre-median','stats-centre-summary'].includes(type))return null;
+  if(!['stats-centre-spread','stats-centre-transform','stats-centre-median','stats-centre-summary','stats-marks-transform','stats-marks-summary'].includes(type))return null;
   const drawAt=[],fade=[],move=[];
   image.setAttribute('viewBox','0 0 220 124');
   const line=(x,y,x2,y2,c,a,d)=>{
@@ -41,13 +42,17 @@
     for(const z of [50,60,70,80,90]){
       line(x(z),base,x(z),base+5,muted,3,1);label(x(z),base+19,String(z),muted,4);
     }
-    values.forEach((v,i)=>{
+    const isMarks=type.startsWith('stats-marks-');
+    if(isMarks){
+      label(14,32,'Adjusted',purple,7);label(14,65,'Original',blue,4);
+    }
+    (isMarks?marks:values).forEach((v,i)=>{
       dot(x(v),73,blue,4+i*.3,i,'original');
       move.push([dot(x(v),y,purple,7,i,'transformed'),v]);
     });
   }
   return seconds=>{
-    const t=reduced()||type==='stats-centre-summary'?100:seconds;
+    const t=reduced()||type==='stats-centre-summary'||type==='stats-marks-summary'?100:seconds;
     const k=clamp((t-8)/9),shift=clamp((t-19)/8);
     drawAt.forEach(([a,d,p])=>p.draw(clamp((t-a)/d)));
     fade.forEach(([a,node])=>node.setAttribute('opacity',String(clamp(t-a))));
