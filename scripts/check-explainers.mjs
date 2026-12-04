@@ -1621,3 +1621,55 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.ok(Math.abs(fd(0,3)-6)<1e-8);
  assert.ok(Math.abs(fd(1,3)+4)<1e-8);
 }
+{
+ const C=lessons.C27,row=catalogue.find(r=>r.id==='C27');
+ assert.equal(Object.keys(row.codes).length,1);
+ assert.equal(row.codes['ai-hl'],'5.17');
+ assert.equal(C.beats[6].at-C.beats[5].at,45);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ const f=t=>[Math.exp(t)*Math.cos(2*t),Math.exp(t)*Math.sin(2*t)];
+ const g=t=>[2*Math.exp(-2*t),Math.exp(t)];
+ for(const t of [-1,0,.4,1]){
+  const [x,y]=f(t),[u,v]=g(t);
+  const deriv=(fn,i)=>(fn(t+1e-5)[i]-fn(t-1e-5)[i])/2e-5;
+  assert.ok(Math.abs(deriv(f,0)-(x-2*y))<1e-7);
+  assert.ok(Math.abs(deriv(f,1)-(2*x+y))<1e-7);
+  assert.ok(Math.abs(deriv(g,0)+2*u)<1e-7);
+  assert.ok(Math.abs(deriv(g,1)-v)<1e-7);
+ }
+ const step=([x,y])=>[x-.2*x,y+.1*y];
+ assert.ok(Math.abs(step(step([2,1]))[0]-1.28)<1e-12);
+ assert.ok(Math.abs(step(step([2,1]))[1]-1.21)<1e-12);
+}
+{
+ const C=lessons.C28,row=catalogue.find(r=>r.id==='C28');
+ assert.equal(Object.keys(row.codes).length,1);
+ assert.equal(row.codes['ai-hl'],'5.18');
+ assert.equal(C.beats[6].at-C.beats[5].at,40);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ const f=t=>[3*Math.exp(-t)-Math.exp(-3*t),-3*Math.exp(-t)+3*Math.exp(-3*t)];
+ assert.deepEqual(f(0),[2,0]);
+ for(const t of [0,.5,1,2]){
+  const [x,v]=f(t),a=3*Math.exp(-t)-9*Math.exp(-3*t);
+  assert.ok(Math.abs(a+4*v+3*x)<1e-12);
+ }
+ const step=([x,v],h)=>[x+h*v,v-4*h*x];
+ assert.deepEqual(step([1,0],.1),[1,-.4]);
+ const energy=([x,v])=>x*x+v*v/4;
+ const assess=(h,n)=>energy(Array.from({length:n}).reduce(p=>step(p,h),[1,0]));
+ assert.ok(Math.abs(assess(.1,10)-(1.04)**10)<1e-12);
+ assert.ok(1<assess(.05,20)&&assess(.05,20)<assess(.1,10));
+}
+{
+ const C=lessons.C29,row=catalogue.find(r=>r.id==='C29'),cfg=C.calculator,M=env.ExplainerDensityIntegral;
+ assert.equal(Object.keys(row.codes).length,1);
+ assert.equal(row.codes['aa-hl'],'5.17');
+ assert.equal(C.beats[6].at-C.beats[5].at,45);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ const state=cfg.replay.reduce((s,[,k])=>M.step(s,k),M.initial(cfg));
+ assert.ok(Math.abs(state.result.total-9)<1e-10);
+ assert.equal((state.result.total*Math.PI).toPrecision(3),'28.3');
+ const midpoint=(f,b,n)=>Array.from({length:n},(_,i)=>f(b*(i+.5)/n)).reduce((a,c)=>a+c,0)*b/n;
+ assert.ok(Math.abs(midpoint(y=>5-(1+y*y),2,2000)-16/3)<1e-6);
+ assert.ok(Math.abs(midpoint(y=>25-(1+y*y)**2,2,2000)-544/15)<1e-5);
+}

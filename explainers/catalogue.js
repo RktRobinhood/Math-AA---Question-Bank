@@ -108,6 +108,9 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'C24',title:'Homogeneous differential equations and integrating factors',topic:'Calculus',codes:{'aa-hl':'5.18'}},
  {id:'C25',title:'Maclaurin series: approximating functions with polynomials',topic:'Calculus',codes:{'aa-hl':'5.19'}},
  {id:'C26',title:'Two-dimensional kinematics and vector calculus',topic:'Calculus',codes:{'ai-hl':['5.13','3.12']}},
+ {id:'C27',title:'Coupled differential equations and phase portraits',topic:'Calculus',codes:{'ai-hl':'5.17'}},
+ {id:'C28',title:'Second-order differential equations as coupled systems',topic:'Calculus',codes:{'ai-hl':'5.18'}},
+ {id:'C29',title:'Area and volumes with horizontal slices',topic:'Calculus',codes:{'aa-hl':'5.17'}},
  /* Prior Knowledge release entries */
  {"id":"P01","title":"Number sets and directed numbers","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
  {"id":"P02","title":"Fraction operations and exact values","topic":"Prior Knowledge","priorCode":"P1.2","codes":{}},
