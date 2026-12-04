@@ -1040,6 +1040,32 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(linked.data.freq.join(','),config.freq.join(','));
  assert.deepEqual(Object.values(catalogue.find(c=>c.id==='S03').codes),['4.3','4.3','4.3','4.3']);
 }
+{
+ const lesson=lessons.S25,model=env.CT29;
+ const courses=['aa-sl','aa-hl','ai-sl','ai-hl'];
+ const codes=catalogue.find(r=>r.id==='S25').codes;
+ assert.deepEqual(Object.keys(codes).sort(),[...courses].sort());
+ const x=[50,58,62,66,74], y=x.map(v=>Number((1.2*v+5).toFixed(1)));
+ assert.equal(lesson.calculator.values.join(','),y.join(','));
+ let board=model.create({values:lesson.calculator.values});
+ for(const [,key] of lesson.calculator.replay)board=model.press(board,key);
+ assert.equal(board.page,'result');
+ assert.ok(Math.abs(board.result.mean-79.4)<1e-10);
+ assert.ok(Math.abs(board.result.sd-9.6)<1e-10);
+ for(const course of courses){
+  assert.equal(codes[course],'4.3');
+  const url=new URL(lesson.calculator.pathByCourse[course],'https://localhost/explainers/');
+  const request=model.request(url.searchParams);
+  assert.equal(url.searchParams.get('mode'),'try');
+  assert.equal(url.searchParams.get('course'),course);
+  assert.equal(request.linked,true);
+  assert.equal(request.data.values.join(','),y.join(','));
+  assert.equal(request.data.freq,null);
+ }
+ const falling=x.map(v=>200-2*v), rising=x.map(v=>2*v-48);
+ assert.deepEqual([...falling].reverse(),rising);
+ assert.ok(falling[0]>falling.at(-1)&&rising[0]<rising.at(-1));
+}
 
 {
  const config=lessons.S04.calculator;
