@@ -75,6 +75,14 @@
     }
    });
    dot(110,95,broaden?blue:brown,17);
+  }else if(scene==='diary'){
+   label(110,19,'Study diary',neutral,1);
+   const hours=[[26,blue],[50,blue],[74,blue],[98,blue],[122,blue],[146,blue],[170,purple],[194,purple]];
+   hours.forEach(([x,c],i)=>ink('M'+(x-9)+' 37h18v21h-18z',c,4+i*1.25,1.3));
+   ink('M17 65v5H155v-5',blue,14,3);
+   ink('M161 65v5H203v-5',purple,17,2);
+   label(86,87,'Solo: 6 h',blue,17);
+   label(182,87,'Group: 2 h',purple,19);
   }else if(scene==='summary'){
    label(42,57,'Collect',blue,1);label(110,57,'Fit',purple,5);label(177,57,'Validate',brown,9);
    ink('M68 53H92L87 48M92 53L87 58',neutral,3,2);

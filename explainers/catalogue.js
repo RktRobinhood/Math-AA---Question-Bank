@@ -80,7 +80,7 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'S15',title:'Two-sample t-tests and choosing the test direction',topic:'Statistics and Probability',codes:{'ai-sl':'4.11','ai-hl':'4.11'}},
  {id:'S16',title:'Bayes’ theorem: reversing conditional probability',topic:'Statistics and Probability',codes:{'aa-hl':'4.13'}},
  {id:'S17',title:'Continuous random variables: densities and moments',topic:'Statistics and Probability',codes:{'aa-hl':'4.14'}},
- {id:'S18',title:'Designing valid data collection and assessing regression models',topic:'Statistics and Probability',codes:{'ai-hl':['4.12','4.13']}},
+ {id:'S18',title:'Can we trust our study-hours survey?',topic:'Statistics and Probability',codes:{'ai-hl':'4.12'}},
  {id:'S19',title:'Linear combinations, unbiased estimates and sampling distributions',topic:'Statistics and Probability',codes:{'ai-hl':['4.14','4.15']}},
  {id:'S20',title:'Confidence intervals for a population mean',topic:'Statistics and Probability',codes:{'ai-hl':'4.16'}},
  {id:'S21',title:'Poisson distribution and count models',topic:'Statistics and Probability',codes:{'ai-hl':'4.17'}},
