@@ -123,7 +123,8 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'C28',title:'Second-order differential equations as coupled systems',topic:'Calculus',codes:{'ai-hl':'5.18'}},
  {id:'C29',title:'Area and volumes with horizontal slices',topic:'Calculus',codes:{'aa-hl':'5.17'}},
  /* Prior Knowledge release entries */
- {"id":"P01","title":"Number sets and directed numbers","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
+ {"id":"P01","title":"Directed numbers, signs and order of operations","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
+ {"id":"P27","title":"Number sets: classify the value, not its appearance","topic":"Prior Knowledge","priorCode":"P1.8","codes":{}},
  {"id":"P02","title":"Fraction operations and exact values","topic":"Prior Knowledge","priorCode":"P1.2","codes":{}},
  {"id":"P03","title":"Percentages, discounts and multipliers","topic":"Prior Knowledge","priorCode":"P1.3","codes":{}},
  {"id":"P22","title":"Direct proportion: find one, then scale","topic":"Prior Knowledge","priorCode":"P1.6","codes":{}},
