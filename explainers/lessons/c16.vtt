@@ -1,153 +1,153 @@
 WEBVTT
 
 C16-01-1
-00:00:00.000 --> 00:00:04.600
+00:00:00.000 --> 00:00:04.500
 Complete these three fractions in your head for nonzero x: x over
 
 C16-01-2
-00:00:04.600 --> 00:00:09.200
+00:00:04.500 --> 00:00:09.000
 x, x squared over x, and two x over x. Substituting zero
 
 C16-01-3
-00:00:09.200 --> 00:00:13.800
+00:00:09.000 --> 00:00:13.500
 gives the same indeterminate form in all three, even though their limits
 
 C16-01-4
-00:00:13.800 --> 00:00:18.400
+00:00:13.500 --> 00:00:18.000
 are one, zero and two. The form tells you to investigate the
 
 C16-01-5
-00:00:18.400 --> 00:00:23.000
+00:00:18.000 --> 00:00:22.500
 rates, not what the answer is.
 
 C16-02-1
-00:00:31.000 --> 00:00:35.833
+00:00:28.500 --> 00:00:32.883
 Use this rule for a quotient tending to zero over zero or
 
 C16-02-2
-00:00:35.833 --> 00:00:40.667
+00:00:32.883 --> 00:00:37.267
 infinity over infinity. The functions must be differentiable near the limit point,
 
 C16-02-3
-00:00:40.667 --> 00:00:45.500
+00:00:37.267 --> 00:00:41.650
 and the denominator derivative must not vanish there, away from the limit
 
 C16-02-4
-00:00:45.500 --> 00:00:50.333
+00:00:41.650 --> 00:00:46.033
 point. If the ratio of derivatives has a limit, that gives the
 
 C16-02-5
-00:00:50.333 --> 00:00:55.167
+00:00:46.033 --> 00:00:50.417
 original limit under these conditions. A nonzero number divided by something tending
 
 C16-02-6
-00:00:55.167 --> 00:01:00.000
+00:00:50.417 --> 00:00:54.800
 to zero is not this situation.
 
 C16-03-1
-00:01:09.000 --> 00:01:14.400
+00:00:58.300 --> 00:01:02.740
 Consider e to the two x minus one minus two x, divided
 
 C16-03-2
-00:01:14.400 --> 00:01:19.800
+00:01:02.740 --> 00:01:07.180
 by x squared, as x tends to zero. Both parts tend to
 
 C16-03-3
-00:01:19.800 --> 00:01:25.200
+00:01:07.180 --> 00:01:11.620
 zero. Differentiate the numerator and denominator separately, without using the quotient rule.
 
 C16-03-4
-00:01:25.200 --> 00:01:30.600
+00:01:11.620 --> 00:01:16.060
 The new numerator is two e to the two x minus two,
 
 C16-03-5
-00:01:30.600 --> 00:01:36.000
+00:01:16.060 --> 00:01:20.500
 and the denominator is two x.
 
 C16-04-1
-00:01:46.000 --> 00:01:50.600
+00:01:26.000 --> 00:01:29.820
 The new ratio still tends to the form zero over zero, so
 
 C16-04-2
-00:01:50.600 --> 00:01:55.200
+00:01:29.820 --> 00:01:33.640
 the rule can apply again. Differentiate each part once more. We now
 
 C16-04-3
-00:01:55.200 --> 00:01:59.800
+00:01:33.640 --> 00:01:37.460
 have four e to the two x over two. This time substitution
 
 C16-04-4
-00:01:59.800 --> 00:02:04.400
+00:01:37.460 --> 00:01:41.280
 works and gives two. Stop as soon as the new limit can
 
 C16-04-5
-00:02:04.400 --> 00:02:09.000
+00:01:41.280 --> 00:01:45.100
 be evaluated.
 
 C16-05-1
-00:02:21.000 --> 00:02:28.000
+00:01:48.600 --> 00:01:52.833
 Find the limit of natural log x over x as x tends
 
 C16-05-2
-00:02:28.000 --> 00:02:35.000
+00:01:52.833 --> 00:01:57.067
 to infinity. Before differentiating, check what happens to each part. Which of
 
 C16-05-3
-00:02:35.000 --> 00:02:42.000
+00:01:57.067 --> 00:02:01.300
 the two functions do you expect to grow faster?
 
 C16-07-1
-00:03:30.000 --> 00:03:35.200
+00:02:51.100 --> 00:02:55.220
 Both natural log x and x increase without bound, so the quotient
 
 C16-07-2
-00:03:35.200 --> 00:03:40.400
+00:02:55.220 --> 00:02:59.340
 has the form infinity over infinity. Their derivatives are one over x
 
 C16-07-3
-00:03:40.400 --> 00:03:45.600
+00:02:59.340 --> 00:03:03.460
 and one. The new quotient tends to zero. The graph suggests that
 
 C16-07-4
-00:03:45.600 --> 00:03:50.800
+00:03:03.460 --> 00:03:07.580
 the denominator wins; the limit of the ratio of derivatives gives the
 
 C16-07-5
-00:03:50.800 --> 00:03:56.000
+00:03:07.580 --> 00:03:11.700
 justification.
 
 C16-08-1
-00:04:04.000 --> 00:04:08.333
+00:03:15.200 --> 00:03:19.417
 For a numerical check, enter the original exponential quotient at x equals
 
 C16-08-2
-00:04:08.333 --> 00:04:12.667
+00:03:19.417 --> 00:03:23.633
 point zero one. The display gives about two point zero one three.
 
 C16-08-3
-00:04:12.667 --> 00:04:17.000
+00:03:23.633 --> 00:03:27.850
 On the other side, at negative point zero one, it gives about
 
 C16-08-4
-00:04:17.000 --> 00:04:21.333
+00:03:27.850 --> 00:03:32.067
 one point nine eight seven. If x is extremely small, subtracting nearly
 
 C16-08-5
-00:04:21.333 --> 00:04:25.667
+00:03:32.067 --> 00:03:36.283
 equal numbers can lose precision. Use the analytic limit for your final
 
 C16-08-6
-00:04:25.667 --> 00:04:30.000
+00:03:36.283 --> 00:03:40.500
 answer.
 
 C16-09-1
-00:04:42.000 --> 00:04:50.000
+00:03:44.000 --> 00:03:48.433
 First check the indeterminate form and the rule’s conditions. Differentiate numerator and
 
 C16-09-2
-00:04:50.000 --> 00:04:58.000
+00:03:48.433 --> 00:03:52.867
 denominator separately. Check the form of the new ratio. Stop as soon
 
 C16-09-3
-00:04:58.000 --> 00:05:06.000
+00:03:52.867 --> 00:03:57.300
 as you can evaluate its limit directly.
