@@ -1,0 +1,6 @@
+Twelve independent items are checked. The usual chance of a pass is one quarter. We want evidence of an increase, so only high counts can make us reject. Set five percent as the significance limit.
+Try six as the first rejection count. On the Calculator page open Probability, Distributions, then Binomial C D F. Use twelve trials, the null chance zero point two five, and the inclusive bounds six to twelve.
+Five point four four percent is above our limit. Six is too early. Try starting at seven, keeping the null chance and the upper bound unchanged.
+Now the tail is about one point four three percent. Start the rejection region at seven. The next lower count failed, so seven is the first acceptable cutoff. This null tail is the actual chance of a Type One error, not five percent.
+What if the real pass chance were zero point five five? A Type Two error means the test misses the increase. Keep the same cutoff, switch the success probability, and count from zero to six: the counts where we do not reject.
+That gives beta about zero point four seven three. Power is one minus beta, about zero point five two seven. The sample size and rejection rule stayed the same. We changed only the probability model and the event.

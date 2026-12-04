@@ -53,7 +53,8 @@
     'scalar-logarithms/index.html':{...both('1.5 1.7','1.5'),...hl('ai','1.5 1.9')},
     'polynomial-roots/index.html':both('2.7','1.8'),
     'numerical-first-derivative/index.html':{...analysis('5.6'),...hl('ai','5.9')},
-    'second-derivative/index.html':{...analysis('5.7 5.8'),...hl('ai','5.10')}
+    'second-derivative/index.html':{...analysis('5.7 5.8'),...hl('ai','5.10')},
+    'binomial-critical-region/index.html':hl('ai','4.18')
   };
   window.CALCULATOR_CATALOGUE_SYLLABUS={skills,routes};
 })();

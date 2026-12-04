@@ -1,5 +1,5 @@
 (() => {
- const replay=(p,lo,hi,event,k,times)=>{
+ const replay=(p,lo,hi,times)=>{
   const digits=String(p).split('').map(x=>x==='.'?'dot':x);
   const groups=[
    [['menu','5','5','e'],'Open Binomial Cdf.'],
@@ -12,12 +12,12 @@
   return {kind:'binomial-distribution',cdf:true,
    replay:groups.flatMap(([keys])=>keys).map((key,i)=>[times[i],key]),
    steps:groups.map(([keys,tip])=>[...keys.map(k=>labels[k]??k),tip]),
-   path:'../calculator-skills/binomial/index.html?mode=try&n=10&p='+p+'&event='+event+'&k='+k};
+   path:'../calculator-skills/binomial-critical-region/index.html?mode=try&course=ai-hl'};
  };
  window.QB_EXPLAINERS.lessons.S22={
   title:'Critical regions, Type I and Type II errors, and power',duration: 261,board:'pen',
   audio: {status:'ready', clipDirectory:'audio/s22/', clips:{'S22-01':'S22-01.mp3','S22-02':'S22-02.mp3','S22-03':'S22-03.mp3','S22-04':'S22-04.mp3','S22-06':'S22-06.mp3','S22-07':'S22-07.mp3','S22-08':'S22-08.mp3','S22-09':'S22-09.mp3'}},
-  calculators:{alpha:replay(0.2,5,10,'ge',5,[2.5,2.6,2.7,2.8,3.5,3.9,4.3,4.7,4.8,5,5.9,7.3,7.5,7.8,8.1,9.2,12.5]),beta:replay(0.5,0,4,'le',4,[2.5,2.6,2.7,2.8,3,3.6,4.3,4.9,5.1,5.3,5.9,7,7.5,7.9,8.4,8.9])},
+  calculators:{alpha:replay(0.2,5,10,[2.5,2.6,2.7,2.8,3.5,3.9,4.3,4.7,4.8,5,5.9,7.3,7.5,7.8,8.1,9.2,12.5]),beta:replay(0.5,0,4,[2.5,2.6,2.7,2.8,3,3.6,4.3,4.9,5.1,5.3,5.9,7,7.5,7.9,8.4,8.9])},
   beats:[
    {id:'S22-01',at:0,voiceEnd:19.8,name:'One cutoff, two ways to get it wrong',heading:'How sensitive should the alarm be?',mark:'HOOK',
     visual:'stats-critical-overlay',diagramEnd:24,lines:[],write:[],
