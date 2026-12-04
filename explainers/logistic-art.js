@@ -1,7 +1,7 @@
 /* True model curves and transformed coordinates, traced on the shared pen board. */
 (() => {
  'use strict';
- const types=['logistic-lake','logistic-model-shapes','logistic-power-line','logistic-try','logistic-reveal','logistic-summary','linearising-power-opener','linearising-exponential-reveal','half-life-marker','half-life-target','logarithmic-score','logarithmic-score-target'];
+ const types=['logistic-lake','logistic-model-shapes','logistic-power-line','logistic-try','logistic-reveal','logistic-summary','linearising-power-opener','linearising-exponential-reveal','half-life-marker','half-life-target','logarithmic-score','logarithmic-score-target','logistic-pond-opener','logistic-pond-target'];
  function draw(type,image,{svg,trace,clamp,reduced}){
   if(!types.includes(type))return null;
   image.setAttribute('viewBox','0 0 220 124');
@@ -44,6 +44,19 @@
    const power=grid(158,12,55,40,0,4,0,22),loglog=grid(158,72,55,40,0,1.4,0,5);
    cue(16,4,[...power.axes(),power.curve(0,4,x=>.65*x**2.5,amber)]);
    cue(20,4,[ink('M186 55v13m-3-4 3 4 3-4',amber),...loglog.axes(),loglog.curve(0,1.4,x=>Math.log(.65)+2.5*x,blue)]);
+  }else if(type==='logistic-pond-opener'||type==='logistic-pond-target'){
+   const target=type==='logistic-pond-target',pond=t=>500/(1+4*Math.exp(-.5*t)),hit=2*Math.log(4);
+   const g=grid(target?22:86,12,target?175:113,91,0,14,0,550);
+   const label=(x,y,t)=>{const a=svg('text',{x,y,fill:'currentColor','font-size':'10','text-anchor':'middle'});a.textContent=t;image.append(a);};
+   label(207,115,'t');label(target?18:82,11,'P');
+   if(!target){
+    cue(0,5,[ink('M7 34Q24 29 42 35T72 33Q70 79 56 94Q35 105 13 83Z',blue)]);
+    cue(5,6,[fish(22,51),fish(44,70),fish(26,81),fish(50,53)]);
+   }
+   cue(0,4,g.axes());
+   cue(4,9,[g.curve(0,14,pond,blue),g.point(0,100)]);
+   cue(14,7,[g.dashed(0,500,14,500,{'data-pond-capacity':'500'})]);
+   if(target)cue(21,8,[g.dashed(0,250,hit,250),g.dashed(hit,0,hit,250),g.point(hit,250,{'data-pond-crossing':String(hit)})]);
   }else if(type==='logarithmic-score'||type==='logarithmic-score-target'){
    const target=type==='logarithmic-score-target',s=t=>(target?25:22)+(target?8:6)*Math.log(t);
    const g=grid(19,10,177,89,1,8,20,45);

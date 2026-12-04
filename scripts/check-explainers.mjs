@@ -795,14 +795,20 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(log.grade(opened,['5','2','40','extra','inter']),'');
 }
 
-// F17: exact logistic and half-life math and a crossing calculated from the displayed entry.
+// F17: two logistic models with consistent teaching examples and native replay.
 {
- const logistic=t=>1200/(1+19*Math.exp(-.4*t)),half=Math.log(19)/.4,decay=t=>80*.5**(t/2);
+ const logistic=t=>1200/(1+19*Math.exp(-.4*t)),half=Math.log(19)/.4;
+ const pond=t=>500/(1+4*Math.exp(-.5*t)),pondHalf=2*Math.log(4);
+ assert.equal(pond(0),100);assert.equal(pond(pondHalf),250);
+ assert.ok(pondHalf>2&&pondHalf<3&&pond(30)<500);
  assert.equal(logistic(0),60);assert.equal(logistic(half),600);assert.ok(half>7&&half<8&&logistic(10)>600);
- assert.ok(logistic(30)<1200&&logistic(50)>1199.999);assert.deepEqual([decay(0),decay(2),decay(4)],[80,40,20]);
- for(const x of [.1,1,2.7,30])assert.ok(Math.abs(Math.log(Math.exp(1.2)*x**2.5)-(1.2+2.5*Math.log(x)))<1e-12);
+ assert.ok(logistic(30)<1200&&logistic(50)>1199.999);
  const lesson=lessons.F17,code=catalogue.find(c=>c.id==='F17').codes;
- assert.deepEqual(Object.keys(code),['ai-hl']);assert.equal(String(code['ai-hl']),'2.9,2.10');
+ assert.deepEqual(Object.entries(code),[['ai-hl','2.9']]);
+ assert.equal(lesson.audio.status,'partial');
+ assert.deepEqual(Object.keys(lesson.audio.clips),['F17-04','F17-06']);
+ assert.equal(lesson.calculator.related,undefined);
+ assert.ok(lesson.beats.some(b=>b.visual==='logistic-pond-target'));
  assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'F17-05');
  assert.equal(lesson.beats.find(b=>b.challenge).id,'F17-05');
  const config=lesson.calculator;
