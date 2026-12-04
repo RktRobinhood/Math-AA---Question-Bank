@@ -15,7 +15,7 @@ const queue=[];
 for(const row of catalogue){
  if(include.length&&!include.includes(row.id))continue;
  const lesson=lessons[row.id], {audio}=lesson;
- if(audio.status!=='pending')continue;
+ if(!['pending','partial'].includes(audio.status))continue;
  if(!/^audio\/[a-z]\d+\/$/.test(audio.clipDirectory))throw Error('Unexpected audio directory for '+row.id);
  const cued=[];
  const silent=[];

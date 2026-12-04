@@ -18,7 +18,7 @@
  function active(){return Math.max(0,lesson.beats.findLastIndex(b=>b.at<=t));}
  function math(n,src){window.katex.render(src,n,{throwOnError:true,strict:'error'});}
  function setAudio(beat){
-   const src=lesson.audio.status==='ready'&&lesson.audio.clips[beat.id];
+   const src=['ready','partial'].includes(lesson.audio.status)&&lesson.audio.clips[beat.id];
    if(!src){audio.pause();audio.removeAttribute('src');return;}
    const uri=lesson.audio.clipDirectory+src;
    if(audio.getAttribute('src')!==uri)audio.src=uri;
