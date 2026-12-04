@@ -1,11 +1,20 @@
 window.QB_EXPLAINERS.lessons.C29={
  "title": "Area and volumes with horizontal slices",
- "duration": 353,
+ "duration": 246.2,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c29/",
-  "clips": {}
+  "clips": {
+   "C29-01": "C29-01.mp3",
+   "C29-02": "C29-02.mp3",
+   "C29-03": "C29-03.mp3",
+   "C29-04": "C29-04.mp3",
+   "C29-05": "C29-05.mp3",
+   "C29-07": "C29-07.mp3",
+   "C29-08": "C29-08.mp3",
+   "C29-09": "C29-09.mp3"
+  }
  },
  "calculator": {
   "kind": "density-integral",
@@ -16,31 +25,31 @@ window.QB_EXPLAINERS.lessons.C29={
   ],
   "replay": [
    [
-    2,
+    7.2,
     "menu"
    ],
    [
-    4,
+    7.6,
     "6"
    ],
    [
-    6,
+    7.8,
     "6"
    ],
    [
-    8,
+    8.1,
     "0"
    ],
    [
-    10,
+    8.4,
     "enter"
    ],
    [
-    12,
+    8.8,
     "3"
    ],
    [
-    14,
+    10.1,
     "enter"
    ]
   ],
@@ -70,7 +79,7 @@ window.QB_EXPLAINERS.lessons.C29={
   {
    "id": "C29-01",
    "at": 0,
-   "voiceEnd": 25,
+   "voiceEnd": 16,
    "name": "Turn the slice sideways",
    "heading": "Slice across the vertical axis",
    "mark": "HOOK",
@@ -82,8 +91,8 @@ window.QB_EXPLAINERS.lessons.C29={
   },
   {
    "id": "C29-02",
-   "at": 34,
-   "voiceEnd": 66,
+   "at": 29.5,
+   "voiceEnd": 46.3,
    "name": "Measure widths and radii",
    "heading": "Right minus left for area",
    "mark": "METHOD",
@@ -100,19 +109,19 @@ window.QB_EXPLAINERS.lessons.C29={
    ],
    "write": [
     [
-     1,
-     10
+     2.5,
+     6
     ],
     [
-     16,
+     8.5,
      12
     ]
    ]
   },
   {
    "id": "C29-03",
-   "at": 76,
-   "voiceEnd": 106,
+   "at": 53.5,
+   "voiceEnd": 68,
    "name": "Worked example: area",
    "heading": "Find the width at height y",
    "mark": "WORKED EXAMPLE",
@@ -129,19 +138,19 @@ window.QB_EXPLAINERS.lessons.C29={
    ],
    "write": [
     [
-     1,
-     10
+     2.5,
+     6.1
     ],
     [
-     15,
+     8.6,
      11
     ]
    ]
   },
   {
    "id": "C29-04",
-   "at": 117,
-   "voiceEnd": 154,
+   "at": 76.6,
+   "voiceEnd": 98.2,
    "name": "Worked example: volume",
    "heading": "Square each radius before subtracting",
    "mark": "WORKED EXAMPLE",
@@ -166,27 +175,27 @@ window.QB_EXPLAINERS.lessons.C29={
    ],
    "write": [
     [
-     1,
+     4.2,
+     4.7
+    ],
+    [
+     8.9,
+     5.4
+    ],
+    [
+     14.3,
      6
     ],
     [
-     9,
-     9
-    ],
-    [
-     20,
-     10
-    ],
-    [
-     33,
+     20.3,
      7
     ]
    ]
   },
   {
    "id": "C29-05",
-   "at": 170,
-   "voiceEnd": 186,
+   "at": 107.4,
+   "voiceEnd": 121.4,
    "name": "Your turn: does the slice have a hole?",
    "heading": "Rotate about the y-axis",
    "mark": "YOUR TURN",
@@ -199,15 +208,15 @@ window.QB_EXPLAINERS.lessons.C29={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ]
    ]
   },
   {
    "id": "C29-06",
-   "at": 195,
-   "voiceEnd": 195,
+   "at": 124.9,
+   "voiceEnd": 124.9,
    "name": "Think",
    "heading": "Square the outer radius",
    "mark": "PAUSE & SOLVE",
@@ -229,8 +238,8 @@ window.QB_EXPLAINERS.lessons.C29={
   },
   {
    "id": "C29-07",
-   "at": 240,
-   "voiceEnd": 270,
+   "at": 169.9,
+   "voiceEnd": 187.8,
    "name": "Reveal: fill the whole disk",
    "heading": "No hole means inner radius zero",
    "mark": "SOLUTION",
@@ -251,15 +260,15 @@ window.QB_EXPLAINERS.lessons.C29={
    ],
    "write": [
     [
-     1,
-     6
+     2.5,
+     3.8
     ],
     [
-     10,
-     8
+     6.3,
+     4.8
     ],
     [
-     21,
+     11.1,
      9
     ]
    ],
@@ -268,8 +277,8 @@ window.QB_EXPLAINERS.lessons.C29={
   },
   {
    "id": "C29-08",
-   "at": 282,
-   "voiceEnd": 310,
+   "at": 201.4,
+   "voiceEnd": 221.9,
    "name": "TI-Nspire: check the integral",
    "heading": "The variable name can change",
    "mark": "TI-NSPIRE GRAPHS",
@@ -280,8 +289,8 @@ window.QB_EXPLAINERS.lessons.C29={
   },
   {
    "id": "C29-09",
-   "at": 322,
-   "voiceEnd": 341,
+   "at": 225.4,
+   "voiceEnd": 241.2,
    "name": "Recap: start from your sketch",
    "heading": "The bounds are heights",
    "mark": "RECAP",
@@ -298,11 +307,11 @@ window.QB_EXPLAINERS.lessons.C29={
    ],
    "write": [
     [
-     1,
-     8
+     4.6,
+     5.7
     ],
     [
-     12,
+     10.3,
      7
     ]
    ]

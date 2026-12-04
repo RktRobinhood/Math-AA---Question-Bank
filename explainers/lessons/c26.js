@@ -1,18 +1,27 @@
 window.QB_EXPLAINERS.lessons.C26={
  "title": "Two-dimensional kinematics and vector calculus",
- "duration": 345,
+ "duration": 243.4,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c26/",
-  "clips": {}
+  "clips": {
+   "C26-01": "C26-01.mp3",
+   "C26-02": "C26-02.mp3",
+   "C26-03": "C26-03.mp3",
+   "C26-04": "C26-04.mp3",
+   "C26-05": "C26-05.mp3",
+   "C26-07": "C26-07.mp3",
+   "C26-08": "C26-08.mp3",
+   "C26-09": "C26-09.mp3"
+  }
  },
  "calculator": {
   "kind": "number",
   "initialEntry": "sqrt(6^2+(-4)^2)",
   "replay": [
    [
-    8,
+    9.1,
     "enter"
    ]
   ],
@@ -28,7 +37,7 @@ window.QB_EXPLAINERS.lessons.C26={
   {
    "id": "C26-01",
    "at": 0,
-   "voiceEnd": 25,
+   "voiceEnd": 14.4,
    "name": "Speed and direction",
    "heading": "Follow the tangent arrow",
    "mark": "HOOK",
@@ -40,8 +49,8 @@ window.QB_EXPLAINERS.lessons.C26={
   },
   {
    "id": "C26-02",
-   "at": 34,
-   "voiceEnd": 68,
+   "at": 29.5,
+   "voiceEnd": 43,
    "name": "Differentiate the components",
    "heading": "Position, velocity, acceleration",
    "mark": "METHOD",
@@ -62,23 +71,23 @@ window.QB_EXPLAINERS.lessons.C26={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     12,
-     8
+     7.3,
+     4.8
     ],
     [
-     24,
+     12.1,
      8
     ]
    ]
   },
   {
    "id": "C26-03",
-   "at": 80,
-   "voiceEnd": 115,
+   "at": 53.1,
+   "voiceEnd": 78.2,
    "name": "Travelled distance and displacement",
    "heading": "Direction matters for displacement",
    "mark": "METHOD",
@@ -103,27 +112,27 @@ window.QB_EXPLAINERS.lessons.C26={
    ],
    "write": [
     [
-     1,
-     6
+     2.5,
+     3.6
     ],
     [
-     9,
-     8
+     6.1,
+     4.8
     ],
     [
-     19,
-     8
+     10.9,
+     4.8
     ],
     [
-     29,
+     15.7,
      7
     ]
    ]
   },
   {
    "id": "C26-04",
-   "at": 125,
-   "voiceEnd": 162,
+   "at": 81.7,
+   "voiceEnd": 103.2,
    "name": "Worked example: elliptical motion",
    "heading": "The tangent points up and left",
    "mark": "WORKED EXAMPLE",
@@ -140,11 +149,11 @@ window.QB_EXPLAINERS.lessons.C26={
    ],
    "write": [
     [
-     1,
-     12
+     2.5,
+     8
     ],
     [
-     21,
+     10.5,
      13
     ]
    ],
@@ -153,8 +162,8 @@ window.QB_EXPLAINERS.lessons.C26={
   },
   {
    "id": "C26-05",
-   "at": 172,
-   "voiceEnd": 187,
+   "at": 116.2,
+   "voiceEnd": 129.6,
    "name": "Your turn: a different path",
    "heading": "Find velocity, acceleration and speed",
    "mark": "YOUR TURN",
@@ -167,15 +176,15 @@ window.QB_EXPLAINERS.lessons.C26={
    ],
    "write": [
     [
-     1,
+     2.5,
      9
     ]
    ]
   },
   {
    "id": "C26-06",
-   "at": 196,
-   "voiceEnd": 196,
+   "at": 133.1,
+   "voiceEnd": 133.1,
    "name": "Think",
    "heading": "Differentiate before substituting",
    "mark": "PAUSE & SOLVE",
@@ -197,8 +206,8 @@ window.QB_EXPLAINERS.lessons.C26={
   },
   {
    "id": "C26-07",
-   "at": 236,
-   "voiceEnd": 267,
+   "at": 173.1,
+   "voiceEnd": 193.3,
    "name": "Reveal: right and down",
    "heading": "A negative component is not a negative speed",
    "mark": "SOLUTION",
@@ -215,11 +224,11 @@ window.QB_EXPLAINERS.lessons.C26={
    ],
    "write": [
     [
-     1,
-     11
+     2.5,
+     6.6
     ],
     [
-     17,
+     9.1,
      12
     ]
    ],
@@ -228,8 +237,8 @@ window.QB_EXPLAINERS.lessons.C26={
   },
   {
    "id": "C26-08",
-   "at": 278,
-   "voiceEnd": 300,
+   "at": 204.6,
+   "voiceEnd": 219.1,
    "name": "TI-Nspire: evaluate speed",
    "heading": "Keep the negative term in brackets",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -240,8 +249,8 @@ window.QB_EXPLAINERS.lessons.C26={
   },
   {
    "id": "C26-09",
-   "at": 311,
-   "voiceEnd": 333,
+   "at": 222.6,
+   "voiceEnd": 239.2,
    "name": "Recap: keep direction and units",
    "heading": "Velocity is a vector. Speed is a length.",
    "mark": "RECAP",
@@ -258,11 +267,11 @@ window.QB_EXPLAINERS.lessons.C26={
    ],
    "write": [
     [
-     3,
-     8
+     2.5,
+     7.8
     ],
     [
-     13,
+     10.3,
      7
     ]
    ]

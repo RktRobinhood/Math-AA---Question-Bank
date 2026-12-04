@@ -1,11 +1,20 @@
 window.QB_EXPLAINERS.lessons.C24={
  "title": "Homogeneous differential equations and integrating factors",
- "duration": 370,
+ "duration": 248.6,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c24/",
-  "clips": {}
+  "clips": {
+   "C24-01": "C24-01.mp3",
+   "C24-02": "C24-02.mp3",
+   "C24-03": "C24-03.mp3",
+   "C24-04": "C24-04.mp3",
+   "C24-05": "C24-05.mp3",
+   "C24-07": "C24-07.mp3",
+   "C24-08": "C24-08.mp3",
+   "C24-09": "C24-09.mp3"
+  }
  },
  "calculator": {
   "kind": "trace",
@@ -22,63 +31,63 @@ window.QB_EXPLAINERS.lessons.C24={
     "4"
    ],
    [
-    2.9,
+    2.7,
     "minus"
    ],
    [
-    3.3,
+    2.9,
     "3"
    ],
    [
-    3.7,
+    3.1,
     "mul"
    ],
    [
-    4.1,
+    3.3,
     "exp"
    ],
    [
-    4.5,
+    3.5,
     "neg"
    ],
    [
-    4.9,
+    3.9,
     "3"
    ],
    [
-    5.3,
+    4.3,
     "mul"
    ],
    [
-    5.7,
+    4.7,
     "x"
    ],
    [
-    6.1,
+    5.2,
     "rparen"
    ],
    [
-    6.5,
+    5.6,
     "enter"
    ],
    [
-    11,
+    6.5,
     "menu"
    ],
    [
-    11.8,
+    6.8,
     "5"
    ],
    [
-    12.6,
+    7.2,
     "1"
    ],
    [
-    17,
+    7.9,
     "0"
    ],
    [
-    18,
+    9.1,
     "enter"
    ]
   ],
@@ -115,7 +124,7 @@ window.QB_EXPLAINERS.lessons.C24={
   {
    "id": "C24-01",
    "at": 0,
-   "voiceEnd": 24,
+   "voiceEnd": 19,
    "name": "Change the shape of the equation",
    "heading": "Two shapes, two first moves",
    "mark": "HOOK",
@@ -132,11 +141,11 @@ window.QB_EXPLAINERS.lessons.C24={
    ],
    "write": [
     [
-     5,
+     2.5,
      9
     ],
     [
-     17,
+     12,
      9
     ]
    ],
@@ -145,8 +154,8 @@ window.QB_EXPLAINERS.lessons.C24={
   },
   {
    "id": "C24-02",
-   "at": 37,
-   "voiceEnd": 71,
+   "at": 29.5,
+   "voiceEnd": 49.2,
    "name": "The ratio substitution",
    "heading": "Give the ratio a name",
    "mark": "METHOD",
@@ -167,23 +176,23 @@ window.QB_EXPLAINERS.lessons.C24={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     11,
-     7
+     7.3,
+     4.2
     ],
     [
-     24,
+     11.5,
      8
     ]
    ]
   },
   {
    "id": "C24-03",
-   "at": 80,
-   "voiceEnd": 115,
+   "at": 52.7,
+   "voiceEnd": 76.4,
    "name": "Worked example: substitute the ratio",
    "heading": "The v terms cancel",
    "mark": "WORKED EXAMPLE",
@@ -208,27 +217,27 @@ window.QB_EXPLAINERS.lessons.C24={
    ],
    "write": [
     [
-     1,
+     2.5,
+     3.6
+    ],
+    [
+     6.1,
      6
     ],
     [
-     9,
-     7
+     12.1,
+     6
     ],
     [
-     18,
-     10
-    ],
-    [
-     30,
+     18.1,
      7
     ]
    ]
   },
   {
    "id": "C24-04",
-   "at": 126,
-   "voiceEnd": 161,
+   "at": 81.3,
+   "voiceEnd": 101.4,
    "name": "The integrating factor",
    "heading": "Make a product derivative",
    "mark": "METHOD",
@@ -253,27 +262,27 @@ window.QB_EXPLAINERS.lessons.C24={
    ],
    "write": [
     [
-     1,
+     2.5,
+     3.6
+    ],
+    [
+     6.1,
      6
     ],
     [
-     9,
-     9
+     12.1,
+     4.8
     ],
     [
-     20,
-     8
-    ],
-    [
-     30,
+     16.9,
      7
     ]
    ]
   },
   {
    "id": "C24-05",
-   "at": 172,
-   "voiceEnd": 187,
+   "at": 108.7,
+   "voiceEnd": 122.6,
    "name": "Your turn: choose the factor",
    "heading": "Find the solution through (0, 1)",
    "mark": "YOUR TURN",
@@ -286,15 +295,15 @@ window.QB_EXPLAINERS.lessons.C24={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ]
    ]
   },
   {
    "id": "C24-06",
-   "at": 196,
-   "voiceEnd": 196,
+   "at": 126.1,
+   "voiceEnd": 126.1,
    "name": "Think",
    "heading": "Turn the left side into one derivative",
    "mark": "PAUSE & SOLVE",
@@ -316,8 +325,8 @@ window.QB_EXPLAINERS.lessons.C24={
   },
   {
    "id": "C24-07",
-   "at": 241,
-   "voiceEnd": 284,
+   "at": 171.1,
+   "voiceEnd": 193.5,
    "name": "Reveal: integrate, divide, check",
    "heading": "Now use the initial value",
    "mark": "SOLUTION",
@@ -342,27 +351,27 @@ window.QB_EXPLAINERS.lessons.C24={
    ],
    "write": [
     [
-     1,
-     8
+     3.3,
+     4.8
     ],
     [
-     11,
-     8
+     8.1,
+     4.8
     ],
     [
-     23,
-     11
+     12.9,
+     6.6
     ],
     [
-     37,
+     19.5,
      8
     ]
    ]
   },
   {
    "id": "C24-08",
-   "at": 296,
-   "voiceEnd": 325,
+   "at": 202.1,
+   "voiceEnd": 223.5,
    "name": "TI-Nspire: check the curve",
    "heading": "Trace the initial value",
    "mark": "TI-NSPIRE GRAPHS",
@@ -373,8 +382,8 @@ window.QB_EXPLAINERS.lessons.C24={
   },
   {
    "id": "C24-09",
-   "at": 336,
-   "voiceEnd": 356,
+   "at": 227,
+   "voiceEnd": 244.9,
    "name": "Recap: recognize the structure",
    "heading": "Check both conditions",
    "mark": "RECAP",
@@ -395,15 +404,15 @@ window.QB_EXPLAINERS.lessons.C24={
    ],
    "write": [
     [
-     1,
+     2.5,
+     3.6
+    ],
+    [
+     6.1,
      6
     ],
     [
-     9,
-     10
-    ],
-    [
-     22,
+     12.1,
      6
     ]
    ]

@@ -1,145 +1,145 @@
 WEBVTT
 
 C27-01-1
-00:00:00.000 --> 00:00:05.750
+00:00:00.000 --> 00:00:04.375
 A graph of x against time follows one quantity. Here we put
 
 C27-01-2
-00:00:05.750 --> 00:00:11.500
+00:00:04.375 --> 00:00:08.750
 x on one axis and y on the other. The moving point
 
 C27-01-3
-00:00:11.500 --> 00:00:17.250
+00:00:08.750 --> 00:00:13.125
 shows both quantities at once. The arrow shows the rate of change
 
 C27-01-4
-00:00:17.250 --> 00:00:23.000
+00:00:13.125 --> 00:00:17.500
 at that state. Start somewhere else and the path may look different.
 
 C27-02-1
-00:00:32.000 --> 00:00:39.500
+00:00:29.500 --> 00:00:34.400
 Put x and y into a column vector. The matrix turns that
 
 C27-02-2
-00:00:39.500 --> 00:00:47.000
+00:00:34.400 --> 00:00:39.300
 state into its rate of change. At an equilibrium both rates are
 
 C27-02-3
-00:00:47.000 --> 00:00:54.500
+00:00:39.300 --> 00:00:44.200
 zero. With distinct real eigenvalues each eigenvector is a special direction, and
 
 C27-02-4
-00:00:54.500 --> 00:01:02.000
+00:00:44.200 --> 00:00:49.100
 its coefficient grows or decays exponentially at its own rate.
 
 C27-03-1
-00:01:12.000 --> 00:01:20.200
+00:00:56.100 --> 00:01:00.900
 For a two-dimensional linear system, two distinct positive real eigenvalues give a
 
 C27-03-2
-00:01:20.200 --> 00:01:28.400
+00:01:00.900 --> 00:01:05.700
 source. Two negative ones give a sink. Mixed signs give a saddle.
 
 C27-03-3
-00:01:28.400 --> 00:01:36.600
+00:01:05.700 --> 00:01:10.500
 For complex pairs, the real part sets growth or decay while the
 
 C27-03-4
-00:01:36.600 --> 00:01:44.800
+00:01:10.500 --> 00:01:15.300
 imaginary part gives rotation. With zero real part and nonzero imaginary part
 
 C27-03-5
-00:01:44.800 --> 00:01:53.000
+00:01:15.300 --> 00:01:20.100
 the linear system has closed elliptical paths.
 
 C27-04-1
-00:02:02.000 --> 00:02:10.200
+00:01:26.500 --> 00:01:31.400
 Consider x prime equals x minus two y, and y prime equals
 
 C27-04-2
-00:02:10.200 --> 00:02:18.400
+00:01:31.400 --> 00:01:36.300
 two x plus y. The determinant is five, so the origin is
 
 C27-04-3
-00:02:18.400 --> 00:02:26.600
+00:01:36.300 --> 00:01:41.200
 the only equilibrium. The characteristic equation gives one plus or minus two
 
 C27-04-4
-00:02:26.600 --> 00:02:34.800
+00:01:41.200 --> 00:01:46.100
 i. The real part is positive, so the spiral moves out. At
 
 C27-04-5
-00:02:34.800 --> 00:02:43.000
+00:01:46.100 --> 00:01:51.000
 one, zero the rate is one, two, so it turns anticlockwise.
 
 C27-05-1
-00:02:54.000 --> 00:03:00.667
+00:02:02.000 --> 00:02:07.067
 Now x prime is negative two x and y prime equals y.
 
 C27-05-2
-00:03:00.667 --> 00:03:07.333
+00:02:07.067 --> 00:02:12.133
 Start at two, one. Classify the origin and find x and y
 
 C27-05-3
-00:03:07.333 --> 00:03:14.000
+00:02:12.133 --> 00:02:17.200
 as functions of time. Think about what happens along each axis separately.
 
 C27-07-1
-00:04:08.000 --> 00:04:14.600
+00:03:05.700 --> 00:03:09.580
 The eigenvalues have opposite signs so the origin is a saddle. Along
 
 C27-07-2
-00:04:14.600 --> 00:04:21.200
+00:03:09.580 --> 00:03:13.460
 the horizontal axis x decays toward zero, while along the vertical axis
 
 C27-07-3
-00:04:21.200 --> 00:04:27.800
+00:03:13.460 --> 00:03:17.340
 y grows away. From two, one the exact path is x equals
 
 C27-07-4
-00:04:27.800 --> 00:04:34.400
+00:03:17.340 --> 00:03:21.220
 two e to the negative two t, and y equals e to
 
 C27-07-5
-00:04:34.400 --> 00:04:41.000
+00:03:21.220 --> 00:03:25.100
 the t.
 
 C27-08-1
-00:04:50.000 --> 00:04:56.333
+00:03:36.200 --> 00:03:40.067
 A spreadsheet can build both coordinates one row at a time. Use
 
 C27-08-2
-00:04:56.333 --> 00:05:02.667
+00:03:40.067 --> 00:03:43.933
 the same old pair for both rates, then move them together. With
 
 C27-08-3
-00:05:02.667 --> 00:05:09.000
+00:03:43.933 --> 00:03:47.800
 step point one, multiply the old x by point eight and the
 
 C27-08-4
-00:05:09.000 --> 00:05:15.333
+00:03:47.800 --> 00:03:51.667
 old y by one point one. The rows go from two, one
 
 C27-08-5
-00:05:15.333 --> 00:05:21.667
+00:03:51.667 --> 00:03:55.533
 to one point six, one point one, then one point two eight,
 
 C27-08-6
-00:05:21.667 --> 00:05:28.000
+00:03:55.533 --> 00:03:59.400
 one point two one.
 
 C27-09-1
-00:05:40.000 --> 00:05:45.250
+00:04:10.000 --> 00:04:13.800
 Set both rates to zero to find equilibria. Use eigenvalues for stability.
 
 C27-09-2
-00:05:45.250 --> 00:05:50.500
+00:04:13.800 --> 00:04:17.600
 Use a test arrow to check rotation or follow the eigenvectors for
 
 C27-09-3
-00:05:50.500 --> 00:05:55.750
+00:04:17.600 --> 00:04:21.400
 the special directions. When stepping numerically, update both coordinates from the same
 
 C27-09-4
-00:05:55.750 --> 00:06:01.000
+00:04:21.400 --> 00:04:25.200
 old state.

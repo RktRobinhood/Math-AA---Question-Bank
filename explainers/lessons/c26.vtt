@@ -1,129 +1,129 @@
 WEBVTT
 
 C26-01-1
-00:00:00.000 --> 00:00:06.250
+00:00:00.000 --> 00:00:03.600
 Imagine a small robot circling an oval. Its position points from the
 
 C26-01-2
-00:00:06.250 --> 00:00:12.500
+00:00:03.600 --> 00:00:07.200
 origin to the robot. Its velocity points along the path, not from
 
 C26-01-3
-00:00:12.500 --> 00:00:18.750
+00:00:07.200 --> 00:00:10.800
 the origin. Watch its direction turn. The speed is the length of
 
 C26-01-4
-00:00:18.750 --> 00:00:25.000
+00:00:10.800 --> 00:00:14.400
 that second arrow.
 
 C26-02-1
-00:00:34.000 --> 00:00:45.333
+00:00:29.500 --> 00:00:34.000
 Differentiate each position coordinate to get velocity. Differentiate again to get acceleration.
 
 C26-02-2
-00:00:45.333 --> 00:00:56.667
+00:00:34.000 --> 00:00:38.500
 You can have a negative velocity component, but speed is a length,
 
 C26-02-3
-00:00:56.667 --> 00:01:08.000
+00:00:38.500 --> 00:00:43.000
 so it cannot be negative.
 
 C26-03-1
-00:01:20.000 --> 00:01:27.000
+00:00:53.100 --> 00:00:58.120
 Displacement is where you finish minus where you start. Integrating velocity gives
 
 C26-03-2
-00:01:27.000 --> 00:01:34.000
+00:00:58.120 --> 00:01:03.140
 the same displacement, component by component. To find the distance actually travelled
 
 C26-03-3
-00:01:34.000 --> 00:01:41.000
+00:01:03.140 --> 00:01:08.160
 instead, integrate the speed. In one dimension, where signed displacement s can
 
 C26-03-4
-00:01:41.000 --> 00:01:48.000
+00:01:08.160 --> 00:01:13.180
 be used as the variable, the chain rule also gives acceleration as
 
 C26-03-5
-00:01:48.000 --> 00:01:55.000
+00:01:13.180 --> 00:01:18.200
 v times d v by d s.
 
 C26-04-1
-00:02:05.000 --> 00:02:12.400
+00:01:21.700 --> 00:01:26.000
 On our ellipse, the position is four cos t and two sin
 
 C26-04-2
-00:02:12.400 --> 00:02:19.800
+00:01:26.000 --> 00:01:30.300
 t. With t in radians, the velocity is negative four sin t
 
 C26-04-3
-00:02:19.800 --> 00:02:27.200
+00:01:30.300 --> 00:01:34.600
 and two cos t. At pi over four, the two components are
 
 C26-04-4
-00:02:27.200 --> 00:02:34.600
+00:01:34.600 --> 00:01:38.900
 negative two root two and positive root two. Their squared lengths add
 
 C26-04-5
-00:02:34.600 --> 00:02:42.000
+00:01:38.900 --> 00:01:43.200
 to ten. So the speed here is root ten.
 
 C26-05-1
-00:02:52.000 --> 00:02:57.000
+00:01:56.200 --> 00:02:00.667
 At time three, find the velocity, acceleration and speed for this position
 
 C26-05-2
-00:02:57.000 --> 00:03:02.000
+00:02:00.667 --> 00:02:05.133
 vector. Differentiate before putting in three. Before you calculate speed, predict which
 
 C26-05-3
-00:03:02.000 --> 00:03:07.000
+00:02:05.133 --> 00:02:09.600
 way the particle is moving.
 
 C26-07-1
-00:03:56.000 --> 00:04:03.750
+00:02:53.100 --> 00:02:58.150
 At time three the velocity is six, negative four: right and down.
 
 C26-07-2
-00:04:03.750 --> 00:04:11.500
+00:02:58.150 --> 00:03:03.200
 The acceleration is two, negative two. For speed, square both components and
 
 C26-07-3
-00:04:11.500 --> 00:04:19.250
+00:03:03.200 --> 00:03:08.250
 add. The result is the square root of fifty-two, or two root
 
 C26-07-4
-00:04:19.250 --> 00:04:27.000
+00:03:08.250 --> 00:03:13.300
 thirteen. The downward component does not make the speed negative.
 
 C26-08-1
-00:04:38.000 --> 00:04:43.500
+00:03:24.600 --> 00:03:28.225
 For a decimal check, type the square root of six squared plus
 
 C26-08-2
-00:04:43.500 --> 00:04:49.000
+00:03:28.225 --> 00:03:31.850
 negative four in brackets squared. Keep the whole sum inside the square
 
 C26-08-3
-00:04:49.000 --> 00:04:54.500
+00:03:31.850 --> 00:03:35.475
 root. Press Enter. To three significant figures the speed is seven point
 
 C26-08-4
-00:04:54.500 --> 00:05:00.000
+00:03:35.475 --> 00:03:39.100
 two one.
 
 C26-09-1
-00:05:11.000 --> 00:05:16.500
+00:03:42.600 --> 00:03:46.750
 Position tells you where you are. Velocity tells you how you are
 
 C26-09-2
-00:05:16.500 --> 00:05:22.000
+00:03:46.750 --> 00:03:50.900
 moving. Acceleration describes how velocity changes. Keep the units and your time
 
 C26-09-3
-00:05:22.000 --> 00:05:27.500
+00:03:50.900 --> 00:03:55.050
 domain. To find the distance travelled along the path, use speed, not
 
 C26-09-4
-00:05:27.500 --> 00:05:33.000
+00:03:55.050 --> 00:03:59.200
 the magnitude of the final displacement.

@@ -1,17 +1,26 @@
 window.QB_EXPLAINERS.lessons.C28={
  "title": "Second-order differential equations as coupled systems",
- "duration": 374,
+ "duration": 263.9,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c28/",
-  "clips": {}
+  "clips": {
+   "C28-01": "C28-01.mp3",
+   "C28-02": "C28-02.mp3",
+   "C28-03": "C28-03.mp3",
+   "C28-04": "C28-04.mp3",
+   "C28-05": "C28-05.mp3",
+   "C28-07": "C28-07.mp3",
+   "C28-08": "C28-08.mp3",
+   "C28-09": "C28-09.mp3"
+  }
  },
  "beats": [
   {
    "id": "C28-01",
    "at": 0,
-   "voiceEnd": 23,
+   "voiceEnd": 16.5,
    "name": "A spring needs two measurements",
    "heading": "Same position, different future",
    "mark": "HOOK",
@@ -23,8 +32,8 @@ window.QB_EXPLAINERS.lessons.C28={
   },
   {
    "id": "C28-02",
-   "at": 32,
-   "voiceEnd": 64,
+   "at": 29.5,
+   "voiceEnd": 50.1,
    "name": "Turn one equation into two",
    "heading": "Introduce velocity as a new variable",
    "mark": "METHOD",
@@ -45,23 +54,23 @@ window.QB_EXPLAINERS.lessons.C28={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     12,
-     8
+     7.3,
+     4.8
     ],
     [
-     24,
+     12.1,
      11
     ]
    ]
   },
   {
    "id": "C28-03",
-   "at": 73,
-   "voiceEnd": 113,
+   "at": 56.1,
+   "voiceEnd": 80.4,
    "name": "Worked example: classify the origin",
    "heading": "Both exponential terms decay",
    "mark": "WORKED EXAMPLE",
@@ -82,23 +91,23 @@ window.QB_EXPLAINERS.lessons.C28={
    ],
    "write": [
     [
-     1,
-     9
+     6.6,
+     8.3
     ],
     [
-     13,
-     11
+     14.9,
+     6.6
     ],
     [
-     29,
+     21.5,
      11
     ]
    ]
   },
   {
    "id": "C28-04",
-   "at": 124,
-   "voiceEnd": 166,
+   "at": 92.1,
+   "voiceEnd": 112.9,
    "name": "Worked example: fit both initial values",
    "heading": "Use position and velocity at zero",
    "mark": "WORKED EXAMPLE",
@@ -119,15 +128,15 @@ window.QB_EXPLAINERS.lessons.C28={
    ],
    "write": [
     [
-     1,
-     9
+     4.4,
+     6.2
     ],
     [
-     17,
-     11
+     10.6,
+     7.2
     ],
     [
-     32,
+     17.8,
      10
     ]
    ],
@@ -136,8 +145,8 @@ window.QB_EXPLAINERS.lessons.C28={
   },
   {
    "id": "C28-05",
-   "at": 178,
-   "voiceEnd": 199,
+   "at": 126.6,
+   "voiceEnd": 140.6,
    "name": "Your turn: an undamped spring",
    "heading": "Make one Euler step",
    "mark": "YOUR TURN",
@@ -150,15 +159,15 @@ window.QB_EXPLAINERS.lessons.C28={
    ],
    "write": [
     [
-     1,
+     2.5,
      10
     ]
    ]
   },
   {
    "id": "C28-06",
-   "at": 207,
-   "voiceEnd": 207,
+   "at": 144.1,
+   "voiceEnd": 144.1,
    "name": "Think",
    "heading": "Read both rates from the old pair",
    "mark": "PAUSE & SOLVE",
@@ -180,8 +189,8 @@ window.QB_EXPLAINERS.lessons.C28={
   },
   {
    "id": "C28-07",
-   "at": 247,
-   "voiceEnd": 277,
+   "at": 184.1,
+   "voiceEnd": 202.1,
    "name": "Reveal: the first new state",
    "heading": "Position stays; velocity changes",
    "mark": "SOLUTION",
@@ -202,23 +211,23 @@ window.QB_EXPLAINERS.lessons.C28={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.6
     ],
     [
-     11,
-     8
+     7.1,
+     4.8
     ],
     [
-     21,
+     11.9,
      9
     ]
    ]
   },
   {
    "id": "C28-08",
-   "at": 287,
-   "voiceEnd": 330,
+   "at": 208.5,
+   "voiceEnd": 231.8,
    "name": "Check the numerical trajectory",
    "heading": "Outward drift is not the spring gaining energy",
    "mark": "NUMERICAL CHECK",
@@ -235,11 +244,11 @@ window.QB_EXPLAINERS.lessons.C28={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     11,
+     7.3,
      9
     ]
    ],
@@ -248,8 +257,8 @@ window.QB_EXPLAINERS.lessons.C28={
   },
   {
    "id": "C28-09",
-   "at": 341,
-   "voiceEnd": 359,
+   "at": 243,
+   "voiceEnd": 260.4,
    "name": "Recap: keep both parts of the state",
    "heading": "Check the two initial values",
    "mark": "RECAP",
@@ -266,11 +275,11 @@ window.QB_EXPLAINERS.lessons.C28={
    ],
    "write": [
     [
-     2,
-     6
+     2.5,
+     3.6
     ],
     [
-     10,
+     6.1,
      10
     ]
    ]

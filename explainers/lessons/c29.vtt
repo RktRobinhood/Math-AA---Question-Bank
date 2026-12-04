@@ -1,125 +1,125 @@
 WEBVTT
 
 C29-01-1
-00:00:00.000 --> 00:00:06.250
+00:00:00.000 --> 00:00:04.000
 If the curves tell you x in terms of y, a horizontal
 
 C29-01-2
-00:00:06.250 --> 00:00:12.500
+00:00:04.000 --> 00:00:08.000
 strip is often the natural choice. Watch the strip slide up the
 
 C29-01-3
-00:00:12.500 --> 00:00:18.750
+00:00:08.000 --> 00:00:12.000
 region. When it turns around the vertical axis, it sweeps out a
 
 C29-01-4
-00:00:18.750 --> 00:00:25.000
+00:00:12.000 --> 00:00:16.000
 washer. A stack of thin washers makes a volume.
 
 C29-02-1
-00:00:34.000 --> 00:00:42.000
+00:00:29.500 --> 00:00:33.700
 For area, subtract the left x-coordinate from the right one. For rotation
 
 C29-02-2
-00:00:42.000 --> 00:00:50.000
+00:00:33.700 --> 00:00:37.900
 about the y-axis, measure both radii from that axis. Subtract the inner
 
 C29-02-3
-00:00:50.000 --> 00:00:58.000
+00:00:37.900 --> 00:00:42.100
 disk area from the outer disk area. In both integrals the bounds
 
 C29-02-4
-00:00:58.000 --> 00:01:06.000
+00:00:42.100 --> 00:00:46.300
 are heights, so use d y.
 
 C29-03-1
-00:01:16.000 --> 00:01:26.000
+00:00:53.500 --> 00:00:58.333
 On the left, x is one plus y squared. On the right,
 
 C29-03-2
-00:01:26.000 --> 00:01:36.000
+00:00:58.333 --> 00:01:03.167
 x is five. The heights go from zero to two. The width
 
 C29-03-3
-00:01:36.000 --> 00:01:46.000
+00:01:03.167 --> 00:01:08.000
 is four minus y squared. Integrating gives sixteen thirds square units.
 
 C29-04-1
-00:01:57.000 --> 00:02:06.250
+00:01:16.600 --> 00:01:22.000
 Spin the same region around the y-axis. The outer radius is five.
 
 C29-04-2
-00:02:06.250 --> 00:02:15.500
+00:01:22.000 --> 00:01:27.400
 The hole has radius one plus y squared, and you must square
 
 C29-04-3
-00:02:15.500 --> 00:02:24.750
+00:01:27.400 --> 00:01:32.800
 the entire expression. Subtract, expand, and integrate. The antiderivative at two gives
 
 C29-04-4
-00:02:24.750 --> 00:02:34.000
+00:01:32.800 --> 00:01:38.200
 five hundred forty-four fifteenths, so multiply that by pi.
 
 C29-05-1
-00:02:50.000 --> 00:02:54.000
+00:01:47.400 --> 00:01:50.900
 At each height from zero to three, the region begins at the
 
 C29-05-2
-00:02:54.000 --> 00:02:58.000
+00:01:50.900 --> 00:01:54.400
 y-axis and ends at x equals the square root of two y.
 
 C29-05-3
-00:02:58.000 --> 00:03:02.000
+00:01:54.400 --> 00:01:57.900
 Rotate it around the y-axis. Is there a hole? Find the exact
 
 C29-05-4
-00:03:02.000 --> 00:03:06.000
+00:01:57.900 --> 00:02:01.400
 volume.
 
 C29-07-1
-00:04:00.000 --> 00:04:07.500
+00:02:49.900 --> 00:02:54.375
 The horizontal slice reaches all the way to the axis. Rotating it
 
 C29-07-2
-00:04:07.500 --> 00:04:15.000
+00:02:54.375 --> 00:02:58.850
 makes a full disk. Squaring the square root of two y gives
 
 C29-07-3
-00:04:15.000 --> 00:04:22.500
+00:02:58.850 --> 00:03:03.325
 two y. The antiderivative is y squared. From zero to three that
 
 C29-07-4
-00:04:22.500 --> 00:04:30.000
+00:03:03.325 --> 00:03:07.800
 gives nine, so the volume is nine pi cubic units.
 
 C29-08-1
-00:04:42.000 --> 00:04:47.600
+00:03:21.400 --> 00:03:25.500
 On the calculator the graph variable is x. That name is just
 
 C29-08-2
-00:04:47.600 --> 00:04:53.200
+00:03:25.500 --> 00:03:29.600
 a label here: plot two x and take the integral from zero
 
 C29-08-3
-00:04:53.200 --> 00:04:58.800
+00:03:29.600 --> 00:03:33.700
 to three. The screen gives nine before the pi factor. Multiply by
 
 C29-08-4
-00:04:58.800 --> 00:05:04.400
+00:03:33.700 --> 00:03:37.800
 pi to get about twenty-eight point three cubic units. On your diagram,
 
 C29-08-5
-00:05:04.400 --> 00:05:10.000
+00:03:37.800 --> 00:03:41.900
 keep the height variable y.
 
 C29-09-1
-00:05:22.000 --> 00:05:28.333
+00:03:45.400 --> 00:03:50.667
 For horizontal slices the width is right minus left. If you rotate
 
 C29-09-2
-00:05:28.333 --> 00:05:34.667
+00:03:50.667 --> 00:03:55.933
 around the y-axis, the two x-coordinates give distances to the axis. Write
 
 C29-09-3
-00:05:34.667 --> 00:05:41.000
+00:03:55.933 --> 00:04:01.200
 the cross-sectional area first so you do not accidentally square a difference.

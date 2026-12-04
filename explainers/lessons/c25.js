@@ -1,17 +1,26 @@
 window.QB_EXPLAINERS.lessons.C25={
  "title": "Maclaurin series: approximating functions with polynomials",
- "duration": 366,
+ "duration": 250.2,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c25/",
-  "clips": {}
+  "clips": {
+   "C25-01": "C25-01.mp3",
+   "C25-02": "C25-02.mp3",
+   "C25-03": "C25-03.mp3",
+   "C25-04": "C25-04.mp3",
+   "C25-05": "C25-05.mp3",
+   "C25-06": "C25-06.mp3",
+   "C25-08": "C25-08.mp3",
+   "C25-09": "C25-09.mp3"
+  }
  },
  "beats": [
   {
    "id": "C25-01",
    "at": 0,
-   "voiceEnd": 27,
+   "voiceEnd": 17.2,
    "name": "Match the curve near zero",
    "heading": "Build a polynomial that fits here",
    "mark": "HOOK",
@@ -24,7 +33,7 @@ window.QB_EXPLAINERS.lessons.C25={
    ],
    "write": [
     [
-     3,
+     5.5,
      14
     ]
    ],
@@ -33,8 +42,8 @@ window.QB_EXPLAINERS.lessons.C25={
   },
   {
    "id": "C25-02",
-   "at": 36,
-   "voiceEnd": 64,
+   "at": 29.5,
+   "voiceEnd": 48.7,
    "name": "Match derivatives at zero",
    "heading": "Each coefficient has a job",
    "mark": "METHOD",
@@ -51,19 +60,19 @@ window.QB_EXPLAINERS.lessons.C25={
    ],
    "write": [
     [
-     1,
-     11
+     2.5,
+     9.6
     ],
     [
-     15,
+     12.1,
      11
     ]
    ]
   },
   {
    "id": "C25-03",
-   "at": 73,
-   "voiceEnd": 107,
+   "at": 56.1,
+   "voiceEnd": 71.6,
    "name": "Recognize exponential and trig series",
    "heading": "Every power, odd powers, even powers",
    "mark": "METHOD",
@@ -84,23 +93,23 @@ window.QB_EXPLAINERS.lessons.C25={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     12,
-     8
+     7.3,
+     4.8
     ],
     [
-     23,
+     12.1,
      9
     ]
    ]
   },
   {
    "id": "C25-04",
-   "at": 116,
-   "voiceEnd": 153,
+   "at": 80.7,
+   "voiceEnd": 103.5,
    "name": "Recognize three local series",
    "heading": "Check where a series is valid",
    "mark": "METHOD",
@@ -121,23 +130,23 @@ window.QB_EXPLAINERS.lessons.C25={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     12,
-     8
+     7.3,
+     4.8
     ],
     [
-     25,
+     12.1,
      10
     ]
    ]
   },
   {
    "id": "C25-05",
-   "at": 162,
-   "voiceEnd": 199,
+   "at": 107,
+   "voiceEnd": 129.1,
    "name": "Worked example: multiply two series",
    "heading": "Keep powers only through degree three",
    "mark": "WORKED EXAMPLE",
@@ -158,23 +167,23 @@ window.QB_EXPLAINERS.lessons.C25={
    ],
    "write": [
     [
-     1,
-     9
+     2.5,
+     5.4
     ],
     [
-     13,
-     7
+     7.9,
+     4.2
     ],
     [
-     28,
+     12.1,
      10
     ]
    ]
   },
   {
    "id": "C25-06",
-   "at": 209,
-   "voiceEnd": 226,
+   "at": 132.6,
+   "voiceEnd": 144.7,
    "name": "Your turn: substitute into a known series",
    "heading": "Replace every x with 2x",
    "mark": "YOUR TURN",
@@ -187,15 +196,15 @@ window.QB_EXPLAINERS.lessons.C25={
    ],
    "write": [
     [
-     1,
+     2.5,
      9
     ]
    ]
   },
   {
    "id": "C25-07",
-   "at": 236,
-   "voiceEnd": 236,
+   "at": 148.2,
+   "voiceEnd": 148.2,
    "name": "Think",
    "heading": "Raise the whole input to each power",
    "mark": "PAUSE & SOLVE",
@@ -217,8 +226,8 @@ window.QB_EXPLAINERS.lessons.C25={
   },
   {
    "id": "C25-08",
-   "at": 281,
-   "voiceEnd": 320,
+   "at": 193.2,
+   "voiceEnd": 215.8,
    "name": "Reveal: simplify the odd powers",
    "heading": "The two is cubed and raised to five",
    "mark": "SOLUTION",
@@ -235,11 +244,11 @@ window.QB_EXPLAINERS.lessons.C25={
    ],
    "write": [
     [
-     1,
-     12
+     2.5,
+     7.2
     ],
     [
-     21,
+     9.7,
      12
     ]
    ],
@@ -248,8 +257,8 @@ window.QB_EXPLAINERS.lessons.C25={
   },
   {
    "id": "C25-09",
-   "at": 331,
-   "voiceEnd": 355,
+   "at": 224.7,
+   "voiceEnd": 243.2,
    "name": "Recap: keep the requested powers",
    "heading": "Close near zero does not mean close everywhere",
    "mark": "RECAP",
@@ -262,7 +271,7 @@ window.QB_EXPLAINERS.lessons.C25={
    ],
    "write": [
     [
-     8,
+     2.5,
      10
     ]
    ],

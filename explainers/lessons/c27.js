@@ -1,17 +1,26 @@
 window.QB_EXPLAINERS.lessons.C27={
  "title": "Coupled differential equations and phase portraits",
- "duration": 374,
+ "duration": 274.5,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c27/",
-  "clips": {}
+  "clips": {
+   "C27-01": "C27-01.mp3",
+   "C27-02": "C27-02.mp3",
+   "C27-03": "C27-03.mp3",
+   "C27-04": "C27-04.mp3",
+   "C27-05": "C27-05.mp3",
+   "C27-07": "C27-07.mp3",
+   "C27-08": "C27-08.mp3",
+   "C27-09": "C27-09.mp3"
+  }
  },
  "beats": [
   {
    "id": "C27-01",
    "at": 0,
-   "voiceEnd": 23,
+   "voiceEnd": 17.5,
    "name": "Two quantities, one plane",
    "heading": "A path through states",
    "mark": "HOOK",
@@ -23,8 +32,8 @@ window.QB_EXPLAINERS.lessons.C27={
   },
   {
    "id": "C27-02",
-   "at": 32,
-   "voiceEnd": 62,
+   "at": 29.5,
+   "voiceEnd": 49.1,
    "name": "State, matrix and equilibrium",
    "heading": "An equilibrium has zero change",
    "mark": "METHOD",
@@ -45,23 +54,23 @@ window.QB_EXPLAINERS.lessons.C27={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     12,
-     8
+     7.3,
+     4.8
     ],
     [
-     24,
+     12.1,
      11
     ]
    ]
   },
   {
    "id": "C27-03",
-   "at": 72,
-   "voiceEnd": 113,
+   "at": 56.1,
+   "voiceEnd": 80.1,
    "name": "Read stability from eigenvalues",
    "heading": "The sign tells you in or out",
    "mark": "METHOD",
@@ -82,23 +91,23 @@ window.QB_EXPLAINERS.lessons.C27={
    ],
    "write": [
     [
-     1,
-     9
+     2.6,
+     6.1
     ],
     [
-     13,
-     7
+     8.7,
+     4.2
     ],
     [
-     27,
+     12.9,
      14
     ]
    ]
   },
   {
    "id": "C27-04",
-   "at": 122,
-   "voiceEnd": 163,
+   "at": 86.5,
+   "voiceEnd": 111,
    "name": "Worked example: a spiral",
    "heading": "Use a test arrow for rotation",
    "mark": "WORKED EXAMPLE",
@@ -119,15 +128,15 @@ window.QB_EXPLAINERS.lessons.C27={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ],
     [
-     12,
-     12
+     11.3,
+     8.2
     ],
     [
-     29,
+     19.5,
      10
     ]
    ],
@@ -136,8 +145,8 @@ window.QB_EXPLAINERS.lessons.C27={
   },
   {
    "id": "C27-05",
-   "at": 174,
-   "voiceEnd": 194,
+   "at": 122,
+   "voiceEnd": 137.2,
    "name": "Your turn: a different equilibrium",
    "heading": "Classify it and find the path",
    "mark": "YOUR TURN",
@@ -150,15 +159,15 @@ window.QB_EXPLAINERS.lessons.C27={
    ],
    "write": [
     [
-     1,
+     2.5,
      9
     ]
    ]
   },
   {
    "id": "C27-06",
-   "at": 203,
-   "voiceEnd": 203,
+   "at": 140.7,
+   "voiceEnd": 140.7,
    "name": "Think",
    "heading": "One direction grows, the other decays",
    "mark": "PAUSE & SOLVE",
@@ -180,8 +189,8 @@ window.QB_EXPLAINERS.lessons.C27={
   },
   {
    "id": "C27-07",
-   "at": 248,
-   "voiceEnd": 281,
+   "at": 185.7,
+   "voiceEnd": 205.1,
    "name": "Reveal: a saddle",
    "heading": "The horizontal axis attracts",
    "mark": "SOLUTION",
@@ -198,7 +207,7 @@ window.QB_EXPLAINERS.lessons.C27={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ],
     [
@@ -211,8 +220,8 @@ window.QB_EXPLAINERS.lessons.C27={
   },
   {
    "id": "C27-08",
-   "at": 290,
-   "voiceEnd": 328,
+   "at": 216.2,
+   "voiceEnd": 239.4,
    "name": "Two Euler steps",
    "heading": "Use the same old row twice",
    "mark": "NUMERICAL CHECK",
@@ -233,23 +242,23 @@ window.QB_EXPLAINERS.lessons.C27={
    ],
    "write": [
     [
-     1,
-     9
+     7.1,
+     5.4
     ],
     [
-     12,
-     8
+     12.5,
+     4.8
     ],
     [
-     24,
+     17.3,
      13
     ]
    ]
   },
   {
    "id": "C27-09",
-   "at": 340,
-   "voiceEnd": 361,
+   "at": 250,
+   "voiceEnd": 265.2,
    "name": "Recap: find, classify, check",
    "heading": "A phase portrait is not a time graph",
    "mark": "RECAP",
