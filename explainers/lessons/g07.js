@@ -6,7 +6,7 @@ window.QB_EXPLAINERS.lessons.G07={
   steps:[['trig','1','2','×','x',')','Enter','Plot sin(2x) in RAD.'],
    ['Tab','Catalog','4','3','→','÷','2','Enter','Plot √3 ÷ 2 on the same graph.'],
    ['Menu','6','4','0','Enter','.','7','Enter','Bracket the first crossing. Repeat for the other three.']],
-  path:'../calculator-skills/scratchpad/index.html'},
+  pathByCourse:{'aa-sl':'../calculator-skills/trig-interval/index.html?mode=try&fn=sin&level=-0.5&unit=rad&left=0&right=2pi&lc=1&rc=1&course=aa-sl','aa-hl':'../calculator-skills/trig-interval/index.html?mode=try&fn=sin&level=-0.5&unit=rad&left=0&right=2pi&lc=1&rc=1&course=aa-hl'}},
  beats:[
   {id:'G07-01',at:0,voiceEnd:13.5,name:'A sine value can happen more than once',heading:'One height. Two angles.',mark:'HOOK',
    visual:'trig-equation-hook',diagramEnd:21,write:[],lines:[],
