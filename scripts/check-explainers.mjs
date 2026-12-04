@@ -47,6 +47,27 @@ for(const row of catalogue){
  assert.equal(l.beats.filter(b=>b.challenge).length,1);
  if(l.audio.status==='pending')assert.equal(Object.keys(l.audio.clips).length,0);
 }
+{
+ const l=lessons.C31;
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C31').codes),[['aa-hl','5.19']]);
+ // Build the power-series coefficients independently by matching powers in
+ // y' = y² + bx. Here c[0] = 1 and (k+1)c[k+1] is the coefficient of x^k.
+ const expand=b=>{
+   const c=[1];
+   for(let k=0;k<3;k++){
+     let right=k===1?b:0;
+     for(let j=0;j<=k;j++)right+=c[j]*c[k-j];
+     c.push(right/(k+1));
+   }
+   return c;
+ };
+ const worked=expand(-2),attempt=expand(1);
+ assert.deepEqual(worked,[1,1,0,1/3]);
+ assert.deepEqual(attempt,[1,1,3/2,4/3]);
+ assert.equal(worked.reduce((sum,c,k)=>sum+c*.1**k,0).toFixed(5),'1.10033');
+ assert.equal(l.beats[5].check.choices[l.beats[5].check.correct],'4/3');
+ assert.equal(l.beats.filter(b=>b.spoken).length,7);
+}
 const n=lessons.N01;
 runInNewContext(read('explainers/pen-strokes.js'),env,{filename:'pen-strokes.js'});
 for(const b of n.beats){
