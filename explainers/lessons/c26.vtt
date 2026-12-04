@@ -1,0 +1,129 @@
+WEBVTT
+
+C26-01-1
+00:00:00.000 --> 00:00:06.250
+Imagine a small robot circling an oval. Its position points from the
+
+C26-01-2
+00:00:06.250 --> 00:00:12.500
+origin to the robot. Its velocity points along the path, not from
+
+C26-01-3
+00:00:12.500 --> 00:00:18.750
+the origin. Watch its direction turn. The speed is the length of
+
+C26-01-4
+00:00:18.750 --> 00:00:25.000
+that second arrow.
+
+C26-02-1
+00:00:34.000 --> 00:00:45.333
+Differentiate each position coordinate to get velocity. Differentiate again to get acceleration.
+
+C26-02-2
+00:00:45.333 --> 00:00:56.667
+You can have a negative velocity component, but speed is a length,
+
+C26-02-3
+00:00:56.667 --> 00:01:08.000
+so it cannot be negative.
+
+C26-03-1
+00:01:20.000 --> 00:01:27.000
+Displacement is where you finish minus where you start. Integrating velocity gives
+
+C26-03-2
+00:01:27.000 --> 00:01:34.000
+the same displacement, component by component. To find the distance actually travelled
+
+C26-03-3
+00:01:34.000 --> 00:01:41.000
+instead, integrate the speed. In one dimension, where signed displacement s can
+
+C26-03-4
+00:01:41.000 --> 00:01:48.000
+be used as the variable, the chain rule also gives acceleration as
+
+C26-03-5
+00:01:48.000 --> 00:01:55.000
+v times d v by d s.
+
+C26-04-1
+00:02:05.000 --> 00:02:12.400
+On our ellipse, the position is four cos t and two sin
+
+C26-04-2
+00:02:12.400 --> 00:02:19.800
+t. With t in radians, the velocity is negative four sin t
+
+C26-04-3
+00:02:19.800 --> 00:02:27.200
+and two cos t. At pi over four, the two components are
+
+C26-04-4
+00:02:27.200 --> 00:02:34.600
+negative two root two and positive root two. Their squared lengths add
+
+C26-04-5
+00:02:34.600 --> 00:02:42.000
+to ten. So the speed here is root ten.
+
+C26-05-1
+00:02:52.000 --> 00:02:57.000
+At time three, find the velocity, acceleration and speed for this position
+
+C26-05-2
+00:02:57.000 --> 00:03:02.000
+vector. Differentiate before putting in three. Before you calculate speed, predict which
+
+C26-05-3
+00:03:02.000 --> 00:03:07.000
+way the particle is moving.
+
+C26-07-1
+00:03:56.000 --> 00:04:03.750
+At time three the velocity is six, negative four: right and down.
+
+C26-07-2
+00:04:03.750 --> 00:04:11.500
+The acceleration is two, negative two. For speed, square both components and
+
+C26-07-3
+00:04:11.500 --> 00:04:19.250
+add. The result is the square root of fifty-two, or two root
+
+C26-07-4
+00:04:19.250 --> 00:04:27.000
+thirteen. The downward component does not make the speed negative.
+
+C26-08-1
+00:04:38.000 --> 00:04:43.500
+For a decimal check, type the square root of six squared plus
+
+C26-08-2
+00:04:43.500 --> 00:04:49.000
+negative four in brackets squared. Keep the whole sum inside the square
+
+C26-08-3
+00:04:49.000 --> 00:04:54.500
+root. Press Enter. To three significant figures the speed is seven point
+
+C26-08-4
+00:04:54.500 --> 00:05:00.000
+two one.
+
+C26-09-1
+00:05:11.000 --> 00:05:16.500
+Position tells you where you are. Velocity tells you how you are
+
+C26-09-2
+00:05:16.500 --> 00:05:22.000
+moving. Acceleration describes how velocity changes. Keep the units and your time
+
+C26-09-3
+00:05:22.000 --> 00:05:27.500
+domain. To find the distance travelled along the path, use speed, not
+
+C26-09-4
+00:05:27.500 --> 00:05:33.000
+the magnitude of the final displacement.

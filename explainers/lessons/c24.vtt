@@ -1,0 +1,141 @@
+WEBVTT
+
+C24-01-1
+00:00:00.000 --> 00:00:04.800
+Have you ever stared at a differential equation and found that the
+
+C24-01-2
+00:00:04.800 --> 00:00:09.600
+variables just will not separate? Before you move anything, look at its
+
+C24-01-3
+00:00:09.600 --> 00:00:14.400
+shape. If the slope depends on the ratio y over x, name
+
+C24-01-4
+00:00:14.400 --> 00:00:19.200
+that ratio. If the equation is linear in y, build a product
+
+C24-01-5
+00:00:19.200 --> 00:00:24.000
+you can differentiate.
+
+C24-02-1
+00:00:37.000 --> 00:00:45.500
+Call the ratio v. Then y is v times x. Because v
+
+C24-02-2
+00:00:45.500 --> 00:00:54.000
+changes with x, differentiating gives v plus x times v prime. After
+
+C24-02-3
+00:00:54.000 --> 00:01:02.500
+substituting you can move v to the right, and the remaining equation
+
+C24-02-4
+00:01:02.500 --> 00:01:11.000
+can be separated. Keep to an interval where x is not zero.
+
+C24-03-1
+00:01:20.000 --> 00:01:27.000
+On positive x, solve y prime equals y over x plus two.
+
+C24-03-2
+00:01:27.000 --> 00:01:34.000
+Substitution gives v plus x v prime on the left and v
+
+C24-03-3
+00:01:34.000 --> 00:01:41.000
+plus two on the right. The v terms cancel. Now integrate two
+
+C24-03-4
+00:01:41.000 --> 00:01:48.000
+over x, then multiply by x to return from v to y.
+
+C24-03-5
+00:01:48.000 --> 00:01:55.000
+Differentiating gives two more than y over x, as required.
+
+C24-04-1
+00:02:06.000 --> 00:02:13.000
+To solve a linear equation, first make the coefficient of y prime
+
+C24-04-2
+00:02:13.000 --> 00:02:20.000
+one. Now choose mu equal to e to the integral of P.
+
+C24-04-3
+00:02:20.000 --> 00:02:27.000
+Its derivative is P times mu, exactly what the product rule needs.
+
+C24-04-4
+00:02:27.000 --> 00:02:34.000
+Multiply every term by mu, then the whole left side is a
+
+C24-04-5
+00:02:34.000 --> 00:02:41.000
+single derivative.
+
+C24-05-1
+00:02:52.000 --> 00:02:57.000
+Try y prime plus three y equals twelve, with y of zero
+
+C24-05-2
+00:02:57.000 --> 00:03:02.000
+equal to one. Find the integrating factor, multiply every term, and solve.
+
+C24-05-3
+00:03:02.000 --> 00:03:07.000
+Then use the initial value to fix the constant.
+
+C24-07-1
+00:04:01.000 --> 00:04:09.600
+The factor is e to the three x. The product derivative equals
+
+C24-07-2
+00:04:09.600 --> 00:04:18.200
+twelve e to the three x. Integrating gives four e to the
+
+C24-07-3
+00:04:18.200 --> 00:04:26.800
+three x plus a constant. Divide by the factor. At zero, one
+
+C24-07-4
+00:04:26.800 --> 00:04:35.400
+equals four plus C, so C equals negative three. The solution is
+
+C24-07-5
+00:04:35.400 --> 00:04:44.000
+four minus three e to the negative three x.
+
+C24-08-1
+00:04:56.000 --> 00:05:03.250
+Enter the solved function in Graphs. Keep the negative three x inside
+
+C24-08-2
+00:05:03.250 --> 00:05:10.500
+the exponent. Open Graph Trace and type zero. The display confirms the
+
+C24-08-3
+00:05:10.500 --> 00:05:17.750
+initial point zero, one, and the curve approaches four. Graphing checks these
+
+C24-08-4
+00:05:17.750 --> 00:05:25.000
+features. To check the differential equation itself, substitute y and its derivative.
+
+C24-09-1
+00:05:36.000 --> 00:05:41.000
+For a slope given in terms of y over x, substitute y
+
+C24-09-2
+00:05:41.000 --> 00:05:46.000
+equals v x. For an equation linear in y, use an integrating
+
+C24-09-3
+00:05:46.000 --> 00:05:51.000
+factor. Verify the initial point if one was given, and check the
+
+C24-09-4
+00:05:51.000 --> 00:05:56.000
+equation by substituting the solution and its derivative.
