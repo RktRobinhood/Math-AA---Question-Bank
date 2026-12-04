@@ -16,37 +16,25 @@ F15-01-4
 00:00:10.650 --> 00:00:14.200
 either move works.
 
-F15-02-1
-00:00:19.500 --> 00:00:24.150
-For even and odd, first check that the domain allows x and
+F15-08-1
+00:00:19.500 --> 00:00:25.600
+First check the domain. For each input you need its opposite as
 
-F15-02-2
-00:00:24.150 --> 00:00:28.800
-negative x together. Even means the output stays the same, so the
+F15-08-2
+00:00:25.600 --> 00:00:31.700
+well. If the outputs match for every pair, the graph mirrors in
 
-F15-02-3
-00:00:28.800 --> 00:00:33.450
-graph mirrors across the y-axis. Odd means the output changes sign, so
+F15-08-3
+00:00:31.700 --> 00:00:37.800
+the y axis: even. If every output changes sign, the half turn
 
-F15-02-4
-00:00:33.450 --> 00:00:38.100
-a half-turn about the origin leaves the graph unchanged. A function can
+F15-08-4
+00:00:37.800 --> 00:00:43.900
+about the origin puts the graph back on itself: odd. A function
 
-F15-02-5
-00:00:38.100 --> 00:00:42.750
-be neither. Periodic means the graph repeats after a fixed positive shift.
-
-F15-02-6
-00:00:42.750 --> 00:00:47.400
-A self-inverse function undoes itself, and its graph mirrors across y equals
-
-F15-02-7
-00:00:47.400 --> 00:00:52.050
-x. An inverse must be a function; restrict the original domain if
-
-F15-02-8
-00:00:52.050 --> 00:00:56.700
-an output has more than one input.
+F15-08-5
+00:00:43.900 --> 00:00:50.000
+can pass neither test.
 
 F15-03-1
 00:01:00.200 --> 00:01:04.614
@@ -76,62 +64,50 @@ F15-03-7
 00:01:26.686 --> 00:01:31.100
 a symmetry but could never prove it.
 
-F15-04-1
-00:01:34.600 --> 00:01:38.720
-Your turn. Find the inverse of x squared minus four x plus
+F15-09-1
+00:01:39.000 --> 00:01:44.375
+Now try cosine of two x, with x measured in radians. Replacing
 
-F15-04-2
-00:01:38.720 --> 00:01:42.840
-three, restricted to x at least two. Completing the square gives x
+F15-09-2
+00:01:44.375 --> 00:01:49.750
+x with negative x tests reflection. That tells you nothing by itself
 
-F15-04-3
-00:01:42.840 --> 00:01:46.960
-minus two squared, then minus one. Swap x and y. Which square
+F15-09-3
+00:01:49.750 --> 00:01:55.125
+about repeats. For the second part, look for the smallest positive shift
 
-F15-04-4
-00:01:46.960 --> 00:01:51.080
-root will take you back to the branch we kept? Give the
+F15-09-4
+00:01:55.125 --> 00:02:00.500
+that gives the same output for every x.
 
-F15-04-5
-00:01:51.080 --> 00:01:55.200
-domain of your inverse too.
+F15-11-1
+00:02:41.000 --> 00:02:46.200
+Cosine of negative two x equals cosine of two x for every
 
-F15-06-1
-00:02:38.700 --> 00:02:43.467
-After swapping, x equals y minus two squared, then minus one. So
+F15-11-2
+00:02:46.200 --> 00:02:51.400
+x, so this function is even. To repeat the entire graph, shift
 
-F15-06-2
-00:02:43.467 --> 00:02:48.233
-y minus two is either the positive or negative square root, but
+F15-11-3
+00:02:51.400 --> 00:02:56.600
+x by T. The angle then shifts by two T. The smallest
 
-F15-06-3
-00:02:48.233 --> 00:02:53.000
-the original branch only accepted inputs at least two. The inverse has
+F15-11-4
+00:02:56.600 --> 00:03:01.800
+positive full repeat of cosine is two pi, so two T equals
 
-F15-06-4
-00:02:53.000 --> 00:02:57.767
-to return values at least two, so keep the positive root. The
+F15-11-5
+00:03:01.800 --> 00:03:07.000
+two pi and the period is pi.
 
-F15-06-5
-00:02:57.767 --> 00:03:02.533
-endpoint two, negative one reflects to negative one, two. That is where
+F15-12-1
+00:03:12.000 --> 00:03:16.500
+Changing the sign of the input tests even or odd symmetry. Adding
 
-F15-06-6
-00:03:02.533 --> 00:03:07.300
-the inverse starts: at x equals negative one.
+F15-12-2
+00:03:16.500 --> 00:03:21.000
+a fixed positive amount tests periodicity. Each identity must work for every
 
-F15-07-1
-00:03:12.700 --> 00:03:16.450
-Compose to check. The square root of x minus two squared is
-
-F15-07-2
-00:03:16.450 --> 00:03:20.200
-the size of x minus two. On our chosen branch x is
-
-F15-07-3
-00:03:20.200 --> 00:03:23.950
-at least two, so that is just x minus two. Adding two
-
-F15-07-4
-00:03:23.950 --> 00:03:27.700
-takes us right back to x.
+F15-12-3
+00:03:21.000 --> 00:03:25.500
+input, not just for a point you picked.
