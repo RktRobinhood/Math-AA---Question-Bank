@@ -1,7 +1,7 @@
 /* True model curves and transformed coordinates, traced on the shared pen board. */
 (() => {
  'use strict';
- const types=['logistic-lake','logistic-model-shapes','logistic-power-line','logistic-try','logistic-reveal','logistic-summary'];
+ const types=['logistic-lake','logistic-model-shapes','logistic-power-line','logistic-try','logistic-reveal','logistic-summary','linearising-power-opener','linearising-exponential-reveal'];
  function draw(type,image,{svg,trace,clamp,reduced}){
   if(!types.includes(type))return null;
   image.setAttribute('viewBox','0 0 220 124');
@@ -44,6 +44,21 @@
    const power=grid(158,12,55,40,0,4,0,22),loglog=grid(158,72,55,40,0,1.4,0,5);
    cue(16,4,[...power.axes(),power.curve(0,4,x=>.65*x**2.5,amber)]);
    cue(20,4,[ink('M186 55v13m-3-4 3 4 3-4',amber),...loglog.axes(),loglog.curve(0,1.4,x=>Math.log(.65)+2.5*x,blue)]);
+  }else if(type==='linearising-power-opener'){
+   const raw=grid(15,13,87,87,0,2.1,0,22),straight=grid(119,13,86,87,-.8,.8,0,3.2);
+   const slope=2.5,shift=1.2,power=x=>Math.exp(shift)*x**slope,observed=[.7,1,1.4,1.9];
+   const label=(x,y,t)=>{const a=svg('text',{x,y,fill:'currentColor','font-size':'10','text-anchor':'middle'});a.textContent=t;image.append(a);};
+   label(56,116,'x, y'); label(162,116,'ln x, ln y');
+   cue(0,3,[...raw.axes(),...straight.axes()]);
+   cue(3,8,[raw.curve(0,2.1,power,blue),...observed.map(x=>raw.point(x,power(x)))]);
+   cue(11,8,[straight.curve(-.48,.76,x=>shift+slope*x,blue),...observed.map(x=>straight.point(Math.log(x),Math.log(power(x))))]);
+  }else if(type==='linearising-exponential-reveal'){
+   const g=grid(19,10,182,93,0,2.15,0,3.2);
+   const label=(x,y,t)=>{const a=svg('text',{x,y,fill:'currentColor','font-size':'10','text-anchor':'middle'});a.textContent=t;image.append(a);};
+   label(13,10,'ln y'); label(203,114,'x');
+   cue(0,4,g.axes());
+   cue(4,8,[0,1,2].map(x=>g.point(x,Math.log(5*2**x))));
+   cue(12,9,[g.curve(0,2.15,x=>Math.log(5)+x*Math.log(2),blue)]);
   }else if(type==='logistic-power-line'){
    const g=grid(18,9,183,101,-.4,1.3,-.25,4.7);
    cue(0,5,g.axes());
