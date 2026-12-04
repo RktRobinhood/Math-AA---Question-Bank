@@ -1456,7 +1456,17 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  const state=cfg.replay.reduce((old,[,key])=>D.step(old,key),D.initial(cfg));
  assert.equal(state.state,'result');assert.equal(state.low,0);assert.equal(state.high,4);
  assert.ok(Math.abs(state.result.total-32/3)<1e-12);
- assert.equal(1+1/2+17/2,10);
+ const tripleVolume=t=>24+6*t*t-t**3;
+ assert.deepEqual([0,1,2,3,4].map(tripleVolume),[24,29,40,51,56]);
+ assert.equal((tripleVolume(4)-tripleVolume(0))/3,32/3);
+ assert.equal((tripleVolume(4)-tripleVolume(3))/3,5/3);
+ for(const course of ['aa-sl','aa-hl','ai-sl','ai-hl']){
+  const u=new URL(cfg.pathByCourse[course],'https://localhost/explainers/');
+  assert.equal(u.searchParams.get('expr'),'4x-x^2');
+  assert.equal(u.searchParams.get('mode'),'try');
+  assert.equal(u.searchParams.get('course'),course);
+  assert.deepEqual([u.searchParams.get('lower'),u.searchParams.get('upper')],['0','4']);
+ }
  assert.equal(C.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'C05-05');
  for(const code of Object.values(catalogue.find(c=>c.id==='C05').codes))assert.equal(code,'5.5');
 }
