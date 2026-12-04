@@ -125,6 +125,16 @@ export default {
     return { a: c.df, b: c.stat, c: T.approx(c.p, 1e-5), d: T.option(decide(c.p, 0.05)) };
   },
   "t4-ai-regression-residuals/ss-res/table": (q) => { const r = ss(q); return { a: r.quad(r.s.xs[r.s.k]), b: r.ssQ }; },
+  "t4-ai-regression-residuals/prediction-boundary/table": (q,T) => {
+    const {xs,ys,x,y}=q.params, mx=mean(xs), my=mean(ys);
+    const slope=sum(xs.map((xi,i)=>(xi-mx)*(ys[i]-my)))/sum(xs.map(xi=>(xi-mx)**2));
+    const intercept=my-slope*mx;
+    const poly=t=>sum(ys.map((yi,i)=>yi*xs.reduce((f,xj,j)=>i===j?f:f*(t-xj)/(xs[i]-xj),1)));
+    const p=slope*x+intercept, r=poly(x);
+    T.require(p>r && Math.abs(y-p)!==Math.abs(y-r),"distinct predictions; test outcome is not on the boundary");
+    return {a:T.option("Q"),b:y-p,c:y-r,d:T.option(Math.abs(y-p)<Math.abs(y-r)?"L":"Q"),e:(p+r)/2,f:T.option("above")};
+  },
+
   "t4-ai-regression-residuals/compare-models/table": (q, T) => {
     const r = ss(q), first = r.s.quadFirst;
     T.require(r.ssQ < r.ssL, "the quadratic model is the better one");
