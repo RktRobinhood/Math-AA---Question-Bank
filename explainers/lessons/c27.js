@@ -2,8 +2,9 @@ window.QB_EXPLAINERS.lessons.C27={
  "title": "Coupled differential equations and phase portraits",
  "duration": 274.5,
  "board": "pen",
+ "calculatorTry": { "label": "Try these Euler steps on the TI-Nspire", "path": "../calculator-skills/coupled-euler/index.html?mode=try&course=ai-hl&a=1&b=-2&c=2&d=1&x0=1&y0=0&h=0.1" },
  "audio": {
-  "status": "ready",
+  "status": "partial",
   "clipDirectory": "audio/c27/",
   "clips": {
    "C27-01": "C27-01.mp3",
@@ -12,7 +13,6 @@ window.QB_EXPLAINERS.lessons.C27={
    "C27-04": "C27-04.mp3",
    "C27-05": "C27-05.mp3",
    "C27-07": "C27-07.mp3",
-   "C27-08": "C27-08.mp3",
    "C27-09": "C27-09.mp3"
   }
  },
@@ -219,41 +219,43 @@ window.QB_EXPLAINERS.lessons.C27={
    "diagramEnd": 27
   },
   {
-   "id": "C27-08",
+   "id": "C27-10",
    "at": 216.2,
-   "voiceEnd": 239.4,
-   "name": "Two Euler steps",
-   "heading": "Use the same old row twice",
+   "voiceEnd": 245,
+   "name": "Euler steps on the opening spiral",
+   "heading": "Both slopes use the old pair",
    "mark": "NUMERICAL CHECK",
-   "spoken": "A spreadsheet can build both coordinates one row at a time. Use the same old pair for both rates, then move them together. With step point one, multiply the old x by point eight and the old y by one point one. The rows go from two, one to one point six, one point one, then one point two eight, one point two one.",
+   "spoken": "Back to the spiral. From one, zero, both slopes come from the same point: one and two. With a step of point one, we land at one point one, point two. If we use the new x too early, we get point two two instead. Now use the whole new pair for slopes point seven and two point four. The next point is one point one seven, point four four.",
    "lines": [
     [
      "m",
-     "x_{n+1}=x_n+0.1(-2x_n)=0.8x_n"
+     "h=0.1:\\quad (1,0)\\longrightarrow(1.1,0.2)"
     ],
     [
      "m",
-     "y_{n+1}=y_n+0.1y_n=1.1y_n"
+     "0+0.1(2\\cdot1.1+0)=0.22\\ne0.20"
     ],
     [
      "m",
-     "(2,1)\\longrightarrow(1.6,1.1)\\longrightarrow(1.28,1.21)"
+     "(1.1,0.2)\\longrightarrow(1.17,0.44)"
     ]
    ],
    "write": [
     [
-     7.1,
-     5.4
+     5,
+     7
     ],
     [
-     12.5,
-     4.8
+     13,
+     7
     ],
     [
-     17.3,
-     13
+     23,
+     6
     ]
-   ]
+   ],
+   "visual": "coupled-c27-euler",
+   "diagramEnd": 30
   },
   {
    "id": "C27-09",
@@ -265,7 +267,7 @@ window.QB_EXPLAINERS.lessons.C27={
    "spoken": "Set both rates to zero to find equilibria. Use eigenvalues for stability. Use a test arrow to check rotation or follow the eigenvectors for the special directions. When stepping numerically, update both coordinates from the same old state.",
    "lines": [],
    "write": [],
-   "visual": "coupled-c27-saddle",
+   "visual": "coupled-c27-spiral",
    "diagramEnd": 21
   }
  ]
