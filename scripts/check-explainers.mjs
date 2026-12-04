@@ -785,7 +785,7 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(none.ratio>1&&none.hits.every(Number.isNaN));
  const lesson=lessons.G03,code=catalogue.find(c=>c.id==='G03').codes;
  assert.deepEqual(Object.keys(code),['aa-sl','aa-hl','ai-hl']);
- assert.equal(code['aa-sl'],'3.2');assert.equal(code['aa-hl'],'3.2');assert.equal(code['ai-hl'],'3.8');
+ assert.equal(code['aa-sl'],'3.5');assert.equal(code['aa-hl'],'3.5');assert.equal(code['ai-hl'],'3.8');
  assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G03-05');
  const gate=lesson.beats.find(x=>x.challenge);
  assert.equal(gate.id,'G03-05');assert.equal(gate.check.choices.join(','),'0,1,2');
