@@ -102,6 +102,9 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'C18',title:'Related rates in applied models',topic:'Calculus',codes:{'ai-hl':'5.9'}},
  {id:'C19',title:'Advanced trigonometric, inverse and logarithmic calculus',topic:'Calculus',codes:{'aa-hl':'5.15'}},
  {id:'C20',title:'Partial fractions and integration by parts',topic:'Calculus',codes:{'aa-hl':['5.15','5.16']}},
+ {id:'C21',title:'Volumes of revolution around the x-axis',topic:'Calculus',codes:{'aa-hl':'5.17','ai-hl':'5.12'}},
+ {id:'C22',title:'Separable differential equations and modelling growth',topic:'Calculus',codes:{'aa-hl':'5.18','ai-hl':'5.14'}},
+ {id:'C23',title:'Slope fields and Euler’s numerical method',topic:'Calculus',codes:{'aa-hl':'5.18','ai-hl':['5.15','5.16']}},
  /* Prior Knowledge release entries */
  {"id":"P01","title":"Number sets and directed numbers","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
  {"id":"P02","title":"Fraction operations and exact values","topic":"Prior Knowledge","priorCode":"P1.2","codes":{}},

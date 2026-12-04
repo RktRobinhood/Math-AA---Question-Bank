@@ -1528,3 +1528,50 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
   assert.ok(Math.abs(d(x=>-x*Math.cos(x)+Math.sin(x),x)-x*Math.sin(x))<1e-8);
  }
 }
+{
+ const C=lessons.C21,M=env.ExplainerDensityIntegral,cfg=C.calculator;
+ const state=cfg.replay.reduce((s,[,k])=>M.step(s,k),M.initial(cfg));
+ assert.ok(Math.abs(state.result.total-32/5)<1e-10);
+ assert.equal((state.result.total*Math.PI).toPrecision(3),'20.1');
+ assert.equal(C.beats[5].at-C.beats[4].at,45);
+ assert.equal(C.beats[4].spoken,'');
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C21').codes),[['aa-hl','5.17'],['ai-hl','5.12']]);
+ for(const [course,path] of Object.entries(cfg.pathByCourse)){
+  const u=new URL(path,'https://lesson.invalid/explainers/');
+  assert.equal(u.pathname,'/calculator-skills/volume-revolution/index.html');
+  assert.equal(u.searchParams.get('mode'),'try');
+  assert.equal(u.searchParams.get('course'),course);
+ }
+}
+{
+ const C=lessons.C22,cfg=C.calculator,M=env.CT01Math;
+ const state=cfg.replay.reduce((s,[,key])=>M.pressed(s,key),M.pristine('calc',cfg.initialEntry));
+ const g=t=>480*Math.exp(.035*t),f=x=>1/(1-x*x);
+ const d=(fn,x)=>(fn(x+1e-5)-fn(x-1e-5))/2e-5;
+ assert.ok(!state.error,state.error);
+ assert.ok(Math.abs(state.rows.at(-1).value-g(12))<1e-9);
+ assert.equal(Math.round(state.rows.at(-1).value),731);
+ assert.equal(f(0),1);
+ for(const x of [-.5,0,.4,.7]){
+  assert.ok(Math.abs(d(f,x)-2*x*f(x)**2)<1e-6);
+  assert.ok(Math.abs(d(g,x)-.035*g(x))<1e-6);
+ }
+ assert.equal(C.beats[6].at-C.beats[5].at,40);
+ assert.equal(C.beats[5].spoken,'');
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C22').codes),[['aa-hl','5.18'],['ai-hl','5.14']]);
+}
+{
+ const C=lessons.C23,cfg=C.calculator,M=env.CT01Math;
+ const state=cfg.replay.reduce((s,[,key])=>M.pressed(s,key),M.pristine('calc',cfg.initialEntry));
+ assert.ok(!state.error,state.error);
+ const step=([x,y])=>[x+.2,y+.2*(x+y)];
+ assert.deepEqual(step(step([0,1])),[.4,1.48]);
+ assert.ok(Math.abs(state.rows.at(-1).value-2*1.1**3)<1e-12);
+ assert.ok(state.rows.at(-1).value<2*Math.exp(.3));
+ assert.equal(C.beats[5].at-C.beats[4].at,40);
+ assert.equal(C.beats[4].spoken,'');
+ const entry=catalogue.find(c=>c.id==='C23');
+ assert.deepEqual(Object.keys(entry.codes),['aa-hl','ai-hl']);
+ assert.equal(entry.codes['aa-hl'],'5.18');
+ assert.deepEqual(Array.from(entry.codes['ai-hl']),['5.15','5.16']);
+}

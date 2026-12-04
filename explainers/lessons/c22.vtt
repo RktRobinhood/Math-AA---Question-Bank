@@ -1,0 +1,145 @@
+WEBVTT
+
+C22-01-1
+00:00:00.000 --> 00:00:06.500
+These curves follow the same growth rule: the bigger the current population,
+
+C22-01-2
+00:00:06.500 --> 00:00:13.000
+the faster it grows. Yet they start at different heights, so they’re
+
+C22-01-3
+00:00:13.000 --> 00:00:19.500
+different solutions. A differential equation tells you the rate. The starting value
+
+C22-01-4
+00:00:19.500 --> 00:00:26.000
+tells you which of the curves you need.
+
+C22-02-1
+00:00:33.000 --> 00:00:39.600
+If the right-hand side is a product of an x expression and
+
+C22-02-2
+00:00:39.600 --> 00:00:46.200
+a y expression, divide to put the y terms with d y.
+
+C22-02-3
+00:00:46.200 --> 00:00:52.800
+Then integrate both sides and use a starting value if you have
+
+C22-02-4
+00:00:52.800 --> 00:00:59.400
+one. Check any y value that makes your divisor zero before you
+
+C22-02-5
+00:00:59.400 --> 00:01:06.000
+divide it out.
+
+C22-03-1
+00:01:16.000 --> 00:01:23.200
+For this example, y equals zero is one whole solution, but it
+
+C22-03-2
+00:01:23.200 --> 00:01:30.400
+does not meet the given starting value. On the nonzero branch, divide
+
+C22-03-3
+00:01:30.400 --> 00:01:37.600
+by y squared. Integrate y to the negative two to get negative
+
+C22-03-4
+00:01:37.600 --> 00:01:44.800
+one over y. The right-hand side integrates to x squared plus a
+
+C22-03-5
+00:01:44.800 --> 00:01:52.000
+constant.
+
+C22-04-1
+00:02:01.000 --> 00:02:07.000
+At x equals zero and y equals one, the constant is negative
+
+C22-04-2
+00:02:07.000 --> 00:02:13.000
+one. Rearrange to get one over one minus x squared. The graph
+
+C22-04-3
+00:02:13.000 --> 00:02:19.000
+has breaks at negative one and one. Our starting point is between
+
+C22-04-4
+00:02:19.000 --> 00:02:25.000
+them, so use the interval from negative one to one, without either
+
+C22-04-5
+00:02:25.000 --> 00:02:31.000
+endpoint.
+
+C22-05-1
+00:02:40.000 --> 00:02:46.750
+An insect population begins at four hundred and eighty. Its instantaneous growth
+
+C22-05-2
+00:02:46.750 --> 00:02:53.500
+rate is point zero three five times the current population per week.
+
+C22-05-3
+00:02:53.500 --> 00:03:00.250
+Write the population as a function of time, and estimate the count
+
+C22-05-4
+00:03:00.250 --> 00:03:07.000
+after twelve weeks.
+
+C22-07-1
+00:03:55.000 --> 00:04:01.600
+Integrate one over P to get natural log P, since this branch
+
+C22-07-2
+00:04:01.600 --> 00:04:08.200
+stays positive. Exponentiating gives an arbitrary positive factor times e to the
+
+C22-07-3
+00:04:08.200 --> 00:04:14.800
+point zero three five t. At week zero the exponential is one,
+
+C22-07-4
+00:04:14.800 --> 00:04:21.400
+so the factor must be four hundred and eighty. Differentiate your model
+
+C22-07-5
+00:04:21.400 --> 00:04:28.000
+to check the original rate.
+
+C22-08-1
+00:04:40.000 --> 00:04:45.600
+Enter four hundred and eighty times e to the power of point
+
+C22-08-2
+00:04:45.600 --> 00:04:51.200
+zero three five times twelve. Keep the whole product in the exponent.
+
+C22-08-3
+00:04:51.200 --> 00:04:56.800
+The display is about seven hundred thirty point five four. So the
+
+C22-08-4
+00:04:56.800 --> 00:05:02.400
+model predicts about seven hundred and thirty-one insects. We used the calculator
+
+C22-08-5
+00:05:02.400 --> 00:05:08.000
+to evaluate the solved model, not to solve the differential equation.
+
+C22-09-1
+00:05:18.000 --> 00:05:24.000
+Separate the variables, integrate with a constant, and use the initial value
+
+C22-09-2
+00:05:24.000 --> 00:05:30.000
+to pick the curve. Check excluded solutions, and differentiate your result to
+
+C22-09-3
+00:05:30.000 --> 00:05:36.000
+check the rate.
