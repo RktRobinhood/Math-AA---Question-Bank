@@ -13,6 +13,7 @@
      if(s.general&&key==='trig')return {...s,state:'trig',trigChoice:0};
      if(s.general&&key==='ctrl')return {...s,ctrl:!s.ctrl};
      if(s.general&&s.ctrl&&key==='exp')return {...s,ctrl:false,raw:s.raw+'ln('};
+     if(s.general&&key==='exp')return {...s,raw:s.raw+'exp('};
      if(key==='enter'){
        const q=s.general?{raw:s.raw,f:window.TIGraphGeneral.parse(s.raw,{angle:s.angle}).evaluate,breaks:s.breaks}:M.parse(s.raw);
        return {...s,state:'graph',q,w:s.fixedWindow??M.windowFor(q)};

@@ -886,7 +886,17 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(twice.every(x=>x>=0&&x<=2*Math.PI&&Math.abs(Math.sin(2*x)-Math.sqrt(3)/2)<1e-12));
  const lesson=lessons.G07,code=catalogue.find(c=>c.id==='G07').codes;
  assert.deepEqual(Object.keys(code),['aa-sl','aa-hl']);
- assert.equal(String(code['aa-sl']),'3.6,3.7');assert.equal(String(code['aa-hl']),'3.6,3.7');
+ assert.equal(String(code['aa-sl']),'3.6,3.8');assert.equal(String(code['aa-hl']),'3.6,3.8');
+ assert.equal(catalogue.find(c=>c.id==='F12').codes['aa-sl'],'3.7');
+ assert.equal(catalogue.find(c=>c.id==='F12').codes['aa-hl'],'3.7');
+ for(const course of ['aa-sl','aa-hl']){
+  const u=new URL(lesson.calculator.pathByCourse[course],'https://example.test/explainers/');
+  assert.equal(u.pathname,'/calculator-skills/trig-interval/index.html');
+  assert.equal(u.searchParams.get('course'),course);
+  assert.equal(u.searchParams.get('mode'),'try');
+  assert.equal(u.searchParams.get('unit'),'rad');
+  assert.equal(u.searchParams.get('level'),'-0.5');
+ }
  assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G07-06');
  const gate=lesson.beats.find(x=>x.challenge);
  assert.equal(gate.id,'G07-06');assert.equal(gate.check.correct,twice.length);
@@ -1489,4 +1499,223 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  }
  assert.ok(lessons.N12.calculators.tickets.path.includes('eq2='));
  assert.ok(!lessons.N11.calculators.balance.pathByCourse&&!lessons.N11.calculators.annuity.pathByCourse);
+}
+{
+ const C=lessons.C18,cfg=C.calculator,M=env.CT01Math;
+ const state=cfg.replay.reduce((s,[,key])=>M.pressed(s,key),M.pristine('calc',cfg.initialEntry));
+ const rate=r=>18/(4*Math.PI*r**2);
+ assert.ok(!state.error,state.error);
+ assert.ok(Math.abs(state.rows.at(-1).value-rate(3))<1e-12);
+ assert.equal(state.rows.at(-1).value.toPrecision(3),'0.159');
+ assert.equal(rate(6),rate(3)/4);
+ assert.equal(C.beats[5].at-C.beats[4].at,40);
+ assert.equal(C.beats[4].spoken,'');
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C18').codes),[['ai-hl','5.9']]);
+}
+{
+ const C=lessons.C19,d=(f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5;
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C19').codes),[['aa-hl','5.15']]);
+ assert.equal(C.beats[7].at-C.beats[6].at,40);
+ assert.equal(C.beats[6].spoken,'');
+ for(const x of [-7,-2,-1,0,1.5,6]){
+  assert.ok(Math.abs(d(x=>.5*Math.atan((x+1)/2),x)-1/(x*x+2*x+5))<1e-9);
+  assert.ok(Math.abs(d(x=>3*Math.atan(2*x),x)-6/(1+4*x*x))<1e-8);
+ }
+ for(const x of [-.3,0,.2,.3]){
+  assert.ok(Math.abs(d(x=>Math.tan(5*x-1)/5,x)-1/Math.cos(5*x-1)**2)<1e-6);
+ }
+}
+{
+ const C=lessons.C20,d=(f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5;
+ assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='C20').codes),['aa-hl']);
+ assert.deepEqual(Array.from(catalogue.find(c=>c.id==='C20').codes['aa-hl']),['5.15','5.16']);
+ assert.equal(C.beats[7].at-C.beats[6].at,45);
+ assert.equal(C.beats[6].spoken,'');
+ for(const x of [-5,-2,0,.4,1.3,2]){
+  assert.ok(Math.abs((2*x+7)/((x+1)*(x+3))-(2.5/(x+1)-.5/(x+3)))<1e-10);
+  assert.ok(Math.abs(d(x=>2.5*Math.log(Math.abs(x+1))-.5*Math.log(Math.abs(x+3)),x)-(2*x+7)/((x+1)*(x+3)))<1e-8);
+  assert.ok(Math.abs(d(x=>.5*x*Math.exp(2*x)-.25*Math.exp(2*x),x)-x*Math.exp(2*x))<1e-6);
+  assert.ok(Math.abs(d(x=>-x*Math.cos(x)+Math.sin(x),x)-x*Math.sin(x))<1e-8);
+ }
+}
+{
+ const C=lessons.C21,M=env.ExplainerDensityIntegral,cfg=C.calculator;
+ const state=cfg.replay.reduce((s,[,k])=>M.step(s,k),M.initial(cfg));
+ assert.ok(Math.abs(state.result.total-32/5)<1e-10);
+ assert.equal((state.result.total*Math.PI).toPrecision(3),'20.1');
+ assert.equal(C.beats[5].at-C.beats[4].at,45);
+ assert.equal(C.beats[4].spoken,'');
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C21').codes),[['aa-hl','5.17'],['ai-hl','5.12']]);
+ for(const [course,path] of Object.entries(cfg.pathByCourse)){
+  const u=new URL(path,'https://lesson.invalid/explainers/');
+  assert.equal(u.pathname,'/calculator-skills/volume-revolution/index.html');
+  assert.equal(u.searchParams.get('mode'),'try');
+  assert.equal(u.searchParams.get('course'),course);
+ }
+}
+{
+ const C=lessons.C22,cfg=C.calculator,M=env.CT01Math;
+ const state=cfg.replay.reduce((s,[,key])=>M.pressed(s,key),M.pristine('calc',cfg.initialEntry));
+ const g=t=>480*Math.exp(.035*t),f=x=>1/(1-x*x);
+ const d=(fn,x)=>(fn(x+1e-5)-fn(x-1e-5))/2e-5;
+ assert.ok(!state.error,state.error);
+ assert.ok(Math.abs(state.rows.at(-1).value-g(12))<1e-9);
+ assert.equal(Math.round(state.rows.at(-1).value),731);
+ assert.equal(f(0),1);
+ for(const x of [-.5,0,.4,.7]){
+  assert.ok(Math.abs(d(f,x)-2*x*f(x)**2)<1e-6);
+  assert.ok(Math.abs(d(g,x)-.035*g(x))<1e-6);
+ }
+ assert.equal(C.beats[6].at-C.beats[5].at,40);
+ assert.equal(C.beats[5].spoken,'');
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C22').codes),[['aa-hl','5.18'],['ai-hl','5.14']]);
+}
+{
+ const C=lessons.C23,cfg=C.calculator,M=env.CT01Math;
+ const state=cfg.replay.reduce((s,[,key])=>M.pressed(s,key),M.pristine('calc',cfg.initialEntry));
+ assert.ok(!state.error,state.error);
+ const step=([x,y])=>[x+.2,y+.2*(x+y)];
+ assert.deepEqual(step(step([0,1])),[.4,1.48]);
+ assert.ok(Math.abs(state.rows.at(-1).value-2*1.1**3)<1e-12);
+ assert.ok(state.rows.at(-1).value<2*Math.exp(.3));
+ assert.equal(C.beats[5].at-C.beats[4].at,40);
+ assert.equal(C.beats[4].spoken,'');
+ const entry=catalogue.find(c=>c.id==='C23');
+ assert.deepEqual(Object.keys(entry.codes),['aa-hl','ai-hl']);
+ assert.equal(entry.codes['aa-hl'],'5.18');
+ assert.deepEqual(Array.from(entry.codes['ai-hl']),['5.15','5.16']);
+}
+{
+ const C=lessons.C24,T=env.ExplainerTraceReplay,cfg=C.calculator;
+ const state=cfg.replay.reduce((s,[,k])=>T.step(s,k),T.initial(cfg));
+ assert.equal(state.raw,'4-3*exp(-3*x)');
+ assert.equal(T.label(state),'Graph Trace f₁: (0, 1)');
+ assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='C24').codes),['aa-hl']);
+ for(const x of [.25,1,2,3]){
+  const y=x*(2*Math.log(x)+5), dy=2*Math.log(x)+7;
+  assert.ok(Math.abs(dy-y/x-2)<1e-12);
+  const a=4-3*Math.exp(-3*x),d=9*Math.exp(-3*x);
+  assert.ok(Math.abs(state.q.f(x)-a)<1e-12);
+  assert.ok(Math.abs(d+3*a-12)<1e-12);
+ }
+ assert.equal(C.beats[6].at-C.beats[5].at,45);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ assert.equal(cfg.steps.flatMap(step=>step.slice(0,-1)).length,cfg.replay.length);
+}
+{
+ const C=lessons.C25,row=catalogue.find(r=>r.id==='C25');
+ assert.equal(row.codes['aa-hl'],'5.19');
+ assert.equal(Object.keys(row.codes).length,1);
+ assert.equal(C.beats[7].at-C.beats[6].at,45);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ for(const x of [-.08,-.01,0,.01,.08]){
+  assert.ok(Math.abs(Math.exp(x)*Math.cos(x)-(1+x-x**3/3))<=Math.abs(x)**4/4+1e-14);
+  assert.ok(Math.abs(Math.sin(2*x)-(2*x-4*x**3/3+4*x**5/15))<=(2*Math.abs(x))**7/5040+1e-14);
+ }
+ const x=1.65;
+ assert.ok(Math.abs(Math.sin(2*x)-(2*x-4*x**3/3+4*x**5/15))>.45);
+}
+{
+ const C=lessons.C26,row=catalogue.find(r=>r.id==='C26'),cfg=C.calculator,M=env.CT01Math;
+ const state=cfg.replay.reduce((s,[,k])=>M.pressed(s,k),M.pristine('calc',cfg.initialEntry));
+ assert.ok(!state.error,state.error);
+ assert.ok(Math.abs(state.rows.at(-1).value-Math.sqrt(52))<1e-12);
+ assert.equal(C.beats[6].at-C.beats[5].at,40);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ assert.deepEqual(Array.from(row.codes['ai-hl']),['5.13','3.12']);
+ assert.equal(Object.keys(row.codes).length,1);
+ const t=Math.PI/4,d=[-4*Math.sin(t),2*Math.cos(t)];
+ assert.ok(Math.abs(Math.hypot(...d)-Math.sqrt(10))<1e-12);
+ const position=t=>[t*t,2*t-t*t];
+ const fd=(i,t)=>(position(t+1e-5)[i]-position(t-1e-5)[i])/2e-5;
+ assert.ok(Math.abs(fd(0,3)-6)<1e-8);
+ assert.ok(Math.abs(fd(1,3)+4)<1e-8);
+}
+{
+ const C=lessons.C27,row=catalogue.find(r=>r.id==='C27');
+ assert.equal(Object.keys(row.codes).length,1);
+ assert.equal(row.codes['ai-hl'],'5.17');
+ assert.equal(C.beats[6].at-C.beats[5].at,45);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ const f=t=>[Math.exp(t)*Math.cos(2*t),Math.exp(t)*Math.sin(2*t)];
+ const g=t=>[2*Math.exp(-2*t),Math.exp(t)];
+ for(const t of [-1,0,.4,1]){
+  const [x,y]=f(t),[u,v]=g(t);
+  const deriv=(fn,i)=>(fn(t+1e-5)[i]-fn(t-1e-5)[i])/2e-5;
+  assert.ok(Math.abs(deriv(f,0)-(x-2*y))<1e-7);
+  assert.ok(Math.abs(deriv(f,1)-(2*x+y))<1e-7);
+  assert.ok(Math.abs(deriv(g,0)+2*u)<1e-7);
+  assert.ok(Math.abs(deriv(g,1)-v)<1e-7);
+ }
+ const step=([x,y])=>[x-.2*x,y+.1*y];
+ assert.ok(Math.abs(step(step([2,1]))[0]-1.28)<1e-12);
+ assert.ok(Math.abs(step(step([2,1]))[1]-1.21)<1e-12);
+}
+{
+ const C=lessons.C28,row=catalogue.find(r=>r.id==='C28');
+ assert.equal(Object.keys(row.codes).length,1);
+ assert.equal(row.codes['ai-hl'],'5.18');
+ assert.equal(C.beats[6].at-C.beats[5].at,40);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ const f=t=>[3*Math.exp(-t)-Math.exp(-3*t),-3*Math.exp(-t)+3*Math.exp(-3*t)];
+ assert.deepEqual(f(0),[2,0]);
+ for(const t of [0,.5,1,2]){
+  const [x,v]=f(t),a=3*Math.exp(-t)-9*Math.exp(-3*t);
+  assert.ok(Math.abs(a+4*v+3*x)<1e-12);
+ }
+ const step=([x,v],h)=>[x+h*v,v-4*h*x];
+ assert.deepEqual(step([1,0],.1),[1,-.4]);
+ const energy=([x,v])=>x*x+v*v/4;
+ const assess=(h,n)=>energy(Array.from({length:n}).reduce(p=>step(p,h),[1,0]));
+ assert.ok(Math.abs(assess(.1,10)-(1.04)**10)<1e-12);
+ assert.ok(1<assess(.05,20)&&assess(.05,20)<assess(.1,10));
+}
+{
+ const C=lessons.C29,row=catalogue.find(r=>r.id==='C29'),cfg=C.calculator,M=env.ExplainerDensityIntegral;
+ assert.equal(Object.keys(row.codes).length,1);
+ assert.equal(row.codes['aa-hl'],'5.17');
+ assert.equal(C.beats[6].at-C.beats[5].at,45);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ const state=cfg.replay.reduce((s,[,k])=>M.step(s,k),M.initial(cfg));
+ assert.ok(Math.abs(state.result.total-9)<1e-10);
+ assert.equal((state.result.total*Math.PI).toPrecision(3),'28.3');
+ const midpoint=(f,b,n)=>Array.from({length:n},(_,i)=>f(b*(i+.5)/n)).reduce((a,c)=>a+c,0)*b/n;
+ assert.ok(Math.abs(midpoint(y=>5-(1+y*y),2,2000)-16/3)<1e-6);
+ assert.ok(Math.abs(midpoint(y=>25-(1+y*y)**2,2,2000)-544/15)<1e-5);
+}
+{
+ const L=lessons.G21, C=L.calculator, I=env.ExplainerIntersectionReplay;
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='G21').codes),[['ai-hl','3.8']]);
+ assert.equal(L.audio.status,'ready');
+ assert.equal(L.beats[5].at-L.beats[4].at,40);
+ assert.equal(L.beats[4].spoken,'');
+ const end=C.replay.reduce((s,[,k])=>I.step(s,k),I.initial(C));
+ assert.equal(end.error,null);
+ assert.equal(end.raw.join(';'),'12+4*sin(x);14');
+ assert.equal(end.marked.length,3);
+ for(const [i,n] of [1,5,13].entries()){
+  assert.ok(Math.abs(end.marked[i].x-n*Math.PI/6)<1e-8);
+  assert.ok(Math.abs(end.marked[i].y-14)<1e-8);
+ }
+ assert.equal(env.TIScratchpadGraphGeneral.roots(end.q[0].model,end.q[1].model,0,8).length,3);
+ runInNewContext(read('calculator-skills/trig-interval/math.js'),env,{filename:'trig-interval/math.js'});
+ const params=new URL(C.pathByCourse['ai-hl'],'https://lesson.invalid/explainers/').searchParams,T=env.CT14Math;
+ const q=T.make(...['fn','level','unit','left','right'].map(k=>params.get(k)),params.get('lc')==='1',params.get('rc')==='1');
+ assert.equal(T.roots(q).length,3);
+ assert.ok(T.assess('1.05, 5.24, 7.33',q));
+ assert.ok(!T.assess('1.05, 5.24, 7.33, 11.52',q));
+ assert.ok(!T.assess('1.05, 5.24',q));
+}
+{
+ for(const id of ['C08','C09']){
+  const l=lessons[id],paths=l.calculator.pathByCourse,codes=catalogue.find(c=>c.id===id).codes;
+  assert.equal(l.audio.status,'ready');
+  assert.deepEqual(Object.keys(paths),Object.keys(codes));
+  for(const [course,path] of Object.entries(paths)){
+   const u=new URL(path,'https://lesson.invalid/explainers/');
+   assert.equal(u.pathname,'/calculator-skills/numerical-first-derivative/index.html');
+   assert.equal(u.searchParams.get('mode'),'try');
+   assert.equal(u.searchParams.get('course'),course);
+  }
+ }
 }

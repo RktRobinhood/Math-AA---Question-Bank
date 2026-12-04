@@ -1,0 +1,6 @@
+We are finding every real solution, not just the first one the calculator sees. Move the six across. The x squared term is missing, so its coefficient is zero.
+From Calculator, press Menu. In Algebra choose Polynomial Tools, then Find Roots of a Polynomial.
+The highest power is three, so the degree is three. Keep Roots set to Real for this problem. Press Enter to open the coefficient boxes.
+Enter one, zero, negative seven, negative six. Use the negative key for each negative coefficient. Tab steps from the highest power to the constant.
+Press Enter to paste poly Roots. Press Enter again to evaluate it. The list contains all three real solutions: negative two, negative one, and three.
+Try three in the original equation. Twenty-seven minus twenty-one is six, so three is a solution. In context, check that each real root is allowed before reporting it.
