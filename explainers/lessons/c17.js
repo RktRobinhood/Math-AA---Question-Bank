@@ -1,18 +1,26 @@
 window.QB_EXPLAINERS.lessons.C17={
  "title": "Implicit differentiation and related rates",
- "duration": 313,
+ "duration": 222.5,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c17/",
-  "clips": {}
+  "clips": {
+   "C17-01": "C17-01.mp3",
+   "C17-02": "C17-02.mp3",
+   "C17-03": "C17-03.mp3",
+   "C17-04": "C17-04.mp3",
+   "C17-06": "C17-06.mp3",
+   "C17-07": "C17-07.mp3",
+   "C17-08": "C17-08.mp3"
+  }
  },
  "calculator": {
   "kind": "number",
   "initialEntry": "3/(25*pi)",
   "replay": [
    [
-    8,
+    10.1,
     "enter"
    ]
   ],
@@ -28,7 +36,7 @@ window.QB_EXPLAINERS.lessons.C17={
   {
    "id": "C17-01",
    "at": 0,
-   "voiceEnd": 27,
+   "voiceEnd": 16.2,
    "name": "A circle has two branches",
    "heading": "One circle, two branches",
    "mark": "HOOK",
@@ -40,8 +48,8 @@ window.QB_EXPLAINERS.lessons.C17={
   },
   {
    "id": "C17-02",
-   "at": 34,
-   "voiceEnd": 70,
+   "at": 28.5,
+   "voiceEnd": 49.9,
    "name": "The chain rule stays with y",
    "heading": "Carry the derivative along",
    "mark": "CONCEPT",
@@ -58,19 +66,19 @@ window.QB_EXPLAINERS.lessons.C17={
    ],
    "write": [
     [
-     1,
+     3.2,
      7
     ],
     [
-     10,
+     12,
      7
     ]
    ]
   },
   {
    "id": "C17-03",
-   "at": 81,
-   "voiceEnd": 118,
+   "at": 53.4,
+   "voiceEnd": 77.1,
    "name": "Tangent slope on a circle",
    "heading": "Use the equation, not a branch",
    "mark": "WORKED EXAMPLE",
@@ -91,15 +99,15 @@ window.QB_EXPLAINERS.lessons.C17={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
-     7
+     6.7,
+     5.9
     ],
     [
-     19,
+     12.6,
      7
     ]
    ],
@@ -108,8 +116,8 @@ window.QB_EXPLAINERS.lessons.C17={
   },
   {
    "id": "C17-04",
-   "at": 133,
-   "voiceEnd": 155,
+   "at": 85.9,
+   "voiceEnd": 101.7,
    "name": "Your turn: an expanding sphere",
    "heading": "How fast is the radius growing?",
    "mark": "YOUR TURN",
@@ -126,11 +134,11 @@ window.QB_EXPLAINERS.lessons.C17={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
+     6.7,
      7
     ]
    ],
@@ -139,8 +147,8 @@ window.QB_EXPLAINERS.lessons.C17={
   },
   {
    "id": "C17-05",
-   "at": 161,
-   "voiceEnd": 161,
+   "at": 109.4,
+   "voiceEnd": 109.4,
    "name": "Try it yourself",
    "heading": "Differentiate before substituting",
    "mark": "PAUSE & SOLVE",
@@ -170,8 +178,8 @@ window.QB_EXPLAINERS.lessons.C17={
   },
   {
    "id": "C17-06",
-   "at": 206,
-   "voiceEnd": 241,
+   "at": 154.4,
+   "voiceEnd": 175.2,
    "name": "Reveal the radius rate",
    "heading": "Volume rate is not radius rate",
    "mark": "SOLUTION",
@@ -192,23 +200,23 @@ window.QB_EXPLAINERS.lessons.C17={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.8
     ],
     [
-     10,
-     7
+     7.3,
+     4.2
     ],
     [
-     19,
+     11.5,
      7
     ]
    ]
   },
   {
    "id": "C17-07",
-   "at": 250,
-   "voiceEnd": 273,
+   "at": 178.7,
+   "voiceEnd": 197.2,
    "name": "TI-Nspire: check the magnitude",
    "heading": "Keep the brackets",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -221,7 +229,7 @@ window.QB_EXPLAINERS.lessons.C17={
    ],
    "write": [
     [
-     1,
+     10.1,
      7
     ]
    ],
@@ -229,8 +237,8 @@ window.QB_EXPLAINERS.lessons.C17={
   },
   {
    "id": "C17-08",
-   "at": 283,
-   "voiceEnd": 306,
+   "at": 200.7,
+   "voiceEnd": 219,
    "name": "Recap",
    "heading": "Differentiate first. Substitute second.",
    "mark": "KEEP THIS",

@@ -1,17 +1,26 @@
 window.QB_EXPLAINERS.lessons.P15={
   "title": "Perimeter, area, surface area and volume",
-  "duration": 305,
+  "duration": 249.6,
   "board": "pen",
   "audio": {
-    "status": "pending",
+    "status": "ready",
     "clipDirectory": "audio/p15/",
-    "clips": {}
+    "clips": {
+      "P15-01": "P15-01.mp3",
+      "P15-02": "P15-02.mp3",
+      "P15-03": "P15-03.mp3",
+      "P15-04": "P15-04.mp3",
+      "P15-05": "P15-05.mp3",
+      "P15-06": "P15-06.mp3",
+      "P15-07": "P15-07.mp3",
+      "P15-09": "P15-09.mp3"
+    }
   },
   "beats": [
     {
       "id": "P15-01",
       "at": 0,
-      "voiceEnd": 24,
+      "voiceEnd": 18.7,
       "name": "Edge, face or space?",
       "heading": "What are you measuring?",
       "mark": "MEASUREMENT",
@@ -29,11 +38,11 @@ window.QB_EXPLAINERS.lessons.P15={
       ],
       "write": [
         [
-          2,
-          7
+          2.5,
+          4.2
         ],
         [
-          10,
+          6.7,
           7
         ]
       ],
@@ -41,8 +50,8 @@ window.QB_EXPLAINERS.lessons.P15={
     },
     {
       "id": "P15-02",
-      "at": 29,
-      "voiceEnd": 61,
+      "at": 22.2,
+      "voiceEnd": 43.9,
       "name": "Use perpendicular height",
       "heading": "Height is not the sloping side.",
       "mark": "STRAIGHT-EDGED AREAS",
@@ -64,15 +73,15 @@ window.QB_EXPLAINERS.lessons.P15={
       ],
       "write": [
         [
-          2,
-          7
+          2.5,
+          4.2
         ],
         [
-          10,
-          7
+          6.7,
+          5.5
         ],
         [
-          18,
+          12.2,
           7
         ]
       ],
@@ -80,8 +89,8 @@ window.QB_EXPLAINERS.lessons.P15={
     },
     {
       "id": "P15-03",
-      "at": 66,
-      "voiceEnd": 87,
+      "at": 47.4,
+      "voiceEnd": 67.8,
       "name": "Measure a circular lid",
       "heading": "Radius is half the diameter.",
       "mark": "CIRCLE",
@@ -99,11 +108,11 @@ window.QB_EXPLAINERS.lessons.P15={
       ],
       "write": [
         [
-          2,
-          7
+          4.2,
+          4.2
         ],
         [
-          10,
+          8.4,
           7
         ]
       ],
@@ -111,8 +120,8 @@ window.QB_EXPLAINERS.lessons.P15={
     },
     {
       "id": "P15-04",
-      "at": 92,
-      "voiceEnd": 125,
+      "at": 71.3,
+      "voiceEnd": 97.8,
       "name": "Work a right triangular prism",
       "heading": "Multiply the end area by the length.",
       "mark": "WORKED EXAMPLE",
@@ -134,15 +143,15 @@ window.QB_EXPLAINERS.lessons.P15={
       ],
       "write": [
         [
-          2,
-          7
+          8.5,
+          4.2
         ],
         [
-          10,
-          7
+          12.7,
+          4.2
         ],
         [
-          18,
+          16.9,
           7
         ]
       ],
@@ -150,8 +159,8 @@ window.QB_EXPLAINERS.lessons.P15={
     },
     {
       "id": "P15-05",
-      "at": 130,
-      "voiceEnd": 161,
+      "at": 101.3,
+      "voiceEnd": 124.6,
       "name": "Unroll the curved surface",
       "heading": "A cylinder jacket unrolls to a rectangle.",
       "mark": "CYLINDER",
@@ -173,15 +182,15 @@ window.QB_EXPLAINERS.lessons.P15={
       ],
       "write": [
         [
-          2,
+          2.5,
+          4.2
+        ],
+        [
+          6.7,
           7
         ],
         [
-          10,
-          7
-        ],
-        [
-          18,
+          14.9,
           7
         ]
       ],
@@ -189,8 +198,8 @@ window.QB_EXPLAINERS.lessons.P15={
     },
     {
       "id": "P15-06",
-      "at": 166,
-      "voiceEnd": 195,
+      "at": 128.1,
+      "voiceEnd": 151.7,
       "name": "Convert by dimension",
       "heading": "Convert each centimetre direction.",
       "mark": "UNITS",
@@ -212,15 +221,15 @@ window.QB_EXPLAINERS.lessons.P15={
       ],
       "write": [
         [
-          2,
-          7
+          3.7,
+          6.8
         ],
         [
-          10,
-          7
+          10.5,
+          6.6
         ],
         [
-          18,
+          17.1,
           7
         ]
       ],
@@ -228,8 +237,8 @@ window.QB_EXPLAINERS.lessons.P15={
     },
     {
       "id": "P15-07",
-      "at": 200,
-      "voiceEnd": 224,
+      "at": 155.7,
+      "voiceEnd": 174.7,
       "name": "Your turn: close the container",
       "heading": "Find capacity and outside area.",
       "mark": "YOUR TURN",
@@ -247,11 +256,11 @@ window.QB_EXPLAINERS.lessons.P15={
       ],
       "write": [
         [
-          2,
-          7
+          2.5,
+          6.5
         ],
         [
-          10,
+          9,
           7
         ]
       ],
@@ -259,8 +268,8 @@ window.QB_EXPLAINERS.lessons.P15={
     },
     {
       "id": "P15-08",
-      "at": 229,
-      "voiceEnd": 229,
+      "at": 178.2,
+      "voiceEnd": 178.2,
       "name": "Think",
       "heading": "Sketch the two end circles and jacket.",
       "mark": "PAUSE & SOLVE",
@@ -292,8 +301,8 @@ window.QB_EXPLAINERS.lessons.P15={
     },
     {
       "id": "P15-09",
-      "at": 274,
-      "voiceEnd": 300,
+      "at": 223.2,
+      "voiceEnd": 246.1,
       "name": "Solve both measurements",
       "heading": "The same radius, two different jobs.",
       "mark": "SOLUTION",
@@ -315,15 +324,15 @@ window.QB_EXPLAINERS.lessons.P15={
       ],
       "write": [
         [
-          2,
-          7
+          4.1,
+          4.2
         ],
         [
-          10,
-          7
+          8.3,
+          5.3
         ],
         [
-          18,
+          13.6,
           7
         ]
       ],

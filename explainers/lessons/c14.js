@@ -1,11 +1,21 @@
 window.QB_EXPLAINERS.lessons.C14={
  "title": "The trapezoidal rule and numerical integration",
- "duration": 365,
+ "duration": 266,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c14/",
-  "clips": {}
+  "clips": {
+   "C14-01": "C14-01.mp3",
+   "C14-02": "C14-02.mp3",
+   "C14-03": "C14-03.mp3",
+   "C14-04": "C14-04.mp3",
+   "C14-05": "C14-05.mp3",
+   "C14-06": "C14-06.mp3",
+   "C14-08": "C14-08.mp3",
+   "C14-09": "C14-09.mp3",
+   "C14-10": "C14-10.mp3"
+  }
  },
  "calculator": {
   "kind": "number",
@@ -15,75 +25,75 @@ window.QB_EXPLAINERS.lessons.C14={
   },
   "replay": [
    [
-    3.0,
+    2.5,
     "2"
    ],
    [
-    3.99,
+    2.7,
     "div"
    ],
    [
-    4.98,
+    2.9,
     "2"
    ],
    [
-    5.97,
+    3.1,
     "mul"
    ],
    [
-    6.96,
+    3.3,
     "lparen"
    ],
    [
-    7.95,
+    3.9,
     "2"
    ],
    [
-    8.94,
+    4.5,
     "plus"
    ],
    [
-    9.93,
+    5.1,
     "8"
    ],
    [
-    10.92,
+    5.7,
     "plus"
    ],
    [
-    11.91,
+    6.3,
     "2"
    ],
    [
-    12.9,
+    6.9,
     "mul"
    ],
    [
-    13.89,
+    7.5,
     "lparen"
    ],
    [
-    14.88,
+    7.7,
     "5"
    ],
    [
-    15.87,
+    7.9,
     "plus"
    ],
    [
-    16.86,
+    8.2,
     "9"
    ],
    [
-    17.85,
+    9.1,
     "rparen"
    ],
    [
-    18.84,
+    9.9,
     "rparen"
    ],
    [
-    19.83,
+    10.8,
     "enter"
    ]
   ],
@@ -121,7 +131,7 @@ window.QB_EXPLAINERS.lessons.C14={
   {
    "id": "C14-01",
    "at": 0,
-   "voiceEnd": 26,
+   "voiceEnd": 17.8,
    "name": "Measure an irregular edge",
    "heading": "Join the measured heights.",
    "mark": "HOOK",
@@ -133,8 +143,8 @@ window.QB_EXPLAINERS.lessons.C14={
   },
   {
    "id": "C14-02",
-   "at": 33,
-   "voiceEnd": 64,
+   "at": 28.5,
+   "voiceEnd": 49.3,
    "name": "Count intervals and heights",
    "heading": "Each inside height belongs to two strips.",
    "mark": "CONCEPT",
@@ -151,19 +161,19 @@ window.QB_EXPLAINERS.lessons.C14={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     5.4
     ],
     [
-     11,
+     7.9,
      8
     ]
    ]
   },
   {
    "id": "C14-03",
-   "at": 73,
-   "voiceEnd": 98,
+   "at": 52.8,
+   "voiceEnd": 72.8,
    "name": "Predict the error from curvature",
    "heading": "Compare each chord with the curve.",
    "mark": "CONCEPT",
@@ -175,8 +185,8 @@ window.QB_EXPLAINERS.lessons.C14={
   },
   {
    "id": "C14-04",
-   "at": 106,
-   "voiceEnd": 143,
+   "at": 80.3,
+   "voiceEnd": 101.2,
    "name": "Worked example: build the five heights",
    "heading": "Four intervals give five heights.",
    "mark": "WORKED EXAMPLE",
@@ -197,15 +207,15 @@ window.QB_EXPLAINERS.lessons.C14={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     5.3
     ],
     [
-     11,
-     8
+     7.8,
+     4.8
     ],
     [
-     21,
+     12.6,
      8
     ]
    ],
@@ -214,8 +224,8 @@ window.QB_EXPLAINERS.lessons.C14={
   },
   {
    "id": "C14-05",
-   "at": 151,
-   "voiceEnd": 187,
+   "at": 112.8,
+   "voiceEnd": 132.3,
    "name": "Worked example: apply the weights",
    "heading": "Use the exact heights in the sum.",
    "mark": "WORKED EXAMPLE",
@@ -232,19 +242,19 @@ window.QB_EXPLAINERS.lessons.C14={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     7.7
     ],
     [
-     11,
+     10.2,
      8
     ]
    ]
   },
   {
    "id": "C14-06",
-   "at": 198,
-   "voiceEnd": 218,
+   "at": 135.8,
+   "voiceEnd": 149.8,
    "name": "Your turn: use measured heights",
    "heading": "Estimate the integral from 0 to 6.",
    "mark": "YOUR TURN",
@@ -257,15 +267,15 @@ window.QB_EXPLAINERS.lessons.C14={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ]
    ]
   },
   {
    "id": "C14-07",
-   "at": 225,
-   "voiceEnd": 225,
+   "at": 153.3,
+   "voiceEnd": 153.3,
    "name": "Try it yourself",
    "heading": "Use the four heights.",
    "mark": "PAUSE & SOLVE",
@@ -287,8 +297,8 @@ window.QB_EXPLAINERS.lessons.C14={
   },
   {
    "id": "C14-08",
-   "at": 265,
-   "voiceEnd": 292,
+   "at": 193.3,
+   "voiceEnd": 216.7,
    "name": "Reveal: compare the two sums",
    "heading": "Check the same area two ways.",
    "mark": "SOLUTION",
@@ -305,11 +315,11 @@ window.QB_EXPLAINERS.lessons.C14={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ],
     [
-     11,
+     13.5,
      8
     ]
    ],
@@ -318,8 +328,8 @@ window.QB_EXPLAINERS.lessons.C14={
   },
   {
    "id": "C14-09",
-   "at": 302,
-   "voiceEnd": 330,
+   "at": 220.2,
+   "voiceEnd": 242.4,
    "name": "TI-Nspire: enter the weighted sum",
    "heading": "Group the middle heights.",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -330,8 +340,8 @@ window.QB_EXPLAINERS.lessons.C14={
   },
   {
    "id": "C14-10",
-   "at": 341,
-   "voiceEnd": 357,
+   "at": 245.9,
+   "voiceEnd": 262.5,
    "name": "Recap",
    "heading": "Intervals first. End heights once.",
    "mark": "KEEP THIS",

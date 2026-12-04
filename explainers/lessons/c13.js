@@ -1,11 +1,21 @@
 window.QB_EXPLAINERS.lessons.C13={
  "title": "Signed area and area between curves",
- "duration": 358,
+ "duration": 260.6,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c13/",
-  "clips": {}
+  "clips": {
+   "C13-01": "C13-01.mp3",
+   "C13-02": "C13-02.mp3",
+   "C13-03": "C13-03.mp3",
+   "C13-04": "C13-04.mp3",
+   "C13-05": "C13-05.mp3",
+   "C13-07": "C13-07.mp3",
+   "C13-08": "C13-08.mp3",
+   "C13-09": "C13-09.mp3",
+   "C13-10": "C13-10.mp3"
+  }
  },
  "calculator": {
   "kind": "density-integral",
@@ -21,31 +31,31 @@ window.QB_EXPLAINERS.lessons.C13={
   ],
   "replay": [
    [
-    2.0,
+    5.5,
     "menu"
    ],
    [
-    4.35,
+    6,
     "6"
    ],
    [
-    6.7,
+    6.5,
     "6"
    ],
    [
-    9.05,
+    8.4,
     "0"
    ],
    [
-    11.4,
+    8.6,
     "enter"
    ],
    [
-    13.75,
+    8.8,
     "1"
    ],
    [
-    16.1,
+    10.1,
     "enter"
    ]
   ],
@@ -72,7 +82,7 @@ window.QB_EXPLAINERS.lessons.C13={
   {
    "id": "C13-01",
    "at": 0,
-   "voiceEnd": 27,
+   "voiceEnd": 16.8,
    "name": "When area cancels",
    "heading": "The integral keeps the signs.",
    "mark": "HOOK",
@@ -84,8 +94,8 @@ window.QB_EXPLAINERS.lessons.C13={
   },
   {
    "id": "C13-02",
-   "at": 34,
-   "voiceEnd": 58,
+   "at": 28.5,
+   "voiceEnd": 43.2,
    "name": "Choose the boundaries",
    "heading": "Split where the sign or order changes.",
    "mark": "CONCEPT",
@@ -102,19 +112,19 @@ window.QB_EXPLAINERS.lessons.C13={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     5
     ],
     [
-     11,
+     7.5,
      8
     ]
    ]
   },
   {
    "id": "C13-03",
-   "at": 68,
-   "voiceEnd": 95,
+   "at": 47.5,
+   "voiceEnd": 63.6,
    "name": "Find where the curves meet",
    "heading": "Find the limits before integrating.",
    "mark": "WORKED EXAMPLE",
@@ -135,15 +145,15 @@ window.QB_EXPLAINERS.lessons.C13={
    ],
    "write": [
     [
-     1,
-     8
+     4.5,
+     4.8
     ],
     [
-     11,
-     8
+     9.3,
+     4.8
     ],
     [
-     21,
+     14.1,
      8
     ]
    ],
@@ -152,8 +162,8 @@ window.QB_EXPLAINERS.lessons.C13={
   },
   {
    "id": "C13-04",
-   "at": 104,
-   "voiceEnd": 132,
+   "at": 75,
+   "voiceEnd": 95.1,
    "name": "Integrate top minus bottom",
    "heading": "Use the vertical gap.",
    "mark": "WORKED EXAMPLE",
@@ -174,23 +184,23 @@ window.QB_EXPLAINERS.lessons.C13={
    ],
    "write": [
     [
-     1,
+     2.9,
+     4.8
+    ],
+    [
+     7.7,
      8
     ],
     [
-     11,
-     8
-    ],
-    [
-     21,
+     17.6,
      8
     ]
    ]
   },
   {
    "id": "C13-05",
-   "at": 144,
-   "voiceEnd": 166,
+   "at": 104.1,
+   "voiceEnd": 118.6,
    "name": "Your turn: find all three regions",
    "heading": "Where does the sign change?",
    "mark": "YOUR TURN",
@@ -207,11 +217,11 @@ window.QB_EXPLAINERS.lessons.C13={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     11,
+     7.3,
      8
     ]
    ],
@@ -220,8 +230,8 @@ window.QB_EXPLAINERS.lessons.C13={
   },
   {
    "id": "C13-06",
-   "at": 174,
-   "voiceEnd": 174,
+   "at": 127.6,
+   "voiceEnd": 127.6,
    "name": "Try it yourself",
    "heading": "Split at the zeros.",
    "mark": "PAUSE & SOLVE",
@@ -253,8 +263,8 @@ window.QB_EXPLAINERS.lessons.C13={
   },
   {
    "id": "C13-07",
-   "at": 219,
-   "voiceEnd": 249,
+   "at": 172.6,
+   "voiceEnd": 187.1,
    "name": "Reveal the signed contributions",
    "heading": "Only the middle integral is negative.",
    "mark": "SOLUTION",
@@ -275,23 +285,23 @@ window.QB_EXPLAINERS.lessons.C13={
    ],
    "write": [
     [
-     1,
-     8
+     2.8,
+     5.3
     ],
     [
-     11,
-     8
+     8.1,
+     4.8
     ],
     [
-     21,
+     12.9,
      8
     ]
    ]
   },
   {
    "id": "C13-08",
-   "at": 259,
-   "voiceEnd": 279,
+   "at": 197,
+   "voiceEnd": 211,
    "name": "Add the magnitudes",
    "heading": "Area and signed integral differ.",
    "mark": "SOLUTION",
@@ -308,11 +318,11 @@ window.QB_EXPLAINERS.lessons.C13={
    ],
    "write": [
     [
-     1,
-     8
+     4.1,
+     4.8
     ],
     [
-     11,
+     8.9,
      8
     ]
    ],
@@ -321,8 +331,8 @@ window.QB_EXPLAINERS.lessons.C13={
   },
   {
    "id": "C13-09",
-   "at": 288,
-   "voiceEnd": 317,
+   "at": 221.5,
+   "voiceEnd": 241.3,
    "name": "TI-Nspire: integrate the gap",
    "heading": "Plot the difference, not just one curve.",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -335,7 +345,7 @@ window.QB_EXPLAINERS.lessons.C13={
    ],
    "write": [
     [
-     14,
+     10.1,
      9
     ]
    ],
@@ -343,8 +353,8 @@ window.QB_EXPLAINERS.lessons.C13={
   },
   {
    "id": "C13-10",
-   "at": 330,
-   "voiceEnd": 350,
+   "at": 244.8,
+   "voiceEnd": 257.1,
    "name": "Recap",
    "heading": "Sketch. Find the breaks. Add the areas.",
    "mark": "KEEP THIS",

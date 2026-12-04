@@ -1,141 +1,141 @@
 WEBVTT
 
 P17-01-1
-00:00:00.000 --> 00:00:06.500
+00:00:00.000 --> 00:00:04.275
 Our club has tickets numbered one to twelve. We sort them with
 
 P17-01-2
-00:00:06.500 --> 00:00:13.000
+00:00:04.275 --> 00:00:08.550
 two rules: A is even, B is a multiple of three. Ticket
 
 P17-01-3
-00:00:13.000 --> 00:00:19.500
+00:00:08.550 --> 00:00:12.825
 six fits both. Instead of making two copies of that ticket, we
 
 P17-01-4
-00:00:19.500 --> 00:00:26.000
+00:00:12.825 --> 00:00:17.100
 draw one overlapping region and place it there once.
 
 P17-02-1
-00:00:31.000 --> 00:00:37.429
+00:00:21.900 --> 00:00:26.000
 The rectangle is the universal set U: every ticket we are considering.
 
 P17-02-2
-00:00:37.429 --> 00:00:43.857
+00:00:26.000 --> 00:00:30.100
 Six is an element of A. The pair six and twelve is
 
 P17-02-3
-00:00:43.857 --> 00:00:50.286
+00:00:30.100 --> 00:00:34.200
 a set, and every member is in A. So the pair is
 
 P17-02-4
-00:00:50.286 --> 00:00:56.714
+00:00:34.200 --> 00:00:38.300
 a subset of A. The intersection, A and B, is exactly the
 
 P17-02-5
-00:00:56.714 --> 00:01:03.143
+00:00:38.300 --> 00:00:42.400
 overlap. A prime is the complement: everything in the rectangle outside A.
 
 P17-02-6
-00:01:03.143 --> 00:01:09.571
+00:00:42.400 --> 00:00:46.500
 A set and its own complement share nothing. We call that the
 
 P17-02-7
-00:01:09.571 --> 00:01:16.000
+00:00:46.500 --> 00:00:50.600
 empty set.
 
 P17-03-1
-00:01:23.000 --> 00:01:28.875
+00:00:58.600 --> 00:01:02.750
 First fill the overlap with six and twelve. The other four even
 
 P17-03-2
-00:01:28.875 --> 00:01:34.750
+00:01:02.750 --> 00:01:06.900
 tickets go in A only, and three and nine go in B
 
 P17-03-3
-00:01:34.750 --> 00:01:40.625
+00:01:06.900 --> 00:01:11.050
 only. The union means A or B, or both. Shade both circles
 
 P17-03-4
-00:01:40.625 --> 00:01:46.500
+00:01:11.050 --> 00:01:15.200
 and count the six-and-twelve region just once: four plus two plus two
 
 P17-03-5
-00:01:46.500 --> 00:01:52.375
+00:01:15.200 --> 00:01:19.350
 gives eight. The complement of A includes B-only tickets and tickets in
 
 P17-03-6
-00:01:52.375 --> 00:01:58.250
+00:01:19.350 --> 00:01:23.500
 neither circle. The count of the union is eight. If each ticket
 
 P17-03-7
-00:01:58.250 --> 00:02:04.125
+00:01:23.500 --> 00:01:27.650
 is equally likely to be drawn, its probability is eight out of
 
 P17-03-8
-00:02:04.125 --> 00:02:10.000
+00:01:27.650 --> 00:01:31.800
 twelve, or two thirds.
 
 P17-04-1
-00:02:18.000 --> 00:02:23.750
+00:01:42.400 --> 00:01:46.250
 Now use tickets one to ten. A is still even, but B
 
 P17-04-2
-00:02:23.750 --> 00:02:29.500
+00:01:46.250 --> 00:01:50.100
 means greater than six. Fill all four regions. Then find the number
 
 P17-04-3
-00:02:29.500 --> 00:02:35.250
+00:01:50.100 --> 00:01:53.950
 in A or B, and the probability that a ticket drawn at
 
 P17-04-4
-00:02:35.250 --> 00:02:41.000
+00:01:53.950 --> 00:01:57.800
 random fits neither rule.
 
 P17-06-1
-00:03:28.000 --> 00:03:34.429
+00:02:44.300 --> 00:02:48.900
 Eight and ten are even and greater than six, so put them
 
 P17-06-2
-00:03:34.429 --> 00:03:40.857
+00:02:48.900 --> 00:02:53.500
 in the overlap. Two, four and six are in A only. Seven
 
 P17-06-3
-00:03:40.857 --> 00:03:47.286
+00:02:53.500 --> 00:02:58.100
 and nine are in B only. Six does not go in B,
 
 P17-06-4
-00:03:47.286 --> 00:03:53.714
+00:02:58.100 --> 00:03:02.700
 because greater than six excludes it. Counting inside either circle gives three
 
 P17-06-5
-00:03:53.714 --> 00:04:00.143
+00:03:02.700 --> 00:03:07.300
 plus two plus two, which is seven. The tickets outside both circles
 
 P17-06-6
-00:04:00.143 --> 00:04:06.571
+00:03:07.300 --> 00:03:11.900
 are one, three and five. Three of the ten tickets fit neither
 
 P17-06-7
-00:04:06.571 --> 00:04:13.000
+00:03:11.900 --> 00:03:16.500
 rule, so the probability is three tenths.
 
 P17-07-1
-00:04:22.000 --> 00:04:29.800
+00:03:23.400 --> 00:03:27.360
 Start with the overlap and work outwards. Check that the four regions
 
 P17-07-2
-00:04:29.800 --> 00:04:37.600
+00:03:27.360 --> 00:03:31.320
 account for the entire rectangle. N of E means the number of
 
 P17-07-3
-00:04:37.600 --> 00:04:45.400
+00:03:31.320 --> 00:03:35.280
 items in the event; P of E is the chance of that
 
 P17-07-4
-00:04:45.400 --> 00:04:53.200
+00:03:35.280 --> 00:03:39.240
 event. Counts turned into a fraction give that chance only when every
 
 P17-07-5
-00:04:53.200 --> 00:05:01.000
+00:03:39.240 --> 00:03:43.200
 individual outcome is equally likely.

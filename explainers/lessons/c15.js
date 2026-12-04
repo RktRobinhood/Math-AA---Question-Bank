@@ -1,17 +1,26 @@
 window.QB_EXPLAINERS.lessons.C15={
  "title": "First principles, continuity and differentiability",
- "duration": 337,
+ "duration": 238.6,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c15/",
-  "clips": {}
+  "clips": {
+   "C15-01": "C15-01.mp3",
+   "C15-02": "C15-02.mp3",
+   "C15-03": "C15-03.mp3",
+   "C15-04": "C15-04.mp3",
+   "C15-05": "C15-05.mp3",
+   "C15-06": "C15-06.mp3",
+   "C15-08": "C15-08.mp3",
+   "C15-09": "C15-09.mp3"
+  }
  },
  "beats": [
   {
    "id": "C15-01",
    "at": 0,
-   "voiceEnd": 25,
+   "voiceEnd": 18.4,
    "name": "From secant to tangent",
    "heading": "What happens as the points get closer?",
    "mark": "HOOK",
@@ -23,8 +32,8 @@ window.QB_EXPLAINERS.lessons.C15={
   },
   {
    "id": "C15-02",
-   "at": 33,
-   "voiceEnd": 62,
+   "at": 28.5,
+   "voiceEnd": 49.4,
    "name": "Define the derivative",
    "heading": "Simplify while the gap is nonzero.",
    "mark": "CONCEPT",
@@ -41,19 +50,19 @@ window.QB_EXPLAINERS.lessons.C15={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ],
     [
-     11,
+     12.1,
      8
     ]
    ]
   },
   {
    "id": "C15-03",
-   "at": 72,
-   "voiceEnd": 103,
+   "at": 52.9,
+   "voiceEnd": 73.8,
    "name": "A continuous corner is not differentiable",
    "heading": "At a corner, the slopes disagree.",
    "mark": "CONCEPT",
@@ -70,11 +79,11 @@ window.QB_EXPLAINERS.lessons.C15={
    ],
    "write": [
     [
-     1,
-     8
+     10.3,
+     4.8
     ],
     [
-     11,
+     15.1,
      8
     ]
    ],
@@ -83,8 +92,8 @@ window.QB_EXPLAINERS.lessons.C15={
   },
   {
    "id": "C15-04",
-   "at": 113,
-   "voiceEnd": 149,
+   "at": 83.4,
+   "voiceEnd": 103.2,
    "name": "Worked example: expand the numerator",
    "heading": "Subtract the whole original expression.",
    "mark": "WORKED EXAMPLE",
@@ -105,23 +114,23 @@ window.QB_EXPLAINERS.lessons.C15={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     11,
-     8
+     7.3,
+     4.8
     ],
     [
-     21,
+     12.1,
      8
     ]
    ]
   },
   {
    "id": "C15-05",
-   "at": 156,
-   "voiceEnd": 180,
+   "at": 107,
+   "voiceEnd": 124.1,
    "name": "Worked example: cancel, then take the limit",
    "heading": "Cancel before taking the limit.",
    "mark": "WORKED EXAMPLE",
@@ -138,19 +147,19 @@ window.QB_EXPLAINERS.lessons.C15={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     7.1
     ],
     [
-     11,
+     9.6,
      8
     ]
    ]
   },
   {
    "id": "C15-06",
-   "at": 191,
-   "voiceEnd": 211,
+   "at": 128.1,
+   "voiceEnd": 141.8,
    "name": "Your turn: differentiate a cube",
    "heading": "Find the derivative from first principles.",
    "mark": "YOUR TURN",
@@ -163,15 +172,15 @@ window.QB_EXPLAINERS.lessons.C15={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ]
    ]
   },
   {
    "id": "C15-07",
-   "at": 219,
-   "voiceEnd": 219,
+   "at": 145.3,
+   "voiceEnd": 145.3,
    "name": "Try it yourself",
    "heading": "Expand the cube.",
    "mark": "PAUSE & SOLVE",
@@ -193,8 +202,8 @@ window.QB_EXPLAINERS.lessons.C15={
   },
   {
    "id": "C15-08",
-   "at": 264,
-   "voiceEnd": 296,
+   "at": 190.3,
+   "voiceEnd": 213.6,
    "name": "Reveal: simplify the cubic quotient",
    "heading": "The terms with h vanish in the limit.",
    "mark": "SOLUTION",
@@ -215,23 +224,23 @@ window.QB_EXPLAINERS.lessons.C15={
    ],
    "write": [
     [
-     1,
+     2.5,
+     6.6
+    ],
+    [
+     9.1,
      8
     ],
     [
-     11,
-     8
-    ],
-    [
-     21,
+     18.8,
      8
     ]
    ]
   },
   {
    "id": "C15-09",
-   "at": 308,
-   "voiceEnd": 329,
+   "at": 220.6,
+   "voiceEnd": 235.1,
    "name": "Recap",
    "heading": "Expand. Cancel. Take the limit.",
    "mark": "KEEP THIS",

@@ -1,165 +1,165 @@
 WEBVTT
 
 C14-01-1
-00:00:00.000 --> 00:00:05.200
+00:00:00.000 --> 00:00:03.560
 Imagine estimating the area between a straight survey line and the edge
 
 C14-01-2
-00:00:05.200 --> 00:00:10.400
+00:00:03.560 --> 00:00:07.120
 of a lake. You measure from the line to the shore at
 
 C14-01-3
-00:00:10.400 --> 00:00:15.600
+00:00:07.120 --> 00:00:10.680
 regular intervals. Join the measured points with straight segments. Each strip becomes
 
 C14-01-4
-00:00:15.600 --> 00:00:20.800
+00:00:10.680 --> 00:00:14.240
 a trapezoid, so you can estimate the area without a formula for
 
 C14-01-5
-00:00:20.800 --> 00:00:26.000
+00:00:14.240 --> 00:00:17.800
 the shoreline.
 
 C14-02-1
-00:00:33.000 --> 00:00:39.200
+00:00:28.500 --> 00:00:32.660
 For n equal intervals, the width is the total span divided by
 
 C14-02-2
-00:00:39.200 --> 00:00:45.400
+00:00:32.660 --> 00:00:36.820
 n. There are n plus one heights. Each trapezoid uses half the
 
 C14-02-3
-00:00:45.400 --> 00:00:51.600
+00:00:36.820 --> 00:00:40.980
 width times the sum of its two heights. Adjacent strips share their
 
 C14-02-4
-00:00:51.600 --> 00:00:57.800
+00:00:40.980 --> 00:00:45.140
 interior height, so those heights count twice. The first and last heights
 
 C14-02-5
-00:00:57.800 --> 00:01:04.000
+00:00:45.140 --> 00:00:49.300
 count once.
 
 C14-03-1
-00:01:13.000 --> 00:01:19.250
+00:00:52.800 --> 00:00:57.800
 For a concave-up curve, each chord lies above the curve, so the
 
 C14-03-2
-00:01:19.250 --> 00:01:25.500
+00:00:57.800 --> 00:01:02.800
 estimate is too high. For a concave-down curve, the chords lie below,
 
 C14-03-3
-00:01:25.500 --> 00:01:31.750
+00:01:02.800 --> 00:01:07.800
 so the estimate is too low. This conclusion needs the same concavity
 
 C14-03-4
-00:01:31.750 --> 00:01:38.000
+00:01:07.800 --> 00:01:12.800
 throughout the interval. If the curve changes concavity, decide more carefully.
 
 C14-04-1
-00:01:46.000 --> 00:01:53.400
+00:01:20.300 --> 00:01:24.480
 Estimate the integral of the square root of one plus x squared
 
 C14-04-2
-00:01:53.400 --> 00:02:00.800
+00:01:24.480 --> 00:01:28.660
 from one to three using four equal intervals. Divide two by four
 
 C14-04-3
-00:02:00.800 --> 00:02:08.200
+00:01:28.660 --> 00:01:32.840
 to get a width of one half. Start at one and add
 
 C14-04-4
-00:02:08.200 --> 00:02:15.600
+00:01:32.840 --> 00:01:37.020
 a half each time. Substitute those five x values into the square-root
 
 C14-04-5
-00:02:15.600 --> 00:02:23.000
+00:01:37.020 --> 00:01:41.200
 expression. Keep the unrounded heights for the sum.
 
 C14-05-1
-00:02:31.000 --> 00:02:38.200
+00:01:52.800 --> 00:01:56.700
 The end heights are square root of two and square root of
 
 C14-05-2
-00:02:38.200 --> 00:02:45.400
+00:01:56.700 --> 00:02:00.600
 ten. Double the sum of the three middle heights and multiply the
 
 C14-05-3
-00:02:45.400 --> 00:02:52.600
+00:02:00.600 --> 00:02:04.500
 whole bracket by one quarter. This gives about four point five one
 
 C14-05-4
-00:02:52.600 --> 00:02:59.800
+00:02:04.500 --> 00:02:08.400
 zero, to three decimal places. The curve is concave up here, so
 
 C14-05-5
-00:02:59.800 --> 00:03:07.000
+00:02:08.400 --> 00:02:12.300
 the estimate is higher than the integral.
 
 C14-06-1
-00:03:18.000 --> 00:03:24.667
+00:02:15.800 --> 00:02:20.467
 Here are four measured heights, not a formula. Estimate the integral from
 
 C14-06-2
-00:03:24.667 --> 00:03:31.333
+00:02:20.467 --> 00:02:25.133
 zero to six with three equal intervals. Find the width first. Then
 
 C14-06-3
-00:03:31.333 --> 00:03:38.000
+00:02:25.133 --> 00:02:29.800
 decide which heights appear once and which appear twice.
 
 C14-08-1
-00:04:25.000 --> 00:04:30.400
+00:03:13.300 --> 00:03:17.980
 Each interval is two units wide. Half of that is one. The
 
 C14-08-2
-00:04:30.400 --> 00:04:35.800
+00:03:17.980 --> 00:03:22.660
 two endpoints add to ten; doubling the sum of the interior heights
 
 C14-08-3
-00:04:35.800 --> 00:04:41.200
+00:03:22.660 --> 00:03:27.340
 gives twenty-eight more. The estimate is thirty-eight. Adding the three individual areas,
 
 C14-08-4
-00:04:41.200 --> 00:04:46.600
+00:03:27.340 --> 00:03:32.020
 seven, fourteen and seventeen, gives the same result. The measurements alone do
 
 C14-08-5
-00:04:46.600 --> 00:04:52.000
+00:03:32.020 --> 00:03:36.700
 not tell us the exact area.
 
 C14-09-1
-00:05:02.000 --> 00:05:07.600
+00:03:40.200 --> 00:03:44.640
 Enter the half-width factor first. Open the bracket for all four contributions.
 
 C14-09-2
-00:05:07.600 --> 00:05:13.200
+00:03:44.640 --> 00:03:49.080
 Inside it, group five and nine before multiplying by two. The display
 
 C14-09-3
-00:05:13.200 --> 00:05:18.800
+00:03:49.080 --> 00:03:53.520
 gives thirty-eight. When a function is given, a table can generate the
 
 C14-09-4
-00:05:18.800 --> 00:05:24.400
+00:03:53.520 --> 00:03:57.960
 equally spaced heights. Use the specified rule even if the calculator can
 
 C14-09-5
-00:05:24.400 --> 00:05:30.000
+00:03:57.960 --> 00:04:02.400
 integrate directly.
 
 C14-10-1
-00:05:41.000 --> 00:05:45.000
+00:04:05.900 --> 00:04:10.050
 Count the intervals first. Give the end heights weight one and the
 
 C14-10-2
-00:05:45.000 --> 00:05:49.000
+00:04:10.050 --> 00:04:14.200
 inside heights weight two, then multiply by half the width. Say that
 
 C14-10-3
-00:05:49.000 --> 00:05:53.000
+00:04:14.200 --> 00:04:18.350
 the answer is an estimate. Use the curvature to judge whether it
 
 C14-10-4
-00:05:53.000 --> 00:05:57.000
+00:04:18.350 --> 00:04:22.500
 is high or low only when the shape supports that conclusion.

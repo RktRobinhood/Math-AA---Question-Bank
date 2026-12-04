@@ -1,17 +1,25 @@
 window.QB_EXPLAINERS.lessons.P14={
   "title": "Congruence, similarity and scale factors",
-  "duration": 266,
+  "duration": 222.2,
   "board": "pen",
   "audio": {
-    "status": "pending",
+    "status": "ready",
     "clipDirectory": "audio/p14/",
-    "clips": {}
+    "clips": {
+      "P14-01": "P14-01.mp3",
+      "P14-02": "P14-02.mp3",
+      "P14-03": "P14-03.mp3",
+      "P14-04": "P14-04.mp3",
+      "P14-05": "P14-05.mp3",
+      "P14-07": "P14-07.mp3",
+      "P14-08": "P14-08.mp3"
+    }
   },
   "beats": [
     {
       "id": "P14-01",
       "at": 0,
-      "voiceEnd": 26,
+      "voiceEnd": 22.5,
       "name": "Same outline or same size?",
       "heading": "Congruent is stricter than similar.",
       "mark": "SHAPE MATCHING",
@@ -29,11 +37,11 @@ window.QB_EXPLAINERS.lessons.P14={
       ],
       "write": [
         [
-          2,
-          7
+          5.4,
+          6
         ],
         [
-          10,
+          11.4,
           7
         ]
       ],
@@ -41,8 +49,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-02",
-      "at": 31,
-      "voiceEnd": 56,
+      "at": 26,
+      "voiceEnd": 45.2,
       "name": "Match vertices before sides",
       "heading": "Pair the sides across equal angles.",
       "mark": "AA SIMILARITY",
@@ -60,11 +68,11 @@ window.QB_EXPLAINERS.lessons.P14={
       ],
       "write": [
         [
-          2,
+          2.5,
           7
         ],
         [
-          10,
+          12.5,
           7
         ]
       ],
@@ -72,8 +80,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-03",
-      "at": 61,
-      "voiceEnd": 92,
+      "at": 49,
+      "voiceEnd": 70.4,
       "name": "Find a lamp post height",
       "heading": "Use two similar shadow triangles.",
       "mark": "WORKED EXAMPLE",
@@ -91,11 +99,11 @@ window.QB_EXPLAINERS.lessons.P14={
       ],
       "write": [
         [
-          2,
-          7
+          15.5,
+          4.2
         ],
         [
-          10,
+          19.7,
           7
         ]
       ],
@@ -103,8 +111,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-04",
-      "at": 97,
-      "voiceEnd": 131,
+      "at": 79.2,
+      "voiceEnd": 104.3,
       "name": "A scale factor acts in each dimension",
       "heading": "Lengths, areas and volumes scale differently.",
       "mark": "DIMENSIONAL SCALING",
@@ -126,15 +134,15 @@ window.QB_EXPLAINERS.lessons.P14={
       ],
       "write": [
         [
-          2,
+          7.2,
           7
         ],
         [
-          10,
-          7
+          15.4,
+          4.2
         ],
         [
-          18,
+          19.6,
           7
         ]
       ],
@@ -142,8 +150,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-05",
-      "at": 136,
-      "voiceEnd": 162,
+      "at": 109.3,
+      "voiceEnd": 127.2,
       "name": "Your turn: enlarge a model crate",
       "heading": "Find three different scale factors.",
       "mark": "YOUR TURN",
@@ -161,11 +169,11 @@ window.QB_EXPLAINERS.lessons.P14={
       ],
       "write": [
         [
-          2,
-          7
+          2.5,
+          4.2
         ],
         [
-          10,
+          6.7,
           7
         ]
       ],
@@ -173,8 +181,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-06",
-      "at": 167,
-      "voiceEnd": 167,
+      "at": 130.7,
+      "voiceEnd": 130.7,
       "name": "Think",
       "heading": "Start with the two lengths.",
       "mark": "PAUSE & SOLVE",
@@ -206,8 +214,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-07",
-      "at": 212,
-      "voiceEnd": 239,
+      "at": 175.7,
+      "voiceEnd": 201.1,
       "name": "Square for the face; cube for volume",
       "heading": "The length factor is 2.5.",
       "mark": "SOLUTION",
@@ -229,15 +237,15 @@ window.QB_EXPLAINERS.lessons.P14={
       ],
       "write": [
         [
-          2,
-          7
+          2.5,
+          4.2
         ],
         [
-          10,
-          7
+          6.7,
+          6.3
         ],
         [
-          18,
+          13,
           7
         ]
       ],
@@ -245,8 +253,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-08",
-      "at": 244,
-      "voiceEnd": 261,
+      "at": 204.6,
+      "voiceEnd": 218.7,
       "name": "Check the matching sides and units",
       "heading": "Work out the length factor first.",
       "mark": "KEEP THIS",
@@ -258,7 +266,7 @@ window.QB_EXPLAINERS.lessons.P14={
       ],
       "write": [
         [
-          2,
+          6.5,
           7
         ]
       ],

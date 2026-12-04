@@ -1,18 +1,27 @@
 window.QB_EXPLAINERS.lessons.C16={
  "title": "L’Hôpital’s rule and indeterminate limits",
- "duration": 314,
+ "duration": 240.8,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c16/",
-  "clips": {}
+  "clips": {
+   "C16-01": "C16-01.mp3",
+   "C16-02": "C16-02.mp3",
+   "C16-03": "C16-03.mp3",
+   "C16-04": "C16-04.mp3",
+   "C16-05": "C16-05.mp3",
+   "C16-07": "C16-07.mp3",
+   "C16-08": "C16-08.mp3",
+   "C16-09": "C16-09.mp3"
+  }
  },
  "calculator": {
   "kind": "number",
   "initialEntry": "(e^(2*(0.01))-1-2*(0.01))/(0.01)^2",
   "replay": [
    [
-    8,
+    7.1,
     "enter"
    ]
   ],
@@ -28,7 +37,7 @@ window.QB_EXPLAINERS.lessons.C16={
   {
    "id": "C16-01",
    "at": 0,
-   "voiceEnd": 23,
+   "voiceEnd": 22.5,
    "name": "Zero over zero is not the answer",
    "heading": "Same form. Different limits.",
    "mark": "HOOK",
@@ -40,8 +49,8 @@ window.QB_EXPLAINERS.lessons.C16={
   },
   {
    "id": "C16-02",
-   "at": 31,
-   "voiceEnd": 60,
+   "at": 28.5,
+   "voiceEnd": 54.8,
    "name": "Know when to use the rule",
    "heading": "Check the form before differentiating.",
    "mark": "CONCEPT",
@@ -58,19 +67,19 @@ window.QB_EXPLAINERS.lessons.C16={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ],
     [
-     11,
+     15.5,
      8
     ]
    ]
   },
   {
    "id": "C16-03",
-   "at": 69,
-   "voiceEnd": 96,
+   "at": 58.3,
+   "voiceEnd": 80.5,
    "name": "Worked example: differentiate once",
    "heading": "Differentiate the two parts separately.",
    "mark": "WORKED EXAMPLE",
@@ -87,19 +96,19 @@ window.QB_EXPLAINERS.lessons.C16={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ],
     [
-     11,
+     16.2,
      8
     ]
    ]
   },
   {
    "id": "C16-04",
-   "at": 106,
-   "voiceEnd": 129,
+   "at": 86,
+   "voiceEnd": 105.1,
    "name": "Worked example: check and repeat",
    "heading": "Still zero over zero? Check again.",
    "mark": "WORKED EXAMPLE",
@@ -116,19 +125,19 @@ window.QB_EXPLAINERS.lessons.C16={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     7.1
     ],
     [
-     11,
+     9.6,
      8
     ]
    ]
   },
   {
    "id": "C16-05",
-   "at": 141,
-   "voiceEnd": 162,
+   "at": 108.6,
+   "voiceEnd": 121.3,
    "name": "Your turn: compare two growth rates",
    "heading": "Which grows faster?",
    "mark": "YOUR TURN",
@@ -141,7 +150,7 @@ window.QB_EXPLAINERS.lessons.C16={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ]
    ],
@@ -150,8 +159,8 @@ window.QB_EXPLAINERS.lessons.C16={
   },
   {
    "id": "C16-06",
-   "at": 170,
-   "voiceEnd": 170,
+   "at": 131.1,
+   "voiceEnd": 131.1,
    "name": "Try it yourself",
    "heading": "Check the form first.",
    "mark": "PAUSE & SOLVE",
@@ -173,8 +182,8 @@ window.QB_EXPLAINERS.lessons.C16={
   },
   {
    "id": "C16-07",
-   "at": 210,
-   "voiceEnd": 236,
+   "at": 171.1,
+   "voiceEnd": 191.7,
    "name": "Reveal the derivative ratio",
    "heading": "The logarithm grows more slowly.",
    "mark": "SOLUTION",
@@ -191,19 +200,19 @@ window.QB_EXPLAINERS.lessons.C16={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     5.8
     ],
     [
-     11,
+     8.3,
      8
     ]
    ]
   },
   {
    "id": "C16-08",
-   "at": 244,
-   "voiceEnd": 270,
+   "at": 195.2,
+   "voiceEnd": 220.5,
    "name": "TI-Nspire: check one nearby value",
    "heading": "Check the trend, not the proof.",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -220,11 +229,11 @@ window.QB_EXPLAINERS.lessons.C16={
    ],
    "write": [
     [
-     1,
+     7.1,
      8
     ],
     [
-     11,
+     15.6,
      8
     ]
    ],
@@ -232,8 +241,8 @@ window.QB_EXPLAINERS.lessons.C16={
   },
   {
    "id": "C16-09",
-   "at": 282,
-   "voiceEnd": 306,
+   "at": 224,
+   "voiceEnd": 237.3,
    "name": "Recap",
    "heading": "Check. Differentiate separately. Stop.",
    "mark": "KEEP THIS",
