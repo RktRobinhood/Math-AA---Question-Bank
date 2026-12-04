@@ -1329,7 +1329,7 @@
       const LT = { in: "It approaches the origin.", out: "It moves further and further away from the origin.", loop: "It keeps going round the origin on a closed curve.", rest: "It stays at the point where it started." };
       const parts = [P("Which of the following describes the equilibrium point at the origin?", 2, ppChoice(rng, kind), [ppReason(kind, eTex)])];
       if (level === 2) parts.push(P("What happens in the long term to a typical trajectory that starts close to the origin?", 2, ans.choice(rng, { text: LT[long], value: long }, Object.keys(LT).filter((k) => k !== long).map((k) => ({ text: LT[k], value: k, why: "Use the signs of the real parts of the eigenvalues." }))), [
-        long === "in" ? "The real parts of both eigenvalues are negative, so every solution decays towards the origin." : long === "loop" ? "The real parts are zero, so solutions neither grow nor decay: they circle the origin." : "An eigenvalue has a positive real part, so a typical solution grows without bound."]));
+        long === "in" ? "The real parts of both eigenvalues are negative, so every solution decays towards the origin." : long === "loop" ? "The real parts are zero. A nonzero trajectory repeats on a closed curve around the origin." : "An eigenvalue has a positive real part, so a typical solution grows without bound."]));
       return { params: { M, real, eig }, stem: `Consider the system ${sysTex(M)}. The matrix of coefficients has eigenvalues $${eTex}$.`, parts };
     } });
   reg({ type: "t5-ai-phase-portrait", unknown: "eigenvalues-exact", representation: "equation", format: "value", levels: [3], syllabus: ["5.17"], skills: ["AI-AHL5.17.classify-equilibrium", "AI-AHL5.17.gradient-direction", "AI-AHL5.17.matrix-form"],
@@ -1405,6 +1405,34 @@
         P("Find the approximate value of $y$ when $t = 0.1$.", 2, ans.sf(ys[1]), [`$y_{n+1} = y_{n} + 0.1(${secondRhs(-s.b, -s.a, s.g, "x_{n}", "y_{n}")})$`, `$y_{1} = ${s.v0} + 0.1 \\times ${paren(Number(f(s.x0, s.v0).toPrecision(6)))} = ${sf(ys[1])}$`]),
         P(`Find the approximate displacement when $t = ${T}$.`, 3, ans.sf(xs[s.n]), ["Iterate both recurrences together, each step using the values of $x$ and $y$ from the step before.", `The successive values of $x$ are $${xs.slice(1).map(v5).join(",\\ ")}$.`, `The displacement is approximately $${sf(xs[s.n])}\\text{ m}$.`]),
         P(`Find the approximate velocity when $t = ${T}$.`, 1, ans.sf(ys[s.n]), [`The velocity is $y$. Its successive values are $${ys.slice(1).map(v5).join(",\\ ")}$, so the velocity is approximately $${sf(ys[s.n])}\\text{ m s}^{-1}$.`])] };
+    } });
+
+  // Distinct real roots; the observation is a position, not a velocity datum.
+  reg({ type: "t5-ai-second-order", unknown: "exact-crossing-to-rest", representation: "equation", format: "value", levels: [4], syllabus: ["5.18"], skills: ["AI-AHL5.18.interpret-velocity"],
+    title: "Recover initial velocity from an observed equilibrium crossing", situationKey: "second-order-exact-crossing",
+    situation(rng) { return { p: rng.int(1, 4), m: rng.int(2, 5), q: rng.int(1, 5) }; },
+    build({ sit: { p, m: M, q } }) {
+      const r = p + 1, x0 = q * (M - 1), v0 = -q * (r * M - p);
+      const exponentialRatio = frac(r * M, p);
+      const t = Math.log(r * M / p), exactTime = "\\ln\\left(" + exponentialRatio + "\\right)";
+      const position = expr([[-q, "\\mathrm{e}^{-"+(p === 1 ? "" : p)+"t}"], [M*q, "\\mathrm{e}^{-"+r+"t}"]]);
+      const velocity = expr([[p*q, "\\mathrm{e}^{-"+(p === 1 ? "" : p)+"t}"], [-r*M*q, "\\mathrm{e}^{-"+r+"t}"]]);
+      return { params: { p, m: M, q }, stem: "A mass on a spring has signed displacement $x$ metres from equilibrium at time $t$ seconds. Its motion satisfies $"
+          + expr([[1, D2], [p+r, DE("x", "t")], [p*r, "x"]])
+          + "=0$. Initially $x=" + x0 + "$. The mass passes through equilibrium at $t=\\ln " + M + "$.",
+        parts: [
+          P("Find the initial velocity of the mass in $\\mathrm{m\\,s}^{-1}$.", 4, ans.int(v0), [
+            "The characteristic equation has roots $" + (-p) + "$ and $" + (-r) + "$, so write $x=A\\mathrm{e}^{-"+(p === 1 ? "" : p)+"t}+B\\mathrm{e}^{-"+r+"t}$.",
+            "The two observed positions give $A+B=" + x0 + "$ and $" + M + "A+B=0$ (multiply the crossing equation by $" + M + "^{" + r + "}$).",
+            "Thus $x=" + position + "$, and differentiating gives $" + DE("x", "t") + "=" + velocity + "$.",
+            "At $t=0$ both exponentials are $1$, so the initial velocity is $" + v0 + "\\,\\mathrm{m\\,s}^{-1}$."
+          ]),
+          P("Hence find the first positive time, in seconds, at which the mass is momentarily at rest. Give your answer to three significant figures.", 3, ans.sf(t), [
+            "Momentarily at rest means velocity is zero, not displacement is zero.",
+            "Setting the derivative to zero and multiplying by $\\mathrm{e}^{" + r + "t}$ gives $" + (p*q) + "\\mathrm{e}^t=" + (r*M*q) + "$.",
+            "Since $\\mathrm{e}^t$ is strictly increasing the positive solution is unique: $t=" + exactTime + "\\approx " + sf(t) + "$."
+          ])
+        ] };
     } });
 
   /*NEXT*/

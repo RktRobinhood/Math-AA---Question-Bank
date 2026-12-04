@@ -509,5 +509,16 @@ export default {
     return { a: out[1][0], b: out[1][1], c: out[s.n][0], d: out[s.n][1] };
   },
 
+  "t5-ai-second-order/exact-crossing-to-rest/equation": (q, T) => {
+    const { p, m, q: scale } = q.params, x0 = scale * (m - 1), t0 = Math.log(m);
+    // Shoot numerically from two initial velocities and interpolate the equilibrium condition.
+    const system = (t, [x, v]) => [v, -(2*p + 1)*v - p*(p+1)*x];
+    const motion = (t,v0) => rk4(system, 0, [x0,v0], t, 640);
+    const zero = motion(t0,0)[0], one = motion(t0,1)[0], initial = -zero/(one-zero);
+    const at = T.bisect(t => motion(t,initial)[1], t0, 4, 45);
+    T.require(at > t0 && motion(at,initial)[0] < 0 && motion(t0,initial)[1] < 0, "crosses equilibrium before reversing direction");
+    return { a: T.approx(initial,1e-5), b: T.approx(at,1e-6) };
+  },
+
   /*NEXTV*/
 };
