@@ -236,7 +236,7 @@
     G11: { code: '3.13', include: ['scalar-product'], exclude: ['vector-product'] },
     G12: { code: '3.13', include: ['vector-product'] },
     G16: { code: '3.16', include: ['eulerian', 'hamiltonian'], exclude: ['chinese-postman'] },
-    G17: { code: '3.16', include: ['kruskal', 'prim', 'chinese-postman'], exclude: ['tsp-upper-bound', 'tsp-lower-bound'] },
+    G17: { code: '3.16', include: ['kruskal', 'prim'], exclude: ['chinese-postman', 'tsp-upper-bound', 'tsp-lower-bound'] },
     G22: { code: '3.16', include: ['chinese-postman'] },
     G18: { code: '3.16', include: ['tsp-upper-bound', 'tsp-lower-bound'], exclude: [] },
     C25: { course: 'aa-hl', prefix: 'AHL', code: '5.19', exclude: ['series-from-de', 'recover-de-parameters'] },
