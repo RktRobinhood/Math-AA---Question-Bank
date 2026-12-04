@@ -1570,6 +1570,17 @@
       "AHL5.19.series-approximation",
       "AHL5.14.implicit-second-derivative"
      ]
+    },
+    {
+     "id": "recover-de-parameters",
+     "asked": "recover differential equation parameters from Maclaurin coefficients",
+     "level": 4,
+     "reps": [
+      "equation"
+     ],
+     "skills": [
+      "AHL5.19.series-from-de"
+     ]
     }
    ],
    "constraints": [
