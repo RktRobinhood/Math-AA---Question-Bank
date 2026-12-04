@@ -63,6 +63,13 @@
       "transcript": "SUP-NUMERICAL-FIRST-DERIVATIVE.txt",
       "transcriptSha256": "25672c1c17d2096ae927c47db5530cccca47dba745c3c243fd3d1dc711e64b28",
       "audioDestination": "../../numerical-first-derivative/narration.mp3"
+    },
+    {
+      "id": "SUP-BINOMIAL-CRITICAL-REGION",
+      "definition": "../../binomial-critical-region/definition.json",
+      "transcript": "binomial-critical-region.txt",
+      "transcriptSha256": "1b1a05bedde3b7f50c88e68deb62078b507ac33e75203153a46c6ef033fd4ab8",
+      "audioDestination": "../../binomial-critical-region/narration.mp3"
     }
   ]
 }

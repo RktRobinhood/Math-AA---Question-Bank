@@ -1190,10 +1190,22 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
   assert.equal(state.page,'result');
   assert.equal(state.command,exact[key][0]);
   assert.ok(Math.abs(state.value-exact[key][1])<1e-14);
-  const p=new URL(cfg.path,'https://localhost/explainers/').searchParams;
-  assert.equal(p.get('p'),key==='alpha'?'0.2':'0.5');
-  assert.equal(p.get('event'),key==='alpha'?'ge':'le');
+  const target=new URL(cfg.path,'https://localhost/explainers/');
+  assert.equal(target.pathname,'/calculator-skills/binomial-critical-region/index.html');
+  assert.deepEqual([...target.searchParams],[['mode','try'],['course','ai-hl']]);
  }
+ runInNewContext(read('calculator-skills/binomial-critical-region/replay.js'),env);
+ runInNewContext(read('calculator-skills/binomial-critical-region/config.js'),env);
+ const companion=env.StatsLesson;
+ for (const [d,c] of [[companion.demo,7],[companion.assigned,6]]){
+   const q=companion.solution(d);
+   assert.equal(q.c,c);
+   assert.ok(q.preceding>d.alpha && q.actual<=d.alpha);
+   assert.ok(Math.abs(q.beta+q.power-1)<1e-14);
+ }
+ assert.equal(m.exactDecision(4,.5,4,4,.0625),'retain');
+ assert.equal(m.exactDecision(4,.5,4,4,.0625,true),'reject');
+ assert.equal(companion.cutoff({n:4,p0:.5,alpha:.0625}),4);
  assert.ok(m.mass(10,.2,4,10)>.05 && exact.alpha[1]<.05);
  assert.ok(Math.abs((1-exact.beta[1])-638/1024)<1e-14);
  assert.equal(S.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'S22-05');

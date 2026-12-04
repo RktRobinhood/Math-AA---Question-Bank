@@ -18,7 +18,7 @@ function rational(x){
  const power=+e-digits.length,a=BigInt(whole+digits);
  return power>=0?[a*10n**BigInt(power),1n]:[a,10n**BigInt(-power)];
 }
-function exactDecision(n,p,lo,hi,alpha){
+function exactDecision(n,p,lo,hi,alpha,inclusive=false){
  const [pN,pD]=rational(p),[aN,aD]=rational(alpha),q=pD-pN;
  let term=q**BigInt(n),sum=0n;
  for(let j=0;j<=hi;j++){
@@ -26,7 +26,7 @@ function exactDecision(n,p,lo,hi,alpha){
   if(j<hi)term=term*BigInt(n-j)*pN/(BigInt(j+1)*q);
  }
  const direct=sum*aD-(pD**BigInt(n))*aN;
- return direct<0?"reject":"retain";
+ return direct<0||inclusive&&direct===0n?"reject":"retain";
 }
 function bounds(d){return d.side==="gt"?[d.k,d.n]:[0,d.k];}
 function validate(d){
