@@ -1,137 +1,141 @@
 WEBVTT
 
-G17-01-1
-00:00:00.000 --> 00:00:04.150
-Suppose a town wants to connect every building with as little cable
+G17-09-1
+00:00:00.000 --> 00:00:04.000
+Four buildings need to share a cable network. The numbers show the
 
-G17-01-2
-00:00:04.150 --> 00:00:08.300
-as possible. That is a spanning-tree problem. If a street cleaner must
+G17-09-2
+00:00:04.000 --> 00:00:08.000
+cost of each possible link. Every building must be able to reach
 
-G17-01-3
-00:00:08.300 --> 00:00:12.450
-drive every road and return home, that is a different optimization problem.
+G17-09-3
+00:00:08.000 --> 00:00:12.000
+every other one, but not every pair needs a direct cable. Which
 
-G17-01-4
-00:00:12.450 --> 00:00:16.600
-One connects vertices; the other covers edges.
+G17-09-4
+00:00:12.000 --> 00:00:16.000
+links should the town buy?
 
-G17-02-1
-00:00:27.500 --> 00:00:31.857
-A minimum spanning tree connects all vertices with no cycles and minimum
+G17-10-1
+00:00:22.000 --> 00:00:26.833
+A minimum spanning tree connects all the vertices at the lowest total
 
-G17-02-2
-00:00:31.857 --> 00:00:36.214
-total weight. Kruskal sorts edges from smallest to largest and adds them
+G17-10-2
+00:00:26.833 --> 00:00:31.667
+cost. On this map, four buildings need just three links. With Kruskal,
 
-G17-02-3
-00:00:36.214 --> 00:00:40.571
-unless they form a cycle. Prim begins at one vertex and repeatedly
+G17-10-3
+00:00:31.667 --> 00:00:36.500
+scan all the links from cheapest to most expensive and skip one
 
-G17-02-4
-00:00:40.571 --> 00:00:44.929
-adds the cheapest edge connecting the current tree to a new vertex.
+G17-10-4
+00:00:36.500 --> 00:00:41.333
+if it closes a loop. With Prim, start at a single building.
 
-G17-02-5
-00:00:44.929 --> 00:00:49.286
-A tree with n vertices has n minus one edges. For the
+G17-10-5
+00:00:41.333 --> 00:00:46.167
+Look only at links leaving what you've already connected and take the
 
-G17-02-6
-00:00:49.286 --> 00:00:53.643
-Chinese postman problem, a closed walk must traverse every edge, so odd
-
-G17-02-7
-00:00:53.643 --> 00:00:58.000
-vertices need pairing by duplicate shortest paths.
+G17-10-6
+00:00:46.167 --> 00:00:51.000
+cheapest one.
 
 G17-03-1
-00:01:10.000 --> 00:01:14.767
+00:00:58.000 --> 00:01:02.767
 For that example, Kruskal chooses BC weight one, AB weight two, and
 
 G17-03-2
-00:01:14.767 --> 00:01:19.533
+00:01:02.767 --> 00:01:07.533
 CD weight three. All four vertices are now connected with three edges,
 
 G17-03-3
-00:01:19.533 --> 00:01:24.300
+00:01:07.533 --> 00:01:12.300
 total six. Adding AC would make a cycle and is unnecessary. Prim
 
 G17-03-4
-00:01:24.300 --> 00:01:29.067
+00:01:12.300 --> 00:01:17.067
 starting at A chooses AB, then BC, then CD, also weight six.
 
 G17-03-5
-00:01:29.067 --> 00:01:33.833
+00:01:17.067 --> 00:01:21.833
 Different orders can give the same optimum; ties may give different minimum
 
 G17-03-6
-00:01:33.833 --> 00:01:38.600
+00:01:21.833 --> 00:01:26.600
 trees.
 
-G17-04-1
-00:01:47.200 --> 00:01:51.800
-A connected weighted graph has total edge weight sixty-four. Only B and
+G17-11-1
+00:01:36.000 --> 00:01:40.000
+The link from C to D now costs six instead of three.
 
-G17-04-2
-00:01:51.800 --> 00:01:56.400
-D have odd degree, and their shortest connecting path has weight eleven.
+G17-11-2
+00:01:40.000 --> 00:01:44.000
+Run Kruskal again. Which link do you skip after choosing BC and
 
-G17-04-3
-00:01:56.400 --> 00:02:01.000
-Find the minimum length of a closed walk traversing every edge at
+G17-11-3
+00:01:44.000 --> 00:01:48.000
+AB? Which link do you buy to reach D, and what is
 
-G17-04-4
-00:02:01.000 --> 00:02:05.600
-least once. Why is extra distance unavoidable?
+G17-11-4
+00:01:48.000 --> 00:01:52.000
+the new cost?
 
-G17-06-1
-00:02:49.100 --> 00:02:53.933
-The graph needs the odd vertices paired so their degrees become even.
+G17-12-1
+00:02:37.000 --> 00:02:42.000
+After taking BC and AB, A can already reach C through B.
 
-G17-06-2
-00:02:53.933 --> 00:02:58.767
-Duplicate the shortest path between B and D, adding eleven. The total
+G17-12-2
+00:02:42.000 --> 00:02:47.000
+AC costs four, but adding it would close a cycle and still
 
-G17-06-3
-00:02:58.767 --> 00:03:03.600
-is sixty-four plus eleven, seventy-five. With four odd vertices, compare all three
+G17-12-3
+00:02:47.000 --> 00:02:52.000
+leave D untouched. The cheapest link that brings D in is BD,
 
-G17-06-4
-00:03:03.600 --> 00:03:08.433
-possible pairings using shortest-path distances and choose the least added total. Then
+G17-12-4
+00:02:52.000 --> 00:02:57.000
+at five. Stop there. All four buildings are connected, and the total
 
-G17-06-5
-00:03:08.433 --> 00:03:13.267
-the augmented graph has an Euler circuit. It is the shortest possible
+G17-12-5
+00:02:57.000 --> 00:03:02.000
+is one plus two plus five, or eight.
 
-G17-06-6
-00:03:13.267 --> 00:03:18.100
-extra distance under these conditions.
+G17-13-1
+00:03:10.000 --> 00:03:15.167
+Start from D this time. In row D, only B and C
 
-G17-07-1
-00:03:24.000 --> 00:03:28.680
-For Prim’s matrix method, use a weighted adjacency table. Mark the current
+G17-13-2
+00:03:15.167 --> 00:03:20.333
+are reachable. Five beats six, so start with DB even though BC
 
-G17-07-2
-00:03:28.680 --> 00:03:33.360
-tree vertices, inspect edges to unvisited vertices, and choose the smallest available
+G17-13-3
+00:03:20.333 --> 00:03:25.500
+is cheaper. With D and B selected, check their links to A
 
-G17-07-3
-00:03:33.360 --> 00:03:38.040
-weight. The calculator can sum the selected weights; the algorithm choices must
+G17-13-4
+00:03:25.500 --> 00:03:30.667
+and C. BC wins at one. Then only A remains; BA at
 
-G17-07-4
-00:03:38.040 --> 00:03:42.720
-still be shown. For postman, record the pairing distances before adding the
+G17-13-5
+00:03:30.667 --> 00:03:35.833
+two beats CA at four. You got the same total, eight, without
 
-G17-07-5
-00:03:42.720 --> 00:03:47.400
-minimum extra distance.
+G17-13-6
+00:03:35.833 --> 00:03:41.000
+ever sorting every edge.
 
-G17-08-1
-00:03:51.800 --> 00:03:57.000
-A tree connects all vertices cheaply. A postman tour covers every edge
+G17-14-1
+00:03:51.000 --> 00:03:54.500
+Kruskal scans all the links and skips cycles. Prim always grows from
 
-G17-08-2
-00:03:57.000 --> 00:04:02.200
-and returns. Decide which problem you have before choosing the algorithm.
+G17-14-2
+00:03:54.500 --> 00:03:58.000
+the part you've connected so far. Whichever method you use, check that
+
+G17-14-3
+00:03:58.000 --> 00:04:01.500
+every building is connected, no loop was added, and you counted only
+
+G17-14-4
+00:04:01.500 --> 00:04:05.000
+the three links you bought.

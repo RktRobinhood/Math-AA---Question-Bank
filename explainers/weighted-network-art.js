@@ -1,7 +1,7 @@
 /* True edges, weights, and algorithm order drive both diagrams and ink timing. */
 (() => {
  'use strict';
- const types=new Set(['weighted-network-cover-hook','weighted-network-cover-parity','weighted-network-cover-distances','weighted-network-cover-reveal','weighted-network-hook','weighted-network-compare','weighted-network-postman-try','weighted-network-postman-reveal','weighted-network-recap']);
+ const types=new Set(['weighted-network-tree-hook','weighted-network-tree-try','weighted-network-tree-reveal','weighted-network-cover-hook','weighted-network-cover-parity','weighted-network-cover-distances','weighted-network-cover-reveal','weighted-network-hook','weighted-network-compare','weighted-network-postman-try','weighted-network-postman-reveal','weighted-network-recap']);
  const blue='#356c84',amber='#a55c19',purple='#6f5495',muted='#706968';
  const mst={AB:2,AC:4,BC:1,BD:5,CD:3},postman={AB:13,BC:12,CD:15,AD:13,BD:11};
  const path=(...p)=>'M'+p.map(a=>a.join(' ')).join('L');
@@ -78,6 +78,17 @@
     }
     directed(tour,'tour-',blue,8,1.4);
     label(22,'23 + 5 = 28 km',[111,119],blue,'tour-total');
+   }
+  }else if(type.startsWith('weighted-network-tree-')){
+   const p={A:[27,61],B:[108,28],C:[108,96],D:[192,61]};
+   const isOriginal=type==='weighted-network-tree-hook';
+   const offsets={AB:[-8,-4],AC:[-8,11],BC:[7,1],BD:[7,-5],CD:[7,11]};
+   diagram(p,isOriginal?mst:{...mst,CD:6},.5,offsets,'tree-');
+   if(type==='weighted-network-tree-reveal'){
+    traceEdges(p,['BC','AB'],blue,5,3,'tree-chosen-');
+    const [x,y]=[(p.A[0]+p.C[0])/2,(p.A[1]+p.C[1])/2];
+    write(11,2,shape(path([x-4,y-4],[x+4,y+4])+path([x+4,y-4],[x-4,y+4]),purple,'tree-rejected-AC',2));
+    traceEdges(p,['BD'],blue,15,4,'tree-chosen-');
    }
   }else if(type==='weighted-network-compare'||type==='weighted-network-hook'||type==='weighted-network-recap'){
    const intro=type==='weighted-network-hook',recap=type==='weighted-network-recap',fast=recap?.46:1;

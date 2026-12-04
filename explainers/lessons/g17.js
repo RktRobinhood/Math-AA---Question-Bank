@@ -1,39 +1,240 @@
 window.QB_EXPLAINERS.lessons.G17={
- title:'Minimum spanning trees and the Chinese postman problem',duration: 248.3,board:'pen',
- audio: {status:'ready', clipDirectory:'audio/g17/', clips:{'G17-01':'G17-01.mp3','G17-02':'G17-02.mp3','G17-03':'G17-03.mp3','G17-04':'G17-04.mp3','G17-06':'G17-06.mp3','G17-07':'G17-07.mp3','G17-08':'G17-08.mp3'}},
- calculator:{kind:'number',
-  replay:[[12.6,"2"],[13.6,"plus"],[14.6,"1"],[15.6,"plus"],[16.6,"3"],[17.6,"enter"],[19.3,"6"],[20.3,"4"],[21.3,"plus"],[22.3,"1"],[23.3,"1"],[24.3,"enter"]],
-  steps:[['2','+','1','+','3','Enter','Sum the three edges Prim selected.'],['6','4','+','1','1','Enter','Add the shortest repeat to the whole network.']],
-  path:'../calculator-skills/scratchpad/index.html'},
- beats:[
-  {id:'G17-01',at:0,voiceEnd:16.6,name:'Connect buildings or cover roads?',heading:'Same map. Two different jobs.',mark:'HOOK',
-   visual:'weighted-network-hook',diagramEnd:24,write:[],lines:[],
-   spoken:'Suppose a town wants to connect every building with as little cable as possible. That is a spanning-tree problem. If a street cleaner must drive every road and return home, that is a different optimization problem. One connects vertices; the other covers edges.'},
-  {id:'G17-02',at:27.5,voiceEnd:58,name:'Kruskal, Prim and the postman',heading:'A cheap connection is not a tour.',mark:'METHOD',
-   visual:'weighted-network-compare',diagramEnd:39,write:[[5.8,5.6],[11.4,10.6],[22,12]],
-   lines:[['t','Kruskal: cheapest edge that makes no cycle.'],['t','Prim: cheapest edge to a new vertex.'],['t','Postman: pair odd vertices.']],
-   spoken:'A minimum spanning tree connects all vertices with no cycles and minimum total weight. Kruskal sorts edges from smallest to largest and adds them unless they form a cycle. Prim begins at one vertex and repeatedly adds the cheapest edge connecting the current tree to a new vertex. A tree with n vertices has n minus one edges. For the Chinese postman problem, a closed walk must traverse every edge, so odd vertices need pairing by duplicate shortest paths.'},
-  {id:'G17-03',at:70,voiceEnd:98.6,name:'Two orders, same tree weight',heading:'Three edges connect four vertices.',mark:'WORKED EXAMPLE',
-   visual:'weighted-network-compare',diagramEnd:32,write:[[2.5,9],[16.5,5.2],[21.7,12]],
-   lines:[['m','\\text{Kruskal: }BC,AB,CD'],['m','\\text{Prim from }A:\ AB,BC,CD'],['m','\\text{Total}=1+2+3=6']],
-   spoken:'For that example, Kruskal chooses BC weight one, AB weight two, and CD weight three. All four vertices are now connected with three edges, total six. Adding AC would make a cycle and is unnecessary. Prim starting at A chooses AB, then BC, then CD, also weight six. Different orders can give the same optimum; ties may give different minimum trees.'},
-  {id:'G17-04',at:107.2,voiceEnd:125.6,name:'Your turn: why must a road repeat?',heading:'Cover every road and return.',mark:'YOUR TURN',
-   visual:'weighted-network-postman-try',diagramEnd:15,write:[[2.5,5.4],[7.9,9]],
-   lines:[['m','\\text{Total edge weight}=64'],['m','\\text{Odd vertices: }B,D;\\quad d(B,D)=11']],
-   spoken:'A connected weighted graph has total edge weight sixty-four. Only B and D have odd degree, and their shortest connecting path has weight eleven. Find the minimum length of a closed walk traversing every edge at least once. Why is extra distance unavoidable?'},
-  {id:'G17-05',at:129.1,voiceEnd:129.1,name:'Think',heading:'How can B and D become even?',mark:'PAUSE & SOLVE',
-   write:[[0,1],[0,1]],lines:[['m','\\text{Total edge weight}=64'],['m','\\text{Odd: }B,D;\\quad d(B,D)=11']],
-   hint:'A closed Euler tour needs every degree even. What changes if you repeat the shortest path between the odd vertices?',challenge:true,spoken:''},
-  {id:'G17-06',at:169.1,voiceEnd:198.1,name:'Duplicate the shortest odd-to-odd path',heading:'One repeat repairs both degrees.',mark:'SOLUTION',
-   visual:'weighted-network-postman-reveal',diagramEnd:31,write:[[3,7],[10,5.4],[15.4,16]],
-   lines:[['m','\\deg B=\\deg D=3\\longrightarrow4'],['m','64+11=75'],['m','AB|CD,\\quad AC|BD,\\quad AD|BC']],
-   spoken:'The graph needs the odd vertices paired so their degrees become even. Duplicate the shortest path between B and D, adding eleven. The total is sixty-four plus eleven, seventy-five. With four odd vertices, compare all three possible pairings using shortest-path distances and choose the least added total. Then the augmented graph has an Euler circuit. It is the shortest possible extra distance under these conditions.'},
-  {id:'G17-07',at:204,voiceEnd:227.4,name:'Read the table, then add on the calculator',heading:'Choose edges before adding.',mark:'TI-NSPIRE CALCULATOR',calculator:true,
-   write:[[2.5,10],[12.6,10]],lines:[['m','\\begin{array}{c|rrrr}&A&B&C&D\\\\\\hline A&-&2&4&-\\\\ B&2&-&1&5\\\\ C&4&1&-&3\\\\ D&-&5&3&-\\end{array}'],
-    ['m','AB+BC+CD=2+1+3=6']],
-   spoken:'For Prim’s matrix method, use a weighted adjacency table. Mark the current tree vertices, inspect edges to unvisited vertices, and choose the smallest available weight. The calculator can sum the selected weights; the algorithm choices must still be shown. For postman, record the pairing distances before adding the minimum extra distance.'},
-  {id:'G17-08',at:231.8,voiceEnd:242.2,name:'Pick the right optimisation problem',heading:'Connect or cover?',mark:'KEEP THIS',
-   visual:'weighted-network-recap',diagramEnd:13,write:[[2.5,9]],
-   lines:[['t','A tree connects. A postman tour covers and returns.']],
-   spoken:'A tree connects all vertices cheaply. A postman tour covers every edge and returns. Decide which problem you have before choosing the algorithm.'}
- ]};
+ "title": "Minimum spanning trees with Kruskal and Prim",
+ "duration": 257,
+ "board": "pen",
+ "audio": {
+  "status": "partial",
+  "clipDirectory": "audio/g17/",
+  "clips": {
+   "G17-03": "G17-03.mp3"
+  }
+ },
+ "beats": [
+  {
+   "id": "G17-09",
+   "at": 0,
+   "voiceEnd": 16,
+   "name": "The cheapest cable network",
+   "heading": "Connect every building. Pay for as little cable as possible.",
+   "mark": "HOOK",
+   "lines": [],
+   "write": [],
+   "spoken": "Four buildings need to share a cable network. The numbers show the cost of each possible link. Every building must be able to reach every other one, but not every pair needs a direct cable. Which links should the town buy?",
+   "visual": "weighted-network-tree-hook",
+   "diagramEnd": 8
+  },
+  {
+   "id": "G17-10",
+   "at": 22,
+   "voiceEnd": 51,
+   "name": "Two ways to grow a tree",
+   "heading": "Keep every vertex connected without making a cycle.",
+   "mark": "METHOD",
+   "lines": [
+    [
+     "t",
+     "Kruskal: scan all links; skip cycles."
+    ],
+    [
+     "t",
+     "Prim: grow out from the current tree."
+    ]
+   ],
+   "write": [
+    [
+     9,
+     8
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "spoken": "A minimum spanning tree connects all the vertices at the lowest total cost. On this map, four buildings need just three links. With Kruskal, scan all the links from cheapest to most expensive and skip one if it closes a loop. With Prim, start at a single building. Look only at links leaving what you've already connected and take the cheapest one."
+  },
+  {
+   "id": "G17-03",
+   "at": 58,
+   "voiceEnd": 86.6,
+   "name": "Two orders, same tree weight",
+   "heading": "Three edges connect four vertices.",
+   "mark": "WORKED EXAMPLE",
+   "lines": [
+    [
+     "m",
+     "\\text{Kruskal: }BC,AB,CD"
+    ],
+    [
+     "m",
+     "\\text{Prim from }A:\\ AB,BC,CD"
+    ],
+    [
+     "m",
+     "\\text{Total}=1+2+3=6"
+    ]
+   ],
+   "write": [
+    [
+     2.5,
+     9
+    ],
+    [
+     16.5,
+     5.2
+    ],
+    [
+     21.7,
+     12
+    ]
+   ],
+   "spoken": "For that example, Kruskal chooses BC weight one, AB weight two, and CD weight three. All four vertices are now connected with three edges, total six. Adding AC would make a cycle and is unnecessary. Prim starting at A chooses AB, then BC, then CD, also weight six. Different orders can give the same optimum; ties may give different minimum trees.",
+   "visual": "weighted-network-compare",
+   "diagramEnd": 32
+  },
+  {
+   "id": "G17-11",
+   "at": 96,
+   "voiceEnd": 112,
+   "name": "The quote for CD goes up",
+   "heading": "Same network, new cost.",
+   "mark": "YOUR TURN",
+   "lines": [],
+   "write": [],
+   "spoken": "The link from C to D now costs six instead of three. Run Kruskal again. Which link do you skip after choosing BC and AB? Which link do you buy to reach D, and what is the new cost?",
+   "visual": "weighted-network-tree-try",
+   "diagramEnd": 7
+  },
+  {
+   "id": "G17-05",
+   "at": 119,
+   "voiceEnd": 119,
+   "name": "Choose the three links",
+   "heading": "Which tree costs the least?",
+   "mark": "PAUSE & SOLVE",
+   "lines": [
+    [
+     "m",
+     "AB=2,\\ AC=4,\\ BC=1"
+    ],
+    [
+     "m",
+     "BD=5,\\ CD=6"
+    ]
+   ],
+   "write": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "spoken": "",
+   "challenge": true,
+   "hint": "After AB and BC, A and C are already connected through B.",
+   "check": {
+    "choices": [
+     "AB, BC, BD (8)",
+     "AB, BC, CD (9)",
+     "AB, BC, AC (7)"
+    ],
+    "correct": "AB, BC, BD (8)",
+    "pass": "Yes. BD reaches D and costs less than CD.",
+    "retry": "A, B and C are already connected. Choose a link to D without making a loop."
+   }
+  },
+  {
+   "id": "G17-12",
+   "at": 157,
+   "voiceEnd": 182,
+   "name": "Why a cheap edge is skipped",
+   "heading": "Skip AC. Buy BD.",
+   "mark": "SOLUTION",
+   "lines": [
+    [
+     "m",
+     "BC,AB,BD"
+    ],
+    [
+     "m",
+     "1+2+5=8"
+    ]
+   ],
+   "write": [
+    [
+     3,
+     8
+    ],
+    [
+     17,
+     9
+    ]
+   ],
+   "spoken": "After taking BC and AB, A can already reach C through B. AC costs four, but adding it would close a cycle and still leave D untouched. The cheapest link that brings D in is BD, at five. Stop there. All four buildings are connected, and the total is one plus two plus five, or eight.",
+   "visual": "weighted-network-tree-reveal",
+   "diagramEnd": 21
+  },
+  {
+   "id": "G17-13",
+   "at": 190,
+   "voiceEnd": 221,
+   "name": "Use Prim from D",
+   "heading": "Scan from the selected rows to unvisited columns.",
+   "mark": "MATRIX METHOD",
+   "lines": [
+    [
+     "m",
+     "\\begin{array}{c|rrrr}&A&B&C&D\\\\\\hline A&-&2&4&-\\\\ B&2&-&1&5\\\\ C&4&1&-&6\\\\ D&-&5&6&-\\end{array}"
+    ],
+    [
+     "m",
+     "D\\to B,\\quad B\\to C,\\quad B\\to A"
+    ],
+    [
+     "m",
+     "5+1+2=8"
+    ]
+   ],
+   "write": [
+    [
+     1,
+     8
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     29,
+     5
+    ]
+   ],
+   "spoken": "Start from D this time. In row D, only B and C are reachable. Five beats six, so start with DB even though BC is cheaper. With D and B selected, check their links to A and C. BC wins at one. Then only A remains; BA at two beats CA at four. You got the same total, eight, without ever sorting every edge."
+  },
+  {
+   "id": "G17-14",
+   "at": 231,
+   "voiceEnd": 245,
+   "name": "Check your tree",
+   "heading": "All vertices. No cycles. Lowest total cost.",
+   "mark": "KEEP THIS",
+   "lines": [
+    [
+     "m",
+     "4\\text{ vertices},\\quad 3\\text{ links},\\quad 8\\text{ total}"
+    ]
+   ],
+   "write": [
+    [
+     1,
+     11
+    ]
+   ],
+   "spoken": "Kruskal scans all the links and skips cycles. Prim always grows from the part you've connected so far. Whichever method you use, check that every building is connected, no loop was added, and you counted only the three links you bought.",
+   "visual": "weighted-network-tree-reveal",
+   "diagramEnd": 21
+  }
+ ]
+};
