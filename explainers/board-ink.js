@@ -180,6 +180,12 @@
    if(firstPrinciples)return firstPrinciples;
    const rates=window.ExplainerRelatedRatesArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(rates)return rates;
+   const volume=window.ExplainerVolumeArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(volume)return volume;
+   const de=window.ExplainerDEArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(de)return de;
+   const euler=window.ExplainerEulerArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(euler)return euler;
    const implicit=window.ExplainerImplicitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(implicit)return implicit;
    const limits=window.ExplainerLimitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

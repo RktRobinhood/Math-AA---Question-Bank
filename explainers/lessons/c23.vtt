@@ -1,0 +1,137 @@
+WEBVTT
+
+C23-01-1
+00:00:00.000 --> 00:00:06.250
+These little line segments show a slope at each point. They are
+
+C23-01-2
+00:00:06.250 --> 00:00:12.500
+not separate solution curves. A solution through a chosen point bends to
+
+C23-01-3
+00:00:12.500 --> 00:00:18.750
+follow those directions. Euler’s method takes a shortcut: follow one local tangent
+
+C23-01-4
+00:00:18.750 --> 00:00:25.000
+for a short step, then find a fresh tangent.
+
+C23-02-1
+00:00:33.000 --> 00:00:39.200
+Start at the current pair x n, y n. Find the slope
+
+C23-02-2
+00:00:39.200 --> 00:00:45.400
+there. Move h across, and move h times that slope up or
+
+C23-02-3
+00:00:45.400 --> 00:00:51.600
+down. That gives the next pair. Don’t replace the old x in
+
+C23-02-4
+00:00:51.600 --> 00:00:57.800
+the slope formula with the new x before you’ve found the old
+
+C23-02-5
+00:00:57.800 --> 00:01:04.000
+slope.
+
+C23-03-1
+00:01:15.000 --> 00:01:21.000
+Start at zero, one with slope x plus y and a step
+
+C23-03-2
+00:01:21.000 --> 00:01:27.000
+of point two. The first slope is one, so y increases by
+
+C23-03-3
+00:01:27.000 --> 00:01:33.000
+point two. At point two, one point two, the new slope is
+
+C23-03-4
+00:01:33.000 --> 00:01:39.000
+one point four. Multiply by point two for the second rise: point
+
+C23-03-5
+00:01:39.000 --> 00:01:45.000
+two eight. At x equals point four, the estimate is one point
+
+C23-03-6
+00:01:45.000 --> 00:01:51.000
+four eight.
+
+C23-04-1
+00:02:04.000 --> 00:02:09.750
+Now the slope equals the current y. Start at zero, two and
+
+C23-04-2
+00:02:09.750 --> 00:02:15.500
+take three steps of size point one to estimate y at point
+
+C23-04-3
+00:02:15.500 --> 00:02:21.250
+three. Write the new y on each row before you use it
+
+C23-04-4
+00:02:21.250 --> 00:02:27.000
+for the next slope.
+
+C23-06-1
+00:03:14.000 --> 00:03:20.667
+The y values after the steps are two point two, two point
+
+C23-06-2
+00:03:20.667 --> 00:03:27.333
+four two, and two point six six two. The exact solution is
+
+C23-06-3
+00:03:27.333 --> 00:03:34.000
+two e to the x, and at point three it is about
+
+C23-06-4
+00:03:34.000 --> 00:03:40.667
+two point six nine nine seven. This particular solution is convex. On
+
+C23-06-5
+00:03:40.667 --> 00:03:47.333
+each step the true curve bends above the tangent, so the approximation
+
+C23-06-6
+00:03:47.333 --> 00:03:54.000
+is low here.
+
+C23-07-1
+00:04:06.000 --> 00:04:12.200
+Here is the third row on the TI-Nspire. Enter two point four
+
+C23-07-2
+00:04:12.200 --> 00:04:18.400
+two plus point one times two point four two. It returns two
+
+C23-07-3
+00:04:18.400 --> 00:04:24.600
+point six six two. You’re deciding the step and the slope; no
+
+C23-07-4
+00:04:24.600 --> 00:04:30.800
+differential-equation command is needed. The linked calculator skill gives you another problem
+
+C23-07-5
+00:04:30.800 --> 00:04:37.000
+to practise doing those updates yourself.
+
+C23-08-1
+00:04:49.000 --> 00:04:53.500
+Write the current pair and its slope before updating. Multiply the slope
+
+C23-08-2
+00:04:53.500 --> 00:04:58.000
+by h and add that rise to y. Then advance x by
+
+C23-08-3
+00:04:58.000 --> 00:05:02.500
+h. A smaller step often improves the result, but check how the
+
+C23-08-4
+00:05:02.500 --> 00:05:07.000
+estimate changes rather than assuming it is exact.
