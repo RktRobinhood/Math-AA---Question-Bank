@@ -1,37 +1,244 @@
 window.QB_EXPLAINERS.lessons.S18={
- title:'Designing valid data collection and assessing regression models',duration: 248.4,board:'pen',
- audio: {status:'ready', clipDirectory:'audio/s18/', clips:{'S18-01':'S18-01.mp3','S18-02':'S18-02.mp3','S18-03':'S18-03.mp3','S18-04':'S18-04.mp3','S18-06':'S18-06.mp3','S18-07':'S18-07.mp3','S18-08':'S18-08.mp3'}},
- calculator:{kind:'linear-regression',showRSquared:true,x:[1,2,3],y:[2,4,9],at:2,
-  replay:[[9.5,"menu"],[10.2,"4"],[10.6,"1"],[11,"3"],[13,"right"],[15,"tab"],[15.2,"right"],[15.6,"down"],[16,"enter"],[16.4,"enter"]],
-  steps:[['Menu','4','1','3','Open Linear Regression (mx+b).'],['→','Tab','Select xval for X List.'],['→','↓','Enter','Select yval for Y List.'],['Enter','Read the fitted line and R².']],
-  path:'../calculator-skills/linear-regression/index.html?mode=try&x=1%2C2%2C3&y=2%2C4%2C9&at=2'},
- beats:[
-  {id:'S18-01',at:0,voiceEnd:15.8,name:'A good fit cannot repair a bad survey',heading:'Same question? Not quite.',mark:'HOOK',
-   visual:'stats-validity-hook',diagramEnd:18,lines:[],write:[],
-   spoken:'How many hours do you diligently study? Now take out the word diligently. The numbers might change, even if nobody’s habits did. A beautiful regression line cannot take that nudge out of the survey. Start by deciding what you actually want to measure.'},
-  {id:'S18-02',at:21.5,voiceEnd:50.7,name:'Separate good measurement from good fit',heading:'Reliable does not mean valid.',mark:'METHOD',
-   visual:'stats-validity-residual',diagramEnd:30,
-   lines:[['m','e_i=y_i-\\hat y_i'],['m','\\mathrm{SSR}=\\sum_i e_i^2'],['m','R^2=1-\\dfrac{\\mathrm{SSR}}{\\sum_i (y_i-\\bar y)^2}']],write:[[11.9,6],[17.9,6],[23.9,12]],
-   spoken:'A clock that is always ten minutes fast is consistent, but wrong. Reliability asks whether measurements agree when repeated. Validity asks whether you measured what you meant to. For model fit, take observed minus predicted and square those gaps before adding. For least-squares regression with an intercept, R squared compares that error with predicting the mean every time. Look at the residuals too. A curved pattern means the model is missing something.'},
-  {id:'S18-03',at:60.9,voiceEnd:93.2,name:'Compare squared errors on the same observations',heading:'Which model misses by less?',mark:'WORKED EXAMPLE',
-   visual:'stats-validity-models',diagramEnd:18,
-   lines:[['m','e_A=(-1,-1,2),\\quad \\mathrm{SSR}_A=6'],['m','e_B=(0,-1,1),\\quad \\mathrm{SSR}_B=2']],write:[[7.4,8.3],[15.7,14]],
-   spoken:'The observed values are two, four, nine. Model A predicts three, five, seven. The gaps are negative one, negative one, two. Square and add: one plus one plus four is six. Model B predicts two, five, eight, giving gaps of zero, negative one, one. Its sum is two, so it fits these data better. A more flexible model can fit training noise too. Check how it does on data you did not use to fit it.'},
-  {id:'S18-04',at:96.7,voiceEnd:115.5,name:'Your turn: fix a study-hours survey',heading:'Who was asked? How were they asked?',mark:'YOUR TURN',
-   visual:'stats-validity-try',diagramEnd:16,
-   lines:[['t','Volunteers from the study club'],['t','“How many hours do you diligently study each day?”']],write:[[5.1,4.8],[9.9,12]],
-   spoken:'A school wants to estimate daily study hours for all students. It asks volunteers from a high-performing study club: how many hours do you diligently study each day? Find two design problems and suggest a fix for each. Would a high R squared make you trust this sample?'},
-  {id:'S18-05',at:122.1,voiceEnd:122.1,name:'Think',heading:'Fix the sample and the wording.',mark:'PAUSE & SOLVE',
-   lines:[['t','Volunteers from the study club'],['t','“How many hours do you diligently study each day?”']],write:[[0,1],[0,1]],
-   hint:'Think about students who are not in the club and what the word “diligently” suggests.',challenge:true,spoken:''},
-  {id:'S18-06',at:162.1,voiceEnd:194.5,name:'Choose a wider sample and a neutral question',heading:'Fix the sample before fitting the model.',mark:'SOLUTION',
-   visual:'stats-validity-reveal',diagramEnd:23,
-   lines:[['t','Random sample across year groups'],['t','“How much time did you spend studying yesterday?”']],write:[[3.4,6.6],[10,13]],
-   spoken:'Club volunteers may not represent the school. Randomly sample across year groups and ask neutrally: how much time did you spend studying yesterday? If you want a typical day, collect short diaries over several weekdays and weekends. Note who did not respond and whether a shared factor, like exam week, could change both study and marks. A high R squared still describes fit to collected data. It does not show that the sample was representative, the measure was valid, or that study caused the change.'},
-  {id:'S18-07',at:198,voiceEnd:228.7,name:'TI-Nspire: read R² for the fitted line',heading:'Fit the line. Then check the residuals.',mark:'TI-NSPIRE CALCULATOR',calculator:true,
-   lines:[['m','\\hat y=3.5x-2'],['m','R^2\\approx0.942']],write:[[16.4,4.3],[20.7,7]],
-   spoken:'Instead of using a pre-chosen model, fit a line to the three observations at x values one, two, and three. In Lists and Spreadsheet, open Linear Regression, m x plus b. Choose x val first, then y val. The slope is three point five, the intercept is negative two, and R squared is about zero point nine four two. With only three points, that score tells you very little about how the model will predict new data.'},
-  {id:'S18-08',at:232.2,voiceEnd:244.9,name:'Collect, fit, validate',heading:'Check the measurement. Check the fit.',mark:'KEEP THIS',
-   visual:'stats-validity-summary',diagramEnd:11,lines:[],write:[],
-   spoken:'A solid model needs both a useful measurement and useful predictions. Collect data that can answer the question, check the residuals, and test the predictions on new data when you can.'}
- ]};
+ "title": "Can we trust our study-hours survey?",
+ "duration": 234,
+ "board": "pen",
+ "audio": {
+  "status": "partial",
+  "clipDirectory": "audio/s18/",
+  "clips": {
+   "S18-01": "S18-01.mp3"
+  }
+ },
+ "beats": [
+  {
+   "id": "S18-01",
+   "at": 0,
+   "voiceEnd": 15.8,
+   "name": "A good fit cannot repair a bad survey",
+   "heading": "Same question? Not quite.",
+   "mark": "HOOK",
+   "visual": "stats-validity-hook",
+   "diagramEnd": 18,
+   "lines": [],
+   "write": [],
+   "spoken": "How many hours do you diligently study? Now take out the word diligently. The numbers might change, even if nobody’s habits did. A beautiful regression line cannot take that nudge out of the survey. Start by deciding what you actually want to measure."
+  },
+  {
+   "id": "S18-09",
+   "at": 22,
+   "voiceEnd": 46,
+   "name": "Define what counts as study time",
+   "heading": "Reliable doesn't necessarily mean valid.",
+   "mark": "METHOD",
+   "lines": [
+    [
+     "t",
+     "Weekly study time outside lessons"
+    ],
+    [
+     "t",
+     "At home or school. Alone or in a group."
+    ]
+   ],
+   "write": [
+    [
+     2,
+     9
+    ],
+    [
+     12,
+     10
+    ]
+   ],
+   "spoken": "We want the total time students study outside lessons in one week. That includes study at school or at home, alone or with other people. Reliability asks whether the measure gives consistent results under comparable conditions. Validity asks whether it measures that intended total. A question can consistently leave out group revision."
+  },
+  {
+   "id": "S18-10",
+   "at": 50,
+   "voiceEnd": 82,
+   "name": "Compare repeat measurements",
+   "heading": "Same student. Same study week.",
+   "mark": "WORKED EXAMPLE",
+   "lines": [
+    [
+     "t",
+     "Same form twice: 6.0 h, 6.1 h"
+    ],
+    [
+     "t",
+     "Two comparable forms: 6.0 h, 6.2 h"
+    ]
+   ],
+   "write": [
+    [
+     2,
+     11
+    ],
+    [
+     14,
+     12
+    ]
+   ],
+   "spoken": "Ask the same student twice about the same completed week. Six hours and six point one hours show close agreement here. That's a test–retest check. We can also use two comparable forms designed to measure the same thing. Close results support parallel-forms reliability. One student's numbers illustrate both checks, but to judge the survey we'd repeat them across a group."
+  },
+  {
+   "id": "S18-11",
+   "at": 86,
+   "voiceEnd": 117,
+   "name": "Check what the survey misses",
+   "heading": "The diary records two extra hours.",
+   "mark": "WORKED EXAMPLE",
+   "visual": "stats-validity-diary",
+   "diagramEnd": 25,
+   "lines": [
+    [
+     "t",
+     "Survey asked about solo study only."
+    ],
+    [
+     "m",
+     "6+2=8\\text{ hours in the diary}"
+    ]
+   ],
+   "write": [
+    [
+     2,
+     11
+    ],
+    [
+     14,
+     8
+    ]
+   ],
+   "spoken": "The survey only asked about solo study. A separate diary for the same week records six hours of solo study and two in a group. The survey is missing a part of the thing we wanted to measure: that's a content validity problem. Comparing the survey with an independent diary gives criterion-related evidence. The diary could have errors too, but the comparison tells us where to look."
+  },
+  {
+   "id": "S18-12",
+   "at": 122,
+   "voiceEnd": 140,
+   "name": "Your turn: diagnose the survey",
+   "heading": "Same answer. Does that make it valid?",
+   "mark": "YOUR TURN",
+   "lines": [
+    [
+     "t",
+     "Solo-study survey: 4 h both times"
+    ],
+    [
+     "t",
+     "Diary: 4 h solo and 3 h in a group"
+    ]
+   ],
+   "write": [
+    [
+     2,
+     8
+    ],
+    [
+     10,
+     7
+    ]
+   ],
+   "spoken": "A different student reports four hours in both surveys, each time describing last week. The separate diary for that week has four hours alone and three in a group. The school wants total study time. What do the two matching answers tell you, and what do they not tell you?"
+  },
+  {
+   "id": "S18-13",
+   "at": 145,
+   "voiceEnd": 145,
+   "name": "Think",
+   "heading": "Which conclusion is supported?",
+   "mark": "PAUSE & SOLVE",
+   "lines": [
+    [
+     "t",
+     "Solo-study survey: 4 h both times"
+    ],
+    [
+     "t",
+     "Diary: 4 h solo and 3 h in a group"
+    ]
+   ],
+   "write": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "spoken": "",
+   "challenge": true,
+   "hint": "What has stayed consistent? What did the survey leave out?",
+   "check": {
+    "choices": [
+     "Consistent here, but misses some study time",
+     "Valid because the two totals match",
+     "Neither answer can be checked"
+    ],
+    "correct": "Consistent here, but misses some study time",
+    "pass": "Yes. Agreement on solo study does not show the survey measured total study.",
+    "retry": "Both survey answers are about solo study. Compare what the survey asks with the total the school wants."
+   }
+  },
+  {
+   "id": "S18-14",
+   "at": 185,
+   "voiceEnd": 211,
+   "name": "Explain the gap, then fix it",
+   "heading": "Include both kinds of study.",
+   "mark": "SOLUTION",
+   "lines": [
+    [
+     "m",
+     "4+3=7\\text{ hours in total}"
+    ],
+    [
+     "t",
+     "Ask about solo and group study for the same week."
+    ]
+   ],
+   "write": [
+    [
+     2,
+     9
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   "spoken": "The two matching answers support test–retest reliability in this example. The school wanted total study time, though, and four plus three is seven hours. That missing group study is a validity problem. Ask about both types of study for the same week, then check whether the revised survey stays consistent and agrees with a separate log."
+  },
+  {
+   "id": "S18-15",
+   "at": 216,
+   "voiceEnd": 229,
+   "name": "Two questions to keep asking",
+   "heading": "Consistent? Measuring the right thing?",
+   "mark": "KEEP THIS",
+   "lines": [
+    [
+     "t",
+     "Reliability: would I get a consistent result?"
+    ],
+    [
+     "t",
+     "Validity: am I measuring what I intended?"
+    ]
+   ],
+   "write": [
+    [
+     1,
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "spoken": "When you design or review a survey, ask two questions. Do repeated measurements agree? And do they cover what you meant to measure? You need evidence for both."
+  }
+ ]
+};
