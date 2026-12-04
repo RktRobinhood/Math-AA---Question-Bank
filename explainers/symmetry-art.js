@@ -1,7 +1,7 @@
 /* True coordinate transformations, with equal units for a visible inverse reflection. */
 (() => {
  'use strict';
- const types=['symmetry-half-turn','symmetry-rational','symmetry-inverse-try','symmetry-inverse-reveal'];
+ const types=['symmetry-half-turn','symmetry-rational','symmetry-inverse-try','symmetry-inverse-reveal','symmetry-period','symmetry-restrict'];
  function draw(type,image,{svg,trace,clamp,reduced}){
   if(!types.includes(type))return null;
   image.setAttribute('viewBox','0 0 220 124');
@@ -34,6 +34,18 @@
    cue(2,5,[left.curve(0,3,square,unchanged,amber),right.curve(0,3.7,h,unchanged,amber)]);
    cue(7,7,[left.curve(0,3,square,mirror,blue),right.curve(0,3.7,h,turn,blue)]);
    cue(10,4,[left.l(-2,2,2,2,blue),left.dot(-2,2,blue),left.dot(2,2,amber),right.l(-2,-h(2),2,h(2),blue),right.dot(-2,-h(2),blue),right.dot(2,h(2),amber)]);
+  }else if(type==='symmetry-period'){
+   const g=grid(110,64,18),K=x=>Math.cos(2*x);
+   cue(0,4,g.axes(-5.4,5.4,-2,2.7));
+   cue(4,8,[g.curve(-Math.PI,0,K,unchanged,blue),g.curve(0,Math.PI,K,unchanged,amber)]);
+   cue(14,3,[g.dot(0,1,blue),g.dot(Math.PI,1,amber)]);
+   cue(17,4,[g.l(0,1.65,Math.PI,1.65,blue),g.l(0,1.45,0,1.85,blue),g.l(Math.PI,1.45,Math.PI,1.85,blue)]);
+  }else if(type==='symmetry-restrict'){
+   const g=grid(73,83,15),f=x=>(x-2)*(x-2)-1;
+   cue(0,4,g.axes(-1.6,6,-1.7,4.7));
+   cue(4,6,[g.curve(0,2,f,unchanged,blue),g.curve(2,4,f,unchanged,blue)]);
+   cue(10,4,[g.dot(1,0,blue),g.dot(3,0,amber)]);
+   cue(15,6,[g.curve(2,4,f,unchanged,amber),g.dot(2,-1,amber)]);
   }else if(type==='symmetry-rational'){
    const g=grid(110,62,11);
    cue(2,4,g.axes(-8.3,8.3,-4.7,4.7));

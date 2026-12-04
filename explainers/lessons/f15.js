@@ -1,28 +1,232 @@
 window.QB_EXPLAINERS.lessons.F15={
- title:'Odd, even, restricted and self-inverse functions',duration: 214.4,board:'pen',
- audio: {status:'ready', clipDirectory:'audio/f15/', clips:{'F15-01':'F15-01.mp3','F15-02':'F15-02.mp3','F15-03':'F15-03.mp3','F15-04':'F15-04.mp3','F15-06':'F15-06.mp3','F15-07':'F15-07.mp3'}},
- beats:[
-  {id:'F15-01',at:0,voiceEnd:14.2,name:'Mirror or half-turn?',heading:'Two kinds of symmetry.',mark:'HOOK',
-   visual:'symmetry-half-turn',diagramEnd:16,write:[],lines:[],
-   spoken:'Hide half a graph. Could you sketch the missing half by holding up a mirror, or would you have to turn the page upside down? Try replacing x with negative x. The algebra tells you whether either move works.'},
-  {id:'F15-02',at:19.5,voiceEnd:56.7,name:'Even, odd, periodic and self-inverse',heading:'What changes? What stays the same?',mark:'METHOD',
-   write:[[5.9,5.7],[11.6,9],[20.6,5.4],[26,9]],lines:[['m','f(-x)=f(x)\\quad\\text{even}'],['m','f(-x)=-f(x)\\quad\\text{odd}'],['m','f(x+T)=f(x),\\ T>0\\quad\\text{periodic}'],['m','f(f(x))=x\\quad\\text{self-inverse}']],
-   spoken:'For even and odd, first check that the domain allows x and negative x together. Even means the output stays the same, so the graph mirrors across the y-axis. Odd means the output changes sign, so a half-turn about the origin leaves the graph unchanged. A function can be neither. Periodic means the graph repeats after a fixed positive shift. A self-inverse function undoes itself, and its graph mirrors across y equals x. An inverse must be a function; restrict the original domain if an output has more than one input.'},
-  {id:'F15-03',at:60.2,voiceEnd:91.1,name:'Prove that a function is odd',heading:'Replace every x with −x.',mark:'WORKED EXAMPLE',
-   visual:'symmetry-rational',diagramEnd:26,write:[[2.5,6],[8.5,9],[17.5,11]],
-   lines:[['m','h(x)=\\dfrac{x^3}{x^2+1}'],['m','h(-x)=\\dfrac{(-x)^3}{(-x)^2+1}'],['m','h(-x)=-\\dfrac{x^3}{x^2+1}=-h(x)']],
-   spoken:'Is h odd? The denominator is positive for every real x, so the domain is all real numbers. Now replace every x with negative x, including the one in the denominator. The cube changes sign, and the square does not. That leaves exactly the negative of h of x, so every point x comma y has a partner at negative x comma negative y. Checking one pair of points could rule out a symmetry but could never prove it.'},
-  {id:'F15-04',at:94.6,voiceEnd:115.2,name:'Your turn: choose the inverse branch',heading:'Find the inverse and give its domain.',mark:'YOUR TURN',
-   visual:'symmetry-inverse-try',diagramEnd:16,write:[[2.5,5.6],[8.1,10]],
-   lines:[['m','f(x)=x^2-4x+3,\\quad x\\ge2'],['m','f(x)=(x-2)^2-1']],
-   spoken:'Your turn. Find the inverse of x squared minus four x plus three, restricted to x at least two. Completing the square gives x minus two squared, then minus one. Swap x and y. Which square root will take you back to the branch we kept? Give the domain of your inverse too.'},
-  {id:'F15-05',at:118.7,voiceEnd:118.7,name:'Think',heading:'Which branch are we reversing?',mark:'PAUSE & SOLVE',
-   write:[[0,1]],lines:[['m','f(x)=(x-2)^2-1,\\quad x\\ge2']],hint:'The original range is y ≥ −1. That becomes the inverse domain.',challenge:true,spoken:''},
-  {id:'F15-06',at:158.7,voiceEnd:187.3,name:'Reveal: keep the positive root',heading:'Keep the positive root.',mark:'SOLUTION',
-   visual:'symmetry-inverse-reveal',diagramEnd:30,write:[[2.5,6],[8.5,9],[17.5,13]],
-   lines:[['m','x=(y-2)^2-1'],['m','y-2=\\sqrt{x+1}'],['m','f^{-1}(x)=2+\\sqrt{x+1},\\quad x\\ge-1']],
-   spoken:'After swapping, x equals y minus two squared, then minus one. So y minus two is either the positive or negative square root, but the original branch only accepted inputs at least two. The inverse has to return values at least two, so keep the positive root. The endpoint two, negative one reflects to negative one, two. That is where the inverse starts: at x equals negative one.'},
-  {id:'F15-07',at:192.7,voiceEnd:207.7,name:'Check that the inverse undoes the original',heading:'Check the composition on its domain.',mark:'KEEP THIS',
-   write:[[2.5,7.7],[10.2,8]],lines:[['m','f^{-1}(f(x))=2+\\sqrt{(x-2)^2}'],['m','=2+(x-2)=x,\\quad x\\ge2']],
-   spoken:'Compose to check. The square root of x minus two squared is the size of x minus two. On our chosen branch x is at least two, so that is just x minus two. Adding two takes us right back to x.'}
- ]};
+ "title": "Odd, even and periodic functions",
+ "duration": 210,
+ "board": "pen",
+ "audio": {
+  "status": "partial",
+  "clipDirectory": "audio/f15/",
+  "clips": {
+   "F15-01": "F15-01.mp3",
+   "F15-03": "F15-03.mp3"
+  }
+ },
+ "beats": [
+  {
+   "id": "F15-01",
+   "at": 0,
+   "voiceEnd": 14.2,
+   "name": "Mirror or half-turn?",
+   "heading": "Two kinds of symmetry.",
+   "mark": "HOOK",
+   "visual": "symmetry-half-turn",
+   "diagramEnd": 16,
+   "write": [],
+   "lines": [],
+   "spoken": "Hide half a graph. Could you sketch the missing half by holding up a mirror, or would you have to turn the page upside down? Try replacing x with negative x. The algebra tells you whether either move works."
+  },
+  {
+   "id": "F15-08",
+   "at": 19.5,
+   "voiceEnd": 50,
+   "name": "Test a mirror and a half-turn",
+   "heading": "Replace x with −x.",
+   "mark": "METHOD",
+   "lines": [
+    [
+     "m",
+     "x\\in D\\;\\Longrightarrow\\;-x\\in D"
+    ],
+    [
+     "m",
+     "f(-x)=f(x)\\qquad\\text{even}"
+    ],
+    [
+     "m",
+     "f(-x)=-f(x)\\qquad\\text{odd}"
+    ]
+   ],
+   "write": [
+    [
+     2,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     15,
+     9
+    ]
+   ],
+   "spoken": "First check the domain. For each input you need its opposite as well. If the outputs match for every pair, the graph mirrors in the y axis: even. If every output changes sign, the half turn about the origin puts the graph back on itself: odd. A function can pass neither test."
+  },
+  {
+   "id": "F15-03",
+   "at": 60.2,
+   "voiceEnd": 91.1,
+   "name": "Prove that a function is odd",
+   "heading": "Replace every x with −x.",
+   "mark": "WORKED EXAMPLE",
+   "visual": "symmetry-rational",
+   "diagramEnd": 26,
+   "write": [
+    [
+     2.5,
+     6
+    ],
+    [
+     8.5,
+     9
+    ],
+    [
+     17.5,
+     11
+    ]
+   ],
+   "lines": [
+    [
+     "m",
+     "h(x)=\\dfrac{x^3}{x^2+1}"
+    ],
+    [
+     "m",
+     "h(-x)=\\dfrac{(-x)^3}{(-x)^2+1}"
+    ],
+    [
+     "m",
+     "h(-x)=-\\dfrac{x^3}{x^2+1}=-h(x)"
+    ]
+   ],
+   "spoken": "Is h odd? The denominator is positive for every real x, so the domain is all real numbers. Now replace every x with negative x, including the one in the denominator. The cube changes sign, and the square does not. That leaves exactly the negative of h of x, so every point x comma y has a partner at negative x comma negative y. Checking one pair of points could rule out a symmetry but could never prove it."
+  },
+  {
+   "id": "F15-09",
+   "at": 99,
+   "voiceEnd": 120.5,
+   "name": "Your turn: a reflection and a horizontal shift",
+   "heading": "Is it even? When does it repeat?",
+   "mark": "YOUR TURN",
+   "lines": [
+    [
+     "m",
+     "k(x)=\\cos(2x),\\quad x\\in\\mathbb R"
+    ],
+    [
+     "t",
+     "Even, odd or neither? Find the smallest positive period."
+    ]
+   ],
+   "write": [
+    [
+     1.5,
+     6
+    ],
+    [
+     7.5,
+     8
+    ]
+   ],
+   "spoken": "Now try cosine of two x, with x measured in radians. Replacing x with negative x tests reflection. That tells you nothing by itself about repeats. For the second part, look for the smallest positive shift that gives the same output for every x."
+  },
+  {
+   "id": "F15-10",
+   "at": 124,
+   "voiceEnd": 124,
+   "name": "Think",
+   "heading": "Start with the input inside cosine.",
+   "mark": "PAUSE & SOLVE",
+   "lines": [
+    [
+     "m",
+     "k(x)=\\cos(2x),\\quad x\\in\\mathbb R"
+    ],
+    [
+     "t",
+     "Even, odd or neither? Find the smallest positive period."
+    ]
+   ],
+   "write": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "spoken": "",
+   "hint": "Cosine is even. For the period, a shift of T in x adds 2T to the angle.",
+   "challenge": true
+  },
+  {
+   "id": "F15-11",
+   "visual": "symmetry-period",
+   "diagramEnd": 21,
+   "at": 161,
+   "voiceEnd": 187,
+   "name": "Reveal the parity and the period",
+   "heading": "Two different symmetries.",
+   "mark": "SOLUTION",
+   "lines": [
+    [
+     "m",
+     "k(-x)=\\cos(-2x)=\\cos(2x)=k(x)"
+    ],
+    [
+     "m",
+     "k(x+T)=\\cos(2x+2T)"
+    ],
+    [
+     "m",
+     "2T=2\\pi\\quad\\Longrightarrow\\quad T=\\pi"
+    ]
+   ],
+   "write": [
+    [
+     2,
+     7
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     15,
+     8
+    ]
+   ],
+   "spoken": "Cosine of negative two x equals cosine of two x for every x, so this function is even. To repeat the entire graph, shift x by T. The angle then shifts by two T. The smallest positive full repeat of cosine is two pi, so two T equals two pi and the period is pi."
+  },
+  {
+   "id": "F15-12",
+   "at": 192,
+   "voiceEnd": 205.5,
+   "name": "Recap",
+   "heading": "Reflect, rotate or repeat?",
+   "mark": "KEEP THIS",
+   "lines": [
+    [
+     "m",
+     "f(-x)=f(x)\\qquad f(-x)=-f(x)"
+    ],
+    [
+     "m",
+     "f(x+T)=f(x)\\quad(T>0)"
+    ]
+   ],
+   "write": [
+    [
+     1.2,
+     6
+    ],
+    [
+     7.2,
+     6
+    ]
+   ],
+   "spoken": "Changing the sign of the input tests even or odd symmetry. Adding a fixed positive amount tests periodicity. Each identity must work for every input, not just for a point you picked."
+  }
+ ]
+};

@@ -715,7 +715,7 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(env.ExplainerIntersectionReplay.step(state,'menu').state,'plotted');
 }
 
-// F15: distinguish parity, then check the restricted inverse in both directions.
+// AA HL 2.14: parity and periodicity are separate from inversion.
 {
  const h=x=>x**3/(x*x+1),f=x=>(x-2)**2-1,g=x=>2+Math.sqrt(x+1);
  for(const x of [-10,-2,-1,0,1,2,10])assert.ok(h(-x)===-h(x));
@@ -724,10 +724,21 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(f(2),-1);assert.equal(g(-1),2);assert.ok(Number.isNaN(g(-1.001)));
  const lesson=lessons.F15,code=catalogue.find(c=>c.id==='F15').codes;
  assert.deepEqual(Object.keys(code),['aa-hl']);assert.equal(String(code['aa-hl']),'2.14');
- assert.equal(lesson.beats.map(b=>b.id).join(','),'F15-01,F15-02,F15-03,F15-04,F15-05,F15-06,F15-07');
- assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'F15-05');
- assert.equal(lesson.beats.find(b=>b.challenge).id,'F15-05');
- assert.ok(!lesson.calculator,'Do not imply a graph proves parity or branch choice.');
+ const inverse=lessons.F21,inverseCode=catalogue.find(c=>c.id==='F21').codes;
+ assert.deepEqual(Object.entries(inverseCode),[['aa-hl','2.14']]);
+ assert.equal(lesson.beats.find(b=>b.challenge).id,'F15-10');
+ assert.equal(inverse.beats.find(b=>b.challenge).id,'F21-03');
+ assert.ok(!lesson.calculator&&!inverse.calculator);
+ const k=x=>Math.cos(2*x),self=x=>3-x;
+ for(const x of [-2,-1,0,1,2]) {
+  assert.ok(Math.abs(k(-x)-k(x))<1e-12);
+  assert.ok(Math.abs(k(x+Math.PI)-k(x))<1e-12);
+  assert.equal(self(self(x)),x);
+ }
+ assert.equal(k(0),1);assert.equal(k(Math.PI/2),-1);
+ assert.equal(inverse.audio.clips['F21-02'],'F15-04.mp3');
+ assert.equal(inverse.audio.clips['F21-04'],'F15-06.mp3');
+ assert.equal(inverse.audio.clips['F21-05'],'F15-07.mp3');
 }
 
 // F16: keep exact strict boundaries, three separate reciprocal branches, and real Graphs results.
