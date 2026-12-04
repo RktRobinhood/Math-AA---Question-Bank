@@ -1817,6 +1817,33 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.ok(Math.abs(midpoint(y=>5-(1+y*y),2,2000)-16/3)<1e-6);
  assert.ok(Math.abs(midpoint(y=>25-(1+y*y)**2,2,2000)-544/15)<1e-5);
 }
+// G22: exhaustively compare the least extra route covering all seven roads.
+{
+ const lesson=lessons.G22;
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='G22').codes),[['ai-hl','3.16']]);
+ assert.equal(lesson.beats.find(b=>b.challenge).check.correct,'AC and BD');
+ const weights={AB:1,AE:1,CE:2,AD:4,BC:5,BD:2,CD:8};
+ const links=Object.entries(weights), nodes=[...'ABCDE'], goal=(1<<links.length)-1;
+ const path=[...'ABDAECBDCEA'];
+ const road=(a,b)=>[a,b].sort().join('');
+ assert.equal(new Set(path.slice(1).map((b,i)=>road(path[i],b))).size,7);
+ assert.equal(path.slice(1).reduce((d,b,i)=>d+weights[road(path[i],b)],0),28);
+ const best=new Map([['A:0',0]]), active=[['A',0,0]];
+ let answer=Infinity;
+ while(active.length){
+  active.sort((a,b)=>a[2]-b[2]); const [at,mask,cost]=active.shift();
+  if(cost!==best.get(at+':'+mask))continue;
+  if(at==='A'&&mask===goal){answer=cost;break;}
+  nodes.filter(b=>b!==at).forEach(b=>{
+   const k=road(at,b), id=links.findIndex(row=>row[0]===k);
+   if(id<0)return;
+   const next=mask|(1<<id), d=cost+weights[k], key=b+':'+next;
+   if(d<(best.get(key)??Infinity)){best.set(key,d);active.push([b,next,d]);}
+  });
+ }
+ assert.equal(answer,28);
+}
+
 {
  const L=lessons.G21, C=L.calculator, I=env.ExplainerIntersectionReplay;
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='G21').codes),[['ai-hl','3.8']]);

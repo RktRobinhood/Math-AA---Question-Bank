@@ -1,7 +1,7 @@
 /* True edges, weights, and algorithm order drive both diagrams and ink timing. */
 (() => {
  'use strict';
- const types=new Set(['weighted-network-hook','weighted-network-compare','weighted-network-postman-try','weighted-network-postman-reveal','weighted-network-recap']);
+ const types=new Set(['weighted-network-cover-hook','weighted-network-cover-parity','weighted-network-cover-distances','weighted-network-cover-reveal','weighted-network-hook','weighted-network-compare','weighted-network-postman-try','weighted-network-postman-reveal','weighted-network-recap']);
  const blue='#356c84',amber='#a55c19',purple='#6f5495',muted='#706968';
  const mst={AB:2,AC:4,BC:1,BD:5,CD:3},postman={AB:13,BC:12,CD:15,AD:13,BD:11};
  const path=(...p)=>'M'+p.map(a=>a.join(' ')).join('L');
@@ -39,7 +39,47 @@
     write(at+i*dur,dur*.84,n);
    });
   };
-  if(type==='weighted-network-compare'||type==='weighted-network-hook'||type==='weighted-network-recap'){
+  if(type.startsWith('weighted-network-cover-')){
+   const graph={"vertices":{"A":[20,90],"B":[107,17],"C":[196,90],"D":[107,56],"E":[107,90]},"roads":[["A","B",1,55,47],["A","E",1,62,103],["E","C",2,151,103],["A","D",4,57,67],["B","C",5,160,47],["B","D",2,98,38],["C","D",8,156,67]],"tour":["A","B","D","A","E","C","B","D","C","E","A"],"odd":["A","B","C","D"],"repeat":["AE","CE","BD"]};
+   const {vertices,roads,tour,odd,repeat}=graph;
+   const byKey=new Map(roads.map(e=>[e.slice(0,2).sort().join(''),e[2]]));
+   const phase=type.slice('weighted-network-cover-'.length), reveal=phase==='reveal',parity=phase==='parity';
+   roads.forEach(([a,b,w,lx,ly],i)=>{
+    const segment=shape(path(vertices[a],vertices[b]),'#706968',a+b);
+    segment.setAttribute('data-road',a+b);segment.setAttribute('data-weight',String(w));
+    write(.5+i*.8,1.3,segment);
+    label(1.7+i*.8,String(w),[lx,ly],muted,a+b);
+   });
+   for(const [name,[x,y]] of Object.entries(vertices)){
+    const c=parity&&odd.includes(name)?purple:muted;
+    const n=svg('circle',{cx:x,cy:y,r:3.3,fill:c,'data-road-vertex':name});image.append(n);
+    label(1,name,[x+(name==='D'?11:0),y+(name==='D'?5:y>75?23:-8)],c);
+    if(parity)label(8,name==='E'?'2':'3',[x+(name==='C'?-12:12),y+(name==='D'?-8:y>75?10:4)],c,'degree-'+name);
+   }
+   function directed(walk,id,color,start,interval){
+    walk.slice(1).forEach((b,i)=>{
+     const a=walk[i], key=[a,b].sort().join('');
+     if(!byKey.has(key))throw Error('Missing road '+key);
+     const n=shape(path(vertices[a],vertices[b]),color,id+key,3);
+     n.setAttribute('data-road-sequence',String(i+1));
+     if(reveal)actions.push(t=>n.setAttribute('opacity',String(t>=start+i*interval&&t<start+(i+1)*interval?1:0)));
+     write(start+i*interval,interval*.8,n);
+    });
+   }
+   if(phase==='distances'){
+    directed(['C','E','A','B','D'],'shortest-',blue,13,2.4);
+   }
+   if(reveal){
+    for(const key of repeat){
+     const [a,b]=key.split('').map(v=>vertices[v]), x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;
+     const n=shape('M'+a.join(' ')+'Q'+(x+(key==='BD'?16:0))+' '+(y+(key==='BD'?0:13))+' '+b.join(' '),purple,'repeat-'+key,2.4);
+     n.setAttribute('data-repeated-road',key);n.setAttribute('stroke-dasharray','3 2');
+     actions.push(t=>n.setAttribute('opacity',String(clamp(t-6))));
+    }
+    directed(tour,'tour-',blue,8,1.4);
+    label(22,'23 + 5 = 28 km',[111,119],blue,'tour-total');
+   }
+  }else if(type==='weighted-network-compare'||type==='weighted-network-hook'||type==='weighted-network-recap'){
    const intro=type==='weighted-network-hook',recap=type==='weighted-network-recap',fast=recap?.46:1;
    const mini=(x)=>({A:[x+8,43],B:[x+37,73],C:[x+76,43],D:[x+84,96]});
    const left=mini(11),right=mini(116),offset={AB:[-8,3],AC:[0,-6],BC:[7,3],BD:[0,12],CD:[9,-1]};
