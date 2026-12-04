@@ -381,6 +381,20 @@ export default {
     return { a: k, b: T.option(on(p0) ? "line" : "none") };
   },
 
+
+  "t3-ahl-line-plane/distance-bounded-three-planes/equation": (q, T) => {
+    const {normals:[A,B,C],rhs:[h,i],Q,R2}=q.params;
+    const den=det3(A,B,C), crossAB=cross(A,B);
+    T.require(Math.abs(den)>1e-9, "a unique common point for every k");
+    const P=k=>mul(1/den,add(add(mul(h,cross(B,C)),mul(i,cross(C,A))),mul(k,crossAB)));
+    const zero=P(0),d=sub(P(1),zero);
+    const k=dot(sub(Q,zero),d)/dot(d,d), min=len(sub(P(k),Q));
+    T.require(min*min<R2&&Math.abs(dot(sub(P(k),Q),d))<1e-8,"interior minimum is perpendicular to the line");
+    const span=Math.sqrt((R2-min*min)/dot(d,d));
+    for(const delta of [-span,span])T.require(Math.abs(len(sub(P(k+delta),Q))**2-R2)<1e-8&&len(sub(P(k+delta*1.1),Q))**2>R2,"closed endpoint and exterior point");
+    return {a:T.optionWhere(q,"a",v=>len(sub(v.origin,zero))<1e-8&&len(sub(v.slope,d))<1e-8),b:k,c:min,d:T.optionWhere(q,"d",v=>v.mode==="closed"&&Math.abs(v.lo-k+span)<1e-8&&Math.abs(v.hi-k-span)<1e-8)};
+  },
+
   // ======================= 4.13 =======================
   "t4-ahl-bayes/formula/equation": (q, T) => {
     const { pA, pBA, pB } = q.params, N = 1e6, both = N * pA * pBA;

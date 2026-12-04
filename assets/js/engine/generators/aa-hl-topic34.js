@@ -1262,6 +1262,59 @@
             `The right-hand constant in the third equation is $${expr([[rhs[2], ""], [step, "t"]])}$. Substituting this value of $t$ gives $k = ${rat.tex(newK)}$.`])] };
     } });
 
+
+  reg({ type: "t3-ahl-line-plane", unknown: "distance-bounded-three-planes", representation: "equation", format: "value", levels: [4], syllabus: ["3.18"],
+    skills: ["AHL3.18.three-planes", "AHL3.12.distance-between-points"], title: "Keep the common point of three planes within range",
+    build({ rng }) {
+      const axes = rng.shuffle([0, 1, 2]), signs = [rng.sign(), rng.sign(), rng.sign()];
+      const frame = v => axes.map((j, i) => signs[i]*v[j] || 0);
+      const n1 = frame([1, 2, 0]), n2v = frame([1, 0, -1]), n3 = frame([1, 1, 1]), d = frame([2, -1, 2]), perp = frame([2, 2, -1]);
+      const A = rvec(rng, -4, 4), j = rng.int(-3, 3);
+      const [m, b, R] = rng.pick([[1,4,5],[2,8,10],[4,5,13],[8,7,25]]);
+      const H = vadd(A, vmul(j,d)), Q = vadd(H,vmul(m,perp));
+      const rhs = [dot(n1,A),dot(n2v,A)], kA=dot(n3,A), k0=dot(n3,H), step=dot(n3,d);
+      const min2 = n2(perp)*m*m, R2 = R*R;
+      const lo=k0-b, hi=k0+b;
+      const kth = expr([[1,"k"],[-kA,""]]), shifted = expr([[1,"k"],[-k0,""]]);
+      const pos = (v,den,why) => {
+        const t=den===1?"("+kth+")":"\\dfrac{"+kth+"}{"+den+"}";
+        return {text:"$"+coords(A)+" + "+t+coords(v)+"$",value:{origin:A.map((x,i)=>x-kA*v[i]/den),slope:v.map(x=>x/den)},why};
+      };
+      const interval=(l,h,mode,why)=>({text:mode==="endpoints"?"$k="+l+"\\text{ or }k="+h+"$":"$"+l+(mode==="open"?" < ":" \\le ")+"k"+(mode==="open"?" < ":" \\le ")+h+"$",value:{lo:l,hi:h,mode},why});
+      const pEq = "\\Pi_3:\\;"+expr([[n3[0],"x"],[n3[1],"y"],[n3[2],"z"]])+" = k";
+      return { params:{normals:[n1,n2v,n3],rhs,Q,R2},
+        stem:"The planes $\\Pi_1$: $"+planeT(n1,rhs[0])+"$, $\\Pi_2$: $"+planeT(n2v,rhs[1])+"$ and $"+pEq+"$ meet at $P$, where $k\\in\\mathbb R$. Let $"+pt("Q",Q)+"$.",
+        parts:[
+          P("Which expression gives the coordinates of $P$ in terms of $k$?",2,ans.choice(rng,pos(d,step),[
+            pos(d,1,"Use the third plane to find the parameter of the fixed line. Do not equate that parameter directly to the change in k."),
+            pos(vmul(-1,d),step,"Check the direction of change: the parameter increases when k increases."),
+            pos(n3,step,"The third plane's normal is not the direction of the line shared by the first two planes.")
+          ]),[
+            "Intersect the two fixed planes to get $"+lineT(A,d,"t")+"$.",
+            "Substitute in $\\Pi_3$: $k="+expr([[kA,""],[step,"t"]])+"$, so $t=\\dfrac{"+kth+"}{"+step+"}$.",
+            "The point is $"+coords(A)+"+\\dfrac{"+kth+"}{"+step+"}"+coords(d)+"$."
+          ]),
+          P("Find the value of $k$ for which $PQ$ is least.",2,ans.int(k0),[
+            "The fixed line is parallel to $"+col(d)+"$. Through $"+pt("Q",Q)+"$, take the perpendicular to the line.",
+            "Use $t=\\dfrac{(\\boldsymbol q-\\boldsymbol a)\\cdot\\boldsymbol d}{\\boldsymbol d\\cdot\\boldsymbol d}="+j+"$. Its foot is $"+pt("H",H)+"$, because $\\overrightarrow{HQ}="+col(Q.map((x,i)=>x-H[i]))+"$ has scalar product zero with the direction vector.",
+            "Substitute $H$ into $\\Pi_3$ to obtain $k="+k0+"$."
+          ]),
+          P("Find the exact least distance $PQ$.",1,ans.int(Math.sqrt(min2),{misconceptions:[{value:min2,text:"That is the squared distance. Take its square root."}]}),[
+            "The foot of the perpendicular gives $PQ=QH$ at the minimum.",
+            "$QH^2="+min2+"$, so the least distance is $"+Math.sqrt(min2)+"$."
+          ]),
+          P("Find the set of values of $k$ for which $PQ\\le "+R+"$.",2,ans.choice(rng,interval(lo,hi,"closed"),[
+            interval(lo,hi,"open","At both endpoints the distance equals the limit, so the endpoints are included."),
+            interval(lo,hi,"endpoints","Those are the equal-distance boundaries. Values between them also satisfy at most."),
+            interval(lo-2,hi+2,"closed","The perpendicular distance from Q to the fixed line uses some of the distance allowance.")
+          ]),[
+            "$PH=|"+shifted+"|$: changing $k$ by one changes the line parameter by one third, and the direction vector has length three.",
+            "By Pythagoras, $PQ^2="+min2+"+("+shifted+")^2$. Solve $("+shifted+")^2\\le "+R2+"-"+min2+"="+b*b+"$.",
+            "Therefore $"+lo+"\\le k\\le "+hi+"$, including both endpoints."
+          ])
+        ]};
+    } });
+
   // ======================= 4.13 Bayes' theorem =======================
   const Pr = (s) => `\\mathrm{P}(${s})`, pc = (x) => `${num(x)}\\%`;
   reg({ type: "t4-ahl-bayes", unknown: "formula", representation: "equation", format: "value", levels: [1], syllabus: ["4.13"],
