@@ -528,11 +528,22 @@
      "id": "normal",
      "asked": "Critical region and error probabilities for a test of a mean",
      "level": 4
+    },
+    {
+     "id": "design-with-two-error-limits",
+     "asked": "Design a one-tailed binomial rejection rule to meet two error limits",
+     "level": 4,
+     "reps": ["table"],
+     "skills": ["AI-AHL4.18.critical-region", "AI-AHL4.18.error-probability", "AI-AHL4.18.proportion-test"]
     }
    ],
    "representations": [
     {
      "rep": "words"
+    },
+    {
+     "rep": "table",
+     "how": "A test specification table gives separate limits for false alarms and missed changes."
     }
    ]
   },
