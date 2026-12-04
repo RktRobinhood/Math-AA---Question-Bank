@@ -1,18 +1,26 @@
 window.QB_EXPLAINERS.lessons.C23={
  "title": "Slope fields and Euler’s numerical method",
- "duration": 314,
+ "duration": 218.9,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c23/",
-  "clips": {}
+  "clips": {
+   "C23-01": "C23-01.mp3",
+   "C23-02": "C23-02.mp3",
+   "C23-03": "C23-03.mp3",
+   "C23-04": "C23-04.mp3",
+   "C23-06": "C23-06.mp3",
+   "C23-07": "C23-07.mp3",
+   "C23-08": "C23-08.mp3"
+  }
  },
  "calculator": {
   "kind": "number",
   "initialEntry": "2.42+0.1*2.42",
   "replay": [
    [
-    8,
+    8.1,
     "enter"
    ]
   ],
@@ -31,7 +39,7 @@ window.QB_EXPLAINERS.lessons.C23={
   {
    "id": "C23-01",
    "at": 0,
-   "voiceEnd": 25,
+   "voiceEnd": 18.1,
    "name": "Read the slopes first",
    "heading": "Follow the little line segments",
    "mark": "HOOK",
@@ -43,8 +51,8 @@ window.QB_EXPLAINERS.lessons.C23={
   },
   {
    "id": "C23-02",
-   "at": 33,
-   "voiceEnd": 64,
+   "at": 27.5,
+   "voiceEnd": 46.6,
    "name": "The Euler update",
    "heading": "Use the old point for the slope",
    "mark": "CONCEPT",
@@ -61,19 +69,19 @@ window.QB_EXPLAINERS.lessons.C23={
    ],
    "write": [
     [
-     1,
+     2.5,
      7
     ],
     [
-     10,
+     11.3,
      7
     ]
    ]
   },
   {
    "id": "C23-03",
-   "at": 75,
-   "voiceEnd": 111,
+   "at": 50.1,
+   "voiceEnd": 75,
    "name": "Worked example: take two steps",
    "heading": "Find a fresh slope at each point",
    "mark": "WORKED EXAMPLE",
@@ -94,15 +102,15 @@ window.QB_EXPLAINERS.lessons.C23={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
-     7
+     6.7,
+     6.4
     ],
     [
-     19,
+     13.1,
      7
     ]
    ],
@@ -111,8 +119,8 @@ window.QB_EXPLAINERS.lessons.C23={
   },
   {
    "id": "C23-04",
-   "at": 124,
-   "voiceEnd": 147,
+   "at": 81.6,
+   "voiceEnd": 95.7,
    "name": "Your turn: three updates",
    "heading": "Estimate y at x = 0.3",
    "mark": "YOUR TURN",
@@ -129,19 +137,19 @@ window.QB_EXPLAINERS.lessons.C23={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.7
     ],
     [
-     10,
+     7.2,
      7
     ]
    ]
   },
   {
    "id": "C23-05",
-   "at": 154,
-   "voiceEnd": 154,
+   "at": 99.4,
+   "voiceEnd": 99.4,
    "name": "Try it yourself",
    "heading": "Write the three new rows",
    "mark": "PAUSE & SOLVE",
@@ -171,8 +179,8 @@ window.QB_EXPLAINERS.lessons.C23={
   },
   {
    "id": "C23-06",
-   "at": 194,
-   "voiceEnd": 234,
+   "at": 139.4,
+   "voiceEnd": 164.2,
    "name": "Reveal: compare against the curve",
    "heading": "Why is this estimate low?",
    "mark": "SOLUTION",
@@ -189,11 +197,11 @@ window.QB_EXPLAINERS.lessons.C23={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     5.4
     ],
     [
-     10,
+     7.9,
      7
     ]
    ],
@@ -202,8 +210,8 @@ window.QB_EXPLAINERS.lessons.C23={
   },
   {
    "id": "C23-07",
-   "at": 246,
-   "voiceEnd": 277,
+   "at": 172.9,
+   "voiceEnd": 194.1,
    "name": "TI-Nspire: use ordinary arithmetic",
    "heading": "Your calculator does the arithmetic",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -216,7 +224,7 @@ window.QB_EXPLAINERS.lessons.C23={
    ],
    "write": [
     [
-     1,
+     3.9,
      7
     ]
    ],
@@ -224,8 +232,8 @@ window.QB_EXPLAINERS.lessons.C23={
   },
   {
    "id": "C23-08",
-   "at": 289,
-   "voiceEnd": 307,
+   "at": 197.6,
+   "voiceEnd": 215.4,
    "name": "Recap",
    "heading": "Record the current point, then step",
    "mark": "KEEP THIS",

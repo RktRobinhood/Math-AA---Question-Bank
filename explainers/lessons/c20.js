@@ -1,17 +1,26 @@
 window.QB_EXPLAINERS.lessons.C20={
  "title": "Partial fractions and integration by parts",
- "duration": 345,
+ "duration": 231.7,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c20/",
-  "clips": {}
+  "clips": {
+   "C20-01": "C20-01.mp3",
+   "C20-02": "C20-02.mp3",
+   "C20-03": "C20-03.mp3",
+   "C20-04": "C20-04.mp3",
+   "C20-05": "C20-05.mp3",
+   "C20-06": "C20-06.mp3",
+   "C20-08": "C20-08.mp3",
+   "C20-09": "C20-09.mp3"
+  }
  },
  "beats": [
   {
    "id": "C20-01",
    "at": 0,
-   "voiceEnd": 25,
+   "voiceEnd": 17.7,
    "name": "Two integrals, two starting moves",
    "heading": "Split a fraction or split a product?",
    "mark": "HOOK",
@@ -28,19 +37,19 @@ window.QB_EXPLAINERS.lessons.C20={
    ],
    "write": [
     [
-     1,
-     7
+     4.3,
+     4.8
     ],
     [
-     10,
+     9.1,
      7
     ]
    ]
   },
   {
    "id": "C20-02",
-   "at": 32,
-   "voiceEnd": 64,
+   "at": 21.2,
+   "voiceEnd": 42,
    "name": "Recognize the two methods",
    "heading": "Pick the method from the structure",
    "mark": "CONCEPT",
@@ -57,19 +66,19 @@ window.QB_EXPLAINERS.lessons.C20={
    ],
    "write": [
     [
-     1,
+     2.5,
      7
     ],
     [
-     10,
+     10.1,
      7
     ]
    ]
   },
   {
    "id": "C20-03",
-   "at": 75,
-   "voiceEnd": 110,
+   "at": 45.5,
+   "voiceEnd": 70.8,
    "name": "Worked example: decompose",
    "heading": "Find the two coefficients",
    "mark": "WORKED EXAMPLE",
@@ -90,23 +99,23 @@ window.QB_EXPLAINERS.lessons.C20={
    ],
    "write": [
     [
-     1,
+     2.5,
+     4.2
+    ],
+    [
+     6.7,
      7
     ],
     [
-     10,
-     7
-    ],
-    [
-     19,
+     13.9,
      7
     ]
    ]
   },
   {
    "id": "C20-04",
-   "at": 120,
-   "voiceEnd": 145,
+   "at": 74.3,
+   "voiceEnd": 96.8,
    "name": "Worked example: integrate the pieces",
    "heading": "Keep the absolute values",
    "mark": "WORKED EXAMPLE",
@@ -123,19 +132,19 @@ window.QB_EXPLAINERS.lessons.C20={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.7
     ],
     [
-     10,
+     7.2,
      7
     ]
    ]
   },
   {
    "id": "C20-05",
-   "at": 155,
-   "voiceEnd": 192,
+   "at": 100.3,
+   "voiceEnd": 121.4,
    "name": "Worked example: integration by parts",
    "heading": "Choose the part that gets simpler",
    "mark": "WORKED EXAMPLE",
@@ -156,23 +165,23 @@ window.QB_EXPLAINERS.lessons.C20={
    ],
    "write": [
     [
-     1,
-     7
+     2.9,
+     5.8
     ],
     [
-     10,
-     7
+     8.7,
+     4.2
     ],
     [
-     19,
+     12.9,
      7
     ]
    ]
   },
   {
    "id": "C20-06",
-   "at": 201,
-   "voiceEnd": 223,
+   "at": 124.9,
+   "voiceEnd": 139.4,
    "name": "Your turn: x sine x",
    "heading": "Where do the minus signs go?",
    "mark": "YOUR TURN",
@@ -189,19 +198,19 @@ window.QB_EXPLAINERS.lessons.C20={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
+     6.7,
      7
     ]
    ]
   },
   {
    "id": "C20-07",
-   "at": 229,
-   "voiceEnd": 229,
+   "at": 142.9,
+   "voiceEnd": 142.9,
    "name": "Try it yourself",
    "heading": "Write v and apply the formula",
    "mark": "PAUSE & SOLVE",
@@ -231,8 +240,8 @@ window.QB_EXPLAINERS.lessons.C20={
   },
   {
    "id": "C20-08",
-   "at": 274,
-   "voiceEnd": 312,
+   "at": 187.9,
+   "voiceEnd": 209.4,
    "name": "Reveal: the minus signs cancel",
    "heading": "Differentiate to check",
    "mark": "SOLUTION",
@@ -253,23 +262,23 @@ window.QB_EXPLAINERS.lessons.C20={
    ],
    "write": [
     [
-     1,
+     2.5,
      7
     ],
     [
-     10,
-     7
+     10.6,
+     5.8
     ],
     [
-     19,
+     16.4,
      7
     ]
    ]
   },
   {
    "id": "C20-09",
-   "at": 324,
-   "voiceEnd": 338,
+   "at": 214.8,
+   "voiceEnd": 228.2,
    "name": "Recap",
    "heading": "Choose, simplify, check",
    "mark": "KEEP THIS",

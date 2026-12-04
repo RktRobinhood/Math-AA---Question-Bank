@@ -1,11 +1,19 @@
 window.QB_EXPLAINERS.lessons.C21={
  "title": "Volumes of revolution around the x-axis",
- "duration": 307,
+ "duration": 211.4,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c21/",
-  "clips": {}
+  "clips": {
+   "C21-01": "C21-01.mp3",
+   "C21-02": "C21-02.mp3",
+   "C21-03": "C21-03.mp3",
+   "C21-04": "C21-04.mp3",
+   "C21-06": "C21-06.mp3",
+   "C21-07": "C21-07.mp3",
+   "C21-08": "C21-08.mp3"
+  }
  },
  "calculator": {
   "kind": "density-integral",
@@ -16,31 +24,31 @@ window.QB_EXPLAINERS.lessons.C21={
   ],
   "replay": [
    [
-    2,
+    5.7,
     "menu"
    ],
    [
-    4,
+    6.6,
     "6"
    ],
    [
-    6,
+    7.5,
     "6"
    ],
    [
-    8,
+    9,
     "0"
    ],
    [
-    10,
+    9.8,
     "enter"
    ],
    [
-    12,
+    10.7,
     "2"
    ],
    [
-    14,
+    12.4,
     "enter"
    ]
   ],
@@ -71,7 +79,7 @@ window.QB_EXPLAINERS.lessons.C21={
   {
    "id": "C21-01",
    "at": 0,
-   "voiceEnd": 26,
+   "voiceEnd": 16,
    "name": "Spin a slice into a disk",
    "heading": "What does one slice become?",
    "mark": "HOOK",
@@ -83,8 +91,8 @@ window.QB_EXPLAINERS.lessons.C21={
   },
   {
    "id": "C21-02",
-   "at": 32,
-   "voiceEnd": 62,
+   "at": 28.5,
+   "voiceEnd": 46,
    "name": "Disk and washer areas",
    "heading": "Square the radii, then subtract",
    "mark": "CONCEPT",
@@ -101,11 +109,11 @@ window.QB_EXPLAINERS.lessons.C21={
    ],
    "write": [
     [
-     1,
+     2.5,
      7
     ],
     [
-     10,
+     10.2,
      7
     ]
    ],
@@ -114,8 +122,8 @@ window.QB_EXPLAINERS.lessons.C21={
   },
   {
    "id": "C21-03",
-   "at": 73,
-   "voiceEnd": 110,
+   "at": 54,
+   "voiceEnd": 73.3,
    "name": "Worked example: a sideways bowl",
    "heading": "The square root disappears",
    "mark": "WORKED EXAMPLE",
@@ -136,15 +144,15 @@ window.QB_EXPLAINERS.lessons.C21={
    ],
    "write": [
     [
-     1,
+     2.5,
+     4.2
+    ],
+    [
+     6.7,
      7
     ],
     [
-     10,
-     7
-    ],
-    [
-     19,
+     15.3,
      7
     ]
    ],
@@ -153,8 +161,8 @@ window.QB_EXPLAINERS.lessons.C21={
   },
   {
    "id": "C21-04",
-   "at": 120,
-   "voiceEnd": 143,
+   "at": 82.5,
+   "voiceEnd": 98.5,
    "name": "Your turn: a different radius",
    "heading": "What gets squared?",
    "mark": "YOUR TURN",
@@ -171,19 +179,19 @@ window.QB_EXPLAINERS.lessons.C21={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     5
     ],
     [
-     10,
+     7.5,
      7
     ]
    ]
   },
   {
    "id": "C21-05",
-   "at": 150,
-   "voiceEnd": 150,
+   "at": 102,
+   "voiceEnd": 102,
    "name": "Try it yourself",
    "heading": "Write the cross-sectional area",
    "mark": "PAUSE & SOLVE",
@@ -213,8 +221,8 @@ window.QB_EXPLAINERS.lessons.C21={
   },
   {
    "id": "C21-06",
-   "at": 195,
-   "voiceEnd": 227,
+   "at": 147,
+   "voiceEnd": 167.3,
    "name": "Reveal the volume",
    "heading": "The integrand is x to the fourth",
    "mark": "SOLUTION",
@@ -231,19 +239,19 @@ window.QB_EXPLAINERS.lessons.C21={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     6.5
     ],
     [
-     10,
+     9,
      7
     ]
    ]
   },
   {
    "id": "C21-07",
-   "at": 238,
-   "voiceEnd": 269,
+   "at": 170.8,
+   "voiceEnd": 192.1,
    "name": "TI-Nspire: evaluate the integral",
    "heading": "Integrate the squared radius",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -256,7 +264,7 @@ window.QB_EXPLAINERS.lessons.C21={
    ],
    "write": [
     [
-     1,
+     14.9,
      7
     ]
    ],
@@ -264,8 +272,8 @@ window.QB_EXPLAINERS.lessons.C21={
   },
   {
    "id": "C21-08",
-   "at": 280,
-   "voiceEnd": 300,
+   "at": 196.2,
+   "voiceEnd": 207.9,
    "name": "Recap",
    "heading": "Draw the slice. Square the radius.",
    "mark": "KEEP THIS",

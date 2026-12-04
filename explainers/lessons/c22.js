@@ -1,18 +1,27 @@
 window.QB_EXPLAINERS.lessons.C22={
  "title": "Separable differential equations and modelling growth",
- "duration": 343,
+ "duration": 230.5,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c22/",
-  "clips": {}
+  "clips": {
+   "C22-01": "C22-01.mp3",
+   "C22-02": "C22-02.mp3",
+   "C22-03": "C22-03.mp3",
+   "C22-04": "C22-04.mp3",
+   "C22-05": "C22-05.mp3",
+   "C22-07": "C22-07.mp3",
+   "C22-08": "C22-08.mp3",
+   "C22-09": "C22-09.mp3"
+  }
  },
  "calculator": {
   "kind": "number",
   "initialEntry": "480*e^(0.035*12)",
   "replay": [
    [
-    8,
+    9.4,
     "enter"
    ]
   ],
@@ -31,7 +40,7 @@ window.QB_EXPLAINERS.lessons.C22={
   {
    "id": "C22-01",
    "at": 0,
-   "voiceEnd": 26,
+   "voiceEnd": 17,
    "name": "One rule, many growth curves",
    "heading": "The rate is not the population",
    "mark": "HOOK",
@@ -43,8 +52,8 @@ window.QB_EXPLAINERS.lessons.C22={
   },
   {
    "id": "C22-02",
-   "at": 33,
-   "voiceEnd": 66,
+   "at": 27.5,
+   "voiceEnd": 44.9,
    "name": "Separate the variables",
    "heading": "What did you divide out?",
    "mark": "CONCEPT",
@@ -61,19 +70,19 @@ window.QB_EXPLAINERS.lessons.C22={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
+     6.7,
      7
     ]
    ]
   },
   {
    "id": "C22-03",
-   "at": 76,
-   "voiceEnd": 112,
+   "at": 48.4,
+   "voiceEnd": 67.6,
    "name": "Worked example: separate and integrate",
    "heading": "Keep the zero solution in mind",
    "mark": "WORKED EXAMPLE",
@@ -94,23 +103,23 @@ window.QB_EXPLAINERS.lessons.C22={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     6.5
     ],
     [
-     10,
-     7
+     9,
+     4.2
     ],
     [
-     19,
+     13.2,
      7
     ]
    ]
   },
   {
    "id": "C22-04",
-   "at": 121,
-   "voiceEnd": 151,
+   "at": 72.1,
+   "voiceEnd": 91.4,
    "name": "Worked example: choose the branch",
    "heading": "Use the starting value to pick the interval",
    "mark": "WORKED EXAMPLE",
@@ -127,11 +136,11 @@ window.QB_EXPLAINERS.lessons.C22={
    ],
    "write": [
     [
-     1,
+     3.7,
      7
     ],
     [
-     10,
+     15,
      7
     ]
    ],
@@ -140,8 +149,8 @@ window.QB_EXPLAINERS.lessons.C22={
   },
   {
    "id": "C22-05",
-   "at": 160,
-   "voiceEnd": 187,
+   "at": 100.6,
+   "voiceEnd": 116.4,
    "name": "Your turn: a population grows",
    "heading": "Find the model, then predict the count",
    "mark": "YOUR TURN",
@@ -158,19 +167,19 @@ window.QB_EXPLAINERS.lessons.C22={
    ],
    "write": [
     [
-     1,
+     2.5,
      7
     ],
     [
-     10,
+     10.6,
      7
     ]
    ]
   },
   {
    "id": "C22-06",
-   "at": 195,
-   "voiceEnd": 195,
+   "at": 121.9,
+   "voiceEnd": 121.9,
    "name": "Try it yourself",
    "heading": "Start by separating the variables",
    "mark": "PAUSE & SOLVE",
@@ -200,8 +209,8 @@ window.QB_EXPLAINERS.lessons.C22={
   },
   {
    "id": "C22-07",
-   "at": 235,
-   "voiceEnd": 268,
+   "at": 161.9,
+   "voiceEnd": 185.2,
    "name": "Reveal: apply the initial condition",
    "heading": "The constant is the starting population",
    "mark": "SOLUTION",
@@ -222,23 +231,23 @@ window.QB_EXPLAINERS.lessons.C22={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
-     7
+     6.7,
+     6.5
     ],
     [
-     19,
+     13.2,
      7
     ]
    ]
   },
   {
    "id": "C22-08",
-   "at": 280,
-   "voiceEnd": 308,
+   "at": 188.7,
+   "voiceEnd": 211.7,
    "name": "TI-Nspire: evaluate the solved model",
    "heading": "Evaluate the exponential, not the equation",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -251,7 +260,7 @@ window.QB_EXPLAINERS.lessons.C22={
    ],
    "write": [
     [
-     1,
+     2.5,
      7
     ]
    ],
@@ -259,8 +268,8 @@ window.QB_EXPLAINERS.lessons.C22={
   },
   {
    "id": "C22-09",
-   "at": 318,
-   "voiceEnd": 336,
+   "at": 215.2,
+   "voiceEnd": 227,
    "name": "Recap",
    "heading": "Separate, integrate, check",
    "mark": "KEEP THIS",

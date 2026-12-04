@@ -1,17 +1,26 @@
 window.QB_EXPLAINERS.lessons.C19={
  "title": "Advanced trigonometric, inverse and logarithmic calculus",
- "duration": 323,
+ "duration": 221.7,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c19/",
-  "clips": {}
+  "clips": {
+   "C19-01": "C19-01.mp3",
+   "C19-02": "C19-02.mp3",
+   "C19-03": "C19-03.mp3",
+   "C19-04": "C19-04.mp3",
+   "C19-05": "C19-05.mp3",
+   "C19-06": "C19-06.mp3",
+   "C19-08": "C19-08.mp3",
+   "C19-09": "C19-09.mp3"
+  }
  },
  "beats": [
   {
    "id": "C19-01",
    "at": 0,
-   "voiceEnd": 26,
+   "voiceEnd": 17.7,
    "name": "One pair, two directions",
    "heading": "Read the pair both ways",
    "mark": "HOOK",
@@ -28,19 +37,19 @@ window.QB_EXPLAINERS.lessons.C19={
    ],
    "write": [
     [
-     1,
-     7
+     3.3,
+     4.2
     ],
     [
-     10,
+     7.5,
      7
     ]
    ]
   },
   {
    "id": "C19-02",
-   "at": 33,
-   "voiceEnd": 64,
+   "at": 21.2,
+   "voiceEnd": 38.5,
    "name": "Reciprocal trig derivatives",
    "heading": "Watch the matching pair and sign",
    "mark": "CONCEPT",
@@ -57,19 +66,19 @@ window.QB_EXPLAINERS.lessons.C19={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
+     6.7,
      7
     ]
    ]
   },
   {
    "id": "C19-03",
-   "at": 73,
-   "voiceEnd": 101,
+   "at": 42,
+   "voiceEnd": 65.1,
    "name": "Inverse trig derivatives",
    "heading": "Spot the square root or the square",
    "mark": "CONCEPT",
@@ -90,23 +99,23 @@ window.QB_EXPLAINERS.lessons.C19={
    ],
    "write": [
     [
-     1,
+     2.5,
+     4.2
+    ],
+    [
+     6.7,
      7
     ],
     [
-     10,
-     7
-    ],
-    [
-     19,
+     15.4,
      7
     ]
    ]
   },
   {
    "id": "C19-04",
-   "at": 110,
-   "voiceEnd": 138,
+   "at": 68.6,
+   "voiceEnd": 86.6,
    "name": "Exponential and logarithmic derivatives",
    "heading": "The base supplies the factor",
    "mark": "CONCEPT",
@@ -127,23 +136,23 @@ window.QB_EXPLAINERS.lessons.C19={
    ],
    "write": [
     [
-     1,
+     3.3,
+     4.4
+    ],
+    [
+     7.7,
      7
     ],
     [
-     10,
-     7
-    ],
-    [
-     19,
+     15.2,
      7
     ]
    ]
   },
   {
    "id": "C19-05",
-   "at": 147,
-   "voiceEnd": 184,
+   "at": 94.3,
+   "voiceEnd": 120.9,
    "name": "Worked example: reveal arctangent",
    "heading": "Complete the square first",
    "mark": "WORKED EXAMPLE",
@@ -164,23 +173,23 @@ window.QB_EXPLAINERS.lessons.C19={
    ],
    "write": [
     [
-     1,
+     5.5,
+     5.1
+    ],
+    [
+     10.6,
      7
     ],
     [
-     10,
-     7
-    ],
-    [
-     19,
+     20.6,
      7
     ]
    ]
   },
   {
    "id": "C19-06",
-   "at": 194,
-   "voiceEnd": 214,
+   "at": 125.4,
+   "voiceEnd": 139.7,
    "name": "Your turn: chain rule both ways",
    "heading": "Multiply once. Divide once.",
    "mark": "YOUR TURN",
@@ -197,19 +206,19 @@ window.QB_EXPLAINERS.lessons.C19={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
+     6.7,
      7
     ]
    ]
   },
   {
    "id": "C19-07",
-   "at": 220,
-   "voiceEnd": 220,
+   "at": 143.2,
+   "voiceEnd": 143.2,
    "name": "Try it yourself",
    "heading": "Find each inner derivative",
    "mark": "PAUSE & SOLVE",
@@ -239,8 +248,8 @@ window.QB_EXPLAINERS.lessons.C19={
   },
   {
    "id": "C19-08",
-   "at": 260,
-   "voiceEnd": 291,
+   "at": 183.2,
+   "voiceEnd": 203.7,
    "name": "Reveal the scale factors",
    "heading": "Check by differentiating back",
    "mark": "SOLUTION",
@@ -257,19 +266,19 @@ window.QB_EXPLAINERS.lessons.C19={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     6
     ],
     [
-     10,
+     8.5,
      7
     ]
    ]
   },
   {
    "id": "C19-09",
-   "at": 301,
-   "voiceEnd": 316,
+   "at": 207.2,
+   "voiceEnd": 218.2,
    "name": "Recap",
    "heading": "Recognize, scale, check",
    "mark": "KEEP THIS",

@@ -1,18 +1,26 @@
 window.QB_EXPLAINERS.lessons.C18={
  "title": "Related rates in applied models",
- "duration": 298,
+ "duration": 208.5,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/c18/",
-  "clips": {}
+  "clips": {
+   "C18-01": "C18-01.mp3",
+   "C18-02": "C18-02.mp3",
+   "C18-03": "C18-03.mp3",
+   "C18-04": "C18-04.mp3",
+   "C18-06": "C18-06.mp3",
+   "C18-07": "C18-07.mp3",
+   "C18-08": "C18-08.mp3"
+  }
  },
  "calculator": {
   "kind": "number",
   "initialEntry": "18/(4*pi*3^2)",
   "replay": [
    [
-    8,
+    11.7,
     "enter"
    ]
   ],
@@ -28,7 +36,7 @@ window.QB_EXPLAINERS.lessons.C18={
   {
    "id": "C18-01",
    "at": 0,
-   "voiceEnd": 24,
+   "voiceEnd": 17.3,
    "name": "Same width, different gain",
    "heading": "Which ring adds more area?",
    "mark": "HOOK",
@@ -40,8 +48,8 @@ window.QB_EXPLAINERS.lessons.C18={
   },
   {
    "id": "C18-02",
-   "at": 31,
-   "voiceEnd": 65,
+   "at": 26.5,
+   "voiceEnd": 46.5,
    "name": "Link the rates",
    "heading": "Differentiate with respect to time",
    "mark": "CONCEPT",
@@ -58,19 +66,19 @@ window.QB_EXPLAINERS.lessons.C18={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
+     6.7,
      7
     ]
    ]
   },
   {
    "id": "C18-03",
-   "at": 76,
-   "voiceEnd": 112,
+   "at": 50,
+   "voiceEnd": 73,
    "name": "Worked example: the growing ripple",
    "heading": "Use the radius at that instant",
    "mark": "WORKED EXAMPLE",
@@ -87,11 +95,11 @@ window.QB_EXPLAINERS.lessons.C18={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     5.3
     ],
     [
-     10,
+     7.8,
      7
     ]
    ],
@@ -100,8 +108,8 @@ window.QB_EXPLAINERS.lessons.C18={
   },
   {
    "id": "C18-04",
-   "at": 124,
-   "voiceEnd": 147,
+   "at": 76.5,
+   "voiceEnd": 93.7,
    "name": "Your turn: a balloon fills",
    "heading": "Find the radius rate",
    "mark": "YOUR TURN",
@@ -118,7 +126,7 @@ window.QB_EXPLAINERS.lessons.C18={
    ],
    "write": [
     [
-     1,
+     2.5,
      7
     ],
     [
@@ -131,8 +139,8 @@ window.QB_EXPLAINERS.lessons.C18={
   },
   {
    "id": "C18-05",
-   "at": 152,
-   "voiceEnd": 152,
+   "at": 100,
+   "voiceEnd": 100,
    "name": "Try it yourself",
    "heading": "Differentiate before substituting",
    "mark": "PAUSE & SOLVE",
@@ -162,8 +170,8 @@ window.QB_EXPLAINERS.lessons.C18={
   },
   {
    "id": "C18-06",
-   "at": 192,
-   "voiceEnd": 225,
+   "at": 140,
+   "voiceEnd": 164.1,
    "name": "Reveal: from volume to radius",
    "heading": "Same inflow, slower radius growth",
    "mark": "SOLUTION",
@@ -180,11 +188,11 @@ window.QB_EXPLAINERS.lessons.C18={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     10,
+     6.7,
      7
     ]
    ],
@@ -193,8 +201,8 @@ window.QB_EXPLAINERS.lessons.C18={
   },
   {
    "id": "C18-07",
-   "at": 236,
-   "voiceEnd": 262,
+   "at": 168.5,
+   "voiceEnd": 190.3,
    "name": "TI-Nspire: calculate the rate",
    "heading": "Put the whole denominator in brackets",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -207,7 +215,7 @@ window.QB_EXPLAINERS.lessons.C18={
    ],
    "write": [
     [
-     1,
+     3.6,
      7
     ]
    ],
@@ -215,8 +223,8 @@ window.QB_EXPLAINERS.lessons.C18={
   },
   {
    "id": "C18-08",
-   "at": 276,
-   "voiceEnd": 291,
+   "at": 193.8,
+   "voiceEnd": 205,
    "name": "Recap",
    "heading": "Model. Differentiate. Substitute.",
    "mark": "KEEP THIS",
