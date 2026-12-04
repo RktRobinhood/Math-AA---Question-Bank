@@ -5,7 +5,9 @@
  const problem=[['m','h(x)=\\dfrac{(2x+3)^2}{x+1},\\quad x\\ne-1'],['t','Find and simplify the derivative.']];
  window.QB_EXPLAINERS.lessons.C09={
   title,duration: 279.2,board:'pen',audio: {status:'ready', clipDirectory:'audio/c09/', clips:{'C09-01':'C09-01.mp3','C09-02':'C09-02.mp3','C09-03':'C09-03.mp3','C09-04':'C09-04.mp3','C09-05':'C09-05.mp3','C09-07':'C09-07.mp3','C09-08':'C09-08.mp3','C09-09':'C09-09.mp3'}},
-  calculator:{kind:'numerical-derivative-command',angleMode:'RAD',replay:keys.map((key,i)=>[[5.7,5.8,6,6.1,6.2,6.3,6.5,6.6,6.7,6.9,7,7.1,7.2,7.4,7.5,7.8,8,8.3,8.5,8.8,9,9.3,9.5,9.8,10,10.3,10.5,10.8,11,11.3,11.5,11.8,12,12.3,12.5][i],key]),
+  calculator:{kind:'numerical-derivative-command',angleMode:'RAD',
+   pathByCourse:Object.fromEntries(['aa-sl','aa-hl','ai-hl'].map(course=>[course,'../calculator-skills/numerical-first-derivative/index.html?mode=try&course='+course])),
+   replay:keys.map((key,i)=>[[5.7,5.8,6,6.1,6.2,6.3,6.5,6.6,6.7,6.9,7,7.1,7.2,7.4,7.5,7.8,8,8.3,8.5,8.8,9,9.3,9.5,9.8,10,10.3,10.5,10.8,11,11.3,11.5,11.8,12,12.3,12.5][i],key]),
    steps:[['nDerivative(', 'On the Calculator page, start the numerical derivative command.'],
     ['(2x + 3)²','÷','(x + 1)','Enter the original expression and group the entire denominator.'],
     [', x = 0','Enter','At zero the result checks the exact derivative.']]},
