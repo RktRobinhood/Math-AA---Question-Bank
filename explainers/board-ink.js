@@ -186,6 +186,12 @@
    if(de)return de;
    const euler=window.ExplainerEulerArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(euler)return euler;
+   const deStructure=window.ExplainerStructureArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(deStructure)return deStructure;
+   const maclaurin=window.ExplainerMaclaurinArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(maclaurin)return maclaurin;
+   const twoDimensionalMotion=window.ExplainerTwoDimensionalMotionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(twoDimensionalMotion)return twoDimensionalMotion;
    const implicit=window.ExplainerImplicitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(implicit)return implicit;
    const limits=window.ExplainerLimitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});

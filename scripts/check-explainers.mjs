@@ -1575,3 +1575,49 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.equal(entry.codes['aa-hl'],'5.18');
  assert.deepEqual(Array.from(entry.codes['ai-hl']),['5.15','5.16']);
 }
+{
+ const C=lessons.C24,T=env.ExplainerTraceReplay,cfg=C.calculator;
+ const state=cfg.replay.reduce((s,[,k])=>T.step(s,k),T.initial(cfg));
+ assert.equal(state.raw,'4-3*exp(-3*x)');
+ assert.equal(T.label(state),'Graph Trace f₁: (0, 1)');
+ assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='C24').codes),['aa-hl']);
+ for(const x of [.25,1,2,3]){
+  const y=x*(2*Math.log(x)+5), dy=2*Math.log(x)+7;
+  assert.ok(Math.abs(dy-y/x-2)<1e-12);
+  const a=4-3*Math.exp(-3*x),d=9*Math.exp(-3*x);
+  assert.ok(Math.abs(state.q.f(x)-a)<1e-12);
+  assert.ok(Math.abs(d+3*a-12)<1e-12);
+ }
+ assert.equal(C.beats[6].at-C.beats[5].at,45);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ assert.equal(cfg.steps.flatMap(step=>step.slice(0,-1)).length,cfg.replay.length);
+}
+{
+ const C=lessons.C25,row=catalogue.find(r=>r.id==='C25');
+ assert.equal(row.codes['aa-hl'],'5.19');
+ assert.equal(Object.keys(row.codes).length,1);
+ assert.equal(C.beats[7].at-C.beats[6].at,45);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ for(const x of [-.08,-.01,0,.01,.08]){
+  assert.ok(Math.abs(Math.exp(x)*Math.cos(x)-(1+x-x**3/3))<=Math.abs(x)**4/4+1e-14);
+  assert.ok(Math.abs(Math.sin(2*x)-(2*x-4*x**3/3+4*x**5/15))<=(2*Math.abs(x))**7/5040+1e-14);
+ }
+ const x=1.65;
+ assert.ok(Math.abs(Math.sin(2*x)-(2*x-4*x**3/3+4*x**5/15))>.45);
+}
+{
+ const C=lessons.C26,row=catalogue.find(r=>r.id==='C26'),cfg=C.calculator,M=env.CT01Math;
+ const state=cfg.replay.reduce((s,[,k])=>M.pressed(s,k),M.pristine('calc',cfg.initialEntry));
+ assert.ok(!state.error,state.error);
+ assert.ok(Math.abs(state.rows.at(-1).value-Math.sqrt(52))<1e-12);
+ assert.equal(C.beats[6].at-C.beats[5].at,40);
+ assert.equal(C.beats.filter(b=>b.spoken).length,8);
+ assert.deepEqual(Array.from(row.codes['ai-hl']),['5.13','3.12']);
+ assert.equal(Object.keys(row.codes).length,1);
+ const t=Math.PI/4,d=[-4*Math.sin(t),2*Math.cos(t)];
+ assert.ok(Math.abs(Math.hypot(...d)-Math.sqrt(10))<1e-12);
+ const position=t=>[t*t,2*t-t*t];
+ const fd=(i,t)=>(position(t+1e-5)[i]-position(t-1e-5)[i])/2e-5;
+ assert.ok(Math.abs(fd(0,3)-6)<1e-8);
+ assert.ok(Math.abs(fd(1,3)+4)<1e-8);
+}
