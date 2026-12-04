@@ -737,6 +737,22 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(state.marked[1].x,6);assert.equal(state.marked[1].y,7);
 }
 
+// F20: equal time ratios give equal score differences; check the same target on the graph.
+{
+ const lesson=lessons.F20,cfg=lesson.calculator;
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='F20').codes),[['ai-hl','2.9']]);
+ const score=t=>22+6*Math.log(t);
+ for(const t of [1,2,4])assert.ok(Math.abs((score(2*t)-score(t))-6*Math.log(2))<1e-12);
+ assert.ok(score(2)-score(1)>score(5)-score(4));
+ const time=Math.exp((37-25)/8), transfer=t=>25+8*Math.log(t);
+ assert.ok(time>4&&time<5&&Math.abs(transfer(time)-37)<1e-12);
+ const trace=cfg.replay.reduce((s,[,key])=>env.ExplainerTraceReplay.step(s,key),env.ExplainerTraceReplay.initial(cfg));
+ assert.equal(trace.raw,'25+8ln(x)');
+ assert.equal(trace.cursor,4.48);
+ assert.ok(Math.abs(env.CT09Math.evaluate(trace.q,trace.cursor).y-37)<.01);
+ assert.equal(cfg.steps.flatMap(step=>step.slice(0,-1)).length,cfg.replay.length);
+}
+
 // F19: elapsed time comes from the same amount and half-life on the board and calculator.
 {
  const lesson=lessons.F19,cfg=lesson.calculator;
