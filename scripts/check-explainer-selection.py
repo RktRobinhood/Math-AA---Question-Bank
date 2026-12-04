@@ -115,8 +115,14 @@ with sync_playwright() as pw:
    p.goto(ROOT+'?course=ai-sl&scope=3.2&view=list')
    expect(results.locator('tbody tr a')).to_have_count(1)
    expect(results.locator('tbody tr a')).to_have_attribute('href',re.compile('lesson=G02'))
-   p.goto(ROOT+'?course=aa-sl&scope=3.2&view=list')
-   expect(results.locator('tbody tr a')).to_have_count(2)
+   for course in ('aa-sl','aa-hl'):
+    p.goto(ROOT+f'?course={course}&scope=3.2&view=list')
+    expect(results.locator('tbody tr a')).to_have_count(1)
+    expect(results.locator('tbody tr a')).to_have_attribute('href',re.compile('lesson=G02'))
+    p.goto(ROOT+f'?course={course}&scope=3.5&view=list')
+    expect(results.locator('tbody tr a')).to_have_count(2)
+    for lesson in ('G03','G06'):
+     expect(results.locator(f'tbody tr a[href*="lesson={lesson}"]')).to_have_count(1)
    assert not e,e
    p.close()
   print(w,'pointer/touch, labelled views, topic/subtopic, mixed/union, sort-order navigation, query retention and course isolation passed',flush=True)
