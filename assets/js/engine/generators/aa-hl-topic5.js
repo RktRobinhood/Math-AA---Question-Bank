@@ -1232,4 +1232,26 @@
           `$f(${num(x0)}) \\approx ${sf(approx)}$`])] };
     } });
 
+  reg({ ...MAC, unknown: "recover-de-parameters", levels: [4], calculator: false, niceOk: true, skills: ["AHL5.19.series-from-de"], title: "Recover differential equation parameters from Maclaurin coefficients",
+    build({ rng }) {
+      const y0 = rng.pick([-2, -1, 1, 2]), a = rng.pick([-4, -2, 2, 4]), b = rng.pick([-6, -3, 3, 6]);
+      const c2 = frac(a*y0, 2), c5 = frac(a*b, 15);
+      return { params: { y0, a, b }, stem: "A function $y=f(x)$ satisfies $" + D + "=a\\,xy+bx^{2}$, where $a$ and $b$ are constants and $f(0)=" + y0 + "$. In the Maclaurin series of $f$, the coefficients of $x^{2}$ and $x^{5}$ are $" + c2 + "$ and $" + c5 + "$ respectively.", parts: [
+        P("Find $a$.", 2, ans.int(a), [
+          "Write $f(x)=c_{0}+c_{1}x+c_{2}x^{2}+\\cdots$, where $c_{0}=" + y0 + "$.",
+          "Compare coefficients of $x$: the left side gives $2c_{2}$ and the right side gives $ac_{0}$.",
+          "$a=\\dfrac{2c_{2}}{c_{0}}=" + a + "$."
+        ]),
+        P("Find $b$.", 3, ans.int(b), [
+          "The coefficient of $x^{0}$ gives $c_{1}=0$. Thus comparing coefficients of $x^{2}$ gives $3c_{3}=ac_{1}+b=b$.",
+          "Compare coefficients of $x^{4}$: $5c_{5}=ac_{3}=\\dfrac{ab}{3}$.",
+          "$b=\\dfrac{15c_{5}}{a}=" + b + "$."
+        ]),
+        P("Hence find the exact coefficient of $x^{6}$.", 2, ans.frac(a*a*a*y0,48), [
+          "Comparing coefficients of $x^{3}$ gives $4c_{4}=ac_{2}$, so $c_{4}=" + frac(a*a*y0,8) + "$.",
+          "Comparing coefficients of $x^{5}$ gives $6c_{6}=ac_{4}$, so $c_{6}=" + frac(a*a*a*y0,48) + "$."
+        ])
+      ] };
+    } });
+
 })(typeof window !== "undefined" ? window : globalThis);

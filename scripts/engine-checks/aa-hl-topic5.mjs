@@ -437,4 +437,26 @@ export default {
     T.require(Math.abs(approx - y(x0)) < 0.05 * Math.max(1, Math.abs(y(x0))), "the cubic is close to the true solution");
     return { a: ap(T, 2 * cs[2], 1e-4), b: ap(T, 6 * cs[3], 1e-3), c: ap(T, approx, 1e-5) };
   },
+  "t5-ahl-maclaurin/recover-de-parameters/equation": (q, T) => {
+    const { y0, a, b } = q.params;
+    const derivatives = (A, B) => {
+      const d = [y0, 0];
+      // At zero, the n-th derivative of x f(x) is n f^(n-1)(0).
+      for (let n=1;n<6;n++) d[n+1] = A*n*d[n-1] + (n===2 ? 2*B : 0);
+      return d;
+    };
+    const mm = /the coefficients of \$x\^\{2\}\$ and \$x\^\{5\}\$ are \$([^$]+)\$ and \$([^$]+)\$ respectively/.exec(q.stem);
+    T.require(Boolean(mm), "the question displays both given coefficients");
+    const parse = v => {
+      const fraction = /^(-?)\\dfrac\{(\d+)\}\{(\d+)\}$/.exec(v);
+      return fraction ? (fraction[1] ? -1 : 1)*Number(fraction[2])/Number(fraction[3]) : Number(v);
+    };
+    const displayed = [2*parse(mm[1]),120*parse(mm[2])];
+    const candidates = [-4,-2,2,4].flatMap(A => [-6,-3,3,6].map(B=>[A,B])).filter(([A,B]) => {
+      const d=derivatives(A,B); return Math.abs(d[2]-displayed[0])<1e-10 && Math.abs(d[5]-displayed[1])<1e-10;
+    });
+    T.require(candidates.length===1, "the displayed Taylor data determine both parameters uniquely");
+    const [[A,B]]=candidates;
+    return { a:A, b:B, c:derivatives(A,B)[6]/720 };
+  },
 };

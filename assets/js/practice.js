@@ -238,8 +238,8 @@
     G16: { code: '3.16', include: ['eulerian', 'hamiltonian'], exclude: ['chinese-postman'] },
     G17: { code: '3.16', include: ['kruskal', 'prim', 'chinese-postman'], exclude: ['tsp-upper-bound', 'tsp-lower-bound'] },
     G18: { code: '3.16', include: ['tsp-upper-bound', 'tsp-lower-bound'], exclude: [] },
-    C25: { course: 'aa-hl', prefix: 'AHL', code: '5.19', exclude: ['series-from-de'] },
-    C31: { course: 'aa-hl', prefix: 'AHL', code: '5.19', include: ['series-from-de'] },
+    C25: { course: 'aa-hl', prefix: 'AHL', code: '5.19', exclude: ['series-from-de', 'recover-de-parameters'] },
+    C31: { course: 'aa-hl', prefix: 'AHL', code: '5.19', include: ['series-from-de', 'recover-de-parameters'] },
   };
   const id = params.get('lesson');
   const lessonFocus = explainerPane && Object.hasOwn(byLesson, id) ? byLesson[id] : null;
