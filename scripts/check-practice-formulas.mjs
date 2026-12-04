@@ -86,6 +86,25 @@ for (const course of ['aa-sl','aa-hl','ai-sl','ai-hl']) {
  }
 }
 assert.equal(sequenceFixtures.size,seqTasks.size);
+const rightTriangleTasks = new Map([
+ ['t3-ambiguous-case/triangle-count-threshold/words',['right-sine','sine']],
+ ['t3-3d-angle/cuboid-diagonal-base/words',['pythagoras','right-tangent']],
+ ['t3-ext-rung-drone-lines-of-sight/connect-bearing-elevation-and-space-angle/words',['right-tangent','pythagoras','distance','cosine-angle']],
+]);
+const seenRightTriangle=new Set();
+for(const course of ['aa-sl','aa-hl','ai-sl','ai-hl']){
+ for(const g of engine.generators({course})){
+  if(!rightTriangleTasks.has(g.id))continue;
+  seenRightTriangle.add(g.id);
+  for(const seed of [1,9,47])for(const level of g.levels){
+   const q=make(course,g.id,level,seed);
+   const entries=expectIds(q,rightTriangleTasks.get(g.id));
+   assert.deepEqual(entries[0][4],{supplement:true});
+   assert.deepEqual(specs({...q,parts:[],stem:'Nothing to inspect'}),entries);
+  }
+ }
+}
+assert.equal(seenRightTriangle.size,rightTriangleTasks.size);
 const radians=expectIds(make('ai-hl','t3-ai-radian-measure/arc-sector/diagram',2),['arc','sector']);
 assert.ok(radians.every(x=>!x[2].includes('{360}')&&x[3].includes('radians')&&x[4].section==='AHL 3.7'&&x[4].pdfPage===8));
 const variantKinds=new Set();
