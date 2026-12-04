@@ -1,40 +1,40 @@
 WEBVTT
 
-N18-01-1
-00:00:00.000 --> 00:00:04.575
-You can knock over a long line of dominoes without touching every
+N18-08-1
+00:00:00.000 --> 00:00:05.000
+You can knock over a whole line of dominoes without touching each
 
-N18-01-2
-00:00:04.575 --> 00:00:09.150
-one. You need the first domino to fall, and each falling domino
+N18-08-2
+00:00:05.000 --> 00:00:10.000
+one. The first must fall, and each falling domino must knock the
 
-N18-01-3
-00:00:09.150 --> 00:00:13.725
-to knock the next one over. That is induction. Contradiction works differently:
+N18-08-3
+00:00:10.000 --> 00:00:15.000
+next one over. For a proof by induction, those are separate jobs.
 
-N18-01-4
-00:00:13.725 --> 00:00:18.300
-assume the opposite and show why it cannot happen.
+N18-08-4
+00:00:15.000 --> 00:00:20.000
+If either is missing, the chain does not prove your claim.
 
-N18-02-1
-00:00:24.500 --> 00:00:28.980
-First prove the base case. Then take an arbitrary positive integer k.
+N18-09-1
+00:00:24.500 --> 00:00:28.800
+First prove the base case directly. Next, take an arbitrary positive integer
 
-N18-02-2
-00:00:28.980 --> 00:00:33.460
-Assume the claim holds there, just at k, and use that to
+N18-09-2
+00:00:28.800 --> 00:00:33.100
+k. Assume the claim holds at k, just at k, and use
 
-N18-02-3
-00:00:33.460 --> 00:00:37.940
-prove the next case. That gives the whole chain. To disprove a
+N18-09-3
+00:00:33.100 --> 00:00:37.400
+that to establish the case k plus one. You cannot assume the
 
-N18-02-4
-00:00:37.940 --> 00:00:42.420
-universal claim, you do not need a chain at all. Two is
+N18-09-4
+00:00:37.400 --> 00:00:41.700
+next case. The step must work for every k from the starting
 
-N18-02-5
-00:00:42.420 --> 00:00:46.900
-a prime that is not odd. One counterexample is enough.
+N18-09-5
+00:00:41.700 --> 00:00:46.000
+point onward.
 
 N18-03-1
 00:00:50.400 --> 00:00:54.725
@@ -68,58 +68,58 @@ N18-03-8
 00:01:20.675 --> 00:01:25.000
 integer n.
 
-N18-04-1
-00:01:30.600 --> 00:01:34.925
-Now prove that root two is irrational. Assume the opposite: root two
+N18-10-1
+00:01:30.600 --> 00:01:34.080
+Now prove that five to the n plus three is divisible by
 
-N18-04-2
-00:01:34.925 --> 00:01:39.250
-is a fraction a over b in lowest terms, with positive integers
+N18-10-2
+00:01:34.080 --> 00:01:37.560
+four for every positive integer n. After the base case, try to
 
-N18-04-3
-00:01:39.250 --> 00:01:43.575
-a and b. Square the equation. What does it tell you about
+N18-10-3
+00:01:37.560 --> 00:01:41.040
+write the next expression in terms of five to the k plus
 
-N18-04-4
-00:01:43.575 --> 00:01:47.900
-whether a is even or odd?
+N18-10-4
+00:01:41.040 --> 00:01:44.520
+three. Keep the plus three inside the bracket when you reuse the
 
-N18-06-1
-00:02:36.400 --> 00:02:40.671
-If a were odd, its square would be odd. But two times
+N18-10-5
+00:01:44.520 --> 00:01:48.000
+assumption.
 
-N18-06-2
-00:02:40.671 --> 00:02:44.943
-b squared is even, so a is even. Write a as two
+N18-12-1
+00:02:33.000 --> 00:02:37.833
+For n equals one, five plus three is eight, a multiple of
 
-N18-06-3
-00:02:44.943 --> 00:02:49.214
-k and substitute. Now b squared is two k squared, so b
+N18-12-2
+00:02:37.833 --> 00:02:42.667
+four. Assume five to the k plus three equals four m for
 
-N18-06-4
-00:02:49.214 --> 00:02:53.486
-is even as well. That gives a and b a common factor
+N18-12-3
+00:02:42.667 --> 00:02:47.500
+an integer m. Five times that whole expression has fifteen instead of
 
-N18-06-5
-00:02:53.486 --> 00:02:57.757
-of two. We started with a fraction in lowest terms, so that
+N18-12-4
+00:02:47.500 --> 00:02:52.333
+three, so subtract twelve. Substituting four m gives twenty m minus twelve,
 
-N18-06-6
-00:02:57.757 --> 00:03:02.029
-cannot happen. The assumption that root two is rational has led to
+N18-12-5
+00:02:52.333 --> 00:02:57.167
+which is four times five m minus three. The next case follows,
 
-N18-06-7
-00:03:02.029 --> 00:03:06.300
-a contradiction. Root two is irrational.
+N18-12-6
+00:02:57.167 --> 00:03:02.000
+so the claim holds for every positive integer n.
 
-N18-07-1
-00:03:18.900 --> 00:03:22.833
-Induction proves a chain. Contradiction rules out the opposite. A counterexample knocks
+N18-13-1
+00:03:08.000 --> 00:03:12.000
+The base case gets you started. In the step, look for the
 
-N18-07-2
-00:03:22.833 --> 00:03:26.767
-down a universal claim. Pick the method that matches what you have
+N18-13-2
+00:03:12.000 --> 00:03:16.000
+whole expression from your assumption. Reusing it correctly is what connects one
 
-N18-07-3
-00:03:26.767 --> 00:03:30.700
-to establish.
+N18-13-3
+00:03:16.000 --> 00:03:20.000
+case to the next.

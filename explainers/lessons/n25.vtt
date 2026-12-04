@@ -1,0 +1,77 @@
+WEBVTT
+
+N25-01-1
+00:00:00.000 --> 00:00:04.400
+Someone claims every positive integer has an irrational square root. Nine disproves
+
+N25-01-2
+00:00:04.400 --> 00:00:08.800
+it. Nine is a positive integer, and its square root is three,
+
+N25-01-3
+00:00:08.800 --> 00:00:13.200
+a rational number. One counterexample is enough to disprove an every claim.
+
+N25-01-4
+00:00:13.200 --> 00:00:17.600
+But does it tell us whether the square root of two is
+
+N25-01-5
+00:00:17.600 --> 00:00:22.000
+rational? No, that needs a proof of its own.
+
+N25-02-1
+00:00:26.000 --> 00:00:30.325
+Now prove that root two is irrational. Assume the opposite: root two
+
+N25-02-2
+00:00:30.325 --> 00:00:34.650
+is a fraction a over b in lowest terms, with positive integers
+
+N25-02-3
+00:00:34.650 --> 00:00:38.975
+a and b. Square the equation. What does it tell you about
+
+N25-02-4
+00:00:38.975 --> 00:00:43.300
+whether a is even or odd?
+
+N25-04-1
+00:01:27.000 --> 00:01:31.271
+If a were odd, its square would be odd. But two times
+
+N25-04-2
+00:01:31.271 --> 00:01:35.543
+b squared is even, so a is even. Write a as two
+
+N25-04-3
+00:01:35.543 --> 00:01:39.814
+k and substitute. Now b squared is two k squared, so b
+
+N25-04-4
+00:01:39.814 --> 00:01:44.086
+is even as well. That gives a and b a common factor
+
+N25-04-5
+00:01:44.086 --> 00:01:48.357
+of two. We started with a fraction in lowest terms, so that
+
+N25-04-6
+00:01:48.357 --> 00:01:52.629
+cannot happen. The assumption that root two is rational has led to
+
+N25-04-7
+00:01:52.629 --> 00:01:56.900
+a contradiction. Root two is irrational.
+
+N25-05-1
+00:02:10.000 --> 00:02:16.000
+Nine disproves a statement about every square root. For root two, we
+
+N25-05-2
+00:02:16.000 --> 00:02:22.000
+did something different: we assumed it was rational and showed why that
+
+N25-05-3
+00:02:22.000 --> 00:02:28.000
+was impossible. In both cases, say exactly which claim your reasoning settles.

@@ -1,30 +1,245 @@
 window.QB_EXPLAINERS.lessons.N18={
- title:'Induction, contradiction and counterexample',duration: 215.9,board:'pen',
- audio: {status:'ready', clipDirectory:'audio/n18/', clips:{'N18-01':'N18-01.mp3','N18-02':'N18-02.mp3','N18-03':'N18-03.mp3','N18-04':'N18-04.mp3','N18-06':'N18-06.mp3','N18-07':'N18-07.mp3'}},
- beats:[
-  {id:'N18-01',at:0,voiceEnd:18.3,name:'The domino idea',heading:'One fall starts a chain.',mark:'HOOK',
-   visual:'proof-dominoes',diagramEnd:21,write:[[5.2,10]],lines:[['m','P(1),\\qquad P(k)\\Rightarrow P(k+1)']],
-   spoken:'You can knock over a long line of dominoes without touching every one. You need the first domino to fall, and each falling domino to knock the next one over. That is induction. Contradiction works differently: assume the opposite and show why it cannot happen.'},
-  {id:'N18-02',at:24.5,voiceEnd:46.9,name:'Set up the two jobs',heading:'Prove the step for any k.',mark:'METHOD',
-   write:[[2.5,4.8],[7.3,6.6],[13.9,7]],
-   lines:[['m','P(1)\\text{ is true}'],['m','P(k)\\Rightarrow P(k+1)\\quad(k\\ge1)'],['t','Are all primes odd? No: 2.']],
-   spoken:'First prove the base case. Then take an arbitrary positive integer k. Assume the claim holds there, just at k, and use that to prove the next case. That gives the whole chain. To disprove a universal claim, you do not need a chain at all. Two is a prime that is not odd. One counterexample is enough.'},
-  {id:'N18-03',at:50.4,voiceEnd:85,name:'Prove divisibility by induction',heading:'Reuse the earlier power.',mark:'WORKED EXAMPLE',
-   write:[[7.1,6],[13.1,6.6],[19.7,6],[25.7,11]],
-   lines:[['m','n=1:\\quad7^1-1=6'],['m','7^k-1=6m,\\qquad m\\in\\mathbb Z'],['m','7^{k+1}-1=7(7^k-1)+6'],['m','=6(7m+1)']],
-   spoken:'Prove that seven to the n minus one is a multiple of six for every positive integer n. At n equals one, it is six. Assume seven to the k minus one is six m for an integer m. Rewrite the next expression as seven times the bracket seven to the k minus one, plus six. Substitute six m and factor out six. Seven m plus one is an integer. The next case follows, so by induction the claim is true for every positive integer n.'},
-  {id:'N18-04',at:90.6,voiceEnd:107.9,name:'Your turn',heading:'Suppose root two is rational.',mark:'YOUR TURN',
-   write:[[3.4,10]],lines:[['m','\\sqrt2=\\frac ab,\\qquad \\gcd(a,b)=1']],
-   spoken:'Now prove that root two is irrational. Assume the opposite: root two is a fraction a over b in lowest terms, with positive integers a and b. Square the equation. What does it tell you about whether a is even or odd?'},
-  {id:'N18-05',at:111.4,voiceEnd:111.4,name:'Think',heading:'Follow the parity.',mark:'PAUSE & SOLVE',
-   write:[[0,1]],lines:[['m','a^2=2b^2']],
-   hint:'An odd integer has an odd square, so the equation forces a to be even. Write a = 2k.',challenge:true,spoken:''},
-  {id:'N18-06',at:156.4,voiceEnd:186.3,name:'Find the contradiction',heading:'Both cannot be even in lowest terms.',mark:'SOLUTION',
-   visual:'proof-dead-end',diagramEnd:39,write:[[2.5,8.8],[11.3,6],[17.3,6],[23.3,6]],
-   lines:[['m','a^2=2b^2\\;\\Rightarrow\\;a=2k'],['m','4k^2=2b^2\\;\\Rightarrow\\;b^2=2k^2'],['m','2\\mid a,\\quad 2\\mid b'],['m','\\gcd(a,b)\\ne1']],
-   spoken:'If a were odd, its square would be odd. But two times b squared is even, so a is even. Write a as two k and substitute. Now b squared is two k squared, so b is even as well. That gives a and b a common factor of two. We started with a fraction in lowest terms, so that cannot happen. The assumption that root two is rational has led to a contradiction. Root two is irrational.'},
-  {id:'N18-07',at:198.9,voiceEnd:210.7,name:'Pick the proof',heading:'What does the claim need?',mark:'KEEP THIS',
-   write:[[2.5,3],[5.5,3],[8.5,5]],lines:[['t','Induction: prove the chain.'],['t','Contradiction: rule out the opposite.'],['t','Counterexample: break a universal claim.']],
-   spoken:'Induction proves a chain. Contradiction rules out the opposite. A counterexample knocks down a universal claim. Pick the method that matches what you have to establish.'}
+ "title": "Prove divisibility by induction",
+ "duration": 204,
+ "board": "pen",
+ "audio": {
+  "status": "partial",
+  "clipDirectory": "audio/n18/",
+  "clips": {
+   "N18-03": "N18-03.mp3"
+  }
+ },
+ "beats": [
+  {
+   "id": "N18-08",
+   "at": 0,
+   "voiceEnd": 20,
+   "name": "Why the first domino matters",
+   "heading": "Start the chain. Then link it.",
+   "mark": "HOOK",
+   "lines": [
+    [
+     "m",
+     "P(1),\\qquad P(k)\\Rightarrow P(k+1)"
+    ]
+   ],
+   "write": [
+    [
+     5.2,
+     10
+    ]
+   ],
+   "spoken": "You can knock over a whole line of dominoes without touching each one. The first must fall, and each falling domino must knock the next one over. For a proof by induction, those are separate jobs. If either is missing, the chain does not prove your claim.",
+   "visual": "proof-dominoes",
+   "diagramEnd": 21
+  },
+  {
+   "id": "N18-09",
+   "at": 24.5,
+   "voiceEnd": 46,
+   "name": "The assumption is only at k",
+   "heading": "Assume one case, prove the next.",
+   "mark": "METHOD",
+   "lines": [
+    [
+     "m",
+     "P(1)\\text{ is true}"
+    ],
+    [
+     "m",
+     "P(k)\\Rightarrow P(k+1)\\quad(k\\ge1)"
+    ]
+   ],
+   "write": [
+    [
+     2.5,
+     5
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "spoken": "First prove the base case directly. Next, take an arbitrary positive integer k. Assume the claim holds at k, just at k, and use that to establish the case k plus one. You cannot assume the next case. The step must work for every k from the starting point onward."
+  },
+  {
+   "id": "N18-03",
+   "at": 50.4,
+   "voiceEnd": 85,
+   "name": "Prove divisibility by induction",
+   "heading": "Reuse the earlier power.",
+   "mark": "WORKED EXAMPLE",
+   "write": [
+    [
+     7.1,
+     6
+    ],
+    [
+     13.1,
+     6.6
+    ],
+    [
+     19.7,
+     6
+    ],
+    [
+     25.7,
+     11
+    ]
+   ],
+   "lines": [
+    [
+     "m",
+     "n=1:\\quad7^1-1=6"
+    ],
+    [
+     "m",
+     "7^k-1=6m,\\qquad m\\in\\mathbb Z"
+    ],
+    [
+     "m",
+     "7^{k+1}-1=7(7^k-1)+6"
+    ],
+    [
+     "m",
+     "=6(7m+1)"
+    ]
+   ],
+   "spoken": "Prove that seven to the n minus one is a multiple of six for every positive integer n. At n equals one, it is six. Assume seven to the k minus one is six m for an integer m. Rewrite the next expression as seven times the bracket seven to the k minus one, plus six. Substitute six m and factor out six. Seven m plus one is an integer. The next case follows, so by induction the claim is true for every positive integer n."
+  },
+  {
+   "id": "N18-10",
+   "at": 90.6,
+   "voiceEnd": 108,
+   "name": "Your turn: reuse the whole assumed expression",
+   "heading": "Can you use the plus three?",
+   "mark": "YOUR TURN",
+   "lines": [
+    [
+     "m",
+     "4\\mid(5^n+3),\\quad n\\in\\mathbb Z^+"
+    ],
+    [
+     "t",
+     "Prove the base case and the next step."
+    ]
+   ],
+   "write": [
+    [
+     1.5,
+     6
+    ],
+    [
+     7.5,
+     8
+    ]
+   ],
+   "spoken": "Now prove that five to the n plus three is divisible by four for every positive integer n. After the base case, try to write the next expression in terms of five to the k plus three. Keep the plus three inside the bracket when you reuse the assumption."
+  },
+  {
+   "id": "N18-11",
+   "at": 112,
+   "voiceEnd": 112,
+   "name": "Think",
+   "heading": "Multiply the whole bracket.",
+   "mark": "PAUSE & SOLVE",
+   "lines": [
+    [
+     "m",
+     "4\\mid(5^n+3),\\quad n\\in\\mathbb Z^+"
+    ],
+    [
+     "t",
+     "Prove the base case and the next step."
+    ]
+   ],
+   "write": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "spoken": "",
+   "hint": "Five times the assumed expression includes fifteen. Which multiple of four should you subtract to leave three?",
+   "challenge": true
+  },
+  {
+   "id": "N18-12",
+   "at": 153,
+   "voiceEnd": 182,
+   "name": "Reveal the base and the link",
+   "heading": "Correct the extra twelve.",
+   "mark": "SOLUTION",
+   "lines": [
+    [
+     "m",
+     "n=1:\\quad 5+3=8"
+    ],
+    [
+     "m",
+     "5^k+3=4m,\\quad m\\in\\mathbb Z"
+    ],
+    [
+     "m",
+     "5^{k+1}+3=5(5^k+3)-12"
+    ],
+    [
+     "m",
+     "=4(5m-3)"
+    ]
+   ],
+   "write": [
+    [
+     2,
+     5
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     13,
+     9
+    ],
+    [
+     22,
+     7
+    ]
+   ],
+   "spoken": "For n equals one, five plus three is eight, a multiple of four. Assume five to the k plus three equals four m for an integer m. Five times that whole expression has fifteen instead of three, so subtract twelve. Substituting four m gives twenty m minus twelve, which is four times five m minus three. The next case follows, so the claim holds for every positive integer n."
+  },
+  {
+   "id": "N18-13",
+   "at": 188,
+   "voiceEnd": 200,
+   "name": "Recap",
+   "heading": "You need both jobs.",
+   "mark": "KEEP THIS",
+   "lines": [
+    [
+     "t",
+     "Prove the first case."
+    ],
+    [
+     "t",
+     "Use the case at k to prove k + 1."
+    ]
+   ],
+   "write": [
+    [
+     1,
+     4
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "spoken": "The base case gets you started. In the step, look for the whole expression from your assumption. Reusing it correctly is what connects one case to the next."
+  }
  ]
 };

@@ -384,6 +384,19 @@ assert.equal(inductionProof.beats.filter(b=>b.spoken).length,6);
 assert.equal(inductionProof.beats.filter(b=>b.calculator).length,0);
 assert.deepEqual(Object.keys(catalogue.find(r=>r.id==='N18').codes),['aa-hl']);
 assert.equal(catalogue.find(r=>r.id==='N18').codes['aa-hl'],'1.15');
+const disproveProof=lessons.N25;
+assert.deepEqual(Object.entries(catalogue.find(r=>r.id==='N25').codes),[['aa-hl','1.15']]);
+assert.equal(inductionProof.beats.find(b=>b.challenge).id,'N18-11');
+assert.equal(disproveProof.beats.find(b=>b.challenge).id,'N25-03');
+assert.equal(disproveProof.audio.clips['N25-02'],'N18-04.mp3');
+assert.equal(disproveProof.audio.clips['N25-04'],'N18-06.mp3');
+assert.equal((5n+3n)%4n,0n);
+for(let k=1n;k<24n;k++){
+ const next=5n**(k+1n)+3n, prior=5n**k+3n;
+ assert.equal(next,5n*prior-12n);
+ assert.equal(next,4n*(5n*(prior/4n)-3n));
+}
+assert.equal(Math.sqrt(9),3);
 assert.equal((7n-1n)%6n,0n);
 for(let k=1n;k<24n;k++){
  const left=7n**(k+1n)-1n, previous=7n**k-1n;
