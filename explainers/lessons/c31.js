@@ -208,7 +208,10 @@ window.QB_EXPLAINERS.lessons.C31={
      "4/3",
      "8"
     ],
-    "correct": 2
+    "correct": "4/3",
+    "noun": "answer",
+    "pass": "Correct. The third derivative is 8, so divide by 3! to get 4/3.",
+    "retry": "Check the third derivative at 0, then divide by 3! for the coefficient."
    }
   },
   {

@@ -24,6 +24,10 @@ for(const row of catalogue){
   assert.match(b.id,new RegExp('^'+row.id+'-\\d{2}$'));
   assert.ok(b.at>=end&&b.voiceEnd>=b.at&&b.voiceEnd<=(l.beats[i+1]?.at??l.duration));
   if(b.challenge){assert.equal(b.spoken,'');assert.ok(b.hint);}
+  if(b.check){
+   assert.ok(b.challenge&&b.check.choices.includes(b.check.correct),b.id+' must use the actual correct choice, not its index');
+   for(const name of ['pass','retry'])assert.ok(typeof b.check[name]==='string'&&b.check[name].trim(),b.id+' needs meaningful '+name+' feedback');
+  }
   if(l.board==='pen'&&!b.challenge){
    const next=l.beats[i+1]?.at??l.duration;
    const lastWrite=Math.max(0,...b.write.map(([start,duration])=>start+duration));
@@ -70,7 +74,8 @@ for(const row of catalogue){
  assert.deepEqual(worked,[1,1,0,1/3]);
  assert.deepEqual(attempt,[1,1,3/2,4/3]);
  assert.equal(worked.reduce((sum,c,k)=>sum+c*.1**k,0).toFixed(5),'1.10033');
- assert.equal(l.beats[5].check.choices[l.beats[5].check.correct],'4/3');
+ assert.equal(l.beats[5].check.correct,'4/3');
+ assert.ok(l.beats[5].check.choices.includes('8')&&l.beats[5].check.correct!=='8');
  assert.equal(l.beats.filter(b=>b.spoken).length,7);
 }
 const n=lessons.N01;
