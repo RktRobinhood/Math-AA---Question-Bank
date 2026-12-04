@@ -3,13 +3,12 @@ window.QB_EXPLAINERS.lessons.P14={
   "duration": 222.2,
   "board": "pen",
   "audio": {
-    "status": "ready",
+    "status": "partial",
     "clipDirectory": "audio/p14/",
     "clips": {
       "P14-01": "P14-01.mp3",
       "P14-02": "P14-02.mp3",
       "P14-03": "P14-03.mp3",
-      "P14-04": "P14-04.mp3",
       "P14-05": "P14-05.mp3",
       "P14-07": "P14-07.mp3",
       "P14-08": "P14-08.mp3"
@@ -110,11 +109,11 @@ window.QB_EXPLAINERS.lessons.P14={
       "spoken": "A one point eight metre person casts a one point five metre shadow. A lamp post casts a seven metre shadow at the same time. The ground is level and the sun rays are parallel. Both height lines meet the ground at a right angle; the same sun angle gives AA similarity. The lamp post is eight point four metres high."
     },
     {
-      "id": "P14-04",
+      "id": "P14-09",
       "at": 79.2,
       "voiceEnd": 104.3,
-      "name": "A scale factor acts in each dimension",
-      "heading": "Lengths, areas and volumes scale differently.",
+      "name": "Carry the matching-length ratio into a box",
+      "heading": "One length factor multiplies every direction.",
       "mark": "DIMENSIONAL SCALING",
       "visual": "prior-p4-scale",
       "diagramEnd": 16,
@@ -146,14 +145,14 @@ window.QB_EXPLAINERS.lessons.P14={
           7
         ]
       ],
-      "spoken": "Imagine a box four by four by three centimetres enlarged by a length factor of one and a half. Each length is multiplied once. Each face has two dimensions, so its area is multiplied by one and a half twice; the square face goes from sixteen to thirty-six. Volume has three dimensions, so forty-eight cubic centimetres becomes one hundred sixty-two."
+      "spoken": "For the shadows, the ratio of matching lengths multiplied the height once. Now imagine enlarging a four by four by three centimetre box by a length factor of one and a half. A square face has two lengths, so use the factor twice: sixteen becomes thirty-six. Volume uses three lengths, so use it three times: forty-eight becomes one hundred sixty-two."
     },
     {
       "id": "P14-05",
       "at": 109.3,
       "voiceEnd": 127.2,
       "name": "Your turn: enlarge a model crate",
-      "heading": "Find three different scale factors.",
+      "heading": "Use the same length factor twice or three times.",
       "mark": "YOUR TURN",
       "visual": "prior-p4-crate-try",
       "diagramEnd": 16,
