@@ -1001,7 +1001,7 @@
    "topic": 5,
    "source": "extension",
    "kind": "skill",
-   "name": "Second-order differential equations as coupled systems",
+   "name": "Second-order differential equations: exact solutions and Euler's method",
    "syllabus": [
     "5.18"
    ],
@@ -1019,6 +1019,11 @@
     {
      "id": "euler-system",
      "asked": "Euler's method for a second-order differential equation",
+     "level": 4
+    },
+    {
+     "id": "exact-crossing-to-rest",
+     "asked": "Recover initial velocity from an observed equilibrium crossing",
      "level": 4
     }
    ],
