@@ -1502,3 +1502,29 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.equal(C.beats[4].spoken,'');
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C18').codes),[['ai-hl','5.9']]);
 }
+{
+ const C=lessons.C19,d=(f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5;
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='C19').codes),[['aa-hl','5.15']]);
+ assert.equal(C.beats[7].at-C.beats[6].at,40);
+ assert.equal(C.beats[6].spoken,'');
+ for(const x of [-7,-2,-1,0,1.5,6]){
+  assert.ok(Math.abs(d(x=>.5*Math.atan((x+1)/2),x)-1/(x*x+2*x+5))<1e-9);
+  assert.ok(Math.abs(d(x=>3*Math.atan(2*x),x)-6/(1+4*x*x))<1e-8);
+ }
+ for(const x of [-.3,0,.2,.3]){
+  assert.ok(Math.abs(d(x=>Math.tan(5*x-1)/5,x)-1/Math.cos(5*x-1)**2)<1e-6);
+ }
+}
+{
+ const C=lessons.C20,d=(f,x)=>(f(x+1e-5)-f(x-1e-5))/2e-5;
+ assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='C20').codes),['aa-hl']);
+ assert.deepEqual(Array.from(catalogue.find(c=>c.id==='C20').codes['aa-hl']),['5.15','5.16']);
+ assert.equal(C.beats[7].at-C.beats[6].at,45);
+ assert.equal(C.beats[6].spoken,'');
+ for(const x of [-5,-2,0,.4,1.3,2]){
+  assert.ok(Math.abs((2*x+7)/((x+1)*(x+3))-(2.5/(x+1)-.5/(x+3)))<1e-10);
+  assert.ok(Math.abs(d(x=>2.5*Math.log(Math.abs(x+1))-.5*Math.log(Math.abs(x+3)),x)-(2*x+7)/((x+1)*(x+3)))<1e-8);
+  assert.ok(Math.abs(d(x=>.5*x*Math.exp(2*x)-.25*Math.exp(2*x),x)-x*Math.exp(2*x))<1e-6);
+  assert.ok(Math.abs(d(x=>-x*Math.cos(x)+Math.sin(x),x)-x*Math.sin(x))<1e-8);
+ }
+}

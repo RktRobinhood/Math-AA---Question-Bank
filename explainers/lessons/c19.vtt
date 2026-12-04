@@ -1,0 +1,121 @@
+WEBVTT
+
+C19-01-1
+00:00:00.000 --> 00:00:06.500
+The same pair tells two stories. Differentiate tangent and you get secant
+
+C19-01-2
+00:00:06.500 --> 00:00:13.000
+squared. Start with secant squared and integration takes you back to tangent,
+
+C19-01-3
+00:00:13.000 --> 00:00:19.500
+up to a constant. But put a five inside the argument, and
+
+C19-01-4
+00:00:19.500 --> 00:00:26.000
+you’ll have to account for that five.
+
+C19-02-1
+00:00:33.000 --> 00:00:40.750
+Here are the other reciprocal-trig patterns alongside tangent. The cofunctions carry a
+
+C19-02-2
+00:00:40.750 --> 00:00:48.500
+minus in these derivatives. Use radian measure. These formulas apply where the
+
+C19-02-3
+00:00:48.500 --> 00:00:56.250
+trig function is defined, so do not join an antiderivative across a
+
+C19-02-4
+00:00:56.250 --> 00:01:04.000
+vertical asymptote.
+
+C19-03-1
+00:01:13.000 --> 00:01:20.000
+Arcsine and arccosine share the square-root denominator. Arccosine decreases, so its derivative
+
+C19-03-2
+00:01:20.000 --> 00:01:27.000
+is negative. Their derivative formulas here are for x strictly between negative
+
+C19-03-3
+00:01:27.000 --> 00:01:34.000
+one and one. Arctangent has one plus x squared without a square
+
+C19-03-4
+00:01:34.000 --> 00:01:41.000
+root and its derivative is defined for all real x.
+
+C19-04-1
+00:01:50.000 --> 00:01:57.000
+For a fixed positive base other than one, a to the x
+
+C19-04-2
+00:01:57.000 --> 00:02:04.000
+differentiates to itself times natural log a. The log of x to
+
+C19-04-3
+00:02:04.000 --> 00:02:11.000
+base a differentiates to one over x natural log a, for positive
+
+C19-04-4
+00:02:11.000 --> 00:02:18.000
+x. In an integral, expect to reverse those factors as well.
+
+C19-05-1
+00:02:27.000 --> 00:02:34.400
+Integrate one over x squared plus two x plus five. Completing the
+
+C19-05-2
+00:02:34.400 --> 00:02:41.800
+square gives x plus one squared, plus four. Let u be x
+
+C19-05-3
+00:02:41.800 --> 00:02:49.200
+plus one over two. The denominator becomes four times one plus u
+
+C19-05-4
+00:02:49.200 --> 00:02:56.600
+squared, but dx becomes two du. The net factor is one half.
+
+C19-05-5
+00:02:56.600 --> 00:03:04.000
+Differentiate the result and the original integrand comes back.
+
+C19-06-1
+00:03:14.000 --> 00:03:20.667
+Differentiate three arctangent of two x. Then integrate secant squared of five
+
+C19-06-2
+00:03:20.667 --> 00:03:27.333
+x minus one. For each one, write the inner derivative explicitly before
+
+C19-06-3
+00:03:27.333 --> 00:03:34.000
+you decide whether to multiply or divide.
+
+C19-08-1
+00:04:20.000 --> 00:04:27.750
+For arctangent, multiply three by the inner derivative two; the denominator is
+
+C19-08-2
+00:04:27.750 --> 00:04:35.500
+one plus the square of two x. For the integral, one fifth
+
+C19-08-3
+00:04:35.500 --> 00:04:43.250
+times tangent is enough. Differentiating multiplies it by five again. Write the
+
+C19-08-4
+00:04:43.250 --> 00:04:51.000
+constant of integration, and work on any interval where secant is defined.
+
+C19-09-1
+00:05:01.000 --> 00:05:08.500
+Find the familiar pattern. Check the inner derivative and the domain. For
+
+C19-09-2
+00:05:08.500 --> 00:05:16.000
+an antiderivative, one quick differentiation catches a missing scale factor.
