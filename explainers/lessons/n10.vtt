@@ -76,53 +76,53 @@ N10-04-4
 00:01:34.025 --> 00:01:38.000
 not the approximation.
 
-N10-05-1
-00:01:45.300 --> 00:01:49.800
-Twenty-two sevenths is a little bigger than pi. Find the percentage error
+N10-10-1
+00:01:45.300 --> 00:01:49.000
+The workshop checks the same rectangle again. Take twelve point three six
 
-N10-05-2
-00:01:49.800 --> 00:01:54.300
-to three significant figures. Estimate its size first: the two numbers are
+N10-10-2
+00:01:49.000 --> 00:01:52.700
+and eight point one six as the accepted lengths. How far off
 
-N10-05-3
-00:01:54.300 --> 00:01:58.800
-close, so the percentage should be small and positive.
+N10-10-3
+00:01:52.700 --> 00:01:56.400
+was the area you estimated from the rounded readings? Give the percentage
 
-N10-07-1
+N10-10-4
+00:01:56.400 --> 00:02:00.100
+error to three significant figures.
+
+N10-11-1
 00:02:37.300 --> 00:02:41.860
-Subtract pi from twenty-two sevenths. Take the absolute value, divide by pi,
+The rounded lengths give one hundred one point six eight square centimetres.
 
-N10-07-2
+N10-11-2
 00:02:41.860 --> 00:02:46.420
-and multiply by a hundred. The percentage is about zero point zero
+The accepted area is one hundred point eight five seven six. Divide
 
-N10-07-3
+N10-11-3
 00:02:46.420 --> 00:02:50.980
-four zero two four nine nine. To three significant figures it is
+the absolute difference by the accepted area, then multiply by a hundred.
 
-N10-07-4
+N10-11-4
 00:02:50.980 --> 00:02:55.540
-zero point zero four zero two percent. Start counting significant figures at
+The percentage error is zero point eight one five percent to three
 
-N10-07-5
+N10-11-5
 00:02:55.540 --> 00:03:00.100
-the first nonzero digit.
+significant figures.
 
-N10-08-1
-00:03:03.600 --> 00:03:08.375
-Open the pi palette and choose pi both times. Here twenty-two sevenths
+N10-12-1
+00:03:03.600 --> 00:03:09.967
+Group the difference in brackets. Here the estimate is higher, so the
 
-N10-08-2
-00:03:08.375 --> 00:03:13.150
-is already above pi, so its difference is positive. Enter the whole
+N10-12-2
+00:03:09.967 --> 00:03:16.333
+difference is already positive. Divide by the accepted area. Keep all the
 
-N10-08-3
-00:03:13.150 --> 00:03:17.925
-calculation with the numerator grouped. If you type three point one four,
-
-N10-08-4
-00:03:17.925 --> 00:03:22.700
-you are comparing two approximations instead of measuring the error against pi.
+N10-12-3
+00:03:16.333 --> 00:03:22.700
+digits until you round your final answer.
 
 N10-09-1
 00:03:28.200 --> 00:03:32.533
