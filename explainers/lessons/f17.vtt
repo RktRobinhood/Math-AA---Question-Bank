@@ -1,84 +1,64 @@
 WEBVTT
 
-F17-01-1
+F17-09-1
 00:00:00.000 --> 00:00:05.000
-A population cannot double forever in a limited lake. At first growth
+At first, this pond has room for more fish. As the numbers
 
-F17-01-2
+F17-09-2
 00:00:05.000 --> 00:00:10.000
-may be quick, then resources become scarce and growth slows. Logistic curves
+rise, there is less food and space to go around. Growth slows.
 
-F17-01-3
+F17-09-3
 00:00:10.000 --> 00:00:15.000
-capture that saturation. Another useful trick is to straighten curved data with
+Watch the curve level out. Our question is how to read that
 
-F17-01-4
+F17-09-4
 00:00:15.000 --> 00:00:20.000
-logarithms so we can estimate its parameters.
+limit, and how to tell when the pond reaches half of it.
 
-F17-02-1
-00:00:27.500 --> 00:00:32.156
-A logistic model can be written L over one plus A e
+F17-10-1
+00:00:27.500 --> 00:00:34.600
+In this model the numerator is five hundred, but the pond does
 
-F17-02-2
-00:00:32.156 --> 00:00:36.811
-to the negative k t. For positive A and k it approaches
+F17-10-2
+00:00:34.600 --> 00:00:41.700
+not start with five hundred fish. At time zero the exponential is
 
-F17-02-3
-00:00:36.811 --> 00:00:41.467
-L, the carrying capacity. A half-life exponential decreases by half per fixed
+F17-10-3
+00:00:41.700 --> 00:00:48.800
+one. The denominator is five, so the population starts at one hundred.
 
-F17-02-4
-00:00:41.467 --> 00:00:46.122
-time, so factor one half raised to time divided by half-life. Natural-log
+F17-10-4
+00:00:48.800 --> 00:00:55.900
+As time increases, the exponential falls toward zero and the denominator approaches
 
-F17-02-5
-00:00:46.122 --> 00:00:50.778
-models look like a plus b ln x. For a power model
+F17-10-5
+00:00:55.900 --> 00:01:03.000
+one. That is why the population approaches five hundred, its carrying capacity.
 
-F17-02-6
-00:00:50.778 --> 00:00:55.433
-y equals a x to n, take logs of both sides: ln
+F17-11-1
+00:01:09.000 --> 00:01:14.833
+Half the pond’s carrying capacity is two hundred and fifty fish. Five
 
-F17-02-7
-00:00:55.433 --> 00:01:00.089
-y equals ln a plus n ln x. A log-log plot gives
+F17-11-2
+00:01:14.833 --> 00:01:20.667
+hundred divided by two is two hundred and fifty, so the denominator
 
-F17-02-8
-00:01:00.089 --> 00:01:04.744
-slope n and intercept ln a. For exponential models y equals a
+F17-11-3
+00:01:20.667 --> 00:01:26.500
+must be two. Subtract one, then divide by four. The exponential equals
 
-F17-02-9
-00:01:04.744 --> 00:01:09.400
-e to k x, plot ln y versus x instead.
+F17-11-4
+00:01:26.500 --> 00:01:32.333
+one quarter. Take natural logs and divide by negative zero point five.
 
-F17-03-1
-00:01:17.600 --> 00:01:21.800
-Suppose a power-model log-log plot has gradient two point five and intercept
+F17-11-5
+00:01:32.333 --> 00:01:38.167
+That is two times ln four, about two point seven seven months.
 
-F17-03-2
-00:01:21.800 --> 00:01:26.000
-one point two. Compare with the linear equation: n is two point
-
-F17-03-3
-00:01:26.000 --> 00:01:30.200
-five, and ln a is one point two. Exponentiate to obtain a
-
-F17-03-4
-00:01:30.200 --> 00:01:34.400
-equals e to the one point two, approximately three point three two.
-
-F17-03-5
-00:01:34.400 --> 00:01:38.600
-So the original model is y approximately three point three two x
-
-F17-03-6
-00:01:38.600 --> 00:01:42.800
-to the two point five. We have to undo the log on
-
-F17-03-7
-00:01:42.800 --> 00:01:47.000
-the intercept, not on the gradient.
+F17-11-6
+00:01:38.167 --> 00:01:44.000
+On the graph, that is where the curve crosses the halfway line.
 
 F17-04-1
 00:01:51.400 --> 00:01:56.325
@@ -120,38 +100,30 @@ F17-06-6
 00:03:25.100 --> 00:03:30.200
 months. The midpoint is reached before ten months.
 
-F17-07-1
-00:03:35.900 --> 00:03:40.533
-Enter the logistic model and y equals six hundred into Graphs, window
+F17-12-1
+00:03:35.900 --> 00:03:40.375
+Let the calculator check the same lake. Enter the population model and
 
-F17-07-2
-00:03:40.533 --> 00:03:45.167
-x zero to twenty, y zero to thirteen hundred, then find the
+F17-12-2
+00:03:40.375 --> 00:03:44.850
+y equals six hundred. The crossing is between seven and eight months,
 
-F17-07-3
-00:03:45.167 --> 00:03:49.800
-intersection. For actual power data, enter x and y into lists, create
+F17-12-3
+00:03:44.850 --> 00:03:49.325
+so use those as the intersection bounds. The x-coordinate is about seven
 
-F17-07-4
-00:03:49.800 --> 00:03:54.433
-ln x and ln y columns, and perform linear regression on those
+F17-12-4
+00:03:49.325 --> 00:03:53.800
+point three six months, just as before.
 
-F17-07-5
-00:03:54.433 --> 00:03:59.067
-transformed columns. Back-transform the intercept to estimate a. Only use logs on
+F17-13-1
+00:03:57.000 --> 00:03:59.667
+At zero, substitute one for the exponential. In the long run the
 
-F17-07-6
-00:03:59.067 --> 00:04:03.700
-positive data.
+F17-13-2
+00:03:59.667 --> 00:04:02.333
+denominator tends to one. At half the carrying capacity the denominator is
 
-F17-08-1
-00:04:07.200 --> 00:04:11.667
-Exponential growth has a constant proportional rate, logistic growth has a ceiling,
-
-F17-08-2
-00:04:11.667 --> 00:04:16.133
-and logarithmic transformations can turn a curved relationship into a line. Choose
-
-F17-08-3
-00:04:16.133 --> 00:04:20.600
-the model that matches the actual behaviour.
+F17-13-3
+00:04:02.333 --> 00:04:05.000
+two.
