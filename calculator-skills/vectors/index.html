@@ -14,7 +14,7 @@
 <script src="../../assets/js/generate.js" defer></script>
 
 <link rel="stylesheet" href="../handheld/shell.css">
-<link rel="stylesheet" href="lesson.css?v=shared-watch-1">
+<link rel="stylesheet" href="lesson.css?v=press-to-test-2">
 <link rel="stylesheet" href="../handheld/watch-lesson.css?v=clean-controls-1">
 <link rel="stylesheet" href="../handheld/watch-chapters.css?v=1">
 <script defer src="../handheld/shell.js"></script>
@@ -30,6 +30,28 @@
 </head>
 <body data-base="../../" data-nav="calculator-skills" class="qb-calculator-page"><main class="qb-calculator-lesson">
 <nav class="reg-trail" aria-label="Calculator Skills"><a href="../skills.html">Calculator Skills</a> / CT19</nav>
+<details class="ct19-test-method">
+<summary>Press-to-Test: use components, not dotP</summary>
+<p>The Watch demo uses <code>dotP</code>. If vector functions are disabled, calculate the same result using ordinary arithmetic.</p>
+<ol>
+<li><strong>Multiply matching components and add.</strong> For the Watch example, <code>2×1 + (−1)×2 + 2×(−2) = −4</code>.</li>
+<li><strong>Find both lengths.</strong> Square the components, add, then take the square root. Both lengths here are 3.</li>
+<li><strong>Divide by the product of the lengths, then take inverse cosine.</strong> Here, <code>cos⁻¹(−4÷9) ≈ 116.4°</code> in Degree mode. Use the angle unit the question asks for. If either vector is zero, the angle is undefined.</li>
+</ol>
+<p class="ct19-test-source">The <a href="https://education.ti.com/html/eguides/nspire/EG_Nspire/EN/content/m_press-to-test/pt_understanding_press-to-test_restrictions.HTML">TI Press-to-Test guide</a> lists which vector commands are blocked. Follow your school's exam settings.</p>
+</details>
+<details class="ct19-test-method">
+<summary>Cross product and area with ordinary arithmetic</summary>
+<p>Keep the order: <strong>u × v</strong> reverses sign if you swap the vectors. For <strong>u</strong> = (2, −1, 2) and <strong>v</strong> = (1, 2, −2), enter one line per component:</p>
+<ol class="ct19-cross-components" aria-label="Cross-product components">
+<li><strong>x:</strong> <code>(−1)×(−2) − 2×2 = −2</code></li>
+<li><strong>y:</strong> <code>2×1 − 2×(−2) = 6</code></li>
+<li><strong>z:</strong> <code>2×2 − (−1)×1 = 5</code></li>
+</ol>
+<p><strong>Parallelogram area:</strong> <code>√((−2)² + 6² + 5²) = √65</code> square units. For the triangle formed by the same two vectors, halve that area.</p>
+<p><strong>Try:</strong> Swap the order and find the three new components. Predict what happens to the area before you calculate.</p>
+<details class="ct19-cross-check"><summary>Check your answer</summary><p><strong>v × u</strong> = (2, −6, −5). The area is still √65 square units.</p></details>
+</details>
 <div data-calculator-watch></div>
 <section id="stage" class="ct19-try" data-mode="try" tabindex="0" aria-label="Independent TI-Nspire vector practice" hidden>
 <div id="try-message" class="message">

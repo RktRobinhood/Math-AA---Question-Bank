@@ -14,7 +14,7 @@
 <script src="../../assets/js/generate.js" defer></script>
 
 <link rel="stylesheet" href="../handheld/shell.css">
-<link rel="stylesheet" href="lesson.css?v=shared-watch-1">
+<link rel="stylesheet" href="lesson.css?v=diagonal-1">
 <link rel="stylesheet" href="../handheld/watch-lesson.css?v=clean-controls-1">
 <link rel="stylesheet" href="../handheld/watch-chapters.css?v=1">
 <script defer src="../handheld/shell.js"></script>
@@ -31,6 +31,20 @@
 </head>
 <body data-base="../../" data-nav="calculator-skills" class="qb-calculator-page"><main class="qb-calculator-lesson">
 <nav class="reg-trail" aria-label="Calculator Skills"><a href="../skills.html">Calculator Skills</a> / CT25</nav>
+<details class="ct25-diagonal">
+<summary>Use the eigenvectors to diagonalize a matrix</summary>
+<p>Continue the Watch example. The first column of <math><mrow><mi>P</mi></mrow></math> is the eigenvector for 5; the second belongs to 2.</p>
+<div class="ct25-matrix-steps"><math><mrow><mi>A</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>4</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>3</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math> <math><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math> <math><mrow><mi>D</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>5</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math></div>
+<ol>
+<li><strong>Store the two 2 × 2 matrices.</strong> In Calculator, use Menu → Matrix &amp; Vector → Create → Matrix. Store the rows of <math><mrow><mi>A</mi></mrow></math> in <code>a</code> and the rows of <math><mrow><mi>P</mi></mrow></math> in <code>b</code>. The <a href="../../explainers/?course=ai-hl&amp;lesson=N21">calculator chapter in Eigenvectors and diagonalization</a> shows the keys.</li>
+<li><strong>Check the order.</strong> Enter <code>b⁻¹ × a × b</code>. The result is <math><mrow><mi>D</mi></mrow></math>. Reversing the products does not check the same thing.</li>
+<li><strong>Raise only the diagonal entries to the power.</strong> To find <math><mrow><msup><mi>A</mi><mi>n</mi></msup></mrow></math>, use <math><mrow><mi>P</mi><msup><mi>D</mi><mi>n</mi></msup><msup><mi>P</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>. Check the first power reconstructs <math><mrow><mi>A</mi></mrow></math> before trusting a higher power.</li>
+</ol>
+<p><strong>Try:</strong> Use <math><mrow><mi>A</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>3</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math> and <math><mrow><mi>P</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mo>−</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math>. Find <math><mrow><mi>D</mi></mrow></math> and calculate <math><mrow><msup><mi>A</mi><mn>2</mn></msup></mrow></math>. Then try swapping the columns of <math><mrow><mi>P</mi></mrow></math>.</p>
+<details class="ct25-diagonal-answer"><summary>Check your answer</summary>
+<p><math><mrow><mi>D</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>5</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math> and <math><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>11</mn></mtd><mtd><mn>14</mn></mtd></mtr><mtr><mtd><mn>7</mn></mtd><mtd><mn>18</mn></mtd></mtr></mtable><mo>)</mo></mrow></mrow></math>. After swapping columns the diagonal becomes 2, 5, but the square of the original matrix stays the same.</p>
+</details>
+</details>
 <div data-calculator-watch></div>
 <section id="stage" class="ct25-try" data-mode="try" tabindex="0" aria-label="Independent TI-Nspire calculation practice" hidden>
 <div id="try-header"><nav class="try-nav" aria-label="Try controls"><button type="button" id="return" aria-label="Return to Watch">Watch</button><button type="button" id="reset">Reset Try</button></nav><p id="try-context"></p></div>

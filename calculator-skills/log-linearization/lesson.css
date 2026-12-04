@@ -200,3 +200,9 @@ summary:where(.qb-calculator-lesson, .qb-calculator-lesson *){min-height:43px;pa
 .lw-device #handheld-host{width:100%;--handheld-width:100%}
 .lw-device .lcd-sheet.result td:nth-child(2){width:38%}
 .stage[data-mode=try] #handheld-host{--handheld-width:min(307px,100%)}
+
+.ct34-loglog{margin:0 0 .75rem;padding:.55rem .8rem;border:1px solid var(--line,#8591a3);border-radius:.65rem}
+.ct34-loglog summary{cursor:pointer;font-weight:650}
+.ct34-loglog p,.ct34-loglog ol,.ct34-loglog-answer{margin:.65rem 0 0}
+.ct34-loglog ol{padding-inline-start:1.35rem}
+.ct34-loglog li+li{margin-block-start:.45rem}
