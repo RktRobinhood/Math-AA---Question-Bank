@@ -21,7 +21,7 @@ window.QB_EXPLAINERS.lessons.S18={
    "diagramEnd": 18,
    "lines": [],
    "write": [],
-   "spoken": "How many hours do you diligently study? Now take out the word diligently. The numbers might change, even if nobody's habits did. A beautiful regression line cannot take that nudge out of the survey. Start by deciding what you actually want to measure."
+   "spoken": "How many hours do you diligently study? Now take out the word diligently. The numbers might change, even if nobody’s habits did. A beautiful regression line cannot take that nudge out of the survey. Start by deciding what you actually want to measure."
   },
   {
    "id": "S18-09",
