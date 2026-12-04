@@ -1,7 +1,7 @@
 /* True model curves and transformed coordinates, traced on the shared pen board. */
 (() => {
  'use strict';
- const types=['logistic-lake','logistic-model-shapes','logistic-power-line','logistic-try','logistic-reveal','logistic-summary','linearising-power-opener','linearising-exponential-reveal'];
+ const types=['logistic-lake','logistic-model-shapes','logistic-power-line','logistic-try','logistic-reveal','logistic-summary','linearising-power-opener','linearising-exponential-reveal','half-life-marker','half-life-target'];
  function draw(type,image,{svg,trace,clamp,reduced}){
   if(!types.includes(type))return null;
   image.setAttribute('viewBox','0 0 220 124');
@@ -44,6 +44,18 @@
    const power=grid(158,12,55,40,0,4,0,22),loglog=grid(158,72,55,40,0,1.4,0,5);
    cue(16,4,[...power.axes(),power.curve(0,4,x=>.65*x**2.5,amber)]);
    cue(20,4,[ink('M186 55v13m-3-4 3 4 3-4',amber),...loglog.axes(),loglog.curve(0,1.4,x=>Math.log(.65)+2.5*x,blue)]);
+  }else if(type==='half-life-marker'||type==='half-life-target'){
+   const target=type==='half-life-target',H=target?6:4,amount=target?96:80;
+   const curve=t=>amount*.5**(t/H), tmax=target?20:14;
+   const g=grid(19,10,177,89,0,tmax,0,amount*1.14);
+   const times=target?[0,12,18]:[0,4,8,12];
+   const label=(x,y,t)=>{const a=svg('text',{x,y,fill:'currentColor','font-size':'10','text-anchor':'middle'});a.textContent=t;image.append(a);};
+   label(16,10,'N');label(201,112,'t');
+   if(!target){label(70,114,'4');label(120,114,'8');label(171,114,'12');}
+   cue(0,3,g.axes());
+   cue(3,8,[g.curve(0,tmax,curve,blue)]);
+   cue(7,10,times.flatMap(t=>[g.point(t,curve(t)),...(t>0?[g.dashed(t,0,t,curve(t))]:[])]));
+   if(target){const hit=6*Math.log2(6);cue(17,7,[g.dashed(0,16,hit,16),g.dashed(hit,0,hit,16),g.point(hit,16)]);}
   }else if(type==='linearising-power-opener'){
    const raw=grid(15,13,87,87,0,2.1,0,22),straight=grid(119,13,86,87,-.8,.8,0,3.2);
    const slope=2.5,shift=1.2,power=x=>Math.exp(shift)*x**slope,observed=[.7,1,1.4,1.9];

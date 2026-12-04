@@ -737,6 +737,21 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(state.marked[1].x,6);assert.equal(state.marked[1].y,7);
 }
 
+// F19: elapsed time comes from the same amount and half-life on the board and calculator.
+{
+ const lesson=lessons.F19,cfg=lesson.calculator;
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='F19').codes),[['ai-hl','2.9']]);
+ const value=(n,h,t)=>n*Math.exp(-t*Math.log(2)/h);
+ assert.ok(Math.abs(value(80,4,8)-20)<1e-12);
+ const example=4*Math.log2(80/15), attempt=6*Math.log2(96/16);
+ assert.ok(example>8&&example<12&&Math.abs(value(80,4,example)-15)<1e-12);
+ assert.ok(attempt>12&&attempt<18&&Math.abs(value(96,6,attempt)-16)<1e-12);
+ const replay=cfg.replay.reduce((state,[,key])=>env.ExplainerLogReplay.step(state,key),env.ExplainerLogReplay.initial());
+ assert.equal(replay.rows.length,1);
+ assert.ok(Math.abs(replay.rows[0].value*6-attempt)<1e-12);
+ assert.equal(cfg.steps.flatMap(step=>step.slice(0,-1)).length,cfg.replay.length);
+}
+
 // F18: the replay fits transformed readings; the independent Try starts with the raw readings.
 {
  const lesson=lessons.F18, cfg=lesson.calculator;
