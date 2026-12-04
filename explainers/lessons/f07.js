@@ -1,7 +1,7 @@
 window.QB_EXPLAINERS.lessons.F07={
  title:'Discriminants and quadratic inequalities',duration: 256.1,board:'pen',
  audio: {status:'ready', clipDirectory:'audio/f07/', clips:{'F07-01':'F07-01.mp3','F07-02':'F07-02.mp3','F07-03':'F07-03.mp3','F07-04':'F07-04.mp3','F07-05':'F07-05.mp3','F07-07':'F07-07.mp3','F07-08':'F07-08.mp3','F07-09':'F07-09.mp3'}},
- calculator:{"kind":"polynomial","replay":[[3.5,"menu"],[4.6,"3"],[5.5,"3"],[7.3,"1"],[9.5,"2"],[10.5,"enter"],[12.1,"2"],[12.6,"tab"],[13,"neg"],[13.5,"5"],[14,"tab"],[14.5,"neg"],[15.3,"3"],[16.1,"enter"],[17.4,"enter"]],"steps":[["Menu","3","3","1","2","Enter","Algebra → Polynomial Tools → Find Roots."],["2","Tab","(−)","5","Tab","(−)","3","Enter","Enter","Enter the degree-two coefficients."]]},
+ calculator:{"kind":"polynomial","pathByCourse":{"aa-sl":"../calculator-skills/polynomial-roots/index.html?course=aa-sl&mode=try","aa-hl":"../calculator-skills/polynomial-roots/index.html?course=aa-hl&mode=try"},"replay":[[3.5,"menu"],[4.6,"3"],[5.5,"3"],[7.3,"1"],[9.5,"2"],[10.5,"enter"],[12.1,"2"],[12.6,"tab"],[13,"neg"],[13.5,"5"],[14,"tab"],[14.5,"neg"],[15.3,"3"],[16.1,"enter"],[17.4,"enter"]],"steps":[["Menu","3","3","1","2","Enter","Algebra → Polynomial Tools → Find Roots."],["2","Tab","(−)","5","Tab","(−)","3","Enter","Enter","Enter the degree-two coefficients."]]},
  beats:[
   {id:'F07-01',at:0,voiceEnd:13.7,name:'Cross, touch, or miss',heading:'Lift the whole parabola.',mark:'HOOK',
    visual:'discriminant-shift',diagramEnd:21,write:[[2.6,10]],lines:[['t','Two crossings. One touch. No roots.']],
