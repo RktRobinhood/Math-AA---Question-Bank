@@ -13,7 +13,7 @@
  const path=(...pts)=>'M'+pts.map(point).join('L');
  const direction=(o,p)=>Math.atan2(o[1]-p[1],p[0]-o[0]);
  const views=new Set(['crossing','parallel','pentagon','semicircle','circle-worked','circle-try','circle-solve',
-   'rail-try','rail-solve','cut-pentagon','cut-worked','cut-try','cut-solve','congruent','similar','shadows','scale','crate-try','crate-solve','dimensions','polygons','disk','prism','cylinder','unit-cubes',
+   'trapezoid-try','trapezoid-solve','rail-try','rail-solve','cut-pentagon','cut-worked','cut-try','cut-solve','congruent','similar','shadows','scale','crate-try','crate-solve','dimensions','polygons','disk','prism','cylinder','unit-cubes',
    'tank-try','tank-solve','pythagoras','side-names','numerator','denominator','inverse','trig-try','trig-solve']);
  function draw(type,image,{svg,trace,clamp,reduced}){
   if(!type.startsWith(prefix))return null;
@@ -130,6 +130,17 @@
     label(symmetric?'135\u00b0':'125\u00b0',plus(q,[-2,27]),10,gold);
     label(name==='cut-solve'?'135\u00b0':'x',plus(r,[-20,10]),12,blue);
    }
+
+  }else if(name.startsWith('trapezoid-')){
+   const a=[60,80],b=[160,80],c=[130,40],d=[90,40],foot=[90,80];
+   closed([a,b,c,d],0,6);
+   line(d,foot,6,4,gold,{'stroke-dasharray':'3 2'});
+   square(d,foot,b,8,7);
+   label('10 cm',[110,96],8);
+   label('4 cm',[110,32],8);
+   label('5 cm',[65,57],10);
+   label('5 cm',[158,57],10);
+   label('4 cm',[108,63],12,gold);
   }else if(name==='pentagon'){
    const o=[111,64], ps=Array.from({length:5},(_,i)=>polar(o,48,rad(90-i*72)));
    closed(ps,0,6);
