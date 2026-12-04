@@ -104,29 +104,29 @@ C27-07-5
 00:03:21.220 --> 00:03:25.100
 the t.
 
-C27-08-1
-00:03:36.200 --> 00:03:40.067
-A spreadsheet can build both coordinates one row at a time. Use
+C27-10-1
+00:03:36.200 --> 00:03:40.600
+Back to the spiral. From one, zero, both slopes come
 
-C27-08-2
-00:03:40.067 --> 00:03:43.933
-the same old pair for both rates, then move them together. With
+C27-10-2
+00:03:40.600 --> 00:03:44.600
+from the same point: one and two. With a step of
 
-C27-08-3
-00:03:43.933 --> 00:03:47.800
-step point one, multiply the old x by point eight and the
+C27-10-3
+00:03:44.600 --> 00:03:48.800
+point one, we land at one point one, point two.
 
-C27-08-4
-00:03:47.800 --> 00:03:51.667
-old y by one point one. The rows go from two, one
+C27-10-4
+00:03:48.800 --> 00:03:54.100
+If we use the new x too early, we get point two two instead.
 
-C27-08-5
-00:03:51.667 --> 00:03:55.533
-to one point six, one point one, then one point two eight,
+C27-10-5
+00:03:54.100 --> 00:03:59.100
+Now use the whole new pair for slopes point seven and two point four.
 
-C27-08-6
-00:03:55.533 --> 00:03:59.400
-one point two one.
+C27-10-6
+00:03:59.100 --> 00:04:05.000
+The next point is one point one seven, point four four.
 
 C27-09-1
 00:04:10.000 --> 00:04:13.800
