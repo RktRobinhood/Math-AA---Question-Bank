@@ -4,7 +4,8 @@
  const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);return b;};
  const el=(tag,text,className)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(className)n.className=className;return n;};
  const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
- const audio=$('audio');
+ const audio=$('audio'), calculatorTry=$('calculator-try');
+ calculatorTry.addEventListener('click',halt);
  const practice=window.ExplainerPracticeBridge?.mount({
    toolbar:$('practice-top'),recap:$('practice'),end:$('practice-end'),stage:$('stage'),
    focusTransport:()=>$('play').focus({preventScroll:true}),halt,replay:toggle,
@@ -175,6 +176,12 @@
    expand:$('full'),feedback:$('fullscreen-feedback'),active:()=>Boolean(lesson)});
  function lessonMeta(row){
    $('title').textContent=lesson.title;
+   const supplement=lesson.calculatorTry, skills=new URL('../calculator-skills/',location.href);
+   const url=supplement?new URL(supplement.path,location.href):null;
+   const showTry=Boolean(url&&url.origin===skills.origin&&url.pathname.startsWith(skills.pathname)&&url.searchParams.get('mode')==='try'&&url.searchParams.get('course')===course.get());
+   calculatorTry.hidden=!showTry;
+   if(showTry){calculatorTry.href=url.href;calculatorTry.textContent=supplement.label;}
+   else{calculatorTry.removeAttribute('href');calculatorTry.textContent='';}
    $('code').textContent=row.priorCode?'Prior Knowledge / '+row.priorCode
      :row.id+' / '+row.topic+' / '+course.info().short+' '+[row.codes[course.get()]].flat().join(' / ');
  }

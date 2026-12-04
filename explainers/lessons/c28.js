@@ -2,6 +2,7 @@ window.QB_EXPLAINERS.lessons.C28={
  "title": "Second-order differential equations as coupled systems",
  "duration": 263.9,
  "board": "pen",
+ "calculatorTry": { "label": "Try Euler on the TI-Nspire", "path": "../calculator-skills/coupled-euler/index.html?mode=try&course=ai-hl&a=0&b=1&c=-4&d=0&x0=1&y0=0&h=0.1" },
  "audio": {
   "status": "ready",
   "clipDirectory": "audio/c28/",

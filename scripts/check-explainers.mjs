@@ -1769,3 +1769,10 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
   }
  }
 }
+
+{
+ const l=lessons.C28, link=new URL(l.calculatorTry.path,'https://lesson.invalid/explainers/');
+ assert.equal(link.pathname,'/calculator-skills/coupled-euler/index.html');
+ assert.deepEqual(Object.fromEntries(link.searchParams),{mode:'try',course:'ai-hl',a:'0',b:'1',c:'-4',d:'0',x0:'1',y0:'0',h:'0.1'});
+ assert.equal(l.audio.status,'ready');
+}
