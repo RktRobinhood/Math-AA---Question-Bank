@@ -273,6 +273,21 @@ export default {
     if (q.level === 4) out.c = T.approx(T.extremum((t) => len(sub(add(A, mul(t, u)), C)), -30, 30, "min", 6000).value, 1e-6);
     return out;
   },
+  "t3-ahl-vector-product/area-to-oriented-coordinate/equation": (q, T) => {
+    const { A, B, C, areaNumerator } = q.params;
+    const base = sub(B, A), flat = sub([C[0], C[1], A[2]], A);
+    const base2 = dot(base, base);
+    T.require(base2 > 0 && base[2] === 0 && base[1] !== 0, "nonzero horizontal base with a nonzero y component");
+    // Height from C to the line AB splits into perpendicular horizontal and vertical legs.
+    const horizontal = sub(flat, mul(dot(flat, base) / base2, base));
+    const vertical2 = areaNumerator ** 2 / base2 - dot(horizontal, horizontal);
+    const vertical = Math.sqrt(vertical2), bigger = A[2] + Math.round(vertical), smaller = A[2] - Math.round(vertical);
+    T.require(vertical2 > 0 && Math.abs(vertical - Math.round(vertical)) < 1e-8, "two distinct whole-number heights");
+    const orientation = h => cross(base, sub([C[0], C[1], h], A))[0];
+    const valid = [bigger, smaller].filter(h => orientation(h) > 0);
+    T.require(valid.length === 1, "the positive x-component selects exactly one height");
+    return { a: cross(base, flat)[2], b: bigger, c: valid[0] };
+  },
   "t3-ahl-vector-product/exact-area-normal/equation": (q, T) => {
     const { A, B, C, vz } = q.params, u = sub(B, A), w = sub(C, A), hits = [];
     // the vector (p, q, vz) perpendicular to both: search whole numbers
