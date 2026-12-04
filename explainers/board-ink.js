@@ -192,6 +192,12 @@
    if(maclaurin)return maclaurin;
    const twoDimensionalMotion=window.ExplainerTwoDimensionalMotionArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(twoDimensionalMotion)return twoDimensionalMotion;
+   const coupledPhaseC27=window.ExplainerCoupledPhaseC27?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(coupledPhaseC27)return coupledPhaseC27;
+   const oscillatorStateC28=window.ExplainerOscillatorStateC28?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(oscillatorStateC28)return oscillatorStateC28;
+   const horizontalVolumeC29=window.ExplainerHorizontalVolumeC29?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
+   if(horizontalVolumeC29)return horizontalVolumeC29;
    const implicit=window.ExplainerImplicitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
    if(implicit)return implicit;
    const limits=window.ExplainerLimitArt?.draw(type,image,{svg,trace:strokes.trace,clamp,reduced:()=>motion.matches});
