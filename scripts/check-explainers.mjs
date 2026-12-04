@@ -1219,7 +1219,8 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  const measurement=lessons.S18,validation=lessons.S24,m=env.CT31;
  assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='S18').codes),[['ai-hl','4.12']]);
  assert.equal(measurement.calculator,undefined);
- assert.deepEqual(Object.keys(measurement.audio.clips),['S18-01']);
+ assert.deepEqual(Object.keys(measurement.audio.clips),['S18-01','S18-09','S18-10','S18-11','S18-12','S18-14','S18-15']);
+ assert.equal(measurement.audio.status,'ready');assert.equal(validation.audio.status,'ready');
  assert.equal(measurement.beats.find(b=>b.challenge).check.correct,'Consistent here, but misses some study time');
  const error=ys=>ys.reduce((total,predicted,i)=>total+(validation.calculator.y[i]-predicted)**2,0);
  assert.equal(error([1.5,5,8.5]),1.5);

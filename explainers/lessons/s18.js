@@ -1,12 +1,18 @@
 window.QB_EXPLAINERS.lessons.S18={
  "title": "Can we trust our study-hours survey?",
- "duration": 234,
+ "duration": 214.8,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/s18/",
   "clips": {
-   "S18-01": "S18-01.mp3"
+   "S18-01": "S18-01.mp3",
+   "S18-09": "S18-09.mp3",
+   "S18-10": "S18-10.mp3",
+   "S18-11": "S18-11.mp3",
+   "S18-12": "S18-12.mp3",
+   "S18-14": "S18-14.mp3",
+   "S18-15": "S18-15.mp3"
   }
  },
  "beats": [
@@ -25,8 +31,8 @@ window.QB_EXPLAINERS.lessons.S18={
   },
   {
    "id": "S18-09",
-   "at": 22,
-   "voiceEnd": 46,
+   "at": 21.5,
+   "voiceEnd": 44,
    "name": "Define what counts as study time",
    "heading": "Reliable doesn't necessarily mean valid.",
    "mark": "METHOD",
@@ -42,11 +48,11 @@ window.QB_EXPLAINERS.lessons.S18={
    ],
    "write": [
     [
-     2,
-     9
+     2.5,
+     5.4
     ],
     [
-     12,
+     7.9,
      10
     ]
    ],
@@ -54,8 +60,8 @@ window.QB_EXPLAINERS.lessons.S18={
   },
   {
    "id": "S18-10",
-   "at": 50,
-   "voiceEnd": 82,
+   "at": 47.5,
+   "voiceEnd": 73.4,
    "name": "Compare repeat measurements",
    "heading": "Same student. Same study week.",
    "mark": "WORKED EXAMPLE",
@@ -71,11 +77,11 @@ window.QB_EXPLAINERS.lessons.S18={
    ],
    "write": [
     [
-     2,
-     11
+     2.5,
+     8.5
     ],
     [
-     14,
+     11,
      12
     ]
    ],
@@ -83,8 +89,8 @@ window.QB_EXPLAINERS.lessons.S18={
   },
   {
    "id": "S18-11",
-   "at": 86,
-   "voiceEnd": 117,
+   "at": 76.9,
+   "voiceEnd": 101.2,
    "name": "Check what the survey misses",
    "heading": "The diary records two extra hours.",
    "mark": "WORKED EXAMPLE",
@@ -102,11 +108,11 @@ window.QB_EXPLAINERS.lessons.S18={
    ],
    "write": [
     [
-     2,
-     11
+     2.5,
+     6.6
     ],
     [
-     14,
+     9.1,
      8
     ]
    ],
@@ -114,8 +120,8 @@ window.QB_EXPLAINERS.lessons.S18={
   },
   {
    "id": "S18-12",
-   "at": 122,
-   "voiceEnd": 140,
+   "at": 105.4,
+   "voiceEnd": 123.3,
    "name": "Your turn: diagnose the survey",
    "heading": "Same answer. Does that make it valid?",
    "mark": "YOUR TURN",
@@ -131,11 +137,11 @@ window.QB_EXPLAINERS.lessons.S18={
    ],
    "write": [
     [
-     2,
-     8
+     2.5,
+     4.8
     ],
     [
-     10,
+     7.3,
      7
     ]
    ],
@@ -143,8 +149,8 @@ window.QB_EXPLAINERS.lessons.S18={
   },
   {
    "id": "S18-13",
-   "at": 145,
-   "voiceEnd": 145,
+   "at": 126.8,
+   "voiceEnd": 126.8,
    "name": "Think",
    "heading": "Which conclusion is supported?",
    "mark": "PAUSE & SOLVE",
@@ -184,8 +190,8 @@ window.QB_EXPLAINERS.lessons.S18={
   },
   {
    "id": "S18-14",
-   "at": 185,
-   "voiceEnd": 211,
+   "at": 166.8,
+   "voiceEnd": 188.7,
    "name": "Explain the gap, then fix it",
    "heading": "Include both kinds of study.",
    "mark": "SOLUTION",
@@ -201,11 +207,11 @@ window.QB_EXPLAINERS.lessons.S18={
    ],
    "write": [
     [
-     2,
-     9
+     7.9,
+     6
     ],
     [
-     11,
+     13.9,
      12
     ]
    ],
@@ -213,8 +219,8 @@ window.QB_EXPLAINERS.lessons.S18={
   },
   {
    "id": "S18-15",
-   "at": 216,
-   "voiceEnd": 229,
+   "at": 196.2,
+   "voiceEnd": 207.6,
    "name": "Two questions to keep asking",
    "heading": "Consistent? Measuring the right thing?",
    "mark": "KEEP THIS",
@@ -230,11 +236,11 @@ window.QB_EXPLAINERS.lessons.S18={
    ],
    "write": [
     [
-     1,
-     5
+     5.1,
+     3
     ],
     [
-     6,
+     8.1,
      7
     ]
    ],

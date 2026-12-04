@@ -1,11 +1,19 @@
 window.QB_EXPLAINERS.lessons.S24={
  "title": "Testing regression on new data",
- "duration": 224,
+ "duration": 204.5,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/s24/",
-  "clips": {}
+  "clips": {
+   "S24-01": "S24-01.mp3",
+   "S24-02": "S24-02.mp3",
+   "S24-03": "S24-03.mp3",
+   "S24-04": "S24-04.mp3",
+   "S24-06": "S24-06.mp3",
+   "S24-07": "S24-07.mp3",
+   "S24-08": "S24-08.mp3"
+  }
  },
  "calculator": {
   "kind": "linear-regression",
@@ -23,43 +31,43 @@ window.QB_EXPLAINERS.lessons.S24={
   "at": 2,
   "replay": [
    [
-    9.5,
+    9.4,
     "menu"
    ],
    [
-    10.2,
+    10,
     "4"
    ],
    [
-    10.6,
+    10.4,
     "1"
    ],
    [
-    11,
+    11.2,
     "3"
    ],
    [
-    13,
+    13.1,
     "right"
-   ],
-   [
-    15,
-    "tab"
    ],
    [
     15.2,
+    "tab"
+   ],
+   [
+    15.4,
     "right"
    ],
    [
-    15.6,
+    15.8,
     "down"
    ],
    [
-    16,
+    16.2,
     "enter"
    ],
    [
-    16.4,
+    18,
     "enter"
    ]
   ],
@@ -93,7 +101,7 @@ window.QB_EXPLAINERS.lessons.S24={
   {
    "id": "S24-01",
    "at": 0,
-   "voiceEnd": 16,
+   "voiceEnd": 14,
    "name": "Save one observation",
    "heading": "Which model would you trust?",
    "mark": "HOOK",
@@ -105,8 +113,8 @@ window.QB_EXPLAINERS.lessons.S24={
   },
   {
    "id": "S24-02",
-   "at": 23,
-   "voiceEnd": 46,
+   "at": 21.5,
+   "voiceEnd": 38.3,
    "name": "Separate fitting from checking",
    "heading": "Fit with three points. Check with the fourth.",
    "mark": "METHOD",
@@ -122,11 +130,11 @@ window.QB_EXPLAINERS.lessons.S24={
    ],
    "write": [
     [
-     2,
-     7
+     2.5,
+     4.2
     ],
     [
-     9,
+     6.7,
      9
     ]
    ],
@@ -134,8 +142,8 @@ window.QB_EXPLAINERS.lessons.S24={
   },
   {
    "id": "S24-03",
-   "at": 51,
-   "voiceEnd": 78,
+   "at": 41.8,
+   "voiceEnd": 67.1,
    "name": "Compare errors on the training points",
    "heading": "A perfect fit to the original points.",
    "mark": "WORKED EXAMPLE",
@@ -151,11 +159,11 @@ window.QB_EXPLAINERS.lessons.S24={
    ],
    "write": [
     [
-     2,
+     2.5,
      10
     ],
     [
-     13,
+     13.1,
      10
     ]
    ],
@@ -163,8 +171,8 @@ window.QB_EXPLAINERS.lessons.S24={
   },
   {
    "id": "S24-04",
-   "at": 83,
-   "voiceEnd": 100,
+   "at": 70.6,
+   "voiceEnd": 85,
    "name": "Your turn: check the prediction",
    "heading": "The held-back point is (2.5, 7).",
    "mark": "YOUR TURN",
@@ -180,11 +188,11 @@ window.QB_EXPLAINERS.lessons.S24={
    ],
    "write": [
     [
-     1,
-     6
+     4.3,
+     3.6
     ],
     [
-     7,
+     7.9,
      8
     ]
    ],
@@ -192,8 +200,8 @@ window.QB_EXPLAINERS.lessons.S24={
   },
   {
    "id": "S24-05",
-   "at": 104,
-   "voiceEnd": 104,
+   "at": 90,
+   "voiceEnd": 90,
    "name": "Think",
    "heading": "Which prediction is closer to 7?",
    "mark": "PAUSE & SOLVE",
@@ -233,8 +241,8 @@ window.QB_EXPLAINERS.lessons.S24={
   },
   {
    "id": "S24-06",
-   "at": 144,
-   "voiceEnd": 170,
+   "at": 130,
+   "voiceEnd": 151.1,
    "name": "Reveal: compare the held-out errors",
    "heading": "The line is closer this time.",
    "mark": "SOLUTION",
@@ -250,11 +258,11 @@ window.QB_EXPLAINERS.lessons.S24={
    ],
    "write": [
     [
-     2,
-     9
+     2.5,
+     5.4
     ],
     [
-     12,
+     7.9,
      10
     ]
    ],
@@ -264,8 +272,8 @@ window.QB_EXPLAINERS.lessons.S24={
   },
   {
    "id": "S24-07",
-   "at": 175,
-   "voiceEnd": 204,
+   "at": 157.5,
+   "voiceEnd": 186,
    "name": "Check what the calculator measured",
    "heading": "R² describes the training fit.",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -276,8 +284,8 @@ window.QB_EXPLAINERS.lessons.S24={
   },
   {
    "id": "S24-08",
-   "at": 208,
-   "voiceEnd": 220,
+   "at": 189.5,
+   "voiceEnd": 201,
    "name": "Keep fitting and checking separate",
    "heading": "A better fit is not always a better prediction.",
    "mark": "KEEP THIS",
@@ -289,7 +297,7 @@ window.QB_EXPLAINERS.lessons.S24={
    ],
    "write": [
     [
-     1,
+     2.5,
      9
     ]
    ],
