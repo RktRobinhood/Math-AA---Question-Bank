@@ -886,7 +886,17 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(twice.every(x=>x>=0&&x<=2*Math.PI&&Math.abs(Math.sin(2*x)-Math.sqrt(3)/2)<1e-12));
  const lesson=lessons.G07,code=catalogue.find(c=>c.id==='G07').codes;
  assert.deepEqual(Object.keys(code),['aa-sl','aa-hl']);
- assert.equal(String(code['aa-sl']),'3.6,3.7');assert.equal(String(code['aa-hl']),'3.6,3.7');
+ assert.equal(String(code['aa-sl']),'3.6,3.8');assert.equal(String(code['aa-hl']),'3.6,3.8');
+ assert.equal(catalogue.find(c=>c.id==='F12').codes['aa-sl'],'3.7');
+ assert.equal(catalogue.find(c=>c.id==='F12').codes['aa-hl'],'3.7');
+ for(const course of ['aa-sl','aa-hl']){
+  const u=new URL(lesson.calculator.pathByCourse[course],'https://example.test/explainers/');
+  assert.equal(u.pathname,'/calculator-skills/trig-interval/index.html');
+  assert.equal(u.searchParams.get('course'),course);
+  assert.equal(u.searchParams.get('mode'),'try');
+  assert.equal(u.searchParams.get('unit'),'rad');
+  assert.equal(u.searchParams.get('level'),'-0.5');
+ }
  assert.equal(lesson.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'G07-06');
  const gate=lesson.beats.find(x=>x.challenge);
  assert.equal(gate.id,'G07-06');assert.equal(gate.check.correct,twice.length);
@@ -1672,4 +1682,27 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  const midpoint=(f,b,n)=>Array.from({length:n},(_,i)=>f(b*(i+.5)/n)).reduce((a,c)=>a+c,0)*b/n;
  assert.ok(Math.abs(midpoint(y=>5-(1+y*y),2,2000)-16/3)<1e-6);
  assert.ok(Math.abs(midpoint(y=>25-(1+y*y)**2,2,2000)-544/15)<1e-5);
+}
+{
+ const L=lessons.G21, C=L.calculator, I=env.ExplainerIntersectionReplay;
+ assert.deepEqual(Object.entries(catalogue.find(c=>c.id==='G21').codes),[['ai-hl','3.8']]);
+ assert.equal(L.audio.status,'pending');
+ assert.equal(L.beats[5].at-L.beats[4].at,40);
+ assert.equal(L.beats[4].spoken,'');
+ const end=C.replay.reduce((s,[,k])=>I.step(s,k),I.initial(C));
+ assert.equal(end.error,null);
+ assert.equal(end.raw.join(';'),'12+4*sin(x);14');
+ assert.equal(end.marked.length,3);
+ for(const [i,n] of [1,5,13].entries()){
+  assert.ok(Math.abs(end.marked[i].x-n*Math.PI/6)<1e-8);
+  assert.ok(Math.abs(end.marked[i].y-14)<1e-8);
+ }
+ assert.equal(env.TIScratchpadGraphGeneral.roots(end.q[0].model,end.q[1].model,0,8).length,3);
+ runInNewContext(read('calculator-skills/trig-interval/math.js'),env,{filename:'trig-interval/math.js'});
+ const params=new URL(C.pathByCourse['ai-hl'],'https://lesson.invalid/explainers/').searchParams,T=env.CT14Math;
+ const q=T.make(...['fn','level','unit','left','right'].map(k=>params.get(k)),params.get('lc')==='1',params.get('rc')==='1');
+ assert.equal(T.roots(q).length,3);
+ assert.ok(T.assess('1.05, 5.24, 7.33',q));
+ assert.ok(!T.assess('1.05, 5.24, 7.33, 11.52',q));
+ assert.ok(!T.assess('1.05, 5.24',q));
 }
