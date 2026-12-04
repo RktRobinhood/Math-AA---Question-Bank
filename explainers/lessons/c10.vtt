@@ -36,110 +36,110 @@ C10-02-5
 00:00:46.540 --> 00:00:51.300
 concave up, so that zero is not an inflection.
 
-C10-03-1
-00:01:04.100 --> 00:01:08.580
-Multiply x by e to the negative x. The first derivative is
+C10-11-1
+00:00:58.000 --> 00:01:03.000
+Now look at a curve that really does change concavity. Its second
 
-C10-03-2
-00:01:08.580 --> 00:01:13.060
-the exponential times one minus x. For the second derivative, differentiate one
+C10-11-2
+00:01:03.000 --> 00:01:08.000
+derivative is three times one minus x squared. The possible switch points
 
-C10-03-3
-00:01:13.060 --> 00:01:17.540
-factor at a time again. The exponential gives negative itself, and one
+C10-11-3
+00:01:08.000 --> 00:01:13.000
+are negative one and one. Test a point in each interval: negative
 
-C10-03-4
-00:01:17.540 --> 00:01:22.020
-minus x gives negative one. Factor the exponential. The remaining factor is
+C10-11-4
+00:01:13.000 --> 00:01:18.000
+two, zero, and two. The signs go negative, positive, negative. The graph
 
-C10-03-5
-00:01:22.020 --> 00:01:26.500
-x minus two.
+C10-11-5
+00:01:18.000 --> 00:01:23.000
+bends down, up, then down.
 
-C10-04-1
-00:01:39.900 --> 00:01:44.340
-The exponential is never zero and never negative. That leaves x minus
+C10-12-1
+00:01:30.000 --> 00:01:35.400
+We know both candidates are genuine inflections because the sign changes at
 
-C10-04-2
-00:01:44.340 --> 00:01:48.780
-two to control the sign. Before two, the graph is concave down.
+C10-12-2
+00:01:35.400 --> 00:01:40.800
+each. Use the original function for their heights: five quarters at both.
 
-C10-04-3
-00:01:48.780 --> 00:01:53.220
-After two, it is concave up. It changes concavity through two. Substituting
+C10-12-3
+00:01:40.800 --> 00:01:46.200
+Now ask a different question about those same points. The tangent slopes
 
-C10-04-4
-00:01:53.220 --> 00:01:57.660
-two in the original function gives the height two times e to
+C10-12-4
+00:01:46.200 --> 00:01:51.600
+are negative two and positive two. Neither tangent is horizontal, so these
 
-C10-04-5
-00:01:57.660 --> 00:02:02.100
-the negative two.
+C10-12-5
+00:01:51.600 --> 00:01:57.000
+are non-stationary points of inflection.
 
-C10-05-1
-00:02:10.800 --> 00:02:15.000
-Try three halves x squared minus one quarter x to the fourth.
+C10-13-1
+00:02:02.000 --> 00:02:07.333
+Try a shifted cubic: x minus one, cubed, plus one. Find the
 
-C10-05-2
-00:02:15.000 --> 00:02:19.200
-Find the x-coordinates of its inflection points. Then classify the stationary point
+C10-13-2
+00:02:07.333 --> 00:02:12.667
+coordinates where the graph changes concavity. Then check whether the tangent there
 
-C10-05-3
-00:02:19.200 --> 00:02:23.400
-at zero. Use the first derivative to confirm it is stationary before
+C10-13-3
+00:02:12.667 --> 00:02:18.000
+is horizontal. Which derivative answers each question?
 
-C10-05-4
-00:02:23.400 --> 00:02:27.600
-using the second derivative.
+C10-14-1
+00:03:04.000 --> 00:03:09.000
+The second derivative is negative at zero and positive at two, so
 
-C10-07-1
-00:03:17.800 --> 00:03:22.940
-The first derivative confirms zero is stationary. Next, three times one minus
+C10-14-2
+00:03:09.000 --> 00:03:14.000
+concavity changes at one. Use the original function to get the height:
 
-C10-07-2
-00:03:22.940 --> 00:03:28.080
-x squared is the second derivative. Outside negative one and one, it
+C10-14-3
+00:03:14.000 --> 00:03:19.000
+one. The first derivative is three times x minus one squared, so
 
-C10-07-3
-00:03:28.080 --> 00:03:33.220
-is negative; between them, it is positive. Both zeros change the concavity.
+C10-14-4
+00:03:19.000 --> 00:03:24.000
+at one the slope is zero. This time the tangent is horizontal
 
-C10-07-4
-00:03:33.220 --> 00:03:38.360
-At the stationary point zero, the second derivative is positive, so that
-
-C10-07-5
-00:03:38.360 --> 00:03:43.500
-point is a local minimum. The two inflections are elsewhere.
+C10-14-5
+00:03:24.000 --> 00:03:29.000
+and the concavity changes. That makes this one a stationary inflection.
 
 C10-08-1
-00:03:53.400 --> 00:03:58.420
+00:03:38.000 --> 00:03:43.020
 Graph three minus three x squared. Open Analyze Graph, then Zero, and
 
 C10-08-2
-00:03:58.420 --> 00:04:03.440
+00:03:43.020 --> 00:03:48.040
 bracket each crossing separately. The roots are negative one and one. Trace
 
 C10-08-3
-00:04:03.440 --> 00:04:08.460
+00:03:48.040 --> 00:03:53.060
 at zero and at two. Their opposite signs verify the right-hand change.
 
 C10-08-4
-00:04:08.460 --> 00:04:13.480
+00:03:53.060 --> 00:03:58.080
 By symmetry, x equals negative two has the same negative value. Confirm
 
 C10-08-5
-00:04:13.480 --> 00:04:18.500
+00:03:58.080 --> 00:04:03.100
 the sign change rather than stopping at the roots.
 
-C10-09-1
-00:04:22.000 --> 00:04:26.700
-For an inflection, check that concavity changes. At a stationary point, a
+C10-15-1
+00:04:09.000 --> 00:04:14.500
+First check both sides: does the graph change concavity? A zero of
 
-C10-09-2
-00:04:26.700 --> 00:04:31.400
-positive second derivative gives a local minimum, and a negative one gives
+C10-15-2
+00:04:14.500 --> 00:04:20.000
+the second derivative is a candidate, not an answer. Once you know
 
-C10-09-3
-00:04:31.400 --> 00:04:36.100
-a local maximum. Zero on its own tells you neither.
+C10-15-3
+00:04:20.000 --> 00:04:25.500
+it is an inflection, check the first derivative there. A horizontal tangent
+
+C10-15-4
+00:04:25.500 --> 00:04:31.000
+makes it stationary. A nonzero slope makes it non-stationary.

@@ -46,6 +46,11 @@ for(const row of catalogue){
  assert.equal(new Set(l.beats.map(b=>b.id)).size,l.beats.length);
  assert.equal(l.beats.filter(b=>b.challenge).length,1);
  if(l.audio.status==='pending')assert.equal(Object.keys(l.audio.clips).length,0);
+ if(l.audio.status==='partial'){
+  const spokenIds=l.beats.filter(b=>b.spoken).map(b=>b.id), existing=Object.keys(l.audio.clips);
+  assert.ok(existing.length>0&&existing.length<spokenIds.length);
+  for(const id of existing)assert.ok(spokenIds.includes(id));
+ }
 }
 {
  const l=lessons.C31;
@@ -1411,8 +1416,13 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.deepEqual(Object.keys(catalogue.find(c=>c.id==='C10').codes),['aa-sl','aa-hl','ai-hl']);
  const g2=x=>3-3*x*x;
  assert.ok(g2(-2)<0&&g2(0)>0&&g2(2)<0&&g2(-1)===0&&g2(1)===0);
- const workedConcavity=x=>Math.exp(-x)*(x-2);
- assert.ok(workedConcavity(1)<0&&workedConcavity(2)===0&&workedConcavity(3)>0);
+ const quartic=x=>12*x*x, g=x=>1.5*x*x-.25*x**4, slope=x=>3*x-x**3, h2=x=>6*(x-1);
+ assert.ok(quartic(-1)>0&&quartic(0)===0&&quartic(1)>0);
+ assert.deepEqual([-1,1].map(g),[1.25,1.25]);
+ assert.deepEqual([-1,1].map(slope),[-2,2]);
+ assert.ok(h2(0)<0&&h2(1)===0&&h2(2)>0&&3*(1-1)**2===0);
+ assert.equal(C.beats.find(b=>b.id==='C10-11').visual,'calc-curvature-main');
+ assert.equal(C.beats.find(b=>b.id==='C10-12').visual,'calc-curvature-classify');
 }
 {
  const C=lessons.C11,t={};t.window=t;
