@@ -129,6 +129,9 @@ export default {
     const { r, h } = q.params, vol = (a, b) => T.integrate((x) => 2 * Math.PI * x * b, 0, a, 100);   // cylindrical shells
     let lo = Infinity, hi = -Infinity;
     for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) { const v = vol(r - 0.05 + i * 0.005, h - 0.05 + j * 0.005); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    const near = vol(r + 0.05 - 1e-6, h + 0.05 - 1e-6);
+    T.require(near < hi && (hi - near) / hi < 1e-5, "the upper endpoint is approached from below");
+    T.require(q.parts[2].prompt.includes("upper bound") && q.parts[2].working.some(line => line.includes("cannot reach it")), "ask for and explain the excluded upper bound");
     const nom = vol(r, h);
     return { a: ap(T, r + 0.05), b: ap(T, lo), c: ap(T, hi), d: ap(T, (nom - lo) / lo * 100, 1e-5) };
   },
