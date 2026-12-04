@@ -1,19 +1,25 @@
 window.QB_EXPLAINERS.lessons.G17={
  "title": "Minimum spanning trees with Kruskal and Prim",
- "duration": 257,
+ "duration": 225.4,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/g17/",
   "clips": {
-   "G17-03": "G17-03.mp3"
+   "G17-09": "G17-09.mp3",
+   "G17-10": "G17-10.mp3",
+   "G17-03": "G17-03.mp3",
+   "G17-11": "G17-11.mp3",
+   "G17-12": "G17-12.mp3",
+   "G17-13": "G17-13.mp3",
+   "G17-14": "G17-14.mp3"
   }
  },
  "beats": [
   {
    "id": "G17-09",
    "at": 0,
-   "voiceEnd": 16,
+   "voiceEnd": 14.4,
    "name": "The cheapest cable network",
    "heading": "Connect every building. Pay for as little cable as possible.",
    "mark": "HOOK",
@@ -25,8 +31,8 @@ window.QB_EXPLAINERS.lessons.G17={
   },
   {
    "id": "G17-10",
-   "at": 22,
-   "voiceEnd": 51,
+   "at": 17.9,
+   "voiceEnd": 41.2,
    "name": "Two ways to grow a tree",
    "heading": "Keep every vertex connected without making a cycle.",
    "mark": "METHOD",
@@ -42,11 +48,11 @@ window.QB_EXPLAINERS.lessons.G17={
    ],
    "write": [
     [
-     9,
-     8
+     9.4,
+     6.5
     ],
     [
-     20,
+     15.9,
      10
     ]
    ],
@@ -54,8 +60,8 @@ window.QB_EXPLAINERS.lessons.G17={
   },
   {
    "id": "G17-03",
-   "at": 58,
-   "voiceEnd": 86.6,
+   "at": 47.3,
+   "voiceEnd": 75.9,
    "name": "Two orders, same tree weight",
    "heading": "Three edges connect four vertices.",
    "mark": "WORKED EXAMPLE",
@@ -93,8 +99,8 @@ window.QB_EXPLAINERS.lessons.G17={
   },
   {
    "id": "G17-11",
-   "at": 96,
-   "voiceEnd": 112,
+   "at": 84.5,
+   "voiceEnd": 99.3,
    "name": "The quote for CD goes up",
    "heading": "Same network, new cost.",
    "mark": "YOUR TURN",
@@ -106,8 +112,8 @@ window.QB_EXPLAINERS.lessons.G17={
   },
   {
    "id": "G17-05",
-   "at": 119,
-   "voiceEnd": 119,
+   "at": 102.8,
+   "voiceEnd": 102.8,
    "name": "Choose the three links",
    "heading": "Which tree costs the least?",
    "mark": "PAUSE & SOLVE",
@@ -147,8 +153,8 @@ window.QB_EXPLAINERS.lessons.G17={
   },
   {
    "id": "G17-12",
-   "at": 157,
-   "voiceEnd": 182,
+   "at": 140.8,
+   "voiceEnd": 162.2,
    "name": "Why a cheap edge is skipped",
    "heading": "Skip AC. Buy BD.",
    "mark": "SOLUTION",
@@ -164,11 +170,11 @@ window.QB_EXPLAINERS.lessons.G17={
    ],
    "write": [
     [
-     3,
+     2.5,
      8
     ],
     [
-     17,
+     18,
      9
     ]
    ],
@@ -178,8 +184,8 @@ window.QB_EXPLAINERS.lessons.G17={
   },
   {
    "id": "G17-13",
-   "at": 190,
-   "voiceEnd": 221,
+   "at": 171.3,
+   "voiceEnd": 196.2,
    "name": "Use Prim from D",
    "heading": "Scan from the selected rows to unvisited columns.",
    "mark": "MATRIX METHOD",
@@ -199,15 +205,15 @@ window.QB_EXPLAINERS.lessons.G17={
    ],
    "write": [
     [
-     1,
-     8
+     2.5,
+     4.8
     ],
     [
-     12,
-     17
+     7.3,
+     13.8
     ],
     [
-     29,
+     21.1,
      5
     ]
    ],
@@ -215,8 +221,8 @@ window.QB_EXPLAINERS.lessons.G17={
   },
   {
    "id": "G17-14",
-   "at": 231,
-   "voiceEnd": 245,
+   "at": 200.9,
+   "voiceEnd": 216.2,
    "name": "Check your tree",
    "heading": "All vertices. No cycles. Lowest total cost.",
    "mark": "KEEP THIS",
@@ -228,7 +234,7 @@ window.QB_EXPLAINERS.lessons.G17={
    ],
    "write": [
     [
-     1,
+     2.5,
      11
     ]
    ],

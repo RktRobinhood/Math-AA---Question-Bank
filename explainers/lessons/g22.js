@@ -1,17 +1,25 @@
 window.QB_EXPLAINERS.lessons.G22={
  "title": "Route inspection with four odd vertices",
- "duration": 228,
+ "duration": 208.4,
  "board": "pen",
  "audio": {
-  "status": "pending",
+  "status": "ready",
   "clipDirectory": "audio/g22/",
-  "clips": {}
+  "clips": {
+   "G22-01": "G22-01.mp3",
+   "G22-02": "G22-02.mp3",
+   "G22-03": "G22-03.mp3",
+   "G22-04": "G22-04.mp3",
+   "G22-06": "G22-06.mp3",
+   "G22-07": "G22-07.mp3",
+   "G22-08": "G22-08.mp3"
+  }
  },
  "beats": [
   {
    "id": "G22-01",
    "at": 0,
-   "voiceEnd": 16,
+   "voiceEnd": 17.8,
    "name": "Cover every road",
    "heading": "The crew must return to A.",
    "mark": "HOOK",
@@ -23,8 +31,8 @@ window.QB_EXPLAINERS.lessons.G22={
   },
   {
    "id": "G22-02",
-   "at": 22,
-   "voiceEnd": 45,
+   "at": 21.5,
+   "voiceEnd": 44.3,
    "name": "Pair arrivals and departures",
    "heading": "A closed route uses an even number of edges at each vertex.",
    "mark": "METHOD",
@@ -40,11 +48,11 @@ window.QB_EXPLAINERS.lessons.G22={
    ],
    "write": [
     [
-     2,
-     9
+     7.6,
+     5.4
     ],
     [
-     12,
+     13,
      7
     ]
    ],
@@ -54,8 +62,8 @@ window.QB_EXPLAINERS.lessons.G22={
   },
   {
    "id": "G22-03",
-   "at": 50,
-   "voiceEnd": 80,
+   "at": 47.8,
+   "voiceEnd": 71.1,
    "name": "Find shortest paths between the odd vertices",
    "heading": "Use path lengths, not just direct roads.",
    "mark": "WORKED EXAMPLE",
@@ -71,11 +79,11 @@ window.QB_EXPLAINERS.lessons.G22={
    ],
    "write": [
     [
-     2,
-     10
+     3.5,
+     6
     ],
     [
-     13,
+     9.5,
      10
     ]
    ],
@@ -85,8 +93,8 @@ window.QB_EXPLAINERS.lessons.G22={
   },
   {
    "id": "G22-04",
-   "at": 85,
-   "voiceEnd": 103,
+   "at": 76.3,
+   "voiceEnd": 94,
    "name": "Your turn: choose two pairs",
    "heading": "Which pairing adds the least distance?",
    "mark": "YOUR TURN",
@@ -102,11 +110,11 @@ window.QB_EXPLAINERS.lessons.G22={
    ],
    "write": [
     [
-     1,
+     2.5,
      8
     ],
     [
-     9,
+     11,
      7
     ]
    ],
@@ -114,8 +122,8 @@ window.QB_EXPLAINERS.lessons.G22={
   },
   {
    "id": "G22-05",
-   "at": 108,
-   "voiceEnd": 108,
+   "at": 97.8,
+   "voiceEnd": 97.8,
    "name": "Think",
    "heading": "Pair all four odd vertices.",
    "mark": "PAUSE & SOLVE",
@@ -155,8 +163,8 @@ window.QB_EXPLAINERS.lessons.G22={
   },
   {
    "id": "G22-06",
-   "at": 148,
-   "voiceEnd": 173,
+   "at": 137.8,
+   "voiceEnd": 162.3,
    "name": "Compare all three totals",
    "heading": "The two cheapest paths need not use the closest pair.",
    "mark": "SOLUTION",
@@ -176,15 +184,15 @@ window.QB_EXPLAINERS.lessons.G22={
    ],
    "write": [
     [
-     2,
-     6
+     2.5,
+     4.5
     ],
     [
-     9,
-     6
+     7,
+     5.1
     ],
     [
-     16,
+     12.1,
      6
     ]
    ],
@@ -192,8 +200,8 @@ window.QB_EXPLAINERS.lessons.G22={
   },
   {
    "id": "G22-07",
-   "at": 178,
-   "voiceEnd": 205,
+   "at": 165.8,
+   "voiceEnd": 189.7,
    "name": "Trace a closed route",
    "heading": "A 28 km tour reaches the lower bound.",
    "mark": "SOLUTION",
@@ -213,15 +221,15 @@ window.QB_EXPLAINERS.lessons.G22={
    ],
    "write": [
     [
-     1,
+     2.5,
+     4.2
+    ],
+    [
+     6.7,
      7
     ],
     [
-     8,
-     7
-    ],
-    [
-     17,
+     15.2,
      7
     ]
    ],
@@ -231,8 +239,8 @@ window.QB_EXPLAINERS.lessons.G22={
   },
   {
    "id": "G22-08",
-   "at": 210,
-   "voiceEnd": 223,
+   "at": 193.3,
+   "voiceEnd": 204.9,
    "name": "What to repeat",
    "heading": "Cover the roads. Pair the odd vertices.",
    "mark": "KEEP THIS",
@@ -244,7 +252,7 @@ window.QB_EXPLAINERS.lessons.G22={
    ],
    "write": [
     [
-     1,
+     2.5,
      9
     ]
    ],
