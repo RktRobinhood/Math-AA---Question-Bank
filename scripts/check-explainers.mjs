@@ -1706,3 +1706,16 @@ console.log('Explainers: course catalogue, unique cue IDs and gated attempts, st
  assert.ok(!T.assess('1.05, 5.24, 7.33, 11.52',q));
  assert.ok(!T.assess('1.05, 5.24',q));
 }
+{
+ for(const id of ['C08','C09']){
+  const l=lessons[id],paths=l.calculator.pathByCourse,codes=catalogue.find(c=>c.id===id).codes;
+  assert.equal(l.audio.status,'ready');
+  assert.deepEqual(Object.keys(paths),Object.keys(codes));
+  for(const [course,path] of Object.entries(paths)){
+   const u=new URL(path,'https://lesson.invalid/explainers/');
+   assert.equal(u.pathname,'/calculator-skills/numerical-first-derivative/index.html');
+   assert.equal(u.searchParams.get('mode'),'try');
+   assert.equal(u.searchParams.get('course'),course);
+  }
+ }
+}
