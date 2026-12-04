@@ -54,8 +54,19 @@ function verifyBytes(url,expected,id){
  assert.equal(hash(fs.readFileSync(url)),expected,id+" recording bytes");
 }
 function player(row,html){
- row.player=html.includes("watch-bootstrap.js?")&&html.includes("data-calculator-watch")
-  &&html.includes("watch-lesson.js?")?"shared-watch":"legacy-watch";
+ // Some shared Watch lessons use a route-owned ES module for course
+ // gating or linked Try. Verify that module, not only a script tag name.
+ const modules={
+  'calculator-skills/recurring-loan-payments/index.html':['mount.mjs','definition.json', 'CalculatorWatchLesson.mount('],
+  'calculator-skills/polynomial-roots/index.html':['adapter.mjs','import(', '../handheld/watch-bootstrap.js?']
+ };
+ const binding=modules[row.route];
+ const moduleBound=binding&&html.includes(`src="${binding[0]}?`)&&(()=>{
+  const source=fs.readFileSync(at(at(repo,row.route),binding[0]),"utf8");
+  return binding.slice(1).every(marker=>source.includes(marker));
+ })();
+ const shared=html.includes("data-calculator-watch")&&/\bwatch-lesson\.js(?:\?|")/.test(html);
+ row.player=shared&&(html.includes("watch-bootstrap.js?")||moduleBound)?"shared-watch":"legacy-watch";
 }
 const probe=f=>{
  const duration=Number(execFileSync("ffprobe",["-v","error","-show_entries","format=duration","-of","csv=p=0",f],{encoding:"utf8"}));

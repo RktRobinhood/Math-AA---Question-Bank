@@ -1,0 +1,133 @@
+WEBVTT
+
+C20-01-1
+00:00:00.000 --> 00:00:04.425
+These two integrals get unstuck in different ways. A rational expression can
+
+C20-01-2
+00:00:04.425 --> 00:00:08.850
+split into fractions we know how to integrate. For the product of
+
+C20-01-3
+00:00:08.850 --> 00:00:13.275
+x and an exponential, splitting it into two integrals would be wrong.
+
+C20-01-4
+00:00:13.275 --> 00:00:17.700
+Instead, we can reverse the product rule.
+
+C20-02-1
+00:00:21.200 --> 00:00:26.400
+Use partial fractions for a proper rational expression with a factorable denominator.
+
+C20-02-2
+00:00:26.400 --> 00:00:31.600
+If the numerator’s degree is too high, divide first. For parts, choose
+
+C20-02-3
+00:00:31.600 --> 00:00:36.800
+u so its derivative is simpler, and choose d v so you
+
+C20-02-4
+00:00:36.800 --> 00:00:42.000
+can integrate it. The product rule explains the subtraction in the formula.
+
+C20-03-1
+00:00:45.500 --> 00:00:50.560
+Start by writing one fraction for each factor. Multiply through by the
+
+C20-03-2
+00:00:50.560 --> 00:00:55.620
+denominator. The resulting polynomial identity lets us use negative one and negative
+
+C20-03-3
+00:00:55.620 --> 00:01:00.680
+three to isolate the coefficients. At negative one, five is two A.
+
+C20-03-4
+00:01:00.680 --> 00:01:05.740
+At negative three, one is negative two B. These substitutions are into
+
+C20-03-5
+00:01:05.740 --> 00:01:10.800
+the identity, not the original fraction.
+
+C20-04-1
+00:01:14.300 --> 00:01:19.925
+Both denominators are linear. Integrate their reciprocals to logarithms, keeping the coefficients.
+
+C20-04-2
+00:01:19.925 --> 00:01:25.550
+The absolute values let each logarithm work on intervals where its argument
+
+C20-04-3
+00:01:25.550 --> 00:01:31.175
+might be negative. The original integrand still excludes negative one and negative
+
+C20-04-4
+00:01:31.175 --> 00:01:36.800
+three, so the antiderivative is understood interval by interval.
+
+C20-05-1
+00:01:40.300 --> 00:01:44.520
+For x times e to the two x, differentiate x to get
+
+C20-05-2
+00:01:44.520 --> 00:01:48.740
+one and integrate e to the two x to get half of
+
+C20-05-3
+00:01:48.740 --> 00:01:52.960
+it. Put those in the parts formula. The remaining exponential is easy
+
+C20-05-4
+00:01:52.960 --> 00:01:57.180
+to integrate, but it produces another factor of one half. Differentiating the
+
+C20-05-5
+00:01:57.180 --> 00:02:01.400
+answer cancels the extra exponential terms.
+
+C20-06-1
+00:02:04.900 --> 00:02:09.733
+Now integrate x sine x. Choose u equals x and d v
+
+C20-06-2
+00:02:09.733 --> 00:02:14.567
+equals sine x d x. What is v? Write the parts formula
+
+C20-06-3
+00:02:14.567 --> 00:02:19.400
+with brackets before simplifying its minus signs.
+
+C20-08-1
+00:03:07.900 --> 00:03:12.200
+The product term is negative x cosine x. We then subtract the
+
+C20-08-2
+00:03:12.200 --> 00:03:16.500
+integral of negative cosine, so that term becomes plus the integral of
+
+C20-08-3
+00:03:16.500 --> 00:03:20.800
+cosine. The result is negative x cosine x plus sine x plus
+
+C20-08-4
+00:03:20.800 --> 00:03:25.100
+a constant. Differentiate it: the two cosine terms cancel and leave x
+
+C20-08-5
+00:03:25.100 --> 00:03:29.400
+sine x.
+
+C20-09-1
+00:03:34.800 --> 00:03:39.267
+Split a suitable rational expression into simpler fractions. For parts, choose u
+
+C20-09-2
+00:03:39.267 --> 00:03:43.733
+to get simpler when differentiated. Check the result by differentiating, and remember
+
+C20-09-3
+00:03:43.733 --> 00:03:48.200
+the constant.
