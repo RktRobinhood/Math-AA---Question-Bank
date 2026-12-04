@@ -12,7 +12,7 @@
   calculator:{kind:'normal-distribution',inverse:false,
    replay:steps.flatMap(([keys])=>keys).map((key,i)=>[[2.5,2.6,2.7,2.8,2.9,3.6,4.5,5.3,6.6,8,9.3,12.5,13,13.6,14.1,15.1,16.2][i],key]),
    steps:steps.map(([keys,tip])=>[...keys.map(k=>labels[k]??k),tip]),
-   path:'../calculator-skills/normal/index.html?mode=try&event=range&lower=84&upper=116&mean=80&sd=4'},
+   path:'../calculator-skills/sampling-means/index.html?mode=try&course=ai-hl'},
   beats:[
    {id:'S19-01',at:0,voiceEnd:15,name:'Does subtracting remove uncertainty?',heading:'Subtract the masses, not the uncertainty.',mark:'HOOK',
     visual:'stats-sampling-dist-hook',diagramEnd:18,lines:[],write:[],

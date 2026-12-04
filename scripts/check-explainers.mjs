@@ -1143,6 +1143,23 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.ok(Math.abs(state.value-.158655253931457)<1e-14);
  assert.equal(12**2+10**2,244);
  assert.equal(12/Math.sqrt(9),4);
+ const target=new URL(c.path,'https://localhost/explainers/');
+ assert.equal(target.pathname,'/calculator-skills/sampling-means/index.html');
+ assert.deepEqual([...target.searchParams],[['mode','try'],['course','ai-hl']]);
+ const exercise={};exercise.window=exercise;
+ runInNewContext(read('calculator-skills/sampling-means/normal-math.js'),exercise);
+ runInNewContext(read('calculator-skills/sampling-means/config.js'),exercise);
+ const ct43=exercise.StatsLesson,a=ct43.assigned;
+ assert.equal(ct43.validate(a),'');
+ assert.equal(a.sd/Math.sqrt(a.n),2);
+ assert.notEqual(a.mean,80,'Use an independent Try, not the already solved S19 problem.');
+ const model=exercise.NspireNormal,expectedP=model.normalMass({...a,sd:2});
+ const correct={lower:a.lower,upper:a.upper,mean:a.mean,sd:2,p:expectedP};
+ const answers={se:'2',p:String(expectedP),basis:'exact'};
+ const match=(actual,want)=>Math.abs(Number(actual)-want)<1e-8;
+ assert.equal(ct43.grade(a,correct,answers,match),'');
+ assert.notEqual(ct43.grade(a,{...correct,sd:a.sd},answers,match),'');
+ assert.notEqual(ct43.grade(a,correct,{...answers,basis:'clt'},match),'');
  assert.equal(catalogue.find(c=>c.id==='S19').codes['ai-hl'].join(','),'4.14,4.15');
 }
 
