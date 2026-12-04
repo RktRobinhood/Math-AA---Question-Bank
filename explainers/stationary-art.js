@@ -20,10 +20,11 @@
     label(base,95,sign,axis,18+i*4);
    });
   }else{
-   const end=scene==='endpoints',X=x=>25+(x+(end?1:0))*42,f=end?x=>x**3-3*x*x:x=>x**3-6*x*x+9*x+2,Y=y=>end?39-11*y:94-9*y;
-   curve(end?-1:0,end?3:4,X,x=>Y(f(x)),blue,2);
-   if(end)stroke('M25 39H193',axis,4,4);
-   const pts=end?[[-1,-4,'end'],[0,0,'peak'],[2,-4,'min'],[3,0,'end']]:[[1,6,'peak'],[3,2,'min']];
+   const peakOnly=scene==='peak';
+   const X=x=>25+(x+1)*42,f=x=>x**3-3*x*x,Y=y=>39-11*y;
+   curve(-1,3,X,x=>Y(f(x)),blue,2);
+   stroke('M25 39H193',axis,4,4);
+   const pts=peakOnly?[[0,0,'peak']]:[[-1,-4,'end'],[0,0,'peak'],[2,-4,'min'],[3,0,'end']];
    pts.forEach(([x,y,kind],i)=>{
     const at=10+4*i,c=kind==='end'?brown:purple;
     show(svg('circle',{cx:X(x),cy:Y(y),r:3.4,fill:c,'data-stationary-candidate':x,'data-candidate-kind':kind}),at);

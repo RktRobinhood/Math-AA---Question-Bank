@@ -44,29 +44,33 @@ C06-02-6
 00:00:59.500 --> 00:01:04.300
 endpoint can give the absolute maximum or minimum without being stationary.
 
-C06-03-1
-00:01:10.100 --> 00:01:14.517
-Differentiate the cubic. Three x squared minus twelve x plus nine factors
+C06-09-1
+00:01:10.100 --> 00:01:14.871
+Take g of x equals x cubed minus three x squared. Its
 
-C06-03-2
-00:01:14.517 --> 00:01:18.933
-into three times x minus one times x minus three. The stationary
+C06-09-2
+00:01:14.871 --> 00:01:19.643
+derivative is three x times x minus two, so the slopes are
 
-C06-03-3
-00:01:18.933 --> 00:01:23.350
-x-values are one and three. The original function gives six at one
+C06-09-3
+00:01:19.643 --> 00:01:24.414
+zero at zero and two. Just left of zero both factors are
 
-C06-03-4
-00:01:23.350 --> 00:01:27.767
-and two at three. The derivative signs are positive, negative, positive. So
+C06-09-4
+00:01:24.414 --> 00:01:29.186
+negative, so the derivative is positive. Just right of zero the signs
 
-C06-03-5
-00:01:27.767 --> 00:01:32.183
-one, six is a local maximum, and three, two is a local
+C06-09-5
+00:01:29.186 --> 00:01:33.957
+are opposite, so the derivative is negative. The graph rises then falls
 
-C06-03-6
-00:01:32.183 --> 00:01:36.600
-minimum.
+C06-09-6
+00:01:33.957 --> 00:01:38.729
+through zero, zero: that is a local maximum. Is it the highest
+
+C06-09-7
+00:01:38.729 --> 00:01:43.500
+point on the whole interval? We haven’t checked yet.
 
 C06-04-1
 00:01:47.100 --> 00:01:52.367

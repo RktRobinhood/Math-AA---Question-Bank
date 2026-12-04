@@ -1483,6 +1483,11 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  assert.equal(JSON.stringify(M.turningPoints(state.q).map(q=>q.type)),'["max","min"]');
  assert.equal(M.turningPoints(M.parse('x^3')).length,0);
  assert.equal(C.beats.filter(b=>!b.spoken).map(b=>b.id).join(','),'C06-05');
+ const peak=C.beats.find(b=>b.id==='C06-09');
+ assert.equal(peak.visual,'calc-stationary-peak');
+ assert.ok(peak.lines[0][1].includes(cfg.expr));
+ assert.ok(!C.audio.clips['C06-03']&&!C.audio.clips[peak.id]);
+ assert.ok(C.audio.clips['C06-06']&&C.audio.clips['C06-07']);
  const codes=catalogue.find(c=>c.id==='C06').codes;
  assert.equal(codes['aa-sl'].join(','),'5.7,5.8');assert.equal(codes['ai-sl'],'5.6');
 }
