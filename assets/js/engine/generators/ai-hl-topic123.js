@@ -1056,6 +1056,32 @@
         P("Which statement about the graph is true?", 1, ans.choice(rng, { text: T[kind], value: kind }, ["circuit", "trail", "neither"].filter((k) => k !== kind).map((k) => ({ text: T[k], value: k, why: why[k] }))), [
           kind === "circuit" ? "The graph is connected and every vertex has even degree, so it has an Eulerian circuit." : kind === "trail" ? `Exactly two vertices have odd degree, so there is an Eulerian trail from one of them to the other, but no Eulerian circuit.` : `More than two vertices have odd degree, so no walk can use every edge exactly once.`])] };
     } });
+  reg({ ...GA, unknown:"add-one-edge-route-tests", levels:[4], skills:["AI-AHL3.16.eulerian"], title:"How adding one edge changes two different routes",
+    build({rng}) {
+      const label=rng.shuffle([0,1,2,3,4,5]), [c,a,b,d,e,f]=label;
+      const coords=[[3.5,1.8],[0,3.8],[0,0],[6.4,3.8],[8.1,1.8],[6.4,0]], pos=Array(6);
+      label.forEach((v,i)=>{pos[v]=coords[i];});
+      const E0=[[c,a],[a,b],[b,c],[c,d],[d,e],[e,f],[f,c]];
+      const x=rng.pick([a,b]), y=rng.pick([d,e,f]), good=y!==e;
+      const chosen=[x,y], notX=x===a?b:a;
+      const cyc=[c,notX,x,y,e,y===d?f:d,c].map(v=>VN[v]).join("–");
+      return { params:{chosen}, graph:netFig({pos},E0), stem:`The diagram shows six stations in a connected network. A planner proposes adding a single direct edge from ${vx(x)} to ${vx(y)}.`, parts:[
+        P("Which statement is true of the network before the new edge is added?",2,ans.choice(rng,{text:"Eulerian circuit, but no Hamiltonian cycle",value:"euler-only"},[
+          {text:"Both an Eulerian circuit and a Hamiltonian cycle",value:"both",why:"Even degrees guarantee an Eulerian circuit, not a Hamiltonian cycle."},
+          {text:"Hamiltonian cycle, but no Eulerian circuit",value:"ham-only",why:"The degrees are all even. Check which station a cycle must revisit."},
+          {text:"Neither kind of route",value:"neither",why:"The graph is connected and every degree is even."}
+        ]),[`All degrees are even, so there is an Eulerian circuit. Removing ${vx(c)} leaves two disconnected groups, so a cycle through all stations would have to revisit that station before returning to its start.`]),
+        P("After the proposed edge is added, how many vertices have odd degree?",1,ans.int(2),[`Only the two ends of ${ed(chosen)} gain an edge. their degrees change from $2$ to $3$, giving two odd degrees and no Eulerian circuit.`]),
+        P("Does adding that edge give a Hamiltonian cycle?",2,ans.choice(rng,{text:good?"Yes: a cycle can use the new edge to visit both groups":"No: a station would still have to be skipped or repeated",value:good?"yes":"no"},[
+          {text:good?"No: the route must still repeat the common station":"Yes: any edge joining the two groups is enough",value:good?"no":"yes",why:good?"The new edge lets the route leave one group without repeating the shared vertex.":"One endpoint of the added edge has to be an end of the remaining path through its group."},
+          {text:"It depends on which station the cycle starts at",value:"start",why:"A cycle can be named from any of its stations. Changing the start does not make a cycle exist."}
+        ]),[good?`For example, the cycle ${cyc} visits every station once before returning to its start.`:`With ${vx(c)} removed, the right-hand group is a path with ends ${vx(d)} and ${vx(f)}. A cycle using the proposed edge through the middle station ${vx(e)} cannot include both ends without repeating a station.`]),
+        P("Starting from the original network, how many different single edges could be added to create a Hamiltonian cycle?",2,ans.int(4,{misconceptions:[{value:6,text:"Only endpoints of each group’s path work, not the middle station."}]}),[
+          `The new edge must connect the two different groups left when ${vx(c)} is removed. It must join an end of one remaining path to an end of the other.`,
+          `The two options in the smaller group are ${vx(a)} and ${vx(b)}; the two in the larger group are ${vx(d)} and ${vx(f)}. There are $2 \\times 2=4$ possible edges.`])
+        ]};
+    }
+  });
   const wSit = (rng) => { const s = net(rng, 8); return { ...s, w: rng.sample([...Array(27).keys()].map((i) => i + 3), s.edges.length) }; };
   const kruskal = (n, edges, w) => { const p = [...Array(n).keys()], f = (x) => (p[x] === x ? x : (p[x] = f(p[x]))), steps = []; let count = 0;
     for (const i of edges.map((_, k) => k).sort((a, b) => w[a] - w[b])) { if (count === n - 1) break; const [a, b] = edges[i]; if (f(a) !== f(b)) { p[f(a)] = f(b); steps.push({ i, add: true }); count++; } else steps.push({ i, add: false }); } return steps; };
