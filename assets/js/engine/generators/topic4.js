@@ -224,6 +224,59 @@
         P(`Find $\\mathrm{P}(Y > ${num(x)})$.`, 3, ans.sf(above), [`$Y \\sim \\mathrm{N}(${num(mu)},\\, ${num(sigma)}^{2})$`, "Use the normal distribution function on a calculator.", `$\\mathrm{P}(Y > ${num(x)}) = ${sf(above)}$`])] };
     } });
 
+  // R21-B: exact reported moments can yield a plausible p but an impossible trial count.
+  const momentPairs = [];
+  for (let mu = 3; mu <= 14; mu++) {
+    for (let v = 3 * mu; v <= 7 * mu; v++) {
+      if ((10 * mu * mu) % (10 * mu - v)) continue;
+      for (const step of [-3, -2, -1, 1, 2, 3]) {
+        const w = v + step, den = 10 * mu - w;
+        if (w >= 2 * mu && w <= 8 * mu && (10 * mu * mu) % den) {
+          const n = 10 * mu * mu / den;
+          if (Math.abs(n - Math.round(n)) >= 0.13) momentPairs.push([mu, v, w]);
+        }
+      }
+    }
+  }
+  reg({ ...BIN, representation: "equation", unknown: "check-if-exact-moments-are-binomial", levels: [3], calculator: false,
+    notFor: ["ai-sl", "ai-hl"], skills: ["SL4.8.mean-variance", "SL4.8.find-n-or-p", "SL4.8.identify"],
+    title: "Spot exact moments that cannot come from a binomial model",
+    build({ rng }) {
+      const [mu, valid, invalid] = rng.pick(momentPairs);
+      const [v, w] = rng.bool() ? [valid, invalid] : [invalid, valid];
+      const den = (u) => 10 * mu - u, nNum = 10 * mu * mu;
+      const nShow = (u) => frac(nNum, den(u)), pShow = (u) => frac(den(u), 10 * mu);
+      const nAns = (u) => ans.frac(nNum, den(u));
+      const pAns = (u) => ans.frac(den(u), 10 * mu);
+      const only = v === valid ? "first" : "second";
+      const names = { first: "Only the first report is possible.", second: "Only the second report is possible.", both: "Both reports are possible.", neither: "Neither report is possible." };
+      return {
+        params: { mu, v, w },
+        stem: `Two reports claim to describe binomial distributions with the same exact mean $${mu}$. The first report gives exact variance $${num(v / 10)}$ and the second gives exact variance $${num(w / 10)}$. The two distributions may have different parameters $n$ and $p$.`,
+        parts: [
+          P("Find the exact value of $p$ required by the first report.", 2, pAns(v), [
+            `For a binomial variable, the mean is $np$ and the variance is $np(1-p)$.`,
+            `Divide the variance by the mean: $1-p=\\dfrac{${num(v / 10)}}{${mu}}$, so $p=${pShow(v)}$.`,
+          ]),
+          P("Find the exact value of $n$ implied by the first report, even if it is not a valid number of trials.", 1, nAns(v), [
+            `Use $np=${mu}$, so $n=\\dfrac{${mu}}{p}=${mu}\\div ${pShow(v)}=${nShow(v)}$.`,
+          ]),
+          P("Find the exact value of $p$ required by the second report.", 1, pAns(w), [
+            `The variance-to-mean ratio gives $1-p=\\dfrac{${num(w / 10)}}{${mu}}$, so $p=${pShow(w)}$.`,
+          ]),
+          P("Find the exact value of $n$ implied by the second report.", 1, nAns(w), [
+            `The mean is unchanged, so $n=\\dfrac{${mu}}{p}=${mu}\\div ${pShow(w)}=${nShow(w)}$.`,
+          ]),
+          P("Which report can describe a binomial distribution?", 1, ans.choice(rng, { text: names[only], value: only },
+            Object.keys(names).filter(k => k !== only).map(k => ({ text: names[k], value: k, why: "Having a valid probability is not enough. The implied number of trials has to be a positive integer without rounding." })), 4), [
+            `Both $p$ values are between $0$ and $1$. Only the ${only} report gives a whole number of trials: $n=${nShow(valid)}$.`,
+            `The other would need $n=${nShow(invalid)}$ trials, which is not an integer. Rounding the count would change at least one of the reported exact moments.`,
+          ]),
+        ],
+      };
+    },
+  });
+
   // ======================= 4.9 and 4.12 normal distribution =======================
   reg({ type: "t4-normal-probability", syllabus: ["4.9"], representation: "words", format: "value", unknown: "prob-between", levels: [2], calculator: true,
     skills: ["SL4.9.normal-probability"], title: "Normal probabilities with technology", source: "normal-dist/B",
