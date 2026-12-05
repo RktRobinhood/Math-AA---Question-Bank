@@ -36,7 +36,8 @@
       "unknowns": [
         { "id": "equivalent", "asked": "the ratio of theta equal to a ratio of pi - theta, pi + theta, -theta, pi/2 - theta, pi/2 + theta or 2 pi - theta", "level": 1 },
         { "id": "related-values", "asked": "four related values from the sine and cosine of an angle", "level": 2 },
-        { "id": "simplify-evaluate", "asked": "the simplified form of a sum of two related ratios and its exact value", "level": 3 } ],
+        { "id": "simplify-evaluate", "asked": "the simplified form of a sum of two related ratios and its exact value", "level": 3 },
+        {"id": "centres-of-a-two-harmonic-graph", "asked": "prove and exhaust the symmetry centres, rejecting an extra point at the centre height", "level": 5, "exam": false, "reps": ["equation"], "skills": ["AHL3.11.symmetry-relations", "AHL2.14.odd-even-test"]} ],
       "representations": [ { "rep": "equation" } ],
       "misconceptions": [ { "text": "Getting the sign wrong" }, { "text": "Changing the function when the relation keeps it, or keeping it when the relation changes it" } ] },
     { "id": "t3-ahl-vector-basics", "topic": 3, "source": "extension", "kind": "skill", "name": "Vectors: displacement, magnitude and parallel vectors", "syllabus": ["3.12"],
