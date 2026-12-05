@@ -1,13 +1,16 @@
 window.QB_EXPLAINERS.lessons.P20={
   "title": "Angles on intersecting and parallel lines",
-  "duration": 155,
+  "duration": 149.6,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p13/",
     "clips": {
       "P20-01": "P13-01.mp3",
-      "P20-02": "P13-02.mp3"
+      "P20-02": "P13-02.mp3",
+      "P20-03": "P20-03.mp3",
+      "P20-05": "P20-05.mp3",
+      "P20-06": "P20-06.mp3"
     }
   },
   "beats": [
@@ -44,8 +47,8 @@ window.QB_EXPLAINERS.lessons.P20={
     },
     {
       "id": "P20-02",
-      "at": 24,
-      "voiceEnd": 51.8,
+      "at": 23.8,
+      "voiceEnd": 51.6,
       "name": "Follow the transversal",
       "heading": "Parallel lines give a reason.",
       "mark": "PARALLEL LINES",
@@ -75,8 +78,8 @@ window.QB_EXPLAINERS.lessons.P20={
     },
     {
       "id": "P20-03",
-      "at": 56,
-      "voiceEnd": 72,
+      "at": 55.1,
+      "voiceEnd": 67.9,
       "name": "Your turn: stay on the same side",
       "heading": "Find the angle marked x.",
       "mark": "YOUR TURN",
@@ -90,7 +93,7 @@ window.QB_EXPLAINERS.lessons.P20={
       ],
       "write": [
         [
-          2,
+          3,
           5
         ]
       ],
@@ -98,8 +101,8 @@ window.QB_EXPLAINERS.lessons.P20={
     },
     {
       "id": "P20-04",
-      "at": 76,
-      "voiceEnd": 76,
+      "at": 74.6,
+      "voiceEnd": 74.6,
       "name": "Think",
       "heading": "Compare the positions of the two angles.",
       "mark": "PAUSE & SOLVE",
@@ -123,8 +126,8 @@ window.QB_EXPLAINERS.lessons.P20={
     },
     {
       "id": "P20-05",
-      "at": 112,
-      "voiceEnd": 132,
+      "at": 110.6,
+      "voiceEnd": 123.6,
       "name": "Use co-interior angles",
       "heading": "Same side means they add to 180 degrees.",
       "mark": "SOLUTION",
@@ -142,11 +145,11 @@ window.QB_EXPLAINERS.lessons.P20={
       ],
       "write": [
         [
-          2,
-          5
+          6.7,
+          2.7
         ],
         [
-          8,
+          9.4,
           5
         ]
       ],
@@ -154,8 +157,8 @@ window.QB_EXPLAINERS.lessons.P20={
     },
     {
       "id": "P20-06",
-      "at": 135,
-      "voiceEnd": 150,
+      "at": 130.1,
+      "voiceEnd": 143.9,
       "name": "Name the relationship",
       "heading": "Mark first, then match the angles.",
       "mark": "KEEP THIS",
@@ -169,7 +172,7 @@ window.QB_EXPLAINERS.lessons.P20={
       ],
       "write": [
         [
-          2,
+          5,
           5
         ]
       ],

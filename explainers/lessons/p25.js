@@ -1,20 +1,23 @@
 window.QB_EXPLAINERS.lessons.P25={
   "title": "Perimeter and area of flat shapes",
-  "duration": 163,
+  "duration": 145.8,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p15/",
     "clips": {
+      "P25-01": "P25-01.mp3",
       "P25-02": "P15-02.mp3",
-      "P25-03": "P15-03.mp3"
+      "P25-03": "P15-03.mp3",
+      "P25-04": "P25-04.mp3",
+      "P25-06": "P25-06.mp3"
     }
   },
   "beats": [
     {
       "id": "P25-01",
       "at": 0,
-      "voiceEnd": 15,
+      "voiceEnd": 10.9,
       "name": "Around the edge or inside it?",
       "heading": "Tape and paper measure different things.",
       "mark": "MEASUREMENT",
@@ -31,10 +34,10 @@ window.QB_EXPLAINERS.lessons.P25={
       "write": [
         [
           2.5,
-          5
+          2
         ],
         [
-          8,
+          4.5,
           6
         ]
       ],
@@ -42,8 +45,8 @@ window.QB_EXPLAINERS.lessons.P25={
     },
     {
       "id": "P25-02",
-      "at": 18,
-      "voiceEnd": 39.7,
+      "at": 14.4,
+      "voiceEnd": 36.1,
       "name": "Use perpendicular height",
       "heading": "Height is not the sloping side.",
       "mark": "STRAIGHT-EDGED AREAS",
@@ -81,8 +84,8 @@ window.QB_EXPLAINERS.lessons.P25={
     },
     {
       "id": "P25-03",
-      "at": 44,
-      "voiceEnd": 64.4,
+      "at": 39.6,
+      "voiceEnd": 60,
       "name": "Measure a circular lid",
       "heading": "Radius is half the diameter.",
       "mark": "CIRCLE",
@@ -112,8 +115,8 @@ window.QB_EXPLAINERS.lessons.P25={
     },
     {
       "id": "P25-04",
-      "at": 68,
-      "voiceEnd": 86,
+      "at": 63.5,
+      "voiceEnd": 78.3,
       "name": "Your turn: tape and paper for a sign",
       "heading": "Which lengths count for each job?",
       "mark": "YOUR TURN",
@@ -130,10 +133,10 @@ window.QB_EXPLAINERS.lessons.P25={
       "write": [
         [
           2.5,
-          6
+          2.9
         ],
         [
-          10,
+          5.4,
           6
         ]
       ],
@@ -143,8 +146,8 @@ window.QB_EXPLAINERS.lessons.P25={
     },
     {
       "id": "P25-05",
-      "at": 91,
-      "voiceEnd": 91,
+      "at": 83,
+      "voiceEnd": 83,
       "name": "Think",
       "heading": "Add the outside lengths for the tape.",
       "mark": "PAUSE & SOLVE",
@@ -176,8 +179,8 @@ window.QB_EXPLAINERS.lessons.P25={
     },
     {
       "id": "P25-06",
-      "at": 128,
-      "voiceEnd": 151,
+      "at": 120,
+      "voiceEnd": 142.3,
       "name": "Find both measurements",
       "heading": "The boundary and the face need different lengths.",
       "mark": "SOLUTION",
@@ -197,7 +200,7 @@ window.QB_EXPLAINERS.lessons.P25={
           6
         ],
         [
-          10,
+          8.7,
           6
         ]
       ],

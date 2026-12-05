@@ -1,10 +1,10 @@
 window.QB_EXPLAINERS.lessons.C27={
  "title": "Coupled differential equations and phase portraits",
- "duration": 274.5,
+ "duration": 274.2,
  "board": "pen",
  "calculatorTry": { "label": "Try these Euler steps on the TI-Nspire", "path": "../calculator-skills/coupled-euler/index.html?mode=try&course=ai-hl&a=1&b=-2&c=2&d=1&x0=1&y0=0&h=0.1" },
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/c27/",
   "clips": {
    "C27-01": "C27-01.mp3",
@@ -13,6 +13,7 @@ window.QB_EXPLAINERS.lessons.C27={
    "C27-04": "C27-04.mp3",
    "C27-05": "C27-05.mp3",
    "C27-07": "C27-07.mp3",
+   "C27-10": "C27-10.mp3",
    "C27-09": "C27-09.mp3"
   }
  },
@@ -221,7 +222,7 @@ window.QB_EXPLAINERS.lessons.C27={
   {
    "id": "C27-10",
    "at": 216.2,
-   "voiceEnd": 245,
+   "voiceEnd": 241.1,
    "name": "Euler steps on the opening spiral",
    "heading": "Both slopes use the old pair",
    "mark": "NUMERICAL CHECK",
@@ -242,15 +243,15 @@ window.QB_EXPLAINERS.lessons.C27={
    ],
    "write": [
     [
-     5,
-     7
+     6.8,
+     4.5
     ],
     [
-     13,
-     7
+     11.3,
+     5
     ],
     [
-     23,
+     16.3,
      6
     ]
    ],
@@ -259,8 +260,8 @@ window.QB_EXPLAINERS.lessons.C27={
   },
   {
    "id": "C27-09",
-   "at": 250,
-   "voiceEnd": 265.2,
+   "at": 249.7,
+   "voiceEnd": 264.9,
    "name": "Recap: find, classify, check",
    "heading": "A phase portrait is not a time graph",
    "mark": "RECAP",

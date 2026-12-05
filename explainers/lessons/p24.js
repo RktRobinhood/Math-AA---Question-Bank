@@ -1,20 +1,23 @@
 window.QB_EXPLAINERS.lessons.P24={
   "title": "Rearranging formulas: make a letter the subject",
-  "duration": 166,
+  "duration": 150.6,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p09/",
     "clips": {
+      "P24-01": "P24-01.mp3",
       "P24-02": "P09-04.mp3",
-      "P24-03": "P09-05.mp3"
+      "P24-03": "P09-05.mp3",
+      "P24-04": "P24-04.mp3",
+      "P24-06": "P24-06.mp3"
     }
   },
   "beats": [
     {
       "id": "P24-01",
       "at": 0,
-      "voiceEnd": 14,
+      "voiceEnd": 10.5,
       "name": "Make the unknown the output",
       "heading": "Which letter do you want on its own?",
       "mark": "CHANGE THE SUBJECT",
@@ -31,10 +34,10 @@ window.QB_EXPLAINERS.lessons.P24={
       "write": [
         [
           2.5,
-          6
+          4.7
         ],
         [
-          8.8,
+          7.2,
           6
         ]
       ],
@@ -42,8 +45,8 @@ window.QB_EXPLAINERS.lessons.P24={
     },
     {
       "id": "P24-02",
-      "at": 18,
-      "voiceEnd": 33.8,
+      "at": 16.7,
+      "voiceEnd": 32.5,
       "name": "Change the subject of a formula",
       "heading": "Treat the other letters as known.",
       "mark": "REARRANGE",
@@ -79,8 +82,8 @@ window.QB_EXPLAINERS.lessons.P24={
     },
     {
       "id": "P24-03",
-      "at": 46,
-      "voiceEnd": 65.8,
+      "at": 43.1,
+      "voiceEnd": 62.9,
       "name": "Collect the target letter when it appears twice",
       "heading": "Make one factor out of the x terms.",
       "mark": "REARRANGE",
@@ -124,8 +127,8 @@ window.QB_EXPLAINERS.lessons.P24={
     },
     {
       "id": "P24-04",
-      "at": 77,
-      "voiceEnd": 93,
+      "at": 73.3,
+      "voiceEnd": 84.7,
       "name": "Your turn: collect the repeated letter",
       "heading": "Make u the subject.",
       "mark": "YOUR TURN",
@@ -142,10 +145,10 @@ window.QB_EXPLAINERS.lessons.P24={
       "write": [
         [
           2.5,
-          6
+          5.5
         ],
         [
-          8.8,
+          8,
           6
         ]
       ],
@@ -153,8 +156,8 @@ window.QB_EXPLAINERS.lessons.P24={
     },
     {
       "id": "P24-05",
-      "at": 97,
-      "voiceEnd": 97,
+      "at": 90.8,
+      "voiceEnd": 90.8,
       "name": "Think",
       "heading": "Collect both terms that contain u.",
       "mark": "PAUSE & SOLVE",
@@ -176,8 +179,8 @@ window.QB_EXPLAINERS.lessons.P24={
     },
     {
       "id": "P24-06",
-      "at": 133,
-      "voiceEnd": 160,
+      "at": 126.8,
+      "voiceEnd": 147.1,
       "name": "Factor, divide and check",
       "heading": "The restriction comes from the coefficient of u.",
       "mark": "SOLUTION",
@@ -198,14 +201,14 @@ window.QB_EXPLAINERS.lessons.P24={
       "write": [
         [
           2.5,
-          6
+          2.4
         ],
         [
-          8.8,
-          6
+          4.9,
+          2.4
         ],
         [
-          15.1,
+          7.3,
           6
         ]
       ],

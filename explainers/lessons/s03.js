@@ -1,15 +1,19 @@
 window.QB_EXPLAINERS.lessons.S03={
  "title": "What centre and spread tell you",
- "duration": 310,
+ "duration": 296.1,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/s03/",
   "clips": {
+   "S03-09": "S03-09.mp3",
    "S03-02": "S03-02.mp3",
    "S03-04": "S03-04.mp3",
    "S03-06": "S03-06.mp3",
-   "S03-07": "S03-07.mp3"
+   "S03-07": "S03-07.mp3",
+   "S03-10": "S03-10.mp3",
+   "S03-11": "S03-11.mp3",
+   "S03-12": "S03-12.mp3"
   }
  },
  "calculator": {
@@ -111,7 +115,7 @@ window.QB_EXPLAINERS.lessons.S03={
   {
    "id": "S03-09",
    "at": 0,
-   "voiceEnd": 20,
+   "voiceEnd": 18.7,
    "name": "Same average, different season",
    "heading": "Which season was more consistent?",
    "mark": "HOOK",
@@ -124,7 +128,7 @@ window.QB_EXPLAINERS.lessons.S03={
    ],
    "write": [
     [
-     5,
+     4.5,
      9
     ]
    ],
@@ -133,8 +137,8 @@ window.QB_EXPLAINERS.lessons.S03={
   },
   {
    "id": "S03-02",
-   "at": 27.5,
-   "voiceEnd": 65.6,
+   "at": 24.5,
+   "voiceEnd": 62.6,
    "name": "Name the centre and the spread",
    "heading": "What does each statistic measure?",
    "mark": "METHOD",
@@ -178,8 +182,8 @@ window.QB_EXPLAINERS.lessons.S03={
   },
   {
    "id": "S03-04",
-   "at": 81.7,
-   "voiceEnd": 96,
+   "at": 78.7,
+   "voiceEnd": 93,
    "name": "Your turn: find the median and mean",
    "heading": "Twenty matches: how many goals?",
    "mark": "YOUR TURN",
@@ -207,8 +211,8 @@ window.QB_EXPLAINERS.lessons.S03={
   },
   {
    "id": "S03-05",
-   "at": 100.5,
-   "voiceEnd": 100.5,
+   "at": 97.5,
+   "voiceEnd": 97.5,
    "name": "Think",
    "heading": "Find the two middle observations.",
    "mark": "PAUSE & SOLVE",
@@ -248,8 +252,8 @@ window.QB_EXPLAINERS.lessons.S03={
   },
   {
    "id": "S03-06",
-   "at": 145.5,
-   "voiceEnd": 179.6,
+   "at": 142.5,
+   "voiceEnd": 176.6,
    "name": "Use position for median, frequency for mean",
    "heading": "The middle straddles two goal counts.",
    "mark": "SOLUTION",
@@ -287,8 +291,8 @@ window.QB_EXPLAINERS.lessons.S03={
   },
   {
    "id": "S03-07",
-   "at": 183.1,
-   "voiceEnd": 214.3,
+   "at": 180.1,
+   "voiceEnd": 211.3,
    "name": "Run TI-Nspire One-Variable Statistics",
    "heading": "Tell the calculator how often each value occurs.",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -309,8 +313,8 @@ window.QB_EXPLAINERS.lessons.S03={
   },
   {
    "id": "S03-10",
-   "at": 217.8,
-   "voiceEnd": 241.8,
+   "at": 214.8,
+   "voiceEnd": 238.5,
    "name": "Choose the population output",
    "heading": "These are all 20 matches.",
    "mark": "READ THE RESULTS",
@@ -327,19 +331,19 @@ window.QB_EXPLAINERS.lessons.S03={
    ],
    "write": [
     [
-     3,
+     4.2,
      12
     ],
     [
-     16,
+     19.8,
      8
     ]
    ]
   },
   {
    "id": "S03-11",
-   "at": 250,
-   "voiceEnd": 273.5,
+   "at": 246.1,
+   "voiceEnd": 265.7,
    "name": "When a score table only gives groups",
    "heading": "Use a midpoint, but call it an estimate.",
    "mark": "GROUPED DATA",
@@ -356,19 +360,19 @@ window.QB_EXPLAINERS.lessons.S03={
    ],
    "write": [
     [
-     3,
-     10
+     4.5,
+     7
     ],
     [
-     14,
+     11.5,
      11
     ]
    ]
   },
   {
    "id": "S03-12",
-   "at": 282,
-   "voiceEnd": 302,
+   "at": 272.1,
+   "voiceEnd": 292.6,
    "name": "Which season was more consistent?",
    "heading": "The spread answers the opening question.",
    "mark": "KEEP THIS",
@@ -381,7 +385,7 @@ window.QB_EXPLAINERS.lessons.S03={
    ],
    "write": [
     [
-     7,
+     4.2,
      10
     ]
    ],

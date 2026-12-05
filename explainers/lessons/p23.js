@@ -1,22 +1,24 @@
 window.QB_EXPLAINERS.lessons.P23={
   "title": "Rationalising denominators (HL extension)",
-  "duration": 190,
+  "duration": 164.5,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p05/",
     "clips": {
+      "P23-01": "P23-01.mp3",
       "P23-02": "P05-07.mp3",
       "P23-03": "P05-08.mp3",
       "P23-04": "P05-09.mp3",
-      "P23-05": "P05-10.mp3"
+      "P23-05": "P05-10.mp3",
+      "P23-07": "P23-07.mp3"
     }
   },
   "beats": [
     {
       "id": "P23-01",
       "at": 0,
-      "voiceEnd": 14,
+      "voiceEnd": 9.6,
       "name": "Keep the value, change the form",
       "heading": "Can the denominator be rational?",
       "mark": "HL EXTENSION",
@@ -36,8 +38,8 @@ window.QB_EXPLAINERS.lessons.P23={
     },
     {
       "id": "P23-02",
-      "at": 18,
-      "voiceEnd": 39.3,
+      "at": 13.1,
+      "voiceEnd": 34.4,
       "name": "One-term denominator",
       "heading": "Multiply by a useful form of one.",
       "mark": "HL PRIOR LEARNING",
@@ -65,8 +67,8 @@ window.QB_EXPLAINERS.lessons.P23={
     },
     {
       "id": "P23-03",
-      "at": 46,
-      "voiceEnd": 67.4,
+      "at": 40.6,
+      "voiceEnd": 62,
       "name": "Conjugate product",
       "heading": "Use the opposite sign to cancel the middle terms.",
       "mark": "HL PRIOR LEARNING",
@@ -102,8 +104,8 @@ window.QB_EXPLAINERS.lessons.P23={
     },
     {
       "id": "P23-04",
-      "at": 75,
-      "voiceEnd": 91.8,
+      "at": 68.2,
+      "voiceEnd": 85,
       "name": "Two-term denominator",
       "heading": "Use the same factor on top and bottom.",
       "mark": "HL WORKED EXAMPLE",
@@ -131,8 +133,8 @@ window.QB_EXPLAINERS.lessons.P23={
     },
     {
       "id": "P23-05",
-      "at": 97,
-      "voiceEnd": 110.6,
+      "at": 88.5,
+      "voiceEnd": 102.1,
       "name": "Your turn: choose the conjugate",
       "heading": "Predict which sign goes on top.",
       "mark": "YOUR TURN",
@@ -160,8 +162,8 @@ window.QB_EXPLAINERS.lessons.P23={
     },
     {
       "id": "P23-06",
-      "at": 116,
-      "voiceEnd": 116,
+      "at": 106,
+      "voiceEnd": 106,
       "name": "Think",
       "heading": "Which factor cancels the middle terms?",
       "mark": "PAUSE & SOLVE",
@@ -195,8 +197,8 @@ window.QB_EXPLAINERS.lessons.P23={
     },
     {
       "id": "P23-07",
-      "at": 152,
-      "voiceEnd": 177,
+      "at": 142,
+      "voiceEnd": 161,
       "name": "Multiply both parts by the same factor",
       "heading": "The middle terms cancel.",
       "mark": "SOLUTION",
@@ -213,10 +215,10 @@ window.QB_EXPLAINERS.lessons.P23={
       "write": [
         [
           2.5,
-          6
+          4.6
         ],
         [
-          10,
+          7.1,
           6
         ]
       ],

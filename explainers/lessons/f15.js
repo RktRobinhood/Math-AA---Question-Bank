@@ -1,13 +1,17 @@
 window.QB_EXPLAINERS.lessons.F15={
  "title": "Odd, even and periodic functions",
- "duration": 210,
+ "duration": 181.9,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/f15/",
   "clips": {
    "F15-01": "F15-01.mp3",
-   "F15-03": "F15-03.mp3"
+   "F15-08": "F15-08.mp3",
+   "F15-03": "F15-03.mp3",
+   "F15-09": "F15-09.mp3",
+   "F15-11": "F15-11.mp3",
+   "F15-12": "F15-12.mp3"
   }
  },
  "beats": [
@@ -27,7 +31,7 @@ window.QB_EXPLAINERS.lessons.F15={
   {
    "id": "F15-08",
    "at": 19.5,
-   "voiceEnd": 50,
+   "voiceEnd": 39.2,
    "name": "Test a mirror and a half-turn",
    "heading": "Replace x with −x.",
    "mark": "METHOD",
@@ -47,15 +51,15 @@ window.QB_EXPLAINERS.lessons.F15={
    ],
    "write": [
     [
-     2,
-     6
+     2.5,
+     3.6
     ],
     [
-     8,
-     7
+     6.1,
+     4.5
     ],
     [
-     15,
+     10.6,
      9
     ]
    ],
@@ -63,8 +67,8 @@ window.QB_EXPLAINERS.lessons.F15={
   },
   {
    "id": "F15-03",
-   "at": 60.2,
-   "voiceEnd": 91.1,
+   "at": 42.7,
+   "voiceEnd": 73.6,
    "name": "Prove that a function is odd",
    "heading": "Replace every x with −x.",
    "mark": "WORKED EXAMPLE",
@@ -102,8 +106,8 @@ window.QB_EXPLAINERS.lessons.F15={
   },
   {
    "id": "F15-09",
-   "at": 99,
-   "voiceEnd": 120.5,
+   "at": 77.1,
+   "voiceEnd": 94.7,
    "name": "Your turn: a reflection and a horizontal shift",
    "heading": "Is it even? When does it repeat?",
    "mark": "YOUR TURN",
@@ -119,11 +123,11 @@ window.QB_EXPLAINERS.lessons.F15={
    ],
    "write": [
     [
-     1.5,
-     6
+     2.5,
+     3.6
     ],
     [
-     7.5,
+     6.1,
      8
     ]
    ],
@@ -131,8 +135,8 @@ window.QB_EXPLAINERS.lessons.F15={
   },
   {
    "id": "F15-10",
-   "at": 124,
-   "voiceEnd": 124,
+   "at": 98.2,
+   "voiceEnd": 98.2,
    "name": "Think",
    "heading": "Start with the input inside cosine.",
    "mark": "PAUSE & SOLVE",
@@ -164,8 +168,8 @@ window.QB_EXPLAINERS.lessons.F15={
    "id": "F15-11",
    "visual": "symmetry-period",
    "diagramEnd": 21,
-   "at": 161,
-   "voiceEnd": 187,
+   "at": 135.2,
+   "voiceEnd": 157.2,
    "name": "Reveal the parity and the period",
    "heading": "Two different symmetries.",
    "mark": "SOLUTION",
@@ -185,15 +189,15 @@ window.QB_EXPLAINERS.lessons.F15={
    ],
    "write": [
     [
-     2,
+     2.5,
      7
     ],
     [
-     9,
+     9.5,
      6
     ],
     [
-     15,
+     17.9,
      8
     ]
    ],
@@ -201,8 +205,8 @@ window.QB_EXPLAINERS.lessons.F15={
   },
   {
    "id": "F15-12",
-   "at": 192,
-   "voiceEnd": 205.5,
+   "at": 164.6,
+   "voiceEnd": 178.4,
    "name": "Recap",
    "heading": "Reflect, rotate or repeat?",
    "mark": "KEEP THIS",
@@ -218,11 +222,11 @@ window.QB_EXPLAINERS.lessons.F15={
    ],
    "write": [
     [
-     1.2,
-     6
+     2.5,
+     3.6
     ],
     [
-     7.2,
+     6.1,
      6
     ]
    ],

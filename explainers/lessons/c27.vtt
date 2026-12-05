@@ -105,41 +105,41 @@ C27-07-5
 the t.
 
 C27-10-1
-00:03:36.200 --> 00:03:41.000
+00:03:36.200 --> 00:03:40.350
 Back to the spiral. From one, zero, both slopes come from the
 
 C27-10-2
-00:03:41.000 --> 00:03:45.800
+00:03:40.350 --> 00:03:44.500
 same point: one and two. With a step of point one, we
 
 C27-10-3
-00:03:45.800 --> 00:03:50.600
+00:03:44.500 --> 00:03:48.650
 land at one point one, point two. If we use the new
 
 C27-10-4
-00:03:50.600 --> 00:03:55.400
+00:03:48.650 --> 00:03:52.800
 x too early, we get point two two instead. Now use the
 
 C27-10-5
-00:03:55.400 --> 00:04:00.200
+00:03:52.800 --> 00:03:56.950
 whole new pair for slopes point seven and two point four. The
 
 C27-10-6
-00:04:00.200 --> 00:04:05.000
+00:03:56.950 --> 00:04:01.100
 next point is one point one seven, point four four.
 
 C27-09-1
-00:04:10.000 --> 00:04:13.800
+00:04:09.700 --> 00:04:13.500
 Set both rates to zero to find equilibria. Use eigenvalues for stability.
 
 C27-09-2
-00:04:13.800 --> 00:04:17.600
+00:04:13.500 --> 00:04:17.300
 Use a test arrow to check rotation or follow the eigenvectors for
 
 C27-09-3
-00:04:17.600 --> 00:04:21.400
+00:04:17.300 --> 00:04:21.100
 the special directions. When stepping numerically, update both coordinates from the same
 
 C27-09-4
-00:04:21.400 --> 00:04:25.200
+00:04:21.100 --> 00:04:24.900
 old state.

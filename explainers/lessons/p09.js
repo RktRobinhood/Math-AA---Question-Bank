@@ -1,16 +1,17 @@
 window.QB_EXPLAINERS.lessons.P09={
   "title": "Linear equations and inequalities",
-  "duration": 179,
+  "duration": 171.5,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p09/",
     "clips": {
       "P09-01": "P09-01.mp3",
       "P09-02": "P09-02.mp3",
       "P09-03": "P09-03.mp3",
       "P09-06": "P09-06.mp3",
-      "P09-08": "P09-08.mp3"
+      "P09-08": "P09-08.mp3",
+      "P09-10": "P09-10.mp3"
     }
   },
   "beats": [
@@ -121,8 +122,8 @@ window.QB_EXPLAINERS.lessons.P09={
     },
     {
       "id": "P09-06",
-      "at": 76.9,
-      "voiceEnd": 87.4,
+      "at": 73.5,
+      "voiceEnd": 84,
       "name": "Your turn: solve and sketch the interval",
       "heading": "Check the sign just before you divide.",
       "mark": "YOUR TURN",
@@ -142,8 +143,8 @@ window.QB_EXPLAINERS.lessons.P09={
     },
     {
       "id": "P09-07",
-      "at": 90.9,
-      "voiceEnd": 90.9,
+      "at": 87.5,
+      "voiceEnd": 87.5,
       "name": "Think",
       "heading": "What is the boundary value?",
       "mark": "PAUSE & SOLVE",
@@ -176,8 +177,8 @@ window.QB_EXPLAINERS.lessons.P09={
     },
     {
       "id": "P09-08",
-      "at": 127.9,
-      "voiceEnd": 145.8,
+      "at": 124.5,
+      "voiceEnd": 142.4,
       "name": "Use an open dot at four",
       "heading": "Less than means the left side.",
       "mark": "SOLUTION",
@@ -215,8 +216,8 @@ window.QB_EXPLAINERS.lessons.P09={
     },
     {
       "id": "P09-10",
-      "at": 157.4,
-      "voiceEnd": 174,
+      "at": 154,
+      "voiceEnd": 168,
       "name": "Keep both sides balanced",
       "heading": "Clear the fraction, then check the sign.",
       "mark": "KEEP THIS",
@@ -233,10 +234,10 @@ window.QB_EXPLAINERS.lessons.P09={
       "write": [
         [
           2.5,
-          6
+          3.6
         ],
         [
-          8.8,
+          6.1,
           6
         ]
       ],

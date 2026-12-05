@@ -1,14 +1,15 @@
 window.QB_EXPLAINERS.lessons.P14={
   "title": "Congruence, similarity and scale factors",
-  "duration": 222.2,
+  "duration": 224.3,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p14/",
     "clips": {
       "P14-01": "P14-01.mp3",
       "P14-02": "P14-02.mp3",
       "P14-03": "P14-03.mp3",
+      "P14-09": "P14-09.mp3",
       "P14-05": "P14-05.mp3",
       "P14-07": "P14-07.mp3",
       "P14-08": "P14-08.mp3"
@@ -111,7 +112,7 @@ window.QB_EXPLAINERS.lessons.P14={
     {
       "id": "P14-09",
       "at": 79.2,
-      "voiceEnd": 104.3,
+      "voiceEnd": 103.6,
       "name": "Carry the matching-length ratio into a box",
       "heading": "One length factor multiplies every direction.",
       "mark": "DIMENSIONAL SCALING",
@@ -133,15 +134,15 @@ window.QB_EXPLAINERS.lessons.P14={
       ],
       "write": [
         [
-          7.2,
+          5.2,
           7
         ],
         [
-          15.4,
+          15.5,
           4.2
         ],
         [
-          19.6,
+          21.7,
           7
         ]
       ],
@@ -149,8 +150,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-05",
-      "at": 109.3,
-      "voiceEnd": 127.2,
+      "at": 111.4,
+      "voiceEnd": 129.3,
       "name": "Your turn: enlarge a model crate",
       "heading": "Use the same length factor twice or three times.",
       "mark": "YOUR TURN",
@@ -180,8 +181,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-06",
-      "at": 130.7,
-      "voiceEnd": 130.7,
+      "at": 132.8,
+      "voiceEnd": 132.8,
       "name": "Think",
       "heading": "Start with the two lengths.",
       "mark": "PAUSE & SOLVE",
@@ -213,8 +214,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-07",
-      "at": 175.7,
-      "voiceEnd": 201.1,
+      "at": 177.8,
+      "voiceEnd": 203.2,
       "name": "Square for the face; cube for volume",
       "heading": "The length factor is 2.5.",
       "mark": "SOLUTION",
@@ -252,8 +253,8 @@ window.QB_EXPLAINERS.lessons.P14={
     },
     {
       "id": "P14-08",
-      "at": 204.6,
-      "voiceEnd": 218.7,
+      "at": 206.7,
+      "voiceEnd": 220.8,
       "name": "Check the matching sides and units",
       "heading": "Work out the length factor first.",
       "mark": "KEEP THIS",

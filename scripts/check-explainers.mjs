@@ -9,9 +9,9 @@ for(const f of ['explainers/catalogue.js',...Array.from(read('explainers/index.h
 const {catalogue,lessons}=env.QB_EXPLAINERS;
 const ids=new Set(),priorCodes=new Set();
 for(const [id,code,challenge,clipNames] of [
- ['P13','P4.1','P13-07',['P13-04','P13-05','P13-06','P13-08']],
- ['P20','P4.5','P20-04',['P13-01','P13-02']],
- ['P21','P4.6','P21-04',['P13-03']]
+ ['P13','P4.1','P13-07',['P13-04','P13-05','P13-06','P13-08','P13-10']],
+ ['P20','P4.5','P20-04',['P13-01','P13-02','P20-03','P20-05','P20-06']],
+ ['P21','P4.6','P21-04',['P13-03','P21-02','P21-03','P21-05','P21-06']]
 ]){
  const row=catalogue.find(r=>r.id===id), lesson=lessons[id];
  assert.equal(row.priorCode,code);
@@ -1526,7 +1526,7 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  const peak=C.beats.find(b=>b.id==='C06-09');
  assert.equal(peak.visual,'calc-stationary-peak');
  assert.ok(peak.lines[0][1].includes(cfg.expr));
- assert.ok(!C.audio.clips['C06-03']&&!C.audio.clips[peak.id]);
+ assert.ok(!C.audio.clips['C06-03']&&C.audio.clips[peak.id]);
  assert.ok(C.audio.clips['C06-06']&&C.audio.clips['C06-07']);
  const codes=catalogue.find(c=>c.id==='C06').codes;
  assert.equal(codes['aa-sl'].join(','),'5.7,5.8');assert.equal(codes['ai-sl'],'5.6');

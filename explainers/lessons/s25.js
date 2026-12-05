@@ -1,12 +1,17 @@
 window.QB_EXPLAINERS.lessons.S25={
  "title": "How scaling and shifting change data",
- "duration": 253,
+ "duration": 223.8,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/s25/",
   "clips": {
+   "S25-01": "S25-01.mp3",
    "S25-02": "S25-02.mp3",
+   "S25-03": "S25-03.mp3",
+   "S25-04": "S25-04.mp3",
+   "S25-05": "S25-05.mp3",
+   "S25-07": "S25-07.mp3",
    "S25-08": "S25-08.mp3"
   }
  },
@@ -14,7 +19,7 @@ window.QB_EXPLAINERS.lessons.S25={
   {
    "id": "S25-01",
    "at": 0,
-   "voiceEnd": 16,
+   "voiceEnd": 18.5,
    "name": "Same scores, new scale",
    "heading": "What changes when every mark is adjusted?",
    "mark": "HOOK",
@@ -31,11 +36,11 @@ window.QB_EXPLAINERS.lessons.S25={
    ],
    "write": [
     [
-     2,
-     9
+     2.5,
+     5.4
     ],
     [
-     12,
+     7.9,
      7
     ]
    ]
@@ -81,8 +86,8 @@ window.QB_EXPLAINERS.lessons.S25={
   },
   {
    "id": "S25-03",
-   "at": 68,
-   "voiceEnd": 90,
+   "at": 65.5,
+   "voiceEnd": 85.1,
    "name": "Explain why the spread changes",
    "heading": "A shift moves the mean and every score together.",
    "mark": "METHOD",
@@ -103,23 +108,23 @@ window.QB_EXPLAINERS.lessons.S25={
    ],
    "write": [
     [
-     2,
-     7
+     2.5,
+     4.2
     ],
     [
-     9,
-     9
+     6.7,
+     5.4
     ],
     [
-     18,
+     12.1,
      10
     ]
    ]
   },
   {
    "id": "S25-04",
-   "at": 101,
-   "voiceEnd": 121,
+   "at": 91.1,
+   "voiceEnd": 111.7,
    "name": "Recalculate the transformed list",
    "heading": "Check the mean and population SD.",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -132,7 +137,7 @@ window.QB_EXPLAINERS.lessons.S25={
    ],
    "write": [
     [
-     13,
+     10,
      9
     ]
    ],
@@ -140,8 +145,8 @@ window.QB_EXPLAINERS.lessons.S25={
   },
   {
    "id": "S25-05",
-   "at": 129,
-   "voiceEnd": 151,
+   "at": 115.2,
+   "voiceEnd": 135.4,
    "name": "Can the summaries tell you the sign?",
    "heading": "The order of two matched scores is the clue.",
    "mark": "YOUR TURN",
@@ -158,19 +163,19 @@ window.QB_EXPLAINERS.lessons.S25={
    ],
    "write": [
     [
-     3,
-     11
+     2.5,
+     6.6
     ],
     [
-     14,
+     9.1,
      8
     ]
    ]
   },
   {
    "id": "S25-06",
-   "at": 157,
-   "voiceEnd": 157,
+   "at": 138.9,
+   "voiceEnd": 138.9,
    "name": "Choose the rule",
    "heading": "Which formula fits both summaries and the order?",
    "mark": "PAUSE & SOLVE",
@@ -210,8 +215,8 @@ window.QB_EXPLAINERS.lessons.S25={
   },
   {
    "id": "S25-07",
-   "at": 195,
-   "voiceEnd": 221,
+   "at": 176.9,
+   "voiceEnd": 200.2,
    "name": "Use order to choose the sign",
    "heading": "Same summaries. Opposite order.",
    "mark": "SOLUTION",
@@ -232,23 +237,23 @@ window.QB_EXPLAINERS.lessons.S25={
    ],
    "write": [
     [
-     2,
-     8
+     2.5,
+     6.9
     ],
     [
-     10,
-     10
+     9.4,
+     8.7
     ],
     [
-     21,
+     18.1,
      7
     ]
    ]
   },
   {
    "id": "S25-08",
-   "at": 230,
-   "voiceEnd": 244.8,
+   "at": 205.5,
+   "voiceEnd": 220.3,
    "name": "Decide what shifts and what stretches",
    "heading": "What changes? What stays put?",
    "mark": "KEEP THIS",
@@ -280,27 +285,27 @@ window.QB_EXPLAINERS.lessons.S25={
   ],
   "replay": [
    [
-    3,
+    5.5,
     "menu"
    ],
    [
-    4,
+    5.8,
     "4"
    ],
    [
-    5,
+    6.2,
     "1"
    ],
    [
-    6,
+    6.5,
     "1"
    ],
    [
-    8,
+    7.2,
     "enter"
    ],
    [
-    11,
+    10,
     "enter"
    ]
   ],

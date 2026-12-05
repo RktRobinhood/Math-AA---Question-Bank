@@ -1,14 +1,16 @@
 window.QB_EXPLAINERS.lessons.F21={
  "title": "Restricted inverses and self-inverse functions",
- "duration": 180,
+ "duration": 173.3,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/f15/",
   "clips": {
+   "F21-01": "F21-01.mp3",
    "F21-02": "F15-04.mp3",
    "F21-04": "F15-06.mp3",
-   "F21-05": "F15-07.mp3"
+   "F21-05": "F15-07.mp3",
+   "F21-06": "F21-06.mp3"
   }
  },
  "beats": [
@@ -17,7 +19,7 @@ window.QB_EXPLAINERS.lessons.F21={
    "visual": "symmetry-restrict",
    "diagramEnd": 21,
    "at": 0,
-   "voiceEnd": 26,
+   "voiceEnd": 18.5,
    "name": "Why restrict the original domain?",
    "heading": "Which input gave zero?",
    "mark": "HOOK",
@@ -37,15 +39,15 @@ window.QB_EXPLAINERS.lessons.F21={
    ],
    "write": [
     [
-     2,
-     6
+     2.5,
+     3.6
     ],
     [
-     8,
-     7
+     6.1,
+     4.2
     ],
     [
-     15,
+     10.3,
      7
     ]
    ],
@@ -53,8 +55,8 @@ window.QB_EXPLAINERS.lessons.F21={
   },
   {
    "id": "F21-02",
-   "at": 30,
-   "voiceEnd": 50.6,
+   "at": 24.5,
+   "voiceEnd": 45.1,
    "name": "Your turn: choose the inverse branch",
    "heading": "Find the inverse and give its domain.",
    "mark": "YOUR TURN",
@@ -84,8 +86,8 @@ window.QB_EXPLAINERS.lessons.F21={
   },
   {
    "id": "F21-03",
-   "at": 54,
-   "voiceEnd": 54,
+   "at": 48.6,
+   "voiceEnd": 48.6,
    "name": "Think",
    "heading": "Which branch are we reversing?",
    "mark": "PAUSE & SOLVE",
@@ -107,8 +109,8 @@ window.QB_EXPLAINERS.lessons.F21={
   },
   {
    "id": "F21-04",
-   "at": 94,
-   "voiceEnd": 122.6,
+   "at": 88.6,
+   "voiceEnd": 117.2,
    "name": "Reveal: keep the positive root",
    "heading": "Keep the positive root.",
    "mark": "SOLUTION",
@@ -146,8 +148,8 @@ window.QB_EXPLAINERS.lessons.F21={
   },
   {
    "id": "F21-05",
-   "at": 128,
-   "voiceEnd": 143,
+   "at": 122.6,
+   "voiceEnd": 137.6,
    "name": "Check that the inverse undoes the original",
    "heading": "Check the composition on its domain.",
    "mark": "KEEP THIS",
@@ -175,8 +177,8 @@ window.QB_EXPLAINERS.lessons.F21={
   },
   {
    "id": "F21-06",
-   "at": 150,
-   "voiceEnd": 173,
+   "at": 144.3,
+   "voiceEnd": 166.6,
    "name": "When is the inverse the same rule?",
    "heading": "Doing it twice must return x.",
    "mark": "CONTRAST",
@@ -196,15 +198,15 @@ window.QB_EXPLAINERS.lessons.F21={
    ],
    "write": [
     [
-     2,
+     6.4,
      5
     ],
     [
-     7,
-     10
+     11.7,
+     8.8
     ],
     [
-     17,
+     20.5,
      5
     ]
    ],

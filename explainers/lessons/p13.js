@@ -1,15 +1,16 @@
 window.QB_EXPLAINERS.lessons.P13={
   "title": "Angles in circles",
-  "duration": 162,
+  "duration": 158.7,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p13/",
     "clips": {
       "P13-04": "P13-04.mp3",
       "P13-05": "P13-05.mp3",
       "P13-06": "P13-06.mp3",
-      "P13-08": "P13-08.mp3"
+      "P13-08": "P13-08.mp3",
+      "P13-10": "P13-10.mp3"
     }
   },
   "beats": [
@@ -46,8 +47,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-05",
-      "at": 29,
-      "voiceEnd": 50.8,
+      "at": 28.4,
+      "voiceEnd": 50.2,
       "name": "Compare angles on one arc",
       "heading": "The centre angle is twice as big.",
       "mark": "WORKED EXAMPLE",
@@ -77,8 +78,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-06",
-      "at": 57,
-      "voiceEnd": 75.9,
+      "at": 56.9,
+      "voiceEnd": 75.8,
       "name": "Your turn: find the centre angle",
       "heading": "Follow the same arc.",
       "mark": "YOUR TURN",
@@ -108,8 +109,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-07",
-      "at": 81,
-      "voiceEnd": 81,
+      "at": 79.3,
+      "voiceEnd": 79.3,
       "name": "Think",
       "heading": "Which angle has its vertex at O?",
       "mark": "PAUSE & SOLVE",
@@ -133,8 +134,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-08",
-      "at": 119,
-      "voiceEnd": 137.4,
+      "at": 117.3,
+      "voiceEnd": 135.7,
       "name": "Double the circumference angle",
       "heading": "Now the centre angle is unknown.",
       "mark": "SOLUTION",
@@ -156,8 +157,8 @@ window.QB_EXPLAINERS.lessons.P13={
     },
     {
       "id": "P13-10",
-      "at": 142,
-      "voiceEnd": 157,
+      "at": 139.2,
+      "voiceEnd": 150,
       "name": "Choose the arc or the right angle",
       "heading": "Name the circle property.",
       "mark": "KEEP THIS",
@@ -171,7 +172,7 @@ window.QB_EXPLAINERS.lessons.P13={
       ],
       "write": [
         [
-          2,
+          4.3,
           5
         ]
       ],
