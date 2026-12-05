@@ -540,6 +540,52 @@
           `The total $T$ is approximately normal with mean $${n}${br(mu)} = ${num(n * mu)}$ and variance $${n}${br(sd)}^{2} = ${num(Number((n * sd * sd).toPrecision(10)))}$.`, `$\\mathrm{P}(T > ${num(tot)}) = ${sf(pT)}$`])] };
     } });
 
+  // R16-A: repeating the same reading is not another independent observation.
+  reg({ type: "t4-ai-sample-mean", unknown: "independent-average-versus-copied-reading", representation: "words", format: "value",
+    levels: [4], syllabus: ["4.15"], skills: ["AI-AHL4.15.sample-mean","AI-AHL4.15.normal-combination"],
+    title: "Compare averaging independent readings with copying one reading",
+    build({ rng }) {
+      const mu=rng.int(30,75), se=rng.int(2,7), rootN=rng.int(2,4), n=rootN**2, sd=se*rootN;
+      const d=se*rng.pick([1,1.5,2,2.5])*(rng.bool()?1:-1), cut=mu+d;
+      const pA=1-phi(d/se), pB=1-phi(d/sd);
+      const opts={
+        a:"Report A is more likely to exceed the threshold.",
+        b:"Report B is more likely to exceed the threshold.",
+        equal:"Both reports have the same exceedance probability.",
+        unknowable:"There is not enough information to compare the reports.",
+      };
+      const correct=d>0?"b":"a";
+      return {
+        params:{mu,sd,n,cut},
+        stem:`Individual readings from an instrument are normally distributed with mean $${mu}$ and standard deviation $${sd}$. Report $\\mathrm A$ averages $${n}$ independent readings. Report $\\mathrm B$ takes one reading, enters its exact value $${n}$ times, and then averages those entries. Compare the two reports for a threshold of $${num(cut)}$.`,
+        parts:[
+          P("Find the standard deviation of report $\\mathrm A$.",1,ans.int(se),[
+            `For the sum of $${n}$ independent readings, the variances add. Dividing the sum by $${n}$ divides its variance by $${n}^{2}$.`,
+            `The standard deviation of the average is $\\dfrac{${sd}}{\\sqrt{${n}}}=${se}$.`,
+          ]),
+          P("Find the standard deviation of report $\\mathrm B$.",1,ans.int(sd),[
+            `Every entry is the same random reading, say $X$. Averaging the copies gives $\\dfrac{${n}X}{${n}}=X$, so the standard deviation stays at $${sd}$.`,
+          ]),
+          P(`Find the probability that report $\\mathrm A$ is above $${num(cut)}$.`,2,ans.sf(pA),[
+            `The average of independent normal readings is exactly normal, with mean $${mu}$ and standard deviation $${se}$.`,
+            `Use the GDC's normal cumulative calculation for the upper tail from $${num(cut)}$. The probability is $${sf(pA)}$.`,
+          ]),
+          P(`Find the probability that report $\\mathrm B$ is above $${num(cut)}$.`,2,ans.sf(pB),[
+            `The copied average is just one normal reading, with mean $${mu}$ and standard deviation $${sd}$.`,
+            `The upper-tail probability is $${sf(pB)}$.`,
+          ]),
+          P("Which statement is supported by your results?",1,ans.choice(rng,{text:opts[correct],value:correct},Object.keys(opts).filter(k=>k!==correct).map(k=>({
+            text:opts[k],value:k,why:"The means match but the spreads differ. Think about which side of the common mean the cutoff is on."
+          })),4),[
+            `The cutoff is ${d>0?"above":"below"} the common mean.`,
+            d>0?"A single reading has the wider spread, so the copied average in report B puts more probability above this high cutoff.":"The independent average is concentrated closer to the mean, so report A is more likely to beat a cutoff below that mean.",
+            "Averaging several independent measurements reduces the spread. Copying one measurement does not.",
+          ]),
+        ],
+      };
+    },
+  });
+
     // ======================= 4.16 confidence intervals for a mean =======================
   const CI_CTX = [
     { x: "the length of a leaf of a certain plant", unit: "cm", mu: [62, 98], sd: [8, 16], item: "leaves" },

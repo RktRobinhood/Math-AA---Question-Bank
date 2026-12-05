@@ -117,6 +117,54 @@
           P(`The domain is now restricted to $c \\le x \\le ${hi}$ so that $f$ has an inverse. Find the least possible value of $c$.`, 1, ans.int(h), [`$f$ is one-to-one only on one side of the vertex, so the least value is $c = ${h}$.`])] };
     } });
 
+  // R09-B: use the whole increasing-side range to decide whether any input works.
+  reg({ type: "fn-domain-range", syllabus: ["2.6"], unknown: "threshold-with-an-increasing-input", representation: "equation", format: "value",
+    levels: [3], notFor: ["aa-hl", "ai-sl", "ai-hl"], skills: ["SL2.6.vertex"],
+    title: "Work backwards from the increasing part of a restricted quadratic",
+    build({ rng }) {
+      const h=rng.int(-5,6), k=rng.int(-12,10), a=rng.pick([-3,-2,-1,1,2,3]);
+      const l=h-rng.int(1,4), r=h+rng.int(1,4), up=a>0;
+      const left=`$${l}<x<${h}$`, right=`$${h}<x<${r}$`, interval=up?right:left;
+      const lower=up?k:k+a*(l-h)**2, upper=up?k+a*(r-h)**2:k;
+      const formula=expr([[a,`${factor(h)}^2`],[k,""]]);
+      const key=up?"right":"left";
+      const intervals={left,right,all:`$${l}<x<${r}$`,none:"There is no increasing part."};
+      const conditions={
+        strict:`$c>${lower}$`,
+        inclusive:`$c\\ge ${lower}$`,
+        bounded:`$${lower}<c<${upper}$`,
+        upper:`$c\\ge ${upper}$`,
+      };
+      return {
+        params:{a,h,k,l,r},
+        stem:`The function $f$ is defined by $f(x)=${formula}$ for $${l}<x<${r}$. Consider the increasing side of its graph, excluding the turning point.`,
+        parts:[
+          P("On which open interval is $f$ increasing?",2,ans.choice(rng,{text:intervals[key],value:key},Object.keys(intervals).filter(v=>v!==key).map(v=>({
+            text:intervals[v],value:v,why:"Locate the vertex and decide which side rises from left to right."
+          })),4),[
+            `The vertex is $${point(h,k)}$. The parabola opens ${up?"upwards, so it increases to the right of that":"downwards, so it increases to the left of that"} vertex.`,
+            `Within the given domain and excluding the turning point, the increasing interval is ${interval}.`,
+          ]),
+          P("Find the lower endpoint of the range on that increasing interval.",1,ans.int(lower),[
+            `The lower end is approached as $x$ tends to $${up?h:l}$ within the increasing interval. Substituting into the quadratic expression gives $${lower}$, but this endpoint is not included.`,
+          ]),
+          P("Find the upper endpoint of the range on that increasing interval.",1,ans.int(upper),[
+            `The upper end is approached as $x$ tends to $${up?r:h}$ within the increasing interval. Substituting gives $${upper}$, which is not included either.`,
+            `The range on this interval is $${lower}<f(x)<${upper}$.`,
+          ]),
+          P("For which values of $c$ is there at least one $x$ on that increasing interval with $f(x)<c$?",2,
+            ans.choice(rng,{text:conditions.strict,value:"strict"},Object.keys(conditions).filter(v=>v!=="strict").map(v=>({
+              text:conditions[v],value:v,why:"This asks whether at least one output lies below the threshold, not whether the threshold itself lies in the range."
+            })),4),[
+              `If $c\\le ${lower}$, every output on the increasing part is greater than or equal to $c$, so none works.`,
+              `If $c>${lower}$, an input close enough to the lower end of that interval has $f(x)<c$. The lower endpoint does not have to be attained.`,
+              `There is no upper restriction on $c$: any threshold at or above $${upper}$ also works.`,
+            ]),
+        ],
+      };
+    },
+  });
+
   // ======================= 2.3 graphs of functions =======================
   reg({ type: "fn-ext-match-graph", syllabus: ["2.3", "2.6"], unknown: "graph-from-equation", representation: "graph", format: "graph-pick", levels: [2],
     skills: ["SL2.3.match-graph", "SL2.4.zeros-intercepts"], title: "Pick the graph of a factorised quadratic",
