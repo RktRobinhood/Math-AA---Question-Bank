@@ -1364,6 +1364,51 @@
           P("Is the estimate an overestimate or an underestimate, and why?", 1, ans.choice(rng, { text: t[right], value: right }, Object.keys(t).filter((k) => k !== right).map((k) => ({ text: t[k], value: k, why: "Sketch one trapezoid: its top is a chord of the curve. See whether the chord is above or below the curve." }))), [
             `${t[right]} Here $${sf(est, 5)} ${s.down ? "<" : ">"} ${sf(exact, 5)}$.`])] };
     } });
+  // R14-A: a one-sided estimate can certify a target without fixing the exact volume.
+  reg({ ...TR, unknown: "flow-limit-from-one-sided-estimate", representation: "words", format: "value",
+    levels: [4], niceOk: true, // This form judges guarantees; all answers are conceptual choices.
+    skills: ["AI-SL5.8.over-or-under", "AI-SL5.8.accumulated-quantity"],
+    title: "Use a trapezoidal estimate to decide whether a flow target is guaranteed",
+    build({ rng }) {
+      const estimate = rng.int(36, 180) / 2, second = rng.int(36, 180) / 2;
+      const n = rng.int(3, 7), h = rng.int(1, 4), n2 = rng.int(3, 7), h2 = rng.int(1, 4);
+      const lowTarget = estimate - rng.int(1, 7) / 2, highTarget = estimate + rng.int(1, 7) / 2;
+      const lowCap = second - rng.int(1, 7) / 2, highCap = second + rng.int(1, 7) / 2;
+      const litre = (v) => '$' + num(v) + '\\text{ L}$';
+      const opts = (labels, right) => ans.choice(rng, { text: labels[right], value: right }, Object.keys(labels).filter((k) => k !== right).map((k) => ({
+        text: labels[k], value: k, why: "Decide which side of the estimate the true volume must be on. A one-sided bound can certify some targets, but it does not give the true volume."
+      })), 4);
+      const claims = {
+        first: "Only the first claim is guaranteed.",
+        second: "Only the second claim is guaranteed.",
+        both: "Both claims are guaranteed.",
+        neither: "Neither claim is guaranteed.",
+      };
+      return {
+        params: { estimate, second, n, h, n2, h2, lowTarget, highTarget, lowCap, highCap },
+        stem: `A positive flow rate into a tank is recorded over $${n}$ equal intervals of $${h}$ minutes. The trapezoidal rule gives an estimated volume of ${litre(estimate)}. Between successive readings, each straight chord stays at or below the flow-rate curve.`,
+        parts: [
+          P("Which statement about the true volume $V$, in litres, must be true?", 2, opts({
+            lower: '$V\\ge ' + num(estimate) + '$',
+            upper: '$V\\le ' + num(estimate) + '$',
+            exact: '$V=' + num(estimate) + '$',
+            none: "There is no bound on $V$ from the estimate.",
+          }, "lower"), [
+            'The area of every trapezoid is no larger than the corresponding area under the curve. Adding the areas gives $V\\ge ' + num(estimate) + '$.',
+          ]),
+          P(`Consider these two claims: first, the tank received at least ${litre(lowTarget)}; second, it received at least ${litre(highTarget)}. Which claims are guaranteed?`, 2, opts(claims, "first"), [
+            `The true volume is at least ${litre(estimate)}, so the first claim is guaranteed.`,
+            `A small gap between curve and chords could leave the volume below ${litre(highTarget)}. A larger gap could take it past that target. The second claim could be true, but is not guaranteed.`,
+          ]),
+          P(`A second run uses $${n2}$ equal intervals of $${h2}$ minutes. Its estimate is ${litre(second)}, with every chord on or above its positive flow-rate curve. The first claim is that the tank received at most ${litre(lowCap)}. The second claim is that it received at most ${litre(highCap)}. Which claims are guaranteed?`, 2, opts(claims, "second"), [
+            `Here every trapezoid's area is at least as large as the true area for that interval. The true volume is at most ${litre(second)}.`,
+            `That guarantees the second claim. The first could hold if the overestimate is large enough, but the size of the error is not known.`,
+          ]),
+        ],
+      };
+    },
+  });
+
   reg({ ...TR, unknown: "river-cross-section-and-flow", representation: "table", format: "value", levels: [4], skills: ["AI-SL5.8.from-table", "AI-SL5.8.accumulated-quantity"], title: "Trapezoidal rule for a cross-section, then a rate of flow",
     build({ rng }) {
       const n = rng.int(4, 6), h = rng.pick([0.5, 1.5, 2, 2.5, 4]), peak = rng.int(12, 45) / 10, mid = rng.int(1, n - 1);
