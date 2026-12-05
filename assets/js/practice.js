@@ -439,8 +439,7 @@
               h('span', { class: 'type-info' }, h('span', { class: 't', text: t.name }),
                 h('span', { class: 'lv', text: `${plural(t.generators, 'way')} to ask · ${levelsText(t.levels)}` })), tick(r.tins[i])));
             r.list = h('div', { class: 'scope-types', id: `types-${C.id}-${s.code}`, hidden: !state.openTypes.has(s.code) },
-              ...r.entries,
-              h('p', { class: 'type-note', text: types.length > 1 ? 'Untick what you do not want yet. Exam questions and reviews cover the whole subtopic.' : 'This subtopic has one question type so far.' }));
+              ...r.entries);
             r.setOpen = open => { r.list.hidden = !open; r.exp.setAttribute('aria-expanded', String(open)); };
             r.exp = h('button', { class: 'scope-exp', type: 'button', 'aria-expanded': String(state.openTypes.has(s.code)), 'aria-controls': r.list.id,
               title: `Choose question types within ${s.code}`,
