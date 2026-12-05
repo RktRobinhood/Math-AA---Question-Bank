@@ -14,7 +14,7 @@
      state.types, saved per course, carried in the link as types=2.7:id+id;3.4:id and handed to the
      engine as {code: [typeIds]} (learner.next and QBEngine.worksheet do the narrowing).
    - Level: "Adapt to me" moves the level with the student. A fixed range (levels 1-2, 2-3, 3-4)
-     serves that difficulty whatever the student's level; those answers are logged and change no level.
+     serves that difficulty whatever the student's rank; marked answers still count towards mastery.
    - Session: one question at a time, checked by typed number, multiple choice or pick-the-graph;
      longer written parts are self-marked against the worked solution.
    - Progress: where each subtopic stands, with export and import (the file holds every course).
@@ -49,7 +49,7 @@
     exam: ['Exam level (levels 3 and 4)', { 3: 1, 4: 1 }],
     all: ['Everything (levels 1 to 4)', { 1: 1, 2: 2, 3: 2, 4: 1 }],
   };
-  // The level a student asks for in a session. Fixed ranges do not move the student's own level.
+  // The level a student asks for in a session. Fixed ranges do not change the question band selected by the student.
   const MODES = {
     adapt: ['Adapt to me', null],
     easy: ['Easier (levels 1–2)', [1, 2]],
@@ -631,8 +631,10 @@
 
   function finish(correct, selfMarked) {
     if (state.extra) return;   // extra practice does not move the level
-    const { change, saved: ok } = C.learner.record(state.item, { correct, selfMarked, timeMs: Date.now() - state.startedAt });
-    state.change = { text: C.learner.explain(change), kind: change ? change.kind : '', saved: ok };
+    const { change, mastery, saved: ok } = C.learner.record(state.item, { correct, selfMarked, timeMs: Date.now() - state.startedAt });
+    const movement = (mastery || []).find(step => step.to !== step.from);
+    const rankText = movement ? `${C.byCode.get(movement.unit)?.title || 'This subtopic'}: ${MILESTONES[movement.to]} (level ${movement.to}).` : '';
+    state.change = { text: [rankText, C.learner.explain(change)].filter(Boolean).join(' '), kind: change ? change.kind : '', saved: ok };
   }
 
   function check() {
@@ -860,7 +862,7 @@
   }
 
   // ── progress ─────────────────────────────────────────────────────────────
-  const MILESTONES = ['Not started', 'Getting started', 'Familiar', 'Comfortable', 'Competent', 'Exam Ready', 'Challenge passed', 'Mastery'];
+  const MILESTONES = ['Not started', 'Getting started', 'Familiar', 'Comfortable', 'Competent', 'Exam Ready', 'Challenge consistent', 'Mastery'];
   function meter(row) {
     const at = row.milestone;
     const label = at ? `${MILESTONES[at]} (${at} of 7)` : 'Not started';
@@ -902,7 +904,7 @@
     const realOnly = all.length - all.filter(C.generated).length;
     return [h('section', { class: 'block' },
       h('div', { class: 'block-head' }, h('h2', { text: state.scope.size ? `${C.short} · your scope: ${plural(shown.length, 'subtopic')}` : `${C.short} · all subtopics` }),
-        h('p', { text: `${started} of ${rows.length} subtopics started. Exam Ready unlocks matching Challenge questions in Adapt. Pass a Challenge for milestone 6, then return after at least three days and pass a different Challenge type for Mastery.`
+        h('p', { text: `${started} of ${rows.length} subtopics started. Exam Ready unlocks matching Challenges in Adapt. Consistent success moves you up; repeated misses can move you down. Harder wins count more, and missing easier questions counts more than missing a stretch question.`
           + (realOnly ? ` ${plural(realOnly, 'subtopic')} of ${C.short} ${realOnly === 1 ? 'has' : 'have'} no generated questions yet and ${realOnly === 1 ? 'uses' : 'use'} real exam questions from the start.` : '') })),
       ...C.topics.map(group).flat().filter(Boolean),
       state.note ? h('div', { class: 'scope-bar' }, h('span', { class: 'verdict info', text: state.note })) : null,

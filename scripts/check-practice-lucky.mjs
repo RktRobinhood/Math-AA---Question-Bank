@@ -85,14 +85,15 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
     if (narrowing && L.typesOf(g.syllabus[0]).length>1)
       assert.equal(L.next(g.syllabus,{...opts,types:{[g.syllabus[0]]:[narrowing.id]}}).kind,'none');
   }
-  const mastery = () => L.summary(scope).map(({code,level,status,nextReview})=>({code,level,status,nextReview}));
-  const snapshots = mastery();
-  L.record(first,{correct:true});
-  assert.deepEqual(mastery(),snapshots,'Challenge leaves adaptive mastery unchanged');
+  const untouched = scope.filter(code => !first.question.syllabus.includes(code));
+  const snapshots = L.summary(untouched);
+  const {mastery} = L.record(first,{correct:true});
+  assert.ok(mastery.every(step => step.to === step.from && step.delta > 0),'a single stretch win counts without jumping a rank');
+  assert.deepEqual(L.summary(untouched),snapshots,'unrelated subtopics are unchanged');
   assert.equal(L.state.attempts.at(-1).level,5,'Challenge still logs the attempt');
   assert.ok([3,4].includes(L.pickLucky(scope,{levels:[3,4]}).level));
 }
-console.log('Challenge practice stays at level 5, in course and scope, and does not change mastery.');
+console.log('Challenge practice stays at level 5, in course and scope, and records stretch evidence.');
 
 
 const DAY = 86400000;
@@ -150,17 +151,22 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
     const question = E.make({course,generator:form.id,level:5,seed});
     l.record({course,unit:question.syllabus[0],level:5,reason,kind:'generated',question,request:question.request,type:question.type},{correct});
   }
-  answer(a,'first');
-  assert.equal(l.summary([code])[0].milestone, 6);
-  now += DAY;
-  answer(b,'too-soon');
-  assert.equal(l.summary([code])[0].milestone, 6);
-  now += 3*DAY;
-  answer(a,'different-numbers');
-  assert.equal(l.summary([code])[0].milestone, 6);
-  answer(b,'wrong','fixed',false);
-  assert.equal(l.summary([code])[0].milestone, 6);
-  answer(b,'later','synoptic');
+answer(a,'first');
+  assert.equal(l.summary([code])[0].milestone, 5);
+  answer(a,'second');
+  assert.equal(l.summary([code])[0].milestone, 5);
+  const failed = l.next([code], {levels:[4]});
+  assert.equal(failed.unit,code);
+  l.record(failed,{correct:false});
+  answer(a,'restart-1');
+  l.record(l.next([code], {levels:[4]}),{correct:true});
+  answer(a,'restart-2');
+  assert.equal(l.summary([code])[0].milestone, 5, 'a miss resets the series');
+  answer(a,'restart-3');
+  assert.equal(l.summary([code])[0].milestone, 6, 'regular wins between Challenges do not break their streak');
+  for (let i=0;i<5;i++) answer(a,'same-form-'+i);
+  assert.equal(l.summary([code])[0].milestone, 6,'numeric variants do not establish the top milestone');
+  answer(b,'distinct','synoptic');
   assert.equal(l.summary([code])[0].milestone, 7);
   assert.equal(roster[code].reviewStage,1);
   assert.equal(l.state.attempts.length,1, 'fixture uses a one-attempt cap');
@@ -168,7 +174,29 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
   assert.equal(l.summary([code])[0].milestone,7,'mastery survives reload after attempt history is pruned');
   const imported = E.learner.createLearner({...opts, backend:E.learner.memoryBackend()});
   imported.importJSON(l.exportJSON());
-  // import installs the new state in its store and the page reloads all learners.
   assert.equal(E.learner.createLearner({...opts, store:imported.store}).summary([code])[0].milestone,7);
 }
-console.log('Seven milestones: old saves intact; exam gate, skip, review priority, spaced transfer, history eviction, reload and import verified.');
+console.log('Weighted mastery: old saves retained, consecutive results, Challenge diversity, spacing of prompts, reload and import verified.');
+
+const applyEvidence=(state, difficulty, correct, form) => E.learner.masteryEvidence(state,
+  {difficulty, correct, form, challenge:difficulty===6});
+const freshRank=(rank)=>({rank,score:0,wins:0,misses:0,forms:[]});
+for(const rank of [2,3,4,5]){
+  const snap=freshRank(rank);
+  const winLow=applyEvidence(snap,rank-1,true), winSame=applyEvidence(snap,rank,true), winHigh=applyEvidence(snap,rank+1,true);
+  const missLow=applyEvidence(snap,rank-1,false), missSame=applyEvidence(snap,rank,false), missHigh=applyEvidence(snap,rank+1,false);
+  assert.ok(winLow.delta<winSame.delta && winSame.delta<winHigh.delta);
+  assert.ok(missLow.delta<missSame.delta && missSame.delta<missHigh.delta);
+  assert.ok([winLow,winSame,winHigh,missLow,missSame,missHigh].every(x=>x.state.rank===rank),'one result can never move a rank');
+}
+const low=freshRank(1);
+const stretch=applyEvidence(applyEvidence(low,6,true,'a').state,6,true,'a').state;
+assert.equal(stretch.rank,2,'two stretch successes make a bounded single-rank advance');
+let repeats=freshRank(5);
+for(let i=0;i<80;i++) repeats=applyEvidence(repeats,1,true).state;
+assert.equal(repeats.rank,5,'easy practice cannot buy a promotion');
+let top=freshRank(7);
+top=applyEvidence(top,1,false).state;
+assert.equal(top.rank,7);
+assert.equal(applyEvidence(top,1,false).state.rank,6);
+assert.equal(applyEvidence(applyEvidence(freshRank(4),6,false).state,6,false).state.rank,4,'a stretch is safe to try');
