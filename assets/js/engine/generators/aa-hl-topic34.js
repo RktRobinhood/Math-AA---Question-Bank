@@ -488,6 +488,48 @@
     vopt([n[0], n[1], -n[2] || 0], "The last component has the wrong sign."),
     vopt([-n[0] || 0, n[1], n[2]], "The first component has the wrong sign.")]; };
 
+  // R03-A: the invariant sine term cancels, but the sign-changing reciprocal cosine does not.
+  reg({ type: "t3-ahl-trig-symmetry", unknown: "compare-heights-at-reflected-inputs", representation: "equation", format: "value",
+    levels: [3], syllabus: ["3.11"], skills: ["AHL3.11.symmetry-relations", "AHL3.11.simplify-expression"],
+    title: "Use reflection identities to rule out equal heights",
+    build({ rng }) {
+      const p=rng.int(1,6), d=rng.int(2,7), q=rng.nonzero(-5,5), angle=rng.pick([60,120]);
+      const ex=`\\dfrac{${p}}{${d}+\\sin x}${q<0?"-":"+"}\\dfrac{${Math.abs(q)}}{\\cos x}`;
+      const difference=(z) => `${z<0?"-":""}\\dfrac{${Math.abs(z)}}{\\cos x}`;
+      const exact=angle===60?4*q:-4*q, t=piFrac(angle,180), cosAt=angle===60?"\\dfrac{1}{2}":"-\\dfrac{1}{2}";
+      const right={text:`$${difference(2*q)}$`,value:"remaining"};
+      const wrong=[
+        {text:"$0$",value:"zero",why:"The sine term stays the same, but the cosine term changes sign under the reflection."},
+        {text:`$${difference(-2*q)}$`,value:"reversed",why:"Keep the displayed order of subtraction: subtract the value at the reflected input from the value at the original input."},
+        {text:`$\\dfrac{${2*p}}{${d}+\\sin x}$`,value:"sine",why:"This is the term that stays the same and cancels in the subtraction."},
+      ];
+      return {
+        params:{p,d,q,angle},
+        stem:`Let $f(x)=${ex}$ for $0<x<\\pi$ wherever this expression is defined. Compare the heights of the graph at $x$ and its reflection $\\pi-x$.`,
+        parts:[
+          P("When both values exist, which expression equals $f(x)-f(\\pi-x)$?",2,ans.choice(rng,right,wrong,4),[
+            "Use $\\sin(\\pi-x)=\\sin x$ and $\\cos(\\pi-x)=-\\cos x$.",
+            `The two sine-based terms cancel. The reciprocal cosine terms have opposite signs, so the difference is $${difference(2*q)}$.`,
+          ]),
+          P(`Find the exact difference in height $f(x)-f(\\pi-x)$ at $x=${t}$.`,2,ans.int(exact),[
+            `Here $\\cos x=${cosAt}$, so $${difference(2*q)}=${exact}$.`,
+            exact>0 ? "The height at the original input is greater." : "The height at the reflected input is greater.",
+          ]),
+          P("Can the two heights ever be equal for an admissible input?",2,ans.choice(rng,{
+            text:"No: the difference is never zero where it is defined, and the midpoint is outside the domain.", value:"no",
+          },[
+            {text:"Yes: the reflection gives equal heights at its midpoint.",value:"midpoint",why:"The fixed point would be a candidate only if the function were defined there."},
+            {text:"Yes: every reflected input has the same height because sine is unchanged.",value:"sine",why:"The sine term is only one part of the function; cosine changes sign."},
+            {text:"Yes: the heights are equal whenever the cosine is negative.",value:"negative",why:"A non-zero denominator can change the sign of the difference, but cannot make it zero."},
+          ],4),[
+            `The numerator in the difference is non-zero. At any admissible input a quotient with this numerator cannot equal zero.`,
+            "At the only fixed point $x=\\dfrac{\\pi}{2}$, $\\cos x=0$. The midpoint is outside the domain, so it does not supply an equal-height pair.",
+          ]),
+        ],
+      };
+    },
+  });
+
   // R03-B: translate both coordinates, then check necessity and sufficiency.
   reg({ type: "t3-ahl-trig-symmetry", unknown: "centres-of-a-two-harmonic-graph", representation: "equation", format: "value",
     levels: [5], syllabus: ["3.11", "2.14"], skills: ["AHL3.11.symmetry-relations", "AHL2.14.odd-even-test"],
