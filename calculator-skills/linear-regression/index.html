@@ -19,13 +19,13 @@
 <link rel="stylesheet" href="../handheld/watch-chapters.css?v=1">
 <script defer src="../handheld/shell.js"></script>
 <script defer src="../handheld/watch-handset.js?v=1"></script>
-<script defer src="model.js"></script>
+<script defer src="model.js?v=reverse-try-1"></script>
 <script defer src="key-tape.js"></script>
 <script defer src="../handheld/watch-player.js?v=solve-player-2"></script>
 <script defer src="../handheld/hold-timeline.js?v=1"></script>
 <script defer src="../handheld/watch-chapters.js?v=1"></script>
 <script defer src="../handheld/watch-lesson.js?v=clean-controls-1"></script>
-<script defer src="lesson.js?v=shared-watch-1"></script>
+<script defer src="lesson.js?v=reverse-try-1"></script>
 <script defer src="../handheld/watch-bootstrap.js?v=1"></script>
 </head>
 <body data-base="../../" data-nav="calculator-skills" class="qb-calculator-page"><main class="qb-calculator-lesson">
@@ -36,12 +36,12 @@
 <p><strong>Worked pairs</strong> (<i>x</i>, <i>y</i>): (1, 1), (2, 4), (3, 2), (4, 5). Run both fits with Menu → 4 → 1 → 3 and select <code>xval</code> as X List, <code>yval</code> as Y List. The second link has already swapped the data columns for you.</p>
 <ul>
 <li><a href="index.html?mode=try&amp;x=1%2C2%2C3%2C4&amp;y=1%2C4%2C2%2C5&amp;at=3">Predict y from x</a>: <math><mover><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>x</mi><mo>+</mo><mn>0.5</mn></math>. When <i>x</i> = 3, the prediction is 3.5.</li>
-<li><a href="index.html?mode=try&amp;x=1%2C4%2C2%2C5&amp;y=1%2C2%2C3%2C4&amp;at=4">Predict x from y</a>: <math><mover><mi>x</mi><mo>^</mo></mover><mo>=</mo><mn>0.5</mn><mi>y</mi><mo>+</mo><mn>1</mn></math>. When <i>y</i> = 4, the prediction is 3. Rearranging the first line would give 3.5, not 3.</li>
+<li><a href="index.html?mode=try&amp;direction=reverse&amp;x=1%2C2%2C3%2C4&amp;y=1%2C4%2C2%2C5&amp;at=4">Predict x from y</a>: <math><mover><mi>x</mi><mo>^</mo></mover><mo>=</mo><mn>0.5</mn><mi>y</mi><mo>+</mo><mn>1</mn></math>. When <i>y</i> = 4, the prediction is 3. Rearranging the first line would give 3.5, not 3.</li>
 </ul>
 <p><strong>Try:</strong> Use (1, 2), (2, 5), (4, 3), (5, 6). Find each prediction line. Then predict <i>x</i> when <i>y</i> = 5.</p>
 <ul>
 <li><a href="index.html?mode=try&amp;x=1%2C2%2C4%2C5&amp;y=2%2C5%2C3%2C6&amp;at=3">Try the y-from-x fit</a></li>
-<li><a href="index.html?mode=try&amp;x=2%2C5%2C3%2C6&amp;y=1%2C2%2C4%2C5&amp;at=5">Try the x-from-y fit</a></li>
+<li><a href="index.html?mode=try&amp;direction=reverse&amp;x=1%2C2%2C4%2C5&amp;y=2%2C5%2C3%2C6&amp;at=5">Try the x-from-y fit</a></li>
 </ul>
 <details class="ct31-direction-answer"><summary>Check your answer</summary>
 <p><math><mover><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>0.6</mn><mi>x</mi><mo>+</mo><mn>2.2</mn></math> and <math><mover><mi>x</mi><mo>^</mo></mover><mo>=</mo><mn>0.6</mn><mi>y</mi><mo>+</mo><mn>0.6</mn></math>. Use the second line for <i>y</i> = 5 to get <i>x</i> = 3.6. Both fits have <i>r</i> = 0.6.</p>
@@ -60,14 +60,14 @@
 <p class="keys" id="keys-help">Keyboard: <kbd>M</kbd>, <kbd>4</kbd>, <kbd>1</kbd>, <kbd>3</kbd>. Use arrows and Tab to select lists; Enter runs the calculation.</p>
 <details id="edit-details"><summary>Edit paired data</summary>
 <form id="data-form">
-<label for="x-input">Predictor <i>x</i> values</label><input id="x-input" autocomplete="off" placeholder="Separate numbers with commas">
-<label for="y-input">Response <i>y</i> values, in matching order</label><input id="y-input" autocomplete="off">
+<label for="x-input"><i>x</i> values</label><input id="x-input" autocomplete="off" placeholder="Separate numbers with commas">
+<label for="y-input"><i>y</i> values, in matching order</label><input id="y-input" autocomplete="off">
 <label for="at-input">Predict at <i>x</i> =</label><input id="at-input" inputmode="decimal" autocomplete="off">
 <button type="submit">Use these pairs</button></form></details>
 <div id="try-picture" class="plot" hidden></div>
 <p id="transfer" class="context" hidden></p>
 <form id="answer" aria-label="Check your regression">
-<p id="assessment">Use the result rows, then substitute the requested <i>x</i>. Give at least three significant figures if rounding.</p>
+<p id="assessment">Use the result rows, then substitute the given <i id="assessment-input">x</i>. Give at least three significant figures if rounding.</p>
 <div class="answer-grid"><label for="answer-m">Slope <i>m</i></label><input id="answer-m" inputmode="decimal" autocomplete="off">
 <label for="answer-b">Intercept <i>b</i></label><input id="answer-b" inputmode="decimal" autocomplete="off">
 <label for="answer-r">Pearson <i>r</i></label><input id="answer-r" autocomplete="off">

@@ -76,7 +76,7 @@ function lcd(s,watch,c){
  $("lcd-text").textContent=description;
  handheld.dataset.scene=stage.dataset.scene=s.page;
 }
-function chart(where,d,r=null){
+function chart(where,d,r=null,reverse=false){
  const v="http://www.w3.org/2000/svg",svg=document.createElementNS(v,"svg"),add=(tag,a)=>{const e=document.createElementNS(v,tag);Object.entries(a).forEach(([k,x])=>e.setAttribute(k,x));svg.append(e);return e;};
  if(d.x.length!==d.y.length||!d.x.length||[...d.x,...d.y].includes(null)){where.replaceChildren();return;}
  const xx=[Math.min(...d.x),Math.max(...d.x)], yy=[Math.min(...d.y),Math.max(...d.y)];
@@ -84,8 +84,8 @@ function chart(where,d,r=null){
  const dx=xx[1]-xx[0]||1,dy=yy[1]-yy[0]||1, X=x=>36+(x-xx[0])*176/dx,Y=y=>105-(y-yy[0])*76/dy;
  svg.setAttribute("viewBox","0 0 245 134");svg.setAttribute("role","img");svg.setAttribute("aria-label","Study chart of the paired data"+(r?", with its fitted line":""));
  add("path",{d:"M28 15V114H230",fill:"none",stroke:"currentColor","stroke-width":"1"});
- add("text",{x:230,y:129,fill:"currentColor","font-size":"12"}).textContent="x";
- add("text",{x:13,y:17,fill:"currentColor","font-size":"12"}).textContent="y";
+ add("text",{x:230,y:129,fill:"currentColor","font-size":"12"}).textContent=reverse?"y":"x";
+ add("text",{x:13,y:17,fill:"currentColor","font-size":"12"}).textContent=reverse?"x":"y";
  if(r)add("line",{x1:X(xx[0]),y1:Y(r.m*xx[0]+r.b),x2:X(xx[1]),y2:Y(r.m*xx[1]+r.b),stroke:"currentColor","stroke-width":"2","stroke-dasharray":"4 3",opacity:".70"});
  d.x.forEach((x,i)=>add("circle",{cx:X(x),cy:Y(d.y[i]),r:"3.8",fill:"currentColor"}));
  const cap=node("small",r?"Study chart · dashed fitted line":"Study chart · one dot per pair");
@@ -106,12 +106,16 @@ function shown(id,v){$(id).hidden=!v;}
 function status(id,text,bad=false){const e=$(id);e.textContent=text;e.dataset.error=String(bad);}
 function paintTry(writeData=true){
  lcd(state,false,-1);
- const data=M.readings(state),r=state.run,correct=r&&r.provenance[0]===0&&r.provenance[1]===1&&state.page==="result";
- $("try-context").textContent="Use xval to predict yval. Find the fitted line, both correlation rows, and predict y at x = "+M.display(data.at)+".";
+ const data=M.readings(state),r=state.run,reverse=state.reverse,correct=M.meetsDirection(state);
+ const known=reverse?"y":"x", predicted=reverse?"x":"y";
+ $("try-context").textContent=(reverse?"Use yval to predict xval.":"Use xval to predict yval.")+" Find the fitted line, both correlation rows, and predict "+predicted+" at "+known+" = "+M.display(data.at)+".";
+ for(const [id,value] of [["at-input",known],["answer-y",predicted],["assessment-input",known]]){
+  const target=id==="assessment-input"?$(id):stage.querySelector('label[for="'+id+'"] i');target.textContent=value;
+ }
  status("tool-status",state.error||(request.error&&!touched?request.error:"")||(r?.notes&&state.page==="result"?r.notes:""),Boolean(state.error||request.error&&!touched));
  for(const [id,v] of [["x-input",data.x],["y-input",data.y],["at-input",data.at]])if(writeData&&document.activeElement!==$(id))$(id).value=Array.isArray(v)?v.map(x=>x??"").join(", "):v;
  shown("back-to-data",state.page!=="sheet");shown("try-picture",Boolean(correct));
- if(correct)chart($("try-picture"),data,r);else $("try-picture").replaceChildren();
+ if(correct)chart($("try-picture"),reverse?{x:data.y,y:data.x}:data,r,reverse);else $("try-picture").replaceChildren();
  shown("transfer",Boolean(correct));
  if(correct)$("transfer").textContent=r.r===null?"For an undefined correlation, enter undefined in both correlation fields.":"Check the sign of r against the direction of the fitted line. r² cannot tell them apart.";
 }
