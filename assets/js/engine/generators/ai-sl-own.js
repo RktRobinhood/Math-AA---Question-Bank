@@ -68,6 +68,59 @@
           `Percentage error $= \\left|\\dfrac{${sf(vnom, 4)} - ${sf(vmin, 4)}}{${sf(vmin, 4)}}\\right| \\times 100\\% = ${sf(pe)}\\%$ (using unrounded values)`])] };
     } });
 
+  // R06-A: endpoint arithmetic, classifying a claim, and finding real witnesses.
+  reg({ type: "t1-ai-approx-bounds", unknown: "rounded-area-claim-and-witness", representation: "words", format: "value",
+    levels: [4], niceOk: true, // Exact quarter-unit endpoints are intrinsic to the reasoning task.
+    syllabus: ["1.6"], skills: ["AI-SL1.6.write-bounds", "AI-SL1.6.bounds-of-calculation"],
+    title: "Decide what a rounded area claim guarantees, and find a witness",
+    build({ rng }) {
+      const l = rng.int(7, 29), w = rng.int(4, 20);
+      const least = (l - 0.5) * (w - 0.5), upper = (l + 0.5) * (w + 0.5), interior = l * w;
+      const area = a => `$${num(a)}\\text{ m}^{2}$`;
+      const classes = {
+        guaranteed: "Guaranteed",
+        possible: "Possible, but not guaranteed",
+        impossible: "Impossible",
+      };
+      const cases = [
+        { t: least, key: "guaranteed", why: [`The smallest possible area is exactly ${area(least)}, so no valid measurements can give a smaller area.`] },
+        { t: interior, key: "possible", why: [`The exact lengths $${l}$ and $${w}$ give ${area(interior)}, so the claim can hold. The least area ${area(least)} is smaller, so the claim is not guaranteed.`] },
+        { t: upper, key: "impossible", why: [`The area is strictly less than ${area(upper)}. The upper length and width endpoints are excluded; their product is an upper bound, not an attainable area.`] },
+      ];
+      const statements = rng.shuffle(cases);
+      const verify = (test) => ans.choice(rng, {text:classes[test.key],value:test.key}, Object.entries(classes).filter(([v])=>v!==test.key).map(([v,text])=>({
+        text,value:v,why:"A guaranteed claim holds for every admissible area. A merely possible claim holds for some and fails for others. Check which bounds can be reached."
+      })),3);
+      const low = [l - 0.5, w - 0.5], mid = [l,w], tooHigh = [l + 0.5, w + 0.5], tooLow = [l - 1,w];
+      const makePair = (pair, why) => ({text:`$${num(pair[0])}\\text{ m}$ and $${num(pair[1])}\\text{ m}$`,value:pair,why});
+      const inadmissibleHigh = "A length at an upper endpoint would round up to the next whole metre.";
+      const inadmissibleLow = "This length is below the lower endpoint, so it would not give the stated rounded reading.";
+      return {
+        params: { l, w, claims: statements.map(test=>test.t) },
+        stem: `The length and width of a rectangular panel are reported as $${l}\\text{ m}$ and $${w}\\text{ m}$, respectively, after rounding each to the nearest metre. Half metres round up.`,
+        parts: [
+          P("Find the least possible area of the panel, in square metres.",1,ans.dec(least),[
+            `The smallest exact lengths are $${num(low[0])}$ and $${num(low[1])}$ metres; both values would round up to the stated readings.`,
+            `Their product is $${num(low[0])}\\times ${num(low[1])}=${num(least)}$.`
+          ]),
+          P("Find the upper bound of the area, in square metres.",1,ans.dec(upper),[
+            `The exact lengths are strictly less than $${num(tooHigh[0])}$ and $${num(tooHigh[1])}$ metres.`,
+            `Since the lengths are positive, the product approaches but cannot reach $${num(tooHigh[0])}\\times ${num(tooHigh[1])}=${num(upper)}$.`
+          ]),
+          ...statements.map((test) => P(`Classify this claim: the panel's area is at least ${area(test.t)}.`,1,verify(test),test.why)),
+          P(`Which exact length and width could give an area of at least ${area(interior)} and still produce the stated rounded readings?`,1,
+            ans.choice(rng,makePair(mid),[makePair(low,"These lengths round correctly but their product is smaller than the claimed threshold."),makePair(tooHigh,inadmissibleHigh),makePair(tooLow,inadmissibleLow)],4),[
+              `The exact lengths $${l}$ and $${w}$ metres round to themselves and give ${area(interior)}, satisfying the claim at equality.`
+            ]),
+          P(`Which exact length and width give a counterexample to the claim that the area is at least ${area(interior)}?`,1,
+            ans.choice(rng,makePair(low),[makePair(mid,"These lengths satisfy the area claim; a counterexample must make it false."),makePair(tooHigh,inadmissibleHigh),makePair(tooLow,inadmissibleLow)],4),[
+              `The exact lengths $${num(low[0])}$ and $${num(low[1])}$ metres both round correctly but their product, ${area(least)}, is less than ${area(interior)}.`
+            ]),
+        ],
+      };
+    },
+  });
+
   reg({ type: "t1-ai-percentage-error", unknown: "whole-items", representation: "words", format: "value", levels: [2], niceOk: true,
     syllabus: ["1.6"], skills: ["AI-SL1.6.whole-items-in-context", "AI-SL1.6.round-to-accuracy"], title: "Round up to a whole number of items and cost them",
     build({ rng }) {
@@ -368,6 +421,80 @@
     { stem: "The braking distance, $D$ metres, of a car varies directly with the square of its speed, $v$ kilometres per hour", y: "D", x: "v", n: 2, xs: [40, 50, 60, 80], ys: [9, 14, 17, 22, 26], yu: "metres", xu: "kilometres per hour" },
     { stem: "The mass, $M$ grams, of a steel ball varies directly with the cube of its radius, $r$ centimetres", y: "M", x: "r", n: 3, xs: [2, 3, 4, 5], ys: [260, 410, 890, 1050], yu: "grams", xu: "centimetres" },
     { stem: "The force, $F$ newtons, between two magnets varies inversely with the square of the distance, $d$ centimetres, between them", y: "F", x: "d", n: -2, xs: [2, 4, 5, 8], ys: [18, 27, 36, 54], yu: "newtons", xu: "centimetres" }];
+  // R17-A: same fraction in each complete cycle need not mean a fixed ordering in shared windows.
+  // Time is stored in quarters of a second so every crossing and window is exact.
+  const waveUnit = 4;
+  const waveIntervals = (period, last) => {
+    const intervals = [];
+    for (let center = 0; center - period / 6 <= last; center += period) {
+      const lo = Math.max(0,center-period/6), hi = Math.min(last,center+period/6);
+      if (lo < hi) intervals.push([lo,hi]);
+    }
+    return intervals;
+  };
+  const aboveDuration = (period, last) => waveIntervals(period,last).reduce((sum,[lo,hi])=>sum+hi-lo,0);
+  const windowReversals = [];
+  for (const slow of [48,60,72,96]) for (const fast of [24,30,36,48]) {
+    if (slow <= fast) continue;
+    const early = [], late = [];
+    for (let h=12;h<slow;h++) {
+      const diff = aboveDuration(slow,h)-aboveDuration(fast,h);
+      if (diff >= 2 && h < fast) early.push(h);
+      if (diff <= -2 && h > fast) late.push(h);
+    }
+    if (early.length && late.length) windowReversals.push({slow,fast,early,late});
+  }
+  reg({ type: "fn-ai-sinusoidal-model", unknown: "compare-threshold-time-across-observation-windows", representation: "graph", format: "value",
+    levels: [4], syllabus: ["2.5","2.6"], skills: ["AI-SL2.5.sinusoidal-model","AI-SL2.6.limitations"],
+    title: "Compare how long two sinusoidal readings meet a threshold as the window changes",
+    build({ rng }) {
+      const {slow,fast,early,late} = rng.pick(windowReversals), h1 = rng.pick(early), h2 = rng.pick(late);
+      const H = rng.int(9,16), amps = [rng.pick([2,4,6]),rng.pick([2,4,6])];
+      const periods = rng.bool() ? [slow,fast] : [fast,slow], names = ["A","B"];
+      const baselines = amps.map(a=>H-a/2);
+      const t = (k) => num(k/waveUnit);
+      const degree = (p) => 360*waveUnit/p;
+      const models = names.map((lab,i) => `${lab}(t)=${baselines[i]}+${amps[i]}\\cos((${degree(periods[i])}t)^\\circ)`);
+      const periodLess = periods[0] > periods[1], winner = periodLess ? "a-b" : "b-a";
+      const compares = {
+        "a-b": "A spends longer meeting the threshold in the shorter window, but B spends longer in the longer observation period.",
+        "b-a": "B spends longer meeting the threshold in the shorter window, but A spends longer in the longer observation period.",
+        equal: "They spend the same amount of time meeting the threshold in both windows.",
+        same: "Whichever setting has the longer duration in the shorter window must also have the longer duration in the longer observation period.",
+      };
+      const duration = (i,h) => {
+        const d = aboveDuration(periods[i],h);
+        const ranges = waveIntervals(periods[i],h).map(([lo,hi])=>`$${t(lo)}\\le t\\le ${t(hi)}$`);
+        return P(`From $t=0$ to $t=${t(h)}$, for how many seconds does setting $\\mathrm{${names[i]}}$ meet the threshold?`,1,ans.frac(d,waveUnit),[
+          `Compare the curve with the horizontal line $y=${H}$, in degree mode if you use the GDC. Keep only the crossings and the portions on or above the line inside this observation period.`,
+          `Inside this window, use ${fmt.list(ranges)}. The combined duration is $${t(d)}$ seconds.`,
+        ]);
+      };
+      const lo = Math.min(...baselines.map((d,i)=>d-amps[i]))-1, hi = Math.max(...baselines.map((d,i)=>d+amps[i]))+1;
+      return {
+        params: { periods, h1, h2, H, amps, baselines },
+        graph: { x:[0,Math.max(...periods)/waveUnit],y:[lo,hi],xStep:Math.max(...periods)>60?2:1,yStep:2,xLabel:"t",yLabel:"y",
+          functions: periods.map((p,i)=>({fn:{type:"trig",name:"cos",a:amps[i],b:2*Math.PI*waveUnit/p,d:baselines[i]},dashed:i===1})),
+          asymptotes: [{y:H}],
+          alt:"Two periodic sensor readings with a horizontal threshold. Setting A is the solid curve and setting B is the dashed curve. Their equations and the threshold are in the question." },
+        stem: `Two settings for a sensor have readings $${models[0]}$ and $${models[1]}$, with $t$ in seconds and angles in degrees. A reading meets the threshold when it is at least $${H}$. The solid curve is setting $\\mathrm A$, the dashed curve is setting $\\mathrm B$, and the horizontal line is the threshold.`,
+        parts: [
+          P("What fraction of its own complete cycle does either setting spend at or above the threshold?",1,ans.frac(1,3),[
+            "For either reading, the inequality reduces to a cosine value of at least $0.5$.",
+            "A complete cycle is $360^\\circ$. The accepted angles extend $60^\\circ$ on either side of a maximum, a total of $120^\\circ$.",
+            "The fraction is $\\dfrac{120}{360}=\\dfrac{1}{3}$ for each setting. A different period changes the number of seconds in a full cycle, not this fraction."
+          ]),
+          duration(0,h1),duration(1,h1),duration(0,h2),duration(1,h2),
+          P("What do the two observation windows show?",2,ans.choice(rng,{text:compares[winner],value:winner},
+            Object.keys(compares).filter(k=>k!==winner).map(k=>({text:compares[k],value:k,why:"Compare the time spent inside each actual observation observation period. The same full-cycle fraction does not fix a truncated observation period."})),4),[
+            compares[winner],
+            "A window can end partway through a cycle, so it may capture different parts of the two waves. Equal fractions for complete cycles do not guarantee equal fractions or the same ranking in a shared observation period.",
+          ]),
+        ],
+      };
+    },
+  });
+
   reg({ type: "fn-ai-variation-model", unknown: "constant-and-values", representation: "words", format: "value", levels: [2],
     syllabus: ["2.5"], skills: ["AI-SL2.5.variation"], title: "Direct and inverse variation: find the constant and use the model",
     build({ rng }) {
