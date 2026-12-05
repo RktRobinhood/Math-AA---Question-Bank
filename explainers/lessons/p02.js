@@ -1,33 +1,227 @@
-window.QB_EXPLAINERS.lessons.P02 = {
- title: 'Fraction operations and exact values', duration: 232.5, board: 'pen',
- audio: {status:'ready', clipDirectory:'audio/p02/', clips:{'P02-01':'P02-01.mp3','P02-02':'P02-02.mp3','P02-03':'P02-03.mp3','P02-04':'P02-04.mp3','P02-05':'P02-05.mp3','P02-06':'P02-06.mp3','P02-08':'P02-08.mp3','P02-09':'P02-09.mp3'}},
- beats: [
-  {id:'P02-01', at:0, voiceEnd:16.4, name:'Hook', heading:'You can only add the same-sized pieces.', mark:'FRACTIONS', visual:'prior-p1-sixths', diagramEnd:15,
-   lines:[['m','\\frac{1}{2}=\\frac{3}{6}'],['m','\\frac{1}{3}=\\frac{2}{6}']], write:[[3.6,3],[6.6,5]],
-   spoken:'Cut two identical bars into six pieces. One half covers three of those pieces. One third covers two. Now both fractions are measured in sixths, and they fit together without changing size. The denominator tells us the size of the pieces.'},
-  {id:'P02-02', at:19.9, voiceEnd:40.4, name:'Add and subtract', heading:'Find a small shared denominator.', mark:'WORKED EXAMPLE',
-   lines:[['m','\\frac{5}{12}-\\frac{1}{8}'],['m','=\\frac{10}{24}-\\frac{3}{24}'],['m','=\\frac{7}{24}']], write:[[2.5,5],[11.8,6.8],[18.6,5]],
-   spoken:'For five twelfths minus one eighth, the smallest shared multiple is twenty-four. Multiply the top and bottom of the first fraction by two, and of the second by three. We have ten twenty-fourths minus three twenty-fourths. Subtract the counts, not the piece size. Seven twenty-fourths remain.'},
-  {id:'P02-03', at:47, voiceEnd:69.1, name:'Multiply and divide', heading:'Ask how many of the divisor fit.', mark:'WORKED EXAMPLE',
-   lines:[['m','\\frac{3}{4}\\div\\frac{5}{8}=\\frac{3}{4}\\times\\frac{8}{5}'],['m','=\\frac{3\\times2}{1\\times5}=\\frac{6}{5}'],['m','\\frac{6}{5}=1\\frac{1}{5}']], write:[[2.5,8],[13,5.6],[18.6,5]],
-   spoken:'Dividing three quarters by five eighths asks how many five-eighths fit. Multiply both quantities by eight fifths so the divisor becomes one, and their ratio does not change. Before multiplying, divide eight and four by their common factor four. The answer is six fifths, or one and one fifth.'},
-  {id:'P02-04', at:74.1, voiceEnd:93.6, name:'Exact answers', heading:'A decimal can be exact. Sometimes.', mark:'REPRESENTATIONS',
-   lines:[['m','1\\frac{3}{8}=\\frac{11}{8}=1.375'],['m','\\frac{1}{3}=0.\\overline{3}'],['m','0.333\\ne\\frac{1}{3}']], write:[[2.5,4.6],[7.1,3.8],[10.9,5]],
-   spoken:'One and three eighths is eleven eighths, and the decimal one point three seven five is exact. One third is different: the threes repeat forever. Writing only three threes changes the value. If an exact answer is asked for, keep the fraction instead of rounding it.'},
-  {id:'P02-05', at:97.1, voiceEnd:113.2, name:'Cancellation', heading:'Cancel common factors, not added terms.', mark:'COMMON TRAP',
-   lines:[['m','\\frac{3x+3}{3}=\\frac{3(x+1)}{3}=x+1'],['m','\\frac{x+3}{3}=\\frac{x}{3}+1']], write:[[2.5,6.5],[9,7]],
-   spoken:'You can cancel three only when it is a factor of the entire numerator. In the first fraction, factor it out first. In the second, the x is still divided by three. Addition makes a term, not a removable factor.'},
-  {id:'P02-06', at:116.7, voiceEnd:130.8, name:'Your turn', heading:'What fraction of a batch is left?', mark:'YOUR TURN',
-   lines:[['m','\\text{Have } \\frac34\\text{ of a batch.}'],['m','\\text{Use } \\frac16\\text{ of a full batch.}'],['m','\\frac34-\\frac16']], write:[[2.5,3],[5.5,3],[8.5,4]],
-   spoken:'You have three quarters of a batch of paint. You use one sixth of a full batch. What exact fraction of a full batch remains? Notice we are not taking one sixth of the paint you already had.'},
-  {id:'P02-07', at:134.3, voiceEnd:134.3, name:'Think', heading:'Make the pieces match.', mark:'PAUSE & SOLVE',
-   lines:[['m','\\text{Have } \\frac34\\text{ of a batch.}'],['m','\\text{Use } \\frac16\\text{ of a full batch.}'],['m','\\frac34-\\frac16']], write:[[0,1],[0,1],[0,1]],
-   challenge:true, hint:'What is the smallest positive multiple of both 4 and 6?', spoken:''},
-  {id:'P02-08', at:177.3, voiceEnd:197.4, name:'Reveal', heading:'Twelfths give us one unit to count.', mark:'SOLUTION',
-   lines:[['m','\\frac34=\\frac9{12},\\quad\\frac16=\\frac2{12}'],['m','\\frac9{12}-\\frac2{12}=\\frac7{12}'],['t','Just over half of a full batch.']], write:[[2.5,5.9],[8.4,6.9],[15.3,6]],
-   spoken:'Both denominators divide twelve. Three quarters becomes nine twelfths, and one sixth becomes two twelfths. Subtract two from nine and leave the denominator alone. Seven twelfths of a full batch remain. That is just over half, which makes sense for the amount you started with and used.'},
-  {id:'P02-09', at:202.1, voiceEnd:229, name:'Takeaway', heading:'Pick the rule for the operation.', mark:'RECAP',
-   lines:[['t','Add or subtract: match denominators.'],['t','Multiply: cancel shared factors if useful.'],['t','Divide: multiply by the divisor’s reciprocal.']], write:[[2.5,4.2],[6.7,4.8],[11.5,8]],
-   spoken:'Match denominators before you add or subtract. For multiplication, shared factors can be cancelled if that makes your numbers easier. For division, turn only the divisor upside down, then multiply. Finally, ask whether the form of your answer is exact. A fraction can communicate the value more faithfully than a rounded display. That habit stays useful well beyond this lesson.'}
- ]
+window.QB_EXPLAINERS.lessons.P02={
+  "title": "Adding and subtracting fractions",
+  "duration": 160,
+  "board": "pen",
+  "audio": {
+    "status": "partial",
+    "clipDirectory": "audio/p02/",
+    "clips": {
+      "P02-01": "P02-01.mp3",
+      "P02-02": "P02-02.mp3",
+      "P02-06": "P02-06.mp3",
+      "P02-08": "P02-08.mp3"
+    }
+  },
+  "beats": [
+    {
+      "id": "P02-01",
+      "at": 0,
+      "voiceEnd": 16.4,
+      "name": "Hook",
+      "heading": "You can only add the same-sized pieces.",
+      "mark": "FRACTIONS",
+      "visual": "prior-p1-sixths",
+      "diagramEnd": 15,
+      "lines": [
+        [
+          "m",
+          "\\frac{1}{2}=\\frac{3}{6}"
+        ],
+        [
+          "m",
+          "\\frac{1}{3}=\\frac{2}{6}"
+        ]
+      ],
+      "write": [
+        [
+          3.6,
+          3
+        ],
+        [
+          6.6,
+          5
+        ]
+      ],
+      "spoken": "Cut two identical bars into six pieces. One half covers three of those pieces. One third covers two. Now both fractions are measured in sixths, and they fit together without changing size. The denominator tells us the size of the pieces."
+    },
+    {
+      "id": "P02-02",
+      "at": 19.9,
+      "voiceEnd": 40.4,
+      "name": "Add and subtract",
+      "heading": "Find a small shared denominator.",
+      "mark": "WORKED EXAMPLE",
+      "lines": [
+        [
+          "m",
+          "\\frac{5}{12}-\\frac{1}{8}"
+        ],
+        [
+          "m",
+          "=\\frac{10}{24}-\\frac{3}{24}"
+        ],
+        [
+          "m",
+          "=\\frac{7}{24}"
+        ]
+      ],
+      "write": [
+        [
+          2.5,
+          5
+        ],
+        [
+          11.8,
+          6.8
+        ],
+        [
+          18.6,
+          5
+        ]
+      ],
+      "spoken": "For five twelfths minus one eighth, the smallest shared multiple is twenty-four. Multiply the top and bottom of the first fraction by two, and of the second by three. We have ten twenty-fourths minus three twenty-fourths. Subtract the counts, not the piece size. Seven twenty-fourths remain."
+    },
+    {
+      "id": "P02-06",
+      "at": 47.4,
+      "voiceEnd": 61.5,
+      "name": "Your turn",
+      "heading": "What fraction of a batch is left?",
+      "mark": "YOUR TURN",
+      "lines": [
+        [
+          "m",
+          "\\text{Have } \\frac34\\text{ of a batch.}"
+        ],
+        [
+          "m",
+          "\\text{Use } \\frac16\\text{ of a full batch.}"
+        ],
+        [
+          "m",
+          "\\frac34-\\frac16"
+        ]
+      ],
+      "write": [
+        [
+          2.5,
+          3
+        ],
+        [
+          5.5,
+          3
+        ],
+        [
+          8.5,
+          4
+        ]
+      ],
+      "spoken": "You have three quarters of a batch of paint. You use one sixth of a full batch. What exact fraction of a full batch remains? Notice we are not taking one sixth of the paint you already had."
+    },
+    {
+      "id": "P02-07",
+      "at": 65,
+      "voiceEnd": 65,
+      "name": "Think",
+      "heading": "Make the pieces match.",
+      "mark": "PAUSE & SOLVE",
+      "lines": [
+        [
+          "m",
+          "\\text{Have } \\frac34\\text{ of a batch.}"
+        ],
+        [
+          "m",
+          "\\text{Use } \\frac16\\text{ of a full batch.}"
+        ],
+        [
+          "m",
+          "\\frac34-\\frac16"
+        ]
+      ],
+      "write": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "challenge": true,
+      "hint": "What is the smallest positive multiple of both 4 and 6?",
+      "spoken": ""
+    },
+    {
+      "id": "P02-08",
+      "at": 108,
+      "voiceEnd": 128.1,
+      "name": "Reveal",
+      "heading": "Twelfths give us one unit to count.",
+      "mark": "SOLUTION",
+      "lines": [
+        [
+          "m",
+          "\\frac34=\\frac9{12},\\quad\\frac16=\\frac2{12}"
+        ],
+        [
+          "m",
+          "\\frac9{12}-\\frac2{12}=\\frac7{12}"
+        ],
+        [
+          "t",
+          "Just over half of a full batch."
+        ]
+      ],
+      "write": [
+        [
+          2.5,
+          5.9
+        ],
+        [
+          8.4,
+          6.9
+        ],
+        [
+          15.3,
+          6
+        ]
+      ],
+      "spoken": "Both denominators divide twelve. Three quarters becomes nine twelfths, and one sixth becomes two twelfths. Subtract two from nine and leave the denominator alone. Seven twelfths of a full batch remain. That is just over half, which makes sense for the amount you started with and used."
+    },
+    {
+      "id": "P02-10",
+      "at": 134,
+      "voiceEnd": 155,
+      "name": "The unit stays the same",
+      "heading": "Match the pieces before subtracting.",
+      "mark": "KEEP THIS",
+      "lines": [
+        [
+          "m",
+          "\\dfrac{9}{12}-\\dfrac{2}{12}=\\dfrac{7}{12}"
+        ],
+        [
+          "t",
+          "Subtract the counts, not the size of the pieces."
+        ]
+      ],
+      "write": [
+        [
+          2.5,
+          6
+        ],
+        [
+          10,
+          6
+        ]
+      ],
+      "spoken": "When adding or subtracting, rename the fractions so the pieces have the same size. In the paint example, we had nine twelfths of a full batch, then used two twelfths. Subtract the counts, keep the unit, and check that the result makes sense."
+    }
+  ]
 };
