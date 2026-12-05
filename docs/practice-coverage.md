@@ -8,8 +8,8 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 |---|---|---|---|---|---|
 | AA SL | 51 | 51 | 0 | 0 | 610 |
 | AA HL | 83 | 83 | 0 | 0 | 861 |
-| AI SL | 39 | 39 | 0 | 0 | 438 |
-| AI HL | 78 | 78 | 0 | 0 | 755 |
+| AI SL | 39 | 39 | 0 | 0 | 441 |
+| AI HL | 78 | 78 | 0 | 0 | 758 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
 - **Full:** every exam question type the catalogue lists for the subtopic has at least two generators (two unknowns or representations).
@@ -177,10 +177,10 @@ Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 281, lev
 
 ## AI SL
 
-438 generators over 288 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
+441 generators over 288 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **39 of 39** subtopics; full tier for 13.
 
-**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 11): 3.4 Arc length and sector area in degrees (7 ways, 2 types); 3.6 Voronoi diagrams (7 ways, 4 types); 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.4 Tangents and normals (8 ways, 4 types); 3.5 Equations of perpendicular bisectors (8 ways, 5 types); 1.6 Approximation, bounds, percentage error and estimation (8 ways, 6 types); 5.8 Approximating areas with the trapezoidal rule (9 ways, 4 types); 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams (9 ways, 5 types).
+**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 11): 3.6 Voronoi diagrams (7 ways, 4 types); 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.4 Tangents and normals (8 ways, 4 types); 3.5 Equations of perpendicular bisectors (8 ways, 5 types); 1.6 Approximation, bounds, percentage error and estimation (8 ways, 6 types); 5.8 Approximating areas with the trapezoidal rule (9 ways, 4 types); 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams (9 ways, 5 types); 5.6 Stationary points: local maxima and minima (9 ways, 5 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -201,7 +201,7 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4 | 7 | 12 | 12 | 42 | no |
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 45 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 12 | 14 | 16 | no |
-| 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 7 | 7 | 21 | no |
+| 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 10 | 10 | 21 | no |
 | 3.5 Equations of perpendicular bisectors | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 8 | 8 | 17 | no |
 | 3.6 Voronoi diagrams | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 16 | no |
 | 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 11 | 11 | 9 | no |
@@ -224,11 +224,11 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4 | 9 | 13 | 13 | 22 | no |
 | 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 9 | 9 | 15 | no |
 
-Generators per level: level 0: 16, level 1: 76, level 2: 124, level 3: 105, level 4: 111, level 5: 7.
+Generators per level: level 0: 16, level 1: 77, level 2: 125, level 3: 105, level 4: 112, level 5: 7.
 
 ## AI HL
 
-755 generators over 467 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
+758 generators over 467 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **78 of 78** subtopics; full tier for 15.
 
 **Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 9): 5.9 Further differentiation: standard derivatives, chain, product and quotient rules, related rates (5 ways, 3 types); 5.16 Euler's method for single and coupled first-order equations (5 ways, 3 types); 3.7 Radian measure (6 ways, 2 types); 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations (6 ways, 2 types); 3.13 Scalar and vector products (6 ways, 2 types); 5.12 Areas against either axis and volumes of revolution (6 ways, 3 types); 5.15 Slope fields (6 ways, 3 types); 5.17 Phase portraits for coupled linear differential equations (6 ways, 3 types).
@@ -263,7 +263,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4 | 7 | 12 | 12 | 25 | no |
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 41 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 12 | 14 | 13 | no |
-| 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 7 | 7 | 12 | no |
+| 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 10 | 10 | 12 | no |
 | 3.5 Equations of perpendicular bisectors | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 8 | 8 | 12 | no |
 | 3.6 Voronoi diagrams | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 13 | no |
 | 3.7 Radian measure | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 6 | 6 | 4 | no |
@@ -314,7 +314,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 6 | 6 | 18 | no |
 | 5.18 Second-order differential equations by Euler's method | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 9 | no |
 
-Generators per level: level 0: 17, level 1: 126, level 2: 220, level 3: 184, level 4: 202, level 5: 10.
+Generators per level: level 0: 17, level 1: 127, level 2: 221, level 3: 184, level 4: 203, level 5: 10.
 
 ## Bank parts not assigned to a question type
 
@@ -341,6 +341,9 @@ The catalogue was seeded from aa-sl papers up to May 2025. 237 of 1128 aa-sl par
 - t4-ai-regression-residuals/prediction-boundary/table: unknown "prediction-boundary" is not one of the catalogue's unknowns for t4-ai-regression-residuals
 - t3-ai-graph-algorithms/add-one-edge-route-tests/diagram: unknown "add-one-edge-route-tests" is not one of the catalogue's unknowns for t3-ai-graph-algorithms
 - t3-ai-graph-algorithms/tsp-bound-inference/table: unknown "tsp-bound-inference" is not one of the catalogue's unknowns for t3-ai-graph-algorithms
+- t3-ai-sector-degrees/fraction-from-angle-and-circumference/words: unknown "fraction-from-angle-and-circumference" is not one of the catalogue's unknowns for t3-ai-sector-degrees
+- t3-ai-sector-degrees/turn-from-area-then-curved-edge/words: unknown "turn-from-area-then-curved-edge" is not one of the catalogue's unknowns for t3-ai-sector-degrees
+- t3-ai-sector-degrees/equal-area-sector-boundary-choice/words: unknown "equal-area-sector-boundary-choice" is not one of the catalogue's unknowns for t3-ai-sector-degrees
 - t1-log-laws/solve-log-equation/equation: unknown "solve-log-equation" is not one of the catalogue's unknowns for t1-log-laws
 - t3-prove-identity/expand-square/equation: unknown "expand-square" is not one of the catalogue's unknowns for t3-prove-identity
 - t4-binomial/binomial-then-normal/words: unknown "binomial-then-normal" is not one of the catalogue's unknowns for t4-binomial
