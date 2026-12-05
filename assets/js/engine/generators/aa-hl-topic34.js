@@ -488,6 +488,56 @@
     vopt([n[0], n[1], -n[2] || 0], "The last component has the wrong sign."),
     vopt([-n[0] || 0, n[1], n[2]], "The first component has the wrong sign.")]; };
 
+  // R03-B: translate both coordinates, then check necessity and sufficiency.
+  reg({ type: "t3-ahl-trig-symmetry", unknown: "centres-of-a-two-harmonic-graph", representation: "equation", format: "value",
+    levels: [5], syllabus: ["3.11", "2.14"], skills: ["AHL3.11.symmetry-relations", "AHL2.14.odd-even-test"],
+    title: "Prove where a translated two-harmonic graph has rotational symmetry",
+    build({ rng }) {
+      const h = rng.int(-4, 6), k = rng.int(-5, 6), a = rng.nonzero(-5, 5), b = rng.bool() ? a : -a;
+      const third = h + (a === b ? 4 : 2);
+      const H = piFrac(h, 6), L = piFrac(h + 6, 6), R = piFrac(h + 12, 6);
+      const shifted = (v) => h ? `${v} ${h > 0 ? "-" : "+"} ${piFrac(Math.abs(h), 6)}` : v;
+      const F = expr([[a, `\\sin ${h ? `\\left(${shifted("x")}\\right)` : "x"}`],
+        [b, `\\sin ${h ? `\\left(2\\left(${shifted("x")}\\right)\\right)` : "(2x)"}`], [k, ""]]);
+      const proof = "$f(c+t)+f(c-t)=2f(c)$ for every real $t$.";
+      const fail = "For an opposite pair of inputs, the two heights do not sum to twice the centre height.";
+      const wave = (s) => expr([[s * a, "\\sin t"], [b, "\\sin(2t)"]]);
+      return {
+        params: { h, k, a, b, third },
+        stem: `The graph of $f(x)=${F}$ is defined for all real $x$. A rotation through $180^\\circ$ about a centre of symmetry takes the graph onto itself. Find the centres whose $x$-coordinates lie in $${H}\\le x<${R}$.`,
+        parts: [
+          P("Let $(c,f(c))$ be a candidate centre. Write a condition on $f$ that is necessary and sufficient for this point to be a centre.", 2, ans.self(proof), [
+            "After translating the origin to $(c,f(c))$, the graph is given by $g(t)=f(c+t)-f(c)$.",
+            "The translated graph has rotational symmetry about the origin exactly when $g$ is odd: $g(-t)=-g(t)$ for every $t$.",
+            `Rearrange this equation: ${proof}`,
+          ]),
+          P("Find the smaller possible $x$-coordinate, and show how to limit the possible values of $c$.", 3, piAns(h * 30), [
+            `Write $z=${shifted("c")}$. Test the condition at $t=\\pi$. The first sine changes sign at $z\\pm\\pi$, but the second repeats at $2z\\pm2\\pi$.`,
+            `Subtracting twice the centre height gives $f(c+\\pi)+f(c-\\pi)-2f(c)=${coef(-4 * a, "\\sin z")}$.`,
+            `Since $${a}\\ne0$, the result is zero only when $\\sin z=0$. On $0\\le z<2\\pi$, only $0$ and $\\pi$ are possible. The smaller $c$ is $${H}$.`,
+          ]),
+          P("Find the larger possible $x$-coordinate.", 1, piAns((h + 6) * 30), [
+            `At $z=\\pi$, the corresponding $x$-coordinate is $${L}$.`,
+          ]),
+          P("Give the common height of the two centres, and verify that both satisfy your condition for every real $t$.", 2, ans.self(`Height $${k}$. Both translated functions are odd.`, { value: k }), [
+            `Both sine terms vanish at each candidate, so the common height is $${k}$.`,
+            `Subtract the centre height after translation. At the smaller candidate the result is $${wave(1)}$, and at the larger it is $${wave(-1)}$.`,
+            "Each expression is a sum of odd functions of $t$, so both points are centres for the whole graph.",
+          ]),
+          P(`A student notices that the point with $x=${piFrac(third, 6)}$ has that same height and calls it another centre. Why does this argument fail?`, 2,
+            ans.choice(rng, { text: fail, value: "odd-test" }, [
+              { text: "The point is actually outside the specified interval.", value: "domain" },
+              { text: "The point does not have the same height as the two centres.", value: "height" },
+              { text: "It is a centre: equal heights alone are sufficient.", value: "level-line", why: "Having the same height only places the point on a horizontal line. Rotational symmetry compares pairs of graph points about the candidate." },
+            ], 4), [
+              `At this point $z=${piFrac(third - h, 6)}$. The two sine terms cancel in $f(c)$, but $\\sin z=\\dfrac{\\sqrt{3}}{2}$.`,
+              `For $t=\\pi$, $f(c+\\pi)+f(c-\\pi)-2f(c)=${surd(3, -2 * a)}\\ne0$. One failed pair is enough to rule it out.`,
+            ]),
+        ],
+      };
+    },
+  });
+
   // ======================= 3.12 vector algebra =======================
   reg({ type: "t3-ahl-vector-basics", unknown: "displacement", representation: "equation", format: "mcq", levels: [1], syllabus: ["3.12"],
     skills: ["AHL3.12.position-displacement"], title: "Find the displacement vector between two points",

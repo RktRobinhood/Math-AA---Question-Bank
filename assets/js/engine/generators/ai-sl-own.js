@@ -914,6 +914,78 @@
             `$${sf(vs[best].r)} > ${sf(vs[1 - best].r)}$, so $\\mathrm{${names[best]}}$ is farther from its nearest sites. Build it at $\\mathrm{${names[best]}}$.`])] };
     } });
 
+  // R10-B: vary the geometry as well as coordinates, and keep an exact two-way tie.
+  const closureMaps = [];
+  for (const b of [5, 6, 7, 8, 9]) for (let d = Math.floor(b / 2) + 1; d < b; d++) {
+    const sites = [[0, 0], [b, 0], [0, b], [d, d]];
+    const nearer = (p, i, start = 0) => sites.every((site, j) => j < start || i === j || d2(p, sites[i]) < d2(p, site));
+    const ps = [], ts = [], us = [];
+    for (let i = 1; i < 2 * b; i++) {
+      const x = i / 4, diagonal = [x, x];
+      if (nearer(diagonal, 0) && nearer(diagonal, 3, 1)) ts.push(diagonal);
+      for (let j = 1; j <= 4; j++) {
+        const p = [x, j / 4];
+        if (nearer(p, 0) && nearer(p, 1, 1)) ps.push(p);
+      }
+    }
+    for (let j = 1; j <= 8; j++) {
+      const y = j / 4, x = (2 * d * y + b ** 2 - 2 * d ** 2) / (2 * (b - d));
+      const u = [x, y];
+      if (Number.isInteger(4 * x) && x > y && nearer(u, 0) &&
+          d2(u, sites[1]) === d2(u, sites[3]) && d2(u, sites[1]) < d2(u, sites[2])) us.push(u);
+    }
+    if (ps.length && ts.length && us.length) closureMaps.push({ sites, ps, ts, us });
+  }
+  reg({ ...V36, unknown: "nearest-and-in-range-after-a-site-closes", representation: "words", format: "value",
+    levels: [4], niceOk: true, // Exact distances preserve ties and support a precise range decision.
+    skills: ["AI-SL3.6.nearest-site", "AI-SL3.6.interpret-model"],
+    title: "Reassign Voronoi points after a site closes, then check the service radius",
+    build({ rng }) {
+      const raw = rng.pick(closureMaps), scale = rng.int(1, 4), dx = rng.int(-6, 6), dy = rng.int(-6, 6);
+      const transform = ([x, y]) => [dx + scale * x, dy + scale * y];
+      const p = rng.pick(raw.ps), t = rng.pick(raw.ts), u = rng.pick(raw.us);
+      const ordered = [0, ...rng.shuffle([1, 2, 3])], sites = ordered.map(i => transform(raw.sites[i]));
+      const points = [p, [p[1], p[0]], t, u].map(transform);
+      const rightOwners = [1, 2, 3].map(i => ordered.indexOf(i));
+      const tie = [ordered.indexOf(1), ordered.indexOf(3)].sort(), other = ordered.indexOf(2);
+      const radius = scale * (Math.ceil(2 * Math.sqrt(d2(raw.sites[1], u))) - 1) / 2;
+      const labels = "ABCD", name = (i) => "$\\mathrm{" + labels[i] + "}$";
+      const opt = (i) => ({ text: name(i), value: i, why: i === 0 ? "Station A has closed, so leave it out." : "Compare the distances to all remaining sites, not just how close their horizontal or vertical coordinates look." });
+      const sqKm = (x) => '$' + num(x) + '\\text{ km}^2$';
+      const compare = (node) => [1, 2, 3].map((s) => name(s) + ": " + sqKm(d2(sites[s], node))).join(", ") + ".";
+      const nm = (i) => "$\\mathrm{" + "PQTU"[i] + "}$";
+      const reassign = (i) => P(`Which station is now nearest to ${nm(i)}?`, 1,
+        ans.choice(rng, opt(rightOwners[i]), [0, 1, 2, 3].filter((j) => j !== rightOwners[i]).map(opt), 4), [
+          `Compare the squared distances to the open stations. ${compare(points[i])}`,
+          `The smallest is for ${name(rightOwners[i])}.`,
+        ]);
+      const dU = d2(sites[tie[0]], points[3]);
+      const both = { text: name(tie[0]) + " and " + name(tie[1]) + ", equally near", value: tie.join(",") };
+      return {
+        params: { sites, points, radius },
+        stem: `Four service stations are at ${siteList(sites)}, where one coordinate unit is one kilometre. Each Voronoi cell assigns locations to their nearest station. Locations ${fmt.list(points.map((p, i) => pt("PQTU"[i], p)))} were all served by $\\mathrm{A}$. Station $\\mathrm{A}$ now closes. First work out the nearest open station for each location.`,
+        parts: [
+          reassign(0), reassign(1), reassign(2),
+          P("Which open station or stations are nearest to $\\mathrm{U}$, before applying the distance limit?", 2, ans.choice(rng, both, tie.concat(other).map(opt), 4), [
+            `Compare the squared distances to all open stations. ${compare(points[3])}`,
+            `${name(tie[0])} and ${name(tie[1])} tie for the smallest distance. Equal, smallest distances put $\\mathrm{U}$ on their common Voronoi boundary.`,
+          ]),
+          P("Find the exact squared distance from $\\mathrm{U}$ to the nearest open station, in square kilometres.", 1, ans.dec(dU), [
+            `Use ${name(tie[0])}: $${br(points[3][0] - sites[tie[0]][0])}^{2}+${br(points[3][1] - sites[tie[0]][1])}^{2}=${num(dU)}$.`,
+          ]),
+          P(`Each open station can serve locations at most ${m(unit(radius, "km"))} from it. Can any of them serve $\\mathrm{U}$?`, 1, ans.choice(rng, { text: "No: neither nearest station is in range.", value: "none" }, [
+            { text: "Yes: both nearest stations are in range.", value: "both", why: "Compare the squared distance with the square of the maximum radius." },
+            { text: "Yes: exactly one of the tied stations is in range.", value: "one", why: "Equal distances must give the same result under a shared distance limit." },
+            { text: "Yes: the other open station is in range.", value: "other", why: "A station farther away cannot be in range when the nearest two are already out of range." },
+          ], 4), [
+            `The squared radius is $${br(radius)}^2=${num(radius ** 2)}$. The nearest squared distance is $${num(dU)}$, which is greater.`,
+            "A station can be nearest without being close enough to serve the location.",
+          ]),
+        ],
+      };
+    },
+  });
+
   // =====================================================================================
   // 4.10 Spearman's rank correlation coefficient
   // =====================================================================================
