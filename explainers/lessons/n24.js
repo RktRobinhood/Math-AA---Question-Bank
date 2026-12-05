@@ -1,20 +1,25 @@
 window.QB_EXPLAINERS.lessons.N24={
  "title": "Find all real roots of a cubic",
- "duration": 224,
+ "duration": 207.7,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/n24/",
   "clips": {
+   "N24-01": "N24-01.mp3",
+   "N24-02": "N24-02.mp3",
    "N24-03": "N24-03.mp3",
-   "N24-04": "N24-04.mp3"
+   "N24-04": "N24-04.mp3",
+   "N24-05": "N24-05.mp3",
+   "N24-07": "N24-07.mp3",
+   "N24-08": "N24-08.mp3"
   }
  },
  "beats": [
   {
    "id": "N24-01",
    "at": 0,
-   "voiceEnd": 16,
+   "voiceEnd": 13.9,
    "name": "One crossing on screen",
    "heading": "Is that the only real root?",
    "mark": "HOOK",
@@ -30,11 +35,11 @@ window.QB_EXPLAINERS.lessons.N24={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     4.2
     ],
     [
-     8,
+     6.7,
      7
     ]
    ],
@@ -44,8 +49,8 @@ window.QB_EXPLAINERS.lessons.N24={
   },
   {
    "id": "N24-02",
-   "at": 24,
-   "voiceEnd": 43,
+   "at": 22.5,
+   "voiceEnd": 38,
    "name": "Prepare the equation",
    "heading": "A missing power gets a zero coefficient.",
    "mark": "METHOD",
@@ -61,11 +66,11 @@ window.QB_EXPLAINERS.lessons.N24={
    ],
    "write": [
     [
-     3,
-     10
+     5.4,
+     6
     ],
     [
-     13,
+     11.4,
      9
     ]
    ],
@@ -73,8 +78,8 @@ window.QB_EXPLAINERS.lessons.N24={
   },
   {
    "id": "N24-03",
-   "at": 49,
-   "voiceEnd": 76.2,
+   "at": 46.4,
+   "voiceEnd": 73.6,
    "name": "Find roots on the TI-Nspire",
    "heading": "Enter descending coefficients.",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -95,8 +100,8 @@ window.QB_EXPLAINERS.lessons.N24={
   },
   {
    "id": "N24-04",
-   "at": 82,
-   "voiceEnd": 99.9,
+   "at": 77.1,
+   "voiceEnd": 95,
    "name": "Widen the window",
    "heading": "Now the graph shows all three crossings.",
    "mark": "WORKED EXAMPLE",
@@ -126,8 +131,8 @@ window.QB_EXPLAINERS.lessons.N24={
   },
   {
    "id": "N24-05",
-   "at": 112,
-   "voiceEnd": 126,
+   "at": 105.6,
+   "voiceEnd": 119.9,
    "name": "Your turn: missing powers",
    "heading": "Find all real solutions.",
    "mark": "YOUR TURN",
@@ -147,8 +152,8 @@ window.QB_EXPLAINERS.lessons.N24={
   },
   {
    "id": "N24-06",
-   "at": 132,
-   "voiceEnd": 132,
+   "at": 123.4,
+   "voiceEnd": 123.4,
    "name": "Pick a complete solution",
    "heading": "Keep the zero slots and test x = 0.",
    "mark": "PAUSE & SOLVE",
@@ -180,8 +185,8 @@ window.QB_EXPLAINERS.lessons.N24={
   },
   {
    "id": "N24-07",
-   "at": 170,
-   "voiceEnd": 193,
+   "at": 161.4,
+   "voiceEnd": 184.2,
    "name": "Recover the lost root",
    "heading": "Factor out x. Don't divide it away.",
    "mark": "SOLUTION",
@@ -201,15 +206,15 @@ window.QB_EXPLAINERS.lessons.N24={
    ],
    "write": [
     [
-     3,
-     8
+     5.9,
+     5
     ],
     [
-     11,
-     8
+     10.9,
+     6
     ],
     [
-     19,
+     16.9,
      6
     ]
    ],
@@ -217,8 +222,8 @@ window.QB_EXPLAINERS.lessons.N24={
   },
   {
    "id": "N24-08",
-   "at": 202,
-   "voiceEnd": 217,
+   "at": 187.8,
+   "voiceEnd": 202.2,
    "name": "Find the full solution set",
    "heading": "Standard form. Every slot. Every root.",
    "mark": "KEEP THIS",
@@ -230,7 +235,7 @@ window.QB_EXPLAINERS.lessons.N24={
    ],
    "write": [
     [
-     3,
+     6.4,
      10
     ]
    ],

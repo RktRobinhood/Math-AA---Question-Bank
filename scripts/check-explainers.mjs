@@ -249,7 +249,7 @@ for(const [,key] of bounds.calculator.replay)plateState=env.CT01Math.pressed(pla
 assert.equal(plateState.rows.at(-1).text,bounds.calculator.expr);
 assert.ok(Math.abs(plateState.rows.at(-1).value-100*Math.abs(estimateArea-referenceArea)/referenceArea)<1e-12);
 assert.equal(env.CT01Math.roundSF(plateState.rows.at(-1).value,3),.815);
-assert.equal(Object.keys(bounds.audio.clips).join(','),'N10-01,N10-02,N10-03,N10-04,N10-09');
+assert.equal(Object.keys(bounds.audio.clips).join(','),'N10-01,N10-02,N10-03,N10-04,N10-10,N10-11,N10-12,N10-09');
 const {ExplainerRecurringTVM:tvm}=await import('../explainers/recurring-tvm.mjs');
 const loan=lessons.N11;
 assert.equal(loan.beats.filter(b=>b.spoken).length,8);
