@@ -1,12 +1,16 @@
 window.QB_EXPLAINERS.lessons.C05={
  "title": "Antidifferentiation and definite integrals",
- "duration": 254.1,
+ "duration": 252,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/c05/",
   "clips": {
+   "C05-09": "C05-09.mp3",
    "C05-02": "C05-02.mp3",
+   "C05-10": "C05-10.mp3",
+   "C05-11": "C05-11.mp3",
+   "C05-12": "C05-12.mp3",
    "C05-07": "C05-07.mp3",
    "C05-08": "C05-08.mp3"
   }
@@ -78,7 +82,7 @@ window.QB_EXPLAINERS.lessons.C05={
   {
    "id": "C05-09",
    "at": 0,
-   "voiceEnd": 20,
+   "voiceEnd": 14.4,
    "name": "One pump, one tank",
    "heading": "How much water was already there?",
    "mark": "HOOK",
@@ -96,11 +100,11 @@ window.QB_EXPLAINERS.lessons.C05={
    ],
    "write": [
     [
-     4,
-     8
+     3.5,
+     4.8
     ],
     [
-     13,
+     8.3,
      7
     ]
    ],
@@ -146,7 +150,7 @@ window.QB_EXPLAINERS.lessons.C05={
   {
    "id": "C05-10",
    "at": 71,
-   "voiceEnd": 98,
+   "voiceEnd": 85.9,
    "name": "Use the reading to find the start",
    "heading": "One reading picks the volume curve.",
    "mark": "WORKED EXAMPLE",
@@ -172,19 +176,19 @@ window.QB_EXPLAINERS.lessons.C05={
    ],
    "write": [
     [
-     2,
-     5
+     2.5,
+     3
     ],
     [
-     7,
-     7
+     5.5,
+     4.2
     ],
     [
-     14,
-     9
+     9.7,
+     5.4
     ],
     [
-     24,
+     15.1,
      7
     ]
    ],
@@ -192,8 +196,8 @@ window.QB_EXPLAINERS.lessons.C05={
   },
   {
    "id": "C05-11",
-   "at": 109.5,
-   "voiceEnd": 124,
+   "at": 108.5,
+   "voiceEnd": 118.5,
    "name": "Your turn: find the final volume",
    "heading": "Water added is not water in the tank.",
    "mark": "YOUR TURN",
@@ -211,11 +215,11 @@ window.QB_EXPLAINERS.lessons.C05={
    ],
    "write": [
     [
-     1,
-     6
+     2.5,
+     3.6
     ],
     [
-     7,
+     6.1,
      9
     ]
    ],
@@ -223,8 +227,8 @@ window.QB_EXPLAINERS.lessons.C05={
   },
   {
    "id": "C05-05",
-   "at": 128.7,
-   "voiceEnd": 128.7,
+   "at": 127.1,
+   "voiceEnd": 127.1,
    "name": "Think",
    "heading": "Find the change and the total.",
    "mark": "PAUSE & SOLVE",
@@ -265,8 +269,8 @@ window.QB_EXPLAINERS.lessons.C05={
   },
   {
    "id": "C05-12",
-   "at": 173.7,
-   "voiceEnd": 200.3,
+   "at": 172.1,
+   "voiceEnd": 190,
    "name": "Find the change, then add the start",
    "heading": "Find the added litres before the total.",
    "mark": "SOLUTION",
@@ -288,15 +292,15 @@ window.QB_EXPLAINERS.lessons.C05={
    ],
    "write": [
     [
-     1.5,
-     10
+     2.5,
+     6
     ],
     [
-     11.5,
-     8
+     8.5,
+     4.8
     ],
     [
-     19.5,
+     13.3,
      9
     ]
    ],
@@ -304,8 +308,8 @@ window.QB_EXPLAINERS.lessons.C05={
   },
   {
    "id": "C05-07",
-   "at": 206.7,
-   "voiceEnd": 231.8,
+   "at": 204.6,
+   "voiceEnd": 229.7,
    "name": "TI-Nspire: shade and evaluate the integral",
    "heading": "Show the bounds, not only the decimal.",
    "mark": "TI-NSPIRE CALCULATOR",
@@ -326,8 +330,8 @@ window.QB_EXPLAINERS.lessons.C05={
   },
   {
    "id": "C05-08",
-   "at": 235.3,
-   "voiceEnd": 250.6,
+   "at": 233.2,
+   "voiceEnd": 248.5,
    "name": "Decide which kind of integral you need",
    "heading": "Family of curves, or one accumulated change?",
    "mark": "KEEP THIS",

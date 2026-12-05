@@ -1,15 +1,16 @@
 window.QB_EXPLAINERS.lessons.P08={
   "title": "Simplifying algebraic fractions: keep the restrictions",
-  "duration": 149,
+  "duration": 146,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p08/",
     "clips": {
       "P08-01": "P08-01.mp3",
       "P08-02": "P08-02.mp3",
       "P08-06": "P08-06.mp3",
-      "P08-08": "P08-08.mp3"
+      "P08-08": "P08-08.mp3",
+      "P08-10": "P08-10.mp3"
     }
   },
   "beats": [
@@ -81,8 +82,8 @@ window.QB_EXPLAINERS.lessons.P08={
     },
     {
       "id": "P08-06",
-      "at": 46.5,
-      "voiceEnd": 58.5,
+      "at": 45.9,
+      "voiceEnd": 57.9,
       "name": "Your turn: find the hidden restriction",
       "heading": "Can x equal four after simplifying?",
       "mark": "YOUR TURN",
@@ -102,8 +103,8 @@ window.QB_EXPLAINERS.lessons.P08={
     },
     {
       "id": "P08-07",
-      "at": 62,
-      "voiceEnd": 62,
+      "at": 61.4,
+      "voiceEnd": 61.4,
       "name": "Think",
       "heading": "How many values must we exclude?",
       "mark": "PAUSE & SOLVE",
@@ -136,8 +137,8 @@ window.QB_EXPLAINERS.lessons.P08={
     },
     {
       "id": "P08-08",
-      "at": 99,
-      "voiceEnd": 116.4,
+      "at": 98.4,
+      "voiceEnd": 115.8,
       "name": "Keep both exclusions",
       "heading": "The cancelled value still stays out.",
       "mark": "SOLUTION",
@@ -173,8 +174,8 @@ window.QB_EXPLAINERS.lessons.P08={
     },
     {
       "id": "P08-10",
-      "at": 126,
-      "voiceEnd": 144,
+      "at": 124.8,
+      "voiceEnd": 140.1,
       "name": "A cancelled factor does not restore a value",
       "heading": "Keep the original restrictions.",
       "mark": "KEEP THIS",
@@ -194,7 +195,7 @@ window.QB_EXPLAINERS.lessons.P08={
           6
         ],
         [
-          10,
+          11.7,
           6
         ]
       ],

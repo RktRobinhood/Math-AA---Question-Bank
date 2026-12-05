@@ -1,17 +1,19 @@
 window.QB_EXPLAINERS.lessons.P03={
   "title": "Percentages, discounts and multipliers",
-  "duration": 232.8,
+  "duration": 226.7,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p03/",
     "clips": {
       "P03-01": "P03-01.mp3",
+      "P03-10": "P03-10.mp3",
       "P03-03": "P03-03.mp3",
       "P03-04": "P03-04.mp3",
       "P03-05": "P03-05.mp3",
       "P03-07": "P03-07.mp3",
-      "P03-08": "P03-08.mp3"
+      "P03-08": "P03-08.mp3",
+      "P03-11": "P03-11.mp3"
     }
   },
   "beats": [
@@ -47,7 +49,7 @@ window.QB_EXPLAINERS.lessons.P03={
     {
       "id": "P03-10",
       "at": 22.7,
-      "voiceEnd": 43.8,
+      "voiceEnd": 40.3,
       "name": "Find the part of the price you keep",
       "heading": "Make the original price one whole.",
       "mark": "FIND THE MULTIPLIER",
@@ -68,14 +70,14 @@ window.QB_EXPLAINERS.lessons.P03={
       "write": [
         [
           2.5,
-          5
+          3
         ],
         [
-          7.5,
-          4.3
+          5.5,
+          3.5
         ],
         [
-          11.8,
+          9,
           8
         ]
       ],
@@ -83,8 +85,8 @@ window.QB_EXPLAINERS.lessons.P03={
     },
     {
       "id": "P03-03",
-      "at": 47.3,
-      "voiceEnd": 69.7,
+      "at": 43.8,
+      "voiceEnd": 66.2,
       "name": "Percentage change",
       "heading": "Keep the original whole in the multiplier.",
       "mark": "ONE-STEP CHANGE",
@@ -120,8 +122,8 @@ window.QB_EXPLAINERS.lessons.P03={
     },
     {
       "id": "P03-04",
-      "at": 73.2,
-      "voiceEnd": 95.1,
+      "at": 69.7,
+      "voiceEnd": 91.6,
       "name": "Reverse percentages",
       "heading": "Undo the original multiplier.",
       "mark": "WORKED EXAMPLE",
@@ -157,8 +159,8 @@ window.QB_EXPLAINERS.lessons.P03={
     },
     {
       "id": "P03-05",
-      "at": 98.6,
-      "voiceEnd": 114.1,
+      "at": 95.1,
+      "voiceEnd": 110.6,
       "name": "Your turn",
       "heading": "What was the price before the sale?",
       "mark": "YOUR TURN",
@@ -186,8 +188,8 @@ window.QB_EXPLAINERS.lessons.P03={
     },
     {
       "id": "P03-06",
-      "at": 117.6,
-      "voiceEnd": 117.6,
+      "at": 114.1,
+      "voiceEnd": 114.1,
       "name": "Think",
       "heading": "Is 391 the whole or part of it?",
       "mark": "PAUSE & SOLVE",
@@ -217,8 +219,8 @@ window.QB_EXPLAINERS.lessons.P03={
     },
     {
       "id": "P03-07",
-      "at": 162.6,
-      "voiceEnd": 184.2,
+      "at": 159.1,
+      "voiceEnd": 180.7,
       "name": "Reveal",
       "heading": "Divide by the part you kept.",
       "mark": "SOLUTION",
@@ -254,8 +256,8 @@ window.QB_EXPLAINERS.lessons.P03={
     },
     {
       "id": "P03-08",
-      "at": 187.7,
-      "voiceEnd": 207.5,
+      "at": 184.2,
+      "voiceEnd": 204,
       "name": "Why the tempting answer fails",
       "heading": "Fifteen percent of which amount?",
       "mark": "CHECK THE BASE",
@@ -291,8 +293,8 @@ window.QB_EXPLAINERS.lessons.P03={
     },
     {
       "id": "P03-11",
-      "at": 211,
-      "voiceEnd": 227.3,
+      "at": 207.5,
+      "voiceEnd": 222.8,
       "name": "Use the ratio in either direction",
       "heading": "Name the starting whole.",
       "mark": "RECAP",
@@ -313,14 +315,14 @@ window.QB_EXPLAINERS.lessons.P03={
       "write": [
         [
           2.5,
-          3.6
+          2.2
         ],
         [
-          6.1,
-          4.2
+          4.7,
+          3
         ],
         [
-          10.3,
+          7.7,
           8
         ]
       ],

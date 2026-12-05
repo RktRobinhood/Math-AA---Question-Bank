@@ -45,101 +45,101 @@ C06-02-6
 endpoint can give the absolute maximum or minimum without being stationary.
 
 C06-09-1
-00:01:10.100 --> 00:01:14.871
+00:01:10.100 --> 00:01:14.857
 Take g of x equals x cubed minus three x squared. Its
 
 C06-09-2
-00:01:14.871 --> 00:01:19.643
+00:01:14.857 --> 00:01:19.614
 derivative is three x times x minus two, so the slopes are
 
 C06-09-3
-00:01:19.643 --> 00:01:24.414
+00:01:19.614 --> 00:01:24.371
 zero at zero and two. Just left of zero both factors are
 
 C06-09-4
-00:01:24.414 --> 00:01:29.186
+00:01:24.371 --> 00:01:29.129
 negative, so the derivative is positive. Just right of zero the signs
 
 C06-09-5
-00:01:29.186 --> 00:01:33.957
+00:01:29.129 --> 00:01:33.886
 are opposite, so the derivative is negative. The graph rises then falls
 
 C06-09-6
-00:01:33.957 --> 00:01:38.729
+00:01:33.886 --> 00:01:38.643
 through zero, zero: that is a local maximum. Is it the highest
 
 C06-09-7
-00:01:38.729 --> 00:01:43.500
+00:01:38.643 --> 00:01:43.400
 point on the whole interval? We haven’t checked yet.
 
 C06-04-1
-00:01:47.100 --> 00:01:52.367
+00:01:50.400 --> 00:01:55.667
 Take x cubed minus three x squared, from negative one to three
 
 C06-04-2
-00:01:52.367 --> 00:01:57.633
+00:01:55.667 --> 00:02:00.933
 inclusive. Find and classify the stationary points. Then find the absolute maximum
 
 C06-04-3
-00:01:57.633 --> 00:02:02.900
+00:02:00.933 --> 00:02:06.200
 and all x-values where it occurs. Don’t leave out the two endpoints.
 
 C06-06-1
-00:02:51.500 --> 00:02:56.086
+00:02:54.800 --> 00:02:59.386
 The derivative is three x times x minus two. Its zeros are
 
 C06-06-2
-00:02:56.086 --> 00:03:00.671
+00:02:59.386 --> 00:03:03.971
 zero and two. The signs go positive, negative, positive: zero, zero is
 
 C06-06-3
-00:03:00.671 --> 00:03:05.257
+00:03:03.971 --> 00:03:08.557
 the local maximum, and two, negative four is the local minimum. At
 
 C06-06-4
-00:03:05.257 --> 00:03:09.843
+00:03:08.557 --> 00:03:13.143
 the left endpoint the function is negative four. At the right endpoint
 
 C06-06-5
-00:03:09.843 --> 00:03:14.429
+00:03:13.143 --> 00:03:17.729
 it is zero. So zero is the absolute maximum, reached both at
 
 C06-06-6
-00:03:14.429 --> 00:03:19.014
+00:03:17.729 --> 00:03:22.314
 zero and at three. Three matters even though the slope there isn’t
 
 C06-06-7
-00:03:19.014 --> 00:03:23.600
+00:03:22.314 --> 00:03:26.900
 zero.
 
 C06-07-1
-00:03:32.000 --> 00:03:36.720
+00:03:35.300 --> 00:03:40.020
 With the cubic plotted, choose Analyze Graph, then Maximum. Bracket the peak
 
 C06-07-2
-00:03:36.720 --> 00:03:41.440
+00:03:40.020 --> 00:03:44.740
 and read zero, zero. For an absolute maximum, still compare the endpoints.
 
 C06-07-3
-00:03:41.440 --> 00:03:46.160
+00:03:44.740 --> 00:03:49.460
 Substitute them into g or read their heights using Graph Trace. The
 
 C06-07-4
-00:03:46.160 --> 00:03:50.880
+00:03:49.460 --> 00:03:54.180
 calculator found the local peak. The comparison tells you the final answer
 
 C06-07-5
-00:03:50.880 --> 00:03:55.600
+00:03:54.180 --> 00:03:58.900
 on this domain.
 
 C06-08-1
-00:03:59.100 --> 00:04:02.767
+00:04:02.400 --> 00:04:06.067
 Find stationary points from the derivative. Classify them with changes in its
 
 C06-08-2
-00:04:02.767 --> 00:04:06.433
+00:04:06.067 --> 00:04:09.733
 sign. For the absolute answer on a closed interval, compare their heights
 
 C06-08-3
-00:04:06.433 --> 00:04:10.100
+00:04:09.733 --> 00:04:13.400
 with both endpoint heights.

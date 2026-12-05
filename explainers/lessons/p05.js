@@ -1,16 +1,17 @@
 window.QB_EXPLAINERS.lessons.P05={
   "title": "Simplifying surds",
-  "duration": 183,
+  "duration": 178.5,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p05/",
     "clips": {
       "P05-01": "P05-01.mp3",
       "P05-02": "P05-02.mp3",
       "P05-03": "P05-03.mp3",
       "P05-04": "P05-04.mp3",
-      "P05-06": "P05-06.mp3"
+      "P05-06": "P05-06.mp3",
+      "P05-12": "P05-12.mp3"
     }
   },
   "beats": [
@@ -214,8 +215,8 @@ window.QB_EXPLAINERS.lessons.P05={
     },
     {
       "id": "P05-12",
-      "at": 160,
-      "voiceEnd": 177,
+      "at": 159.9,
+      "voiceEnd": 173,
       "name": "Count identical root lengths",
       "heading": "Simplify each root before subtracting.",
       "mark": "KEEP THIS",
@@ -231,11 +232,11 @@ window.QB_EXPLAINERS.lessons.P05={
       ],
       "write": [
         [
-          2.5,
-          6
+          5.5,
+          3.6
         ],
         [
-          10,
+          9.1,
           6
         ]
       ],

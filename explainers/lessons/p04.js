@@ -1,13 +1,14 @@
 window.QB_EXPLAINERS.lessons.P04={
   "title": "Integer powers and reading standard form",
-  "duration": 214,
+  "duration": 206.9,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p04/",
     "clips": {
       "P04-01": "P04-01.mp3",
       "P04-02": "P04-02.mp3",
+      "P04-10": "P04-10.mp3",
       "P04-04": "P04-04.mp3",
       "P04-05": "P04-05.mp3",
       "P04-07": "P04-07.mp3",
@@ -138,7 +139,7 @@ window.QB_EXPLAINERS.lessons.P04={
     {
       "id": "P04-10",
       "at": 46.3,
-      "voiceEnd": 71.8,
+      "voiceEnd": 68.2,
       "name": "Apply the reciprocal to ten",
       "heading": "A negative power of ten makes the number smaller.",
       "mark": "STANDARD FORM",
@@ -158,15 +159,15 @@ window.QB_EXPLAINERS.lessons.P04={
       ],
       "write": [
         [
-          4,
-          6
+          2.9,
+          4.5
         ],
         [
-          10,
-          7.5
+          7.4,
+          6.9
         ],
         [
-          19.1,
+          14.3,
           7.3
         ]
       ],
@@ -174,8 +175,8 @@ window.QB_EXPLAINERS.lessons.P04={
     },
     {
       "id": "P04-04",
-      "at": 77.8,
-      "voiceEnd": 101,
+      "at": 71.7,
+      "voiceEnd": 94.9,
       "name": "Read calculator notation",
       "heading": "E−5 means times ten to the negative fifth.",
       "mark": "TI-NSPIRE CALCULATOR",
@@ -196,8 +197,8 @@ window.QB_EXPLAINERS.lessons.P04={
     },
     {
       "id": "P04-05",
-      "at": 106.6,
-      "voiceEnd": 123.5,
+      "at": 100.5,
+      "voiceEnd": 117.4,
       "name": "Your turn",
       "heading": "Read the scale before you calculate.",
       "mark": "YOUR TURN",
@@ -225,8 +226,8 @@ window.QB_EXPLAINERS.lessons.P04={
     },
     {
       "id": "P04-06",
-      "at": 127,
-      "voiceEnd": 127,
+      "at": 120.9,
+      "voiceEnd": 120.9,
       "name": "Think",
       "heading": "Both answers are positive and less than one.",
       "mark": "PAUSE & SOLVE",
@@ -256,8 +257,8 @@ window.QB_EXPLAINERS.lessons.P04={
     },
     {
       "id": "P04-07",
-      "at": 170,
-      "voiceEnd": 189.1,
+      "at": 163.9,
+      "voiceEnd": 183,
       "name": "Reveal",
       "heading": "Both negative exponents make reciprocals.",
       "mark": "SOLUTION",
@@ -293,8 +294,8 @@ window.QB_EXPLAINERS.lessons.P04={
     },
     {
       "id": "P04-09",
-      "at": 194,
-      "voiceEnd": 209.5,
+      "at": 187.9,
+      "voiceEnd": 203.4,
       "name": "Takeaway",
       "heading": "Read the coefficient and exponent separately.",
       "mark": "RECAP",

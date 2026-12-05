@@ -1526,7 +1526,7 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
  const peak=C.beats.find(b=>b.id==='C06-09');
  assert.equal(peak.visual,'calc-stationary-peak');
  assert.ok(peak.lines[0][1].includes(cfg.expr));
- assert.ok(!C.audio.clips['C06-03']&&!C.audio.clips[peak.id]);
+ assert.ok(!C.audio.clips['C06-03']&&C.audio.clips[peak.id]);
  assert.ok(C.audio.clips['C06-06']&&C.audio.clips['C06-07']);
  const codes=catalogue.find(c=>c.id==='C06').codes;
  assert.equal(codes['aa-sl'].join(','),'5.7,5.8');assert.equal(codes['ai-sl'],'5.6');
