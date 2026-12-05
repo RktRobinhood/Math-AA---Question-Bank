@@ -166,13 +166,14 @@
     {
       "id": "w3-functions-geometry-voronoi-added-edge",
       "home": "ai-sl",
-      "name": "Track area transferred to a new Voronoi site",
+      "name": "Update Voronoi boundaries and cell areas after adding a site",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
       "skills": [
         "AI-SL3.6.draw-or-update",
-        "AI-SL3.6.cell-measure"
+        "AI-SL3.6.cell-measure",
+        "AI-SL3.6.vertex"
       ],
       "syllabus": [
         "3.6"
@@ -182,11 +183,27 @@
           "id": "result",
           "asked": "Track area transferred to a new Voronoi site",
           "level": 2
+        },
+        {
+          "id": "trim-old-edge-after-site-insertion",
+          "asked": "locate the exact new triple tie and select the surviving portion of the old edge",
+          "level": 4,
+          "exam": true,
+          "reps": [
+            "graph"
+          ],
+          "skills": [
+            "AI-SL3.6.draw-or-update",
+            "AI-SL3.6.vertex"
+          ]
         }
       ],
       "representations": [
         {
           "rep": "words"
+        },
+        {
+          "rep": "graph"
         }
       ]
     },

@@ -1041,6 +1041,66 @@
             `$${sf(vs[best].r)} > ${sf(vs[1 - best].r)}$, so $\\mathrm{${names[best]}}$ is farther from its nearest sites. Build it at $\\mathrm{${names[best]}}$.`])] };
     } });
 
+  // R10-A: D clips a finite old Voronoi edge rather than moving its bisector.
+  const clippedEdgeCases=[];
+  for (let m=3;m<=7;m++) for (let n=3;n<=7;n++) {
+    for (let a=m+1;a<2*m;a++) for (let b=2;b<2*n;b++) {
+      const twice=(a*a+b*b-2*a*m)/b;
+      if (Number.isInteger(twice) && twice>=1 && twice<=2*n-1) clippedEdgeCases.push({m,n,a,b});
+    }
+  }
+  reg({ type: "w3-functions-geometry-voronoi-added-edge", unknown: "trim-old-edge-after-site-insertion", representation: "graph", format: "value",
+    levels: [4], niceOk: true, // Keep exact, attainable tie coordinates for geometric interpretation.
+    syllabus: ["3.6"], skills: ["AI-SL3.6.draw-or-update","AI-SL3.6.vertex"],
+    title: "Trim an old Voronoi boundary when a new site opens",
+    build({ rng }) {
+      const {m,n,a,b}=rng.pick(clippedEdgeCases);
+      const A=[0,0], B=[2*m,0], C=[0,2*n], D=[a,b], numer=a*a+b*b-2*a*m, end=frac(numer,2*b);
+      const y=numer/(2*b);
+      const labelOpts={
+        lower:`$0\\le y\\le ${end}$`,
+        upper:`$${end}\\le y\\le ${n}$`,
+        original:`$0\\le y\\le ${n}$`,
+        only:`Only $y=${end}$`,
+      };
+      return {
+        params:{m,n,a,b},
+        graph:{ shapes:[
+          {type:"line",from:[m,0],to:[m,n],dashed:true},
+          ...[A,B,C,D].map((at,i)=>({type:"point",at,label:"ABCD"[i]})),
+        ],alt:"Map of sites A, B and C, and the new site D. The vertical dashed segment shows only the original boundary between A and B." },
+        stem:`The map is restricted to the first quadrant, including its axes. Sites $\\mathrm A${point(...A)}$, $\\mathrm B${point(...B)}$ and $\\mathrm C${point(...C)}$ originally serve whichever locations are nearest to them. The dashed segment is the old Voronoi boundary between $\\mathrm A$ and $\\mathrm B$. A fourth site opens at $\\mathrm D${point(...D)}$.`,
+        parts:[
+          P("Give the constant $x$-coordinate of the old boundary between $\\mathrm A$ and $\\mathrm B$.",1,ans.int(m),[
+            `The perpendicular bisector of $\\mathrm{AB}$ is $x=${m}$, halfway between their $x$-coordinates. On this line, site $\\mathrm C$ is at least as far away as the other two only when $y\\le ${n}$, so the old segment has $0\\le y\\le ${n}$.`,
+          ]),
+          P("On the old boundary, find the exact $y$-coordinate where $\\mathrm A$, $\\mathrm B$ and $\\mathrm D$ are tied for nearest.",2,ans.frac(numer,2*b),[
+            `Along $x=${m}$, the squared distance to $\\mathrm A$ is $${br(m)}^2+y^2$, and the squared distance to $\\mathrm D$ is $${br(m-a)}^2+(y-${b})^2$.`,
+            `Subtracting gives $d_{\\mathrm D}^{2}-d_{\\mathrm A}^{2}=${numer}-${2*b}y$. This is zero at $y=${end}$.`,
+            `At $${point(m,y)}$, all three sites are equally near, while $\\mathrm C$ is farther away. This is the new Voronoi vertex.`,
+          ]),
+          P(`Which part of the old line $x=${m}$ still forms the boundary between the cells of $\\mathrm A$ and $\\mathrm B$?`,2,
+            ans.choice(rng,{text:labelOpts.lower,value:"lower"},Object.keys(labelOpts).filter(k=>k!=="lower").map(k=>({
+              text:labelOpts[k],value:k,why:"A and B remain equidistant on the line. Check which side of the new triple tie makes D nearer than both of them."
+            })),4),[
+              `For $0\\le y\\le ${end}$, the squared distance to $\\mathrm D$ is at least the squared distance to $\\mathrm A$. Site $\\mathrm C$ is no closer on this part of the old edge.`,
+              `So the surviving part is $0\\le y\\le ${end}$, ending at the triple tie.`,
+            ]),
+          P("Why does the rest of the old segment no longer separate the two cells?",2,ans.choice(rng,{
+            text:"A and B stay equally far away, but the new site D is closer to those points.",value:"d-closer",
+          },[
+            {text:"A and B are no longer equally far away from points on the old segment.",value:"bisector-moves",why:"Adding a site does not affect distances to the original sites."},
+            {text:"The new site D is farther away, so the old segment automatically disappears.",value:"d-farther",why:"A farther new site cannot take over an old nearest-site boundary."},
+            {text:"A perpendicular bisector can never contain points in a Voronoi boundary.",value:"no-bisector",why:"An edge lies on the relevant bisector, but only where neither site is beaten by a closer site."},
+          ],4),[
+            `Above $y=${end}$ on the old segment, $d_{\\mathrm D}^{2}-d_{\\mathrm A}^{2}<0$, so $\\mathrm D$ is strictly closer than both $\\mathrm A$ and $\\mathrm B$.`,
+            "The perpendicular bisector is an equal-distance line. It is a Voronoi boundary only where those equal distances are the smallest.",
+          ]),
+        ],
+      };
+    },
+  });
+
   // R10-B: vary the geometry as well as coordinates, and keep an exact two-way tie.
   const closureMaps = [];
   for (const b of [5, 6, 7, 8, 9]) for (let d = Math.floor(b / 2) + 1; d < b; d++) {
