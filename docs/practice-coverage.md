@@ -6,8 +6,8 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 608 |
-| AA HL | 83 | 83 | 0 | 0 | 859 |
+| AA SL | 51 | 51 | 0 | 0 | 610 |
+| AA HL | 83 | 83 | 0 | 0 | 861 |
 | AI SL | 39 | 39 | 0 | 0 | 438 |
 | AI HL | 78 | 78 | 0 | 0 | 755 |
 
@@ -19,7 +19,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-608 generators over 349 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+610 generators over 349 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 11): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 4.10 Regression line of x on y (8 ways, 4 types); 5.10 Indefinite integration, reverse chain and substitution (8 ways, 4 types); 1.6 Simple deductive proof (8 ways, 6 types); 5.9 Kinematics problems (9 ways, 3 types); 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule (9 ways, 4 types); 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 3.4 Circle: radians, arcs and sectors (9 ways, 5 types).
@@ -73,16 +73,16 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.5 Integration introduction, areas between curve and x-axis | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 12 | 13 | 15 | 21 | no |
 | 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4 | 4 | 9 | 9 | 34 | no |
 | 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 14 | 14 | 18 | no |
-| 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 16 | 16 | 35 | no |
+| 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 18 | 18 | 35 | no |
 | 5.9 Kinematics problems | yes | yes | 2 of 2 | 1, 2, 3, 4 | 3 | 9 | 9 | 22 | no |
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4 | 4 | 8 | 8 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 14 | 14 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 85, level 2: 173, level 3: 184, level 4: 131, level 5: 13.
+Generators per level: level 0: 23, level 1: 85, level 2: 173, level 3: 186, level 4: 131, level 5: 13.
 
 ## AA HL
 
-859 generators over 449 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+861 generators over 449 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 1.13 Modulus-argument and Euler forms of complex numbers (5 ways, 1 type); 4.13 Bayes' theorem (5 ways, 2 types); 3.11 Relationships between trigonometric functions and the symmetry of their graphs (5 ways, 3 types); 1.15 Proof by induction, by contradiction and by counterexample (6 ways, 2 types); 1.16 Systems of linear equations in up to three unknowns (6 ways, 2 types); 3.16 The vector product (6 ways, 2 types); 1.11 Partial fractions (6 ways, 3 types); 3.15 Coincident, parallel, intersecting and skew lines (6 ways, 3 types).
@@ -160,7 +160,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.5 Integration introduction, areas between curve and x-axis | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 12 | 13 | 15 | 19 | no |
 | 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4 | 4 | 9 | 9 | 55 | no |
 | 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 14 | 14 | 25 | no |
-| 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 16 | 16 | 40 | no |
+| 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 18 | 18 | 40 | no |
 | 5.9 Kinematics problems | yes | yes | 2 of 2 | 1, 2, 3, 4 | 3 | 9 | 9 | 18 | no |
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4 | 4 | 8 | 8 | 31 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 14 | 14 | 33 | no |
@@ -173,7 +173,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 14 | 14 | 27 | no |
 | 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 9 | 9 | 17 | no |
 
-Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 279, level 4: 175, level 5: 16.
+Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 281, level 4: 175, level 5: 16.
 
 ## AI SL
 
