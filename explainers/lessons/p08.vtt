@@ -32,90 +32,42 @@ P08-02-4
 00:00:34.750 --> 00:00:39.100
 at five, the original one cannot.
 
-P08-03-1
-00:00:45.900 --> 00:00:50.720
-Use x plus three times x minus two as the shared denominator.
-
-P08-03-2
-00:00:50.720 --> 00:00:55.540
-Multiply the first numerator by x minus two and the second by
-
-P08-03-3
-00:00:55.540 --> 00:01:00.360
-x plus three. Keep the second product in brackets: you are subtracting
-
-P08-03-4
-00:01:00.360 --> 00:01:05.180
-all of it. When you expand, the x terms cancel, leaving negative
-
-P08-03-5
-00:01:05.180 --> 00:01:10.000
-x squared minus one on top.
-
-P08-04-1
-00:01:16.600 --> 00:01:21.733
-For multiplication, do not find a common denominator. Factor x squared minus
-
-P08-04-2
-00:01:21.733 --> 00:01:26.867
-four into x minus two times x plus two. Then cancel common
-
-P08-04-3
-00:01:26.867 --> 00:01:32.000
-factors from the whole product. Keep both original exclusions.
-
-P08-05-1
-00:01:40.500 --> 00:01:45.300
-To divide, multiply by the reciprocal. The original fractions rule out three
-
-P08-05-2
-00:01:45.300 --> 00:01:50.100
-and negative four. There is one extra exclusion: the divisor itself cannot
-
-P08-05-3
-00:01:50.100 --> 00:01:54.900
-be zero. At negative one its numerator is zero. Keep all three
-
-P08-05-4
-00:01:54.900 --> 00:01:59.700
-exclusions after cancellation.
-
 P08-06-1
-00:02:10.100 --> 00:02:14.100
+00:00:46.500 --> 00:00:50.500
 Factor and simplify this fraction. Give the restrictions on x, and decide
 
 P08-06-2
-00:02:14.100 --> 00:02:18.100
+00:00:50.500 --> 00:00:54.500
 whether the original expression can be used at four. Look at the
 
 P08-06-3
-00:02:18.100 --> 00:02:22.100
+00:00:54.500 --> 00:00:58.500
 original denominator, not only the new one.
 
 P08-08-1
-00:03:02.600 --> 00:03:06.950
+00:01:39.000 --> 00:01:43.350
 The numerator is a difference of squares. The denominator factors as x
 
 P08-08-2
-00:03:06.950 --> 00:03:11.300
+00:01:43.350 --> 00:01:47.700
 minus four times x minus one. Both four and one make the
 
 P08-08-3
-00:03:11.300 --> 00:03:15.650
+00:01:47.700 --> 00:01:52.050
 original denominator zero. We can cancel the matching factor, but cannot add
 
 P08-08-4
-00:03:15.650 --> 00:03:20.000
+00:01:52.050 --> 00:01:56.400
 four back into the domain.
 
-P08-09-1
-00:03:29.000 --> 00:03:33.167
-Add and subtract with a common denominator. For multiplication, factor and cancel.
+P08-10-1
+00:02:06.000 --> 00:02:12.000
+Factor the numerator and denominator first. Before cancelling, list the values that
 
-P08-09-2
-00:03:33.167 --> 00:03:37.333
-For division, turn the second fraction over and remember that the divisor
+P08-10-2
+00:02:12.000 --> 00:02:18.000
+made the original denominator zero. Cancelling changes the form, not the domain.
 
-P08-09-3
-00:03:37.333 --> 00:03:41.500
-could not be zero in the first place.
+P08-10-3
+00:02:18.000 --> 00:02:24.000
+In this example, both four and one still stay out.
