@@ -93,3 +93,82 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
   assert.ok([3,4].includes(L.pickLucky(scope,{levels:[3,4]}).level));
 }
 console.log('Challenge practice stays at level 5, in course and scope, and does not change mastery.');
+
+
+const DAY = 86400000;
+for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+  let now = 100;
+  const backend = E.learner.memoryBackend();
+  const opts = {course, catalogue, backend, now: () => now, config: {attemptCap: 1}};
+  let l = E.learner.createLearner(opts);
+  const challenge = E.generators({course, level:5});
+  const g = challenge.find(g => g.syllabus.length > 1);
+  assert.ok(g, course + ' needs a multi-topic fixture');
+  const scope = g.syllabus;
+  const codes = catalogue.statements[course].map(s => s.code);
+  assert.equal(l.next(scope, {levels:[5]}).level, 5, 'manual always available');
+  const fresh = l.next(scope, {levels:[5]});
+  l.record(fresh, {correct:true});
+  assert.ok(l.summary(scope).every(row => row.milestone < 5), 'early fixed attempts do not skip regular progress');
+
+  const c = l.state.courses[course];
+  function setReady(code, ready) {
+    c.units[code] = {level:4, rung: ready ? 'exam' : 'generated', started:true, recent:[], lastSeen:0,
+      nextReview: ready ? now + 30*DAY : null, reviewStage:0, refresh:null, realSeen:[], attempts:8, correct:7};
+  }
+  for (const code of scope) setReady(code, true);
+  l.store.save(l.state);
+  const saved = l.exportJSON();
+  l = E.learner.createLearner(opts);
+  assert.deepEqual(JSON.parse(l.exportJSON()), JSON.parse(saved), 'old save loads without rewriting any existing state');
+  assert.ok(l.summary(scope).every(row => row.milestone === 5 && row.nextReview === now + 30*DAY));
+  const other = codes.find(code => !scope.includes(code) && l.levelsOf(code).length);
+  assert.ok(other);
+  const first = l.next([...scope, other], {mixUnits:true});
+  assert.equal(first.level, 5, 'a developing unrelated topic does not suppress a ready Challenge');
+  assert.equal(first.reason,'synoptic');
+  assert.ok(first.question.syllabus.every(code => scope.includes(code)));
+  assert.notEqual(l.next([...scope, other], {mixUnits:true}).level, 5, 'skipping a Challenge does not immediately serve another');
+  const dueCode = scope[0], savedDue = l.state.courses[course].units[dueCode].nextReview;
+  l.state.courses[course].units[dueCode].nextReview = now;
+  assert.equal(l.next(scope, {}).reason, 'review', 'due review keeps priority');
+  l.state.courses[course].units[dueCode].nextReview = savedDue;
+  const roster = l.state.courses[course].units;
+  for (const code of scope) roster[code].rung = 'generated';
+  assert.notEqual(l.next(scope, {}).level, 5, 'Adapt does not offer unready Challenge');
+  for (const code of scope) roster[code].rung = 'exam';
+
+  const pair = challenge.flatMap(a => challenge.filter(b => b.type !== a.type).flatMap(b =>
+    a.syllabus.filter(code => b.syllabus.includes(code)).map(code => [a,b,code])))[0];
+  assert.ok(pair, course + ' needs two forms with a shared topic for the persistence test');
+  const [a,b,code] = pair;
+  for (const k of new Set([...a.syllabus,...b.syllabus])) {
+    roster[k] = {level:4, rung:'exam', started:true, recent:[], lastSeen:0,
+      nextReview:now+30*DAY, reviewStage:1, refresh:null, realSeen:[], attempts:8, correct:7};
+  }
+  function answer(form, seed, reason='fixed', correct=true) {
+    const question = E.make({course,generator:form.id,level:5,seed});
+    l.record({course,unit:question.syllabus[0],level:5,reason,kind:'generated',question,request:question.request,type:question.type},{correct});
+  }
+  answer(a,'first');
+  assert.equal(l.summary([code])[0].milestone, 6);
+  now += DAY;
+  answer(b,'too-soon');
+  assert.equal(l.summary([code])[0].milestone, 6);
+  now += 3*DAY;
+  answer(a,'different-numbers');
+  assert.equal(l.summary([code])[0].milestone, 6);
+  answer(b,'wrong','fixed',false);
+  assert.equal(l.summary([code])[0].milestone, 6);
+  answer(b,'later','synoptic');
+  assert.equal(l.summary([code])[0].milestone, 7);
+  assert.equal(roster[code].reviewStage,1);
+  assert.equal(l.state.attempts.length,1, 'fixture uses a one-attempt cap');
+  l = E.learner.createLearner(opts);
+  assert.equal(l.summary([code])[0].milestone,7,'mastery survives reload after attempt history is pruned');
+  const imported = E.learner.createLearner({...opts, backend:E.learner.memoryBackend()});
+  imported.importJSON(l.exportJSON());
+  // import installs the new state in its store and the page reloads all learners.
+  assert.equal(E.learner.createLearner({...opts, store:imported.store}).summary([code])[0].milestone,7);
+}
+console.log('Seven milestones: old saves intact; exam gate, skip, review priority, spaced transfer, history eviction, reload and import verified.');

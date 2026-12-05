@@ -26,7 +26,8 @@
     reviewDays: [3, 7, 14], // exam-rung checks, days after the previous step
     reviewEvery: 4,         // while other work remains, at most one due review per this many questions
     activeUnits: 3,         // subtopics worked on side by side
-    synopticEvery: 5,       // at the exam rung, one synoptic (level 5) question per this many
+    synopticEvery: 5,       // leave room for regular work between adaptive Challenge questions
+    masteryDays: 3,         // return later and succeed on a different question type
     attemptCap: 5000,       // attempts kept in the log
     seenCap: 40,            // recent question fingerprints remembered per generator
     retrySeeds: 6,          // new seeds tried to avoid showing a question already seen
@@ -412,13 +413,16 @@
     // A dice roll is optional generated practice, not a review or a missed answer.
     // Keep exact fixed bands and use each unit's appropriate level in Adaptive.
     const isChallenge = levels => levels?.length === 1 && levels[0] === 5;
+    function challengeGenerators(scope, types, allow = () => true) {
+      const selected = new Set(scope);
+      return E.generators({ course, level: 5 }).filter(g => g.syllabus.length && allow(g.syllabus[0]) &&
+        g.syllabus.every(code => selected.has(code) && !types[code]));
+    }
     function luckyPools(scope, { levels, types = {} } = {}) {
       if (isChallenge(levels)) {
-        const selected = new Set(scope);
         const pools = new Map();
-        for (const g of E.generators({ course, level: 5 })) {
+        for (const g of challengeGenerators(scope, types)) {
           const code = g.syllabus[0];
-          if (!g.syllabus.every(c => selected.has(c) && !types[c])) continue;
           if (!pools.has(code)) pools.set(code, new Map([[5, []]]));
           pools.get(code).get(5).push(g);
         }
@@ -503,6 +507,18 @@
         const it = code && build(code, "review");
         if (it) return mixed ? mixedServed(it) : served(it);
       }
+      // A relevant Challenge can appear even while other selected topics are still developing.
+      // Every component must already be at Exam Ready; reviews and the shuffle still take priority.
+      if (!c.challengeOffered || c.sinceSynoptic >= cfg.synopticEvery) {
+        const pool = challengeGenerators(usable.filter(atExam), narrow, canPrioritize);
+        const q = generated(pool, 5);
+        if (q) {
+          c.challengeOffered = true;
+          c.sinceSynoptic = 0; // reset when served, so Skip does not immediately offer another
+          const it = fromQuestion(q.syllabus[0], "synoptic", q);
+          return mixed ? mixedServed(it) : served(it);
+        }
+      }
       if (work && mixed) {
         for (const code of mixedCandidates) {
           const it = build(code);
@@ -522,14 +538,6 @@
       }
       // Everything in scope is at the exam rung and nothing is due.
       const exam = usable.filter(atExam).sort((a, b) => st(a).lastSeen - st(b).lastSeen);
-      if (c.sinceSynoptic >= cfg.synopticEvery) {
-        // A remembered exam rung outside the student's current taught scope
-        // does not authorize a mixed task, nor does a narrowed type selection.
-        const ready = new Set(exam.filter((code) => !narrow[code]));
-        const pool = E.generators({ course, level: 5 }).filter((g) => canPrioritize(g.syllabus[0]) && g.syllabus.every((code) => ready.has(code)));
-        const q = generated(pool, 5);
-        if (q) { const it = fromQuestion(q.syllabus[0], "synoptic", q); return mixed ? mixedServed(it) : served(it); }
-      }
       for (const code of mixed ? mixedCandidates.filter(atExam) : exam) {
         const it = build(code, "exam");
         if (it) return mixed ? mixedServed(it) : served(it);
@@ -554,6 +562,16 @@
       return change(code, kind, { from: "exam", to: u.level });
     }
 
+    function noteChallenge(q, t) {
+      for (const code of new Set(q.syllabus)) {
+        const u = unit(code, false);
+        if (!u?.started || u.rung !== "exam") continue;
+        if (!u.challengeMilestone) u.challengeMilestone = { firstAt: t, firstType: q.type };
+        else if (u.challengeMilestone.masteredAt == null && q.type !== u.challengeMilestone.firstType &&
+          t - u.challengeMilestone.firstAt >= cfg.masteryDays * DAY) u.challengeMilestone.masteredAt = t;
+      }
+    }
+
     // Records the answer to an item from next(). result: {correct, selfMarked, timeMs}.
     // Returns {change, saved}: change is null or {unit, kind, from, to, message}, where kind is
     // up, down, stay, exam-reached, refresh-start, refresh-done, review-passed, review-missed, exam-down.
@@ -576,6 +594,7 @@
         c.lastType = null;
         if (!u.realSeen.includes(it.questionId)) u.realSeen.push(it.questionId);
       }
+      if (ok && q && q.level === 5 && (it.reason === "fixed" || it.reason === "synoptic")) noteChallenge(q, t);
       if (it.reason === "fixed") {
         // Fixed-level practice is logged and counted; it moves no level and starts no subtopic.
         u.lastSeen = t; u.attempts++; if (ok) u.correct++;
@@ -583,7 +602,7 @@
       }
       u.started = true; u.lastSeen = t; u.attempts++; if (ok) u.correct++;
       c.sinceReview = it.reason === "review" ? 0 : c.sinceReview + 1;
-      c.sinceSynoptic = it.reason === "synoptic" ? 0 : c.sinceSynoptic + (u.rung === "exam" ? 1 : 0);
+      if (it.reason !== "synoptic") c.sinceSynoptic = (c.sinceSynoptic || 0) + 1;
       let ch = null;
       if (it.reason === "refresh" && u.refresh) {
         const cur = u.refresh.items.find((x) => x.kind === it.refreshItem.kind && x.id === it.refreshItem.id);
@@ -651,7 +670,9 @@
       const c = cs(), t = now();
       return [...new Set(scope || [])].map((code) => {
         const u = c.units[code], levels = levelsOf(code), hasReal = (real[code] || []).length > 0;
-        const row = { code, title: titleOf(code), status: "not-started", level: null, attempts: u ? u.attempts : 0, correct: u ? u.correct : 0,
+        const milestone = u?.challengeMilestone?.masteredAt != null ? 7 : u?.challengeMilestone ? 6 :
+          u?.started ? (u.rung === "exam" ? 5 : Number(u.level) || 0) : 0;
+        const row = { code, title: titleOf(code), status: "not-started", level: null, milestone, attempts: u ? u.attempts : 0, correct: u ? u.correct : 0,
           nextReview: u ? u.nextReview : null, reviewDue: false, levels, hasReal, next: "" };
         if (!levels.length && !hasReal) { row.status = "unavailable"; row.next = "Nothing to practise here yet."; return row; }
         if (!levels.length) {
