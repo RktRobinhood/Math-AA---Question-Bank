@@ -145,8 +145,8 @@
     ws: parseWs(params.get('ws')), sheet: null,
   };
   function parseWs(text) {
-    const [count, mix, seed] = String(text || '').split(',');
-    return { count: [5, 10, 15, 20].includes(+count) ? +count : 10, mix: MIXES[mix] ? mix : 'mixed', seed: Math.max(1, parseInt(seed, 10) || 1) };
+    const [count, mix, seed, space] = String(text || '').split(',');
+    return { count: [5, 10, 15, 20].includes(+count) ? +count : 10, mix: MIXES[mix] ? mix : 'mixed', seed: Math.max(1, parseInt(seed, 10) || 1), space: ['none', 'extra'].includes(space) ? space : 'standard' };
   }
   function clearQuestion() {
     Object.assign(state, { item: null, itemMode: null, question: null, extra: false, responses: {}, results: null, selfLeft: 0, change: null, showMs: false, realImages: null, hint: '', plan: null, itemTitle: '', filterNotice: '' });
@@ -919,20 +919,27 @@
   function sheetDoc() {
     const sheet = state.sheet;
     const title = state.title || `${C.short} practice: ${scopeList().join(', ')}`;
+    const working = (marks, i) => {
+      if (state.ws.space === 'none') return null;
+      const lines = Math.min(7, Math.max(2, Math.ceil(marks / 2) + 1)) + (state.ws.space === 'extra' ? 3 : 0);
+      return h('div', { class: 'ws-work', 'aria-hidden': 'true' },
+        h('div', { class: 'ws-work-label', text: 'Working space · Question ' + (i + 1) }),
+        ...Array.from({ length: lines }, () => h('div', { class: 'ws-rule' })));
+    };
     const question = (it, i) => {
       if (it.kind === 'real') {
         const q = realQuestion(it.questionId);
-        return h('div', { class: 'ws-q' }, h('b', { text: `${i + 1}. ` }), `Past-paper question [${it.marks}]`,
-          q ? h('div', {}, ...q.paperImages.map(src => h('img', { src: base + src, alt: '', style: 'width:100%' }))) : h('p', { text: 'Loading…' }));
+        return h('div', { class: 'ws-q ws-long' }, h('b', { text: `${i + 1}. ` }), `Past-paper question [${it.marks}]`,
+          q ? h('div', {}, ...q.paperImages.map(src => h('img', { src: base + src, alt: '', style: 'width:100%' }))) : h('p', { text: 'Loading…' }), working(it.marks, i));
       }
       const q = it.question;
-      return h('div', { class: 'ws-q' },
+      return h('div', { class: `ws-q${q.marks >= 8 || q.parts.length >= 4 ? ' ws-long' : ''}` },
         h('div', { class: 'pl' }, h('b', { text: `${i + 1}.` }), mx(q.stem || q.parts[0].prompt), h('span', { class: 'mk', text: q.calculator ? `[${q.marks}]` : `[${q.marks}] ${E.calculatorLabel(q).toLowerCase()}` })),
         q.table ? tableOf(q.table) : null, q.graph ? svg(q.graph, { width: 320, height: 240 }) : null,
-        ...q.parts.filter((p, k) => q.stem || k > 0).map(p => h('div', {},
+        ...q.parts.filter((p, k) => q.stem || k > 0).map(p => h('div', { class: 'ws-part' },
           h('div', { class: 'pl' }, q.parts.length > 1 ? h('span', { text: `(${p.label})` }) : null, mx(p.prompt), h('span', { class: 'mk', text: `[${p.marks}]` })),
-          p.answer.kind === 'choice' ? h('div', { class: 'pl' }, ...p.answer.options.map((o, k) => h('span', { style: 'margin-right:18px' }, h('b', { text: `${'ABCDEF'[k]}  ` }), mx(typeof o === 'string' ? o : o.text)))) : null,
-          p.answer.kind === 'graph' ? h('div', { class: 'opts' }, ...p.answer.options.map((o, k) => svg(o, { width: 220, height: 170, label: 'ABCDEF'[k] }))) : null)));
+          p.answer.kind === 'choice' ? h('div', { class: 'pl ws-choices' }, ...p.answer.options.map((o, k) => h('span', { style: 'margin-right:18px' }, h('b', { text: `${'ABCDEF'[k]}  ` }), mx(typeof o === 'string' ? o : o.text)))) : null,
+          p.answer.kind === 'graph' ? h('div', { class: 'opts' }, ...p.answer.options.map((o, k) => svg(o, { width: 220, height: 170, label: 'ABCDEF'[k] }))) : null)), working(q.marks, i));
     };
     const key = (it, i) => {
       if (it.kind === 'real') {
@@ -955,7 +962,7 @@
       h('h2', { text: title }),
       h('div', { text: `${plural(sheet.items.length, 'question')} · ${sheet.marks} marks · Name: ______________________` }),
       ...sheet.items.map(question),
-      h('h3', { style: 'break-before:page', text: 'Answer key and worked solutions' }),
+      h('h3', { class: 'ws-key-heading', text: 'Answer key and worked solutions' }),
       ...sheet.items.map(key),
       h('p', { style: 'font-size:11px;margin-top:16px', text: `Worksheet ${state.ws.seed} · ${C.short} · generated practice in the style of IB questions, not IB questions${reals ? `, with ${plural(reals, 'real past-paper question')} where a subtopic has no generated practice` : ''}.` }));
   }
@@ -977,9 +984,12 @@
           h('select', { class: 'select', id: 'ws-count', onchange: e => set('count', +e.target.value) }, ...[5, 10, 15, 20].map(n => h('option', { value: String(n), text: String(n), selected: n === state.ws.count })))),
         h('div', { class: 'f' }, h('label', { for: 'ws-mix', text: 'Level mix' }),
           h('select', { class: 'select', id: 'ws-mix', onchange: e => set('mix', e.target.value) }, ...Object.entries(MIXES).map(([k, [t]]) => h('option', { value: k, text: t, selected: k === state.ws.mix })))),
+        h('div', { class: 'f' }, h('label', { for: 'ws-space', text: 'Working space in print' }),
+          h('select', { class: 'select', id: 'ws-space', onchange: e => { state.ws.space = e.target.value; render(); document.getElementById('ws-space')?.focus(); } },
+            ...[['standard', 'Standard'], ['extra', 'Extra'], ['none', 'None']].map(([value, text]) => h('option', { value, text, selected: value === state.ws.space })))),
         h('button', { class: 'btn ghost', type: 'button', text: 'New set of questions', onclick: () => set('seed', state.ws.seed + 1) }),
         h('span', { class: 'sp' }),
-        h('button', { class: 'btn ghost', type: 'button', text: 'Copy link to this worksheet', onclick: e => copy(scopeLink({ ws: `${state.ws.count},${state.ws.mix},${state.ws.seed}` }), e.target) }),
+        h('button', { class: 'btn ghost', type: 'button', text: 'Copy link to this worksheet', onclick: e => copy(scopeLink({ ws: `${state.ws.count},${state.ws.mix},${state.ws.seed},${state.ws.space}` }), e.target) }),
         h('button', { class: 'btn', type: 'button', text: 'Print or save as PDF', onclick: () => window.print() }))),
       sheetDoc()];
   }
