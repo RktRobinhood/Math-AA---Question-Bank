@@ -4,6 +4,7 @@
 const LIMIT=10000,MAX=6;
 const demo=Object.freeze({x:Object.freeze([1,2,3,4]),y:Object.freeze([2,3,5,6]),at:3.5});
 const assigned=Object.freeze({x:Object.freeze([1,2,3,4]),y:Object.freeze([7,6,4,3]),at:3.5});
+const reverseAssignment=Object.freeze({x:Object.freeze([2,4,6,8]),y:Object.freeze([1,4,3,8]),at:5,reverse:true});
 const fields=["X List","Y List","Save RegEqn to","Frequency List","Category List","Include Categories","1st Result Column"];
 const menu=[
  ["1: Actions","2: Insert","3: Data","4: Statistics","5: Function Table"],
@@ -36,16 +37,18 @@ function fit(x,y){
 }
 function request(params){
  const keys=["x","y","at"],linked=params.get("mode")==="try"&&keys.some(k=>params.has(k));
- if(!linked)return {data:assigned,linked:false,error:""};
+ const reverse=params.get("mode")==="try"&&params.getAll("direction").length===1&&params.get("direction")==="reverse";
+ const fallback=reverse?reverseAssignment:assigned;
+ if(!linked)return {data:fallback,linked:false,error:""};
  const xx=params.getAll("x"),yy=params.getAll("y"),p=params.getAll("at");
- const x=parseList(xx[0]),y=parseList(yy[0]),fitAt=p.length?number(p[0]):(x?.length?(Math.min(...x)+Math.max(...x))/2:null);
- // A linked table may deliberately represent a constant-y edge, but never invalid X.
- const solution=x&&y?fit(x,y):{error:"Invalid lists"};
- if(xx.length!==1||yy.length!==1||p.length>1||fitAt===null||solution.error)return {data:assigned,linked:false,error:"The linked data could not load. The original Try table is shown."};
- return {data:{x,y,at:fitAt},linked:true,error:""};
+ const x=parseList(xx[0]),y=parseList(yy[0]),input=reverse?y:x,fitAt=p.length?number(p[0]):(input?.length?(Math.min(...input)+Math.max(...input))/2:null);
+ // The predictor must vary, whichever worksheet list supplies it.
+ const solution=x&&y?fit(reverse?y:x,reverse?x:y):{error:"Invalid lists"};
+ if(xx.length!==1||yy.length!==1||p.length>1||fitAt===null||solution.error)return {data:fallback,linked:false,error:reverse?"The linked data could not load. The reverse Try table is shown.":"The linked data could not load. The original Try table is shown."};
+ return {data:reverse?{x,y,at:fitAt,reverse:true}:{x,y,at:fitAt},linked:true,error:""};
 }
 const pad=(v)=>Array.from({length:MAX},(_,i)=>v[i]??null), clone=v=>JSON.parse(JSON.stringify(v));
-const init=(data=assigned)=>({page:"sheet",x:pad(data.x),y:pad(data.y),at:data.at,row:0,col:0,edit:null,menu:0,choice:0,field:0,dropdown:null,settings:["","","f1","1","","","c[]"],run:null,error:"",fromWatch:false});
+const init=(data=assigned)=>({page:"sheet",x:pad(data.x),y:pad(data.y),at:data.at,reverse:Boolean(data.reverse),row:0,col:0,edit:null,menu:0,choice:0,field:0,dropdown:null,settings:["","","f1","1","","","c[]"],run:null,error:"",fromWatch:false});
 function trim(a){const last=a.findLastIndex(x=>x!==null);return a.slice(0,last+1);}
 function readings(s){return {x:trim(s.x),y:trim(s.y),at:s.at};}
 function commit(s){
@@ -57,7 +60,7 @@ function commit(s){
 function replace(base,x,y,at){
  if(!x||!y||at===null)return {...base,error:"Enter up to six numeric readings in each list and a numeric prediction input."};
  const error=admit(x,y);if(error)return {...base,error};
- return {...init({x,y,at}),fromWatch:base.fromWatch};
+ return {...init({x,y,at,reverse:base.reverse}),fromWatch:base.fromWatch};
 }
 const nameIndex=a=>a==="xval"||a==="a[]"?0:a==="yval"||a==="b[]"?1:-1;
 const menuLabels=[3,0,2];
@@ -122,13 +125,14 @@ function compare(given,expected){
  // Correct 3–6 s.f. handheld readouts and full precision, not broad absolute tolerance.
  return Number.isFinite(v)&&([3,4,5,6].some(p=>v===round(p))||Math.abs(v-expected)<=Math.max(1e-10,Math.abs(expected)*1e-7));
 }
+function meetsDirection(s){const p=s.run?.provenance;return s.page==="result"&&p?.[0]===(s.reverse?1:0)&&p[1]===(s.reverse?0:1);}
 function grade(s,answers){
  if(s.fromWatch)return "Reset to start the independent Try assignment.";
  if(s.page!=="result"||!s.run)return "Run the regression on the handheld before checking.";
- if(s.run.provenance[0]!==0||s.run.provenance[1]!==1)return "Use xval as the X List and yval as the Y List. Swapping them changes the prediction model.";
+ if(!meetsDirection(s))return (s.reverse?"Use yval as the X List and xval as the Y List.":"Use xval as the X List and yval as the Y List.")+" Swapping them changes the prediction model.";
  const {m,b,r,r2}=s.run,test=[["slope",m],["intercept",b],["Pearson r",r],["r²",r2],["prediction",m*s.at+b]];
- for(let i=0;i<test.length;i++)if(!compare(answers[i],test[i][1]))return "Check "+test[i][0]+(i===2?". Read r, not the r² row.":i===4?". Use y = mx + b with the stated x.":".");
+ for(let i=0;i<test.length;i++)if(!compare(answers[i],test[i][1]))return "Check "+test[i][0]+(i===2?". Read r, not the r² row.":i===4?(s.reverse?". Use x = my + b with the stated y.":". Use y = mx + b with the stated x."):".");
  return "";
 }
-return Object.freeze({MAX,demo,assigned,fields,menu,names,options,number,admit,parseList,fit,request,init,readings,replace,press,display,grade});
+return Object.freeze({MAX,demo,assigned,fields,menu,names,options,number,admit,parseList,fit,request,init,readings,replace,press,display,meetsDirection,grade});
 });
