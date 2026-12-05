@@ -1733,6 +1733,63 @@
     },
   });
 
+  // R14-B: compare exact signed errors for symmetric and non-symmetric strips.
+  reg({...TR,syllabus:["5.8","5.5"],unknown:"cancellation-of-trapezoidal-error",representation:"equation",format:"value",
+    levels:[5],skills:["AI-SL5.8.from-function","AI-SL5.8.over-or-under","SL5.5.definite-integral-gdc"],
+    title:"Explain when trapezoidal errors cancel, and test a longer interval",
+    build({rng}) {
+      const center=rng.int(-4,4), b=rng.nonzero(-4,4), right=rng.bool();
+      const u=right?-1:-2, v=right?2:1, L=center+u, R=center+v;
+      const k=rng.int(4,16)-Math.min(b*u**3,b*v**3), g=x=>k+b*(x-center)**3;
+      const f=expr([[k,""],[b,`${fmt.factor(center)}^3`]]);
+      const anti=expr([[k,"x"],[fmt.rat.Q(b,4),`${fmt.factor(center)}^4`]]);
+      const F=x=>k*x+b*(x-center)**4/4;
+      const trap=(l,r)=>(g(l)+g(r))/2;
+      const sum=(l,r)=>Array.from({length:r-l},(_,i)=>trap(l+i,l+i+1)).reduce((acc,v)=>acc+v,0);
+      const I=(l,r)=>F(r)-F(l);
+      const p=center-1, q=center+1, left=trap(p,center), rght=trap(center,q), exL=I(p,center), exR=I(center,q);
+      const longT=sum(L,R), longI=I(L,R), net=longT-longI;
+      const exact=(l,r)=>`$\\int_{${l}}^{${r}} f(x)\\,\\mathrm{d}x=\\left[${anti}\\right]_{${l}}^{${r}}=${num(I(l,r))}$.`;
+      const strip=(l,r)=>`The width is $1$. The trapezoid area is $\\dfrac{${g(l)}+${g(r)}}2=${num(trap(l,r))}$.`;
+      const choice=(opts,key)=>ans.choice(rng,{text:opts[key],value:key},Object.keys(opts).filter(i=>i!==key).map(i=>({text:opts[i],value:i})),4);
+      const symmetric={
+        exact:"The combined estimate is exact because the two signed errors have equal magnitude and opposite signs.",
+        both:"Each estimate is individually exact, so their sum is exact.",
+        different:"The combined estimate is closer, but it is not exact because the two signed errors have different magnitudes.",
+        double:"The signed errors have the same sign, so adding the strips makes the absolute error larger.",
+      };
+      const extended={
+        extra:"The original pair of errors cancels, but the extra strip has a nonzero signed error left over.",
+        always:"Any two errors with opposite signs necessarily cancel, so the longer estimate must also be exact.",
+        length:"A longer interval can never give an exact trapezoidal estimate, regardless of the function.",
+        positive:"All strips have positive areas, so their errors must also all be positive.",
+      };
+      return {
+        params:{center,b,k,L,R},
+        stem:`Consider $f(x)=${f}$. The curve is above the $x$-axis on the intervals used here. Take two adjacent unit-width strips, from $x=${p}$ to $x=${center}$ and from $x=${center}$ to $x=${q}$.`,
+        parts:[
+          P("Find the trapezoidal estimate for the left-hand strip.",1,ans.dec(left),[strip(p,center)]),
+          P("Find the trapezoidal estimate for the right-hand strip.",1,ans.dec(rght),[strip(center,q)]),
+          P("Find the exact area under the curve for the left-hand strip.",2,ans.dec(exL),[exact(p,center)]),
+          P("Find the exact area under the curve for the right-hand strip.",2,ans.dec(exR),[exact(center,q)]),
+          P("How does the combined trapezoidal estimate compare with the exact total for these two strips?",2,choice(symmetric,"exact"),[
+            `The left error (estimate minus exact) is $${num(left-exL)}$, and the right error is $${num(rght-exR)}$. They are opposites.`,
+            `Therefore their sum is zero. The two-strip trapezoidal estimate equals the exact area, $${num(exL+exR)}$, even though neither strip is exact on its own.`,
+          ]),
+          P(`Extend the interval to $${L}\\le x\\le ${R}$. Find the trapezoidal estimate using the three unit-width strips.`,2,ans.dec(longT),[
+            strip(right?q:L,right?R:p),
+            `Add the extra strip to the original estimate of $${num(left+rght)}$. The longer estimate is $${num(longT)}$.`,
+          ]),
+          P("Find the exact area under the curve over this longer interval.",2,ans.dec(longI),[exact(L,R)]),
+          P("Why do errors of opposite signs no longer make the longer estimate exact?",2,choice(extended,"extra"),[
+            `The original two errors still cancel. The total estimate minus the exact total is $${num(longT)}-${num(longI)}=${num(net)}$, entirely due to the extra strip.`,
+            "Opposite signs are necessary for two nonzero errors to cancel, but their magnitudes must match too.",
+          ]),
+        ],
+      };
+    },
+  });
+
   reg({ ...TR, unknown: "river-cross-section-and-flow", representation: "table", format: "value", levels: [4], skills: ["AI-SL5.8.from-table", "AI-SL5.8.accumulated-quantity"], title: "Trapezoidal rule for a cross-section, then a rate of flow",
     build({ rng }) {
       const n = rng.int(4, 6), h = rng.pick([0.5, 1.5, 2, 2.5, 4]), peak = rng.int(12, 45) / 10, mid = rng.int(1, n - 1);
