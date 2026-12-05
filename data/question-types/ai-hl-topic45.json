@@ -278,7 +278,8 @@
    ],
    "skills": [
     "AI-AHL4.15.sample-mean",
-    "AI-AHL4.15.central-limit-theorem"
+    "AI-AHL4.15.central-limit-theorem",
+    "AI-AHL4.15.normal-combination"
    ],
    "unknowns": [
     {
@@ -295,6 +296,19 @@
      "id": "central-limit-theorem",
      "asked": "The central limit theorem for a mean and a total",
      "level": 4
+    },
+    {
+     "id": "independent-average-versus-copied-reading",
+     "asked": "compare the spread and upper tails of independent measurements and exact copies of one measurement",
+     "level": 4,
+     "exam": true,
+     "reps": [
+      "words"
+     ],
+     "skills": [
+      "AI-AHL4.15.sample-mean",
+      "AI-AHL4.15.normal-combination"
+     ]
     }
    ],
    "representations": [
