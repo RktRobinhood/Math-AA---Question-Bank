@@ -241,6 +241,24 @@
      "id": "total-probability",
      "asked": "Probabilities for sums and differences of normal variables",
      "level": 4
+    },
+    {
+     "id": "mode-weighted-tail-decision",
+     "given": [
+      "two conditional normal pairs",
+      "independence within each mode",
+      "mode frequencies and a probability limit"
+     ],
+     "asked": "form the sums, combine the two tails, and test the decision against a single-normal shortcut",
+     "level": 5,
+     "exam": false,
+     "reps": [
+      "words"
+     ],
+     "skills": [
+      "AI-AHL4.15.normal-combination",
+      "SL4.6.conditional-diagram"
+     ]
     }
    ],
    "representations": [

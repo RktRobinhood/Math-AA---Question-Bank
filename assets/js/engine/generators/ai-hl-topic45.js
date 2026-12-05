@@ -429,6 +429,74 @@
         P(`Find the probability that one randomly chosen ${s.c.a} has a ${s.c.q} more than $${unit(d, s.c.unit)}$ greater than that of one randomly chosen ${s.c.b}.`, 2, ans.sf(pD), [
           `Let $D$ be the difference. $\\mathrm{E}(D) = ${s.m1} - ${s.m2} = ${md}$ and $\\mathrm{Var}(D) = ${s.s1}^{2} + ${s.s2}^{2} = ${vd}$.`, `$D \\sim \\mathrm{N}(${md},\\, ${vd})$, so $\\mathrm{P}(D > ${d}) = ${sf(pD)}$.`])] };
     } });
+  // R16-B: conditional independence does not make the unconditional total normal.
+  const modeCases = { below: [], above: [] };
+  for (const quietPct of [65, 70, 75, 80, 85]) {
+    const w = quietPct / 100;
+    for (const vQ of [4, 9, 16, 25]) for (const factor of [4, 9, 16, 25, 36]) {
+      const vB = factor * vQ, vMix = w * vQ + (1 - w) * vB;
+      for (let d = 2; d <= 28; d++) {
+        const pQ = 1 - phi(d / Math.sqrt(vQ)), pB = 1 - phi(d / Math.sqrt(vB));
+        const proper = w * pQ + (1 - w) * pB, shortcut = 1 - phi(d / Math.sqrt(vMix));
+        // A whole percentage cap distinguishes the tails by at least 0.6 percentage points.
+        const minCap = Math.ceil(100 * (Math.min(proper, shortcut) + 0.006));
+        const maxCap = Math.floor(100 * (Math.max(proper, shortcut) - 0.006));
+        if (minCap <= maxCap && pQ >= 1e-10 && Math.min(proper, shortcut) >= 0.015) {
+          modeCases[proper < shortcut ? "below" : "above"].push({ quietPct, vQ, vB, vMix, d, pQ, pB, proper, shortcut, minCap, maxCap });
+        }
+      }
+    }
+  }
+
+  reg({ type: "t4-ai-normal-combination", unknown: "mode-weighted-tail-decision", representation: "words", format: "value",
+    levels: [5], syllabus: ["4.15", "4.6"], skills: ["AI-AHL4.15.normal-combination", "SL4.6.conditional-diagram"],
+    title: "Calculate a total's exceedance risk across two operating modes",
+    build({ rng }) {
+      const c = rng.pick(modeCases[rng.bool() ? "below" : "above"]);
+      const tailTex = (p) => {
+        if (p >= 0.001) return sf(p, 5);
+        const exponent = Math.floor(Math.log10(p));
+        return `${sf(p / 10 ** exponent, 5)}\\times 10^{${exponent}}`;
+      };
+      const mu = rng.int(24, 70), capPct = rng.int(c.minCap, c.maxCap), cut = 2 * mu + c.d;
+      const quietA = rng.int(1, c.vQ - 1), quietB = c.vQ - quietA;
+      const boostA = rng.int(Math.floor(c.vB / 4), Math.floor(3 * c.vB / 4)), boostB = c.vB - boostA;
+      const properMeets = c.proper < capPct / 100;
+      const labels = {
+        actual: "Only the calculation that uses the two separate modes gives a result below the limit.",
+        shortcut: "Only the single-normal shortcut gives a result below the limit.",
+        both: "Both calculations give a result below the limit.",
+        neither: "Neither calculation gives a result below the limit.",
+      };
+      const correct = properMeets ? "actual" : "shortcut";
+      const capTex = pct(capPct);
+      return {
+        params: { mu, cut, quietPct: c.quietPct, quietA, quietB, boostA, boostB, capPct },
+        stem: `A test rig is set to quiet mode for $${pct(c.quietPct)}$ of sessions and boost mode for the rest. In a session it records two normal measurements, $X$ and $Y$, which are independent once the mode is fixed. Each has mean $${mu}$ in either mode. In quiet mode their variances are $${quietA}$ and $${quietB}$, respectively. In boost mode their variances are $${boostA}$ and $${boostB}$. Let $T=X+Y$. The rig meets its operating limit if the chance that $T>${cut}$ is strictly below $${capTex}$.`,
+        parts: [
+          P("Find the mean of $T$ in either mode.", 1, ans.int(2 * mu), [`The means add: $\\mathrm{E}(T)=${mu}+${mu}=${2 * mu}$.`]),
+          P("Find the variance of $T$ in quiet mode.", 2, ans.int(c.vQ), [`In quiet mode the two measurements are independent. Add the variances, not the standard deviations: $${quietA}+${quietB}=${c.vQ}$.`]),
+          P("Find the variance of $T$ in boost mode.", 2, ans.int(c.vB), [`The sum is normal in boost mode too, with variance $${boostA}+${boostB}=${c.vB}$.`]),
+          P(`Find the probability that $T>${cut}$ for a randomly chosen session.`, 3, ans.sf(c.proper), [
+            `Find one upper tail per mode. In quiet mode, enter mean $${2 * mu}$ and standard deviation $\\sqrt{${c.vQ}}$ into the GDC's normal cumulative calculation. The tail above $${cut}$ is about $${tailTex(c.pQ)}$.`,
+            `In boost mode the mean is unchanged and the standard deviation is $\\sqrt{${c.vB}}$. The upper tail is about $${tailTex(c.pB)}$.`,
+            `Weight the two branches by how often the modes occur. The sum is approximately $${num(c.quietPct / 100)}\\times ${tailTex(c.pQ)}+${num((100 - c.quietPct) / 100)}\\times ${tailTex(c.pB)}=${sf(c.proper)}$.`,
+          ]),
+          P(`A shortcut treats $T$ as one normal variable with the same mean and a variance equal to the weighted average of the two mode variances. Find the probability that $T>${cut}$ using this shortcut.`, 3, ans.sf(c.shortcut), [
+            `The shortcut uses variance $${num(c.quietPct / 100)}\\times ${c.vQ}+${num((100 - c.quietPct) / 100)}\\times ${c.vB}=${num(c.vMix)}$.`,
+            `With mean $${2 * mu}$ and standard deviation $\\sqrt{${num(c.vMix)}}$, the upper tail is about $${sf(c.shortcut)}$.`,
+          ]),
+          P("Compare the decisions from the two calculations. Which statement is correct?", 1, ans.choice(rng, { text: labels[correct], value: correct },
+            Object.keys(labels).filter((k) => k !== correct).map((k) => ({ text: labels[k], value: k, why: "Compare each probability separately with the strict percentage limit. Use the probability from the two weighted tails for the real decision." })), 4), [
+            `The correct probability is about $${pct(sf(100 * c.proper))}$; the shortcut gives about $${pct(sf(100 * c.shortcut))}$. Compare each with $${capTex}$.`,
+            properMeets ? "The rig meets its limit using the real calculation." : "The rig does not meet its limit. The shortcut wrongly suggests it does.",
+            "Matching the mean and variance does not preserve the tail probabilities. Add the two conditional tails with their weights, not the variances inside a single normal model.",
+          ]),
+        ],
+      };
+    },
+  });
+
   const MEAN_CTX = [
     { x: "the mass of a bag of rice filled by a machine", unit: "g", mu: [495, 510], sd: [6, 14], item: "bags" }, { x: "the time a nurse spends with a patient", unit: "minutes", mu: [11, 19], sd: [3, 6], item: "patients" },
     { x: "the length of a bolt made by a machine", unit: "mm", mu: [58, 76], sd: [2, 5], item: "bolts" }, { x: "the volume of juice in a carton", unit: "ml", mu: [245, 255], sd: [4, 9], item: "cartons" }];
