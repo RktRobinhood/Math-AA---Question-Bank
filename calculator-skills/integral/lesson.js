@@ -18,6 +18,8 @@
  const params=new URLSearchParams(location.search);
  let challenge={q:M.parse("x-4"),limits:[0,6]},unsafe=false;
  const hasCustom=["expr","lower","upper"].some(k=>params.has(k));
+ const median=params.getAll("case").length===1&&params.get("case")==="median"&&!hasCustom;
+ if(median)challenge={q:M.parse("x^2/9"),limits:[0,3]};
  if(hasCustom)try{
   for(const k of ["expr","lower","upper"])if(params.getAll(k).length>1)throw Error("Repeated input");
   const l=params.has("lower")?M.number(params.get("lower")):0,u=params.has("upper")?M.number(params.get("upper")):6;
@@ -27,8 +29,20 @@
  }catch{unsafe=true;}
  const wd=M.parse("x-3"),watchLimits=[0,4],watchAnswer=M.integrate(wd,0,4);
  const create=(raw,preset)=>({state:"entry",raw,preset,q:null,low:null,high:null,cursor:null,draft:"",result:null,teaching:false,menuIndex:0,subIndex:0,error:""});
- const goal="Find the signed integral and geometric area of f(x) = "+M.displayExpr(challenge.q.raw)+" from "+M.pretty(challenge.limits[0])+" to "+M.pretty(challenge.limits[1])+".";
+ const goal=median?"The density is f(x) = x²/9 on [0, 3]. Find the median. On the graph, check an upper bound on each side of the median with lower bound 0.":"Find the signed integral and geometric area of f(x) = "+M.displayExpr(challenge.q.raw)+" from "+M.pretty(challenge.limits[0])+" to "+M.pretty(challenge.limits[1])+".";
  $("keypad-problem").textContent=$("try-line").textContent=goal;
+ $("median-link-row").hidden=median||window.QB_COURSE?.get?.()!=="aa-hl";
+ if(median){
+  $("try-title").textContent="Find the median of a density";
+  $("signed-label").textContent="Median";
+  $("area-field").hidden=true;$("area-answer").disabled=true;
+  $("checker-precision").textContent="Give the median to at least three significant figures.";
+  $("answer-submit").textContent="Check median";
+  $("retry-bounds").textContent="Try another upper bound";
+  $("try-hint").textContent="Keep the lower bound at 0. Compare each integral with 0.5. If it is too small, increase the upper bound; if too large, decrease it.";
+ }
+ const bracket={below:false,above:false};
+ const clearBracket=()=>{bracket.below=false;bracket.above=false;};
  let mode="watch",state=create(challenge.q.raw,challenge.limits),edited=false,cache="",returnToWatch;
  const handheld=$("handheld-host");
  const shell=CalculatorLessonHandset.mount(handheld,{screen:lcd,label:"TI-Nspire CX II-T Graphs",interactive:false,onKey:k=>press(k)});
@@ -80,7 +94,7 @@
   screen.draw(state);graphLabel(state);hot.replaceChildren();
   lcd.classList.toggle("pick",picking());$("bound-form").hidden=!picking();$("retry-bounds").hidden=!state.result;
   $("bound-label").textContent=state.state==="lower"?"Lower bound x":"Upper bound x";
-  $("keypad-hint").textContent=hints[state.state];
+  $("keypad-hint").textContent=median&&state.state==="result"?"Compare this integral with 0.5, then try another upper bound.":hints[state.state];
   $("color-key").hidden=!(state.result?.pos>0&&state.result.neg<0);
   if(bound.value!==state.draft)bound.value=state.draft;
   const grade=checkerEnabled();$("answer-form").hidden=!grade;$("checker-context").hidden=grade;
@@ -111,7 +125,15 @@
   edited=true;
   if(!Number.isFinite(x)||Math.abs(x)>M.LIMIT){state.error="Type a finite bound between −20 and 20.";renderTry();return;}
   if(state.state==="lower"){select("upper",{low:x,cursor:x});return;}
-  try{const r=M.integrate(state.q,state.low,x);select("result",{high:x,cursor:x,result:r,teaching:true});}
+  try{
+   const r=M.integrate(state.q,state.low,x);
+   if(median&&checkerEnabled()&&state.low===0&&x>0&&x<=3){
+    bracket.below ||= r.total<0.5-1e-8;
+    bracket.above ||= r.total>0.5+1e-8;
+    $("feedback").textContent="";
+   }
+   select("result",{high:x,cursor:x,result:r,teaching:true});
+  }
   catch(e){state.error=e.message;renderTry();}
  }
  function numericDraft(k){
@@ -156,7 +178,7 @@
  $("bound-form").addEventListener("submit",e=>{e.preventDefault();confirm(state.draft?M.number(state.draft):state.cursor);});
  $("retry-bounds").addEventListener("click",()=>{edited=true;beginIntegral();});
  $("reset-keypad").addEventListener("click",()=>{
-  edited=true;state=create(challenge.q.raw,challenge.limits);expr.value=state.raw;
+  edited=true;clearBracket();state=create(challenge.q.raw,challenge.limits);expr.value=state.raw;
   $("answer-form").reset();$("feedback").textContent="";
   renderTry();stage.focus({preventScroll:true});
  });
@@ -196,8 +218,15 @@
  $("answer-form").addEventListener("input",()=>{edited=true;$("feedback").textContent="";});
  $("answer-form").addEventListener("submit",e=>{
   e.preventDefault();if(!checkerEnabled())return;edited=true;
-  const entered=[$("signed-answer").valueAsNumber,$("area-answer").valueAsNumber],r=M.integrate(challenge.q,...challenge.limits),expected=[r.total,r.area];
   const matches=(v,x)=>x===0?v===0:[x,...Array.from({length:10},(_,i)=>Number(x.toPrecision(i+3)))].some(y=>Math.abs(v-y)<=1e-10*Math.abs(y));
+  if(median){
+   const v=$("feedback"),entered=$("signed-answer").valueAsNumber,ready=bracket.below&&bracket.above;
+   const yes=ready&&matches(entered,3*Math.cbrt(0.5));
+   v.className="feedback "+(yes?"is-right":"is-wrong");
+   v.textContent=!ready?"Use Integral from 0 to test one upper bound below and one above the median.":yes?"Correct. The area to the left of the median is 0.5.":"Use the two areas to narrow the interval, then round the median to three significant figures.";
+   return;
+  }
+  const entered=[$("signed-answer").valueAsNumber,$("area-answer").valueAsNumber],r=M.integrate(challenge.q,...challenge.limits),expected=[r.total,r.area];
   const verdict=entered.map((v,i)=>matches(v,expected[i])),yes=verdict.every(Boolean),v=$("feedback");
   v.className="feedback "+(yes?"is-right":"is-wrong");
   v.textContent=yes?"Both are correct. The integral keeps the signs; geometric area adds magnitudes.":verdict[0]?"Signed integral correct. For geometric area, add the magnitudes of the pieces.":verdict[1]?"Geometric area correct. For the integral, keep negative pieces negative.":"Check both bounds and whether you should keep the signs.";
