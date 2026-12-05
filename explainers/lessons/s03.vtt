@@ -1,181 +1,181 @@
 WEBVTT
 
 S03-09-1
-00:00:00.000 --> 00:00:04.000
+00:00:00.000 --> 00:00:03.740
 Two seasons, twenty matches each. In both, the team averages one point
 
 S03-09-2
-00:00:04.000 --> 00:00:08.000
+00:00:03.740 --> 00:00:07.480
 six goals a match. But in the second season, the scores crowd
 
 S03-09-3
-00:00:08.000 --> 00:00:12.000
+00:00:07.480 --> 00:00:11.220
 around one and two. Does the same average tell the whole story?
 
 S03-09-4
-00:00:12.000 --> 00:00:16.000
+00:00:11.220 --> 00:00:14.960
 Let's use the first season to work out what the summaries actually
 
 S03-09-5
-00:00:16.000 --> 00:00:20.000
+00:00:14.960 --> 00:00:18.700
 measure.
 
 S03-02-1
-00:00:27.500 --> 00:00:32.263
+00:00:24.500 --> 00:00:29.262
 The mean shares the total equally. In a frequency table, multiply each
 
 S03-02-2
-00:00:32.263 --> 00:00:37.025
+00:00:29.262 --> 00:00:34.025
 value by its count, add, then divide by the number of observations.
 
 S03-02-3
-00:00:37.025 --> 00:00:41.787
+00:00:34.025 --> 00:00:38.788
 The median is the middle ordered value, or the average of the
 
 S03-02-4
-00:00:41.787 --> 00:00:46.550
+00:00:38.788 --> 00:00:43.550
 two middle values. The mode is the most frequent value. Range uses
 
 S03-02-5
-00:00:46.550 --> 00:00:51.313
+00:00:43.550 --> 00:00:48.313
 the two extremes; interquartile range uses the middle half. Population variance averages
 
 S03-02-6
-00:00:51.313 --> 00:00:56.075
+00:00:48.313 --> 00:00:53.075
 squared distances from the mean. Take its square root to get standard
 
 S03-02-7
-00:00:56.075 --> 00:01:00.837
+00:00:53.075 --> 00:00:57.837
 deviation in the original units. For grouped data, use class midpoints to
 
 S03-02-8
-00:01:00.837 --> 00:01:05.600
+00:00:57.837 --> 00:01:02.600
 estimate the mean.
 
 S03-04-1
-00:01:21.700 --> 00:01:25.275
+00:01:18.700 --> 00:01:22.275
 These are goals scored across a set of matches. Can you find
 
 S03-04-2
-00:01:25.275 --> 00:01:28.850
+00:01:22.275 --> 00:01:25.850
 the median and mean? Start by counting the matches, then mark the
 
 S03-04-3
-00:01:28.850 --> 00:01:32.425
+00:01:25.850 --> 00:01:29.425
 two middle positions. The five goal values in the table are not
 
 S03-04-4
-00:01:32.425 --> 00:01:36.000
+00:01:29.425 --> 00:01:33.000
 the five observations.
 
 S03-06-1
-00:02:25.500 --> 00:02:30.371
+00:02:22.500 --> 00:02:27.371
 There are twenty matches. The cumulative total reaches ten at one goal,
 
 S03-06-2
-00:02:30.371 --> 00:02:35.243
+00:02:27.371 --> 00:02:32.243
 so the tenth observation is one. The eleventh is the first of
 
 S03-06-3
-00:02:35.243 --> 00:02:40.114
+00:02:32.243 --> 00:02:37.114
 the two-goal matches. The median is their average: one point five. For
 
 S03-06-4
-00:02:40.114 --> 00:02:44.986
+00:02:37.114 --> 00:02:41.986
 the mean, count all the goals. One times seven, two times six,
 
 S03-06-5
-00:02:44.986 --> 00:02:49.857
+00:02:41.986 --> 00:02:46.857
 three times three and four times one gives thirty-two in total. Divide
 
 S03-06-6
-00:02:49.857 --> 00:02:54.729
+00:02:46.857 --> 00:02:51.729
 by twenty: one point six. An individual match cannot have one point
 
 S03-06-7
-00:02:54.729 --> 00:02:59.600
+00:02:51.729 --> 00:02:56.600
 six goals, but an average can.
 
 S03-07-1
-00:03:03.100 --> 00:03:08.300
+00:03:00.100 --> 00:03:05.300
 Put the goal counts in the values list and the matching frequencies
 
 S03-07-2
-00:03:08.300 --> 00:03:13.500
+00:03:05.300 --> 00:03:10.500
 in freq. In Lists and Spreadsheet, press Menu, four, one, one. Confirm
 
 S03-07-3
-00:03:13.500 --> 00:03:18.700
+00:03:10.500 --> 00:03:15.700
 one list. X one List is values. In Frequency List, choose freq
 
 S03-07-4
-00:03:18.700 --> 00:03:23.900
+00:03:15.700 --> 00:03:20.900
 instead of one, then calculate. The mean is one point six and
 
 S03-07-5
-00:03:23.900 --> 00:03:29.100
+00:03:20.900 --> 00:03:26.100
 the median is one point five. The results distinguish sigma x, the
 
 S03-07-6
-00:03:29.100 --> 00:03:34.300
+00:03:26.100 --> 00:03:31.300
 population standard deviation, from s x, the sample standard deviation.
 
 S03-10-1
-00:03:37.800 --> 00:03:42.600
+00:03:34.800 --> 00:03:39.540
 We are describing the whole season, so use sigma x, which divides
 
 S03-10-2
-00:03:42.600 --> 00:03:47.400
+00:03:39.540 --> 00:03:44.280
 the squared deviations by twenty before taking the square root. The sample
 
 S03-10-3
-00:03:47.400 --> 00:03:52.200
+00:03:44.280 --> 00:03:49.020
 result uses nineteen instead. Square the unrounded population standard deviation to get
 
 S03-10-4
-00:03:52.200 --> 00:03:57.000
+00:03:49.020 --> 00:03:53.760
 variance. Here the variance is one point one four; the standard deviation
 
 S03-10-5
-00:03:57.000 --> 00:04:01.800
+00:03:53.760 --> 00:03:58.500
 is about one point zero seven goals.
 
 S03-11-1
-00:04:10.000 --> 00:04:14.700
+00:04:06.100 --> 00:04:10.020
 What if the same season were published in just two bands? Nineteen
 
 S03-11-2
-00:04:14.700 --> 00:04:19.400
+00:04:10.020 --> 00:04:13.940
 matches had zero to three goals, and one had four to seven.
 
 S03-11-3
-00:04:19.400 --> 00:04:24.100
+00:04:13.940 --> 00:04:17.860
 We no longer know each score, so use the midpoints one point
 
 S03-11-4
-00:04:24.100 --> 00:04:28.800
+00:04:17.860 --> 00:04:21.780
 five and five point five. The estimated mean is one point seven,
 
 S03-11-5
-00:04:28.800 --> 00:04:33.500
+00:04:21.780 --> 00:04:25.700
 not the exact one point six.
 
 S03-12-1
-00:04:42.000 --> 00:04:46.000
+00:04:32.100 --> 00:04:36.200
 Both seasons averaged one point six goals. But season B had the
 
 S03-12-2
-00:04:46.000 --> 00:04:50.000
+00:04:36.200 --> 00:04:40.300
 smaller population standard deviation, about point seven three five goals rather than
 
 S03-12-3
-00:04:50.000 --> 00:04:54.000
+00:04:40.300 --> 00:04:44.400
 one point zero seven. Its goals were more consistent. Use a measure
 
 S03-12-4
-00:04:54.000 --> 00:04:58.000
+00:04:44.400 --> 00:04:48.500
 of centre for what's typical, and a measure of spread for how
 
 S03-12-5
-00:04:58.000 --> 00:05:02.000
+00:04:48.500 --> 00:04:52.600
 much it varies.
