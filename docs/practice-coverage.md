@@ -9,7 +9,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 | AA SL | 51 | 51 | 0 | 0 | 608 |
 | AA HL | 83 | 83 | 0 | 0 | 859 |
 | AI SL | 39 | 39 | 0 | 0 | 438 |
-| AI HL | 78 | 78 | 0 | 0 | 754 |
+| AI HL | 78 | 78 | 0 | 0 | 755 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
 - **Full:** every exam question type the catalogue lists for the subtopic has at least two generators (two unknowns or representations).
@@ -228,7 +228,7 @@ Generators per level: level 0: 16, level 1: 76, level 2: 124, level 3: 105, leve
 
 ## AI HL
 
-754 generators over 467 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
+755 generators over 467 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **78 of 78** subtopics; full tier for 15.
 
 **Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 9): 5.9 Further differentiation: standard derivatives, chain, product and quotient rules, related rates (5 ways, 3 types); 5.16 Euler's method for single and coupled first-order equations (5 ways, 3 types); 3.7 Radian measure (6 ways, 2 types); 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations (6 ways, 2 types); 3.13 Scalar and vector products (6 ways, 2 types); 5.12 Areas against either axis and volumes of revolution (6 ways, 3 types); 5.15 Slope fields (6 ways, 3 types); 5.17 Phase portraits for coupled linear differential equations (6 ways, 3 types).
@@ -275,7 +275,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 3.13 Scalar and vector products | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 6 | 6 | 18 | no |
 | 3.14 Graph theory: vertices, edges, degree and types of graph | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 6 | no |
 | 3.15 Adjacency matrices, walks and transition matrices for graphs | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 8 | 8 | 14 | no |
-| 3.16 Graph algorithms: Eulerian and Hamiltonian routes, spanning trees, Chinese postman and travelling salesman | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 12 | 12 | 19 | no |
+| 3.16 Graph algorithms: Eulerian and Hamiltonian routes, spanning trees, Chinese postman and travelling salesman | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 13 | 13 | 19 | no |
 | 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 11 | 11 | 10 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 8 | no |
 | 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4 | 6 | 11 | 11 | 16 | no |
@@ -314,7 +314,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 6 | 6 | 18 | no |
 | 5.18 Second-order differential equations by Euler's method | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 9 | no |
 
-Generators per level: level 0: 17, level 1: 126, level 2: 220, level 3: 184, level 4: 201, level 5: 10.
+Generators per level: level 0: 17, level 1: 126, level 2: 220, level 3: 184, level 4: 202, level 5: 10.
 
 ## Bank parts not assigned to a question type
 
@@ -339,6 +339,7 @@ The catalogue was seeded from aa-sl papers up to May 2025. 237 of 1128 aa-sl par
 - t3-ai-graph-algorithms/mst-tie-and-switch/table: unknown "mst-tie-and-switch" is not one of the catalogue's unknowns for t3-ai-graph-algorithms
 - t3-ai-graph-algorithms/chinese-postman-new-road/diagram: unknown "chinese-postman-new-road" is not one of the catalogue's unknowns for t3-ai-graph-algorithms
 - t4-ai-regression-residuals/prediction-boundary/table: unknown "prediction-boundary" is not one of the catalogue's unknowns for t4-ai-regression-residuals
+- t3-ai-graph-algorithms/add-one-edge-route-tests/diagram: unknown "add-one-edge-route-tests" is not one of the catalogue's unknowns for t3-ai-graph-algorithms
 - t3-ai-graph-algorithms/tsp-bound-inference/table: unknown "tsp-bound-inference" is not one of the catalogue's unknowns for t3-ai-graph-algorithms
 - t1-log-laws/solve-log-equation/equation: unknown "solve-log-equation" is not one of the catalogue's unknowns for t1-log-laws
 - t3-prove-identity/expand-square/equation: unknown "expand-square" is not one of the catalogue's unknowns for t3-prove-identity
