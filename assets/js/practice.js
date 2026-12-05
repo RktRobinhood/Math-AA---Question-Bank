@@ -781,7 +781,8 @@
         calculatorButton ? h('div', { class: 'practice-calc-edge no-print' }, calculatorButton) : null) : null,
       state.extra ? h('div', { class: 'verdict info', text: 'Extra practice. It does not change your level.' })
         : item.reason === 'refresh' ? h('div', { class: 'verdict info', text: `A refresher for ${item.refreshFor} ${C.byCode.get(item.refreshFor)?.title || ''}.` })
-        : item.reason === 'review' ? h('div', { class: 'verdict info', text: 'A review, to check this is still secure.' }) : null,
+        : item.reason === 'review' ? h('div', { class: 'verdict info', text: 'A review, to check this is still secure.' })
+        : item.reason === 'synoptic' ? h('div', { class: 'verdict info', text: 'Challenge: apply what you know in a harder question.' }) : null,
       q.stem ? Object.assign(mx(q.stem, 'div'), { className: 'stem' }) : null,
       q.table ? tableOf(q.table) : null,
       q.graph ? svg(q.graph) : null,
@@ -859,11 +860,12 @@
   }
 
   // ── progress ─────────────────────────────────────────────────────────────
+  const MILESTONES = ['Not started', 'Getting started', 'Familiar', 'Comfortable', 'Competent', 'Exam Ready', 'Challenge passed', 'Mastery'];
   function meter(row) {
-    const top = 4;
-    const at = row.level === 'exam' || row.status === 'exam' || row.status === 'review-due' ? top + 1 : Number(row.level) || 0;
-    return h('span', { class: 'lvl', title: at > top ? 'Exam questions' : at ? `Level ${at} of ${top}` : 'Not started' },
-      ...[1, 2, 3, 4].map(i => h('i', { class: at > top ? 'x' : i <= at ? 'f' : '' })), h('i', { class: at > top ? 'x' : '', style: 'width:8px' }));
+    const at = row.milestone;
+    const label = at ? `${MILESTONES[at]} (${at} of 7)` : 'Not started';
+    return h('span', { class: 'lvl', role: 'img', 'aria-label': label, title: label },
+      ...[1, 2, 3, 4, 5, 6, 7].map(i => h('i', { class: i > at ? '' : i < 5 ? 'f' : 'x', style: 'width:9px' })));
   }
   // After an import or a reset the saved state is a new object: every course's learner starts from it.
   function reloadLearners() { learners.clear(); C = courseContext(C.id); clearQuestion(); state.sheet = null; }
@@ -895,12 +897,12 @@
       return [h('div', { class: 'scope-topic' }, h('div', { class: 'scope-bar', style: 'border-top:0' }, h('span', { class: `dot bg${t}` }), h('b', { text: `${t} ${topicName(t)}` }))),
         ...list.map(r => h('div', { class: 'prog-row' }, chip(r.code),
           h('div', {}, h('div', { style: 'font-weight:600', text: r.title }), h('div', { class: 'note', text: r.next + (r.attempts ? ` ${r.correct} of ${r.attempts} right so far.` : '') + (narrowed(r.code) ? ` Practising ${typeCount(r.code)}: ${typeNames(r.code).join('; ')}.` : '') })),
-          h('div', { style: 'text-align:right' }, meter(r), h('div', { class: 'w', text: r.reviewDue ? 'review due' : r.nextReview ? `review ${new Date(r.nextReview).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : statusText(r) }))))];
+          h('div', { style: 'text-align:right' }, meter(r), h('div', { class: 'w', text: MILESTONES[r.milestone] }), h('div', { class: 'w', text: r.reviewDue ? 'review due' : r.nextReview ? `review ${new Date(r.nextReview).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : statusText(r) }))))];
     };
     const realOnly = all.length - all.filter(C.generated).length;
     return [h('section', { class: 'block' },
       h('div', { class: 'block-head' }, h('h2', { text: state.scope.size ? `${C.short} · your scope: ${plural(shown.length, 'subtopic')}` : `${C.short} · all subtopics` }),
-        h('p', { text: `${started} of ${rows.length} subtopics started. Levels 1 to 4 are generated questions; after level 4 come real exam questions, then reviews after 3, 7 and 14 days.`
+        h('p', { text: `${started} of ${rows.length} subtopics started. Exam Ready unlocks matching Challenge questions in Adapt. Pass a Challenge for milestone 6, then return after at least three days and pass a different Challenge type for Mastery.`
           + (realOnly ? ` ${plural(realOnly, 'subtopic')} of ${C.short} ${realOnly === 1 ? 'has' : 'have'} no generated questions yet and ${realOnly === 1 ? 'uses' : 'use'} real exam questions from the start.` : '') })),
       ...C.topics.map(group).flat().filter(Boolean),
       state.note ? h('div', { class: 'scope-bar' }, h('span', { class: 'verdict info', text: state.note })) : null,
