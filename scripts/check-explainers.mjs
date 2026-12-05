@@ -9,9 +9,9 @@ for(const f of ['explainers/catalogue.js',...Array.from(read('explainers/index.h
 const {catalogue,lessons}=env.QB_EXPLAINERS;
 const ids=new Set(),priorCodes=new Set();
 for(const [id,code,challenge,clipNames] of [
- ['P13','P4.1','P13-07',['P13-04','P13-05','P13-06','P13-08']],
- ['P20','P4.5','P20-04',['P13-01','P13-02']],
- ['P21','P4.6','P21-04',['P13-03']]
+ ['P13','P4.1','P13-07',['P13-04','P13-05','P13-06','P13-08','P13-10']],
+ ['P20','P4.5','P20-04',['P13-01','P13-02','P20-03','P20-05','P20-06']],
+ ['P21','P4.6','P21-04',['P13-03','P21-02','P21-03','P21-05','P21-06']]
 ]){
  const row=catalogue.find(r=>r.id===id), lesson=lessons[id];
  assert.equal(row.priorCode,code);

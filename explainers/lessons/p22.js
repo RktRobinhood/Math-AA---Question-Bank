@@ -1,19 +1,23 @@
 window.QB_EXPLAINERS.lessons.P22={
   "title": "Direct proportion: find one, then scale",
-  "duration": 141,
+  "duration": 126.8,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p03/",
     "clips": {
-      "P22-02": "P03-02.mp3"
+      "P22-01": "P22-01.mp3",
+      "P22-02": "P03-02.mp3",
+      "P22-03": "P22-03.mp3",
+      "P22-05": "P22-05.mp3",
+      "P22-06": "P22-06.mp3"
     }
   },
   "beats": [
     {
       "id": "P22-01",
       "at": 0,
-      "voiceEnd": 16,
+      "voiceEnd": 11.2,
       "name": "Scale a recipe",
       "heading": "Ten portions is not twice six.",
       "mark": "DIRECT PROPORTION",
@@ -30,10 +34,10 @@ window.QB_EXPLAINERS.lessons.P22={
       "write": [
         [
           2.5,
-          5
+          4.3
         ],
         [
-          8,
+          6.8,
           5
         ]
       ],
@@ -41,8 +45,8 @@ window.QB_EXPLAINERS.lessons.P22={
     },
     {
       "id": "P22-02",
-      "at": 20,
-      "voiceEnd": 41,
+      "at": 15.3,
+      "voiceEnd": 36.4,
       "name": "Direct proportion",
       "heading": "Find one. Scale to what you need.",
       "mark": "WORKED EXAMPLE",
@@ -78,8 +82,8 @@ window.QB_EXPLAINERS.lessons.P22={
     },
     {
       "id": "P22-03",
-      "at": 45,
-      "voiceEnd": 62,
+      "at": 39.9,
+      "voiceEnd": 53.7,
       "name": "Your turn: go the other direction",
       "heading": "How many portions can you make?",
       "mark": "YOUR TURN",
@@ -100,14 +104,14 @@ window.QB_EXPLAINERS.lessons.P22={
       "write": [
         [
           2.5,
-          5
+          3
         ],
         [
-          7.5,
-          6
+          5.5,
+          3.5
         ],
         [
-          13.5,
+          9,
           4
         ]
       ],
@@ -115,8 +119,8 @@ window.QB_EXPLAINERS.lessons.P22={
     },
     {
       "id": "P22-04",
-      "at": 68,
-      "voiceEnd": 68,
+      "at": 57.2,
+      "voiceEnd": 57.2,
       "name": "Think",
       "heading": "How many groups of 35 grams fit?",
       "mark": "PAUSE & SOLVE",
@@ -138,8 +142,8 @@ window.QB_EXPLAINERS.lessons.P22={
     },
     {
       "id": "P22-05",
-      "at": 104,
-      "voiceEnd": 120,
+      "at": 93.2,
+      "voiceEnd": 108.6,
       "name": "Divide to count portions",
       "heading": "Then multiply to check the total.",
       "mark": "SOLUTION",
@@ -156,10 +160,10 @@ window.QB_EXPLAINERS.lessons.P22={
       "write": [
         [
           2.5,
-          6
+          4.6
         ],
         [
-          8.5,
+          7.1,
           6
         ]
       ],
@@ -167,8 +171,8 @@ window.QB_EXPLAINERS.lessons.P22={
     },
     {
       "id": "P22-06",
-      "at": 124,
-      "voiceEnd": 137,
+      "at": 112.1,
+      "voiceEnd": 123.3,
       "name": "Find one. Use the same rate.",
       "heading": "The portion size stays fixed.",
       "mark": "KEEP THIS",
@@ -185,10 +189,10 @@ window.QB_EXPLAINERS.lessons.P22={
       "write": [
         [
           2.5,
-          4
+          1.6
         ],
         [
-          7,
+          4.1,
           7
         ]
       ],

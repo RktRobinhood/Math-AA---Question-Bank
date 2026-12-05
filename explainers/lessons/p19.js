@@ -1,9 +1,9 @@
 window.QB_EXPLAINERS.lessons.P19={
   "title": "Descriptive statistics and basic data displays",
-  "duration": 291,
+  "duration": 288.2,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p19/",
     "clips": {
       "P19-01": "P19-01.mp3",
@@ -11,7 +11,8 @@ window.QB_EXPLAINERS.lessons.P19={
       "P19-03": "P19-03.mp3",
       "P19-04": "P19-04.mp3",
       "P19-06": "P19-06.mp3",
-      "P19-08": "P19-08.mp3"
+      "P19-08": "P19-08.mp3",
+      "P19-10": "P19-10.mp3"
     }
   },
   "beats": [
@@ -159,8 +160,8 @@ window.QB_EXPLAINERS.lessons.P19={
     },
     {
       "id": "P19-06",
-      "at": 138.2,
-      "voiceEnd": 155.9,
+      "at": 137.7,
+      "voiceEnd": 155.4,
       "name": "Your turn: six new waiting times",
       "heading": "Which median mistake are you avoiding?",
       "mark": "YOUR TURN",
@@ -196,8 +197,8 @@ window.QB_EXPLAINERS.lessons.P19={
     },
     {
       "id": "P19-07",
-      "at": 159.4,
-      "voiceEnd": 159.4,
+      "at": 158.9,
+      "voiceEnd": 158.9,
       "name": "Calculate and sketch before checking",
       "heading": "Keep repeated values in your working.",
       "mark": "PAUSE & SOLVE",
@@ -235,8 +236,8 @@ window.QB_EXPLAINERS.lessons.P19={
     },
     {
       "id": "P19-08",
-      "at": 218.4,
-      "voiceEnd": 253.7,
+      "at": 217.9,
+      "voiceEnd": 253.2,
       "name": "Check all six waiting times",
       "heading": "A median of 9 and a mean of 8.5",
       "mark": "SOLUTION",
@@ -282,8 +283,8 @@ window.QB_EXPLAINERS.lessons.P19={
     },
     {
       "id": "P19-10",
-      "at": 258,
-      "voiceEnd": 283,
+      "at": 256.7,
+      "voiceEnd": 276.2,
       "name": "What does a typical wait mean?",
       "heading": "Five and eight answer different questions.",
       "mark": "KEEP THIS",
@@ -310,18 +311,18 @@ window.QB_EXPLAINERS.lessons.P19={
       "write": [
         [
           2.5,
-          4.4
+          1.8
         ],
         [
-          7,
+          4.3,
           4.5
         ],
         [
-          13.2,
-          5.5
+          10.6,
+          3.1
         ],
         [
-          19.1,
+          13.7,
           7.2
         ]
       ],

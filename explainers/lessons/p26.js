@@ -1,14 +1,17 @@
 window.QB_EXPLAINERS.lessons.P26={
   "title": "Operations with algebraic fractions (HL extension)",
-  "duration": 201,
+  "duration": 188.1,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p08/",
     "clips": {
+      "P26-01": "P26-01.mp3",
       "P26-02": "P08-03.mp3",
       "P26-03": "P08-04.mp3",
       "P26-04": "P08-05.mp3",
+      "P26-05": "P26-05.mp3",
+      "P26-07": "P26-07.mp3",
       "P26-08": "P08-09.mp3"
     }
   },
@@ -16,7 +19,7 @@ window.QB_EXPLAINERS.lessons.P26={
     {
       "id": "P26-01",
       "at": 0,
-      "voiceEnd": 15,
+      "voiceEnd": 13.3,
       "name": "Choose a method by reading the operation",
       "heading": "The restriction always comes from the original expression.",
       "mark": "HL EXTENSION",
@@ -36,8 +39,8 @@ window.QB_EXPLAINERS.lessons.P26={
     },
     {
       "id": "P26-02",
-      "at": 19,
-      "voiceEnd": 43.1,
+      "at": 16.8,
+      "voiceEnd": 40.9,
       "name": "Subtract with a common denominator",
       "heading": "Keep the second numerator together.",
       "mark": "WORKED EXAMPLE",
@@ -73,8 +76,8 @@ window.QB_EXPLAINERS.lessons.P26={
     },
     {
       "id": "P26-03",
-      "at": 50,
-      "voiceEnd": 65.4,
+      "at": 47.5,
+      "voiceEnd": 62.9,
       "name": "Multiply then cancel across the product",
       "heading": "Factor before doing extra work.",
       "mark": "MULTIPLY",
@@ -102,8 +105,8 @@ window.QB_EXPLAINERS.lessons.P26={
     },
     {
       "id": "P26-04",
-      "at": 74,
-      "voiceEnd": 93.2,
+      "at": 71.4,
+      "voiceEnd": 90.6,
       "name": "Turn division into multiplication",
       "heading": "The divisor cannot be zero.",
       "mark": "DIVIDE",
@@ -139,8 +142,8 @@ window.QB_EXPLAINERS.lessons.P26={
     },
     {
       "id": "P26-05",
-      "at": 105,
-      "voiceEnd": 122,
+      "at": 101,
+      "voiceEnd": 114.4,
       "name": "Your turn: can the original expression equal zero?",
       "heading": "The simplified fraction may suggest a false zero.",
       "mark": "YOUR TURN",
@@ -157,10 +160,10 @@ window.QB_EXPLAINERS.lessons.P26={
       "write": [
         [
           2.5,
-          6
+          2.4
         ],
         [
-          10,
+          4.9,
           6
         ]
       ],
@@ -168,8 +171,8 @@ window.QB_EXPLAINERS.lessons.P26={
     },
     {
       "id": "P26-06",
-      "at": 127,
-      "voiceEnd": 127,
+      "at": 117.9,
+      "voiceEnd": 117.9,
       "name": "Think",
       "heading": "Check both denominators and the divisor.",
       "mark": "PAUSE & SOLVE",
@@ -191,8 +194,8 @@ window.QB_EXPLAINERS.lessons.P26={
     },
     {
       "id": "P26-07",
-      "at": 160,
-      "voiceEnd": 181,
+      "at": 150.9,
+      "voiceEnd": 168.6,
       "name": "The apparent zero is excluded",
       "heading": "Simplifying does not fill the gap.",
       "mark": "SOLUTION",
@@ -209,10 +212,10 @@ window.QB_EXPLAINERS.lessons.P26={
       "write": [
         [
           2.5,
-          6
+          4.3
         ],
         [
-          10,
+          6.8,
           6
         ]
       ],
@@ -220,8 +223,8 @@ window.QB_EXPLAINERS.lessons.P26={
     },
     {
       "id": "P26-08",
-      "at": 184,
-      "voiceEnd": 196.5,
+      "at": 172.1,
+      "voiceEnd": 184.6,
       "name": "Read the operation first",
       "heading": "Track what must not be zero.",
       "mark": "KEEP THIS",
