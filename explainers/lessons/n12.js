@@ -1,13 +1,17 @@
 window.QB_EXPLAINERS.lessons.N12={
  "title": "Solve simultaneous linear equations",
- "duration": 224,
+ "duration": 203.8,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/n12/",
   "clips": {
    "N12-01": "N12-01.mp3",
+   "N12-09": "N12-09.mp3",
    "N12-03": "N12-03.mp3",
+   "N12-10": "N12-10.mp3",
+   "N12-11": "N12-11.mp3",
+   "N12-12": "N12-12.mp3",
    "N12-08": "N12-08.mp3"
   }
  },
@@ -174,7 +178,7 @@ window.QB_EXPLAINERS.lessons.N12={
   {
    "id": "N12-09",
    "at": 20,
-   "voiceEnd": 39,
+   "voiceEnd": 38.8,
    "name": "Write what each letter counts",
    "heading": "Translate each fact on its own.",
    "mark": "METHOD",
@@ -191,19 +195,19 @@ window.QB_EXPLAINERS.lessons.N12={
    ],
    "write": [
     [
-     1,
-     8
+     3.1,
+     4.8
     ],
     [
-     9,
+     7.9,
      9
     ]
    ]
   },
   {
    "id": "N12-03",
-   "at": 43.3,
-   "voiceEnd": 73,
+   "at": 42.3,
+   "voiceEnd": 72,
    "name": "Solve the ticket system",
    "heading": "Tickets and revenue.",
    "mark": "TI-NSPIRE LINEAR SYSTEM",
@@ -232,8 +236,8 @@ window.QB_EXPLAINERS.lessons.N12={
   },
   {
    "id": "N12-10",
-   "at": 78,
-   "voiceEnd": 102,
+   "at": 75.5,
+   "voiceEnd": 96.5,
    "name": "Your turn: another ticket type",
    "heading": "Write the three equations before solving.",
    "mark": "YOUR TURN",
@@ -254,23 +258,23 @@ window.QB_EXPLAINERS.lessons.N12={
    ],
    "write": [
     [
-     2,
-     7
+     3.2,
+     5
     ],
     [
-     9,
-     7
+     8.2,
+     4.2
     ],
     [
-     17,
+     12.4,
      8
     ]
    ]
   },
   {
    "id": "N12-05",
-   "at": 108,
-   "voiceEnd": 108,
+   "at": 100,
+   "voiceEnd": 100,
    "name": "Choose the ratio equation",
    "heading": "Four adults for every one student.",
    "mark": "PAUSE & SOLVE",
@@ -310,8 +314,8 @@ window.QB_EXPLAINERS.lessons.N12={
   },
   {
    "id": "N12-11",
-   "at": 145,
-   "voiceEnd": 176,
+   "at": 137,
+   "voiceEnd": 159.9,
    "name": "Solve the three-equation system",
    "heading": "Eliminate one letter, then use the ratio.",
    "mark": "SOLUTION",
@@ -336,27 +340,27 @@ window.QB_EXPLAINERS.lessons.N12={
    ],
    "write": [
     [
-     1,
-     7
+     2.5,
+     5.8
     ],
     [
-     9,
-     7
+     8.3,
+     6.1
     ],
     [
-     17,
-     7
+     14.4,
+     4.2
     ],
     [
-     24.5,
+     18.6,
      8
     ]
    ]
   },
   {
    "id": "N12-12",
-   "at": 182,
-   "voiceEnd": 199,
+   "at": 167.1,
+   "voiceEnd": 182.9,
    "name": "Check the original facts",
    "heading": "The answer needs all three checks.",
    "mark": "CHECK",
@@ -377,23 +381,23 @@ window.QB_EXPLAINERS.lessons.N12={
    ],
    "write": [
     [
-     1,
-     6
+     2.5,
+     3.6
     ],
     [
-     7,
-     7
+     6.1,
+     5.2
     ],
     [
-     15,
+     11.3,
      5
     ]
    ]
   },
   {
    "id": "N12-08",
-   "at": 207,
-   "voiceEnd": 218,
+   "at": 186.9,
+   "voiceEnd": 197.9,
    "name": "Takeaway",
    "heading": "Model. Solve. Check.",
    "mark": "KEEP THIS",

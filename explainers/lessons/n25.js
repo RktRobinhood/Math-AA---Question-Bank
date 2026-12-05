@@ -1,20 +1,22 @@
 window.QB_EXPLAINERS.lessons.N25={
  "title": "Counterexamples and proof by contradiction",
- "duration": 152,
+ "duration": 146.9,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/n18/",
   "clips": {
+   "N25-01": "N25-01.mp3",
    "N25-02": "N18-04.mp3",
-   "N25-04": "N18-06.mp3"
+   "N25-04": "N18-06.mp3",
+   "N25-05": "N25-05.mp3"
   }
  },
  "beats": [
   {
    "id": "N25-01",
    "at": 0,
-   "voiceEnd": 22,
+   "voiceEnd": 21.6,
    "name": "A claim about every square root",
    "heading": "Does one example settle it?",
    "mark": "HOOK",
@@ -30,11 +32,11 @@ window.QB_EXPLAINERS.lessons.N25={
    ],
    "write": [
     [
-     1.5,
-     8
+     2.5,
+     4.8
     ],
     [
-     10,
+     7.3,
      6
     ]
    ],
@@ -42,8 +44,8 @@ window.QB_EXPLAINERS.lessons.N25={
   },
   {
    "id": "N25-02",
-   "at": 26,
-   "voiceEnd": 43.3,
+   "at": 25.1,
+   "voiceEnd": 42.4,
    "name": "Your turn",
    "heading": "Suppose root two is rational.",
    "mark": "YOUR TURN",
@@ -63,8 +65,8 @@ window.QB_EXPLAINERS.lessons.N25={
   },
   {
    "id": "N25-03",
-   "at": 47,
-   "voiceEnd": 47,
+   "at": 45.9,
+   "voiceEnd": 45.9,
    "name": "Think",
    "heading": "Follow the parity.",
    "mark": "PAUSE & SOLVE",
@@ -86,8 +88,8 @@ window.QB_EXPLAINERS.lessons.N25={
   },
   {
    "id": "N25-04",
-   "at": 87,
-   "voiceEnd": 116.9,
+   "at": 85.9,
+   "voiceEnd": 115.8,
    "name": "Find the contradiction",
    "heading": "Both cannot be even in lowest terms.",
    "mark": "SOLUTION",
@@ -133,8 +135,8 @@ window.QB_EXPLAINERS.lessons.N25={
   },
   {
    "id": "N25-05",
-   "at": 130,
-   "voiceEnd": 148,
+   "at": 128.4,
+   "voiceEnd": 143.4,
    "name": "Recap: a counterexample and a contradiction do different jobs",
    "heading": "Check the exact claim.",
    "mark": "KEEP THIS",
@@ -150,11 +152,11 @@ window.QB_EXPLAINERS.lessons.N25={
    ],
    "write": [
     [
-     1.5,
-     7
+     2.5,
+     4.5
     ],
     [
-     8.5,
+     7,
      8
     ]
    ],

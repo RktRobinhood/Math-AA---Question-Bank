@@ -1,19 +1,24 @@
 window.QB_EXPLAINERS.lessons.N18={
  "title": "Prove divisibility by induction",
- "duration": 204,
+ "duration": 198,
  "board": "pen",
  "audio": {
-  "status": "partial",
+  "status": "ready",
   "clipDirectory": "audio/n18/",
   "clips": {
-   "N18-03": "N18-03.mp3"
+   "N18-08": "N18-08.mp3",
+   "N18-09": "N18-09.mp3",
+   "N18-03": "N18-03.mp3",
+   "N18-10": "N18-10.mp3",
+   "N18-12": "N18-12.mp3",
+   "N18-13": "N18-13.mp3"
   }
  },
  "beats": [
   {
    "id": "N18-08",
    "at": 0,
-   "voiceEnd": 20,
+   "voiceEnd": 17.2,
    "name": "Why the first domino matters",
    "heading": "Start the chain. Then link it.",
    "mark": "HOOK",
@@ -25,7 +30,7 @@ window.QB_EXPLAINERS.lessons.N18={
    ],
    "write": [
     [
-     5.2,
+     5.1,
      10
     ]
    ],
@@ -36,7 +41,7 @@ window.QB_EXPLAINERS.lessons.N18={
   {
    "id": "N18-09",
    "at": 24.5,
-   "voiceEnd": 46,
+   "voiceEnd": 44,
    "name": "The assumption is only at k",
    "heading": "Assume one case, prove the next.",
    "mark": "METHOD",
@@ -53,10 +58,10 @@ window.QB_EXPLAINERS.lessons.N18={
    "write": [
     [
      2.5,
-     5
+     3
     ],
     [
-     8,
+     5.5,
      9
     ]
    ],
@@ -64,8 +69,8 @@ window.QB_EXPLAINERS.lessons.N18={
   },
   {
    "id": "N18-03",
-   "at": 50.4,
-   "voiceEnd": 85,
+   "at": 47.5,
+   "voiceEnd": 82.1,
    "name": "Prove divisibility by induction",
    "heading": "Reuse the earlier power.",
    "mark": "WORKED EXAMPLE",
@@ -109,8 +114,8 @@ window.QB_EXPLAINERS.lessons.N18={
   },
   {
    "id": "N18-10",
-   "at": 90.6,
-   "voiceEnd": 108,
+   "at": 87.7,
+   "voiceEnd": 105.3,
    "name": "Your turn: reuse the whole assumed expression",
    "heading": "Can you use the plus three?",
    "mark": "YOUR TURN",
@@ -126,11 +131,11 @@ window.QB_EXPLAINERS.lessons.N18={
    ],
    "write": [
     [
-     1.5,
-     6
+     2.5,
+     4.9
     ],
     [
-     7.5,
+     7.4,
      8
     ]
    ],
@@ -138,8 +143,8 @@ window.QB_EXPLAINERS.lessons.N18={
   },
   {
    "id": "N18-11",
-   "at": 112,
-   "voiceEnd": 112,
+   "at": 108.8,
+   "voiceEnd": 108.8,
    "name": "Think",
    "heading": "Multiply the whole bracket.",
    "mark": "PAUSE & SOLVE",
@@ -169,8 +174,8 @@ window.QB_EXPLAINERS.lessons.N18={
   },
   {
    "id": "N18-12",
-   "at": 153,
-   "voiceEnd": 182,
+   "at": 149.8,
+   "voiceEnd": 179.1,
    "name": "Reveal the base and the link",
    "heading": "Correct the extra twelve.",
    "mark": "SOLUTION",
@@ -194,19 +199,19 @@ window.QB_EXPLAINERS.lessons.N18={
    ],
    "write": [
     [
-     2,
+     2.5,
+     3.4
+    ],
+    [
+     5.9,
      5
     ],
     [
-     7,
-     6
-    ],
-    [
-     13,
+     10.9,
      9
     ],
     [
-     22,
+     21,
      7
     ]
    ],
@@ -214,8 +219,8 @@ window.QB_EXPLAINERS.lessons.N18={
   },
   {
    "id": "N18-13",
-   "at": 188,
-   "voiceEnd": 200,
+   "at": 182.6,
+   "voiceEnd": 192.5,
    "name": "Recap",
    "heading": "You need both jobs.",
    "mark": "KEEP THIS",
@@ -231,11 +236,11 @@ window.QB_EXPLAINERS.lessons.N18={
    ],
    "write": [
     [
-     1,
-     4
+     2.5,
+     2.4
     ],
     [
-     5,
+     4.9,
      7
     ]
    ],

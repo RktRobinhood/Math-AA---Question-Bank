@@ -530,6 +530,24 @@ export default {
     return { a: ap(T, 1 / g.nb[x].length), b: ap(T, p3), c: T.approx(v[z], 1e-7) };
   },
   // ---------------- 3.16 ----------------
+  "t3-ai-graph-algorithms/add-one-edge-route-tests/diagram": (q,T) => {
+    const g=readNet(q,T), n=g.n;
+    // Search all possible tours and closed trails directly, including the edge added.
+    const hasHam=(edges)=>{
+      const next=Array.from({length:n},()=>[]);
+      for(const [a,b] of edges){next[a].push(b);next[b].push(a);}
+      const visit=(v,used)=>used===(1<<n)-1?next[v].includes(0):next[v].some(w=>!(used&(1<<w))&&visit(w,used|(1<<w)));
+      return visit(0,1);
+    };
+    const closeEuler=(v,mask)=>mask===(1<<g.edges.length)-1?v===0:g.edges.some(([a,b],i)=>!(mask&(1<<i))&&(a===v||b===v)&&closeEuler(a===v?b:a,mask|(1<<i)));
+    T.require(closeEuler(0,0)&&!hasHam(g.edges),"only an Eulerian circuit exists in the original diagram");
+    const more=[...g.edges,q.params.chosen], degree=Array(n).fill(0);
+    for(const [a,b] of more){degree[a]++;degree[b]++;}
+    let choices=0;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)
+      if(!g.nb[i].includes(j)&&hasHam([...g.edges,[i,j]]))choices++;
+    return {a:T.option("euler-only"),b:degree.filter(d=>d%2).length,c:T.option(hasHam(more)?"yes":"no"),d:choices};
+  },
   "t3-ai-graph-algorithms/eulerian/diagram": (q, T) => {
     const g = readNet(q, T), m = g.edges.length;
     // search for a walk that uses every edge exactly once
