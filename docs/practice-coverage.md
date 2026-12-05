@@ -8,8 +8,8 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 |---|---|---|---|---|---|
 | AA SL | 51 | 51 | 0 | 0 | 614 |
 | AA HL | 83 | 83 | 0 | 0 | 865 |
-| AI SL | 39 | 39 | 0 | 0 | 444 |
-| AI HL | 78 | 78 | 0 | 0 | 763 |
+| AI SL | 39 | 39 | 0 | 0 | 446 |
+| AI HL | 78 | 78 | 0 | 0 | 765 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
 - **Full:** every exam question type the catalogue lists for the subtopic has at least two generators (two unknowns or representations).
@@ -177,10 +177,10 @@ Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 284, lev
 
 ## AI SL
 
-444 generators over 288 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
+446 generators over 288 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **39 of 39** subtopics; full tier for 13.
 
-**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 11): 3.6 Voronoi diagrams (8 ways, 4 types); 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.4 Tangents and normals (8 ways, 4 types); 3.5 Equations of perpendicular bisectors (8 ways, 5 types); 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams (9 ways, 5 types); 5.6 Stationary points: local maxima and minima (9 ways, 5 types); 1.6 Approximation, bounds, percentage error and estimation (9 ways, 6 types); 5.1 Introduction to calculus (9 ways, 6 types).
+**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 11): 3.6 Voronoi diagrams (8 ways, 4 types); 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.4 Tangents and normals (8 ways, 4 types); 3.5 Equations of perpendicular bisectors (8 ways, 5 types); 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams (9 ways, 5 types); 5.6 Stationary points: local maxima and minima (9 ways, 5 types); 5.1 Introduction to calculus (9 ways, 6 types); 5.3 Differentiating polynomials, n in Z (9 ways, 7 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -189,14 +189,14 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 1.3 Geometric sequences and series | yes | no | 2 of 3 | 1, 2, 3, 4 | 7 | 12 | 12 | 18 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 12 | 12 | 11 | no |
 | 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | no | 1 of 5 | 0, 1, 2, 3, 4 | 6 | 10 | 11 | 9 | no |
-| 1.6 Approximation, bounds, percentage error and estimation | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 9 | 9 | 33 | no |
+| 1.6 Approximation, bounds, percentage error and estimation | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 10 | 10 | 33 | no |
 | 1.7 Amortization and annuities using technology | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 10 | 10 | 19 | no |
 | 1.8 Solving linear systems and polynomial equations with technology | yes | no | 0 of 0 | 1, 2, 3, 4 | 7 | 10 | 10 | 17 | no |
 | 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 7 | 12 | 15 | 24 | no |
 | 2.2 Functions, notation, domain, range and inverse as reflection | yes | no | 4 of 8 | 0, 1, 2, 3, 4 | 9 | 11 | 13 | 25 | no |
 | 2.3 Graphs of functions | yes | no | 4 of 7 | 1, 2, 3, 4 | 9 | 11 | 11 | 11 | no |
 | 2.4 Key features of graphs | yes | no | 8 of 12 | 0, 1, 2, 3, 4 | 10 | 12 | 13 | 54 | no |
-| 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 15 | 17 | 61 | no |
+| 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 18 | 61 | no |
 | 2.6 The modelling process: choose, fit, test and use a model | yes | no | 0 of 0 | 1, 2, 3, 4 | 11 | 13 | 13 | 36 | no |
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4 | 7 | 12 | 12 | 42 | no |
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 45 | no |
@@ -224,11 +224,11 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4 | 9 | 13 | 13 | 22 | no |
 | 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 10 | 10 | 15 | no |
 
-Generators per level: level 0: 16, level 1: 77, level 2: 125, level 3: 105, level 4: 115, level 5: 7.
+Generators per level: level 0: 16, level 1: 77, level 2: 125, level 3: 105, level 4: 117, level 5: 7.
 
 ## AI HL
 
-763 generators over 467 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
+765 generators over 467 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **78 of 78** subtopics; full tier for 15.
 
 **Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 9): 5.9 Further differentiation: standard derivatives, chain, product and quotient rules, related rates (5 ways, 3 types); 5.16 Euler's method for single and coupled first-order equations (5 ways, 3 types); 3.7 Radian measure (6 ways, 2 types); 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations (6 ways, 2 types); 3.13 Scalar and vector products (6 ways, 2 types); 5.12 Areas against either axis and volumes of revolution (6 ways, 3 types); 5.15 Slope fields (6 ways, 3 types); 5.17 Phase portraits for coupled linear differential equations (6 ways, 3 types).
@@ -240,7 +240,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 1.3 Geometric sequences and series | yes | no | 2 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 16 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 12 | 12 | 8 | no |
 | 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | no | 1 of 5 | 0, 1, 2, 3, 4 | 6 | 10 | 11 | 6 | no |
-| 1.6 Approximation, bounds, percentage error and estimation | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 9 | 9 | 15 | no |
+| 1.6 Approximation, bounds, percentage error and estimation | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 10 | 10 | 15 | no |
 | 1.7 Amortization and annuities using technology | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 10 | 10 | 15 | no |
 | 1.8 Solving linear systems and polynomial equations with technology | yes | no | 0 of 0 | 1, 2, 3, 4 | 7 | 10 | 10 | 14 | no |
 | 1.9 Laws of logarithms | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 8 | 8 | 10 | no |
@@ -254,7 +254,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 2.2 Functions, notation, domain, range and inverse as reflection | yes | no | 5 of 8 | 0, 1, 2, 3, 4 | 9 | 11 | 13 | 13 | no |
 | 2.3 Graphs of functions | yes | no | 5 of 7 | 1, 2, 3, 4 | 9 | 11 | 11 | 18 | no |
 | 2.4 Key features of graphs | yes | no | 8 of 12 | 0, 1, 2, 3, 4 | 10 | 12 | 13 | 54 | no |
-| 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 15 | 17 | 45 | no |
+| 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 18 | 45 | no |
 | 2.6 The modelling process: choose, fit, test and use a model | yes | no | 0 of 0 | 1, 2, 3, 4 | 11 | 13 | 13 | 43 | no |
 | 2.7 Composite and inverse functions in context | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 9 | 9 | 11 | no |
 | 2.8 Transformations of graphs (aa-sl 2.11) | yes | no | 2 of 7 | 0, 1, 2, 3, 4 | 5 | 9 | 10 | 12 | no |
@@ -314,7 +314,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 6 | 6 | 18 | no |
 | 5.18 Second-order differential equations by Euler's method | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 9 | no |
 
-Generators per level: level 0: 17, level 1: 127, level 2: 221, level 3: 184, level 4: 207, level 5: 11.
+Generators per level: level 0: 17, level 1: 127, level 2: 221, level 3: 184, level 4: 209, level 5: 11.
 
 ## Bank parts not assigned to a question type
 
