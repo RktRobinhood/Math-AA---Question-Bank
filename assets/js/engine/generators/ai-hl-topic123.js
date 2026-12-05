@@ -363,6 +363,52 @@
     },
   });
 
+  // R13-B: one recurrence, two ordered registers, and one incompatible product.
+  reg({ ...MA, unknown: "audit-a-recurrence-register-order", levels: [4], niceOk: true,
+    skills: ["AI-AHL1.14.matrix-form","AI-AHL1.14.multiply"],
+    title: "Build and test two matrices for the same recurrence in different orders",
+    build({ rng }) {
+      const a=rng.int(1,4), b=rng.int(2,5), previous=rng.int(1,7), current=previous+rng.int(1,6);
+      const next=a*current+b*previous, bad=a*previous+b*current;
+      const M=[[a,b],[1,0]], N=[[0,1],[b,a]], X=col(current,previous), Y=col(previous,current);
+      const standard=[next,current], reversed=[current,next], mistaken=[bad,previous];
+      const shown=(u,v)=>`$${col(...u)}$ and $${col(...v)}$, respectively`;
+      const pairOptions=[
+        {text:shown(standard,standard),value:[standard,standard],why:"The state orders differ, so the two outputs cannot use the same order."},
+        {text:shown(reversed,reversed),value:[reversed,reversed],why:"The original register stores the new current value first."},
+        {text:shown(standard,mistaken),value:[standard,mistaken],why:"The reversed register requires a different update matrix."},
+      ];
+      const audit=(v,why)=>({text:`$${col(...v)}$`,value:v,why});
+      return{
+        params:{a,b,previous,current},
+        stem:`A device stores a current value $C$ and a previous value $P$. The rule gives the next value $${expr([[a,"C"],[b,"P"]])}$, and the old current value then becomes the previous value. The original register stores the column ${m(col("C","P"))}; a second register stores ${m(col("P","C"))}. The rule itself does not change.`,
+        parts:[
+          P("Write the update matrix $M$ which acts on the original register. Work this out before checking your answer.",2,ans.self(`$M=${mat(M)}$`),[
+            `The top row $(${a},${b})$ gives the new current value. The bottom row $(1,0)$ copies the old current value into the new previous position.`,
+            `Therefore $M=${mat(M)}$.`,
+          ]),
+          P("Write the update matrix $N$ which acts on the reversed register.",2,ans.self(`$N=${mat(N)}$`),[
+            `The first output of the reversed register is the old current value, so the top row is $(0,1)$.`,
+            `With $P$ entered first and $C$ second, the new current value is $${expr([[b,"P"],[a,"C"]])}$. The bottom row is $(${b},${a})$, giving $N=${mat(N)}$.`,
+          ]),
+          P(`Initially $C=${current}$ and $P=${previous}$. What are the updated original and reversed registers, in that order?`,1,ans.choice(rng,{text:shown(standard,reversed),value:[standard,reversed]},pairOptions,4),[
+            `Apply each matrix to its own input ordering: $M${X}=${col(...standard)}$, and $N${Y}=${col(...reversed)}$.`,
+            "The results contain the same two numbers in opposite positions.",
+          ]),
+          P("A report used the original matrix on the reversed input without changing the order. Which column would the faulty calculation print?",2,
+            ans.choice(rng,audit(mistaken),[
+              audit(reversed,"This is the correct update for the reversed register, not the result of the error."),
+              audit(standard,"This is the correct result for the original input order."),
+              audit([previous,bad],"This swaps the entries after multiplying. The report printed the matrix output without reordering it."),
+            ],4),[
+              `The faulty multiplication is $M${Y}=${col(...mistaken)}$.`,
+              `Its second entry copies the old previous value $${previous}$ instead of recording the correct new current value $${next}$ in the second position. The update matrix depends on how the state is ordered.`,
+            ]),
+        ],
+      };
+    },
+  });
+
   const SYS3 = [
     { who: "A café sells coffee in three sizes: small, medium and large.", items: ["Small", "Medium", "Large"], row: "Day", rows: ["Monday", "Tuesday", "Wednesday"], total: "Takings (euros)", q: [8, 40], pr: [[30, 50], [50, 75], [70, 99]], v: ["s", "m", "l"], thing: (i) => `the price of a ${["small", "medium", "large"][i]} coffee`, sold: "The table shows how many of each size were sold on three days and the total takings each day." },
     { who: "A market stall sells cheese, olives and bread.", items: ["Cheese", "Olives", "Bread"], row: "Customer", rows: ["First", "Second", "Third"], total: "Cost (euros)", q: [1, 7], pr: [[45, 95], [20, 60], [15, 45]], v: ["c", "v", "b"], thing: (i) => `the price of one ${["piece of cheese", "tub of olives", "loaf of bread"][i]}`, sold: "The table shows how many of each item three customers bought and what each customer paid." },

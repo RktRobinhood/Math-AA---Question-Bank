@@ -495,6 +495,71 @@
     },
   });
 
+  // R17-B: intersect each sensor's acceptable set, not the graphs of the readings.
+  reg({ type:"fn-ai-sinusoidal-model", unknown:"overlap-of-two-sensor-threshold-intervals", representation:"graph", format:"value", levels:[4], niceOk:true,
+    syllabus:["2.6","2.5"], skills:["AI-SL2.6.test-model","AI-SL2.5.sinusoidal-model"],
+    title:"Find when two sinusoidal readings both reach a threshold",
+    build({rng}) {
+      const period=rng.pick([6,9,12,15,18,24]), H=rng.int(9,16), unit=12;
+      const sinLevel=rng.pick([-1,1]), cosLevel=rng.pick([-1,0,1]);
+      const sinAmp=rng.pick([2,4,6]), cosAmp=rng.pick([2,4,6]);
+      const sinRanges=sinLevel===1?[[1,5]]:[[0,7],[11,12]];
+      const cosRanges=cosLevel===1?[[0,2],[10,12]]:cosLevel===0?[[0,3],[9,12]]:[[0,4],[8,12]];
+      const sine={kind:"sin",amp:sinAmp,base:H-sinLevel*sinAmp/2,ranges:sinRanges};
+      const cosine={kind:"cos",amp:cosAmp,base:H-cosLevel*cosAmp/2,ranges:cosRanges};
+      const models=rng.bool()?[sine,cosine]:[cosine,sine];
+      const joint=sinRanges.flatMap(([l,r])=>cosRanges.map(([s,t])=>[Math.max(l,s),Math.min(r,t)]).filter(([a,b])=>a<b));
+      const total=joint.reduce((s,[l,r])=>s+r-l,0)*period;
+      const time=i=>num(i*period/unit);
+      const accepted=(rs)=>fmt.list(rs.map(([a,b])=>`$${time(a)}\\le t\\le ${time(b)}$`));
+      const uncovered=(m)=>{
+        const rs=m.ranges, out=[];
+        if(rs[0][0]>0) out.push(`$0\\le t<${time(rs[0][0])}$`);
+        for(let i=1;i<rs.length;i++) out.push(`$${time(rs[i-1][1])}<t<${time(rs[i][0])}$`);
+        if(rs.at(-1)[1]<12) out.push(`$${time(rs.at(-1)[1])}<t\\le ${period}$`);
+        return fmt.list(out);
+      };
+      const part=i=>{
+        const m=models[i], other=models[1-i], name="AB"[i];
+        return P(`For which times does sensor $\\mathrm ${name}$ meet the threshold?`,2,ans.choice(rng,{
+          text:accepted(m.ranges),value:m.ranges,
+        },[
+          {text:accepted(other.ranges),value:"other",why:"Read only this sensor's curve against the threshold line."},
+          {text:`$0\\le t\\le ${period}$`,value:"whole",why:"Part of this sensor's curve is below the horizontal threshold line."},
+          {text:uncovered(m),value:"below",why:"These are the times when the curve is below the threshold, not at or above it."},
+        ],4),[
+          `Find where sensor $\\mathrm ${name}$ meets the horizontal threshold $y=${H}$, in degree mode if you use the GDC.`,
+          `Within the given time interval, keep the parts of its curve at or above the line: ${accepted(m.ranges)}.`,
+        ]);
+      };
+      return{
+        params:{period,H,models:models.map(({kind,amp,base})=>({kind,amp,base}))},
+        graph:{x:[0,period],y:[Math.min(...models.map(m=>m.base-m.amp))-1,Math.max(...models.map(m=>m.base+m.amp))+1],
+          xStep:period>15?2:1,yStep:2,xLabel:"t",yLabel:"y",
+          functions:models.map((m,i)=>({fn:{type:"trig",name:m.kind,a:m.amp,b:2*Math.PI/period,d:m.base},dashed:i===1})),
+          asymptotes:[{y:H}],alt:"Two sensor curves over one full cycle with a horizontal threshold. Sensor A is solid and sensor B is dashed."},
+        stem:`Two sensors report $A(t)=${models[0].base}+${models[0].amp}\\${models[0].kind}((${360/period}t)^\\circ)$ and $B(t)=${models[1].base}+${models[1].amp}\\${models[1].kind}((${360/period}t)^\\circ)$, with $t$ in seconds. Observe them for $0\\le t\\le ${period}$. The controller is active only when both readings are at least $${H}$. Sensor $\\mathrm A$ is solid, sensor $\\mathrm B$ is dashed, and the horizontal line marks the threshold.`,
+        parts:[
+          part(0),part(1),
+          P("Find the total time, in seconds, for which the controller is active.",2,ans.frac(total,unit),[
+            `Use the intersection, not the union, of the two sets of acceptable times. The common interval${joint.length===1?" is":"s are"} ${accepted(joint)}.`,
+            `Adding the lengths of those intervals gives $${frac(total,unit)}$ seconds.`,
+          ]),
+          P("What determines where the controller changes between active and inactive?",1,ans.choice(rng,{
+            text:"An individual reading crosses the horizontal threshold while the other reading is high enough.",value:"threshold",
+          },[
+            {text:"The two sensors give equal readings, no matter what the common reading is.",value:"equal",why:"Two readings can agree while both are above the threshold, or while both are below it."},
+            {text:"Either reading crosses the threshold, even if the other is below it.",value:"either",why:"Both conditions must be true. One acceptable sensor cannot turn the controller on by itself."},
+            {text:"Only the first moment when either reading reaches its maximum.",value:"peak",why:"Above-threshold intervals are bounded by comparisons with the threshold, not by a maximum."},
+          ],4),[
+            "The controller uses two comparisons with a fixed threshold. A crossing of the sensor curves only says that their readings agree.",
+            "A change can occur inside the observation interval when one sensor crosses the threshold and the other meets it.",
+          ]),
+        ],
+      };
+    },
+  });
+
   reg({ type: "fn-ai-variation-model", unknown: "constant-and-values", representation: "words", format: "value", levels: [2],
     syllabus: ["2.5"], skills: ["AI-SL2.5.variation"], title: "Direct and inverse variation: find the constant and use the model",
     build({ rng }) {
