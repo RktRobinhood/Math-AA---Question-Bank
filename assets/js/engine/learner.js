@@ -27,7 +27,6 @@
     reviewEvery: 4,         // while other work remains, at most one due review per this many questions
     activeUnits: 3,         // subtopics worked on side by side
     synopticEvery: 5,       // leave room for regular work between adaptive Challenge questions
-    masteryDays: 3,         // return later and succeed on a different question type
     attemptCap: 5000,       // attempts kept in the log
     seenCap: 40,            // recent question fingerprints remembered per generator
     retrySeeds: 6,          // new seeds tried to avoid showing a question already seen
@@ -45,6 +44,38 @@
       "real-secure": "Two past-paper questions right in a row. This one rests now and comes back for a check in {days} days.",
     },
   };
+
+
+  // The seven learner ranks are separate from the five question difficulty bands.
+  // Scores are local to one rank. Both a score threshold and recent evidence are required.
+  L.MASTERY = Object.freeze({ lowerWin: 2, matchedWin: 30, stretchWin: 52,
+    lowerMiss: 34, matchedMiss: 25, stretchMiss: 6, rise: 60, fall: -48 });
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+  L.masteryRank = function (u) {
+    if (Number.isInteger(u?.mastery?.rank)) return clamp(u.mastery.rank, 1, 7);
+    if (u?.challengeMilestone?.masteredAt != null) return 7;
+    if (u?.challengeMilestone) return 6;
+    if (!u?.started) return 0;
+    return u.rung === "exam" ? 5 : Number(u.level) || 0;
+  };
+  L.masteryEvidence = function (old, {correct, difficulty, form, challenge}) {
+    const rank = clamp(old.rank, 1, 7), p = L.MASTERY;
+    const relative = Math.sign(difficulty - Math.min(rank, 6));
+    const delta = correct ? (relative > 0 ? p.stretchWin : relative < 0 ? p.lowerWin : p.matchedWin)
+      : -(relative > 0 ? p.stretchMiss : relative < 0 ? p.lowerMiss : p.matchedMiss);
+    const qualifies = correct && (rank >= 5 ? challenge : relative >= 0);
+    const wins = qualifies ? Math.min((old.wins || 0) + 1, 4) : correct ? (old.wins || 0) : 0;
+    const misses = correct ? 0 : Math.min((old.misses || 0) + 1, 4);
+    const forms = qualifies && challenge ? [...new Set([...(old.forms || []), form].filter(Boolean))].slice(0, 4) : correct ? (old.forms || []) : [];
+    const score = clamp((old.score || 0) + delta, -100, rank === 7 ? 35 : 100);
+    const target = rank < 5 ? 2 : rank === 5 ? 3 : 4;
+    const up = rank < 7 && score >= p.rise && wins >= target && (rank < 6 || forms.length >= 2);
+    const down = rank > 1 && score <= p.fall && misses >= 2;
+    const state = up || down ? { rank: rank + (up ? 1 : -1), score: 0, wins: 0, misses: 0, forms: [] }
+      : { rank, score: rank === 1 ? Math.max(0, score) : score, wins, misses, forms };
+    return { state, delta, relative };
+  };
+
 
   // ---- storage ---------------------------------------------------------------------
   L.VERSION = 1;
@@ -332,7 +363,7 @@
         if (q) return fromQuestion(code, "refresh", q, { refreshFor: code, refreshItem: { kind: it.kind, id: it.id, name: it.name } });
         u.refresh = null; // its generators have gone: carry on with the subtopic itself
       }
-      if (u.rung === "exam") {
+      if (u.rung === "exam" && L.masteryRank(u) >= 5) {
         const r = realQuestion(code, u);
         if (r) return fromReal(code, reason === "review" ? "review" : "exam", r);
         const ls = levelsOf(code, sel);
@@ -342,6 +373,14 @@
       // Narrowed to some question types: the level the student is at when those types have it,
       // otherwise the nearest level they have. Never a type that was not chosen.
       const ls = levelsOf(code, sel);
+      if (u.mastery) {
+        const target = Math.min(u.mastery.rank, cfg.maxLevel);
+        if (!sel && u.mastery.rank < 5 && !ls.some(level => level >= target)) {
+          const r = realQuestion(code, u);
+          if (r) return fromReal(code, "progress", r);
+        }
+        u.level = ls.find(level => level >= target) ?? ls.at(-1);
+      }
       if (!ls.includes(u.level)) u.level = sel ? nearest(ls, u.level || cfg.startLevel) : ls.find((l) => l >= (u.level || cfg.startLevel)) || ls[ls.length - 1];
       const q = generated(gens(code, u.level, sel), u.level);
       return q ? fromQuestion(code, u.started ? "progress" : "new", q) : null;
@@ -496,7 +535,7 @@
       const canPrioritize = code => !mixed || (!mix.used.has(code) && code !== mix.last);
       const st = (code) => c.units[code];
       const started = (code) => st(code) && st(code).started;
-      const atExam = (code) => started(code) && st(code).rung === "exam";
+      const atExam = (code) => L.masteryRank(st(code)) >= 5 && st(code).rung === "exam";
       const due = usable.filter((code) => atExam(code) && st(code).nextReview !== null && st(code).nextReview <= t)
         .sort((a, b) => st(a).nextReview - st(b).nextReview);
       const inProgress = usable.filter((code) => started(code) && !atExam(code)).sort((a, b) => st(a).lastSeen - st(b).lastSeen);
@@ -562,13 +601,29 @@
       return change(code, kind, { from: "exam", to: u.level });
     }
 
-    function noteChallenge(q, t) {
-      for (const code of new Set(q.syllabus)) {
-        const u = unit(code, false);
-        if (!u?.started || u.rung !== "exam") continue;
-        if (!u.challengeMilestone) u.challengeMilestone = { firstAt: t, firstType: q.type };
-        else if (u.challengeMilestone.masteredAt == null && q.type !== u.challengeMilestone.firstType &&
-          t - u.challengeMilestone.firstAt >= cfg.masteryDays * DAY) u.challengeMilestone.masteredAt = t;
+    function noteMastery(it, ok) {
+      if (it.reason === "refresh" || it.level === 0) return [];
+      const q = it.question, challenge = Boolean(q && q.level === 5);
+      // A tagged extension question can demonstrate success across its units, but a
+      // whole-question miss cannot establish failure in each individual subtopic.
+      const scope = challenge && ok ? new Set([it.unit, ...q.syllabus]) : [it.unit];
+      const difficulty = challenge ? 6 : it.level === "exam" ? 5 : Number(it.level);
+      if (!(difficulty >= 1 && difficulty <= 6)) return [];
+      return [...scope].map(code => {
+        const u = unit(code, true);
+        const from = L.masteryRank(u) || u.level || 1;
+        const scored = L.masteryEvidence(u.mastery || {rank: from}, {correct: ok, difficulty, form: q?.type, challenge});
+        u.mastery = scored.state;
+        return {unit: code, from, to: scored.state.rank, delta: scored.delta};
+      });
+    }
+    function applyMasteryRung(u, entry, t) {
+      if (!entry || entry.from === entry.to) return;
+      if (entry.from < 5 && entry.to >= 5) {
+        u.rung = "exam"; u.recent = []; u.refresh = null;
+        if (u.nextReview == null && !u.reviewStage) u.nextReview = t + cfg.reviewDays[0] * DAY;
+      } else if (entry.from >= 5 && entry.to < 5) {
+        u.rung = "generated"; u.recent = [];
       }
     }
 
@@ -578,6 +633,7 @@
     me.record = function (it, result) {
       const c = cs(), t = now(), ok = Boolean(result && result.correct);
       const code = it.unit, u = unit(code, true), q = it.question;
+      const alreadyMarked = q && (c.seen[q.generator] || []).includes(E.signature(q));
       // The levels this subtopic moves along: those of the chosen types when the item was narrowed.
       const sel = it.types ? narrowing({ [code]: it.types })[code] : undefined;
       me.state.attempts.push({
@@ -594,11 +650,12 @@
         c.lastType = null;
         if (!u.realSeen.includes(it.questionId)) u.realSeen.push(it.questionId);
       }
-      if (ok && q && q.level === 5 && (it.reason === "fixed" || it.reason === "synoptic")) noteChallenge(q, t);
+      const mastery = alreadyMarked && ok ? [] : noteMastery(it, ok);
       if (it.reason === "fixed") {
-        // Fixed-level practice is logged and counted; it moves no level and starts no subtopic.
+        // Manual difficulty still controls what is served. Marked answers supply weighted evidence.
         u.lastSeen = t; u.attempts++; if (ok) u.correct++;
-        return { change: null, saved: store.save(me.state) };
+        for (const row of mastery) applyMasteryRung(unit(row.unit, false), row, t);
+        return { change: null, mastery, saved: store.save(me.state) };
       }
       u.started = true; u.lastSeen = t; u.attempts++; if (ok) u.correct++;
       c.sinceReview = it.reason === "review" ? 0 : c.sinceReview + 1;
@@ -655,10 +712,13 @@
           ch = change(code, "real-secure", { from: "real", to: "exam", days: cfg.reviewDays[0] });
         }
       }
-      // synoptic answers are logged and counted, and change no level.
+      for (const row of mastery) applyMasteryRung(unit(row.unit, false), row, t);
+      // The old retry/review machinery remains; its placement messages must not
+      // claim a rank change unless the weighted evidence actually changed that rank.
+      if (ch && (ch.kind === "up" || ch.kind === "down" || ch.kind === "exam-reached")) ch = null;
       if (u.recent.length > 12) u.recent.splice(0, u.recent.length - 12);
       const saved = store.save(me.state);
-      return { change: ch, saved };
+      return { change: ch, mastery, saved };
     };
     // The plain-words line for a change returned by record() ("" when nothing changed).
     me.explain = (ch) => (ch ? ch.message : "");
@@ -670,8 +730,7 @@
       const c = cs(), t = now();
       return [...new Set(scope || [])].map((code) => {
         const u = c.units[code], levels = levelsOf(code), hasReal = (real[code] || []).length > 0;
-        const milestone = u?.challengeMilestone?.masteredAt != null ? 7 : u?.challengeMilestone ? 6 :
-          u?.started ? (u.rung === "exam" ? 5 : Number(u.level) || 0) : 0;
+        const milestone = L.masteryRank(u);
         const row = { code, title: titleOf(code), status: "not-started", level: null, milestone, attempts: u ? u.attempts : 0, correct: u ? u.correct : 0,
           nextReview: u ? u.nextReview : null, reviewDue: false, levels, hasReal, next: "" };
         if (!levels.length && !hasReal) { row.status = "unavailable"; row.next = "Nothing to practise here yet."; return row; }
@@ -684,14 +743,14 @@
             : u.nextReview !== null ? `Secure for now. Next check in ${Math.max(1, Math.ceil((u.nextReview - t) / DAY))} day(s).` : "Secure.";
           return row;
         }
-        if (!u || !u.started) { row.next = `Start at level ${levels.find((l) => l >= cfg.startLevel) || levels[levels.length - 1]}.`; return row; }
-        row.level = u.rung === "exam" ? "exam" : u.level;
+        if (!u || (!u.started && !u.mastery)) { row.next = `Start at level ${levels.find((l) => l >= cfg.startLevel) || levels[levels.length - 1]}.`; return row; }
+        row.level = u.rung === "exam" && milestone >= 5 ? "exam" : u.mastery ? Math.min(milestone, cfg.maxLevel) : u.level;
         if (u.refresh && u.refresh.items.length) { row.status = "refresh"; row.next = `Refresh ${u.refresh.items.map((x) => x.name).join(", then ")}, then return at level ${levels[0]}.`; }
-        else if (u.rung === "exam") {
+        else if (row.level === "exam") {
           row.reviewDue = u.nextReview !== null && u.nextReview <= t;
           row.status = row.reviewDue ? "review-due" : "exam";
           row.next = row.reviewDue ? "A review question is due." : u.nextReview !== null ? `Exam questions. Next check in ${Math.max(1, Math.ceil((u.nextReview - t) / DAY))} day(s).` : "Secure. Keep sharp with exam questions.";
-        } else { row.status = "level"; row.next = `Two in a row at level ${u.level} moves you up.`; }
+        } else { row.status = "level"; row.next = "Keep building consistency on this topic."; }
         return row;
       });
     };

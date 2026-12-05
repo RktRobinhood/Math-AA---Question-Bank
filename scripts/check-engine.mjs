@@ -722,7 +722,7 @@ if (!ONLY) {
     }
   });
 
-  test("fixed-level practice: the chosen levels, mixed over the scope, and no level moves", () => {
+  test("fixed-level practice honors the chosen bands and records bounded mastery evidence", () => {
     for (const c of COURSES) {
       const cov = E.coverage(c);
       const gen = Object.keys(cov).filter((k) => [1, 2].every((l) => cov[k].levels.includes(l)) && cov[k].levels.includes(3)).slice(0, 3);
@@ -732,7 +732,8 @@ if (!ONLY) {
       const { lr, clock } = learnerFor(c);
       // some adaptive history first
       for (let i = 0; i < 4; i++) { const it = lr.next([gen[0]]); lr.record(it, answer(it, true)); clock.t += 1000; }
-      const before = JSON.stringify(lr.summary(scope).map((r) => [r.code, r.status, r.level, r.nextReview]));
+      const unrelated = QB.statements[c].map(r => r.code).find(code => !scope.includes(code));
+      const before = JSON.stringify(lr.summary([unrelated]));
       for (const [levels, right] of [[[1, 2], true], [[3, 4], false]]) {
         const units = {}, seenLevels = new Set();
         for (let i = 0; i < 6 * scope.length; i++) {
@@ -741,14 +742,15 @@ if (!ONLY) {
           units[it.unit] = (units[it.unit] || 0) + 1;
           if (it.kind === "generated") { assert(levels.includes(it.level) && it.question.level === it.level, `${c}: level ${it.level} outside ${levels}`); seenLevels.add(it.level); }
           else assert(realOnly.includes(it.unit), "a real question for a subtopic that has generators");
-          const { change } = lr.record(it, right ? answer(it, true) : { correct: false, selfMarked: it.kind === "real" });
-          assert(change === null, "fixed practice reported a level change");
+          const { change, mastery } = lr.record(it, right ? answer(it, true) : { correct: false, selfMarked: it.kind === "real" });
+          assert(change === null, "fixed practice invoked the old adaptive streak logic");
+          assert(mastery.every(step => step.unit === it.unit && Math.abs(step.to - step.from) <= 1), "an unrelated topic or multiple ranks changed");
           clock.t += 1000;
         }
         assert(scope.every((k) => units[k] === 6), `${c}: fixed practice is not mixed evenly: ${JSON.stringify(units)}`);
         assert(seenLevels.size >= 1 && [...seenLevels].every((l) => levels.includes(l)), "wrong levels served");
       }
-      assert(JSON.stringify(lr.summary(scope).map((r) => [r.code, r.status, r.level, r.nextReview])) === before, `${c}: fixed practice moved a level`);
+      assert(JSON.stringify(lr.summary([unrelated])) === before, `${c}: fixed practice affected unselected work`);
       assert(lr.state.attempts.filter((a) => a.reason === "fixed").length === 12 * scope.length, "fixed practice was not logged");
       assert(lr.summary(scope).every((r) => r.attempts >= 12), "fixed practice was not counted");
       // a subtopic with none of the wanted levels gives its nearest level
@@ -1093,7 +1095,7 @@ if (!ONLY) {
       // adaptive: hold the student at this level (always right, then the level is put back)
       const hold = () => { lr.state.courses[course] = lr.state.courses[course] || { units: {}, seen: {}, lastType: null, sinceReview: 0, sinceSynoptic: 0 };
         lr.state.courses[course].units[code] = Object.assign(lr.state.courses[course].units[code] || { lastSeen: 0, realSeen: [], attempts: 0, correct: 0 },
-          { level: l, rung: "generated", recent: [], nextReview: null, reviewStage: 0, refresh: null, started: true }); };
+          { level: l, rung: "generated", mastery: {rank: l}, recent: [], nextReview: null, reviewStage: 0, refresh: null, started: true }); };
       const n = Object.fromEntries(pool.map((id) => [id, 0])), order = [], seeds = new Set();
       for (let i = 0; i < 30; i++) {
         if (mode === "adaptive") hold();
@@ -1162,9 +1164,9 @@ if (!ONLY) {
         clock.t += 1000;
       }
       // A student starts in the middle, so not every level of the chosen types need be visited.
-      assert(mine >= 2 && exam, `${code}: ${mine} narrowed questions, exam rung ${exam}`);
+      assert(mine >= 2 && exam === allowed.has(4), `${code}: ${mine} narrowed questions, exam rung ${exam}, top selected ${Math.max(...allowed)}`);
       assert(others.size >= 2, "the other subtopic was narrowed too");
-      assert(lr.summary([code])[0].level === "exam", "progress of a narrowed subtopic is not kept per subtopic");
+      assert((lr.summary([code])[0].milestone >= 5) === allowed.has(4), "narrowed practice should not grant Exam Ready on easier variants alone");
     }
 
     // chosen types that lack levels the subtopic has: the nearest level, up and down the levels they have
@@ -1191,9 +1193,9 @@ if (!ONLY) {
         if (change && change.kind === "up") assert(t2.levels.includes(change.to), `moved up to level ${change.to}, which ${t2.id} does not have`);
         clock.t += 1000;
       }
-      const from = t2.levels.filter((l) => l >= near(2));
-      assert(same([...new Set(levels)], from) && levels.length === 2 * from.length, `${c2}: levels served ${levels.join()}, expected two each of ${from.join()}`);
-      assert(lr.summary([c2])[0].level === "exam", "two right at the top level of the chosen types should reach the exam rung");
+      assert(levels.length >= 2 && levels.every(level => t2.levels.includes(level)), `${c2}: chosen type lost its level restriction`);
+      const highest = Math.max(...t2.levels);
+      assert(lr.summary([c2])[0].milestone <= Math.min(5, highest + 1), "narrowed easy wins granted an unsupported rank");
       // always wrong: down the chosen types' levels only
       const w = newLearner();
       for (let i = 0; i < 12; i++) {
