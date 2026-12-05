@@ -16,25 +16,21 @@ P03-01-4
 00:00:14.400 --> 00:00:19.200
 point three six. That larger decimal would be thirty-six percent.
 
-P03-02-1
-00:00:22.700 --> 00:00:26.920
-A recipe for six portions uses two hundred and ten grams of
+P03-10-1
+00:00:22.700 --> 00:00:27.975
+Imagine a jacket marked down from one hundred and sixty kroner to
 
-P03-02-2
-00:00:26.920 --> 00:00:31.140
-rice. If every portion is the same size, divide by six first:
+P03-10-2
+00:00:27.975 --> 00:00:33.250
+one hundred and thirty-six. Treat the original price as one whole. Divide
 
-P03-02-3
-00:00:31.140 --> 00:00:35.360
-thirty-five grams for one portion. Now multiply by ten to scale up
+P03-10-3
+00:00:33.250 --> 00:00:38.525
+the sale price by the original. The ratio is zero point eight
 
-P03-02-4
-00:00:35.360 --> 00:00:39.580
-to ten portions. Finding one works even when the new amount is
-
-P03-02-5
-00:00:39.580 --> 00:00:43.800
-not a whole-number multiple of the old one.
+P03-10-4
+00:00:38.525 --> 00:00:43.800
+five: you are paying eighty-five percent of the original price.
 
 P03-03-1
 00:00:47.300 --> 00:00:51.780
@@ -128,18 +124,18 @@ P03-08-4
 00:03:22.550 --> 00:03:27.500
 amount. Before you calculate a percentage, finish the sentence: percent of what?
 
-P03-09-1
+P03-11-1
 00:03:31.000 --> 00:03:35.075
-In direct proportion, find the value for one item, then scale. For
+The multiplier tells you what part of the original price remains. To
 
-P03-09-2
+P03-11-2
 00:03:35.075 --> 00:03:39.150
-a percentage change, start from the whole and find the multiplier. If
+go from original to sale, multiply. To go back, divide by the
 
-P03-09-3
+P03-11-3
 00:03:39.150 --> 00:03:43.225
-the question gives you the result and asks for the original, divide
+same multiplier. In either direction, the percentage is still of the original
 
-P03-09-4
+P03-11-4
 00:03:43.225 --> 00:03:47.300
-by the multiplier you would have used.
+price.

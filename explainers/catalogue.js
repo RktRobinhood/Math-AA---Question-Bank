@@ -125,7 +125,8 @@ window.QB_EXPLAINERS = {catalogue:[
  /* Prior Knowledge release entries */
  {"id":"P01","title":"Number sets and directed numbers","topic":"Prior Knowledge","priorCode":"P1.1","codes":{}},
  {"id":"P02","title":"Fraction operations and exact values","topic":"Prior Knowledge","priorCode":"P1.2","codes":{}},
- {"id":"P03","title":"Ratios, percentages and multipliers","topic":"Prior Knowledge","priorCode":"P1.3","codes":{}},
+ {"id":"P03","title":"Percentages, discounts and multipliers","topic":"Prior Knowledge","priorCode":"P1.3","codes":{}},
+ {"id":"P22","title":"Direct proportion: find one, then scale","topic":"Prior Knowledge","priorCode":"P1.6","codes":{}},
  {"id":"P04","title":"Integer powers and reading standard form","topic":"Prior Knowledge","priorCode":"P1.4","codes":{}},
  {"id":"P05","title":"Simplifying surds and rationalising denominators","topic":"Prior Knowledge","priorCode":"P1.5","codes":{}},
  {"id":"P06","title":"Brackets and binomial products","topic":"Prior Knowledge","priorCode":"P2.1","codes":{}},
