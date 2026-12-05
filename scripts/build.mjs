@@ -408,6 +408,7 @@ const generatorFiles = fs.readdirSync(path.join(ROOT, "assets/js/engine/generato
 const practiceVersion = (rel) => createHash("sha256").update(fs.readFileSync(path.join(ROOT, "assets", rel))).digest("hex").slice(0, 8);
 const practiceAsset = (rel) => "assets/" + rel + "?v=" + practiceVersion(rel);
 write("practice.html", page({
+  sharedCssVersion: "worksheet-diagrams-1",
   base: "./", title: "Practice | IB Math Question Bank", nav: "practice", calcNav: true, shellVersion: "nav-5-lucky", calcCssVersion: practiceVersion("css/calculator-integration.css"),
   description: "Adaptive IB Mathematics practice for AA and AI, SL and HL: generated questions with worked solutions, by subtopic.",
   head: `\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-formulas.css")}">\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-sidebar.css")}">\n    <link rel="stylesheet" href="${practiceAsset("vendor/katex/katex.min.css")}">`,

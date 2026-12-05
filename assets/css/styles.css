@@ -635,7 +635,7 @@ table.qtable { width: auto; margin: 0 auto; }
 .ws-q { border-top: 1px solid var(--paper-rule); padding: 12px 0; break-inside: avoid; }
 .ws-q .pl { display: flex; gap: 8px; margin-top: 6px; }
 .ws-q .pl .mk { margin-left: auto; }
-.ws-doc svg { max-width: 320px; height: auto; display: block; margin: 8px 0; }
+.ws-doc .graph > svg { max-width: 320px; height: auto; display: block; margin: 8px 0; }
 /* the scope chooser: open topics, a filter, "whole topic" against single ticks, removable chips */
 .scope-tools { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; padding: 0 var(--s4) var(--s3); }
 .scope-tools .input { flex: 1; min-width: 200px; min-height: 40px; }
