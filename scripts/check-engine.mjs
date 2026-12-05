@@ -382,6 +382,40 @@ if (!ONLY) {
     assert(change.kind === "review-missed" && b.lr.summary([code])[0].level === top, "a missed review did not drop to the top generated level");
   });
 
+  test("one missed review retains Challenge eligibility until weighted mastery drops", () => {
+    const { lr, clock, backend } = newLearner();
+    const form = E.generators({course, level: 5}).find(g =>
+      withGens.includes(g.syllabus[0]) && lr.summary([g.syllabus[0]])[0].hasReal);
+    assert(form, "need a Challenge whose primary subtopic has generated and real questions");
+    const scope = form.syllabus, code = scope[0];
+    lr.summary(scope); // initialise this course before seeding the persisted fixture
+    const c = lr.state.courses[course];
+    for (const k of scope) {
+      c.units[k] = {level: 4, rung: "exam", started: true, mastery: {rank: 5},
+        nextReview: k === code ? clock.t : null, reviewStage: 0, recent: [],
+        refresh: null, lastSeen: 0, realSeen: [], attempts: 8, correct: 7};
+    }
+    const review = lr.next(scope);
+    assert(review.kind === "real" && review.reason === "review", "due review should come before the first Challenge");
+    const {change} = lr.record(review, {correct: false});
+    assert(change?.kind === "review-missed" && !/back to level/i.test(change.message), "recovery must not claim a rank drop");
+    const reloaded = L.createLearner({course, catalogue: QB, backend, now: () => clock.t});
+    const row = reloaded.summary([code])[0];
+    assert(row.milestone === 5 && row.status === "level", "expected preserved Exam Ready rank and targeted recovery on reload");
+    assert(reloaded.next(scope, {levels: [5]}).level === 5, "manual Challenge must still be available after the review");
+    const adaptive = reloaded.next(scope);
+    assert(adaptive.reason === "synoptic" && adaptive.level === 5 && adaptive.question.syllabus.includes(code), "the still-ready topic must remain eligible in Adapt");
+    const recovery = reloaded.next(scope);
+    assert(recovery.reason === "progress" && recovery.unit === code && recovery.level < 5, "Challenge spacing must leave room for targeted recovery");
+    reloaded.record(recovery, {correct: false});
+    const state = reloaded.state.courses[course];
+    state.sinceSynoptic = L.CONFIG.synopticEvery;
+    assert(reloaded.summary([code])[0].milestone === 4, "a second consecutive miss should lower weighted mastery");
+    const next = reloaded.next(scope);
+    assert(next.reason !== "synoptic" || !next.question.syllabus.includes(code), "falling below Exam Ready must remove adaptive Challenge eligibility");
+    assert(reloaded.next(scope, {levels: [5]}).level === 5, "manual Challenge remains available below Exam Ready");
+  });
+
   test("always-wrong student descends to prerequisites and stops there", () => {
     // a subtopic whose prerequisites have generators
     const { lr: probe } = newLearner();

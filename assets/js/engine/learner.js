@@ -535,7 +535,8 @@
       const canPrioritize = code => !mixed || (!mix.used.has(code) && code !== mix.last);
       const st = (code) => c.units[code];
       const started = (code) => st(code) && st(code).started;
-      const atExam = (code) => L.masteryRank(st(code)) >= 5 && st(code).rung === "exam";
+      const examReady = (code) => L.masteryRank(st(code)) >= 5;
+      const atExam = (code) => examReady(code) && st(code).rung === "exam";
       const due = usable.filter((code) => atExam(code) && st(code).nextReview !== null && st(code).nextReview <= t)
         .sort((a, b) => st(a).nextReview - st(b).nextReview);
       const inProgress = usable.filter((code) => started(code) && !atExam(code)).sort((a, b) => st(a).lastSeen - st(b).lastSeen);
@@ -547,9 +548,10 @@
         if (it) return mixed ? mixedServed(it) : served(it);
       }
       // A relevant Challenge can appear even while other selected topics are still developing.
-      // Every component must already be at Exam Ready; reviews and the shuffle still take priority.
+      // The visible rank controls access; the scheduling rung may temporarily suggest recovery.
+      // Each component must be Exam Ready; reviews and the shuffle still take priority.
       if (!c.challengeOffered || c.sinceSynoptic >= cfg.synopticEvery) {
-        const pool = challengeGenerators(usable.filter(atExam), narrow, canPrioritize);
+        const pool = challengeGenerators(usable.filter(examReady), narrow, canPrioritize);
         const q = generated(pool, 5);
         if (q) {
           c.challengeOffered = true;
@@ -716,6 +718,10 @@
       // The old retry/review machinery remains; its placement messages must not
       // claim a rank change unless the weighted evidence actually changed that rank.
       if (ch && (ch.kind === "up" || ch.kind === "down" || ch.kind === "exam-reached")) ch = null;
+      if (ch && (ch.kind === "review-missed" || ch.kind === "exam-down")) {
+        ch.message = ch.to === "exam" ? "Try another past-paper question to check this skill."
+          : "Adapt will mix in some targeted practice on this skill.";
+      }
       if (u.recent.length > 12) u.recent.splice(0, u.recent.length - 12);
       const saved = store.save(me.state);
       return { change: ch, mastery, saved };
@@ -750,7 +756,10 @@
           row.reviewDue = u.nextReview !== null && u.nextReview <= t;
           row.status = row.reviewDue ? "review-due" : "exam";
           row.next = row.reviewDue ? "A review question is due." : u.nextReview !== null ? `Exam questions. Next check in ${Math.max(1, Math.ceil((u.nextReview - t) / DAY))} day(s).` : "Secure. Keep sharp with exam questions.";
-        } else { row.status = "level"; row.next = "Keep building consistency on this topic."; }
+        } else {
+          row.status = "level";
+          row.next = milestone >= 5 ? "Adapt mixes targeted practice with any matching Challenges." : "Keep building consistency on this topic.";
+        }
         return row;
       });
     };

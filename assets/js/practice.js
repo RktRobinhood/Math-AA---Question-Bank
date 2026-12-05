@@ -413,7 +413,7 @@
     if (row.status === 'exam') return 'exam questions';
     if (row.status === 'review-due') return 'review due';
     if (row.status === 'refresh') return 'refreshing';
-    if (row.status === 'level') return `level ${row.level}`;
+    if (row.status === 'level') return row.milestone >= 5 ? 'targeted practice' : `level ${row.level}`;
     return '';
   }
   // The chooser updates itself in place (ticks, counts, the bar), so a tick or a keystroke in the
