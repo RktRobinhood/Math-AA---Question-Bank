@@ -307,6 +307,62 @@
         P("Use the inverse of the matrix to find the value of $x$.", 2, ans.int(x), [`$${B("A")}^{-1} = \\dfrac{1}{${D}}${mat(adj)}$`, `$${col("x", "y")} = ${B("A")}^{-1}${col(b[0], b[1])} = \\dfrac{1}{${D}}${col(t[0], t[1])}$`, `$x = \\dfrac{${t[0]}}{${D}} = ${x}$`]),
         P("Find the value of $y$.", 2, ans.int(y), [`From the second row, $y = \\dfrac{1}{${D}}\\left(${br(adj[1][0])}${br(b[0])} + ${br(adj[1][1])}${br(b[1])}\\right)$`, `$y = \\dfrac{${t[1]}}{${D}} = ${y}$`])] };
     } });
+  // R13-A: both inverse products are defined; only right multiplication solves XA=B.
+  reg({ ...MA, unknown: "right-inverse-and-multiply-back", levels: [4],
+    skills: ["AI-AHL1.14.solve-with-inverse", "AI-AHL1.14.inverse", "AI-AHL1.14.multiply"],
+    title: "Solve a matrix equation without reversing the multiplication order",
+    build({ rng }) {
+      let A, C, D, adj, Xn, Yn, YnA, cells;
+      do {
+        A = rm2(rng, -4, 5);
+        C = rm2(rng, -8, 8);
+        D = det2(A);
+        adj = [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]];
+        Xn = mul2(C, adj);
+        Yn = mul2(adj, C);
+        YnA = mul2(Yn, A);
+        cells = [[0, 0], [0, 1], [1, 0], [1, 1]].filter(([i, j]) => YnA[i][j] !== C[i][j] * D &&
+          Xn[i].some(v => Math.abs(v / D - Number((v / D).toPrecision(2))) > 1e-8));
+      } while (D < 3 || D > 25 || det2(C) === 0 || zeros(A) > 1 || A[0][1] === 0 || A[1][0] === 0 || !cells.length);
+      const [i, j] = rng.pick(cells), pos = `row $${i + 1}$ and column $${j + 1}$`;
+      const a = B("A"), b = B("B"), x = B("X"), y = B("Y"), inv = `${a}^{-1}`;
+      const product = (m, n) => `${B(m)}${B(n)}`;
+      const right = `${b}${inv}`, left = `${inv}${b}`;
+      const ratioMat = (M) => mat(M.map(r => r.map(v => fe(v, D))));
+      const rowTimesCol = (M) => `$${br(rat.Q(M[i][0], D))}${br(A[0][j])}+${br(rat.Q(M[i][1], D))}${br(A[1][j])}$`;
+      const opts = [
+        { text: `$${x}=${left}$`, value: "left", why: "Multiplying on the left does not place the inverse next to the A on the right of X." },
+        { text: `$${x}=${product("B", "A")}$`, value: "product", why: "Use the inverse of A, not A itself." },
+        { text: `$${x}=${product("A", "B")}$`, value: "reverse-product", why: "Use the inverse, and apply it on the right of both sides." },
+      ];
+      return {
+        params: { A, C, i, j },
+        stem: `The matrices are $${a}=${mat(A)}$ and $${b}=${mat(C)}$. The square matrix $${x}$ satisfies $${x}${a}=${b}$.`,
+        parts: [
+          P(`Which expression gives $${x}$?`, 1, ans.choice(rng, { text: `$${x}=${right}$`, value: "right" }, opts, 4), [
+            `Multiply both sides on the right by $${inv}$: $${x}${a}${inv}=${b}${inv}$.`,
+            `Since $${a}${inv}$ is the identity matrix, $${x}=${right}$. Both inverse products are defined, but the order matters.`,
+          ]),
+          P(`Find the exact entry in row $${i + 1}$ and column $1$ of $${x}$.`, 2, ans.frac(Xn[i][0], D), [
+            `The determinant is $${D}$, so $${inv}=\\dfrac{1}{${D}}${mat(adj)}$.`,
+            `Use row $${i + 1}$ of $${b}$ and column $1$ of $${inv}$ to get $${frac(Xn[i][0], D)}$.`,
+          ]),
+          P(`Find the exact entry in row $${i + 1}$ and column $2$ of $${x}$.`, 1, ans.frac(Xn[i][1], D), [
+            `Keeping the same order gives $${x}=${ratioMat(Xn)}$. The requested entry is $${frac(Xn[i][1], D)}$.`,
+          ]),
+          P(`Verify your result there: find the entry in ${pos} of $${x}${a}$.`, 1, ans.int(C[i][j]), [
+            `Multiply the row of your result by the column of $${a}$: ${rowTimesCol(Xn)}.`,
+            `This gives $${C[i][j]}$, which matches the corresponding entry of $${b}$.`,
+          ]),
+          P(`A student instead uses $${y}=${left}$. Find the exact entry in ${pos} of $${y}${a}$.`, 2, ans.frac(YnA[i][j], D), [
+            `The reverse order gives $${y}=${ratioMat(Yn)}$. Multiply back in the order of the original equation: ${rowTimesCol(Yn)}.`,
+            `This gives $${frac(YnA[i][j], D)}$, not $${C[i][j]}$. This single mismatch rules out $${y}$ as a solution.`,
+          ]),
+        ],
+      };
+    },
+  });
+
   const SYS3 = [
     { who: "A café sells coffee in three sizes: small, medium and large.", items: ["Small", "Medium", "Large"], row: "Day", rows: ["Monday", "Tuesday", "Wednesday"], total: "Takings (euros)", q: [8, 40], pr: [[30, 50], [50, 75], [70, 99]], v: ["s", "m", "l"], thing: (i) => `the price of a ${["small", "medium", "large"][i]} coffee`, sold: "The table shows how many of each size were sold on three days and the total takings each day." },
     { who: "A market stall sells cheese, olives and bread.", items: ["Cheese", "Olives", "Bread"], row: "Customer", rows: ["First", "Second", "Third"], total: "Cost (euros)", q: [1, 7], pr: [[45, 95], [20, 60], [15, 45]], v: ["c", "v", "b"], thing: (i) => `the price of one ${["piece of cheese", "tub of olives", "loaf of bread"][i]}`, sold: "The table shows how many of each item three customers bought and what each customer paid." },
