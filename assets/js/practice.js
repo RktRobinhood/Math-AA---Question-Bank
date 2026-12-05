@@ -55,6 +55,7 @@
     easy: ['Easier (levels 1–2)', [1, 2]],
     mid: ['Middle (levels 2–3)', [2, 3]],
     exam: ['Exam level (levels 3–4)', [3, 4]],
+    challenge: ['Challenge (level 5)', [5]],
   };
 
   // ── courses ──────────────────────────────────────────────────────────────
@@ -230,6 +231,9 @@
   const levelsText = ls => (ls.length === 1 ? `level ${ls[0]}` : ls[ls.length - 1] - ls[0] === ls.length - 1 ? `levels ${ls[0]}–${ls[ls.length - 1]}` : `levels ${ls.join(', ')}`);
   // Fixed-level selection has no out-of-scope prerequisite detours.
   const modeLevels = mode => mode === 'focused' ? [1, 2, 3, 4] : MODES[mode][1];
+  const noMatchingQuestions = () => state.mode === 'challenge'
+    ? 'No Challenge questions match. Try selecting a whole topic or choose Exam level.'
+    : 'No questions match these filters. Change the selection or level.';
   // Some syllabus codes cover separate explainers. Match the taught
   // skills in the embed, while preserving all of that code in full Practice.
   const byLesson = {
@@ -582,7 +586,7 @@
     }
     const item = C.learner.next(scopeList(), nextOpts());
     if (item.kind === 'none') {
-      state.filterNotice = 'No questions match these filters. Change the selection or level.';
+      state.filterNotice = noMatchingQuestions();
       updateFilterStatus();
       openFilters();
       return;
@@ -607,7 +611,7 @@
   function canRepeat() {
     const { item, question } = state;
     if (!question || !item || !state.scope.has(item.unit)) return false;
-    if (item.reason === 'synoptic' && question.syllabus.some(code => !state.scope.has(code) || narrowed(code))) return false;
+    if ((item.reason === 'synoptic' || item.level === 5) && question.syllabus.some(code => !state.scope.has(code) || narrowed(code))) return false;
     const sel = narrowed(item.unit);
     if (!sel || sel.has(question.type)) return true;
     // An existing prerequisite refresher may not itself be a selectable type.
@@ -843,7 +847,7 @@
       if (item.kind !== 'none') {
         Object.assign(state, { item, itemMode: state.mode, plan: plan(), itemTitle: state.title, question: item.kind === 'generated' ? item.question : null, startedAt: Date.now() });
         if (item.kind === 'real') showReal(item);
-      } else state.filterNotice = 'No questions match these filters. Change the selection or level.';
+      } else state.filterNotice = noMatchingQuestions();
     }
     if (!activeItem() && explainerPane) return [h('section', { class: 'block qcard practice-empty' },
       h('h2', { text: 'No matching questions yet' }),

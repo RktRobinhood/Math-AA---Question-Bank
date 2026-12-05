@@ -411,7 +411,19 @@
 
     // A dice roll is optional generated practice, not a review or a missed answer.
     // Keep exact fixed bands and use each unit's appropriate level in Adaptive.
+    const isChallenge = levels => levels?.length === 1 && levels[0] === 5;
     function luckyPools(scope, { levels, types = {} } = {}) {
+      if (isChallenge(levels)) {
+        const selected = new Set(scope);
+        const pools = new Map();
+        for (const g of E.generators({ course, level: 5 })) {
+          const code = g.syllabus[0];
+          if (!g.syllabus.every(c => selected.has(c) && !types[c])) continue;
+          if (!pools.has(code)) pools.set(code, new Map([[5, []]]));
+          pools.get(code).get(5).push(g);
+        }
+        return pools;
+      }
       const units = me.state.courses[course]?.units || {};
       return new Map([...new Set(scope)].filter(code => stByCode.has(code)).flatMap(code => {
         const byLevel = new Map();
@@ -464,6 +476,8 @@
     me.next = function (scope, opts) {
       narrow = narrowing(opts && opts.types);
       const codes = [...new Set(scope || [])];
+      // Level 5 is an opt-in fixed band. Never substitute easier or real exam questions.
+      if (isChallenge(opts?.levels)) return me.pickLucky(codes, { ...opts, types: narrow });
       const c = cs(), t = now();
       const usable = codes.filter((code) => levelsOf(code).length || (real[code] || []).length);
       if (!usable.length) return { kind: "none", why: codes.length ? "nothing to practise in this scope yet" : "empty scope" };

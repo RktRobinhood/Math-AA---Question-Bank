@@ -58,3 +58,38 @@ L.record(eligible,{correct:true});
 assert.equal(L.summary([code])[0].status,status,'an optional answer does not replace or complete a mastery review');
 assert.equal(L.state.attempts.length,1);
 console.log('Practice dice: exact bands, course/subtopic/types, shared shuffle, stale/no-pool guard, fresh question and unchanged mastery until marking.');
+
+// Opt-in Challenge uses only existing level-five generators. Unlike ordinary
+// ranges it must not fall through to an adjacent level or to an exam paper.
+for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+  const { L } = learner(course);
+  const scope = catalogue.statements[course].map(s => s.code);
+  const opts = { levels: [5], mixUnits: true };
+  const existing = E.generators({ course, level: 5 });
+  console.log(course, existing.length, 'existing Challenge structures');
+  assert.equal(L.luckyAvailable(scope, opts), existing.length > 0);
+  const first = L.next(scope, opts);
+  if (!existing.length) { assert.equal(first.kind,'none'); continue; }
+  assert.equal(first.kind,'generated');
+  assert.equal(first.level,5);
+  assert.equal(first.reason,'fixed');
+  assert.equal(first.course, course);
+  assert.ok(first.question.syllabus.every(code=>scope.includes(code)));
+  assert.equal(L.pickLucky(scope,{...opts,avoid:E.signature(first.question)}).level,5);
+  assert.equal(L.next(['not-a-code'],opts).kind,'none');
+  const g = existing.find(row=>row.syllabus.length>1);
+  if (g) {
+    if (!existing.some(row=>row.syllabus.length===1 && row.syllabus[0]===g.syllabus[0]))
+      assert.equal(L.next([g.syllabus[0]],opts).kind,'none');
+    const narrowing = L.typesOf(g.syllabus[0])[0];
+    if (narrowing && L.typesOf(g.syllabus[0]).length>1)
+      assert.equal(L.next(g.syllabus,{...opts,types:{[g.syllabus[0]]:[narrowing.id]}}).kind,'none');
+  }
+  const mastery = () => L.summary(scope).map(({code,level,status,nextReview})=>({code,level,status,nextReview}));
+  const snapshots = mastery();
+  L.record(first,{correct:true});
+  assert.deepEqual(mastery(),snapshots,'Challenge leaves adaptive mastery unchanged');
+  assert.equal(L.state.attempts.at(-1).level,5,'Challenge still logs the attempt');
+  assert.ok([3,4].includes(L.pickLucky(scope,{levels:[3,4]}).level));
+}
+console.log('Challenge practice stays at level 5, in course and scope, and does not change mastery.');
