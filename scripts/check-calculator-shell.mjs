@@ -1,6 +1,7 @@
 /* Every standalone learner page needs one native bank shell.
  * Deep links, runtime theme, viewport fit and the iframe still need browser tests. */
 import assert from 'node:assert/strict';
+import './check-scratchpad-table.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';

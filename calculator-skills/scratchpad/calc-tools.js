@@ -33,12 +33,35 @@
   const selected=name[1]===undefined?found[0]:found.slice().sort((a,b)=>Math.abs(a.x-guess)-Math.abs(b.x-guess))[0];
   return {value:selected.x,notice:'One approximate solution. It may not be the only one.'};
  }
+ function numericalSecondDerivative(f,x){
+  // Separate one-sided checks catch corners before extrapolating smooth curvature.
+  const h=1e-3*Math.max(1,Math.abs(x)), h2=h*h, center=f(x);
+  const samples=[center,f(x-h/2),f(x-h),f(x-2*h),f(x+h/2),f(x+h),f(x+2*h)];
+  const fail=()=>{throw Error('A reliable derivative was not found at that point.');};
+  if(!samples.every(Number.isFinite))fail();
+  const [,lm,ll,lf,rm,rl,rf]=samples.map(v=>v-center);
+  function side(half,near,far){
+   const slope=(4*near-far)/(2*h), halfSlope=(4*half-near)/h;
+   const curve=(far-2*near)/h2, halfCurve=4*(near-2*half)/h2;
+   return {slope:halfSlope, slopeChange:Math.abs(halfSlope-slope),
+     curve:2*halfCurve-curve, curveChange:Math.abs(halfCurve-curve)};
+  }
+  const left=side(lm,ll,lf), right=side(rm,rl,rf);
+  const noise=32*Number.EPSILON*Math.max(...samples.map(Math.abs));
+  if(Math.abs(left.slope+right.slope)>4*(left.slopeChange+right.slopeChange)+noise/h||
+     Math.abs(left.curve-right.curve)>4*(left.curveChange+right.curveChange)+noise/h2)fail();
+  // Combine two centred estimates to cancel the leading even-order error.
+  const half=4*(lm+rm)/h2, full=(ll+rl)/h2, value=half+(half-full)/3;
+  if(!Number.isFinite(value)||noise/h2>1e-4*Math.max(1,Math.abs(value)))fail();
+  return {value,notice:''};
+ }
  function numericalDerivative(f,x,order){
   if(![1,2].includes(order))throw Error('Use order 1 or 2.');
-  const h=(order===1?1e-5:1e-3)*Math.max(1,Math.abs(x));
+  if(order===2)return numericalSecondDerivative(f,x);
+  const h=1e-5*Math.max(1,Math.abs(x));
   const a0=(f(x)-f(x-h))/h,a1=(f(x+h)-f(x))/h;
-  if(!Number.isFinite(a0+a1)||Math.abs(a0-a1)>(order===1?.003:.05)*Math.max(1,Math.abs(a0),Math.abs(a1)))throw Error('A reliable derivative was not found at that point.');
-  return {value:order===1?(a0+a1)/2:(a1-a0)/h,notice:''};
+  if(!Number.isFinite(a0+a1)||Math.abs(a0-a1)>.003*Math.max(1,Math.abs(a0),Math.abs(a1)))throw Error('A reliable derivative was not found at that point.');
+  return {value:(a0+a1)/2,notice:''};
  }
  function evaluate(raw,ev,mode){
   // TI non-CAS desktop keyboard spelling. This educational model supports x
