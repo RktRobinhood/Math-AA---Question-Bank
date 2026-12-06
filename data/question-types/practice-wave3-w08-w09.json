@@ -1,0 +1,79 @@
+{
+  "about": "Original Wave 3 Challenge families with multiple reasoning forms, from reviewed inventory #319.",
+  "types": [
+    {
+      "id": "n1-wave3-log-product-bounds",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl",
+        "aa-hl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Count legal settings under a fixed logarithmic product",
+      "syllabus": [
+        "1.7",
+        "2.7"
+      ],
+      "skills": [
+        "SL1.7.log-laws",
+        "SL2.7.solve-equation",
+        "SL2.7.discriminant",
+        "SL2.7.inequality"
+      ],
+      "unknowns": [
+        {
+          "id": "classify-bounded-quadratic-settings",
+          "asked": "count admissible roots and test a separation requirement",
+          "level": 5,
+          "reps": [
+            "equation"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "equation"
+        }
+      ]
+    },
+    {
+      "id": "t4-wave3-paired-correlation-audit",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Audit Pearson and Spearman after possible corrections",
+      "syllabus": [
+        "4.10",
+        "4.4"
+      ],
+      "skills": [
+        "AI-SL4.10.rank-data",
+        "AI-SL4.10.calculate-rs",
+        "AI-SL4.10.compare-with-r",
+        "SL4.4.pearson-r"
+      ],
+      "unknowns": [
+        {
+          "id": "audit-pearson-and-spearman-across-corrections",
+          "asked": "evaluate correlations before and after each correction and make a robust decision",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
