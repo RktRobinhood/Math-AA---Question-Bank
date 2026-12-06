@@ -26,4 +26,18 @@ near(parse('poissCdf(2,0,x)','DEG').evaluate(2),5*Math.exp(-2));
 assert.ok(Number.isNaN(parse('binomPdf(5,2,x)').evaluate(2)));
 assert.throws(()=>parse('binomPdf(5,x)'));
 assert.throws(()=>parse('binomPdf(5,.4,foo())'));
+
+// Both input spellings share the same order-two evaluator.
+const derivative=(input)=>box.TICalcTools.evaluate(input,Number,'rad').value;
+const nearDerivative=(input,value)=>assert.ok(Math.abs(derivative(input)-value)<1e-6,input);
+nearDerivative('nDerivative(100*x^2,x=0,2)',200);
+nearDerivative('derivative(100*x^2,x,2)|x=0',200);
+for(const [x,expected] of [[.75,-1.5],[1,0],[1.25,1.5]]){
+  nearDerivative('derivative((x-1)^3+2*(x-1)+3,x,2)|x='+x,expected);
+}
+nearDerivative('nDerivative(sin(x),x=1,2)',-Math.sin(1));
+nearDerivative('nDerivative(x^3,x=2)',12);
+for(const f of ['abs(x)','0.0001*abs(x)','x*abs(x)','sqrt(x)','100000000000000+x^2']){
+  assert.throws(()=>derivative('nDerivative('+f+',x=0,2)'),/reliable derivative/);
+}
 console.log('Scratchpad table: arithmetic term/sum, angle, undefined value, binomial/Poisson, and invalid input checks passed.');
