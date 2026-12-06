@@ -143,6 +143,8 @@ const sheet = QBEngine.worksheet({ course: "aa-sl", scope: ["2.6", "2.7"], count
 
 `scope` is in the course's codes and `levels` are relative weights. Subtopics are taken in turn, the same type is not used twice running, a subtopic's generators are worked through before one is used again, and no question repeats. `types: {"2.7": ["fn-solve-quadratic", "fn-quadratic-inequality"]}` narrows a subtopic to some of its question types (see Question types below the subtopic): its questions come from those types only, at the wanted levels or, when the chosen types have none of them, at the nearest level they have. A subtopic with no generator at the wanted levels gives real question IDs when `real` is passed. The same options give the same worksheet, so a seed in a link reproduces it. The answer key is each question's `parts[].answer.display` and `parts[].working`.
 
+Mixes including level 5 use only generated questions at requested levels. By default, Challenge worksheets require all assessed codes to be selected. With Include related topics (`related: true`), a Challenge must still match at least one selected code and its applicable question-type filter, but can include other codes from the same course. The worksheet flags these extra topics. This is specific to worksheets and does not change manual or adaptive Practice. They do not read mastery or substitute a past paper. Spread the sheet across requested levels where possible, prefer underused families and generators, and ignore multiple-choice option order when checking for repeats. The UI shows the number of printed Challenge items and different families, and explains empty or short sets. The existing level-1–4 mix keys and seeded links are unchanged.
+
 ### Looking things up
 
 | Call | Returns |
