@@ -62,6 +62,7 @@ window.QB_EXPLAINERS = {catalogue:[
  {id:'G23',title:'Angle between a line and a plane',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.18']}},
  {id:'G24',title:'Angle between two planes',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.18']}},
  {id:'G25',title:'Intersection line of two planes',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.18']}},
+ {id:'G26',title:'When three planes meet',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.18']}},
  {id:'G14',title:'Planes and intersections of lines and planes',topic:'Geometry and Trigonometry',codes:{'aa-hl':['3.17','3.18']}},
  {id:'G15',title:'Matrix transformations in the plane',topic:'Geometry and Trigonometry',codes:{'ai-hl':'3.9'}},
  {id:'G16',title:'Graphs, adjacency matrices and Euler or Hamilton routes',topic:'Geometry and Trigonometry',codes:{'ai-hl':['3.14','3.15','3.16']}},
