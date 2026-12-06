@@ -1,7 +1,7 @@
 /* Each plane patch, normal, and shared line is constructed in 3-D before projection. */
 (() => {
  'use strict';
- const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal']);
+ const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal','line-plane-angle-shadow','line-plane-angle-component']);
  const blue='#356c84',amber='#a55c19',purple='#6f5495',muted='#706968';
  const scale=(a,k)=>a.map(n=>n*k),add=(a,b)=>a.map((n,i)=>n+b[i]);
  const unit=a=>scale(a,1/Math.hypot(...a));
@@ -39,7 +39,25 @@
    write(t+len,.65,shape(path(tip(1),end,tip(-1)),c,id+'-head',2));
   };
   const O=[0,0,0];
-  if(type==='line-plane-cases'){
+  if(type==='line-plane-angle-shadow'||type==='line-plane-angle-component'){
+   const component=type.endsWith('component');
+   // The angle lives in the vertical xz section of the plane, shown undistorted.
+   const p=([x,y,z])=>[85+35*x+16*y,88-14*y-35*z];
+   const ground=[1.9,0,0],tip=[1.9,0,1.18],A=p(O),B=p(ground),C=p(tip);
+   plane(([x,y,z])=>p([x+.5,y,z]),[1.92,0,0],[0,1.22,0],blue,.3,2.4,'tabletop');
+   arrow(p,O,ground,blue,3.15,2,'shadow');
+   arrow(p,O,tip,amber,5.75,2,'line-direction');
+   write(8.35,1.8,shape(path(C,B),purple,'normal-component',1.8));
+   write(10.2,.95,shape(path([B[0]-7,B[1]],[B[0]-7,B[1]-7],[B[0],B[1]-7]),purple,'right-angle',1.2));
+   const radius=26,theta=Math.atan2(A[1]-C[1],C[0]-A[0]);
+   const arc=Array.from({length:13},(_,i)=>[A[0]+radius*Math.cos(theta*i/12),A[1]-radius*Math.sin(theta*i/12)]);
+   write(11.25,1.45,shape(path(...arc),amber,'angle-arc',1.8));
+   text(12.75,'θ',[A[0]+39,A[1]-9],amber);
+   if(component){
+    text(8.3,'‖d‖',[113,59],amber);
+    text(10.4,'⊥',[166,67],purple);
+   }
+  }else if(type==='line-plane-cases'){
    for(const [i,t,x,dy] of [[0,18,40,0],[1,25,110,1],[2,32,180,2]]){
     const p=at([x,64],13);
     plane(p,[1.6,0,0],[0,1.05,0],blue,t,2.4,'case-plane-'+i);
