@@ -1,0 +1,41 @@
+{
+  "about": "Original Wave 3 AA HL density-design Challenge.",
+  "types": [
+    {
+      "id": "t4-wave3-density-two-targets",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Calibrate a density to meet two competing targets",
+      "syllabus": [
+        "4.14"
+      ],
+      "skills": [
+        "AHL4.14.pdf-normalise",
+        "AHL4.14.pdf-probability",
+        "AHL4.14.continuous-mean",
+        "AHL4.14.continuous-variance",
+        "AHL4.14.median-mode"
+      ],
+      "unknowns": [
+        {
+          "id": "fit-variance-and-central-probability",
+          "asked": "Fit a density using two exact probability targets",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
