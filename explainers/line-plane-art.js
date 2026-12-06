@@ -1,7 +1,7 @@
 /* Each plane patch, normal, and shared line is constructed in 3-D before projection. */
 (() => {
  'use strict';
- const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal','line-plane-angle-shadow','line-plane-angle-component','plane-angle-hinge','plane-angle-normals','plane-angle-worked','plane-angle-orthogonal']);
+ const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal','line-plane-angle-shadow','line-plane-angle-component','plane-angle-hinge','plane-angle-normals','plane-angle-worked','plane-angle-orthogonal','plane-seam-hook','plane-seam-point','plane-seam-direction']);
  const blue='#356c84',amber='#a55c19',purple='#6f5495',muted='#706968';
  const scale=(a,k)=>a.map(n=>n*k),add=(a,b)=>a.map((n,i)=>n+b[i]);
  const unit=a=>scale(a,1/Math.hypot(...a));
@@ -39,7 +39,19 @@
    write(t+len,.65,shape(path(tip(1),end,tip(-1)),c,id+'-head',2));
   };
   const O=[0,0,0];
-  if(type==='line-plane-angle-shadow'||type==='line-plane-angle-component'){
+  if(type.startsWith('plane-seam-')){
+   // Offsets from P in the two actual worked planes, projected together.
+   const D=[3,1,-5],U=[-11,8,-5],V=[4,13,5];
+   const p=([x,y,z])=>[110+10*(x+.4*y),62+9.3*(-.2*x+.35*y+.45*z)];
+   plane(p,scale(D,1.35),scale(U,.27),blue,.3,3.8,'seam-plane-a');
+   plane(p,scale(D,1.35),scale(V,.27),amber,4.1,3.6,'seam-plane-b');
+   write(8,2.7,shape(path(p(scale(D,-1.35)),p(scale(D,1.35))),purple,'seam-line',2.2));
+   if(type!=='plane-seam-hook'){
+    point(10.3,p(O),purple,'seam-point',2.9);
+    text(10.75,'P',[p(O)[0]-13,p(O)[1]-10],purple);
+   }
+   if(type==='plane-seam-direction')arrow(p,O,scale(D,.85),purple,11,1.25,'seam-direction');
+  }else if(type==='line-plane-angle-shadow'||type==='line-plane-angle-component'){
    const component=type.endsWith('component');
    // The angle lives in the vertical xz section of the plane, shown undistorted.
    const p=([x,y,z])=>[85+35*x+16*y,88-14*y-35*z];
