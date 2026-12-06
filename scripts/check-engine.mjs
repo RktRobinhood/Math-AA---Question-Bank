@@ -937,6 +937,45 @@ if (!ONLY) {
     }
   });
 
+  test("worksheet: Challenge spans topics but honors a selected anchor, level and course", () => {
+    for (const id of ["aa-sl", "aa-hl", "ai-sl", "ai-hl"]) {
+      const scope = QB.statements[id].map(s => s.code);
+      const opts = {course: id, scope, count: 20, levels: {5: 1}, seed: 7, real: L.realIndex(QB, id)};
+      const sheet = E.worksheet(opts);
+      assert(sheet.items.length === 20 && sheet.levelCount[5] === 20, "broad pool should give twenty Challenge items");
+      assert(sheet.items.every(it => it.kind === "generated" && it.question.course === id && it.question.level === 5 && it.question.syllabus.includes(it.code)), "Challenge escaped course, level or selected anchor");
+      assert(sheet.challengeTypesUsed === Math.min(sheet.items.length, sheet.availableChallengeTypes), "repeat before a different Challenge type was used");
+      assert(new Set(sheet.items.map(it => E.signature(it.question))).size === 20, "repeated Challenge question");
+      assert(JSON.stringify(sheet) === JSON.stringify(E.worksheet(opts)), "same Challenge link changed the sheet");
+      const mixed = E.worksheet({...opts, count: 10, levels: {1:1,2:1,3:1,4:1,5:1}});
+      assert(mixed.items.length === 10 && [1,2,3,4,5].every(l => mixed.levelCount[l] === 2), "broad mixed worksheet should include every offered level");
+      const g = E.generators({course: id, level:5}).find(x => x.syllabus.length > 1);
+      const anchor = g.syllabus[1];
+      const single = E.worksheet({...opts, scope:[anchor], count:5, related:true});
+      assert(single.items.length && single.items.every(it => it.code === anchor && it.question.syllabus.includes(anchor)), "secondary anchors must work");
+      const only = E.worksheet({...opts, scope:[anchor], count:5, related:true, types:{[anchor]:[g.type]}});
+      assert(only.items.length && only.items.every(it => it.question.type === g.type && it.question.syllabus.some(c => c !== anchor)), "selected type should be respected and companion code retained");
+      const strict = E.worksheet({...opts, scope:[anchor], count:5, types:{[anchor]:[g.type]}});
+      assert(strict.items.every(it => it.question.syllabus.every(code => code === anchor)), "strict worksheet printed an unselected topic");
+      const strictBroad = E.worksheet({...opts, scope:g.syllabus, count:5, types:{[anchor]:[g.type]}});
+      assert(strictBroad.items.length && strictBroad.items.every(it => it.question.syllabus.every(code => g.syllabus.includes(code))), "strict mode should work once all companion topics are selected");
+      const empty = E.worksheet({...opts, scope:[anchor], related:true, types:{[anchor]:["__not-a-challenge__"]}});
+      assert(empty.items.length === 0 && empty.marks === 0, "Challenge must not substitute out-of-filter or real questions");
+    }
+  });
+
+  test("worksheet: shuffled choices are not new printed Challenge questions", () => {
+    const g = E.generators({course, level:5}).find(x => x.syllabus.length);
+    const anchor=g.syllabus[0], make=E.make;
+    let calls=0;
+    try {
+      E.make = opts => ({course, type:g.type, level:5, marks:1, syllabus:g.syllabus, stem:"A fixed exercise.",
+        parts:[{prompt:"Pick the answer.", answer:{kind:"choice",options:++calls%2 ? ["yes","no"] : ["no","yes"]}}]});
+      const sheet=E.worksheet({course, scope:[anchor], related:true, types:{[anchor]:[g.type]}, count:5, levels:{5:1}});
+      assert(sheet.items.length===1 && calls>1, "option order must not pad a short Challenge set");
+    } finally { E.make=make; }
+  });
+
   test("the files run as plain browser scripts and give the same questions", () => {
     // a bare global with no require, module or process, as a <script> tag would see
     const sandbox = vm.createContext({});

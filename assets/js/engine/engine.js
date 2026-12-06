@@ -633,12 +633,77 @@
   // questions come from those types only, at the wanted levels or, when those types have none of
   // them, at the nearest level they have. A list naming none or all of the subtopic's types does
   // nothing. Within a subtopic the generators are worked through before one is used again.
+  // Keep old worksheet links reproducible. Mixes that include Challenge use the
+  // selected scope and exact generated difficulty bands, with no archive fallback.
+  function challengeWorksheet(opts, course, r, weights, wanted, count) {
+    const scope = new Set(opts.scope), types = opts.types || {}, items = [], seen = new Set();
+    const used = new Map(), usedType = new Map(), usedCode = new Map();
+    const levelCount = {}, challengeTypesUsed = new Set(), byLevel = new Map();
+    const shown = q => JSON.stringify([q.stem, q.table, q.graph, q.parts.map(p => [
+      p.prompt, p.answer.kind === "choice" || p.answer.kind === "graph"
+        ? p.answer.options.map(o => JSON.stringify(typeof o === "string" ? o : o?.text ?? o)).sort() : null,
+    ])]);
+    const size = (map, key) => map.get(key) || 0;
+    const inc = (map, key) => map.set(key, size(map, key) + 1);
+    const levelOrder = wanted.slice().sort((a, b) => a - b);
+    for (const level of levelOrder) {
+      const matches = (code, g) => scope.has(code) && (!types[code]?.length || types[code].includes(g.type));
+      const pool = rows({ course, level }).flatMap(({ g, codes }) => {
+        // Strict by default for classroom sheets. Related can include other
+        // codes in the same course, but a selected anchor must still match.
+        if (level === 5 && !opts.related && !codes.every(c => scope.has(c))) return [];
+        const code = level === 5 ? codes.find(c => matches(c, g)) : matches(codes[0], g) ? codes[0] : null;
+        return code ? [{ g, code, tie: r.next() }] : [];
+      });
+      byLevel.set(level, pool);
+    }
+    const availableChallengeTypes = new Set(byLevel.get(5).map(x => x.g.type)).size;
+    let lastType = null;
+    const unavailable = new Set();
+    for (let i = 0; i < count; i++) {
+      const levels = levelOrder.filter(l => byLevel.get(l).length && !unavailable.has(l));
+      levels.sort((a, b) => (levelCount[a] || 0) / weights[a] - (levelCount[b] || 0) / weights[b]);
+      let placed = false;
+      for (const level of levels) {
+        const use = (map, key) => size(map, `${level}|${key}`);
+        const ordered = byLevel.get(level).slice().sort((a, b) =>
+          use(usedType, a.g.type) - use(usedType, b.g.type) ||
+          use(used, a.g.id) - use(used, b.g.id) ||
+          Number(a.g.type === lastType) - Number(b.g.type === lastType) ||
+          use(usedCode, a.code) - use(usedCode, b.code) ||
+          a.tie - b.tie);
+        for (const { g, code } of ordered) {
+          for (let trial = 0; trial < 8; trial++) {
+            const q = E.make({ course, generator: g.id, level, seed: `ws5-${opts.seed ?? 0}-${i}-${trial}` });
+            const signature = shown(q);
+            if (seen.has(signature)) continue;
+            items.push({ kind: "generated", code, question: q });
+            seen.add(signature);
+            inc(used, `${level}|${g.id}`); inc(usedType, `${level}|${g.type}`); inc(usedCode, `${level}|${code}`);
+            levelCount[level] = (levelCount[level] || 0) + 1;
+            if (level === 5) challengeTypesUsed.add(g.type);
+            lastType = g.type;
+            placed = true;
+            break;
+          }
+          if (placed) break;
+        }
+        if (placed) break;
+        unavailable.add(level);
+      }
+      if (!placed) break;
+    }
+    return { course, scope: [...scope], seed: opts.seed ?? 0, items,
+      marks: items.reduce((sum, item) => sum + item.question.marks, 0), levelCount,
+      availableChallengeTypes, challengeTypesUsed: challengeTypesUsed.size };
+  }
   E.worksheet = function (opts) {
     const course = opts.course || DEFAULT_COURSE;
     const r = rng(`worksheet|${opts.seed === undefined ? 0 : opts.seed}`);
     const weights = opts.levels || { 2: 1, 3: 1 };
     const wanted = Object.keys(weights).map(Number).filter((l) => weights[l] > 0);
     const count = opts.count || 10;
+    if (wanted.includes(5)) return challengeWorksheet(opts, course, r, weights, wanted, count);
     const items = [];
     const seen = new Set();
     const realUsed = {};
