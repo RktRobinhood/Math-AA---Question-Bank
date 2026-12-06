@@ -1,0 +1,76 @@
+{
+  "about": "Original Wave 3 Challenge families with multiple reasoning forms, from reviewed inventory #319.",
+  "types": [
+    {
+      "id": "fn-wave3-composite-calibration",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl",
+        "aa-hl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Distinguish reflected affine calibrations",
+      "syllabus": [
+        "2.5",
+        "2.6"
+      ],
+      "skills": [
+        "SL2.5.composite-expression",
+        "SL2.5.inverse-domain-range",
+        "SL2.6.vertex"
+      ],
+      "unknowns": [
+        {
+          "id": "distinguish-reflected-affine-rules",
+          "asked": "recover possible calibrations and test their operating windows",
+          "level": 5,
+          "reps": [
+            "equation"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "equation"
+        }
+      ]
+    },
+    {
+      "id": "t3-wave3-hinged-prism-cover",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Two equal-volume hinged prism covers",
+      "syllabus": [
+        "3.1",
+        "3.2"
+      ],
+      "skills": [
+        "SL3.1.volume-solids",
+        "SL3.2.right-angle"
+      ],
+      "unknowns": [
+        {
+          "id": "recover-and-test-two-folded-profiles",
+          "asked": "recover both folded profiles and apply physical limits",
+          "level": 5,
+          "reps": [
+            "diagram"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "diagram"
+        }
+      ]
+    }
+  ]
+}
