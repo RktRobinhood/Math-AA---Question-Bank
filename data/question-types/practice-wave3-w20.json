@@ -1,0 +1,41 @@
+{
+  "about": "Original Wave 3 AA HL polynomial-factor and discriminant Challenge.",
+  "types": [
+    {
+      "id": "t2-wave3-certify-cubic-zeros",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Certify a cubic\u2019s roots from two equal readings",
+      "syllabus": [
+        "2.12",
+        "2.7"
+      ],
+      "skills": [
+        "AHL2.12.factor-theorem",
+        "AHL2.12.root-property",
+        "SL2.7.discriminant",
+        "SL2.7.inequality"
+      ],
+      "unknowns": [
+        {
+          "id": "certify-positive-zeros-from-unreliable-readings",
+          "asked": "Certify real zeros under uncertainty in shared readings",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
