@@ -1,0 +1,41 @@
+{
+  "about": "Original Wave 3 AI SL and HL modelling-and-bounds Challenge.",
+  "types": [
+    {
+      "id": "t2-wave3-offset-proof-test",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Choose readings that can distinguish two models",
+      "syllabus": [
+        "2.5",
+        "1.6"
+      ],
+      "skills": [
+        "AI-SL2.5.exponential-model",
+        "AI-SL1.6.bounds-of-calculation",
+        "AI-SL1.6.write-bounds"
+      ],
+      "unknowns": [
+        {
+          "id": "design-pair-to-identify-a-model-under-error",
+          "asked": "Design a pair of readings that can distinguish models",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
