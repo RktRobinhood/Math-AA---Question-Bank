@@ -1,0 +1,76 @@
+{
+  "about": "Original current-syllabus AA and AI Standard Level Wave 3 Challenge questions.",
+  "types": [
+    {
+      "id": "t4-wave3-opposing-batch-payoffs",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Choose a batch size for two competing payout rules",
+      "syllabus": [
+        "4.7",
+        "4.6"
+      ],
+      "skills": [
+        "SL4.7.expected-value",
+        "SL4.6.tree"
+      ],
+      "unknowns": [
+        {
+          "id": "compare-competing-payoffs",
+          "asked": "Choose a batch size for two competing payout rules",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    },
+    {
+      "id": "t3-wave3-segment-panel-envelope",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl",
+        "aa-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Choose a circular panel that fits its frame",
+      "syllabus": [
+        "3.4",
+        "3.2"
+      ],
+      "skills": [
+        "SL3.4.sector-area",
+        "SL3.4.arc-length",
+        "SL3.2.right-side"
+      ],
+      "unknowns": [
+        {
+          "id": "compare-circular-panel-fit",
+          "asked": "Choose a circular panel that fits its frame",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
