@@ -1,0 +1,40 @@
+{
+  "about": "Original Wave 3 AI HL solid-of-revolution Challenge.",
+  "types": [
+    {
+      "id": "t5-wave3-same-volume-profiles",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Distinguish two profiles with the same volume",
+      "syllabus": [
+        "5.12",
+        "5.11"
+      ],
+      "skills": [
+        "AI-AHL5.12.volume-x-axis",
+        "AI-AHL5.11.exact-definite-integral",
+        "AI-AHL5.11.rewrite-integrand"
+      ],
+      "unknowns": [
+        {
+          "id": "use-volume-and-radius-to-distinguish-profiles",
+          "asked": "Use volume and minimum radius to distinguish two profiles",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}

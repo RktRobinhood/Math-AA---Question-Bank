@@ -1,0 +1,38 @@
+{
+  "about": "Original Wave 3 AI HL directed graph and adjacency matrix Challenge.",
+  "types": [
+    {
+      "id": "t3-wave3-hidden-walk-measurement",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Find the one walk count that reveals a hidden link",
+      "syllabus": [
+        "3.15"
+      ],
+      "skills": [
+        "AI-AHL3.15.write-adjacency-matrix",
+        "AI-AHL3.15.count-walks"
+      ],
+      "unknowns": [
+        {
+          "id": "choose-a-diagnostic-walk-measurement",
+          "asked": "Choose the first useful walk measurement",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
