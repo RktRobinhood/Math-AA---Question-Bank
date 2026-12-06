@@ -1,0 +1,76 @@
+{
+  "about": "Original Wave 3 Challenge families with multiple reasoning forms, from reviewed inventory #319.",
+  "types": [
+    {
+      "id": "t4-wave3-frequency-audit",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Recover feasible frequency tables",
+      "syllabus": [
+        "4.3"
+      ],
+      "skills": [
+        "SL4.3.mean-median-mode",
+        "SL4.3.mean-totals"
+      ],
+      "unknowns": [
+        {
+          "id": "recover-sharp-count-bounds-from-mean-and-median",
+          "asked": "recover the feasible bounds from a summary and decide what it proves",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    },
+    {
+      "id": "t5-wave3-compare-two-peaks",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl",
+        "aa-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Signed accumulation between two extrema",
+      "syllabus": [
+        "5.8",
+        "5.11"
+      ],
+      "skills": [
+        "SL5.8.closed-interval-extremes",
+        "SL5.8.classify-stationary-points",
+        "SL5.11.evaluate-definite",
+        "SL5.11.unknown-limit-or-parameter"
+      ],
+      "unknowns": [
+        {
+          "id": "compare-peaks-with-signed-accumulation",
+          "asked": "use integrals to compare two possible global maxima and evaluate the evidence",
+          "level": 5,
+          "reps": [
+            "equation"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "equation"
+        }
+      ]
+    }
+  ]
+}
