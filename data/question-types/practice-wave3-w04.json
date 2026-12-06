@@ -1,0 +1,42 @@
+{
+  "about": "Original Wave 3 AI HL numerical-model validation challenge.",
+  "types": [
+    {
+      "id": "t5-wave3-choose-euler-steps",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Choose an Euler step count for a decaying signal",
+      "syllabus": [
+        "5.16",
+        "5.14"
+      ],
+      "skills": [
+        "AI-AHL5.16.single-equation",
+        "AI-AHL5.16.accuracy",
+        "AI-AHL5.16.compare-values",
+        "AI-AHL5.14.separate-variables",
+        "AI-AHL5.14.particular-solution"
+      ],
+      "unknowns": [
+        {
+          "id": "choose-physical-step-count",
+          "asked": "Choose and justify a numerical step count",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
