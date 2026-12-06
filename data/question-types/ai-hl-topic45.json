@@ -496,11 +496,26 @@
      "id": "p-value",
      "asked": "A one-tailed binomial test for a proportion",
      "level": 2
+    },
+    {
+     "id": "compare-a-directional-proportion-and-severity-association",
+     "asked": "choose the two tests and decide what merging the wait categories conceals",
+     "level": 5,
+     "reps": [
+      "table"
+     ],
+     "skills": [
+      "AI-AHL4.18.proportion-test",
+      "AI-SL4.11.chi-squared-independence"
+     ]
     }
    ],
    "representations": [
     {
      "rep": "words"
+    },
+    {
+     "rep": "table"
     }
    ]
   },

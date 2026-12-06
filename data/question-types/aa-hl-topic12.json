@@ -1139,6 +1139,17 @@
       "AHL2.13.range-rational",
       "AHL2.13.horizontal-asymptote"
      ]
+    },
+    {
+     "id": "classify-range-through-a-reciprocal-coefficient",
+     "asked": "recover the reciprocal coefficient and determine how the range changes with its sign",
+     "level": 5,
+     "reps": [
+      "equation"
+     ],
+     "skills": [
+      "AHL2.13.range-rational"
+     ]
     }
    ],
    "constraints": [
