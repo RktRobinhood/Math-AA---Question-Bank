@@ -567,7 +567,7 @@
      "level": 4,
      "reps": ["table"],
      "skills": ["AI-AHL4.18.critical-region", "AI-AHL4.18.error-probability", "AI-AHL4.18.proportion-test"]
-    }
+    },{"id":"extra-trial-only-when-the-decision-is-open","asked":"Preserve a binomial rejection rule while taking an extra reading only when it changes the decision","level":5,"reps":["words"],"skills":["AI-AHL4.18.critical-region","AI-AHL4.18.error-probability","AI-AHL4.18.proportion-test"]}
    ],
    "representations": [
     {
