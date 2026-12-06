@@ -637,21 +637,32 @@
     state.change = { text: [rankText, C.learner.explain(change)].filter(Boolean).join(' '), kind: change ? change.kind : '', saved: ok };
   }
 
+  function answerHint(message, first, invalid = false) {
+    state.hint = message;
+    render();
+    const part = practiceContent.querySelectorAll('.qcard .ppart')[state.question.parts.indexOf(first)];
+    const field = part?.querySelector('input, button[role="radio"]');
+    field?.setAttribute('aria-describedby', 'practice-answer-hint');
+    if (invalid) field?.setAttribute('aria-invalid', 'true');
+    field?.focus();
+  }
+
   function check() {
     const q = state.question;
-    const missing = q.parts.filter(p => p.answer.kind !== 'self' && (state.responses[p.label] === undefined || state.responses[p.label] === ''));
+    const answered = q.parts.filter(p => p.answer.kind !== 'self');
+    const missing = answered.filter(p => state.responses[p.label] === undefined || String(state.responses[p.label]).trim() === '');
     if (missing.length) {
-      state.hint = `Answer part${missing.length === 1 ? '' : 's'} ${missing.map(p => `(${p.label})`).join(', ')} first, or try your best answer.`;
-      render();
-      const part = practiceContent.querySelectorAll('.qcard .ppart')[q.parts.indexOf(missing[0])];
-      const field = part?.querySelector('input, button[role="radio"]');
-      field?.setAttribute('aria-describedby', 'practice-answer-hint');
-      field?.focus();
+      answerHint('Answer part' + (missing.length === 1 ? '' : 's') + ' ' + missing.map(p => '(' + p.label + ')').join(', ') + ' first, or skip this question.', missing[0]);
+      return;
+    }
+    const marks = Object.fromEntries(answered.map(p => [p.label, E.mark(q, p.label, state.responses[p.label])]));
+    const invalid = answered.filter(p => marks[p.label].invalid);
+    if (invalid.length) {
+      answerHint('Check the format for part' + (invalid.length === 1 ? '' : 's') + ' ' + invalid.map(p => '(' + p.label + ')').join(', ') + '. Leave out units, or skip this question.', invalid[0], true);
       return;
     }
     state.hint = '';
-    state.results = {};
-    for (const p of q.parts) if (p.answer.kind !== 'self') state.results[p.label] = E.mark(q, p.label, state.responses[p.label]);
+    state.results = marks;
     state.selfLeft = q.parts.filter(p => p.answer.kind === 'self').length;
     if (!state.selfLeft) finish(Object.values(state.results).every(r => r.correct), false);
     render();
@@ -806,6 +817,7 @@
           h('li', { text: 'Press Enter to check.' }))) : null,
       settled && state.change && state.change.text ? h('div', { class: 'verdict info' }, mx(state.change.text)) : null,
       settled && state.change && state.change.saved === false ? h('div', { class: 'verdict no', text: 'This browser would not save your progress (private window or full storage).' }) : null,
+      state.results && state.selfLeft ? h('div', { class: 'next-row' }, h('button', { class: 'link', type: 'button', text: 'Skip', onclick: nextQuestion })) : null,
       settled ? afterBar() : null);
   }
 
@@ -837,7 +849,8 @@
       state.showMs && !answered ? h('div', { class: 'next-row' },
         h('span', { class: 'muted', style: 'align-self:center', text: 'Mark your work:' }),
         h('button', { class: 'btn', type: 'button', text: 'I got it right', title: 'Full marks, or close to it', onclick: () => verdict(true) }),
-        h('button', { class: 'btn ghost', type: 'button', text: 'Not yet', onclick: () => verdict(false) })) : null,
+        h('button', { class: 'btn ghost', type: 'button', text: 'Not yet', onclick: () => verdict(false) }),
+        h('button', { class: 'link', type: 'button', text: 'Skip', onclick: nextQuestion })) : null,
       answered && state.change && state.change.text ? h('div', { class: 'verdict info' }, mx(state.change.text)) : null,
       answered ? h('div', { class: 'next-row' }, h('button', { class: 'btn', type: 'button', text: 'Next question →', onclick: nextQuestion }),
         h('a', { class: 'btn ghost', href: `${base}questions/${item.questionId}/`, target: '_blank', rel: 'noopener', text: 'Open the question page' })) : null);
