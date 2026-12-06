@@ -40,7 +40,7 @@
       const ruleOptions = [
         O("plus", "Only the positive-gradient rule works for at least one requested input.", "Check which side of the quadratic vertex the requested inputs are on."),
         O("minus", "Only the negative-gradient rule works for at least one requested input.", "Check the sign of the allowed sensor inputs relative to the vertex."),
-        O("cross", "Both rules work on part of the window, but neither works on the whole window.", "The permitted band is on just one side of the outer vertex."),
+        O("cross", "Both rules work on part of the window, but neither works on the whole interval.", "The permitted band is on just one side of the outer vertex."),
         O("none", "Neither rule works for any requested input.", "Check the input closest to the bounding edge as well as the far edge."),
       ];
       // Crossing windows must reach the band on both sides. Enlarge one or both halves
@@ -57,10 +57,10 @@
             P(T`Find $g(${v})$.`, 2, ans.int(c), derivation[1]),
             P("Which statement is true of the two rules under the current operating limits?", 3, keys(rng, ruleOptions, "cross"),
               T`At $x=${v}$, both rules return $${c}$, which the current band excludes. Each rule moves into the band on a different side of $x=${v}$. The window reaches that band on both sides, so each works somewhere but neither works everywhere.`),
-            P(T`The band is replaced by $${c}-D\le g(x)\le ${c}+D$. Find the smallest $D$ that lets either rule run throughout the requested window.`, 3, ans.int(radius),
+            P(T`The band is replaced by $${c}-D\le g(x)\le ${c}+D$. Find the smallest $D$ that lets either rule run throughout the requested interval.`, 3, ans.int(radius),
               T`The deviation from $${c}$ is $${k}|${offset}|$ for either rule.`,
               T`The farthest requested input has distance $${Math.max(a, b)}$ from the vertex, so $D=${radius}$.`),
-            P("With that smallest band, find the maximum recorded output over the requested window.", 3, ans.int(yMax),
+            P("With that smallest band, find the maximum recorded output over the requested interval.", 3, ans.int(yMax),
               T`The squared deviation is greatest at the farthest endpoint, giving $${radius}^{2}=${fmt.num(yMax)}$.`),
           ],
         };
