@@ -54,6 +54,7 @@ const core={
  [48,"The chance is about 0.775 under the normal approximation. In Try, decide whether your model is exact or approximate.","P(78 < X̄ < 83) ≈ 0.775"]],
  keys:[[19,"menu"],[20.3,"5"],[21.5,"5"],[22.6,"2"],[25,"7"],[26,"8"],[27,"tab"],[29,"8"],[30,"3"],[31,"tab"],[34,"8"],[35,"0"],[36.4,"tab"],[38,"2"],[43,"enter"],[45,"enter"]]
 };
+if(typeof location==="undefined"||typeof URLSearchParams==="undefined")return core;
 const options=new URLSearchParams(location.search);
 if(options.get("mode")!=="try"||options.get("case")!=="difference")return core;
 const sigma=Math.sqrt(12**2+10**2), difference={mean:30,sd:sigma,lower:45,upper:"∞"};
