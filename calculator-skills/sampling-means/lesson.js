@@ -49,6 +49,12 @@ function inputs(spec,host,prefix,blank=false){
  }
 }
 inputs(C.input,$("data-fields"),"input-");inputs(C.answers,$("answer-fields"),"answer-",true);
+if(C.input.length===0)shown("edit-details",false);
+const caseLink=$("case-switch");
+caseLink.href=C.preset==="difference"?"?course=ai-hl&mode=try":"?course=ai-hl&mode=try&case=difference";
+caseLink.textContent=C.preset==="difference"?"Try a sample mean":"Try a difference of two normal variables";
+if(C.preset==="difference")$("assessment").textContent="Use Normal Cdf on the handheld. Give numerical answers to at least three significant figures.";
+
 function fillInputs(){for(const [k] of C.input)$("input-"+k).value=Array.isArray(problem[k])?problem[k].join(", "):problem[k];}
 fillInputs();
 const menuList=s=>C.id==="CT43"&&s.menu===1&&s.branch==="stats"?["1: Stat Calculations","2: Stat Results","3: List Math","4: List Operations","5: Distributions"]:C.menu[s.menu];
