@@ -1,7 +1,7 @@
 /* Each plane patch, normal, and shared line is constructed in 3-D before projection. */
 (() => {
  'use strict';
- const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal','line-plane-angle-shadow','line-plane-angle-component']);
+ const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal','line-plane-angle-shadow','line-plane-angle-component','plane-angle-hinge','plane-angle-normals','plane-angle-worked','plane-angle-orthogonal']);
  const blue='#356c84',amber='#a55c19',purple='#6f5495',muted='#706968';
  const scale=(a,k)=>a.map(n=>n*k),add=(a,b)=>a.map((n,i)=>n+b[i]);
  const unit=a=>scale(a,1/Math.hypot(...a));
@@ -56,6 +56,47 @@
    if(component){
     text(8.3,'‖d‖',[113,59],amber);
     text(10.4,'⊥',[166,67],purple);
+   }
+  }else if(type.startsWith('plane-angle-')){
+   // An undistorted section perpendicular to the hinge. Both traces meet at S.
+   const S=[108,73], p=([x,y])=>[S[0]+x,S[1]-y], d=Math.SQRT1_2;
+   const hook=type.endsWith('hinge'), right=type.endsWith('orthogonal'), worked=type.endsWith('worked');
+   const a=right?[d,-d]:[1,0], b=worked?[d,-d]:[d,d];
+   const na=right?[d,d]:[0,1], nb=worked?[d,d]:[-d,d];
+   const end=(v,k)=>p(v.map(x=>x*k));
+   const stroke=(v,lo,hi,c,t,len,id,w)=>write(t,len,shape(path(end(v,lo),end(v,hi)),c,id,w));
+   stroke(a,hook?0:-65,right?62:76,blue,1,3,'plane-angle-trace-a',hook?4:2.4);
+   stroke(b,hook?0:right?-39:-51,hook?68:right?45:53,amber,4.2,3,'plane-angle-trace-b',hook?4:2.4);
+   point(4.5,S,muted,'plane-angle-hinge-point',hook?4:2.4);
+   if(hook){
+    write(7.5,2,shape(path(p([4,-4]),p([75,-4]),p([87,-1])),blue,'plane-angle-keyboard-base',1.8));
+    stroke(b,5,62,purple,7.8,2,'plane-angle-lid-inner',1.2);
+   }
+   if(!hook&&!right){
+    const norm=(vec,t,c,id,label,dx,dy)=>{
+     const E=end(vec,47),P=end(vec,40),off=[-vec[1]*3,-vec[0]*3];
+     write(t,2,shape(path(S,E),c,id,2));
+     write(t+2,.65,shape(path([P[0]+off[0],P[1]+off[1]],E,[P[0]-off[0],P[1]-off[1]]),c,id+'-head',1.8));
+     text(t+2.7,label,[E[0]+dx,E[1]+dy],c);
+    };
+    norm(na,7.5,blue,'plane-angle-normal-a','n₁',-10,-4);
+    norm(nb,10.5,amber,'plane-angle-normal-b','n₂',worked?11:-10,-5);
+    const square=(u,v,t,c,id)=>{const a=scale(u,7),b=scale(v,7);write(t,.75,shape(path(p(a),p(add(a,b)),p(b)),c,id,1));};
+    square(a,na,12.7,blue,'plane-angle-square-a');
+    square(worked?scale(b,-1):b,nb,13.55,amber,'plane-angle-square-b');
+   }
+   if(right){
+    const A=scale(a,13),B=scale(b,13);
+    write(8,2,shape(path(p(A),p(add(A,B)),p(B)),purple,'plane-angle-orthogonal-box',2));
+    text(10.3,'90°',[148,77],purple);
+   }else{
+    const arcStart=hook?0:worked?Math.PI/4:Math.PI/2;
+    const arcEnd=arcStart+Math.PI/4;
+    const radius=hook?26:24;
+    const points=Array.from({length:15},(_,i)=>{const t=arcStart+(arcEnd-arcStart)*i/14;return p([radius*Math.cos(t),radius*Math.sin(t)]);});
+    write(hook?10:14.5,1.5,shape(path(...points),purple,'plane-angle-arc',1.8));
+    const middle=(arcStart+arcEnd)/2;
+    text(hook?12:16.15,'θ',p([(radius+11)*Math.cos(middle),(radius+9)*Math.sin(middle)]),purple);
    }
   }else if(type==='line-plane-cases'){
    for(const [i,t,x,dy] of [[0,18,40,0],[1,25,110,1],[2,32,180,2]]){
