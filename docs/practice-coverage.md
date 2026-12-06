@@ -7,7 +7,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
 | AA SL | 51 | 51 | 0 | 0 | 616 |
-| AA HL | 83 | 83 | 0 | 0 | 868 |
+| AA HL | 83 | 83 | 0 | 0 | 870 |
 | AI SL | 39 | 39 | 0 | 0 | 452 |
 | AI HL | 78 | 78 | 0 | 0 | 770 |
 
@@ -82,10 +82,10 @@ Generators per level: level 0: 23, level 1: 85, level 2: 173, level 3: 191, leve
 
 ## AA HL
 
-868 generators over 449 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+870 generators over 449 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 1.13 Modulus-argument and Euler forms of complex numbers (5 ways, 1 type); 4.13 Bayes' theorem (5 ways, 2 types); 1.15 Proof by induction, by contradiction and by counterexample (6 ways, 2 types); 1.16 Systems of linear equations in up to three unknowns (6 ways, 2 types); 3.16 The vector product (6 ways, 2 types); 1.11 Partial fractions (6 ways, 3 types); 3.11 Relationships between trigonometric functions and the symmetry of their graphs (6 ways, 3 types); 3.15 Coincident, parallel, intersecting and skew lines (6 ways, 3 types).
+**Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 1.13 Modulus-argument and Euler forms of complex numbers (5 ways, 1 type); 4.13 Bayes' theorem (5 ways, 2 types); 1.15 Proof by induction, by contradiction and by counterexample (6 ways, 2 types); 1.16 Systems of linear equations in up to three unknowns (6 ways, 2 types); 3.16 The vector product (6 ways, 2 types); 3.11 Relationships between trigonometric functions and the symmetry of their graphs (6 ways, 3 types); 3.15 Coincident, parallel, intersecting and skew lines (6 ways, 3 types); 3.17 Vector and Cartesian equations of a plane (6 ways, 3 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -99,7 +99,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 1.8 Sum of infinite geometric sequences | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 6 | 12 | 14 | 10 | no |
 | 1.9 Binomial theorem | yes | yes | 2 of 2 | 1, 2, 3, 4 | 7 | 11 | 11 | 17 | no |
 | 1.10 Counting principles and the binomial theorem for rational indices | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 7 | 7 | 28 | no |
-| 1.11 Partial fractions | yes | no | 0 of 0 | 0, 1, 2, 3, 4 | 3 | 6 | 7 | 11 | no |
+| 1.11 Partial fractions | yes | no | 0 of 0 | 0, 1, 2, 3, 4 | 3 | 7 | 8 | 11 | no |
 | 1.12 Complex numbers in Cartesian form and the complex plane | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 8 | 8 | 29 | no |
 | 1.13 Modulus-argument and Euler forms of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4 | 1 | 5 | 5 | 18 | no |
 | 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 7 | 7 | 24 | no |
@@ -168,12 +168,12 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.13 Limits by l'Hôpital's rule or Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 8 | 8 | 19 | no |
 | 5.14 Implicit differentiation, related rates of change and optimisation | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 9 | 9 | 26 | no |
 | 5.15 Further standard derivatives and integrals | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 7 | 7 | 30 | no |
-| 5.16 Integration by substitution and by parts | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 9 | 9 | 12 | no |
+| 5.16 Integration by substitution and by parts | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 10 | 10 | 12 | no |
 | 5.17 Areas against the y-axis and volumes of revolution | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 9 | 10 | 17 | no |
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 14 | 14 | 27 | no |
 | 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 9 | 9 | 17 | no |
 
-Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 285, level 4: 176, level 5: 18.
+Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 287, level 4: 176, level 5: 18.
 
 ## AI SL
 

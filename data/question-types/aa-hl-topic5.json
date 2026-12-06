@@ -773,6 +773,13 @@
    ],
    "unknowns": [
     {
+     "id": "quadratic-substitution-to-linear-partial-fractions",
+     "asked": "change the limits under u=x squared, then integrate after exposing two distinct linear factors",
+     "level": 3,
+     "reps": ["equation"],
+     "skills": ["AHL5.16.given-substitution", "AHL5.16.change-limits", "AHL5.15.partial-fraction-integral", "AHL1.11.distinct-linear-factors"]
+    },
+    {
      "id": "new-limits",
      "asked": "change the limits of an integral under a substitution",
      "level": 1,
