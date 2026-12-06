@@ -1,7 +1,7 @@
 /* Each plane patch, normal, and shared line is constructed in 3-D before projection. */
 (() => {
  'use strict';
- const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal','line-plane-angle-shadow','line-plane-angle-component','plane-angle-hinge','plane-angle-normals','plane-angle-worked','plane-angle-orthogonal','plane-seam-hook','plane-seam-point','plane-seam-direction']);
+ const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal','line-plane-angle-shadow','line-plane-angle-component','plane-angle-hinge','plane-angle-normals','plane-angle-worked','plane-angle-orthogonal','plane-seam-hook','plane-seam-point','plane-seam-direction','three-planes-hook','three-planes-point','three-planes-line','three-planes-miss']);
  const blue='#356c84',amber='#a55c19',purple='#6f5495',muted='#706968';
  const scale=(a,k)=>a.map(n=>n*k),add=(a,b)=>a.map((n,i)=>n+b[i]);
  const unit=a=>scale(a,1/Math.hypot(...a));
@@ -39,7 +39,30 @@
    write(t+len,.65,shape(path(tip(1),end,tip(-1)),c,id+'-head',2));
   };
   const O=[0,0,0];
-  if(type.startsWith('plane-seam-')){
+  if(type.startsWith('three-planes-')){
+   // All vectors are actual offsets from (-1,2,5); keep G25's projection.
+   const D=[3,1,-5],U=[-11,8,-5],V=[4,13,5],N=[3,1,2],teal='#287969';
+   const p=([x,y,z])=>[110+10*(x+.4*y),62+9.3*(-.2*x+.35*y+.45*z)];
+   const miss=type.endsWith('miss'),common=type.endsWith('line'),hook=type.endsWith('hook');
+   plane(p,scale(D,1.35),scale(U,.27),blue,.3,2.7,'three-plane-a');
+   plane(p,scale(D,1.35),scale(V,.27),amber,3.05,2.5,'three-plane-b');
+   if(common||miss){
+    // Plane normal N: N·D=N·(-1,3,0)=0. A half-normal shift adds 7 to N·r.
+    const C=miss?scale(N,.5):O;
+    plane(o=>p(add(C,o)),scale(D,1.25),[-1.65,4.95,0],teal,7.8,2.4,'three-plane-c');
+   }else{
+    // At P+D the y-coordinate is 3. Both patch directions fix y.
+    plane(o=>p(add(D,o)),[4,0,0],[0,0,3.8],teal,7.8,2.4,'three-plane-c');
+   }
+   const A=p(scale(D,-1.35)),B=p(scale(D,1.35));
+   write(5.55,2.05,shape(path(A,B),purple,'three-seam',2.2));
+   if(common)write(10.3,1.65,shape(path(A,B),teal,'three-common-line',3.1));
+   else if(!miss&&!hook){
+    const P=p(D);
+    point(10.5,P,teal,'three-common-point',3.5);
+    text(10.75,'P',[P[0]+7,P[1]-8],teal);
+   }
+  }else if(type.startsWith('plane-seam-')){
    // Offsets from P in the two actual worked planes, projected together.
    const D=[3,1,-5],U=[-11,8,-5],V=[4,13,5];
    const p=([x,y,z])=>[110+10*(x+.4*y),62+9.3*(-.2*x+.35*y+.45*z)];
