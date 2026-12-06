@@ -915,6 +915,19 @@
      "skills": [
       "AHL5.16.cyclic-parts"
      ]
+    },
+    {
+     "id": "choose-a-coefficient-to-cancel-the-logarithmic-term",
+     "asked": "choose the coefficient cancelling the logarithm and recognize the matching product derivative",
+     "level": 5,
+     "reps": [
+      "equation"
+     ],
+     "skills": [
+      "AHL5.16.by-parts",
+      "AHL5.15.inverse-trig-derivatives",
+      "AHL5.15.standard-integrals"
+     ]
     }
    ],
    "constraints": [
