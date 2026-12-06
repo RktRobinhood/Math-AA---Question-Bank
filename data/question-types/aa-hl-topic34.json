@@ -119,7 +119,7 @@
           "asked": "a new coordinate of the common point and the plane offset for a desired coordinate",
           "level": 3
         },
-        { "id": "between-parallel-planes", "asked": "the middle plane and two different distances to it", "level": 3 } ],
+        { "id": "between-parallel-planes", "asked": "the middle plane and two different distances to it", "level": 3 },{"id":"use-line-angle-to-check-a-forward-ray-and-bounded-panel","asked":"recover a signed ray direction from an angle and decide whether the forward intersection lands on a bounded panel","level":5,"reps":["equation"],"skills":["AHL3.18.line-meets-plane","AHL3.18.angle-line-plane"]} ],
       "representations": [ { "rep": "equation" } ],
       "situation": "line-plane",
       "misconceptions": [ { "text": "Giving the angle between the line and the normal as the angle with the plane" }, { "text": "Stopping at the foot of the perpendicular for a reflection" }, { "text": "Giving the obtuse angle between two planes" } ] },
