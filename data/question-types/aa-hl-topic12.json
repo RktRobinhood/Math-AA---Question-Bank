@@ -113,6 +113,13 @@
    ],
    "unknowns": [
     {
+     "id": "transport-decomposition-through-affine-input",
+     "asked": "rewrite an existing decomposition under a non-unit affine input, with monic denominators and sorted excluded values",
+     "level": 3,
+     "reps": ["equation"],
+     "skills": ["AHL1.11.distinct-linear-factors", "AHL1.11.cover-up-or-compare"]
+    },
+    {
      "id": "one-constant",
      "asked": "Find one constant of a partial fraction split",
      "level": 1,
