@@ -12,7 +12,7 @@ function sample(d){
  if(population!=="normal"&&n<=30)return "For this unknown-shape CLT exercise, use n > 30. That is the IB exam convention, not a universal guarantee.";
  return "";
 }
-return {
+const core={
  id:"CT43",name:"Sampling means and the CLT",app:"Calculator",duration:54,title:"Normal Cdf",
  intro:"Use the spread of sample means, not the spread of individual values.",
  demo:{mean:80,sd:12,n:36,lower:78,upper:83,population:"skew"},
@@ -53,5 +53,26 @@ return {
  [42,"Enter inserts the command, then Enter again evaluates it.","normCdf(78,83,80,2)"],
  [48,"The chance is about 0.775 under the normal approximation. In Try, decide whether your model is exact or approximate.","P(78 < X̄ < 83) ≈ 0.775"]],
  keys:[[19,"menu"],[20.3,"5"],[21.5,"5"],[22.6,"2"],[25,"7"],[26,"8"],[27,"tab"],[29,"8"],[30,"3"],[31,"tab"],[34,"8"],[35,"0"],[36.4,"tab"],[38,"2"],[43,"enter"],[45,"enter"]]
+};
+const options=new URLSearchParams(location.search);
+if(options.get("mode")!=="try"||options.get("case")!=="difference")return core;
+const sigma=Math.sqrt(12**2+10**2), difference={mean:30,sd:sigma,lower:45,upper:"∞"};
+return {
+ ...core,
+ preset:"difference",
+ assigned:difference,
+ input:[],
+ answers:[["se","Standard deviation of the difference"],["p","Probability"]],
+ task:()=> "Orange mass and apple mass are independent and normally distributed. Their means are 180 g and 150 g, and their standard deviations are 12 g and 10 g. What is the probability that the orange is more than 45 g heavier than the apple?",
+ validate:()=>"",
+ grade(d,r,a,match){
+  if(r.lower!==d.lower||r.upper!==Infinity)return "Check the tail. ‘More than 45 g’ needs 45 as the lower bound and no finite upper limit.";
+  if(r.mean!==d.mean)return "Subtract the means in the order orange minus apple.";
+  if(!match(String(r.sd),d.sd)||!match(a.se,d.sd))return "Add the variances, then take the square root. Do not subtract the standard deviations or enter the variance in the σ box.";
+  const p=normal.normalMass({lower:d.lower,upper:Infinity,mean:d.mean,sd:d.sd});
+  if(!match(a.p,p)&&!match(a.p,r.p))return "Use the upper-tail result from the handheld.";
+  return "";
+ },
+ success:"Correct. Subtract the means, add the variances, and enter the square root of that sum as σ."
 };
 })();
