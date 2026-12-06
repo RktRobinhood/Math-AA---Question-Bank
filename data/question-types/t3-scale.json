@@ -620,11 +620,21 @@
           "id": "solve",
           "asked": "find the opening and volume of a folded sector",
           "level": 4
+        },
+        {
+          "id": "compare-card-and-capacity-across-two-sector-patterns",
+          "asked": "compare two folded sector patterns under card and capacity constraints",
+          "level": 5,
+          "reps": ["table"]
         }
       ],
       "representations": [
         {
           "rep": "words"
+        },
+        {
+          "rep": "table",
+          "how": "Each pattern has the same slant height and a specified sector angle."
         }
       ]
     },
