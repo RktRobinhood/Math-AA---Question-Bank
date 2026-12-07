@@ -1,0 +1,41 @@
+{
+  "about": "Original Wave 5 Challenge: interpreting changing stationary points from concavity",
+  "types": [
+    {
+      "id": "t5-cw5-gradient-shift-inflexion",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "When a turning point becomes a stationary point of inflexion",
+      "syllabus": [
+        "5.7",
+        "5.8"
+      ],
+      "skills": [
+        "SL5.7.find-second-derivative",
+        "SL5.7.concavity",
+        "SL5.8.classify-stationary-points",
+        "SL5.8.points-of-inflexion"
+      ],
+      "unknowns": [
+        {
+          "id": "use-concavity-to-audit-changing-stationary-points",
+          "asked": "Find when a family changes its number and type of stationary points using concavity and gradient values",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
