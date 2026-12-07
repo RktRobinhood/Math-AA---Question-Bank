@@ -19,6 +19,9 @@ export default {
     T.require(same(legIn.from,[h,2])&&same(legIn.to,[intercept(sample,4),4])&&same(legOut.from,legIn.to)&&same(legOut.to,[sample,1]),"illustrated ray runs A to mirror hit to B");
     T.require(same(extension.from,legIn.to)&&same(extension.to,[sample,7])&&extension.dashed&&within(legIn.to[0],[q.graph.shapes[0].from[0],q.graph.shapes[0].to[0]]),"construction extends to reflected target and hits the drawn segment");
 
+    const [mirrorLine,perpendicular,square]=q.graph.shapes.slice(5,8);
+    T.require(mirrorLine.dashed&&mirrorLine.from[1]===4&&mirrorLine.to[1]===4&&perpendicular.dashed&&same(perpendicular.from,[sample,1])&&same(perpendicular.to,[sample,7]),"extended horizontal mirror line and perpendicular reflected target");
+    T.require(square.right&&square.label==="90°"&&same(square.at,[sample,4])&&square.from[1]===4&&square.to[0]===sample,"the right-angle mark is at the perpendicular construction, not the reflected ray");
     const classify=d=>{
       const lo=d-e,hi=d+e;
       const cuts=[lo,...bands.flat().filter(x=>x>lo&&x<hi),hi].sort((a,b)=>a-b);
