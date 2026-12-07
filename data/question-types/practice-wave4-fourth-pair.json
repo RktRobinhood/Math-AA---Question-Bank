@@ -1,0 +1,72 @@
+{
+  "about": "Original Wave 4 Higher Level Challenges.",
+  "types": [
+    {
+      "id": "t5-cw4-euler-true-equilibrium",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "When Euler reaches equilibrium too soon",
+      "syllabus": [
+        "5.18"
+      ],
+      "skills": [
+        "AHL5.18.eulers-method",
+        "AHL5.18.separable"
+      ],
+      "unknowns": [
+        {
+          "id": "prevent-a-false-equilibrium-under-euler",
+          "asked": "Verify the exact approach to equilibrium and determine which Euler step counts preserve it",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    },
+    {
+      "id": "t4-cw4-markov-stay-in-band",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "When a Markov chain enters a band for good",
+      "syllabus": [
+        "4.19"
+      ],
+      "skills": [
+        "AI-AHL4.19.n-step",
+        "AI-AHL4.19.steady-state",
+        "AI-AHL4.19.interpret-model"
+      ],
+      "unknowns": [
+        {
+          "id": "distinguish-first-entry-from-permanent-band-entry",
+          "asked": "Compare first and permanent accepted Markov-chain reports",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
