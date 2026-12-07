@@ -30,7 +30,7 @@ The engine is plain JavaScript with no DOM access, no `Math.random()` and no net
 ## Practice authoring: make the setup clear
 
 - At every level, match difficulty to the mathematical decision, not to the wording. Use plain English, consistent terms and direct verbs. Define each variable where it enters, state what the student must find, and state what counts, including endpoints, constraints or rounding. Assume no knowledge of the context beyond what the question states.
-- If the context introduces an unfamiliar rule, show one small, labelled example with different data from the marked task. Define the rule; do not make students infer physics, jargon or an unstated convention.
+- If the context introduces an unfamiliar rule, show one small, labelled example with different data from the marked task. Define the rule; do not make students infer physics, jargon or an unstated convention. If a Challenge uses a familiar syllabus method in a new setting, put any essential definition in the prompt so it works on screen and in print. Keep genuine beyond-syllabus methods in separately labelled optional notes; they must not be required for marks.
 - In a diagram, label the quantities used in the text, distinguish physical objects and actual paths from construction lines, and show directions when they matter. Check the same example on a phone and in a printed worksheet; alternative text must describe the same setup.
 - Check every distinct reasoning mode, not just another seed. Ask whether a student new to the context or learning in a second language can identify what is given and what to produce before they start calculating. Explain the unfamiliar setup without giving away the reasoning being assessed.
 
