@@ -1,0 +1,42 @@
+{
+  "about": "Original Wave 4 Standard Level Challenge.",
+  "types": [
+    {
+      "id": "t5-cw4-unknown-reporting-window",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Which reporting window fits the level record?",
+      "syllabus": [
+        "5.3",
+        "5.2",
+        "2.2"
+      ],
+      "skills": [
+        "SL5.3.unknown-coefficients",
+        "SL5.2.increasing-decreasing-intervals",
+        "SL5.2.sign-at-point",
+        "SL2.2.domain"
+      ],
+      "unknowns": [
+        {
+          "id": "recover-coefficient-from-decrease-duration",
+          "asked": "Infer a parameter from a duration under alternate observation windows",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
