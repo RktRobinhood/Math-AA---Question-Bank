@@ -613,7 +613,7 @@
   function canRepeat() {
     const { item, question } = state;
     if (!question || !item || !state.scope.has(item.unit)) return false;
-    if ((item.reason === 'synoptic' || item.level === 5) && question.syllabus.some(code => !state.scope.has(code) || narrowed(code))) return false;
+    if (item.reason === 'synoptic' && question.syllabus.some(code => !state.scope.has(code) || narrowed(code))) return false;
     const sel = narrowed(item.unit);
     if (!sel || sel.has(question.type)) return true;
     // An existing prerequisite refresher may not itself be a selectable type.
@@ -787,8 +787,10 @@
     const calculatorStatus = useCalculator && q.calculator
       ? h('span', { class: 'chip practice-calc-status-chip', text: 'Calculator allowed' })
       : calcChip(q);
+    const related = item.level === 5 && state.itemMode === 'challenge' && state.scope.size
+      ? q.syllabus.filter(code => !state.scope.has(code)) : [];
     return h('section', { class: 'block qcard', tabindex: '-1' },
-      h('div', { class: 'qmeta' }, ...q.syllabus.slice(0, 2).map(chip), settled ? h('span', { text: q.title }) : null, h('span', { class: 'sp' }),
+      h('div', { class: 'qmeta' }, ...(item.level === 5 ? q.syllabus : q.syllabus.slice(0, 2)).map(chip), settled ? h('span', { text: q.title }) : null, h('span', { class: 'sp' }),
         h('span', { class: 'chip', text: `Level ${q.level}${name ? ` · ${name}` : ''}` }),
         calculatorStatus, h('span', { class: 'mono', text: `[${q.marks}]` })),
       formulas || calculatorButton ? h('div', { class: 'practice-question-tools no-print' },
@@ -798,6 +800,7 @@
         : item.reason === 'refresh' ? h('div', { class: 'verdict info', text: `A refresher for ${item.refreshFor} ${C.byCode.get(item.refreshFor)?.title || ''}.` })
         : item.reason === 'review' ? h('div', { class: 'verdict info', text: 'A review, to check this is still secure.' })
         : item.reason === 'synoptic' ? h('div', { class: 'verdict info', text: 'Challenge: apply what you know in a harder question.' }) : null,
+      related.length ? h('p', { class: 'muted', text: 'Also practises: ' + related.map(code => C.byCode.get(code)?.title || code).join('; ') }) : null,
       q.stem ? Object.assign(mx(q.stem, 'div'), { className: 'stem' }) : null,
       q.table ? tableOf(q.table) : null,
       q.graph ? svg(q.graph) : null,

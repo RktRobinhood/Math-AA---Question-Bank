@@ -79,11 +79,23 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
   assert.equal(L.next(['not-a-code'],opts).kind,'none');
   const g = existing.find(row=>row.syllabus.length>1);
   if (g) {
-    if (!existing.some(row=>row.syllabus.length===1 && row.syllabus[0]===g.syllabus[0]))
-      assert.equal(L.next([g.syllabus[0]],opts).kind,'none');
-    const narrowing = L.typesOf(g.syllabus[0])[0];
-    if (narrowing && L.typesOf(g.syllabus[0]).length>1)
-      assert.equal(L.next(g.syllabus,{...opts,types:{[g.syllabus[0]]:[narrowing.id]}}).kind,'none');
+    for(const code of [g.syllabus[0],g.syllabus[1]]) {
+      const attempts = L.state.attempts.length;
+      assert.equal(L.luckyAvailable([code],opts),true,'single selected assessed tag has a manual pool');
+      const match = L.next([code],opts);
+      assert.equal(match.level,5);
+      assert.equal(match.unit,code,'anchor is selected even for secondary-only scope');
+      assert.ok(match.question.syllabus.includes(code));
+      assert.equal(L.state.attempts.length,attempts,'serving or skipping does not mark mastery');
+      const dice = L.pickLucky([code],{...opts,avoid:E.signature(match.question)});
+      assert.equal(dice.unit,code);
+      assert.notEqual(E.signature(dice.question),E.signature(match.question));
+    }
+    const narrowing = L.typesOf(g.syllabus[0]).find(t=>!existing.some(row=>row.type===t.id && row.syllabus.includes(g.syllabus[0])));
+    if (narrowing && L.typesOf(g.syllabus[0]).length>1) {
+      assert.equal(L.next([g.syllabus[0]],{...opts,types:{[g.syllabus[0]]:[narrowing.id]}}).kind,'none');
+      assert.equal(L.luckyAvailable([g.syllabus[0]],{...opts,types:{[g.syllabus[0]]:[narrowing.id]}}),false);
+    }
   }
   const untouched = scope.filter(code => !first.question.syllabus.includes(code));
   const snapshots = L.summary(untouched);
@@ -93,7 +105,7 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
   assert.equal(L.state.attempts.at(-1).level,5,'Challenge still logs the attempt');
   assert.ok([3,4].includes(L.pickLucky(scope,{levels:[3,4]}).level));
 }
-console.log('Challenge practice stays at level 5, in course and scope, and records stretch evidence.');
+console.log('Challenge stays at level 5 and in course, respects an active tag/type, and records stretch evidence.');
 
 
 const DAY = 86400000;
