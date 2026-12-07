@@ -1,4 +1,4 @@
-/* Original Practice Wave 5 Challenges: pooled independence and a folded tray with cutting tolerance. */
+/* Original Practice Wave 5 Challenges: independence after combining counts and a folded tray with cutting tolerance. */
 (function (root) {
   "use strict";
   const {register,ans}=root.QBEngine, T=String.raw;
@@ -28,7 +28,7 @@
         O("below","Below "+where),O("equal","Equal to "+where),O("above","Above "+where)
       ];
       return {params:{mode,n,a,b,k,A,B,lo,hi,required,j},
-        stem:T`At a school club, each student chooses whether to bring a notebook (event $A$) and whether to bring a ruler (event $B$). The table gives counts for the morning (AM) and afternoon (PM) groups. No student is in both groups. In each part, choose a student at random from the group or groups named.`,
+        stem:T`At a school club, each student chooses whether to bring a notebook (event $A$) and whether to bring a ruler (event $B$). The table gives counts for the morning (AM) and afternoon (PM) groups. No student is in both groups. When you combine the groups, add the morning and afternoon counts in each row. Choose a student at random from the group or groups named.`,
         table:{head:["Count","AM","PM"],rows:[["All students",F(n),F(n)],["Notebook",F(a),F(A)],["Ruler",F(b),F(B)],["Both",F(k),"$m$"]]},
         parts:[
           P(T`Find $\mathrm{P}(B\mid A)$ in the morning group.`,2,ans.frac(k,a),

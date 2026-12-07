@@ -38,6 +38,10 @@ for(const {course,type,scope,modes} of sides) {
     assert.equal(new Set(related.items.map(it=>JSON.stringify(signature(it)))).size,20);
   }
   const qs=Array.from({length:400},(_,i)=>E.make({course,generator:gen.id,level:5,seed:i+1}));
+  if(type==="t4-cw5-pooling-independence"){
+    assert.equal(gen.calculator[5],false);
+    assert.ok(qs.every(q=>q.stem.includes("add the morning and afternoon counts in each row")&&!/pool|t-test/i.test([q.stem,...q.parts.map(p=>p.prompt)].join(" "))));
+  }
   assert.deepEqual([...new Set(qs.map(q=>q.params.mode))].sort(),modes);
   assert.ok(new Set(qs.map(q=>JSON.stringify(q.params))).size>=70);
   for(let i=0;i<qs[0].parts.length;i++){
