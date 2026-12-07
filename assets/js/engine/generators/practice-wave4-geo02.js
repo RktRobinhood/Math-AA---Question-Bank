@@ -61,11 +61,11 @@
       const secondBand=rescan?reportBand(rng,rescan,short,long):null,mirror=rng.pick([true,false]);
       const origin=(L-u===v&&L-v===u)?two(u-1,v):two(L-u,L-v);
       return {params:{...shape,squares,same,opposite,mode,finish,band,rescan,secondBand,mirror},
-        stem:"A simple floor exhibit has boundary A–B–C–D–A. The survey measured the four boundary sides and the straight-line distance $AC$, but not which sides of line $AC$ the two remaining vertices lie on. The sketches show the two triangles separately, not their positions in the exhibit.",
+        stem:"A floor display has four corners. To trace its outline, start at A and go to B, C, D, then back to A. The table gives the four side lengths and the distance $AC$. B and D could be on the same side of line $AC$ or on opposite sides. The sketches show triangles ABC and ADC separately, before they are lined up along $AC$.",
         graph:diagram(L,u,v,H,h,mirror),
         table:{head:["Segment","Length (m)"],rows:[["$AC$",F(L)],...["AB","BC","AD","DC"].map((name,i)=>["$"+name+"$",S(squares[i])])]},
         parts:[
-          P("Drop a perpendicular from B to line $AC$, and another from D. How far along $AC$ from A is each perpendicular foot, in metres?",2,
+          P("Draw a line from B that meets $AC$ at $90^\\circ$. Do the same from D. For each meeting point, find its distance from A along $AC$, in metres?",2,
             choice(rng,[O("exact",two(u,v),"These are the projections measured from A."),
               O("swapped",two(v,u),"The two projections have been swapped."),O("origin",origin,"Measure each projection from A, using the side lengths of its own triangle.")],"exact"),
             "By the cosine rule, $AB\\cos\\angle \\mathrm{BAC}=\\dfrac{AB^2+AC^2-BC^2}{2AC}="+u+"$. This is the projection for B.",
@@ -74,7 +74,7 @@
             choice(rng,[O("exact",two(H,h),"Use each sloping length as the hypotenuse."),
               O("swapped",two(h,H),"The two heights have been swapped."),O("tall",two(H+1,h+1),"Use the projections and the original side lengths in the right triangles.")],"exact"),
             "By Pythagoras the heights are "+S(squares[0]-u*u)+" for B and "+S(squares[2]-v*v)+" for D."),
-          P("Sketch the two positions and find both possible footprint areas, in square metres.",3,
+          P("Sketch both layouts: B and D on the same side of $AC$, then on opposite sides. Find the area inside the outline in each layout, in square metres.",3,
             choice(rng,[O("exact",areas(same,opposite),"Subtract the smaller triangle if both vertices are on the same side, and add if they are on opposite sides."),
               O("swapped",areas(opposite,same),"Check which configuration leaves room for both triangle interiors."),
               O("triangles",areas(L*H/2,L*h/2),"Those are individual triangle areas, not the footprint areas.")],"exact"),
@@ -85,7 +85,7 @@
             "Use the difference of the heights and the difference of the projections. Pythagoras gives $BD="+fmt.surd(shortSq)+"$ metres."),
           P("Find $BD$ in metres when B and D are on opposite sides of line $AC$. Give your answer to three significant figures.",1,ans.sf(long),
             "The perpendicular separation is the sum of the heights now. Pythagoras gives $BD="+fmt.surd(longSq)+"$ metres."),
-          P("A new measurement puts $BD$ between "+limits(band)+" metres, inclusive. What does it establish about the layout and the area?",2,
+          P("A new measurement gives a range for $BD$: "+limits(band)+" metres, including the endpoints. Which layout or layouts fit this range? Can you determine the area?",2,
             choice(rng,decisions(same,opposite),mode),interpretation(band,mode,same,opposite,short,long)),
           finish==="tolerance"?
             P("Let $d_S$ and $d_O$ be the exact same-side and opposite-side lengths of $BD$. A report can be at most $e$ metres from the true length, including equality. Which condition on the nonnegative tolerance $e$ guarantees that every feasible report identifies the layout?",2,
@@ -95,7 +95,7 @@
                 O("single","$e<d_O-d_S$","Each possible true length has a whole error band, so both radii matter.")
               ],"strict"),
               "Reporting ranges are closed intervals of radius $e$ around the two lengths. They do not meet exactly when $d_S+e<d_O-e$, so $2e<d_O-d_S$. At equality the common midpoint identifies neither layout uniquely."):
-            P((rescan==="both"?"A coarser measurement on its own":"A more precise measurement on its own")+" puts $BD$ between "+limits(secondBand)+" metres, inclusive. What can be inferred from this measurement alone?",2,
+            P((rescan==="both"?"A coarser measurement on its own":"A more precise measurement on its own")+" gives a range for $BD$: "+limits(secondBand)+" metres, including the endpoints. Using only this range, which layout or layouts fit? Can you determine the area?",2,
               choice(rng,decisions(same,opposite),rescan),interpretation(secondBand,rescan,same,opposite,short,long))
         ]};
     }
