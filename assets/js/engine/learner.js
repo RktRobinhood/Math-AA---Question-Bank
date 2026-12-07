@@ -460,8 +460,12 @@
     function luckyPools(scope, { levels, types = {} } = {}) {
       if (isChallenge(levels)) {
         const pools = new Map();
-        for (const g of challengeGenerators(scope, types)) {
-          const code = g.syllabus[0];
+        // Explicit Challenge is exploratory. One selected, type-compatible
+        // assessed code is enough; adaptive scheduling stays strict below.
+        const selected = new Set(scope.filter(code => stByCode.has(code)));
+        for (const g of E.generators({ course, level: 5 })) {
+          const code = g.syllabus.find(code => selected.has(code) && (!types[code] || types[code].includes(g.type)));
+          if (!code) continue;
           if (!pools.has(code)) pools.set(code, new Map([[5, []]]));
           pools.get(code).get(5).push(g);
         }
