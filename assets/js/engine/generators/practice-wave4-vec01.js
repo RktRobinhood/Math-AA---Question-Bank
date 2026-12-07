@@ -22,7 +22,7 @@ E.register({
   const T=v=>order.map((j,i)=>v[j]*signs[i]);
   const m=T([a,a+b,b]), n=T([1,-1,1]), u=T([1,1,0]), v=T([0,1,1]);
   const d0=T(r.pick([[1,0,-1],[1,1,0],[0,1,1],[1,2,1]]));
-  const d1=T(r.pick([[1,0,1],[2,0,1],[1,0,0],[0,-1,1],[1,1,1]])); 
+  const d1=T(r.pick([[1,0,1],[2,0,1],[1,0,0],[0,-1,1],[1,1,1]]));
   const reverse=r.pick([true,false]), dirs=reverse?[d1,d0]:[d0,d1], useful=reverse?"first":"second", blind=reverse?"second":"first";
   const A0=dot(m,u), B0=dot(m,v), norm2=dot(m,m)+3*k*k;
   const w0=plus(m,scale(n,-k)), w1=plus(m,scale(n,k)), ctr=dot(m,d1), gap=k*Math.abs(dot(n,d1)), steady=dot(m,d0);

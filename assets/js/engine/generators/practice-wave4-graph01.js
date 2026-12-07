@@ -68,4 +68,3 @@ E.register({
  }
 });
 })(typeof window==="undefined"?globalThis:window);
-
