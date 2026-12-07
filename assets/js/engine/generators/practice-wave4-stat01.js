@@ -40,7 +40,7 @@
       return{
         params:{edges,cumulative,lo,hi,threshold,nThreshold,witness,mode,exact,weak,strict,frequencies,rawLow,rawHigh},
         stem:T`Journey times in minutes were grouped into four adjoining classes. Each class excludes its lower boundary and includes its upper boundary. The cumulative count at ${F(b)} minutes is an integer $m$ with $${v(lo)}\le m\le${v(hi)}$. Join successive points of the cumulative frequency graph with straight segments to estimate the median, reading from cumulative count ${F(ranks)}.`,
-        table:{head:["Upper boundary in minutes",...edges.map(x=>F(x))],rows:[["Cumulative count",F(0),F(A),"$m$",F(B),F(N)]]},
+        table:{head:["Upper bound (min)","Cumulative count"],rows:edges.map((x,i)=>[F(x),[F(0),F(A),"$m$",F(B),F(N)][i]])},
         parts:[
           P("Which list gives the four class frequencies in order?",3,choice(rng,[
             O("difference",T`$\left(${v(A)},\, m-${v(A)},\, ${v(B)}-m,\, ${v(N-B)}\right)$`,"Each frequency is the change between consecutive cumulative counts."),
