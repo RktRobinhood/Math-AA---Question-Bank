@@ -1,7 +1,7 @@
 /* Each plane patch, normal, and shared line is constructed in 3-D before projection. */
 (() => {
  'use strict';
- const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal','line-plane-angle-shadow','line-plane-angle-component','plane-angle-hinge','plane-angle-normals','plane-angle-worked','plane-angle-orthogonal','plane-seam-hook','plane-seam-point','plane-seam-direction','three-planes-hook','three-planes-point','three-planes-line','three-planes-miss']);
+ const types=new Set(['line-plane-pencil','line-plane-pencil-quick','line-plane-cases','line-plane-two-planes','line-plane-point-normal','line-plane-angle-shadow','line-plane-angle-component','plane-angle-hinge','plane-angle-normals','plane-angle-worked','plane-angle-orthogonal','plane-seam-hook','plane-seam-point','plane-seam-direction','three-planes-hook','three-planes-point','three-planes-line','three-planes-miss','repeat-planes-hook','repeat-planes-seam','repeat-planes-offset']);
  const blue='#356c84',amber='#a55c19',purple='#6f5495',muted='#706968';
  const scale=(a,k)=>a.map(n=>n*k),add=(a,b)=>a.map((n,i)=>n+b[i]);
  const unit=a=>scale(a,1/Math.hypot(...a));
@@ -39,7 +39,35 @@
    write(t+len,.65,shape(path(tip(1),end,tip(-1)),c,id+'-head',2));
   };
   const O=[0,0,0];
-  if(type.startsWith('three-planes-')){
+  if(type.startsWith('repeat-planes-')){
+   // Offsets from B=(0,-1,3), which is on P and on R=x+z=3.
+   // D lies in both planes; transversal U lies in P and V lies in R.
+   const D=[1,1,-1],U=[0,1,1],V=[0,1,0],teal='#287969';
+   const hook=type.endsWith('hook'),offset=type.endsWith('offset');
+   const p=offset?([x,y,z])=>[113+20*(x+.42*y),76+20*(.22*x+.26*y+.42*z)]:
+    at([110,62],20);
+   const edge=scale(D,2),wide=scale(U,offset?.7:.93);
+   plane(p,edge,wide,blue,.45,3.8,'repeat-plane-pq');
+   if(offset){
+    // Translation T=(0,-3,-2) adds 1 to 2x-y+z. Both edge vectors stay unchanged.
+    const T=[0,-3,-2],q=v=>p(add(T,v));
+    plane(q,edge,wide,amber,5.25,4.2,'repeat-plane-r-parallel');
+    text(3.9,'P = Q',p([-2.8,0,0]),blue);
+    text(9.25,'R',q([2.35,2.1,-.8]),amber);
+   }else if(hook){
+    // The tags stay visually distinct while their boundary is literally shared.
+    const anchor=p(scale(U,.72));
+    text(4.1,'P',[anchor[0]-21,anchor[1]+13],blue);
+    text(6.7,'Q',[anchor[0]+14,anchor[1]+13],amber);
+    write(7.5,2.2,shape(path([anchor[0]-9,anchor[1]+9],[anchor[0]+9,anchor[1]+9]),purple,'repeat-equality-bar',1.7));
+   }else{
+    plane(p,edge,scale(V,1.53),amber,4.65,4.1,'repeat-plane-r-crossing');
+    write(9.05,4,shape(path(p(scale(edge,-1)),p(edge)),purple,'repeat-common-seam',2.5));
+    point(13.45,p(O),teal,'repeat-seam-witness',3);
+    text(14,'P = Q',[47,55],blue);
+    text(14.55,'R',[159,86],amber);
+   }
+  }else if(type.startsWith('three-planes-')){
    // All vectors are actual offsets from (-1,2,5); keep G25's projection.
    const D=[3,1,-5],U=[-11,8,-5],V=[4,13,5],N=[3,1,2],teal='#287969';
    const p=([x,y,z])=>[110+10*(x+.4*y),62+9.3*(-.2*x+.35*y+.45*z)];
