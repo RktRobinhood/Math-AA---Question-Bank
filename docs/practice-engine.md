@@ -27,6 +27,13 @@ The engine is plain JavaScript with no DOM access, no `Math.random()` and no net
 | `scripts/check-engine.mjs` | Every automated check. The independent answer verifiers are in `scripts/engine-checks/`: every `.mjs` file there except `tools.mjs` is loaded (`topicN.mjs` and any file added beside them). |
 | `scripts/sample-engine.mjs` | Prints sample questions: `node scripts/sample-engine.mjs fn-composite --seed 3`. |
 
+## Challenge authoring: make the setup clear
+
+- Make the mathematical decision difficult, not the wording. Define each variable where it enters, state what the student must find, and state what counts, including endpoints, constraints or rounding.
+- If the context introduces an unfamiliar rule, show one small, labelled example with different data from the marked task. Define the rule; do not make students infer physics, jargon or an unstated convention.
+- In a diagram, label the quantities used in the text, distinguish physical objects and actual paths from construction lines, and show directions when they matter. Check the same example on a phone and in a printed worksheet; alternative text must describe the same setup.
+- Check every distinct reasoning mode, not just another seed. Ask whether a student can say what is given, what they must produce, and which curriculum mathematics connects the two before they start calculating.
+
 ## Relevant formulas
 
 Generated Practice can show general reference equations independently of calculator permission. The registry in `assets/js/practice-formulas.js` maps exact skill IDs and, where a tag covers several tasks, reviewed generator IDs to task-appropriate equations. A known structural variant can select the right rule, but the panel never copies variables with their generated values, worked steps, or answers. If there is no safe match, omit the control. Keep the formula booklet in navigation as the full reference. Real exam fallback/review, progress and worksheets never inherit this panel.
