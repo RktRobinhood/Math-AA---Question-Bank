@@ -1,0 +1,74 @@
+{
+  "about": "Original Wave 4 Standard Level Challenges.",
+  "types": [
+    {
+      "id": "t4-cw4-which-measurement-log",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Which measurement file fits the summary?",
+      "syllabus": [
+        "4.3"
+      ],
+      "skills": [
+        "SL4.3.mean-totals",
+        "SL4.3.sd-variance",
+        "SL4.3.constant-changes",
+        "SL4.3.compare-average-spread"
+      ],
+      "unknowns": [
+        {
+          "id": "recover-missing-readings-and-test-precision",
+          "asked": "Restore two missing readings, compare spread and decide what limited precision establishes",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    },
+    {
+      "id": "t3-cw4-sss-ambiguous-footprint",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "One fixed diagonal, two possible footprints",
+      "syllabus": [
+        "3.2"
+      ],
+      "skills": [
+        "SL3.2.cosine-rule-angle",
+        "SL3.2.right-side",
+        "SL3.2.area-sine"
+      ],
+      "unknowns": [
+        {
+          "id": "use-an-unmeasured-diagonal-to-choose-a-footprint",
+          "asked": "Recover two rigid footprints and distinguish them with a further measurement",
+          "level": 5,
+          "reps": [
+            "diagram"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "diagram"
+        }
+      ]
+    }
+  ]
+}

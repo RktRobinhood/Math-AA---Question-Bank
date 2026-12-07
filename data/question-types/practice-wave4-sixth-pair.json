@@ -1,0 +1,71 @@
+{
+  "about": "Original Wave 4 Higher Level Challenges.",
+  "types": [
+    {
+      "id": "t3-cw4-principal-angle-recovery",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Does a principal reading recover the angle?",
+      "syllabus": [
+        "3.9"
+      ],
+      "skills": [
+        "AHL3.9.inverse-trig-values",
+        "AHL3.9.inverse-trig-graphs"
+      ],
+      "unknowns": [
+        {
+          "id": "test-angle-recovery-from-combined-principal-readings",
+          "asked": "Find when two principal readings recover the original angle and show why the full turn fails",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    },
+    {
+      "id": "t4-cw4-chi-two-legal-groupings",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "When a chi-square decision depends on grouping",
+      "syllabus": [
+        "4.12"
+      ],
+      "skills": [
+        "AI-AHL4.12.combine-categories",
+        "AI-AHL4.12.reduce-df"
+      ],
+      "unknowns": [
+        {
+          "id": "audit-goodness-of-fit-across-legal-category-pools",
+          "asked": "Compare valid pooling choices and audit the effect of using the wrong degrees of freedom",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
