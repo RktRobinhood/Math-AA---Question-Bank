@@ -90,4 +90,3 @@
     }
   });
 })(typeof window==="undefined"?globalThis:window);
-
