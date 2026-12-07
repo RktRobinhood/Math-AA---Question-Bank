@@ -1,0 +1,38 @@
+{
+  "about": "Original Wave 4 AA HL graph transformation Challenge.",
+  "types": [
+    {
+      "id": "t2-cw4-local-stretch-discrimination",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Which stretch made the display?",
+      "syllabus": [
+        "2.11"
+      ],
+      "skills": [
+        "SL2.11.image-point",
+        "SL2.11.composite-transform"
+      ],
+      "unknowns": [
+        {
+          "id": "distinguish-horizontal-and-vertical-stretch",
+          "asked": "Distinguish locally agreeing graph transformations subject to a test threshold and bounded input",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
