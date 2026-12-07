@@ -84,7 +84,11 @@
     const typeLists = new Map();
     return {
       // the question types a subtopic has generators for: [{id, name, generators, levels}]
-      typesOf: code => { if (!typeLists.has(code)) typeLists.set(code, learner.typesOf(code)); return typeLists.get(code); },
+      typesOf: code => {
+        const include = includeChallengeTypes(), key = code + (include ? ':challenge' : ':regular');
+        if (!typeLists.has(key)) typeLists.set(key, learner.typesOf(code, include));
+        return typeLists.get(key);
+      },
       id, info, short: info.short, statements, learner,
       byCode: new Map(statements.map(s => [s.code, s])),
       topics: [...new Set(statements.map(s => String(s.topic)))],
@@ -130,14 +134,17 @@
     }
     return out;
   }
+  function includeChallengeTypes() {
+    return state.tab === 'worksheet' ? Boolean(MIXES[state.ws.mix][1][5]) : state.mode === 'challenge';
+  }
   // The chosen types as the engine takes them, {code: [typeIds]}: narrowed subtopics of the scope only.
   function typesOpt() {
     const out = {};
     for (const [code, ids] of state.types) if (state.scope.has(code)) out[code] = [...ids];
-    return C.learner.narrowing(out);
+    return C.learner.narrowing(out, includeChallengeTypes());
   }
   function setTypes(obj) {
-    state.types = new Map(Object.entries(C.learner.narrowing(obj || {})).filter(([code]) => state.scope.has(code)).map(([code, ids]) => [code, new Set(ids)]));
+    state.types = new Map(Object.entries(C.learner.narrowing(obj || {}, includeChallengeTypes())).filter(([code]) => state.scope.has(code)).map(([code, ids]) => [code, new Set(ids)]));
     state.openTypes = new Set(state.types.keys());
   }
   const state = {
@@ -160,10 +167,10 @@
     const fromLink = link ? (link.get('scope') || '').split(',').filter(c => C.byCode.has(c)) : [];
     const saved = (savedScopes()[C.id] || []).filter(c => C.byCode.has(c));
     state.scope = new Set(explainerPane || fromLink.length ? fromLink : saved);
+    state.mode = explainerPane ? 'focused' : link && MODES[link.get('level')] ? link.get('level') : 'adapt';
     setTypes(explainerPane ? {} : fromLink.length ? parseTypes(link.get('types')) : savedTypes()[C.id]);
     state.title = fromLink.length ? (link.get('title') || '') : '';
     state.autoStart = Boolean(fromLink.length);
-    state.mode = explainerPane ? 'focused' : link && MODES[link.get('level')] ? link.get('level') : 'adapt';
     state.filter = ''; state.closed = new Set(C.topics.filter(t => !scopeList().some(c => c.split('.')[0] === t))); state.sheet = null; state.note = '';
     clearQuestion();
   }
@@ -220,7 +227,12 @@
     history.replaceState(null, '', `${location.pathname}?${query()}`);
   }
   // A subtopic narrowed to some of its question types: "2 of 5 types", and their names.
-  const narrowed = code => (state.scope.has(code) && state.types.has(code) ? state.types.get(code) : null);
+  const narrowed = code => {
+    if (!state.scope.has(code) || !state.types.has(code)) return null;
+    const selected = state.types.get(code), available = C.typesOf(code);
+    const active = available.filter(t => selected.has(t.id));
+    return active.length && active.length < available.length ? new Set(active.map(t => t.id)) : null;
+  };
   const typeCount = code => { const sel = narrowed(code); return sel ? `${sel.size} of ${C.typesOf(code).length} types` : ''; };
   const typeNames = code => { const sel = narrowed(code); return sel ? C.typesOf(code).filter(t => sel.has(t.id)).map(t => t.name) : []; };
   const pickText = code => (narrowed(code) ? `${code} · ${typeCount(code)}` : code);
@@ -230,7 +242,7 @@
     if (!codes.length) return null;
     return `Narrowed to some question types: ${codes.map(c => `${c} (${typeNames(c).join('; ')})`).join(', ')}. Exam questions and reviews cover the whole subtopic.`;
   }
-  const levelsText = ls => (ls.length === 1 ? `level ${ls[0]}` : ls[ls.length - 1] - ls[0] === ls.length - 1 ? `levels ${ls[0]}–${ls[ls.length - 1]}` : `levels ${ls.join(', ')}`);
+  const levelsText = ls => (ls.length === 1 && ls[0] === 5 ? 'Challenge' : ls.length === 1 ? `level ${ls[0]}` : ls[ls.length - 1] - ls[0] === ls.length - 1 ? `levels ${ls[0]}–${ls[ls.length - 1]}` : `levels ${ls.join(', ')}`);
   // Fixed-level selection has no out-of-scope prerequisite detours.
   const modeLevels = mode => mode === 'focused' ? [1, 2, 3, 4] : MODES[mode][1];
   const noMatchingQuestions = () => state.mode === 'challenge'
@@ -478,7 +490,7 @@
     // narrowed while some but not all of them are.
     function toggleType(code, id, on) {
       const all = C.typesOf(code).map(t => t.id);
-      const cur = new Set(state.scope.has(code) ? state.types.get(code) || all : []);
+      const cur = new Set(state.scope.has(code) ? narrowed(code) || all : []);
       on ? cur.add(id) : cur.delete(id);
       state.types.delete(code);
       if (!cur.size) state.scope.delete(code);
@@ -558,7 +570,12 @@
             h('button', { class: 'practice-drawer-close', type: 'button', 'aria-label': 'Close filters', text: '×', onclick: () => closeFilters() })),
           h('input', { class: 'input', type: 'search', placeholder: 'Find a subtopic or question type…', 'aria-label': 'Find a subtopic', value: state.filter,
             oninput: e => { state.filter = e.target.value; applyFilter(); } }),
-          modeSelect(v => { state.mode = v; state.filterNotice = ''; saveScope(); sync(); }),
+          modeSelect(v => {
+            const previous = includeChallengeTypes();
+            state.mode = v; state.filterNotice = ''; saveScope();
+            if (previous !== includeChallengeTypes()) { render(); openFilters(); }
+            else sync();
+          }),
           h('div', { class: 'practice-picked-tools' }, clear, copyScope),
           picked),
         h('div', { class: 'tree practice-filter-tree' }, ...groups.map(g => g.node), none, note)),

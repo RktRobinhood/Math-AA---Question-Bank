@@ -237,10 +237,10 @@
     const nearest = (levels, want) => levels.reduce((best, l) => (Math.abs(l - want) < Math.abs(best - want) ? l : best), levels[0]);
     // The question types a subtopic can be practised with in this course, easiest first:
     // [{id, name, generators (ways of asking), levels}]. Empty for a subtopic with real questions only.
-    function typesOf(code) {
+    function typesOf(code, includeChallenge = false) {
       const out = [], by = new Map();
       for (const g of gens(code)) {
-        const ls = g.levels.filter(climbed);
+        const ls = g.levels.filter(l => climbed(l) || (includeChallenge && l === 5));
         if (!ls.length) continue;
         let t = by.get(g.type);
         if (!t) { t = { id: g.type, name: (typeById.get(g.type) || {}).name || g.title || g.type, generators: 0, levels: [] }; by.set(g.type, t); out.push(t); }
@@ -252,11 +252,11 @@
     }
     // A choice of question types per subtopic, {code: [typeIds]}, cleaned: only types the subtopic
     // has generators for, and only subtopics that are really narrowed (some types, not all of them).
-    function narrowing(types) {
+    function narrowing(types, includeChallenge = false) {
       const out = {};
       for (const code of Object.keys(types || {})) {
         const want = new Set(types[code] || []);
-        const all = typesOf(code).map((t) => t.id);
+        const all = typesOf(code, includeChallenge).map((t) => t.id);
         const keep = all.filter((id) => want.has(id));
         if (keep.length && keep.length < all.length) out[code] = keep;
       }
@@ -521,7 +521,7 @@
     // level or the nearest level those types have. Real questions (a subtopic without generators,
     // the exam rung, reviews) are not narrowed: they cover the whole subtopic.
     me.next = function (scope, opts) {
-      narrow = narrowing(opts && opts.types);
+      narrow = narrowing(opts && opts.types, isChallenge(opts?.levels));
       const codes = [...new Set(scope || [])];
       // Level 5 is an opt-in fixed band. Never substitute easier or real exam questions.
       if (isChallenge(opts?.levels)) return me.pickLucky(codes, { ...opts, types: narrow });
