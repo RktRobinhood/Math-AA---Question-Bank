@@ -1,0 +1,40 @@
+{
+  "about": "Original Wave 4 AI HL slope-field Challenge.",
+  "types": [
+    {
+      "id": "t5-cw4-slope-field-probe",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Which slope-field reading would settle it?",
+      "syllabus": [
+        "5.15"
+      ],
+      "skills": [
+        "AI-AHL5.15.gradient-at-point",
+        "AI-AHL5.15.match-field",
+        "AI-AHL5.15.zero-gradient-curve",
+        "AI-AHL5.15.sketch-solution"
+      ],
+      "unknowns": [
+        {
+          "id": "distinguish-slope-fields-with-limited-readings",
+          "asked": "Select a probe for a limited slope-field reading and test whether a horizontal tangent makes a constant solution",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
