@@ -411,7 +411,7 @@ write("practice.html", page({
   sharedCssVersion: "worksheet-diagrams-1",
   base: "./", title: "Practice | IB Math Question Bank", nav: "practice", calcNav: true, shellVersion: "nav-5-lucky", calcCssVersion: practiceVersion("css/calculator-integration.css"),
   description: "Adaptive IB Mathematics practice for AA and AI, SL and HL: generated questions with worked solutions, by subtopic.",
-  head: `\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-formulas.css")}">\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-sidebar.css")}">\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-worksheet.css")}">\n    <link rel="stylesheet" href="${practiceAsset("vendor/katex/katex.min.css")}">`,
+  head: `\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-formulas.css")}">\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-sidebar.css")}">\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-choices.css")}">\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-worksheet.css")}">\n    <link rel="stylesheet" href="${practiceAsset("vendor/katex/katex.min.css")}">`,
   body: `    <div id="app"><div class="loading">Loading practice…</div></div>`,
   scripts: [
     "vendor/katex/katex.min.js", "js/question-types.js", "js/engine/engine.js", "js/engine/graph.js", "js/engine/learner.js",

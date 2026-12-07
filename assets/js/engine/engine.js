@@ -15,7 +15,7 @@
     2: { name: "Procedure", marks: [3, 4] },
     3: { name: "Paper 1 exam level", marks: [5, 7], calculator: false },
     4: { name: "Paper 2 exam level", marks: [5, 7] },
-    5: { name: "Synoptic", marks: [8, 20] },
+    5: { name: "Challenge", marks: [8, 20] },
   };
 
   // ---- seeded random ---------------------------------------------------------------------
