@@ -1,0 +1,38 @@
+{
+  "about": "Original Wave 4 AA SL cumulative-frequency uncertainty Challenge.",
+  "types": [
+    {
+      "id": "t4-cw4-missing-ogive-median",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Bound the median estimate when one cumulative count is missing",
+      "syllabus": [
+        "4.2"
+      ],
+      "skills": [
+        "SL4.2.cumfreq-build",
+        "SL4.2.cumfreq-quartiles"
+      ],
+      "unknowns": [
+        {
+          "id": "estimate-median-with-missing-count",
+          "asked": "Calculate sharp bounds on a grouped median estimate and distinguish it from the actual median",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

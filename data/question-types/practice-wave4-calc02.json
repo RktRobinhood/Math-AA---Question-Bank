@@ -1,0 +1,40 @@
+{
+  "about": "Original Wave 4 AI SL finite-contact tangent Challenge.",
+  "types": [
+    {
+      "id": "t5-cw4-finite-rail-tangents",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Count tangents that can be fitted on a finite rail",
+      "syllabus": [
+        "5.4",
+        "2.2"
+      ],
+      "skills": [
+        "SL5.4.tangent-equation",
+        "SL2.2.domain",
+        "SL2.2.range"
+      ],
+      "unknowns": [
+        {
+          "id": "count-contacts-under-height-range",
+          "asked": "Count admissible tangents and test uncertainty in the marker height",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
