@@ -27,17 +27,17 @@
       const rising=mode==="clipped"?r.pick([true,false]):true,
         selected=obs===null?(fullA===null?"neither":"full"):(longRate>0)===rising&&(shortRate>0)===rising?"both":(longRate>0)===rising?"full":"short";
       const fullLabel="$[0,"+end+"]$",shortLabel="$[0,"+short+"]$";
-      const model="A simulation models a tank's level, in centimetres, by $L_a(t)="+fmt.group(H)+"+\\frac{t^3}{3}-"+c+"t^2+at$ for $0\\le t\\le "+end+"$ minutes and $0\\le a\\le "+aMax+"$. The level was strictly decreasing for a total of "+F(D)+" minutes in the selected reporting window. That window was either "+shortLabel+" or "+fullLabel+".";
+      const model="A simulation models a tank's level, in centimetres, by $L_a(t)="+fmt.group(H)+"+\\frac{t^3}{3}-"+c+"t^2+at$ for $0\\le t\\le "+end+"$ minutes and $0\\le a\\le "+aMax+"$. The level was strictly decreasing for a total of "+F(D)+" minutes in its reporting interval. The two possible intervals were "+shortLabel+" or "+fullLabel+".";
       const observation=obs===null?"":" A separate measurement at $t="+obs+"$ minutes shows the level "+(rising?"rising":"falling")+".";
       const eq="$L_a'(t)=(t-"+c+")^2+a-"+aMax+"$";
-      const reason="For a fixed $a$, set $s=\\sqrt{"+aMax+"-a}$. The level decreases exactly where the derivative is negative, between $"+c+"-s$ and $"+c+"+s$; then intersect with the reporting window.";
-      const shortRule="The shorter window keeps length $2s$ if $s\\le "+d+"$ and length $"+d+"+s$ otherwise. Both branches increase strictly, so there is at most one solution.";
-      const fullRule="Both roots lie within the full window. The full duration is $2s$, increasing strictly with $s$.";
+      const reason="For a fixed $a$, set $s=\\sqrt{"+aMax+"-a}$. The level decreases exactly where the derivative is negative, between $"+c+"-s$ and $"+c+"+s$; then intersect with the reporting interval.";
+      const shortRule="The shorter window keeps length $2s$ if $s\\le "+d+"$ and length $"+d+"+s$ otherwise. Both branches increase strictly, so there is at most one solution. To check on a GDC, graph the derivative only over this interval and read where it is below zero.";
+      const fullRule="Both roots lie within the full reporting interval. The full duration is $2s$, increasing strictly with $s$.";
       const comparison=[
-        O("full","Only the full window.","Check the full window against the reported duration and any later evidence."),
-        O("short","Only the short window.","Check the short window against the reported duration and any later evidence."),
-        O("both","Either window.","If both candidates fit, the evidence cannot identify the reporting window."),
-        O("neither","Neither window.","Neither candidate can meet the evidence.")
+        O("full","Only the full interval.","Check the full window against the reported duration and any later evidence."),
+        O("short","Only the short interval.","Check the short window against the reported duration and any later evidence."),
+        O("both","Either interval.","If both candidates fit, the evidence cannot identify the reporting interval."),
+        O("neither","Neither interval.","Neither candidate can meet the evidence.")
       ];
       const pairOptions=[
         O("roots","$"+c+"-s$ and $"+c+"+s$; between the roots.","The squared difference must be less than the threshold."),
@@ -45,7 +45,7 @@
         O("not-centered","$-s$ and $s$; between the roots.","The centre is shifted from zero by "+F(c)+".")
       ];
       const candidate=(name,x,rule,steps,marks)=>x!==null?
-        P("Find the value of $a$ if the report used the "+name+" window.",marks,ans.int(x),rule,steps):
+        P("Find the value of $a$ if the report used the "+name+" interval.",marks,ans.int(x),rule,steps):
         P("Can the "+name+" window produce the reported duration?",marks,choice(r,[
           O("no","No, even the longest decreasing interval is too short.","Check the maximum permitted radius."),
           O("yes","Yes, changing $a$ can make the duration as long as needed.","The physical time domain puts a limit on the duration."),
