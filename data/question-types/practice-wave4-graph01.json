@@ -1,0 +1,37 @@
+{
+  "about": "Original Wave 4 Higher Level Challenge.",
+  "types": [
+    {
+      "id": "t3-cw4-euler-optional-links",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Choose the cheapest links for an Euler circuit",
+      "syllabus": [
+        "3.16"
+      ],
+      "skills": [
+        "AI-AHL3.16.eulerian"
+      ],
+      "unknowns": [
+        {
+          "id": "choose-a-parity-repair-and-certify-the-route",
+          "asked": "Select all feasible optional-link subsets, determine the break-even, and justify a closed inspection route",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
