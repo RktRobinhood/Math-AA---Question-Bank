@@ -793,6 +793,29 @@ if (!ONLY) {
     }
   });
 
+  test("explicit Challenge types survive normalization, Skip, dice and worksheets, without changing Adapt", () => {
+    const c="ai-hl", lr=L.createLearner({course:c,catalogue:QB,store:L.createStore({backend:null,now:()=>Date.UTC(2026,0,1)}),now:()=>Date.UTC(2026,0,1)});
+    const g=E.generators({course:c,level:5}).find(x=>x.type==="t4-cw4-markov-stay-in-band");
+    assert(g && g.syllabus.join()==="4.19","missing Markov fixture");
+    const code=g.syllabus[0], wanted={[code]:[g.type]}, opts={levels:[5],types:wanted};
+    assert(!lr.typesOf(code).some(x=>x.id===g.type),"core catalogue must stay unchanged");
+    assert(lr.typesOf(code,true).some(x=>x.id===g.type&&x.levels.join()==="5"),"Challenge catalogue dropped a level-five-only type");
+    assert(lr.narrowing(wanted,true)[code]?.includes(g.type),"normalization lost chosen Challenge type");
+    assert(!lr.narrowing(wanted)[code],"core normalization changed");
+    const before=lr.state.attempts.length;
+    const seen=new Set();
+    for(let i=0;i<12;i++){
+      const it=lr.next([code],opts), die=lr.pickLucky([code],opts);
+      assert(it.kind==="generated"&&it.question.type===g.type&&die.kind==="generated"&&die.question.type===g.type,"skip or dice ignored the type");
+      seen.add(E.signature(it.question));
+    }
+    assert(seen.size>1&&lr.state.attempts.length===before,"questions must vary and skips must stay neutral");
+    const adaptive=lr.next([code],{types:wanted});
+    assert(adaptive.kind!=="generated"||adaptive.question.level<5,"new learner must not be put into Challenge");
+    const sheet=E.worksheet({course:c,scope:[code],types:wanted,count:5,levels:{5:1},seed:19});
+    assert(sheet.items.length===5&&sheet.items.every(it=>it.question.type===g.type&&it.question.level===5),"strict sheet dropped chosen type");
+  });
+
   test("Level 5 has the Challenge student label in all four courses", () => {
   for (const course of ["aa-sl", "aa-hl", "ai-sl", "ai-hl"]) assert(E.levelName(5, course) === "Challenge", course + " shows the wrong level name");
 });
