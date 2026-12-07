@@ -793,7 +793,11 @@ if (!ONLY) {
     }
   });
 
-  test("calculator wording follows the course's papers", () => {
+  test("Level 5 has the Challenge student label in all four courses", () => {
+  for (const course of ["aa-sl", "aa-hl", "ai-sl", "ai-hl"]) assert(E.levelName(5, course) === "Challenge", course + " shows the wrong level name");
+});
+
+test("calculator wording follows the course's papers", () => {
     assert(QB.courses["aa-sl"].papers.some((p) => p.calculator === false) && QB.courses["ai-sl"].papers.every((p) => p.calculator === true), "course papers missing from the catalogue");
     for (const c of COURSES) {
       const strict = E.hasNoCalculatorPaper(c);
