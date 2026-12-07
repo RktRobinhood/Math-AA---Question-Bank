@@ -1,0 +1,37 @@
+{
+  "about": "Original Wave 4 Higher Level Challenge.",
+  "types": [
+    {
+      "id": "t3-cw4-scalar-product-separating-probe",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Recover two vectors from scalar products",
+      "syllabus": [
+        "3.13"
+      ],
+      "skills": [
+        "AHL3.13.scalar-product"
+      ],
+      "unknowns": [
+        {
+          "id": "recover-vectors-and-design-a-separating-reading",
+          "asked": "Recover every vector, identify a separating scalar product, and reason about tolerance",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
