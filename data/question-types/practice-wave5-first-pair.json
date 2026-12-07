@@ -1,0 +1,41 @@
+{
+  "about": "Original Wave 5 AA SL statistics and AI SL geometry challenges.",
+  "types": [
+    {
+      "id": "t4-cw5-pooling-independence",
+      "home": "aa-sl",
+      "courses": ["aa-sl"],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Does combining two groups change independence?",
+      "syllabus": ["4.6", "4.11"],
+      "skills": ["SL4.6.independent", "SL4.11.conditional-formula", "SL4.11.test-independence", "SL4.11.independence-unknown"],
+      "unknowns": [{
+        "id": "audit-independence-when-groups-combine",
+        "asked": "Test dependence within and across groups and determine whether a required joint count is feasible",
+        "level": 5,
+        "reps": ["table"]
+      }],
+      "representations": [{"rep": "table"}]
+    },
+    {
+      "id": "t3-cw5-tray-guarantee",
+      "home": "ai-sl",
+      "courses": ["ai-sl"],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Choose a folded tray that guarantees the most space",
+      "syllabus": ["3.1", "5.7"],
+      "skills": ["SL3.1.volume-solids", "AI-SL5.7.form-objective", "AI-SL5.7.test-optimality"],
+      "unknowns": [{
+        "id": "optimize-tray-for-cutting-tolerance",
+        "asked": "Model a folded tray and optimize its minimum usable volume over the allowed cutting errors",
+        "level": 5,
+        "reps": ["diagram"]
+      }],
+      "representations": [{"rep": "diagram"}]
+    }
+  ]
+}
