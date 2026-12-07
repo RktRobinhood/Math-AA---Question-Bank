@@ -1,0 +1,38 @@
+{
+  "about": "Original Wave 4 Standard Level Challenge.",
+  "types": [
+    {
+      "id": "t4-cw4-qualification-distribution",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Same mean, different chance of qualifying",
+      "syllabus": [
+        "4.7"
+      ],
+      "skills": [
+        "SL4.7.expected-value",
+        "SL4.7.build-distribution"
+      ],
+      "unknowns": [
+        {
+          "id": "bound-qualifying-probability-from-a-mean",
+          "asked": "Reconstruct compatible distributions and find sharp qualifying bounds",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
