@@ -6,7 +6,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 672 |
+| AA SL | 51 | 51 | 0 | 0 | 678 |
 | AA HL | 83 | 83 | 0 | 0 | 926 |
 | AI SL | 39 | 39 | 0 | 0 | 497 |
 | AI HL | 78 | 78 | 0 | 0 | 819 |
@@ -19,14 +19,14 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-672 generators over 374 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+678 generators over 376 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 12): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 3.6 Pythagorean identity and double angles (9 ways, 6 types); 5.1 Introduction to calculus (9 ways, 6 types); 2.10 Solving equations graphically and analytically (9 ways, 7 types); 2.5 Composite functions, identity and finding inverse (10 ways, 4 types); 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule (10 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types).
+**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 12): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 3.6 Pythagorean identity and double angles (9 ways, 6 types); 5.1 Introduction to calculus (9 ways, 6 types); 2.5 Composite functions, identity and finding inverse (10 ways, 4 types); 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule (10 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 14 | 16 | 3 | no |
+| 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 14 | 17 | 3 | no |
 | 1.2 Arithmetic sequences and series | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 21 | 21 | no |
 | 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 15 | 15 | 19 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 8 | 12 | 13 | 10 | no |
@@ -44,7 +44,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 2.7 Solutions of quadratic equations and inequalities, discriminant and nature of roots | yes | yes | 7 of 7 | 0, 1, 2, 3, 4 | 7 | 12 | 13 | 51 | no |
 | 2.8 Reciprocal and simple rational functions, equations of asymptotes | yes | yes | 6 of 6 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 12 | 15 | no |
 | 2.9 Exponential and logarithmic functions | yes | yes | 5 of 5 | 0, 1, 2, 3, 4 | 7 | 10 | 11 | 15 | no |
-| 2.10 Solving equations graphically and analytically | yes | yes | 7 of 7 | 1, 2, 3, 4 | 7 | 9 | 9 | 33 | no |
+| 2.10 Solving equations graphically and analytically | yes | yes | 7 of 7 | 1, 2, 3, 4, 5 | 8 | 13 | 14 | 33 | no |
 | 2.11 Transformations of graphs | yes | yes | 7 of 7 | 0, 1, 2, 3, 4 | 8 | 13 | 14 | 17 | no |
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 4 of 4 | 1, 2, 3, 4, 5 | 7 | 12 | 13 | 20 | no |
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 6 of 6 | 0, 1, 2, 3, 4 | 6 | 12 | 13 | 44 | no |
@@ -78,7 +78,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 15 | 15 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 91, level 2: 179, level 3: 204, level 4: 139, level 5: 37.
+Generators per level: level 0: 23, level 1: 92, level 2: 180, level 3: 205, level 4: 140, level 5: 39.
 
 ## AA HL
 

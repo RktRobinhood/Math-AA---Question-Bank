@@ -1,0 +1,42 @@
+{
+  "about": "Original sensor audit combining scientific notation, logarithms and model reconstruction.",
+  "types": [
+    {
+      "id": "t1-v2-sensor-log",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Sensor log: diagnose a copied exponent",
+      "syllabus": [
+        "1.1",
+        "1.7",
+        "2.9"
+      ],
+      "skills": [
+        "SL1.1.convert",
+        "SL1.1.context",
+        "SL1.7.solve-with-logs",
+        "SL2.9.find-parameters"
+      ],
+      "unknowns": [
+        {
+          "id": "isolate-the-wrong-exponent",
+          "asked": "Check a model across unequal intervals and identify a wrong exponent",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
