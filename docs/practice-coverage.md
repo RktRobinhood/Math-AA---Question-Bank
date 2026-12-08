@@ -6,9 +6,9 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 678 |
+| AA SL | 51 | 51 | 0 | 0 | 683 |
 | AA HL | 83 | 83 | 0 | 0 | 926 |
-| AI SL | 39 | 39 | 0 | 0 | 497 |
+| AI SL | 39 | 39 | 0 | 0 | 502 |
 | AI HL | 78 | 78 | 0 | 0 | 819 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
@@ -19,10 +19,10 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-678 generators over 376 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+683 generators over 377 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 12): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 3.6 Pythagorean identity and double angles (9 ways, 6 types); 5.1 Introduction to calculus (9 ways, 6 types); 2.5 Composite functions, identity and finding inverse (10 ways, 4 types); 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule (10 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types).
+**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 12): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 5.1 Introduction to calculus (9 ways, 6 types); 2.5 Composite functions, identity and finding inverse (10 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 4.7 Discrete random variables (10 ways, 6 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -50,8 +50,8 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 6 of 6 | 0, 1, 2, 3, 4 | 6 | 12 | 13 | 44 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 13 | 15 | 13 | no |
 | 3.4 Circle: radians, arcs and sectors | yes | no | 2 of 3 | 0, 1, 2, 3, 4, 5 | 6 | 13 | 17 | 22 | no |
-| 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 10 | 10 | 19 | no |
-| 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4 | 6 | 9 | 9 | 20 | no |
+| 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule | yes | yes | 2 of 2 | 1, 2, 3, 4 | 5 | 11 | 11 | 19 | no |
+| 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4, 5 | 7 | 12 | 13 | 20 | no |
 | 3.7 Circular functions: graphs, composites and transformations | yes | yes | 5 of 5 | 1, 2, 3, 4 | 7 | 10 | 10 | 21 | no |
 | 3.8 Solving trigonometric equations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 11 | 11 | 26 | no |
 | 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 11 | 11 | 5 | no |
@@ -78,7 +78,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 15 | 15 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 92, level 2: 180, level 3: 205, level 4: 140, level 5: 39.
+Generators per level: level 0: 23, level 1: 93, level 2: 181, level 3: 206, level 4: 141, level 5: 40.
 
 ## AA HL
 
@@ -177,10 +177,10 @@ Generators per level: level 0: 24, level 1: 129, level 2: 252, level 3: 296, lev
 
 ## AI SL
 
-497 generators over 310 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
+502 generators over 311 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **39 of 39** subtopics; full tier for 13.
 
-**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 12): 5.6 Stationary points: local maxima and minima (9 ways, 5 types); 5.1 Introduction to calculus (9 ways, 6 types); 5.3 Differentiating polynomials, n in Z (9 ways, 7 types); 3.4 Arc length and sector area in degrees (10 ways, 2 types); 5.8 Approximating areas with the trapezoidal rule (10 ways, 4 types); 1.1 Scientific notation (10 ways, 5 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 1.6 Approximation, bounds, percentage error and estimation (10 ways, 6 types).
+**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 12): 5.1 Introduction to calculus (9 ways, 6 types); 5.3 Differentiating polynomials, n in Z (9 ways, 7 types); 3.4 Arc length and sector area in degrees (10 ways, 2 types); 5.8 Approximating areas with the trapezoidal rule (10 ways, 4 types); 1.1 Scientific notation (10 ways, 5 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 1.6 Approximation, bounds, percentage error and estimation (10 ways, 6 types); 1.7 Amortization and annuities using technology (10 ways, 6 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -198,7 +198,7 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 2.4 Key features of graphs | yes | no | 8 of 12 | 0, 1, 2, 3, 4, 5 | 10 | 12 | 15 | 54 | no |
 | 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 20 | 61 | no |
 | 2.6 The modelling process: choose, fit, test and use a model | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 12 | 15 | 16 | 36 | no |
-| 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 7 | 12 | 15 | 42 | no |
+| 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 8 | 14 | 17 | 42 | no |
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4, 5 | 6 | 11 | 14 | 45 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 12 | 14 | 16 | no |
 | 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 10 | 11 | 21 | no |
@@ -220,11 +220,11 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 7 | 9 | 10 | 37 | no |
 | 5.4 Tangents and normals | yes | no | 3 of 5 | 1, 2, 3, 4, 5 | 5 | 12 | 14 | 13 | no |
 | 5.5 Integration introduction, areas between curve and x-axis | yes | no | 1 of 3 | 0, 1, 2, 3, 4, 5 | 11 | 12 | 14 | 28 | no |
-| 5.6 Stationary points: local maxima and minima | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 9 | 10 | 6 | no |
+| 5.6 Stationary points: local maxima and minima | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 11 | 13 | 6 | no |
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 22 | no |
 | 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 15 | no |
 
-Generators per level: level 0: 16, level 1: 82, level 2: 130, level 3: 110, level 4: 125, level 5: 35.
+Generators per level: level 0: 16, level 1: 83, level 2: 131, level 3: 111, level 4: 126, level 5: 36.
 
 ## AI HL
 
