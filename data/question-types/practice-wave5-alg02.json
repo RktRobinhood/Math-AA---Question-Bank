@@ -1,0 +1,21 @@
+{
+  "about": "Original AA SL Challenge: undo shared time and output-scale changes",
+  "types": [{
+    "id": "t1-cw5-clock-scale",
+    "home": "aa-sl",
+    "courses": ["aa-sl"],
+    "topic": 1,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Separate a clock error from a scale error",
+    "syllabus": ["1.7", "2.9"],
+    "skills": ["SL1.7.common-base", "SL1.7.solve-with-logs", "SL2.9.find-parameters"],
+    "unknowns": [{
+      "id": "separate-clock-and-scale-errors",
+      "asked": "Invert shared shifts and scales and check whether readings are identifiable or consistent",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}

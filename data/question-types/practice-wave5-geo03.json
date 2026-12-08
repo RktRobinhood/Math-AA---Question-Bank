@@ -1,0 +1,21 @@
+{
+  "about": "Original AA HL Challenge: antiderivative, principal range and physical boundary",
+  "types": [{
+    "id": "t3-cw5-viewing-window",
+    "home": "aa-hl",
+    "courses": ["aa-hl"],
+    "topic": 3,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Can the original viewing angle be restored?",
+    "syllabus": ["3.9", "5.15"],
+    "skills": ["AHL3.9.inverse-trig-values", "AHL3.9.inverse-trig-graphs", "AHL5.15.standard-integrals"],
+    "unknowns": [{
+      "id": "restore-original-viewing-angle",
+      "asked": "Calculate an opening then decide whether a moved barrier can restore it",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}
