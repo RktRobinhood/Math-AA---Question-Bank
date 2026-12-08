@@ -1,0 +1,54 @@
+/* AI HL Wave 5: use exact cubic fits to diagnose a faulty reading. */
+(function(root){
+  "use strict";
+  const {register,ans}=root.QBEngine;
+  const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
+  const O=(value,text)=>({value,text});
+  const F=n=>ans.int(n).display;
+  const pick=(rng,key,os)=>ans.choice(rng,os.find(o=>o.value===key),os.filter(o=>o.value!==key),os.length);
+  const skills=["AI-SL1.8.set-up-system","AI-SL1.8.solve-system","AI-SL2.6.find-parameters","AI-SL2.6.test-model"];
+  register({type:"t2-cw5-cubic-reading-audit",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],
+    syllabus:["2.6","1.8"],skills,unknown:"diagnose-an-inexact-reading-in-cubic-data",representation:"table",format:"value",
+    levels:[5],calculator:true,title:"Which cubic reading needs checking?",
+    build({rng}){
+      const mode=rng.pick(["clean","early-fault","late-fault"]),a=rng.int(1,4),b=rng.int(1,5),c=rng.int(1,6),
+        faulty=mode==="clean"?0:mode==="early-fault"?3:rng.pick([4,5]), shift=rng.int(1,3)*6;
+      const model=t=>a*t**3+b*t*t+c*t;
+      const times=[1,2,3,4,5], recorded=times.map(t=>model(t)+(t===faulty?shift:0)), [u,v,w]=recorded;
+      const q=mode==="early-fault"?shift/6:0;
+      const provisional=t=>model(t)+q*t*(t-1)*(t-2);
+      const failures=[4,5].filter(t=>provisional(t)!==recorded[t-1]);
+      let final;
+      if(mode==="early-fault"){
+        final=P("If the final reading at minute five were unavailable, how many different cubics of the stated form would fit all but at most one of the first four readings?",3,ans.int(4),
+          "The first four readings do not all fit one cubic: the model from the first three misses the fourth.",
+          "Choose any three of the four readings. With the known zero at the start, each triple gives a unique cubic. The four cubics differ: if two were the same, they would fit all four readings. So four candidates remain.");
+      }else if(mode==="late-fault"){
+        final=P("Find the correct level at the time of the faulty reading.",3,ans.int(model(faulty)),
+          "The provisional model fits all the other readings. At the faulty time its prediction is "+F(model(faulty))+".");
+      }else{
+        final=P("The stated model is used through minute six. Predict the level at that time.",3,ans.int(model(6)),
+          "The provisional cubic matches all checks. Substituting $t=6$ into that cubic gives "+F(model(6))+".");
+      }
+      return {params:{recorded,mode},table:{head:["Time (min)","Recorded level"],rows:times.map(t=>[F(t),F(recorded[t-1])])},
+        stem:"An art installation's light level is modelled by $f(t)=at^3+bt^2+ct$, where $t$ is minutes since start. The level is known to be zero at the start. At most one of the five values below is incorrect. All correct readings agree exactly with the model.",
+        parts:[
+          P("If the reading at $t=2$ is correct, which equation does it give?",2,pick(rng,"row",[
+            O("row","$8a+4b+2c="+v+"$"),O("unit","$2a+2b+2c="+v+"$"),
+            O("time","$8a+4b+2c="+u+"$"),O("power","$6a+4b+2c="+v+"$")
+          ]),"Substitute $t=2$ into all three terms. The right-hand side is the recorded level at that time."),
+          P("Fit a provisional cubic to the first three rows only. Find its coefficient of $t^3$.",3,ans.int(a+q),
+            "Use the three equations from $t=1$, $t=2$ and $t=3$. Their right-hand sides are "+F(u)+", "+F(v)+" and "+F(w)+". Solving gives the cubic coefficient "+F(a+q)+"."),
+          P("How many of the last two readings disagree with the provisional cubic?",2,ans.int(failures.length),
+            "The provisional model predicts "+F(provisional(4))+" at minute four and "+F(provisional(5))+" at minute five. Compare them with the readings."),
+          P("Which reading, if any, must be incorrect?",3,pick(rng,faulty===0?"none":String(faulty),[
+            O("none","All five match one cubic."),O("1","Minute one"),O("2","Minute two"),O("3","Minute three"),O("4","Minute four"),O("5","Minute five")
+          ]),mode==="early-fault"?
+            "Try the model determined by minutes one, two and four. It also matches minute five, so only minute three is inconsistent. At most one reading can be wrong.":
+            "The first-three-row model matches "+(faulty===0?"both later rows, so no change is needed.":"one later row but not the other, identifying the faulty reading."),
+            "Two models each agreeing with at least four of the five readings must agree at three or more of their nonzero times. After dividing the levels by time, three distinct points determine a unique quadratic."),
+          final
+        ]};
+    }
+  });
+})(typeof window==="undefined"?globalThis:window);
