@@ -1,0 +1,73 @@
+{
+  "about": "Original scoring-ring stationary-point family.",
+  "types": [
+    {
+      "id": "t5-v2-scoring-ring",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Scoring ring: stationary offsets and strict boundaries",
+      "syllabus": [
+        "5.6",
+        "3.1"
+      ],
+      "skills": [
+        "AI-SL5.6.solve-gradient-zero",
+        "AI-SL5.6.turning-point",
+        "AI-SL5.6.classify-from-derivative",
+        "SL3.1.distance-3d"
+      ],
+      "unknowns": [
+        {
+          "id": "read-score-from-disc",
+          "asked": "read which score the disc earns",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compute-ring-clearance",
+          "asked": "calculate the disc clearance",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-and-classify-local-offsets",
+          "asked": "find the stationary offsets",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-ring-with-farthest-edge",
+          "asked": "compare stationary settings and endpoints",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "expose-isolated-failing-settings",
+          "asked": "find settings that still touch",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
