@@ -1,0 +1,71 @@
+{
+  "about": "Visual Practice V13: original playing data and auditable model decisions.",
+  "types": [
+    {
+      "id": "t4-v13-spectator-point",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Spectator point: regression and influence",
+      "syllabus": [
+        "4.4"
+      ],
+      "skills": [
+        "SL4.4.describe-correlation",
+        "SL4.4.pearson-r",
+        "SL4.4.regression-y-on-x"
+      ],
+      "unknowns": [
+        {
+          "id": "read-a-marked-game-result",
+          "asked": "Read a labelled scatter point",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "measure-and-interpret-pearson",
+          "asked": "Calculate and interpret Pearson correlation",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "fit-and-interpret-score-per-round",
+          "asked": "Reconstruct a fitted score model and interpret its slope",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "separate-correlation-from-prediction",
+          "asked": "Distinguish correlation change from prediction change",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "choose-the-verifiable-cutoff-decision",
+          "asked": "Compare two candidate observations and an independent cutoff",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

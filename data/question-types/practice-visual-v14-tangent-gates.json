@@ -1,0 +1,73 @@
+{
+  "about": "Visual Practice V14: original mirrored-track tangent and decision puzzles.",
+  "types": [
+    {
+      "id": "t5-v14-mirrored-tangent-gates",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Tangent gates: mirrored tracks",
+      "syllabus": [
+        "5.4"
+      ],
+      "skills": [
+        "SL5.4.read-from-tangent",
+        "SL5.4.tangent-gradient",
+        "SL5.4.tangent-equation",
+        "SL5.4.parallel-or-perpendicular",
+        "SL5.4.tangent-meets-axes-or-curve"
+      ],
+      "unknowns": [
+        {
+          "id": "read-marked-tangent-direction",
+          "asked": "Read a tangent direction from a labelled track",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "differentiate-two-mirrored-tracks",
+          "asked": "Differentiate both mirrored tracks at a station",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "follow-a-tangent-to-a-height",
+          "asked": "Find a tangent and meet a stated height",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-both-perpendicular-stations",
+          "asked": "Solve for both perpendicular tangent stations",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "test-where-the-tangents-actually-meet",
+          "asked": "Separate a permitted station from the tangents\u2019 actual intersection",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
