@@ -1,0 +1,83 @@
+{
+  "about": "Original AA SL visual rate-of-change tasks.",
+  "types": [
+    {
+      "id": "t5-v2-ferry-position-speed",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Ferry Board: position, speed and lead",
+      "syllabus": [
+        "5.1",
+        "5.2",
+        "2.6"
+      ],
+      "skills": [
+        "SL5.1.gradient-from-graph",
+        "SL5.1.interpret-derivative",
+        "SL5.2.sign-at-point",
+        "SL5.2.increasing-decreasing-intervals",
+        "SL2.6.complete-square"
+      ],
+      "unknowns": [
+        {
+          "id": "ferry-read-at-one-time",
+          "asked": "read distances at one time",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "ferry-mean-speed",
+          "asked": "compare two average speeds",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "ferry-position-versus-speed",
+          "asked": "distinguish being ahead from moving faster",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "ferry-restricted-maximum",
+          "asked": "find the largest lead in a restricted interval",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "ferry-dispatch-window",
+          "asked": "find when a lead threshold can be met",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "ferry-lead-versus-marker",
+          "asked": "test a marker against the actual speed-match time",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
