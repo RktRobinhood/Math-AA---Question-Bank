@@ -7,8 +7,8 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
 | AA SL | 51 | 51 | 0 | 0 | 636 |
-| AA HL | 83 | 83 | 0 | 0 | 893 |
-| AI SL | 39 | 39 | 0 | 0 | 469 |
+| AA HL | 83 | 83 | 0 | 0 | 894 |
+| AI SL | 39 | 39 | 0 | 0 | 470 |
 | AI HL | 78 | 78 | 0 | 0 | 791 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
@@ -82,7 +82,7 @@ Generators per level: level 0: 23, level 1: 85, level 2: 173, level 3: 194, leve
 
 ## AA HL
 
-893 generators over 465 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+894 generators over 466 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 1.13 Modulus-argument and Euler forms of complex numbers (5 ways, 1 type); 4.13 Bayes' theorem (5 ways, 2 types); 1.15 Proof by induction, by contradiction and by counterexample (6 ways, 2 types); 1.16 Systems of linear equations in up to three unknowns (6 ways, 2 types); 3.16 The vector product (6 ways, 2 types); 3.11 Relationships between trigonometric functions and the symmetry of their graphs (6 ways, 3 types); 3.15 Coincident, parallel, intersecting and skew lines (6 ways, 3 types); 3.17 Vector and Cartesian equations of a plane (6 ways, 3 types).
@@ -102,7 +102,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 1.11 Partial fractions | yes | no | 0 of 0 | 0, 1, 2, 3, 4 | 3 | 7 | 8 | 11 | no |
 | 1.12 Complex numbers in Cartesian form and the complex plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 8 | 9 | 29 | no |
 | 1.13 Modulus-argument and Euler forms of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4 | 1 | 5 | 5 | 18 | no |
-| 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 7 | 8 | 24 | no |
+| 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 7 | 9 | 24 | no |
 | 1.15 Proof by induction, by contradiction and by counterexample | yes | no | 0 of 0 | 1, 2, 3, 5 | 2 | 6 | 7 | 24 | no |
 | 1.16 Systems of linear equations in up to three unknowns | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 6 | 6 | 8 | no |
 | 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 7 | 12 | 15 | 9 | no |
@@ -173,11 +173,11 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 14 | 15 | 27 | no |
 | 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 9 | 9 | 17 | no |
 
-Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 290, level 4: 177, level 5: 37.
+Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 290, level 4: 177, level 5: 38.
 
 ## AI SL
 
-469 generators over 302 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
+470 generators over 303 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **39 of 39** subtopics; full tier for 13.
 
 **Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 11): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.4 Tangents and normals (8 ways, 4 types); 3.5 Equations of perpendicular bisectors (8 ways, 5 types); 3.6 Voronoi diagrams (9 ways, 4 types); 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams (9 ways, 5 types); 5.6 Stationary points: local maxima and minima (9 ways, 5 types); 5.1 Introduction to calculus (9 ways, 6 types); 5.3 Differentiating polynomials, n in Z (9 ways, 7 types).
@@ -196,7 +196,7 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 2.2 Functions, notation, domain, range and inverse as reflection | yes | no | 4 of 8 | 0, 1, 2, 3, 4 | 9 | 11 | 13 | 25 | no |
 | 2.3 Graphs of functions | yes | no | 4 of 7 | 1, 2, 3, 4 | 9 | 11 | 11 | 11 | no |
 | 2.4 Key features of graphs | yes | no | 8 of 12 | 0, 1, 2, 3, 4, 5 | 10 | 12 | 15 | 54 | no |
-| 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 19 | 61 | no |
+| 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 20 | 61 | no |
 | 2.6 The modelling process: choose, fit, test and use a model | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 12 | 15 | 16 | 36 | no |
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 7 | 12 | 15 | 42 | no |
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4, 5 | 6 | 11 | 13 | 45 | no |
@@ -224,7 +224,7 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 22 | no |
 | 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 15 | no |
 
-Generators per level: level 0: 16, level 1: 77, level 2: 125, level 3: 105, level 4: 120, level 5: 27.
+Generators per level: level 0: 16, level 1: 77, level 2: 125, level 3: 105, level 4: 120, level 5: 28.
 
 ## AI HL
 
