@@ -1,0 +1,73 @@
+{
+  "about": "Visual Practice V06: original sloping coordinate street map, Levels 1–5.",
+  "types": [
+    {
+      "id": "t3-v06-fair-exchange-street",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Exchange street: fair points and kiosk location",
+      "syllabus": [
+        "3.5",
+        "1.8"
+      ],
+      "skills": [
+        "AI-SL3.5.bisector-equation",
+        "AI-SL3.5.bisector-gradient",
+        "AI-SL1.8.polynomial-equation",
+        "AI-SL1.8.select-roots"
+      ],
+      "unknowns": [
+        {
+          "id": "read-midpoint-of-fixed-kiosks",
+          "asked": "Find the midpoint of two map kiosks",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-slope-and-edge-crossing",
+          "asked": "Use gradient and midpoint to find an equal-distance line",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "reach-the-fair-point-on-a-street",
+          "asked": "Locate a fair stop on a finite street and measure the walk",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-the-single-possible-kiosk",
+          "asked": "Reverse a fair checkpoint to recover an unknown street position",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-two-fair-kiosk-positions",
+          "asked": "Recover both sites and use an independent walking constraint",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
