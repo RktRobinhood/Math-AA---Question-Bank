@@ -63,7 +63,7 @@
         graph:plot(s.h,s.c,s.m,"pair",s.dir),params:{...s.params,edges,gateD},parts:[
           P("Find the chosen station's "+M("x")+"-coordinate.",3,ans.sf(station),"Set the product of the opposite tangent gradients equal to "+N(-1)+". Choose the root to the "+side+" of the vertex."),
           P("Find the "+M("x")+"-coordinate where the two tangent lines intersect.",3,ans.sf(xCross),"The two tangent lines are reflections of one another in "+M("y="+s.c)+". Find where one tangent reaches this height. The station itself is not the point where they meet."),
-          P("Which decision and reason are correct?",2,ans.choice(rng,{text:s.permitted?"Bonus: the tangents meet inside the window.":"No bonus: the tangents meet outside the window.",value:s.permitted},[{text:s.permitted?"No bonus: the tangents meet outside the window.":"Bonus: the tangents meet inside the window.",value:!s.permitted},{text:"No bonus: the perpendicular tangents never meet.",value:"never"}]),
-            "Use the unrounded intersection coordinate, "+F(2*s.h*s.m+s.dir,2*s.m)+", rather than the station coordinate when checking the bonus window.")
+          P("Which decision and reason are correct?",2,ans.choice(rng,{text:s.permitted?"Bonus: the tangents meet inside the allowed interval.":"No bonus: the tangents meet outside the allowed interval.",value:s.permitted},[{text:s.permitted?"No bonus: the tangents meet outside the allowed interval.":"Bonus: the tangents meet inside the allowed interval.",value:!s.permitted},{text:"No bonus: the perpendicular tangents never meet.",value:"never"}]),
+            "Use the unrounded intersection coordinate, "+F(2*s.h*s.m+s.dir,2*s.m)+", rather than the station coordinate when checking the bonus bounds.")
         ]};}});
 })(typeof window==="undefined"?globalThis:window);
