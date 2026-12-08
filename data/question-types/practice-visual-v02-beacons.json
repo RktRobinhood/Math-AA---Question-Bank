@@ -1,0 +1,77 @@
+{
+  "about": "Visual Practice V02: one two-row beacon data card across Levels 1–5.",
+  "types": [
+    {
+      "id": "t1-v02-fading-beacons",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Fading game beacons",
+      "syllabus": [
+        "1.1",
+        "1.5",
+        "1.7",
+        "2.9"
+      ],
+      "skills": [
+        "SL1.1.convert",
+        "SL1.1.context",
+        "SL1.1.multiply-divide",
+        "SL1.5.integer-exponent-laws",
+        "SL1.7.solve-with-logs",
+        "SL2.9.exp-model"
+      ],
+      "unknowns": [
+        {
+          "id": "normalize-an-opening-reading",
+          "asked": "Read a table and identify the coefficient and exponent",
+          "level": 1,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "compare-two-turn-readings",
+          "asked": "Apply and compare two fading models in standard form",
+          "level": 2,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "recover-the-elapsed-turns",
+          "asked": "Invert a power and transfer the turn across models",
+          "level": 3,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "first-turn-with-reversed-order",
+          "asked": "Solve a discrete exponential crossover",
+          "level": 4,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "overlap-the-detection-window",
+          "asked": "Intersect a strict crossover and a detection limit",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
