@@ -1,0 +1,78 @@
+{
+  "about": "Original visual practice.",
+  "types": [
+    {
+      "id": "t5-v2-balance-cut",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Balance the Cut: divide a panel into equal areas",
+      "syllabus": [
+        "5.11"
+      ],
+      "skills": [
+        "AI-AHL5.11.exact-definite-integral",
+        "AI-AHL5.11.standard-integrals"
+      ],
+      "unknowns": [
+        {
+          "id": "cut-read-interval",
+          "asked": "read an interval",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "cut-left-area",
+          "asked": "calculate a shaded area",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "cut-compare-width-area",
+          "asked": "compare width and area",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "cut-find-balance",
+          "asked": "solve for an equal-area division",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "cut-recover-right-edge",
+          "asked": "recover a missing edge",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "cut-infer-curve-shift",
+          "asked": "recover the curve from a known cut",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
