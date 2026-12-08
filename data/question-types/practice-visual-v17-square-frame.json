@@ -1,0 +1,70 @@
+{
+  "about": "Visual Practice V17: an original square frame with independently changing sides.",
+  "types": [
+    {
+      "id": "t5-v17-changing-square-frame",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Changing square frame: rates of area and edge length",
+      "syllabus": [
+        "5.9"
+      ],
+      "skills": [
+        "AI-AHL5.9.related-rates",
+        "AI-AHL5.9.chain-rule"
+      ],
+      "unknowns": [
+        {
+          "id": "find-frame-area",
+          "asked": "Subtract the inner area",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "rate-with-fixed-hole",
+          "asked": "Find a rate with a fixed hole",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "combine-signed-area-rates",
+          "asked": "Combine two signed area rates",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "infer-a-side-rate-from-area",
+          "asked": "Recover a side rate from an area sensor",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "separate-two-unknown-side-rates",
+          "asked": "Recover two rates from two sensors",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
