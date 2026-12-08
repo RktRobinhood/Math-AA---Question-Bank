@@ -1,0 +1,70 @@
+{
+  "about": "Original survey diagram and multiple strip-report tasks.",
+  "types": [
+    {
+      "id": "t5-v2-survey-check",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Survey check: reconcile two estimated-area reports",
+      "syllabus": [
+        "5.8"
+      ],
+      "skills": [
+        "AI-SL5.8.from-table",
+        "AI-SL5.8.interval-width"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-stake-spacing",
+          "asked": "read the spacing between stakes",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "estimate-one-survey-strip",
+          "asked": "find one trapezoid's area",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-half-survey-estimates",
+          "asked": "estimate and compare two halves",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "audit-a-corrected-reading",
+          "asked": "reconstruct a corrected endpoint or interior reading",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "identify-the-unlabelled-correction",
+          "asked": "identify the corrected stake from two reports",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
