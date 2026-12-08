@@ -67,8 +67,8 @@
         P("Which report would identify the stake that needs correcting, regardless of which one it is?",3,ans.choice(r,choices[2],choices.slice(0,2)),
           "Both suspected stakes are interior in A to E and both are endpoints in B to D. Neither report distinguishes them.",
           "In "+win+", one suspected stake is interior and the other is an endpoint, so the two corrections have different effects."),
-        P("Find the corrected estimate for "+win+" if B is the stake that needs correcting. Give your answer in square metres.",3,ans.int(area(upd(s,1),s.w,a,b)),work),
-        P("Find the corrected estimate for "+win+" if D is the stake that needs correcting. Give your answer in square metres.",3,ans.int(area(upd(s,3),s.w,a,b)),work)
+        P("For the report you identified in part (a), find the corrected estimate if B is the stake that needs correcting. Give your answer in square metres.",3,ans.int(area(upd(s,1),s.w,a,b)),work),
+        P("For the report you identified in part (a), find the corrected estimate if D is the stake that needs correcting. Give your answer in square metres.",3,ans.int(area(upd(s,3),s.w,a,b)),work)
        ]};
    }
    const i=r.int(0,4),areaAll=area(upd(s,i),s.w),
