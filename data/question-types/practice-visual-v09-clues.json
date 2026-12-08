@@ -1,0 +1,70 @@
+{
+  "about": "Visual Practice V09: original deduction game clue card and independent evidence within each class.",
+  "types": [
+    {
+      "id": "t4-v09-deduction-clue-cards",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Deduction cards: Bayes and reversing evidence",
+      "syllabus": [
+        "4.13"
+      ],
+      "skills": [
+        "AHL4.13.bayes-formula",
+        "AHL4.13.total-probability"
+      ],
+      "unknowns": [
+        {
+          "id": "find-one-first-clue-path",
+          "asked": "Calculate one joint route in a two-pack clue model",
+          "level": 1,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "combine-both-first-clue-paths",
+          "asked": "Use total probability across two possible packs",
+          "level": 2,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "compare-knowing-the-clue-is-present-or-absent",
+          "asked": "Compare posteriors after presence and absence of a clue",
+          "level": 3,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "measure-the-reversal-after-two-clues",
+          "asked": "Use conditional independence within each pack to find a reversal",
+          "level": 4,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "set-a-threshold-for-an-alternative-clue",
+          "asked": "Infer the maximum false-clue rate for a required posterior",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
