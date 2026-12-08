@@ -1,0 +1,21 @@
+{
+  "about": "Original AI HL Challenge: test whether cubic data determine a fault",
+  "types": [{
+    "id": "t2-cw5-cubic-reading-audit",
+    "home": "ai-hl",
+    "courses": ["ai-hl"],
+    "topic": 2,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Which cubic reading needs checking?",
+    "syllabus": ["2.6", "1.8"],
+    "skills": ["AI-SL1.8.set-up-system", "AI-SL1.8.solve-system", "AI-SL2.6.find-parameters", "AI-SL2.6.test-model"],
+    "unknowns": [{
+      "id": "diagnose-an-inexact-reading-in-cubic-data",
+      "asked": "Fit a cubic and check whether the observations identify an incorrect reading",
+      "level": 5,
+      "reps": ["table"]
+    }],
+    "representations": [{"rep": "table"}]
+  }]
+}
