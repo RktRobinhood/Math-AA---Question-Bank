@@ -1,0 +1,21 @@
+{
+  "about": "Original AI SL Challenge: compare two alternatives and solve for an early payoff fee",
+  "types": [{
+    "id": "t1-cw5-early-payoff-fee",
+    "home": "ai-sl",
+    "courses": ["ai-sl"],
+    "topic": 1,
+    "source": "extension",
+    "kind": "skill",
+    "name": "What early repayment fee is still worth paying?",
+    "syllabus": ["1.7"],
+    "skills": ["AI-SL1.7.find-payment", "AI-SL1.7.outstanding-balance", "AI-SL1.7.compare-interpret"],
+    "unknowns": [{
+      "id": "find-strict-early-settlement-fee-cap",
+      "asked": "Compare total future costs and find a strict whole-cent fee bound",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}

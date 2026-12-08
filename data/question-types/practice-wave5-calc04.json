@@ -1,0 +1,21 @@
+{
+  "about": "Original AA SL Challenge: infer a tangent from symmetric and asymmetric area windows",
+  "types": [{
+    "id": "t5-cw5-tangent-area-window",
+    "home": "aa-sl",
+    "courses": ["aa-sl"],
+    "topic": 5,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Which tangent produced the area reading?",
+    "syllabus": ["5.4", "5.11"],
+    "skills": ["SL5.4.read-from-tangent", "SL5.11.area-between-curves"],
+    "unknowns": [{
+      "id": "identify-a-tangent-from-area-windows",
+      "asked": "Derive a tangent and use symmetric or asymmetric area readings to identify it",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}
