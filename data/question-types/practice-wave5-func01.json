@@ -1,0 +1,40 @@
+{
+  "about": "Original Wave 5 Challenge: reconstruct and distinguish periodic models",
+  "types": [
+    {
+      "id": "t2-cw5-period-audit",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "name": "What do two recorded peaks tell you?",
+      "syllabus": [
+        "2.4",
+        "2.5"
+      ],
+      "skills": [
+        "SL2.4.max-min",
+        "SL2.4.intersection",
+        "AI-SL2.5.sinusoidal-model"
+      ],
+      "unknowns": [
+        {
+          "id": "audit-a-sparse-brightness-record",
+          "asked": "Infer possible periods, compare their predicted peaks and test a new observation",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}
