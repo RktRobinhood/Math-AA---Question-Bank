@@ -1,0 +1,70 @@
+{
+  "about": "Original practice family on reasoning from ordered code clues.",
+  "types": [
+    {
+      "id": "t1-v2-code-board",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Code board: counting and choosing a diagnostic test",
+      "syllabus": [
+        "1.10"
+      ],
+      "skills": [
+        "AHL1.10.multiplication-addition",
+        "AHL1.10.restricted-arrangements"
+      ],
+      "unknowns": [
+        {
+          "id": "read-score",
+          "asked": "Read feedback by position",
+          "level": 1,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "count-restricted-codes",
+          "asked": "Count valid orders under a restriction",
+          "level": 2,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "count-after-one-clue",
+          "asked": "Count possibilities from one test",
+          "level": 3,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "combine-two-code-clues",
+          "asked": "Combine two independent constraints",
+          "level": 4,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "choose-a-diagnostic-code-test",
+          "asked": "Choose a final test that separates all remaining codes",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
