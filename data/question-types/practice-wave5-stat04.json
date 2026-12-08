@@ -1,0 +1,21 @@
+{
+  "about": "Original AI HL Challenge: audit a confidence interval from two batch summaries",
+  "types": [{
+    "id": "t4-cw5-confidence-summary",
+    "home": "ai-hl",
+    "courses": ["ai-hl"],
+    "topic": 4,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Same mean, different confidence interval",
+    "syllabus": ["4.14", "4.16"],
+    "skills": ["AI-AHL4.14.unbiased-variance", "AI-AHL4.16.find-interval", "AI-AHL4.16.interpret-interval", "AI-AHL4.16.interval-conditions"],
+    "unknowns": [{
+      "id": "audit-width-from-two-batch-summaries",
+      "asked": "Reconstruct sample variance, compare confidence intervals, and reverse a half-width target",
+      "level": 5,
+      "reps": ["table"]
+    }],
+    "representations": [{"rep": "table"}]
+  }]
+}
