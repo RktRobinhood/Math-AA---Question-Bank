@@ -1,0 +1,93 @@
+{
+  "about": "Original AA SL Exam-level visual sequence families",
+  "types": [
+    {
+      "id": "t1-visual-dot-rings",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Growing dot grids",
+      "syllabus": [
+        "1.2"
+      ],
+      "skills": [
+        "SL1.2.find-u1-d",
+        "SL1.2.nth-term",
+        "SL1.2.find-n"
+      ],
+      "unknowns": [
+        {
+          "id": "first-stage-past-dot-target",
+          "asked": "Infer the difference between outer-ring counts and find the first stage reaching a total",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-stage-from-outer-ring",
+          "asked": "Work backward from the number of dots added, then find the cumulative total",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    },
+    {
+      "id": "t1-visual-tile-allocation",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Tiles added at each stage",
+      "syllabus": [
+        "1.3",
+        "1.2"
+      ],
+      "skills": [
+        "SL1.3.find-r-u1",
+        "SL1.3.nth-term",
+        "SL1.3.sum",
+        "SL1.3.find-n",
+        "SL1.2.sum",
+        "SL1.2.find-u1-d"
+      ],
+      "unknowns": [
+        {
+          "id": "tile-stage-and-first-target",
+          "asked": "Read a chart, distinguish a stage amount from a sum and find the threshold stage",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "equal-total-arithmetic-difference",
+          "asked": "Use the chart to equate geometric and arithmetic totals",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
