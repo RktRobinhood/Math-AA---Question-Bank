@@ -8,7 +8,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 |---|---|---|---|---|---|
 | AA SL | 51 | 51 | 0 | 0 | 662 |
 | AA HL | 83 | 83 | 0 | 0 | 916 |
-| AI SL | 39 | 39 | 0 | 0 | 487 |
+| AI SL | 39 | 39 | 0 | 0 | 497 |
 | AI HL | 78 | 78 | 0 | 0 | 799 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
@@ -177,10 +177,10 @@ Generators per level: level 0: 24, level 1: 127, level 2: 250, level 3: 294, lev
 
 ## AI SL
 
-487 generators over 308 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
+497 generators over 310 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **39 of 39** subtopics; full tier for 13.
 
-**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 11): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.4 Tangents and normals (8 ways, 4 types); 5.6 Stationary points: local maxima and minima (9 ways, 5 types); 5.1 Introduction to calculus (9 ways, 6 types); 5.3 Differentiating polynomials, n in Z (9 ways, 7 types); 3.4 Arc length and sector area in degrees (10 ways, 2 types); 5.8 Approximating areas with the trapezoidal rule (10 ways, 4 types); 1.1 Scientific notation (10 ways, 5 types).
+**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 12): 5.6 Stationary points: local maxima and minima (9 ways, 5 types); 5.1 Introduction to calculus (9 ways, 6 types); 5.3 Differentiating polynomials, n in Z (9 ways, 7 types); 3.4 Arc length and sector area in degrees (10 ways, 2 types); 5.8 Approximating areas with the trapezoidal rule (10 ways, 4 types); 1.1 Scientific notation (10 ways, 5 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 1.6 Approximation, bounds, percentage error and estimation (10 ways, 6 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -207,7 +207,7 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 11 | 11 | 9 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 19 | no |
 | 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 6 | 11 | 12 | 24 | no |
-| 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 8 | 8 | 12 | no |
+| 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 12 | no |
 | 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4 | 7 | 12 | 14 | 17 | no |
 | 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 6 | 13 | 16 | 32 | no |
 | 4.7 Discrete random variables | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 6 | 10 | 11 | 13 | no |
@@ -218,13 +218,13 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 5.1 Introduction to calculus | yes | no | 1 of 2 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 11 | 3 | no |
 | 5.2 Increasing and decreasing functions | yes | no | 1 of 2 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 11 | no |
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 7 | 9 | 10 | 37 | no |
-| 5.4 Tangents and normals | yes | no | 3 of 5 | 1, 2, 3, 4, 5 | 4 | 8 | 9 | 13 | no |
+| 5.4 Tangents and normals | yes | no | 3 of 5 | 1, 2, 3, 4, 5 | 5 | 12 | 14 | 13 | no |
 | 5.5 Integration introduction, areas between curve and x-axis | yes | no | 1 of 3 | 0, 1, 2, 3, 4, 5 | 11 | 12 | 14 | 28 | no |
 | 5.6 Stationary points: local maxima and minima | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 9 | 10 | 6 | no |
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 22 | no |
 | 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 15 | no |
 
-Generators per level: level 0: 16, level 1: 80, level 2: 128, level 3: 108, level 4: 123, level 5: 33.
+Generators per level: level 0: 16, level 1: 82, level 2: 130, level 3: 110, level 4: 125, level 5: 35.
 
 ## AI HL
 
