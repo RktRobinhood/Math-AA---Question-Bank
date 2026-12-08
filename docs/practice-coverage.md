@@ -6,7 +6,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 647 |
+| AA SL | 51 | 51 | 0 | 0 | 657 |
 | AA HL | 83 | 83 | 0 | 0 | 906 |
 | AI SL | 39 | 39 | 0 | 0 | 487 |
 | AI HL | 78 | 78 | 0 | 0 | 794 |
@@ -19,10 +19,10 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-647 generators over 369 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+657 generators over 371 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 11): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.10 Indefinite integration, reverse chain and substitution (8 ways, 4 types); 1.6 Simple deductive proof (8 ways, 6 types); 4.10 Regression line of x on y (9 ways, 4 types); 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 3.4 Circle: radians, arcs and sectors (9 ways, 5 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 3.6 Pythagorean identity and double angles (9 ways, 6 types).
+**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 11): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.10 Indefinite integration, reverse chain and substitution (8 ways, 4 types); 1.6 Simple deductive proof (8 ways, 6 types); 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 3.6 Pythagorean identity and double angles (9 ways, 6 types); 5.1 Introduction to calculus (9 ways, 6 types); 2.10 Solving equations graphically and analytically (9 ways, 7 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -49,7 +49,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 4 of 4 | 1, 2, 3, 4, 5 | 7 | 12 | 13 | 20 | no |
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 6 of 6 | 0, 1, 2, 3, 4 | 6 | 12 | 13 | 44 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 13 | 15 | 13 | no |
-| 3.4 Circle: radians, arcs and sectors | yes | no | 2 of 3 | 0, 1, 2, 3, 4, 5 | 5 | 9 | 12 | 22 | no |
+| 3.4 Circle: radians, arcs and sectors | yes | no | 2 of 3 | 0, 1, 2, 3, 4, 5 | 6 | 13 | 17 | 22 | no |
 | 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 10 | 10 | 19 | no |
 | 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4 | 6 | 9 | 9 | 20 | no |
 | 3.7 Circular functions: graphs, composites and transformations | yes | yes | 5 of 5 | 1, 2, 3, 4 | 7 | 10 | 10 | 21 | no |
@@ -63,7 +63,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 4.7 Discrete random variables | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 6 | 10 | 11 | 20 | no |
 | 4.8 Binomial distribution | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 6 | 16 | 17 | 19 | no |
 | 4.9 Normal distribution and calculations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 6 | 11 | 11 | 20 | no |
-| 4.10 Regression line of x on y | yes | yes | 1 of 1 | 1, 2, 3, 4 | 4 | 9 | 9 | 4 | no |
+| 4.10 Regression line of x on y | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 5 | 13 | 14 | 4 | no |
 | 4.11 Formal conditional probability and independence | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 10 | 10 | 34 | no |
 | 4.12 Standardization of normal variables | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 10 | 12 | 14 | no |
 | 5.1 Introduction to calculus | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 11 | 9 | no |
@@ -78,7 +78,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4 | 4 | 8 | 8 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 15 | 15 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 86, level 2: 174, level 3: 199, level 4: 134, level 5: 32.
+Generators per level: level 0: 23, level 1: 88, level 2: 176, level 3: 201, level 4: 136, level 5: 34.
 
 ## AA HL
 
