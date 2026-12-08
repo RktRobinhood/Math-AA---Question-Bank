@@ -6,8 +6,8 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 662 |
-| AA HL | 83 | 83 | 0 | 0 | 916 |
+| AA SL | 51 | 51 | 0 | 0 | 667 |
+| AA HL | 83 | 83 | 0 | 0 | 921 |
 | AI SL | 39 | 39 | 0 | 0 | 497 |
 | AI HL | 78 | 78 | 0 | 0 | 799 |
 
@@ -19,10 +19,10 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-662 generators over 372 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+667 generators over 373 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 12): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.10 Indefinite integration, reverse chain and substitution (8 ways, 4 types); 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 3.6 Pythagorean identity and double angles (9 ways, 6 types); 5.1 Introduction to calculus (9 ways, 6 types); 2.10 Solving equations graphically and analytically (9 ways, 7 types); 2.5 Composite functions, identity and finding inverse (10 ways, 4 types).
+**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 12): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 3.6 Pythagorean identity and double angles (9 ways, 6 types); 5.1 Introduction to calculus (9 ways, 6 types); 2.10 Solving equations graphically and analytically (9 ways, 7 types); 2.5 Composite functions, identity and finding inverse (10 ways, 4 types); 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule (10 ways, 4 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -75,17 +75,17 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 7 | 14 | 15 | 18 | no |
 | 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 8 | 18 | 19 | 35 | no |
 | 5.9 Kinematics problems | yes | yes | 2 of 2 | 1, 2, 3, 4 | 3 | 11 | 11 | 22 | no |
-| 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4 | 4 | 8 | 8 | 26 | no |
+| 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 15 | 15 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 89, level 2: 177, level 3: 202, level 4: 137, level 5: 35.
+Generators per level: level 0: 23, level 1: 90, level 2: 178, level 3: 203, level 4: 138, level 5: 36.
 
 ## AA HL
 
-916 generators over 473 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+921 generators over 474 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 3.16 The vector product (6 ways, 2 types); 3.11 Relationships between trigonometric functions and the symmetry of their graphs (6 ways, 3 types); 3.15 Coincident, parallel, intersecting and skew lines (6 ways, 3 types); 3.17 Vector and Cartesian equations of a plane (6 ways, 3 types); 1.10 Counting principles and the binomial theorem for rational indices (7 ways, 2 types); 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers (7 ways, 2 types); 3.12 Vectors: concepts, components and algebra (7 ways, 2 types); 1.11 Partial fractions (7 ways, 3 types).
+**Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 3.16 The vector product (6 ways, 2 types); 3.11 Relationships between trigonometric functions and the symmetry of their graphs (6 ways, 3 types); 3.17 Vector and Cartesian equations of a plane (6 ways, 3 types); 1.10 Counting principles and the binomial theorem for rational indices (7 ways, 2 types); 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers (7 ways, 2 types); 3.12 Vectors: concepts, components and algebra (7 ways, 2 types); 1.11 Partial fractions (7 ways, 3 types); 2.13 Rational functions with a quadratic numerator or denominator (7 ways, 3 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -135,7 +135,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 3.12 Vectors: concepts, components and algebra | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 7 | 7 | 20 | no |
 | 3.13 The scalar product and the angle between vectors | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 7 | 8 | 24 | no |
 | 3.14 Vector equation of a line in two and three dimensions | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 8 | 8 | 20 | no |
-| 3.15 Coincident, parallel, intersecting and skew lines | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 6 | 6 | 11 | no |
+| 3.15 Coincident, parallel, intersecting and skew lines | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 11 | no |
 | 3.16 The vector product | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 6 | 6 | 19 | no |
 | 3.17 Vector and Cartesian equations of a plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 6 | 7 | 16 | no |
 | 3.18 Intersections and angles between lines and planes | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 13 | 14 | 17 | no |
@@ -173,7 +173,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 14 | 15 | 27 | no |
 | 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 9 | 9 | 17 | no |
 
-Generators per level: level 0: 24, level 1: 127, level 2: 250, level 3: 294, level 4: 181, level 5: 44.
+Generators per level: level 0: 24, level 1: 128, level 2: 251, level 3: 295, level 4: 182, level 5: 45.
 
 ## AI SL
 

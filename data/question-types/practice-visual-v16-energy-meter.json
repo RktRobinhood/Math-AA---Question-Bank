@@ -1,0 +1,71 @@
+{
+  "about": "Visual Practice V16: an original course meter with intermediate calibration checks.",
+  "types": [
+    {
+      "id": "t5-v16-course-energy-meter",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Course energy meter: integrate and calibrate",
+      "syllabus": [
+        "5.10"
+      ],
+      "skills": [
+        "SL5.10.standard-integrals",
+        "SL5.10.linear-composites",
+        "SL5.10.find-function-from-derivative"
+      ],
+      "unknowns": [
+        {
+          "id": "match-a-rate-to-an-antiderivative",
+          "asked": "Recognise an antiderivative",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "reverse-the-chain-in-the-rate",
+          "asked": "Integrate a linear-inner power",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "use-the-start-to-fix-the-meter",
+          "asked": "Calibrate an antiderivative from a start value",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-first-crossing-of-the-meter-target",
+          "asked": "Find the first accumulated target crossing",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-meters-with-the-same-finish",
+          "asked": "Compare calibrations that agree at the finish",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
