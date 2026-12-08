@@ -1,0 +1,21 @@
+{
+  "about": "Original AI SL Challenge: joint sightline windows along a walkway",
+  "types": [{
+    "id": "t3-cw5-two-photo-windows",
+    "home": "ai-sl",
+    "courses": ["ai-sl"],
+    "topic": 3,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Where can both signs be photographed?",
+    "syllabus": ["3.2", "3.3"],
+    "skills": ["SL3.2.right-angle", "SL3.2.right-side", "SL3.3.elevation-depression", "SL3.3.multi-triangle"],
+    "unknowns": [{
+      "id": "combine-and-redesign-viewing-windows",
+      "asked": "Derive horizontal viewing intervals from angles of elevation and test their overlap",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}

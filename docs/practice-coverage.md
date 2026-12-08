@@ -8,8 +8,8 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 |---|---|---|---|---|---|
 | AA SL | 51 | 51 | 0 | 0 | 637 |
 | AA HL | 83 | 83 | 0 | 0 | 895 |
-| AI SL | 39 | 39 | 0 | 0 | 470 |
-| AI HL | 78 | 78 | 0 | 0 | 791 |
+| AI SL | 39 | 39 | 0 | 0 | 471 |
+| AI HL | 78 | 78 | 0 | 0 | 792 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
 - **Full:** every exam question type the catalogue lists for the subtopic has at least two generators (two unknowns or representations).
@@ -177,7 +177,7 @@ Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 290, lev
 
 ## AI SL
 
-470 generators over 303 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
+471 generators over 304 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **39 of 39** subtopics; full tier for 13.
 
 **Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 11): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.4 Tangents and normals (8 ways, 4 types); 3.5 Equations of perpendicular bisectors (8 ways, 5 types); 3.6 Voronoi diagrams (9 ways, 4 types); 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams (9 ways, 5 types); 5.6 Stationary points: local maxima and minima (9 ways, 5 types); 5.1 Introduction to calculus (9 ways, 6 types); 5.3 Differentiating polynomials, n in Z (9 ways, 7 types).
@@ -199,7 +199,7 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 20 | 61 | no |
 | 2.6 The modelling process: choose, fit, test and use a model | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 12 | 15 | 16 | 36 | no |
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 7 | 12 | 15 | 42 | no |
-| 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4, 5 | 6 | 11 | 13 | 45 | no |
+| 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4, 5 | 6 | 11 | 14 | 45 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 12 | 14 | 16 | no |
 | 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 10 | 11 | 21 | no |
 | 3.5 Equations of perpendicular bisectors | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 8 | 8 | 17 | no |
@@ -224,11 +224,11 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 22 | no |
 | 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 15 | no |
 
-Generators per level: level 0: 16, level 1: 77, level 2: 125, level 3: 105, level 4: 120, level 5: 28.
+Generators per level: level 0: 16, level 1: 77, level 2: 125, level 3: 105, level 4: 120, level 5: 29.
 
 ## AI HL
 
-791 generators over 484 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
+792 generators over 485 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **78 of 78** subtopics; full tier for 15.
 
 **Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 9): 5.9 Further differentiation: standard derivatives, chain, product and quotient rules, related rates (5 ways, 3 types); 5.16 Euler's method for single and coupled first-order equations (5 ways, 3 types); 3.7 Radian measure (6 ways, 2 types); 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations (6 ways, 2 types); 3.13 Scalar and vector products (6 ways, 2 types); 5.12 Areas against either axis and volumes of revolution (6 ways, 3 types); 5.15 Slope fields (6 ways, 3 types); 5.17 Phase portraits for coupled linear differential equations (6 ways, 3 types).
@@ -294,7 +294,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 4.16 Confidence intervals for a mean | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 9 | 9 | 4 | no |
 | 4.17 The Poisson distribution | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 9 | 9 | 16 | no |
 | 4.18 Critical regions, tests for a mean, a proportion or a correlation, and type I and II errors | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 7 | 12 | 15 | 30 | no |
-| 4.19 Transition matrices and Markov chains | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 8 | 9 | 18 | no |
+| 4.19 Transition matrices and Markov chains | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 8 | 10 | 18 | no |
 | 5.1 Introduction to calculus | yes | no | 1 of 2 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 11 | 5 | no |
 | 5.2 Increasing and decreasing functions | yes | no | 1 of 2 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 7 | no |
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 1, 2, 3, 4 | 7 | 9 | 9 | 21 | no |
@@ -314,7 +314,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 6 | 6 | 18 | no |
 | 5.18 Second-order differential equations by Euler's method | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 9 | no |
 
-Generators per level: level 0: 17, level 1: 127, level 2: 221, level 3: 184, level 4: 213, level 5: 33.
+Generators per level: level 0: 17, level 1: 127, level 2: 221, level 3: 184, level 4: 213, level 5: 34.
 
 ## Bank parts not assigned to a question type
 
