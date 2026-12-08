@@ -1,0 +1,71 @@
+{
+  "about": "Visual Practice V18: same triangular game-token mould, rotated about different axes.",
+  "types": [
+    {
+      "id": "t5-v18-token-mould",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Token mould: compare rotation axes",
+      "syllabus": [
+        "5.12"
+      ],
+      "skills": [
+        "AI-AHL5.12.volume-x-axis",
+        "AI-AHL5.12.volume-y-axis",
+        "AI-AHL5.12.composite-volume"
+      ],
+      "unknowns": [
+        {
+          "id": "pick-slice-radius",
+          "asked": "Read a disc radius",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "read-interior-disc",
+          "asked": "Find an interior slice radius and area",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-axis-volumes",
+          "asked": "Compare two perpendicular rotations",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "integrate-an-offset-washer",
+          "asked": "Integrate washers about an offset axis",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "match-volumes-then-test-a-shift",
+          "asked": "Match two volumes, then test an axis error",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
