@@ -1,0 +1,80 @@
+{
+  "about": "Original AI HL oriented parallelogram faces.",
+  "types": [
+    {
+      "id": "t3-v2-rotating-tile",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Rotating Tile: orientation and the outward normal",
+      "syllabus": [
+        "3.13"
+      ],
+      "skills": [
+        "AI-AHL3.13.vector-product",
+        "AI-AHL3.13.area-from-vector-product",
+        "AI-AHL3.13.scalar-product",
+        "AI-AHL3.13.angle-between-vectors"
+      ],
+      "unknowns": [
+        {
+          "id": "tile-mirror-component",
+          "asked": "read the mirrored component",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "tile-normal-components",
+          "asked": "calculate the outward normal",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "tile-mirror-area",
+          "asked": "compare the areas of the mirror faces",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "tile-test-front-face",
+          "asked": "test which faces the viewer",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "tile-angle-select",
+          "asked": "distinguish two front faces by angle",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "tile-reverse-view",
+          "asked": "find the first viewing direction that reveals both",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
