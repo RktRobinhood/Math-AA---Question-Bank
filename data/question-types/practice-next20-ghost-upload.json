@@ -1,0 +1,69 @@
+{
+  "about": "An original statistics family about biased race-game replay uploads and sampling design.",
+  "types": [
+    {
+      "id": "t4-next20-ghost-upload",
+      "name": "Ghost Upload Audit: what did the feed leave out?",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl",
+        "aa-hl",
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "4.1",
+        "4.3"
+      ],
+      "skills": [
+        "SL4.1.population-sample",
+        "SL4.1.stratified-numbers",
+        "SL4.1.sampling-technique",
+        "SL4.1.bias-reliability",
+        "SL4.3.mean-totals"
+      ],
+      "unknowns": [
+        {
+          "id": "identify-all-lap-population",
+          "level": 2,
+          "asked": "Distinguish sample and population",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "allocate-a-track-sample",
+          "level": 3,
+          "asked": "Allocate samples in proportion to sizes",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "compare-the-two-feeds",
+          "level": 4,
+          "asked": "Compare group-weighted means",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "repair-two-sampling-problems",
+          "level": 5,
+          "asked": "Repair periodic and best-only bias",
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
