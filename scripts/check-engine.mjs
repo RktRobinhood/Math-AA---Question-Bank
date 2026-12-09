@@ -374,6 +374,22 @@ if (!ONLY) {
     }
   });
 
+  test("model limits and divisibility can reach different mathematical decisions", () => {
+    const cases = [
+      ["ai-sl","w5-fn-in-range-unphysical-model/reasoning/words",3],
+      ["ai-hl","w5-fn-in-range-unphysical-model/reasoning/words",3],
+      ["aa-sl","w4-t1-divisibility-condition/reasoning/equation",2],
+      ["aa-hl","w4-t1-divisibility-condition/reasoning/equation",2],
+    ];
+    for (const [course,generator,count] of cases) {
+      const sets = new Set(Array.from({length: 256}, (_, i) => {
+        const {answer} = E.make({course,generator,level:1,seed:i+1}).parts[0];
+        return answer.values[answer.correct];
+      }));
+      assert(sets.size === count, course + " lost actual decisions in " + generator);
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {

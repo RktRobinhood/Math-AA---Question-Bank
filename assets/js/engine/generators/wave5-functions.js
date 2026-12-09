@@ -63,14 +63,14 @@ add("cubic-limited-run-window","Compare the lengths of two distinct time windows
    R`Compare the durations of the two separate stretches. The longer is $${Math.max(b-a,horizon-c)}$ minutes. Do not join the stretches across the time below threshold.`));
 });
 
-add("in-range-unphysical-model","Reject a physically impossible prediction within the observed range",ai,"2.6","AI-SL2.6.test-model AI-SL2.6.limitations",1,"words",({rng:r})=>{
- const cap=r.int(18,65),gap=r.int(1,9),hi=r.bool(),y=hi?cap+gap:-gap,t=r.int(4,38);
- const opts=["The estimate is impossible because it falls outside the physical range.","The estimate is reliable because it is within the observed input range.","The estimate must be reliable because the model has a formula."];
- return q(R`A tank holds between $0$ and $${cap}$ litres. A fitted model predicts $${y}$ litres at time $t=${t}$ minutes. This time lies within the range of times used to fit the model.`, {cap,y,t},
-  p("What can be concluded about this prediction?",2,choose(r,opts,0),
-   R`The output is ${hi?"above capacity":"negative"}, so it is impossible even though the input is inside the fitted time range.`));
+add("in-range-unphysical-model","Check a model prediction against physical limits",ai,"2.6","AI-SL2.6.test-model AI-SL2.6.limitations",1,"words",({rng:r})=>{
+ const cap=r.int(18,65),gap=r.int(1,9),t=r.int(4,38),mode=r.int(0,2);
+ const y=mode===0?-gap:mode===1?cap+gap:r.pick([0,cap,r.int(1,cap-1)]);
+ const opts=["It is impossible because the amount is negative.","It is impossible because the amount exceeds the tank's capacity.","The amount is physically possible, but the model could still be inaccurate."];
+ const detail=mode===0?"A negative volume is impossible.":mode===1?"This output exceeds the stated capacity.":"The output is within the stated limits, including empty and full. A prediction can be possible without being accurate.";
+ return q(R`A tank can contain from $0$ to $${cap}$ litres, inclusive. A fitted model predicts $${y}$ litres at time $t=${t}$ minutes. This time lies within the range of times used to fit the model.`, {cap,y,t},
+  p("What can be concluded about this prediction?",2,choose(r,opts,mode),detail));
 });
-
 add("bias-shift-held-out-check","Correct a signed model bias and test it on a separate observation",ai,"2.6","AI-SL2.6.test-model AI-SL2.6.find-parameters",3,"table",({rng:r})=>{
  const a=r.int(20,46),b=a+r.int(3,13),c=b+r.int(3,19),k=r.int(3,8)*r.sign(),test=r.pick([0,1,2,3,4,5,6,7,8])*(k>0?1:-1);
  const ref=r.bool()?-test:test,obs=[a,b,c],pred=[a+k,b+k,c+ref],newPred=c+ref-k,delta=Math.abs(ref-k)-Math.abs(ref);

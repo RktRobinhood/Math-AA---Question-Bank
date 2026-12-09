@@ -16,10 +16,10 @@ add("remaining-value-rate","words",({v,w},T)=>{
  T.require(possible.length===1&&w<v,"one positive depreciation rate matches both readings");
  return {a:possible[0]};
 });
-add("divisibility-condition","equation",({m,n,b},T)=>{
- const acceptedY=[];for(let y=-12;y<=12;y++){if(Array.from({length:13},(_,i)=>i-6).every(x=>(4*m*x+2*b*y+4*n)%4===0))acceptedY.push(y);}
- T.require(acceptedY.length&&acceptedY.every(y=>y%2===0)&&acceptedY.some(y=>y%4!==0),"condition enforces evenness, but not divisibility by four");
- return {a:T.option("even")};
+add("divisibility-condition","equation",({m,c,b},T)=>{
+ const acceptedY=[];for(let y=-12;y<=12;y++){if(Array.from({length:13},(_,i)=>i-6).every(x=>(4*m*x+2*b*y+c)%4===0))acceptedY.push(y);}
+ T.require(acceptedY.length&&acceptedY.every(y=>Math.abs(y%2)===Math.abs(acceptedY[0]%2))&&acceptedY.some(y=>y%4!==0),"one forced parity without assuming divisibility by four");
+ return {a:T.option(acceptedY[0]%2===0?"even":"odd")};
 });
 add("pascal-mirror-position","equation",({n,k},T)=>{
  let coeff=[1];for(let j=0;j<n;j++)coeff=Array.from({length:coeff.length+1},(_,i)=>(coeff[i-1]||0)+(coeff[i]||0));

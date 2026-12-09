@@ -36,8 +36,8 @@ const check={
   return {a:runs.reduce((x,y)=>x+y,0),b:Math.max(...runs)};
  },
  "in-range-unphysical-model/reasoning/words":({cap,y,t},V)=>{
-  V.require((y<0||y>cap)&&cap>0&&t>0,"prediction lies outside stated physical limits despite the allowed input");
-  return {a:{optionValue:y<0||y>cap?0:1}};
+  V.require(Number.isInteger(y)&&cap>0&&t>0,"finite integer prediction and positive tank capacity");
+  return {a:{optionValue:y<0?0:y>cap?1:2}};
  },
  "bias-shift-held-out-check/reasoning/table":({obs,pred},V)=>{
   const K=[0,1].reduce((t,i)=>t+pred[i]-obs[i],0)/2;

@@ -29,10 +29,10 @@ add("remaining-value-rate",AA,"1.4","SL1.4.depreciation",1,"words","Read loss ra
  return q;
 });
 add("divisibility-condition",AA,"1.6","SL1.6.conditional-proof SL1.6.integer-proof",1,"equation","Deduce parity from a divisibility condition",({rng:r})=>{
- const m=r.int(2,14),n=r.int(1,18),b=r.pick([1,3,5,7,9,11]);
- const q=Q({m,n,b},T`Let $x$ and $y$ be integers. It is known that $${4*m}x+${2*b}y+${4*n}$ is divisible by four.`,
-  P("Which statement about $y$ must be true?",2,C(r,O("It is even.","even"),O("It is odd.","odd"),O("It is a multiple of four.","four")),T`The first and last terms are already multiples of four; so $${2*b}y$ is a multiple of four. Then $${b===1?"":b}y$ is even. The coefficient $${b}$ is odd, so $y$ must be even, not necessarily a multiple of four.`));
- return q;
+ const m=r.int(2,14),n=r.int(1,18),b=r.pick([1,3,5,7,9,11]),odd=r.bool(),c=4*n+(odd?2:0);
+ const key=odd?"odd":"even",choice={even:O("It is even.","even"),odd:O("It is odd.","odd"),four:O("It is a multiple of four.","four")};
+ return Q({m,c,b},T`Let $x$ and $y$ be integers. It is known that $${4*m}x+${2*b}y+${c}$ is divisible by four.`,
+  P("Which statement about $y$ must be true?",2,C(r,choice[key],choice[odd?"even":"odd"],choice.four),T`The first term is a multiple of four. For the other two terms to sum to a multiple of four, $${b===1?"":b}y+${c/2}$ must be even. The coefficient $${b}$ is odd, so $y$ must have the same parity as $${c/2}$: it is ${key}.`));
 });
 add("pascal-mirror-position",AA,"1.9","SL1.9.ncr-pascal SL1.9.specific-term",1,"equation","Locate the other coefficient at the mirror position",({rng:r})=>{
  const n=r.int(7,21),k=r.int(1,Math.floor((n-1)/2)),j=n-k;
