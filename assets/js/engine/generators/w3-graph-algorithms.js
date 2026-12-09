@@ -24,14 +24,27 @@ R("repair-after-closure","table",["AI-AHL3.16.kruskal"],"Repair a minimum spanni
    "Re-running Kruskal gives "+after.map(edge).join(", ")+". The new total is "+F.m(F.num(distance(after)))+". Subtract the original total to get "+F.m(F.num(distance(after)-distance(base)))+".")
  ]};
 });
-R("cycle-chord-route","words",["AI-AHL3.16.eulerian","AI-AHL3.16.hamiltonian"],"Compare Eulerian and Hamiltonian routes before and after removing a chord",({rng:r})=>{
- const n=r.int(4,7), nodes=r.shuffle("ABCDEFG".split("").slice(0,n));
- const j=r.int(2,n-2), chord=[nodes[0],nodes[j]], cycle=nodes.concat(nodes[0]), trail=cycle.concat(nodes[j]);
- return{params:{nodes,j,chord},stem:"An undirected network has the cycle "+route(cycle)+" and one extra link "+tag(...chord)+". There are no other links.",parts:[
- P("Find the number of vertices of odd degree before the extra link is removed.",1,A.int(2),chord.join(" and ")+" each has degree three. All the other vertices have degree two."),
- P("Give an open Eulerian trail for this network.",2,A.self(route(trail)),"Follow the original cycle and then take the extra link. This uses every link exactly once and ends at the other odd-degree vertex."),
- P("Give a Hamiltonian cycle for the original network.",1,A.self(route(cycle)),"Use the listed cycle without the extra link. Every vertex appears once except for the start repeated at the end."),
- P("Explain how removing the extra link affects the existence of an Eulerian circuit and a Hamiltonian cycle.",2,A.self("An Eulerian circuit now exists; the Hamiltonian cycle still exists."),"The remaining graph is the original cycle. All degrees are now even, and the cycle still visits every vertex exactly once before returning.")
+R("cycle-chord-route","words",["AI-AHL3.16.eulerian","AI-AHL3.16.hamiltonian"],"Compare Eulerian and Hamiltonian routes before and after removing a link",({rng:r})=>{
+ const n=r.int(5,7),nodes=r.shuffle("ABCDEFG".split("").slice(0,n)),j=r.int(2,n-2),start=nodes[0];
+ const kind=r.int(0,2),cycle=nodes.concat(start),extra=[[start,nodes[j]]];
+ if(kind===1){
+  const k=r.pick(Array.from({length:n-3},(_,i)=>i+2).filter(i=>i!==j));
+  extra.push([start,nodes[k]]);
+ }
+ if(kind===2)extra.push([nodes[1],nodes[n-1]]);
+ const endpoints=extra.flat(),odd=nodes.filter(v=>endpoints.filter(w=>v===w).length%2);
+ const trail=kind===0?cycle.concat(nodes[j]):kind===1?[nodes[j],...cycle,extra[1][1]]:null;
+ const remove=tag(...extra[0]),more=extra.length===2,links=extra.map(e=>tag(...e)).join(" and ");
+ return{params:{nodes,extra,trail},stem:"An undirected network has the cycle "+route(cycle)+ (more?" and two extra links, ":" and one extra link, ")+links+". There are no other links.",parts:[
+  P("How many vertices have odd degree in the original network?",1,A.int(odd.length),
+   "Each extra link adds one to the degree of its two endpoints. The vertices that end up with odd degree are "+odd.join(", ")+"."),
+  P("Give an open Eulerian trail, or explain why none exists.",2,A.self(trail?route(trail):"No open Eulerian trail exists: four vertices have odd degree."),
+   trail?"This route uses every link exactly once and joins the two odd-degree vertices.":"A connected graph has an open Eulerian trail only when exactly two vertices have odd degree."),
+  P("Give a Hamiltonian cycle for the original network.",1,A.self(route(cycle)),
+   "Use the listed cycle without the extra links. It visits every vertex exactly once before returning to the start."),
+  P("After removing link "+remove+", decide whether an Eulerian circuit and a Hamiltonian cycle exist.",2,
+   A.self(more?"No Eulerian circuit; the Hamiltonian cycle still exists.":"An Eulerian circuit and a Hamiltonian cycle both exist."),
+   more?"The other extra link still gives its two endpoints odd degree, so there is no Eulerian circuit. The original cycle is still available.":"All vertices now have degree two, and the original cycle uses every link and visits every vertex.")
  ]};
 });
 })(typeof window!=="undefined"?window:globalThis);

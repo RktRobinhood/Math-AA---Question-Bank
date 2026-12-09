@@ -20,12 +20,35 @@
     return ord;
   }
   function transform(s,l){return [...s].map(x=>l[alphabet.indexOf(x)]).join("");}
+  // Curated clue boards exercise five pool sizes and all diagnostic outcomes.
+  // Selecting a board before renaming letters changes the mathematics, not just the labels.
+  const challengeBoards=[
+    [[2,0],"ACB",[1,1],["ABD","ACD"]],
+    [[0,2],"ACD",[0,2],["BDA","BDE"]],
+    [[2,0],"ACB",[1,1],["ACD","BAD"]],
+    [[0,2],"ACD",[0,2],["ACB","BDE"]],
+    [[0,2],"ACD",[0,2],["BAD","BDE"]],
+    [[2,0],"BCA",[0,2],["ACD","ADE"]],
+    [[1,1],"BCA",[1,1],["ABD","ADB"]],
+    [[0,2],"ABD",[0,1],["ABE","CEB"]],
+    [[0,2],"ACD",[0,2],["ABD","BDA"]],
+    [[2,0],"ACB",[1,1],["ADE","BAD"]],
+    [[0,2],"ACD",[0,2],["BAD","BAE"]],
+    [[0,2],"ABD",[0,1],["ACB","ACE"]],
+    [[0,2],"ABD",[0,2],["ACD","BCD"]],
+    [[0,2],"ACB",[0,2],["BAD","DAB"]]
+  ];
   function clues(r){
-    const mode=r.pick(["non-answer-probe","possible-code-tie","neither-probe"]), l=pickPerm(r), tr=s=>transform(s,l);
-    const rows=[[tr("ABC"),[1,1]],mode!=="possible-code-tie"?[tr("BCA"),[1,1]]:[tr("ACB"),[2,0]]];
-    const tries=[tr(mode==="neither-probe"?"ACE":"ABD"),tr("ACD")];
+    const [report1,guess2,report2,tests]=r.pick(challengeBoards);
+    const l=pickPerm(r), tr=s=>transform(s,l);
+    const rows=[[tr("ABC"),report1],[tr(guess2),report2]];
+    const tries=tests.map(tr);
     const pool=codes.filter(s=>rows.every(([g,a])=>key(score(s,g))===key(a)));
-    return {mode,rows,tries,pool,counts:tries.map(t=>new Set(pool.map(s=>key(score(s,t)))).size),valid:tries.map(t=>pool.includes(t))};
+    const counts=tries.map(t=>new Set(pool.map(s=>key(score(s,t)))).size);
+    const valid=tries.map(t=>pool.includes(t));
+    const diagnostic=tries.map((_,i)=>i).filter(i=>counts[i]===pool.length);
+    const winner=diagnostic.length===2?diagnostic.find(i=>valid[i]):diagnostic[0];
+    return {rows,tries,pool,counts,valid,diagnostic,winner};
   }
   function scoreWork(g,pool){return pool.map(s=>s+": "+M("("+score(s,g).join(", ")+")")).join("; ")+".";}
   register({...core,unknown:"read-score",levels:[1],title:"Code board: read a test report",
@@ -62,12 +85,14 @@
         "The surviving codes are "+s.pool.join(", ")+".")
     ]};}});
   register({...core,unknown:"choose-a-diagnostic-code-test",levels:[5],title:"Code board: choose the final test",
-    build({rng:r}){const s=clues(r),order=r.pick([[0,1],[1,0]]),first=s.tries[order[0]],other=s.tries[order[1]],win=s.mode==="non-answer-probe"?0:s.mode==="possible-code-tie"?1:2,options=[...s.tries,"Neither test"];
+    build({rng:r}){const s=clues(r),order=r.pick([[0,1],[1,0]]),first=s.tries[order[0]],other=s.tries[order[1]],win=s.winner??2,options=[...s.tries,"Neither test"];
       return {table:table(s.rows.map(([g,a])=>row(g,a))),params:{...s,order},stem:rule+demo+" You may run one more test, "+first+" or "+other+". A test always identifies the code if no two remaining codes report the same pair. If both tests do that, choose the test that could itself be the code.",parts:[
         P("How many codes remain after the two reports?",3,ans.int(s.pool.length),"Keep only codes giving both reports: "+s.pool.join(", ")+"."),
         P("How many different reports could test "+first+" give among those codes?",3,ans.int(s.counts[order[0]]),scoreWork(first,s.pool),"Count each different pair once."),
         P("Which final test should you choose?",3,ans.choice(r,option(options[win]),options.filter((_,i)=>i!==win).map(option)),
           scoreWork(other,s.pool),
-          s.mode==="non-answer-probe"?"Only "+options[win]+" gives a different report for each code, even though it cannot itself be the code.":s.mode==="possible-code-tie"?"Both tests give a different report for each code. Only "+options[win]+" is one of the remaining possible codes, so it wins the tie-break.":"Both tests repeat at least one report, so neither always identifies the code.")
+          s.diagnostic.length===1?"Only "+options[win]+" gives a different report for each code."+(s.valid[win]?" It could also itself be the code.":" It need not itself be a possible code."):
+            s.diagnostic.length===2?"Both tests give a different report for each code. Only "+options[win]+" is one of the remaining possible codes, so it wins the tie-break.":
+            "Both tests repeat at least one report, so neither always identifies the code.")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
