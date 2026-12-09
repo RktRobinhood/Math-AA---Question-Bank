@@ -1,0 +1,79 @@
+{
+  "about": "Original game-based probability practice using two fair dice and two token layouts.",
+  "types": [
+    {
+      "id": "t4-next20-hex-harvest",
+      "name": "Hex Harvest: dice, tokens and goals",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl",
+        "aa-hl",
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "4.5",
+        "4.6",
+        "4.7"
+      ],
+      "skills": [
+        "SL4.5.equally-likely",
+        "SL4.5.complement",
+        "SL4.6.independent",
+        "SL4.5.expected-occurrences",
+        "SL4.7.build-distribution",
+        "SL4.7.expected-value"
+      ],
+      "unknowns": [
+        {
+          "id": "count-harvest-rolls",
+          "asked": "Count equally likely dice outcomes",
+          "level": 1,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "find-two-quiet-rounds",
+          "asked": "Use a complement over independent rounds",
+          "level": 2,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "compare-productive-rounds",
+          "asked": "Compare the expected number of productive rounds",
+          "level": 3,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "compare-token-distributions",
+          "asked": "Build and compare token distributions",
+          "level": 4,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "draft-for-two-different-goals",
+          "asked": "Choose a layout based on the reward threshold",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
