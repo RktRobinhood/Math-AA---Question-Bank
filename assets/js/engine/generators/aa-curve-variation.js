@@ -94,14 +94,20 @@
     ],{graph});
   }});
 
-  reg({type:"t5-ext-context-rate",unknown:"interpret-cooling-curvature",representation:"words",format:"mcq",levels:[2],syllabus:["5.7"],skills:[s.second,s.interpret],title:"Interpret whether a changing quantity is slowing down",build({rng}){
-    const a=rng.int(1,3), b=6*a+rng.int(3,7), h=rng.int(70,96), at=rng.int(1,3), v=2*a*at-b;
-    return q(`For the first three minutes, the temperature of a mug is modelled by $T(t) = ${poly([a,-b,h],"t")}$, in degrees Celsius, with $t$ in minutes.`,{a,b,h,at},[
-      P(`Find $T'(${at})$.`,2,ans.int(v),`$T'(t) = ${poly([2*a,-b],"t")}$.`,`$T'(${at}) = ${v}$.`),
-      P(`At $t = ${at}$, which interpretation is correct?`,2,ans.choice(rng,{text:"The mug is cooling, and the rate of cooling is falling.",value:"cool-slower"},[
-        {text:"The mug is heating, and the rate of heating is rising.",value:"warm-faster",why:"A negative first derivative means the temperature is falling."},
-        {text:"The mug is cooling, and the rate of cooling is rising.",value:"cool-faster",why:"A positive second derivative makes the negative gradient less negative."}]),
-        `$T'(${at}) < 0$, so the mug cools.`,`$T''(t) = ${2*a} > 0$, so the negative gradient moves towards zero and the cooling slows.`)
+  reg({type:"t5-ext-context-rate",unknown:"interpret-cooling-curvature",representation:"words",format:"mcq",levels:[2],syllabus:["5.7"],skills:[s.second,s.interpret],title:"Interpret whether a temperature changes faster or slower",build({rng}){
+    const a=rng.sign()*rng.int(1,2), b=rng.sign()*(6*Math.abs(a)+rng.int(2,6)), h=rng.int(85,105), at=rng.int(1,2), v=2*a*at+b;
+    const warm=v>0, faster=a*v>0, key=(warm?"warm":"cool")+(faster?"-faster":"-slower");
+    const options=[
+      {text:"The chamber is warming up faster.",value:"warm-faster"},
+      {text:"The chamber is warming up more slowly.",value:"warm-slower"},
+      {text:"The chamber is cooling down faster.",value:"cool-faster"},
+      {text:"The chamber is cooling down more slowly.",value:"cool-slower"}
+    ];
+    return q(`During a three-minute test, the air temperature in a chamber is modelled by $T(t) = ${poly([a,b,h],"t")}$, in degrees Celsius, with $t$ in minutes.`,{a,b,h,at},[
+      P(`Find $T'(${at})$.`,2,ans.int(v),`$T'(t) = ${poly([2*a,b],"t")}$.`,`$T'(${at}) = ${v}$.`),
+      P(`Which statement describes the temperature and how quickly it is changing at $t = ${at}$?`,2,ans.choice(rng,options.find(o=>o.value===key),options.filter(o=>o.value!==key),4),
+        `$T'(${at})$ is ${warm?"positive":"negative"}, so the chamber is ${warm?"warming up":"cooling down"}.`,
+        `$T''(${at})=${2*a}$, so $T'$ is moving ${faster?"away from":"towards"} zero. The magnitude of the rate therefore ${faster?"increases":"decreases"}.`)
     ]);
   }});
 

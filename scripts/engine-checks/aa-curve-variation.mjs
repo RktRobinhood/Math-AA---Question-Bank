@@ -45,12 +45,12 @@ export default {
     return {a:x, b:T.option("ni")};
   },
   "t5-ext-context-rate/interpret-cooling-curvature/words":(q,T)=>{
-    const {a,b,h,at}=q.params;
-    const f=x=>value([h,-b,a],x);
-    const v=slope(f,at);
-    T.require(v<0,"temperature is falling");
-    T.require(slope(f,at+0.1)>slope(f,at-0.1),"cooling magnitude is decreasing");
-    return {a:Math.round(v),b:T.option("cool-slower")};
+    const {a,b,h,at}=q.params, f=t=>a*t*t+b*t+h;
+    const gradient=slope(f,at);
+    const before=slope(f,at-0.01), after=slope(f,at+0.01);
+    T.require(Math.abs(gradient)>1 && before*after>0,"the direction of change is locally consistent");
+    T.require(Math.abs(Math.abs(after)-Math.abs(before))>1e-3,"the speed of change is not constant");
+    return {a:Math.round(gradient),b:T.option((gradient>0?"warm":"cool")+(Math.abs(after)>Math.abs(before)?"-faster":"-slower"))};
   },
   "t5-ext-degenerate-points/quartic-zero-second-derivative/equation":(q,T)=>{
     const {a,c,n}=q.params, f=x=>c+n*(x-a)**4;
