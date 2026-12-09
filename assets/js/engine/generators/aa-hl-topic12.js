@@ -45,17 +45,28 @@
     } });
   reg({ ...CT, unknown: "together", levels: [3], skills: ["AHL1.10.restricted-arrangements", "AHL1.10.permutations"], title: "People in a row: together, apart, at the ends",
     build({ rng }) {
-      const n = rng.int(5, 7), [A, B] = two(rng), all = fact(n), tog = 2 * fact(n - 1), ends = 2 * fact(n - 2);
-      return { params: { n },
-        stem: `$${n}$ friends, including ${A} and ${B}, stand in a row for a photograph.`,
+      const n = rng.int(5, 8), [A, B] = two(rng), all = fact(n), together = 2 * fact(n - 1);
+      const orderedBlock=rng.bool(), endCase=rng.pick(["either","fixed","inside"]);
+      const selectedBlock=(orderedBlock?1:2)*fact(n-1);
+      const endPositions=endCase==="either"?2:endCase==="fixed"?1:n-2;
+      const endTotal=endPositions*fact(n-2);
+      const endPrompt=endCase==="either"?`${A} and ${B} stand at opposite ends of the row`:
+        endCase==="fixed"?`${A} stands at the left end and ${B} at the right end`:`${A} stands at the left end and ${B} does not stand at either end`;
+      const endReason=endCase==="either"?`The two friends can take opposite ends in $2$ ways.`:
+        endCase==="fixed"?`Both end positions are fixed.`:`With ${A} at the left end, ${B} has $${n-2}$ interior places to choose from.`;
+      return { params: { n, orderedBlock, endCase },
+        stem: `$${n}$ friends, including ${A} and ${B}, stand in a row for a photograph. Treat each part as a separate question about the original group.`,
         parts: [
           P("Find the number of different orders in which they can stand.", 1, ans.int(all), [`$${n}! = ${num(all)}$`]),
-          P(`Find the number of orders in which ${A} and ${B} stand next to each other.`, 2, ans.int(tog, { misconceptions: [{ value: fact(n - 1), text: "The two friends can also swap places inside their block." }] }), [
-            `Treat ${A} and ${B} as one block. There are then $${n - 1}$ objects to arrange: $${n - 1}! = ${fact(n - 1)}$ ways.`, `The two can swap places inside the block: $2 \\times ${fact(n - 1)} = ${num(tog)}$`]),
-          P(`Find the number of orders in which ${A} and ${B} do not stand next to each other.`, 2, ans.int(all - tog, { misconceptions: [{ value: all - 2, text: "Subtract every order in which the two are together, not just the two people." }] }), [
-            `Subtract the orders in which they are together from all the orders.`, `$${num(all)} - ${num(tog)} = ${num(all - tog)}$`]),
-          P(`Find the number of orders in which ${A} and ${B} stand at the two ends of the row.`, 2, ans.int(ends), [
-            `${A} and ${B} can take the two ends in $2$ ways.`, `The other $${n - 2}$ friends fill the middle places in $${n - 2}! = ${fact(n - 2)}$ ways.`, `$2 \\times ${fact(n - 2)} = ${ends}$`])] };
+          P(`Find the number of orders in which ${A} and ${B} stand next to each other${orderedBlock?", with "+A+" immediately to the left of "+B:""}.`, 2, ans.int(selectedBlock), [
+            `Treat ${A} and ${B} as one block. There are $${n-1}$ objects to arrange, giving $${n-1}!$ orders.`,
+            `The two friends ${orderedBlock?"must stay in the stated order":"can swap places"} inside the block. The count is $${orderedBlock?"":"2 \\times "}${n-1}! = ${num(selectedBlock)}$.`]),
+          P(`Find the number of orders in which ${A} and ${B} do not stand next to each other.`, 2, ans.int(all-together), [
+            `Subtract every order in which the two are together, including both orders within their block.`,
+            `$${num(all)} - ${num(together)} = ${num(all-together)}$.`]),
+          P(`Find the number of orders in which ${endPrompt}.`, 2, ans.int(endTotal), [
+            endReason,`The other $${n-2}$ friends fill the remaining places in $${n-2}!$ orders.`,
+            `$${endPositions} \\times ${n-2}! = ${num(endTotal)}$.`])] };
     } });
   reg({ ...CT, unknown: "committee-at-least-one", levels: [4], calculator: true, skills: ["AHL1.10.combinations", "AHL1.10.restricted-arrangements", "AHL1.10.probability-by-counting"], title: "Committees: exactly, at least one, and a probability",
     build({ rng }) {
