@@ -1,0 +1,58 @@
+{
+  "about": "Original linear score comparison with a rail map and track budget.",
+  "types": [
+    {
+      "id": "t2-next20-rail-map-bonus",
+      "name": "Rail Map Bonus: when is an extra piece worth it?",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl",
+        "aa-hl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "2.1",
+        "2.2"
+      ],
+      "skills": [
+        "SL2.1.line-model",
+        "SL2.1.intersection-lines",
+        "SL2.2.evaluate-notation",
+        "SL2.2.domain"
+      ],
+      "unknowns": [
+        {
+          "id": "score-from-route-map",
+          "level": 3,
+          "asked": "Build and evaluate a route score",
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "route-break-even",
+          "level": 4,
+          "asked": "Find when two feasible routes tie",
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "value-of-an-extra-piece",
+          "level": 5,
+          "asked": "Find when one extra piece improves the best score",
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
