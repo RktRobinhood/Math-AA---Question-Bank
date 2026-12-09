@@ -1,20 +1,23 @@
 window.QB_EXPLAINERS.lessons.P28={
   "title": "Multiplying and dividing fractions",
-  "duration": 172,
+  "duration": 149.3,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p02/",
     "clips": {
+      "P28-01": "P28-01.mp3",
       "P28-02": "P02-03.mp3",
-      "P28-03": "P02-04.mp3"
+      "P28-03": "P02-04.mp3",
+      "P28-04": "P28-04.mp3",
+      "P28-06": "P28-06.mp3"
     }
   },
   "beats": [
     {
       "id": "P28-01",
       "at": 0,
-      "voiceEnd": 25,
+      "voiceEnd": 19.4,
       "name": "Part of an amount, or how many amounts?",
       "heading": "The operation changes the question.",
       "mark": "FRACTIONS",
@@ -34,7 +37,7 @@ window.QB_EXPLAINERS.lessons.P28={
           6
         ],
         [
-          10,
+          11.2,
           6
         ]
       ],
@@ -42,8 +45,8 @@ window.QB_EXPLAINERS.lessons.P28={
     },
     {
       "id": "P28-02",
-      "at": 29,
-      "voiceEnd": 51.1,
+      "at": 22.9,
+      "voiceEnd": 45,
       "name": "Multiply and divide",
       "heading": "Ask how many of the divisor fit.",
       "mark": "WORKED EXAMPLE",
@@ -79,8 +82,8 @@ window.QB_EXPLAINERS.lessons.P28={
     },
     {
       "id": "P28-03",
-      "at": 57,
-      "voiceEnd": 76.5,
+      "at": 50,
+      "voiceEnd": 69.5,
       "name": "Exact answers",
       "heading": "A decimal can be exact. Sometimes.",
       "mark": "REPRESENTATIONS",
@@ -116,8 +119,8 @@ window.QB_EXPLAINERS.lessons.P28={
     },
     {
       "id": "P28-04",
-      "at": 81,
-      "voiceEnd": 96,
+      "at": 73,
+      "voiceEnd": 86.1,
       "name": "Your turn: how many bottlefuls?",
       "heading": "Choose the operation before calculating.",
       "mark": "YOUR TURN",
@@ -138,14 +141,14 @@ window.QB_EXPLAINERS.lessons.P28={
       "write": [
         [
           2.5,
-          4
+          1.6
         ],
         [
-          6.5,
-          4
+          4.1,
+          3.3
         ],
         [
-          10.5,
+          7.4,
           4
         ]
       ],
@@ -153,8 +156,8 @@ window.QB_EXPLAINERS.lessons.P28={
     },
     {
       "id": "P28-05",
-      "at": 101,
-      "voiceEnd": 101,
+      "at": 89.6,
+      "voiceEnd": 89.6,
       "name": "Think",
       "heading": "How many portions of the stated size fit?",
       "mark": "PAUSE & SOLVE",
@@ -176,8 +179,8 @@ window.QB_EXPLAINERS.lessons.P28={
     },
     {
       "id": "P28-06",
-      "at": 139,
-      "voiceEnd": 166,
+      "at": 127.6,
+      "voiceEnd": 145.8,
       "name": "Divide by the amount in one bottle",
       "heading": "Keep the fraction exact.",
       "mark": "SOLUTION",
@@ -194,10 +197,10 @@ window.QB_EXPLAINERS.lessons.P28={
       "write": [
         [
           2.5,
-          6
+          4.6
         ],
         [
-          10,
+          7.1,
           6
         ]
       ],

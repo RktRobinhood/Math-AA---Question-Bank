@@ -1,16 +1,17 @@
 window.QB_EXPLAINERS.lessons.P01={
   "title": "Directed numbers, signs and order of operations",
-  "duration": 175,
+  "duration": 167,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p01/",
     "clips": {
       "P01-01": "P01-01.mp3",
       "P01-03": "P01-03.mp3",
       "P01-04": "P01-04.mp3",
       "P01-05": "P01-05.mp3",
-      "P01-07": "P01-07.mp3"
+      "P01-07": "P01-07.mp3",
+      "P01-09": "P01-09.mp3"
     }
   },
   "beats": [
@@ -210,8 +211,8 @@ window.QB_EXPLAINERS.lessons.P01={
     },
     {
       "id": "P01-09",
-      "at": 147,
-      "voiceEnd": 166,
+      "at": 146.2,
+      "voiceEnd": 160.1,
       "name": "Read the sign and group before calculating",
       "heading": "Only the brackets changed the answer.",
       "mark": "KEEP THIS",
@@ -232,14 +233,14 @@ window.QB_EXPLAINERS.lessons.P01={
       "write": [
         [
           2.5,
-          6
+          3.8
         ],
         [
-          10,
-          6
+          6.3,
+          5
         ],
         [
-          17.5,
+          11.3,
           6
         ]
       ],

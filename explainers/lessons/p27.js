@@ -1,19 +1,23 @@
 window.QB_EXPLAINERS.lessons.P27={
   "title": "Number sets: classify the value, not its appearance",
-  "duration": 150,
+  "duration": 130.8,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p01/",
     "clips": {
-      "P27-02": "P01-02.mp3"
+      "P27-01": "P27-01.mp3",
+      "P27-02": "P01-02.mp3",
+      "P27-03": "P27-03.mp3",
+      "P27-04": "P27-04.mp3",
+      "P27-06": "P27-06.mp3"
     }
   },
   "beats": [
     {
       "id": "P27-01",
       "at": 0,
-      "voiceEnd": 14,
+      "voiceEnd": 11.7,
       "name": "A number can belong to more than one set",
       "heading": "Which set is the most specific?",
       "mark": "NUMBER SETS",
@@ -33,8 +37,8 @@ window.QB_EXPLAINERS.lessons.P27={
     },
     {
       "id": "P27-02",
-      "at": 18,
-      "voiceEnd": 40.2,
+      "at": 15.2,
+      "voiceEnd": 37.4,
       "name": "Number sets",
       "heading": "Which number set fits?",
       "mark": "NUMBER FAMILIES",
@@ -70,8 +74,8 @@ window.QB_EXPLAINERS.lessons.P27={
     },
     {
       "id": "P27-03",
-      "at": 44,
-      "voiceEnd": 62,
+      "at": 40.9,
+      "voiceEnd": 54.2,
       "name": "Classify the value after simplifying",
       "heading": "A square-root symbol is not enough.",
       "mark": "WORKED EXAMPLE",
@@ -88,10 +92,10 @@ window.QB_EXPLAINERS.lessons.P27={
       "write": [
         [
           2.5,
-          6
+          4.9
         ],
         [
-          10,
+          7.4,
           6
         ]
       ],
@@ -99,8 +103,8 @@ window.QB_EXPLAINERS.lessons.P27={
     },
     {
       "id": "P27-04",
-      "at": 66,
-      "voiceEnd": 81,
+      "at": 57.8,
+      "voiceEnd": 69.2,
       "name": "Your turn: choose the smallest set",
       "heading": "Simplify before you classify.",
       "mark": "YOUR TURN",
@@ -117,10 +121,10 @@ window.QB_EXPLAINERS.lessons.P27={
       "write": [
         [
           2.5,
-          6
+          2.4
         ],
         [
-          10,
+          4.9,
           6
         ]
       ],
@@ -128,8 +132,8 @@ window.QB_EXPLAINERS.lessons.P27={
     },
     {
       "id": "P27-05",
-      "at": 85,
-      "voiceEnd": 85,
+      "at": 72.7,
+      "voiceEnd": 72.7,
       "name": "Think",
       "heading": "Compare the value with the form.",
       "mark": "PAUSE & SOLVE",
@@ -151,8 +155,8 @@ window.QB_EXPLAINERS.lessons.P27={
     },
     {
       "id": "P27-06",
-      "at": 119,
-      "voiceEnd": 144,
+      "at": 106.7,
+      "voiceEnd": 127.3,
       "name": "Check the most specific set",
       "heading": "Membership does not stop at one label.",
       "mark": "SOLUTION",
@@ -169,10 +173,10 @@ window.QB_EXPLAINERS.lessons.P27={
       "write": [
         [
           2.5,
-          6
+          5.1
         ],
         [
-          10,
+          7.6,
           6
         ]
       ],

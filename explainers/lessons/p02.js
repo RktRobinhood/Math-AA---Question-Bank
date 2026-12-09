@@ -1,15 +1,16 @@
 window.QB_EXPLAINERS.lessons.P02={
   "title": "Adding and subtracting fractions",
-  "duration": 160,
+  "duration": 154.3,
   "board": "pen",
   "audio": {
-    "status": "partial",
+    "status": "ready",
     "clipDirectory": "audio/p02/",
     "clips": {
       "P02-01": "P02-01.mp3",
       "P02-02": "P02-02.mp3",
       "P02-06": "P02-06.mp3",
-      "P02-08": "P02-08.mp3"
+      "P02-08": "P02-08.mp3",
+      "P02-10": "P02-10.mp3"
     }
   },
   "beats": [
@@ -83,8 +84,8 @@ window.QB_EXPLAINERS.lessons.P02={
     },
     {
       "id": "P02-06",
-      "at": 47.4,
-      "voiceEnd": 61.5,
+      "at": 47,
+      "voiceEnd": 61.1,
       "name": "Your turn",
       "heading": "What fraction of a batch is left?",
       "mark": "YOUR TURN",
@@ -120,8 +121,8 @@ window.QB_EXPLAINERS.lessons.P02={
     },
     {
       "id": "P02-07",
-      "at": 65,
-      "voiceEnd": 65,
+      "at": 64.6,
+      "voiceEnd": 64.6,
       "name": "Think",
       "heading": "Make the pieces match.",
       "mark": "PAUSE & SOLVE",
@@ -159,8 +160,8 @@ window.QB_EXPLAINERS.lessons.P02={
     },
     {
       "id": "P02-08",
-      "at": 108,
-      "voiceEnd": 128.1,
+      "at": 107.6,
+      "voiceEnd": 127.7,
       "name": "Reveal",
       "heading": "Twelfths give us one unit to count.",
       "mark": "SOLUTION",
@@ -196,8 +197,8 @@ window.QB_EXPLAINERS.lessons.P02={
     },
     {
       "id": "P02-10",
-      "at": 134,
-      "voiceEnd": 155,
+      "at": 132.4,
+      "voiceEnd": 149.4,
       "name": "The unit stays the same",
       "heading": "Match the pieces before subtracting.",
       "mark": "KEEP THIS",
@@ -213,11 +214,11 @@ window.QB_EXPLAINERS.lessons.P02={
       ],
       "write": [
         [
-          2.5,
-          6
+          7.7,
+          4.7
         ],
         [
-          10,
+          12.4,
           6
         ]
       ],
