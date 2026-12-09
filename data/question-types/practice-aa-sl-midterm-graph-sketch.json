@@ -1,0 +1,144 @@
+{
+  "about": "AA SL: sketch rational and exponential graphs from equations and recover equations from plotted data.",
+  "types": [
+    {
+      "id": "fn-midterm-reciprocal-sketch",
+      "name": "Reciprocal graphs: sketch and write equations",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "2.8",
+        "2.11"
+      ],
+      "skills": [
+        "SL2.8.asymptotes",
+        "SL2.8.find-constants",
+        "SL2.8.sketch-rational",
+        "SL2.8.rational-intercepts"
+      ],
+      "unknowns": [
+        {
+          "id": "read-reciprocal-asymptotes",
+          "asked": "read reciprocal asymptotes",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "sketch-a-shifted-reciprocal",
+          "asked": "sketch a shifted reciprocal",
+          "level": 2,
+          "reps": [
+            "equation"
+          ]
+        },
+        {
+          "id": "read-a-signed-reciprocal",
+          "asked": "read a signed reciprocal",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "sketch-from-a-rational-quotient",
+          "asked": "sketch from a rational quotient",
+          "level": 4,
+          "reps": [
+            "equation"
+          ]
+        },
+        {
+          "id": "translate-and-sketch-a-reciprocal",
+          "asked": "translate and sketch a reciprocal",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        },
+        {
+          "rep": "equation"
+        }
+      ]
+    },
+    {
+      "id": "fn-midterm-exponential-sketch",
+      "name": "Exponential graphs: sketch and write equations",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "2.9"
+      ],
+      "skills": [
+        "SL2.9.exp-graph",
+        "SL2.9.find-parameters"
+      ],
+      "unknowns": [
+        {
+          "id": "read-an-exponential-asymptote",
+          "asked": "read an exponential asymptote",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "sketch-an-exponential-from-two-points",
+          "asked": "sketch an exponential from two points",
+          "level": 2,
+          "reps": [
+            "equation"
+          ]
+        },
+        {
+          "id": "find-the-exponential-base",
+          "asked": "find the exponential base",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "sketch-a-reflected-or-decaying-exponential",
+          "asked": "sketch a reflected or decaying exponential",
+          "level": 4,
+          "reps": [
+            "equation"
+          ]
+        },
+        {
+          "id": "recover-a-hidden-exponential-asymptote",
+          "asked": "recover a hidden exponential asymptote",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        },
+        {
+          "rep": "equation"
+        }
+      ]
+    }
+  ]
+}
