@@ -363,9 +363,13 @@ export default {
     return { a: T.bisect((x) => x - h, -50, 50), b: T.approx(p, 1e-4), c: T.approx(f(X) - Math.round(p) * X, 1e-3), d: f(0) };
   },
   "fn-ahl-rational-quadratic/linear-over-quadratic-graph/graph": (q, T) => {
-    const { k, r, p, q: z } = q.params, f = (x) => (k * (x - r)) / ((x - p) * (x - z));
-    T.require(r !== p && r !== z, "no common factor");
-    return { a: T.approx(f(1e7), 1e-5), b: whichGraph(q, "b", f, T) };
+    const { p, q: z, cs } = q.params;
+    const f = (x) => T.poly(cs, x) / ((x - p) * (x - z));
+    const a = cs[0];
+    T.require(T.poly(cs, p) !== 0 && T.poly(cs, z) !== 0, "neither vertical asymptote is cancelled");
+    T.require(Math.abs(f(1e7) - a) < 1e-5 && Math.abs(f(-1e7) - a) < 1e-5, "both branches approach the same horizontal asymptote");
+    T.require(q.parts[1].answer.options.every(o => o.asymptotes.some(line => line.y === a)), "horizontal asymptote alone does not give away the graph");
+    return { a, b: whichGraph(q, "b", f, T) };
   },
   "fn-ahl-rational-quadratic/quadratic-over-linear-graph/graph": (q, T) => {
     const { cs, h } = q.params, f = (x) => T.poly(cs, x) / (x - h), X = 1e6;
@@ -375,7 +379,7 @@ export default {
     return { a: T.bisect((x) => x - h, -50, 50), b: T.approx(f(X) - X, 1e-3), c: f(0), d: pick };
   },
   "fn-ahl-rational-quadratic/range-rational/equation": (q, T) => {
-    const { a, b, c } = q.params, f = (x) => (x - a) / (x * x + b * x + c);
+    const { b, c, cs } = q.params, f = (x) => T.poly(cs, x) / (x * x + b * x + c);
     T.require(b * b - 4 * c < 0, "the denominator has no real zeros");
     const mx = T.extremum(f, -80, 80, "max", 40000).value, mn = T.extremum(f, -80, 80, "min", 40000).value;
     return { a: T.approx(f(1e8), 1e-6), b: T.approx(mx, 1e-7), c: T.approx(mn, 1e-7), d: T.optionWhere(q, "d", (v) => Math.abs(v[0] - mn) < 1e-6 && Math.abs(v[1] - mx) < 1e-6) };

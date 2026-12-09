@@ -357,6 +357,15 @@ if (!ONLY) {
     assert(routeKeys.size === 3, "the network routes lost an odd-degree or circuit outcome");
   });
 
+  test("both rational families vary their horizontal asymptote", () => {
+    const ids = ["fn-ahl-rational-quadratic/linear-over-quadratic-graph/graph", "fn-ahl-rational-quadratic/range-rational/equation"];
+    for (const [i, generator] of ids.entries()) {
+      const seen = new Set(Array.from({ length: 256 }, (_, seed) => E.make({ course: "aa-hl", generator, level: i === 0 ? 2 : 4, seed: seed + 1 }).parts[0].answer.value));
+      assert(seen.size === 7, generator + " lost horizontal asymptote variety");
+    }
+
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
