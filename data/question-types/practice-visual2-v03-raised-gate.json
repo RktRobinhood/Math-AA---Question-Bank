@@ -61,6 +61,14 @@
           "reps": [
             "graph"
           ]
+        },
+        {
+          "id": "four-contacts-with-required-span",
+          "asked": "fit four contacts with a minimum span",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
         }
       ],
       "representations": [
