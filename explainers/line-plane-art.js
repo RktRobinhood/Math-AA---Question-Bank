@@ -76,21 +76,24 @@
    if(type==='plane-seam-direction')arrow(p,O,scale(D,.85),purple,11,1.25,'seam-direction');
   }else if(type==='line-plane-angle-shadow'||type==='line-plane-angle-component'){
    const component=type.endsWith('component');
+   // FAL-2018: start each part on the narrated word that names it.
+   const T=component?{table:4.4,shadow:6.4,line:1.2,comp:9.2,right:15,arc:18.9,theta:19.3,len:17.9,perp:10}
+    :{table:1.6,shadow:5.6,line:.6,comp:7.8,right:9.6,arc:10.6,theta:11.6};
    // The angle lives in the vertical xz section of the plane, shown undistorted.
    const p=([x,y,z])=>[85+35*x+16*y,88-14*y-35*z];
    const ground=[1.9,0,0],tip=[1.9,0,1.18],A=p(O),B=p(ground),C=p(tip);
-   plane(([x,y,z])=>p([x+.5,y,z]),[1.92,0,0],[0,1.22,0],blue,.3,2.4,'tabletop');
-   arrow(p,O,ground,blue,3.15,2,'shadow');
-   arrow(p,O,tip,amber,5.75,2,'line-direction');
-   write(8.35,1.8,shape(path(C,B),purple,'normal-component',1.8));
-   write(10.2,.95,shape(path([B[0]-7,B[1]],[B[0]-7,B[1]-7],[B[0],B[1]-7]),purple,'right-angle',1.2));
+   plane(([x,y,z])=>p([x+.5,y,z]),[1.92,0,0],[0,1.22,0],blue,T.table,2.4,'tabletop');
+   arrow(p,O,ground,blue,T.shadow,2,'shadow');
+   arrow(p,O,tip,amber,T.line,2,'line-direction');
+   write(T.comp,1.8,shape(path(C,B),purple,'normal-component',1.8));
+   write(T.right,.95,shape(path([B[0]-7,B[1]],[B[0]-7,B[1]-7],[B[0],B[1]-7]),purple,'right-angle',1.2));
    const radius=26,theta=Math.atan2(A[1]-C[1],C[0]-A[0]);
    const arc=Array.from({length:13},(_,i)=>[A[0]+radius*Math.cos(theta*i/12),A[1]-radius*Math.sin(theta*i/12)]);
-   write(11.25,1.45,shape(path(...arc),amber,'angle-arc',1.8));
-   text(12.75,'θ',[A[0]+39,A[1]-9],amber);
+   write(T.arc,1.45,shape(path(...arc),amber,'angle-arc',1.8));
+   text(T.theta,'θ',[A[0]+39,A[1]-9],amber);
    if(component){
-    text(8.3,'‖d‖',[113,59],amber);
-    text(10.4,'⊥',[166,67],purple);
+    text(T.len,'‖d‖',[113,59],amber);
+    text(T.perp,'⊥',[166,67],purple);
    }
   }else if(type.startsWith('plane-angle-')){
    // An undistorted section perpendicular to the hinge. Both traces meet at S.
@@ -98,14 +101,19 @@
    const hook=type.endsWith('hinge'), right=type.endsWith('orthogonal'), worked=type.endsWith('worked');
    const a=right?[d,-d]:[1,0], b=worked?[d,-d]:[d,d];
    const na=right?[d,d]:[0,1], nb=worked?[d,d]:[-d,d];
+   // FAL-2018: start each part on the narrated word that names it.
+   const T={hinge:{ta:1,tal:3,tb:4,tbl:3,pt:4.5,base:6.2,lid:5.8,arc:9.9,theta:10.9},
+    normals:{ta:.3,tal:1.2,tb:.6,tbl:1.2,pt:.8,na:1.2,nb:2.2,sa:5.2,sb:5.6,arc:6.5,theta:7.6},
+    worked:{ta:1,tal:1.8,tb:2.9,tbl:1.8,pt:4.5,na:12.5,nb:15.1,sa:14.6,sb:17.2,arc:17.4,theta:17.9},
+    orthogonal:{ta:1,tal:2,tb:3.6,tbl:2,pt:4,box:11.4,deg:13.8}}[type.slice(12)];
    const end=(v,k)=>p(v.map(x=>x*k));
    const stroke=(v,lo,hi,c,t,len,id,w)=>write(t,len,shape(path(end(v,lo),end(v,hi)),c,id,w));
-   stroke(a,hook?0:-65,right?62:76,blue,1,3,'plane-angle-trace-a',hook?4:2.4);
-   stroke(b,hook?0:right?-39:-51,hook?68:right?45:53,amber,4.2,3,'plane-angle-trace-b',hook?4:2.4);
-   point(4.5,S,muted,'plane-angle-hinge-point',hook?4:2.4);
+   stroke(a,hook?0:-65,right?62:76,blue,T.ta,T.tal,'plane-angle-trace-a',hook?4:2.4);
+   stroke(b,hook?0:right?-39:-51,hook?68:right?45:53,amber,T.tb,T.tbl,'plane-angle-trace-b',hook?4:2.4);
+   point(T.pt,S,muted,'plane-angle-hinge-point',hook?4:2.4);
    if(hook){
-    write(7.5,2,shape(path(p([4,-4]),p([75,-4]),p([87,-1])),blue,'plane-angle-keyboard-base',1.8));
-    stroke(b,5,62,purple,7.8,2,'plane-angle-lid-inner',1.2);
+    write(T.base,2,shape(path(p([4,-4]),p([75,-4]),p([87,-1])),blue,'plane-angle-keyboard-base',1.8));
+    stroke(b,5,62,purple,T.lid,2,'plane-angle-lid-inner',1.2);
    }
    if(!hook&&!right){
     const norm=(vec,t,c,id,label,dx,dy)=>{
@@ -114,24 +122,24 @@
      write(t+2,.65,shape(path([P[0]+off[0],P[1]+off[1]],E,[P[0]-off[0],P[1]-off[1]]),c,id+'-head',1.8));
      text(t+2.7,label,[E[0]+dx,E[1]+dy],c);
     };
-    norm(na,7.5,blue,'plane-angle-normal-a','n₁',-10,-4);
-    norm(nb,10.5,amber,'plane-angle-normal-b','n₂',worked?11:-10,-5);
+    norm(na,T.na,blue,'plane-angle-normal-a','n₁',-10,-4);
+    norm(nb,T.nb,amber,'plane-angle-normal-b','n₂',worked?11:-10,-5);
     const square=(u,v,t,c,id)=>{const a=scale(u,7),b=scale(v,7);write(t,.75,shape(path(p(a),p(add(a,b)),p(b)),c,id,1));};
-    square(a,na,12.7,blue,'plane-angle-square-a');
-    square(worked?scale(b,-1):b,nb,13.55,amber,'plane-angle-square-b');
+    square(a,na,T.sa,blue,'plane-angle-square-a');
+    square(worked?scale(b,-1):b,nb,T.sb,amber,'plane-angle-square-b');
    }
    if(right){
     const A=scale(a,13),B=scale(b,13);
-    write(8,2,shape(path(p(A),p(add(A,B)),p(B)),purple,'plane-angle-orthogonal-box',2));
-    text(10.3,'90°',[148,77],purple);
+    write(T.box,2,shape(path(p(A),p(add(A,B)),p(B)),purple,'plane-angle-orthogonal-box',2));
+    text(T.deg,'90°',[148,77],purple);
    }else{
     const arcStart=hook?0:worked?Math.PI/4:Math.PI/2;
     const arcEnd=arcStart+Math.PI/4;
     const radius=hook?26:24;
     const points=Array.from({length:15},(_,i)=>{const t=arcStart+(arcEnd-arcStart)*i/14;return p([radius*Math.cos(t),radius*Math.sin(t)]);});
-    write(hook?10:14.5,1.5,shape(path(...points),purple,'plane-angle-arc',1.8));
+    write(T.arc,1.5,shape(path(...points),purple,'plane-angle-arc',1.8));
     const middle=(arcStart+arcEnd)/2;
-    text(hook?12:16.15,'θ',p([(radius+11)*Math.cos(middle),(radius+9)*Math.sin(middle)]),purple);
+    text(T.theta,'θ',p([(radius+11)*Math.cos(middle),(radius+9)*Math.sin(middle)]),purple);
    }
   }else if(type==='line-plane-cases'){
    for(const [i,t,x,dy] of [[0,18,40,0],[1,25,110,1],[2,32,180,2]]){
