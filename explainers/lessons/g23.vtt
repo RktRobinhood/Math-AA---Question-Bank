@@ -1,109 +1,109 @@
 WEBVTT
 
 G23-01-1
-00:00:00.000 --> 00:00:05.333
+00:00:00.000 --> 00:00:03.967
 Think of a pencil tilted above a tabletop. The steepness is the
 
 G23-01-2
-00:00:05.333 --> 00:00:10.667
+00:00:03.967 --> 00:00:07.933
 angle between the pencil and its shadow on the table. The upright
 
 G23-01-3
-00:00:10.667 --> 00:00:16.000
+00:00:07.933 --> 00:00:11.900
 direction is useful, but it does not mark the angle we want.
 
 G23-02-1
-00:00:23.000 --> 00:00:28.000
+00:00:16.200 --> 00:00:20.240
 Take a direction vector d for the line and a normal vector
 
 G23-02-2
-00:00:28.000 --> 00:00:33.000
+00:00:20.240 --> 00:00:24.280
 n for the plane. The dot product, divided by the normal length,
 
 G23-02-3
-00:00:33.000 --> 00:00:38.000
+00:00:24.280 --> 00:00:28.320
 gives the signed perpendicular component. Take the absolute value to get a
 
 G23-02-4
-00:00:38.000 --> 00:00:43.000
+00:00:28.320 --> 00:00:32.360
 length. It is the opposite side of the right triangle, so divide
 
 G23-02-5
-00:00:43.000 --> 00:00:48.000
+00:00:32.360 --> 00:00:36.400
 it by the length of d to get sine theta.
 
 G23-03-1
-00:00:58.000 --> 00:01:04.000
+00:00:44.700 --> 00:00:48.975
 Use the same line and plane as in the intersections lesson. The
 
 G23-03-2
-00:01:04.000 --> 00:01:10.000
+00:00:48.975 --> 00:00:53.250
 direction is one, two, negative one. The plane coefficients give a normal
 
 G23-03-3
-00:01:10.000 --> 00:01:16.000
+00:00:53.250 --> 00:00:57.525
 of three, negative one, two. We do not need the starting point
 
 G23-03-4
-00:01:16.000 --> 00:01:22.000
+00:00:57.525 --> 00:01:01.800
 on the line or the constant in the plane equation.
 
 G23-04-1
-00:01:28.000 --> 00:01:34.500
+00:01:05.300 --> 00:01:10.250
 The dot product is three minus two minus two, so negative one.
 
 G23-04-2
-00:01:34.500 --> 00:01:41.000
+00:01:10.250 --> 00:01:15.200
 The magnitudes are root six and root fourteen. Take absolute value before
 
 G23-04-3
-00:01:41.000 --> 00:01:47.500
+00:01:15.200 --> 00:01:20.150
 dividing, giving one over root eighty-four. Inverse sine in degrees gives about
 
 G23-04-4
-00:01:47.500 --> 00:01:54.000
+00:01:20.150 --> 00:01:25.100
 six point two six degrees. Nearly parallel sounds about right.
 
 G23-05-1
-00:02:06.000 --> 00:02:11.000
+00:01:28.600 --> 00:01:33.433
 Try a line whose direction is one, one, one, and the plane
 
 G23-05-2
-00:02:11.000 --> 00:02:16.000
+00:01:33.433 --> 00:01:38.267
 y plus z equals four. Find the normal, then the angle between
 
 G23-05-3
-00:02:16.000 --> 00:02:21.000
+00:01:38.267 --> 00:01:43.100
 the line and the plane. Give the exact inverse-sine expression first.
 
 G23-07-1
-00:02:58.000 --> 00:03:03.750
+00:02:18.600 --> 00:02:23.150
 The normal is zero, one, one, so the dot product is two.
 
 G23-07-2
-00:03:03.750 --> 00:03:09.500
+00:02:23.150 --> 00:02:27.700
 The denominator is root three times root two. Inverse sine of two
 
 G23-07-3
-00:03:09.500 --> 00:03:15.250
+00:02:27.700 --> 00:02:32.250
 over root six gives about fifty-four point seven degrees. This time the
 
 G23-07-4
-00:03:15.250 --> 00:03:21.000
+00:02:32.250 --> 00:02:36.800
 angle is steeper than forty-five degrees.
 
 G23-08-1
-00:03:26.000 --> 00:03:29.500
+00:02:40.300 --> 00:02:43.825
 If the dot product is zero, the direction lies along the plane
 
 G23-08-2
-00:03:29.500 --> 00:03:33.000
+00:02:43.825 --> 00:02:47.350
 and the angle is zero. If the direction lies along the normal,
 
 G23-08-3
-00:03:33.000 --> 00:03:36.500
+00:02:47.350 --> 00:02:50.875
 the angle is ninety degrees. Reversing either vector does not change the
 
 G23-08-4
-00:03:36.500 --> 00:03:40.000
+00:02:50.875 --> 00:02:54.400
 angle.
