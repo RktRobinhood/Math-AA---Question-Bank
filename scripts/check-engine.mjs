@@ -390,6 +390,17 @@ if (!ONLY) {
     }
   });
 
+  test("a proposed edge changes the actual Euler and Hamilton answers across diagrams", () => {
+    const generator = "t3-ai-graph-algorithms/add-one-edge-route-tests/diagram";
+    const choices = p => p.answer.values[p.answer.correct];
+    const tuples = new Set(Array.from({length: 256}, (_, i) => {
+      const {parts} = E.make({course:"ai-hl", generator, level:4, seed:i+1});
+      return [choices(parts[0]), parts[1].answer.value, choices(parts[2]), parts[3].answer.value].join("/");
+    }));
+    assert(tuples.size === 6 && tuples.has("euler-only/2/no/4") && tuples.has("trail-only/4/yes/6"),
+      "Network diagrams lost meaningful answer variation");
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
