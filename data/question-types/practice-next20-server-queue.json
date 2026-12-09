@@ -1,0 +1,57 @@
+{
+  "about": "Original game queues with independent Poisson arrivals and different capacity rules.",
+  "types": [
+    {
+      "id": "t4-next20-server-queue",
+      "name": "Server-Queue Beacons: reserved or shared slots?",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "4.17",
+        "4.6"
+      ],
+      "skills": [
+        "AI-AHL4.17.poisson-probability",
+        "AI-AHL4.17.sum-of-poissons",
+        "SL4.6.independent",
+        "AI-AHL4.17.rescale-mean"
+      ],
+      "unknowns": [
+        {
+          "id": "queue-spare-room",
+          "level": 3,
+          "asked": "Interpret queue capacities and scale a Poisson mean",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "rank-reserved-plans",
+          "level": 4,
+          "asked": "Rank three reserved capacity plans",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "test-shared-allocation",
+          "level": 5,
+          "asked": "Choose a capacity plan that meets the service target",
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}
