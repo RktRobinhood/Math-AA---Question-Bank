@@ -420,6 +420,19 @@ if (!ONLY) {
     }
   });
 
+  test("temperature rates vary direction and whether the change speeds up", () => {
+    const generator = "t5-ext-context-rate/interpret-cooling-curvature/words";
+    for (const course of ["aa-sl","aa-hl"]) {
+      const sets = new Set(), pairs = new Set();
+      for (let seed=1; seed<=384; seed++) {
+        const [a,b]=E.make({course,generator,level:2,seed}).parts;
+        const key=b.answer.values[b.answer.correct];
+        sets.add(key); pairs.add(a.answer.value+"/"+key);
+      }
+      assert(sets.size===4 && pairs.size===54, course+" lost meaningful temperature rate variation");
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
