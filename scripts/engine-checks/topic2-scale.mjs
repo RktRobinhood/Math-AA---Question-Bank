@@ -46,12 +46,13 @@ export default {
     T.require(p>0&&F(1e6)>k&&F(1e6)-k<1e-8,"only approaches lower bound");
     return{a:T.approx(mx.value,1e-8)};
   },
-  [id("ahl-reciprocal-symmetry","equation")]:({params:{a,b,c,d}},T)=>{
-    const F=(x,z)=>(a*x**3+d*x+z)/(x*x+c);
-    const oddConstants=integers(z=>F(0,z));
-    T.require(oddConstants.length===1,"must vanish at origin");
-    const sameAtZeroAndTwo=(F(0,b)+F(-0,b))===(F(2,b)+F(-2,b));
-    return {a:oddConstants[0],b:T.option(Number(sameAtZeroAndTwo))};
+  [id("ahl-reciprocal-symmetry","equation")]:({params:{a,b,c,d,q}},T)=>{
+    const F=x=>(a*x**3+b*x*x+d*x+q)/(x*x+c), offset=-F(0), shifted=x=>F(x)+offset;
+    const points=[1,2,3,7];
+    const odd=points.every(x=>Math.abs(shifted(x)+shifted(-x))<1e-10);
+    const even=points.every(x=>Math.abs(shifted(x)-shifted(-x))<1e-10);
+    T.require(!even && c>0,"domain includes the origin and the odd component is nonzero");
+    return {a:offset,b:T.option(odd?"odd":"neither")};
   },
   [id("ahl-restricted-sqrt","equation")]:({params:{a,h,k,Y}},T)=>{
     const F=x=>a*(x-h)**2+k;

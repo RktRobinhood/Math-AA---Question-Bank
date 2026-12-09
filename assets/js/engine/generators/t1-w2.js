@@ -117,9 +117,14 @@ return Q({a,b},`A denominator contains the factor $${lin(a,b)}$.`,[
 ]);
 }}]);
 E.registerAll({}, [{"type": "t1-w2-log-ratio-compare", "home": "ai-hl", "unknown": "log-ratio-compare", "representation": "equation", "format": "value", "syllabus": ["1.9"], "levels": [1], "skills": ["AI-AHL1.9.ratio-quotient-law", "AI-AHL1.9.combine"], "calculator": false, "title": "Convert one logarithmic difference into a simple ratio", "source": "ai-hl-2025-may-tz1-p1-q10.a",build({rng}){
-const b=rng.int(2,7),k=rng.int(2,8),s=b**2*k;
+const b=rng.int(2,7), factor=rng.int(2,8), exponent=rng.pick([-4,-3,-2,-1,1,2,3,4]);
+const pair=[factor*b**Math.abs(exponent),factor], [s,k]=exponent>0?pair:pair.reverse();
+const quotient=exponent>0?String(b**exponent):`\\frac{1}{${b**(-exponent)}}`;
 return Q({b,k,s},`Two positive values are $${s}$ and $${k}$.`,[
- P(`Evaluate $\\log_{${b}}${s}-\\log_{${b}}${k}$.`,2,ans.int(2),[`The quotient law makes this $\\log_{${b}}${s/k}=2$.`])
+ P(`Evaluate $\\log_{${b}}${s}-\\log_{${b}}${k}$.`,2,ans.int(exponent),[
+  `The quotient law makes this $\\log_{${b}}\\left(${quotient}\\right)$.`,
+  `Write the ratio as a power of $${b}$: $\\log_{${b}}(${b}^{${exponent}})=${exponent}$.`
+ ])
 ]);
 }}]);
 })(typeof globalThis==="undefined"?this:globalThis);

@@ -85,11 +85,20 @@
       P("State the lower boundary of the range and say whether it is attained.",2,S(iv(k,frac(k*p+a,p),false,true)),"The reciprocal term is strictly positive for every finite input.","It tends to zero as the input tends to either infinity. The range is "+m(iv(k,frac(k*p+a,p),false,true))+".")
     ]};
   });
-  add("ahl-reciprocal-symmetry","aa-hl","2.14","AHL2.14.odd-even-test",2,"equation","Choose the constant that makes a rational function odd",({rng})=>{
-    const a=rng.int(2,6),b=rng.int(2,10),d=rng.int(-7,7),c=rng.int(2,7);
-    return {params:{a,b,c,d},stem:"Let "+m("f(x)="+Q(term(a,"x^{3}")+" + kx + "+b,poly([1,0,c])))+" and "+m("g(x)=f(x) + m")+". An integer "+m("k="+d)+" is fixed.",parts:[
-      P("Suppose the constant term in the numerator can be changed. What should it be for the function to be odd when "+m("m = 0")+"?",1,ans.int(0),"The denominator is even. For the quotient to be odd the numerator must be odd, so its constant term must vanish."),
-      P("Is there any constant "+m("m")+" that makes the given "+m("g")+" odd?",2,candidate(rng,opt("No",0),[opt("Yes, exactly one constant works.",1,"The nonzero even part varies with the input and cannot be cancelled by one constant."),opt("Yes, every constant works.",2,"An odd function must vanish at the origin, and a nonzero even part obstructs oddness elsewhere.")]),"An odd function has "+m("g(x)+g(-x)=0")+" for every input.","Here the sum is "+m(Q(2*b,poly([1,0,c]))+" + 2m")+"; this is not a constant function for any "+m("m")+".")
+  add("ahl-reciprocal-symmetry","aa-hl","2.14","AHL2.14.odd-even-test",2,"equation","Test whether a vertical shift makes a rational function odd",({rng})=>{
+    const a=rng.int(2,6),b=rng.pick([-3,-2,-1,1,2,3]),d=rng.int(-7,7),c=rng.int(2,7);
+    const e=rng.bool()?0:rng.pick([-3,-2,-1,1,2,3]), q=b*c+e;
+    const legal=opt("It is odd.","odd"), neither=opt("It is neither odd nor even.","neither");
+    return {params:{a,b,c,d,e,q},
+      stem:"Let "+m("f(x)="+Q(poly([a,b,d,q]),poly([1,0,c])))+" and "+m("g(x)=f(x)+m")+".",
+      parts:[
+        P("Find the exact value of "+m("m")+" that gives "+m("g(0)=0")+".",1,ans.frac(-q,c),
+          "Substitute "+m("x=0")+" and cancel the original value "+m("f(0)="+frac(q,c))+" with a vertical shift."),
+        P("With that value of "+m("m")+", is the resulting function odd, even, or neither?",2,
+          candidate(rng,e===0?legal:neither,[e===0?neither:legal,opt("It is even.","even")]),
+          "For oddness, "+m("g(x)+g(-x)")+" must be zero for all inputs, not only at the origin.",
+          "After the shift its even part is "+m(e===0?"0":Q(term(-e,"x^2"),c+"(x^2+"+c+")"))+". "+
+            (e===0?"It is zero everywhere, so only odd terms remain.":"It is not identically zero. The nonzero cubic term also prevents the function from being even."))
     ]};
   });
   add("ahl-restricted-sqrt","aa-hl","2.14","AHL2.14.inverse-restricted",3,"equation","Invert a left-branch quadratic without taking the right square root",({rng})=>{

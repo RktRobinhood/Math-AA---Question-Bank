@@ -34,12 +34,20 @@
         P("Read the number of letters in a different slot.",1,ans.int(a[1]),"Read the Other slot column; the same number is not necessarily in Right slot.")
       ]};}});
   register({...core,unknown:"count-restricted-codes",levels:[2],title:"Code board: count codes with a restricted letter",
-    build({rng:r}){const letter=r.pick(alphabet),slot=r.int(1,3);
-      return {table:{head:["Required letter","Forbidden slot"],rows:[[letter,M(slot)]]},params:{letter,slot},stem:rule+demo,parts:[
-        P("The code must contain "+letter+", but not in slot "+M(slot)+". How many codes are possible?",2,ans.int(24),
-          "Choose one of two allowed slots for "+letter+". Then fill the two remaining slots in order: four choices, then three. Multiply those by the two slot choices."),
-        P("How many codes are possible if "+letter+" is not in the code at all?",1,ans.int(24),"The ordered slots have four, then three, then two choices.")
-      ]};}});
+    build({rng:r}){
+      const size=r.int(4,8), letters=[..."ABCDEFGH"].slice(0,size);
+      const letter=r.pick(letters), first=r.int(1,3), extra=r.int(0,1);
+      const forbidden=extra?[first,r.pick([1,2,3].filter(slot=>slot!==first))].sort((a,b)=>a-b):[first];
+      const shown=forbidden.map(M).join(" and ");
+      return {table:{head:["Required letter","Forbidden slots"],rows:[[letter,shown]]},
+        params:{letter,slot:first,letters,forbidden},
+        stem:"A code has three slots. Use three different letters from "+letters.join(", ")+". The restriction is shown on the board.",
+        parts:[
+          P("How many codes contain "+letter+" without using it in the forbidden slot"+(extra?"s":"")+"?",2,ans.int((3-forbidden.length)*(size-1)*(size-2)),
+            "Place "+letter+" in any allowed slot. Fill the other slots in order using the remaining alphabet, without reusing a letter."),
+          P("How many codes do not contain "+letter+" at all?",1,ans.int((size-1)*(size-2)*(size-3)),
+            "Remove "+letter+" from the alphabet and fill the three ordered slots without reusing a letter.")
+        ]};}});
   register({...core,unknown:"count-after-one-clue",levels:[3],title:"Code board: count remaining possibilities after one test",
     build({rng:r}){const g=r.pick(codes),a=r.pick([[1,1],[2,0],[0,2],[0,3]]);
       const pool=codes.filter(s=>key(score(s,g))===key(a));

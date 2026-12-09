@@ -312,6 +312,38 @@ if (!ONLY) {
 
   test("catalogue and generators validate", () => assert(!errors.length, errors.slice(0, 3).join("; ")));
 
+  // Guard repaired families against cosmetic rerolls. Use choice meaning, not option position.
+  test("repaired generators vary the answers pupils solve for", () => {
+    const cases = [
+      ["aa-hl", "t1-v2-code-board/count-restricted-codes/table", 2, [6, 4], 8],
+      ["ai-hl", "t1-w2-log-ratio-compare/log-ratio-compare/equation", 1, [8], 8],
+      ["ai-sl", "t3-next20-campus-refill/nearest-station/graph", 2, [3, 3], 8],
+      ["aa-sl", "fn-midterm-discriminant-plot/infer-the-number-of-intersections/graph", 2, [3, 3, 3], 18],
+      ["aa-hl", "fn-scale-ahl-reciprocal-symmetry/reasoning/equation", 2, [25, 2], 30],
+    ];
+    const key = (answer) => {
+      if (answer.kind === "choice") return answer.values[answer.correct] ?? answer.options[answer.correct];
+      if (answer.kind === "number") return answer.exact || !answer.sigfigs ? answer.value : Number(answer.value.toPrecision(answer.sigfigs));
+      throw new Error("Missing semantic key for answer kind " + answer.kind);
+    };
+    for (const [course, generator, level, minimumParts, minimumTuples] of cases) {
+      const byPart = minimumParts.map(() => new Set());
+      const tuples = new Set();
+      for (let seed = 1; seed <= 256; seed++) {
+        const { parts } = E.make({ course, generator, level, seed });
+        assert(parts.length === byPart.length, generator + " changed its assessed parts; review variety targets");
+        const values = parts.map((p, index) => {
+          const value = key(p.answer);
+          byPart[index].add(value);
+          return value;
+        });
+        tuples.add(JSON.stringify(values));
+      }
+      assert(tuples.size >= minimumTuples, generator + ": only " + tuples.size + " distinct answer sets");
+      byPart.forEach((s, i) => assert(s.size >= minimumParts[i], generator + ": part " + (i + 1) + " only has " + s.size + " distinct answers"));
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {

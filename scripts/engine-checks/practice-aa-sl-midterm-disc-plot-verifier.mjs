@@ -12,7 +12,11 @@ function verify(q,T){
   T.require(q.course==="aa-sl"&&!q.calculator&&q.graph.xLabel==="k"&&q.graph.yLabel==="D","course, paper, and semantic axes");
   T.require(p.every(({x,y})=>D(x)===y)&&roots(p[0].x).length===1&&roots(p[2].x).length===1&&roots(mid).length===0,"marked chart matches root cases");
   if(q.level===1)return {a:edge,b:D(mid)};
-  if(q.level===2)return {a:roots(edge).length,b:roots(side===-1?mid:edge+side).length,c:roots(side===-1?edge+side:mid).length};
+  if(q.level===2){
+    const settings=q.params.settings;
+    T.require(settings.length===3&&new Set(settings).size===3&&settings.every(x=>x>=q.graph.x[0]&&x<=q.graph.x[1]),"three distinct settings inside the plotted window");
+    return Object.fromEntries(settings.map((k,i)=>["abc"[i],roots(k).length]));
+  }
   if(q.level===3)return {a:edge,b:use.filter(k=>roots(k).length===0).length,c:use.filter(k=>roots(k).length===2).length};
   const slope=D(1)-D(0)-1;
   if(q.level===4)return {a:edge,b:slope,c:D(kCheck)};
