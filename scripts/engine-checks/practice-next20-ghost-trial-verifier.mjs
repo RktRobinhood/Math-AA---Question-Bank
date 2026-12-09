@@ -10,7 +10,13 @@ function verify(q,test){
   const a=A(time),b=B(time),u=t=>A(t)+B(t)-A(t)*B(t),both=t=>A(t)*B(t);
   test.require(q.calculator===(q.level!==3)&&q.table.rows.length===2,"correct technology and two distinct distributions");
   if(q.level===2)return {a,b:1-a};
-  if(q.level===3)return {a:1,b:Number(cdf(1).toFixed(3)),c:ma+sa/2};
+  if(q.level===3){
+    const {z0,z1}=q.params,rounded=z=>Number(cdf(z).toFixed(3));
+    test.require(z0!==z1 && [z0,z1].every(z=>[.5,1].includes(Math.abs(z))),"distinct reference scores supported by the supplied values");
+    test.require((z1<z0)===q.parts[2].prompt.includes("stricter"),"requested timer direction matches the qualifying chance");
+    const solve=(p)=>test.bisect(z=>cdf(z)-p,-2,2);
+    return {a:z0,b:rounded(z0),c:ma+sa*solve(cdf(z1))};
+  }
   if(q.level===4)return {a,b,c:u(time)};
   const t=Array.from({length:30},(_,i)=>ma-sa+i).find(t=>u(t)>=pct/100);
   test.require(t===min&&u(t-1)<pct/100&&u(t)>=pct/100&&cap>=1&&cap<=99,"discrete lower threshold and valid percentage cap");
