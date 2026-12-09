@@ -1,0 +1,70 @@
+{
+  "about": "AA SL: interpret and reconstruct a plotted quadratic discriminant.",
+  "types": [
+    {
+      "id": "fn-midterm-discriminant-plot",
+      "name": "Beam and track: read a discriminant plot",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "2.7"
+      ],
+      "skills": [
+        "SL2.7.discriminant",
+        "SL2.7.discriminant-parameter"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-discriminant-plot",
+          "asked": "Read a discriminant and one zero",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "infer-the-number-of-intersections",
+          "asked": "Count real roots from the sign",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "count-settings-by-root-count",
+          "asked": "Count allowed settings in different regions",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-a-discriminant-model",
+          "asked": "Recover and extend the model",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "enforce-a-minimum-intersection-gap",
+          "asked": "Require a minimum difference between real roots",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
