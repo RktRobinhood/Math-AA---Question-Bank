@@ -1,6 +1,8 @@
 /* Practice uses the Questions shell and syllabus tree without its Boolean operators. */
 .practice-work.prac{width:100%;max-width:min(900px,100%);min-width:0;margin-inline:auto;padding-inline:var(--s4)}
 .practice-work .page-head{gap:var(--s2) var(--s3);margin-bottom:0}
+.practice-welcome{text-align:center;padding-block:clamp(28px,8vh,72px)}
+.practice-welcome .practice-start{justify-self:center;width:min(100%,320px);margin-inline:auto;min-height:44px;white-space:normal;margin-top:var(--s2)}
 .practice-filter-trigger,.practice-drawer-close,.practice-filter-done,.practice-drawer-message{display:none}
 .practice-filter-status{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk);color:var(--muted);font-size:var(--fs-sm)}
 .practice-filter-body{display:contents}
@@ -45,6 +47,7 @@
 .practice-filter-dialog:not([open]),.practice-repeat-row>[hidden]{display:none}
 
 @media (min-width:861px){
+ .practice-side-foot-idle{display:none}
  /* Expose the sidebar and work area as grid siblings of the existing tool docks.
     The tools keep their modal/dock and state logic; only the available room changes. */
  #app.practice-with-sidebar{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);width:100%;gap:0;align-items:start}
