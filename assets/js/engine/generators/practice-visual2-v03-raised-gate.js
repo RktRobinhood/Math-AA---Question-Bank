@@ -63,4 +63,30 @@
         P("Which range of lifts gives two distinct valid contacts?",3,options(r,s.hMin,s.K,s.leftOpen),...explain(s),
           "The lower boundary is "+(s.leftOpen?"excluded because the guard covers that endpoint.":"included because the contact at that endpoint counts.")+" The maximum is excluded because the two solutions coincide.")
       ]};}});
+  // Strict 2.10 extension: count distinct crossings, then bound a span.
+  register({...core,syllabus:["2.10"],skills:["SL2.10.number-of-solutions","SL2.10.solve-analytic"],
+    situationKey:"four-panel-gate-rail",unknown:"four-contacts-with-required-span",levels:[5],
+    title:"Raised gate: fit four contacts with a minimum span",
+    build({rng:r}){
+      const k=r.int(4,8),p=r.int(8,11),q=r.int(5,7),a=r.int(2,4),b=r.int(2,3),c=r.int(2,3),d=r.int(2,4);
+      const target=k+r.int(2,3),example=target-1,j=a+b+c;
+      const xs=[0,a,a+b,j,j+d],ys=[0,k+p,k,k+q,k-3];
+      const den=(k+p)*(q+3);
+      const n=j*den+d*(k+q-target)*(k+p)-a*target*(q+3);
+      const shapes=xs.slice(0,-1).map((x,i)=>({type:"line",from:[x,ys[i]],to:[xs[i+1],ys[i+1]]}));
+      shapes.push({type:"line",from:[0,example],to:[j+d,example],dashed:true});
+      xs.forEach((x,i)=>shapes.push({type:"point",at:[x,ys[i]],label:"("+x+", "+ys[i]+")",dir:i===0?[0,-1]:i===2?[0,-1]:[0,1]}));
+      const alt="From left to right, the solid straight segments join "+xs.map((x,i)=>"("+x+", "+ys[i]+")").join(", ")+". The dashed rail is shown at height "+example+".";
+      return {params:{xs,ys,k,p,q,a,b,c,d,example,n,den},graph:{shapes,alt},
+        stem:"The solid line shows the edge of a four-panel screen. The dashed rail can slide up and down but stays horizontal and spans the whole screen. A contact is a point where the rail meets the edge. A vertex shared by two panels counts as one point. All chosen rail heights must be whole numbers.",
+        parts:[
+          P("What is the smallest height giving four distinct contacts?",2,ans.int(k+1),"Four separate crossings occur above the inner low point and below the lower of the two peaks. At the inner low point the middle two crossings coincide."),
+          P("At the drawn height "+F(example)+", find the horizontal coordinate of the first contact from the left.",2,ans.frac(a*example,k+p),"The left panel rises "+F(k+p)+" units over "+F(a)+" horizontal units. Use this same ratio to reach the given height."),
+          P("At the same height, find the horizontal coordinate of the last contact.",2,ans.frac(j*(q+3)+d*(k+q-example),q+3),"The right panel falls "+F(q+3)+" units over "+F(d)+" horizontal units. Start from the second peak and find how far right the panel reaches the given height."),
+          P("What is the greatest height giving four distinct contacts when the first and last contacts must be at least "+M(fmt.frac(n,den))+" units apart?",3,ans.int(target),
+            "As the rail rises, the first contact moves right and the last moves left. Their separation decreases.",
+            "Set the difference of the outer crossing coordinates equal to the required separation, then check the whole-number height is strictly between the inner low point and the lower peak.")
+        ]};
+    }
+  });
 })(typeof window==="undefined"?globalThis:window);
