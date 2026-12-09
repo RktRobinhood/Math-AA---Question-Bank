@@ -433,6 +433,12 @@ if (!ONLY) {
     }
   });
 
+  test("restricted rows vary both adjacency and end conditions", () => {
+    const sets = new Set(Array.from({length: 256}, (_, i) =>
+      E.make({course:"aa-hl",generator:"t1-ahl-counting/together/words",level:3,seed:i+1}).parts.map(({answer}) => answer.value).join("/")));
+    assert(sets.size === 24, "expected all 24 restricted-row answer tuples");
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {

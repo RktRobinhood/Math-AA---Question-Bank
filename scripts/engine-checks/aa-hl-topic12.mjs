@@ -71,10 +71,15 @@ export default {
     return { a: all, b: withFirst };
   },
   "t1-ahl-counting/together/words": (q) => {
-    const n = q.params.n, ps = perms(n);
-    const tog = ps.filter((p) => Math.abs(p.indexOf(0) - p.indexOf(1)) === 1).length;
-    const ends = ps.filter((p) => (p[0] === 0 && p[n - 1] === 1) || (p[0] === 1 && p[n - 1] === 0)).length;
-    return { a: ps.length, b: tog, c: ps.length - tog, d: ends };
+    const {n,orderedBlock,endCase}=q.params, ps=perms(n);
+    let b=0,c=0,d=0;
+    for(const p of ps){
+      const x=p.indexOf(0), y=p.indexOf(1), together=Math.abs(x-y)===1;
+      if(together&&(!orderedBlock||x<y))b++;
+      if(!together)c++;
+      if(endCase==="either"?Math.abs(x-y)===n-1:endCase==="fixed"?x===0&&y===n-1:x===0&&y>0&&y<n-1)d++;
+    }
+    return {a:ps.length,b,c,d};
   },
   "t1-ahl-counting/committee-at-least-one/words": (q, T) => {
     const { M, W, k, j } = q.params, n = M + W;      // people 0..W-1 are the women
