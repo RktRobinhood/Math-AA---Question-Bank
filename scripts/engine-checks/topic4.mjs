@@ -361,9 +361,14 @@ export default {
     return { a: bsum(n, p, a, b, T), b: bsum(n, p, c, n, T), c: T.sum(T.range(0, n), (k) => (k - mean) ** 2 * T.binomPmf(n, p, k)) };
   },
   "t4-normal-properties/empirical-count/words": (q, T) => {
-    const { mu, sig, N } = q.params;
-    // the rule of thumb is checked against the integrated density, within the rule's own accuracy
-    return { a: T.approx(100 * normalBetween(mu, sig, mu - sig, mu + sig, T), 0.5), b: T.approx(100 * normalBetween(mu, sig, mu + 2 * sig, mu + 12 * sig, T), 0.3), c: T.approx(N * normalBetween(mu, sig, mu - 12 * sig, mu - sig, T), 0.004 * N) };
+    const { mu, sig, N, centralK, tailK, countK, sign, countSign } = q.params;
+    const P=(a,b)=>normalBetween(mu,sig,a,b,T), tail=mu+sign*tailK*sig, count=mu+countSign*countK*sig;
+    T.require(sig>0 && [centralK,tailK,countK].every(k=>k===1||k===2), "the stated empirical rule applies");
+    return {
+      a:T.approx(100*P(mu-centralK*sig,mu+centralK*sig),0.5),
+      b:T.approx(100*(sign===1?P(tail,mu+12*sig):P(mu-12*sig,tail)),0.3),
+      c:T.approx(N*P(Math.min(mu,count),Math.max(mu,count)),0.004*N)
+    };
   },
   "t4-normal-properties/mirror-tail/equation": (q, T) => {
     const { mu, a, t } = q.params, b = 2 * mu - a;

@@ -1123,12 +1123,21 @@
   reg({ type: "t4-normal-properties", syllabus: ["4.9"], representation: "words", format: "value", unknown: "empirical-count", levels: [2],
     skills: ["SL4.9.properties", "SL4.9.central-interval", "SL4.9.symmetry-probability"], title: "Percentages within one and two standard deviations of the mean",
     build({ rng }) {
-      const { c, mu, sig } = normPick(rng), N = rng.pick([50, 100, 200, 250, 500]);
-      return { params: { mu, sig, N }, stem: `${normStem(c, mu, sig)} For a normal distribution, about $68\\%$ of the values lie within one standard deviation of the mean and about $95\\%$ lie within two standard deviations of the mean.`, parts: [
-        P(`Write down the percentage of ${c.many} with ${c.meas} between $${unit(mu - sig, c.u)}$ and $${unit(mu + sig, c.u)}$.`, 1, pcAns(68), [`$${mu - sig}$ and $${mu + sig}$ are one standard deviation either side of the mean, so the answer is about $68\\%$.`]),
-        P(`Find the percentage of ${c.many} with ${c.meas} of more than $${unit(mu + 2 * sig, c.u)}$.`, 2, pcAns(2.5), [
-          `$${mu + 2 * sig}$ is two standard deviations above the mean, and $100\\% - 95\\% = 5\\%$ of values lie outside two standard deviations.`, `By symmetry, half of these are above: $2.5\\%$`]),
-        P(`In a sample of $${N}$ ${c.many}, estimate the number with ${c.meas} of less than $${unit(mu - sig, c.u)}$.`, 1, ans.int(0.16 * N), [`$100\\% - 68\\% = 32\\%$ lie outside one standard deviation, so $16\\%$ lie below $${mu - sig}$: $0.16 \\times ${N} = ${0.16 * N}$`])] };
+      const { c, mu, sig } = normPick(rng), N = rng.pick([200, 400, 600, 800, 1000]);
+      const centralK=rng.pick([1,2]), tailK=rng.pick([1,2]), countK=rng.pick([1,2]), sign=rng.sign(), countSign=rng.sign();
+      const rule=k=>k===1?68:95, central=rule(centralK), tail=(100-rule(tailK))/2, half=rule(countK)/2;
+      const x=mu+sign*tailK*sig, y=mu+countSign*countK*sig;
+      const measure=v=>`$${unit(v,c.u)}$`;
+      const countBounds=[mu,y].sort((a,b)=>a-b);
+      return { params: { mu, sig, N, centralK, tailK, countK, sign, countSign }, stem: `${normStem(c, mu, sig)} Use the rule of thumb that about $68\\%$ of values lie within one standard deviation of the mean and about $95\\%$ lie within two.`, parts: [
+        P(`Find the percentage of ${c.many} with ${c.meas} between ${measure(mu-centralK*sig)} and ${measure(mu+centralK*sig)}.`, 1, pcAns(central), [
+          `The limits are $${centralK}$ standard deviation${centralK===1?"":"s"} either side of the mean. About $${central}\\%$ lie between them.`]),
+        P(`Find the percentage of ${c.many} with ${c.meas} ${sign===1?"greater":"less"} than ${measure(x)}.`, 2, pcAns(tail), [
+          `The cutoff is $${tailK}$ standard deviation${tailK===1?"":"s"} ${sign===1?"above":"below"} the mean. Both tails together contain $100\\%-${rule(tailK)}\\% = ${100-rule(tailK)}\\%$.`,
+          `Symmetry gives half in the tail we want, or $${tail}\\%$.`]),
+        P(`In a sample of $${N}$ ${c.many}, estimate the number with ${c.meas} between ${measure(countBounds[0])} and ${measure(countBounds[1])}.`, 1, ans.int(half*N/100), [
+          `The interval covers only one half of the central $${rule(countK)}\\%$, giving $${half}\\%$.`,
+          `The estimated count is $\\dfrac{${half}}{100}\\times ${N} = ${half*N/100}$.`])] };
     } });
   reg({ type: "t4-normal-properties", syllabus: ["4.9"], representation: "equation", format: "value", unknown: "mirror-tail", levels: [3],
     skills: ["SL4.9.symmetry-probability", "SL4.9.properties"], title: "Probabilities from the symmetry of the normal curve",

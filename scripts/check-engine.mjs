@@ -401,6 +401,15 @@ if (!ONLY) {
       "Network diagrams lost meaningful answer variation");
   });
 
+  test("normal rule estimates vary intervals rather than only measurements", () => {
+    const generator = "t4-normal-properties/empirical-count/words";
+    for (const course of ["aa-sl","aa-hl"]) {
+      const sets = new Set(Array.from({length: 384}, (_, i) =>
+        E.make({course,generator,level:2,seed:i+1}).parts.map(p => p.answer.value).join("/")));
+      assert(sets.size === 40, course+" lost central interval, tail or sample-count variety");
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
