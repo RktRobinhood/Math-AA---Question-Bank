@@ -1,0 +1,72 @@
+{
+  "about": "AA SL graph-based quadratic form fluency and bounded archway modelling.",
+  "types": [
+    {
+      "id": "fn-midterm-quadratic-profile",
+      "name": "Quadratic profile: from roots to vertex to an opening",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "2.6",
+        "2.7"
+      ],
+      "skills": [
+        "SL2.6.factorised-form",
+        "SL2.6.vertex",
+        "SL2.7.inequality"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-floor-crossings",
+          "asked": "Read a root and a vertex on the profile",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "connect-the-two-quadratic-forms",
+          "asked": "Find the factorised coefficient from the graph",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "check-two-records-of-the-profile",
+          "asked": "Choose a formula from graphical evidence",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "check-the-width-at-a-marked-height",
+          "asked": "Find the width above a given height",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-the-shared-access-width",
+          "asked": "Intersect the usable intervals for two arches",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

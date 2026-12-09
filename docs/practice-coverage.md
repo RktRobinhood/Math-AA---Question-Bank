@@ -6,7 +6,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 707 |
+| AA SL | 51 | 51 | 0 | 0 | 720 |
 | AA HL | 83 | 83 | 0 | 0 | 949 |
 | AI SL | 39 | 39 | 0 | 0 | 525 |
 | AI HL | 78 | 78 | 0 | 0 | 848 |
@@ -19,10 +19,10 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-707 generators over 381 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+720 generators over 383 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 12): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 4.7 Discrete random variables (10 ways, 6 types); 4.12 Standardization of normal variables (10 ways, 6 types); 2.9 Exponential and logarithmic functions (10 ways, 7 types); 3.7 Circular functions: graphs, composites and transformations (10 ways, 7 types).
+**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 12): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 4.7 Discrete random variables (10 ways, 6 types); 4.12 Standardization of normal variables (10 ways, 6 types); 3.7 Circular functions: graphs, composites and transformations (10 ways, 7 types); 5.3 Differentiating polynomials, n in Z (10 ways, 7 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,10 +40,10 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 2.3 Graphs of functions | yes | yes | 7 of 7 | 1, 2, 3, 4 | 10 | 13 | 13 | 23 | no |
 | 2.4 Key features of graphs | yes | yes | 12 of 12 | 0, 1, 2, 3, 4 | 10 | 14 | 15 | 42 | no |
 | 2.5 Composite functions, identity and finding inverse | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 5 | 14 | 17 | 27 | no |
-| 2.6 Quadratic function | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 8 | 15 | 17 | 19 | no |
+| 2.6 Quadratic function | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 22 | 19 | no |
 | 2.7 Solutions of quadratic equations and inequalities, discriminant and nature of roots | yes | yes | 7 of 7 | 0, 1, 2, 3, 4, 5 | 8 | 16 | 18 | 51 | no |
 | 2.8 Reciprocal and simple rational functions, equations of asymptotes | yes | yes | 6 of 6 | 0, 1, 2, 3, 4, 5 | 7 | 13 | 17 | 15 | no |
-| 2.9 Exponential and logarithmic functions | yes | yes | 5 of 5 | 0, 1, 2, 3, 4 | 7 | 10 | 11 | 15 | no |
+| 2.9 Exponential and logarithmic functions | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 8 | 17 | 19 | 15 | no |
 | 2.10 Solving equations graphically and analytically | yes | yes | 7 of 7 | 1, 2, 3, 4, 5 | 8 | 13 | 15 | 33 | no |
 | 2.11 Transformations of graphs | yes | yes | 7 of 7 | 0, 1, 2, 3, 4 | 8 | 13 | 14 | 17 | no |
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 4 of 4 | 1, 2, 3, 4, 5 | 7 | 12 | 13 | 20 | no |
@@ -78,7 +78,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 15 | 15 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 97, level 2: 185, level 3: 210, level 4: 145, level 5: 48.
+Generators per level: level 0: 23, level 1: 100, level 2: 188, level 3: 213, level 4: 147, level 5: 50.
 
 ## AA HL
 
