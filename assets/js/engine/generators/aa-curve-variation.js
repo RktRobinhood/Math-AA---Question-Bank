@@ -66,10 +66,22 @@
   }});
 
   reg({type:"t5-ext-curve-sign-evidence",unknown:"audit-inflexion-claim",representation:"words",format:"mcq",levels:[2],syllabus:["5.8","5.7"],skills:[s.inflect,s.concavity],title:"Decide what the evidence proves about an inflexion",build({rng}){
-    const a=rng.int(-7,7), sign=rng.sign(), changes=rng.bool();
-    return q(`A smooth curve has $f'( ${a} ) ${sign>0?">":"<"} 0$ and $f''( ${a} ) = 0$. Immediately to the left, $f''$ is ${dir(sign)}; immediately to the right it is ${dir(changes?-sign:sign)}.`,{a,sign,changes},[
-      P(`Does the curve have a stationary point at $x = ${a}$?`,1,ans.choice(rng,{text:"No",value:false},[{text:"Yes",value:true,why:"It is the first derivative, not the second, that must be zero."},{text:"Cannot be determined",value:"unknown",why:"The sign of the first derivative at the point is already given."}]),`Since $f'(${a}) \\ne 0$, the point is not stationary.`),
-      P(`Which conclusion about inflexion follows at $x = ${a}$?`,2,ans.choice(rng,{text:changes?"There is a non-stationary point of inflexion.":"There is no point of inflexion.",value:changes},[{text:changes?"There is no point of inflexion.":"There is a non-stationary point of inflexion.",value:!changes,why:"Check whether the second derivative changes sign."},{text:"There is a stationary point of inflexion.",value:"stationary",why:"The gradient at this point is not zero."}]),changes?"The second derivative changes sign. This is a non-stationary point of inflexion.":"The second derivative has the same sign on both sides. Its zero alone does not imply inflexion.")
+    const a=rng.int(-7,7), sign=rng.sign(), changes=rng.bool(), gradient=rng.pick([-1,0,0,1]);
+    const stationary=gradient===0;
+    const cmp=gradient===0?"=":gradient>0?">":"<";
+    const category=changes?(stationary?"stationary":"nonstationary"):"no-inflexion";
+    const conclusions=[
+      {text:"There is no point of inflexion.",value:"no-inflexion",why:"A change in the sign of the second derivative means the concavity changes."},
+      {text:"There is a stationary point of inflexion.",value:"stationary",why:changes?"The gradient at the point is non-zero.":"There is no change in concavity."},
+      {text:"There is a non-stationary point of inflexion.",value:"nonstationary",why:changes?"The gradient at the point is zero.":"There is no change in concavity."}
+    ];
+    return q(`A smooth curve has $f'(${a}) ${cmp} 0$ and $f''(${a}) = 0$. Immediately to the left of $x=${a}$, $f''$ is ${dir(sign)}; immediately to the right it is ${dir(changes?-sign:sign)}.`,{a,sign,changes,gradient},[
+      P(`Does the curve have a stationary point at $x = ${a}$?`,1,ans.choice(rng,{text:stationary?"Yes":"No",value:stationary},[
+        {text:stationary?"No":"Yes",value:!stationary,why:"A point is stationary exactly when its first derivative is zero."},
+        {text:"Cannot be determined",value:"unknown",why:"The first derivative at this point is given."}
+      ]),`Here $f'(${a}) ${stationary?"=":"\\ne"} 0$, so the point is ${stationary?"":"not "}stationary.`),
+      P(`Which conclusion about inflexion follows at $x = ${a}$?`,2,ans.choice(rng,conclusions.find(o=>o.value===category),conclusions.filter(o=>o.value!==category)),
+        changes?`The second derivative changes sign, so there is a point of inflexion. It is ${stationary?"stationary":"non-stationary"} because the first derivative is ${stationary?"zero":"non-zero"}.`:"The second derivative has the same sign on both sides. Its zero alone does not imply a point of inflexion.")
     ]);
   }});
 
