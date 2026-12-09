@@ -20,12 +20,22 @@
         "SL1.1.convert",
         "SL1.1.context",
         "SL1.7.solve-with-logs",
-        "SL2.9.find-parameters"
+        "SL2.9.find-parameters",
+        "SL1.1.add-subtract",
+        "SL1.1.multiply-divide"
       ],
       "unknowns": [
         {
           "id": "isolate-the-wrong-exponent",
           "asked": "Check a model across unequal intervals and identify a wrong exponent",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "choose-a-calibration-budget",
+          "asked": "Compare short runs and greatest test capacity",
           "level": 5,
           "reps": [
             "table"

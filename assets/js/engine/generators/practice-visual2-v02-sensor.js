@@ -31,4 +31,30 @@
           "The threshold is "+F(1.4)+" times the accurate reading at time "+F(times[j])+". The extra time is "+M("\\dfrac{\\ln(1.4)}{\\ln("+base+")}")+". Add this to that starting time.")
       ]};}
   });
+  // Strict 1.1 mode. This is additive stock accounting, not an exponential model.
+  register({type,home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus:["1.1"],
+    skills:["SL1.1.add-subtract","SL1.1.multiply-divide","SL1.1.context"],representation:"table",format:"value",
+    unknown:"choose-a-calibration-budget",title:"Sensor log: compare two liquid budgets",levels:[5],calculator:false,
+    situationKey:"two-sensor-liquid-budgets",
+    build({rng:r}){
+      const e=-r.int(5,7),u=10**e,v=r.int(3,9),p=r.int(12,21),q=r.int(4,9),d=p-q,t=r.int(5,11);
+      const delta=r.int(1,d-2),skip=d*(t-1)+delta,spare=r.int(1,Math.min(d-delta-1,q-1)),stock=v+skip+q*t+spare,at=t-1;
+      const data=r.shuffle([[v,p],[v+skip,q]]),letters="AB";
+      const cap=row=>Math.floor((stock-row[0])/row[1]),used=(row,n)=>row[0]+row[1]*n,show=n=>notation(n*u);
+      const exact=n=>ans.dec(Number((n*u).toPrecision(8)),{display:show(n)});
+      const diff=Math.abs(used(data[0],at)-used(data[1],at));
+      const table={head:["Amount","Liquid (L)"],rows:data.flatMap(([start,per],i)=>[[letters[i]+": start-up",show(start)],[letters[i]+": per test",show(per)]])};
+      const makeCap=(row,i)=>P("What is the greatest number of complete tests sensor "+letters[i]+" can run?",2,ans.int(cap(row)),
+        "Subtract the start-up amount from the available liquid, then divide by the amount for one complete test.",
+        "Check that "+F(cap(row))+" tests fit and one additional test would exceed the available liquid.");
+      return {table,params:{e,data,stock,at},stem:"Two sensors use a small amount of liquid to start and then another amount for each test. Each sensor has its own "+show(stock)+" L of liquid, with no refills. Each starts once. The amounts each sensor uses are shown in the table.",
+        parts:[
+          P("If each sensor runs "+F(at)+" tests, find the positive difference between the amounts they use. Give your answer in standard form.",3,exact(diff),
+            "For each sensor, add its start-up amount to the liquid used for "+F(at)+" tests. Rewrite the two totals with the same power of ten before subtracting."),
+          ...data.map(makeCap),
+          P("After the sensor that can run more tests runs its maximum number, how much liquid is left in that sensor? Give your answer in standard form.",2,exact(spare),
+            "Use the sensor with the larger number of complete tests. Subtract the total start-up and test costs from the original amount, then write the positive difference in standard form.")
+        ]};
+    }
+  });
 })(typeof window==="undefined"?globalThis:window);
