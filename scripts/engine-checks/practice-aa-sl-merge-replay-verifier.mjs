@@ -13,6 +13,8 @@ function score(a,b,c,target){
 function verify(q,test){
   const {T,S,count}=q.params, candidates=[];
   test.require(q.course==="aa-sl"&&!q.calculator&&q.table.rows.length===3,"AA SL entry and complete replay record");
+  test.require(q.graph.alt.includes("adds 8 points")&&q.graph.shapes.filter(x=>x.type==="polygon").length===3
+    &&q.graph.shapes.some(x=>x.type==="text"&&x.text==="Score +8"),"merge figure depicts the rule without exposing an answer");
   for(let eight=0;eight<=(q.level===4?0:T/8);eight++){
     for(let four=0;4*four+8*eight<=T;four++){
       const two=(T-4*four-8*eight)/2;
