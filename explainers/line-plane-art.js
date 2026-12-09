@@ -44,36 +44,45 @@
    const D=[3,1,-5],U=[-11,8,-5],V=[4,13,5],N=[3,1,2],teal='#287969';
    const p=([x,y,z])=>[110+10*(x+.4*y),62+9.3*(-.2*x+.35*y+.45*z)];
    const miss=type.endsWith('miss'),common=type.endsWith('line'),hook=type.endsWith('hook');
-   plane(p,scale(D,1.35),scale(U,.27),blue,.3,2.7,'three-plane-a');
-   plane(p,scale(D,1.35),scale(V,.27),amber,3.05,2.5,'three-plane-b');
+   // FAL-2019: start each part on the narrated word that names it (G26 only uses these types).
+   const T={hook:{a:.3,al:1.2,b:1.6,bl:1.2,seam:2.4,sl:1.2,c:3.5,cl:1.8},
+    point:{a:.2,al:1,b:.6,bl:1,c:1.3,cl:1.8,seam:4.3,sl:1.5,pt:10.4,label:10.6},
+    line:{a:.2,al:1,b:.6,bl:1,c:1.1,cl:2,seam:10.9,sl:1.2,common:13.7,cml:1.5},
+    miss:{a:.2,al:1,b:.6,bl:1,c:2.3,cl:2,seam:3.5,sl:1.5}}[type.slice(13)];
+   plane(p,scale(D,1.35),scale(U,.27),blue,T.a,T.al,'three-plane-a');
+   plane(p,scale(D,1.35),scale(V,.27),amber,T.b,T.bl,'three-plane-b');
    if(common||miss){
     // Plane normal N: N·D=N·(-1,3,0)=0. A half-normal shift adds 7 to N·r.
     const C=miss?scale(N,.5):O;
-    plane(o=>p(add(C,o)),scale(D,1.25),[-1.65,4.95,0],teal,7.8,2.4,'three-plane-c');
+    plane(o=>p(add(C,o)),scale(D,1.25),[-1.65,4.95,0],teal,T.c,T.cl,'three-plane-c');
    }else{
     // At P+D the y-coordinate is 3. Both patch directions fix y.
-    plane(o=>p(add(D,o)),[4,0,0],[0,0,3.8],teal,7.8,2.4,'three-plane-c');
+    plane(o=>p(add(D,o)),[4,0,0],[0,0,3.8],teal,T.c,T.cl,'three-plane-c');
    }
    const A=p(scale(D,-1.35)),B=p(scale(D,1.35));
-   write(5.55,2.05,shape(path(A,B),purple,'three-seam',2.2));
-   if(common)write(10.3,1.65,shape(path(A,B),teal,'three-common-line',3.1));
+   write(T.seam,T.sl,shape(path(A,B),purple,'three-seam',2.2));
+   if(common)write(T.common,T.cml,shape(path(A,B),teal,'three-common-line',3.1));
    else if(!miss&&!hook){
     const P=p(D);
-    point(10.5,P,teal,'three-common-point',3.5);
-    text(10.75,'P',[P[0]+7,P[1]-8],teal);
+    point(T.pt,P,teal,'three-common-point',3.5);
+    text(T.label,'P',[P[0]+7,P[1]-8],teal);
    }
   }else if(type.startsWith('plane-seam-')){
    // Offsets from P in the two actual worked planes, projected together.
    const D=[3,1,-5],U=[-11,8,-5],V=[4,13,5];
    const p=([x,y,z])=>[110+10*(x+.4*y),62+9.3*(-.2*x+.35*y+.45*z)];
-   plane(p,scale(D,1.35),scale(U,.27),blue,.3,3.8,'seam-plane-a');
-   plane(p,scale(D,1.35),scale(V,.27),amber,4.1,3.6,'seam-plane-b');
-   write(8,2.7,shape(path(p(scale(D,-1.35)),p(scale(D,1.35))),purple,'seam-line',2.2));
+   // FAL-2019: start each part on the narrated word that names it (G25 only uses these types).
+   const T={hook:{a:.8,al:1.4,b:1.6,bl:1.4,seam:2.9,sl:1.5},
+    point:{a:4.8,al:2,b:8.5,bl:2,seam:12.7,sl:1.5,pt:14.2,label:14.5},
+    direction:{a:.9,al:1.5,b:1.7,bl:1.5,seam:7.3,sl:2.5,pt:13,label:13.2,arrow:14.2}}[type.slice(11)];
+   plane(p,scale(D,1.35),scale(U,.27),blue,T.a,T.al,'seam-plane-a');
+   plane(p,scale(D,1.35),scale(V,.27),amber,T.b,T.bl,'seam-plane-b');
+   write(T.seam,T.sl,shape(path(p(scale(D,-1.35)),p(scale(D,1.35))),purple,'seam-line',2.2));
    if(type!=='plane-seam-hook'){
-    point(10.3,p(O),purple,'seam-point',2.9);
-    text(10.75,'P',[p(O)[0]-13,p(O)[1]-10],purple);
+    point(T.pt,p(O),purple,'seam-point',2.9);
+    text(T.label,'P',[p(O)[0]-13,p(O)[1]-10],purple);
    }
-   if(type==='plane-seam-direction')arrow(p,O,scale(D,.85),purple,11,1.25,'seam-direction');
+   if(type==='plane-seam-direction')arrow(p,O,scale(D,.85),purple,T.arrow,1.25,'seam-direction');
   }else if(type==='line-plane-angle-shadow'||type==='line-plane-angle-component'){
    const component=type.endsWith('component');
    // FAL-2018: start each part on the narrated word that names it.

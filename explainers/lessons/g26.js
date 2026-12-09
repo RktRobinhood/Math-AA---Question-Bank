@@ -1,40 +1,48 @@
 window.QB_EXPLAINERS.lessons.G26={
   "title": "When three planes meet",
-  "duration": 192,
+  "duration": 156.2,
   "board": "pen",
   "audio": {
-    "status": "pending",
+    "status": "ready",
     "clipDirectory": "audio/g26/",
-    "clips": {}
+    "clips": {
+      "G26-01": "G26-01.mp3",
+      "G26-02": "G26-02.mp3",
+      "G26-03": "G26-03.mp3",
+      "G26-04": "G26-04.mp3",
+      "G26-05": "G26-05.mp3",
+      "G26-07": "G26-07.mp3",
+      "G26-08": "G26-08.mp3"
+    }
   },
   "beats": [
     {
       "id": "G26-01",
       "at": 0,
-      "voiceEnd": 15,
+      "voiceEnd": 12.4,
       "name": "Follow the seam",
       "heading": "What does the third plane do?",
       "mark": "HOOK",
       "visual": "three-planes-hook",
-      "diagramEnd": 13,
+      "diagramEnd": 6.5,
       "write": [],
       "lines": [],
       "spoken": "Two sheets of card meet along a seam. A third sheet can cut that seam at one point, lie along the whole seam, or miss it. Start with the seam, not three equations at once."
     },
     {
       "id": "G26-02",
-      "at": 20,
-      "voiceEnd": 39,
+      "at": 16.5,
+      "voiceEnd": 30.2,
       "name": "Start with two planes",
       "heading": "Keep their shared line.",
       "mark": "METHOD",
       "write": [
         [
-          1,
-          6
+          2.5,
+          2.4
         ],
         [
-          9,
+          4.9,
           9
         ]
       ],
@@ -52,24 +60,24 @@ window.QB_EXPLAINERS.lessons.G26={
     },
     {
       "id": "G26-03",
-      "at": 45,
-      "voiceEnd": 64,
+      "at": 33.9,
+      "voiceEnd": 49.7,
       "name": "One point",
       "heading": "One value of t.",
       "mark": "WORKED EXAMPLE",
       "visual": "three-planes-point",
-      "diagramEnd": 12,
+      "diagramEnd": 11.6,
       "write": [
         [
-          0,
-          5
+          2.5,
+          2
         ],
         [
-          6,
-          6
+          4.5,
+          5.7
         ],
         [
-          13,
+          10.2,
           6
         ]
       ],
@@ -91,20 +99,20 @@ window.QB_EXPLAINERS.lessons.G26={
     },
     {
       "id": "G26-04",
-      "at": 70,
-      "voiceEnd": 88,
+      "at": 53.6,
+      "voiceEnd": 69.4,
       "name": "A whole line",
       "heading": "Every value of t.",
       "mark": "WORKED EXAMPLE",
       "visual": "three-planes-line",
-      "diagramEnd": 13,
+      "diagramEnd": 15.2,
       "write": [
         [
-          1,
-          6
+          2.5,
+          2.8
         ],
         [
-          8,
+          5.3,
           9
         ]
       ],
@@ -122,20 +130,20 @@ window.QB_EXPLAINERS.lessons.G26={
     },
     {
       "id": "G26-05",
-      "at": 94,
-      "voiceEnd": 112,
+      "at": 72.9,
+      "voiceEnd": 86.7,
       "name": "No shared point",
       "heading": "No value of t.",
       "mark": "WORKED EXAMPLE",
       "visual": "three-planes-miss",
-      "diagramEnd": 13,
+      "diagramEnd": 5.3,
       "write": [
         [
-          1,
-          6
+          2.5,
+          2.4
         ],
         [
-          8,
+          4.9,
           6
         ]
       ],
@@ -153,8 +161,8 @@ window.QB_EXPLAINERS.lessons.G26={
     },
     {
       "id": "G26-06",
-      "at": 119,
-      "voiceEnd": 119,
+      "at": 90.2,
+      "voiceEnd": 90.2,
       "name": "Try a new third plane",
       "heading": "Where do all three meet?",
       "mark": "PAUSE & SOLVE",
@@ -184,22 +192,22 @@ window.QB_EXPLAINERS.lessons.G26={
     },
     {
       "id": "G26-07",
-      "at": 143,
-      "voiceEnd": 162,
+      "at": 114.2,
+      "voiceEnd": 132.1,
       "name": "Check the point",
       "heading": "Solve only what’s left.",
       "mark": "SOLUTION",
       "write": [
         [
-          1,
-          5
+          2.5,
+          4.3
         ],
         [
-          7,
+          6.8,
           7
         ],
         [
-          15,
+          13.9,
           5
         ]
       ],
@@ -221,18 +229,18 @@ window.QB_EXPLAINERS.lessons.G26={
     },
     {
       "id": "G26-08",
-      "at": 169,
-      "voiceEnd": 188,
+      "at": 136.6,
+      "voiceEnd": 152.7,
       "name": "Choose the first pair",
       "heading": "One, every, or none.",
       "mark": "KEEP THIS",
       "write": [
         [
-          1,
-          5
+          3.7,
+          2
         ],
         [
-          7,
+          5.7,
           6
         ]
       ],
