@@ -3,6 +3,20 @@
   "use strict";
   const {register,fmt,ans}=root.QBEngine, M=fmt.m, F=x=>M(fmt.num(x));
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
+  function mergeExample(){
+    const shapes=[];
+    const tile=(x,y,n,fill=false)=>{
+      const r=.42;
+      shapes.push({type:"polygon",points:[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]],fill},
+        {type:"text",at:[x,y],text:String(n)});
+    };
+    tile(0,0,4);tile(.94,0,4);tile(2.84,0,8,true);
+    shapes.push({type:"text",at:[.47,.72],text:"Before"},
+      {type:"text",at:[2.84,.72],text:"After"},
+      {type:"line",from:[1.55,0],to:[2.24,0],arrow:true},
+      {type:"text",at:[2.84,-.73],text:"Score +8"});
+    return {shapes,compact:true,alt:"Example of one merge. Before: two tiles labelled 4. After: one tile labelled 8. This adds 8 points to the score."};
+  }
   const modes=[
     ["recover-two-tile-counts",4,["1.5"],["SL1.5.integer-exponent-laws"]],
     ["resolve-a-merge-audit",5,["1.5","1.6"],["SL1.5.integer-exponent-laws","SL1.6.integer-proof"]]
@@ -21,13 +35,13 @@
         "Doubling "+F(2)+" repeatedly gives "+M(T+"=2^{"+k+"}")+".");
       const baseline=P("How many points would this final tile score if all the starting tiles had value "+F(2)+"?",2,ans.int(base),
         "There are "+F(k-1)+" stages, creating tiles of values from "+F(4)+" up to "+F(T)+". At each stage the new tiles together sum to "+F(T)+".");
-      if(level===4)return {stem,table,parts:[P0,baseline,
+      if(level===4)return {stem,table,graph:mergeExample(),parts:[P0,baseline,
         P("Find the number of starting tiles with value "+F(4)+".",2,ans.int(b),
           "Each starting "+F(4)+" avoids one merge worth "+F(4)+" points. Divide the difference "+M(base+"-"+S)+" by "+F(4)+"."),
         P("Find the number of starting tiles with value "+F(2)+".",1,ans.int(a),
           "The starting tile values sum to "+F(T)+". Subtract the contribution of the "+F(4)+" tiles, then divide by "+F(2)+".")],
         params:{k,T,S,d}};
-      return {stem,table,parts:[P0,baseline,
+      return {stem,table,graph:mergeExample(),parts:[P0,baseline,
         P("Find the least possible number of starting tiles. Use only the replay record above.",3,ans.int(min),
           "A starting "+F(4)+" saves "+F(4)+" points; a starting "+F(8)+" saves "+F(16)+" points, since it avoids two "+F(4)+" merges and one "+F(8)+" merge.",
           "If "+M("b")+" and "+M("c")+" count the starting "+F(4)+" and "+F(8)+" tiles, then "+M("b+4c="+d)+". The total number of starting tiles is "+M(T/2+"-b-3c="+min+"+c")+".",
