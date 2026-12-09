@@ -7,9 +7,9 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
 | AA SL | 51 | 51 | 0 | 0 | 760 |
-| AA HL | 83 | 83 | 0 | 0 | 958 |
+| AA HL | 83 | 83 | 0 | 0 | 960 |
 | AI SL | 39 | 39 | 0 | 0 | 534 |
-| AI HL | 78 | 78 | 0 | 0 | 857 |
+| AI HL | 78 | 78 | 0 | 0 | 859 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
 - **Full:** every exam question type the catalogue lists for the subtopic has at least two generators (two unknowns or representations).
@@ -82,7 +82,7 @@ Generators per level: level 0: 23, level 1: 107, level 2: 195, level 3: 221, lev
 
 ## AA HL
 
-958 generators over 481 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+960 generators over 482 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers (7 ways, 2 types); 1.11 Partial fractions (7 ways, 3 types); 2.13 Rational functions with a quadratic numerator or denominator (7 ways, 3 types); 3.13 The scalar product and the angle between vectors (7 ways, 3 types); 5.15 Further standard derivatives and integrals (7 ways, 3 types); 2.14 Odd and even functions, inverses with a restricted domain, self-inverse functions (7 ways, 5 types); 2.15 Solving inequalities g(x) ≥ f(x) graphically and analytically (7 ways, 5 types); 1.12 Complex numbers in Cartesian form and the complex plane (8 ways, 2 types).
@@ -171,9 +171,9 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.16 Integration by substitution and by parts | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 11 | 12 | no |
 | 5.17 Areas against the y-axis and volumes of revolution | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 9 | 10 | 17 | no |
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 14 | 15 | 27 | no |
-| 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 9 | 9 | 17 | no |
+| 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 17 | no |
 
-Generators per level: level 0: 24, level 1: 134, level 2: 258, level 3: 302, level 4: 189, level 5: 55.
+Generators per level: level 0: 24, level 1: 134, level 2: 258, level 3: 302, level 4: 190, level 5: 56.
 
 ## AI SL
 
@@ -228,7 +228,7 @@ Generators per level: level 0: 16, level 1: 88, level 2: 137, level 3: 117, leve
 
 ## AI HL
 
-857 generators over 499 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
+859 generators over 500 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **78 of 78** subtopics; full tier for 15.
 
 **Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 10): 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations (6 ways, 2 types); 5.13 Kinematics problems (7 ways, 3 types); 1.15 Eigenvalues, eigenvectors and diagonalisation of 2 × 2 matrices (7 ways, 4 types); 3.11 Vector equation of a line (7 ways, 4 types); 4.14 Linear combinations of random variables and unbiased estimates (7 ways, 4 types); 5.14 Setting up differential equations and separating variables (7 ways, 4 types); 5.18 Second-order differential equations by Euler's method (7 ways, 5 types); 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types).
@@ -271,7 +271,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 3.9 Matrix transformations of the plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 11 | 13 | 14 | no |
 | 3.10 Vectors and scalars: representation and components | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 11 | 12 | 10 | no |
 | 3.11 Vector equation of a line | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 8 | no |
-| 3.12 Vector kinematics | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 9 | 9 | 21 | no |
+| 3.12 Vector kinematics | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 7 | 10 | 11 | 21 | no |
 | 3.13 Scalar and vector products | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 12 | 18 | no |
 | 3.14 Graph theory: vertices, edges, degree and types of graph | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 11 | 12 | 6 | no |
 | 3.15 Adjacency matrices, walks and transition matrices for graphs | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 8 | 9 | 14 | no |
@@ -314,7 +314,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 18 | no |
 | 5.18 Second-order differential equations by Euler's method | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 9 | no |
 
-Generators per level: level 0: 17, level 1: 138, level 2: 233, level 3: 196, level 4: 225, level 5: 52.
+Generators per level: level 0: 17, level 1: 138, level 2: 233, level 3: 196, level 4: 226, level 5: 53.
 
 ## Bank parts not assigned to a question type
 
