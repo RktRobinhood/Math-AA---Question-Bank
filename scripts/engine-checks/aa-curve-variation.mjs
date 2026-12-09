@@ -28,13 +28,14 @@ export default {
     return {a:T.option(trend(1)>trend(0)?1:-1)};
   },
   "t5-ext-curve-sign-evidence/audit-inflexion-claim/words":(q,T)=>{
-    const {changes,sign}=q.params;
-    const h=x=>sign*x+sign*(changes?-(x**3):x**4);
+    const {changes,sign,gradient}=q.params;
+    const h=x=>gradient*x+sign*(changes?-(x**3):x**4);
     const curvature=x=>(h(x+.001)+h(x-.001)-2*h(x))/(.001**2);
-    // Compare the stated signs rather than read the generated correct choice.
     const left=Math.sign(curvature(-0.1)), right=Math.sign(curvature(0.1));
-    T.require(slope(h,0)!==0,"non-zero central gradient");
-    return {a:T.option(false),b:T.option(left!==right)};
+    const stationary=Math.abs(slope(h,0))<1e-6;
+    T.require(Math.abs(curvature(0))<1e-5,"zero second derivative at the candidate point");
+    const result=left===right?"no-inflexion":stationary?"stationary":"nonstationary";
+    return {a:T.option(stationary),b:T.option(result)};
   },
   "t5-ext-derivative-trends/gradient-graph-vertex/graph":(q,T)=>{
     const coeffs=q.graph.functions[0].fn.coeffs;

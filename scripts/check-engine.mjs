@@ -410,6 +410,16 @@ if (!ONLY) {
     }
   });
 
+  test("inflexion evidence varies both stationarity and concavity", () => {
+    const generator = "t5-ext-curve-sign-evidence/audit-inflexion-claim/words";
+    for (const course of ["aa-sl","aa-hl"]) {
+      const sets = new Set(Array.from({length: 256}, (_, i) =>
+        E.make({course,generator,level:2,seed:i+1}).parts.map(({answer}) => answer.values[answer.correct]).join("/")));
+      assert(sets.size === 4 && sets.has("true/no-inflexion") && sets.has("true/stationary") &&
+        sets.has("false/no-inflexion") && sets.has("false/nonstationary"), course+" lost a valid case");
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
