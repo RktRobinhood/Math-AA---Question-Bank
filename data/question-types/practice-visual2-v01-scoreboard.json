@@ -63,6 +63,14 @@
           "reps": [
             "graph"
           ]
+        },
+        {
+          "id": "select-fit-within-data",
+          "asked": "Fit and compare two models within their measured ranges",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
         }
       ],
       "representations": [
