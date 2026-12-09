@@ -373,6 +373,7 @@
       onPractice ? pending : null,
       ...body);
     if (onPractice && !explainerPane) {
+      const start = main.querySelector('.practice-start');
       updateFilterStatus = () => {
         const text = state.filterNotice || (activeItem() && state.plan !== plan() ? 'Filters updated. They apply to the next question.' : '');
         if (pending.textContent !== text) pending.textContent = text;
@@ -381,6 +382,11 @@
         drawerNotice.hidden = !state.filterNotice;
         const name = state.scope.size ? `Filters (${state.scope.size})` : 'Filters';
         if (filterButton.textContent !== name) filterButton.textContent = name;
+        if (start) {
+          const n = state.scope.size;
+          start.disabled = !n;
+          start.textContent = n === 1 ? 'Start practice on 1 subtopic' : n ? `Start mixed practice on ${n} subtopics` : 'Start practice';
+        }
         updateRepeatChoices();
       };
       const side = scopeView(drawerNotice);
@@ -474,7 +480,6 @@
       return g;
     });
     const none = h('p', { class: 'scope-none', hidden: true, text: 'No subtopic matches. Try a code such as 2.7 or a word from its title.' });
-    const start = h('button', { class: 'btn practice-start', type: 'button', onclick: nextQuestion });
     const count = h('em', {});
     const note = h('p', { class: 'scope-note' });
     const picked = h('div', { class: 'scope-picked' });
@@ -557,8 +562,6 @@
       picked.hidden = !n;
       clear.hidden = !n;
       copyScope.hidden = !n;
-      start.disabled = !n;
-      start.textContent = n === 1 ? 'Start practice on 1 subtopic' : n ? `Start mixed practice on ${n} subtopics` : 'Start practice';
       updateFilterStatus();
       syncLucky();
     }
@@ -579,9 +582,9 @@
           h('div', { class: 'practice-picked-tools' }, clear, copyScope),
           picked),
         h('div', { class: 'tree practice-filter-tree' }, ...groups.map(g => g.node), none, note)),
-      h('div', { class: 'practice-side-foot' },
+      h('div', { class: activeItem() ? 'practice-side-foot' : 'practice-side-foot practice-side-foot-idle' },
         drawerNotice,
-        activeItem() ? h('p', { class: 'muted', text: 'New selections apply to the next question.' }) : start,
+        activeItem() ? h('p', { class: 'muted', text: 'New selections apply to the next question.' }) : null,
         h('button', { class: 'btn practice-filter-done', type: 'button', text: 'Done', onclick: () => closeFilters() })));
   }
 
@@ -890,9 +893,10 @@
     if (!activeItem() && explainerPane) return [h('section', { class: 'block qcard practice-empty' },
       h('h2', { text: 'No matching questions yet' }),
       h('p', { class: 'muted', text: 'Return to the explainer, or open full Practice to choose another topic.' }))];
-    if (!activeItem()) return [h('section', { class: 'block qcard practice-empty' },
+    if (!activeItem()) return [h('section', { class: 'block qcard practice-empty practice-welcome' },
       h('h2', { text: 'What are you practising?' }),
-      h('p', { class: 'muted', text: 'Choose topics, subtopics or question types in the syllabus filters, then start practice. Your progress is saved in this browser.' }))];
+      h('p', { class: 'muted', text: 'Choose a subtopic or question type to begin.' }),
+      h('button', { class: 'btn practice-start', type: 'button', text: 'Start practice', onclick: nextQuestion }))];
     return [state.item.kind === 'real' ? realView() : generatedView()];
   }
 
