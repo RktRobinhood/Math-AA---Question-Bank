@@ -1,0 +1,73 @@
+{
+  "about": "AA SL map tiling: exponent laws in a practical context.",
+  "types": [
+    {
+      "id": "t1-midterm-map-zoom",
+      "name": "Map zoom: count tiles and plan memory",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "1.5",
+        "1.7",
+        "2.7"
+      ],
+      "skills": [
+        "SL1.5.integer-exponent-laws",
+        "SL1.7.solve-with-logs",
+        "SL2.7.hidden-quadratic"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-linear-zoom-factor",
+          "asked": "Read scale factor and count tiles",
+          "level": 1,
+          "reps": [
+            "diagram"
+          ]
+        },
+        {
+          "id": "extend-the-tile-count",
+          "asked": "Apply a fixed multiplier to the side count, then square",
+          "level": 2,
+          "reps": [
+            "diagram"
+          ]
+        },
+        {
+          "id": "work-back-from-a-tile-count",
+          "asked": "Recover a zoom level from an exact tile count",
+          "level": 3,
+          "reps": [
+            "diagram"
+          ]
+        },
+        {
+          "id": "limit-the-zoom-by-available-memory",
+          "asked": "Compute the logarithmic limit and choose a whole zoom level",
+          "level": 4,
+          "reps": [
+            "diagram"
+          ]
+        },
+        {
+          "id": "count-two-sources-of-memory",
+          "asked": "Use a quadratic substitution to combine two memory terms",
+          "level": 5,
+          "reps": [
+            "diagram"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "diagram"
+        }
+      ]
+    }
+  ]
+}
