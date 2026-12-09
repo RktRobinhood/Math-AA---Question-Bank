@@ -366,6 +366,14 @@ if (!ONLY) {
 
   });
 
+  test("one-sided flow estimates vary which claims are guaranteed", () => {
+    const generator = "t5-ai-trapezoidal/flow-limit-from-one-sided-estimate/words";
+    for (const course of ["ai-sl","ai-hl"]) {
+      const sets = new Set(Array.from({length: 400}, (_, i) => E.make({course,generator,level:4,seed:i+1}).parts.map(p => p.answer.values[p.answer.correct]).join("/")));
+      assert(sets.size >= 28, course + " lost variation in which bounds guarantee a target");
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
