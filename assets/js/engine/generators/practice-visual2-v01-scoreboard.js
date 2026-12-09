@@ -55,4 +55,35 @@
         P("Find the new horizontal reading that reaches the recommended fitted score.",3,ans.int(s.reportX),"Substitute "+M("Y="+fmt.num(s.cut))+" into "+newFit(s)+" and solve for "+M("X")+"."),
         P("How does this horizontal reading compare with the observed input range?",2,choose(messages,s.mode),"The original input range is "+F(s.x0)+" to "+F(s.x0+6)+". It becomes "+F(s.k*s.x0+s.ox)+" to "+F(s.k*(s.x0+6)+s.ox)+" after conversion.","Compare the calculated new horizontal reading with these two endpoints. A boundary value is observed, not an extrapolation.")
       ]};}});
+  // Strict 4.4: compare regressions and keep predictions within measured ranges.
+  register({...core,unknown:"select-fit-within-data",title:"Scoreboard: choose a prediction that the data support",levels:[5],
+    calculator:true,skills:["SL4.4.regression-y-on-x","SL4.4.predict"],
+    build({rng:r}){
+      const a=r.int(1,4),s=r.int(2,3),m=r.int(3,5),b=r.int(15,24);
+      const n=r.int(2,3), df=r.int(2,4);
+      const lo=a+3*s,hi=a+4*s,c=(lo+hi)/2, k=b-df*c;
+      const err=[1,-2,2,-2,1], modelA=(x)=>(m*x+b)/10, modelB=(x)=>((m+df)*x+k)/10;
+      const p=err.map((e,i)=>{const x=a+i*s;return [x,Number((modelA(x)-n*e/10).toFixed(2))];});
+      const q=err.map((e,i)=>{const x=lo+i*s;return [x,Number((modelB(x)-e/10).toFixed(2))];});
+      const swap=r.int(0,1)===1, pair=swap?[q,p]:[p,q], fits=swap?[modelB,modelA]:[modelA,modelB];
+      const letters=["A","B"], at=r.pick([a+2*s,lo+s*2]), selected=at<lo?Number(swap):Number(!swap);
+      const endpoints=r.shuffle([lo,hi]), winner=x=>Number(fits[1](x)<fits[0](x));
+      const second=endpoints.map(winner), ys=pair.flat().map(([,y])=>y);
+      const graph={x:[0,a+7*s+1],y:[0,Math.ceil(Math.max(...ys)+0.2)],xStep:s,yStep:2,xLabel:"Scorecards",yLabel:"Minutes",
+        points:pair.flatMap((rows,i)=>rows.map(([x,y])=>({x,y,open:i===1}))),
+        alt:"Scatter plot: A uses filled points, B uses open points. "+pair.map((rows,i)=>letters[i]+": "+rows.map(([x,y])=>x+" scorecards, "+fmt.num(y)+" minutes").join("; ")).join(". ")+"."};
+      const table={head:["Setup","Scorecards","Minutes"],rows:pair.flatMap((rows,i)=>rows.map(([x,y])=>[letters[i],F(x),F(y)]))};
+      const cmp=["A at both targets","B at both targets","A at the first target; B at the second","B at the first target; A at the second"];
+      const right=second[0]===0?2:3;
+      return {graph,table,params:{pair,at,endpoints},stem:"Two setups check scorecards. The scatter plot shows separate test runs. Filled points are setup A; open points are setup B. Let "+M("x")+" be the number of scorecards and "+M("y")+" the time in minutes. Use a fitted line only within that setup's measured range of "+M("x")+", including the endpoints. If both fits qualify, choose the shorter predicted time.",
+        parts:[
+          P("Use technology to find the gradient of the regression line of "+M("y")+" on "+M("x")+" for setup A.",2,ans.dec((swap?m+df:m)/10),"Enter the five A pairs with scorecards in the first list and minutes in the second. Run linear regression of y on x."),
+          P("Find the gradient of the regression line for setup B.",2,ans.dec((swap?m:m+df)/10),"Repeat the regression for the five B pairs."),
+          P("Using the stated rule, predict the time to check "+F(at)+" scorecards.",2,ans.dec(fits[selected](at)),"Only setup "+letters[selected]+" was tested across a range containing "+F(at)+". Substitute this value into that setup's fitted equation."),
+          P("Which setup should be chosen first for "+F(endpoints[0])+" scorecards, and then for "+F(endpoints[1])+" scorecards?",3,ans.choice(r,option(cmp[right],cmp[right]),cmp.filter((_,i)=>i!==right).map(x=>option(x,x))),
+            "Both targets are within both observed ranges. Compare the two fitted predictions at each target.",
+            ...endpoints.map((x,i)=>"At "+F(x)+", A predicts "+F(fits[0](x))+" and B predicts "+F(fits[1](x))+" minutes. Choose "+letters[second[i]]+"."))
+        ]};
+    }
+  });
 })(typeof window==="undefined"?globalThis:window);
