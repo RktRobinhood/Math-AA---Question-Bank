@@ -1,0 +1,136 @@
+{
+  "about": "AA SL midterm: graph-dependent reading and independently checked parameter discriminants.",
+  "types": [
+    {
+      "id": "fn-midterm-graph-converter",
+      "name": "Two converter graphs: values, composition and inverses",
+      "syllabus": [
+        "2.5",
+        "2.3"
+      ],
+      "skills": [
+        "SL2.3.read-graph",
+        "SL2.5.composite-value"
+      ],
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "unknowns": [
+        {
+          "id": "read-one-value",
+          "asked": "Read an exact value from one graph",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "chain-two-graphs",
+          "asked": "Pass from one graph to the next",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "reverse-the-two-stage-converter",
+          "asked": "Follow and reverse a composite from two graphs",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "check-a-recorded-pair",
+          "asked": "Reconstruct readings and inputs from two graphs",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "choose-inputs-for-an-output-band",
+          "asked": "Find the input interval using the inverse of two combined graphs",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    },
+    {
+      "id": "fn-midterm-parameter-parabolas",
+      "name": "Parameter parabolas: discriminants and possible settings",
+      "syllabus": [
+        "2.7"
+      ],
+      "skills": [
+        "SL2.7.discriminant",
+        "SL2.7.discriminant-parameter"
+      ],
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "unknowns": [
+        {
+          "id": "identify-the-parameter-coefficient",
+          "asked": "Substitute a parameter to identify a coefficient",
+          "level": 1,
+          "reps": [
+            "equation"
+          ]
+        },
+        {
+          "id": "substitute-before-the-discriminant",
+          "asked": "Substitute a parameter and calculate the discriminant",
+          "level": 2,
+          "reps": [
+            "equation"
+          ]
+        },
+        {
+          "id": "find-both-repeated-root-settings",
+          "asked": "Find both parameter values giving a repeated root",
+          "level": 3,
+          "reps": [
+            "equation"
+          ]
+        },
+        {
+          "id": "count-integer-parameter-settings",
+          "asked": "Count integer parameter settings using an inequality",
+          "level": 4,
+          "reps": [
+            "equation"
+          ]
+        },
+        {
+          "id": "count-positive-intersections",
+          "asked": "Combine root count with positive-root restrictions",
+          "level": 5,
+          "reps": [
+            "equation"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "equation"
+        }
+      ]
+    }
+  ]
+}
