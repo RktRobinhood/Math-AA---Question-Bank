@@ -17,9 +17,10 @@ export default Object.fromEntries(Object.entries({
    return {a:R-radius,b:T.integrate(y=>Math.PI*(R*R-y*y),0,R,40)-cap};
  },
  "slant-floor":(q,T)=>{
-   const {k}=q.params;T.require(k>0,"positive rise");
-   const h=T.bisect(x=>H(x,k)-2*k,0,2*k);
-   return {a:Math.atan2(k,h)/D,b:h};
+   const {heightSq,length}=q.params,rise=Math.sqrt(heightSq);
+   T.require(rise>0&&rise<length,"positive rise below the hypotenuse");
+   const projection=T.bisect(x=>H(x,rise)-length,0,length);
+   return {a:Math.round(Math.atan2(rise,projection)/D),b:projection};
  },
  "ssa-perimeter":(q,T)=>{
    const {a,b,g}=q.params,d=a*a-sq(b*S(g*D));
