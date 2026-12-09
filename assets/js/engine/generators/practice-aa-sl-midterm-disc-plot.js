@@ -18,7 +18,7 @@
     build({rng}){
       const m=rng.int(6,10),s=rng.int(2,4),g=rng.int(2,5);
       const a=rng.int(1,3),b=rng.int(1,3),lo=m-s,hi=m+s,L=lo-a,U=hi+b;
-      const side=rng.pick([-1,1]),edge=side===-1?lo:hi,outer=edge+side;
+      const side=rng.pick([-1,1]),edge=side===-1?lo:hi;
       const D=k=>(k-m)**2-s*s;
       const graph={x:[lo-1.6,hi+1.6],y:[-s*s-s,2*s+3],xLabel:"k",yLabel:"D",xStep:1,yStep:s,compact:true,
         functions:[{fn:{type:"poly",coeffs:[m*m-s*s,-2*m,1]},domain:[lo-1.25,hi+1.25]}],
@@ -30,15 +30,22 @@
       const zero=P("Write down the "+(side===-1?"smaller":"larger")+" value of "+M("k")+" for which "+M("D=0")+".",1,ans.int(edge),
         "Read the "+(side===-1?"left":"right")+" crossing of the horizontal axis.");
       const at=(k,n,reason)=>P("How many distinct meeting positions are there when "+M("k="+k)+"?",1,ans.int(n),reason);
-      const none=at(m,0,"The plotted point is below the horizontal axis, so "+M("D<0")+" and there are no real solutions.");
-      const one=at(edge,1,"The graph is on the horizontal axis, so "+M("D=0")+" and the repeated root gives one position.");
-      const two=at(outer,2,"The graph is above the horizontal axis, so "+M("D>0")+" and there are two distinct real roots.");
+      const atSetting=k=>{
+        const sign=Math.sign(D(k));
+        if(sign<0)return at(k,0,"The plotted point is below the horizontal axis, so "+M("D<0")+" and there are no real solutions.");
+        if(sign===0)return at(k,1,"The graph is on the horizontal axis, so "+M("D=0")+" and the repeated root gives one position.");
+        return at(k,2,"The graph is above the horizontal axis, so "+M("D>0")+" and there are two distinct real roots.");
+      };
       const window=" The beam can use only whole-number settings from "+F(L)+" to "+F(U)+", inclusive.";
       const form=M("D(k)="+fmt.factor(lo,"k")+fmt.factor(hi,"k"));
       const model=" The plotted discriminant is a quadratic function of "+M("k")+" with leading coefficient "+F(1)+".";
-      let parts;
+      let parts,settings;
       if(level===1)parts=[zero,read];
-      if(level===2)parts=[one,side===-1?none:two,side===-1?two:none];
+      if(level===2){
+        const shown=[lo-1,lo,m-1,m,m+1,hi,hi+1];
+        settings=Array.from({length:3},()=>shown.splice(rng.int(0,shown.length-1),1)[0]);
+        parts=settings.map(atSetting);
+      }
       if(level===3){
         stem+=window;
         parts=[zero,P("How many allowed settings give no meeting positions?",2,ans.int(2*s-1),
@@ -69,7 +76,7 @@
             M("(k-"+m+")^2\\ge "+(s*s+g*g))+" gives integer settings "+M("k\\le "+(m-t))+" or "+M("k\\ge "+(m+t))+".",
             "Keep only values from "+F(L)+" through "+F(U)+", including both limits.")];
       }
-      return {params:{m,s,g,a,b,L,U,lo,hi,side,kCheck},graph,stem,parts};
+      return {params:{m,s,g,a,b,L,U,lo,hi,side,kCheck,settings},graph,stem,parts};
     }
   });
 })(typeof window==="undefined"?globalThis:window);

@@ -13,7 +13,18 @@ function base(q,T,l){
 const pool=s=>words.filter(w=>s.rows.every(([t,a])=>report(w,t)===a.toString()));
 export default {
  [K+"read-score/table"]:(q,T)=>{base(q,T,1);const s=q.params;return {a:Number(report(s.secret,s.guess).split(",")[1])};},
- [K+"count-restricted-codes/table"]:(q,T)=>{base(q,T,2);const {letter,slot}=q.params;return {a:words.filter(w=>w.includes(letter)&&w[slot-1]!==letter).length,b:words.filter(w=>!w.includes(letter)).length};},
+ [K+"count-restricted-codes/table"]:(q,T)=>{
+  base(q,T,2);const {letter,letters,forbidden}=q.params;
+  T.require(letters.length>=4&&letters.length<=8&&[1,2].includes(forbidden.length),"alphabet size and forbidden-slot count");
+  let a=0,b=0;
+  for(const first of letters)for(const second of letters)for(const third of letters){
+   const code=[first,second,third];
+   if(new Set(code).size!==3)continue;
+   const slot=code.indexOf(letter)+1;
+   if(!slot)b++;else if(!forbidden.includes(slot))a++;
+  }
+  return {a,b};
+ },
  [K+"count-after-one-clue/table"]:(q,T)=>{base(q,T,3);const {g,a}=q.params;return {a:words.filter(w=>report(w,g)===a.toString()).length};},
  [K+"combine-two-code-clues/table"]:(q,T)=>{base(q,T,4);return {a:pool(q.params).length};},
  [K+"choose-a-diagnostic-code-test/table"]:(q,T)=>{base(q,T,5);const s=q.params,choices=pool(s),n=choices.length;

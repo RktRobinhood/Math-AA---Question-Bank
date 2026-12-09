@@ -35,7 +35,10 @@
     title:["","","Choose a group's nearest refill station","Use station groups to plan a survey","Update the survey after a station closes","Compare quotas based on people and water"][level],
     representation:"graph",levels:[level],calculator:level===5,format:"value",situationKey:"campus-refill-map",
     build({rng:r}){
-      const f=refillFixture({scale:r.int(1,2),shift:r.int(0,7),headcounts:groups.map(()=>10*r.int(1,5)),ys:r.int(0,1)?[2,-2,2,-2]:[-2,2,-2,2],highLeft:!!r.int(0,1)});
+      const scale=r.int(1,2),shift=r.int(0,7),headcounts=groups.map(()=>10*r.int(1,5));
+      const sidePattern=r.int(0,1)?[1,-1,1,-1]:[-1,1,-1,1],highLeft=!!r.int(0,1);
+      const ys=sidePattern.map(sign=>sign*(level===2?r.int(2,4):2));
+      const f=refillFixture({scale,shift,headcounts,ys,highLeft});
       const which=r.int(0,3), key=[0,1,1,2][which], z=r.int(0,1), side=z?"C":"A";
       const graph=diagram(f);
       const headQuota=f.closedQuotas[z];
