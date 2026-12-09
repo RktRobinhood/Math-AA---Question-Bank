@@ -344,6 +344,19 @@ if (!ONLY) {
     }
   });
 
+  test("diagnostic code boards and network routes vary what must be inferred", () => {
+    const codeKeys = new Set(), diagnostics = new Set(), routeKeys = new Set();
+    for (let seed = 1; seed <= 256; seed++) {
+      const code = E.make({ course: "aa-hl", generator: "t1-v2-code-board/choose-a-diagnostic-code-test/table", level: 5, seed });
+      codeKeys.add(JSON.stringify(code.parts.slice(0, 2).map(p => p.answer.value)));
+      diagnostics.add(code.params.diagnostic.length);
+      const route = E.make({ course: "ai-hl", generator: "w3-graph-cycle-chord-route/reasoning/words", level: 3, seed });
+      routeKeys.add(JSON.stringify([route.parts[0].answer.value, route.parts[3].answer.display]));
+    }
+    assert(codeKeys.size >= 12 && diagnostics.size === 3, "the code boards lost diagnostic variation");
+    assert(routeKeys.size === 3, "the network routes lost an odd-degree or circuit outcome");
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
