@@ -539,14 +539,20 @@ export default {
       const visit=(v,used)=>used===(1<<n)-1?next[v].includes(0):next[v].some(w=>!(used&(1<<w))&&visit(w,used|(1<<w)));
       return visit(0,1);
     };
-    const closeEuler=(v,mask)=>mask===(1<<g.edges.length)-1?v===0:g.edges.some(([a,b],i)=>!(mask&(1<<i))&&(a===v||b===v)&&closeEuler(a===v?b:a,mask|(1<<i)));
-    T.require(closeEuler(0,0)&&!hasHam(g.edges),"only an Eulerian circuit exists in the original diagram");
+    const euler=(start,v,mask,closed)=>mask===(1<<g.edges.length)-1
+      ? (!closed || v===start)
+      : g.edges.some(([a,b],i)=>!(mask&(1<<i))&&(a===v||b===v)&&euler(start,a===v?b:a,mask|(1<<i),closed));
+    const circuit=euler(0,0,0,true);
+    const trail=circuit||g.nb.some((_,i)=>euler(i,i,0,false));
+    T.require(trail&&!hasHam(g.edges),"the original diagram has an Eulerian route but no Hamiltonian cycle");
+    const [x,y]=q.params.chosen;
+    T.require(x!==y&&!g.nb[x].includes(y),"the proposed edge does not already exist");
     const more=[...g.edges,q.params.chosen], degree=Array(n).fill(0);
     for(const [a,b] of more){degree[a]++;degree[b]++;}
     let choices=0;
     for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)
       if(!g.nb[i].includes(j)&&hasHam([...g.edges,[i,j]]))choices++;
-    return {a:T.option("euler-only"),b:degree.filter(d=>d%2).length,c:T.option(hasHam(more)?"yes":"no"),d:choices};
+    return {a:T.option(circuit?"euler-only":"trail-only"),b:degree.filter(d=>d%2).length,c:T.option(hasHam(more)?"yes":"no"),d:choices};
   },
   "t3-ai-graph-algorithms/eulerian/diagram": (q, T) => {
     const g = readNet(q, T), m = g.edges.length;
