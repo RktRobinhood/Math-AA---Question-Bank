@@ -86,11 +86,11 @@
   }});
 
   reg({type:"t5-ext-derivative-trends",unknown:"gradient-graph-vertex",representation:"graph",format:"mcq",levels:[2],syllabus:["5.7","5.8"],skills:[s.graph,s.concavity,s.inflect],title:"Read concavity from the turning point of a gradient graph",build({rng}){
-    const a=rng.int(-4,4), sign=rng.sign(), k=rng.int(1,3);
-    const graph={x:[a-3,a+3],y:[-10,10],xStep:1,yStep:2,functions:[{fn:{type:"poly",coeffs:[sign*(a*a-k),-2*a*sign,sign]}}],points:[{x:a,y:-sign*k}],alt:"The graph of the first derivative is a parabola with one marked vertex."};
+    const a=rng.int(-4,4), sign=rng.sign(), k=rng.pick([-2,0,0,2]), y=k===0?0:-sign*k;
+    const graph={x:[a-3,a+3],y:[-12,12],xStep:1,yStep:2,functions:[{fn:{type:"poly",coeffs:[sign*(a*a-k),-2*a*sign,sign]}}],points:[{x:a,y}],alt:"The graph of the first derivative is a parabola with one marked vertex."};
     return q("The diagram shows the graph of $f'$, not the graph of $f$.",{a,sign,k},[
       P("Write down the $x$-coordinate of the marked vertex on this diagram.",1,ans.int(a),`Read the horizontal coordinate $x = ${a}$.`),
-      P("At that same input, what happens on the graph of $f$?",2,classify(rng,"ni"),"The graph of $f'$ changes from rising to falling or from falling to rising, so $f''$ changes sign.",`The vertex is off the horizontal axis: $f'(${a}) = ${-sign*k} \\ne 0$. Thus the inflexion is non-stationary.`)
+      P("At that same input, what happens on the graph of $f$?",2,classify(rng,y===0?"si":"ni"),"The graph of $f'$ changes from rising to falling or from falling to rising, so $f''$ changes sign.",y===0?`The vertex is on the horizontal axis: $f'(${a}) = 0$. Thus the inflexion is stationary.`:`The vertex is off the horizontal axis: $f'(${a}) = ${y} \\ne 0$. Thus the inflexion is non-stationary.`)
     ],{graph});
   }});
 

@@ -40,9 +40,11 @@ export default {
   "t5-ext-derivative-trends/gradient-graph-vertex/graph":(q,T)=>{
     const coeffs=q.graph.functions[0].fn.coeffs;
     const [lo,hi]=q.graph.x;
-    const x=Math.round(golden(x=>value(coeffs,x),lo,hi,coeffs[2]<0));
-    T.require(Math.abs(value(coeffs,x))>0.5,"gradient vertex off the axis");
-    return {a:x, b:T.option("ni")};
+    const x=Math.round(golden(x=>value(coeffs,x),lo,hi,coeffs[2]<0))||0;
+    const y=value(coeffs,x), dx=.25;
+    T.require(Math.sign(slope(t=>value(coeffs,t),x-dx))===-Math.sign(slope(t=>value(coeffs,t),x+dx)),"change of concavity");
+    T.require(q.graph.points[0].x===x && q.graph.points[0].y===y,"marked vertex agrees with the graph");
+    return {a:x, b:T.option(Math.abs(y)<1e-8?"si":"ni")};
   },
   "t5-ext-context-rate/interpret-cooling-curvature/words":(q,T)=>{
     const {a,b,h,at}=q.params, f=t=>a*t*t+b*t+h;
