@@ -6,7 +6,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 690 |
+| AA SL | 51 | 51 | 0 | 0 | 691 |
 | AA HL | 83 | 83 | 0 | 0 | 949 |
 | AI SL | 39 | 39 | 0 | 0 | 524 |
 | AI HL | 78 | 78 | 0 | 0 | 848 |
@@ -19,14 +19,14 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-690 generators over 378 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+691 generators over 378 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 12): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 2.5 Composite functions, identity and finding inverse (10 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 4.7 Discrete random variables (10 ways, 6 types); 4.12 Standardization of normal variables (10 ways, 6 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 14 | 17 | 3 | no |
+| 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 14 | 18 | 3 | no |
 | 1.2 Arithmetic sequences and series | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 21 | 21 | no |
 | 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 15 | 15 | 19 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 8 | 12 | 13 | 10 | no |
@@ -78,7 +78,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 15 | 15 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 94, level 2: 182, level 3: 207, level 4: 142, level 5: 43.
+Generators per level: level 0: 23, level 1: 94, level 2: 182, level 3: 207, level 4: 142, level 5: 44.
 
 ## AA HL
 
