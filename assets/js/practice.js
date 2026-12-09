@@ -310,7 +310,7 @@
     catch (_) { prompt('Copy this link', text); }
     setTimeout(() => { btn.textContent = was; }, 1600);
   }
-  const svg = (graph, opts) => h('div', { class: 'graph', html: E.graph.toSVG(graph, opts || { width: 420, height: 320 }), role: 'img', 'aria-label': graph.alt || 'Graph' });
+  const svg = (graph, opts) => h('div', { class: 'graph', html: E.graph.toSVG(graph, opts || (graph.compact === true ? { width: 320, height: 240 } : { width: 420, height: 320 })), role: 'img', 'aria-label': graph.alt || 'Graph' });
   function tableOf(t) {
     return h('div', { class: 'tbl-wrap qtable-wrap' }, h('table', { class: 'tbl qtable' },
       h('thead', {}, h('tr', {}, ...t.head.map(c => h('th', { scope: 'col' }, mx(c))))),

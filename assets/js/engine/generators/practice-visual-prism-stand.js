@@ -26,7 +26,7 @@ function figure({a,h,l,g,H,L}){
   for(const x of [0,W])line(e(x,-11.8),e(x,-14.2));
   for(const x of [g,W-g])line(e(x,-1.8),e(x,-4.2));
   label(e(W/2,rise+ext*.55+3),'End view');
-  return {shapes:sh,alt:'Oblique and end views of a centered triangular prism on a rectangular plinth. The common depth is '+L+' cm. The plinth is '+W+' cm wide and '+H+' cm high. The triangular end is '+(2*a)+' cm wide, with equal sloping sides of '+l+' cm. The underside is not coated.'};
+  return {shapes:sh,compact:true,alt:'Oblique and end views of a centered triangular prism on a rectangular plinth. The common depth is '+L+' cm. The plinth is '+W+' cm wide and '+H+' cm high. The triangular end is '+(2*a)+' cm wide, with equal sloping sides of '+l+' cm. The underside is not coated.'};
 }
   register({type:"t3-ai-prism-display-stand",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],syllabus:["3.1"],
     skills:["SL3.1.volume-solids","SL3.1.surface-area"],unknown:"coat-exposed-composite-faces",representation:"diagram",
