@@ -8,7 +8,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 |---|---|---|---|---|---|
 | AA SL | 51 | 51 | 0 | 0 | 692 |
 | AA HL | 83 | 83 | 0 | 0 | 949 |
-| AI SL | 39 | 39 | 0 | 0 | 524 |
+| AI SL | 39 | 39 | 0 | 0 | 525 |
 | AI HL | 78 | 78 | 0 | 0 | 848 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
@@ -177,7 +177,7 @@ Generators per level: level 0: 24, level 1: 133, level 2: 256, level 3: 300, lev
 
 ## AI SL
 
-524 generators over 315 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
+525 generators over 316 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **39 of 39** subtopics; full tier for 13.
 
 **Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 12): 1.1 Scientific notation (10 ways, 5 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 1.6 Approximation, bounds, percentage error and estimation (10 ways, 6 types); 1.7 Amortization and annuities using technology (10 ways, 6 types); 4.7 Discrete random variables (10 ways, 6 types); 1.8 Solving linear systems and polynomial equations with technology (10 ways, 7 types); 3.2 2D and 3D trigonometry, sine rule, cosine rule and area (11 ways, 6 types); 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR (11 ways, 6 types).
@@ -198,7 +198,7 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 2.4 Key features of graphs | yes | no | 8 of 12 | 0, 1, 2, 3, 4, 5 | 10 | 12 | 15 | 54 | no |
 | 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 20 | 61 | no |
 | 2.6 The modelling process: choose, fit, test and use a model | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 12 | 15 | 16 | 36 | no |
-| 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 8 | 14 | 17 | 42 | no |
+| 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 9 | 15 | 18 | 42 | no |
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4, 5 | 6 | 11 | 14 | 45 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 12 | 14 | 16 | no |
 | 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 14 | 17 | 21 | no |
@@ -224,7 +224,7 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 22 | no |
 | 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 14 | 16 | 15 | no |
 
-Generators per level: level 0: 16, level 1: 87, level 2: 135, level 3: 115, level 4: 130, level 5: 42.
+Generators per level: level 0: 16, level 1: 87, level 2: 135, level 3: 115, level 4: 131, level 5: 42.
 
 ## AI HL
 

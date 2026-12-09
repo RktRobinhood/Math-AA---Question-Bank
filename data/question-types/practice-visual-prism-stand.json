@@ -1,0 +1,21 @@
+{
+  "about": "Two-view geometry with a shared interior face and unequal footprints.",
+  "types": [{
+    "id": "t3-ai-prism-display-stand",
+    "home": "ai-sl",
+    "courses": ["ai-sl"],
+    "topic": 3,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Display stand: volume and exposed area",
+    "syllabus": ["3.1"],
+    "skills": ["SL3.1.volume-solids", "SL3.1.surface-area"],
+    "unknowns": [{
+      "id": "coat-exposed-composite-faces",
+      "asked": "Calculate heights, volume and the exposed coating area",
+      "level": 4,
+      "reps": ["diagram"]
+    }],
+    "representations": [{"rep": "diagram"}]
+  }]
+}
