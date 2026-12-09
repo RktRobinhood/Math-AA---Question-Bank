@@ -450,6 +450,15 @@ if (!ONLY) {
     }
   });
 
+  test("slant floor varies angle and horizontal projection", () => {
+    const generator = "t3-scale-slant-floor/solve/words";
+    for (const course of ["aa-sl","aa-hl","ai-sl","ai-hl"]) {
+      const sets = new Set(Array.from({length: 384}, (_, i) =>
+        E.make({course,generator,level:2,seed:i+1}).parts.map(p=>p.answer.value).join("/")));
+      assert(sets.size === 33, course+" lost answer diversity");
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
