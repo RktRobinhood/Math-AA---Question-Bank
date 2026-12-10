@@ -465,8 +465,8 @@ export default {
     return { a: T.approx(rs[0], 1e-6), b: T.approx(rs[1], 1e-6), c: T.optionWhere(q, "c", (iv) => sameSet(iv, (x) => holds(lt ? "lt" : "gt", h(x)), -70, 70)) };
   },
   "fn-ahl-modulus-equations/modulus-vs-quadratic/equation": (q, T) => {
-    const { a, c } = q.params, rs = T.roots((x) => Math.abs(x * x - a) - (x + c), -12.013, 12.017, 48000);
-    T.require(rs.length >= 2, "at least two solutions");
+    const { a, c, slope } = q.params, rs = T.roots((x) => Math.abs(x * x - a) - (slope * x + c), -12.013, 12.017, 48000);
+    T.require(rs.length === 2 || rs.length === 4, "two or four intersections");
     return { a: rs.length, b: T.approx(rs[0], 1e-7), c: T.approx(rs[rs.length - 1], 1e-7) };
   },
 };
