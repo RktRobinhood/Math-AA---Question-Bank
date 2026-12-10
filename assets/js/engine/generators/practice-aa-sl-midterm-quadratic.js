@@ -30,7 +30,9 @@
       const axis=P("Find the axis of symmetry, giving the value of "+M("c")+" in "+M("x=c")+".",1,ans.int(v),"The vertex lies above the midpoint of the two floor crossings.");
       const A=P("The formula is "+M("f(x)=a(x-p)(x-q)")+". Find "+M("a")+".",2,ans.int(-mag),
         "Use the two floor crossings for "+M("p")+" and "+M("q")+" and substitute the vertex.",
-        M(k+"=a"+fmt.paren(v-lo)+fmt.paren(v-hi))+", so "+M("a="+(-mag))+".");
+        M(k+"=a"+fmt.paren(v-lo)+fmt.paren(v-hi))+".",
+        M(k+"="+fmt.paren((v-lo)*(v-hi))+"a")+".",
+        M("a="+"\\dfrac{"+k+"}{"+(v-lo)*(v-hi)+"}"+"="+(-mag))+".");
       const stem0="The graph shows a stage archway. The horizontal coordinate "+M("x")+" is measured in metres from a fixed mark on the floor, and "+M("f(x)")+" is the height above the floor in metres. The three marked points have integer coordinates.";
       let stem=stem0,parts;
       if(level===1)parts=[crossL,vertex];
@@ -53,8 +55,10 @@
         stem+=" A piece of equipment can pass wherever the height is at least "+V(need)+" metres.";
         parts=[crossL,crossR,A,
           P("Find the total width of the passable stretch, in metres.",3,ans.int(2*d),
-            "Use the vertex form "+M("f(x)="+form(v,k,mag))+". Setting "+M("f(x)="+need)+" gives "+M("(x-"+v+")^2="+d*d)+".",
-            "The endpoints are "+V(v-d)+" and "+V(v+d)+". Subtract to get "+V(2*d)+" metres.")];
+            "Use vertex form and set the height equal to the clearance: "+M(need+"=-"+mag+"(x-"+v+")^2+"+k)+".",
+            M(mag+"(x-"+v+")^2="+(k-need))+", so "+M("(x-"+v+")^2="+d*d)+".",
+            M("x="+v+"\\pm "+d)+", giving endpoints "+V(v-d)+" and "+V(v+d)+".",
+            "Width: "+M((v+d)+"-"+(v-d)+"="+2*d)+" metres.")];
       }
       const e=rng.int(2,3),shift=rng.pick([-2,-1,1,2]),c=v+shift,c2=need+e*e;
       if(level===5){
@@ -66,7 +70,8 @@
           P("Find the distance from the floor mark to the leftmost point where both arches are usable, in metres.",2,ans.int(a),
             "The second condition gives "+M((c-e)+"\\le x\\le "+(c+e))+". Keep only positions that satisfy both intervals."),
           P("Find the width where both arches are usable, in metres.",2,ans.int(b-a),
-            "The common interval runs from "+V(a)+" to "+V(b)+". Its width is "+V(b-a)+" metres.")];
+            "Keep only their overlap: "+M(a+"\\le x\\le "+b)+".",
+            "Width: "+M(b+"-"+a+"="+(b-a))+" metres.")];
       }
       return {params:{v,r,mag,k,lo,hi,d,need,e,c,c2,t,mid},graph,stem,parts};
     }
