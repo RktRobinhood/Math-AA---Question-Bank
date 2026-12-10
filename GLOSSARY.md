@@ -77,7 +77,7 @@ _Avoid_: “level” on its own for a recognition depth.
 
 **Quick-fire**: Recognition depths 1–2. One multiple-choice answer per question, read from its start.
 
-**Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question.
+**Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.
 
 **Start-point**: The rule or formula a part calls for, together with what the part must give for that rule to fit (two sides and the included angle, so the cosine rule). It stops before any value is substituted.
 _Avoid_: “first step”, which suggests a line of working.

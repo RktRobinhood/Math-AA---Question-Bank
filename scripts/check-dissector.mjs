@@ -1,7 +1,7 @@
 // Checks the Question Dissector's rules (assets/js/dissector-core.js) against the built data bundle.
 // Run by `npm run check`. See docs/question-dissector.md and ADR-0007.
 import { createRequire } from 'node:module';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const require = createRequire(import.meta.url);
@@ -94,6 +94,45 @@ for (const [id, rule] of Object.entries(D.START)) {
 for (const [skill, id] of Object.entries(D.SKILL_START)) assert.ok(D.START[id], `${skill}: unknown start-point`);
 const known = new Set(DATA.courses.flatMap(c => c.statements.flatMap(s => (s.subtags || []).map(t => t.id))));
 for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${skill}: not a skill in any syllabus`);
+
+// Calculator Skills step: only in a dissection, only where a calculator is allowed, and only naming
+// lessons the library itself links to the part's statement.
+{
+  const dir = new URL('../', import.meta.url);
+  const w = globalThis.window = globalThis;
+  w.location = w.location || { search: '' };
+  for (const file of ['calculator-skills/guide-links.js', 'calculator-skills/lessons-data.js', 'calculator-skills/handheld-catalog-routes.js',
+    'calculator-skills/guide-launch-scope.js', 'calculator-skills/guide-course-scope.js', 'explainers/syllabus-index.js',
+    'calculator-skills/guide-syllabus-scope.js', 'calculator-skills/guide-model.js']) (0, eval)(readFileSync(new URL(file, dir), 'utf8'));
+  let asked = 0;
+  for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const ctx = D.prepare(DATA, course);
+    ctx.lessons = D.lessons(w.CalculatorGuideModel.courseRows(course));
+    assert.ok(ctx.lessons.length >= 20, `${course}: Calculator Skills lessons (${ctx.lessons.length})`);
+    for (const l of ctx.lessons) assert.ok(existsSync(new URL('calculator-skills/' + l.id, dir)), `${course}: ${l.id} is a lesson page`);
+    const all = new Set(ctx.statements.map(s => s.code));
+    const rand = D.rng(9);
+    for (const q of ctx.questions) {
+      for (const depth of [1, 2]) assert.ok(D.plan(q, depth, { ctx, allowed: true }).every(s => s.kind !== 'calc'), `${q.id}: quick-fire never asks about the calculator`);
+      assert.ok(D.plan(q, 3, { ctx, allowed: false }).every(s => s.kind !== 'calc'), `${q.id}: no calculator, no Calculator Skills step`);
+      assert.deepEqual(D.plan(q, 3), D.plan(q, 3, { ctx, allowed: false }));
+      const plan = D.plan(q, 3, { ctx, allowed: true });
+      const sets = plan.filter(s => s.kind === 'calc').map(s => D.lessonsFor(ctx, q.parts[s.part]).map(l => l.id).sort().join('|'));
+      assert.equal(new Set(sets).size, sets.length, `${q.id}: the same lessons are asked about once`);
+      for (const spec of plan.filter(s => s.kind === 'calc')) {
+        const part = q.parts[spec.part], step = D.build(ctx, q, spec, all, rand, null);
+        asked++;
+        const mine = new Set(D.lessonsFor(ctx, part).map(l => l.id));
+        assert.equal(step.correct.length, 1);
+        assert.ok(mine.has(step.correct[0]) && step.options.some(o => o.id === step.correct[0]), `${q.id}: the lesson offered belongs to the part's statement`);
+        const wrong = step.options.filter(o => o.id !== step.correct[0]);
+        assert.ok(wrong.length >= 2 && wrong.every(o => !mine.has(o.id)), `${q.id}: a lesson for this statement was offered as wrong`);
+        assert.ok(D.mark(step, step.correct) && wrong.every(o => !D.mark(step, [o.id])));
+      }
+    }
+  }
+  console.log(`Question Dissector: ${asked} Calculator Skills steps checked.`);
+}
 
 // ADR-0007: the page has no markscheme, calculator, Scratchpad, lesson or formula panel.
 for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissector-core.js']) {

@@ -107,11 +107,11 @@
       // A part the course's syllabus cannot name, or with no skill, cannot be checked: leave the question out.
       if (parts.some(p => !p.statements.length || !p.statements.every(Boolean) || !p.skills.length)) continue;
       const seen = (q.appearances || []).find(a => a.course === courseId);
-      questions.push({ origin: 'real', id: q.id, title: (seen && seen.title) || q.title, url: q.url, marks: q.marks,
+      questions.push({ origin: 'real', calculator: q.calculator === true, id: q.id, title: (seen && seen.title) || q.title, url: q.url, marks: q.marks,
         images: q.paperImages || [], end: q.end || null, parts });
     }
     const topics = uniq(statements.map(s => String(s.topic))).map(t => ({ id: t, name: (data.topics && data.topics[t]) || 'Topic ' + t }));
-    return { course, statements, byId, skillHome, topics, questions, generated: [] };
+    return { course, statements, byId, skillHome, topics, questions, generated: [], lessons: [] };
   }
 
   /* Generated exercises from Practice, as a second and separately labelled source. A generator
@@ -134,6 +134,21 @@
           start: uniq(skills.map(s => SKILL_START[s.id]).filter(Boolean)) }] });
     }
     return out;
+  }
+
+  /* Calculator Skills lessons, from the library's own catalogue (CalculatorGuideModel.courseRows).
+     A lesson is linked to syllabus statements, not to single questions, so the step that uses
+     these asks which lesson goes with a part's statement; it does not claim the part needs it. */
+  function lessons(rows) {
+    const seen = new Set();
+    return (rows || []).filter(r => r && r.title && r.href && Array.isArray(r.codes) && r.codes.length && !seen.has(r.href) && seen.add(r.href))
+      .map(r => ({ id: r.href, title: r.title, about: r.description || '', codes: r.codes.slice() }));
+  }
+  const lessonsFor = (ctx, part) => ctx.lessons.filter(l => part.statements.some(s => l.codes.includes(s.code)));
+  // Asked only where a calculator is allowed, and only when there are lessons to tell apart.
+  function calcStep(ctx, part) {
+    const mine = lessonsFor(ctx, part);
+    return mine.length > 0 && ctx.lessons.length - mine.length >= 2;
   }
 
   // ── which questions may be served ────────────────────────────────────────
@@ -167,9 +182,20 @@
     return part.start.length ? ['skill', 'rule', 'match'] : ['skill'];
   }
   // The steps of one question at a depth: quick-fire asks once, about the opening part.
-  function plan(q, depth) {
-    const parts = DEPTHS[depth - 1].mode === 'quick' ? [q.parts[0]] : q.parts;
-    return parts.flatMap(p => kinds(depth, p).map(kind => ({ part: p.index, kind })));
+  // calc: { ctx, allowed } adds, in a dissection, one Calculator Skills step for each new set of
+  // lessons a question's parts bring, so the same lessons are not asked about twice.
+  function plan(q, depth, calc) {
+    const quick = DEPTHS[depth - 1].mode === 'quick';
+    const parts = quick ? [q.parts[0]] : q.parts;
+    const asked = new Set();
+    return parts.flatMap(p => {
+      const steps = kinds(depth, p).map(kind => ({ part: p.index, kind }));
+      if (!quick && calc && calc.allowed && calcStep(calc.ctx, p)) {
+        const key = lessonsFor(calc.ctx, p).map(l => l.id).sort().join('|');
+        if (!asked.has(key)) { asked.add(key); steps.push({ part: p.index, kind: 'calc' }); }
+      }
+      return steps;
+    });
   }
 
   // Wrong options never include a tag the part carries, and come from what the student has learned.
@@ -202,6 +228,14 @@
         .map(t => ({ id: t.id, label: t.name }));
       const n = own.size;
       return { ...spec, multi: n > 1, prompt: n > 1 ? `${cap(where)} assesses ${n} skills. Pick ${n === 2 ? 'both' : 'all ' + n}.` : `Which skill does ${where} assess?`, options, correct: [...own] };
+    }
+    if (spec.kind === 'calc') {
+      const mine = lessonsFor(ctx, part);
+      const shown = shuffle(mine, rand)[0];
+      const titles = new Set(mine.map(l => l.title));
+      const wrong = shuffle(ctx.lessons.filter(l => !mine.includes(l) && !titles.has(l.title)), rand).slice(0, 3);
+      return { ...spec, multi: false, lessons: mine, prompt: `A calculator is allowed here. Which Calculator Skill goes with ${where}?`,
+        options: shuffle([shown, ...wrong], rand).map(l => ({ id: l.id, label: l.title })), correct: [shown.id] };
     }
     const group = groupOf(part.start[0]);
     const correct = part.start.filter(id => group.includes(id));
@@ -237,5 +271,5 @@
     return out;
   }
 
-  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, eligible, emptyReason, inside, plan, build, mark, regions, partName });
+  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, eligible, emptyReason, inside, plan, build, mark, regions, partName });
 });

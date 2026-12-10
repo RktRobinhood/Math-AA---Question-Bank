@@ -41,18 +41,20 @@
   }
   const saved = readSaved();
   function save() {
-    saved.source = state.source;
+    saved.source = state.source; saved.calc = state.calc;
     saved.courses[state.course] = { depth: state.depth, learned: state.learned.size === state.ctx.statements.length ? null : [...state.learned] };
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (_) {}
   }
 
   const SOURCES = [['both', 'Exam questions and generated exercises'], ['real', 'Real exam questions only'], ['generated', 'Generated exercises only']];
-  const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', depth: 1, learned: new Set(), closed: new Set(), filter: '',
+  const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', calc: saved.calc !== false, depth: 1, learned: new Set(), closed: new Set(), filter: '',
     item: null, order: [], orderKey: '', tally: { right: 0, asked: 0 }, rand: D.rng((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0) };
 
   function useCourse(id) {
     state.course = id;
     state.ctx = D.prepare(DATA, id);
+    // The Calculator Skills library's own catalogue for this course.
+    try { state.ctx.lessons = D.lessons(window.CalculatorGuideModel.courseRows(id)); } catch (_) { state.ctx.lessons = []; }
     const mine = saved.courses[id] || {};
     const codes = new Set(state.ctx.statements.map(s => s.code));
     state.learned = new Set(Array.isArray(mine.learned) ? mine.learned.filter(c => codes.has(c)) : codes);
@@ -124,7 +126,9 @@
     }
     if (q && q.origin === 'generated' && !made) q = null;
     if (!q) { state.item = null; render(); return; }
-    const specs = D.plan(q, state.depth);
+    // AI allows a calculator on every paper; in AA it depends on the paper, or on the exercise.
+    const allowed = state.calc && (!state.ctx.course.papers.some(p => p.calculator === false) || (made ? made.calculator === true : q.calculator));
+    const specs = D.plan(q, state.depth, { ctx: state.ctx, allowed });
     state.item = { q, made, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, results: [], finished: false, chosenRule: null };
     openStep();
     render();
@@ -183,6 +187,13 @@
       h('ul', { class: 'dx-skills' }, part.skills.map(s => h('li', { text: s.name }))),
       h('div', { class: 'dx-tags' }, part.statements.map(statementLine))];
     if (step.kind === 'rule') return step.correct.map(ruleCard);
+    // The lesson is named. Only a generated exercise links to it: nothing opens a lesson from a real exam question.
+    if (step.kind === 'calc') return [
+      h('p', { class: 'muted', text: `Calculator Skills taught with ${part.statements.map(s => s.code).join(' and ')}. This ${state.item.made ? 'exercise' : 'part'} may not need every one.` }),
+      h('ul', { class: 'dx-skills dx-lessons' }, step.lessons.map(l => h('li', null,
+        state.item.made ? h('a', { class: 'link', href: `${base}calculator-skills/${l.id}?course=${state.course}`, text: l.title }) : h('b', { text: l.title }),
+        l.about ? h('span', { class: 'muted', text: ' ' + l.about }) : null))),
+      state.item.made ? null : h('p', { class: 'muted', text: 'Find them under Calculator Skills in the banner.' })];
     return [h('p', { text: D.START[step.rule].needs })];
   }
   const practiceLink = part => {
@@ -230,7 +241,8 @@
         const crop = () => { if (img.naturalWidth) { page.style.aspectRatio = `${img.naturalWidth} / ${Math.round(img.naturalHeight * Math.min(1, end.y + 0.012))}`; page.classList.add('dx-cropped'); } };
         img.addEventListener('load', crop); crop();
       }
-      page.append(img, ...marks.filter(g => g.image === im).map(g => h('span', { class: 'region on', style: `top:${pct(g.y0)};height:${pct(g.y1 - g.y0)}` })));
+      // The marks are placed against the whole printed page, so they sit in a layer of its full height.
+      page.append(h('div', { class: 'dx-page-full' }, img, ...marks.filter(g => g.image === im).map(g => h('span', { class: 'region on', style: `top:${pct(g.y0)};height:${pct(g.y1 - g.y0)}` }))));
       return page;
     }));
   }
@@ -257,7 +269,7 @@
       h('div', { class: 'opts dx-opts' }, options),
       step.multi && !it.answered ? h('button', { class: 'btn dx-check', type: 'button', disabled: it.picked.size === 0, text: 'Check', onclick: answer }) : null,
       it.answered ? h('div', { class: 'dx-feedback' },
-        h('p', { class: `verdict ${it.ok ? 'ok' : 'no'}`, text: it.ok ? 'Yes.' : step.multi ? 'Not quite. This part is tagged:' : 'Not this time. It is:' }),
+        h('p', { class: `verdict ${it.ok ? 'ok' : 'no'}`, text: it.ok ? 'Yes.' : step.multi ? 'Not quite. This part is tagged:' : step.kind === 'calc' ? 'Not this time.' : 'Not this time. It is:' }),
         reveal(step, part),
         h('div', { class: 'dx-after' }, practiceLink(part),
           h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'See the dissection' : 'Next question', onclick: advance }))) : null,
@@ -338,6 +350,9 @@
           h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Depth' }), depth),
           about,
           h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'From' }), source),
+          ctx.lessons.length ? h('label', { class: 'dx-toggle' },
+            h('input', { type: 'checkbox', checked: state.calc, onchange: e => { state.calc = e.target.checked; changed(); } }),
+            h('span', { text: 'In a dissection, also ask which Calculator Skill fits' })) : null,
           h('div', { class: 'cap syl-head' }, h('span', { text: 'What you have learned' }), count,
             h('button', { class: 'practice-drawer-close', type: 'button', 'aria-label': 'Close settings', text: '×', onclick: () => closeDrawer() })),
           h('div', { class: 'practice-picked-tools' },

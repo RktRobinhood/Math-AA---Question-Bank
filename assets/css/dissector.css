@@ -71,3 +71,8 @@
 .dx-table-wrap{overflow-x:auto}
 .dx-table{border-collapse:collapse;font-size:var(--fs)}
 .dx-table :is(th,td){border:1px solid var(--line);padding:5px 10px;text-align:center}
+.dx-toggle{display:flex;gap:8px;align-items:flex-start;font-size:var(--fs-sm);cursor:pointer}
+.dx-toggle input{appearance:auto;width:16px;height:16px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.dx-lessons{list-style:none;padding:0}
+.dx-lessons li{padding-block:2px}
+.dx-paper .dx-page-full{position:relative}

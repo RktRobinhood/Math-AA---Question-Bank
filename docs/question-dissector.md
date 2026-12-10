@@ -17,6 +17,7 @@ Students use the wrong part of the syllabus on a question: SOH CAH TOA on a tria
 
 - **Quick-fire** asks once per question, about its opening. Only questions whose opening carries a single topic (depth 1) or a single statement (depth 2) are used.
 - **A dissection** never starts mid-question. It ends with a summary of every part's tags and a link to the question in the archive, where the student can attempt it.
+- **Calculator Skills step.** In a dissection, where a calculator is allowed, the student is also asked which Calculator Skill goes with the part: one lesson the library links to the part's syllabus statement, against three it does not. It is asked once for each new set of lessons a question brings, and can be switched off in the left panel. A calculator counts as allowed on every AI paper, on AA Paper 2 and 3, and on a generated AA exercise set for a calculator.
 - **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
 - **No progression.** The depth is chosen in the left panel. Nothing is unlocked or recorded as mastery; the only things kept on the device are the panel's own settings, and the tally shown is for the visit. Practice remains the place where understanding is assessed, and each answer links to Practice for that statement.
 - **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
@@ -28,6 +29,7 @@ Checked by `scripts/check-dissector.mjs` and to be checked through the page on r
 
 - No markscheme, worked solution or answer, for either source. The page does not load the markscheme images and never reads a generated exercise's solution.
 - No Scratchpad, calculator, Watch player or Practice formula panel.
+- No Calculator Skills step in quick-fire or where a calculator is not allowed, and no link to a lesson from a real exam question: the lesson is named, and the student finds it in the banner ([ADR-0003](adr/0003-reuse-watch-for-contextual-practice-help.md) keeps lesson shortcuts off real exam questions). A generated exercise links to the lesson page.
 - No value from a question inside a start-point: each condition is a general statement about the rule.
 - A generated exercise is never called a question or an exam question, and an exam question never loses its origin.
 
@@ -42,6 +44,10 @@ A start-point is authored once per rule, not per question: `START` in `assets/js
 | Derivative | Chain, product and quotient rules |
 
 `SKILL_START` links a skill to its rule. A part or exercise gets the start-point steps only if one of its skills is linked. **The conditions were written for this Alpha and have not yet been reviewed by a teacher.**
+
+## Calculator Skills lessons
+
+The lessons and their syllabus statements come from the library's own catalogue (`CalculatorGuideModel.courseRows`, the same model the Calculator Skills page uses), so nothing is kept twice. That link is by statement, not by question: the step says which lesson is taught with the statement and tells the student the part may not need every one. Across the four courses 2,906 such steps exist on real exam questions.
 
 ## What the data supports today
 
@@ -70,4 +76,5 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 3. **Learned selection and Practice scope** are separate. Whether the Dissector should offer to copy the Practice scope, or read Practice progress to suggest what counts as learned.
 4. **After an answer** the student sees the correct tags only. A line on what in the wording signals them would have to be written and reviewed per part.
 5. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
-6. **Part anchors.** The mark showing the current part relies on the archive's part positions; a few are misplaced (for example 2026 May P2 TZ3 Q5 part (a)), which also affects the question page.
+6. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
+7. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
