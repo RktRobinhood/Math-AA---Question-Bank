@@ -106,3 +106,9 @@ Every step is one quick choice. Prompts are a few words ("Which topic?", "Which 
 Where a part has a reading, `rules` replaces the skill tags as the part's start-point, and a part whose markscheme starts with none of the rules loses its start-point steps. Tags and markscheme agreed exactly on 281 of the 436 parts; in 91 a tagged rule is not how the part starts, in 28 a tagged rule is never used, and in 85 the markscheme accepts a start the tags do not give. After the rule step the student sees the first credited step and its alternatives.
 
 The readings were made by automated reading of the markscheme images, not by a teacher, and the readers did not all treat two cases the same way: a preparatory mark before the rule (finding an angle first), and a part whose rule starts a later sub-part. 196 parts carry a note. They need review before this is relied on; see [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) and issue 491.
+
+## Walk-through (the default)
+
+The walk-through asks one quick question per part, in printed order, at the student's level: the syllabus statement until the student recognises it (Practice rank 3 for that statement), then the rule that starts the part, or its skill where the part has no start-point. After a rule step the student sees what that part's markscheme credits first. It favours questions where the student is ready for the rule step. The numbered depths remain for a fixed drill.
+
+It is not a walk through the whole solution: the readings hold only the first credited step of a part, and only for parts with a start-point. A step-by-step outline of each part would need the full markscheme process read per part and a change to decision records 0001 and 0007.

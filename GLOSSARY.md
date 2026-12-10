@@ -78,6 +78,8 @@ _Avoid_: “level” on its own for a recognition depth.
 **Recognition credit**: What a correctly recognised **Question part** adds to its **Syllabus statement**'s mastery rank in **Practice**. It counts only below rank 3 and is never an attempt; above that only marked answers in Practice move the rank. A statement at rank 3 or above loses its topic and statement steps in the **Question Dissector**.
 _Avoid_: “exp” or “points” in student-facing text.
 
+**Walk-through**: The default way through the **Question Dissector**: one question per **Question part**, in printed order, at the student's level (statement, then skill or **Start-point**). Not a worked solution.
+
 **Quick-fire**: Recognition depths 1–2. The topic, and at depth 2 then the statement, of a question's opening.
 
 **Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.

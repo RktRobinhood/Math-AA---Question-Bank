@@ -244,6 +244,22 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
     const only = new Set(['3.2', '1.2']);
     assert.match(D.emptyReason(ctx, only, 2, 'real', known), /already recognise/, 'an emptied quick-fire pool says why');
   }
+  // The walk-through: one step per part, at the student's level.
+  {
+    const ctx = D.prepare(DATA, 'aa-sl', FIRST), all = new Set(ctx.statements.map(s => s.code));
+    const everything = new Set(ctx.statements.map(s => s.id));
+    let rules = 0;
+    for (const q of D.eligible(ctx, all, 5, 'real')) {
+      const fresh = D.plan(q, 5, { ctx, learned: all }), known = D.plan(q, 5, { ctx, learned: all, known: everything });
+      assert.deepEqual(fresh.map(s => s.part), q.parts.map(p => p.index), `${q.id}: one step per part, in order`);
+      assert.equal(fresh[0].kind, 'statement', `${q.id}: a new student is asked the statement first`);
+      assert.ok(fresh.every(s => s.kind === 'statement' || s.kind === 'skill'));
+      assert.deepEqual(known.map(s => s.kind), q.parts.map(p => D.startable(p) ? 'rule' : 'skill'), `${q.id}: once recognised, how the part starts`);
+      rules += known.filter(s => s.kind === 'rule').length;
+      for (const spec of known) { const step = D.build(ctx, q, spec, all, D.rng(5)); assert.ok(step.options.length >= 2 && step.options.length <= 3); }
+    }
+    assert.ok(rules > 80, `walk-through rule steps (${rules})`);
+  }
   let made = 0;
   for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
     const ctx = D.prepare(DATA, course, FIRST);

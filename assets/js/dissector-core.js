@@ -18,6 +18,7 @@
     { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the syllabus statement the question opens with.' },
     { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for every part its syllabus statement and the skill it assesses.' },
     { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, then the rule that starts each part and why it fits.' },
+    { id: 5, name: 'Walk-through', mode: 'dissect', adaptive: true, about: 'One quick question per part, at your level: the syllabus statement first, then the skill or the rule that starts the part once you recognise the statement.' },
   ]);
 
   /* Start-points: the rule that begins a part, and what the part must give for that rule to fit.
@@ -212,6 +213,16 @@
     const canTopic = !(o.ctx && o.learned) || learnedTopics(o.ctx, o.learned).length >= 2;
     const canStatement = p => !(o.ctx && o.learned) || o.ctx.statements.some(s => o.learned.has(s.code) && !p.statements.includes(s));
     const statementsAsked = new Set(), lessonsAsked = new Set();
+    // The walk-through asks one thing per part, where the student is: the statement until it is
+    // recognised (Practice rank at the cap), then how the part starts, or its skill when it has
+    // no start-point. Nothing is repeated for a run of parts on one statement.
+    if (DEPTHS[depth - 1].adaptive) {
+      return parts.map(p => {
+        const key = p.statements.map(s => s.id).sort().join('|');
+        if (!knows(p, o.known) && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); return { part: p.index, kind: 'statement', quick: false }; }
+        return { part: p.index, kind: knows(p, o.known) && startable(p) ? 'rule' : 'skill', quick: false };
+      });
+    }
     return parts.flatMap(p => {
       const steps = [];
       const known = knows(p, o.known);
