@@ -23,8 +23,21 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
     for (const q of pool) {
       const plan = D.plan(q, depth);
       // Quick-fire asks once; a dissection covers every part, in printed order, from the first.
-      if (depth <= 2) assert.equal(plan.length, 1, `${q.id}: one quick-fire answer`);
-      else assert.deepEqual([...new Set(plan.map(s => s.part))], q.parts.map(p => p.index), `${q.id}: every part in order`);
+      // Every depth drills down from the topic: quick-fire stays on the opening part.
+      assert.equal(plan[0].kind, 'topic', `${q.id}: the drill-down starts with the topic`);
+      assert.equal(plan.filter(s => s.kind === 'topic').length, 1, `${q.id}: the topic is asked once`);
+      if (depth <= 2) assert.deepEqual(plan.map(s => [s.part, s.kind]), depth === 1 ? [[0, 'topic']] : [[0, 'topic'], [0, 'statement']], `${q.id}: quick-fire drill-down`);
+      else {
+        for (const p of q.parts) {
+          const mine = plan.filter(s => s.part === p.index).map(s => s.kind).filter(k => k !== 'topic');
+          const want = [...(mine[0] === 'statement' ? ['statement'] : []), 'skill', ...(depth === 4 && p.start.length ? ['rule', 'match'] : [])];
+          assert.deepEqual(mine, want, `${q.id} ${p.label}: statement, then skill, then start-point`);
+        }
+        const asked = plan.filter(s => s.kind === 'statement').map(s => q.parts[s.part].statements.map(x => x.id).sort().join('|'));
+        assert.equal(new Set(asked).size, asked.length, `${q.id}: a statement set is asked once`);
+        assert.equal(new Set(q.parts.map(p => p.statements.map(x => x.id).sort().join('|'))).size, asked.length, `${q.id}: every new statement set is asked`);
+      }
+      if (depth > 2) assert.deepEqual([...new Set(plan.map(s => s.part))], q.parts.map(p => p.index), `${q.id}: every part in order`);
       for (const spec of plan) {
         const part = q.parts[spec.part];
         const step = D.build(ctx, q, spec, all, rand, null);
@@ -37,7 +50,9 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
         assert.ok(wrong.length, `${q.id} ${spec.kind}: at least one wrong option`);
         // No tag the part carries is ever a wrong option.
         const carried = new Set([...part.topics, ...part.statements.map(s => s.id), ...part.skills.map(s => s.id), ...part.start]);
-        if (spec.kind !== 'match') assert.ok(wrong.every(id => !carried.has(id)), `${q.id} ${spec.kind}: a carried tag was offered as wrong`);
+        // A topic id and a start-point id can share a name with nothing else; compare within the step's own kind.
+        const carriedHere = spec.kind === 'topic' ? new Set(part.topics) : spec.kind === 'statement' ? new Set(part.statements.map(s => s.id)) : carried;
+        if (spec.kind !== 'match') assert.ok(wrong.every(id => !carriedHere.has(id)), `${q.id} ${spec.kind}: a carried tag was offered as wrong`);
         assert.equal(step.multi, spec.kind === 'skill' && part.skills.length > 1, `${q.id} ${spec.kind}: several skills means pick all`);
         assert.ok(D.mark(step, step.multi ? step.correct : [step.correct[0]]), `${q.id} ${spec.kind}: the answer is accepted`);
         for (const id of wrong) assert.ok(!D.mark(step, [id]), `${q.id} ${spec.kind}: a wrong option was accepted`);
@@ -60,12 +75,12 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
   const rand = D.rng(11);
   for (const q of pool) {
     assert.ok(q.parts.every(p => p.statements.every(s => learned.has(s.code))), `${q.id}: a part is outside what was learned`);
-    for (const spec of D.plan(q, 3)) {
+    for (const spec of D.plan(q, 3, { ctx, learned }).filter(s => s.kind === 'skill')) {
       for (const o of D.build(ctx, q, spec, learned, rand).options) assert.ok(learned.has(ctx.skillHome.get(o.id).code), `${q.id}: an option from outside what was learned`);
     }
   }
   for (const q of D.eligible(ctx, learned, 2)) {
-    for (const o of D.build(ctx, q, D.plan(q, 2)[0], learned, rand).options) assert.ok(learned.has(o.code), `${q.id}: a statement from outside what was learned`);
+    for (const o of D.build(ctx, q, D.plan(q, 2)[1], learned, rand).options) assert.ok(learned.has(o.code), `${q.id}: a statement from outside what was learned`);
   }
   for (const q of D.eligible(ctx, learned, 1).slice(0, 20)) assert.equal(D.build(ctx, q, D.plan(q, 1)[0], learned, rand).options.length, 2, 'only learned topics are offered');
   // Must not work.
@@ -73,6 +88,10 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
   const one = new Set(ctx.statements.filter(s => String(s.topic) === '3').map(s => s.code));
   assert.equal(D.eligible(ctx, one, 1).length, 0, 'one topic learned: recognising the topic is not a question');
   assert.ok(D.emptyReason(ctx, one, 1).includes('two topics'));
+  // With one topic learned there is nothing to tell the topic apart from, so a dissection skips that step.
+  const q3 = D.eligible(ctx, one, 3)[0];
+  assert.ok(D.plan(q3, 3, { ctx, learned: one }).every(s => s.kind !== 'topic'), 'one topic learned: no topic step');
+  assert.equal(D.plan(q3, 3, { ctx, learned: new Set(ctx.statements.map(s => s.code)) })[0].kind, 'topic');
   const noStart = new Set(ctx.statements.filter(s => String(s.topic) === '4').map(s => s.code));
   assert.equal(D.eligible(ctx, noStart, 4).length, 0, 'no start-point data, no depth 4 question');
 }

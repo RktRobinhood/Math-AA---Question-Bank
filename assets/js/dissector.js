@@ -128,7 +128,7 @@
     if (!q) { state.item = null; render(); return; }
     // AI allows a calculator on every paper; in AA it depends on the paper, or on the exercise.
     const allowed = state.calc && (!state.ctx.course.papers.some(p => p.calculator === false) || (made ? made.calculator === true : q.calculator));
-    const specs = D.plan(q, state.depth, { ctx: state.ctx, allowed });
+    const specs = D.plan(q, state.depth, { ctx: state.ctx, learned: state.learned, allowed });
     state.item = { q, made, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, results: [], finished: false, chosenRule: null };
     openStep();
     render();
@@ -155,7 +155,7 @@
     const it = state.item;
     if (!it || !it.answered) return;
     if (it.i + 1 < it.specs.length) { it.i++; openStep(); render(); focusPart(); return; }
-    if (it.depth <= 2) { start(); return; }
+    if (D.DEPTHS[it.depth - 1].mode === 'quick') { start(); return; }
     it.finished = true; render();
   }
   function pick(id) {
@@ -251,7 +251,7 @@
   function stepCard(it) {
     const step = it.step, part = it.q.parts[step.part];
     const dissect = D.DEPTHS[it.depth - 1].mode === 'dissect';
-    const here = dissect ? `${part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question'} · step ${it.i + 1} of ${it.specs.length}` : D.DEPTHS[it.depth - 1].name;
+    const here = `${dissect && step.kind !== 'topic' ? (part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question') + ' · ' : ''}step ${it.i + 1} of ${it.specs.length}`;
     const options = step.options.map((o, i) => {
       const on = it.picked.has(o.id), right = step.correct.includes(o.id);
       const cls = ['opt', 'dx-opt', on && 'sel', it.answered && right && 'dx-right', it.answered && on && !right && 'dx-wrong'].filter(Boolean).join(' ');

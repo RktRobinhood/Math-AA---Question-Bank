@@ -14,10 +14,10 @@
   'use strict';
 
   const DEPTHS = Object.freeze([
-    { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which of the topics is this question about?' },
-    { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. Which syllabus statement does the question open with?' },
-    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. Work through every part and name the skill it assesses.' },
-    { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. Name the skill, then the rule that starts the part and why it fits.' },
+    { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which topic is this question about?' },
+    { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the syllabus statement the question opens with.' },
+    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for every part its syllabus statement and the skill it assesses.' },
+    { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, then the rule that starts each part and why it fits.' },
   ]);
 
   /* Start-points: the rule that begins a part, and what the part must give for that rule to fit.
@@ -175,26 +175,35 @@
 
   // ── steps ────────────────────────────────────────────────────────────────
   const partName = (p, q) => (p.label ? `part (${p.label})` : q && q.origin === 'generated' ? 'this exercise' : 'this question');
-  function kinds(depth, part) {
-    if (depth === 1) return ['topic'];
-    if (depth === 2) return ['statement'];
-    if (depth === 3) return ['skill'];
-    return part.start.length ? ['skill', 'rule', 'match'] : ['skill'];
-  }
-  // The steps of one question at a depth: quick-fire asks once, about the opening part.
-  // calc: { ctx, allowed } adds, in a dissection, one Calculator Skills step for each new set of
-  // lessons a question's parts bring, so the same lessons are not asked about twice.
-  function plan(q, depth, calc) {
+  /* The steps of one question at a depth. Each depth drills down from the top:
+       1  topic
+       2  topic, then statement                      (quick-fire: the opening part only)
+       3  topic, then for every part: statement, skill
+       4  the same, then the rule and why it fits where the part has a start-point
+     The topic is asked once, about the opening. A part's statement is asked only when it differs
+     from the statements already asked in this question, so a run of parts on one statement is not
+     the same answer five times. opts: { ctx, learned } lets a step be left out when the learned
+     selection gives nothing to tell apart; { ctx, allowed } adds, in a dissection, one Calculator
+     Skills step for each new set of lessons the parts bring. */
+  function plan(q, depth, opts) {
+    const o = opts || {};
     const quick = DEPTHS[depth - 1].mode === 'quick';
     const parts = quick ? [q.parts[0]] : q.parts;
-    const asked = new Set();
+    const canTopic = !(o.ctx && o.learned) || learnedTopics(o.ctx, o.learned).length >= 2;
+    const canStatement = p => !(o.ctx && o.learned) || o.ctx.statements.some(s => o.learned.has(s.code) && !p.statements.includes(s));
+    const statementsAsked = new Set(), lessonsAsked = new Set();
     return parts.flatMap(p => {
-      const steps = kinds(depth, p).map(kind => ({ part: p.index, kind }));
-      if (!quick && calc && calc.allowed && calcStep(calc.ctx, p)) {
-        const key = lessonsFor(calc.ctx, p).map(l => l.id).sort().join('|');
-        if (!asked.has(key)) { asked.add(key); steps.push({ part: p.index, kind: 'calc' }); }
+      const steps = [];
+      if (p.index === 0 && canTopic) steps.push('topic');
+      const key = p.statements.map(s => s.id).sort().join('|');
+      if (depth >= 2 && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
+      if (depth >= 3) steps.push('skill');
+      if (depth >= 4 && p.start.length) steps.push('rule', 'match');
+      if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {
+        const set = lessonsFor(o.ctx, p).map(l => l.id).sort().join('|');
+        if (!lessonsAsked.has(set)) { lessonsAsked.add(set); steps.push('calc'); }
       }
-      return steps;
+      return steps.map(kind => ({ part: p.index, kind, quick }));
     });
   }
 
@@ -212,9 +221,11 @@
       const others = ctx.statements.filter(s => learned.has(s.code) && !own.has(s.id));
       const near = shuffle(others.filter(s => part.topics.includes(String(s.topic))), rand);
       const far = shuffle(others.filter(s => !part.topics.includes(String(s.topic))), rand);
-      const picked = [...part.statements, ...near.concat(far).slice(0, 3)].sort(codeOrder);
-      return { ...spec, multi: false, prompt: `Which syllabus statement does ${whole} assess?`,
-        options: picked.map(s => ({ id: s.id, code: s.code, label: s.title })), correct: [...own] };
+      // One of the part's statements is offered; any it carries would be right, and none is ever a wrong option.
+      const shown = shuffle(part.statements, rand)[0];
+      const picked = [shown, ...near.concat(far).slice(0, 3)].sort(codeOrder);
+      return { ...spec, multi: false, prompt: `Which syllabus statement does ${spec.quick === false ? where : whole} assess?`,
+        options: picked.map(s => ({ id: s.id, code: s.code, label: s.title })), correct: [shown.id] };
     }
     if (spec.kind === 'skill') {
       const own = new Set(part.skills.map(s => s.id));

@@ -8,14 +8,18 @@ Students use the wrong part of the syllabus on a question: SOH CAH TOA on a tria
 
 ## What the student does
 
-| Recognition depth | Mode | Asked |
-| --- | --- | --- |
-| 1 Topic | Quick-fire | Which topic the question is about, from the topics ticked as learned |
-| 2 Syllabus statement | Quick-fire | Which statement it opens with, against three near neighbours |
-| 3 Skill | Dissection | For every part in printed order, the skill it assesses; a part with several skills asks for all of them |
-| 4 Start-point | Dissection | The skill, then the rule the part calls for, then what the part must give for that rule to fit |
+Each depth drills down on the same question from the top, so a deeper depth asks everything the shallower ones do.
 
-- **Quick-fire** asks once per question, about its opening. Only questions whose opening carries a single topic (depth 1) or a single statement (depth 2) are used.
+| Recognition depth | Mode | Asked, in order |
+| --- | --- | --- |
+| 1 Topic | Quick-fire | The topic of the question's opening, from the topics ticked as learned |
+| 2 Syllabus statement | Quick-fire | The topic, then the statement the question opens with, against three near neighbours |
+| 3 Skill | Dissection | The topic once; then for every part in printed order its statement and the skill it assesses. A part with several skills asks for all of them |
+| 4 Start-point | Dissection | As depth 3; then, where the part has a start-point, the rule it calls for and what the part must give for that rule to fit |
+
+- **No repeats.** The topic is asked once per question. A part's statement is asked only when it differs from the statements already asked in that question. A step is left out when the learned selection gives nothing to tell apart (one topic ticked, so no topic step).
+- **Several statements on one part.** One of them is offered and counts as right; none of the others is ever a wrong option, and all are shown afterwards.
+- **Quick-fire** stays on the question's opening. Only questions whose opening carries a single topic (depth 1) or a single statement (depth 2) are used.
 - **A dissection** never starts mid-question. It ends with a summary of every part's tags and a link to the question in the archive, where the student can attempt it.
 - **Calculator Skills step.** In a dissection, where a calculator is allowed, the student is also asked which Calculator Skill goes with the part: one lesson the library links to the part's syllabus statement, against three it does not. It is asked once for each new set of lessons a question brings, and can be switched off in the left panel. A calculator counts as allowed on every AI paper, on AA Paper 2 and 3, and on a generated AA exercise set for a calculator.
 - **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
