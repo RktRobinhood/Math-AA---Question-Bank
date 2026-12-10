@@ -312,6 +312,19 @@ if (!ONLY) {
 
   test("catalogue and generators validate", () => assert(!errors.length, errors.slice(0, 3).join("; ")));
 
+  test("quadratic modulus exercises cover both intersection counts and line directions", () => {
+    const generator = "fn-ahl-modulus-equations/modulus-vs-quadratic/equation";
+    const seen = new Map(), stems = new Set();
+    for (let seed = 1; seed <= 512; seed++) {
+      const q = E.make({ course: "aa-hl", generator, level: 4, seed });
+      const outcome = q.parts[0].answer.value + "/" + q.params.slope;
+      seen.set(outcome, (seen.get(outcome) || 0) + 1);
+      stems.add(q.stem);
+    }
+    assert(seen.size === 4 && ["2/-1", "2/1", "4/-1", "4/1"].every(k => seen.get(k) >= 70), "modulus outcomes are missing or skewed: " + JSON.stringify([...seen]));
+    assert(stems.size >= 90, "too few distinct modulus equations");
+  });
+
   // Guard repaired families against cosmetic rerolls. Use choice meaning, not option position.
   test("repaired generators vary the answers pupils solve for", () => {
     const cases = [

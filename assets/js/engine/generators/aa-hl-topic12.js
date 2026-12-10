@@ -1104,22 +1104,29 @@
           `The graph of $f$ is a V shape. The line $y = g(x)$ crosses it at $x = ${rat.tex(x2)}$ and $x = ${rat.tex(x1)}$, and between these values the line is above the V.`,
           `So $f(x) ${lt ? "<" : ">"} g(x)$ for ${setT(right, true, tx)}.`])] };
     } });
+  function modulusQuadraticRoots(a, c) {
+    const xs = [];
+    const dA = 1 + 4 * (a + c), dB = 1 + 4 * (a - c);
+    if (dA > 0) for (const sg of [-1, 1]) { const x = (1 + sg * Math.sqrt(dA)) / 2; if (x * x - a > 0.03) xs.push(x); else if (x * x - a > -0.03) return null; }
+    if (dB > 0) for (const sg of [-1, 1]) { const x = (-1 + sg * Math.sqrt(dB)) / 2; if (x * x - a < -0.03) xs.push(x); else if (x * x - a < 0.03) return null; }
+    xs.sort((u, v) => u - v);
+    if (Math.abs(dA) < 0.5 || Math.abs(dB) < 0.5 || xs.length < 2) return null;
+    return xs.every((x, i) => i === 0 || x - xs[i - 1] > 0.1) && (!Number.isInteger(xs[0]) || !Number.isInteger(xs[xs.length - 1])) ? xs : null;
+  }
+  const modulusQuadraticCases = [[], []];
+  for (let a = 2; a <= 9; a++) for (let c = -2; c <= 5; c++) {
+    const xs = modulusQuadraticRoots(a, c);
+    if (xs?.length === 2 || xs?.length === 4) modulusQuadraticCases[xs.length === 2 ? 0 : 1].push({ a, c, xs });
+  }
   reg({ ...ME, unknown: "modulus-vs-quadratic", levels: [4], calculator: true, skills: ["AHL2.16.modulus-equation"], title: "A modulus of a quadratic against a line, with technology",
     build({ rng }) {
-      let a, c, xs;
-      const ok = () => {
-        xs = [];
-        const dA = 1 + 4 * (a + c), dB = 1 + 4 * (a - c);
-        if (dA > 0) for (const sg of [-1, 1]) { const x = (1 + sg * Math.sqrt(dA)) / 2; if (x * x - a > 0.03) xs.push(x); else if (x * x - a > -0.03) return false; }
-        if (dB > 0) for (const sg of [-1, 1]) { const x = (-1 + sg * Math.sqrt(dB)) / 2; if (x * x - a < -0.03) xs.push(x); else if (x * x - a < 0.03) return false; }
-        xs.sort((u, v) => u - v);
-        if (Math.abs(dA) < 0.5 || Math.abs(dB) < 0.5 || xs.length < 2) return false;
-        return xs.every((x, i) => i === 0 || x - xs[i - 1] > 0.1) && (!Number.isInteger(xs[0]) || !Number.isInteger(xs[xs.length - 1]));
-      };
-      do { a = rng.int(2, 9); c = rng.int(-2, 5); } while (!ok());
+      // Balance the intersection counts without changing the existing validated equations.
+      const { a, c, xs: roots } = rng.pick(rng.pick(modulusQuadraticCases));
+      const slope = rng.bool() ? 1 : -1;
+      const xs = slope === 1 ? roots : roots.map(x => -x).reverse();
       const n = xs.length;
-      return { params: { a, c }, stem: `Consider the equation $|x^{2} - ${a}| = ${lin(1, c)}$.`, parts: [
-        P("Find the number of solutions of the equation.", 1, ans.int(n), [`Draw the graphs of $y = |x^{2} - ${a}|$ and $y = ${lin(1, c)}$ on a calculator. They intersect at $${n}$ points.`]),
+      return { params: { a, c, slope }, stem: `Consider the equation $|x^{2} - ${a}| = ${lin(slope, c)}$.`, parts: [
+        P("Find the number of solutions of the equation.", 1, ans.int(n), [`Draw the graphs of $y = |x^{2} - ${a}|$ and $y = ${lin(slope, c)}$ on a calculator. They intersect at $${n}$ points.`]),
         P("Find the least solution of the equation.", 2, ans.sf(xs[0]), [`The intersection furthest to the left is at $x \\approx ${sf(xs[0])}$.`]),
         P("Find the greatest solution of the equation.", 2, ans.sf(xs[n - 1]), [`The intersection furthest to the right is at $x \\approx ${sf(xs[n - 1])}$.`])] };
     } });
