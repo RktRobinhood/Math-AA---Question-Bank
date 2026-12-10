@@ -6,10 +6,10 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 778 |
-| AA HL | 83 | 83 | 0 | 0 | 983 |
+| AA SL | 51 | 51 | 0 | 0 | 782 |
+| AA HL | 83 | 83 | 0 | 0 | 989 |
 | AI SL | 39 | 39 | 0 | 0 | 557 |
-| AI HL | 78 | 78 | 0 | 0 | 888 |
+| AI HL | 78 | 78 | 0 | 0 | 891 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
 - **Full:** every exam question type the catalogue lists for the subtopic has at least two generators (two unknowns or representations).
@@ -19,7 +19,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-778 generators over 398 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+782 generators over 400 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 13): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types); 4.7 Discrete random variables (10 ways, 6 types); 4.12 Standardization of normal variables (10 ways, 6 types); 3.7 Circular functions: graphs, composites and transformations (10 ways, 7 types); 5.3 Differentiating polynomials, n in Z (10 ways, 7 types); 5.9 Kinematics problems (11 ways, 3 types).
@@ -28,14 +28,14 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 |---|---|---|---|---|---|---|---|---|---|
 | 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 14 | 18 | 3 | no |
 | 1.2 Arithmetic sequences and series | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 21 | 21 | no |
-| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 15 | 15 | 19 | no |
+| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 9 | 16 | 17 | 19 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 8 | 12 | 13 | 10 | no |
 | 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 9 | 17 | 20 | 11 | no |
 | 1.6 Simple deductive proof | yes | no | 3 of 3 | 1, 2, 3, 4, 5 | 7 | 12 | 14 | 14 | no |
 | 1.7 Laws of exponents and logarithms | yes | yes | 7 of 7 | 1, 2, 3, 4, 5 | 9 | 17 | 20 | 32 | no |
 | 1.8 Sum of infinite geometric sequences | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 6 | 12 | 14 | 7 | no |
 | 1.9 Binomial theorem | yes | yes | 2 of 2 | 1, 2, 3, 4 | 7 | 11 | 11 | 16 | no |
-| 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 8 | 14 | 19 | 12 | no |
+| 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 9 | 15 | 21 | 12 | no |
 | 2.2 Functions, notation, domain, range and inverse as reflection | yes | yes | 8 of 8 | 0, 1, 2, 3, 4 | 10 | 13 | 15 | 25 | no |
 | 2.3 Graphs of functions | yes | yes | 7 of 7 | 1, 2, 3, 4 | 10 | 13 | 13 | 23 | no |
 | 2.4 Key features of graphs | yes | yes | 12 of 12 | 0, 1, 2, 3, 4 | 10 | 14 | 15 | 42 | no |
@@ -78,11 +78,11 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 15 | 15 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 107, level 2: 200, level 3: 224, level 4: 161, level 5: 64.
+Generators per level: level 0: 23, level 1: 107, level 2: 201, level 3: 225, level 4: 161, level 5: 66.
 
 ## AA HL
 
-983 generators over 490 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+989 generators over 493 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers (7 ways, 2 types); 1.11 Partial fractions (7 ways, 3 types); 2.13 Rational functions with a quadratic numerator or denominator (7 ways, 3 types); 3.13 The scalar product and the angle between vectors (7 ways, 3 types); 5.15 Further standard derivatives and integrals (7 ways, 3 types); 2.14 Odd and even functions, inverses with a restricted domain, self-inverse functions (7 ways, 5 types); 2.15 Solving inequalities g(x) ≥ f(x) graphically and analytically (7 ways, 5 types); 1.12 Complex numbers in Cartesian form and the complex plane (8 ways, 2 types).
@@ -91,21 +91,21 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 |---|---|---|---|---|---|---|---|---|---|
 | 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4 | 5 | 10 | 11 | 4 | no |
 | 1.2 Arithmetic sequences and series | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 8 | 16 | 18 | 19 | no |
-| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 20 | no |
+| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 8 | 14 | 15 | 20 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 8 | 12 | 13 | 5 | no |
 | 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | yes | 5 of 5 | 0, 1, 2, 3, 4 | 6 | 10 | 11 | 12 | no |
 | 1.6 Simple deductive proof | yes | no | 3 of 3 | 1, 2, 3, 4 | 6 | 8 | 8 | 29 | no |
 | 1.7 Laws of exponents and logarithms | yes | yes | 7 of 7 | 1, 2, 3, 4, 5 | 8 | 15 | 16 | 40 | no |
 | 1.8 Sum of infinite geometric sequences | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 6 | 12 | 14 | 10 | no |
 | 1.9 Binomial theorem | yes | yes | 2 of 2 | 1, 2, 3, 4 | 7 | 11 | 11 | 17 | no |
-| 1.10 Counting principles and the binomial theorem for rational indices | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 13 | 15 | 28 | no |
+| 1.10 Counting principles and the binomial theorem for rational indices | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 15 | 17 | 28 | no |
 | 1.11 Partial fractions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 3 | 7 | 9 | 11 | no |
 | 1.12 Complex numbers in Cartesian form and the complex plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 8 | 9 | 29 | no |
 | 1.13 Modulus-argument and Euler forms of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 9 | 10 | 18 | no |
 | 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 7 | 9 | 24 | no |
 | 1.15 Proof by induction, by contradiction and by counterexample | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 11 | 13 | 24 | no |
 | 1.16 Systems of linear equations in up to three unknowns | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 11 | 8 | no |
-| 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 8 | 14 | 18 | 9 | no |
+| 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 9 | 15 | 20 | 9 | no |
 | 2.2 Functions, notation, domain, range and inverse as reflection | yes | yes | 8 of 8 | 0, 1, 2, 3, 4 | 10 | 13 | 15 | 34 | no |
 | 2.3 Graphs of functions | yes | yes | 7 of 7 | 1, 2, 3, 4 | 10 | 13 | 13 | 29 | no |
 | 2.4 Key features of graphs | yes | yes | 12 of 12 | 0, 1, 2, 3, 4 | 10 | 14 | 15 | 47 | no |
@@ -173,7 +173,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 14 | 15 | 27 | no |
 | 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 17 | no |
 
-Generators per level: level 0: 24, level 1: 134, level 2: 264, level 3: 306, level 4: 196, level 5: 63.
+Generators per level: level 0: 24, level 1: 134, level 2: 266, level 3: 308, level 4: 196, level 5: 65.
 
 ## AI SL
 
@@ -228,7 +228,7 @@ Generators per level: level 0: 16, level 1: 88, level 2: 144, level 3: 121, leve
 
 ## AI HL
 
-888 generators over 510 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
+891 generators over 511 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **78 of 78** subtopics; full tier for 15.
 
 **Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 10): 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations (6 ways, 2 types); 5.13 Kinematics problems (7 ways, 3 types); 1.15 Eigenvalues, eigenvectors and diagonalisation of 2 × 2 matrices (7 ways, 4 types); 3.11 Vector equation of a line (7 ways, 4 types); 4.14 Linear combinations of random variables and unbiased estimates (7 ways, 4 types); 5.14 Setting up differential equations and separating variables (7 ways, 4 types); 5.18 Second-order differential equations by Euler's method (7 ways, 5 types); 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types).
@@ -271,7 +271,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 3.9 Matrix transformations of the plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 11 | 13 | 14 | no |
 | 3.10 Vectors and scalars: representation and components | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 11 | 12 | 10 | no |
 | 3.11 Vector equation of a line | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 8 | no |
-| 3.12 Vector kinematics | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 7 | 10 | 11 | 21 | no |
+| 3.12 Vector kinematics | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 8 | 12 | 14 | 21 | no |
 | 3.13 Scalar and vector products | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 12 | 18 | no |
 | 3.14 Graph theory: vertices, edges, degree and types of graph | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 11 | 12 | 6 | no |
 | 3.15 Adjacency matrices, walks and transition matrices for graphs | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 8 | 9 | 14 | no |
@@ -314,7 +314,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 18 | no |
 | 5.18 Second-order differential equations by Euler's method | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 9 | no |
 
-Generators per level: level 0: 17, level 1: 138, level 2: 241, level 3: 201, level 4: 235, level 5: 60.
+Generators per level: level 0: 17, level 1: 138, level 2: 242, level 3: 201, level 4: 236, level 5: 61.
 
 ## Bank parts not assigned to a question type
 

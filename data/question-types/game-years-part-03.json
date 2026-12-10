@@ -1,0 +1,144 @@
+{
+  "about": "Original game-year Practice questions; assessments use fictional data and no commercial artwork.",
+  "types": [
+    {
+      "id": "t1-games-2012-inventory-grid",
+      "home": "aa-hl",
+      "name": "Inventory Grid (Diablo III inspired)",
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "1.10"
+      ],
+      "skills": [
+        "AHL1.10.counting-principle",
+        "AHL1.10.multiplication-addition",
+        "AHL1.10.restricted-arrangements"
+      ],
+      "parts": [],
+      "representations": [
+        "table"
+      ],
+      "unknowns": [
+        {
+          "id": "open-inventory-grid",
+          "asked": "Count bar-and-token arrangements in both orientations",
+          "level": 2
+        },
+        {
+          "id": "blocked-inventory-grid",
+          "asked": "Count with a blocked cell",
+          "level": 3
+        }
+      ],
+      "supports": []
+    },
+    {
+      "id": "t2-games-2013-satnav-nearest",
+      "home": "aa-sl",
+      "name": "Satnav: Nearest Road Point (Grand Theft Auto V inspired)",
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "2.1",
+        "2.2"
+      ],
+      "skills": [
+        "SL2.1.parallel-perpendicular",
+        "SL2.1.intersection-lines",
+        "SL2.2.domain"
+      ],
+      "parts": [],
+      "representations": [
+        "graph"
+      ],
+      "unknowns": [
+        {
+          "id": "perpendicular-road-foot",
+          "asked": "Find the closest point on an unrestricted road",
+          "level": 3
+        },
+        {
+          "id": "bounded-road-nearest",
+          "asked": "Find the closest point on an open segment",
+          "level": 5
+        }
+      ],
+      "supports": []
+    },
+    {
+      "id": "t1-games-2014-merge-scoring",
+      "home": "aa-sl",
+      "name": "Merge Tiles: Count the Score (2048 inspired)",
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "1.3",
+        "1.5"
+      ],
+      "skills": [
+        "SL1.3.nth-term",
+        "SL1.3.model",
+        "SL1.5.integer-exponent-laws"
+      ],
+      "parts": [],
+      "representations": [
+        "table"
+      ],
+      "unknowns": [
+        {
+          "id": "complete-merge-tray",
+          "asked": "Use doubling and conservation to find a score",
+          "level": 2
+        },
+        {
+          "id": "compare-score-plans",
+          "asked": "Work backwards from a score and compare two plans",
+          "level": 5
+        }
+      ],
+      "supports": []
+    },
+    {
+      "id": "t3-games-2015-intercept",
+      "home": "ai-hl",
+      "name": "Car football: replay interception (Rocket League inspired)",
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "3.12"
+      ],
+      "skills": [
+        "AI-AHL3.12.position-at-time",
+        "AI-AHL3.12.meet-or-collide",
+        "AI-AHL3.12.time-shift"
+      ],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "ball-frame",
+          "asked": "Car football: replay coordinates",
+          "level": 2
+        },
+        {
+          "id": "crossing-versus-intercept",
+          "asked": "Car football: crossing versus interception",
+          "level": 4
+        },
+        {
+          "id": "release-window",
+          "asked": "Car football: schedule an interception",
+          "level": 5
+        }
+      ],
+      "representations": [
+        "table"
+      ],
+      "supports": []
+    }
+  ]
+}
