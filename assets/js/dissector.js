@@ -41,13 +41,13 @@
   }
   const saved = readSaved();
   function save() {
-    saved.source = state.source; saved.calc = state.calc;
+    saved.source = state.source; saved.calc = state.calc; saved.from = state.from;
     saved.courses[state.course] = { depth: state.depth, learned: state.learned.size === state.ctx.statements.length ? null : [...state.learned] };
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (_) {}
   }
 
   const SOURCES = [['both', 'Exam questions and generated exercises'], ['real', 'Real exam questions only'], ['generated', 'Generated exercises only']];
-  const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', calc: saved.calc !== false, depth: 1, learned: new Set(), closed: new Set(), filter: '',
+  const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', calc: saved.calc !== false, from: [1, 2, 3].includes(saved.from) ? saved.from : 1, depth: 1, learned: new Set(), closed: new Set(), filter: '',
     item: null, order: [], orderKey: '', tally: { right: 0, asked: 0 }, rand: D.rng((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0) };
 
   function useCourse(id) {
@@ -128,8 +128,8 @@
     if (!q) { state.item = null; render(); return; }
     // AI allows a calculator on every paper; in AA it depends on the paper, or on the exercise.
     const allowed = state.calc && (!state.ctx.course.papers.some(p => p.calculator === false) || (made ? made.calculator === true : q.calculator));
-    const specs = D.plan(q, state.depth, { ctx: state.ctx, learned: state.learned, allowed });
-    state.item = { q, made, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, results: [], finished: false, chosenRule: null };
+    const specs = D.plan(q, state.depth, { ctx: state.ctx, learned: state.learned, allowed, from: state.from });
+    state.item = { q, made, from: state.from, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, results: [], finished: false, chosenRule: null };
     openStep();
     render();
     window.scrollTo({ top: 0 });
@@ -306,6 +306,9 @@
     const about = h('p', { class: 'muted dx-depth-about' });
     const depth = h('select', { class: 'select', 'aria-label': 'Recognition depth', onchange: e => { state.depth = Number(e.target.value); changed(); } },
       D.DEPTHS.map(d => h('option', { value: d.id, text: `${d.id} · ${d.name}`, selected: d.id === state.depth })));
+    // Where the drill-down starts: the student's own choice, for steps they no longer need.
+    const from = h('select', { class: 'select', 'aria-label': 'Where the drill-down starts', onchange: e => { state.from = Number(e.target.value); changed(); } });
+    const fromRow = h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Start at' }), from);
     const source = h('select', { class: 'select', 'aria-label': 'Where the questions come from', onchange: e => { state.source = e.target.value; useEngine(); changed(); } },
       SOURCES.map(([id, text]) => h('option', { value: id, text, selected: id === state.source })));
     const groups = ctx.topics.map(t => {
@@ -335,6 +338,9 @@
       }
       count.textContent = `${state.learned.size} of ${ctx.statements.length}`;
       about.textContent = depthInfo().about;
+      const last = Math.min(state.depth, 3), start = Math.min(state.from, last);
+      from.replaceChildren(...D.DEPTHS.slice(0, last).map(d => h('option', { value: d.id, text: d.name, selected: d.id === start })));
+      fromRow.hidden = last < 2;
       const list = pool(), real = list.filter(q => q.origin === 'real').length, made = list.length - real;
       const waiting = state.source !== 'real' && state.engine === 'loading', failed = state.source !== 'real' && state.engine === 'failed';
       const counts = [real && plural(real, 'exam question'), made && plural(made, 'kind') + ' of generated exercise'].filter(Boolean).join(' and ');
@@ -349,7 +355,8 @@
         h('div', { class: 'side-fixed' },
           h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Depth' }), depth),
           about,
-          h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'From' }), source),
+          fromRow,
+          h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Source' }), source),
           ctx.lessons.length ? h('label', { class: 'dx-toggle' },
             h('input', { type: 'checkbox', checked: state.calc, onchange: e => { state.calc = e.target.checked; changed(); } }),
             h('span', { text: 'In a dissection, also ask which Calculator Skill fits' })) : null,
@@ -402,7 +409,7 @@
     const openDrawer = () => { if (!phone.matches || drawer.open) return; drawer.append(side); drawer.showModal(); };
     drawer.addEventListener('cancel', e => { e.preventDefault(); closeDrawer(); });
     updateStatus = () => {
-      const stale = it && !it.finished && (it.depth !== state.depth || (state.source !== 'both' && it.q.origin !== state.source) || it.learned.size !== state.learned.size || [...it.learned].some(c => !state.learned.has(c)));
+      const stale = it && !it.finished && (it.depth !== state.depth || it.from !== state.from || (state.source !== 'both' && it.q.origin !== state.source) || it.learned.size !== state.learned.size || [...it.learned].some(c => !state.learned.has(c)));
       pending.textContent = stale ? 'Settings updated. They apply to the next question.' : '';
       pending.hidden = !stale;
     };

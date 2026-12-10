@@ -37,6 +37,13 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
         assert.equal(new Set(asked).size, asked.length, `${q.id}: a statement set is asked once`);
         assert.equal(new Set(q.parts.map(p => p.statements.map(x => x.id).sort().join('|'))).size, asked.length, `${q.id}: every new statement set is asked`);
       }
+      // Starting further in drops exactly the earlier steps, and never empties the question.
+      for (const from of [2, 3]) {
+        const cut = D.plan(q, depth, { from }), drop = from === 2 || depth < 3 ? ['topic'] : ['topic', 'statement'];
+        if (depth === 1) assert.deepEqual(cut, plan, `${q.id}: depth 1 cannot skip its only step`);
+        else assert.deepEqual(cut, plan.filter(s => !(from > depth ? ['topic'] : drop).includes(s.kind)), `${q.id}: start at ${from}`);
+        assert.ok(cut.length, `${q.id}: something is always asked`);
+      }
       if (depth > 2) assert.deepEqual([...new Set(plan.map(s => s.part))], q.parts.map(p => p.index), `${q.id}: every part in order`);
       for (const spec of plan) {
         const part = q.parts[spec.part];

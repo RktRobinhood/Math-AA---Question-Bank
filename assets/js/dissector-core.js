@@ -182,21 +182,23 @@
        4  the same, then the rule and why it fits where the part has a start-point
      The topic is asked once, about the opening. A part's statement is asked only when it differs
      from the statements already asked in this question, so a run of parts on one statement is not
-     the same answer five times. opts: { ctx, learned } lets a step be left out when the learned
+     the same answer five times. opts.from (1 to 3) starts the drill-down further in. opts: { ctx, learned } lets a step be left out when the learned
      selection gives nothing to tell apart; { ctx, allowed } adds, in a dissection, one Calculator
      Skills step for each new set of lessons the parts bring. */
   function plan(q, depth, opts) {
     const o = opts || {};
     const quick = DEPTHS[depth - 1].mode === 'quick';
     const parts = quick ? [q.parts[0]] : q.parts;
+    // from: the depth the drill-down starts at, for a student who no longer needs the first steps.
+    const from = Math.min(Math.max(Number(o.from) || 1, 1), Math.min(depth, 3));
     const canTopic = !(o.ctx && o.learned) || learnedTopics(o.ctx, o.learned).length >= 2;
     const canStatement = p => !(o.ctx && o.learned) || o.ctx.statements.some(s => o.learned.has(s.code) && !p.statements.includes(s));
     const statementsAsked = new Set(), lessonsAsked = new Set();
     return parts.flatMap(p => {
       const steps = [];
-      if (p.index === 0 && canTopic) steps.push('topic');
+      if (from <= 1 && p.index === 0 && canTopic) steps.push('topic');
       const key = p.statements.map(s => s.id).sort().join('|');
-      if (depth >= 2 && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
+      if (from <= 2 && depth >= 2 && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
       if (depth >= 3) steps.push('skill');
       if (depth >= 4 && p.start.length) steps.push('rule', 'match');
       if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {
