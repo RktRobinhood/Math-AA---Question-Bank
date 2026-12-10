@@ -24,37 +24,38 @@
      Rules that students confuse with one another share a group, and a group's rules are each
      other's wrong options. `formula` names an entry of the Practice reference registry
      (assets/js/practice-formulas.js); `tex` is used where the registry has no single entry.
-     `needs` never mentions a value from any question. `credit` is the wording markschemes use
+     `needs` is the short reason offered as an option and `why` the full sentence shown after the
+     answer; neither mentions a value from any question. `credit` is the wording markschemes use
      for the method mark that choosing the rule earns; it is the same for every question. */
   const R = String.raw;
   const START = Object.freeze({
     right: { group: 'triangle', label: 'Right-triangle ratios (SOH CAH TOA)',
       tex: R`\sin\theta=\frac{\text{opp}}{\text{hyp}}\quad\cos\theta=\frac{\text{adj}}{\text{hyp}}\quad\tan\theta=\frac{\text{opp}}{\text{adj}}`,
-      needs: 'It is a right-angled triangle, and the part involves an angle together with two of the sides.', credit: 'attempt to use a trigonometric ratio in a right-angled triangle' },
+      needs: 'Right angle; an angle and two sides', why: 'It is a right-angled triangle, and the part involves an angle together with two of the sides.', credit: 'attempt to use a trigonometric ratio in a right-angled triangle' },
     pythagoras: { group: 'triangle', label: 'Pythagoras’ theorem', formula: 'pythagoras',
-      needs: 'It is a right-angled triangle, and the part involves its side lengths only, with no angle.', credit: 'attempt to use Pythagoras’ theorem' },
+      needs: 'Right angle; sides only, no angle', why: 'It is a right-angled triangle, and the part involves its side lengths only, with no angle.', credit: 'attempt to use Pythagoras’ theorem' },
     sine: { group: 'triangle', label: 'Sine rule', formula: 'sine',
-      needs: 'The triangle need not be right-angled. A side and the angle opposite it are both known, along with one other side or angle.', credit: 'attempt to use the sine rule' },
+      needs: 'A side and its opposite angle are known', why: 'The triangle need not be right-angled. A side and the angle opposite it are both known, along with one other side or angle.', credit: 'attempt to use the sine rule' },
     'cosine-side': { group: 'triangle', label: 'Cosine rule, to find a side', formula: 'cosine-side',
-      needs: 'The triangle need not be right-angled. Two sides and the angle between them are known, and the third side is asked for.', credit: 'attempt to use the cosine rule' },
+      needs: 'Two sides and the angle between; side wanted', why: 'The triangle need not be right-angled. Two sides and the angle between them are known, and the third side is asked for.', credit: 'attempt to use the cosine rule' },
     'cosine-angle': { group: 'triangle', label: 'Cosine rule, to find an angle', formula: 'cosine-angle',
-      needs: 'The triangle need not be right-angled. All three sides are known, and an angle is asked for.', credit: 'attempt to use the cosine rule' },
+      needs: 'Three sides known; angle wanted', why: 'The triangle need not be right-angled. All three sides are known, and an angle is asked for.', credit: 'attempt to use the cosine rule' },
     'triangle-area': { group: 'triangle', label: 'Triangle area', formula: 'triangle-area',
-      needs: 'The part gives or asks for the area of a triangle, and involves two sides and the angle between them.', credit: 'attempt to use the area of a triangle formula' },
+      needs: 'Area, with two sides and the angle between', why: 'The part gives or asks for the area of a triangle, and involves two sides and the angle between them.', credit: 'attempt to use the area of a triangle formula' },
     'arith-term': { group: 'sequence', label: 'Arithmetic sequence, nth term', formula: 'arith-term',
-      needs: 'The terms go up or down by the same amount each time (a common difference), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of an arithmetic sequence' },
+      needs: 'Same amount added each time; one term', why: 'The terms go up or down by the same amount each time (a common difference), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of an arithmetic sequence' },
     'arith-sum': { group: 'sequence', label: 'Arithmetic series, sum', formula: 'arith-sum',
-      needs: 'The terms go up or down by the same amount each time (a common difference), and the part is about the total of several terms.', credit: 'attempt to use the sum of an arithmetic sequence' },
+      needs: 'Same amount added each time; a total', why: 'The terms go up or down by the same amount each time (a common difference), and the part is about the total of several terms.', credit: 'attempt to use the sum of an arithmetic sequence' },
     'geo-term': { group: 'sequence', label: 'Geometric sequence, nth term', formula: 'geo-term',
-      needs: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of a geometric sequence' },
+      needs: 'Same multiplier each time; one term', why: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of a geometric sequence' },
     'geo-sum': { group: 'sequence', label: 'Geometric series, sum', formula: 'geo-sum',
-      needs: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about the total of several terms.', credit: 'attempt to use the sum of a geometric sequence' },
+      needs: 'Same multiplier each time; a total', why: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about the total of several terms.', credit: 'attempt to use the sum of a geometric sequence' },
     chain: { group: 'derivative', label: 'Chain rule', formula: 'chain',
-      needs: 'The expression to differentiate is one function inside another, such as a bracket raised to a power.', credit: 'attempt to use the chain rule' },
+      needs: 'A function inside a function', why: 'The expression to differentiate is one function inside another, such as a bracket raised to a power.', credit: 'attempt to use the chain rule' },
     product: { group: 'derivative', label: 'Product rule', formula: 'product',
-      needs: 'The expression to differentiate is two expressions in the variable multiplied together.', credit: 'attempt to use the product rule' },
+      needs: 'Two expressions multiplied', why: 'The expression to differentiate is two expressions in the variable multiplied together.', credit: 'attempt to use the product rule' },
     quotient: { group: 'derivative', label: 'Quotient rule', formula: 'quotient',
-      needs: 'The expression to differentiate is one expression in the variable divided by another.', credit: 'attempt to use the quotient rule' },
+      needs: 'One expression divided by another', why: 'The expression to differentiate is one expression in the variable divided by another.', credit: 'attempt to use the quotient rule' },
   });
   const SKILL_START = Object.freeze({
     'SL3.2.right-ratio': 'right', 'SL3.2.right-side': 'right', 'SL3.2.right-angle': 'right',
@@ -217,7 +218,7 @@
     const whole = q.parts.length > 1 ? 'the opening of this question' : where;
     if (spec.kind === 'topic') {
       const options = learnedTopics(ctx, learned).map(t => ({ id: t.id, label: t.name }));
-      return { ...spec, multi: false, prompt: `Which topic is ${whole} about?`, options, correct: part.topics.slice() };
+      return { ...spec, multi: false, prompt: 'Which topic?', options, correct: part.topics.slice() };
     }
     if (spec.kind === 'statement') {
       const own = new Set(part.statements.map(s => s.id));
@@ -226,9 +227,9 @@
       const far = shuffle(others.filter(s => !part.topics.includes(String(s.topic))), rand);
       // One of the part's statements is offered; any it carries would be right, and none is ever a wrong option.
       const shown = shuffle(part.statements, rand)[0];
-      const picked = [shown, ...near.concat(far).slice(0, 3)].sort(codeOrder);
-      return { ...spec, multi: false, prompt: `Which syllabus statement does ${spec.quick === false ? where : whole} assess?`,
-        options: picked.map(s => ({ id: s.id, code: s.code, label: s.title })), correct: [shown.id] };
+      const picked = [shown, ...near.concat(far).slice(0, 2)].sort(codeOrder);
+      return { ...spec, multi: false, prompt: 'Which syllabus statement?',
+        options: picked.map(s => ({ id: s.id, code: s.code, label: clip(s.title), full: s.title })), correct: [shown.id] };
     }
     if (spec.kind === 'skill') {
       const own = new Set(part.skills.map(s => s.id));
@@ -237,31 +238,41 @@
       const sibling = shuffle(from(part.statements), rand);
       const near = shuffle(from(learnedSt.filter(s => !part.statements.includes(s) && part.topics.includes(String(s.topic)))), rand);
       const far = shuffle(from(learnedSt.filter(s => !part.topics.includes(String(s.topic)))), rand);
-      const wrong = uniqBy(sibling.concat(near, far), t => t.id).slice(0, 3);
-      const options = shuffle([...part.skills, ...wrong.map(t => ({ id: t.id, name: t.name }))], rand)
-        .map(t => ({ id: t.id, label: t.name }));
-      const n = own.size;
-      return { ...spec, multi: n > 1, prompt: n > 1 ? `${cap(where)} assesses ${n} skills. Pick ${n === 2 ? 'both' : 'all ' + n}.` : `Which skill does ${where} assess?`, options, correct: [...own] };
+      // One of the part's skills is offered against two it does not carry: one quick choice, however
+      // many skills the part has. The rest are shown after the answer.
+      const wrong = uniqBy(sibling.concat(near, far), t => t.id).slice(0, 2);
+      const shown = shuffle(part.skills, rand)[0];
+      const options = shuffle([shown, ...wrong.map(t => ({ id: t.id, name: t.name }))], rand).map(t => ({ id: t.id, label: t.name }));
+      return { ...spec, multi: false, prompt: own.size > 1 ? 'Which of these is a skill here?' : 'Which skill?', options, correct: [shown.id] };
     }
     if (spec.kind === 'calc') {
       const mine = lessonsFor(ctx, part);
       const shown = shuffle(mine, rand)[0];
       const titles = new Set(mine.map(l => l.title));
-      const wrong = shuffle(ctx.lessons.filter(l => !mine.includes(l) && !titles.has(l.title)), rand).slice(0, 3);
-      return { ...spec, multi: false, lessons: mine, prompt: `A calculator is allowed here. Which Calculator Skill goes with ${where}?`,
+      const wrong = shuffle(ctx.lessons.filter(l => !mine.includes(l) && !titles.has(l.title)), rand).slice(0, 2);
+      return { ...spec, multi: false, lessons: mine, prompt: 'Which Calculator Skill goes with this?',
         options: shuffle([shown, ...wrong], rand).map(l => ({ id: l.id, label: l.title })), correct: [shown.id] };
     }
     const group = groupOf(part.start[0]);
     const correct = part.start.filter(id => group.includes(id));
     if (spec.kind === 'rule') {
-      return { ...spec, multi: false, prompt: `${cap(where)} has a method mark for attempting to use a rule. Which rule?`,
-        options: group.map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })), correct };
+      return { ...spec, multi: false, prompt: 'Which rule earns the method mark?',
+        options: rivals(group, correct, rand).map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })), correct };
     }
     const rule = correct.includes(chosenRule) ? chosenRule : correct[0];
-    return { ...spec, multi: false, rule, prompt: `What in ${where} tells you to use “${START[rule].label}”?`,
-      options: shuffle(group, rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
+    return { ...spec, multi: false, rule, prompt: `Why “${START[rule].label}”?`,
+      options: shuffle(rivals(group, [rule], rand, correct), rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
   }
-  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  // Three options at most: the right ones and the rules most often reached for by mistake. In the
+  // triangle group the right-triangle ratios are always among them.
+  function rivals(group, right, rand, never = right) {
+    const others = shuffle(group.filter(id => !never.includes(id)), rand);
+    const first = others.filter(id => id === 'right'), rest = others.filter(id => id !== 'right');
+    const picked = [...right, ...first.concat(rest).slice(0, Math.max(0, 3 - right.length))];
+    return group.filter(id => picked.includes(id));
+  }
+  // A long syllabus title is cut at a word so an option reads at a glance; the full title is shown after.
+  const clip = t => t.length <= 46 ? t : t.slice(0, 46).replace(/[\s,;:]+\S*$/, '') + '…';
   function uniqBy(list, key) { const seen = new Set(); return list.filter(x => !seen.has(key(x)) && seen.add(key(x))); }
 
   // One choice: any of the part's tags is right. Several: exactly the part's tags.

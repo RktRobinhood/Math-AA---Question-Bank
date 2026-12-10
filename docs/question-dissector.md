@@ -94,3 +94,7 @@ This wording is general: it is the same for every question and comes from how ma
 ## Marking the part
 
 A part is marked from the first blank row under the previous part's marks line to its own last line, so its heading and lead-in text are marked with it. The archive anchors a part at the line carrying its label; the page finds the previous part's "[n]" in the right margin of the image to place the true start. The reveal uses the same position.
+
+## Rapid fire
+
+Every step is one quick choice. Prompts are a few words ("Which topic?", "Which rule earns the method mark?", "Why the cosine rule?"), a step offers three options at most (the topic step offers the learned topics), long syllabus titles are cut at a word, and the reasons in the match step are short phrases; the full sentence is shown after the answer. A part with several skills is asked "which of these is a skill here?" with one of its skills against two it does not carry, instead of "pick all". In quick-fire a right answer moves on by itself; a wrong one waits to be read. `scripts/check-dissector.mjs` holds these limits.

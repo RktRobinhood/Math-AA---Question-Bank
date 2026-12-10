@@ -151,6 +151,8 @@
     render();
     const next = app.querySelector('.dx-next');
     if (next) next.focus({ preventScroll: true });
+    // Quick-fire keeps moving: a right answer goes on by itself. A wrong one waits to be read.
+    if (it.ok && D.DEPTHS[it.depth - 1].mode === 'quick') { const step = it.step; setTimeout(() => { if (state.item === it && it.step === step && it.answered) advance(); }, 900); }
   }
   function advance() {
     const it = state.item;
@@ -195,7 +197,7 @@
     // same for every question: this question's own markscheme is never opened or quoted.
     if (step.kind === 'rule') return [...step.correct.map(ruleCard),
       h('p', { class: 'dx-examiner' }, h('b', { text: 'How it is marked. ' }),
-        `A markscheme awards a method mark (M1) for “${[...new Set(step.correct.map(id => D.START[id].credit))].join('” or “')}”. The method mark is for choosing the rule and setting it up, before any answer is right.`)];
+        `“${[...new Set(step.correct.map(id => D.START[id].credit))].join('” or “')}” (M1): a mark for choosing the rule, before any answer.`)];
     // The lesson is named. Only a generated exercise links to it: nothing opens a lesson from a real exam question.
     if (step.kind === 'calc') return [
       h('p', { class: 'muted', text: `Calculator Skills taught with ${part.statements.map(s => s.code).join(' and ')}. This ${state.item.made ? 'exercise' : 'part'} may not need every one.` }),
@@ -203,8 +205,7 @@
         state.item.made ? h('a', { class: 'link', href: `${base}calculator-skills/${l.id}?course=${state.course}`, text: l.title }) : h('b', { text: l.title }),
         l.about ? h('span', { class: 'muted', text: ' ' + l.about }) : null))),
       state.item.made ? null : h('p', { class: 'muted', text: 'Find them under Calculator Skills in the banner.' })];
-    return [h('p', { text: D.START[step.rule].needs }),
-      h('p', { class: 'dx-examiner' }, h('b', { text: 'Think like an examiner. ' }), 'Spotting this is what leads to the method mark: the rule written down for this situation, before any calculation.')];
+    return [h('p', { text: D.START[step.rule].why })];
   }
   const practiceLink = part => {
     const s = part.statements[0];
