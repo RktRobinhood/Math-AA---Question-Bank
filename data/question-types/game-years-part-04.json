@@ -1,0 +1,152 @@
+{
+  "about": "Original game-year Practice questions; assessments use fictional data and no commercial artwork.",
+  "types": [
+    {
+      "id": "t4-games-2016-creature-survey",
+      "home": "aa-sl",
+      "name": "Creature survey: which place? (Pokémon GO inspired)",
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "4.11"
+      ],
+      "skills": [
+        "SL4.11.multiplication-rule",
+        "SL4.11.conditional-formula",
+        "SL4.11.reverse-conditional"
+      ],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "encounter-joint",
+          "asked": "Creature survey: find both conditions",
+          "level": 2
+        },
+        {
+          "id": "recover-location",
+          "asked": "Creature survey: reverse the condition",
+          "level": 4
+        },
+        {
+          "id": "rebalance-survey",
+          "asked": "Creature survey: set the route mix",
+          "level": 5
+        }
+      ],
+      "representations": [
+        "table"
+      ],
+      "supports": []
+    },
+    {
+      "id": "t1-games-2018-bracket",
+      "home": "aa-hl",
+      "name": "Knockout bracket: qualifier placement (Super Smash Bros. Ultimate inspired)",
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "1.10",
+        "4.11"
+      ],
+      "skills": [
+        "AHL1.10.permutations",
+        "AHL1.10.restricted-arrangements",
+        "AHL1.10.multiplication-addition",
+        "AHL1.10.probability-by-counting",
+        "SL4.11.conditional-formula"
+      ],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "open-bracket-slots",
+          "asked": "Knockout bracket: place two qualifiers",
+          "level": 2
+        },
+        {
+          "id": "three-qualifier-placement",
+          "asked": "Knockout bracket: combine two placement rules",
+          "level": 4
+        },
+        {
+          "id": "compare-bracket-policies",
+          "asked": "Knockout bracket: compare seeding policies",
+          "level": 5
+        }
+      ],
+      "representations": [
+        "table"
+      ],
+      "supports": []
+    },
+    {
+      "id": "t4-games-2019-bird-card-centres",
+      "home": "ai-sl",
+      "topic": 4,
+      "name": "Bird cards: compare habitat scores (Wingspan inspired)",
+      "kind": "skill",
+      "source": "extension",
+      "syllabus": [
+        "4.3"
+      ],
+      "skills": [
+        "SL4.3.mean-median-mode",
+        "SL4.3.mean-totals",
+        "SL4.3.choose-measure"
+      ],
+      "supports": [],
+      "parts": [],
+      "representations": [
+        "table"
+      ],
+      "unknowns": [
+        {
+          "id": "read-card-mean-and-median",
+          "asked": "calculate a habitat mean and a habitat median",
+          "level": 2
+        },
+        {
+          "id": "compare-centres-and-pool",
+          "asked": "compare two habitats by mean and median, then pool unequally sized groups",
+          "level": 4
+        }
+      ]
+    },
+    {
+      "id": "t1-games-2022-upgrade-budget",
+      "home": "aa-sl",
+      "topic": 1,
+      "name": "Upgrade budget: geometric costs and whole-number boundaries (Elden Ring inspired)",
+      "kind": "skill",
+      "source": "extension",
+      "syllabus": [
+        "1.3",
+        "1.7"
+      ],
+      "skills": [
+        "SL1.3.nth-term",
+        "SL1.3.sum",
+        "SL1.3.model",
+        "SL1.7.solve-with-logs"
+      ],
+      "supports": [],
+      "parts": [],
+      "representations": [
+        "table"
+      ],
+      "unknowns": [
+        {
+          "id": "compare-one-upgrade-with-total-cost",
+          "asked": "distinguish an individual geometric term from the finite sum",
+          "level": 2
+        },
+        {
+          "id": "solve-and-check-an-upgrade-budget",
+          "asked": "find the maximum affordable count and check the whole-number boundary",
+          "level": 4
+        }
+      ]
+    }
+  ]
+}
