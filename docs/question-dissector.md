@@ -1,0 +1,80 @@
+# Question Dissector: need, scope and how it is built
+
+Status: Alpha, at `dissect.html` and in the top banner. Tracked in [issue 486](https://github.com/RktRobinhood/Math-AA---Question-Bank/issues/486). Terms are in the [glossary](../GLOSSARY.md#question-dissector-alpha); the boundary with the exam archive is [ADR-0007](adr/0007-dissect-exam-questions-without-working.md).
+
+## The need
+
+Students use the wrong part of the syllabus on a question: SOH CAH TOA on a triangle with no right angle is the standing example. The mathematics is known; the failure is recognising which mathematics the question wants, and so where to start. Practice and Explainers both tell the student the topic before they begin, so neither exercises that decision. The exam archive is tagged per question part down to the skill, and every Practice generator is tagged too: those tags are the answer key for recognition.
+
+## What the student does
+
+| Recognition depth | Mode | Asked |
+| --- | --- | --- |
+| 1 Topic | Quick-fire | Which topic the question is about, from the topics ticked as learned |
+| 2 Syllabus statement | Quick-fire | Which statement it opens with, against three near neighbours |
+| 3 Skill | Dissection | For every part in printed order, the skill it assesses; a part with several skills asks for all of them |
+| 4 Start-point | Dissection | The skill, then the rule the part calls for, then what the part must give for that rule to fit |
+
+- **Quick-fire** asks once per question, about its opening. Only questions whose opening carries a single topic (depth 1) or a single statement (depth 2) are used.
+- **A dissection** never starts mid-question. It ends with a summary of every part's tags and a link to the question in the archive, where the student can attempt it.
+- **Calculator Skills step.** In a dissection, where a calculator is allowed, the student is also asked which Calculator Skill goes with the part: one lesson the library links to the part's syllabus statement, against three it does not. It is asked once for each new set of lessons a question brings, and can be switched off in the left panel. A calculator counts as allowed on every AI paper, on AA Paper 2 and 3, and on a generated AA exercise set for a calculator.
+- **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
+- **No progression.** The depth is chosen in the left panel. Nothing is unlocked or recorded as mastery; the only things kept on the device are the panel's own settings, and the tally shown is for the visit. Practice remains the place where understanding is assessed, and each answer links to Practice for that statement.
+- **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
+- **Two sources, always labelled.** Real exam questions, shown as printed with the answer lines cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
+
+## What it must never do
+
+Checked by `scripts/check-dissector.mjs` and to be checked through the page on review:
+
+- No markscheme, worked solution or answer, for either source. The page does not load the markscheme images and never reads a generated exercise's solution.
+- No Scratchpad, calculator, Watch player or Practice formula panel.
+- No Calculator Skills step in quick-fire or where a calculator is not allowed, and no link to a lesson from a real exam question: the lesson is named, and the student finds it in the banner ([ADR-0003](adr/0003-reuse-watch-for-contextual-practice-help.md) keeps lesson shortcuts off real exam questions). A generated exercise links to the lesson page.
+- No value from a question inside a start-point: each condition is a general statement about the rule.
+- A generated exercise is never called a question or an exam question, and an exam question never loses its origin.
+
+## Start-points
+
+A start-point is authored once per rule, not per question: `START` in `assets/js/dissector-core.js` holds the rule's label, its formula (from the Practice reference registry where it has one) and the condition for it to fit. Rules that students confuse share a group and are each other's wrong options.
+
+| Group | Rules |
+| --- | --- |
+| Triangle | Right-triangle ratios, Pythagoras, sine rule, cosine rule for a side, cosine rule for an angle, triangle area |
+| Sequence | Arithmetic term, arithmetic sum, geometric term, geometric sum |
+| Derivative | Chain, product and quotient rules |
+
+`SKILL_START` links a skill to its rule. A part or exercise gets the start-point steps only if one of its skills is linked. **The conditions were written for this Alpha and have not yet been reviewed by a teacher.**
+
+## Calculator Skills lessons
+
+The lessons and their syllabus statements come from the library's own catalogue (`CalculatorGuideModel.courseRows`, the same model the Calculator Skills page uses), so nothing is kept twice. That link is by statement, not by question: the step says which lesson is taught with the statement and tells the student the part may not need every one. Across the four courses 2,906 such steps exist on real exam questions.
+
+## What the data supports today
+
+With everything ticked as learned:
+
+| Course | Exam questions at depth 1 / 2 / 3 / 4 | Kinds of generated exercise at depth 1 / 2 / 3 / 4 |
+| --- | --- | --- |
+| AA SL | 360 / 278 / 396 / 95 | 556 / 461 / 567 / 59 |
+| AA HL | 468 / 343 / 541 / 110 | 732 / 632 / 744 / 54 |
+| AI SL | 374 / 338 / 386 / 70 | 428 / 399 / 430 / 38 |
+| AI HL | 460 / 399 / 484 / 85 | 722 / 689 / 724 / 44 |
+
+AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 115 / 188 / 283. A kind of generated exercise is one Practice generator; each gives a fresh set of numbers every time. Multiple-choice generators, forms above Practice level 4, and generators with more than three skills are left out.
+
+## How it is built
+
+- `dissect.html`, `assets/js/dissector.js` (the page) and `assets/js/dissector-core.js` (the rules, no DOM, used by the checks).
+- Exam questions come from the data bundle (`assets/js/data.js`). Statements are matched by permanent id, so a question shared by SL and HL is read in the codes of the course being studied.
+- The Practice engine is loaded only when generated exercises are wanted. Its script list is read from `practice.html`, which the build already writes, so there is no second list to maintain.
+- The banner entry is in `assets/js/shell.js`. Adding a seventh section meant the header compacts on every page the way pages with the dice already did, and the Alpha and Beta badges now sit under their labels.
+
+## Open questions
+
+1. **Review of start-point conditions** by a teacher, and which further groups to add (arc and sector, probability rules, logarithm laws).
+2. **Near-neighbour lists.** Wrong options are chosen by closeness in the syllabus, not by a reviewed list of what students actually confuse.
+3. **Learned selection and Practice scope** are separate. Whether the Dissector should offer to copy the Practice scope, or read Practice progress to suggest what counts as learned.
+4. **After an answer** the student sees the correct tags only. A line on what in the wording signals them would have to be written and reviewed per part.
+5. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
+6. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
+7. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
