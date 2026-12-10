@@ -401,6 +401,22 @@ if (!ONLY) {
     assert(pairs.size === 6 && [1,2].every(w => widths.get(w) >= 175), "insufficient variation among the Challenge band endpoints");
   });
 
+  test("domino Challenge repairs vary both counts and the forced partner", () => {
+    const generator = "t1-v12-domino-parity/refute-balance-then-repair/graph";
+    const pairs = new Map(), tuples = new Set(), boards = new Set(), positions = [0,0,0];
+    for (let seed = 1; seed <= 768; seed++) {
+      const q = E.make({ course: "aa-sl", generator, level: 5, seed });
+      const [a,b,c] = q.parts.map(p=>p.answer);
+      const key=b.value+"/"+c.value;
+      pairs.set(key,(pairs.get(key)||0)+1);
+      tuples.add(a.values[a.correct]+"/"+key);
+      boards.add(q.params.shape);
+      positions[a.correct]++;
+    }
+    assert(boards.size===6 && pairs.size===10 && pairs.has("1/1") && pairs.has("2/2"), "domino repairs lost a count case");
+    assert(tuples.size===30 && positions.every(n=>n>=195&&n<=325), "domino repairs lost answer or position variety");
+  });
+
   test("rail drills cover all designed visible cases and answer outcomes", () => {
     const type = "t3-v10-rail-network-repair";
     for (const [level, unknown, caseCount, outcomes] of [

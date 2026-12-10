@@ -26,11 +26,26 @@ export default {
   [key+"compare-the-corner-decisions/graph"]:(q,T)=>{base(q,T,4);const {cells}=q.params,corner=[0,1];
     const after=(p)=>count(cells.filter(x=>!eq(x,corner)&&!eq(x,p)));
     return {a:after([0,0]),b:after([1,1]),c:count(cells)};},
-  [key+"refute-balance-then-repair/graph"]:(q,T)=>{base(q,T,5);const {cells,candidates,flip,active}=q.params,[a,b]=totals(cells,flip),[p,, ,c]=cells;
-    const neigh=x=>cells.filter(y=>adj(x,y));
-    T.require(a===b&&count(cells)===0&&neigh(p).length===1&&neigh(c).length===1&&eq(neigh(p)[0],neigh(c)[0]),"balanced obstruction with two leaves forced onto one square");
-    const repair=x=>count(cells.filter(y=>!eq(y,p)).concat([x]));
-    const out=candidates.map(repair);
-    T.require(candidates.every(x=>!cells.some(y=>eq(x,y)))&&out.slice().sort().join()==="1,2","two distinct candidate repairs and different outcomes");
-    return {a:{optionValue:active[neigh(p)[0].join(",")]},b:out[0],c:out[1]};}
+  [key+"refute-balance-then-repair/graph"]:(q,T)=>{base(q,T,5);const {cells,candidates,flip,active}=q.params,[a,b]=totals(cells,flip);
+    const named=label=>cells.find(x=>active[x.join()]===label), p=named("A"), c=named("C");
+    const neigh=(x,board=cells)=>board.filter(y=>adj(x,y));
+    function edgeCount(board){
+      const edges=[];
+      for(let i=0;i<board.length;i++)for(let j=i+1;j<board.length;j++)if(adj(board[i],board[j]))edges.push((1<<i)|(1<<j));
+      const all=(1<<board.length)-1;
+      function choose(i,used){
+        if(used===all)return 1;
+        if(i===edges.length)return 0;
+        return choose(i+1,used)+((used&edges[i])===0?choose(i+1,used|edges[i]):0);
+      }
+      return choose(0,0);
+    }
+    T.require(a===b&&edgeCount(cells)===0&&neigh(p).length===1&&neigh(c).length===1&&eq(neigh(p)[0],neigh(c)[0]),"balanced obstruction with two leaves forced onto one square");
+    const shared=neigh(p)[0], out=candidates.map(x=>{
+      const repaired=cells.filter(y=>!eq(y,p)).concat([x]);
+      T.require(neigh(c,repaired).length===1&&eq(neigh(c,repaired)[0],shared),"the first pair in the worked repair is forced");
+      return edgeCount(repaired);
+    });
+    T.require(!eq(candidates[0],candidates[1])&&candidates.every(x=>!cells.some(y=>eq(x,y))&&totals([x,p],flip).includes(2))&&out.every(n=>n>=1&&n<=4),"two distinct parity-preserving repairs with feasible covers");
+    return {a:{optionValue:active[shared.join(",")]},b:out[0],c:out[1]};}
 };
