@@ -6,10 +6,10 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 782 |
-| AA HL | 83 | 83 | 0 | 0 | 989 |
-| AI SL | 39 | 39 | 0 | 0 | 557 |
-| AI HL | 78 | 78 | 0 | 0 | 891 |
+| AA SL | 51 | 51 | 0 | 0 | 789 |
+| AA HL | 83 | 83 | 0 | 0 | 999 |
+| AI SL | 39 | 39 | 0 | 0 | 560 |
+| AI HL | 78 | 78 | 0 | 0 | 894 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
 - **Full:** every exam question type the catalogue lists for the subtopic has at least two generators (two unknowns or representations).
@@ -19,16 +19,16 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-782 generators over 400 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+789 generators over 403 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 13): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types); 4.7 Discrete random variables (10 ways, 6 types); 4.12 Standardization of normal variables (10 ways, 6 types); 3.7 Circular functions: graphs, composites and transformations (10 ways, 7 types); 5.3 Differentiating polynomials, n in Z (10 ways, 7 types); 5.9 Kinematics problems (11 ways, 3 types).
+**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 13): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types); 4.7 Discrete random variables (10 ways, 6 types); 4.12 Standardization of normal variables (10 ways, 6 types); 3.7 Circular functions: graphs, composites and transformations (10 ways, 7 types); 5.3 Differentiating polynomials, n in Z (10 ways, 7 types); 5.9 Kinematics problems (11 ways, 3 types); 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule (11 ways, 5 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
 | 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 14 | 18 | 3 | no |
 | 1.2 Arithmetic sequences and series | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 21 | 21 | no |
-| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 9 | 16 | 17 | 19 | no |
+| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 10 | 18 | 19 | 19 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 8 | 12 | 13 | 10 | no |
 | 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 9 | 17 | 20 | 11 | no |
 | 1.6 Simple deductive proof | yes | no | 3 of 3 | 1, 2, 3, 4, 5 | 7 | 12 | 14 | 14 | no |
@@ -56,7 +56,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 3.8 Solving trigonometric equations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 11 | 11 | 26 | no |
 | 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 9 | 14 | 16 | 5 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 7 | 13 | 14 | 13 | no |
-| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 6 | 11 | 12 | 22 | no |
+| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 7 | 13 | 14 | 22 | no |
 | 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 5 | 12 | 14 | 16 | no |
 | 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 23 | 20 | no |
 | 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 8 | 12 | 16 | 30 | no |
@@ -64,7 +64,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 4.8 Binomial distribution | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 6 | 16 | 17 | 19 | no |
 | 4.9 Normal distribution and calculations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 6 | 11 | 11 | 20 | no |
 | 4.10 Regression line of x on y | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 5 | 13 | 14 | 4 | no |
-| 4.11 Formal conditional probability and independence | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 10 | 10 | 34 | no |
+| 4.11 Formal conditional probability and independence | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 34 | no |
 | 4.12 Standardization of normal variables | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 10 | 12 | 14 | no |
 | 5.1 Introduction to calculus | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 7 | 13 | 17 | 9 | no |
 | 5.2 Increasing and decreasing functions | yes | yes | 2 of 2 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 12 | no |
@@ -78,11 +78,11 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 15 | 15 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 107, level 2: 201, level 3: 225, level 4: 161, level 5: 66.
+Generators per level: level 0: 23, level 1: 107, level 2: 204, level 3: 225, level 4: 164, level 5: 67.
 
 ## AA HL
 
-989 generators over 493 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+999 generators over 497 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers (7 ways, 2 types); 1.11 Partial fractions (7 ways, 3 types); 2.13 Rational functions with a quadratic numerator or denominator (7 ways, 3 types); 3.13 The scalar product and the angle between vectors (7 ways, 3 types); 5.15 Further standard derivatives and integrals (7 ways, 3 types); 2.14 Odd and even functions, inverses with a restricted domain, self-inverse functions (7 ways, 5 types); 2.15 Solving inequalities g(x) ≥ f(x) graphically and analytically (7 ways, 5 types); 1.12 Complex numbers in Cartesian form and the complex plane (8 ways, 2 types).
@@ -91,14 +91,14 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 |---|---|---|---|---|---|---|---|---|---|
 | 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4 | 5 | 10 | 11 | 4 | no |
 | 1.2 Arithmetic sequences and series | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 8 | 16 | 18 | 19 | no |
-| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 8 | 14 | 15 | 20 | no |
+| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 9 | 16 | 17 | 20 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 8 | 12 | 13 | 5 | no |
 | 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | yes | 5 of 5 | 0, 1, 2, 3, 4 | 6 | 10 | 11 | 12 | no |
 | 1.6 Simple deductive proof | yes | no | 3 of 3 | 1, 2, 3, 4 | 6 | 8 | 8 | 29 | no |
 | 1.7 Laws of exponents and logarithms | yes | yes | 7 of 7 | 1, 2, 3, 4, 5 | 8 | 15 | 16 | 40 | no |
 | 1.8 Sum of infinite geometric sequences | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 6 | 12 | 14 | 10 | no |
 | 1.9 Binomial theorem | yes | yes | 2 of 2 | 1, 2, 3, 4 | 7 | 11 | 11 | 17 | no |
-| 1.10 Counting principles and the binomial theorem for rational indices | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 15 | 17 | 28 | no |
+| 1.10 Counting principles and the binomial theorem for rational indices | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 17 | 20 | 28 | no |
 | 1.11 Partial fractions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 3 | 7 | 9 | 11 | no |
 | 1.12 Complex numbers in Cartesian form and the complex plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 8 | 9 | 29 | no |
 | 1.13 Modulus-argument and Euler forms of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 9 | 10 | 18 | no |
@@ -141,7 +141,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 3.18 Intersections and angles between lines and planes | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 13 | 14 | 17 | no |
 | 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 9 | 14 | 16 | 2 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 7 | no |
-| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4 | 6 | 11 | 11 | 17 | no |
+| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4 | 7 | 13 | 13 | 17 | no |
 | 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 8 | 8 | 13 | no |
 | 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 23 | 12 | no |
 | 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 8 | 12 | 13 | 29 | no |
@@ -149,7 +149,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 4.8 Binomial distribution | yes | yes | 1 of 1 | 1, 2, 3, 4 | 6 | 16 | 16 | 19 | no |
 | 4.9 Normal distribution and calculations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 6 | 11 | 11 | 18 | no |
 | 4.10 Regression line of x on y | yes | yes | 1 of 1 | 1, 2, 3, 4 | 4 | 9 | 9 | 5 | no |
-| 4.11 Formal conditional probability and independence | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 10 | 10 | 29 | no |
+| 4.11 Formal conditional probability and independence | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 29 | no |
 | 4.12 Standardization of normal variables | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 10 | 12 | 12 | no |
 | 4.13 Bayes' theorem | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 9 | 11 | 4 | no |
 | 4.14 Discrete and continuous random variables: pdfs, mean, variance, median and mode | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 10 | 12 | 23 | no |
@@ -173,20 +173,20 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 14 | 15 | 27 | no |
 | 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 17 | no |
 
-Generators per level: level 0: 24, level 1: 134, level 2: 266, level 3: 308, level 4: 196, level 5: 65.
+Generators per level: level 0: 24, level 1: 134, level 2: 270, level 3: 308, level 4: 200, level 5: 67.
 
 ## AI SL
 
-557 generators over 326 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
+560 generators over 328 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **39 of 39** subtopics; full tier for 13.
 
-**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 12): 1.1 Scientific notation (10 ways, 5 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 1.6 Approximation, bounds, percentage error and estimation (10 ways, 6 types); 1.7 Amortization and annuities using technology (10 ways, 6 types); 4.7 Discrete random variables (10 ways, 6 types); 1.8 Solving linear systems and polynomial equations with technology (10 ways, 7 types); 3.2 2D and 3D trigonometry, sine rule, cosine rule and area (11 ways, 6 types); 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR (11 ways, 6 types).
+**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 12): 1.1 Scientific notation (10 ways, 5 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 1.6 Approximation, bounds, percentage error and estimation (10 ways, 6 types); 1.7 Amortization and annuities using technology (10 ways, 6 types); 4.7 Discrete random variables (10 ways, 6 types); 1.8 Solving linear systems and polynomial equations with technology (10 ways, 7 types); 3.2 2D and 3D trigonometry, sine rule, cosine rule and area (11 ways, 6 types); 5.2 Increasing and decreasing functions (11 ways, 6 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
 | 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4 | 5 | 10 | 11 | 13 | no |
 | 1.2 Arithmetic sequences and series | yes | no | 2 of 3 | 0, 1, 2, 3, 4, 5 | 6 | 12 | 14 | 18 | no |
-| 1.3 Geometric sequences and series | yes | no | 2 of 3 | 1, 2, 3, 4 | 7 | 12 | 12 | 18 | no |
+| 1.3 Geometric sequences and series | yes | no | 2 of 3 | 1, 2, 3, 4 | 8 | 13 | 13 | 18 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 12 | 12 | 11 | no |
 | 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | no | 1 of 5 | 0, 1, 2, 3, 4 | 6 | 10 | 11 | 9 | no |
 | 1.6 Approximation, bounds, percentage error and estimation | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 10 | 10 | 33 | no |
@@ -206,7 +206,7 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 3.6 Voronoi diagrams | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 16 | 18 | 16 | no |
 | 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 9 | 14 | 16 | 9 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 19 | no |
-| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 6 | 11 | 12 | 24 | no |
+| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 7 | 13 | 14 | 24 | no |
 | 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 12 | no |
 | 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 23 | 17 | no |
 | 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 7 | 14 | 17 | 32 | no |
@@ -224,11 +224,11 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 22 | no |
 | 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 16 | 18 | 15 | no |
 
-Generators per level: level 0: 16, level 1: 88, level 2: 144, level 3: 121, level 4: 140, level 5: 49.
+Generators per level: level 0: 16, level 1: 88, level 2: 146, level 3: 121, level 4: 141, level 5: 49.
 
 ## AI HL
 
-891 generators over 511 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
+894 generators over 513 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **78 of 78** subtopics; full tier for 15.
 
 **Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 10): 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations (6 ways, 2 types); 5.13 Kinematics problems (7 ways, 3 types); 1.15 Eigenvalues, eigenvectors and diagonalisation of 2 × 2 matrices (7 ways, 4 types); 3.11 Vector equation of a line (7 ways, 4 types); 4.14 Linear combinations of random variables and unbiased estimates (7 ways, 4 types); 5.14 Setting up differential equations and separating variables (7 ways, 4 types); 5.18 Second-order differential equations by Euler's method (7 ways, 5 types); 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types).
@@ -237,7 +237,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 |---|---|---|---|---|---|---|---|---|---|
 | 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4 | 5 | 10 | 11 | 2 | no |
 | 1.2 Arithmetic sequences and series | yes | no | 2 of 3 | 0, 1, 2, 3, 4, 5 | 6 | 12 | 14 | 11 | no |
-| 1.3 Geometric sequences and series | yes | no | 2 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 16 | no |
+| 1.3 Geometric sequences and series | yes | no | 2 of 3 | 1, 2, 3, 4 | 8 | 14 | 14 | 16 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 12 | 12 | 8 | no |
 | 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | no | 1 of 5 | 0, 1, 2, 3, 4 | 6 | 10 | 11 | 6 | no |
 | 1.6 Approximation, bounds, percentage error and estimation | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 10 | 10 | 15 | no |
@@ -278,7 +278,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 3.16 Graph algorithms: Eulerian and Hamiltonian routes, spanning trees, Chinese postman and travelling salesman | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 13 | 14 | 19 | no |
 | 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 9 | 14 | 16 | 10 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 8 | no |
-| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 6 | 11 | 12 | 16 | no |
+| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 7 | 13 | 14 | 16 | no |
 | 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 8 | 8 | 18 | no |
 | 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 23 | 13 | no |
 | 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 6 | 10 | 11 | 28 | no |
@@ -314,7 +314,7 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 18 | no |
 | 5.18 Second-order differential equations by Euler's method | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 9 | no |
 
-Generators per level: level 0: 17, level 1: 138, level 2: 242, level 3: 201, level 4: 236, level 5: 61.
+Generators per level: level 0: 17, level 1: 138, level 2: 244, level 3: 201, level 4: 237, level 5: 61.
 
 ## Bank parts not assigned to a question type
 
