@@ -18,12 +18,15 @@
     skills:level>=4?["SL2.6.factorised-form","SL2.6.vertex","SL2.7.inequality"]:["SL2.6.factorised-form","SL2.6.vertex"],
     unknown,representation:"graph",levels:[level],calculator:false,format:level===3?"mcq":"value",title,situationKey:"stage-archway-profiles",
     build({rng}){
-      const v=rng.int(3,10),r=rng.pick([2,3]),mag=rng.pick([1,2]),k=mag*r*r,lo=v-r,hi=v+r;
+      const v=rng.int(3,10);
+      // At the two width levels choose the usable half-width before the radius.
+      const targetHalfWidth=level>=4?rng.int(1,2):null;
+      const r=targetHalfWidth===2?3:rng.pick([2,3]),mag=rng.pick([1,2]),k=mag*r*r,lo=v-r,hi=v+r;
       const t=rng.pick([-1,1]),mid=k-mag*t*t;
       const graph={x:[lo-1,hi+1],y:[-2,k+2],xStep:1,yStep:1,compact:true,
         functions:[{fn:{type:"poly",coeffs:[k-mag*v*v,2*mag*v,-mag]},domain:[lo,hi]}],
         points:[{x:lo,y:0},{x:hi,y:0},{x:v,y:k}],alt:"A parabolic arch from ("+lo+", 0) to ("+hi+", 0), with vertex ("+v+", "+k+")."};
-      const d=rng.int(1,r-1),need=k-mag*d*d;
+      const d=targetHalfWidth??rng.int(1,r-1),need=k-mag*d*d;
       const crossL=P("Write down the coordinate "+M("x")+" where the arch meets the floor on the left.",1,ans.int(lo),"The left marked point is "+M(fmt.point(lo,0))+".");
       const crossR=P("Write down the coordinate "+M("x")+" where the arch meets the floor on the right.",1,ans.int(hi),"The right marked point is "+M(fmt.point(hi,0))+".");
       const vertex=P("Write down the maximum height shown on the graph.",1,ans.int(k),"The vertex is "+M(fmt.point(v,k))+".");
