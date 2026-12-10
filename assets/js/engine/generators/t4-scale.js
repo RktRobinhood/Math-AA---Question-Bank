@@ -154,13 +154,17 @@ return Q({A,B,u,v},`Two judges rank the entries with no ties. Judge B later swap
 ],{table});
   }}]);
   E.registerAll({ }, [{"home": "ai-sl", "type": "t4-scale-chi-decision-changed-level", "unknown": "chi-decision-changed-level", "representation": "table", "syllabus": ["4.11"], "levels": [4], "skills": ["AI-SL4.11.expected-frequencies", "AI-SL4.11.degrees-of-freedom", "AI-SL4.11.conclusion"], "format": "value", "calculator": true, "title": "A fixed p-value and two significance decisions", "source": "ai-sl-2026-may-tz3-p1-q03.c", build({rng}) {
-const a=rng.int(7,19),b=rng.int(5,18),c=rng.int(4,18),u=rng.int(6,19),v=rng.int(5,16),w=rng.int(6,18),
-  n=a+b+c+u+v+w,e=(a+b+c)*(a+u)/n,p=rng.int(12,48)/1000;
-const table=tb(["Route","Early","On time","Late"],[["North",N(a),N(b),N(c)],["South",N(u),N(v),N(w)]]);
-return Q({a,b,c,u,v,w,n,p},`A first survey is summarised below. In a separate follow-up survey, a test for independence gives a p-value of ${N(p)}.`,[
+const labels=rng.pick([["Early","Late"],["Early","On time","Late"],["Early","On time","Late","Very late"]]);
+const A=labels.map(()=>rng.int(12,26)), B=labels.map(()=>rng.int(12,26));
+const total=row=>row.reduce((x,y)=>x+y,0), n=total(A)+total(B), e=total(A)*(A[0]+B[0])/n, df=labels.length-1;
+const region=rng.int(0,2), p=(region===0?rng.int(2,8):region===1?rng.int(12,48):rng.int(55,95))/1000;
+const table=tb(["Route",...labels],[["North",...A.map(N)],["South",...B.map(N)]]);
+const decisions=["Reject the independence hypothesis at both significance levels.","Do not reject independence at the lower level; reject it at the higher level.","Do not reject the independence hypothesis at either significance level."];
+const comparisons=["The p-value is less than both significance levels.","The p-value is between the two significance levels.","The p-value is greater than both significance levels."];
+return Q({A,B,n,p},`A first survey is summarised below. In a separate follow-up survey, a test for independence gives a p-value of ${N(p)}.`,[
  P("Under independence for the first survey, find the expected count for North and Early.",2,ans.sf(e),[`Multiply the North and Early totals and divide by the grand total ${N(n)}. The expected count is $${sf(e)}$.`]),
- P("Find the degrees of freedom for the first survey.",1,ans.int(2),["Multiply one less than the row count by one less than the column count to obtain $2$."]),
- P("For the follow-up survey, explain the decisions at $1\\%$ and $5\\%$ significance.",3,ans.self("Do not reject independence at $1\\%$; reject it at $5\\%$ because the p-value is between the two cutoffs."),["A larger significance level makes the rejection condition easier to meet. Do not use the first survey's expected count for the follow-up decision."])
+ P("Find the degrees of freedom for the first survey.",1,ans.int(df),[`Multiply $(2-1)$ by $(${labels.length}-1)$ to obtain $${df}$.`]),
+ P("For the follow-up survey, explain the decisions at $1\\%$ and $5\\%$ significance.",3,ans.self(decisions[region]),[comparisons[region],"Compare the follow-up p-value separately with each significance level."])
 ],{table});
   }}]);
   E.registerAll({ }, [{"home": "ai-hl", "type": "t4-scale-merge-tail-df-cost", "unknown": "merge-tail-df-cost", "representation": "table", "syllabus": ["4.12"], "levels": [3], "skills": ["AI-AHL4.12.combine-categories", "AI-AHL4.12.reduce-df"], "format": "value", "calculator": false, "title": "Combine sparse categories and track the degrees of freedom", "source": "ai-hl-2024-nov-tz0-p3-q02.d(ii)", build({rng}) {

@@ -470,6 +470,21 @@ if (!ONLY) {
     }
   });
 
+  test("chi independence varies table dimensions and both significance decisions", () => {
+    const generator = "t4-scale-chi-decision-changed-level/chi-decision-changed-level/table";
+    for (const course of ["ai-sl","ai-hl"]) {
+      const decisions = new Set(), combinations = new Set();
+      for(let seed=1;seed<=384;seed++){
+        const q=E.make({course,generator,level:4,seed}), p=q.params.p;
+        const key=q.parts[2].answer.display;
+        decisions.add(key);
+        combinations.add(q.parts[1].answer.value+"/"+key);
+        assert(key.includes(p<.01?"at both":p<.05?"at the lower level; reject":"at either"),"wrong follow-up conclusion");
+      }
+      assert(decisions.size===3 && combinations.size===9,course+" lost decision variety");
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
