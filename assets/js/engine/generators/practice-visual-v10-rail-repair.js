@@ -40,21 +40,36 @@
       return {graph:figure(2),params:s.params,stem:s.stem,parts:[
         P("Find the degree of junction "+letters[s.v]+".",2,ans.int(n),"Count the existing links that touch this junction.")
       ]};}});
+  const joinByEnds=[
+    [[1,4]],
+    [[0,4],[2,4],[1,3],[1,5]],
+    edges2
+  ];
   register({...core,unknown:"join-two-rows-with-one-link",title:"Rail repair: join two separate rows",levels:[2],calculator:false,
-    build({rng}){const s=setup(rng),ed=edges2[s.e];return {graph:figure(2),params:s.params,stem:s.stem+" Add a link from "+name(ed)+".",parts:[
-      P("After the new link is added, how many junctions have degree one?",2,ans.int(2),
-        "The new link raises the degree of each of its two endpoints by one. The two unused endpoints still have degree one."),
-      P("After the new link is added, how many junctions can be reached starting at A, including A?",2,ans.int(6),
-        "The new link connects the two rows. Starting in either row, you can now reach all the junctions.")
-    ]};}});
+    build({rng}){const s=setup(rng),ed=rng.pick(rng.pick(joinByEnds)), endpoint=([0,2,3,5].includes(ed[0])?1:0)+([0,2,3,5].includes(ed[1])?1:0), remaining=4-endpoint;
+      return {graph:figure(2),params:{...s.params,joined:ed},stem:s.stem+" Add a link from "+name(ed)+".",parts:[
+        P("After the new link is added, how many junctions have degree one?",2,ans.int(remaining),
+          "Before the new link, the four ends have degree one. The two middle junctions already have degree two.",
+          N(endpoint)+" of the new link's endpoints were among the four ends. They no longer have degree one.",
+          M("4-"+endpoint+"="+remaining)+" junctions still have degree one."),
+        P("After the new link is added, how many junctions can be reached starting at A, including A?",2,ans.int(6),
+          "The new link connects the two rows. Starting in either row, you can now reach all the junctions.")
+      ]};}});
   register({...core,unknown:"enumerate-two-row-repairs",title:"Rail repair: enumerate ways to satisfy the degree rule",levels:[3],calculator:false,
-    build({rng}){const s=setup(rng),ed=edges2[s.e];return {graph:figure(2),params:s.params,stem:s.stem+s.rule,parts:[
-      P("How many different sets of new links can make a valid repair?",3,ans.int(2),
-        "The middle junctions already have degree two. Each endpoint needs one additional link.",
-        "A can connect to either of the two ends of the other row, and its choice fixes the remaining connection."),
-      P("If a new link from "+name(ed)+" is unavailable, how many valid sets remain?",2,ans.int(1),
-        "Exactly one matching uses the unavailable link. The other repair remains possible.")
-    ]};}});
+    build({rng}){const s=setup(rng),condition=rng.int(0,2),initial=condition===0?null:rng.pick(edges2);
+      const uses=(pair,edge)=>pair.some(e=>e===edge);
+      const first=initial?s.repair2.filter(pair=>!uses(pair,initial)):s.repair2;
+      const second=rng.pick(edges2.filter(edge=>edge!==initial&&(!initial||first.some(pair=>uses(pair,edge))===(condition===2))));
+      const after=first.filter(pair=>!uses(pair,second));
+      const matchText=pair=>pair.map(name).join(" and ");
+      return {graph:figure(2),params:{...s.params,closedFirst:initial,closedSecond:second},stem:s.stem+s.rule+(initial?" The new link "+name(initial)+" is unavailable.":""),parts:[
+        P("How many different sets of new links can make a valid repair?",3,ans.int(first.length),
+          "The middle junctions already have degree two. Each endpoint needs one additional link.",
+          "Before checking availability, the two possible sets are "+s.repair2.map(matchText).join("; or ")+".",
+          initial?"The unavailable link rules out one set, leaving "+matchText(first[0])+".":"Both sets are available."),
+        P("If the new link "+name(second)+(initial?" also":"")+" becomes unavailable, how many valid sets remain?",2,ans.int(after.length),
+          after.length?"The set "+matchText(after[0])+" uses no unavailable link.":"The last available set uses the newly unavailable link. No valid set remains.")
+      ]};}});
   register({...core,niceOk:true,unknown:"compare-the-cost-of-two-repairs",title:"Rail repair: choose between the two matching patterns",levels:[4],calculator:true,
     build({rng}){const s=setup(rng),a=s.value(s.repair2[0]),b=s.value(s.repair2[1]);return {
       graph:figure(2),table:s.table(2),params:s.params,stem:s.stem+s.rule+" The table gives the only available new links and their costs.",parts:[
