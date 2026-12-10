@@ -29,6 +29,8 @@
       const findK=P("Write down the value of "+M("k")+".",1,ans.int(k),"The horizontal asymptote is "+yline(k)+".");
       const findA=P("Find the value of "+M("a")+".",level===2?1:2,ans.int(a),
         "Read the marked point "+M(fmt.point(x0,y0))+" and substitute into the model.",
+        M(y0+"="+k+"+\\dfrac{a}{"+(x0-h)+"}")+".",
+        M(y0+"-"+k+"=\\dfrac{a}{"+(x0-h)+"}")+".",
         M("a="+fmt.paren(y0-k)+fmt.paren(x0-h)+"="+a)+".");
       const noContext="The graph of "+M("f(x)=k+\\dfrac{a}{x-h}")+" is shown. Both dashed asymptotes and the marked point can be read exactly from the grid.";
       const stem=level===4?noContext+" A controller uses the branch to the right of the vertical asymptote. It can choose only whole-number settings. Its output must be less than "+M("k+\\dfrac{a}{"+fmt.num(t)+"}")+".":noContext;
@@ -38,7 +40,9 @@
         "Choose the first whole number strictly above "+F(h+t)+": "+F(h+span+1)+"."):
         P("Find the "+M("x")+"-intercept. Give its "+M("x")+"-coordinate as an exact number.",3,ans.frac(h*k-a,k),
           M("f(x)="+formula(a,h,k))+".","For an intercept solve "+M("f(x)=0")+".",
-          M("x="+h+"-\\dfrac{"+a+"}{"+k+"}="+fmt.frac(h*k-a,k))+".");
+          M("\\dfrac{"+a+"}{"+shifted(h)+"}="+(-k))+".",
+          M(shifted(h)+"=-\\dfrac{"+a+"}{"+k+"}")+".",
+          M("x="+fmt.num(h)+"-\\dfrac{"+a+"}{"+k+"}="+fmt.frac(h*k-a,k))+".");
       return {params:{h,k,a,d,x0,y0,t,target},stem,graph:lowGraph(a,h,k,x0),parts:level===1?[findH,findK]:level===2?[findH,findK,findA]:[findH,findK,findA,last]};
     }
   });
