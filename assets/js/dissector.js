@@ -233,26 +233,67 @@
       g.parts.map(p => h('div', { class: 'dx-ex-part' }, lettered ? h('b', { text: `(${p.label})` }) : null, mx(p.prompt, 'span'), h('span', { class: 'mono dx-ex-marks', text: `[${p.marks}]` }))));
   }
 
+  // Where each part really starts on a page. The archive anchors a part at the line that carries its
+  // label, but the part also owns the lines between the previous part's marks line and that label:
+  // its "(b)" heading and any lead-in text. The previous part's marks line is found by its "[n]" in
+  // the right margin, and the part starts on the first blank row under it.
+  const TOPS = new Map();
+  function partTops(img, q, im) {
+    if (TOPS.has(img.src)) return TOPS.get(img.src);
+    const tops = {};
+    try {
+      const W = img.naturalWidth, H = img.naturalHeight;
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      const mw = Math.ceil(W * 0.05);
+      const margin = g.getImageData(Math.floor(W * 0.935), 0, mw, H).data, all = g.getImageData(0, 0, W, H).data;
+      const ink = (data, w, y) => { for (let x = 0, n = y * w * 4; x < w; x++, n += 4) if (data[n] * 0.299 + data[n + 1] * 0.587 + data[n + 2] * 0.114 < 140) return true; return false; };
+      q.parts.forEach((p, k) => {
+        const prev = k ? q.parts[k - 1].anchor : null;
+        if (!prev || !p.anchor || p.anchor.image !== im) return;
+        const y = Math.floor(p.anchor.y * H), lo = prev.image === im ? Math.floor(prev.y * H) : 0;
+        let r = -1;
+        for (let row = y - 3; row >= lo; row--) if (ink(margin, mw, row)) { r = row; break; }
+        if (r < 0) { if (prev.image !== im) tops[k] = 0; return; }
+        while (r < y && ink(all, W, r)) r++;
+        tops[k] = r / H;
+      });
+    } catch (e) { /* the archive's own anchors are used instead */ }
+    TOPS.set(img.src, tops);
+    return tops;
+  }
+
   function paper(q, partIndex) {
-    const marks = partIndex === null ? [] : D.regions(q, partIndex);
     const pct = x => `${+(x * 100).toFixed(2)}%`;
-    // The printed working space after the question's end is cut off: there is nothing to write here.
-    // The archive puts a question's end on the top rule of that space, so the cut sits just above it.
     // While a question is being worked through, it is shown only as far as the part the student
     // is on: the setup and part (a) first, then each later part as it is reached.
-    const next = partIndex === null ? null : q.parts[partIndex + 1];
-    const end = next && next.anchor ? { image: next.anchor.image, y: Math.max(next.anchor.y, 0.001) }
-      : q.end && q.end.y > 0 ? { image: q.end.image, y: Math.max(q.end.y - 0.003, 0.001), space: true } : null;
-    const images = end ? q.images.slice(0, end.image + 1) : q.images;
-    return h('div', { class: 'real-q dx-paper' }, images.map((src, im) => {
+    const part = partIndex === null ? null : q.parts[partIndex];
+    const next = part ? q.parts[partIndex + 1] : null;
+    const until = next && next.anchor ? next.anchor.image : q.end && q.end.y > 0 ? q.end.image : q.images.length - 1;
+    return h('div', { class: 'real-q dx-paper' }, q.images.slice(0, until + 1).map((src, im) => {
       const page = h('div', { class: 'qpage' });
       const img = h('img', { src: base + src, alt: `Exam question, page ${im + 1}`, loading: im ? 'lazy' : null });
-      if (end && im === end.image && end.y < 1) {
-        const crop = () => { if (img.naturalWidth && (!end.space || (1 - q.end.y) * img.naturalHeight > 0.04 * img.naturalWidth)) { page.style.aspectRatio = `${img.naturalWidth} / ${Math.max(1, Math.round(img.naturalHeight * end.y))}`; page.classList.add('dx-cropped'); } };
-        img.addEventListener('load', crop); crop();
-      }
-      // The marks are placed against the whole printed page, so they sit in a layer of its full height.
-      page.append(h('div', { class: 'dx-page-full' }, img, ...marks.filter(g => g.image === im).map(g => h('span', { class: 'region on', style: `top:${pct(g.y0)};height:${pct(g.y1 - g.y0)}` }))));
+      const full = h('div', { class: 'dx-page-full' }, img);
+      const layout = () => {
+        if (!img.naturalWidth) return;
+        const W = img.naturalWidth, H = img.naturalHeight, tops = partTops(img, q, im);
+        // Where the page stops: at the next part while working through, otherwise just above the
+        // printed working space under the question. A tightly cut image has none and is left whole.
+        let stop = 1;
+        if (next && next.anchor) { if (next.anchor.image === im) stop = tops[partIndex + 1] !== undefined ? tops[partIndex + 1] + 0.003 : Math.max(next.anchor.y - 0.012, 0); }
+        else if (q.end && q.end.y > 0 && q.end.image === im && (1 - q.end.y) * H > 0.04 * W) stop = Math.max(q.end.y - 0.003, 0.001);
+        page.hidden = stop < 0.01;
+        if (stop < 1) { page.style.aspectRatio = `${W} / ${Math.max(1, Math.round(H * stop))}`; page.classList.add('dx-cropped'); }
+        // The part being asked about is marked, from its first line to its last.
+        full.querySelectorAll('.region').forEach(x => x.remove());
+        if (part && part.anchor && im >= part.anchor.image) {
+          const y0 = im > part.anchor.image ? 0 : Math.max((tops[partIndex] !== undefined ? tops[partIndex] : part.anchor.y) - 0.002, 0);
+          const y1 = stop < 1 ? stop : q.end && q.end.image === im ? q.end.y : 1;
+          if (y1 > y0) full.append(h('span', { class: 'region on', style: `top:${pct(y0)};height:${pct(y1 - y0)}` }));
+        }
+      };
+      img.addEventListener('load', () => { layout(); if (im === (part && part.anchor ? part.anchor.image : -1)) focusPart(); }); layout();
+      page.append(full);
       return page;
     }));
   }
