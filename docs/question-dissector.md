@@ -14,9 +14,12 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 | --- | --- | --- |
 | 1 Topic | Quick-fire | The topic of the question's opening, from the topics ticked as learned |
 | 2 Syllabus statement | Quick-fire | The topic, then the statement the question opens with, against three near neighbours |
-| 3 Skill | Dissection | The topic once; then for every part in printed order its statement and the skill it assesses. A part with several skills asks for all of them |
+| 3 Skill | Dissection | The topic once; then for each part asked about, in printed order, its statement and the skill it assesses; then what a signal word printed in the part tells you; then, for a part worth 4 marks or more, the plan |
 | 4 Start-point | Dissection | As depth 3; then, where the part has a start-point, the rule it calls for and what the part must give for that rule to fit |
 
+- **Signal words.** The opening and a part of any size are asked what their wording tells you: "Part (b) says “given that”. What does that tell you?" A 1-mark part can need as much decoding as a long one. See [Signal words](#signal-words).
+- **Big parts.** A part worth 4 marks or more is where a student who cannot see the end writes nothing. In a dissection the student chooses which parts are asked about: "Every part", the default, or "Big parts only (4+ marks)". With big parts only, an exam question is used only if it has such a part, the smaller parts are shown on the page but not asked about, and the part markers show them dashed. Quick-fire and generated exercises are unaffected.
+- **The plan.** For a part worth 4 marks or more, after the skill, the student is asked "What is the plan?" and picks the part's own plan from three. After the answer the plan is shown in chunks, in order, with the part's marks and a reminder that method marks are given for starting. See [The plan of a big part](#the-plan-of-a-big-part).
 - **No repeats.** The topic is asked once per question. A part's statement is asked only when it differs from the statements already asked in that question. A step is left out when the learned selection gives nothing to tell apart (one topic ticked, so no topic step).
 - **Start at.** A student who no longer needs the first steps can start the drill-down at the statement or at the skill. It is their choice in the left panel, like the depth; nothing decides it for them.
 - **Part by part.** A real exam question is revealed as it is worked through: the setup and part (a) first, then each later part when the student reaches it. The part being asked about is marked on the question, and a row of part markers on the card shows which parts are done, current and still to come. The whole question is shown again in the summary.
@@ -29,6 +32,17 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 - **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
 - **Two sources, always labelled.** Real exam questions, shown as printed with the working space under the question cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
 
+## Student wording
+
+The choices are worded the way a student or teacher talks in class, not the way the syllabus is written: "Compound interest and depreciation" for "Financial applications of geometric sequences and series", "Arithmetic series: find the sum of n terms" for "Find the sum of a finite arithmetic series". The wording follows a teacher's AI SL skills checklist (December 2026) and is kept in one file, `data/student-wording.json`:
+
+- **Every syllabus statement** has a short title of at most 46 characters, so an option is never a syllabus title cut off mid-phrase. The same title is used in the learned list in the left panel.
+- **A skill** is reworded only where its catalogue name is long or leans on notation, as a short chunk a student takes in at a glance ("Cosine rule: find a side", "Binomial: find n or p"), not a sentence. Every skill offered, reworded or not, is at most 44 characters.
+- **The syllabus title is not hidden.** After an answer and in the summary, each statement shows its student title with "In the syllabus: …" underneath, so the student learns to match the two. The exam archive, Practice and the syllabus pages keep the syllabus titles and catalogue skill names.
+- A wrong skill option never reads the same as a skill the part carries.
+
+`scripts/build.mjs` checks the limits, that every statement has a title, that no two statements in a course share one, and that no two skills under a statement read the same. **The wording was written for this Alpha from the teacher's list and has not been reviewed line by line by a teacher.** The start-point labels and the Calculator Skills lesson titles are unchanged.
+
 ## What it must never do
 
 Checked by `scripts/check-dissector.mjs` and to be checked through the page on review:
@@ -37,6 +51,8 @@ Checked by `scripts/check-dissector.mjs` and to be checked through the page on r
 - No Scratchpad, calculator, Watch player or Practice formula panel.
 - No Calculator Skills step in quick-fire or where a calculator is not allowed, and no link to a lesson from a real exam question: the lesson is named, and the student finds it in the banner ([ADR-0003](adr/0003-reuse-watch-for-contextual-practice-help.md) keeps lesson shortcuts off real exam questions). A generated exercise links to the lesson page.
 - No value from a question inside a start-point: each condition is a general statement about the rule.
+- No plan step on a part worth fewer than 4 marks or on a generated exercise, and no wrong plan that shares a skill with the part.
+- No signal step in quick-fire, and no signal whose quoted words are not in the text read from that part or opening. The OCR text is not displayed.
 - A generated exercise is never called a question or an exam question, and an exam question never loses its origin.
 
 ## Start-points
@@ -71,7 +87,7 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 ## How it is built
 
 - `dissect.html`, `assets/js/dissector.js` (the page) and `assets/js/dissector-core.js` (the rules, no DOM, used by the checks).
-- Exam questions come from the data bundle (`assets/js/data.js`). Statements are matched by permanent id, so a question shared by SL and HL is read in the codes of the course being studied.
+- Exam questions come from the data bundle (`assets/js/data.js`), which also carries the student wording as `plain` on a statement and on a reworded skill. Statements are matched by permanent id, so a question shared by SL and HL is read in the codes of the course being studied.
 - The Practice engine is loaded only when generated exercises are wanted. Its script list is read from `practice.html`, which the build already writes, so there is no second list to maintain.
 - The banner entry is in `assets/js/shell.js`. Adding a seventh section meant the header compacts on every page the way pages with the dice already did, and the Alpha and Beta badges now sit under their labels.
 
@@ -80,16 +96,38 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 1. **Review of start-point conditions** by a teacher, and which further groups to add (arc and sector, probability rules, logarithm laws).
 2. **Near-neighbour lists.** Wrong options are chosen by closeness in the syllabus, not by a reviewed list of what students actually confuse.
 3. **Learned selection and Practice scope** are separate. Whether the Dissector should offer to copy the Practice scope, or read Practice progress to suggest what counts as learned.
-4. **After an answer** the student sees the correct tags only. A line on what in the wording signals them would have to be written and reviewed per part.
-5. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
-6. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
-7. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
+4. **Review of the student wording** by teachers, course by course; the HL statements were worded without a teacher's list to follow.
+5. **After an answer** the student sees the correct tags only. A line on what in the wording signals them would have to be written and reviewed per part.
+6. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
+7. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
+8. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
+
+## Signal words
+
+A signal is wording in a question that tells the student something before any mathematics is done. The step quotes the words from the question and asks what they mean: "Part (b) says “hence”. What does that tell you?" or "The opening says “normally distributed”. What does that tell you?"
+
+- **Where the words come from.** `scripts/ocr-questions.mjs` reads every exam question image with Tesseract into `data/question-text.json`: the opening (the text before the first part) and each part's own text, split with the part anchors the archive already holds. The build then looks for each signal in that text and stores only the signal and the words matched in the bundle. The text itself is not shipped and is never shown in place of the image.
+- **Two kinds of signal**, 46 in all, in `SIGNALS` in `assets/js/dissector-core.js`. A signal tied to skills ("given that" for conditional probability, "two equal roots" for the discriminant, "increases by 3 % each year" for a geometric sequence) counts only where one of those skills is tagged, so "given that f(1) = 3" is not read as conditional probability. A command term ("hence", "show that", "write down", "exact", "values of", "in terms of", "sketch", "justify") counts wherever it is printed.
+- **Asked** in a dissection only. Up to two skill signals from the opening come before the first part's skill; then one signal per part after its skill, a skill's signal before a command term; no signal twice in a question. Wrong options are the meanings of other signals not printed there: command terms against command terms, skill signals against signals from the learned selection, the part's topic first.
+- **Reach.** About four in five exam questions in each course have at least one signal step (322 of 396 in AA SL). "Write down", "show that" and "hence" are by far the most common.
+- **Limits.** OCR reads words well and mathematics badly, so signals are words only, and a word the OCR misread is a signal missed. The text has not been proofread, and a line can land in the neighbouring part when a part's anchor is off. After the answer the page says the text was read by machine and to check it against the page. The list of signals and their explanations have not been reviewed by a teacher. Generated exercises have no signal step yet.
+- **Decision record 0007** is unchanged by this: a signal quotes words already printed on the page beside it and says what they mean in general.
+
+## The plan of a big part
+
+The plan is the part's method line from the reviewed per-part tags (`skill` in `data/tags*.json`), for example "Find the third angle by angle sum, then apply the sine rule for the diagonal". It is the line the archive prints for the part under "Question breakdown". It is not taken from the markscheme images, which the page still never loads.
+
+- **Options.** The part's own line against two lines from other big parts inside the learned selection. A wrong plan shares no skill with the part, so it is never a second right answer; the nearest are preferred (same statement, then same topic). A line longer than 150 characters is not offered, so 51 of 1,732 big parts have no plan step.
+- **After the answer.** The line is split into chunks where it says "then" or has a semicolon, and shown as a numbered list. The split is by wording only; most lines stay as one chunk.
+- **Limits.** The lines were written to describe a part, not to be answer options. Some repeat an expression from the question ("Solve cos(x/2 + pi/3) = 1/sqrt2 …"), which makes the right option easy to spot. None has been reviewed for this use. A line does not say what in the question's wording points to the method: that would need a reviewed clue per part, which the data does not have (the start-point's "why" step covers it only for triangle trigonometry, sequences and differentiation rules).
+
+This is the change to [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) that the next section said would be needed, made with the tags' method line instead of the markscheme.
 
 ## Examiner wording at the start-point
 
 The two start-point steps are worded the way a markscheme words a method mark. The rule step asks which rule the part has a method mark for attempting; after the answer the student sees the general markscheme wording for that mark ("attempt to use the cosine rule", M1) and that the mark is for choosing and setting up the rule. The match step asks what in the part tells you to use that rule.
 
-This wording is general: it is the same for every question and comes from how markschemes phrase method marks. No question's own markscheme is opened, quoted or summarised, so [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) is unchanged. The step does not claim the rule is the *first* mark in the part: the tags say a rule is used, not where in the markscheme it comes. Saying what each part's markscheme credits first would need a reviewed line per part taken from its markscheme, and a change to 0007.
+This wording is general: it is the same for every question and comes from how markschemes phrase method marks. No question's own markscheme is opened, quoted or summarised, so [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) is unchanged. The step does not claim the rule is the *first* mark in the part: the tags say a rule is used, not where in the markscheme it comes. Saying what each part's markscheme credits first would need a reviewed line per part taken from its markscheme. The plan step does not do that: it uses the tags' method line.
 
 ## Marking the part
 
@@ -97,7 +135,7 @@ A part is marked from the first blank row under the previous part's marks line t
 
 ## Rapid fire
 
-Every step is one quick choice. Prompts are a few words ("Which topic?", "Which rule earns the method mark?", "Why the cosine rule?"), a step offers three options at most (the topic step offers the learned topics), long syllabus titles are cut at a word, and the reasons in the match step are short phrases; the full sentence is shown after the answer. A part with several skills is asked "which of these is a skill here?" with one of its skills against two it does not carry, instead of "pick all". In quick-fire a right answer moves on by itself; a wrong one waits to be read. `scripts/check-dissector.mjs` holds these limits.
+Every step is one quick choice. Prompts are a few words ("Which topic?", "Which part of the syllabus?", "Which rule earns the method mark?", "Why the cosine rule?"), a step offers three options at most (the topic step offers the learned topics), statements and skills are offered in student wording, and the reasons in the match step are short phrases; the full sentence is shown after the answer. A part with several skills is asked "which of these is a skill here?" with one of its skills against two it does not carry, instead of "pick all". In quick-fire a right answer moves on by itself; a wrong one waits to be read. `scripts/check-dissector.mjs` holds these limits.
 
 ## Markscheme readings
 
@@ -109,7 +147,7 @@ The readings were made by automated reading of the markscheme images, not by a t
 
 ## Walk-through (the default)
 
-The walk-through asks one quick question per part, in printed order, at the student's level: the syllabus statement until the student recognises it (Practice rank 3 for that statement), then the rule that starts the part, or its skill where the part has no start-point. After a rule step the student sees what that part's markscheme credits first. It favours questions where the student is ready for the rule step. The numbered depths remain for a fixed drill.
+The walk-through asks one quick question per part, in printed order, at the student's level: the syllabus statement until the student recognises it (Practice rank 3 for that statement), then the rule that starts the part, or its skill where the part has no start-point. After a rule step the student sees what that part's markscheme credits first. It favours questions where the student is ready for the rule step. The numbered depths remain for a fixed drill. Around that one question, the walk-through also asks what a signal word printed in the opening or the part tells you and, for a part worth 4 marks or more, the plan; the focus options below ask neither.
 
 It is not a walk through the whole solution: the readings hold only the first credited step of a part, and only for parts with a start-point. A step-by-step outline of each part would need the full markscheme process read per part and a change to decision records 0001 and 0007.
 
