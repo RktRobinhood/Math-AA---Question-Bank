@@ -29,13 +29,20 @@
         2,ans.sf(p,3),"Use the normal distribution for that track. A smaller time qualifies, so take the area to the left of the setting.");
       let parts, summary=stem,min=ma-sa,cap=0;
       if(level===2)parts=[chance(time,pa(time),"A"),P("Find the probability that a lap on track A fails to qualify. Give your answer to three significant figures.",1,ans.sf(1-pa(time),3),"Subtract the qualifying probability from one.")];
+      let z0=null,z1=null;
       if(level===3){
-        summary+=" For the standard Normal variable "+M("Z")+", use "+M("\\mathrm{P}(Z\\le 0.5)\\approx 0.691")+ " and "+M("\\mathrm{P}(Z\\le 1)\\approx 0.841")+".";
-        parts=[P("For track A, the timer is set to "+F(ma+sa)+" seconds. Find the corresponding standard Normal score.",2,ans.int(1),
+        const given=[[-1,.159],[-.5,.309],[.5,.691],[1,.841]];
+        const first=r.int(0,given.length-1), next=(first+r.int(1,given.length-1))%given.length;
+        const [start,p0]=given[first], [target,p1]=given[next];
+        z0=start;z1=target;
+        summary+=" Use these approximate left-tail probabilities for the standard normal variable "+M("Z")+": "+
+          given.map(([z,p])=>M("\\mathrm{P}(Z\\le "+z+")\\approx "+p)).join(", ")+".";
+        const setting=ma+sa*start;
+        parts=[P("For track A, the timer is set to "+F(setting)+" seconds. Find the corresponding standard normal score.",2,ans.frac(2*start,2),
           "Subtract the mean time from the timer setting and divide by the standard deviation."),
-          P("Use the approximate Normal probabilities supplied above to find the qualifying probability for track A at that setting.",1,ans.exact(.841,"0.841"),"Use the probability to the left of the standard score."),
-          P("Find a stricter timer setting for track A so that approximately "+M("69.1\\%")+" of laps qualify. Give your answer in seconds.",2,ans.frac(2*ma+sa,2),
-            "Use the given standard score of "+F(.5)+". Multiply it by the standard deviation, then add the mean.")];
+          P("Use the approximate normal probabilities supplied above to find the qualifying probability for track A at that setting.",1,ans.exact(p0,fmt.num(p0)),"Use the probability to the left of the standard score."),
+          P("Find a "+(target<start?"stricter":"more generous")+" timer setting for track A so that approximately "+M(fmt.num(100*p1)+"\\%")+" of laps qualify. Give your answer in seconds.",2,ans.frac(2*ma+2*sa*target,2),
+            "Use the supplied standard score of "+F(target)+". Multiply it by the standard deviation, then add the mean.")];
       }
       if(level===4)parts=[chance(time,pa(time),"A"),chance(time,pb(time),"B"),
         P("With that same setting, find the probability that at least one of the two tracks qualifies. Give your answer to three significant figures.",
@@ -51,7 +58,7 @@
             3,ans.self(both(min)<=cap/100?"Yes. The smallest setting meeting the first requirement also meets the second.":"No. The smallest setting meeting the first requirement already exceeds the second cap; raising the timer only makes both laps more likely to qualify."),
             "A larger timer increases each track's qualifying probability and therefore also increases the chance that both qualify.")];
       }
-      return {stem:summary,table,parts,params:{ma,mb,sa,sb,time,pct,min,cap}};
+      return {stem:summary,table,parts,params:{ma,mb,sa,sb,time,pct,min,cap,...(level===3?{z0,z1}:{})}};
     }
   });
 })(typeof window==="undefined"?globalThis:window);

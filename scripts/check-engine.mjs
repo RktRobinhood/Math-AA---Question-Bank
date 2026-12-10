@@ -459,6 +459,17 @@ if (!ONLY) {
     }
   });
 
+  test("normal timer questions vary scores, probabilities and timer direction", () => {
+    const generator = "t4-next20-ghost-trial/set-one-track-cutoff/table";
+    for (const course of ["ai-sl","ai-hl"]) {
+      const questions=Array.from({length:384},(_,i)=>E.make({course,generator,level:3,seed:i+1}));
+      const sets=new Set(questions.map(q=>q.parts.map(p=>p.answer.value).join("/")));
+      assert(sets.size>=120 && new Set(questions.map(q=>q.parts[0].answer.value)).size===4 &&
+        new Set(questions.map(q=>q.parts[1].answer.value)).size===4 &&
+        new Set(questions.map(q=>Math.sign(q.params.z1-q.params.z0))).size===2,course+" lost substantive answer variation");
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
