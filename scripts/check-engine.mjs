@@ -417,6 +417,29 @@ if (!ONLY) {
     assert(tuples.size===30 && positions.every(n=>n>=195&&n<=325), "domino repairs lost answer or position variety");
   });
 
+  test("Challenge discriminants include zero roots that must be excluded", () => {
+    const generator = "fn-midterm-parameter-parabolas/count-positive-intersections/equation";
+    const zeroSettings=new Set(), counts=new Set();
+    let boundaryCases=0;
+    for(let seed=1;seed<=768;seed++){
+      const q=E.make({course:"aa-sl",generator,level:5,seed});
+      const {m,s,n,c0}=q.params, a=q.parts[3];
+      let total=0, zero=0;
+      for(let k=-n;k<=n+m+s;k++){
+        const c=2*m*k+c0, d=k*k-c;
+        if(d>0&&k-Math.sqrt(d)>0)total++;
+        if(d>0&&c===0&&k>0){zero++;zeroSettings.add(k);}
+      }
+      assert(a.answer.value===total,"positive-root count differs from the actual roots");
+      if(zero){
+        boundaryCases++;
+        assert(!E.mark(q,"d",total+zero).correct && a.working.some(line=>line.includes("One root is zero")),"zero-root case is not explicitly excluded");
+      }
+      counts.add(total);
+    }
+    assert(boundaryCases>=190&&boundaryCases<=320&&zeroSettings.size===2&&counts.size===7,"insufficient zero-root boundary or answer variety");
+  });
+
   test("rail drills cover all designed visible cases and answer outcomes", () => {
     const type = "t3-v10-rail-network-repair";
     for (const [level, unknown, caseCount, outcomes] of [

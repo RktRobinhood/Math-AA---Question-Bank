@@ -67,8 +67,10 @@
     }
   });
 
-  function discCase(rng){
-    const m=rng.int(2,7),s=rng.int(2,6),n=rng.int(8,13),lo=m-s,hi=m+s;
+  function discCase(rng,level){
+    let m=rng.int(2,7),s=rng.int(2,6);
+    if(level===5&&rng.int(0,2)===0){[m,s]=rng.pick([[8,4],[9,3]]);}
+    const n=rng.int(8,13),lo=m-s,hi=m+s;
     const A=rng.pick([1,2,3]),B=rng.pick([1,2]),k=rng.int(-4,8);
     const c0=s*s-m*m;
     return {m,s,n,lo,hi,A,B,k,c0};
@@ -85,7 +87,7 @@
     skills:["SL2.7.discriminant","SL2.7.discriminant-parameter"],unknown,representation:"equation",levels:[level],
     calculator:false,format:"value",title,situationKey:"parabola-setting-contact",
     build({rng}){
-      const {m,s,n,lo,hi,A,B,k,c0}=discCase(rng);
+      const {m,s,n,lo,hi,A,B,k,c0}=discCase(rng,level);
       const C=fmt.lin(2*m,c0,"k"), bc=fmt.lin(-2,B,"k"), cc=fmt.lin(2*m,c0+A,"k");
       const numeralC=2*m*k+c0, D=4*((k-m)**2-s*s);
       const stem="For a real setting "+M("k")+", consider the equation "+M("x^2-2kx+"+("(" + C + ")")+"=0")+".";
@@ -109,7 +111,7 @@
           "The discriminant must be zero or negative, so "+M(lo+"\\le k\\le "+hi)+".",
           "Counting both ends gives "+F(hi-lo+1)+" settings.")];
       if(level===5){
-        const lower=Math.floor(-c0/(2*m))+1, positive=[];
+        const zeroAt=-c0/(2*m),lower=Math.floor(zeroAt)+1,positive=[];
         for(let i=-n;i<=n+hi;i++)if(i<lo||i>hi)if(i>0&&i>=lower)positive.push(i);
         const count=positive.length;
         const intersection=P("The parabola "+M("y=x^2+"+("(" + bc + ")")+"x+"+("(" + cc + ")"))+" is compared with the line "+M("y="+fmt.lin(B,A))+". Set their outputs equal. What is the coefficient of "+M("x")+" when the line's terms have been moved to the left-hand side and "+M("k="+k)+"?",1,ans.int(-2*k),
@@ -121,6 +123,7 @@
             factor,"Two distinct real roots require "+M("k<"+lo+"\\quad\\text{or}\\quad k>"+hi)+".",
             "For an upward-opening parabola with two roots, both roots are positive exactly when its vertex is to the right of zero and its value at zero is positive. The vertex is at "+M("x=k")+" and its value at zero is "+M(C)+".",
             "The vertex and intercept tests both hold when "+M("k\\ge "+Math.max(1,lower))+" for these integer settings.",
+            ...(Number.isInteger(zeroAt)&&zeroAt>0&&(zeroAt<lo||zeroAt>hi)?["At "+M("k="+zeroAt)+", the constant term is zero. One root is zero, so that setting is excluded."]:[]),
             "Count the integers satisfying both tests and the stated bounds: "+F(count)+".")];
       }
       return {params:{m,s,n,A,B,k,c0},stem:stem2,parts};
