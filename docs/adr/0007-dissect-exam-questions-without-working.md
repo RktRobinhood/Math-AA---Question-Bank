@@ -1,0 +1,7 @@
+# 0007 · Dissect real exam questions without working them
+
+Status: Proposed
+
+Students often reach for the wrong part of the syllabus (right-triangle ratios on a triangle with no right angle) because real exam wording disguises what is being asked, so recognition has to be practised on real exam questions rather than on generated exercises or purpose-written prompts. The Question Dissector therefore shows an archived exam question and asks the student to name its topic, syllabus statement, skill and start-point, checked against the reviewed per-part tags. This sits beside [ADR-0001](0001-keep-exam-archive-separate.md) rather than amending it: the line is that dissection may name a method or formula and match what the part gives to what that method needs, but never substitutes a value, shows a line of working, reveals an answer, or opens the markscheme, a calculator or a lesson on the question. The stricter alternative (generated exercises only) avoided the question entirely but lost the real wording; the looser one (formula with the question's values placed in it) is the first line of the markscheme and would have required changing 0001. A surprising consequence: a formula from the Practice reference registry may appear as an answer option about an exam question, even though the Practice formula panel itself is still never shown on one.
+
+Evidence: [need and scope](../question-dissector.md), [per-part tags](../../data/tags.json), [Practice reference registry](../../assets/js/practice-formulas.js) and its [rule](../practice-engine.md).

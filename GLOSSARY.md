@@ -1,6 +1,6 @@
 # Question Bank glossary
 
-Use these names when discussing the real exam archive, generated Practice, and Calculator Skills. Rules and workflows live in the [README](README.md) and [decision records](docs/adr/README.md).
+Use these names when discussing the real exam archive, generated Practice, Calculator Skills, and the Question Dissector. Rules and workflows live in the [README](README.md) and [decision records](docs/adr/README.md).
 
 ## Exam archive
 
@@ -64,3 +64,20 @@ _Avoid_: “Scratchpad” or “full emulator” for the lessons.
 **Explainer**: A course-filtered syllabus lesson built from a sequence of timed teaching beats: concept, worked example, independent attempt, explicit solution reveal and, when useful, a calculator check. It is separate from Practice and the Calculator Skills device lessons.
 
 **Teaching beat**: An individually identifiable scene whose board work, exact caption/voice line and viewing hold stay separate. Audio is optional until the supplied takes are measured and checked.
+
+## Question Dissector (proposed section)
+
+**Question Dissector**: The section where a student takes an **Exam question** apart without solving it: what it is about, and where to start. It never shows working, a substituted formula, an answer or the markscheme. See the [need and scope](docs/question-dissector.md).
+_Avoid_: “hints”, “worked answer” or “solver” for anything in this section.
+
+**Recognition**: Naming what a **Question part** assesses from its wording and figures alone, before any mathematics is done. The answer is checked against the part's reviewed tags.
+
+**Recognition depth**: How precisely the student must recognise: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. The student chooses it; it is not earned and is not a **Practice level**.
+_Avoid_: “level” on its own for a recognition depth.
+
+**Quick-fire**: Recognition depths 1–2. One multiple-choice answer per **Exam question**, read from its start.
+
+**Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill. A dissection never starts in the middle of a question.
+
+**Start-point**: The method or formula that begins a **Question part**, together with the match between what the part gives and what that method needs (two sides and the included angle, so the cosine rule). It stops before any value is substituted.
+_Avoid_: “first step”, which suggests a line of working.
