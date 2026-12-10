@@ -97,7 +97,7 @@ _Avoid_: “plain title” or “simplified syllabus”; nothing in the syllabus
 
 **Signal words**: Wording printed in an **Exam question** that tells the student something before any mathematics is done: tied to a skill ("given that" for conditional probability) or a command term ("hence", "exact"). Found in the **Question text**; the Question Dissector quotes them and asks what they mean.
 
-**Question text**: The words of an **Exam question** read from its images by OCR, split into the opening and each **Question part**. It is used to find wording and is never shown in place of the image.
+**Question text**: The words of an **Exam question** read from its images by OCR, split into the opening and each **Question part**. It is used to find wording, and on a question's archive page its readable lines lie invisibly over the image so the words can be selected, copied and read aloud. The image is always what the student sees.
 _Avoid_: “transcript”; nobody has proofread it.
 
 **Plan**: What a **Big part** needs done, in order, in words: its method line from the reviewed tags. It names the moves and stops before any of them is carried out.
