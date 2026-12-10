@@ -384,6 +384,23 @@ if (!ONLY) {
     }
   });
 
+  test("Challenge converter bands require both endpoint readings", () => {
+    const generator = "fn-midterm-graph-converter/choose-inputs-for-an-output-band/graph";
+    const pairs = new Set(), widths = new Map();
+    for (let seed = 1; seed <= 512; seed++) {
+      const q = E.make({ course: "aa-sl", generator, level: 5, seed });
+      const [f, g] = q.graph.functions.map(s => s.fn.points);
+      const [low, high] = Array.from(q.parts[2].prompt.matchAll(/\$(-?\d+)\$/g), m => Number(m[1]));
+      const allowed = f.filter(([, y]) => g[y] && g[y][1] >= low && g[y][1] <= high).map(([x]) => x);
+      const a = allowed[0], b = allowed.at(-1), width = b-a;
+      assert(allowed.length === width+1 && [1,2].includes(width), "missing allowed integer inputs or unsupported band shape");
+      assert(q.parts[2].answer.value === a && q.parts[3].answer.value === b, "endpoint answers disagree with the plotted converters");
+      pairs.add(a + "/" + b);
+      widths.set(width, (widths.get(width) || 0) + 1);
+    }
+    assert(pairs.size === 6 && [1,2].every(w => widths.get(w) >= 175), "insufficient variation among the Challenge band endpoints");
+  });
+
   test("rail drills cover all designed visible cases and answer outcomes", () => {
     const type = "t3-v10-rail-network-repair";
     for (const [level, unknown, caseCount, outcomes] of [

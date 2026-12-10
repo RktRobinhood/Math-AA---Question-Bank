@@ -1,14 +1,20 @@
 /* Recompute by monotone enumeration and by classifying the actual roots, not the generator's parameter intervals. */
 const graph=(q,T)=>{
-  const {a,b,c,bound}=q.params,[p,r]=q.graph.functions.map(x=>x.fn.points);
+  const {a,b,c}=q.params,[p,r]=q.graph.functions.map(x=>x.fn.points);
   const F=x=>p.find(row=>row[0]===x)?.[1], G=x=>r.find(row=>row[0]===x)?.[1];
   const compose=x=>G(F(x)), inverse=(pts,y)=>pts.filter(row=>row[1]===y).map(row=>row[0]);
   T.require(q.course==="aa-sl"&&!q.calculator&&p.length===7&&r.length===7&&q.graph.functions[1].dashed,"two distinguishable AA SL plots, no calculators");
   T.require(p.every((xy,i)=>i===0||xy[1]>p[i-1][1])&&r.every((xy,i)=>i===0||xy[1]<r[i-1][1]),"opposite monotonic graphs");
   const one=inverse(r,G(b)), candidates=p.map(x=>x[0]).filter(x=>compose(x)===compose(c));
   T.require(one.length===1&&candidates.length===1&&Number.isInteger(compose(a)),"unique inverses, forward path fully on displayed domain");
-  const low=compose(bound+2), high=compose(bound);
-  const viable=p.map(x=>x[0]).filter(x=>Number.isInteger(compose(x))&&compose(x)>=low&&compose(x)<=high);
+  let viable=[];
+  if(q.level===5){
+    const range=[...q.parts[2].prompt.matchAll(/\$(-?\d+)\$/g)].map(m=>Number(m[1]));
+    T.require(range.length===2&&range[0]<range[1],"an ordered pair of displayed output limits");
+    const [low,high]=range;
+    viable=p.map(x=>x[0]).filter(x=>Number.isInteger(compose(x))&&compose(x)>=low&&compose(x)<=high);
+    T.require(viable.length>=2,"the drawn graphs contain at least two allowed integer inputs");
+  }
   return [
     {a:F(a),b:one[0]},{a:compose(a),b:one[0]},{a:F(a),b:compose(a),c:candidates[0]},
     {a:compose(a),b:one[0],c:candidates[0]},
