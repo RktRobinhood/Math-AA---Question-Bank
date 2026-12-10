@@ -39,6 +39,7 @@
 .dx-feedback p{margin:0}
 .dx-tags{display:grid;gap:4px}
 .dx-tag{display:flex;gap:8px;align-items:baseline;font-size:var(--fs-sm)}
+.dx-syllabus{display:block;color:var(--muted);font-size:var(--fs-xs,12px)}
 .dx-skills{margin:0;padding-inline-start:1.2em;display:grid;gap:2px;font-size:var(--fs-sm)}
 .dx-rule{display:grid;gap:2px;font-size:var(--fs-sm)}
 .dx-rule .dx-math{overflow-x:auto;overflow-y:hidden;padding-block:2px}
@@ -87,3 +88,10 @@
 .dx-examiner{margin-block-start:10px;padding:8px 10px;border-inline-start:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:4px;font-size:.95em}
 
 .dx-credit{list-style:none;margin:10px 0 0;padding:8px 10px;border-radius:6px;background:color-mix(in srgb,var(--accent) 6%,transparent);font-size:.95em;display:grid;gap:4px}
+/* Big parts: the plan, and parts a big-parts dissection leaves out. */
+.dx-plan{margin:0;padding-inline-start:1.4em;display:grid;gap:4px}
+.dx-plan-one{margin:0}
+.dx-opt-plan{font-size:var(--fs-sm);line-height:1.4;text-align:start}
+.dx-sum-plan{display:grid;gap:4px;font-size:var(--fs-sm)}
+.dx-trail .dx-trail-skip{border-style:dashed;opacity:.6}
+.dx-sum-skipped{opacity:.75}

@@ -63,11 +63,11 @@
         load('guide-links.js','CalculatorLessonLinks'),load('lessons-data.js','CALCULATOR_INVENTORY'),
         load('handheld-catalog-routes.js?v=polynomial-roots-1','HANDHELD_CATALOG_ROUTES'),
         load('guide-launch-scope.js?v=course-layout-2','CALCULATOR_LAUNCH_SCOPE'),
-        load('guide-course-scope.js?v=polynomial-roots-1','CALCULATOR_COURSE_SCOPE'),
+        load('guide-course-scope.js?v=core-1','CALCULATOR_COURSE_SCOPE'),
         load('../explainers/syllabus-index.js?v=syllabus-1','QB_EXPLAINER_SYLLABUS'),
         load('guide-syllabus-scope.js?v=polynomial-roots-1','CALCULATOR_CATALOGUE_SYLLABUS')
       ]);
-      await load('guide-model.js?v=prior-1','CalculatorGuideModel');
+      await load('guide-model.js?v=core-1','CalculatorGuideModel');
     }
     const model=window.CalculatorGuideModel;
     if(!model||!course.list.some(c=>model.courseRows(c.id).some(row=>row.href===current)))return;

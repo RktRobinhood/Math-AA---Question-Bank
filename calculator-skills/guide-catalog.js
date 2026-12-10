@@ -6,6 +6,25 @@
         allTopics=document.getElementById('skills-all-topics'),results=document.getElementById('results');
   let selected='',visible=[],sections=[],filters=new Set(),currentResults=[];
   const validFilters=keys=>model.validFilters(sections,keys);
+  // Levels: need to know, nice to know, advanced. All ticked to begin with; the URL keeps a narrower choice.
+  const levelKeys=model.levels.map(level=>level.key);
+  const asked=(new URLSearchParams(location.search).get('level')??'').split(',').filter(key=>levelKeys.includes(key));
+  let wanted=new Set(asked.length?asked:levelKeys);
+  const levelBoxes=new Map(),levelCounts=new Map();
+  const levelHost=document.getElementById('skills-levels'),summary=document.getElementById('skills-summary');
+  for(const level of model.levels){
+    const row=el('label',null,'skills-level'),box=el('input');
+    box.type='checkbox';box.checked=wanted.has(level.key);box.setAttribute('aria-controls','results');
+    box.addEventListener('change',()=>{
+      box.checked?wanted.add(level.key):wanted.delete(level.key);
+      commitFilters(filters);
+    });
+    const count=el('span','','skills-topic-count');
+    const text=el('span',null,'skills-level-text');
+    text.append(el('b',level.title),el('small',level.about));
+    row.append(box,el('span',null,'skills-level-dot level-'+level.key),text,count);
+    levelBoxes.set(level.key,box);levelCounts.set(level.key,count);levelHost.append(row);
+  }
   function el(tag,text,cls){
     const item=document.createElement(tag);
     if(text!==null && text!==undefined)item.textContent=String(text);
@@ -22,6 +41,8 @@
     url.searchParams.delete('scope');url.searchParams.delete('topic');
     if(values.size)url.searchParams.set('scope',[...values].sort().join(','));
     if(search.value.trim())url.searchParams.set('q',search.value.trim());else url.searchParams.delete('q');
+    if(wanted.size&&wanted.size<levelKeys.length)url.searchParams.set('level',levelKeys.filter(key=>wanted.has(key)).join(','));
+    else url.searchParams.delete('level');
     return url;
   }
   function commitFilters(next,write=true){
@@ -38,7 +59,7 @@
         child.link.href=filterURL(validFilters(new Set([child.key])));
       }
     }
-    allTopics.setAttribute('aria-pressed',String(!filters.size));
+    allTopics.setAttribute('aria-pressed',String(!filters.size&&(!wanted.size||wanted.size===levelKeys.length)));
     render();
   }
   function checkbox(title,changed){
@@ -167,25 +188,42 @@
     card.dataset.skill=r.id;
     card.dataset.catalogueKind=r.companion?'companion':'skill';
     card.dataset.skillTopics=r.topics.join(' ');
-    const record=el('div',null,'cb'),title=el('h2'),link=el('a',r.title);
+    const record=el('div',null,'cb'),title=el('h3'),link=el('a',r.title);
     const colorTopic=r.topics.find(topic=>filters.has(topic)||(topic==='prior'&&r.groups.some(key=>key.startsWith('prior:')&&filters.has(key)))||r.codes.some(code=>filters.has(code)&&code.split('.')[0]===topic))||r.topics[0];
     const color=el('span',null,dotClass(colorTopic));
     color.setAttribute('aria-hidden','true');
     link.href=skillURL(r);title.append(color,link);record.append(title);
     record.append(el('p',r.description,'catalog-scope'));
+    const level=model.levels.find(item=>item.key===r.level);
+    if(level){const badge=el('span',level.title,'skills-level-badge level-'+level.key);badge.title=level.about;record.append(badge);}
+    card.dataset.level=r.level;
     card.append(record);
     return card;
   }
   function render(){
-    const found=model.matchingRows(visible,filters,search.value);
+    const found=model.matchingRows(visible,filters,search.value,wanted);
+    const inScope=model.matchingRows(visible,filters,search.value);
+    for(const key of levelKeys)levelCounts.get(key).textContent=inScope.filter(row=>row.level===key).length;
     currentResults=found;
     setLucky?.(found.length>0);
-    results.replaceChildren(...found.map(makeRow));
+    // Lessons sit under the core skill they are a use of: a short list to remember, many places to use it.
+    const groups=model.grouped(found);
+    results.replaceChildren(...groups.flatMap(group=>{
+      const head=el('header',null,'skills-core');
+      const uses=group.rows.length===1?'1 lesson':group.rows.length+' lessons';
+      head.append(el('h2',group.title),el('span',uses,'skills-core-count'));
+      if(group.about)head.append(el('p',group.about));
+      return [head,...group.rows.map(makeRow)];
+    }));
+    const needed=model.grouped(inScope).filter(group=>group.key&&group.rows.some(row=>row.level==='need')).length;
+    summary.textContent=found.length?`${groups.length} core ${groups.length===1?'skill':'skills'} shown, ${found.length} ${found.length===1?'lesson':'lessons'}. `+
+      `Need to know: ${needed} core ${needed===1?'skill':'skills'}; each lesson is one place to use it.`:'';
     if(!found.length){
       const empty=el('p',scope&&selected?'No matches for this course. Try another search or topic.':'The skill library didn’t load.','hint');
       empty.setAttribute('role','status');results.append(empty);
     }
-    toggle.textContent=search.value.trim()||filters.size?'Filters · active':'Filters';
+    const narrowed=wanted.size>0&&wanted.size<levelKeys.length;
+    toggle.textContent=search.value.trim()||filters.size||narrowed?'Filters · active':'Filters';
   }
   function change(id){
     const switching=Boolean(selected);
@@ -198,7 +236,7 @@
   search.value=new URLSearchParams(location.search).get('q')??'';
   search.addEventListener('input',()=>commitFilters(filters));
   allTopics.addEventListener('click',()=>{
-    search.value='';commitFilters(new Set());
+    search.value='';wanted=new Set(levelKeys);for(const box of levelBoxes.values())box.checked=true;commitFilters(new Set());
     if(compact.matches)setFilters(false,true);
   });
   course?.onChange(change);

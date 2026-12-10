@@ -9,6 +9,7 @@
 //   data/syllabus-docs-aa-hl.json  the same for AA HL's additional higher level statements
 //   data/syllabus-docs-ai.json AI syllabus reference pages
 //   data/crops*.json           per course: images, parts, part marks, anchors (scripts/recrop.py)
+//   data/question-text.json    the printed text of each question, read by OCR (scripts/ocr-questions.mjs)
 //   data/tags*.json            per course: per-part syllabus codes + skill, with review provenance
 //   data/shared.json           HL appearances of questions stored once under their SL id
 //
@@ -22,6 +23,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 import { checkPractice, writePractice } from "./lib/practice-build.mjs";
 import { practiceAsset, practiceScripts, practiceVersion } from "./lib/practice-entry.mjs";
 
@@ -105,6 +107,35 @@ for (const s of [...tables.aa.values(), ...ai.statements.map((x) => tables.ai.ge
     if (!st.id.startsWith(`${s.id}.`)) errors.push(`sub-tag ${st.id}: must start with ${s.id}.`);
     else if (subtagName.has(st.id)) errors.push(`sub-tag ${st.id}: listed twice`);
     subtagName.set(st.id, st.name);
+  }
+}
+// Student wording for the Question Dissector's choices (data/student-wording.json): a short title
+// for every statement, and a rewording of a skill where its catalogue name is long. The syllabus
+// titles and skill names stay the reference wording everywhere else.
+const wording = readJson("data/student-wording.json");
+{
+  const allStatements = [...tables.aa.values(), ...tables.ai.values()];
+  const ids = new Set(allStatements.map((s) => s.id));
+  for (const id of ids) if (!wording.statements[id]) errors.push(`student wording: statement ${id} has no title`);
+  for (const [id, text] of Object.entries(wording.statements)) {
+    if (!ids.has(id)) errors.push(`student wording: ${id} is not a statement`);
+    if (text.length > 46) errors.push(`student wording: ${id} title is ${text.length} characters, at most 46`);
+  }
+  for (const id of Object.keys(wording.skills)) if (!subtagName.has(id)) errors.push(`student wording: ${id} is not a skill`);
+  for (const c of courses) {
+    const seen = new Map();
+    for (const s of courseStatements(c)) {
+      const text = wording.statements[s.id];
+      if (seen.has(text)) errors.push(`student wording: ${c.id} ${s.code} and ${seen.get(text)} share the title "${text}"`);
+      seen.set(text, s.code);
+      const skills = new Map();
+      for (const t of s.subtags) {
+        const shown = wording.skills[t.id] || t.name;
+        if (shown.length > 44) errors.push(`student wording: skill ${t.id} is ${shown.length} characters, at most 44`);
+        if (skills.has(shown)) errors.push(`student wording: skills ${t.id} and ${skills.get(shown)} read the same`);
+        skills.set(shown, t.id);
+      }
+    }
   }
 }
 let missingSub = 0;
@@ -226,6 +257,11 @@ console.log(`OK: ${questions.length} questions, ${Object.keys(shared).length} sh
 if (checkOnly) process.exit(0);
 
 // ---- question records ---------------------------------------------------------
+// Signal words printed in each question, found in its OCR text (scripts/ocr-questions.mjs) with
+// the Question Dissector's own table. Only the signal and the words matched go into the bundle;
+// the text itself is not shipped. A question with no text simply has no signals.
+const questionText = readJsonIf("data/question-text.json", { questions: {} }).questions;
+const { findSignals } = createRequire(import.meta.url)("../assets/js/dissector-core.js");
 const records = [];
 for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
   const { meta: m, course: c, crop, tags: t } = q;
@@ -237,6 +273,7 @@ for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
     skill: t ? t.parts[i].skill : "",
     sub: t?.parts[i].sub ? t.parts[i].sub.map((id) => ({ id, name: subtagName.get(id) })) : [],
     anchor: p.anchor,
+    signals: t?.parts[i].sub ? findSignals(questionText[q.id]?.parts?.[i]?.text, t.parts[i].sub) : [],
   }));
   // Question tags: union of part tags, ordered by the marks they carry; ties keep part order,
   // so each part's primary statement comes first.
@@ -268,6 +305,7 @@ for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
     section: own.section,
     question: m.question,
     marks: crop.marks,
+    introSignals: t ? findSignals(questionText[q.id]?.intro, t.parts.flatMap((tp) => tp.sub || [])) : [],
     calculator: q.paper.calculator,
     appearances,
     tagged: Boolean(t),
@@ -303,8 +341,9 @@ const data = {
     ...c,
     // ahl: the statement is additional higher level, i.e. not in the same subject's SL course.
     // subtags: the statement's sub-tags in syllabus order, ids unchanged (AA SL's are Wasteland Academy's skill ids).
-    statements: courseStatements(courseById[c.id]).map((s) => ({ code: s.code, id: s.id, topic: s.topic, title: s.title, content: s.content,
-      ahl: !s.courses.includes(`${c.subject}-sl`), subtags: s.subtags.map((t) => ({ id: t.id, name: t.name })) })),
+    statements: courseStatements(courseById[c.id]).map((s) => ({ code: s.code, id: s.id, topic: s.topic, title: s.title, plain: wording.statements[s.id], content: s.content,
+      // plain: the student wording, used by the Question Dissector; a skill has one only where it differs from its name.
+      ahl: !s.courses.includes(`${c.subject}-sl`), subtags: s.subtags.map((t) => ({ id: t.id, name: t.name, ...(wording.skills[t.id] ? { plain: wording.skills[t.id] } : {}) })) })),
   })),
   topics,
   syllabusDocs: { aa: docs.topics, "aa-hl": docsAaHl.topics, ai: docsAi.topics },

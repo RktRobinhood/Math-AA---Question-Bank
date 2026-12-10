@@ -1,0 +1,28 @@
+{
+  "about": "The calculator and mathematical technology skills an AI SL teacher teaches with (section 6 of the teacher's AI SL skills checklist, December 2026), each with the words a student might search for and the Calculator Skills lesson or lessons that teach it. scripts/check-calculator-catalogue.mjs checks that searching the AI SL library for the skill's name, or any of the search words, finds every lesson listed. This is a search and coverage record only: it adds no lesson to a course and places nothing on an exam question.",
+  "course": "ai-sl",
+  "skills": [
+    {"skill": "Entering data into lists", "search": ["lists"], "lessons": ["named-lists/index.html"]},
+    {"skill": "Creating scatter plots", "search": ["scatter"], "lessons": ["linear-regression/index.html"]},
+    {"skill": "Creating histograms", "search": ["histogram"], "lessons": ["histogram/index.html"]},
+    {"skill": "Creating box plots", "search": ["box plot", "boxplot"], "lessons": ["boxplots/index.html"]},
+    {"skill": "One-variable statistics", "search": ["OneVar"], "lessons": ["one-variable-stats/index.html"]},
+    {"skill": "Linear regression", "search": ["LinReg"], "lessons": ["linear-regression/index.html"]},
+    {"skill": "nSolve", "search": ["solve an equation"], "lessons": ["solve/index.html"]},
+    {"skill": "Intersections of graphs", "search": ["intersection"], "lessons": ["intersection/index.html"]},
+    {"skill": "Roots", "search": ["zeros"], "lessons": ["zeros/index.html"]},
+    {"skill": "Maximum", "search": ["max"], "lessons": ["maximum/index.html"]},
+    {"skill": "Minimum", "search": ["min"], "lessons": ["index.html"]},
+    {"skill": "Graphing functions", "search": ["graph a function"], "lessons": ["window/index.html"]},
+    {"skill": "Table of values", "search": ["tables"], "lessons": ["trace-table/index.html"]},
+    {"skill": "LinSolve", "search": ["simultaneous equations"], "lessons": ["linear-system/index.html", "linear-system-three/index.html"]},
+    {"skill": "Finance Solver", "search": ["TVM"], "lessons": ["finance-solver/index.html"]},
+    {"skill": "NormalCdf", "search": ["normCdf", "Normal Cdf"], "lessons": ["normal/index.html"]},
+    {"skill": "Inverse Normal", "search": ["invNorm"], "lessons": ["inverse-normal/index.html"]},
+    {"skill": "BinomialPdf", "search": ["binomPdf", "Binomial Pdf"], "lessons": ["binomial-pdf/index.html"]},
+    {"skill": "BinomialCdf", "search": ["binomCdf", "Binomial Cdf"], "lessons": ["binomial/index.html"]},
+    {"skill": "Finding derivatives numerically", "search": ["numerical derivative"], "lessons": ["derivative/index.html"]},
+    {"skill": "Finding definite integrals", "search": ["definite integral"], "lessons": ["integral/index.html"]},
+    {"skill": "Investigate a mathematical model", "search": ["model"], "lessons": ["piecewise/index.html", "threshold/index.html"]}
+  ]
+}
