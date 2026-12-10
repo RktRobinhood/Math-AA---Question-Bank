@@ -14,46 +14,48 @@
   'use strict';
 
   const DEPTHS = Object.freeze([
-    { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which of the topics is this question about?' },
-    { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. Which syllabus statement does the question open with?' },
-    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. Work through every part and name the skill it assesses.' },
-    { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. Name the skill, then the rule that starts the part and why it fits.' },
+    { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which topic is this question about?' },
+    { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the syllabus statement the question opens with.' },
+    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for every part its syllabus statement and the skill it assesses.' },
+    { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, then the rule that starts each part and why it fits.' },
   ]);
 
   /* Start-points: the rule that begins a part, and what the part must give for that rule to fit.
      Rules that students confuse with one another share a group, and a group's rules are each
      other's wrong options. `formula` names an entry of the Practice reference registry
      (assets/js/practice-formulas.js); `tex` is used where the registry has no single entry.
-     `needs` never mentions a value from any question. */
+     `needs` is the short reason offered as an option and `why` the full sentence shown after the
+     answer; neither mentions a value from any question. `credit` is the wording markschemes use
+     for the method mark that choosing the rule earns; it is the same for every question. */
   const R = String.raw;
   const START = Object.freeze({
     right: { group: 'triangle', label: 'Right-triangle ratios (SOH CAH TOA)',
       tex: R`\sin\theta=\frac{\text{opp}}{\text{hyp}}\quad\cos\theta=\frac{\text{adj}}{\text{hyp}}\quad\tan\theta=\frac{\text{opp}}{\text{adj}}`,
-      needs: 'The triangle has a right angle, and one of its other angles is given or wanted.' },
+      needs: 'Right angle; an angle and two sides', why: 'It is a right-angled triangle, and the part involves an angle together with two of the sides.', credit: 'attempt to use a trigonometric ratio in a right-angled triangle' },
     pythagoras: { group: 'triangle', label: 'Pythagoras’ theorem', formula: 'pythagoras',
-      needs: 'The triangle has a right angle and only its side lengths are involved.' },
+      needs: 'Right angle; sides only, no angle', why: 'It is a right-angled triangle, and the part involves its side lengths only, with no angle.', credit: 'attempt to use Pythagoras’ theorem' },
     sine: { group: 'triangle', label: 'Sine rule', formula: 'sine',
-      needs: 'No right angle is needed. A side and the angle opposite it are known, with one more side or angle.' },
+      needs: 'A side and its opposite angle are known', why: 'The triangle need not be right-angled. A side and the angle opposite it are both known, along with one other side or angle.', credit: 'attempt to use the sine rule' },
     'cosine-side': { group: 'triangle', label: 'Cosine rule, to find a side', formula: 'cosine-side',
-      needs: 'No right angle is needed. Two sides and the angle between them are known, and the third side is wanted.' },
+      needs: 'Two sides and the angle between; side wanted', why: 'The triangle need not be right-angled. Two sides and the angle between them are known, and the third side is asked for.', credit: 'attempt to use the cosine rule' },
     'cosine-angle': { group: 'triangle', label: 'Cosine rule, to find an angle', formula: 'cosine-angle',
-      needs: 'No right angle is needed. All three sides are known, and an angle is wanted.' },
+      needs: 'Three sides known; angle wanted', why: 'The triangle need not be right-angled. All three sides are known, and an angle is asked for.', credit: 'attempt to use the cosine rule' },
     'triangle-area': { group: 'triangle', label: 'Triangle area', formula: 'triangle-area',
-      needs: 'The area of the triangle is given or wanted, with two sides and the angle between them.' },
+      needs: 'Area, with two sides and the angle between', why: 'The part gives or asks for the area of a triangle, and involves two sides and the angle between them.', credit: 'attempt to use the area of a triangle formula' },
     'arith-term': { group: 'sequence', label: 'Arithmetic sequence, nth term', formula: 'arith-term',
-      needs: 'Each term is the one before plus the same amount, and one particular term or its position is involved.' },
+      needs: 'Same amount added each time; one term', why: 'The terms go up or down by the same amount each time (a common difference), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of an arithmetic sequence' },
     'arith-sum': { group: 'sequence', label: 'Arithmetic series, sum', formula: 'arith-sum',
-      needs: 'Each term is the one before plus the same amount, and a total of several terms is involved.' },
+      needs: 'Same amount added each time; a total', why: 'The terms go up or down by the same amount each time (a common difference), and the part is about the total of several terms.', credit: 'attempt to use the sum of an arithmetic sequence' },
     'geo-term': { group: 'sequence', label: 'Geometric sequence, nth term', formula: 'geo-term',
-      needs: 'Each term is the one before times the same number, and one particular term or its position is involved.' },
+      needs: 'Same multiplier each time; one term', why: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of a geometric sequence' },
     'geo-sum': { group: 'sequence', label: 'Geometric series, sum', formula: 'geo-sum',
-      needs: 'Each term is the one before times the same number, and a total of several terms is involved.' },
+      needs: 'Same multiplier each time; a total', why: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about the total of several terms.', credit: 'attempt to use the sum of a geometric sequence' },
     chain: { group: 'derivative', label: 'Chain rule', formula: 'chain',
-      needs: 'One function sits inside another, such as a bracket raised to a power.' },
+      needs: 'A function inside a function', why: 'The expression to differentiate is one function inside another, such as a bracket raised to a power.', credit: 'attempt to use the chain rule' },
     product: { group: 'derivative', label: 'Product rule', formula: 'product',
-      needs: 'Two functions of the variable are multiplied together.' },
+      needs: 'Two expressions multiplied', why: 'The expression to differentiate is two expressions in the variable multiplied together.', credit: 'attempt to use the product rule' },
     quotient: { group: 'derivative', label: 'Quotient rule', formula: 'quotient',
-      needs: 'One function of the variable is divided by another.' },
+      needs: 'One expression divided by another', why: 'The expression to differentiate is one expression in the variable divided by another.', credit: 'attempt to use the quotient rule' },
   });
   const SKILL_START = Object.freeze({
     'SL3.2.right-ratio': 'right', 'SL3.2.right-side': 'right', 'SL3.2.right-angle': 'right',
@@ -175,26 +177,37 @@
 
   // ── steps ────────────────────────────────────────────────────────────────
   const partName = (p, q) => (p.label ? `part (${p.label})` : q && q.origin === 'generated' ? 'this exercise' : 'this question');
-  function kinds(depth, part) {
-    if (depth === 1) return ['topic'];
-    if (depth === 2) return ['statement'];
-    if (depth === 3) return ['skill'];
-    return part.start.length ? ['skill', 'rule', 'match'] : ['skill'];
-  }
-  // The steps of one question at a depth: quick-fire asks once, about the opening part.
-  // calc: { ctx, allowed } adds, in a dissection, one Calculator Skills step for each new set of
-  // lessons a question's parts bring, so the same lessons are not asked about twice.
-  function plan(q, depth, calc) {
+  /* The steps of one question at a depth. Each depth drills down from the top:
+       1  topic
+       2  topic, then statement                      (quick-fire: the opening part only)
+       3  topic, then for every part: statement, skill
+       4  the same, then the rule and why it fits where the part has a start-point
+     The topic is asked once, about the opening. A part's statement is asked only when it differs
+     from the statements already asked in this question, so a run of parts on one statement is not
+     the same answer five times. opts.from (1 to 3) starts the drill-down further in. opts: { ctx, learned } lets a step be left out when the learned
+     selection gives nothing to tell apart; { ctx, allowed } adds, in a dissection, one Calculator
+     Skills step for each new set of lessons the parts bring. */
+  function plan(q, depth, opts) {
+    const o = opts || {};
     const quick = DEPTHS[depth - 1].mode === 'quick';
     const parts = quick ? [q.parts[0]] : q.parts;
-    const asked = new Set();
+    // from: the depth the drill-down starts at, for a student who no longer needs the first steps.
+    const from = Math.min(Math.max(Number(o.from) || 1, 1), Math.min(depth, 3));
+    const canTopic = !(o.ctx && o.learned) || learnedTopics(o.ctx, o.learned).length >= 2;
+    const canStatement = p => !(o.ctx && o.learned) || o.ctx.statements.some(s => o.learned.has(s.code) && !p.statements.includes(s));
+    const statementsAsked = new Set(), lessonsAsked = new Set();
     return parts.flatMap(p => {
-      const steps = kinds(depth, p).map(kind => ({ part: p.index, kind }));
-      if (!quick && calc && calc.allowed && calcStep(calc.ctx, p)) {
-        const key = lessonsFor(calc.ctx, p).map(l => l.id).sort().join('|');
-        if (!asked.has(key)) { asked.add(key); steps.push({ part: p.index, kind: 'calc' }); }
+      const steps = [];
+      if (from <= 1 && p.index === 0 && canTopic) steps.push('topic');
+      const key = p.statements.map(s => s.id).sort().join('|');
+      if (from <= 2 && depth >= 2 && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
+      if (depth >= 3) steps.push('skill');
+      if (depth >= 4 && p.start.length) steps.push('rule', 'match');
+      if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {
+        const set = lessonsFor(o.ctx, p).map(l => l.id).sort().join('|');
+        if (!lessonsAsked.has(set)) { lessonsAsked.add(set); steps.push('calc'); }
       }
-      return steps;
+      return steps.map(kind => ({ part: p.index, kind, quick }));
     });
   }
 
@@ -205,16 +218,18 @@
     const whole = q.parts.length > 1 ? 'the opening of this question' : where;
     if (spec.kind === 'topic') {
       const options = learnedTopics(ctx, learned).map(t => ({ id: t.id, label: t.name }));
-      return { ...spec, multi: false, prompt: `Which topic is ${whole} about?`, options, correct: part.topics.slice() };
+      return { ...spec, multi: false, prompt: 'Which topic?', options, correct: part.topics.slice() };
     }
     if (spec.kind === 'statement') {
       const own = new Set(part.statements.map(s => s.id));
       const others = ctx.statements.filter(s => learned.has(s.code) && !own.has(s.id));
       const near = shuffle(others.filter(s => part.topics.includes(String(s.topic))), rand);
       const far = shuffle(others.filter(s => !part.topics.includes(String(s.topic))), rand);
-      const picked = [...part.statements, ...near.concat(far).slice(0, 3)].sort(codeOrder);
-      return { ...spec, multi: false, prompt: `Which syllabus statement does ${whole} assess?`,
-        options: picked.map(s => ({ id: s.id, code: s.code, label: s.title })), correct: [...own] };
+      // One of the part's statements is offered; any it carries would be right, and none is ever a wrong option.
+      const shown = shuffle(part.statements, rand)[0];
+      const picked = [shown, ...near.concat(far).slice(0, 2)].sort(codeOrder);
+      return { ...spec, multi: false, prompt: 'Which syllabus statement?',
+        options: picked.map(s => ({ id: s.id, code: s.code, label: clip(s.title), full: s.title })), correct: [shown.id] };
     }
     if (spec.kind === 'skill') {
       const own = new Set(part.skills.map(s => s.id));
@@ -223,31 +238,41 @@
       const sibling = shuffle(from(part.statements), rand);
       const near = shuffle(from(learnedSt.filter(s => !part.statements.includes(s) && part.topics.includes(String(s.topic)))), rand);
       const far = shuffle(from(learnedSt.filter(s => !part.topics.includes(String(s.topic)))), rand);
-      const wrong = uniqBy(sibling.concat(near, far), t => t.id).slice(0, 3);
-      const options = shuffle([...part.skills, ...wrong.map(t => ({ id: t.id, name: t.name }))], rand)
-        .map(t => ({ id: t.id, label: t.name }));
-      const n = own.size;
-      return { ...spec, multi: n > 1, prompt: n > 1 ? `${cap(where)} assesses ${n} skills. Pick ${n === 2 ? 'both' : 'all ' + n}.` : `Which skill does ${where} assess?`, options, correct: [...own] };
+      // One of the part's skills is offered against two it does not carry: one quick choice, however
+      // many skills the part has. The rest are shown after the answer.
+      const wrong = uniqBy(sibling.concat(near, far), t => t.id).slice(0, 2);
+      const shown = shuffle(part.skills, rand)[0];
+      const options = shuffle([shown, ...wrong.map(t => ({ id: t.id, name: t.name }))], rand).map(t => ({ id: t.id, label: t.name }));
+      return { ...spec, multi: false, prompt: own.size > 1 ? 'Which of these is a skill here?' : 'Which skill?', options, correct: [shown.id] };
     }
     if (spec.kind === 'calc') {
       const mine = lessonsFor(ctx, part);
       const shown = shuffle(mine, rand)[0];
       const titles = new Set(mine.map(l => l.title));
-      const wrong = shuffle(ctx.lessons.filter(l => !mine.includes(l) && !titles.has(l.title)), rand).slice(0, 3);
-      return { ...spec, multi: false, lessons: mine, prompt: `A calculator is allowed here. Which Calculator Skill goes with ${where}?`,
+      const wrong = shuffle(ctx.lessons.filter(l => !mine.includes(l) && !titles.has(l.title)), rand).slice(0, 2);
+      return { ...spec, multi: false, lessons: mine, prompt: 'Which Calculator Skill goes with this?',
         options: shuffle([shown, ...wrong], rand).map(l => ({ id: l.id, label: l.title })), correct: [shown.id] };
     }
     const group = groupOf(part.start[0]);
     const correct = part.start.filter(id => group.includes(id));
     if (spec.kind === 'rule') {
-      return { ...spec, multi: false, prompt: `Which of these rules does ${where} call for?`,
-        options: group.map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })), correct };
+      return { ...spec, multi: false, prompt: 'Which rule earns the method mark?',
+        options: rivals(group, correct, rand).map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })), correct };
     }
     const rule = correct.includes(chosenRule) ? chosenRule : correct[0];
-    return { ...spec, multi: false, rule, prompt: `What must ${where} give you for “${START[rule].label}” to fit?`,
-      options: shuffle(group, rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
+    return { ...spec, multi: false, rule, prompt: `Why “${START[rule].label}”?`,
+      options: shuffle(rivals(group, [rule], rand, correct), rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
   }
-  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  // Three options at most: the right ones and the rules most often reached for by mistake. In the
+  // triangle group the right-triangle ratios are always among them.
+  function rivals(group, right, rand, never = right) {
+    const others = shuffle(group.filter(id => !never.includes(id)), rand);
+    const first = others.filter(id => id === 'right'), rest = others.filter(id => id !== 'right');
+    const picked = [...right, ...first.concat(rest).slice(0, Math.max(0, 3 - right.length))];
+    return group.filter(id => picked.includes(id));
+  }
+  // A long syllabus title is cut at a word so an option reads at a glance; the full title is shown after.
+  const clip = t => t.length <= 46 ? t : t.slice(0, 46).replace(/[\s,;:]+\S*$/, '') + '…';
   function uniqBy(list, key) { const seen = new Set(); return list.filter(x => !seen.has(key(x)) && seen.add(key(x))); }
 
   // One choice: any of the part's tags is right. Several: exactly the part's tags.

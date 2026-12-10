@@ -41,13 +41,13 @@
   }
   const saved = readSaved();
   function save() {
-    saved.source = state.source; saved.calc = state.calc;
+    saved.source = state.source; saved.calc = state.calc; saved.from = state.from;
     saved.courses[state.course] = { depth: state.depth, learned: state.learned.size === state.ctx.statements.length ? null : [...state.learned] };
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (_) {}
   }
 
   const SOURCES = [['both', 'Exam questions and generated exercises'], ['real', 'Real exam questions only'], ['generated', 'Generated exercises only']];
-  const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', calc: saved.calc !== false, depth: 1, learned: new Set(), closed: new Set(), filter: '',
+  const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', calc: saved.calc !== false, from: [1, 2, 3].includes(saved.from) ? saved.from : 1, depth: 1, learned: new Set(), closed: new Set(), filter: '',
     item: null, order: [], orderKey: '', tally: { right: 0, asked: 0 }, rand: D.rng((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0) };
 
   function useCourse(id) {
@@ -128,11 +128,12 @@
     if (!q) { state.item = null; render(); return; }
     // AI allows a calculator on every paper; in AA it depends on the paper, or on the exercise.
     const allowed = state.calc && (!state.ctx.course.papers.some(p => p.calculator === false) || (made ? made.calculator === true : q.calculator));
-    const specs = D.plan(q, state.depth, { ctx: state.ctx, allowed });
-    state.item = { q, made, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, results: [], finished: false, chosenRule: null };
+    const specs = D.plan(q, state.depth, { ctx: state.ctx, learned: state.learned, allowed, from: state.from });
+    state.item = { q, made, from: state.from, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, results: [], finished: false, chosenRule: null };
     openStep();
     render();
     window.scrollTo({ top: 0 });
+    focusPart();
   }
   function openStep() {
     const it = state.item;
@@ -150,12 +151,14 @@
     render();
     const next = app.querySelector('.dx-next');
     if (next) next.focus({ preventScroll: true });
+    // Quick-fire keeps moving: a right answer goes on by itself. A wrong one waits to be read.
+    if (it.ok && D.DEPTHS[it.depth - 1].mode === 'quick') { const step = it.step; setTimeout(() => { if (state.item === it && it.step === step && it.answered) advance(); }, 900); }
   }
   function advance() {
     const it = state.item;
     if (!it || !it.answered) return;
     if (it.i + 1 < it.specs.length) { it.i++; openStep(); render(); focusPart(); return; }
-    if (it.depth <= 2) { start(); return; }
+    if (D.DEPTHS[it.depth - 1].mode === 'quick') { start(); return; }
     it.finished = true; render();
   }
   function pick(id) {
@@ -166,8 +169,12 @@
     render();
   }
   function focusPart() {
+    // Beside the card on a wide screen the marked part is brought into view; on a narrow one the
+    // card is below the question, so the page stays where the student is answering.
     const first = app.querySelector('.dx-paper .region.on');
-    if (first && matchMedia('(min-width: 1101px)').matches) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!first || !matchMedia('(min-width: 1101px)').matches) return;
+    const box = first.getBoundingClientRect();
+    if (box.top < 70 || box.bottom > innerHeight - 20) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   // ── what a part's tags are, shown after an answer ────────────────────────
@@ -186,7 +193,11 @@
     if (step.kind === 'skill') return [
       h('ul', { class: 'dx-skills' }, part.skills.map(s => h('li', { text: s.name }))),
       h('div', { class: 'dx-tags' }, part.statements.map(statementLine))];
-    if (step.kind === 'rule') return step.correct.map(ruleCard);
+    // How a markscheme words the method mark for choosing the rule. It is the general wording, the
+    // same for every question: this question's own markscheme is never opened or quoted.
+    if (step.kind === 'rule') return [...step.correct.map(ruleCard),
+      h('p', { class: 'dx-examiner' }, h('b', { text: 'How it is marked. ' }),
+        `“${[...new Set(step.correct.map(id => D.START[id].credit))].join('” or “')}” (M1): a mark for choosing the rule, before any answer.`)];
     // The lesson is named. Only a generated exercise links to it: nothing opens a lesson from a real exam question.
     if (step.kind === 'calc') return [
       h('p', { class: 'muted', text: `Calculator Skills taught with ${part.statements.map(s => s.code).join(' and ')}. This ${state.item.made ? 'exercise' : 'part'} may not need every one.` }),
@@ -194,7 +205,7 @@
         state.item.made ? h('a', { class: 'link', href: `${base}calculator-skills/${l.id}?course=${state.course}`, text: l.title }) : h('b', { text: l.title }),
         l.about ? h('span', { class: 'muted', text: ' ' + l.about }) : null))),
       state.item.made ? null : h('p', { class: 'muted', text: 'Find them under Calculator Skills in the banner.' })];
-    return [h('p', { text: D.START[step.rule].needs })];
+    return [h('p', { text: D.START[step.rule].why })];
   }
   const practiceLink = part => {
     const s = part.statements[0];
@@ -228,21 +239,67 @@
       g.parts.map(p => h('div', { class: 'dx-ex-part' }, lettered ? h('b', { text: `(${p.label})` }) : null, mx(p.prompt, 'span'), h('span', { class: 'mono dx-ex-marks', text: `[${p.marks}]` }))));
   }
 
+  // Where each part really starts on a page. The archive anchors a part at the line that carries its
+  // label, but the part also owns the lines between the previous part's marks line and that label:
+  // its "(b)" heading and any lead-in text. The previous part's marks line is found by its "[n]" in
+  // the right margin, and the part starts on the first blank row under it.
+  const TOPS = new Map();
+  function partTops(img, q, im) {
+    if (TOPS.has(img.src)) return TOPS.get(img.src);
+    const tops = {};
+    try {
+      const W = img.naturalWidth, H = img.naturalHeight;
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+      const mw = Math.ceil(W * 0.05);
+      const margin = g.getImageData(Math.floor(W * 0.935), 0, mw, H).data, all = g.getImageData(0, 0, W, H).data;
+      const ink = (data, w, y) => { for (let x = 0, n = y * w * 4; x < w; x++, n += 4) if (data[n] * 0.299 + data[n + 1] * 0.587 + data[n + 2] * 0.114 < 140) return true; return false; };
+      q.parts.forEach((p, k) => {
+        const prev = k ? q.parts[k - 1].anchor : null;
+        if (!prev || !p.anchor || p.anchor.image !== im) return;
+        const y = Math.floor(p.anchor.y * H), lo = prev.image === im ? Math.floor(prev.y * H) : 0;
+        let r = -1;
+        for (let row = y - 3; row >= lo; row--) if (ink(margin, mw, row)) { r = row; break; }
+        if (r < 0) { if (prev.image !== im) tops[k] = 0; return; }
+        while (r < y && ink(all, W, r)) r++;
+        tops[k] = r / H;
+      });
+    } catch (e) { /* the archive's own anchors are used instead */ }
+    TOPS.set(img.src, tops);
+    return tops;
+  }
+
   function paper(q, partIndex) {
-    const marks = partIndex === null ? [] : D.regions(q, partIndex);
     const pct = x => `${+(x * 100).toFixed(2)}%`;
-    // The printed answer lines after the question's end are cut off: there is nothing to write here.
-    const end = q.end && q.end.y > 0 ? q.end : null;
-    const images = end ? q.images.slice(0, end.image + 1) : q.images;
-    return h('div', { class: 'real-q dx-paper' }, images.map((src, im) => {
+    // While a question is being worked through, it is shown only as far as the part the student
+    // is on: the setup and part (a) first, then each later part as it is reached.
+    const part = partIndex === null ? null : q.parts[partIndex];
+    const next = part ? q.parts[partIndex + 1] : null;
+    const until = next && next.anchor ? next.anchor.image : q.end && q.end.y > 0 ? q.end.image : q.images.length - 1;
+    return h('div', { class: 'real-q dx-paper' }, q.images.slice(0, until + 1).map((src, im) => {
       const page = h('div', { class: 'qpage' });
       const img = h('img', { src: base + src, alt: `Exam question, page ${im + 1}`, loading: im ? 'lazy' : null });
-      if (end && im === end.image && end.y < 0.97) {
-        const crop = () => { if (img.naturalWidth) { page.style.aspectRatio = `${img.naturalWidth} / ${Math.round(img.naturalHeight * Math.min(1, end.y + 0.012))}`; page.classList.add('dx-cropped'); } };
-        img.addEventListener('load', crop); crop();
-      }
-      // The marks are placed against the whole printed page, so they sit in a layer of its full height.
-      page.append(h('div', { class: 'dx-page-full' }, img, ...marks.filter(g => g.image === im).map(g => h('span', { class: 'region on', style: `top:${pct(g.y0)};height:${pct(g.y1 - g.y0)}` }))));
+      const full = h('div', { class: 'dx-page-full' }, img);
+      const layout = () => {
+        if (!img.naturalWidth) return;
+        const W = img.naturalWidth, H = img.naturalHeight, tops = partTops(img, q, im);
+        // Where the page stops: at the next part while working through, otherwise just above the
+        // printed working space under the question. A tightly cut image has none and is left whole.
+        let stop = 1;
+        if (next && next.anchor) { if (next.anchor.image === im) stop = tops[partIndex + 1] !== undefined ? tops[partIndex + 1] + 0.003 : Math.max(next.anchor.y - 0.012, 0); }
+        else if (q.end && q.end.y > 0 && q.end.image === im && (1 - q.end.y) * H > 0.04 * W) stop = Math.max(q.end.y - 0.003, 0.001);
+        page.hidden = stop < 0.01;
+        if (stop < 1) { page.style.aspectRatio = `${W} / ${Math.max(1, Math.round(H * stop))}`; page.classList.add('dx-cropped'); }
+        // The part being asked about is marked, from its first line to its last.
+        full.querySelectorAll('.region').forEach(x => x.remove());
+        if (part && part.anchor && im >= part.anchor.image) {
+          const y0 = im > part.anchor.image ? 0 : Math.max((tops[partIndex] !== undefined ? tops[partIndex] : part.anchor.y) - 0.002, 0);
+          const y1 = stop < 1 ? stop : q.end && q.end.image === im ? q.end.y : 1;
+          if (y1 > y0) full.append(h('span', { class: 'region on', style: `top:${pct(y0)};height:${pct(y1 - y0)}` }));
+        }
+      };
+      img.addEventListener('load', () => { layout(); if (im === (part && part.anchor ? part.anchor.image : -1)) focusPart(); }); layout();
+      page.append(full);
       return page;
     }));
   }
@@ -251,7 +308,7 @@
   function stepCard(it) {
     const step = it.step, part = it.q.parts[step.part];
     const dissect = D.DEPTHS[it.depth - 1].mode === 'dissect';
-    const here = dissect ? `${part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question'} · step ${it.i + 1} of ${it.specs.length}` : D.DEPTHS[it.depth - 1].name;
+    const here = `${dissect && step.kind !== 'topic' ? (part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question') + ' · ' : ''}step ${it.i + 1} of ${it.specs.length}`;
     const options = step.options.map((o, i) => {
       const on = it.picked.has(o.id), right = step.correct.includes(o.id);
       const cls = ['opt', 'dx-opt', on && 'sel', it.answered && right && 'dx-right', it.answered && on && !right && 'dx-wrong'].filter(Boolean).join(' ');
@@ -263,7 +320,15 @@
         it.answered && on && !right ? h('span', { class: 'dx-mark', 'aria-label': 'not this one', text: '✗' }) : null);
     });
     const last = it.i + 1 === it.specs.length;
+    // Where the student is in the question: one marker per part, in printed order.
+    const trail = dissect && it.q.parts.length > 1 ? h('ol', { class: 'dx-trail', 'aria-label': 'Parts of this question' }, it.q.parts.map(p => {
+      const mine = it.results.filter(r => r.step.part === p.index);
+      const at = p.index === step.part ? 'now' : p.index < step.part ? (mine.every(r => r.ok) ? 'done' : 'missed') : 'todo';
+      return h('li', { class: 'dx-trail-' + at, 'aria-current': at === 'now' ? 'step' : null,
+        title: at === 'now' ? 'The part you are on' : at === 'done' ? 'Recognised' : at === 'missed' ? 'Not every step was right' : 'Still to come', text: `(${p.label})` });
+    })) : null;
     return h('section', { class: 'qcard dx-card', 'aria-live': 'polite' },
+      trail,
       h('div', { class: 'cap dx-where', text: here }),
       h('h2', { class: 'dx-prompt', text: step.prompt }),
       h('div', { class: 'opts dx-opts' }, options),
@@ -306,6 +371,9 @@
     const about = h('p', { class: 'muted dx-depth-about' });
     const depth = h('select', { class: 'select', 'aria-label': 'Recognition depth', onchange: e => { state.depth = Number(e.target.value); changed(); } },
       D.DEPTHS.map(d => h('option', { value: d.id, text: `${d.id} · ${d.name}`, selected: d.id === state.depth })));
+    // Where the drill-down starts: the student's own choice, for steps they no longer need.
+    const from = h('select', { class: 'select', 'aria-label': 'Where the drill-down starts', onchange: e => { state.from = Number(e.target.value); changed(); } });
+    const fromRow = h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Start at' }), from);
     const source = h('select', { class: 'select', 'aria-label': 'Where the questions come from', onchange: e => { state.source = e.target.value; useEngine(); changed(); } },
       SOURCES.map(([id, text]) => h('option', { value: id, text, selected: id === state.source })));
     const groups = ctx.topics.map(t => {
@@ -335,6 +403,9 @@
       }
       count.textContent = `${state.learned.size} of ${ctx.statements.length}`;
       about.textContent = depthInfo().about;
+      const last = Math.min(state.depth, 3), start = Math.min(state.from, last);
+      from.replaceChildren(...D.DEPTHS.slice(0, last).map(d => h('option', { value: d.id, text: d.name, selected: d.id === start })));
+      fromRow.hidden = last < 2;
       const list = pool(), real = list.filter(q => q.origin === 'real').length, made = list.length - real;
       const waiting = state.source !== 'real' && state.engine === 'loading', failed = state.source !== 'real' && state.engine === 'failed';
       const counts = [real && plural(real, 'exam question'), made && plural(made, 'kind') + ' of generated exercise'].filter(Boolean).join(' and ');
@@ -349,7 +420,8 @@
         h('div', { class: 'side-fixed' },
           h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Depth' }), depth),
           about,
-          h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'From' }), source),
+          fromRow,
+          h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Source' }), source),
           ctx.lessons.length ? h('label', { class: 'dx-toggle' },
             h('input', { type: 'checkbox', checked: state.calc, onchange: e => { state.calc = e.target.checked; changed(); } }),
             h('span', { text: 'In a dissection, also ask which Calculator Skill fits' })) : null,
@@ -388,7 +460,7 @@
       body = [h('div', { class: 'dx-work' },
         it.made
           ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made))
-          : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 && D.DEPTHS[it.depth - 1].mode === 'dissect' ? current : null)),
+          : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 ? current : null)),
         h('div', { class: 'dx-card-col' }, it.finished ? summary(it) : stepCard(it),
           h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: start })))];
     }
@@ -402,7 +474,7 @@
     const openDrawer = () => { if (!phone.matches || drawer.open) return; drawer.append(side); drawer.showModal(); };
     drawer.addEventListener('cancel', e => { e.preventDefault(); closeDrawer(); });
     updateStatus = () => {
-      const stale = it && !it.finished && (it.depth !== state.depth || (state.source !== 'both' && it.q.origin !== state.source) || it.learned.size !== state.learned.size || [...it.learned].some(c => !state.learned.has(c)));
+      const stale = it && !it.finished && (it.depth !== state.depth || it.from !== state.from || (state.source !== 'both' && it.q.origin !== state.source) || it.learned.size !== state.learned.size || [...it.learned].some(c => !state.learned.has(c)));
       pending.textContent = stale ? 'Settings updated. They apply to the next question.' : '';
       pending.hidden = !stale;
     };
