@@ -1,0 +1,241 @@
+/* dissector-core.js — the Question Dissector's rules, with no DOM.
+   A student takes a real exam question apart without solving it (docs/question-dissector.md,
+   docs/adr/0007-dissect-exam-questions-without-working.md). Everything here works from the
+   reviewed per-part tags in the data bundle; nothing reads a markscheme or an answer.
+
+   Recognition depth: 1 topic, 2 syllabus statement (quick-fire: one answer per question, on its
+   opening part); 3 skill, 4 start-point (dissection: every part, in printed order).
+   Statements are matched by their permanent id, so a question shared by SL and HL is read in the
+   codes of the course the student is studying. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.QBDissector = factory();
+})(typeof window === 'undefined' ? globalThis : window, function () {
+  'use strict';
+
+  const DEPTHS = Object.freeze([
+    { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which of the topics is this question about?' },
+    { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. Which syllabus statement does the question open with?' },
+    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. Work through every part and name the skill it assesses.' },
+    { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. Name the skill, then the rule that starts the part and why it fits.' },
+  ]);
+
+  /* Start-points: the rule that begins a part, and what the part must give for that rule to fit.
+     Rules that students confuse with one another share a group, and a group's rules are each
+     other's wrong options. `formula` names an entry of the Practice reference registry
+     (assets/js/practice-formulas.js); `tex` is used where the registry has no single entry.
+     `needs` never mentions a value from any question. */
+  const R = String.raw;
+  const START = Object.freeze({
+    right: { group: 'triangle', label: 'Right-triangle ratios (SOH CAH TOA)',
+      tex: R`\sin\theta=\frac{\text{opp}}{\text{hyp}}\quad\cos\theta=\frac{\text{adj}}{\text{hyp}}\quad\tan\theta=\frac{\text{opp}}{\text{adj}}`,
+      needs: 'The triangle has a right angle, and one of its other angles is given or wanted.' },
+    pythagoras: { group: 'triangle', label: 'Pythagoras’ theorem', formula: 'pythagoras',
+      needs: 'The triangle has a right angle and only its side lengths are involved.' },
+    sine: { group: 'triangle', label: 'Sine rule', formula: 'sine',
+      needs: 'No right angle is needed. A side and the angle opposite it are known, with one more side or angle.' },
+    'cosine-side': { group: 'triangle', label: 'Cosine rule, to find a side', formula: 'cosine-side',
+      needs: 'No right angle is needed. Two sides and the angle between them are known, and the third side is wanted.' },
+    'cosine-angle': { group: 'triangle', label: 'Cosine rule, to find an angle', formula: 'cosine-angle',
+      needs: 'No right angle is needed. All three sides are known, and an angle is wanted.' },
+    'triangle-area': { group: 'triangle', label: 'Triangle area', formula: 'triangle-area',
+      needs: 'The area of the triangle is given or wanted, with two sides and the angle between them.' },
+    'arith-term': { group: 'sequence', label: 'Arithmetic sequence, nth term', formula: 'arith-term',
+      needs: 'Each term is the one before plus the same amount, and one particular term or its position is involved.' },
+    'arith-sum': { group: 'sequence', label: 'Arithmetic series, sum', formula: 'arith-sum',
+      needs: 'Each term is the one before plus the same amount, and a total of several terms is involved.' },
+    'geo-term': { group: 'sequence', label: 'Geometric sequence, nth term', formula: 'geo-term',
+      needs: 'Each term is the one before times the same number, and one particular term or its position is involved.' },
+    'geo-sum': { group: 'sequence', label: 'Geometric series, sum', formula: 'geo-sum',
+      needs: 'Each term is the one before times the same number, and a total of several terms is involved.' },
+    chain: { group: 'derivative', label: 'Chain rule', formula: 'chain',
+      needs: 'One function sits inside another, such as a bracket raised to a power.' },
+    product: { group: 'derivative', label: 'Product rule', formula: 'product',
+      needs: 'Two functions of the variable are multiplied together.' },
+    quotient: { group: 'derivative', label: 'Quotient rule', formula: 'quotient',
+      needs: 'One function of the variable is divided by another.' },
+  });
+  const SKILL_START = Object.freeze({
+    'SL3.2.right-ratio': 'right', 'SL3.2.right-side': 'right', 'SL3.2.right-angle': 'right',
+    'SL3.2.sine-rule': 'sine', 'SL3.2.cosine-rule-side': 'cosine-side', 'SL3.2.cosine-rule-angle': 'cosine-angle',
+    'SL3.2.area-sine': 'triangle-area',
+    'SL1.2.nth-term': 'arith-term', 'SL1.2.sum': 'arith-sum', 'SL1.3.nth-term': 'geo-term', 'SL1.3.sum': 'geo-sum',
+    'SL5.6.chain-rule': 'chain', 'SL5.6.product-rule': 'product', 'SL5.6.quotient-rule': 'quotient',
+    'AI-AHL5.9.chain-rule': 'chain', 'AI-AHL5.9.product-rule': 'product', 'AI-AHL5.9.quotient-rule': 'quotient',
+  });
+  const groupOf = id => Object.keys(START).filter(k => START[k].group === START[id].group);
+
+  // ── random, seeded so a check can replay a draw ──────────────────────────
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(list, rand) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  const uniq = list => [...new Set(list)];
+  const codeOrder = (a, b) => a.code.localeCompare(b.code, 'en', { numeric: true });
+
+  // ── the course's questions, read in the course's own codes ───────────────
+  function prepare(data, courseId) {
+    const course = data.courses.find(c => c.id === courseId);
+    if (!course) throw new Error('Unknown course ' + courseId);
+    const statements = course.statements.slice().sort(codeOrder);
+    const byId = new Map(statements.map(s => [s.id, s]));
+    const homeIds = new Map(data.courses.map(c => [c.id, new Map(c.statements.map(s => [s.code, s.id]))]));
+    const skillHome = new Map();
+    for (const s of statements) for (const t of s.subtags || []) skillHome.set(t.id, s);
+    const questions = [];
+    for (const q of data.questions) {
+      if (!q.courses.includes(courseId) || !q.parts || !q.parts.length) continue;
+      const home = homeIds.get(q.course);
+      const parts = q.parts.map((p, index) => {
+        const st = uniq(p.syllabus.map(s => home.get(s.split(' ')[0]))).map(id => byId.get(id));
+        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null,
+          statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
+          skills: (p.sub || []).map(s => ({ id: s.id, name: s.name })),
+          start: uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean)) };
+      });
+      // A part the course's syllabus cannot name, or with no skill, cannot be checked: leave the question out.
+      if (parts.some(p => !p.statements.length || !p.statements.every(Boolean) || !p.skills.length)) continue;
+      const seen = (q.appearances || []).find(a => a.course === courseId);
+      questions.push({ origin: 'real', id: q.id, title: (seen && seen.title) || q.title, url: q.url, marks: q.marks,
+        images: q.paperImages || [], end: q.end || null, parts });
+    }
+    const topics = uniq(statements.map(s => String(s.topic))).map(t => ({ id: t, name: (data.topics && data.topics[t]) || 'Topic ' + t }));
+    return { course, statements, byId, skillHome, topics, questions, generated: [] };
+  }
+
+  /* Generated exercises from Practice, as a second and separately labelled source. A generator
+     is tagged as a whole, not part by part, so its exercise is dissected as one piece.
+     descriptors: QBEngine.generators({course}). Left out: multiple-choice forms (their options
+     are not shown here), forms above level 4, and any generator whose statements or skills the
+     course's syllabus cannot name or that carries more than three skills. */
+  function generated(ctx, descriptors) {
+    const out = [];
+    for (const d of descriptors || []) {
+      if (!['value', 'self'].includes(d.format)) continue;
+      const levels = (d.levels || []).filter(l => l >= 1 && l <= 4);
+      const st = uniq(d.statements || []).map(id => ctx.byId.get(id));
+      const skills = uniq(d.skills || []).map(id => ({ id, home: ctx.skillHome.get(id) }));
+      if (!levels.length || !st.length || !st.every(Boolean) || !skills.length || skills.length > 3 || !skills.every(s => s.home)) continue;
+      const names = new Map(st.concat(skills.map(s => s.home)).flatMap(s => s.subtags || []).map(t => [t.id, t.name]));
+      out.push({ origin: 'generated', id: 'generated:' + d.id, generator: d.id, levels, title: d.title, url: null, marks: null, images: [], end: null,
+        parts: [{ index: 0, label: '', marks: null, anchor: null, statements: st, topics: uniq(st.map(s => String(s.topic))),
+          skills: skills.map(s => ({ id: s.id, name: names.get(s.id) })),
+          start: uniq(skills.map(s => SKILL_START[s.id]).filter(Boolean)) }] });
+    }
+    return out;
+  }
+
+  // ── which questions may be served ────────────────────────────────────────
+  // learned: a Set of the course's syllabus codes. Every part must sit inside it.
+  const inside = (q, learned) => q.parts.every(p => p.statements.every(s => learned.has(s.code)));
+  const learnedTopics = (ctx, learned) => ctx.topics.filter(t => ctx.statements.some(s => String(s.topic) === t.id && learned.has(s.code)));
+  // source: 'real' (exam questions), 'generated' (Practice exercises) or 'both'.
+  function eligible(ctx, learned, depth, source) {
+    const from = source === 'generated' ? ctx.generated : source === 'both' ? ctx.questions.concat(ctx.generated) : ctx.questions;
+    const pool = from.filter(q => inside(q, learned));
+    if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1);
+    if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1);
+    if (depth === 4) return pool.filter(q => q.parts.some(p => p.start.length));
+    return pool;
+  }
+  // Why a pool is empty, in the student's words.
+  function emptyReason(ctx, learned, depth, source) {
+    if (!learned.size) return 'Tick what you have learned so far in the list.';
+    const what = source === 'generated' ? 'generated exercise' : source === 'both' ? 'question' : 'exam question';
+    if (depth === 1 && learnedTopics(ctx, learned).length < 2) return 'Recognising the topic needs at least two topics ticked. Tick more, or choose a deeper recognition depth.';
+    if (depth === 4) return `No ${what} inside what you have ticked has a start-point yet. Start-points cover triangle trigonometry, sequences and the differentiation rules so far.`;
+    return `No ${what} sits wholly inside what you have ticked. Tick more of the syllabus.`;
+  }
+
+  // ── steps ────────────────────────────────────────────────────────────────
+  const partName = (p, q) => (p.label ? `part (${p.label})` : q && q.origin === 'generated' ? 'this exercise' : 'this question');
+  function kinds(depth, part) {
+    if (depth === 1) return ['topic'];
+    if (depth === 2) return ['statement'];
+    if (depth === 3) return ['skill'];
+    return part.start.length ? ['skill', 'rule', 'match'] : ['skill'];
+  }
+  // The steps of one question at a depth: quick-fire asks once, about the opening part.
+  function plan(q, depth) {
+    const parts = DEPTHS[depth - 1].mode === 'quick' ? [q.parts[0]] : q.parts;
+    return parts.flatMap(p => kinds(depth, p).map(kind => ({ part: p.index, kind })));
+  }
+
+  // Wrong options never include a tag the part carries, and come from what the student has learned.
+  function build(ctx, q, spec, learned, rand, chosenRule) {
+    const part = q.parts[spec.part];
+    const where = partName(part, q);
+    const whole = q.parts.length > 1 ? 'the opening of this question' : where;
+    if (spec.kind === 'topic') {
+      const options = learnedTopics(ctx, learned).map(t => ({ id: t.id, label: t.name }));
+      return { ...spec, multi: false, prompt: `Which topic is ${whole} about?`, options, correct: part.topics.slice() };
+    }
+    if (spec.kind === 'statement') {
+      const own = new Set(part.statements.map(s => s.id));
+      const others = ctx.statements.filter(s => learned.has(s.code) && !own.has(s.id));
+      const near = shuffle(others.filter(s => part.topics.includes(String(s.topic))), rand);
+      const far = shuffle(others.filter(s => !part.topics.includes(String(s.topic))), rand);
+      const picked = [...part.statements, ...near.concat(far).slice(0, 3)].sort(codeOrder);
+      return { ...spec, multi: false, prompt: `Which syllabus statement does ${whole} assess?`,
+        options: picked.map(s => ({ id: s.id, code: s.code, label: s.title })), correct: [...own] };
+    }
+    if (spec.kind === 'skill') {
+      const own = new Set(part.skills.map(s => s.id));
+      const from = list => list.flatMap(s => s.subtags || []).filter(t => !own.has(t.id));
+      const learnedSt = ctx.statements.filter(s => learned.has(s.code));
+      const sibling = shuffle(from(part.statements), rand);
+      const near = shuffle(from(learnedSt.filter(s => !part.statements.includes(s) && part.topics.includes(String(s.topic)))), rand);
+      const far = shuffle(from(learnedSt.filter(s => !part.topics.includes(String(s.topic)))), rand);
+      const wrong = uniqBy(sibling.concat(near, far), t => t.id).slice(0, 3);
+      const options = shuffle([...part.skills, ...wrong.map(t => ({ id: t.id, name: t.name }))], rand)
+        .map(t => ({ id: t.id, label: t.name }));
+      const n = own.size;
+      return { ...spec, multi: n > 1, prompt: n > 1 ? `${cap(where)} assesses ${n} skills. Pick ${n === 2 ? 'both' : 'all ' + n}.` : `Which skill does ${where} assess?`, options, correct: [...own] };
+    }
+    const group = groupOf(part.start[0]);
+    const correct = part.start.filter(id => group.includes(id));
+    if (spec.kind === 'rule') {
+      return { ...spec, multi: false, prompt: `Which of these rules does ${where} call for?`,
+        options: group.map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })), correct };
+    }
+    const rule = correct.includes(chosenRule) ? chosenRule : correct[0];
+    return { ...spec, multi: false, rule, prompt: `What must ${where} give you for “${START[rule].label}” to fit?`,
+      options: shuffle(group, rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
+  }
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  function uniqBy(list, key) { const seen = new Set(); return list.filter(x => !seen.has(key(x)) && seen.add(key(x))); }
+
+  // One choice: any of the part's tags is right. Several: exactly the part's tags.
+  function mark(step, chosen) {
+    const picked = uniq(chosen);
+    if (!step.multi) return picked.length === 1 && step.correct.includes(picked[0]);
+    return picked.length === step.correct.length && picked.every(id => step.correct.includes(id));
+  }
+
+  // The page from a part's anchor to the next part's anchor, for marking where the student is.
+  function regions(q, index) {
+    const from = q.parts[index].anchor;
+    if (!from || !q.images.length) return [];
+    const next = q.parts[index + 1];
+    const to = (next && next.anchor) || q.end || { image: q.images.length - 1, y: 1 };
+    const out = [];
+    for (let im = from.image; im <= to.image; im++) {
+      const y0 = im === from.image ? from.y : 0, y1 = im === to.image ? to.y : 1;
+      if (y1 > y0) out.push({ image: im, y0, y1 });
+    }
+    return out;
+  }
+
+  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, eligible, emptyReason, inside, plan, build, mark, regions, partName });
+});

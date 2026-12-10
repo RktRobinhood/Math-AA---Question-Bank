@@ -65,19 +65,21 @@ _Avoid_: “Scratchpad” or “full emulator” for the lessons.
 
 **Teaching beat**: An individually identifiable scene whose board work, exact caption/voice line and viewing hold stay separate. Audio is optional until the supplied takes are measured and checked.
 
-## Question Dissector (proposed section)
+## Question Dissector (Alpha)
 
-**Question Dissector**: The section where a student takes an **Exam question** apart without solving it: what it is about, and where to start. It never shows working, a substituted formula, an answer or the markscheme. See the [need and scope](docs/question-dissector.md).
+**Question Dissector**: The section where a student takes a question apart without solving it: what it is about, and where to start. Questions are **Exam questions** or **Generated exercises**, always labelled as one or the other. It never shows working, a substituted formula, an answer or the markscheme. See the [need and scope](docs/question-dissector.md).
 _Avoid_: “hints”, “worked answer” or “solver” for anything in this section.
 
-**Recognition**: Naming what a **Question part** assesses from its wording and figures alone, before any mathematics is done. The answer is checked against the part's reviewed tags.
+**Recognition**: Naming what a question assesses from its wording and figures alone, before any mathematics is done. The answer is checked against the reviewed tags: per **Question part** for an **Exam question**, per exercise for a **Generated exercise**.
 
-**Recognition depth**: How precisely the student must recognise: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. The student chooses it; it is not earned and is not a **Practice level**.
+**Recognition depth**: How precisely the student must recognise: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. The student chooses it; it is not earned, is not recorded, and is not a **Practice level**.
 _Avoid_: “level” on its own for a recognition depth.
 
-**Quick-fire**: Recognition depths 1–2. One multiple-choice answer per **Exam question**, read from its start.
+**Quick-fire**: Recognition depths 1–2. One multiple-choice answer per question, read from its start.
 
-**Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill. A dissection never starts in the middle of a question.
+**Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question.
 
-**Start-point**: The method or formula that begins a **Question part**, together with the match between what the part gives and what that method needs (two sides and the included angle, so the cosine rule). It stops before any value is substituted.
+**Start-point**: The rule or formula a part calls for, together with what the part must give for that rule to fit (two sides and the included angle, so the cosine rule). It stops before any value is substituted.
 _Avoid_: “first step”, which suggests a line of working.
+
+**Learned selection**: The **Syllabus codes** a student has ticked in the Question Dissector as covered so far. A question is used only if everything it is tagged with is inside the selection. It is separate from the **Practice scope**, which is what the student is studying now.

@@ -1,41 +1,73 @@
-# Question Dissector: need and scope
+# Question Dissector: need, scope and how it is built
 
-Status: proposed, not built. Terms are in the [glossary](../GLOSSARY.md#question-dissector-proposed-section); the boundary with the exam archive is [ADR-0007](adr/0007-dissect-exam-questions-without-working.md).
+Status: Alpha, at `dissect.html` and in the top banner. Tracked in [issue 486](https://github.com/RktRobinhood/Math-AA---Question-Bank/issues/486). Terms are in the [glossary](../GLOSSARY.md#question-dissector-alpha); the boundary with the exam archive is [ADR-0007](adr/0007-dissect-exam-questions-without-working.md).
 
 ## The need
 
-Students use the wrong part of the syllabus on a question: SOH CAH TOA on a triangle with no right angle is the standing example. The mathematics is known; the failure is recognising which mathematics the question wants, and so where to start. Practice and Explainers both tell the student the topic before they begin, so neither exercises that decision. The exam archive is already tagged per question part down to the skill, which is the answer key for recognition.
+Students use the wrong part of the syllabus on a question: SOH CAH TOA on a triangle with no right angle is the standing example. The mathematics is known; the failure is recognising which mathematics the question wants, and so where to start. Practice and Explainers both tell the student the topic before they begin, so neither exercises that decision. The exam archive is tagged per question part down to the skill, and every Practice generator is tagged too: those tags are the answer key for recognition.
 
-## What is settled
+## What the student does
 
-- **Job.** Recognise, then find the start-point. The student never does the mathematics here.
-- **Material.** Real exam questions, because the disguise is in the real wording.
-- **Recognition depth.** 1 topic → 2 syllabus statement → 3 skill → 4 start-point.
-- **Two modes on one ladder.** Depths 1–2 are quick-fire: one multiple-choice answer per exam question, read from its start. Depths 3–4 are a dissection: every part in printed order. A dissection never starts mid-question.
-- **Multi-skill parts** belong to dissection, not quick-fire.
-- **Start-point** is "name and match": pick the method or formula, then match what the part gives to what the method needs. No substituted values, no working.
-- **No progression.** The student picks the depth in a left panel, as in Practice. The Dissector does not unlock, level up or record mastery; Practice remains the place where understanding is assessed.
-- **What has been learned.** The left panel also sets the syllabus the student has covered, since only the final year sees the whole course. A question is served only if every one of its parts is inside that selection.
-- **Name.** Question Dissector, a new item in the top banner.
+| Recognition depth | Mode | Asked |
+| --- | --- | --- |
+| 1 Topic | Quick-fire | Which topic the question is about, from the topics ticked as learned |
+| 2 Syllabus statement | Quick-fire | Which statement it opens with, against three near neighbours |
+| 3 Skill | Dissection | For every part in printed order, the skill it assesses; a part with several skills asks for all of them |
+| 4 Start-point | Dissection | The skill, then the rule the part calls for, then what the part must give for that rule to fit |
 
-## What the data supports today (AA SL)
+- **Quick-fire** asks once per question, about its opening. Only questions whose opening carries a single topic (depth 1) or a single statement (depth 2) are used.
+- **A dissection** never starts mid-question. It ends with a summary of every part's tags and a link to the question in the archive, where the student can attempt it.
+- **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
+- **No progression.** The depth is chosen in the left panel. Nothing is unlocked or recorded as mastery; the only things kept on the device are the panel's own settings, and the tally shown is for the visit. Practice remains the place where understanding is assessed, and each answer links to Practice for that statement.
+- **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
+- **Two sources, always labelled.** Real exam questions, shown as printed with the answer lines cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
 
-| | |
+## What it must never do
+
+Checked by `scripts/check-dissector.mjs` and to be checked through the page on review:
+
+- No markscheme, worked solution or answer, for either source. The page does not load the markscheme images and never reads a generated exercise's solution.
+- No Scratchpad, calculator, Watch player or Practice formula panel.
+- No value from a question inside a start-point: each condition is a general statement about the rule.
+- A generated exercise is never called a question or an exam question, and an exam question never loses its origin.
+
+## Start-points
+
+A start-point is authored once per rule, not per question: `START` in `assets/js/dissector-core.js` holds the rule's label, its formula (from the Practice reference registry where it has one) and the condition for it to fit. Rules that students confuse share a group and are each other's wrong options.
+
+| Group | Rules |
 | --- | --- |
-| Tagged exam questions / parts | 396 / 1,128, all tagged to skill |
-| Parts with more than one skill | 609 |
-| Parts spanning two topics | 143 |
-| Questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4 | 46 / 115 / 188 / 283 |
-| Parts whose skill has a reviewed formula in the Practice registry | 197 (21 of 266 skills) |
+| Triangle | Right-triangle ratios, Pythagoras, sine rule, cosine rule for a side, cosine rule for an angle, triangle area |
+| Sequence | Arithmetic term, arithmetic sum, geometric term, geometric sum |
+| Derivative | Chain, product and quotient rules |
 
-Depths 1–3 are covered by existing tags. Depth 4 is covered where the Practice reference registry has the skill, which already includes triangle trigonometry (right-triangle ratios, sine rule, cosine rule both ways, area) with a one-line condition for each formula. The other courses have their own tag files and were not measured.
+`SKILL_START` links a skill to its rule. A part or exercise gets the start-point steps only if one of its skills is linked. **The conditions were written for this Alpha and have not yet been reviewed by a teacher.**
+
+## What the data supports today
+
+With everything ticked as learned:
+
+| Course | Exam questions at depth 1 / 2 / 3 / 4 | Kinds of generated exercise at depth 1 / 2 / 3 / 4 |
+| --- | --- | --- |
+| AA SL | 360 / 278 / 396 / 95 | 556 / 461 / 567 / 59 |
+| AA HL | 468 / 343 / 541 / 110 | 732 / 632 / 744 / 54 |
+| AI SL | 374 / 338 / 386 / 70 | 428 / 399 / 430 / 38 |
+| AI HL | 460 / 399 / 484 / 85 | 722 / 689 / 724 / 44 |
+
+AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 115 / 188 / 283. A kind of generated exercise is one Practice generator; each gives a fresh set of numbers every time. Multiple-choice generators, forms above Practice level 4, and generators with more than three skills are left out.
+
+## How it is built
+
+- `dissect.html`, `assets/js/dissector.js` (the page) and `assets/js/dissector-core.js` (the rules, no DOM, used by the checks).
+- Exam questions come from the data bundle (`assets/js/data.js`). Statements are matched by permanent id, so a question shared by SL and HL is read in the codes of the course being studied.
+- The Practice engine is loaded only when generated exercises are wanted. Its script list is read from `practice.html`, which the build already writes, so there is no second list to maintain.
+- The banner entry is in `assets/js/shell.js`. Adding a seventh section meant the header compacts on every page the way pages with the dice already did, and the Alpha and Beta badges now sit under their labels.
 
 ## Open questions
 
-1. **Depth 4 coverage.** Recommended: launch depth 4 for triangle trigonometry only, where the registry is complete and the standing example lives, and extend the registry skill by skill. Not yet confirmed.
-2. **Wrong options.** Recommended: no tag carried by the part is ever offered as a wrong option, and wrong options are drawn from the learned selection. Which skills count as near neighbours of which (sine rule / cosine rule / right-triangle ratios) needs a reviewed list.
-3. **Learned selection.** Recommended: reuse the Practice scope so it is set once. Not yet confirmed; a separate selection would need its own glossary term.
-4. **Practice as the assessor.** Settled that the Dissector records no mastery. Unsettled whether it should read Practice progress (for example to suggest what counts as learned) or only link out to Practice.
-5. **After an answer.** Whether the student sees only the correct tags, or also a line on what in the wording signals them, which would have to be written and reviewed per part.
-6. **Quick-fire on a question whose opening part has several tags**: exclude it, or accept any of its tags.
-7. **Must-not-work case for review.** Proposed: no markscheme, Scratchpad, Watch or formula panel reachable from a question while it is being dissected.
+1. **Review of start-point conditions** by a teacher, and which further groups to add (arc and sector, probability rules, logarithm laws).
+2. **Near-neighbour lists.** Wrong options are chosen by closeness in the syllabus, not by a reviewed list of what students actually confuse.
+3. **Learned selection and Practice scope** are separate. Whether the Dissector should offer to copy the Practice scope, or read Practice progress to suggest what counts as learned.
+4. **After an answer** the student sees the correct tags only. A line on what in the wording signals them would have to be written and reviewed per part.
+5. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
+6. **Part anchors.** The mark showing the current part relies on the archive's part positions; a few are misplaced (for example 2026 May P2 TZ3 Q5 part (a)), which also affects the question page.

@@ -1,6 +1,6 @@
 /* shell.js — the top bar every page shares, the phone tab bar and the site appearance menu.
    Loaded on every page after courses.js and course.js. The page says which section it is with
-   <body data-nav="questions|statistics|syllabus|practice|calculator-skills"> and where the site root is with
+   <body data-nav="questions|statistics|syllabus|practice|calculator-skills|explainers|dissector"> and where the site root is with
    data-base. The theme is set before first paint by a one-line script in each page's <head>;
    this file owns the toggle and remembers the choice.
 */
@@ -84,6 +84,8 @@
       short: 'Calc skills', beta: true,
       icon: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 7h6M9 11h1m4 0h1m-6 4h1m4 0h1m-6 3h1m4 0h1' },
     { id: 'explainers', href: 'explainers/', label: 'Explainers', alpha: true, icon: 'M3 5h18v14H3zM10 9l5 3-5 3z' },
+    { id: 'dissector', href: 'dissect.html', label: 'Dissector', short: 'Dissect', title: 'Question Dissector', alpha: true,
+      icon: 'M6 3v6a6 6 0 0 0 12 0V3M4 3h4M16 3h4M12 15v6M9 21h6' },
   ];
   const barClass = name => name + ' with-calc-skills';
 
@@ -99,9 +101,9 @@
     const classes = [id === nav && 'on', id === 'calculator-skills' && 'calc-skills-nav', badge && 'nav-preview'];
     return h('a', { href: base + href, class: classes.filter(Boolean).join(' '),
       'aria-current': id === nav ? 'page' : null,
-      'aria-label': compact && short ? label : null,
+      'aria-label': section.title || (compact && short ? label : null),
       'aria-description': badge || null,
-      title: badge ? label + ' (' + badge + ')' : null,
+      title: badge ? (section.title || label) + ' (' + badge + ')' : null,
     }, compact && svgIcon(icon), compact && short ? short : label,
     badge && h('span', { class: 'nav-beta' + (section.alpha ? ' nav-alpha' : ''), 'aria-hidden': 'true', text: badge }));
   }
