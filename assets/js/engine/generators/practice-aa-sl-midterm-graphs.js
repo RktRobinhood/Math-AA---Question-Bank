@@ -6,14 +6,14 @@
   const X=[0,1,2,3,4,5,6];
   const vals=(start,steps)=>steps.reduce((a,d)=>[...a,a.at(-1)+d],[start]);
   const choose=(rng,n)=>rng.pick(n);
-  function graphCase(rng){
+  function graphCase(rng,level){
     const f=vals(rng.int(0,1),rng.shuffle([1,1,1,1,2,2]));
     const g=vals(rng.int(0,1),rng.shuffle([1,1,1,1,2,2])).reverse();
     const eligible=X.filter(x=>f[x]>=1&&f[x]<=5);
     const a=choose(rng,eligible);
-    const b=choose(rng,X.filter(x=>x!==a&&x!==g[a]&&g[x]!==a&&x>=1&&x<=5));
+    const b=choose(rng,X.filter(x=>x!==a&&x!==g[a]&&g[x]!==a&&x>=1&&x<=5&&((level!==2&&level!==4)||x!==f[a])));
     const multi=X.filter(x=>x>=1&&x<=5&&f[x]>=1&&f[x]<=5&&g[f[x]]!==x&&x!==a);
-    const c=multi.length?choose(rng,multi):choose(rng,X.filter(x=>x>=1&&x<=5&&f[x]>=1&&f[x]<=5));
+    const c=multi.length?choose(rng,multi):choose(rng,X.filter(x=>x>=1&&x<=5&&f[x]>=1&&f[x]<=5&&(level===1||level===2||x!==a)));
     const pts=vs=>X.map(x=>[x,vs[x]]);
     const points=[...pts(f),...pts(g)].filter(([x,y],i,all)=>all.findIndex(p=>p[0]===x&&p[1]===y)===i);
     const list=vs=>X.map(x=>"("+x+", "+vs[x]+")").join(", ");
@@ -39,7 +39,7 @@
     skills:level===1?["SL2.3.read-graph","SL2.2.inverse-undo"]:["SL2.3.read-graph","SL2.5.composite-value"],unknown,representation:"graph",
     levels:[level],calculator:false,format:"value",title,situationKey:"paired-converter-graphs",
     build({rng}){
-      const {f,g,a,b,c,graph}=graphCase(rng);
+      const {f,g,a,b,c,graph}=graphCase(rng,level);
       const u=f[c],v=g[u],w=g[b], forward=g[f[a]];
       const bound=rng.pick([1,2,3].filter(x=>f[x+2]<=6));
       const get=P("Write down "+M("f("+a+")")+".",1,ans.int(f[a]),graphRead("f",a,f[a]));
