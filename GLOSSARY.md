@@ -90,8 +90,10 @@ _Avoid_: “plain title” or “simplified syllabus”; nothing in the syllabus
 
 **Big part**: A **Question part** worth 4 marks or more. A **Dissection** asks each one for its **Plan**, and can be limited to big parts.
 
-**Signal words**: Wording that exam questions use to point at a skill, such as "given that" for conditional probability. General, like a **Start-point**: it is not read from the question on the page.
-_Avoid_: “keyword” for a command term such as “hence”, which is not tied to a skill and has no signal.
+**Signal words**: Wording printed in an **Exam question** that tells the student something before any mathematics is done: tied to a skill ("given that" for conditional probability) or a command term ("hence", "exact"). Found in the **Question text**; the Question Dissector quotes them and asks what they mean.
+
+**Question text**: The words of an **Exam question** read from its images by OCR, split into the opening and each **Question part**. It is used to find wording and is never shown in place of the image.
+_Avoid_: “transcript”; nobody has proofread it.
 
 **Plan**: What a **Big part** needs done, in order, in words: its method line from the reviewed tags. It names the moves and stops before any of them is carried out.
 _Avoid_: “hint”, “first step” or “solution outline”; a plan has no working and no answer.

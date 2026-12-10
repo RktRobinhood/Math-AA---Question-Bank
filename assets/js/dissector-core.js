@@ -20,7 +20,7 @@
   const DEPTHS = Object.freeze([
     { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which topic is this question about?' },
     { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the part of the syllabus the question opens with.' },
-    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for each part its part of the syllabus, the skill it tests, the words that signal it and, for a part worth 4 marks or more, the plan.' },
+    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for each part its part of the syllabus, the skill it tests, what its wording tells you and, for a part worth 4 marks or more, the plan.' },
     { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, then the rule that starts each part and why it fits.' },
   ]);
 
@@ -117,7 +117,7 @@
       const home = homeIds.get(q.course);
       const parts = q.parts.map((p, index) => {
         const st = uniq(p.syllabus.map(s => home.get(s.split(' ')[0]))).map(id => byId.get(id));
-        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, method: String(p.skill || '').trim(),
+        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, method: String(p.skill || '').trim(), signals: p.signals || [],
           statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
           skills: (p.sub || []).map(s => ({ id: s.id, name: said.get(s.id) || s.name })),
           start: uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean)) };
@@ -126,7 +126,7 @@
       if (parts.some(p => !p.statements.length || !p.statements.every(Boolean) || !p.skills.length)) continue;
       const seen = (q.appearances || []).find(a => a.course === courseId);
       questions.push({ origin: 'real', calculator: q.calculator === true, id: q.id, title: (seen && seen.title) || q.title, url: q.url, marks: q.marks,
-        images: q.paperImages || [], end: q.end || null, parts });
+        images: q.paperImages || [], end: q.end || null, introSignals: q.introSignals || [], parts });
     }
     const topics = uniq(statements.map(s => String(s.topic))).map(t => ({ id: t, name: (data.topics && data.topics[t]) || 'Topic ' + t }));
     // Every big part's plan, as the pool the wrong plans are drawn from.
@@ -171,56 +171,110 @@
     return mine.length > 0 && ctx.lessons.length - mine.length >= 2;
   }
 
-  /* Signal words: wording that exam questions use to point at a skill, such as "given that" for
-     conditional probability. `words` is the wording offered as an option, `means` completes
-     "Which words signal …?", and `says` is shown after the answer. A signal belongs to the skills
-     whose id matches `skills`. It is general, like a start-point: the bank holds exam questions as
-     images, so nothing here claims the words are printed in the question on the page. */
+  /* Signal words: wording in a question that tells the student something before any mathematics
+     is done, such as "given that" for conditional probability or "hence" for using the previous
+     result. The words are found in the question's own text (data/question-text.json, read from
+     the images by OCR) when the site is built, so a step quotes what is printed in the part or
+     in the opening. `find` is what to look for, `means` is the answer offered as an option and
+     `says` the sentence shown after. A signal with `skills` counts only where a tagged skill
+     matches, so "given that f(1) = 3" is not read as conditional probability; one without is a
+     command term and counts wherever it is printed. */
   const SIGNALS = Object.freeze([
-    ['given-that', '“given that …”', 'conditional probability', 'Only the cases where the condition holds count: divide by the probability of the condition.', /conditional/],
-    ['roots-count', '“two equal roots”, “no real roots”', 'the discriminant', 'How many roots there are is decided by b² − 4ac: zero for equal roots, positive for two, negative for none. “Value or values” warns there may be more than one answer.', /discriminant/],
-    ['at-least', '“at least”, “at most”, “more than”', 'a cumulative binomial probability', 'A range of outcomes, so use the cumulative command. Check whether the end value is included.', /4\.8\.cumulative-probability/],
-    ['exactly-r', '“exactly 3 of the 10”', 'a single binomial probability', 'One outcome only, so the probability of that one value.', /4\.8\.exact-probability/],
-    ['independent', '“independent”', 'multiplying probabilities', 'For independent events P(A and B) = P(A) × P(B).', /4\.6\.independent/],
-    ['rate', '“rate of change”, “how fast”', 'a derivative', 'A rate of change is a derivative: differentiate, then substitute.', /interpret-derivative|related-rates/],
-    ['greatest', '“greatest”, “least”, “maximum”, “minimum”', 'setting the derivative to zero', 'A largest or smallest value sits where the derivative is zero, or at an end of the domain.', /optimi|optimal-input|optimum-value|max-speed/],
-    ['total-distance', '“total distance travelled”', 'integrating speed, not velocity', 'Distance counts every movement, so integrate |v|. Displacement can cancel out.', /total-distance/],
-    ['forever', '“sum to infinity”, “in the long run”', 'the sum to infinity', 'The terms shrink, so the total approaches u₁ ÷ (1 − r). It needs |r| < 1.', /sum-to-infinity|1\.8\.applications/],
-    ['exact', '“exact value”', 'no decimals', 'Leave fractions, surds, π, e or ln in the answer. A decimal loses the mark.', /exact-special|evaluate-definite|inverse-trig-values/],
-    ['show-that', '“show that”', 'the answer being given', 'The result is printed, so the marks are for every line that leads to it. Do not start from the answer.', /show-derivative-form|identity-lhs-rhs/],
-    ['tangent', '“tangent to the curve at …”', 'the gradient from the derivative', 'The tangent has the gradient of the curve at that point: the derivative there.', /tangent-equation|tangent-gradient/],
-    ['normal', '“normal to the curve at …”', 'the perpendicular gradient', 'The normal is perpendicular to the tangent: its gradient is −1 ÷ (the derivative there).', /normal-equation/],
-    ['perp-vectors', '“perpendicular” (two vectors)', 'a dot product of zero', 'Perpendicular vectors have a dot product of zero.', /perpendicular-test/],
-    ['perp-lines', '“perpendicular to the line”', 'gradients that multiply to −1', 'Perpendicular lines have gradients that multiply to −1; parallel lines share a gradient.', /parallel-perpendicular|parallel-or-perpendicular|bisector-gradient/],
-    ['increasing', '“increasing”, “decreasing”', 'the sign of the first derivative', 'Increasing where the derivative is positive, decreasing where it is negative.', /increasing-decreasing|sign-at-point/],
-    ['concave', '“concave up”, “point of inflexion”', 'the second derivative', 'Concavity is the sign of the second derivative; it changes sign at a point of inflexion.', /concavity|points-of-inflexion/],
-    ['expected-number', '“expected number of …”', 'number of trials × probability', 'Multiply how many times it is tried by the probability each time.', /expected-occurrences/],
-    ['fair', '“a fair game”', 'an expected gain of zero', 'Fair means the expected gain is zero: set E(X) equal to the cost of playing.', /fair-game/],
-    ['depreciates', '“loses 12 % of its value each year”', 'a multiplier below 1', 'A fall by a percentage each year is a geometric sequence with ratio 1 − r.', /depreciation/],
-    ['compounded', '“compounded monthly”, “quarterly”', 'the periods per year', 'The interest is added that many times a year: it sets k in the formula, or C/Y on the Finance Solver.', /1\.4\.(future-value|find-rate-or-pv|find-time)/],
-    ['steady', '“in the long term”, “steady state”', 'a Markov chain settling down', 'The state that no longer changes when multiplied by the transition matrix.', /steady-state/],
-    ['significance', '“at the 5 % significance level”', 'comparing a p-value', 'Compare the p-value with 0.05: smaller means reject the null hypothesis.', /chi-squared|goodness-of-fit|t-test|mean-test|paired-test|proportion-test|poisson-test|correlation-test/],
-    ['bearing', '“on a bearing of 120°”', 'an angle clockwise from north', 'A bearing is measured clockwise from north. Draw the north line first.', /bearings/],
-    ['elevation', '“angle of elevation”, “of depression”', 'an angle from the horizontal', 'Both are measured from the horizontal: up for elevation, down for depression.', /elevation/],
-    ['inverse', '“f⁻¹”, “the inverse function”', 'swapping x and y', 'Swap x and y, then rearrange for y. Its domain is the range of f.', /find-inverse|inverse-undo/],
-    ['enclosed', '“the area enclosed by”, “bounded by”', 'a definite integral', 'An area is a definite integral; the limits are where the graphs or axes meet.', /area-between-curves|area-expression|area-positive|area-with-negative/],
-    ['arranged', '“arranged in a row”, “in order”', 'order mattering', 'Order matters, so count arrangements (permutations).', /\.permutations|restricted-arrangements/],
-    ['chosen', '“a committee is chosen”, “selected”', 'order not mattering', 'Only who is picked matters, so count selections (combinations).', /\.combinations/],
-    ['initially', '“initially”, “at the start”', 't = 0', 'Substitute t = 0: the starting value is the constant in front of the exponential.', /exp-model|exponential-model/],
-    ['outlier', '“determine whether … is an outlier”', 'the 1.5 × IQR fences', 'An outlier is more than 1.5 × IQR below Q1 or above Q3.', /outlier-test/],
-    ['top-percent', '“the top 10 %”, “the lowest 5 %”', 'the inverse normal', 'A probability is given and a value is wanted: the inverse normal, with the area to the left.', /inverse-normal/],
-    ['rotated', '“rotated 360° about the x-axis”', 'a volume of revolution', 'Rotating a region about an axis makes a solid: π times the integral of the radius squared.', /volume-x-axis|volume-y-axis/],
-    ['approaches', '“approaches”, “in the long term the value …”', 'a horizontal asymptote', 'The value the model gets close to but never reaches: the constant added to the exponential.', /horizontal-asymptote/],
-  ].map(([id, words, means, says, skills]) => Object.freeze({ id, words, means, says, skills })));
-  const signalsOf = part => SIGNALS.filter(c => part.skills.some(s => c.skills.test(s.id)));
-  // The signals whose skills sit in what the student has learned, as the pool for wrong options:
-  // those from the part's own topic first, so the choice is between neighbours.
-  function signalRivals(ctx, part, learned) {
-    const own = new Set(signalsOf(part).map(c => c.id));
+    ['given-that', /given that/i, 'Conditional probability', 'Only the cases where the condition holds count: divide by the probability of the condition.', /conditional/],
+    ['roots-count', /(two|2) (distinct|different|equal)[a-z ]{0,12}(roots|solutions|zeros)|equal roots|no real (roots|solutions)|exactly (one|two) [a-z ]{0,12}(root|solution|point)|(one|two|no) (real )?(solutions?|roots?)|does not (intersect|meet|cross)|is (a )?tangent to/i, 'Use the discriminant', 'How many roots there are is decided by b² − 4ac: zero for equal roots, positive for two, negative for none.', /discriminant/],
+    ['at-least', /at least|at most|more than|fewer than|less than|no more than|not more than/i, 'A cumulative probability: a range of outcomes', 'A range of outcomes, so use the cumulative command. Check whether the end value is included.', /4\.8\.cumulative-probability/],
+    ['exactly-r', /exactly/i, 'The probability of one single outcome', 'One outcome only, so the probability of that one value.', /4\.8\.exact-probability/],
+    ['independent', /independent/i, 'Multiply the probabilities', 'For independent events P(A and B) = P(A) × P(B).', /4\.6\.independent/],
+    ['binomial-frame', /independent(ly)? of|independently/i, 'A binomial: fixed trials, same probability', 'A fixed number of independent trials with the same probability each time is a binomial distribution.', /4\.8\./],
+    ['normal-frame', /normally distributed|normal distribution/i, 'Normal distribution: use the mean and σ given', 'The opening hands you the mean and the standard deviation. Sketch the curve and shade what is asked.', /4\.9\.|4\.12\.|normal/],
+    ['without-replacement', /without replac/i, 'The probabilities change after each pick', 'Nothing is put back, so the totals drop by one for the next pick.', /4\.6\.|4\.5\.|4\.11\./],
+    ['mutually-exclusive', /mutually exclusive/i, 'P(A and B) = 0', 'The events cannot both happen, so P(A or B) is just P(A) + P(B).', /4\.6\./],
+    ['arith-frame', /(increas|decreas|ris|fall|grow|add)\w* by \$?\d[\d,.]*(?!\s?%)[ a-z$]{0,24}(each|every|per)\b|arithmetic (sequence|series|progression)/i, 'Arithmetic: the same amount added each time', 'A fixed amount added each time is an arithmetic sequence: that amount is d.', /1\.2\./],
+    ['geom-frame', /(increas|decreas|ris|fall|grow)\w* by \d[\d.]*\s?%[ a-z]{0,24}(each|every|per)\b|geometric (sequence|series|progression)/i, 'Geometric: multiplied by the same number', 'A fixed percentage change each time is a geometric sequence: the multiplier is r.', /1\.3\.|1\.4\.|1\.8\.|exp/],
+    ['rate', /rate of change|how fast|rate at which/i, 'Differentiate', 'A rate of change is a derivative: differentiate, then substitute.', /interpret-derivative|related-rates|5\.1\.|5\.3\./],
+    ['greatest', /greatest|least|maximum|minimum|largest|smallest|maximi[sz]e|minimi[sz]e/i, 'Set the derivative to zero', 'A largest or smallest value sits where the derivative is zero, or at an end of the domain.', /optimi|optimal-input|optimum-value|max-speed|stationary/],
+    ['total-distance', /total distance/i, 'Integrate speed, not velocity', 'Distance counts every movement, so integrate |v|. Displacement can cancel out.', /total-distance/],
+    ['at-rest', /changes direction|at rest|comes to rest|instantaneously at rest/i, 'The velocity is zero', 'At rest, or turning round, means v = 0. Solve that for t.', /5\.9\.|kinemat|velocity|3\.12\./],
+    ['forever', /sum to infinity|infinite (geometric )?(sequence|series)|in the long (run|term)|eventually/i, 'Sum to infinity', 'The terms shrink, so the total approaches u₁ ÷ (1 − r). It needs |r| < 1.', /sum-to-infinity|1\.8\./],
+    ['tangent', /tangent/i, 'Its gradient is the derivative at the point', 'The tangent has the gradient of the curve at that point: the derivative there.', /tangent-equation|tangent-gradient|tangent-meets|read-from-tangent/],
+    ['normal', /\bnormal\b/i, 'Gradient is −1 ÷ the derivative', 'The normal is perpendicular to the tangent: its gradient is −1 ÷ (the derivative there).', /normal-equation/],
+    ['perp-vectors', /perpendicular|right angle|orthogonal/i, 'The dot product is zero', 'Perpendicular vectors have a dot product of zero.', /perpendicular-test/],
+    ['perp-lines', /perpendicular/i, 'The gradients multiply to −1', 'Perpendicular lines have gradients that multiply to −1; parallel lines share a gradient.', /parallel-perpendicular|parallel-or-perpendicular|bisector-gradient|bisector-equation/],
+    ['increasing', /increasing|decreasing/i, 'Look at the sign of the first derivative', 'Increasing where the derivative is positive, decreasing where it is negative.', /increasing-decreasing|sign-at-point/],
+    ['concave', /concave|inflexion|inflection/i, 'Use the second derivative', 'Concavity is the sign of the second derivative; it changes sign at a point of inflexion.', /concavity|points-of-inflexion/],
+    ['expected-number', /expected number|expect/i, 'Number of trials × probability', 'Multiply how many times it is tried by the probability each time.', /expected-occurrences/],
+    ['fair', /\bfair\b/i, 'The expected gain is zero', 'Fair means the expected gain is zero: set E(X) equal to the cost of playing.', /fair-game/],
+    ['depreciates', /depreciat|loses? [\d.]+\s?%|decreases? by [\d.]+\s?%/i, 'A multiplier below 1 each year', 'A fall by a percentage each year is a geometric sequence with ratio 1 − r.', /depreciation/],
+    ['compounded', /compounded (annually|yearly|half-yearly|quarterly|monthly|weekly|daily)/i, 'How many times a year interest is added', 'It sets k in the formula, or C/Y on the Finance Solver.', /1\.4\./],
+    ['steady', /long[- ]term|steady[- ]state|long run/i, 'The steady state of the Markov chain', 'The state that no longer changes when multiplied by the transition matrix.', /steady-state/],
+    ['significance', /significance level|level of significance/i, 'Compare the p-value with it', 'A p-value smaller than the significance level means reject the null hypothesis.', /chi-squared|goodness-of-fit|t-test|mean-test|paired-test|proportion-test|poisson-test|correlation-test|test-conditions|hypotheses/],
+    ['bearing', /bearing/i, 'An angle clockwise from north', 'A bearing is measured clockwise from north. Draw the north line first.', /bearings/],
+    ['elevation', /angle of (elevation|depression)/i, 'An angle measured from the horizontal', 'Both are measured from the horizontal: up for elevation, down for depression.', /elevation/],
+    ['inverse', /inverse/i, 'Swap x and y, then rearrange', 'Swap x and y, then rearrange for y. Its domain is the range of f.', /find-inverse|inverse-undo/],
+    ['enclosed', /enclosed|bounded by|shaded region|area of the region/i, 'A definite integral', 'An area is a definite integral; the limits are where the graphs or axes meet.', /area-between-curves|area-expression|area-positive|area-with-negative/],
+    ['arranged', /arrang|in a row|in a line|different orders?/i, 'Order matters: count arrangements', 'Order matters, so count arrangements (permutations).', /\.permutations|restricted-arrangements/],
+    ['chosen', /chosen|selected|committee|choose/i, 'Order does not matter: count selections', 'Only who is picked matters, so count selections (combinations).', /\.combinations/],
+    ['initially', /initial(ly)?|at the start/i, 'Substitute t = 0', 'The starting value is what the model gives at t = 0.', /exp-model|exponential-model|find-parameters|5\.9\./],
+    ['outlier', /outlier/i, 'Check the 1.5 × IQR fences', 'An outlier is more than 1.5 × IQR below Q1 or above Q3.', /outlier-test/],
+    ['rotated', /rotated|revolved|revolution/i, 'A volume of revolution', 'Rotating a region about an axis makes a solid: π times the integral of the radius squared.', /volume-x-axis|volume-y-axis|5\.17\.|5\.12\./],
+    // Command terms: these count wherever they are printed.
+    ['hence-otherwise', /hence or otherwise/i, 'Using the last result is the quick way', 'The previous answer is the intended route, but another correct method is accepted.', null],
+    ['hence', /\bhence\b/i, 'You must use the result you just found', 'Start from the previous answer. A fresh method that ignores it can lose the marks.', null],
+    ['show-that', /show that|prove that/i, 'The answer is given: show every line', 'The result is printed, so the marks are for every line that leads to it. Do not start from the answer.', null],
+    ['write-down', /write down/i, 'No working needed', 'Read it off, or take it straight from the calculator. It is worth few marks for a reason.', null],
+    ['exact', /\bexact\b/i, 'No decimals in the answer', 'Leave fractions, surds, π, e or ln in the answer. A decimal loses the mark.', null],
+    ['values', /value\(s\)|values of|possible values|all (the )?values/i, 'There may be more than one answer', 'The plural is a warning: look for every value that works, not just the first.', null],
+    ['in-terms-of', /in terms of/i, 'The answer is an expression, not a number', 'Leave the letters in: the answer is a formula in the letters named.', null],
+    ['sketch', /\bsketch\b/i, 'Right shape and key points, not plotted', 'Show the shape with intercepts, turning points and asymptotes labelled. It is not an accurate plot.', null],
+    ['justify', /justify|give a reason|explain why/i, 'A number alone earns nothing: say why', 'The mark is for the reason. Quote the values you compared.', null],
+    ['rounding', /correct to|significant figures|decimal places|nearest/i, 'Round as instructed, not to 3 s.f.', 'The instruction replaces the usual three significant figures. Round only at the end.', null],
+  ].map(([id, find, means, says, skills]) => Object.freeze({ id, find, means, says, skills })));
+  const SIGNAL = new Map(SIGNALS.map(c => [c.id, c]));
+  /* The signals printed in a piece of text, for the build: [{ id, quote }] in table order, where
+     quote is the wording as printed. skillIds are the skills the text may be read against. */
+  function findSignals(text, skillIds) {
+    const out = [];
+    for (const c of SIGNALS) {
+      if (c.skills && !skillIds.some(id => c.skills.test(id))) continue;
+      const t = String(text || ''), m = t.match(c.find);
+      if (!m) continue;
+      // The quote runs to whole words: "arrang" is quoted as "arranged".
+      let from = m.index, to = m.index + m[0].length;
+      while (from > 0 && /[a-z]/i.test(t[from - 1])) from--;
+      while (to < t.length && /[a-z]/i.test(t[to])) to++;
+      out.push({ id: c.id, quote: t.slice(from, to).replace(/\s+/g, ' ').trim().toLowerCase() });
+    }
+    return out;
+  }
+  // Wrong meanings: other signals not printed here. A command term is set against command terms;
+  // a skill's signal against signals from what the student has learned, the part's topic first.
+  function signalRivals(ctx, part, learned, own, found) {
+    // "Hence" and "hence or otherwise" are too close to be set against each other.
+    const family = id => id.split('-')[0];
+    const not = new Set(found.map(f => f.id)), pool = SIGNALS.filter(c => !not.has(c.id) && c.means !== own.means && !(family(own.id) === 'hence' && family(c.id) === 'hence'));
+    if (!own.skills) return [pool.filter(c => !c.skills), []];
     const homes = c => [...ctx.skillHome].filter(([id, st]) => learned.has(st.code) && c.skills.test(id)).map(([, st]) => String(st.topic));
-    const pool = SIGNALS.filter(c => !own.has(c.id)).map(c => ({ c, topics: homes(c) })).filter(x => x.topics.length);
+    const skilled = pool.filter(c => c.skills).map(c => ({ c, topics: homes(c) })).filter(x => x.topics.length);
     const near = x => x.topics.some(t => part.topics.includes(t));
-    return [pool.filter(near).map(x => x.c), pool.filter(x => !near(x)).map(x => x.c)];
+    return [skilled.filter(near).map(x => x.c), skilled.filter(x => !near(x)).map(x => x.c)];
+  }
+  /* The signal steps of one question: up to two from the opening, then one for each part, a
+     skill's signal before a command term, and no signal twice in a question. */
+  function signalSteps(ctx, q, parts, learned) {
+    const asked = new Set(), out = new Map();
+    const take = (part, found, max, intro) => {
+      const steps = [];
+      for (const f of found) {
+        if (steps.length >= max || asked.has(f.id) || !SIGNAL.has(f.id)) continue;
+        if (signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
+        asked.add(f.id); steps.push({ signal: f.id, quote: f.quote, intro });
+      }
+      return steps;
+    };
+    const bySkillFirst = list => list.filter(f => SIGNAL.has(f.id) && SIGNAL.get(f.id).skills).concat(list.filter(f => SIGNAL.has(f.id) && !SIGNAL.get(f.id).skills));
+    const opening = parts[0] === q.parts[0] ? take(parts[0], bySkillFirst(q.introSignals || []).filter(f => SIGNAL.get(f.id).skills), 2, true) : [];
+    for (const p of parts) out.set(p.index, (p === parts[0] ? opening : []).concat(take(p, bySkillFirst(p.signals || []), 1, false)));
+    return out;
   }
 
   // ── the plan of a big part ───────────────────────────────────────────────
@@ -283,24 +337,26 @@
     const from = Math.min(Math.max(Number(o.from) || 1, 1), Math.min(depth, 3));
     const canTopic = !(o.ctx && o.learned) || learnedTopics(o.ctx, o.learned).length >= 2;
     const canStatement = p => !(o.ctx && o.learned) || o.ctx.statements.some(s => o.learned.has(s.code) && !p.statements.includes(s));
-    const statementsAsked = new Set(), lessonsAsked = new Set(), signalsAsked = new Set();
+    const statementsAsked = new Set(), lessonsAsked = new Set();
+    const signals = depth >= 3 && o.ctx && o.learned ? signalSteps(o.ctx, q, parts, o.learned) : new Map();
     return parts.flatMap(p => {
       const steps = [];
       if (from <= 1 && p === parts[0] && canTopic) steps.push('topic');
       const key = p.statements.map(s => s.id).sort().join('|');
       if (from <= 2 && depth >= 2 && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
       if (depth >= 3) steps.push('skill');
-      // One signal per part, and each signal once in a question.
-      const signal = depth >= 3 && o.ctx && o.learned && signalRivals(o.ctx, p, o.learned).flat().length >= 2 ? signalsOf(p).find(c => !signalsAsked.has(c.id)) : null;
-      if (signal) signalsAsked.add(signal.id);
-      if (signal) steps.push('signal');
+      const mine = signals.get(p.index) || [];
+      // What the opening says comes before the skill; what the part says comes after it.
+      const at = steps.indexOf('skill');
+      steps.splice(at, 0, ...mine.filter(x => x.intro));
+      steps.push(...mine.filter(x => !x.intro));
       if (depth >= 3 && o.ctx && o.learned && planStep(o.ctx, p, o.learned)) steps.push('plan');
       if (depth >= 4 && p.start.length) steps.push('rule', 'match');
       if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {
         const set = lessonsFor(o.ctx, p).map(l => l.id).sort().join('|');
         if (!lessonsAsked.has(set)) { lessonsAsked.add(set); steps.push('calc'); }
       }
-      return steps.map(kind => (kind === 'signal' ? { part: p.index, kind, quick, signal: signal.id } : { part: p.index, kind, quick }));
+      return steps.map(x => (typeof x === 'string' ? { part: p.index, kind: x, quick } : { part: p.index, kind: 'signal', quick, ...x }));
     });
   }
 
@@ -341,10 +397,12 @@
       return { ...spec, multi: false, prompt: own.size > 1 ? 'Which of these is a skill here?' : 'Which skill?', options, correct: [shown.id] };
     }
     if (spec.kind === 'signal') {
-      const own = SIGNALS.find(c => c.id === spec.signal);
-      const wrong = signalRivals(ctx, part, learned).flatMap(l => shuffle(l, rand)).slice(0, 2);
-      return { ...spec, multi: false, says: own.says, words: own.words, prompt: `Which words signal ${own.means}?`,
-        options: shuffle([own, ...wrong], rand).map(c => ({ id: c.id, label: c.words })), correct: [own.id] };
+      const own = SIGNAL.get(spec.signal);
+      const found = (spec.intro ? q.introSignals : part.signals) || [];
+      const wrong = signalRivals(ctx, part, learned, own, found).flatMap(l => shuffle(l, rand)).slice(0, 2);
+      const said = spec.intro ? 'The opening' : part.label ? `Part (${part.label})` : 'The question';
+      return { ...spec, multi: false, says: own.says, prompt: `${said} says “${spec.quote}”. What does that tell you?`,
+        options: shuffle([own, ...wrong], rand).map(c => ({ id: c.id, label: c.means })), correct: [own.id] };
     }
     if (spec.kind === 'plan') {
       const wrong = uniqBy(planRivals(ctx, part, learned).flatMap(l => shuffle(l, rand)), x => x.method.toLowerCase()).slice(0, 2);
@@ -405,5 +463,5 @@
     return out;
   }
 
-  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, statementWords, SIGNALS, signalsOf, BIG, PLAN_MAX, isBig, hasPlan, chunks, eligible, emptyReason, inside, plan, build, mark, regions, partName });
+  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, eligible, emptyReason, inside, plan, build, mark, regions, partName });
 });

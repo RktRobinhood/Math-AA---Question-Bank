@@ -9,6 +9,7 @@
 //   data/syllabus-docs-aa-hl.json  the same for AA HL's additional higher level statements
 //   data/syllabus-docs-ai.json AI syllabus reference pages
 //   data/crops*.json           per course: images, parts, part marks, anchors (scripts/recrop.py)
+//   data/question-text.json    the printed text of each question, read by OCR (scripts/ocr-questions.mjs)
 //   data/tags*.json            per course: per-part syllabus codes + skill, with review provenance
 //   data/shared.json           HL appearances of questions stored once under their SL id
 //
@@ -22,6 +23,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 import { checkPractice, writePractice } from "./lib/practice-build.mjs";
 import { practiceAsset, practiceScripts, practiceVersion } from "./lib/practice-entry.mjs";
 
@@ -255,6 +257,11 @@ console.log(`OK: ${questions.length} questions, ${Object.keys(shared).length} sh
 if (checkOnly) process.exit(0);
 
 // ---- question records ---------------------------------------------------------
+// Signal words printed in each question, found in its OCR text (scripts/ocr-questions.mjs) with
+// the Question Dissector's own table. Only the signal and the words matched go into the bundle;
+// the text itself is not shipped. A question with no text simply has no signals.
+const questionText = readJsonIf("data/question-text.json", { questions: {} }).questions;
+const { findSignals } = createRequire(import.meta.url)("../assets/js/dissector-core.js");
 const records = [];
 for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
   const { meta: m, course: c, crop, tags: t } = q;
@@ -266,6 +273,7 @@ for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
     skill: t ? t.parts[i].skill : "",
     sub: t?.parts[i].sub ? t.parts[i].sub.map((id) => ({ id, name: subtagName.get(id) })) : [],
     anchor: p.anchor,
+    signals: t?.parts[i].sub ? findSignals(questionText[q.id]?.parts?.[i]?.text, t.parts[i].sub) : [],
   }));
   // Question tags: union of part tags, ordered by the marks they carry; ties keep part order,
   // so each part's primary statement comes first.
@@ -297,6 +305,7 @@ for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
     section: own.section,
     question: m.question,
     marks: crop.marks,
+    introSignals: t ? findSignals(questionText[q.id]?.intro, t.parts.flatMap((tp) => tp.sub || [])) : [],
     calculator: q.paper.calculator,
     appearances,
     tagged: Boolean(t),

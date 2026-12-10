@@ -14,10 +14,10 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 | --- | --- | --- |
 | 1 Topic | Quick-fire | The topic of the question's opening, from the topics ticked as learned |
 | 2 Syllabus statement | Quick-fire | The topic, then the statement the question opens with, against three near neighbours |
-| 3 Skill | Dissection | The topic once; then for each part asked about, in printed order, its statement and the skill it assesses; then the words that signal the skill, where it has a signal; then, for a part worth 4 marks or more, the plan |
+| 3 Skill | Dissection | The topic once; then for each part asked about, in printed order, its statement and the skill it assesses; then what a signal word printed in the part tells you; then, for a part worth 4 marks or more, the plan |
 | 4 Start-point | Dissection | As depth 3; then, where the part has a start-point, the rule it calls for and what the part must give for that rule to fit |
 
-- **Signal words.** A part of any size whose skill has a signal asks "Which words signal conditional probability?" and offers three pieces of exam wording ("given that …"). A 1-mark part can need as much decoding as a long one. See [Signal words](#signal-words).
+- **Signal words.** The opening and a part of any size are asked what their wording tells you: "Part (b) says “given that”. What does that tell you?" A 1-mark part can need as much decoding as a long one. See [Signal words](#signal-words).
 - **Big parts.** A part worth 4 marks or more is where a student who cannot see the end writes nothing. In a dissection the student chooses which parts are asked about: "Every part", the default, or "Big parts only (4+ marks)". With big parts only, an exam question is used only if it has such a part, the smaller parts are shown on the page but not asked about, and the part markers show them dashed. Quick-fire and generated exercises are unaffected.
 - **The plan.** For a part worth 4 marks or more, after the skill, the student is asked "What is the plan?" and picks the part's own plan from three. After the answer the plan is shown in chunks, in order, with the part's marks and a reminder that method marks are given for starting. See [The plan of a big part](#the-plan-of-a-big-part).
 - **No repeats.** The topic is asked once per question. A part's statement is asked only when it differs from the statements already asked in that question. A step is left out when the learned selection gives nothing to tell apart (one topic ticked, so no topic step).
@@ -52,7 +52,7 @@ Checked by `scripts/check-dissector.mjs` and to be checked through the page on r
 - No Calculator Skills step in quick-fire or where a calculator is not allowed, and no link to a lesson from a real exam question: the lesson is named, and the student finds it in the banner ([ADR-0003](adr/0003-reuse-watch-for-contextual-practice-help.md) keeps lesson shortcuts off real exam questions). A generated exercise links to the lesson page.
 - No value from a question inside a start-point: each condition is a general statement about the rule.
 - No plan step on a part worth fewer than 4 marks or on a generated exercise, and no wrong plan that shares a skill with the part.
-- No signal step in quick-fire, and no claim that a signal's words are printed in the question shown.
+- No signal step in quick-fire, and no signal whose quoted words are not in the text read from that part or opening. The OCR text is not displayed.
 - A generated exercise is never called a question or an exam question, and an exam question never loses its origin.
 
 ## Start-points
@@ -104,12 +104,14 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 
 ## Signal words
 
-A signal is wording that exam questions use to point at a skill: "given that" for conditional probability, "two equal roots" for the discriminant, "exact value" for no decimals. There are 34, in `SIGNALS` in `assets/js/dissector-core.js`, each tied to the skills it belongs to. About half the exam questions in each course have at least one signal step, and most of those steps fall on parts under 4 marks.
+A signal is wording in a question that tells the student something before any mathematics is done. The step quotes the words from the question and asks what they mean: "Part (b) says “hence”. What does that tell you?" or "The opening says “normally distributed”. What does that tell you?"
 
-- **Asked** after the skill, one signal per part, and each signal once in a question. Wrong options are other signals from the learned selection, the part's own topic first.
-- **General, not read from the question.** The bank holds exam questions as images, so the page cannot tell whether the words are printed in this question. The step therefore asks which words signal the skill, and after the answer says "Questions usually word it like this. Look for it in the part." Like a start-point, a signal is the same for every question, so decision record 0007 is not touched by it.
-- **Not covered.** Wording that is not tied to a skill, such as "hence", "write down" or "value or values" on its own, has no step: without the question's text there is nothing to attach it to. "Value or values" is mentioned in the discriminant signal's explanation. The opening of a question has no text either, so its decoding stays the topic and statement steps.
-- **Unreviewed.** The list and its explanations were written from the syllabus and common exam phrasing, and have not been checked by a teacher.
+- **Where the words come from.** `scripts/ocr-questions.mjs` reads every exam question image with Tesseract into `data/question-text.json`: the opening (the text before the first part) and each part's own text, split with the part anchors the archive already holds. The build then looks for each signal in that text and stores only the signal and the words matched in the bundle. The text itself is not shipped and is never shown in place of the image.
+- **Two kinds of signal**, 46 in all, in `SIGNALS` in `assets/js/dissector-core.js`. A signal tied to skills ("given that" for conditional probability, "two equal roots" for the discriminant, "increases by 3 % each year" for a geometric sequence) counts only where one of those skills is tagged, so "given that f(1) = 3" is not read as conditional probability. A command term ("hence", "show that", "write down", "exact", "values of", "in terms of", "sketch", "justify") counts wherever it is printed.
+- **Asked** in a dissection only. Up to two skill signals from the opening come before the first part's skill; then one signal per part after its skill, a skill's signal before a command term; no signal twice in a question. Wrong options are the meanings of other signals not printed there: command terms against command terms, skill signals against signals from the learned selection, the part's topic first.
+- **Reach.** About four in five exam questions in each course have at least one signal step (322 of 396 in AA SL). "Write down", "show that" and "hence" are by far the most common.
+- **Limits.** OCR reads words well and mathematics badly, so signals are words only, and a word the OCR misread is a signal missed. The text has not been proofread, and a line can land in the neighbouring part when a part's anchor is off. After the answer the page says the text was read by machine and to check it against the page. The list of signals and their explanations have not been reviewed by a teacher. Generated exercises have no signal step yet.
+- **Decision record 0007** is unchanged by this: a signal quotes words already printed on the page beside it and says what they mean in general.
 
 ## The plan of a big part
 
