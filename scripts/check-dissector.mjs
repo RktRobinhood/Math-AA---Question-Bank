@@ -115,6 +115,7 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
 for (const [id, rule] of Object.entries(D.START)) {
   assert.ok(rule.tex || F.formulas[rule.formula], `${id}: a formula`);
   assert.ok(rule.needs && !/\d/.test(rule.needs), `${id}: the condition must not contain a value`);
+  assert.ok(/^attempt to use /.test(rule.credit) && !/\d/.test(rule.credit), `${id}: the method-mark wording must be the general one`);
   assert.ok(Object.values(D.START).filter(r => r.group === rule.group).length >= 3, `${id}: a group of at least three`);
 }
 for (const [skill, id] of Object.entries(D.SKILL_START)) assert.ok(D.START[id], `${skill}: unknown start-point`);

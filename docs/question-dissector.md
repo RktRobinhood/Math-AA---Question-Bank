@@ -84,3 +84,13 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 5. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
 6. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
 7. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
+
+## Examiner wording at the start-point
+
+The two start-point steps are worded the way a markscheme words a method mark. The rule step asks which rule the part has a method mark for attempting; after the answer the student sees the general markscheme wording for that mark ("attempt to use the cosine rule", M1) and that the mark is for choosing and setting up the rule. The match step asks what in the part tells you to use that rule.
+
+This wording is general: it is the same for every question and comes from how markschemes phrase method marks. No question's own markscheme is opened, quoted or summarised, so [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) is unchanged. The step does not claim the rule is the *first* mark in the part: the tags say a rule is used, not where in the markscheme it comes. Saying what each part's markscheme credits first would need a reviewed line per part taken from its markscheme, and a change to 0007.
+
+## Marking the part
+
+A part is marked from the first blank row under the previous part's marks line to its own last line, so its heading and lead-in text are marked with it. The archive anchors a part at the line carrying its label; the page finds the previous part's "[n]" in the right margin of the image to place the true start. The reveal uses the same position.

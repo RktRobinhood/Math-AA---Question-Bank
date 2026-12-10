@@ -83,3 +83,5 @@
 .dx-trail .dx-trail-now{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .dx-trail .dx-trail-done{border-color:var(--good);color:var(--good);background:var(--good-soft)}
 .dx-trail .dx-trail-missed{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+
+.dx-examiner{margin-block-start:10px;padding:8px 10px;border-inline-start:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:4px;font-size:.95em}

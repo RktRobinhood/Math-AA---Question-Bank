@@ -191,7 +191,11 @@
     if (step.kind === 'skill') return [
       h('ul', { class: 'dx-skills' }, part.skills.map(s => h('li', { text: s.name }))),
       h('div', { class: 'dx-tags' }, part.statements.map(statementLine))];
-    if (step.kind === 'rule') return step.correct.map(ruleCard);
+    // How a markscheme words the method mark for choosing the rule. It is the general wording, the
+    // same for every question: this question's own markscheme is never opened or quoted.
+    if (step.kind === 'rule') return [...step.correct.map(ruleCard),
+      h('p', { class: 'dx-examiner' }, h('b', { text: 'How it is marked. ' }),
+        `A markscheme awards a method mark (M1) for “${[...new Set(step.correct.map(id => D.START[id].credit))].join('” or “')}”. The method mark is for choosing the rule and setting it up, before any answer is right.`)];
     // The lesson is named. Only a generated exercise links to it: nothing opens a lesson from a real exam question.
     if (step.kind === 'calc') return [
       h('p', { class: 'muted', text: `Calculator Skills taught with ${part.statements.map(s => s.code).join(' and ')}. This ${state.item.made ? 'exercise' : 'part'} may not need every one.` }),
@@ -199,7 +203,8 @@
         state.item.made ? h('a', { class: 'link', href: `${base}calculator-skills/${l.id}?course=${state.course}`, text: l.title }) : h('b', { text: l.title }),
         l.about ? h('span', { class: 'muted', text: ' ' + l.about }) : null))),
       state.item.made ? null : h('p', { class: 'muted', text: 'Find them under Calculator Skills in the banner.' })];
-    return [h('p', { text: D.START[step.rule].needs })];
+    return [h('p', { text: D.START[step.rule].needs }),
+      h('p', { class: 'dx-examiner' }, h('b', { text: 'Think like an examiner. ' }), 'Spotting this is what leads to the method mark: the rule written down for this situation, before any calculation.')];
   }
   const practiceLink = part => {
     const s = part.statements[0];

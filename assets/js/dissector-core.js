@@ -24,36 +24,37 @@
      Rules that students confuse with one another share a group, and a group's rules are each
      other's wrong options. `formula` names an entry of the Practice reference registry
      (assets/js/practice-formulas.js); `tex` is used where the registry has no single entry.
-     `needs` never mentions a value from any question. */
+     `needs` never mentions a value from any question. `credit` is the wording markschemes use
+     for the method mark that choosing the rule earns; it is the same for every question. */
   const R = String.raw;
   const START = Object.freeze({
     right: { group: 'triangle', label: 'Right-triangle ratios (SOH CAH TOA)',
       tex: R`\sin\theta=\frac{\text{opp}}{\text{hyp}}\quad\cos\theta=\frac{\text{adj}}{\text{hyp}}\quad\tan\theta=\frac{\text{opp}}{\text{adj}}`,
-      needs: 'The triangle has a right angle, and one of its other angles is given or wanted.' },
+      needs: 'It is a right-angled triangle, and the part involves an angle together with two of the sides.', credit: 'attempt to use a trigonometric ratio in a right-angled triangle' },
     pythagoras: { group: 'triangle', label: 'Pythagoras’ theorem', formula: 'pythagoras',
-      needs: 'The triangle has a right angle and only its side lengths are involved.' },
+      needs: 'It is a right-angled triangle, and the part involves its side lengths only, with no angle.', credit: 'attempt to use Pythagoras’ theorem' },
     sine: { group: 'triangle', label: 'Sine rule', formula: 'sine',
-      needs: 'No right angle is needed. A side and the angle opposite it are known, with one more side or angle.' },
+      needs: 'The triangle need not be right-angled. A side and the angle opposite it are both known, along with one other side or angle.', credit: 'attempt to use the sine rule' },
     'cosine-side': { group: 'triangle', label: 'Cosine rule, to find a side', formula: 'cosine-side',
-      needs: 'No right angle is needed. Two sides and the angle between them are known, and the third side is wanted.' },
+      needs: 'The triangle need not be right-angled. Two sides and the angle between them are known, and the third side is asked for.', credit: 'attempt to use the cosine rule' },
     'cosine-angle': { group: 'triangle', label: 'Cosine rule, to find an angle', formula: 'cosine-angle',
-      needs: 'No right angle is needed. All three sides are known, and an angle is wanted.' },
+      needs: 'The triangle need not be right-angled. All three sides are known, and an angle is asked for.', credit: 'attempt to use the cosine rule' },
     'triangle-area': { group: 'triangle', label: 'Triangle area', formula: 'triangle-area',
-      needs: 'The area of the triangle is given or wanted, with two sides and the angle between them.' },
+      needs: 'The part gives or asks for the area of a triangle, and involves two sides and the angle between them.', credit: 'attempt to use the area of a triangle formula' },
     'arith-term': { group: 'sequence', label: 'Arithmetic sequence, nth term', formula: 'arith-term',
-      needs: 'Each term is the one before plus the same amount, and one particular term or its position is involved.' },
+      needs: 'The terms go up or down by the same amount each time (a common difference), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of an arithmetic sequence' },
     'arith-sum': { group: 'sequence', label: 'Arithmetic series, sum', formula: 'arith-sum',
-      needs: 'Each term is the one before plus the same amount, and a total of several terms is involved.' },
+      needs: 'The terms go up or down by the same amount each time (a common difference), and the part is about the total of several terms.', credit: 'attempt to use the sum of an arithmetic sequence' },
     'geo-term': { group: 'sequence', label: 'Geometric sequence, nth term', formula: 'geo-term',
-      needs: 'Each term is the one before times the same number, and one particular term or its position is involved.' },
+      needs: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of a geometric sequence' },
     'geo-sum': { group: 'sequence', label: 'Geometric series, sum', formula: 'geo-sum',
-      needs: 'Each term is the one before times the same number, and a total of several terms is involved.' },
+      needs: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about the total of several terms.', credit: 'attempt to use the sum of a geometric sequence' },
     chain: { group: 'derivative', label: 'Chain rule', formula: 'chain',
-      needs: 'One function sits inside another, such as a bracket raised to a power.' },
+      needs: 'The expression to differentiate is one function inside another, such as a bracket raised to a power.', credit: 'attempt to use the chain rule' },
     product: { group: 'derivative', label: 'Product rule', formula: 'product',
-      needs: 'Two functions of the variable are multiplied together.' },
+      needs: 'The expression to differentiate is two expressions in the variable multiplied together.', credit: 'attempt to use the product rule' },
     quotient: { group: 'derivative', label: 'Quotient rule', formula: 'quotient',
-      needs: 'One function of the variable is divided by another.' },
+      needs: 'The expression to differentiate is one expression in the variable divided by another.', credit: 'attempt to use the quotient rule' },
   });
   const SKILL_START = Object.freeze({
     'SL3.2.right-ratio': 'right', 'SL3.2.right-side': 'right', 'SL3.2.right-angle': 'right',
@@ -253,11 +254,11 @@
     const group = groupOf(part.start[0]);
     const correct = part.start.filter(id => group.includes(id));
     if (spec.kind === 'rule') {
-      return { ...spec, multi: false, prompt: `Which of these rules does ${where} call for?`,
+      return { ...spec, multi: false, prompt: `${cap(where)} has a method mark for attempting to use a rule. Which rule?`,
         options: group.map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })), correct };
     }
     const rule = correct.includes(chosenRule) ? chosenRule : correct[0];
-    return { ...spec, multi: false, rule, prompt: `What must ${where} give you for “${START[rule].label}” to fit?`,
+    return { ...spec, multi: false, rule, prompt: `What in ${where} tells you to use “${START[rule].label}”?`,
       options: shuffle(group, rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
   }
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
