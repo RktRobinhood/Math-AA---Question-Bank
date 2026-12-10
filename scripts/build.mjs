@@ -479,6 +479,38 @@ function partRegions(r) {
     return out;
   });
 }
+// The printed lines of a question laid over its image as invisible text, so the words can be
+// selected, copied, searched and read aloud. OCR garbles mathematics, so only lines that read
+// as words are used: at least three ordinary words, making up two fifths of the line or more. The text is in the
+// same place as the print; nothing visible changes.
+const questionLines = readJsonIf("data/question-lines.json", { questions: {} }).questions;
+const escText = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function readable(text) {
+  const tokens = text.split(/\s+/).filter(Boolean);
+  const words = tokens.filter((t) => /^[(“"']?[A-Za-z]?[a-z]+[.,;:)”"']*$/.test(t) && t.replace(/[^A-Za-z]/g, "").length >= 2);
+  return words.length >= 3 && words.length * 5 >= tokens.length * 2;
+}
+// Height over width of a WebP image, read from its header (lossy, lossless or extended).
+function webpAspect(file) {
+  const b = Buffer.alloc(32), fd = fs.openSync(path.join(ROOT, file), "r");
+  fs.readSync(fd, b, 0, 32, 0); fs.closeSync(fd);
+  const kind = b.toString("ascii", 12, 16);
+  if (kind === "VP8X") return (b.readUIntLE(27, 3) + 1) / (b.readUIntLE(24, 3) + 1);
+  if (kind === "VP8 ") return (b.readUInt16LE(28) & 0x3fff) / (b.readUInt16LE(26) & 0x3fff);
+  if (kind === "VP8L") { const n = b.readUInt32LE(21); return (((n >> 14) & 0x3fff) + 1) / ((n & 0x3fff) + 1); }
+  return null;
+}
+function textLayer(id, im, src) {
+  const lines = (questionLines[id] || []).filter((l) => l[0] === im && readable(l[5]));
+  const aspect = lines.length && /\.webp$/.test(src) ? webpAspect(src) : null;
+  if (!aspect) return "";
+  const pct = (x) => `${+(x * 100).toFixed(2)}%`;
+  // --h is the line's height as a share of the image height; the stylesheet turns it into a font size.
+  // A line made tall by a fraction or a power would get oversized text: hold it near the usual height.
+  const usual = lines.map((l) => l[4]).sort((p, q) => p - q)[Math.floor(lines.length / 2)];
+  // The line break in each span keeps the words of neighbouring lines apart when several are copied.
+  return `<div class="qtext" style="--a:${+aspect.toFixed(4)}">${lines.map(([, x, y, w, h, t]) => `<span style="left:${pct(x)};top:${pct(y)};width:${pct(w)};--h:${+Math.min(h, usual * 1.1).toFixed(4)}">${escText(t)}<br></span>`).join("")}</div>`;
+}
 function questionSheet(r, base) {
   const regions = partRegions(r);
   const pct = (x) => `${+(x * 100).toFixed(2)}%`;
@@ -489,7 +521,7 @@ function questionSheet(r, base) {
       const up1 = g.y1 < 1 && r.parts[i + 1] ? 10 : 0;
       return `<span class="region" data-part="${i}" style="top:calc(${pct(g.y0)} - ${up0}px);height:calc(${pct(g.y1 - g.y0)} + ${up0 - up1}px)"></span>`;
     })).join("");
-    return `<div class="qpage"><img src="${base}${src}" alt="Question, page ${im + 1}"${im ? ' loading="lazy"' : ""}>${overlay}</div>`;
+    return `<div class="qpage"><img src="${base}${src}" alt="Question, page ${im + 1}"${im ? ' loading="lazy"' : ""}>${overlay}${textLayer(r.id, im, src)}</div>`;
   }).join("");
 }
 

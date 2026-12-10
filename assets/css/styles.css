@@ -436,7 +436,14 @@ input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px;
 .tab-phone { display: none; }
 .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: auto; box-shadow: 0 12px 30px -18px var(--shadow); touch-action: pan-x pan-y pinch-zoom; }
 .sheet-in { margin: 0 auto; padding: 10px 14px; width: calc(var(--zoom, 1) * 100%); max-width: calc(var(--zoom, 1) * 900px); min-width: min(100%, 320px); }
-.qpage { position: relative; }
+.qpage { position: relative; container-type: inline-size; }
+/* The question's words as invisible text over the image (from OCR), so they can be selected,
+   copied and read aloud. --h is a line's height as a share of the image height and --a the
+   image's height over its width, so the text keeps the size of the print at any zoom. */
+.qtext { position: absolute; inset: 0; pointer-events: none; }
+.qtext span { position: absolute; color: transparent; white-space: nowrap; overflow: hidden; line-height: 1; font-size: calc(var(--h) * var(--a) * 100cqw); text-align: justify; text-align-last: justify; pointer-events: auto; cursor: text; user-select: text; -webkit-user-select: text; }
+.qtext span::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: transparent; }
+@media print { .qtext { display: none; } }
 .qpage img { display: block; width: 100%; }
 .region { position: absolute; left: 0; right: 0; background: var(--hl); border-block: 2px solid var(--hl-line); box-shadow: inset 4px 0 0 var(--hl-bar); pointer-events: none; opacity: 0; transition: opacity .12s; }
 .region.on, .region.hover { opacity: 1; }

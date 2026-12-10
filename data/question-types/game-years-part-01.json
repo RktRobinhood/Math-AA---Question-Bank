@@ -1,0 +1,143 @@
+{
+  "about": "Original game-year Practice questions; assessments use fictional data and no commercial artwork.",
+  "types": [
+    {
+      "id": "t1-games-2011-square-layers",
+      "home": "aa-hl",
+      "name": "Block-build Staircase (Minecraft inspired)",
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "1.15"
+      ],
+      "skills": [
+        "AHL1.15.induction-series",
+        "AHL1.15.induction-structure"
+      ],
+      "parts": [],
+      "representations": [
+        "table"
+      ],
+      "unknowns": [
+        {
+          "id": "induct-square-layers",
+          "asked": "Prove and use a square-layer total",
+          "level": 3
+        },
+        {
+          "id": "square-layer-budget",
+          "asked": "Prove the formula and use a discrete building budget",
+          "level": 5
+        }
+      ],
+      "supports": []
+    },
+    {
+      "id": "t1-games-2017-mars-budget",
+      "home": "ai-hl",
+      "name": "Mars colony: whole-project budget (Terraforming Mars inspired)",
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "1.14"
+      ],
+      "skills": [
+        "AI-AHL1.14.multiply",
+        "AI-AHL1.14.determinant",
+        "AI-AHL1.14.solve-with-inverse",
+        "AI-AHL1.14.matrix-form"
+      ],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "spending-totals",
+          "asked": "Mars colony: project resource totals",
+          "level": 2
+        },
+        {
+          "id": "whole-project-plan",
+          "asked": "Mars colony: solve the resource matrix",
+          "level": 4
+        },
+        {
+          "id": "budget-repair",
+          "asked": "Mars colony: repair the resource budget",
+          "level": 5
+        }
+      ],
+      "representations": [
+        "table"
+      ],
+      "supports": []
+    },
+    {
+      "id": "t4-games-2020-team-log-rates",
+      "home": "ai-sl",
+      "topic": 4,
+      "name": "Team log: compare success rates by map size (Among Us inspired)",
+      "kind": "skill",
+      "source": "extension",
+      "syllabus": [
+        "4.1",
+        "4.6"
+      ],
+      "skills": [
+        "SL4.1.bias-reliability",
+        "SL4.6.conditional-diagram"
+      ],
+      "supports": [],
+      "parts": [],
+      "representations": [
+        "table"
+      ],
+      "unknowns": [
+        {
+          "id": "rate-for-one-group-versus-all-maps",
+          "asked": "calculate one conditional rate and the pooled rate for a chat method",
+          "level": 2
+        },
+        {
+          "id": "audit-within-map-and-pooled-rates",
+          "asked": "compare rankings within strata and overall, and use an equal-size mixture model",
+          "level": 5
+        }
+      ]
+    },
+    {
+      "id": "t5-games-2021-racing-trapezia",
+      "home": "ai-sl",
+      "topic": 5,
+      "name": "Racing replay: estimate distance on two equal-width grids (Forza Horizon 5 inspired)",
+      "kind": "skill",
+      "source": "extension",
+      "syllabus": [
+        "5.8"
+      ],
+      "skills": [
+        "AI-SL5.8.interval-width",
+        "AI-SL5.8.from-table",
+        "AI-SL5.8.accumulated-quantity",
+        "AI-SL5.8.improve-estimate"
+      ],
+      "supports": [],
+      "parts": [],
+      "representations": [
+        "graph"
+      ],
+      "unknowns": [
+        {
+          "id": "estimate-two-equal-time-intervals",
+          "asked": "use two equal-width trapezia to estimate part of a replay distance",
+          "level": 2
+        },
+        {
+          "id": "compare-initial-and-recovered-replay-estimates",
+          "asked": "compare initial and recovered estimates from two equal-width grids with a rival's distance",
+          "level": 4
+        }
+      ]
+    }
+  ]
+}
