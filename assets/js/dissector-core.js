@@ -20,7 +20,7 @@
   const DEPTHS = Object.freeze([
     { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which topic is this question about?' },
     { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the part of the syllabus the question opens with.' },
-    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for every part its part of the syllabus and the skill it tests.' },
+    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for each part its part of the syllabus, the skill it tests and, for a part worth 4 marks or more, the plan.' },
     { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, then the rule that starts each part and why it fits.' },
   ]);
 
@@ -32,6 +32,16 @@
      answer; neither mentions a value from any question. `credit` is the wording markschemes use
      for the method mark that choosing the rule earns; it is the same for every question. */
   const R = String.raw;
+  /* Big parts. A part worth BIG marks or more has several steps of working, and is where a student
+     who cannot see the end writes nothing. For these a dissection also asks for the plan: the
+     part's method line from the reviewed tags, the same line the archive prints under "Question
+     breakdown". It names the method in order; it is not working, an answer or the markscheme.
+     A line longer than PLAN_MAX is not offered as an option. */
+  const BIG = 4, PLAN_MAX = 150;
+  const isBig = p => typeof p.marks === 'number' && p.marks >= BIG;
+  // A method line as short chunks, in the order it is written: "A, then B and C" reads as steps.
+  const chunks = line => String(line || '').split(/\s*;\s+|,?\s+then\s+|,\s+and\s+(?:then\s+)?/).map(c => c.trim().replace(/\.$/, '')).filter(Boolean)
+    .map((c, i) => (i ? c.charAt(0).toUpperCase() + c.slice(1) : c));
   const START = Object.freeze({
     right: { group: 'triangle', label: 'Right-triangle ratios (SOH CAH TOA)',
       tex: R`\sin\theta=\frac{\text{opp}}{\text{hyp}}\quad\cos\theta=\frac{\text{adj}}{\text{hyp}}\quad\tan\theta=\frac{\text{opp}}{\text{adj}}`,
@@ -107,7 +117,7 @@
       const home = homeIds.get(q.course);
       const parts = q.parts.map((p, index) => {
         const st = uniq(p.syllabus.map(s => home.get(s.split(' ')[0]))).map(id => byId.get(id));
-        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null,
+        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, method: String(p.skill || '').trim(),
           statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
           skills: (p.sub || []).map(s => ({ id: s.id, name: said.get(s.id) || s.name })),
           start: uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean)) };
@@ -119,7 +129,9 @@
         images: q.paperImages || [], end: q.end || null, parts });
     }
     const topics = uniq(statements.map(s => String(s.topic))).map(t => ({ id: t, name: (data.topics && data.topics[t]) || 'Topic ' + t }));
-    return { course, statements, byId, skillHome, topics, questions, generated: [], lessons: [] };
+    // Every big part's plan, as the pool the wrong plans are drawn from.
+    const plans = questions.flatMap(q => q.parts.filter(hasPlan).map(p => ({ id: `${q.id}#${p.index}`, q: q.id, method: p.method, part: p })));
+    return { course, statements, byId, skillHome, topics, questions, plans, generated: [], lessons: [] };
   }
 
   /* Generated exercises from Practice, as a second and separately labelled source. A generator
@@ -159,25 +171,40 @@
     return mine.length > 0 && ctx.lessons.length - mine.length >= 2;
   }
 
+  // ── the plan of a big part ───────────────────────────────────────────────
+  const hasPlan = p => isBig(p) && p.method.length > 0 && p.method.length <= PLAN_MAX;
+  /* Wrong plans come from other big parts inside what the student has learned that share no skill
+     with this part, so a wrong plan is never a second right one. Nearest first: the same
+     statement, then the same topic, then anything learned. */
+  function planRivals(ctx, part, learned) {
+    const own = new Set(part.skills.map(s => s.id)), said = new Set([part.method.toLowerCase()]);
+    const ok = ctx.plans.filter(x => x.part !== part && x.part.statements.every(s => learned.has(s.code)) && !x.part.skills.some(s => own.has(s.id)));
+    const rank = x => (x.part.statements.some(s => part.statements.includes(s)) ? 0 : x.part.topics.some(t => part.topics.includes(t)) ? 1 : 2);
+    return [0, 1, 2].map(r => ok.filter(x => rank(x) === r && !said.has(x.method.toLowerCase())));
+  }
+  const planStep = (ctx, part, learned) => hasPlan(part) && planRivals(ctx, part, learned).reduce((n, l) => n + new Set(l.map(x => x.method.toLowerCase())).size, 0) >= 2;
+
   // ── which questions may be served ────────────────────────────────────────
   // learned: a Set of the course's syllabus codes. Every part must sit inside it.
   const inside = (q, learned) => q.parts.every(p => p.statements.every(s => learned.has(s.code)));
   const learnedTopics = (ctx, learned) => ctx.topics.filter(t => ctx.statements.some(s => String(s.topic) === t.id && learned.has(s.code)));
   // source: 'real' (exam questions), 'generated' (Practice exercises) or 'both'.
-  function eligible(ctx, learned, depth, source) {
+  // focus: 'big' keeps, in a dissection, only the exam questions that have a part worth BIG marks or more.
+  function eligible(ctx, learned, depth, source, focus) {
     const from = source === 'generated' ? ctx.generated : source === 'both' ? ctx.questions.concat(ctx.generated) : ctx.questions;
-    const pool = from.filter(q => inside(q, learned));
+    const pool = from.filter(q => inside(q, learned) && (focus !== 'big' || depth < 3 || q.origin !== 'real' || q.parts.some(isBig)));
     if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1);
     if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1);
     if (depth === 4) return pool.filter(q => q.parts.some(p => p.start.length));
     return pool;
   }
   // Why a pool is empty, in the student's words.
-  function emptyReason(ctx, learned, depth, source) {
+  function emptyReason(ctx, learned, depth, source, focus) {
     if (!learned.size) return 'Tick what you have learned so far in the list.';
     const what = source === 'generated' ? 'generated exercise' : source === 'both' ? 'question' : 'exam question';
     if (depth === 1 && learnedTopics(ctx, learned).length < 2) return 'Recognising the topic needs at least two topics ticked. Tick more, or choose a deeper recognition depth.';
     if (depth === 4) return `No ${what} inside what you have ticked has a start-point yet. Start-points cover triangle trigonometry, sequences and the differentiation rules so far.`;
+    if (focus === 'big' && depth >= 3 && source === 'real') return `No exam question with a part worth ${BIG} marks or more sits wholly inside what you have ticked. Tick more of the syllabus, or ask about every part.`;
     return `No ${what} sits wholly inside what you have ticked. Tick more of the syllabus.`;
   }
 
@@ -192,11 +219,14 @@
      from the statements already asked in this question, so a run of parts on one statement is not
      the same answer five times. opts.from (1 to 3) starts the drill-down further in. opts: { ctx, learned } lets a step be left out when the learned
      selection gives nothing to tell apart; { ctx, allowed } adds, in a dissection, one Calculator
-     Skills step for each new set of lessons the parts bring. */
+     Skills step for each new set of lessons the parts bring; with { ctx, learned } a big part
+     also gets its plan step. opts.focus 'big' asks, in a dissection, only about the parts worth
+     BIG marks or more when the question has any; the topic is then asked about the first of them. */
   function plan(q, depth, opts) {
     const o = opts || {};
     const quick = DEPTHS[depth - 1].mode === 'quick';
-    const parts = quick ? [q.parts[0]] : q.parts;
+    const big = !quick && o.focus === 'big' ? q.parts.filter(isBig) : [];
+    const parts = quick ? [q.parts[0]] : big.length ? big : q.parts;
     // from: the depth the drill-down starts at, for a student who no longer needs the first steps.
     const from = Math.min(Math.max(Number(o.from) || 1, 1), Math.min(depth, 3));
     const canTopic = !(o.ctx && o.learned) || learnedTopics(o.ctx, o.learned).length >= 2;
@@ -204,10 +234,11 @@
     const statementsAsked = new Set(), lessonsAsked = new Set();
     return parts.flatMap(p => {
       const steps = [];
-      if (from <= 1 && p.index === 0 && canTopic) steps.push('topic');
+      if (from <= 1 && p === parts[0] && canTopic) steps.push('topic');
       const key = p.statements.map(s => s.id).sort().join('|');
       if (from <= 2 && depth >= 2 && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
       if (depth >= 3) steps.push('skill');
+      if (depth >= 3 && o.ctx && o.learned && planStep(o.ctx, p, o.learned)) steps.push('plan');
       if (depth >= 4 && p.start.length) steps.push('rule', 'match');
       if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {
         const set = lessonsFor(o.ctx, p).map(l => l.id).sort().join('|');
@@ -252,6 +283,11 @@
       const shown = shuffle(part.skills, rand)[0];
       const options = shuffle([shown, ...wrong.map(t => ({ id: t.id, name: skillWords(t) }))], rand).map(t => ({ id: t.id, label: t.name }));
       return { ...spec, multi: false, prompt: own.size > 1 ? 'Which of these is a skill here?' : 'Which skill?', options, correct: [shown.id] };
+    }
+    if (spec.kind === 'plan') {
+      const wrong = uniqBy(planRivals(ctx, part, learned).flatMap(l => shuffle(l, rand)), x => x.method.toLowerCase()).slice(0, 2);
+      const options = shuffle([{ id: 'own', label: part.method }, ...wrong.map(x => ({ id: x.id, label: x.method }))], rand);
+      return { ...spec, multi: false, marks: part.marks, chunks: chunks(part.method), prompt: 'What is the plan?', options, correct: ['own'] };
     }
     if (spec.kind === 'calc') {
       const mine = lessonsFor(ctx, part);
@@ -307,5 +343,5 @@
     return out;
   }
 
-  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, statementWords, eligible, emptyReason, inside, plan, build, mark, regions, partName });
+  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, statementWords, BIG, PLAN_MAX, isBig, hasPlan, chunks, eligible, emptyReason, inside, plan, build, mark, regions, partName });
 });

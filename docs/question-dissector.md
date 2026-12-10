@@ -14,9 +14,11 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 | --- | --- | --- |
 | 1 Topic | Quick-fire | The topic of the question's opening, from the topics ticked as learned |
 | 2 Syllabus statement | Quick-fire | The topic, then the statement the question opens with, against three near neighbours |
-| 3 Skill | Dissection | The topic once; then for every part in printed order its statement and the skill it assesses. A part with several skills asks for all of them |
+| 3 Skill | Dissection | The topic once; then for each part asked about, in printed order, its statement and the skill it assesses; then, for a part worth 4 marks or more, the plan |
 | 4 Start-point | Dissection | As depth 3; then, where the part has a start-point, the rule it calls for and what the part must give for that rule to fit |
 
+- **Big parts.** A part worth 4 marks or more is where a student who cannot see the end writes nothing. In a dissection the student chooses which parts are asked about: "Big parts only (4+ marks)", the default, or "Every part". With big parts only, an exam question is used only if it has such a part, the smaller parts are shown on the page but not asked about, and the part markers show them dashed. Quick-fire and generated exercises are unaffected.
+- **The plan.** For a part worth 4 marks or more, after the skill, the student is asked "What is the plan?" and picks the part's own plan from three. After the answer the plan is shown in chunks, in order, with the part's marks and a reminder that method marks are given for starting. See [The plan of a big part](#the-plan-of-a-big-part).
 - **No repeats.** The topic is asked once per question. A part's statement is asked only when it differs from the statements already asked in that question. A step is left out when the learned selection gives nothing to tell apart (one topic ticked, so no topic step).
 - **Start at.** A student who no longer needs the first steps can start the drill-down at the statement or at the skill. It is their choice in the left panel, like the depth; nothing decides it for them.
 - **Part by part.** A real exam question is revealed as it is worked through: the setup and part (a) first, then each later part when the student reaches it. The part being asked about is marked on the question, and a row of part markers on the card shows which parts are done, current and still to come. The whole question is shown again in the summary.
@@ -48,6 +50,7 @@ Checked by `scripts/check-dissector.mjs` and to be checked through the page on r
 - No Scratchpad, calculator, Watch player or Practice formula panel.
 - No Calculator Skills step in quick-fire or where a calculator is not allowed, and no link to a lesson from a real exam question: the lesson is named, and the student finds it in the banner ([ADR-0003](adr/0003-reuse-watch-for-contextual-practice-help.md) keeps lesson shortcuts off real exam questions). A generated exercise links to the lesson page.
 - No value from a question inside a start-point: each condition is a general statement about the rule.
+- No plan step on a part worth fewer than 4 marks or on a generated exercise, and no wrong plan that shares a skill with the part.
 - A generated exercise is never called a question or an exam question, and an exam question never loses its origin.
 
 ## Start-points
@@ -97,11 +100,21 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 7. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
 8. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
 
+## The plan of a big part
+
+The plan is the part's method line from the reviewed per-part tags (`skill` in `data/tags*.json`), for example "Find the third angle by angle sum, then apply the sine rule for the diagonal". It is the line the archive prints for the part under "Question breakdown". It is not taken from the markscheme images, which the page still never loads.
+
+- **Options.** The part's own line against two lines from other big parts inside the learned selection. A wrong plan shares no skill with the part, so it is never a second right answer; the nearest are preferred (same statement, then same topic). A line longer than 150 characters is not offered, so 51 of 1,732 big parts have no plan step.
+- **After the answer.** The line is split into chunks where it says "then" or has a semicolon, and shown as a numbered list. The split is by wording only; most lines stay as one chunk.
+- **Limits.** The lines were written to describe a part, not to be answer options. Some repeat an expression from the question ("Solve cos(x/2 + pi/3) = 1/sqrt2 …"), which makes the right option easy to spot. None has been reviewed for this use. A line does not say what in the question's wording points to the method: that would need a reviewed clue per part, which the data does not have (the start-point's "why" step covers it only for triangle trigonometry, sequences and differentiation rules).
+
+This is the change to [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) that the next section said would be needed, made with the tags' method line instead of the markscheme.
+
 ## Examiner wording at the start-point
 
 The two start-point steps are worded the way a markscheme words a method mark. The rule step asks which rule the part has a method mark for attempting; after the answer the student sees the general markscheme wording for that mark ("attempt to use the cosine rule", M1) and that the mark is for choosing and setting up the rule. The match step asks what in the part tells you to use that rule.
 
-This wording is general: it is the same for every question and comes from how markschemes phrase method marks. No question's own markscheme is opened, quoted or summarised, so [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) is unchanged. The step does not claim the rule is the *first* mark in the part: the tags say a rule is used, not where in the markscheme it comes. Saying what each part's markscheme credits first would need a reviewed line per part taken from its markscheme, and a change to 0007.
+This wording is general: it is the same for every question and comes from how markschemes phrase method marks. No question's own markscheme is opened, quoted or summarised, so [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) is unchanged. The step does not claim the rule is the *first* mark in the part: the tags say a rule is used, not where in the markscheme it comes. Saying what each part's markscheme credits first would need a reviewed line per part taken from its markscheme. The plan step does not do that: it uses the tags' method line.
 
 ## Marking the part
 

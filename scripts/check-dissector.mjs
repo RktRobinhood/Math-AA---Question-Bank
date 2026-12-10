@@ -227,4 +227,56 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
   console.log(`Question Dissector: ${made} generated exercises checked.`);
 }
 
+// Big parts: the focus setting and the plan step.
+{
+  let plans = 0;
+  for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const ctx = D.prepare(DATA, course);
+    ctx.generated = [{ origin: 'generated', id: 'generated:x', parts: [{ index: 0, label: '', marks: null, method: '', statements: [ctx.statements[0]], topics: [String(ctx.statements[0].topic)], skills: [{ id: 'x', name: 'x' }], start: [] }] }];
+    const all = new Set(ctx.statements.map(s => s.code)), rand = D.rng(11);
+    const bigPool = D.eligible(ctx, all, 3, 'real', 'big');
+    assert.ok(bigPool.length > 150 && bigPool.length < ctx.questions.length, `${course}: big-part questions (${bigPool.length})`);
+    assert.ok(bigPool.every(q => q.parts.some(D.isBig)), `${course}: a big-parts dissection only serves questions with a big part`);
+    assert.equal(D.eligible(ctx, all, 2, 'real', 'big').length, D.eligible(ctx, all, 2, 'real').length, `${course}: quick-fire ignores the focus`);
+    assert.ok(D.eligible(ctx, all, 3, 'generated', 'big').length === 1, `${course}: a generated exercise has no marks and is kept`);
+    assert.ok(D.plan(ctx.generated[0], 3, { ctx, learned: all, focus: 'big' }).every(s => s.kind !== 'plan'), `${course}: no plan step on a generated exercise`);
+    for (const q of ctx.questions) {
+      const every = D.plan(q, 3, { ctx, learned: all }), focused = D.plan(q, 3, { ctx, learned: all, focus: 'big' });
+      const big = q.parts.filter(D.isBig);
+      // The focus only chooses parts: it asks about the big ones, or about everything when there are none.
+      assert.deepEqual([...new Set(focused.map(s => s.part))], (big.length ? big : q.parts).map(p => p.index), `${q.id}: parts asked with the focus on big parts`);
+      assert.equal(focused[0].kind, 'topic', `${q.id}: a focused dissection still starts with the topic`);
+      assert.deepEqual(D.plan(q, 2, { ctx, learned: all, focus: 'big' }), D.plan(q, 2, { ctx, learned: all }), `${q.id}: quick-fire plan ignores the focus`);
+      for (const p of q.parts) {
+        const kinds = every.filter(s => s.part === p.index).map(s => s.kind);
+        if (!D.isBig(p)) { assert.ok(!kinds.includes('plan'), `${q.id} ${p.label}: only a big part asks for the plan`); continue; }
+        if (!kinds.includes('plan')) continue;
+        assert.equal(kinds[kinds.indexOf('plan') - 1], 'skill', `${q.id} ${p.label}: the plan follows the skill`);
+        const step = D.build(ctx, q, every.find(s => s.part === p.index && s.kind === 'plan'), all, rand);
+        plans++;
+        assert.equal(step.prompt, 'What is the plan?');
+        assert.equal(step.options.length, 3, `${q.id} ${p.label}: three plans to choose from`);
+        assert.deepEqual(step.correct, ['own']);
+        assert.equal(step.options.find(o => o.id === 'own').label, p.method, `${q.id} ${p.label}: the right plan is the part's reviewed method line`);
+        assert.equal(new Set(step.options.map(o => o.label.toLowerCase())).size, 3, `${q.id} ${p.label}: plans read differently`);
+        const own = new Set(p.skills.map(x => x.id));
+        for (const o of step.options) {
+          assert.ok(o.label.length <= D.PLAN_MAX, `${q.id} ${p.label}: a plan option is at most ${D.PLAN_MAX} characters`);
+          if (o.id === 'own') continue;
+          const other = ctx.plans.find(x => x.id === o.id).part;
+          assert.ok(!other.skills.some(x => own.has(x.id)), `${q.id} ${p.label}: a wrong plan shares no skill with the part`);
+        }
+        assert.ok(step.chunks.length >= 1 && step.chunks.every(c => c.length > 0), `${q.id} ${p.label}: plan chunks`);
+        assert.ok(D.mark(step, ['own']) && !D.mark(step, [step.options.find(o => o.id !== 'own').id]));
+      }
+    }
+    // Wrong plans come only from what was learned.
+    const some = new Set(ctx.statements.filter(s => String(s.topic) === ctx.topics[0].id).map(s => s.code));
+    for (const q of D.eligible(ctx, some, 3, 'real', 'big')) for (const spec of D.plan(q, 3, { ctx, learned: some, focus: 'big' }).filter(s => s.kind === 'plan'))
+      for (const o of D.build(ctx, q, spec, some, rand).options) if (o.id !== 'own') assert.ok(ctx.plans.find(x => x.id === o.id).part.statements.every(st => some.has(st.code)), `${q.id}: a wrong plan from outside what was learned`);
+  }
+  assert.deepEqual(D.chunks('Find the third angle by angle sum, then apply the sine rule for the diagonal'), ['Find the third angle by angle sum', 'Apply the sine rule for the diagonal']);
+  console.log(`Question Dissector: ${plans} plan steps checked on parts worth ${D.BIG} marks or more.`);
+}
+
 console.log(`Question Dissector: ${steps} steps checked across four courses.`);

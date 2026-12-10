@@ -41,6 +41,9 @@ _Avoid_: “Variant” without saying whether the form changed or only the numbe
 **Calculator Skills**: The standalone library of lessons on specific TI-Nspire CX II-T workflows. Lessons have **Watch**, and **Try** where the relevant calculator workflow can be practised.
 _Avoid_: “Scratchpad” or “full emulator” for the lessons.
 
+**Core skill**: One handheld workflow that several **Calculator Skills** lessons use, such as "Analyse a graph" (zeros, intersections, minimum, maximum). The library groups lessons under their core skill so a student has a short list to remember; each lesson is one place to use it. A course has at most 16.
+_Avoid_: counting lessons when saying how much a student must remember.
+
 **Calculator level**: How much a student of a **Course** needs a **Calculator Skills** lesson: **Need to know** (the simplest, most general workflow, enough for everything the course can ask), **Nice to know** (a neater or quicker route to something a need-to-know workflow already does) or **Advanced** (saves time or deepens understanding; a student can get by without it). The same lesson can sit at different levels in different courses.
 _Avoid_: “level” alone, which also means SL/HL and a **Practice level**; “difficulty”, since a level says how much the lesson is needed, not how hard it is.
 
@@ -80,10 +83,15 @@ _Avoid_: “level” on its own for a recognition depth.
 
 **Quick-fire**: Recognition depths 1–2. The topic, and at depth 2 then the statement, of a question's opening.
 
-**Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.
+**Dissection**: Recognition depths 3–4. The **Question parts** of one **Exam question**, in printed order, including parts that assess more than one skill: every part, or only each **Big part** when the student chooses that; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.
 
 **Student wording**: The short classroom title a **Syllabus statement** or skill is offered under in the Question Dissector, such as "Compound interest and depreciation". It does not replace the syllabus title, which is shown with the answer and used everywhere else.
 _Avoid_: “plain title” or “simplified syllabus”; nothing in the syllabus is changed.
+
+**Big part**: A **Question part** worth 4 marks or more. A **Dissection** can be limited to these, and asks each one for its **Plan**.
+
+**Plan**: What a **Big part** needs done, in order, in words: its method line from the reviewed tags. It names the moves and stops before any of them is carried out.
+_Avoid_: “hint”, “first step” or “solution outline”; a plan has no working and no answer.
 
 **Start-point**: The rule or formula a part calls for, together with what the part must give for that rule to fit (two sides and the included angle, so the cosine rule). It stops before any value is substituted.
 _Avoid_: “first step”, which suggests a line of working.

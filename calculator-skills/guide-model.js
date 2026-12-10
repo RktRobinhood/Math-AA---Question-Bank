@@ -56,7 +56,7 @@
       const general=row.topics.filter(topic=>!codes.some(code=>statements.get(code)?.topic===topic));
       const priorCodes=(row.companion?prior.routes[row.href]:prior.skills[row.id])??[];
       const priorGroups=[...new Set(priorCodes.map(priorGroup))];
-      return {...row,level:scope?.levels?.[id]?.[row.href]||'need',codes,priorCodes,topics:priorGroups.length?[...row.topics,'prior']:row.topics,
+      return {...row,level:scope?.levels?.[id]?.[row.href]||'need',core:scope?.core?.[row.href]||'',codes,priorCodes,topics:priorGroups.length?[...row.topics,'prior']:row.topics,
         groups:[...codes,...general.map(topic=>topic==='start'?topic:topic+':general'),...priorGroups],
         labels:[...codes.map(code=>statements.get(code).title),...priorGroups.map(key=>prior.groups[key.slice(6)])]};
     });
@@ -100,6 +100,11 @@
       return bits.every(bit=>text.includes(bit));
     });
   }
+  // The core skill each lesson is a use of, in teaching order. A lesson with none goes last.
+  function grouped(rows){
+    const skills=[...(scope?.coreSkills??[]),{key:'',title:'Other lessons',about:''}];
+    return skills.map(skill=>({...skill,rows:rows.filter(row=>row.core===skill.key)})).filter(group=>group.rows.length);
+  }
   const portableFilter=key=>Object.hasOwn(topicText,key)||(key.startsWith('prior:')&&Object.hasOwn(prior.groups,key.slice(6)));
-  window.CalculatorGuideModel=Object.freeze({scope,topicText,levels,courseRows,scopes,validFilters,matchingRows,portableFilter});
+  window.CalculatorGuideModel=Object.freeze({scope,topicText,levels,grouped,courseRows,scopes,validFilters,matchingRows,portableFilter});
 })();

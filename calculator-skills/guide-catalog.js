@@ -11,7 +11,7 @@
   const asked=(new URLSearchParams(location.search).get('level')??'').split(',').filter(key=>levelKeys.includes(key));
   let wanted=new Set(asked.length?asked:levelKeys);
   const levelBoxes=new Map(),levelCounts=new Map();
-  const levelHost=document.getElementById('skills-levels');
+  const levelHost=document.getElementById('skills-levels'),summary=document.getElementById('skills-summary');
   for(const level of model.levels){
     const row=el('label',null,'skills-level'),box=el('input');
     box.type='checkbox';box.checked=wanted.has(level.key);box.setAttribute('aria-controls','results');
@@ -188,7 +188,7 @@
     card.dataset.skill=r.id;
     card.dataset.catalogueKind=r.companion?'companion':'skill';
     card.dataset.skillTopics=r.topics.join(' ');
-    const record=el('div',null,'cb'),title=el('h2'),link=el('a',r.title);
+    const record=el('div',null,'cb'),title=el('h3'),link=el('a',r.title);
     const colorTopic=r.topics.find(topic=>filters.has(topic)||(topic==='prior'&&r.groups.some(key=>key.startsWith('prior:')&&filters.has(key)))||r.codes.some(code=>filters.has(code)&&code.split('.')[0]===topic))||r.topics[0];
     const color=el('span',null,dotClass(colorTopic));
     color.setAttribute('aria-hidden','true');
@@ -206,7 +206,18 @@
     for(const key of levelKeys)levelCounts.get(key).textContent=inScope.filter(row=>row.level===key).length;
     currentResults=found;
     setLucky?.(found.length>0);
-    results.replaceChildren(...found.map(makeRow));
+    // Lessons sit under the core skill they are a use of: a short list to remember, many places to use it.
+    const groups=model.grouped(found);
+    results.replaceChildren(...groups.flatMap(group=>{
+      const head=el('header',null,'skills-core');
+      const uses=group.rows.length===1?'1 lesson':group.rows.length+' lessons';
+      head.append(el('h2',group.title),el('span',uses,'skills-core-count'));
+      if(group.about)head.append(el('p',group.about));
+      return [head,...group.rows.map(makeRow)];
+    }));
+    const needed=model.grouped(inScope).filter(group=>group.key&&group.rows.some(row=>row.level==='need')).length;
+    summary.textContent=found.length?`${groups.length} core ${groups.length===1?'skill':'skills'} shown, ${found.length} ${found.length===1?'lesson':'lessons'}. `+
+      `Need to know: ${needed} core ${needed===1?'skill':'skills'}; each lesson is one place to use it.`:'';
     if(!found.length){
       const empty=el('p',scope&&selected?'No matches for this course. Try another search or topic.':'The skill library didn’t load.','hint');
       empty.setAttribute('role','status');results.append(empty);

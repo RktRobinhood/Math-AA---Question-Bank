@@ -48,6 +48,14 @@ The catalogue check fails if a listed lesson has no level, or if a syllabus stat
 
 Counts: AA SL 30 need, 7 nice, 2 advanced; AA HL 35, 6, 2; AI SL 35, 5, 2; AI HL 54, 9, 5. The need-to-know list is long because most statements have exactly one lesson, so the razor only bites where two lessons overlap. **The levels were set from the rule above and have not been reviewed by a teacher**; coverage is by syllabus statement, not by what Paper 2 has actually asked.
 
+## Core skills
+
+A lesson teaches one use of a handheld workflow, and several lessons share a workflow: zeros, intersections, minimum and maximum are all "Analyse a graph". The library therefore groups every lesson under one of 16 core skills (`coreSkills` and `coreOf` in `scripts/check-calculator-catalogue.mjs`), with the core skill as the heading and its lessons as the places to use it. This is the short list a student remembers; the lesson count is how many places it is used.
+
+Core skills that have a need-to-know lesson: AA SL 11, AA HL 13, AI SL 12, AI HL 16. The check fails if a lesson has no core skill or a course has more than 16.
+
+The grouping is by workflow, set from the lessons' own steps, and **has not been reviewed by a teacher**. The lessons themselves are unchanged: none was re-recorded to show its workflow in several topics. A bridging lesson per core skill (one recording that uses the workflow in three topics) is the next step if the grouping proves right.
+
 ## A teacher's AI SL calculator checklist
 
 An AI SL teacher's list of the calculator skills taught in the course (December 2026) is recorded in [ai-sl-teacher-checklist.json](ai-sl-teacher-checklist.json) with the lesson or lessons that teach each one. All 21 were already covered by an AI SL lesson, so nothing was added to the course's scope. What was missing was the vocabulary: searching the library for "NormalCdf", "binomPdf", "invNorm" or "definite integral" found nothing. Lessons now carry search words (the handheld's menu names and the teacher's phrasing) in the catalogue build, and the catalogue check fails if a search in the teacher's words stops finding its lesson. The Normal and Inverse Normal descriptions name the menu command. Search words change no title, course scope or placement.
