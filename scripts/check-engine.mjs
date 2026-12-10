@@ -359,6 +359,31 @@ if (!ONLY) {
     assert(seen.size === 64 && positions.size === 4, "quadratic practice lost profiles or answer positions");
   });
 
+  test("composite graph questions do not give away other parts", () => {
+    const type = "fn-midterm-graph-converter/";
+    for (const [level, name] of [[2, "chain-two-graphs"], [3, "reverse-the-two-stage-converter"], [4, "check-a-recorded-pair"], [5, "choose-inputs-for-an-output-band"]]) {
+      const tuples = new Set();
+      for (let seed = 1; seed <= 512; seed++) {
+        const q = E.make({ course: "aa-sl", generator: type + name + "/graph", level, seed });
+        const { a, b, c } = q.params;
+        const [solid, dashed] = q.graph.functions.map(s => s.fn.points);
+        const f = x => solid[x][1], g = x => dashed[x][1];
+        if (level === 2 || level === 4) {
+          const undo = q.parts[1];
+          assert(b !== f(a) && b !== a && g(b) !== a && b !== g(a), "inverse question cues the composite step");
+          assert(undo.answer.value === b && undo.prompt.includes("(" + g(b) + ")"), "inverse prompt and plotted answer disagree");
+        }
+        if (level >= 3) {
+          const back = q.parts[level === 5 ? 1 : 2];
+          assert(c !== a, "forward and reverse tasks reuse one input");
+          assert(back.answer.value === c && back.prompt.includes("=" + g(f(c)) + "$"), "reverse prompt and plotted answer disagree");
+        }
+        tuples.add(q.parts.map(p => p.answer.value).join("/"));
+      }
+      assert(tuples.size >= 24, "not enough composite answers at level " + level);
+    }
+  });
+
   test("rail drills cover all designed visible cases and answer outcomes", () => {
     const type = "t3-v10-rail-network-repair";
     for (const [level, unknown, caseCount, outcomes] of [
