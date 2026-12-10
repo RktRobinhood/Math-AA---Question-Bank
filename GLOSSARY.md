@@ -72,10 +72,10 @@ _Avoid_: “hints”, “worked answer” or “solver” for anything in this s
 
 **Recognition**: Naming what a question assesses from its wording and figures alone, before any mathematics is done. The answer is checked against the reviewed tags: per **Question part** for an **Exam question**, per exercise for a **Generated exercise**.
 
-**Recognition depth**: How precisely the student must recognise: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. The student chooses it; it is not earned, is not recorded, and is not a **Practice level**.
+**Recognition depth**: How far the student drills down on one question, always starting from the top: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. Depth 3 asks the topic, then the statement, then the skill. The student chooses it; it is not earned, is not recorded, and is not a **Practice level**.
 _Avoid_: “level” on its own for a recognition depth.
 
-**Quick-fire**: Recognition depths 1–2. One multiple-choice answer per question, read from its start.
+**Quick-fire**: Recognition depths 1–2. The topic, and at depth 2 then the statement, of a question's opening.
 
 **Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.
 

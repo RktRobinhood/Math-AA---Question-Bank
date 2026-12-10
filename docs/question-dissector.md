@@ -8,20 +8,26 @@ Students use the wrong part of the syllabus on a question: SOH CAH TOA on a tria
 
 ## What the student does
 
-| Recognition depth | Mode | Asked |
-| --- | --- | --- |
-| 1 Topic | Quick-fire | Which topic the question is about, from the topics ticked as learned |
-| 2 Syllabus statement | Quick-fire | Which statement it opens with, against three near neighbours |
-| 3 Skill | Dissection | For every part in printed order, the skill it assesses; a part with several skills asks for all of them |
-| 4 Start-point | Dissection | The skill, then the rule the part calls for, then what the part must give for that rule to fit |
+Each depth drills down on the same question from the top, so a deeper depth asks everything the shallower ones do.
 
-- **Quick-fire** asks once per question, about its opening. Only questions whose opening carries a single topic (depth 1) or a single statement (depth 2) are used.
+| Recognition depth | Mode | Asked, in order |
+| --- | --- | --- |
+| 1 Topic | Quick-fire | The topic of the question's opening, from the topics ticked as learned |
+| 2 Syllabus statement | Quick-fire | The topic, then the statement the question opens with, against three near neighbours |
+| 3 Skill | Dissection | The topic once; then for every part in printed order its statement and the skill it assesses. A part with several skills asks for all of them |
+| 4 Start-point | Dissection | As depth 3; then, where the part has a start-point, the rule it calls for and what the part must give for that rule to fit |
+
+- **No repeats.** The topic is asked once per question. A part's statement is asked only when it differs from the statements already asked in that question. A step is left out when the learned selection gives nothing to tell apart (one topic ticked, so no topic step).
+- **Start at.** A student who no longer needs the first steps can start the drill-down at the statement or at the skill. It is their choice in the left panel, like the depth; nothing decides it for them.
+- **Part by part.** A real exam question is revealed as it is worked through: the setup and part (a) first, then each later part when the student reaches it. The part being asked about is marked on the question, and a row of part markers on the card shows which parts are done, current and still to come. The whole question is shown again in the summary.
+- **Several statements on one part.** One of them is offered and counts as right; none of the others is ever a wrong option, and all are shown afterwards.
+- **Quick-fire** stays on the question's opening. Only questions whose opening carries a single topic (depth 1) or a single statement (depth 2) are used.
 - **A dissection** never starts mid-question. It ends with a summary of every part's tags and a link to the question in the archive, where the student can attempt it.
 - **Calculator Skills step.** In a dissection, where a calculator is allowed, the student is also asked which Calculator Skill goes with the part: one lesson the library links to the part's syllabus statement, against three it does not. It is asked once for each new set of lessons a question brings, and can be switched off in the left panel. A calculator counts as allowed on every AI paper, on AA Paper 2 and 3, and on a generated AA exercise set for a calculator.
 - **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
 - **No progression.** The depth is chosen in the left panel. Nothing is unlocked or recorded as mastery; the only things kept on the device are the panel's own settings, and the tally shown is for the visit. Practice remains the place where understanding is assessed, and each answer links to Practice for that statement.
 - **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
-- **Two sources, always labelled.** Real exam questions, shown as printed with the answer lines cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
+- **Two sources, always labelled.** Real exam questions, shown as printed with the working space under the question cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
 
 ## What it must never do
 
@@ -78,3 +84,17 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 5. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
 6. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
 7. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
+
+## Examiner wording at the start-point
+
+The two start-point steps are worded the way a markscheme words a method mark. The rule step asks which rule the part has a method mark for attempting; after the answer the student sees the general markscheme wording for that mark ("attempt to use the cosine rule", M1) and that the mark is for choosing and setting up the rule. The match step asks what in the part tells you to use that rule.
+
+This wording is general: it is the same for every question and comes from how markschemes phrase method marks. No question's own markscheme is opened, quoted or summarised, so [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) is unchanged. The step does not claim the rule is the *first* mark in the part: the tags say a rule is used, not where in the markscheme it comes. Saying what each part's markscheme credits first would need a reviewed line per part taken from its markscheme, and a change to 0007.
+
+## Marking the part
+
+A part is marked from the first blank row under the previous part's marks line to its own last line, so its heading and lead-in text are marked with it. The archive anchors a part at the line carrying its label; the page finds the previous part's "[n]" in the right margin of the image to place the true start. The reveal uses the same position.
+
+## Rapid fire
+
+Every step is one quick choice. Prompts are a few words ("Which topic?", "Which rule earns the method mark?", "Why the cosine rule?"), a step offers three options at most (the topic step offers the learned topics), long syllabus titles are cut at a word, and the reasons in the match step are short phrases; the full sentence is shown after the answer. A part with several skills is asked "which of these is a skill here?" with one of its skills against two it does not carry, instead of "pick all". In quick-fire a right answer moves on by itself; a wrong one waits to be read. `scripts/check-dissector.mjs` holds these limits.
