@@ -340,6 +340,24 @@ if (!ONLY) {
     }
   });
 
+  test("rail drills cover all designed visible cases and answer outcomes", () => {
+    const type = "t3-v10-rail-network-repair";
+    for (const [level, unknown, caseCount, outcomes] of [
+      [2, "join-two-rows-with-one-link", 9, ["2/6", "3/6", "4/6"]],
+      [3, "enumerate-two-row-repairs", 16, ["1/0", "1/1", "2/1"]],
+    ]) {
+      const byOutcome = new Map(), visible = new Set();
+      for (let seed = 1; seed <= 512; seed++) {
+        const q = E.make({ course: "ai-hl", generator: type + "/" + unknown + "/graph", level, seed });
+        visible.add(q.stem + "\n" + q.parts[1].prompt);
+        const key = q.parts.map(p => p.answer.value).join("/");
+        byOutcome.set(key, (byOutcome.get(key) || 0) + 1);
+      }
+      assert(visible.size === caseCount, "rail visible coverage changed: " + visible.size);
+      assert(byOutcome.size === 3 && outcomes.every(k => byOutcome.get(k) >= 120), "rail answers fixed or skewed: " + JSON.stringify([...byOutcome]));
+    }
+  });
+
   // Guard repaired families against cosmetic rerolls. Use choice meaning, not option position.
   test("repaired generators vary the answers pupils solve for", () => {
     const cases = [
