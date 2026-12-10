@@ -8,12 +8,14 @@ const require = createRequire(import.meta.url);
 globalThis.window = {};
 require('../assets/js/data.js');
 const DATA = globalThis.window.AASL_DATA;
+const RAW = JSON.parse(readFileSync(new URL('../data/dissector-first-marks.json', import.meta.url), 'utf8'));
+const FIRST = Object.fromEntries(Object.entries(RAW).map(([id, parts]) => [id, Object.fromEntries(Object.entries(parts).map(([l, e]) => [l, [e.first, e.rules, e.or || []]]))]));
 const D = require('../assets/js/dissector-core.js');
 const F = require('../assets/js/practice-formulas.js');
 
 let steps = 0;
 for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
-  const ctx = D.prepare(DATA, course);
+  const ctx = D.prepare(DATA, course, FIRST);
   const all = new Set(ctx.statements.map(s => s.code));
   assert.ok(ctx.questions.length > 300, `${course}: questions`);
   for (const depth of [1, 2, 3, 4]) {
@@ -30,7 +32,7 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
       else {
         for (const p of q.parts) {
           const mine = plan.filter(s => s.part === p.index).map(s => s.kind).filter(k => k !== 'topic');
-          const want = [...(mine[0] === 'statement' ? ['statement'] : []), 'skill', ...(depth === 4 && p.start.length ? ['rule', 'match'] : [])];
+          const want = [...(mine[0] === 'statement' ? ['statement'] : []), 'skill', ...(depth === 4 && D.startable(p) ? ['rule', 'match'] : [])];
           assert.deepEqual(mine, want, `${q.id} ${p.label}: statement, then skill, then start-point`);
         }
         const asked = plan.filter(s => s.kind === 'statement').map(s => q.parts[s.part].statements.map(x => x.id).sort().join('|'));
@@ -79,7 +81,7 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
 
 // What has been learned: only questions wholly inside it, and wrong options only from it.
 {
-  const ctx = D.prepare(DATA, 'aa-sl');
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST);
   const learned = new Set(ctx.statements.filter(s => ['1', '2'].includes(String(s.topic))).map(s => s.code));
   const pool = D.eligible(ctx, learned, 3);
   assert.equal(pool.length, 115, 'AA SL topics 1–2: questions wholly inside');
@@ -109,7 +111,7 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
 
 // A question shared by SL and HL is read in the HL course's own statements.
 {
-  const hl = D.prepare(DATA, 'aa-hl');
+  const hl = D.prepare(DATA, 'aa-hl', FIRST);
   const shared = hl.questions.find(q => q.id.startsWith('aa-sl-'));
   assert.ok(shared, 'AA HL serves shared SL questions');
   assert.ok(shared.parts.every(p => p.statements.every(s => hl.statements.includes(s))));
@@ -137,7 +139,7 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
     'calculator-skills/guide-syllabus-scope.js', 'calculator-skills/guide-model.js']) (0, eval)(readFileSync(new URL(file, dir), 'utf8'));
   let asked = 0;
   for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
-    const ctx = D.prepare(DATA, course);
+    const ctx = D.prepare(DATA, course, FIRST);
     ctx.lessons = D.lessons(w.CalculatorGuideModel.courseRows(course));
     assert.ok(ctx.lessons.length >= 20, `${course}: Calculator Skills lessons (${ctx.lessons.length})`);
     for (const l of ctx.lessons) assert.ok(existsSync(new URL('calculator-skills/' + l.id, dir)), `${course}: ${l.id} is a lesson page`);
@@ -163,6 +165,29 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
     }
   }
   console.log(`Question Dissector: ${asked} Calculator Skills steps checked.`);
+}
+
+// The markscheme readings: every entry names a real part, in words only, with known rules.
+{
+  const byId = new Map(DATA.questions.map(q => [q.id, q]));
+  let n = 0;
+  for (const [id, parts] of Object.entries(RAW)) {
+    const q = byId.get(id);
+    assert.ok(q, `${id}: a reading for a question that is not in the archive`);
+    for (const [label, e] of Object.entries(parts)) {
+      n++;
+      assert.ok(q.parts.some(p => (p.label || '') === label), `${id} (${label}): no such part`);
+      for (const text of [e.first, ...(e.or || [])]) assert.ok(text && !/\d/.test(text) && text.length <= 90, `${id} (${label}): words only, short: ${text}`);
+      for (const r of [...e.rules, ...e.used]) assert.ok(D.START[r], `${id} (${label}): unknown rule ${r}`);
+    }
+  }
+  // Where a markscheme was read, it decides the start-point; the skill tags no longer do.
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST), plain = D.prepare(DATA, 'aa-sl');
+  const read = ctx.questions.flatMap(q => q.parts).filter(p => p.first);
+  assert.ok(read.length > 100, `aa-sl parts with a reading (${read.length})`);
+  assert.ok(plain.questions.flatMap(q => q.parts).filter(p => p.start.length).length >= read.length);
+  for (const q of ctx.questions) for (const p of q.parts) if (p.first) assert.deepEqual(p.start, RAW[q.id][p.label || ''].rules.filter(r => D.START[r]));
+  console.log(`Question Dissector: ${n} markscheme readings checked.`);
 }
 
 // ADR-0007: the page has no markscheme, calculator, Scratchpad, lesson or formula panel.
@@ -205,7 +230,7 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
     lr.state.courses['aa-sl'].units['1.2'] = Object.assign({}, u, { mastery: { rank: 5, score: 40, wins: 1, misses: 0, forms: [] } });
     assert.equal(lr.recognise('1.2').to, 5); assert.equal(lr.state.courses['aa-sl'].units['1.2'].mastery.score, 40, 'a higher rank is untouched');
     // Known statements lose the easy steps, and quick-fire does not serve them.
-    const ctx = D.prepare(DATA, 'aa-sl'), all = new Set(ctx.statements.map(s => s.code));
+    const ctx = D.prepare(DATA, 'aa-sl', FIRST), all = new Set(ctx.statements.map(s => s.code));
     const known = new Set(ctx.statements.filter(s => lr.recognised(s.code)).map(s => s.id));
     assert.equal(known.size, 2);
     const q = ctx.questions.find(x => x.parts.length > 1 && x.parts.every(p => p.statements.every(st => st.code === '3.2')));
@@ -221,7 +246,7 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
   }
   let made = 0;
   for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
-    const ctx = D.prepare(DATA, course);
+    const ctx = D.prepare(DATA, course, FIRST);
     ctx.generated = D.generated(ctx, E.generators({ course }));
     const all = new Set(ctx.statements.map(s => s.code));
     assert.ok(ctx.generated.length > 100, `${course}: generated exercises (${ctx.generated.length})`);

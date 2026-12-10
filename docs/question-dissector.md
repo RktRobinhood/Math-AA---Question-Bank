@@ -98,3 +98,11 @@ A part is marked from the first blank row under the previous part's marks line t
 ## Rapid fire
 
 Every step is one quick choice. Prompts are a few words ("Which topic?", "Which rule earns the method mark?", "Why the cosine rule?"), a step offers three options at most (the topic step offers the learned topics), long syllabus titles are cut at a word, and the reasons in the match step are short phrases; the full sentence is shown after the answer. A part with several skills is asked "which of these is a skill here?" with one of its skills against two it does not carry, instead of "pick all". In quick-fire a right answer moves on by itself; a wrong one waits to be read. `scripts/check-dissector.mjs` holds these limits.
+
+## Markscheme readings
+
+`data/dissector-first-marks.json` holds, for every part that has a start-point (436 parts in 289 questions), what its markscheme credits first: `first` and `or` in words only, `rules` (the start-point rules the markscheme accepts as a way to start), `used` (rules used anywhere in the part) and an optional `note` for the reviewer. `scripts/build-dissector-data.mjs` bundles `first`, `or` and `rules` for the page.
+
+Where a part has a reading, `rules` replaces the skill tags as the part's start-point, and a part whose markscheme starts with none of the rules loses its start-point steps. Tags and markscheme agreed exactly on 281 of the 436 parts; in 91 a tagged rule is not how the part starts, in 28 a tagged rule is never used, and in 85 the markscheme accepts a start the tags do not give. After the rule step the student sees the first credited step and its alternatives.
+
+The readings were made by automated reading of the markscheme images, not by a teacher, and the readers did not all treat two cases the same way: a preparatory mark before the rule (finding an angle first), and a part whose rule starts a later sub-part. 196 parts carry a note. They need review before this is relied on; see [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) and issue 491.

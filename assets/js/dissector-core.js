@@ -87,7 +87,18 @@
   const codeOrder = (a, b) => a.code.localeCompare(b.code, 'en', { numeric: true });
 
   // ── the course's questions, read in the course's own codes ───────────────
-  function prepare(data, courseId) {
+  // How a part starts. The skill tags name the rules a part uses; where its markscheme has been
+  // read (firstMarks: {questionId: {partLabel: [first, rules, or?]}}), the rules the markscheme
+  // accepts as a start replace them, and a part whose markscheme starts with none has no start-point.
+  // A start-point can be asked only when some rule of its group is not an accepted start.
+  const startable = p => p.start.length > 0 && groupOf(p.start[0]).some(id => !p.start.includes(id));
+  function startOf(q, p, firstMarks) {
+    const tagged = uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean));
+    const read = tagged.length && firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
+    if (!read) return { start: tagged, first: null };
+    return { start: read[1].filter(id => START[id]), first: { step: read[0], or: read[2] || [] } };
+  }
+  function prepare(data, courseId, firstMarks) {
     const course = data.courses.find(c => c.id === courseId);
     if (!course) throw new Error('Unknown course ' + courseId);
     const statements = course.statements.slice().sort(codeOrder);
@@ -104,7 +115,7 @@
         return { index, label: p.label, marks: p.marks, anchor: p.anchor || null,
           statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
           skills: (p.sub || []).map(s => ({ id: s.id, name: s.name })),
-          start: uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean)) };
+          ...startOf(q, p, firstMarks) };
       });
       // A part the course's syllabus cannot name, or with no skill, cannot be checked: leave the question out.
       if (parts.some(p => !p.statements.length || !p.statements.every(Boolean) || !p.skills.length)) continue;
@@ -167,7 +178,7 @@
     const pool = from.filter(q => inside(q, learned));
     if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1 && !knows(q.parts[0], known));
     if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1 && !knows(q.parts[0], known));
-    if (depth === 4) return pool.filter(q => q.parts.some(p => p.start.length));
+    if (depth === 4) return pool.filter(q => q.parts.some(startable));
     return pool;
   }
   // Why a pool is empty, in the student's words.
@@ -208,7 +219,7 @@
       const key = p.statements.map(s => s.id).sort().join('|');
       if (from <= 2 && depth >= 2 && canStatement(p) && !known && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
       if (depth >= 3) steps.push('skill');
-      if (depth >= 4 && p.start.length) steps.push('rule', 'match');
+      if (depth >= 4 && startable(p)) steps.push('rule', 'match');
       if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {
         const set = lessonsFor(o.ctx, p).map(l => l.id).sort().join('|');
         if (!lessonsAsked.has(set)) { lessonsAsked.add(set); steps.push('calc'); }
@@ -262,19 +273,22 @@
     const group = groupOf(part.start[0]);
     const correct = part.start.filter(id => group.includes(id));
     if (spec.kind === 'rule') {
+      let shown;
       return { ...spec, multi: false, prompt: 'Which rule earns the method mark?',
-        options: rivals(group, correct, rand).map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })), correct };
+        options: (shown = rivals(group, shuffle(correct, rand), rand, correct)).map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })),
+        correct: correct.filter(id => shown.includes(id)), accepted: correct };
     }
     const rule = correct.includes(chosenRule) ? chosenRule : correct[0];
     return { ...spec, multi: false, rule, prompt: `Why “${START[rule].label}”?`,
-      options: shuffle(rivals(group, [rule], rand, correct), rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
+      options: shuffle(rivals(group, [rule], rand), rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
   }
   // Three options at most: the right ones and the rules most often reached for by mistake. In the
   // triangle group the right-triangle ratios are always among them.
   function rivals(group, right, rand, never = right) {
     const others = shuffle(group.filter(id => !never.includes(id)), rand);
     const first = others.filter(id => id === 'right'), rest = others.filter(id => id !== 'right');
-    const picked = [...right, ...first.concat(rest).slice(0, Math.max(0, 3 - right.length))];
+    const kept = right.slice(0, 2);
+    const picked = [...kept, ...first.concat(rest).slice(0, 3 - kept.length)];
     return group.filter(id => picked.includes(id));
   }
   // A long syllabus title is cut at a word so an option reads at a glance; the full title is shown after.
@@ -302,5 +316,5 @@
     return out;
   }
 
-  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, eligible, emptyReason, inside, plan, build, mark, regions, partName });
+  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, eligible, emptyReason, inside, plan, build, mark, regions, partName, startable });
 });

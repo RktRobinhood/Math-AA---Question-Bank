@@ -82,7 +82,7 @@ _Avoid_: “exp” or “points” in student-facing text.
 
 **Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.
 
-**Start-point**: The rule or formula a part calls for, together with what the part must give for that rule to fit (two sides and the included angle, so the cosine rule). It stops before any value is substituted.
+**Start-point**: The rule or formula a part calls for, together with what the part must give for that rule to fit (two sides and the included angle, so the cosine rule). It stops before any value is substituted. Where the part's markscheme has been read, the rules it accepts as a start decide the answer, and its first credited step is shown in words after the student answers.
 _Avoid_: “first step”, which suggests a line of working.
 
 **Learned selection**: The **Syllabus codes** a student has ticked in the Question Dissector as covered so far. A question is used only if everything it is tagged with is inside the selection. It is separate from the **Practice scope**, which is what the student is studying now.

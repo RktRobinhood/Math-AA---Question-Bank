@@ -53,7 +53,7 @@
 
   function useCourse(id) {
     state.course = id;
-    state.ctx = D.prepare(DATA, id);
+    state.ctx = D.prepare(DATA, id, window.QB_FIRST_MARKS);
     // The Calculator Skills library's own catalogue for this course.
     try { state.ctx.lessons = D.lessons(window.CalculatorGuideModel.courseRows(id)); } catch (_) { state.ctx.lessons = []; }
     const mine = saved.courses[id] || {};
@@ -227,9 +227,12 @@
       h('div', { class: 'dx-tags' }, part.statements.map(statementLine))];
     // How a markscheme words the method mark for choosing the rule. It is the general wording, the
     // same for every question: this question's own markscheme is never opened or quoted.
-    if (step.kind === 'rule') return [...step.correct.map(ruleCard),
+    if (step.kind === 'rule') return [...step.accepted.map(ruleCard),
       h('p', { class: 'dx-examiner' }, h('b', { text: 'How it is marked. ' }),
-        `“${[...new Set(step.correct.map(id => D.START[id].credit))].join('” or “')}” (M1): a mark for choosing the rule, before any answer.`)];
+        `“${[...new Set(step.accepted.map(id => D.START[id].credit))].join('” or “')}” (M1): a mark for choosing the rule, before any answer.`),
+      // What this part's markscheme credits first, in words only: no value, working or answer.
+      part.first ? h('p', { class: 'dx-examiner' }, h('b', { text: 'This markscheme credits first: ' }),
+        [part.first.step, ...part.first.or].map(x => `“${x}”`).join(' or ') + '.') : null];
     // The lesson is named. Only a generated exercise links to it: nothing opens a lesson from a real exam question.
     if (step.kind === 'calc') return [
       h('p', { class: 'muted', text: `Calculator Skills taught with ${part.statements.map(s => s.code).join(' and ')}. This ${state.item.made ? 'exercise' : 'part'} may not need every one.` }),
