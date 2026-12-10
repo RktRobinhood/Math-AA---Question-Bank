@@ -19,6 +19,7 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 
 - **No repeats.** The topic is asked once per question. A part's statement is asked only when it differs from the statements already asked in that question. A step is left out when the learned selection gives nothing to tell apart (one topic ticked, so no topic step).
 - **Start at.** A student who no longer needs the first steps can start the drill-down at the statement or at the skill. It is their choice in the left panel, like the depth; nothing decides it for them.
+- **Part by part.** A real exam question is revealed as it is worked through: the setup and part (a) first, then each later part when the student reaches it. The part being asked about is marked on the question, and a row of part markers on the card shows which parts are done, current and still to come. The whole question is shown again in the summary.
 - **Several statements on one part.** One of them is offered and counts as right; none of the others is ever a wrong option, and all are shown afterwards.
 - **Quick-fire** stays on the question's opening. Only questions whose opening carries a single topic (depth 1) or a single statement (depth 2) are used.
 - **A dissection** never starts mid-question. It ends with a summary of every part's tags and a link to the question in the archive, where the student can attempt it.

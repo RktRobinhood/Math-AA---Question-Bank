@@ -76,3 +76,10 @@
 .dx-lessons{list-style:none;padding:0}
 .dx-lessons li{padding-block:2px}
 .dx-paper .dx-page-full{position:relative}
+/* The part being asked about is marked on the question; the rest of the page stays readable. */
+.dx-paper .region.on{background:color-mix(in srgb,var(--accent) 13%,transparent);border-block:0;box-shadow:inset 4px 0 0 var(--accent);border-radius:2px}
+.dx-trail{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.dx-trail li{min-width:34px;padding:3px 8px;border:1px solid var(--line);border-radius:var(--r-pill);font:600 var(--fs-sm)/1.3 var(--mono);text-align:center;color:var(--muted)}
+.dx-trail .dx-trail-now{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dx-trail .dx-trail-done{border-color:var(--good);color:var(--good);background:var(--good-soft)}
+.dx-trail .dx-trail-missed{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}

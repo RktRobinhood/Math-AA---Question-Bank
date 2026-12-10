@@ -133,6 +133,7 @@
     openStep();
     render();
     window.scrollTo({ top: 0 });
+    focusPart();
   }
   function openStep() {
     const it = state.item;
@@ -166,8 +167,12 @@
     render();
   }
   function focusPart() {
+    // Beside the card on a wide screen the marked part is brought into view; on a narrow one the
+    // card is below the question, so the page stays where the student is answering.
     const first = app.querySelector('.dx-paper .region.on');
-    if (first && matchMedia('(min-width: 1101px)').matches) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!first || !matchMedia('(min-width: 1101px)').matches) return;
+    const box = first.getBoundingClientRect();
+    if (box.top < 70 || box.bottom > innerHeight - 20) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   // ── what a part's tags are, shown after an answer ────────────────────────
@@ -232,7 +237,11 @@
     const marks = partIndex === null ? [] : D.regions(q, partIndex);
     const pct = x => `${+(x * 100).toFixed(2)}%`;
     // The printed answer lines after the question's end are cut off: there is nothing to write here.
-    const end = q.end && q.end.y > 0 ? q.end : null;
+    // While a question is being worked through, it is shown only as far as the part the student
+    // is on: the setup and part (a) first, then each later part as it is reached.
+    const next = partIndex === null ? null : q.parts[partIndex + 1];
+    const end = next && next.anchor ? { image: next.anchor.image, y: Math.max(next.anchor.y - 0.012, 0.001) }
+      : q.end && q.end.y > 0 ? q.end : null;
     const images = end ? q.images.slice(0, end.image + 1) : q.images;
     return h('div', { class: 'real-q dx-paper' }, images.map((src, im) => {
       const page = h('div', { class: 'qpage' });
@@ -263,7 +272,15 @@
         it.answered && on && !right ? h('span', { class: 'dx-mark', 'aria-label': 'not this one', text: '✗' }) : null);
     });
     const last = it.i + 1 === it.specs.length;
+    // Where the student is in the question: one marker per part, in printed order.
+    const trail = dissect && it.q.parts.length > 1 ? h('ol', { class: 'dx-trail', 'aria-label': 'Parts of this question' }, it.q.parts.map(p => {
+      const mine = it.results.filter(r => r.step.part === p.index);
+      const at = p.index === step.part ? 'now' : p.index < step.part ? (mine.every(r => r.ok) ? 'done' : 'missed') : 'todo';
+      return h('li', { class: 'dx-trail-' + at, 'aria-current': at === 'now' ? 'step' : null,
+        title: at === 'now' ? 'The part you are on' : at === 'done' ? 'Recognised' : at === 'missed' ? 'Not every step was right' : 'Still to come', text: `(${p.label})` });
+    })) : null;
     return h('section', { class: 'qcard dx-card', 'aria-live': 'polite' },
+      trail,
       h('div', { class: 'cap dx-where', text: here }),
       h('h2', { class: 'dx-prompt', text: step.prompt }),
       h('div', { class: 'opts dx-opts' }, options),
@@ -395,7 +412,7 @@
       body = [h('div', { class: 'dx-work' },
         it.made
           ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made))
-          : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 && D.DEPTHS[it.depth - 1].mode === 'dissect' ? current : null)),
+          : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 ? current : null)),
         h('div', { class: 'dx-card-col' }, it.finished ? summary(it) : stepCard(it),
           h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: start })))];
     }
