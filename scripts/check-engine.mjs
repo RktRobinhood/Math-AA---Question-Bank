@@ -470,6 +470,20 @@ if (!ONLY) {
     }
   });
 
+  test("product and quotient log laws cover all designed answer cases", () => {
+    const generator = "t1-log-laws/value-hidden/equation";
+    for (const course of ["aa-sl", "aa-hl"]) {
+      const pairs = new Map(), bases = new Set();
+      for (let seed = 1; seed <= 768; seed++) {
+        const q = E.make({ course, generator, level: 2, seed });
+        const [a, b] = q.parts.map(p => p.answer.value), key = [a, b].join("/");
+        pairs.set(key, (pairs.get(key) || 0) + 1);
+        bases.add([q.params.b, a, b].join("/"));
+      }
+      T.require(pairs.size === 9 && [...pairs.values()].every(n => n >= 55 && n <= 120), course + " all nine answer pairs are well represented");
+      T.require(bases.size === 44, course + " all 44 legal base and exponent branches appear");
+    }
+  });
   test("disabled-input range varies the number of retained outputs", () => {
     const generator="w6-fn-blocked-input-range-gaps/reasoning/table";
     for(const course of ["aa-sl","aa-hl","ai-sl","ai-hl"]){

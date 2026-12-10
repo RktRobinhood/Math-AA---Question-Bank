@@ -303,9 +303,13 @@ export default {
     return { a: Math.pow(base, -p / d), b: Math.pow(A / B, -p2 / d2) };
   },
   "t1-log-laws/value-hidden/equation": (q, T) => {
-    const { b, m1, m2, top, Q } = q.params, L = (x) => Math.log(x) / Math.log(b);
-    T.require(![m1, m2, top, Q].some((x) => T.close(L(x), Math.round(L(x)))), "no single logarithm is a whole number");
-    return { a: L(m1) + L(m2), b: L(top) - L(Q) };
+    const shown = [...q.stem.matchAll(/\\log_\{(\d+)\} (\d+)/g)].map(m => [Number(m[1]), Number(m[2])]);
+    T.require(shown.length === 4 && shown.every(([b, x]) => b === shown[0][0] && x >= 2 && x <= 1000), "four small visible logarithms with a common base");
+    const b = shown[0][0], [m1, m2, top, Q] = shown.map(x => x[1]), L = x => Math.log(x) / Math.log(b);
+    T.require(![m1, m2, top, Q].some(x => T.close(L(x), Math.round(L(x)))), "no single logarithm is a whole number");
+    const product = L(m1 * m2), quotient = L(top / Q);
+    T.require([product, quotient].every(x => T.close(x, Math.round(x)) && Math.round(x) >= 1 && Math.round(x) <= 3), "both combined logs are small positive integers");
+    return { a: product, b: quotient };
   },
   "t1-log-laws/cob-common-base/equation": (q, T) => {
     const { base, arg } = q.params, v = Math.log(arg) / Math.log(base);
