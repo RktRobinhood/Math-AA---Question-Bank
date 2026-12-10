@@ -260,6 +260,22 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
     }
     assert.ok(rules > 80, `walk-through rule steps (${rules})`);
   }
+  // Focus options ask one kind of step only.
+  {
+    const ctx = D.prepare(DATA, 'aa-sl', FIRST), all = new Set(ctx.statements.map(s => s.code));
+    for (const d of D.DEPTHS.filter(x => x.only)) {
+      const pool = D.eligible(ctx, all, d.id, 'real');
+      assert.ok(pool.length >= 10, `${d.name}: questions to ask (${pool.length})`);
+      for (const q of pool) {
+        const plan = D.plan(q, d.id, { ctx, learned: all });
+        assert.ok(plan.length, `${q.id} ${d.name}: something is asked`);
+        assert.ok(plan.every(s => d.only === 'rule' ? s.kind === 'rule' || s.kind === 'match' : s.kind === d.only), `${q.id} ${d.name}: only that kind`);
+        if (d.group) for (const s of plan) assert.equal(D.START[q.parts[s.part].start[0]].group, d.group, `${q.id}: only the ${d.group} group`);
+        for (const spec of plan) assert.ok(D.build(ctx, q, spec, all, D.rng(7)).options.length >= 2);
+      }
+    }
+    assert.equal(D.eligible(ctx, new Set(), 8, 'real').length, 0, 'nothing ticked, nothing served');
+  }
   let made = 0;
   for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
     const ctx = D.prepare(DATA, course, FIRST);

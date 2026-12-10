@@ -19,6 +19,13 @@
     { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for every part its syllabus statement and the skill it assesses.' },
     { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, then the rule that starts each part and why it fits.' },
     { id: 5, name: 'Walk-through', mode: 'dissect', adaptive: true, about: 'One quick question per part, at your level: the syllabus statement first, then the skill or the rule that starts the part once you recognise the statement.' },
+    // Focus options: one kind of step only, for a student who wants to drill one thing.
+    { id: 6, name: 'Statements only', mode: 'dissect', only: 'statement', about: 'Focus. For every part, only its syllabus statement.' },
+    { id: 7, name: 'Skills only', mode: 'dissect', only: 'skill', about: 'Focus. For every part, only the skill it assesses.' },
+    { id: 8, name: 'First step only', mode: 'dissect', only: 'rule', about: 'Focus. Only the rule that starts a part and why it fits, on questions that have one.' },
+    { id: 9, name: 'First step: triangles', mode: 'dissect', only: 'rule', group: 'triangle', about: 'Focus. Right-triangle ratios, Pythagoras, sine rule, cosine rule or area: which one starts the part.' },
+    { id: 10, name: 'First step: sequences', mode: 'dissect', only: 'rule', group: 'sequence', about: 'Focus. Arithmetic or geometric, a term or a sum: which one starts the part.' },
+    { id: 11, name: 'First step: differentiation', mode: 'dissect', only: 'rule', group: 'derivative', about: 'Focus. Chain, product or quotient rule: which one starts the part.' },
   ]);
 
   /* Start-points: the rule that begins a part, and what the part must give for that rule to fit.
@@ -93,6 +100,8 @@
   // accepts as a start replace them, and a part whose markscheme starts with none has no start-point.
   // A start-point can be asked only when some rule of its group is not an accepted start.
   const startable = p => p.start.length > 0 && groupOf(p.start[0]).some(id => !p.start.includes(id));
+  // Whether a part has a start-point a focus option asks about (any group, or the one it names).
+  const focused = (p, d) => startable(p) && (!d.group || START[p.start[0]].group === d.group);
   function startOf(q, p, firstMarks) {
     const tagged = uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean));
     const read = tagged.length && firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
@@ -180,6 +189,9 @@
     if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1 && !knows(q.parts[0], known));
     if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1 && !knows(q.parts[0], known));
     if (depth === 4) return pool.filter(q => q.parts.some(startable));
+    const d = DEPTHS[depth - 1];
+    if (d.only === 'rule') return pool.filter(q => q.parts.some(p => focused(p, d)));
+    if (d.only === 'statement') return learned.size < 2 ? [] : pool;
     return pool;
   }
   // Why a pool is empty, in the student's words.
@@ -188,7 +200,7 @@
     if (depth <= 2 && known && known.size && eligible(ctx, learned, depth, source).length) return 'You already recognise everything ticked at this depth. Choose a deeper depth, or do the mathematics in Practice.';
     const what = source === 'generated' ? 'generated exercise' : source === 'both' ? 'question' : 'exam question';
     if (depth === 1 && learnedTopics(ctx, learned).length < 2) return 'Recognising the topic needs at least two topics ticked. Tick more, or choose a deeper recognition depth.';
-    if (depth === 4) return `No ${what} inside what you have ticked has a start-point yet. Start-points cover triangle trigonometry, sequences and the differentiation rules so far.`;
+    if (depth === 4 || DEPTHS[depth - 1].only === 'rule') return `No ${what} inside what you have ticked has a start-point yet. Start-points cover triangle trigonometry, sequences and the differentiation rules so far.`;
     return `No ${what} sits wholly inside what you have ticked. Tick more of the syllabus.`;
   }
 
@@ -216,6 +228,17 @@
     // The walk-through asks one thing per part, where the student is: the statement until it is
     // recognised (Practice rank at the cap), then how the part starts, or its skill when it has
     // no start-point. Nothing is repeated for a run of parts on one statement.
+    const focus = DEPTHS[depth - 1];
+    if (focus.only) {
+      return parts.flatMap(p => {
+        if (focus.only === 'rule') return focused(p, focus) ? [{ part: p.index, kind: 'rule', quick: false }, { part: p.index, kind: 'match', quick: false }] : [];
+        if (focus.only === 'skill') return [{ part: p.index, kind: 'skill', quick: false }];
+        const key = p.statements.map(s => s.id).sort().join('|');
+        if (!canStatement(p) || statementsAsked.has(key)) return [];
+        statementsAsked.add(key);
+        return [{ part: p.index, kind: 'statement', quick: false }];
+      });
+    }
     if (DEPTHS[depth - 1].adaptive) {
       return parts.map(p => {
         const key = p.statements.map(s => s.id).sort().join('|');

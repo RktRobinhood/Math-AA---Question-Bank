@@ -414,7 +414,8 @@
     const poolLine = h('p', { class: 'dx-pool' });
     const about = h('p', { class: 'muted dx-depth-about' });
     const depth = h('select', { class: 'select', 'aria-label': 'Recognition depth', onchange: e => { state.depth = Number(e.target.value); changed(); } },
-      [...D.DEPTHS].sort((a, b) => (b.adaptive ? 1 : 0) - (a.adaptive ? 1 : 0)).map(d => h('option', { value: d.id, text: d.adaptive ? `${d.name} · adapts to you` : `${d.id} · ${d.name}`, selected: d.id === state.depth })));
+      [['Recommended', D.DEPTHS.filter(d => d.adaptive)], ['Depth', D.DEPTHS.filter(d => !d.adaptive && !d.only)], ['Focus on one thing', D.DEPTHS.filter(d => d.only)]]
+        .map(([label, list]) => h('optgroup', { label }, list.map(d => h('option', { value: d.id, text: d.adaptive ? `${d.name} · adapts to you` : d.only ? d.name : `${d.id} · ${d.name}`, selected: d.id === state.depth })))));
     // Where the drill-down starts: the student's own choice, for steps they no longer need.
     const from = h('select', { class: 'select', 'aria-label': 'Where the drill-down starts', onchange: e => { state.from = Number(e.target.value); changed(); } });
     const fromRow = h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Start at' }), from);
@@ -449,7 +450,7 @@
       about.textContent = depthInfo().about;
       const last = Math.min(state.depth, 3), start = Math.min(state.from, last);
       from.replaceChildren(...D.DEPTHS.slice(0, last).map(d => h('option', { value: d.id, text: d.name, selected: d.id === start })));
-      fromRow.hidden = last < 2 || Boolean(depthInfo().adaptive);
+      fromRow.hidden = last < 2 || Boolean(depthInfo().adaptive || depthInfo().only);
       const list = pool(), real = list.filter(q => q.origin === 'real').length, made = list.length - real;
       const waiting = state.source !== 'real' && state.engine === 'loading', failed = state.source !== 'real' && state.engine === 'failed';
       const counts = [real && plural(real, 'exam question'), made && plural(made, 'kind') + ' of generated exercise'].filter(Boolean).join(' and ');
@@ -496,7 +497,7 @@
       body = [h('section', { class: 'dx-welcome' },
         h('p', { class: 'dx-lead', text: 'Take a question apart without solving it.' }),
         h('p', { class: 'muted', text: 'Recognise what a question is about and where to start. Choose a recognition depth and tick what you have learned so far. Questions are real exam questions or generated exercises, always labelled. There is no working, no answer and no markscheme here.' }),
-        h('ol', { class: 'dx-depths' }, [...D.DEPTHS].sort((a, b) => (b.adaptive ? 1 : 0) - (a.adaptive ? 1 : 0)).map(d => h('li', { class: d.id === state.depth ? 'on' : '' }, h('b', { text: d.name }), h('span', { text: ' ' + d.about })))),
+        h('p', { class: 'dx-depths' }, h('b', { text: info.name + '. ' }), info.about),
         n ? h('button', { class: 'btn dx-start', type: 'button', text: info.mode === 'quick' ? `Start quick-fire · ${info.name.toLowerCase()}` : `Start a dissection · ${info.name.toLowerCase()}`, onclick: start })
           : h('p', { class: 'verdict info', text: state.source !== 'real' && state.engine === 'loading' ? 'Loading generated exercises…' : D.emptyReason(state.ctx, state.learned, state.depth, state.source, state.known) }))];
     } else {
@@ -509,7 +510,7 @@
           h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: start })))];
     }
     const main = h('main', { class: 'prac practice-work dx-main' },
-      h('div', { class: 'page-head' }, h('h1', { text: 'Question Dissector' }), h('span', { class: 'muted', text: `${state.ctx.course.short} · depth ${info.id}, ${info.name.toLowerCase()}` }), tally, settings),
+      h('div', { class: 'page-head' }, h('h1', { text: 'Question Dissector' }), h('span', { class: 'muted', text: `${state.ctx.course.short} · ${info.adaptive || info.only ? info.name.toLowerCase() : `depth ${info.id}, ${info.name.toLowerCase()}`}` }), tally, settings),
       pending, body);
     const side = panel();
     const drawer = h('dialog', { id: 'practice-filter-dialog', class: 'practice-filter-dialog', 'aria-label': 'Question Dissector settings' });
