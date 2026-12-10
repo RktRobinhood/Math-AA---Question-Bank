@@ -251,7 +251,7 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         const kinds = every.filter(s => s.part === p.index).map(s => s.kind);
         if (!D.isBig(p)) { assert.ok(!kinds.includes('plan'), `${q.id} ${p.label}: only a big part asks for the plan`); continue; }
         if (!kinds.includes('plan')) continue;
-        assert.equal(kinds[kinds.indexOf('plan') - 1], 'skill', `${q.id} ${p.label}: the plan follows the skill`);
+        assert.ok(['skill', 'signal'].includes(kinds[kinds.indexOf('plan') - 1]), `${q.id} ${p.label}: the plan follows the skill and its signal`);
         const step = D.build(ctx, q, every.find(s => s.part === p.index && s.kind === 'plan'), all, rand);
         plans++;
         assert.equal(step.prompt, 'What is the plan?');
@@ -275,6 +275,38 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
     for (const q of D.eligible(ctx, some, 3, 'real', 'big')) for (const spec of D.plan(q, 3, { ctx, learned: some, focus: 'big' }).filter(s => s.kind === 'plan'))
       for (const o of D.build(ctx, q, spec, some, rand).options) if (o.id !== 'own') assert.ok(ctx.plans.find(x => x.id === o.id).part.statements.every(st => some.has(st.code)), `${q.id}: a wrong plan from outside what was learned`);
   }
+  // Signal words: general wording for a skill, on a part of any size, once per question.
+  let signals = 0;
+  assert.equal(new Set(D.SIGNALS.map(c => c.id)).size, D.SIGNALS.length, 'signal ids are unique');
+  assert.equal(new Set(D.SIGNALS.map(c => c.words)).size, D.SIGNALS.length, 'signals read differently');
+  for (const c of D.SIGNALS) {
+    assert.ok(c.words.length <= 44, `${c.id}: signal wording is a chunk`);
+  }
+  const usedSignals = new Set();
+  for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const ctx = D.prepare(DATA, course), all = new Set(ctx.statements.map(s => s.code)), rand = D.rng(5);
+    let small = 0;
+    for (const q of ctx.questions) {
+      assert.ok(D.plan(q, 3, { ctx, allowed: true }).every(s => s.kind !== 'signal') && D.plan(q, 2, { ctx, learned: all }).every(s => s.kind !== 'signal'), `${q.id}: no signal step in quick-fire`);
+      const specs = D.plan(q, 3, { ctx, learned: all }), mine = specs.filter(s => s.kind === 'signal');
+      assert.equal(new Set(mine.map(s => s.signal)).size, mine.length, `${q.id}: a signal is asked once`);
+      assert.equal(new Set(mine.map(s => s.part)).size, mine.length, `${q.id}: one signal per part`);
+      for (const spec of mine) {
+        const p = q.parts[spec.part], own = D.signalsOf(p).map(c => c.id);
+        assert.ok(own.includes(spec.signal), `${q.id} ${p.label}: the signal belongs to a skill of the part`);
+        assert.equal(specs[specs.indexOf(spec) - 1].kind, 'skill', `${q.id} ${p.label}: the signal follows the skill`);
+        const step = D.build(ctx, q, spec, all, rand);
+        assert.equal(step.options.length, 3);
+        assert.deepEqual(step.correct, [spec.signal]);
+        assert.ok(step.options.every(o => o.id === spec.signal || !own.includes(o.id)), `${q.id} ${p.label}: no wrong option is another of the part's signals`);
+        assert.ok(step.prompt.startsWith('Which words signal '));
+        signals++; usedSignals.add(spec.signal); if (!D.isBig(p)) small++;
+      }
+    }
+    assert.ok(small > 100, `${course}: signal steps reach parts under ${D.BIG} marks (${small})`);
+  }
+  assert.equal(usedSignals.size, D.SIGNALS.length, 'every signal is used by some question');
+  console.log(`Question Dissector: ${signals} signal steps checked.`);
   assert.deepEqual(D.chunks('Find the third angle by angle sum, then apply the sine rule for the diagonal'), ['Find the third angle by angle sum', 'Apply the sine rule for the diagonal']);
   console.log(`Question Dissector: ${plans} plan steps checked on parts worth ${D.BIG} marks or more.`);
 }

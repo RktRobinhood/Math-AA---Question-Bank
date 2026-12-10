@@ -47,7 +47,7 @@
   }
 
   const SOURCES = [['both', 'Exam questions and generated exercises'], ['real', 'Real exam questions only'], ['generated', 'Generated exercises only']];
-  const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', calc: saved.calc !== false, from: [1, 2, 3].includes(saved.from) ? saved.from : 1, focus: saved.focus === 'all' ? 'all' : 'big', depth: 1, learned: new Set(), closed: new Set(), filter: '',
+  const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', calc: saved.calc !== false, from: [1, 2, 3].includes(saved.from) ? saved.from : 1, focus: saved.focus === 'big' ? 'big' : 'all', depth: 1, learned: new Set(), closed: new Set(), filter: '',
     item: null, order: [], orderKey: '', tally: { right: 0, asked: 0 }, rand: D.rng((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0) };
 
   function useCourse(id) {
@@ -203,6 +203,10 @@
     if (step.kind === 'rule') return [...step.correct.map(ruleCard),
       h('p', { class: 'dx-examiner' }, h('b', { text: 'How it is marked. ' }),
         `“${[...new Set(step.correct.map(id => D.START[id].credit))].join('” or “')}” (M1): a mark for choosing the rule, before any answer.`)];
+    // General exam wording for the skill; it is not read from this question.
+    if (step.kind === 'signal') return [
+      h('p', null, h('b', { text: step.words + ' ' }), step.says),
+      h('p', { class: 'muted', text: `Questions usually word it like this. Look for it in ${state.item.made ? 'the exercise' : 'the part'}.` })];
     // The part's method line from the reviewed tags, in chunks. It names what to do, in order; the
     // working, the answer and the markscheme stay out.
     if (step.kind === 'plan') return [
@@ -386,10 +390,10 @@
     // Where the drill-down starts: the student's own choice, for steps they no longer need.
     const from = h('select', { class: 'select', 'aria-label': 'Where the drill-down starts', onchange: e => { state.from = Number(e.target.value); changed(); } });
     const fromRow = h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Start at' }), from);
-    // Which parts of an exam question a dissection asks about. Big parts first is the default:
-    // they are where a student who cannot see the end writes nothing.
+    // Which parts of an exam question a dissection asks about. Every part is the default: a small
+    // part can need as much decoding as a big one. Only the plan step is kept to big parts.
     const focus = h('select', { class: 'select', 'aria-label': 'Which parts are asked about', onchange: e => { state.focus = e.target.value; changed(); } },
-      [['big', `Big parts only (${D.BIG}+ marks)`], ['all', 'Every part']].map(([id, text]) => h('option', { value: id, text, selected: id === state.focus })));
+      [['all', 'Every part'], ['big', `Big parts only (${D.BIG}+ marks)`]].map(([id, text]) => h('option', { value: id, text, selected: id === state.focus })));
     const focusRow = h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Parts' }), focus);
     const source = h('select', { class: 'select', 'aria-label': 'Where the questions come from', onchange: e => { state.source = e.target.value; useEngine(); changed(); } },
       SOURCES.map(([id, text]) => h('option', { value: id, text, selected: id === state.source })));
@@ -470,7 +474,7 @@
       const n = pool().length;
       body = [h('section', { class: 'dx-welcome' },
         h('p', { class: 'dx-lead', text: 'Take a question apart without solving it.' }),
-        h('p', { class: 'muted', text: 'Recognise what a question is about and where to start. Choose a recognition depth and tick what you have learned so far. In a dissection, a part worth 4 marks or more also asks for the plan: what to do, in order. Questions are real exam questions or generated exercises, always labelled. There is no working, no answer and no markscheme here.' }),
+        h('p', { class: 'muted', text: 'Recognise what a question is about and where to start. Choose a recognition depth and tick what you have learned so far. A dissection also asks which words signal a skill (“given that” for conditional probability) and, for a part worth 4 marks or more, the plan: what to do, in order. Questions are real exam questions or generated exercises, always labelled. There is no working, no answer and no markscheme here.' }),
         h('ol', { class: 'dx-depths' }, D.DEPTHS.map(d => h('li', { class: d.id === state.depth ? 'on' : '' }, h('b', { text: d.name }), h('span', { text: ' ' + d.about })))),
         n ? h('button', { class: 'btn dx-start', type: 'button', text: info.mode === 'quick' ? `Start quick-fire · ${info.name.toLowerCase()}` : `Start a dissection · ${info.name.toLowerCase()}`, onclick: start })
           : h('p', { class: 'verdict info', text: state.source !== 'real' && state.engine === 'loading' ? 'Loading generated exercises…' : D.emptyReason(state.ctx, state.learned, state.depth, state.source, state.focus) }))];

@@ -88,7 +88,10 @@ _Avoid_: “level” on its own for a recognition depth.
 **Student wording**: The short classroom title a **Syllabus statement** or skill is offered under in the Question Dissector, such as "Compound interest and depreciation". It does not replace the syllabus title, which is shown with the answer and used everywhere else.
 _Avoid_: “plain title” or “simplified syllabus”; nothing in the syllabus is changed.
 
-**Big part**: A **Question part** worth 4 marks or more. A **Dissection** can be limited to these, and asks each one for its **Plan**.
+**Big part**: A **Question part** worth 4 marks or more. A **Dissection** asks each one for its **Plan**, and can be limited to big parts.
+
+**Signal words**: Wording that exam questions use to point at a skill, such as "given that" for conditional probability. General, like a **Start-point**: it is not read from the question on the page.
+_Avoid_: “keyword” for a command term such as “hence”, which is not tied to a skill and has no signal.
 
 **Plan**: What a **Big part** needs done, in order, in words: its method line from the reviewed tags. It names the moves and stops before any of them is carried out.
 _Avoid_: “hint”, “first step” or “solution outline”; a plan has no working and no answer.
