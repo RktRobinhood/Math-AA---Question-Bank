@@ -1038,6 +1038,27 @@ test("calculator wording follows the course's papers", () => {
     }
   });
 
+  test("a fresh Practice page does not replay the skipped seed stream", () => {
+    const scope = ["1.1", "2.2", "4.5"];
+    for (const c of COURSES) {
+      const backend = L.memoryBackend(), key = L.CONFIG.storageKey;
+      const open = seedNonce => learnerFor(c, { backend, seedNonce }).lr;
+      const old = open();
+      assert(old.record(old.next(["2.2"], { levels: [2] }), { correct: true }).saved, c + ": fixture save failed");
+      const saved = backend.getItem(key), oldAttempts = JSON.stringify(JSON.parse(saved).attempts);
+      const first = open("test-first-session"), second = open("test-second-session");
+      const draw = lr => Array.from({ length: 9 }, () => {
+        const it = lr.next(scope, { levels: [2,3], mixUnits: true });
+        assert(it.kind === "generated" && scope.includes(it.unit), c + ": selected topics changed");
+        return it.question.seed;
+      });
+      const firstSeeds = new Set(draw(first)), secondSeeds = draw(second);
+      assert(firstSeeds.size === 9 && new Set(secondSeeds).size === 9 && secondSeeds.every(s => !firstSeeds.has(s)), c + ": replayed a skipped seed");
+      assert(backend.getItem(key) === saved && JSON.stringify(second.state.attempts) === oldAttempts, c + ": Skip altered saved attempts");
+      assert(JSON.stringify(draw(open())) === JSON.stringify(draw(open())), c + ": non-browser deterministic calls changed");
+    }
+  });
+
   test("progress survives a reload, an export and an import", () => {
     const { lr, backend, clock } = newLearner();
     const scope = withGens.slice(0, 3);
