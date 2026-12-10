@@ -189,6 +189,7 @@ Every question is tagged **per part**: (a), (b), (c)(i) and so on. Each part has
   - AA SL's sub-tags are Wasteland Academy's skill map (`curriculum/aa-sl.json`), id for id. AI statements shared with AA take AA's list.
   - `node scripts/build.mjs --todo-sub <course> [prefix]` lists tagged questions whose parts still lack sub-tags, with the sub-tags each part may use.
 - `data/crops.json` lists, for each question, its section, its images, its parts and their marks, and where each part label sits on the image (`anchor`).
+  - A part with sub-parts is anchored at its letter's line, not at its "(i)". `scripts/part_anchors.py` repairs a manifest from the images (Tesseract) where an anchor sits below its label.
   - `end` is where the last part stops and the answer space begins, so a part's highlight does not run over the writing area. `scripts/part_ends.py` finds it from the image.
 - A question that has been cropped but not tagged yet is published with a "Tags pending" badge.
 
