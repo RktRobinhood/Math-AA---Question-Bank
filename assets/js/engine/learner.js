@@ -17,6 +17,8 @@
   L.CONFIG = {
     storageKey: "qb_practice_v1",
     startLevel: 2,          // where a subtopic with no history starts
+    recogniseCap: 3,        // recognition credit (Question Dissector) stops at this rank ...
+    recogniseWin: 10,       // ... and one recognised part is worth this much toward the next rank
     minLevel: 1,            // generated levels run from here ...
     maxLevel: 4,            // ... to here; above is the exam rung
     upStreak: 2,            // correct in a row at a level: move up
@@ -769,6 +771,25 @@
         return row;
       });
     };
+
+    // Recognition credit from the Question Dissector: the student named what a question part
+    // assesses without solving it. It counts toward the subtopic's rank only below
+    // cfg.recogniseCap; from there up it adds nothing, because only doing the mathematics shows
+    // more. It is never a miss, never an attempt, and never touches the level streaks or reviews.
+    // Returns {unit, from, to, score, need, capped} or null for a code this course does not have.
+    me.recognise = function (code) {
+      if (!stByCode.has(code)) return null;
+      const u = unit(code, true), from = L.masteryRank(u) || u.level || 1;
+      if (from >= cfg.recogniseCap) return { unit: code, from, to: from, score: 0, need: L.MASTERY.rise, capped: true };
+      const old = u.mastery || { rank: from };
+      const score = Math.min(100, (old.score || 0) + cfg.recogniseWin), up = score >= L.MASTERY.rise;
+      u.mastery = up ? { rank: from + 1, score: 0, wins: 0, misses: 0, forms: [] }
+        : { rank: from, score, wins: old.wins || 0, misses: old.misses || 0, forms: old.forms || [] };
+      const saved = store.save(me.state);
+      return { unit: code, from, to: u.mastery.rank, score: u.mastery.score, need: L.MASTERY.rise, capped: u.mastery.rank >= cfg.recogniseCap, saved };
+    };
+    // Whether recognition has nothing more to add for a subtopic (its rank is at the cap or above).
+    me.recognised = (code) => { const u = cs().units[code]; return Boolean(u) && (L.masteryRank(u) || u.level || 1) >= cfg.recogniseCap; };
 
     me.save = () => store.save(me.state);
     me.exportJSON = () => L.exportProgress(me.state, now());
