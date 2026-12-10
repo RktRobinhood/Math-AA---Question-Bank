@@ -470,6 +470,19 @@ if (!ONLY) {
     }
   });
 
+  test("short graph walks vary the two-step count across zero, one and two", () => {
+    const generator = "t3-ai-adjacency-walks/count-walks/diagram", frequency = [0, 0, 0], diagrams = new Set();
+    for (let seed = 1; seed <= 768; seed++) {
+      const q = E.make({ course: "ai-hl", generator, level: 2, seed });
+      const n = q.parts[0].answer.value;
+      assert(Number.isInteger(n) && n >= 0 && n <= 2 && q.parts[1].answer.value >= 2, "short-walk route left its designed answer cases");
+      frequency[n]++;
+      diagrams.add(JSON.stringify(q.graph));
+    }
+    assert(frequency.every(n => n >= 210 && n <= 300), "one two-step walk answer dominated the varied input");
+    assert(diagrams.size >= 24, "not enough different graph inputs");
+  });
+
   test("product and quotient log laws cover all designed answer cases", () => {
     const generator = "t1-log-laws/value-hidden/equation";
     for (const course of ["aa-sl", "aa-hl"]) {
