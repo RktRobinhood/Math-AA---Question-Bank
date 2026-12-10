@@ -34,9 +34,9 @@
       companion:true,direct:row.direct}]:[];
   });
   const levels=[
-    {key:'need',title:'Need to know',about:'The simplest, most general ways. Enough for everything the course can ask.'},
-    {key:'nice',title:'Nice to know',about:'A neater or quicker way to do something you can already do.'},
-    {key:'advanced',title:'Advanced',about:'Saves time or deepens understanding. You can get by without it.'},
+    {key:'need',title:'Need to know',short:'Need',about:'The simplest, most general ways. Enough for everything the course can ask.'},
+    {key:'nice',title:'Nice to know',short:'Nice',about:'A neater or quicker way to do something you can already do.'},
+    {key:'advanced',title:'Advanced',short:'Advanced',about:'Saves time or deepens understanding. You can get by without it.'},
   ];
   function rowsFor(id){
     const primary=rows.flatMap(r=>{
