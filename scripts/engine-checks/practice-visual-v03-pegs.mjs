@@ -10,6 +10,12 @@ const reason=(q,T,part)=>{
 export default {
   [key+"identify-the-start-and-next-case/graph"]:(q,T)=>{base(q,T,1);const a=seq(q.params);return {a:a[0],b:a[1]};},
   [key+"reverse-the-recursive-step/graph"]:(q,T)=>{base(q,T,2);const a=seq(q.params);return {a:a[2],b:a[0]};},
-  [key+"prove-the-total-score/graph"]:(q,T)=>{base(q,T,3);reason(q,T,1);return {a:seq(q.params)[0]};},
+  [key+"prove-the-total-score/graph"]:(q,T)=>{base(q,T,3);reason(q,T,1);
+    const wrong=q.parts[0].prompt.match(/W_\{n\}=(\d+)\\times2\^\{n\}-(\d+)/);
+    const actual=q.parts[1].prompt.match(/T_\{n\}=(\d+)\\times2\^\{n-1\}-(\d+)/);
+    T.require(wrong&&actual&&wrong[1]===actual[1]&&wrong[2]===actual[2],"both displayed rules use the same coefficients and distinct exponents");
+    const a=Number(wrong[1]), c=Number(wrong[2]), predicted=2*a-c;
+    T.require(a-c===seq(q.params)[0]&&predicted!==seq(q.params)[0]&&predicted!==a,"copied rule fails the actual base case");
+    return {a:predicted};},
   [key+"calibrate-prove-and-budget/graph"]:(q,T)=>{base(q,T,4);reason(q,T,1);const a=seq(q.params),k=a.findLastIndex(v=>v<=q.params.budget)+1;T.require(k===q.params.n&&a[k]>q.params.budget,"budget has unique maximal stack");return {a:a[1]-2*a[0],c:k};}
 };
