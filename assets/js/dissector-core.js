@@ -158,17 +158,22 @@
   const inside = (q, learned) => q.parts.every(p => p.statements.every(s => learned.has(s.code)));
   const learnedTopics = (ctx, learned) => ctx.topics.filter(t => ctx.statements.some(s => String(s.topic) === t.id && learned.has(s.code)));
   // source: 'real' (exam questions), 'generated' (Practice exercises) or 'both'.
-  function eligible(ctx, learned, depth, source) {
+  // `known` holds the ids of statements the student no longer needs the easy steps for (Practice
+  // rank at the recognition cap or above). A part wholly on known statements is not asked its topic
+  // or statement, and quick-fire, which asks nothing else, does not serve such a question.
+  const knows = (part, known) => Boolean(known && known.size) && part.statements.every(s => known.has(s.id));
+  function eligible(ctx, learned, depth, source, known) {
     const from = source === 'generated' ? ctx.generated : source === 'both' ? ctx.questions.concat(ctx.generated) : ctx.questions;
     const pool = from.filter(q => inside(q, learned));
-    if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1);
-    if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1);
+    if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1 && !knows(q.parts[0], known));
+    if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1 && !knows(q.parts[0], known));
     if (depth === 4) return pool.filter(q => q.parts.some(p => p.start.length));
     return pool;
   }
   // Why a pool is empty, in the student's words.
-  function emptyReason(ctx, learned, depth, source) {
+  function emptyReason(ctx, learned, depth, source, known) {
     if (!learned.size) return 'Tick what you have learned so far in the list.';
+    if (depth <= 2 && known && known.size && eligible(ctx, learned, depth, source).length) return 'You already recognise everything ticked at this depth. Choose a deeper depth, or do the mathematics in Practice.';
     const what = source === 'generated' ? 'generated exercise' : source === 'both' ? 'question' : 'exam question';
     if (depth === 1 && learnedTopics(ctx, learned).length < 2) return 'Recognising the topic needs at least two topics ticked. Tick more, or choose a deeper recognition depth.';
     if (depth === 4) return `No ${what} inside what you have ticked has a start-point yet. Start-points cover triangle trigonometry, sequences and the differentiation rules so far.`;
@@ -198,9 +203,10 @@
     const statementsAsked = new Set(), lessonsAsked = new Set();
     return parts.flatMap(p => {
       const steps = [];
-      if (from <= 1 && p.index === 0 && canTopic) steps.push('topic');
+      const known = knows(p, o.known);
+      if (from <= 1 && p.index === 0 && canTopic && !known) steps.push('topic');
       const key = p.statements.map(s => s.id).sort().join('|');
-      if (from <= 2 && depth >= 2 && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
+      if (from <= 2 && depth >= 2 && canStatement(p) && !known && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
       if (depth >= 3) steps.push('skill');
       if (depth >= 4 && p.start.length) steps.push('rule', 'match');
       if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {

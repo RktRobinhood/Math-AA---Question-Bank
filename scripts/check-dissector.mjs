@@ -168,8 +168,10 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
 // ADR-0007: the page has no markscheme, calculator, Scratchpad, lesson or formula panel.
 for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissector-core.js']) {
   const src = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
-  for (const banned of ['markschemeImages', 'practice-calculator', 'QBPracticeCalculator', 'forQuestion', '.mount(', 'learner'])
+  for (const banned of ['markschemeImages', 'practice-calculator', 'QBPracticeCalculator', 'forQuestion', '.mount('])
     assert.ok(!src.includes(banned), `${file} must not use ${banned}`);
+  // The Practice save is touched in one way only: capped recognition credit. No attempt, answer or reset.
+  for (const banned of ['.record(', '.importJSON(', '.reset(', '.resetCourse(', 'qb_practice_v1']) assert.ok(!src.includes(banned), `${file} must not use ${banned}`);
   // A generated exercise is shown as asked: its solution and its answer are never read.
   assert.ok(!/\.(working|answer)\b/.test(src), `${file} must not read a worked solution or an answer`);
 }
@@ -181,7 +183,42 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
   const window = globalThis.window = globalThis;
   for (const file of ['question-types.js', 'engine/engine.js', 'engine/graph.js']) load(file);
   for (const file of readdirSync(new URL('engine/generators/', dir)).filter(f => f.endsWith('.js')).sort()) load('engine/generators/' + file);
+  load('engine/learner.js');
   const E = window.QBEngine;
+  // Recognition credit: it reaches rank 3 and stops, and never looks like an attempt.
+  {
+    const L = E.learner, lr = L.createLearner({ course: 'aa-sl', catalogue: window.QB_TYPES, backend: L.memoryBackend() });
+    assert.equal(lr.recognise('99.9'), null, 'a code the course does not have earns nothing');
+    assert.equal(lr.recognised('3.2'), false, 'a fresh subtopic still gets the easy steps');
+    let last, n = 0;
+    while (!(last = lr.recognise('3.2')).capped && n < 50) n++;
+    assert.equal(last.to, L.CONFIG.recogniseCap, 'recognition stops at the cap');
+    assert.ok(n >= 4, `one recognised part is not enough to rise (${n + 1})`);
+    assert.equal(lr.recognised('3.2'), true);
+    const before = JSON.stringify(lr.state.courses['aa-sl'].units['3.2']);
+    for (let i = 0; i < 20; i++) assert.equal(lr.recognise('3.2').to, L.CONFIG.recogniseCap, 'recognition never passes the cap');
+    assert.equal(JSON.stringify(lr.state.courses['aa-sl'].units['3.2']), before, 'at the cap recognition changes nothing');
+    const u = lr.state.courses['aa-sl'].units['3.2'];
+    assert.equal(u.attempts, 0); assert.equal(u.started, false); assert.equal(lr.state.attempts.length, 0, 'recognition is not an attempt');
+    assert.equal(lr.summary(['3.2'])[0].level, 3, 'Practice then serves the subtopic at level 3');
+    // A subtopic already past the cap in Practice is left alone.
+    lr.state.courses['aa-sl'].units['1.2'] = Object.assign({}, u, { mastery: { rank: 5, score: 40, wins: 1, misses: 0, forms: [] } });
+    assert.equal(lr.recognise('1.2').to, 5); assert.equal(lr.state.courses['aa-sl'].units['1.2'].mastery.score, 40, 'a higher rank is untouched');
+    // Known statements lose the easy steps, and quick-fire does not serve them.
+    const ctx = D.prepare(DATA, 'aa-sl'), all = new Set(ctx.statements.map(s => s.code));
+    const known = new Set(ctx.statements.filter(s => lr.recognised(s.code)).map(s => s.id));
+    assert.equal(known.size, 2);
+    const q = ctx.questions.find(x => x.parts.length > 1 && x.parts.every(p => p.statements.every(st => st.code === '3.2')));
+    assert.ok(q, 'a question wholly on 3.2');
+    assert.deepEqual([...new Set(D.plan(q, 3, { ctx, learned: all, known }).map(x => x.kind))], ['skill'], 'only the skill is asked once the statement is known');
+    assert.ok(D.plan(q, 3, { ctx, learned: all }).some(x => x.kind === 'topic'), 'without the credit the topic is asked');
+    for (const depth of [1, 2]) {
+      assert.ok(D.eligible(ctx, all, depth, 'real', known).every(x => !x.parts[0].statements.every(st => known.has(st.id))), 'quick-fire leaves known openings out');
+      assert.ok(D.eligible(ctx, all, depth, 'real', known).length < D.eligible(ctx, all, depth, 'real').length);
+    }
+    const only = new Set(['3.2', '1.2']);
+    assert.match(D.emptyReason(ctx, only, 2, 'real', known), /already recognise/, 'an emptied quick-fire pool says why');
+  }
   let made = 0;
   for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
     const ctx = D.prepare(DATA, course);
