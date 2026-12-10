@@ -157,8 +157,13 @@
     ws: parseWs(params.get('ws')), sheet: null,
   };
   function parseWs(text) {
-    const [count, mix, seed, space, challengeScope] = String(text || '').split(',');
-    return { count: [5, 10, 15, 20].includes(+count) ? +count : 10, mix: MIXES[mix] ? mix : 'mixed', seed: Math.max(1, parseInt(seed, 10) || 1), space: ['none', 'extra'].includes(space) ? space : 'standard', challengeScope: challengeScope === 'related' ? 'related' : 'strict' };
+    const [count, mix, seed, space, challengeScope, version] = String(text || '').split(',');
+    return { count: [5, 10, 15, 20].includes(+count) ? +count : 10, mix: MIXES[mix] ? mix : 'mixed', seed: Math.max(1, parseInt(seed, 10) || 1), space: ['none', 'extra'].includes(space) ? space : 'standard', challengeScope: challengeScope === 'related' ? 'related' : 'strict', selectionVersion: !text || version === 'v2' ? 2 : 1 };
+  }
+  function serializeWs(ws) {
+    const base = `${ws.count},${ws.mix},${ws.seed},${ws.space}`;
+    if (ws.selectionVersion === 2) return `${base},${ws.challengeScope},v2`;
+    return base + (ws.challengeScope === 'related' ? ',related' : '');
   }
   function clearQuestion() {
     Object.assign(state, { item: null, itemMode: null, question: null, extra: false, responses: {}, results: null, selfLeft: 0, change: null, showMs: false, realImages: null, hint: '', plan: null, itemTitle: '', filterNotice: '' });
@@ -962,7 +967,7 @@
 
   // ── print a worksheet ────────────────────────────────────────────────────
   function makeSheet() {
-    state.sheet = E.worksheet({ course: C.id, scope: scopeList(), count: state.ws.count, levels: MIXES[state.ws.mix][1], seed: state.ws.seed, real: C.real, types: typesOpt(), related: state.ws.challengeScope === 'related' });
+    state.sheet = E.worksheet({ course: C.id, scope: scopeList(), count: state.ws.count, levels: MIXES[state.ws.mix][1], seed: state.ws.seed, real: C.real, types: typesOpt(), related: state.ws.challengeScope === 'related', selectionVersion: state.ws.selectionVersion });
     if (state.sheet.items.some(it => it.kind === 'real')) loadData().then(render, render);
   }
   const worksheetChallengeNote = () => state.ws.challengeScope === 'related'
@@ -1058,9 +1063,9 @@
         h('div', { class: 'f' }, h('label', { for: 'ws-space', text: 'Working space in print' }),
           h('select', { class: 'select', id: 'ws-space', onchange: e => { state.ws.space = e.target.value; render(); document.getElementById('ws-space')?.focus(); } },
             ...[['standard', 'Standard'], ['extra', 'Extra'], ['none', 'None']].map(([value, text]) => h('option', { value, text, selected: value === state.ws.space })))),
-        h('button', { class: 'btn ghost', type: 'button', text: 'New set of questions', onclick: () => set('seed', state.ws.seed + 1) }),
+        h('button', { class: 'btn ghost', type: 'button', text: 'New set of questions', onclick: () => { state.ws.selectionVersion = 2; set('seed', state.ws.seed + 1); } }),
         h('span', { class: 'sp' }),
-        h('button', { class: 'btn ghost', type: 'button', text: 'Copy link to this worksheet', onclick: e => copy(scopeLink({ ws: `${state.ws.count},${state.ws.mix},${state.ws.seed},${state.ws.space}${state.ws.challengeScope === 'related' ? ',related' : ''}` }), e.target) }),
+        h('button', { class: 'btn ghost', type: 'button', text: 'Copy link to this worksheet', onclick: e => copy(scopeLink({ ws: serializeWs(state.ws) }), e.target) }),
         h('button', { class: 'btn', type: 'button', text: 'Print or save as PDF', disabled: !state.sheet.items.length, onclick: () => window.print() }))),
       state.sheet.items.length ? sheetDoc() : null];
   }
