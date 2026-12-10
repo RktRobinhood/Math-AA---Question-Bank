@@ -350,13 +350,24 @@ export default {
     return { a: T.approx(u1, 1e-6), b: T.approx(u1 * r * r, 1e-6) };
   },
   "t1-sum-to-infinity/recurring-decimal/words": (q, T) => {
-    const { blk } = q.params;
-    let value = 0;
-    for (let i = 1; i <= 9; i++) value += blk / Math.pow(100, i);
+    const m = q.stem.match(/\$0\.(\d+)\\ldots\$.*?\$0\.(\d+) \+ 0\.(\d+) \+ 0\.(\d+(?:\\,\d+)*) \+ \\ldots\$/);
+    T.require(Boolean(m), "the decimal and three displayed series terms can be read");
+    if (!m) throw new Error("Recurring decimal display not found");
+    const [, repeated, first, second, printedThird] = m; const third = printedThird.replaceAll("\\,", "");
+    const k = first.length, zeros = "0".repeat(k), scale = 10 ** k;
+    T.require(k >= 1 && k <= 3 && repeated === first.repeat(2), "the shown period matches the shown first term");
+    T.require(second === zeros + first && third === zeros + zeros + first, "each displayed term shifts by a full period");
+    T.require(Number(first) > 0 && Number(first) < scale - 1 && !/^([0-9])\1+$/.test(first), "the shown period is minimal and excludes zero and recurring nine");
+    T.require(q.params.k === k && q.params.blk === Number(first), "the shown period agrees with the parameters");
+    const value = Number("0." + first.repeat(Math.ceil(24 / k)));
     let hit = null;
-    for (let d = 1; d <= 99 && !hit; d++) { const n = Math.round(value * d); if (Math.abs(n / d - value) < 1e-12) hit = [n, d]; }
-    T.require(hit !== null && Math.floor(blk / 10) !== blk % 10, "the block is not one digit repeated");
-    return { a: (blk / 10000) / (blk / 100), b: hit[0], c: hit[1] };
+    for (let d = 1; d < scale && !hit; d++) {
+      const n = Math.round(value * d);
+      if (Math.abs(n / d - value) < 1e-12) hit = [n, d];
+    }
+    T.require(hit !== null, "the decimal has a reduced fraction within the period bound");
+    if (!hit) throw new Error("Recurring decimal fraction not found");
+    return { a: Number("0." + second) / Number("0." + first), b: hit[0], c: hit[1] };
   },
   "t1-sum-to-infinity/x-interval/equation": (q, T) => {
     const { A, k, c, x0 } = q.params, r = T.roots((x) => Math.abs(k * x + c) - 1, -20, 20, 4000);
