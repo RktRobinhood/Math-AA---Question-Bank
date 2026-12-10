@@ -43,6 +43,31 @@ const crossTopic={
  'CT09':['1'],'CT12':['2'],'CT16':['1'],'CT24':['1'],'CT31':['2'],
  'CT32':['4'],'CT33':['4'],'CT34':['4']
 };
+// Search words only: the names a teacher or the handheld's menus use for a workflow, so a student
+// who types "nSolve" or "Normal Cdf" finds the lesson. They change no title, scope or placement.
+const skillKeywords={
+ 'CT01':'standard form scientific notation significant figures',
+ 'CT05':'TVM compound interest',
+ 'CT06':'nSolve numerical solve solve an equation',
+ 'CT07':'linSolve simultaneous equations two unknowns',
+ 'CT08':'graphing functions graph a function plot window settings zoom',
+ 'CT09':'table of values tables function table',
+ 'CT10':'roots zeros x-intercept analyze graph',
+ 'CT11':'intersection intersections of graphs two graphs meet',
+ 'CT12':'maximum minimum max min turning point analyze graph',
+ 'CT15':'investigate a mathematical model piecewise domain',
+ 'CT16':'investigate a mathematical model when does the model reach',
+ 'CT28':'entering data into lists enter data lists and spreadsheet',
+ 'CT29':'one-variable statistics OneVar mean median quartiles',
+ 'CT30':'creating box plots boxplot box-and-whisker',
+ 'CT31':'creating scatter plots scatter diagram LinReg LinRegMx linear regression line of best fit',
+ 'CT37':'binomPdf Binomial Pdf BinomialPdf exactly',
+ 'CT38':'binomCdf Binomial Cdf BinomialCdf at most at least',
+ 'CT39':'normCdf Normal Cdf NormalCdf',
+ 'CT40':'invNorm Inverse Normal InverseNormal',
+ 'CT51':'finding derivatives numerically numerical derivative nDeriv gradient at a point',
+ 'CT54':'finding definite integrals definite integral nInt numerical integral area under a curve'
+};
 const validTopics=(ids,label)=>{
  assert(ids.length>0&&ids.every(v=>topicIds.has(v))&&new Set(ids).size===ids.length,label+' topic tags');
  return ids;
@@ -73,10 +98,11 @@ for(const {id,topic,coverage} of audit.entries){
   }
  }
  assert(typeof copy[id]==='string'&&copy[id].length>=15&&copy[id].length<135,id+' concise student description');
- skills[id]={direct,topics:validTopics([String(topic),...(crossTopic[id]??[])],id),description:copy[id],...(scoped[id]?{scoped:scoped[id]}:{})};
+ skills[id]={direct,topics:validTopics([String(topic),...(crossTopic[id]??[])],id),description:copy[id],...(skillKeywords[id]?{keywords:skillKeywords[id]}:{}),...(scoped[id]?{scoped:scoped[id]}:{})};
 }
 assert.equal(sourceRows.size,audit.library.canonicalSkills);
 assert.deepEqual(Object.keys(copy),[...sourceRows]);
+for(const id of Object.keys(skillKeywords))assert(sourceRows.has(id),id+' keywords for a known skill');
 for(const c of courses){
  assert.deepEqual(markCounts[c],{D:audit.courses[c].direct,L:audit.courses[c].limited,'-':audit.courses[c].notMapped});
 }
@@ -86,7 +112,7 @@ for(const reviews of [scoped,omitted])for(const [id,exceptions] of Object.entrie
 const companions={
  'linear-system-three/index.html':{parent:'CT07',title:'Solve a 3×3 linear system',topics:['1','2'],description:'Use LinSolve with three equations in x, y and z.',direct:['aa-hl','ai-sl','ai-hl'],keywords:'linsolve simultaneous three equations three unknowns'},
  'maximum/index.html':{parent:'CT12',title:'Find a graph maximum',topics:['5','2'],description:'Check the highest point and compare it with the endpoints.',direct:[...courses]},
- 'histogram/index.html':{parent:'CT30',title:'Frequency histograms',topics:['4'],description:'Use equal-width bars to display and compare frequencies.',direct:['ai-sl','ai-hl'],note:'Use equal-width bins and count frequencies below a cutoff. This is not a cumulative-frequency graph.'},
+ 'histogram/index.html':{parent:'CT30',title:'Frequency histograms',topics:['4'],description:'Use equal-width bars to display and compare frequencies.',direct:['ai-sl','ai-hl'],keywords:'creating histograms histogram frequency bin class width',note:'Use equal-width bins and count frequencies below a cutoff. This is not a cumulative-frequency graph.'},
  'recurring-loan-payments/index.html':{parent:'CT05',title:'Find a recurring loan payment',topics:['1'],description:'Use Finance Solver to find a regular payment when payment and compounding frequencies differ.',direct:['ai-sl','ai-hl'],keywords:'finance loan amortisation recurring payment quarterly monthly compounding annuity PMT'},
  'scalar-logarithms/index.html':{parent:'CT01',title:'Enter and check a logarithm',topics:['1'],description:'Use the true log template and verify an arbitrary-base logarithm with change of base.',direct:[...courses],keywords:'logarithm base log ln natural exponential change of base'},
  'polynomial-roots/index.html':{parent:'CT06',title:'Find the real roots of a polynomial',topics:['1','2'],description:'Use Polynomial Tools to find every real root of a quadratic or cubic, including when a coefficient is zero.',direct:[...courses],keywords:'polyRoots quadratic cubic root real polynomial solver coefficient'},
@@ -196,6 +222,22 @@ for(const course of courses){
  assert.equal(sections.filter(row=>row.key==='prior').length,1);
  assert(catalogueModel.portableFilter('prior:P3'));
  assert(!catalogueModel.portableFilter('3.2'));
+}
+
+// A teacher's AI SL calculator checklist (docs/calculator-skills/ai-sl-teacher-checklist.json):
+// searching the AI SL library in the teacher's own words must find the lesson that teaches it.
+{
+ const checklist=JSON.parse(read('docs/calculator-skills/ai-sl-teacher-checklist.json'));
+ assert.equal(checklist.course,'ai-sl');
+ const rows=catalogueModel.courseRows('ai-sl');
+ for(const {skill,search,lessons} of checklist.skills){
+  assert(lessons.length>0,skill+' needs a lesson');
+  for(const route of lessons)assert(rows.some(row=>row.href===route),skill+': '+route+' is not an AI SL lesson');
+  for(const words of [skill,...search]){
+   const found=catalogueModel.matchingRows(rows,new Set(),words).map(row=>row.href);
+   for(const route of lessons)assert(found.includes(route),'AI SL search "'+words+'" should find '+route);
+  }
+ }
 }
 
 // A visible lesson can safely start captions-only, but may never escape the

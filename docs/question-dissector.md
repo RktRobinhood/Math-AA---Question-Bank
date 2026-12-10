@@ -29,6 +29,17 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 - **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
 - **Two sources, always labelled.** Real exam questions, shown as printed with the working space under the question cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
 
+## Student wording
+
+The choices are worded the way a student or teacher talks in class, not the way the syllabus is written: "Compound interest and depreciation" for "Financial applications of geometric sequences and series", "Arithmetic series: find the sum of n terms" for "Find the sum of a finite arithmetic series". The wording follows a teacher's AI SL skills checklist (December 2026) and is kept in one file, `data/student-wording.json`:
+
+- **Every syllabus statement** has a short title of at most 46 characters, so an option is never a syllabus title cut off mid-phrase. The same title is used in the learned list in the left panel.
+- **A skill** is reworded only where its catalogue name is long or leans on notation, to at most 60 characters. A skill not in the file is shown with its catalogue name.
+- **The syllabus title is not hidden.** After an answer and in the summary, each statement shows its student title with "In the syllabus: …" underneath, so the student learns to match the two. The exam archive, Practice and the syllabus pages keep the syllabus titles and catalogue skill names.
+- A wrong skill option never reads the same as a skill the part carries.
+
+`scripts/build.mjs` checks the limits, that every statement has a title, that no two statements in a course share one, and that no two skills under a statement read the same. **The wording was written for this Alpha from the teacher's list and has not been reviewed line by line by a teacher.** The start-point labels and the Calculator Skills lesson titles are unchanged.
+
 ## What it must never do
 
 Checked by `scripts/check-dissector.mjs` and to be checked through the page on review:
@@ -71,7 +82,7 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 ## How it is built
 
 - `dissect.html`, `assets/js/dissector.js` (the page) and `assets/js/dissector-core.js` (the rules, no DOM, used by the checks).
-- Exam questions come from the data bundle (`assets/js/data.js`). Statements are matched by permanent id, so a question shared by SL and HL is read in the codes of the course being studied.
+- Exam questions come from the data bundle (`assets/js/data.js`), which also carries the student wording as `plain` on a statement and on a reworded skill. Statements are matched by permanent id, so a question shared by SL and HL is read in the codes of the course being studied.
 - The Practice engine is loaded only when generated exercises are wanted. Its script list is read from `practice.html`, which the build already writes, so there is no second list to maintain.
 - The banner entry is in `assets/js/shell.js`. Adding a seventh section meant the header compacts on every page the way pages with the dice already did, and the Alpha and Beta badges now sit under their labels.
 
@@ -80,10 +91,11 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 1. **Review of start-point conditions** by a teacher, and which further groups to add (arc and sector, probability rules, logarithm laws).
 2. **Near-neighbour lists.** Wrong options are chosen by closeness in the syllabus, not by a reviewed list of what students actually confuse.
 3. **Learned selection and Practice scope** are separate. Whether the Dissector should offer to copy the Practice scope, or read Practice progress to suggest what counts as learned.
-4. **After an answer** the student sees the correct tags only. A line on what in the wording signals them would have to be written and reviewed per part.
-5. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
-6. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
-7. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
+4. **Review of the student wording** by teachers, course by course; the HL statements were worded without a teacher's list to follow.
+5. **After an answer** the student sees the correct tags only. A line on what in the wording signals them would have to be written and reviewed per part.
+6. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
+7. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
+8. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
 
 ## Examiner wording at the start-point
 
@@ -97,4 +109,4 @@ A part is marked from the first blank row under the previous part's marks line t
 
 ## Rapid fire
 
-Every step is one quick choice. Prompts are a few words ("Which topic?", "Which rule earns the method mark?", "Why the cosine rule?"), a step offers three options at most (the topic step offers the learned topics), long syllabus titles are cut at a word, and the reasons in the match step are short phrases; the full sentence is shown after the answer. A part with several skills is asked "which of these is a skill here?" with one of its skills against two it does not carry, instead of "pick all". In quick-fire a right answer moves on by itself; a wrong one waits to be read. `scripts/check-dissector.mjs` holds these limits.
+Every step is one quick choice. Prompts are a few words ("Which topic?", "Which part of the syllabus?", "Which rule earns the method mark?", "Why the cosine rule?"), a step offers three options at most (the topic step offers the learned topics), statements and skills are offered in student wording, and the reasons in the match step are short phrases; the full sentence is shown after the answer. A part with several skills is asked "which of these is a skill here?" with one of its skills against two it does not carry, instead of "pick all". In quick-fire a right answer moves on by itself; a wrong one waits to be read. `scripts/check-dissector.mjs` holds these limits.

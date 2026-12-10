@@ -178,7 +178,12 @@
   }
 
   // ── what a part's tags are, shown after an answer ────────────────────────
-  function statementLine(s) { return h('span', { class: 'dx-tag' }, chip(s.code), h('span', { text: s.title })); }
+  // The student wording first, then the syllabus's own title so the two can be matched up.
+  function statementLine(s) {
+    const said = D.statementWords(s);
+    return h('span', { class: 'dx-tag' }, chip(s.code), h('span', {}, h('span', { text: said }),
+      said === s.title ? null : h('span', { class: 'dx-syllabus', text: `In the syllabus: ${s.title}` })));
+  }
   function ruleCard(id) {
     const rule = D.START[id], f = rule.formula && FORMULAS[rule.formula];
     const tex = rule.tex || (f && f[1]);
@@ -385,8 +390,8 @@
         h('summary', { class: 'trow' }, h('span', { class: `dot bg${t.id}`, 'aria-hidden': 'true' }), h('span', { class: 'tn', text: t.name }), g.count,
           h('label', { class: 'scope-check', title: `Tick or clear all of ${t.name}`, onclick: e => e.stopPropagation() }, g.all)),
         subs.map(s => {
-          const input = h('input', { type: 'checkbox', 'aria-label': `Learned ${s.code} ${s.title}`, onchange: e => toggle([s.code], e.target.checked) });
-          const row = h('div', { class: 'scope-row sub' }, h('label', { class: 'scope-main' }, chip(s.code), h('span', { class: 't', text: s.title }), h('span', { class: 'scope-check' }, input)));
+          const input = h('input', { type: 'checkbox', 'aria-label': `Learned ${s.code} ${D.statementWords(s)}`, onchange: e => toggle([s.code], e.target.checked) });
+          const row = h('div', { class: 'scope-row sub' }, h('label', { class: 'scope-main' }, chip(s.code), h('span', { class: 't', title: s.title, text: D.statementWords(s) }), h('span', { class: 'scope-check' }, input)));
           g.rows.push({ s, input, row });
           return h('div', { class: 'scope-sub' }, row);
         }));

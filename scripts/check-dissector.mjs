@@ -65,6 +65,18 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
         if (spec.kind !== 'topic') assert.ok(step.options.length <= 3, `${q.id} ${spec.kind}: at most three options`);
         assert.ok(step.prompt.length <= 60, `${q.id} ${spec.kind}: the prompt is short`);
         if (spec.kind === 'match' || spec.kind === 'statement') assert.ok(step.options.every(o => o.label.length <= 48), `${q.id} ${spec.kind}: options read at a glance`);
+        // Student wording: a statement is offered by its short classroom title, never a cut-off syllabus
+        // title, and the syllabus title is kept to show with the answer. A skill is one short line.
+        if (spec.kind === 'statement') for (const o of step.options) {
+          const st = ctx.byId.get(o.id);
+          assert.equal(o.label, st.plain, `${q.id}: ${o.code} is offered in student wording`);
+          assert.equal(o.full, st.title, `${q.id}: ${o.code} keeps its syllabus title`);
+          assert.ok(!o.label.includes('…'), `${q.id}: ${o.code} is not cut off`);
+        }
+        if (spec.kind === 'skill') {
+          assert.ok(step.options.every(o => o.label.length <= 60), `${q.id}: skills read at a glance`);
+          assert.equal(new Set(step.options.map(o => o.label)).size, step.options.length, `${q.id}: no two skills read the same`);
+        }
         assert.ok(D.mark(step, step.multi ? step.correct : [step.correct[0]]), `${q.id} ${spec.kind}: the answer is accepted`);
         for (const id of wrong) assert.ok(!D.mark(step, [id]), `${q.id} ${spec.kind}: a wrong option was accepted`);
         if (step.multi) {

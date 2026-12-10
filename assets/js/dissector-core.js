@@ -6,7 +6,11 @@
    Recognition depth: 1 topic, 2 syllabus statement (quick-fire: one answer per question, on its
    opening part); 3 skill, 4 start-point (dissection: every part, in printed order).
    Statements are matched by their permanent id, so a question shared by SL and HL is read in the
-   codes of the course the student is studying. */
+   codes of the course the student is studying.
+
+   Choices are offered in student wording (data/student-wording.json, carried in the bundle as
+   `plain`): a statement's short classroom title and, where its catalogue name is long, a skill's
+   rewording. The syllabus title is shown with the answer. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.QBDissector = factory();
@@ -15,8 +19,8 @@
 
   const DEPTHS = Object.freeze([
     { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which topic is this question about?' },
-    { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the syllabus statement the question opens with.' },
-    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for every part its syllabus statement and the skill it assesses.' },
+    { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the part of the syllabus the question opens with.' },
+    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for every part its part of the syllabus and the skill it tests.' },
     { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, then the rule that starts each part and why it fits.' },
   ]);
 
@@ -95,6 +99,8 @@
     const homeIds = new Map(data.courses.map(c => [c.id, new Map(c.statements.map(s => [s.code, s.id]))]));
     const skillHome = new Map();
     for (const s of statements) for (const t of s.subtags || []) skillHome.set(t.id, s);
+    // How a skill is worded to the student, whichever course's list it sits in.
+    const said = new Map(data.courses.flatMap(c => c.statements).flatMap(s => s.subtags || []).map(t => [t.id, skillWords(t)]));
     const questions = [];
     for (const q of data.questions) {
       if (!q.courses.includes(courseId) || !q.parts || !q.parts.length) continue;
@@ -103,7 +109,7 @@
         const st = uniq(p.syllabus.map(s => home.get(s.split(' ')[0]))).map(id => byId.get(id));
         return { index, label: p.label, marks: p.marks, anchor: p.anchor || null,
           statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
-          skills: (p.sub || []).map(s => ({ id: s.id, name: s.name })),
+          skills: (p.sub || []).map(s => ({ id: s.id, name: said.get(s.id) || s.name })),
           start: uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean)) };
       });
       // A part the course's syllabus cannot name, or with no skill, cannot be checked: leave the question out.
@@ -129,7 +135,7 @@
       const st = uniq(d.statements || []).map(id => ctx.byId.get(id));
       const skills = uniq(d.skills || []).map(id => ({ id, home: ctx.skillHome.get(id) }));
       if (!levels.length || !st.length || !st.every(Boolean) || !skills.length || skills.length > 3 || !skills.every(s => s.home)) continue;
-      const names = new Map(st.concat(skills.map(s => s.home)).flatMap(s => s.subtags || []).map(t => [t.id, t.name]));
+      const names = new Map(st.concat(skills.map(s => s.home)).flatMap(s => s.subtags || []).map(t => [t.id, skillWords(t)]));
       out.push({ origin: 'generated', id: 'generated:' + d.id, generator: d.id, levels, title: d.title, url: null, marks: null, images: [], end: null,
         parts: [{ index: 0, label: '', marks: null, anchor: null, statements: st, topics: uniq(st.map(s => String(s.topic))),
           skills: skills.map(s => ({ id: s.id, name: names.get(s.id) })),
@@ -228,8 +234,8 @@
       // One of the part's statements is offered; any it carries would be right, and none is ever a wrong option.
       const shown = shuffle(part.statements, rand)[0];
       const picked = [shown, ...near.concat(far).slice(0, 2)].sort(codeOrder);
-      return { ...spec, multi: false, prompt: 'Which syllabus statement?',
-        options: picked.map(s => ({ id: s.id, code: s.code, label: clip(s.title), full: s.title })), correct: [shown.id] };
+      return { ...spec, multi: false, prompt: 'Which part of the syllabus?',
+        options: picked.map(s => ({ id: s.id, code: s.code, label: statementWords(s), full: s.title })), correct: [shown.id] };
     }
     if (spec.kind === 'skill') {
       const own = new Set(part.skills.map(s => s.id));
@@ -240,9 +246,11 @@
       const far = shuffle(from(learnedSt.filter(s => !part.topics.includes(String(s.topic)))), rand);
       // One of the part's skills is offered against two it does not carry: one quick choice, however
       // many skills the part has. The rest are shown after the answer.
-      const wrong = uniqBy(sibling.concat(near, far), t => t.id).slice(0, 2);
+      // A wrong option never reads the same as a skill the part carries, or as another option.
+      const mine = new Set(part.skills.map(s => s.name));
+      const wrong = uniqBy(uniqBy(sibling.concat(near, far), t => t.id).filter(t => !mine.has(skillWords(t))), skillWords).slice(0, 2);
       const shown = shuffle(part.skills, rand)[0];
-      const options = shuffle([shown, ...wrong.map(t => ({ id: t.id, name: t.name }))], rand).map(t => ({ id: t.id, label: t.name }));
+      const options = shuffle([shown, ...wrong.map(t => ({ id: t.id, name: skillWords(t) }))], rand).map(t => ({ id: t.id, label: t.name }));
       return { ...spec, multi: false, prompt: own.size > 1 ? 'Which of these is a skill here?' : 'Which skill?', options, correct: [shown.id] };
     }
     if (spec.kind === 'calc') {
@@ -271,8 +279,11 @@
     const picked = [...right, ...first.concat(rest).slice(0, Math.max(0, 3 - right.length))];
     return group.filter(id => picked.includes(id));
   }
-  // A long syllabus title is cut at a word so an option reads at a glance; the full title is shown after.
+  // The student wording of a statement and of a skill. Without one, a long syllabus title is cut
+  // at a word so an option reads at a glance; the full title is shown after.
   const clip = t => t.length <= 46 ? t : t.slice(0, 46).replace(/[\s,;:]+\S*$/, '') + '…';
+  const statementWords = s => s.plain || clip(s.title);
+  const skillWords = t => t.plain || t.name;
   function uniqBy(list, key) { const seen = new Set(); return list.filter(x => !seen.has(key(x)) && seen.add(key(x))); }
 
   // One choice: any of the part's tags is right. Several: exactly the part's tags.
@@ -296,5 +307,5 @@
     return out;
   }
 
-  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, eligible, emptyReason, inside, plan, build, mark, regions, partName });
+  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, statementWords, eligible, emptyReason, inside, plan, build, mark, regions, partName });
 });

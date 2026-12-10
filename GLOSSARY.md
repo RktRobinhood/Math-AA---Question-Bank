@@ -79,6 +79,9 @@ _Avoid_: “level” on its own for a recognition depth.
 
 **Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.
 
+**Student wording**: The short classroom title a **Syllabus statement** or skill is offered under in the Question Dissector, such as "Compound interest and depreciation". It does not replace the syllabus title, which is shown with the answer and used everywhere else.
+_Avoid_: “plain title” or “simplified syllabus”; nothing in the syllabus is changed.
+
 **Start-point**: The rule or formula a part calls for, together with what the part must give for that rule to fit (two sides and the included angle, so the cosine rule). It stops before any value is substituted.
 _Avoid_: “first step”, which suggests a line of working.
 

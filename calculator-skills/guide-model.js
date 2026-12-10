@@ -6,7 +6,7 @@
   const safeRoute=path=>typeof path==='string'&&/^(?:[a-z][a-z0-9-]*\/)?index\.html$/.test(path)?path:null;
   const launch=window.CALCULATOR_LAUNCH_SCOPE??{};
   const scope=window.CALCULATOR_COURSE_SCOPE;
-  const companionTitles={maximum:'maximum maxima optimization',histogram:'histogram frequency bin class width'};
+  const companionTitles={maximum:'maximum maxima optimization'};
   const syllabus=window.QB_EXPLAINER_SYLLABUS??{courses:{},topics:{}};
   const syllabusScope=window.CALCULATOR_CATALOGUE_SYLLABUS??{skills:{},routes:{}};
   const prior=scope?.prior??{groups:{},skills:{},routes:{}};
@@ -37,7 +37,7 @@
     const primary=rows.flatMap(r=>{
       const entry=scope?.skills?.[r.id], limited=entry?.scoped?.[id];
       if(!entry?.direct?.includes(id)&&!limited)return [];
-      return [{...r,title:limited?.title||r.title,topics:limited?.topics||entry.topics,description:limited?.note||entry.description,href:safeRoute(limited?.path)||r.href,limited}];
+      return [{...r,title:limited?.title||r.title,topics:limited?.topics||entry.topics,description:limited?.note||entry.description,tag:entry.keywords||'',href:safeRoute(limited?.path)||r.href,limited}];
     });
     const curriculum=[...primary,...companionRows.filter(c=>c.direct.includes(id))];
     curriculum.sort((a,b)=>a.id.localeCompare(b.id)||Number(!!a.companion)-Number(!!b.companion));

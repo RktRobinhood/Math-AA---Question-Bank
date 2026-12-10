@@ -34,6 +34,12 @@ The student catalogue uses the native course selector and shows direct rows plus
 
 The sidebar uses the five IB topics and a separate Getting started filter. Primary topics come from the audited matrix. Cross-topic availability is explicit in the catalogue build (it does not broaden course scope or add duplicate cards). Course-limited variants may override tags: for example, the AI nCr lesson only appears under statistics and probability and opens a dedicated binomial-coefficient lesson, not the full AA counting workflow. [Student-facing descriptions](catalogue-copy.json) are separate from developer audit notes.
 
+## A teacher's AI SL calculator checklist
+
+An AI SL teacher's list of the calculator skills taught in the course (December 2026) is recorded in [ai-sl-teacher-checklist.json](ai-sl-teacher-checklist.json) with the lesson or lessons that teach each one. All 21 were already covered by an AI SL lesson, so nothing was added to the course's scope. What was missing was the vocabulary: searching the library for "NormalCdf", "binomPdf", "invNorm" or "definite integral" found nothing. Lessons now carry search words (the handheld's menu names and the teacher's phrasing) in the catalogue build, and the catalogue check fails if a search in the teacher's words stops finding its lesson. The Normal and Inverse Normal descriptions name the menu command. Search words change no title, course scope or placement.
+
+"Using the GDC to investigate mathematical models" has no single workflow; it points to the two AI SL model lessons (a model on a restricted domain, and when a model reaches a target).
+
 ## Scope corrections before making a broad public claim
 
 - **CT46 t-tests:** has an independent, pooled two-sample branch using summary statistics. This is a legitimate AI SL 4.11 method; the additional one-sample/matched-difference branch is AI HL 4.18. Stock Watch demos one-sample, so signpost that honestly or defer an AI SL deep-link until it can open the correct branch. Use Pooled: Yes for the specified AI SL exam convention. [IB AI guide, printed pp. 57–58 and 61](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=63); [TI two-sample t-test instructions, p. 3](https://education.ti.com/-/media/files/activities/us/math/statistics/t-test/t-test_teacher_nspire.pdf).

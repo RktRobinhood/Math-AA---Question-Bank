@@ -39,6 +39,7 @@
 .dx-feedback p{margin:0}
 .dx-tags{display:grid;gap:4px}
 .dx-tag{display:flex;gap:8px;align-items:baseline;font-size:var(--fs-sm)}
+.dx-syllabus{display:block;color:var(--muted);font-size:var(--fs-xs,12px)}
 .dx-skills{margin:0;padding-inline-start:1.2em;display:grid;gap:2px;font-size:var(--fs-sm)}
 .dx-rule{display:grid;gap:2px;font-size:var(--fs-sm)}
 .dx-rule .dx-math{overflow-x:auto;overflow-y:hidden;padding-block:2px}
