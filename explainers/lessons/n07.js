@@ -1,0 +1,30 @@
+window.QB_EXPLAINERS.lessons.N07={
+ title:'Deductive proof: make the algebra do the convincing',duration: 214.9,board:'pen',
+ audio: {status:'ready', clipDirectory:'audio/n07/', clips:{'N07-01':'N07-01.mp3','N07-02':'N07-02.mp3','N07-03':'N07-03.mp3','N07-04':'N07-04.mp3','N07-06':'N07-06.mp3','N07-07':'N07-07.mp3','N07-08':'N07-08.mp3'}},
+ beats:[
+  {id:'N07-01',at:0,voiceEnd:17.1,name:'Examples are not proof',heading:'Does it always work?',mark:'HOOK',
+   write:[[2.5,4.2],[6.7,6]],lines:[['m','3^2-1^2=8'],['m','5^2-3^2=16']],
+   spoken:'The difference between one squared and three squared is eight. Try three squared and five squared and you get sixteen. Is the difference always a multiple of eight? Examples make us suspect it, but a proof has to cover the odd numbers we will never have time to test.'},
+  {id:'N07-02',at:20.6,voiceEnd:44.2,name:'Represent all cases',heading:'Use one integer.',mark:'METHOD',
+   write:[[2.5,3],[5.5,4.2],[9.7,7]],lines:[['m','n\\in\\mathbb Z'],['m','2n\\quad\\text{even},\\quad2n+1\\quad\\text{odd}'],['m','2n-1,\\;2n+1']],
+   spoken:'Use a variable to represent a whole family. Two n is even and two n plus one is odd. Consecutive odd integers differ by two, so we can write the pair as two n minus one and two n plus one. In an identity proof, start with one side and turn it into the other. Do not start by assuming what you are trying to prove.'},
+  {id:'N07-03',at:47.7,voiceEnd:71.7,name:'Difference of squares',heading:'Find the difference and the sum.',mark:'WORKED PROOF',
+   write:[[2.5,5.4],[7.9,6.6],[14.5,6]],lines:[['m','(2n+1)^2-(2n-1)^2'],['m','=(2)(4n)=8n'],['m','8n,\\quad n\\in\\mathbb Z']],
+   spoken:'Square the greater odd integer, then subtract the square of the smaller. Use difference of squares: the difference of the bases is two; their sum is four n. Multiply to get eight n. Since n is an integer, this is a multiple of eight. That last sentence is the proof. Without it we have only simplified an expression.'},
+  {id:'N07-04',at:75.2,voiceEnd:96.3,name:'Your turn',heading:'Prove it. Then use it.',mark:'YOUR TURN',
+   write:[[2.5,9],[11.5,2.8],[14.3,6.8]],lines:[['m','\\dfrac1n-\\dfrac1{n+2}=\\dfrac{2}{n(n+2)}'],['m','n\\notin\\{-2,0\\}'],['m','\\displaystyle\\sum_{n=1}^{98}\\frac{2}{n(n+2)}']],
+   spoken:'Prove that one over n minus one over n plus two equals two over n times n plus two, for n not zero or negative two. Then use that identity to find the sum from n equals one to ninety-eight. Try writing out the first few terms before doing the arithmetic.'},
+  {id:'N07-05',at:99.8,voiceEnd:99.8,name:'Think',heading:'Start on the left.',mark:'PAUSE & SOLVE',
+   write:[[0,1],[0,1],[0,1]],lines:[['m','\\dfrac1n-\\dfrac1{n+2}=\\dfrac{2}{n(n+2)}'],['m','n\\notin\\{-2,0\\}'],['m','\\displaystyle\\sum_{n=1}^{98}\\frac{2}{n(n+2)}']],
+   hint:'Use a common denominator, then expand the first four differences.',challenge:true,spoken:''},
+  {id:'N07-06',at:149.8,voiceEnd:163.8,name:'Prove the identity',heading:'Use a common denominator.',mark:'SOLUTION',
+   write:[[2.5,7.3],[9.8,5]],lines:[['m','\\dfrac1n-\\dfrac1{n+2}=\\dfrac{n+2-n}{n(n+2)}'],['m','=\\dfrac2{n(n+2)}']],
+   spoken:'Start with the left side. With common denominator n times n plus two, the numerator becomes n plus two minus n. That is two, so we have reached the right side without assuming it.'},
+  {id:'N07-07',at:168.1,voiceEnd:191,name:'Cancel the middle',heading:'Only the ends remain.',mark:'TELESCOPING SUM',
+   write:[[2.5,8],[12.5,4.8],[17.3,7]],lines:[['m','(1-\\tfrac13)+(\\tfrac12-\\tfrac14)+(\\tfrac13-\\tfrac15)+\\cdots'],['m','1+\\tfrac12-\\tfrac1{99}-\\tfrac1{100}'],['m','=\\dfrac{14651}{9900}']],
+   spoken:'Write out the differences. The negative one third in the first pair cancels the positive one third in the third pair. The quarters cancel in the same way. All the middle terms disappear. The first two positive terms and the last two negative terms remain. The exact sum is fourteen thousand six hundred and fifty-one over nine thousand nine hundred.'},
+  {id:'N07-08',at:195.9,voiceEnd:207.5,name:'Takeaway',heading:'State why it proves the claim.',mark:'KEEP THIS',
+   write:[[4.5,11]],lines:[['t','Represent. Transform. Conclude.']],
+   spoken:'A proof is a chain of reasons, not a pile of examples. Represent all the cases, make valid transformations, then state why the final expression proves the claim.'}
+ ]
+};

@@ -1,0 +1,28 @@
+window.QB_EXPLAINERS.lessons.F22={
+ title:'Rational functions with a quadratic denominator',duration: 190.7,board:'pen',
+ audio: {status:'ready', clipDirectory:'audio/f22/', clips:{'F22-01':'F22-01.mp3','F22-02':'F22-02.mp3','F22-03':'F22-03.mp3','F22-04':'F22-04.mp3','F22-06':'F22-06.mp3','F22-07':'F22-07.mp3'}},
+ beats:[
+  {id:'F22-01',at:0,voiceEnd:16.9,name:'Two gaps do not always mean two asymptotes',heading:'Does every denominator zero give a vertical line?',mark:'HOOK',
+   visual:'rational-quadratic-two-poles',diagramEnd:25,write:[],lines:[],
+   spoken:'A quadratic denominator can give two places where a graph is not defined. Sometimes there are two vertical asymptotes. Sometimes a common factor leaves only a hole. Start with the original domain, then see what is left after cancelling.'},
+  {id:'F22-02',at:28.5,voiceEnd:51.1,name:'Factor, then identify the features',heading:'Keep restrictions from the original fraction.',mark:'METHOD',
+   write:[[2.5,2.8],[5.3,6.5],[11.8,10]],lines:[['t','Factor the denominator. Record exclusions.'],['t','Cancel common factors. Look for holes.'],['t','Find the intercepts and the end behaviour.']],
+   spoken:'Factor the denominator and keep every original exclusion. A factor that disappears entirely can leave a hole; if the denominator still vanishes, you have a vertical asymptote. For a linear numerator over a quadratic denominator, the fraction approaches zero at both ends. Then find the allowed zeros and evaluate at zero if it is in the domain.'},
+  {id:'F22-03',at:54.6,voiceEnd:82.7,name:'Sketch the case with two vertical asymptotes',heading:'Two poles and a horizontal asymptote.',mark:'WORKED EXAMPLE',
+   visual:'rational-quadratic-two-poles',diagramEnd:25,write:[[2.5,3.2],[5.7,5.7],[11.4,7.3],[18.7,11]],
+   lines:[['m','f(x)=\\dfrac{x+1}{(x-2)(x+2)}'],['m','x=-2,\\ x=2;\\quad y=0'],['m','(-1,0),\\quad (0,-\\tfrac14)'],['t','Check signs on each side of the poles.']],
+   spoken:'Neither factor cancels, so negative two and two are vertical asymptotes. The denominator grows faster than the numerator, giving the horizontal line y equals zero. The numerator is zero at negative one, and at x zero the value is negative one quarter. On the middle branch the signs change at negative one; on the far left the function is negative and on the far right it is positive. These features pin down the sketch.'},
+  {id:'F22-04',at:87.8,voiceEnd:103.1,name:'Your turn: look for a common factor',heading:'Is one missing point just a hole?',mark:'YOUR TURN',
+   write:[[2.5,3.6],[6.1,8]],lines:[['m','g(x)=\\dfrac{x-2}{x^2-4}'],['t','Find the asymptotes, intercepts and any hole.']],
+   spoken:'Now sketch the curve with numerator x minus two and denominator x squared minus four. Find its asymptotes and intercepts. What happens at x equals two? Decide whether it is an intercept, a vertical asymptote, or neither.'},
+  {id:'F22-05',at:106.6,voiceEnd:106.6,name:'Think',heading:'Write the original domain before cancelling.',mark:'PAUSE & SOLVE',
+   write:[[0,1]],lines:[['m','g(x)=\\dfrac{x-2}{(x-2)(x+2)}']],
+   hint:'Cancel the common factor but keep both exclusions. At the cancelled value, evaluate the reduced formula to locate the hole.',challenge:true,spoken:''},
+  {id:'F22-06',at:141.6,voiceEnd:170.1,name:'Locate the hole and the remaining asymptote',heading:'The formula simplifies; the domain does not.',mark:'SOLUTION',
+   visual:'rational-quadratic-hole',diagramEnd:26,write:[[2.5,4],[6.5,7],[14.1,5.6],[19.7,10]],
+   lines:[['m','g(x)=\\dfrac{1}{x+2},\\quad x\\ne-2,2'],['m','x=-2,\\quad y=0'],['m','\\text{Hole: }(2,\\tfrac14)'],['m','y\\text{-intercept: }(0,\\tfrac12);\\quad\\text{no }x\\text{-intercept}']],
+   spoken:'Cancel x minus two and keep the original exclusions. The remaining zero of the denominator gives the vertical line x equals negative two. The horizontal asymptote is y equals zero. At two, the reduced formula would give a quarter, so we leave an open circle there. At zero the value is a half. There is no x-intercept because the reduced numerator is one and two was never in the domain.'},
+  {id:'F22-07',at:174.8,voiceEnd:187.2,name:'Use the original domain and reduced behaviour',heading:'A hole is not an intercept.',mark:'KEEP THIS',
+   write:[[2.5,3.6],[6.1,6]],lines:[['t','Original fraction → domain'],['t','Reduced fraction → behaviour']],
+   spoken:'Use the original fraction to find missing inputs. Use the reduced fraction to see whether each missing input is a pole or a hole. For an intercept, the input must belong to the domain.'}
+ ]};

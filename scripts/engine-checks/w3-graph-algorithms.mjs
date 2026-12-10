@@ -23,12 +23,21 @@ export default {
    return {b:before,d:after-before};
  },
  "w3-graph-cycle-chord-route/reasoning/words":(q,T)=>{
-   const {nodes,chord,j}=q.params, cycle=nodes.concat(nodes[0]),trail=cycle.concat(nodes[j]);
+   const {nodes,extra,trail}=q.params, cycle=nodes.concat(nodes[0]);
    const edgeKeys=arr=>arr.slice(1).map((b,i)=>key(arr[i],b));
-   const original=new Set(edgeKeys(cycle).concat(key(...chord)));
+   const original=new Set(edgeKeys(cycle).concat(extra.map(e=>key(...e))));
    const degrees=nodes.map(a=>[...original].filter(e=>e.split(":").includes(a)).length);
-   T.require(original.size===nodes.length+1&&new Set(edgeKeys(trail)).size===original.size&&edgeKeys(trail).every(e=>original.has(e)),"Euler trail covers every original edge");
+   const odd=degrees.filter(d=>d%2).length;
+   T.require(original.size===nodes.length+extra.length,"distinct extra links outside the cycle");
+   T.require(odd===2||odd===4,"two or four vertices have odd degree");
+   if(odd===2){
+    T.require(trail&&trail[0]!==trail.at(-1)&&edgeKeys(trail).length===original.size&&new Set(edgeKeys(trail)).size===original.size&&edgeKeys(trail).every(e=>original.has(e)),"open Eulerian trail covers every original edge");
+   }else T.require(trail===null,"no Eulerian trail with four odd vertices");
    T.require(new Set(cycle.slice(0,-1)).size===nodes.length&&cycle[0]===cycle.at(-1),"cycle is Hamiltonian");
-   return {a:degrees.filter(d=>d%2).length};
+   const removed=key(...extra[0]);
+   const evens=nodes.every(a=>[...original].filter(e=>e!==removed&&e.split(":").includes(a)).length%2===0);
+   T.require(evens===(extra.length===1),"Eulerian circuit status after removing just the first link");
+   return {a:odd};
  }
+
 };

@@ -1,0 +1,72 @@
+{
+  "about": "Visual Practice V08: original spinner sectors and mixed constraints, Levels 1–5.",
+  "types": [
+    {
+      "id": "t3-v08-spinner-repair",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Spinner overlay: arcs, area and tape",
+      "syllabus": [
+        "3.4"
+      ],
+      "skills": [
+        "SL3.4.convert",
+        "SL3.4.arc-length",
+        "SL3.4.sector-area",
+        "SL3.4.sector-two-conditions"
+      ],
+      "unknowns": [
+        {
+          "id": "read-a-fraction-of-one-turn",
+          "asked": "Link a radian measure to a fraction of a revolution",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "curved-edge-and-painted-area",
+          "asked": "Find arc length and sector area",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-overlays-with-the-same-arc",
+          "asked": "Compare two radii with the same curved-edge length",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-the-overlay-from-two-measurements",
+          "asked": "Recover angle and radius from area and curved edge",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "make-an-overlay-with-paint-and-tape-limits",
+          "asked": "Find integer radius bounds under area and full-perimeter constraints",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

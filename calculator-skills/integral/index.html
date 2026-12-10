@@ -19,7 +19,7 @@
 <script src="../handheld/hold-timeline.js?v=1" defer></script>
 <script src="../handheld/watch-chapters.js?v=1" defer></script>
 <script src="../handheld/watch-lesson.js?v=clean-controls-1" defer></script>
-<script src="lesson.js?v=shared-watch-1" defer></script>
+<script src="lesson.js?v=median-try-1" defer></script>
 <script src="../handheld/watch-bootstrap.js?v=1" defer></script>
 </head><body data-base="../../" data-nav="calculator-skills" class="qb-calculator-page"><main class="qb-calculator-lesson qb-calculator-canvas">
 <nav class="quad-trail" aria-label="Calculator Skills"><a href="../skills.html">Calculator Skills</a> / CT54</nav>
@@ -30,17 +30,17 @@
 <div class="ct54-calc-anchor" id="handheld-host"><div class="screen" id="lcd" aria-label="Recreated TI-Nspire Graphs display"><canvas id="drawing" width="640" height="480" aria-hidden="true"></canvas><div id="hotspots"></div><p id="lcd-text" class="sr"></p></div></div>
 <div class="ct54-stage-side">
 
-<aside id="try-side" class="director ct54-try-help"><p class="tag">Your turn</p><h2>Distinguish the two totals</h2>
+<aside id="try-side" class="director ct54-try-help"><p class="tag">Your turn</p><h2 id="try-title">Distinguish the two totals</h2>
 <p id="keypad-problem" class="ct54-taskline"></p><p id="keypad-hint" role="status"></p>
 <p id="keypad-result" class="feedback" role="status" hidden></p><p id="color-key" hidden><b class="below-mark">− Below the axis</b> <b class="above-mark">+ Above the axis</b><span>Teaching colors</span></p>
 <div id="try-tools"><form id="expression-form"><label for="expression">Polynomial in x</label><div class="inputline"><input type="text" id="expression" maxlength="80" required spellcheck="false" autocomplete="off" autocapitalize="off"><button type="submit" class="primary">Plot</button></div></form>
 <form id="bound-form" hidden><label id="bound-label" for="bound">Lower bound x</label><div class="inputline"><input type="text" id="bound" maxlength="24" inputmode="decimal" autocomplete="off"><button type="submit" class="primary">Enter</button></div></form>
 <button id="retry-bounds" type="button" hidden>Choose new bounds</button></div>
-<p id="checker-context" class="checker-context" hidden></p><form id="answer-form"><label for="signed-answer">Signed integral<input id="signed-answer" inputmode="decimal" type="number" step="any" required></label>
-<label for="area-answer">Geometric area<input id="area-answer" inputmode="decimal" type="number" step="any" required></label><p class="checker-precision">Use the original stated bounds. Give at least three significant figures if rounding.</p><button type="submit">Check answers</button></form>
+<p id="checker-context" class="checker-context" hidden></p><form id="answer-form"><label for="signed-answer"><span id="signed-label">Signed integral</span><input id="signed-answer" inputmode="decimal" type="number" step="any" required></label>
+<label id="area-field" for="area-answer">Geometric area<input id="area-answer" inputmode="decimal" type="number" step="any" required></label><p id="checker-precision" class="checker-precision">Use the original stated bounds. Give at least three significant figures if rounding.</p><button id="answer-submit" type="submit">Check answers</button></form>
 <p id="feedback" class="feedback" role="status"></p>
-<details><summary>Hint</summary><p>Use the graph to find each change of sign. For geometric area, repeat Integral on the separate intervals and add the magnitudes.</p></details>
-<p class="ct54-keyboard"><kbd>M</kbd>, <kbd>6</kbd>, <kbd>6</kbd> opens Integral. Type a bound or move with <kbd>←</kbd> <kbd>→</kbd>. Confirm each with <kbd>Enter</kbd>.</p>
+<details><summary>Hint</summary><p id="try-hint">Use the graph to find each change of sign. For geometric area, repeat Integral on the separate intervals and add the magnitudes.</p></details>
+<p id="median-link-row" hidden><a href="?course=aa-hl&amp;mode=try&amp;case=median">Try finding the median of a density</a></p><p class="ct54-keyboard"><kbd>M</kbd>, <kbd>6</kbd>, <kbd>6</kbd> opens Integral. Type a bound or move with <kbd>←</kbd> <kbd>→</kbd>. Confirm each with <kbd>Enter</kbd>.</p>
 </aside></div></div>
 </section>
 </main></body></html>

@@ -1,0 +1,129 @@
+WEBVTT
+
+G18-01-1
+00:00:00.000 --> 00:00:04.040
+A travelling salesperson must visit each city and return to the start,
+
+G18-01-2
+00:00:04.040 --> 00:00:08.080
+using a Hamiltonian cycle. Finding the exact shortest tour can become expensive
+
+G18-01-3
+00:00:08.080 --> 00:00:12.120
+as the number of cities grows. Instead, we can find a feasible
+
+G18-01-4
+00:00:12.120 --> 00:00:16.160
+route giving an upper bound and a mathematical lower bound on any
+
+G18-01-5
+00:00:16.160 --> 00:00:20.200
+optimum.
+
+G18-02-1
+00:00:26.500 --> 00:00:30.929
+Nearest neighbour starts at a chosen vertex, travels to the cheapest unvisited
+
+G18-02-2
+00:00:30.929 --> 00:00:35.357
+vertex, repeats, and returns to the start. The resulting tour is feasible,
+
+G18-02-3
+00:00:35.357 --> 00:00:39.786
+so its weight is an upper bound. Try several starts and retain
+
+G18-02-4
+00:00:39.786 --> 00:00:44.214
+the smallest. A lower bound comes from deleting a vertex, finding an
+
+G18-02-5
+00:00:44.214 --> 00:00:48.643
+MST of the rest, then adding the two smallest edges incident to
+
+G18-02-6
+00:00:48.643 --> 00:00:53.071
+the removed vertex. Every Hamiltonian tour must have two edges touching that
+
+G18-02-7
+00:00:53.071 --> 00:00:57.500
+vertex.
+
+G18-03-1
+00:01:09.000 --> 00:01:13.843
+Use a complete graph with AB two, AC four, AD six, BC
+
+G18-03-2
+00:01:13.843 --> 00:01:18.686
+three, BD five and CD one. Starting at A, nearest neighbour goes
+
+G18-03-3
+00:01:18.686 --> 00:01:23.529
+A to B at cost two, then B to C at cost
+
+G18-03-4
+00:01:23.529 --> 00:01:28.371
+three, then C to D at cost one, then D to A
+
+G18-03-5
+00:01:28.371 --> 00:01:33.214
+at cost six. Total twelve. This is a feasible upper bound. Try
+
+G18-03-6
+00:01:33.214 --> 00:01:38.057
+starting at B and see whether the route improves; a greedy route
+
+G18-03-7
+00:01:38.057 --> 00:01:42.900
+is not guaranteed optimal.
+
+G18-04-1
+00:01:49.900 --> 00:01:54.850
+For a five-vertex graph, delete A. The MST of the other four
+
+G18-04-2
+00:01:54.850 --> 00:01:59.800
+vertices weighs twenty-nine. The incident edges from A have weights six, eight,
+
+G18-04-3
+00:01:59.800 --> 00:02:04.750
+eleven and fourteen. Calculate a lower bound for the optimum travelling-salesman tour.
+
+G18-04-4
+00:02:04.750 --> 00:02:09.700
+Why do we choose two edges, not one?
+
+G18-06-1
+00:02:53.200 --> 00:02:57.867
+The two shortest incident edges cost six and eight. Add those to
+
+G18-06-2
+00:02:57.867 --> 00:03:02.533
+the MST weight: twenty-nine plus six plus eight equals forty-three. This is
+
+G18-06-3
+00:03:02.533 --> 00:03:07.200
+a lower bound, because even a perfect tour cannot connect the remaining
+
+G18-06-4
+00:03:07.200 --> 00:03:11.867
+vertices for less than their MST and must use two edges at
+
+G18-06-5
+00:03:11.867 --> 00:03:16.533
+A. It may not be attainable. If a feasible upper bound also
+
+G18-06-6
+00:03:16.533 --> 00:03:21.200
+equals forty-three, we have proved optimality.
+
+G18-07-1
+00:03:25.700 --> 00:03:30.267
+A feasible tour gives an upper bound; a necessary minimum cost gives
+
+G18-07-2
+00:03:30.267 --> 00:03:34.833
+a lower bound. If they meet, the optimum is known. If they
+
+G18-07-3
+00:03:34.833 --> 00:03:39.400
+do not, report the interval, not a claim of exact optimality.

@@ -1,0 +1,70 @@
+{
+  "about": "Visual Practice V15: original spatial rail puzzles with two scaled projections.",
+  "types": [
+    {
+      "id": "t3-v15-spatial-rail-junction",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "3D rail junction: projection and intersection",
+      "syllabus": [
+        "3.15"
+      ],
+      "skills": [
+        "AHL3.15.classify-lines",
+        "AHL3.15.intersection-point"
+      ],
+      "unknowns": [
+        {
+          "id": "read-a-spatial-rail-direction",
+          "asked": "Read a spatial direction component",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "test-two-spatial-directions",
+          "asked": "Check proportional rail directions",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "audit-a-top-view-crossing",
+          "asked": "Check an apparent crossing using the heights",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "classify-two-extended-rails",
+          "asked": "Distinguish coincident, parallel, intersecting and skew lines",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "shift-a-rail-and-check-its-endpoints",
+          "asked": "Find a shift and check both finite parameter ranges",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

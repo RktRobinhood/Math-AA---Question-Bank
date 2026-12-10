@@ -1,0 +1,125 @@
+WEBVTT
+
+F09-01-1
+00:00:00.000 --> 00:00:03.650
+The graph of two to the x climbs quickly once it gets
+
+F09-01-2
+00:00:03.650 --> 00:00:07.300
+going. Reflect it across y equals x and you get a logarithm.
+
+F09-01-3
+00:00:07.300 --> 00:00:10.950
+The inverse answers a different question: what exponent did we use to
+
+F09-01-4
+00:00:10.950 --> 00:00:14.600
+get that output?
+
+F09-02-1
+00:00:24.500 --> 00:00:29.725
+For a positive base other than one, the exponential accepts every real
+
+F09-02-2
+00:00:29.725 --> 00:00:34.950
+input and always gives a positive output. The logarithm reverses that. It
+
+F09-02-3
+00:00:34.950 --> 00:00:40.175
+accepts positive inputs and can return any real value. The horizontal asymptote
+
+F09-02-4
+00:00:40.175 --> 00:00:45.400
+y equals zero becomes the vertical asymptote x equals zero.
+
+F09-03-1
+00:00:53.300 --> 00:00:57.800
+Solve this equation. Two to the power two x plus one is
+
+F09-03-2
+00:00:57.800 --> 00:01:02.300
+two times the square of two to the x. Call two to
+
+F09-03-3
+00:01:02.300 --> 00:01:06.800
+the x u. The equation is now two u squared minus nine
+
+F09-03-4
+00:01:06.800 --> 00:01:11.300
+u plus four. Factor into two u minus one times u minus
+
+F09-03-5
+00:01:11.300 --> 00:01:15.800
+four. Notice that solving the quadratic gives u, not x.
+
+F09-04-1
+00:01:25.900 --> 00:01:30.800
+Both values of u are positive, so both can come from our
+
+F09-04-2
+00:01:30.800 --> 00:01:35.700
+original exponential. One half is two to the power negative one. Four
+
+F09-04-3
+00:01:35.700 --> 00:01:40.600
+is two squared. So x is negative one or two. If the
+
+F09-04-4
+00:01:40.600 --> 00:01:45.500
+quadratic had returned a nonpositive u, we would reject it.
+
+F09-05-1
+00:01:50.900 --> 00:01:55.300
+Sketch natural log of two x minus six. Give the domain, the
+
+F09-05-2
+00:01:55.300 --> 00:01:59.700
+vertical asymptote, and the x-intercept. Start by asking which x values make
+
+F09-05-3
+00:01:59.700 --> 00:02:04.100
+the argument positive.
+
+F09-07-1
+00:02:47.600 --> 00:02:51.780
+The argument is positive only when x is greater than three. The
+
+F09-07-2
+00:02:51.780 --> 00:02:55.960
+graph drops without bound as x approaches three from the right, so
+
+F09-07-3
+00:02:55.960 --> 00:03:00.140
+x equals three is the asymptote. To find the x-intercept, set natural
+
+F09-07-4
+00:03:00.140 --> 00:03:04.320
+log equal to zero. The argument must be one. So the intercept
+
+F09-07-5
+00:03:04.320 --> 00:03:08.500
+is three point five, zero.
+
+F09-08-1
+00:03:23.100 --> 00:03:27.450
+Enter the logarithm on a Graphs page. Open Trace, then Graph Trace,
+
+F09-08-2
+00:03:27.450 --> 00:03:31.800
+and enter three point five. The second coordinate is zero. There is
+
+F09-08-3
+00:03:31.800 --> 00:03:36.150
+no graph to the left of three for this function. Do not
+
+F09-08-4
+00:03:36.150 --> 00:03:40.500
+try to evaluate the real logarithm at the boundary.
+
+F09-09-1
+00:03:44.000 --> 00:03:48.050
+Exponential outputs are positive. Logarithm inputs are positive. Use that check whenever
+
+F09-09-2
+00:03:48.050 --> 00:03:52.100
+you solve or sketch.

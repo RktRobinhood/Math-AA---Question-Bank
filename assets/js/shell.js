@@ -1,6 +1,6 @@
 /* shell.js — the top bar every page shares, the phone tab bar and the site appearance menu.
    Loaded on every page after courses.js and course.js. The page says which section it is with
-   <body data-nav="questions|statistics|syllabus|practice|calculator-skills"> and where the site root is with
+   <body data-nav="questions|statistics|syllabus|practice|calculator-skills|explainers|dissector"> and where the site root is with
    data-base. The theme is set before first paint by a one-line script in each page's <head>;
    this file owns the toggle and remembers the choice.
 */
@@ -74,22 +74,20 @@
     n.append(...kids.filter(Boolean));
     return n;
   }
-  // One section table for the desktop header and the phone tab bar. Archived
-  // question and exam-year views retain the original four-link profile: these
-  // routes are already identified by their Questions nav without an app tab.
-  const fullNavigation = Boolean(document.body.dataset.initialTab) ||
-    nav === 'practice' || nav === 'calculator-skills';
+  // The same sections render in the desktop header and the phone tab bar on every route.
   const LINKS = [
     { id: 'questions', href: '', label: 'Questions', icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
     { id: 'statistics', href: 'statistics/', label: 'Statistics', icon: 'M5 20V11M12 20V4M19 20v-6' },
     { id: 'syllabus', href: 'syllabus/', label: 'Syllabus', icon: 'M5 6h14M5 12h14M5 18h9' },
     { id: 'practice', href: 'practice.html', label: 'Practice', beta: true, icon: 'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3' },
     { id: 'calculator-skills', href: 'calculator-skills/skills.html', label: 'Calculator Skills',
-      short: 'Calc skills', beta: true, appOnly: true,
+      short: 'Calc skills', beta: true,
       icon: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 7h6M9 11h1m4 0h1m-6 4h1m4 0h1m-6 3h1m4 0h1' },
+    { id: 'explainers', href: 'explainers/', label: 'Explainers', alpha: true, icon: 'M3 5h18v14H3zM10 9l5 3-5 3z' },
+    { id: 'dissector', href: 'dissect.html', label: 'Dissector', short: 'Dissect', title: 'Question Dissector', alpha: true,
+      icon: 'M6 3v6a6 6 0 0 0 12 0V3M4 3h4M16 3h4M12 15v6M9 21h6' },
   ];
-  const sections = LINKS.filter(link => fullNavigation || !link.appOnly);
-  const barClass = name => name + (fullNavigation ? ' with-calc-skills' : '');
+  const barClass = name => name + ' with-calc-skills';
 
   function svgIcon(d) {
     const i = h('i', { 'aria-hidden': 'true' });
@@ -99,15 +97,15 @@
 
   function sectionLink(section, compact = false) {
     const { id, href, label, icon, short } = section;
-    const beta = fullNavigation && section.beta;
-    const classes = [id === nav && 'on', id === 'calculator-skills' && 'calc-skills-nav', beta && 'nav-preview'];
+    const badge = section.alpha ? 'Alpha' : section.beta ? 'Beta' : '';
+    const classes = [id === nav && 'on', id === 'calculator-skills' && 'calc-skills-nav', badge && 'nav-preview'];
     return h('a', { href: base + href, class: classes.filter(Boolean).join(' '),
       'aria-current': id === nav ? 'page' : null,
-      'aria-label': compact && short ? label : null,
-      'aria-description': beta ? 'Beta' : null,
-      title: beta ? label + ' (beta)' : null,
+      'aria-label': section.title || (compact && short ? label : null),
+      'aria-description': badge || null,
+      title: badge ? (section.title || label) + ' (' + badge + ')' : null,
     }, compact && svgIcon(icon), compact && short ? short : label,
-    beta && h('span', { class: 'nav-beta', 'aria-hidden': 'true', text: 'Beta' }));
+    badge && h('span', { class: 'nav-beta' + (section.alpha ? ' nav-alpha' : ''), 'aria-hidden': 'true', text: badge }));
   }
 
   function buildThemeControl() {
@@ -163,6 +161,65 @@
     return control;
   }
 
+  // One shared banner action. A page supplies its own live filtered-result picker.
+  const luckyNav = new Set(['questions', 'practice', 'calculator-skills', 'explainers']);
+  let luckyHeader, luckyPick;
+  function randomIndex(size) {
+    if (!Number.isSafeInteger(size) || size < 1 || size > 0x100000000) return null;
+    // Reject the short top interval before taking a remainder: no modulo bias.
+    const total = 0x100000000, limit = total - total % size;
+    const value = new Uint32Array(1);
+    do { window.crypto.getRandomValues(value); } while (value[0] >= limit);
+    return value[0] % size;
+  }
+
+  function buildLuckyControl() {
+    const title = 'Are you feeling lucky?';
+    const button = h('button', { class: 'icon-btn qb-lucky-btn', id: 'qb-lucky', type: 'button',
+      'aria-label': title, 'aria-describedby': 'qb-lucky-description qb-lucky-unavailable', 'aria-disabled': 'true',
+    }, svgIcon('M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1'));
+    const unavail = h('span', { id: 'qb-lucky-unavailable' });
+    const tip = h('span', { class: 'qb-lucky-tip', id: 'qb-lucky-tip', role: 'tooltip', hidden: true },
+      h('strong', { text: title }), h('span', { id: 'qb-lucky-description', text: 'Jump to something that matches the filters on this page.' }), unavail);
+    const wrap = h('div', { class: 'qb-lucky-control', hidden: true }, button, tip);
+    let hover = false, focus = false, touch = false, dismissed = false, enabled = false;
+    const sync = () => { tip.hidden = dismissed || !(hover || focus || touch); };
+    wrap.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      hover = true; dismissed = false; sync();
+    });
+    wrap.addEventListener('pointerleave', () => { hover = false; sync(); });
+    button.addEventListener('focus', () => { focus = button.matches(':focus-visible'); dismissed = false; sync(); });
+    button.addEventListener('blur', () => { focus = false; sync(); });
+    button.addEventListener('click', () => {
+      if (enabled) { dismissed = true; sync(); luckyPick?.(); }
+      else { touch = !touch; dismissed = false; sync(); }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !tip.hidden) { touch = false; dismissed = true; sync(); }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (touch && !wrap.contains(event.target)) { touch = false; sync(); }
+    });
+    luckyHeader = { wrap, setEnabled(value) {
+      enabled = Boolean(value);
+      wrap.hidden = false;
+      button.setAttribute('aria-disabled', String(!enabled));
+      unavail.textContent = enabled ? '' : 'Nothing else to jump to with these filters.';
+      if (enabled) touch = false;
+      sync();
+    } };
+    return wrap;
+  }
+
+  function registerLucky({ pick } = {}) {
+    if (!luckyHeader || luckyPick || typeof pick !== 'function') return () => {};
+    luckyPick = pick;
+    const css = h('link', { rel: 'stylesheet', href: base + 'assets/css/lucky.css?v=1' });
+    document.head.append(css);
+    return luckyHeader.setEnabled;
+  }
+
   function build() {
     const courses = COURSE ? COURSE.list : [];
     const seg = h('div', { class: 'seg course-seg', role: 'group', 'aria-label': 'Course' },
@@ -170,16 +227,17 @@
     const pick = h('select', { class: 'select course-pick', 'aria-label': 'Course', onchange: e => COURSE.set(e.target.value) },
       ...courses.map(c => h('option', { value: c.id, text: c.short })));
     const top = h('header', { class: 'top' },
-      h('a', { class: 'brand', href: base }, h('i', { text: '∑', 'aria-hidden': 'true' }), h('span', { text: 'IB Math Question Bank' })),
+      h('a', { class: 'brand', href: base, 'aria-label': 'IB Math Question Bank' }, h('i', { text: '∑', 'aria-hidden': 'true' }), h('span', { text: 'IB Math Question Bank' })),
       seg, pick,
       h('nav', { class: barClass('nav'), 'aria-label': 'Main' },
-        ...sections.map(link => sectionLink(link)),
+        ...LINKS.map(link => sectionLink(link)),
         h('a', { href: '#', target: '_blank', rel: 'noopener', 'data-formula-booklet': true, text: 'Formula booklet ↗' })),
       h('span', { class: 'sp' }),
+      luckyNav.has(nav) && window.parent === window && buildLuckyControl(),
       buildThemeControl(),
       h('button', { class: 'paperbtn', type: 'button', 'data-paper-toggle': true, 'aria-label': 'Your paper' }, 'Your paper ', h('b', { 'data-paper-count': true, text: '0' })));
     const tabs = h('nav', { class: barClass('tabbar'), 'aria-label': 'Sections' },
-      ...sections.map(link => sectionLink(link, true)),
+      ...LINKS.map(link => sectionLink(link, true)),
       h('button', { type: 'button', 'data-paper-toggle': true }, h('i', {}, h('b', { 'data-paper-count': true, text: '0' })), 'Paper'));
     document.body.prepend(top);
     document.body.append(tabs);
@@ -228,5 +286,10 @@
   }
 
   build();
+  window.QBLucky = Object.freeze({ register: registerLucky, randomIndex });
+  if (window.parent === window && nav === 'calculator-skills' &&
+      !/\/calculator-skills\/skills\.html$/.test(location.pathname) && !document.querySelector('[data-qb-lucky-guide]')) {
+    document.head.append(h('script', { src: base + 'calculator-skills/guide-lucky.js?v=polynomial-roots-1', 'data-qb-lucky-guide': true }));
+  }
   if (COURSE) COURSE.onChange(syncCourse);
 })();

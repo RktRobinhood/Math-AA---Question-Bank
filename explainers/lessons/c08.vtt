@@ -1,0 +1,125 @@
+WEBVTT
+
+C08-01-1
+00:00:00.000 --> 00:00:05.033
+Look at the blue wave. At its midline it rises fastest; at
+
+C08-01-2
+00:00:05.033 --> 00:00:10.067
+the top it flattens. Compare the exponential, which gets steeper, with the
+
+C08-01-3
+00:00:10.067 --> 00:00:15.100
+log, which keeps rising but flattens. Their slopes follow different patterns.
+
+C08-02-1
+00:00:27.500 --> 00:00:32.300
+The power rule also works for rational powers wherever the derivative exists.
+
+C08-02-2
+00:00:32.300 --> 00:00:37.100
+Use radians for sine and cosine: sine gives cosine, and cosine gives
+
+C08-02-3
+00:00:37.100 --> 00:00:41.900
+negative sine. The exponential e to the x keeps its shape. Natural
+
+C08-02-4
+00:00:41.900 --> 00:00:46.700
+log gives one over x for positive x. Constants multiply through, and
+
+C08-02-5
+00:00:46.700 --> 00:00:51.500
+sums differentiate term by term.
+
+C08-03-1
+00:01:08.900 --> 00:01:13.250
+On this domain, two over x cubed is two x to the
+
+C08-03-2
+00:01:13.250 --> 00:01:17.600
+negative three. Six root x is six x to the one half.
+
+C08-03-3
+00:01:17.600 --> 00:01:21.950
+Differentiate term by term. The reciprocal term is negative six x to
+
+C08-03-4
+00:01:21.950 --> 00:01:26.300
+the negative four. For the root, multiply by one half and subtract
+
+C08-03-5
+00:01:26.300 --> 00:01:30.650
+one from the power, so it is three x to the negative
+
+C08-03-6
+00:01:30.650 --> 00:01:35.000
+one half. To finish, put both negative powers back in the denominator.
+
+C08-04-1
+00:01:45.700 --> 00:01:50.233
+Now differentiate g. Start with one term at a time: sine, negative
+
+C08-04-2
+00:01:50.233 --> 00:01:54.767
+cosine, the exponential and the log. Give the simplified derivative and the
+
+C08-04-3
+00:01:54.767 --> 00:01:59.300
+domain of the original function.
+
+C08-06-1
+00:02:49.900 --> 00:02:54.133
+Two sine x becomes two cosine x. Cosine differentiates to negative sine.
+
+C08-06-2
+00:02:54.133 --> 00:02:58.367
+Multiply that by negative three and you get positive three sine x.
+
+C08-06-3
+00:02:58.367 --> 00:03:02.600
+Four e to the x stays the same, and five natural log
+
+C08-06-4
+00:03:02.600 --> 00:03:06.833
+x becomes five over x. Put the terms back together. The original
+
+C08-06-5
+00:03:06.833 --> 00:03:11.067
+log requires x to be positive, so that is the domain for
+
+C08-06-6
+00:03:11.067 --> 00:03:15.300
+the expression.
+
+C08-07-1
+00:03:27.700 --> 00:03:31.860
+In radian mode, type nDerivative on the Calculator page. Enter the original
+
+C08-07-2
+00:03:31.860 --> 00:03:36.020
+expression, a comma, and x equals one. Around nineteen point four seven
+
+C08-07-3
+00:03:36.020 --> 00:03:40.180
+eight one matches our expression at one. This checks one slope. It
+
+C08-07-4
+00:03:40.180 --> 00:03:44.340
+does not replace the exact derivative when the question asks for a
+
+C08-07-5
+00:03:44.340 --> 00:03:48.500
+function.
+
+C08-08-1
+00:03:52.000 --> 00:03:56.233
+Roots are powers in disguise. Cosine contributes a minus sign. A calculator
+
+C08-08-2
+00:03:56.233 --> 00:04:00.467
+can check a slope at one point; your exact derivative describes the
+
+C08-08-3
+00:04:00.467 --> 00:04:04.700
+slope throughout its domain.

@@ -1,0 +1,74 @@
+{
+  "about": "Visual Practice V05: original complex-number dial graded across Levels 1–5.",
+  "types": [
+    {
+      "id": "t1-v05-argand-dial",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Complex-number dial",
+      "syllabus": [
+        "1.13",
+        "3.8"
+      ],
+      "skills": [
+        "AHL1.13.cartesian-to-polar",
+        "AHL1.13.geometric-interpretation",
+        "AHL1.13.polar-to-cartesian",
+        "AHL1.13.multiply-divide-polar",
+        "SL3.8.solve-basic"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-radius",
+          "asked": "Read the modulus on an Argand dial",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "make-a-clockwise-quarter-turn",
+          "asked": "Rotate by a quarter turn and identify the new coordinates",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compose-two-scaling-turns",
+          "asked": "Combine two rotations and two scale factors",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-the-control-move",
+          "asked": "Infer a rotation and scale from two endpoints",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "filter-the-two-gate-angles",
+          "asked": "Solve for two angular options then impose a half-plane constraint",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

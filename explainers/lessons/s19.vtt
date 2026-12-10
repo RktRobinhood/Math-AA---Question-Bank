@@ -1,0 +1,161 @@
+WEBVTT
+
+S19-01-1
+00:00:00.000 --> 00:00:03.750
+A random orange usually weighs more than a random apple. How much
+
+S19-01-2
+00:00:03.750 --> 00:00:07.500
+more? A heavy orange can make the gap bigger. A heavy apple
+
+S19-01-3
+00:00:07.500 --> 00:00:11.250
+can make it smaller. Both weights make the gap harder to predict,
+
+S19-01-4
+00:00:11.250 --> 00:00:15.000
+even though we subtract one from the other.
+
+S19-02-1
+00:00:21.500 --> 00:00:26.080
+For the mean, multiply each mean by its coefficient, including the sign.
+
+S19-02-2
+00:00:26.080 --> 00:00:30.660
+Add the constant too. For independent variables, square the coefficients, multiply by
+
+S19-02-3
+00:00:30.660 --> 00:00:35.240
+the corresponding variances, and add. Squaring makes a negative coefficient positive. A
+
+S19-02-4
+00:00:35.240 --> 00:00:39.820
+constant moves every value by the same amount, so the constant adds
+
+S19-02-5
+00:00:39.820 --> 00:00:44.400
+no variance.
+
+S19-03-1
+00:00:51.700 --> 00:00:56.733
+Let orange and apple masses be independent and normally distributed. Their means
+
+S19-03-2
+00:00:56.733 --> 00:01:01.767
+are one hundred eighty and one hundred fifty grams, and their standard
+
+S19-03-3
+00:01:01.767 --> 00:01:06.800
+deviations are twelve and ten grams. Orange minus apple has mean thirty
+
+S19-03-4
+00:01:06.800 --> 00:01:11.833
+grams. Its variance is one hundred forty-four plus one hundred, so two
+
+S19-03-5
+00:01:11.833 --> 00:01:16.867
+hundred forty-four. Take the square root: about fifteen point six two grams.
+
+S19-03-6
+00:01:16.867 --> 00:01:21.900
+The difference is normal because the independent original variables are normal.
+
+S19-04-1
+00:01:31.600 --> 00:01:36.550
+Now average n independent observations from one population. The centre stays the
+
+S19-04-2
+00:01:36.550 --> 00:01:41.500
+same, but the variance is sigma squared over n. For a normal
+
+S19-04-3
+00:01:41.500 --> 00:01:46.450
+population the average is exactly normal. For many nonnormal populations, the central
+
+S19-04-4
+00:01:46.450 --> 00:01:51.400
+limit theorem gives an approximation when the sample is large enough.
+
+S19-05-1
+00:02:02.700 --> 00:02:06.950
+Individual values have mean eighty and standard deviation twelve and are normally
+
+S19-05-2
+00:02:06.950 --> 00:02:11.200
+distributed. Take independent samples of nine. Find the mean and standard deviation
+
+S19-05-3
+00:02:11.200 --> 00:02:15.450
+of the sample mean. Then find the probability that a sample mean
+
+S19-05-4
+00:02:15.450 --> 00:02:19.700
+exceeds eighty-four.
+
+S19-07-1
+00:03:04.400 --> 00:03:08.900
+The mean is still eighty. The standard deviation of the average is
+
+S19-07-2
+00:03:08.900 --> 00:03:13.400
+twelve divided by root nine, which is four. Its variance is sixteen.
+
+S19-07-3
+00:03:13.400 --> 00:03:17.900
+Eighty-four is one standard deviation above eighty for this distribution. The area
+
+S19-07-4
+00:03:17.900 --> 00:03:22.400
+to the right is around zero point one five nine. Using twelve
+
+S19-07-5
+00:03:22.400 --> 00:03:26.900
+would answer a different question about one observation.
+
+S19-08-1
+00:03:31.200 --> 00:03:35.160
+Open Normal Cdf. Use eighty-four as the lower bound. One hundred sixteen
+
+S19-08-2
+00:03:35.160 --> 00:03:39.120
+is nine standard deviations above the mean, so it leaves out a
+
+S19-08-3
+00:03:39.120 --> 00:03:43.080
+negligible sliver of the upper tail. Enter eighty for the mean and
+
+S19-08-4
+00:03:43.080 --> 00:03:47.040
+four for the standard deviation. Read zero point one five eight six
+
+S19-08-5
+00:03:47.040 --> 00:03:51.000
+five five.
+
+S19-09-1
+00:03:58.900 --> 00:04:03.114
+Unbiased means that over repeated samples the estimator has the right mean.
+
+S19-09-2
+00:04:03.114 --> 00:04:07.329
+It does not mean each estimate is right. The sample mean is
+
+S19-09-3
+00:04:07.329 --> 00:04:11.543
+unbiased for the population mean. If the population mean is unknown and
+
+S19-09-4
+00:04:11.543 --> 00:04:15.757
+you use the sample mean, divide the sum of squared deviations by
+
+S19-09-5
+00:04:15.757 --> 00:04:19.971
+n minus one for an unbiased estimate of population variance. For probabilities,
+
+S19-09-6
+00:04:19.971 --> 00:04:24.186
+always identify whether you are modelling an individual, a difference, or an
+
+S19-09-7
+00:04:24.186 --> 00:04:28.400
+average.

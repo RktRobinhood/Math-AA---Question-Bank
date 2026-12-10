@@ -1,0 +1,109 @@
+WEBVTT
+
+G20-01-1
+00:00:00.000 --> 00:00:04.600
+Put a point on the unit circle at angle theta. Now reflect
+
+G20-01-2
+00:00:04.600 --> 00:00:09.200
+it across the vertical axis. The new angle is pi minus theta.
+
+G20-01-3
+00:00:09.200 --> 00:00:13.800
+Did the height change? No. The horizontal coordinate changed sign. Those two
+
+G20-01-4
+00:00:13.800 --> 00:00:18.400
+observations will do all the work in this lesson.
+
+G20-02-1
+00:00:21.900 --> 00:00:26.540
+Sine is the height, which stays the same. Cosine is the horizontal
+
+G20-02-2
+00:00:26.540 --> 00:00:31.180
+coordinate, which changes sign. Tangent is sine divided by cosine, so tangent
+
+G20-02-3
+00:00:31.180 --> 00:00:35.820
+changes sign wherever it is defined. The picture uses an acute angle
+
+G20-02-4
+00:00:35.820 --> 00:00:40.460
+to make the reflection easy to see. These identities hold at any
+
+G20-02-5
+00:00:40.460 --> 00:00:45.100
+real angle where the expressions are defined.
+
+G20-03-1
+00:00:48.600 --> 00:00:52.886
+Pi over six and five pi over six sit equally far from
+
+G20-03-2
+00:00:52.886 --> 00:00:57.171
+pi over two. On the sine graph, the heights match: one half.
+
+G20-03-3
+00:00:57.171 --> 00:01:01.457
+On the cosine graph, one point is above the axis and the
+
+G20-03-4
+00:01:01.457 --> 00:01:05.743
+other is equally far below it. The cosine at five pi over
+
+G20-03-5
+00:01:05.743 --> 00:01:10.029
+six is negative root three over two. The sine graph mirrors across
+
+G20-03-6
+00:01:10.029 --> 00:01:14.314
+the vertical line through pi over two; the cosine graph turns half
+
+G20-03-7
+00:01:14.314 --> 00:01:18.600
+a turn around the point on the axis there.
+
+G20-04-1
+00:01:22.100 --> 00:01:26.600
+Find the exact tangent of five pi over six. Decide whether it
+
+G20-04-2
+00:01:26.600 --> 00:01:31.100
+is positive or negative before you work out the size. You can
+
+G20-04-3
+00:01:31.100 --> 00:01:35.600
+use the tangent identity or divide the sine by the cosine.
+
+G20-06-1
+00:02:19.100 --> 00:02:23.840
+Five pi over six is pi minus pi over six. Tangent changes
+
+G20-06-2
+00:02:23.840 --> 00:02:28.580
+sign, so it is negative tangent of pi over six. That is
+
+G20-06-3
+00:02:28.580 --> 00:02:33.320
+negative one over root three, which is exactly negative root three over
+
+G20-06-4
+00:02:33.320 --> 00:02:38.060
+three. Both forms are exact. At pi over two the cosine is
+
+G20-06-5
+00:02:38.060 --> 00:02:42.800
+zero, so tangent is undefined there, not zero.
+
+G20-07-1
+00:02:46.300 --> 00:02:51.067
+For supplementary angles, sine stays the same. Cosine and tangent change sign,
+
+G20-07-2
+00:02:51.067 --> 00:02:55.833
+with tangent only defined when cosine is not zero. Sketch the reflected
+
+G20-07-3
+00:02:55.833 --> 00:03:00.600
+point if you forget which sign changes.

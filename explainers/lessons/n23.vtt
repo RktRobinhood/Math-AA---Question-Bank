@@ -1,0 +1,109 @@
+WEBVTT
+
+N23-01-1
+00:00:00.000 --> 00:00:04.375
+Think of two oscillations at the same frequency. If the peaks line
+
+N23-01-2
+00:00:04.375 --> 00:00:08.750
+up, they can reinforce each other. If they do not, some of
+
+N23-01-3
+00:00:08.750 --> 00:00:13.125
+the motion can cancel. A phasor is an arrow that records an
+
+N23-01-4
+00:00:13.125 --> 00:00:17.500
+oscillation’s size and phase. Add the arrows to combine the oscillations.
+
+N23-02-1
+00:00:24.500 --> 00:00:29.100
+In rectangular form, add the real components and the imaginary components separately.
+
+N23-02-2
+00:00:29.100 --> 00:00:33.700
+Once you have the new arrow, its length is the modulus and
+
+N23-02-3
+00:00:33.700 --> 00:00:38.300
+its direction is the argument. Use a quadrant sketch before reporting an
+
+N23-02-4
+00:00:38.300 --> 00:00:42.900
+angle. A single inverse tangent cannot tell you the whole story.
+
+N23-03-1
+00:00:51.000 --> 00:00:55.940
+Add three plus four i to two minus i. The horizontal parts
+
+N23-03-2
+00:00:55.940 --> 00:01:00.880
+add to five. The vertical parts add to three. From the origin,
+
+N23-03-3
+00:01:00.880 --> 00:01:05.820
+the resultant points to five, three. Its modulus is root thirty-four. This
+
+N23-03-4
+00:01:05.820 --> 00:01:10.760
+is quadrant one, so inverse tangent of three fifths gives the principal
+
+N23-03-5
+00:01:10.760 --> 00:01:15.700
+angle, about zero point five four zero radians.
+
+N23-04-1
+00:01:26.500 --> 00:01:30.733
+Add one plus two i and negative four plus i. Give the
+
+N23-04-2
+00:01:30.733 --> 00:01:34.967
+rectangular result, the modulus, and the principal argument. Sketch the arrow before
+
+N23-04-3
+00:01:34.967 --> 00:01:39.200
+you touch the inverse tangent key.
+
+N23-06-1
+00:02:26.000 --> 00:02:30.320
+The real part is negative three and the imaginary part is three.
+
+N23-06-2
+00:02:30.320 --> 00:02:34.640
+The new arrow points up and left. The modulus is three root
+
+N23-06-3
+00:02:34.640 --> 00:02:38.960
+two. The reference angle is pi over four, so the principal argument
+
+N23-06-4
+00:02:38.960 --> 00:02:43.280
+is three pi over four. Inverse tangent of negative one, on its
+
+N23-06-5
+00:02:43.280 --> 00:02:47.600
+own, would give an angle in the wrong quadrant.
+
+N23-07-1
+00:03:00.500 --> 00:03:05.050
+Set Radian and Rectangular mode. Use abs for the length and angle
+
+N23-07-2
+00:03:05.050 --> 00:03:09.600
+for the principal argument. Insert the imaginary unit from the symbol palette.
+
+N23-07-3
+00:03:09.600 --> 00:03:14.150
+The display gives about four point two four three and two point
+
+N23-07-4
+00:03:14.150 --> 00:03:18.700
+three five six radians. The positive obtuse angle matches the sketch.
+
+N23-08-1
+00:03:22.200 --> 00:03:26.250
+Add the components first. Then read off the size and direction of
+
+N23-08-2
+00:03:26.250 --> 00:03:30.300
+the resultant. Check the quadrant every time.

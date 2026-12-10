@@ -1,0 +1,491 @@
+{
+  "id": "CT59",
+  "title": "Coupled Euler steps and phase paths",
+  "intro": "Given x′ = y and y′ = −2x − y, start at (1, 0) and take two Euler steps with h = 0.25. Use one old pair for both slopes, then plot the new (x, y) pairs in time order.",
+  "chapters": [
+    {
+      "id": "old-pair",
+      "title": "Keep the old pair"
+    },
+    {
+      "id": "first-x",
+      "title": "First x update"
+    },
+    {
+      "id": "first-y",
+      "title": "First y update"
+    },
+    {
+      "id": "second-x",
+      "title": "Second x update"
+    },
+    {
+      "id": "second-y",
+      "title": "Second y update"
+    },
+    {
+      "id": "phase-path",
+      "title": "Read the phase path"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "old-pair",
+      "end": 6.987,
+      "hold": 0.9,
+      "spoken": "Start with the point one, zero. In each step, find both slopes from the same old point.",
+      "coach": "Find both slopes from (1, 0). Advance x and y together only after both updates.",
+      "keys": []
+    },
+    {
+      "chapter": "old-pair",
+      "end": 7.487,
+      "hold": 0,
+      "spoken": "",
+      "silent": true,
+      "coach": "x′ = y; y′ = −2x − y; h = 0.25",
+      "keys": []
+    },
+    {
+      "chapter": "first-x",
+      "end": 17.709,
+      "hold": 1.2,
+      "spoken": "On the Calculator page, type one plus zero point two five times zero, then Enter. This gives the first new x value, which is one.",
+      "coach": "Use the old y = 0 in x′.",
+      "keys": [
+        {
+          "id": "ct59-key-1",
+          "label": "1",
+          "phase": "voice",
+          "at": 0.06847974955977304
+        },
+        {
+          "id": "ct59-key-2",
+          "label": "+",
+          "ariaLabel": "Plus",
+          "phase": "voice",
+          "at": 0.13108980630013695
+        },
+        {
+          "id": "ct59-key-3",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "phase": "voice",
+          "at": 0.19369986304050088
+        },
+        {
+          "id": "ct59-key-4",
+          "label": "2",
+          "phase": "voice",
+          "at": 0.2563099197808648
+        },
+        {
+          "id": "ct59-key-5",
+          "label": "5",
+          "phase": "voice",
+          "at": 0.3189199765212287
+        },
+        {
+          "id": "ct59-key-6",
+          "label": "×",
+          "ariaLabel": "Multiply",
+          "phase": "voice",
+          "at": 0.3815300332615926
+        },
+        {
+          "id": "ct59-key-7",
+          "label": "0",
+          "phase": "voice",
+          "at": 0.4441400900019566
+        },
+        {
+          "id": "ct59-key-8",
+          "label": "Enter",
+          "phase": "voice",
+          "at": 0.6456662101350029
+        }
+      ]
+    },
+    {
+      "chapter": "first-x",
+      "end": 18.209,
+      "hold": 0,
+      "spoken": "",
+      "silent": true,
+      "coach": "Use the old y = 0 in x′.",
+      "keys": []
+    },
+    {
+      "chapter": "first-y",
+      "end": 33.836,
+      "hold": 1.55,
+      "spoken": "Still using the point one, zero, type zero plus zero point two five times the quantity negative two times one minus zero. Press Enter. The first new y value is negative zero point five.",
+      "coach": "The first new pair is (1, −0.5).",
+      "keys": [
+        {
+          "id": "ct59-key-9",
+          "label": "0",
+          "phase": "voice",
+          "at": 0.04479426633390926
+        },
+        {
+          "id": "ct59-key-10",
+          "label": "+",
+          "ariaLabel": "Plus",
+          "phase": "voice",
+          "at": 0.085749024124912
+        },
+        {
+          "id": "ct59-key-11",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "phase": "voice",
+          "at": 0.12670378191591478
+        },
+        {
+          "id": "ct59-key-12",
+          "label": "2",
+          "phase": "voice",
+          "at": 0.16765853970691752
+        },
+        {
+          "id": "ct59-key-13",
+          "label": "5",
+          "phase": "voice",
+          "at": 0.20861329749792026
+        },
+        {
+          "id": "ct59-key-14",
+          "label": "×",
+          "ariaLabel": "Multiply",
+          "phase": "voice",
+          "at": 0.249568055288923
+        },
+        {
+          "id": "ct59-key-15",
+          "label": "(",
+          "ariaLabel": "Open parenthesis",
+          "phase": "voice",
+          "at": 0.2905228130799258
+        },
+        {
+          "id": "ct59-key-16",
+          "label": "(−)",
+          "ariaLabel": "Negative sign",
+          "phase": "voice",
+          "at": 0.3314775708709285
+        },
+        {
+          "id": "ct59-key-17",
+          "label": "2",
+          "phase": "voice",
+          "at": 0.37243232866193127
+        },
+        {
+          "id": "ct59-key-18",
+          "label": "×",
+          "ariaLabel": "Multiply",
+          "phase": "voice",
+          "at": 0.41338708645293404
+        },
+        {
+          "id": "ct59-key-19",
+          "label": "1",
+          "phase": "voice",
+          "at": 0.45434184424393675
+        },
+        {
+          "id": "ct59-key-20",
+          "label": "−",
+          "ariaLabel": "Minus",
+          "phase": "voice",
+          "at": 0.4952966020349395
+        },
+        {
+          "id": "ct59-key-21",
+          "label": "0",
+          "phase": "voice",
+          "at": 0.5362513598259423
+        },
+        {
+          "id": "ct59-key-22",
+          "label": ")",
+          "ariaLabel": "Close parenthesis",
+          "phase": "voice",
+          "at": 0.5772061176169451
+        },
+        {
+          "id": "ct59-key-23",
+          "label": "Enter",
+          "phase": "voice",
+          "at": 0.6719139950086389
+        }
+      ]
+    },
+    {
+      "chapter": "first-y",
+      "end": 34.336,
+      "hold": 0,
+      "spoken": "",
+      "silent": true,
+      "coach": "The first new pair is (1, −0.5).",
+      "keys": []
+    },
+    {
+      "chapter": "second-x",
+      "end": 44.371,
+      "hold": 1.2,
+      "spoken": "Now use the first new pair. Type one plus zero point two five times negative zero point five for the second new x value.",
+      "coach": "x₂ = 0.875. Don’t put it into the y-slope.",
+      "keys": [
+        {
+          "id": "ct59-key-24",
+          "label": "1",
+          "phase": "voice",
+          "at": 0.06975585450921774
+        },
+        {
+          "id": "ct59-key-25",
+          "label": "+",
+          "ariaLabel": "Plus",
+          "phase": "voice",
+          "at": 0.13353263577478824
+        },
+        {
+          "id": "ct59-key-26",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "phase": "voice",
+          "at": 0.19730941704035873
+        },
+        {
+          "id": "ct59-key-27",
+          "label": "2",
+          "phase": "voice",
+          "at": 0.2610861983059293
+        },
+        {
+          "id": "ct59-key-28",
+          "label": "5",
+          "phase": "voice",
+          "at": 0.32486297957149973
+        },
+        {
+          "id": "ct59-key-29",
+          "label": "×",
+          "ariaLabel": "Multiply",
+          "phase": "voice",
+          "at": 0.38863976083707025
+        },
+        {
+          "id": "ct59-key-30",
+          "label": "(",
+          "ariaLabel": "Open parenthesis",
+          "phase": "voice",
+          "at": 0.45241654210264076
+        },
+        {
+          "id": "ct59-key-31",
+          "label": "(−)",
+          "ariaLabel": "Negative sign",
+          "phase": "voice",
+          "at": 0.5161933233682112
+        },
+        {
+          "id": "ct59-key-32",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "phase": "voice",
+          "at": 0.5799701046337817
+        },
+        {
+          "id": "ct59-key-33",
+          "label": "5",
+          "phase": "voice",
+          "at": 0.6437468858993523
+        },
+        {
+          "id": "ct59-key-34",
+          "label": ")",
+          "ariaLabel": "Close parenthesis",
+          "phase": "voice",
+          "at": 0.7075236671649228
+        },
+        {
+          "id": "ct59-key-35",
+          "label": "Enter",
+          "phase": "voice",
+          "at": 0.9267563527653214
+        }
+      ]
+    },
+    {
+      "chapter": "second-x",
+      "end": 45.336,
+      "hold": 0,
+      "spoken": "",
+      "silent": true,
+      "coach": "x₂ = 0.875. Don’t put it into the y-slope.",
+      "keys": []
+    },
+    {
+      "chapter": "second-y",
+      "end": 61.399,
+      "hold": 1.55,
+      "spoken": "For the second new y value, keep using the pair one, negative zero point five. Enter negative zero point five, plus zero point two five times the quantity negative two times one plus zero point five.",
+      "coach": "y₂ = −0.875; using x₂ too soon gives −0.8125.",
+      "keys": [
+        {
+          "id": "ct59-key-36",
+          "label": "(−)",
+          "ariaLabel": "Negative sign",
+          "phase": "voice",
+          "at": 0.04357841001058333
+        },
+        {
+          "id": "ct59-key-37",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "phase": "voice",
+          "at": 0.08404407644898214
+        },
+        {
+          "id": "ct59-key-38",
+          "label": "5",
+          "phase": "voice",
+          "at": 0.12450974288738094
+        },
+        {
+          "id": "ct59-key-39",
+          "label": "+",
+          "ariaLabel": "Plus",
+          "phase": "voice",
+          "at": 0.16497540932577975
+        },
+        {
+          "id": "ct59-key-40",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "phase": "voice",
+          "at": 0.20544107576417855
+        },
+        {
+          "id": "ct59-key-41",
+          "label": "2",
+          "phase": "voice",
+          "at": 0.24590674220257736
+        },
+        {
+          "id": "ct59-key-42",
+          "label": "5",
+          "phase": "voice",
+          "at": 0.2863724086409762
+        },
+        {
+          "id": "ct59-key-43",
+          "label": "×",
+          "ariaLabel": "Multiply",
+          "phase": "voice",
+          "at": 0.32683807507937496
+        },
+        {
+          "id": "ct59-key-44",
+          "label": "(",
+          "ariaLabel": "Open parenthesis",
+          "phase": "voice",
+          "at": 0.3673037415177738
+        },
+        {
+          "id": "ct59-key-45",
+          "label": "(−)",
+          "ariaLabel": "Negative sign",
+          "phase": "voice",
+          "at": 0.40776940795617256
+        },
+        {
+          "id": "ct59-key-46",
+          "label": "2",
+          "phase": "voice",
+          "at": 0.4482350743945714
+        },
+        {
+          "id": "ct59-key-47",
+          "label": "×",
+          "ariaLabel": "Multiply",
+          "phase": "voice",
+          "at": 0.48870074083297016
+        },
+        {
+          "id": "ct59-key-48",
+          "label": "1",
+          "phase": "voice",
+          "at": 0.529166407271369
+        },
+        {
+          "id": "ct59-key-49",
+          "label": "+",
+          "ariaLabel": "Plus",
+          "phase": "voice",
+          "at": 0.5696320737097678
+        },
+        {
+          "id": "ct59-key-50",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "phase": "voice",
+          "at": 0.6100977401481666
+        },
+        {
+          "id": "ct59-key-51",
+          "label": "5",
+          "phase": "voice",
+          "at": 0.6505634065865654
+        },
+        {
+          "id": "ct59-key-52",
+          "label": ")",
+          "ariaLabel": "Close parenthesis",
+          "phase": "voice",
+          "at": 0.6910290730249642
+        },
+        {
+          "id": "ct59-key-53",
+          "label": "Enter",
+          "phase": "voice",
+          "at": 0.927597584510988
+        }
+      ]
+    },
+    {
+      "chapter": "second-y",
+      "end": 62.336,
+      "hold": 0,
+      "spoken": "",
+      "silent": true,
+      "coach": "y₂ = −0.875; using x₂ too soon gives −0.8125.",
+      "keys": []
+    },
+    {
+      "chapter": "phase-path",
+      "end": 70.586,
+      "hold": 1.7,
+      "spoken": "Read the phase samples in arrow order. Neither axis is time. Exit Focus if needed to see the sketch below.",
+      "coach": "Exit fullscreen (Focus) to follow the arrows in the sketch below.",
+      "keys": []
+    },
+    {
+      "chapter": "phase-path",
+      "end": 74.336,
+      "hold": 0,
+      "spoken": "",
+      "silent": true,
+      "coach": "(1, 0) → (1, −0.5) → (0.875, −0.875). Approximate, not exact.",
+      "keys": []
+    }
+  ],
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "60206b8e80c6ef61315b95d5e4f1491de3a5e23bd0ad1a65c23c6ad7c9027afa",
+    "scriptSha256": "8d2a32ebb80a08fb1073036b826d121e879f9a8f2b3a7adb80491a4dc2d838b3"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "about": "Visual Practice V10: original railway networks and finite weighted repairs.",
+  "types": [
+    {
+      "id": "t3-v10-rail-network-repair",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Rail repair: degree and connectedness",
+      "syllabus": [
+        "3.14"
+      ],
+      "skills": [
+        "AI-AHL3.14.model-as-graph",
+        "AI-AHL3.14.vertex-degree",
+        "AI-AHL3.14.classify-graph"
+      ],
+      "unknowns": [
+        {
+          "id": "count-the-existing-links-at-a-junction",
+          "asked": "Read the degree of a junction",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "join-two-rows-with-one-link",
+          "asked": "Update degree and connectedness after adding a link",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "enumerate-two-row-repairs",
+          "asked": "Enumerate two endpoint matchings under degree and availability rules",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-the-cost-of-two-repairs",
+          "asked": "Compare costs for both feasible endpoint assignments",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "repair-three-rows-under-a-budget",
+          "asked": "Find all connected repairs and minimize the budget used",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

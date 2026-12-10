@@ -129,6 +129,9 @@ export default {
     const { r, h } = q.params, vol = (a, b) => T.integrate((x) => 2 * Math.PI * x * b, 0, a, 100);   // cylindrical shells
     let lo = Infinity, hi = -Infinity;
     for (let i = 0; i <= 20; i++) for (let j = 0; j <= 20; j++) { const v = vol(r - 0.05 + i * 0.005, h - 0.05 + j * 0.005); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    const near = vol(r + 0.05 - 1e-6, h + 0.05 - 1e-6);
+    T.require(near < hi && (hi - near) / hi < 1e-5, "the upper endpoint is approached from below");
+    T.require(q.parts[2].prompt.includes("upper bound") && q.parts[2].working.some(line => line.includes("cannot reach it")), "ask for and explain the excluded upper bound");
     const nom = vol(r, h);
     return { a: ap(T, r + 0.05), b: ap(T, lo), c: ap(T, hi), d: ap(T, (nom - lo) / lo * 100, 1e-5) };
   },
@@ -226,7 +229,10 @@ export default {
     return { a: ap(T, (mx - mn) / 2), b: period, c: ap(T, mx), d: ap(T, h(t0)) };
   },
   "fn-ai-sinusoidal-model/build-from-max-min-period/words": (q, T) => {
-    const { mx, mn, period, t0, level } = q.params;
+    const { context, mx, mn, period, t0, level } = q.params;
+    const periodPhrases = ["one high tide to the next", "One complete turn takes", "one temperature maximum to the next"];
+    T.require(q.stem.includes(periodPhrases[context]) && q.stem.includes(String.raw`$t \ge 0$`),
+      "the period refers to one complete cycle and the first intersection has a stated physical domain");
     const d = T.bisect((v) => (v - mn) - (mx - v), mn, mx), a = mx - d;
     // b: the smallest positive value for which a shift of one period is a whole turn
     const b = T.roots((v) => Math.sin(T.rad(v * period / 2)), 0.5, 400, 40000)[0];
@@ -351,7 +357,7 @@ export default {
   },
   "t3-ai-sector-degrees/exact-arc-area-perimeter/diagram": (q, T) => {
     const { r, th } = q.params, arc = arcByChords(r, th);
-    return { a: ap(T, arc, 1e-6), b: ap(T, sectorByRings(T, r, th), 1e-6), c: ap(T, arc + 2 * r, 1e-6) };
+    return { a: ap(T, arc / Math.PI, 1e-6), b: ap(T, sectorByRings(T, r, th) / Math.PI, 1e-6), c: { optionValue: 2 * r } };
   },
   "t3-ai-sector-degrees/segment-area-and-perimeter/diagram": (q, T) => {
     const { r, th } = q.params, A = [r, 0], B = [r * Math.cos(T.rad(th)), r * Math.sin(T.rad(th))];
@@ -441,14 +447,14 @@ export default {
     return { a: ry[who], b: ap(T, rs), c: T.option(rs > 0.7 ? "strong-positive" : rs < -0.7 ? "strong-negative" : "weak") };
   },
   "t4-ai-spearman/tied-ranks-and-significance/table": (q, T) => {
-    const { xs, ys, ti, crit } = q.params, rx = countRanks(xs), ry = countRanks(ys), rs = covCorr(T, rx, ry);
+    const { xs, ys, ti, top, bigger } = q.params, rx = countRanks(xs), ry = countRanks(ys);
+    const rs = covCorr(T, rx, ry), r = covCorr(T, xs, ys);
+    const xs2 = xs.slice(); xs2[top] = bigger;
+    const rs2 = covCorr(T, countRanks(xs2), ry), r2 = covCorr(T, xs2, ys);
     T.require(ys.filter((y) => y === ys[ti]).length === 2 && new Set(ys).size === ys.length - 1 && new Set(xs).size === xs.length, "exactly one tied pair");
-    T.require(Math.abs(rs - crit) > 0.03, "not close to the critical value");
-    T.require(Math.abs(crit - { 7: 0.714, 8: 0.643, 9: 0.6, 10: 0.564 }[xs.length]) < 1e-9, "the tabulated one-tailed critical value");
-    // correcting the largest x to a still larger value: recompute and compare
-    const xs2 = xs.slice(); xs2[xs.indexOf(Math.max(...xs))] = Math.max(...xs) * 1.6;
-    const rs2 = covCorr(T, countRanks(xs2), ry);
-    return { a: ry[ti], b: ap(T, rs), c: T.option(rs > crit ? "yes" : "no"), d: T.option(Math.abs(rs2 - rs) < 1e-12 ? "same" : rs2 > rs ? "up" : "down") };
+    T.require(bigger > Math.max(...xs) && xs[top] === Math.max(...xs) && Math.abs(rs2 - rs) < 1e-12, "corrected observation leaves all ranks unchanged");
+    T.require(Math.abs(r2-r) >= 0.02499 && Math.abs(rs-r) >= 0.01999, "raw measurement effects separate at the required precision");
+    return { a: ry[ti], b: ap(T, rs), c: ap(T, r), d: T.option("same") };
   },
   // ---------------- 4.11 ----------------
   "t4-ai-chi-squared/degrees-of-freedom-and-hypothesis/words": (q, T) => {
@@ -553,6 +559,16 @@ export default {
     return { a: ap(T, h), b: count };
   },
   "t5-ai-trapezoidal/area-from-a-table/table": (q, T) => ({ a: ap(T, polygonArea(T, q.params.ys, q.params.h)) }),
+  "t5-ai-trapezoidal/missing-interior-reading/table": (q,T) => {
+    const n = s => Number(s.replaceAll("$",""));
+    const [,x0,x1,x2]=q.table.head, [,left,blank,right]=q.table.rows[0];
+    const h=n(x1)-n(x0), area=Number(/estimate of \$(\d+)\$/.exec(q.stem)?.[1]);
+    T.require(blank==="$w$" && h>0 && n(x2)-n(x1)===h && Number.isFinite(area),"a single missing middle width with equal intervals and a given estimate");
+    const areaAt=w=>polygonArea(T,[n(left),w,n(right)],h);
+    const width=T.bisect(w=>areaAt(w)-area,0,100);
+    T.require(width>0 && Math.abs(areaAt(2*width)-area)>1,"doubling the width cannot produce the given estimate");
+    return {a:h,b:Math.round(width)};
+  },
   "t5-ai-trapezoidal/estimate-from-a-function/equation": (q, T) => {
     const { cs, a, n, h, k } = q.params, f = (x) => T.poly(cs, x), ys = Array.from({ length: n + 1 }, (v, i) => f(a + i * h));
     T.require(ys.every((y) => y > 0), "the curve is above the axis at the points used");

@@ -1,0 +1,78 @@
+{
+  "about": "Original current-syllabus AI HL Wave 3 design; Poisson is outside the 2029 syllabus.",
+  "types": [
+    {
+      "id": "t4-wave3-poisson-exposure-design",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Choose a Poisson observation period under two error limits",
+      "syllabus": [
+        "4.18",
+        "4.17"
+      ],
+      "skills": [
+        "AI-AHL4.18.poisson-test",
+        "AI-AHL4.18.critical-region",
+        "AI-AHL4.18.error-probability",
+        "AI-AHL4.17.rescale-mean"
+      ],
+      "unknowns": [
+        {
+          "id": "compare-two-error-budgets",
+          "asked": "design a one-tailed Poisson test that meets two error limits",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    },
+    {
+      "id": "t3-wave3-equal-angle-hinge-panel",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Find a plane through a hinge with equal angles and a side constraint",
+      "syllabus": [
+        "3.17",
+        "3.18",
+        "3.16"
+      ],
+      "skills": [
+        "AHL3.17.plane-equation",
+        "AHL3.17.point-in-plane",
+        "AHL3.18.angle-two-planes",
+        "AHL3.16.vector-product"
+      ],
+      "unknowns": [
+        {
+          "id": "compare-two-hinge-planes-with-witnesses",
+          "asked": "apply a signed side test to planes making equal angles",
+          "level": 5,
+          "reps": [
+            "equation"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "equation"
+        }
+      ]
+    }
+  ]
+}

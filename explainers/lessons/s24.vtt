@@ -1,0 +1,125 @@
+WEBVTT
+
+S24-01-1
+00:00:00.000 --> 00:00:03.500
+One model hits every point on this graph. The other misses all
+
+S24-01-2
+00:00:03.500 --> 00:00:07.000
+three. Which would you trust to predict the next value? We put
+
+S24-01-3
+00:00:07.000 --> 00:00:10.500
+one observation aside before fitting either model. We will use it as
+
+S24-01-4
+00:00:10.500 --> 00:00:14.000
+a fair check.
+
+S24-02-1
+00:00:21.500 --> 00:00:25.700
+We fitted a straight line and a quadratic to the same three
+
+S24-02-2
+00:00:25.700 --> 00:00:29.900
+points. The held-back point was not used to find either equation. Its
+
+S24-02-3
+00:00:29.900 --> 00:00:34.100
+input, two point five, is inside the range of the original inputs,
+
+S24-02-4
+00:00:34.100 --> 00:00:38.300
+so we're not asking either model to extrapolate.
+
+S24-03-1
+00:00:41.800 --> 00:00:46.017
+At x equals two, we observed four. The line predicts five, so
+
+S24-03-2
+00:00:46.017 --> 00:00:50.233
+observed minus predicted is negative one. The quadratic predicts four, so its
+
+S24-03-3
+00:00:50.233 --> 00:00:54.450
+residual is zero. Across the three training points, the line's sum of
+
+S24-03-4
+00:00:54.450 --> 00:00:58.667
+squared residuals is one point five. The quadratic's is zero. It wins
+
+S24-03-5
+00:00:58.667 --> 00:01:02.883
+on those points. What happens when we check the point that neither
+
+S24-03-6
+00:01:02.883 --> 00:01:07.100
+model saw?
+
+S24-04-1
+00:01:10.600 --> 00:01:15.400
+We observed seven at x equals two point five. Use both existing
+
+S24-04-2
+00:01:15.400 --> 00:01:20.200
+equations to predict the value at two point five. Which prediction is
+
+S24-04-3
+00:01:20.200 --> 00:01:25.000
+closer to seven? Do not refit either model with the new point.
+
+S24-06-1
+00:02:10.000 --> 00:02:14.220
+The line predicts six point seven five. The quadratic predicts six point
+
+S24-06-2
+00:02:14.220 --> 00:02:18.440
+one two five. Both miss low, but the line misses by only
+
+S24-06-3
+00:02:18.440 --> 00:02:22.660
+a quarter, while the quadratic misses by zero point eight seven five.
+
+S24-06-4
+00:02:22.660 --> 00:02:26.880
+The line predicted this observation better. One held-out point does not tell
+
+S24-06-5
+00:02:26.880 --> 00:02:31.100
+us it will always win.
+
+S24-07-1
+00:02:37.500 --> 00:02:42.250
+The calculator can check the fit we started with. The two lists
+
+S24-07-2
+00:02:42.250 --> 00:02:47.000
+contain only the original three observations. In Lists and Spreadsheet, open Linear
+
+S24-07-3
+00:02:47.000 --> 00:02:51.750
+Regression, m x plus b. Select x val as X List, and
+
+S24-07-4
+00:02:51.750 --> 00:02:56.500
+y val as Y List. We get three point five x minus
+
+S24-07-5
+00:02:56.500 --> 00:03:01.250
+two, and R squared is about zero point nine four two. That
+
+S24-07-6
+00:03:01.250 --> 00:03:06.000
+is for the original points, not our separate check.
+
+S24-08-1
+00:03:09.500 --> 00:03:13.333
+Fit the model with one set of data, then test it on
+
+S24-08-2
+00:03:13.333 --> 00:03:17.167
+observations it has not already seen. A better fit to yesterday's data
+
+S24-08-3
+00:03:17.167 --> 00:03:21.000
+does not guarantee a better prediction today.

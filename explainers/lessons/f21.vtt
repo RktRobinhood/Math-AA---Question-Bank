@@ -1,0 +1,101 @@
+WEBVTT
+
+F21-01-1
+00:00:00.000 --> 00:00:03.700
+The parabola sends both one and three to zero. An inverse would
+
+F21-01-2
+00:00:03.700 --> 00:00:07.400
+have to send zero back to both numbers, so it would not
+
+F21-01-3
+00:00:07.400 --> 00:00:11.100
+be a function. Keep the right side, starting at x equals two.
+
+F21-01-4
+00:00:11.100 --> 00:00:14.800
+Now each output has exactly one input, so it is possible to
+
+F21-01-5
+00:00:14.800 --> 00:00:18.500
+undo the function.
+
+F21-02-1
+00:00:24.500 --> 00:00:28.620
+Your turn. Find the inverse of x squared minus four x plus
+
+F21-02-2
+00:00:28.620 --> 00:00:32.740
+three, restricted to x at least two. Completing the square gives x
+
+F21-02-3
+00:00:32.740 --> 00:00:36.860
+minus two squared, then minus one. Swap x and y. Which square
+
+F21-02-4
+00:00:36.860 --> 00:00:40.980
+root will take you back to the branch we kept? Give the
+
+F21-02-5
+00:00:40.980 --> 00:00:45.100
+domain of your inverse too.
+
+F21-04-1
+00:01:28.600 --> 00:01:33.367
+After swapping, x equals y minus two squared, then minus one. So
+
+F21-04-2
+00:01:33.367 --> 00:01:38.133
+y minus two is either the positive or negative square root, but
+
+F21-04-3
+00:01:38.133 --> 00:01:42.900
+the original branch only accepted inputs at least two. The inverse has
+
+F21-04-4
+00:01:42.900 --> 00:01:47.667
+to return values at least two, so keep the positive root. The
+
+F21-04-5
+00:01:47.667 --> 00:01:52.433
+endpoint two, negative one reflects to negative one, two. That is where
+
+F21-04-6
+00:01:52.433 --> 00:01:57.200
+the inverse starts: at x equals negative one.
+
+F21-05-1
+00:02:02.600 --> 00:02:06.350
+Compose to check. The square root of x minus two squared is
+
+F21-05-2
+00:02:06.350 --> 00:02:10.100
+the size of x minus two. On our chosen branch x is
+
+F21-05-3
+00:02:10.100 --> 00:02:13.850
+at least two, so that is just x minus two. Adding two
+
+F21-05-4
+00:02:13.850 --> 00:02:17.600
+takes us right back to x.
+
+F21-06-1
+00:02:24.300 --> 00:02:28.760
+Our restricted parabola has different domain and range, so it cannot be
+
+F21-06-2
+00:02:28.760 --> 00:02:33.220
+its own inverse. Compare g of x equals three minus x, on
+
+F21-06-3
+00:02:33.220 --> 00:02:37.680
+all real numbers. Apply it twice: three minus the quantity three minus
+
+F21-06-4
+00:02:37.680 --> 00:02:42.140
+x is x. This time the same rule undoes itself. We call
+
+F21-06-5
+00:02:42.140 --> 00:02:46.600
+that self-inverse.

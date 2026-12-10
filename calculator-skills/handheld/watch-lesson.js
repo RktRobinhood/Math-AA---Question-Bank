@@ -5,6 +5,7 @@
 const sha = /^[a-f0-9]{64}$/;
 const token = /^[a-z0-9][a-z0-9-]{0,47}$/;
 const frameStorage = 'qb-calculator-watch-frame';
+const endTolerance=.012;
 const validText = (text, max) => typeof text === 'string' && text.trim() === text && text.length > 0 && text.length <= max;
 
 function validate(spec) {
@@ -27,14 +28,22 @@ function validate(spec) {
    if (column === undefined || column < previousChapter || !Number.isFinite(beat.end) || beat.end <= end ||
        !Number.isFinite(beat.hold) || beat.hold < 0 || !validText(beat.coach,300) ||
        (beat.spoken !== '' && !validText(beat.spoken,500))) fail('bad beat ' + (i+1));
+   if (beat.silent!==undefined&&(beat.silent!==true||beat.spoken!==''))
+     fail('explicit silent beat must have no spoken text');
    if (!Array.isArray(beat.keys)) fail('a beat needs an explicit key list');
-   if (!beat.hold && beat.keys.length) fail('keys require a teaching hold');
-   let last = -1;
+   // Ordinary authored keys still belong to teaching holds. A measured recording
+   // may opt in to an exact source-clock event without changing the speed of speech.
+   let lastPhase = 0, last = -1;
    for (const key of beat.keys) {
+     const keyPhase = key?.phase === 'voice' ? 0 : 1;
+     if (key?.phase !== undefined && key.phase !== 'voice') fail('invalid key phase');
+     if (keyPhase === 0 && !spec.recording) fail('source-clock keys need a measured recording');
+     if (keyPhase === 1 && !beat.hold) fail('keys require a teaching hold');
+     if (keyPhase > lastPhase) last = -1;
      if (typeof key?.id!=='string' || !token.test(key.id) || keys.has(key.id) || !validText(key.label,22) ||
          (key.ariaLabel !== undefined && !validText(key.ariaLabel,70)) ||
-         !Number.isFinite(key.at) || key.at <= last || key.at < 0 || key.at >= 1) fail('invalid physical key event');
-     keys.add(key.id);last=key.at;
+         !Number.isFinite(key.at) || keyPhase < lastPhase || key.at <= last || key.at < 0 || key.at >= 1) fail('invalid physical key event');
+     keys.add(key.id);lastPhase=keyPhase;last=key.at;
      const event = Object.freeze({...key,beat:i,chapter:beat.chapter});
      events.push(event);chapters.get(beat.chapter).push(event);
    }
@@ -49,8 +58,18 @@ function validate(spec) {
 
 function stateAt(layout, authored, time) {
  const point = layout.at(time);
- const crossed = authored.events.filter(k => k.beat<point.span.i || (k.beat===point.span.i&&!point.speaking&&k.at<=point.fraction));
+ const crossed = authored.events.filter(k => {
+   if(k.beat!==point.span.i)return k.beat<point.span.i;
+   if(k.phase==='voice')return !point.speaking||k.at<=point.fraction+1e-9;
+   return !point.speaking&&k.at<=point.fraction;
+ });
  return {point,crossed,key:crossed.at(-1)??null};
+}
+
+function normalizeSeekTime(seconds,duration) {
+ const bounded=Math.min(duration,Math.max(0,Number(seconds)||0));
+ // A range with a 5 ms step can report just below its actual maximum.
+ return duration-bounded<endTolerance?duration:bounded;
 }
 
 async function recordingFor(spec, win) {
@@ -150,7 +169,9 @@ function mount(host, input, adapter) {
  function fitPresentation(){
    if(disposed)return;
    const expanded=doc.fullscreenElement===stage||stage.classList.contains('watch-fullscreen-fallback');
-   const railBelow=compactRail.matches&&!expanded;
+   // Keep transport in the first screen on phones even for a long chapter list or a dense key trail.
+   const railBelow=!expanded&&(compactRail.matches||
+     (stacked.matches&&(authored.groups.length>=8||authored.events.length>=60)));
    if((side.parentElement===stage)!==railBelow){
      const focused=side.contains(doc.activeElement)?doc.activeElement:null;
      if(railBelow){bar.after(side);compactCoach.append(coach);}
@@ -196,7 +217,7 @@ function mount(host, input, adapter) {
    adapter.renderWatch(device,{beat:point.span.i,chapter:beat.chapter,t,point,key,crossed,framing});
  }
  function label(){
-   const name=playing?'Pause':t>=layout.duration-.012?'Replay':'Play';
+   const name=playing?'Pause':t>=layout.duration-endTolerance?'Replay':'Play';
    play.setAttribute('aria-label',name);play.title=name;
    iconPlay.toggleAttribute('hidden',playing);iconPause.toggleAttribute('hidden',!playing);
  }
@@ -204,7 +225,7 @@ function mount(host, input, adapter) {
    epoch++;pending=false;playing=false;phase='';activeMedia?.audio.pause();win.cancelAnimationFrame(frameRequest);label();
  }
  function seekTo(next){
-   const resume=playing||pending;halt();t=Math.min(layout.duration,Math.max(0,Number(next)||0));update();label();
+   const resume=playing||pending;halt();t=normalizeSeekTime(next,layout.duration);update();label();
    if(resume&&t<layout.duration)void start(false);
  }
  function loseMedia(){
@@ -212,10 +233,11 @@ function mount(host, input, adapter) {
    mediaAlert.textContent='Audio unavailable.';
    clockOrigin=win.performance.now()-t*1000;update();
  }
+ function mediaFor(span){return spec.beats[span.i].silent?null:activeMedia?.audio;}
  async function enter(ticket){
-   const point=layout.at(t),a=activeMedia?.audio;phase=point.speaking?'voice':'hold';
+   const point=layout.at(t),a=mediaFor(point.span);phase=point.speaking?'voice':'hold';
    clockOrigin=win.performance.now()-t*1000;
-   if(!a||phase!=='voice'){a?.pause();return ticket===epoch;}
+   if(!a||phase!=='voice'){activeMedia?.audio.pause();return ticket===epoch;}
    let timeout;
    try{
       a.currentTime=point.audioTime;a.playbackRate=1;
@@ -226,7 +248,7 @@ function mount(host, input, adapter) {
  }
  function step(now){
    if(!playing||disposed||mode!=='watch')return;
-   const here=layout.at(t).span,a=activeMedia?.audio;
+   const here=layout.at(t).span,a=mediaFor(here);
    if(phase==='voice'){
       t=a?Math.min(here.voiceEnd,here.start+Math.max(0,a.currentTime-here.from)):Math.min(here.voiceEnd,(now-clockOrigin)/1000);
       if(t>=here.voiceEnd-.013||a?.ended){
@@ -246,7 +268,7 @@ function mount(host, input, adapter) {
  }
  async function start(flash=true){
    if(mode!=='watch'||disposed)return;
-   if(t>=layout.duration-.012)t=0;
+   if(t>=layout.duration-endTolerance)t=0;
    initiated=true;feedback.dataset.initial='false';feedback.hidden=true;
    pending=true;const ticket=++epoch;
    if(!await enter(ticket))return;
@@ -314,6 +336,6 @@ function mount(host, input, adapter) {
  }
  return Object.freeze({destroy,seekTo,setMode:changeMode});
 }
-const api=Object.freeze({validate,stateAt,mount});
+const api=Object.freeze({validate,stateAt,normalizeSeekTime,mount});
 if(typeof module==='object'&&module.exports)module.exports=api;else root.CalculatorWatchLesson=api;
 })(globalThis);

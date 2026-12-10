@@ -1,0 +1,41 @@
+{
+  "about": "Original Wave 4 AA SL reflection-route Challenge.",
+  "types": [
+    {
+      "id": "t2-cw4-reflected-path-choice",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Which reflected route can you promise?",
+      "syllabus": [
+        "2.1",
+        "2.2"
+      ],
+      "skills": [
+        "SL2.1.line-model",
+        "SL2.1.intersection-lines",
+        "SL2.2.domain",
+        "SL2.2.function-model"
+      ],
+      "unknowns": [
+        {
+          "id": "guarantee-a-reflected-path-before-or-after-measuring",
+          "asked": "Reflect a route, derive domains and test coverage under two decision timings",
+          "level": 5,
+          "reps": [
+            "diagram"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "diagram"
+        }
+      ]
+    }
+  ]
+}

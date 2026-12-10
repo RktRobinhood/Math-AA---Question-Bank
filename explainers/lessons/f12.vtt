@@ -1,0 +1,109 @@
+WEBVTT
+
+F12-01-1
+00:00:00.000 --> 00:00:03.575
+At the bottom of a Ferris wheel, the passenger is still moving,
+
+F12-01-2
+00:00:03.575 --> 00:00:07.150
+but their height is barely changing. Halfway up, the height changes fastest.
+
+F12-01-3
+00:00:07.150 --> 00:00:10.725
+Link the passenger’s height to time and the circular motion draws a
+
+F12-01-4
+00:00:10.725 --> 00:00:14.300
+wave.
+
+F12-02-1
+00:00:24.500 --> 00:00:29.320
+Amplitude is half the distance from minimum to maximum. The principal axis
+
+F12-02-2
+00:00:29.320 --> 00:00:34.140
+is the average of those two heights. The period is the time
+
+F12-02-3
+00:00:34.140 --> 00:00:38.960
+for one full cycle. In degrees, divide three hundred sixty by the
+
+F12-02-4
+00:00:38.960 --> 00:00:43.780
+magnitude of the angle coefficient. In radians, divide two pi by it.
+
+F12-02-5
+00:00:43.780 --> 00:00:48.600
+A horizontal or phase shift changes when the cycle starts.
+
+F12-03-1
+00:01:00.000 --> 00:01:04.360
+The wheel centre is seventeen metres high and the radius is fifteen.
+
+F12-03-2
+00:01:04.360 --> 00:01:08.720
+Use negative cosine so we start at two metres, the bottom. One
+
+F12-03-3
+00:01:08.720 --> 00:01:13.080
+turn takes twelve minutes, so the coefficient is thirty degrees per minute,
+
+F12-03-4
+00:01:13.080 --> 00:01:17.440
+or pi over six in radians. Halfway through, at six minutes, the
+
+F12-03-5
+00:01:17.440 --> 00:01:21.800
+height is thirty-two metres.
+
+F12-04-1
+00:01:35.500 --> 00:01:40.167
+A tide ranges from two to eight metres. It starts at the
+
+F12-04-2
+00:01:40.167 --> 00:01:44.833
+maximum and repeats every ten hours. Find the amplitude, the principal axis,
+
+F12-04-3
+00:01:44.833 --> 00:01:49.500
+and a cosine model. Then find the height five hours later.
+
+F12-06-1
+00:02:36.100 --> 00:02:41.100
+The amplitude is three and the principal axis is five. It starts
+
+F12-06-2
+00:02:41.100 --> 00:02:46.100
+at the top, so use positive cosine. The coefficient is thirty-six degrees
+
+F12-06-3
+00:02:46.100 --> 00:02:51.100
+per hour, or pi over five in radians. After five hours, cosine
+
+F12-06-4
+00:02:51.100 --> 00:02:56.100
+is negative one. The tide is two metres high.
+
+F12-07-1
+00:03:14.600 --> 00:03:19.425
+This replay uses Degree mode, so enter three cosine of thirty-six x,
+
+F12-07-2
+00:03:19.425 --> 00:03:24.250
+then plus five. In Radian mode use pi over five instead of
+
+F12-07-3
+00:03:24.250 --> 00:03:29.075
+thirty-six. Trace at five and read the height, two. The next peak
+
+F12-07-4
+00:03:29.075 --> 00:03:33.900
+is at ten hours, not five.
+
+F12-08-1
+00:03:37.400 --> 00:03:40.900
+Read amplitude from the middle. Read period from a whole cycle. Match
+
+F12-08-2
+00:03:40.900 --> 00:03:44.400
+the angle unit to your equation.

@@ -1,0 +1,145 @@
+WEBVTT
+
+C10-01-1
+00:00:00.000 --> 00:00:03.950
+Both curves are going uphill. Follow their tangent lines. The first gets
+
+C10-01-2
+00:00:03.950 --> 00:00:07.900
+steeper. The second is still rising, but its slope is shrinking. The
+
+C10-01-3
+00:00:07.900 --> 00:00:11.850
+first derivative tells us the slope. The second derivative tells us how
+
+C10-01-4
+00:00:11.850 --> 00:00:15.800
+that slope changes.
+
+C10-02-1
+00:00:27.500 --> 00:00:32.260
+Differentiate the slope to get the second derivative. A positive second derivative
+
+C10-02-2
+00:00:32.260 --> 00:00:37.020
+means the slope is increasing; the graph is concave up. A negative
+
+C10-02-3
+00:00:37.020 --> 00:00:41.780
+one means concave down. Take x to the fourth. Its second derivative
+
+C10-02-4
+00:00:41.780 --> 00:00:46.540
+is zero at zero but positive on both sides. The curve remains
+
+C10-02-5
+00:00:46.540 --> 00:00:51.300
+concave up, so that zero is not an inflection.
+
+C10-11-1
+00:00:56.500 --> 00:01:01.260
+Now look at a curve that really does change concavity. Its second
+
+C10-11-2
+00:01:01.260 --> 00:01:06.020
+derivative is three times one minus x squared. The possible switch points
+
+C10-11-3
+00:01:06.020 --> 00:01:10.780
+are negative one and one. Test a point in each interval: negative
+
+C10-11-4
+00:01:10.780 --> 00:01:15.540
+two, zero, and two. The signs go negative, positive, negative. The graph
+
+C10-11-5
+00:01:15.540 --> 00:01:20.300
+bends down, up, then down.
+
+C10-12-1
+00:01:23.800 --> 00:01:28.320
+We know both candidates are genuine inflections because the sign changes at
+
+C10-12-2
+00:01:28.320 --> 00:01:32.840
+each. Use the original function for their heights: five quarters at both.
+
+C10-12-3
+00:01:32.840 --> 00:01:37.360
+Now ask a different question about those same points. The tangent slopes
+
+C10-12-4
+00:01:37.360 --> 00:01:41.880
+are negative two and positive two. Neither tangent is horizontal, so these
+
+C10-12-5
+00:01:41.880 --> 00:01:46.400
+are non-stationary points of inflection.
+
+C10-13-1
+00:01:50.300 --> 00:01:55.133
+Try a shifted cubic: x minus one, cubed, plus one. Find the
+
+C10-13-2
+00:01:55.133 --> 00:01:59.967
+coordinates where the graph changes concavity. Then check whether the tangent there
+
+C10-13-3
+00:01:59.967 --> 00:02:04.800
+is horizontal. Which derivative answers each question?
+
+C10-14-1
+00:02:50.300 --> 00:02:55.100
+The second derivative is negative at zero and positive at two, so
+
+C10-14-2
+00:02:55.100 --> 00:02:59.900
+concavity changes at one. Use the original function to get the height:
+
+C10-14-3
+00:02:59.900 --> 00:03:04.700
+one. The first derivative is three times x minus one squared, so
+
+C10-14-4
+00:03:04.700 --> 00:03:09.500
+at one the slope is zero. This time the tangent is horizontal
+
+C10-14-5
+00:03:09.500 --> 00:03:14.300
+and the concavity changes. That makes this one a stationary inflection.
+
+C10-08-1
+00:03:19.000 --> 00:03:24.020
+Graph three minus three x squared. Open Analyze Graph, then Zero, and
+
+C10-08-2
+00:03:24.020 --> 00:03:29.040
+bracket each crossing separately. The roots are negative one and one. Trace
+
+C10-08-3
+00:03:29.040 --> 00:03:34.060
+at zero and at two. Their opposite signs verify the right-hand change.
+
+C10-08-4
+00:03:34.060 --> 00:03:39.080
+By symmetry, x equals negative two has the same negative value. Confirm
+
+C10-08-5
+00:03:39.080 --> 00:03:44.100
+the sign change rather than stopping at the roots.
+
+C10-15-1
+00:03:47.600 --> 00:03:52.350
+First check both sides: does the graph change concavity? A zero of
+
+C10-15-2
+00:03:52.350 --> 00:03:57.100
+the second derivative is a candidate, not an answer. Once you know
+
+C10-15-3
+00:03:57.100 --> 00:04:01.850
+it is an inflection, check the first derivative there. A horizontal tangent
+
+C10-15-4
+00:04:01.850 --> 00:04:06.600
+makes it stationary. A nonzero slope makes it non-stationary.

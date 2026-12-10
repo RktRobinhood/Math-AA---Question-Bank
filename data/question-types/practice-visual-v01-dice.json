@@ -1,0 +1,75 @@
+{
+  "about": "Visual Practice V01: one coherent dice setting across Levels 1–5.",
+  "types": [
+    {
+      "id": "t4-v01-dice-strategy",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Dice strategy: two rolls or a bonus",
+      "syllabus": [
+        "4.6",
+        "1.8"
+      ],
+      "skills": [
+        "SL4.6.sample-space-grid",
+        "SL4.5.equally-likely",
+        "SL4.5.complement",
+        "SL4.6.conditional-diagram",
+        "AI-SL1.8.polynomial-equation",
+        "AI-SL1.8.select-roots"
+      ],
+      "unknowns": [
+        {
+          "id": "count-one-roll",
+          "asked": "Count success with one die and a modifier",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "use-the-complement",
+          "asked": "Find two-roll success from the complement",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "rescue-a-missed-roll",
+          "asked": "Distinguish conditional rescue from joint and total success",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-two-targets",
+          "asked": "Compare a two-roll strategy and a bonus at different targets",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-the-winning-window",
+          "asked": "Find the full integer interval where one strategy wins",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

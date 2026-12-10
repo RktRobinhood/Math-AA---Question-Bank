@@ -1,0 +1,73 @@
+{
+  "about": "AA SL rational functions: five graph-based modes from asymptotes to comparing two calibrations.",
+  "types": [
+    {
+      "id": "fn-midterm-reciprocal-calibration",
+      "name": "Rational calibration: read, reconstruct and compare",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "2.8",
+        "2.7"
+      ],
+      "skills": [
+        "SL2.8.asymptotes",
+        "SL2.8.transformed-reciprocal",
+        "SL2.8.rational-equation",
+        "SL2.7.inequality"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-calibration-asymptotes",
+          "asked": "Read both asymptotes from a reciprocal graph",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-scale-from-one-point",
+          "asked": "Recover the scale from one plotted point",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "reconstruct-the-rational-curve",
+          "asked": "Reconstruct the function and find its intercept",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "set-the-first-safe-whole-number",
+          "asked": "Choose the first whole setting that meets a limit",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "two-safe-calibration-windows",
+          "asked": "Read two intersections and find the allowed settings",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

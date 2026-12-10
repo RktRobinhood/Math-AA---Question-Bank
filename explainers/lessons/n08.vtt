@@ -1,0 +1,117 @@
+WEBVTT
+
+N08-01-1
+00:00:00.000 --> 00:00:04.200
+Walk halfway to a wall. Now walk half the gap that remains,
+
+N08-01-2
+00:00:04.200 --> 00:00:08.400
+and do that again. There are infinitely many steps in our model,
+
+N08-01-3
+00:00:08.400 --> 00:00:12.600
+but the total distance is just the original gap. Infinite tells you
+
+N08-01-4
+00:00:12.600 --> 00:00:16.800
+how many terms there are, not how large the sum must be.
+
+N08-02-1
+00:00:20.300 --> 00:00:24.450
+If the magnitude of the ratio is less than one, its powers
+
+N08-02-2
+00:00:24.450 --> 00:00:28.600
+get closer and closer to zero. In the finite sum formula, the
+
+N08-02-3
+00:00:28.600 --> 00:00:32.750
+term r to the n vanishes in the limit. What remains is
+
+N08-02-4
+00:00:32.750 --> 00:00:36.900
+the first term divided by one minus the ratio. If the ratio
+
+N08-02-5
+00:00:36.900 --> 00:00:41.050
+is negative, the partial sums can go above and below the same
+
+N08-02-6
+00:00:41.050 --> 00:00:45.200
+limit. The strict condition is still the same.
+
+N08-03-1
+00:00:54.800 --> 00:00:59.300
+The first term is eighteen and the total to infinity is twenty-seven.
+
+N08-03-2
+00:00:59.300 --> 00:01:03.800
+Substitute, then multiply by one minus r. Twenty-seven minus twenty-seven r equals
+
+N08-03-3
+00:01:03.800 --> 00:01:08.300
+eighteen, so the ratio is one third. This is in the convergence
+
+N08-03-4
+00:01:08.300 --> 00:01:12.800
+interval. The fourth term is eighteen times a third cubed. It is
+
+N08-03-5
+00:01:12.800 --> 00:01:17.300
+two thirds.
+
+N08-04-1
+00:01:24.200 --> 00:01:28.020
+Try a series that starts at three. The second term is three
+
+N08-04-2
+00:01:28.020 --> 00:01:31.840
+times two x minus one, and the next term has that bracket
+
+N08-04-3
+00:01:31.840 --> 00:01:35.660
+squared. Find the values of x that make it converge. Then find
+
+N08-04-4
+00:01:35.660 --> 00:01:39.480
+the sum when x is zero point two. First identify what gets
+
+N08-04-5
+00:01:39.480 --> 00:01:43.300
+multiplied at every step.
+
+N08-06-1
+00:02:31.800 --> 00:02:36.617
+The ratio is two x minus one. Put it strictly between negative
+
+N08-06-2
+00:02:36.617 --> 00:02:41.433
+one and one. Add one across the inequality, then divide by two:
+
+N08-06-3
+00:02:41.433 --> 00:02:46.250
+x is strictly between zero and one. At zero point two, the
+
+N08-06-4
+00:02:46.250 --> 00:02:51.067
+ratio is negative zero point six, so the terms alternate but the
+
+N08-06-5
+00:02:51.067 --> 00:02:55.883
+series still converges. Three divided by one point six is fifteen eighths.
+
+N08-06-6
+00:02:55.883 --> 00:03:00.700
+The totals bounce towards that value.
+
+N08-07-1
+00:03:06.300 --> 00:03:10.633
+An infinite sum formula begins with a condition. For a nonzero first
+
+N08-07-2
+00:03:10.633 --> 00:03:14.967
+term, if the ratio has magnitude one or more the series does
+
+N08-07-3
+00:03:14.967 --> 00:03:19.300
+not converge. Check the ratio before using the formula.

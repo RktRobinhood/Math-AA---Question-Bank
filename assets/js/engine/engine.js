@@ -15,7 +15,7 @@
     2: { name: "Procedure", marks: [3, 4] },
     3: { name: "Paper 1 exam level", marks: [5, 7], calculator: false },
     4: { name: "Paper 2 exam level", marks: [5, 7] },
-    5: { name: "Synoptic", marks: [8, 20] },
+    5: { name: "Challenge", marks: [8, 20] },
   };
 
   // ---- seeded random ---------------------------------------------------------------------
@@ -299,9 +299,46 @@
     let s = v.trim().replace(/[−–]/g, "-").replace(/\s+/g, "");
     if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
     if (/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)) return Number(s);
+    // Accept a single base-ten scientific number, not an arithmetic expression.
+    const sci = /^([-+]?(?:\d+(?:[.,]\d*)?|[.,]\d+))(?:e([-+]?\d+)|[×x*]10\^(?:([-+]?\d+)|\(([-+]?\d+)\)))$/i.exec(s);
+    if (sci) {
+      const mantissa = sci[1].replace(",", "."), exp = sci[2] ?? sci[3] ?? sci[4];
+      const result = Number(mantissa + "e" + exp);
+      if (Number.isFinite(result) && (result !== 0 || !/[1-9]/.test(mantissa))) return result;
+      return NaN; // Overflow or a nonzero number outside the representable range.
+    }
     const f = /^([-+]?(?:\d+\.?\d*|\.\d+))\/([-+]?(?:\d+\.?\d*|\.\d+))$/.exec(s);
     if (f && Number(f[2]) !== 0) return Number(f[1]) / Number(f[2]);
     return NaN;
+  }
+  // Scope symbolic input to answers displayed as a single signed rational multiple
+  // of pi. In particular, do not treat 1/(4 pi), pi+1 or a decimal-only answer as this form.
+  function acceptsPi(a) {
+    return a.kind === "number" && a.exact &&
+      /^\$-?(?:\d*\\pi|\\d?frac\{\d*\\pi\}\{[1-9]\d*\})\$$/.test(a.display);
+  }
+  function parsePi(v) {
+    if (typeof v !== "string" || v.length > 100) return NaN;
+    const s = v.trim().replace(/[−–]/g, "-");
+    const f = /^([+-]?)\s*(?:(\d+)\s*\*?\s*)?(?:pi|π)(?:\s*\/\s*(\d+))?$/i.exec(s);
+    if (!f) return NaN;
+    const n = Number(f[2] || 1), d = Number(f[3] || 1);
+    if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d) || d === 0) return NaN;
+    return (f[1] === "-" ? -1 : 1) * (n / d) * Math.PI;
+  }
+  // Recognise a single signed square root times a rational coefficient, not arbitrary algebra.
+  function acceptsSquareRoot(a) {
+    return a.kind === "number" && a.exact &&
+      /^\$-?(?:\d*\\sqrt\{[1-9]\d*\}|\\d?frac\{\d*\\sqrt\{[1-9]\d*\}\}\{[1-9]\d*\})\$$/.test(a.display);
+  }
+  function parseSquareRoot(v) {
+    if (typeof v !== "string" || v.length > 100) return NaN;
+    const s = v.trim().replace(/[−–]/g, "-");
+    const f = /^([+-]?)\s*(?:(\d+)\s*\*?\s*)?(?:(?:sqrt|√)\s*\(\s*(\d+)\s*\)|√\s*(\d+))(?:\s*\/\s*(\d+))?$/i.exec(s);
+    if (!f) return NaN;
+    const n = Number(f[2] || 1), root = Number(f[3] || f[4]), d = Number(f[5] || 1);
+    if (![n, root, d].every(Number.isSafeInteger) || d === 0 || root === 0) return NaN;
+    return (f[1] === "-" ? -1 : 1) * (n / d) * Math.sqrt(root);
   }
   // The widest error a number answer forgives.
   function toleranceOf(a) {
@@ -313,6 +350,8 @@
     return (a.tolerance || 0) + 1e-9 * Math.max(1, Math.abs(a.value));
   }
   E.parseNumber = parseNumber;
+  E.acceptsPi = acceptsPi;
+  E.acceptsSquareRoot = acceptsSquareRoot;
   E.toleranceOf = toleranceOf;
 
   E.mark = function (question, partLabel, response) {
@@ -320,10 +359,14 @@
     if (!part) throw new Error(`no part "${partLabel}" in ${question.id}`);
     const a = part.answer;
     if (a.kind === "number") {
-      const r = parseNumber(response);
+      const ordinary = parseNumber(response);
+      const symbolic = !Number.isNaN(ordinary) ? NaN :
+        acceptsPi(a) ? parsePi(response) : acceptsSquareRoot(a) ? parseSquareRoot(response) : NaN;
+      const r = Number.isNaN(symbolic) ? ordinary : symbolic;
       const out = { correct: false, expected: a.display };
       if (!isFinite(r)) { out.invalid = true; return out; }
-      out.correct = Math.abs(r - a.value) <= toleranceOf(a);
+      const tol = Number.isNaN(symbolic) ? toleranceOf(a) : 4 * Number.EPSILON * Math.max(Math.abs(r), Math.abs(a.value));
+      out.correct = Math.abs(r - a.value) <= tol;
       if (!out.correct && a.misconceptions) {
         const hit = a.misconceptions.find((mc) => Math.abs(r - mc.value) <= toleranceOf(Object.assign({}, a, { value: mc.value })));
         if (hit) out.misconception = hit.text;
@@ -590,12 +633,78 @@
   // questions come from those types only, at the wanted levels or, when those types have none of
   // them, at the nearest level they have. A list naming none or all of the subtopic's types does
   // nothing. Within a subtopic the generators are worked through before one is used again.
+  // Keep old worksheet links reproducible. Mixes that include Challenge use the
+  // selected scope and exact generated difficulty bands, with no archive fallback.
+  const worksheetVisibleKey = q => JSON.stringify([q.stem, q.table, q.graph, q.parts.map(p => [
+    p.prompt, p.answer.kind === "choice" || p.answer.kind === "graph"
+      ? p.answer.options.map(o => JSON.stringify(typeof o === "string" ? o : o?.text ?? o)).sort() : null,
+  ])]);
+  function challengeWorksheet(opts, course, r, weights, wanted, count) {
+    const scope = new Set(opts.scope), types = opts.types || {}, items = [], seen = new Set();
+    const used = new Map(), usedType = new Map(), usedCode = new Map();
+    const levelCount = {}, challengeTypesUsed = new Set(), byLevel = new Map();
+    const size = (map, key) => map.get(key) || 0;
+    const inc = (map, key) => map.set(key, size(map, key) + 1);
+    const levelOrder = wanted.slice().sort((a, b) => a - b);
+    for (const level of levelOrder) {
+      const matches = (code, g) => scope.has(code) && (!types[code]?.length || types[code].includes(g.type));
+      const pool = rows({ course, level }).flatMap(({ g, codes }) => {
+        // Strict by default for classroom sheets. Related can include other
+        // codes in the same course, but a selected anchor must still match.
+        if (level === 5 && !opts.related && !codes.every(c => scope.has(c))) return [];
+        const code = level === 5 ? codes.find(c => matches(c, g)) : matches(codes[0], g) ? codes[0] : null;
+        return code ? [{ g, code, tie: r.next() }] : [];
+      });
+      byLevel.set(level, pool);
+    }
+    const availableChallengeTypes = new Set(byLevel.get(5).map(x => x.g.type)).size;
+    let lastType = null;
+    const unavailable = new Set();
+    for (let i = 0; i < count; i++) {
+      const levels = levelOrder.filter(l => byLevel.get(l).length && !unavailable.has(l));
+      levels.sort((a, b) => (levelCount[a] || 0) / weights[a] - (levelCount[b] || 0) / weights[b]);
+      let placed = false;
+      for (const level of levels) {
+        const use = (map, key) => size(map, `${level}|${key}`);
+        const ordered = byLevel.get(level).slice().sort((a, b) =>
+          use(usedType, a.g.type) - use(usedType, b.g.type) ||
+          use(used, a.g.id) - use(used, b.g.id) ||
+          Number(a.g.type === lastType) - Number(b.g.type === lastType) ||
+          use(usedCode, a.code) - use(usedCode, b.code) ||
+          a.tie - b.tie);
+        for (const { g, code } of ordered) {
+          for (let trial = 0; trial < 8; trial++) {
+            const q = E.make({ course, generator: g.id, level, seed: `ws5-${opts.seed ?? 0}-${i}-${trial}` });
+            const signature = worksheetVisibleKey(q);
+            if (seen.has(signature)) continue;
+            items.push({ kind: "generated", code, question: q });
+            seen.add(signature);
+            inc(used, `${level}|${g.id}`); inc(usedType, `${level}|${g.type}`); inc(usedCode, `${level}|${code}`);
+            levelCount[level] = (levelCount[level] || 0) + 1;
+            if (level === 5) challengeTypesUsed.add(g.type);
+            lastType = g.type;
+            placed = true;
+            break;
+          }
+          if (placed) break;
+        }
+        if (placed) break;
+        unavailable.add(level);
+      }
+      if (!placed) break;
+    }
+    return { course, scope: [...scope], seed: opts.seed ?? 0, items,
+      marks: items.reduce((sum, item) => sum + item.question.marks, 0), levelCount,
+      availableChallengeTypes, challengeTypesUsed: challengeTypesUsed.size };
+  }
   E.worksheet = function (opts) {
     const course = opts.course || DEFAULT_COURSE;
     const r = rng(`worksheet|${opts.seed === undefined ? 0 : opts.seed}`);
     const weights = opts.levels || { 2: 1, 3: 1 };
     const wanted = Object.keys(weights).map(Number).filter((l) => weights[l] > 0);
     const count = opts.count || 10;
+    if (wanted.includes(5)) return challengeWorksheet(opts, course, r, weights, wanted, count);
+    const sheetKey = opts.selectionVersion === 2 ? worksheetVisibleKey : E.signature;
     const items = [];
     const seen = new Set();
     const realUsed = {};
@@ -644,10 +753,10 @@
       let q = null;
       for (let t = 0; t < 8 && !q; t++) {
         const cand = E.make({ course, generator: g.id, level, seed: `ws-${opts.seed === undefined ? 0 : opts.seed}-${i}-${t}` });
-        if (!seen.has(E.signature(cand))) q = cand;
+        if (!seen.has(sheetKey(cand))) q = cand;
       }
       if (!q) continue;
-      seen.add(E.signature(q));
+      seen.add(sheetKey(q));
       lastType = g.type;
       items.push({ kind: "generated", code, question: q });
     }

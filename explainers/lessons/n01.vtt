@@ -1,0 +1,149 @@
+WEBVTT
+
+N01-01-1
+00:00:00.000 --> 00:00:03.700
+Imagine trying to write down the mass of an electron with every
+
+N01-01-2
+00:00:03.700 --> 00:00:07.400
+zero in place. One missing zero and you are off by a
+
+N01-01-3
+00:00:07.400 --> 00:00:11.100
+factor of ten. Scientists are not being fancy when they use standard
+
+N01-01-4
+00:00:11.100 --> 00:00:14.800
+form; they are making the scale of a number visible.
+
+N01-02-1
+00:00:22.000 --> 00:00:26.580
+A number in standard form is a coefficient from one up to,
+
+N01-02-2
+00:00:26.580 --> 00:00:31.160
+but not including, ten, multiplied by an integer power of ten. Think
+
+N01-02-3
+00:00:31.160 --> 00:00:35.740
+of the power as a zoom setting. A positive power enlarges the
+
+N01-02-4
+00:00:35.740 --> 00:00:40.320
+coefficient; a negative one shrinks it. Thirty-four times ten to the fifth
+
+N01-02-5
+00:00:40.320 --> 00:00:44.900
+is perfectly valid arithmetic, but not yet standard form.
+
+N01-03-1
+00:00:51.900 --> 00:00:56.080
+Let’s multiply these two numbers. Keep the coefficients together and the powers
+
+N01-03-2
+00:00:56.080 --> 00:01:00.260
+together. Four point five times nine is forty point five. Six plus
+
+N01-03-3
+00:01:00.260 --> 00:01:04.440
+negative three is three. We have the right value, but the coefficient
+
+N01-03-4
+00:01:04.440 --> 00:01:08.620
+is too big, so move the decimal one place left and compensate
+
+N01-03-5
+00:01:08.620 --> 00:01:12.800
+with one extra power of ten.
+
+N01-04-1
+00:01:16.300 --> 00:01:21.000
+Division has the same idea, except we subtract the powers. Watch the
+
+N01-04-2
+00:01:21.000 --> 00:01:25.700
+minus sign in the denominator: six minus negative three is nine. Half
+
+N01-04-3
+00:01:25.700 --> 00:01:30.400
+times ten to the ninth is too small a coefficient. Multiply the
+
+N01-04-4
+00:01:30.400 --> 00:01:35.100
+coefficient by ten and reduce the exponent by one.
+
+N01-05-1
+00:01:38.600 --> 00:01:42.733
+Your turn. Add three point two times ten to the fifth and
+
+N01-05-2
+00:01:42.733 --> 00:01:46.867
+eight point five times ten to the fourth. This is not multiplication.
+
+N01-05-3
+00:01:46.867 --> 00:01:51.000
+What must be the same before you can add the coefficients?
+
+N01-07-1
+00:02:35.100 --> 00:02:39.183
+The second number is zero point eight five times ten to the
+
+N01-07-2
+00:02:39.183 --> 00:02:43.267
+fifth. Now the two numbers have the same unit, so we add
+
+N01-07-3
+00:02:43.267 --> 00:02:47.350
+three point two and zero point eight five. The answer is four
+
+N01-07-4
+00:02:47.350 --> 00:02:51.433
+point zero five times ten to the fifth. Check that the coefficient
+
+N01-07-5
+00:02:51.433 --> 00:02:55.517
+is in the allowed range. That is the tiny final check that
+
+N01-07-6
+00:02:55.517 --> 00:02:59.600
+saves a surprising number of marks.
+
+N01-08-1
+00:03:03.100 --> 00:03:07.429
+On the TI-Nspire Calculator page, find E E at the far left
+
+N01-08-2
+00:03:07.429 --> 00:03:11.757
+of the letters. For the first number, press three, decimal point, two,
+
+N01-08-3
+00:03:11.757 --> 00:03:16.086
+E E, then five. Press plus. For the second number, press eight,
+
+N01-08-4
+00:03:16.086 --> 00:03:20.414
+decimal point, five, E E, then four. Now press Enter. The display
+
+N01-08-5
+00:03:20.414 --> 00:03:24.743
+may show four hundred and five thousand, or four point zero five
+
+N01-08-6
+00:03:24.743 --> 00:03:29.071
+E five. In an exam answer, write four point zero five times
+
+N01-08-7
+00:03:29.071 --> 00:03:33.400
+ten to the fifth.
+
+N01-09-1
+00:03:36.900 --> 00:03:41.267
+One rule for the road: multiply or divide powers by the exponent
+
+N01-09-2
+00:03:41.267 --> 00:03:45.633
+laws, but add or subtract only after the scales match. If the
+
+N01-09-3
+00:03:45.633 --> 00:03:50.000
+coefficient looks wrong, normalize it without changing the value.

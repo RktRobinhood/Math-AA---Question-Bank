@@ -1,0 +1,50 @@
+{
+  "about": "Original AI HL game replay geometry and differential analysis.",
+  "types": [
+    {
+      "id": "t3-next20-crossing-sprites",
+      "name": "Crossing Sprites: closest replay frame",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "3.12",
+        "5.10"
+      ],
+      "skills": [
+        "AI-AHL3.12.relative-position",
+        "AI-AHL3.12.position-at-time",
+        "AI-AHL3.12.closest-approach",
+        "AI-AHL5.10.find-second-derivative",
+        "AI-AHL5.10.concavity"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-replay-distance",
+          "level": 4,
+          "asked": "Use components and a time shift to find distances",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "find-closest-replay-frame",
+          "level": 5,
+          "asked": "Choose a true closest point on a cropped interval",
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

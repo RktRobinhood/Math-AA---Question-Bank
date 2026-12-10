@@ -1,0 +1,80 @@
+{
+  "about": "Original visual practice.",
+  "types": [
+    {
+      "id": "t5-v2-scale-card",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Scale Card: read a graph with unequal axis scales",
+      "syllabus": [
+        "5.1",
+        "3.2"
+      ],
+      "skills": [
+        "SL5.1.gradient-from-graph",
+        "SL5.1.interpret-derivative",
+        "SL3.2.right-ratio"
+      ],
+      "unknowns": [
+        {
+          "id": "scale-read-leg",
+          "asked": "read a graph's change",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "scale-rate-from-legs",
+          "asked": "calculate the actual gradient",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "scale-compare-local-rates",
+          "asked": "distinguish displayed steepness and actual rate",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "scale-restore-calibration",
+          "asked": "recover the units of a second display",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "scale-calibrate-and-transfer",
+          "asked": "use one calibrated tangent to assess another",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "scale-angle-limits",
+          "asked": "design a display that separates two slopes",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

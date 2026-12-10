@@ -1,0 +1,21 @@
+{
+  "about": "Original AI HL Challenge: infer valid weekly models from two-week transitions",
+  "types": [{
+    "id": "t4-cw5-even-week-transition",
+    "home": "ai-hl",
+    "courses": ["ai-hl"],
+    "topic": 4,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Can two-week records reveal the weekly model?",
+    "syllabus": ["4.19", "1.15"],
+    "skills": ["AI-AHL4.19.transition-matrix", "AI-AHL4.19.steady-state", "AI-AHL4.19.interpret-model", "AI-AHL1.15.eigenvalues", "AI-AHL1.15.eigenvectors"],
+    "unknowns": [{
+      "id": "infer-weekly-model-from-two-week-matrix",
+      "asked": "Infer eigenvalues of the weekly model, validate probabilities and test an extra observation",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}

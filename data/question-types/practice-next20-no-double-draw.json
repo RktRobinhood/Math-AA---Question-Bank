@@ -1,0 +1,65 @@
+{
+  "about": "An original four-rank classroom card game about drawing without replacement and expected score.",
+  "types": [
+    {
+      "id": "t4-next20-no-double-draw",
+      "name": "No Double Draw: bank or draw?",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "4.7",
+        "4.6"
+      ],
+      "skills": [
+        "SL4.7.table-probabilities",
+        "SL4.7.build-distribution",
+        "SL4.7.expected-value",
+        "SL4.6.tree"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-live-deck",
+          "level": 2,
+          "asked": "Read a finite deck",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "work-out-the-score-distribution",
+          "level": 3,
+          "asked": "Build a score distribution",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "compare-banking-with-one-draw",
+          "level": 4,
+          "asked": "Compare expected payoffs",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "compare-three-commitments",
+          "level": 5,
+          "asked": "Find a strict completion-bonus threshold",
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

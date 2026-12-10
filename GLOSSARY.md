@@ -1,6 +1,6 @@
 # Question Bank glossary
 
-Use these names when discussing the real exam archive, generated Practice, and Calculator Skills. Rules and workflows live in the [README](README.md) and [decision records](docs/adr/README.md).
+Use these names when discussing the real exam archive, generated Practice, Calculator Skills, and the Question Dissector. Rules and workflows live in the [README](README.md) and [decision records](docs/adr/README.md).
 
 ## Exam archive
 
@@ -21,6 +21,8 @@ _Avoid_: “Practice question” on its own when the item's origin matters.
 **Syllabus code**: The statement's number in a particular **Course**. For example, AA `1.8` and AI HL `1.11` refer to the same **Syllabus statement**.
 _Avoid_: “statement ID” for a course's printed number.
 
+**Whole-topic filter**: One Boolean selection on the Questions page. A question matches a topic if any of its tagged parts carries a code in that topic. AND requires the topic, OR puts it in the same “Any of” group as other OR selections, and NOT also excludes questions where it appears as a secondary tag. Subtopics remain independent.
+
 ## Practice and Calculator Skills
 
 **Practice**: The learner's study area for **Generated exercises** and, where allowed, **Exam question** fallback and review. The two origins stay distinct.
@@ -39,7 +41,15 @@ _Avoid_: “Variant” without saying whether the form changed or only the numbe
 **Calculator Skills**: The standalone library of lessons on specific TI-Nspire CX II-T workflows. Lessons have **Watch**, and **Try** where the relevant calculator workflow can be practised.
 _Avoid_: “Scratchpad” or “full emulator” for the lessons.
 
-**Watch**: The demonstration of a worked example in a **Calculator Skills** lesson.
+**Core skill**: One handheld workflow that several **Calculator Skills** lessons use, such as "Analyse a graph" (zeros, intersections, minimum, maximum). The library groups lessons under their core skill so a student has a short list to remember; each lesson is one place to use it. A course has at most 16.
+_Avoid_: counting lessons when saying how much a student must remember.
+
+**Calculator level**: How much a student of a **Course** needs a **Calculator Skills** lesson: **Need to know** (the simplest, most general workflow, enough for everything the course can ask), **Nice to know** (a neater or quicker route to something a need-to-know workflow already does) or **Advanced** (saves time or deepens understanding; a student can get by without it). The same lesson can sit at different levels in different courses.
+_Avoid_: “level” alone, which also means SL/HL and a **Practice level**; “difficulty”, since a level says how much the lesson is needed, not how hard it is.
+
+**Watch**: The worked problem in a **Calculator Skills** lesson. It states what to find, shows the handheld method and interprets the result.
+
+**Matched practice case**: A distinct original **Try** problem that exercises the same mathematical decision, calculator workflow and interpretation as **Watch**, at the relevant **Course** level.
 
 **Watch player**: The shared **Watch** surface and its controls. A lesson supplies a worked example, chapters, and key presses, not a new player. The same player can also open from eligible **Practice**.
 
@@ -54,3 +64,46 @@ _Avoid_: “Scratchpad” or “full emulator” for the lessons.
 **Try**: The independent exercise in a **Calculator Skills** lesson.
 
 **Scratchpad**: The blank calculator a student operates themselves. It is neither worked help nor the **Try** exercise from a **Calculator Skills** lesson.
+
+## Explainers Alpha
+
+**Explainer**: A course-filtered syllabus lesson built from a sequence of timed teaching beats: concept, worked example, independent attempt, explicit solution reveal and, when useful, a calculator check. It is separate from Practice and the Calculator Skills device lessons.
+
+**Teaching beat**: An individually identifiable scene whose board work, exact caption/voice line and viewing hold stay separate. Audio is optional until the supplied takes are measured and checked.
+
+## Question Dissector (Alpha)
+
+**Question Dissector**: The section where a student takes a question apart without solving it: what it is about, and where to start. Questions are **Exam questions** or **Generated exercises**, always labelled as one or the other. It never shows working, a substituted formula, an answer or the markscheme. See the [need and scope](docs/question-dissector.md).
+_Avoid_: “hints”, “worked answer” or “solver” for anything in this section.
+
+**Recognition**: Naming what a question assesses from its wording and figures alone, before any mathematics is done. The answer is checked against the reviewed tags: per **Question part** for an **Exam question**, per exercise for a **Generated exercise**.
+
+**Recognition depth**: How far the student drills down on one question, always starting from the top: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. Depth 3 asks the topic, then the statement, then the skill. The student chooses it; it is not earned, is not recorded, and is not a **Practice level**.
+_Avoid_: “level” on its own for a recognition depth.
+
+**Recognition credit**: What a correctly recognised **Question part** adds to its **Syllabus statement**'s mastery rank in **Practice**. It counts only below rank 3 and is never an attempt; above that only marked answers in Practice move the rank. A statement at rank 3 or above loses its topic and statement steps in the **Question Dissector**.
+_Avoid_: “exp” or “points” in student-facing text.
+
+**Walk-through**: The default way through the **Question Dissector**: one question per **Question part**, in printed order, at the student's level (statement, then skill or **Start-point**). Not a worked solution.
+
+**Quick-fire**: Recognition depths 1–2. The topic, and at depth 2 then the statement, of a question's opening.
+
+**Dissection**: Recognition depths 3–4. The **Question parts** of one **Exam question**, in printed order, including parts that assess more than one skill: every part, or only each **Big part** when the student chooses that; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.
+
+**Student wording**: The short classroom title a **Syllabus statement** or skill is offered under in the Question Dissector, such as "Compound interest and depreciation". It does not replace the syllabus title, which is shown with the answer and used everywhere else.
+_Avoid_: “plain title” or “simplified syllabus”; nothing in the syllabus is changed.
+
+**Big part**: A **Question part** worth 4 marks or more. A **Dissection** asks each one for its **Plan**, and can be limited to big parts.
+
+**Signal words**: Wording printed in an **Exam question** that tells the student something before any mathematics is done: tied to a skill ("given that" for conditional probability) or a command term ("hence", "exact"). Found in the **Question text**; the Question Dissector quotes them and asks what they mean.
+
+**Question text**: The words of an **Exam question** read from its images by OCR, split into the opening and each **Question part**. It is used to find wording, and on a question's archive page its readable lines lie invisibly over the image so the words can be selected, copied and read aloud. The image is always what the student sees.
+_Avoid_: “transcript”; nobody has proofread it.
+
+**Plan**: What a **Big part** needs done, in order, in words: its method line from the reviewed tags. It names the moves and stops before any of them is carried out.
+_Avoid_: “hint”, “first step” or “solution outline”; a plan has no working and no answer.
+
+**Start-point**: The rule or formula a part calls for, together with what the part must give for that rule to fit (two sides and the included angle, so the cosine rule). It stops before any value is substituted. Where the part's markscheme has been read, the rules it accepts as a start decide the answer, and its first credited step is shown in words after the student answers.
+_Avoid_: “first step”, which suggests a line of working.
+
+**Learned selection**: The **Syllabus codes** a student has ticked in the Question Dissector as covered so far. A question is used only if everything it is tagged with is inside the selection. It is separate from the **Practice scope**, which is what the student is studying now.

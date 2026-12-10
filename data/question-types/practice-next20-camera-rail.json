@@ -1,0 +1,58 @@
+{
+  "about": "Original AA SL cosine-rule and inverse-domain practice for a finite rail.",
+  "types": [
+    {
+      "id": "t3-next20-camera-rail",
+      "name": "Camera Rail: distance and inverse branches",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "3.2",
+        "2.6",
+        "2.2"
+      ],
+      "skills": [
+        "SL3.2.cosine-rule-side",
+        "SL2.6.vertex",
+        "SL2.2.inverse-undo",
+        "SL2.2.domain"
+      ],
+      "unknowns": [
+        {
+          "id": "measure-from-camera-position",
+          "asked": "Calculate camera distance using a plan",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-the-closest-position",
+          "asked": "Find and interpret the minimum of the distance model",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "select-an-inverse-branch",
+          "asked": "Check inverse solutions against a rail boundary",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+/* Outside the fixed player/canvas: no reflow of timed working or controls. */
+#exp-practice{
+  display:grid;gap:var(--s2);padding:var(--s2) var(--s3);margin-top:var(--s2);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+}
+#exp-practice p{font-weight:700}
+.exp-practice-links{display:flex;align-items:center;gap:var(--s2) var(--s3);flex-wrap:wrap}
+.exp-practice-links .btn{min-height:44px;max-width:100%;white-space:normal;text-align:start}
+.exp-practice-context{min-width:0;color:var(--muted);font-size:var(--fs-sm);overflow-wrap:anywhere}
+#exp-practice-top{display:flex;gap:var(--s2) var(--s4);flex-wrap:wrap}
+#exp-practice-top a{display:inline-flex;min-height:44px;align-items:center;font-size:var(--fs-sm)}
+#exp-practice-top a:focus-visible,#exp-practice-top a:hover{text-decoration:underline}
+
+/* The end slate replaces only the board after the closing reading hold. */
+#exp-stage.exp-stage-ended{visibility:hidden}
+#exp-practice-end{
+  position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:clamp(10px,2vw,24px);
+}
+.exp-practice-end-card{
+  display:grid;gap:8px;width:min(100%,490px);background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(10px,2vw,22px);
+}
+.exp-board .exp-practice-end-card h3{
+  font:750 clamp(1.05rem,3vw,1.4rem)/1.15 var(--ui);
+  letter-spacing:-.02em;margin:0;
+}
+.exp-practice-end-links .btn{flex:1 1 11rem;min-width:0;overflow-wrap:anywhere}
+.exp-practice-end-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+#exp-practice-end .exp-practice-end-actions>*{display:inline-flex;align-items:center;min-height:44px}
+#exp-practice-end .exp-practice-end-actions .link{font-size:var(--fs-sm)}
+#exp-practice-end .exp-practice-end-actions button{padding-inline:13px}
+@media(max-height:360px) and (orientation:landscape){
+  .exp-practice-end-card{gap:5px;padding:8px 11px}
+}
+/* Keep both choices and Replay above the fixed mobile bar on the smallest
+   portrait screens, even when the learner has not scrolled the page. */
+@media(max-width:360px) and (max-height:650px) and (orientation:portrait){
+  #exp-player:not(:fullscreen):not(.watch-fullscreen-fallback) #exp-practice-end{
+    place-items:start center;padding:6px 8px;
+  }
+  #exp-player:not(:fullscreen):not(.watch-fullscreen-fallback) .exp-practice-end-card{
+    grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading actions" "links links";
+    gap:4px 8px;padding:5px 8px;
+  }
+  #exp-player:not(:fullscreen):not(.watch-fullscreen-fallback) .exp-practice-end-card h3{
+    grid-area:heading;align-self:center;
+  }
+  #exp-player:not(:fullscreen):not(.watch-fullscreen-fallback) .exp-practice-end-links{
+    grid-area:links;gap:4px;align-items:stretch;
+  }
+  #exp-player:not(:fullscreen):not(.watch-fullscreen-fallback) [data-choices=multiple] .exp-practice-end-links{
+    display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  }
+  #exp-player:not(:fullscreen):not(.watch-fullscreen-fallback) .exp-practice-end-links a{
+    font-size:12px;line-height:1.16;padding:5px 6px;
+  }
+  #exp-player:not(:fullscreen):not(.watch-fullscreen-fallback) .exp-practice-end-actions{grid-area:actions}
+  #exp-player:not(:fullscreen):not(.watch-fullscreen-fallback) .exp-practice-end-actions .link{display:none}
+}

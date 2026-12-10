@@ -91,6 +91,26 @@ function bestTree(n, edges, w, T) {
   return best;
 }
 
+function verifyTspBounds(q, T) {
+    const D = readTable(q, T), n = D.length;
+    T.require(new Set(D.flatMap((r, i) => r.filter((_, j) => j > i))).size === (n * (n - 1)) / 2, "all the distances are different, so the nearest neighbour is never tied");
+    T.require(D.every((row, i) => row.every((v, j) =>
+      v === D[j][i] && D.every((_, k) => v <= D[i][k] + D[k][j]))),
+      "the table gives symmetric least distances, never shortened by an intermediate stop");
+    let at = 0, upper = 0; const left = new Set([...Array(n).keys()].slice(1));
+    while (left.size) { let nxt = null; for (const j of left) if (nxt === null || D[at][j] < D[at][nxt]) nxt = j; upper += D[at][nxt]; left.delete(nxt); at = nxt; }
+    upper += D[at][0];
+    const edges = [], w = [];
+    for (let i = 1; i < n; i++) for (let j = i + 1; j < n; j++) { edges.push([i - 1, j - 1]); w.push(D[i][j]); }
+    const mst = bestTree(n - 1, edges, w, T).total, two = D[0].slice(1).sort((a, b) => a - b), lower = mst + two[0] + two[1];
+    // the true shortest tour, by trying every order, must lie between the bounds
+    let opt = Infinity;
+    const perm = (rest, route, len) => { if (!rest.length) { opt = Math.min(opt, len + D[route[route.length - 1]][0]); return; } rest.forEach((v, i) => perm(rest.filter((_, k) => k !== i), [...route, v], len + D[route[route.length - 1]][v])); };
+    perm([...Array(n).keys()].slice(1), [0], 0);
+    T.require(lower <= opt && opt <= upper, "lower bound <= shortest tour <= upper bound");
+    return { upper, mst, lower, opt };
+}
+
 export default {
   // ---------------- 1.9 ----------------
   "t1-ai-log-laws/combine/equation": (q, T) => { const { a, b, c } = q.params; return { a: ap(T, Math.exp(Math.log(a) + Math.log(b) - Math.log(c))) }; },
@@ -510,6 +530,30 @@ export default {
     return { a: ap(T, 1 / g.nb[x].length), b: ap(T, p3), c: T.approx(v[z], 1e-7) };
   },
   // ---------------- 3.16 ----------------
+  "t3-ai-graph-algorithms/add-one-edge-route-tests/diagram": (q,T) => {
+    const g=readNet(q,T), n=g.n;
+    // Search all possible tours and closed trails directly, including the edge added.
+    const hasHam=(edges)=>{
+      const next=Array.from({length:n},()=>[]);
+      for(const [a,b] of edges){next[a].push(b);next[b].push(a);}
+      const visit=(v,used)=>used===(1<<n)-1?next[v].includes(0):next[v].some(w=>!(used&(1<<w))&&visit(w,used|(1<<w)));
+      return visit(0,1);
+    };
+    const euler=(start,v,mask,closed)=>mask===(1<<g.edges.length)-1
+      ? (!closed || v===start)
+      : g.edges.some(([a,b],i)=>!(mask&(1<<i))&&(a===v||b===v)&&euler(start,a===v?b:a,mask|(1<<i),closed));
+    const circuit=euler(0,0,0,true);
+    const trail=circuit||g.nb.some((_,i)=>euler(i,i,0,false));
+    T.require(trail&&!hasHam(g.edges),"the original diagram has an Eulerian route but no Hamiltonian cycle");
+    const [x,y]=q.params.chosen;
+    T.require(x!==y&&!g.nb[x].includes(y),"the proposed edge does not already exist");
+    const more=[...g.edges,q.params.chosen], degree=Array(n).fill(0);
+    for(const [a,b] of more){degree[a]++;degree[b]++;}
+    let choices=0;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)
+      if(!g.nb[i].includes(j)&&hasHam([...g.edges,[i,j]]))choices++;
+    return {a:T.option(circuit?"euler-only":"trail-only"),b:degree.filter(d=>d%2).length,c:T.option(hasHam(more)?"yes":"no"),d:choices};
+  },
   "t3-ai-graph-algorithms/eulerian/diagram": (q, T) => {
     const g = readNet(q, T), m = g.edges.length;
     // search for a walk that uses every edge exactly once
@@ -537,23 +581,43 @@ export default {
     const extra = Math.min(...pairings.map((pr) => T.sum(pr, ([a, b]) => shortest(a, b))));
     return { a: total, b: odd.length, c: total + extra };
   },
+  "t3-ai-graph-algorithms/chinese-postman-new-road/diagram": (q, T) => {
+    const { edges, length } = q.params;
+    const updated = [...edges, [0, 2, length]];
+    // Search all (station, traversed edge set) states in increasing time, not odd-pair shortest paths.
+    const closed = network => {
+      const bound = 2 * network.reduce((s, edge) => s + edge[2], 0);
+      const all = (1 << network.length) - 1, stride = all + 1;
+      const best = new Int32Array(6 * stride).fill(bound + 1);
+      const bins = Array.from({ length: bound + 1 }, () => []);
+      const neighbours = Array.from({ length: 6 }, () => []);
+      network.forEach(([a, b, w], i) => {const mark=1<<i;neighbours[a].push([b,w,mark]);neighbours[b].push([a,w,mark]);});
+      best[0]=0;bins[0].push(0);
+      for(let time=0;time<=bound;time++)for(const state of bins[time]){
+        if(best[state]!==time)continue;
+        if(state===all)return time;
+        const at=Math.floor(state/stride),mask=state%stride;
+        for(const [to,w,mark] of neighbours[at]){
+          const next=to*stride+(mask|mark),arrival=time+w;
+          if(arrival<best[next]&&arrival<=bound){best[next]=arrival;bins[arrival].push(next);}
+        }
+      }
+      throw Error("The doubled network should provide a closed route.");
+    };
+    const degree = Array(6).fill(0);
+    updated.forEach(([a,b])=>{degree[a]++;degree[b]++;});
+    const odd = degree.flatMap((d,i)=>d%2?String.fromCharCode(65+i):[]).join("");
+    const before=closed(edges),after=closed(updated);
+    T.require(before!==after, "the route-change case is decisive");
+    return { a:before, b:T.option(odd), c:after };
+  },
   "t3-ai-graph-algorithms/tsp-bounds/table": (q, T) => {
-    const D = readTable(q, T), n = D.length;
-    T.require(new Set(D.flatMap((r, i) => r.filter((_, j) => j > i))).size === (n * (n - 1)) / 2, "all the distances are different, so the nearest neighbour is never tied");
-    T.require(D.every((row, i) => row.every((v, j) =>
-      v === D[j][i] && D.every((_, k) => v <= D[i][k] + D[k][j]))),
-      "the table gives symmetric least distances, never shortened by an intermediate stop");
-    let at = 0, upper = 0; const left = new Set([...Array(n).keys()].slice(1));
-    while (left.size) { let nxt = null; for (const j of left) if (nxt === null || D[at][j] < D[at][nxt]) nxt = j; upper += D[at][nxt]; left.delete(nxt); at = nxt; }
-    upper += D[at][0];
-    const edges = [], w = [];
-    for (let i = 1; i < n; i++) for (let j = i + 1; j < n; j++) { edges.push([i - 1, j - 1]); w.push(D[i][j]); }
-    const mst = bestTree(n - 1, edges, w, T).total, two = D[0].slice(1).sort((a, b) => a - b), lower = mst + two[0] + two[1];
-    // the true shortest tour, by trying every order, must lie between the bounds
-    let opt = Infinity;
-    const perm = (rest, route, len) => { if (!rest.length) { opt = Math.min(opt, len + D[route[route.length - 1]][0]); return; } rest.forEach((v, i) => perm(rest.filter((_, k) => k !== i), [...route, v], len + D[route[route.length - 1]][v])); };
-    perm([...Array(n).keys()].slice(1), [0], 0);
-    T.require(lower <= opt && opt <= upper, "lower bound <= shortest tour <= upper bound");
+    const { upper, mst, lower } = verifyTspBounds(q, T);
     return { a: upper, b: mst, c: lower };
+  },
+  "t3-ai-graph-algorithms/tsp-bound-inference/table": (q, T) => {
+    const { upper, lower, opt } = verifyTspBounds(q, T);
+    T.require(lower !== upper || opt === upper, "matching bounds pin the actual optimum");
+    return { a: upper, b: lower, c: T.option(lower === upper ? "proved" : "undecided") };
   },
 };

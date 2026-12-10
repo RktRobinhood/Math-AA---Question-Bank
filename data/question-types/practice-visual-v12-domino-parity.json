@@ -1,0 +1,70 @@
+{
+  "about": "Visual Practice V12: original checkerboard and domino proof puzzles.",
+  "types": [
+    {
+      "id": "t1-v12-domino-parity",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Domino board: parity and forced moves",
+      "syllabus": [
+        "1.6"
+      ],
+      "skills": [
+        "SL1.6.integer-proof",
+        "SL1.6.conditional-proof"
+      ],
+      "unknowns": [
+        {
+          "id": "count-the-two-dot-classes",
+          "asked": "Count both kinds of playable dots",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "track-the-domino-invariant",
+          "asked": "Track what one domino removes",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "prove-the-unequal-board-impossible",
+          "asked": "Prove an unequal board cannot be covered",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-the-corner-decisions",
+          "asked": "Count coverings from two possible corner decisions",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "refute-balance-then-repair",
+          "asked": "Find a forced-cell counterexample and compare two repairs",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

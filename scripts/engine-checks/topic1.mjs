@@ -68,6 +68,11 @@ export default {
     while (sInf - geomSum(u1, r, n) >= eps) n++;
     const gap = sInf - geomSum(u1, r, n);
     T.require(Math.abs(gap - eps) > 1e-9 && Math.abs(sInf - geomSum(u1, r, n - 1) - eps) > 1e-9, "the answer does not sit on the boundary");
+    const previous = sInf - geomSum(u1, r, n - 1), work = q.parts[1].working.join(" ");
+    const shown = (k) => Number(work.match(new RegExp("S_\\{" + k + "\\}\\\\approx ([0-9.]+)"))?.[1]);
+    T.require(work.includes("gets smaller with each term"), "explain why checking adjacent terms proves least n");
+    T.require(shown(n - 1) > eps && shown(n) < eps, "show both adjacent gaps on the correct side of the strict threshold");
+    T.require(Math.abs(shown(n - 1) - previous) < 0.006 * previous && Math.abs(shown(n) - gap) < 0.006 * gap, "displayed gaps match independently summed partial sums");
     return { a: T.approx(sInf, 1e-6), b: n };
   },
   "t1-sum-to-infinity/r-from-u2-both/equation": (q, T) => {
@@ -195,6 +200,9 @@ export default {
     const { a, b, n } = q.params;
     let s = 0;
     for (let r = 1; r <= n; r++) s += a * Math.pow(b, r);
+    T.require(q.stem.includes("\\sum_{k=1}") && q.stem.includes("^{k}") && !q.stem.includes("^{r}"), "keep the sigma counter distinct from the common ratio");
+    T.require(q.parts[0].working.some((line) => line.includes("$k = 1$")), "substitute the actual counter to find the first term");
+    T.require(q.parts[1].working.some((line) => line.includes("\\dfrac{u_{2}}{u_{1}}") && line.includes("$r") && line.includes("= " + b + "$")), "derive the common ratio from consecutive terms");
     return { a: a * b, b: (a * b * b) / (a * b), c: s };
   },
   "t1-geometric-in-context/rebound-height/words": (q, T) => {
@@ -295,9 +303,13 @@ export default {
     return { a: Math.pow(base, -p / d), b: Math.pow(A / B, -p2 / d2) };
   },
   "t1-log-laws/value-hidden/equation": (q, T) => {
-    const { b, m1, m2, top, Q } = q.params, L = (x) => Math.log(x) / Math.log(b);
-    T.require(![m1, m2, top, Q].some((x) => T.close(L(x), Math.round(L(x)))), "no single logarithm is a whole number");
-    return { a: L(m1) + L(m2), b: L(top) - L(Q) };
+    const shown = [...q.stem.matchAll(/\\log_\{(\d+)\} (\d+)/g)].map(m => [Number(m[1]), Number(m[2])]);
+    T.require(shown.length === 4 && shown.every(([b, x]) => b === shown[0][0] && x >= 2 && x <= 1000), "four small visible logarithms with a common base");
+    const b = shown[0][0], [m1, m2, top, Q] = shown.map(x => x[1]), L = x => Math.log(x) / Math.log(b);
+    T.require(![m1, m2, top, Q].some(x => T.close(L(x), Math.round(L(x)))), "no single logarithm is a whole number");
+    const product = L(m1 * m2), quotient = L(top / Q);
+    T.require([product, quotient].every(x => T.close(x, Math.round(x)) && Math.round(x) >= 1 && Math.round(x) <= 3), "both combined logs are small positive integers");
+    return { a: product, b: quotient };
   },
   "t1-log-laws/cob-common-base/equation": (q, T) => {
     const { base, arg } = q.params, v = Math.log(arg) / Math.log(base);
@@ -342,13 +354,24 @@ export default {
     return { a: T.approx(u1, 1e-6), b: T.approx(u1 * r * r, 1e-6) };
   },
   "t1-sum-to-infinity/recurring-decimal/words": (q, T) => {
-    const { blk } = q.params;
-    let value = 0;
-    for (let i = 1; i <= 9; i++) value += blk / Math.pow(100, i);
+    const m = q.stem.match(/\$0\.(\d+)\\ldots\$.*?\$0\.(\d+) \+ 0\.(\d+) \+ 0\.(\d+(?:\\,\d+)*) \+ \\ldots\$/);
+    T.require(Boolean(m), "the decimal and three displayed series terms can be read");
+    if (!m) throw new Error("Recurring decimal display not found");
+    const [, repeated, first, second, printedThird] = m; const third = printedThird.replaceAll("\\,", "");
+    const k = first.length, zeros = "0".repeat(k), scale = 10 ** k;
+    T.require(k >= 1 && k <= 3 && repeated === first.repeat(2), "the shown period matches the shown first term");
+    T.require(second === zeros + first && third === zeros + zeros + first, "each displayed term shifts by a full period");
+    T.require(Number(first) > 0 && Number(first) < scale - 1 && !/^([0-9])\1+$/.test(first), "the shown period is minimal and excludes zero and recurring nine");
+    T.require(q.params.k === k && q.params.blk === Number(first), "the shown period agrees with the parameters");
+    const value = Number("0." + first.repeat(Math.ceil(24 / k)));
     let hit = null;
-    for (let d = 1; d <= 99 && !hit; d++) { const n = Math.round(value * d); if (Math.abs(n / d - value) < 1e-12) hit = [n, d]; }
-    T.require(hit !== null && Math.floor(blk / 10) !== blk % 10, "the block is not one digit repeated");
-    return { a: (blk / 10000) / (blk / 100), b: hit[0], c: hit[1] };
+    for (let d = 1; d < scale && !hit; d++) {
+      const n = Math.round(value * d);
+      if (Math.abs(n / d - value) < 1e-12) hit = [n, d];
+    }
+    T.require(hit !== null, "the decimal has a reduced fraction within the period bound");
+    if (!hit) throw new Error("Recurring decimal fraction not found");
+    return { a: Number("0." + second) / Number("0." + first), b: hit[0], c: hit[1] };
   },
   "t1-sum-to-infinity/x-interval/equation": (q, T) => {
     const { A, k, c, x0 } = q.params, r = T.roots((x) => Math.abs(k * x + c) - 1, -20, 20, 4000);

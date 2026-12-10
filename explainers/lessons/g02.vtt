@@ -1,0 +1,141 @@
+WEBVTT
+
+G02-01-1
+00:00:00.000 --> 00:00:04.425
+A triangle gives us three sides and three angles, but usually only
+
+G02-01-2
+00:00:04.425 --> 00:00:08.850
+a few of them are known. The trick is not to memorize
+
+G02-01-3
+00:00:08.850 --> 00:00:13.275
+every equation at once. It is to recognize the information pattern. Opposite
+
+G02-01-4
+00:00:13.275 --> 00:00:17.700
+pairs, included angles and right angles tell us which rule is useful.
+
+G02-02-1
+00:00:27.500 --> 00:00:32.300
+For a right triangle, sine is opposite over hypotenuse, cosine adjacent over
+
+G02-02-2
+00:00:32.300 --> 00:00:37.100
+hypotenuse, tangent opposite over adjacent. Pythagoras connects the side lengths. For a
+
+G02-02-3
+00:00:37.100 --> 00:00:41.900
+non-right triangle with a known opposite side-angle pair, use the sine rule.
+
+G02-02-4
+00:00:41.900 --> 00:00:46.700
+When you know three sides or two sides and their included angle,
+
+G02-02-5
+00:00:46.700 --> 00:00:51.500
+use cosine rule. Area can be half base times perpendicular height, or
+
+G02-02-6
+00:00:51.500 --> 00:00:56.300
+half a b sine of their included angle.
+
+G02-03-1
+00:01:04.900 --> 00:01:09.871
+In triangle ABC, AB is nine, AC is twelve, and angle ABC
+
+G02-03-2
+00:01:09.871 --> 00:01:14.843
+is fifty-two degrees. Find angle ACB using the sine rule. The side
+
+G02-03-3
+00:01:14.843 --> 00:01:19.814
+opposite B is AC, twelve; the side opposite C is AB, nine.
+
+G02-03-4
+00:01:19.814 --> 00:01:24.786
+So sine C equals nine sine fifty-two divided by twelve. In degree
+
+G02-03-5
+00:01:24.786 --> 00:01:29.757
+mode this gives C about thirty-six point two degrees. We need to
+
+G02-03-6
+00:01:29.757 --> 00:01:34.729
+check the geometry of the triangle, and the smaller side is opposite
+
+G02-03-7
+00:01:34.729 --> 00:01:39.700
+the smaller angle.
+
+G02-04-1
+00:01:45.700 --> 00:01:50.025
+Triangle PQR has sides PQ seven, QR ten and PR thirteen. Find
+
+G02-04-2
+00:01:50.025 --> 00:01:54.350
+the largest angle and the area. Start by deciding which vertex is
+
+G02-04-3
+00:01:54.350 --> 00:01:58.675
+opposite the longest side. You cannot use sine rule immediately because no
+
+G02-04-4
+00:01:58.675 --> 00:02:03.000
+angle is given.
+
+G02-06-1
+00:02:54.200 --> 00:02:59.183
+Angle Q is opposite thirteen. Cosine Q equals seven squared plus ten
+
+G02-06-2
+00:02:59.183 --> 00:03:04.167
+squared minus thirteen squared, divided by twice seven times ten. That simplifies
+
+G02-06-3
+00:03:04.167 --> 00:03:09.150
+to negative one seventh, so Q is about ninety-eight point two degrees.
+
+G02-06-4
+00:03:09.150 --> 00:03:14.133
+For area, half times seven times ten times sine Q gives about
+
+G02-06-5
+00:03:14.133 --> 00:03:19.117
+thirty-four point six square centimetres. Use the unrounded angle in the calculator,
+
+G02-06-6
+00:03:19.117 --> 00:03:24.100
+or use the exact cosine to find sine.
+
+G02-07-1
+00:03:29.900 --> 00:03:33.900
+Set angle mode to degrees. Enter inverse cosine of negative one divided
+
+G02-07-2
+00:03:33.900 --> 00:03:37.900
+by seven. Store the result or use Ans in thirty-five times sine
+
+G02-07-3
+00:03:37.900 --> 00:03:41.900
+of Ans. If the calculator is in radians, the angle number will
+
+G02-07-4
+00:03:41.900 --> 00:03:45.900
+look very different. Label the degree symbol and square units in your
+
+G02-07-5
+00:03:45.900 --> 00:03:49.900
+written answer.
+
+G02-08-1
+00:03:53.400 --> 00:03:58.333
+Look at what is given before you choose a rule. Opposite pairs
+
+G02-08-2
+00:03:58.333 --> 00:04:03.267
+suggest sine rule. Included angles or three sides suggest cosine rule. For
+
+G02-08-3
+00:04:03.267 --> 00:04:08.200
+area, the angle must sit between the two sides being multiplied.

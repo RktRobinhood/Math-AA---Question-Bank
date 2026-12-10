@@ -1,0 +1,109 @@
+WEBVTT
+
+N20-01-1
+00:00:00.000 --> 00:00:04.600
+At two shops, the same shopping list can cost two different totals.
+
+N20-01-2
+00:00:04.600 --> 00:00:09.200
+Put the prices in rows, one row per shop. Put the quantities
+
+N20-01-3
+00:00:09.200 --> 00:00:13.800
+in a column, in the same item order. One row times that
+
+N20-01-4
+00:00:13.800 --> 00:00:18.400
+column gives one shop’s total. Match the labels before you multiply.
+
+N20-02-1
+00:00:25.700 --> 00:00:30.020
+The number of columns in the first matrix must match the rows
+
+N20-02-2
+00:00:30.020 --> 00:00:34.340
+in the second. An inverse undoes matrix multiplication the way a reciprocal
+
+N20-02-3
+00:00:34.340 --> 00:00:38.660
+undoes multiplying by a number. For a two-by-two matrix with entries a,
+
+N20-02-4
+00:00:38.660 --> 00:00:42.980
+b, c, d, the determinant is a d minus b c. If
+
+N20-02-5
+00:00:42.980 --> 00:00:47.300
+it is zero, there is no inverse.
+
+N20-03-1
+00:00:59.500 --> 00:01:04.525
+For this matrix, four minus three gives determinant one. Swap the diagonal
+
+N20-03-2
+00:01:04.525 --> 00:01:09.550
+entries, which here are both two. Negate the off-diagonal entries. Divide every
+
+N20-03-3
+00:01:09.550 --> 00:01:14.575
+entry by the determinant. Check by multiplying the two matrices: the identity
+
+N20-03-4
+00:01:14.575 --> 00:01:19.600
+has ones on its diagonal and zeros elsewhere.
+
+N20-04-1
+00:01:24.500 --> 00:01:28.967
+Use the inverse you just found to solve A x equals the
+
+N20-04-2
+00:01:28.967 --> 00:01:33.433
+column seven, eleven. Which side does the inverse go on? Once you
+
+N20-04-3
+00:01:33.433 --> 00:01:37.900
+have the two entries, check that they satisfy both original equations.
+
+N20-06-1
+00:02:16.400 --> 00:02:21.300
+The first row gives twice seven minus eleven, which is three. The
+
+N20-06-2
+00:02:21.300 --> 00:02:26.200
+second row gives negative three times seven plus twice eleven, which is
+
+N20-06-3
+00:02:26.200 --> 00:02:31.100
+one. Check with the original equations: two times three plus one is
+
+N20-06-4
+00:02:31.100 --> 00:02:36.000
+seven. Three times three plus two times one is eleven. Both agree.
+
+N20-07-1
+00:02:43.600 --> 00:02:48.660
+Enter the two-by-two coefficient matrix and store it as a. Enter the
+
+N20-07-2
+00:02:48.660 --> 00:02:53.720
+constants as a two-by-one column stored as b. Type a to the
+
+N20-07-3
+00:02:53.720 --> 00:02:58.780
+power negative one, move out of the exponent, and multiply by b.
+
+N20-07-4
+00:02:58.780 --> 00:03:03.840
+The result is a two-by-one column: three, one. If you see a
+
+N20-07-5
+00:03:03.840 --> 00:03:08.900
+dimension error, check the shapes and the order before you retype anything.
+
+N20-08-1
+00:03:12.400 --> 00:03:16.050
+Check the order and dimensions. Before you use an inverse, make sure
+
+N20-08-2
+00:03:16.050 --> 00:03:19.700
+the determinant is not zero.

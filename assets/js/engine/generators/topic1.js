@@ -98,7 +98,10 @@
         P("Find the sum to infinity, $S_{\\infty}$.", 2, ans.frac(sInf.n, sInf.d), [`$S_{\\infty} = \\dfrac{u_{1}}{1 - r} = ${u1} \\div ${frac(rd - rn, rd)} = ${rat.tex(sInf)}$`]),
         P(`Find the least value of $n$ for which $S_{\\infty} - S_{n} < ${num(eps)}$.`, 4, ans.int(n), [
           `$S_{\\infty} - S_{n} = S_{\\infty} \\times r^{n} = ${rat.tex(sInf)} \\times \\left(${frac(rn, rd)}\\right)^{n}$`,
-          `Solve $${rat.tex(sInf)} \\times \\left(${frac(rn, rd)}\\right)^{n} = ${num(eps)}$ on a calculator: $n = ${sf(raw)}$`, `$n$ is a whole number, so the least value is $n = ${n}$.`])] };
+          "Since $0 < r < 1$, the gap gets smaller with each term. Use a calculator table to compare the gaps on either side of the target.",
+          `$S_{\\infty} - S_{${n - 1}}\\approx ${sf(rat.num(sInf) * Math.pow(r, n - 1))}$, still above $${num(eps)}$.`,
+          `$S_{\\infty} - S_{${n}}\\approx ${sf(rat.num(sInf) * Math.pow(r, n))}$, below $${num(eps)}$.`,
+          `So the least value is $n = ${n}$.`])] };
     } });
   reg({ ...SI, unknown: "r-from-u2-both", levels: [3], skills: ["SL1.8.sum-to-infinity", "SL1.3.find-r-u1"], title: "Ratio from two terms, then the sum to infinity", source: "geo-infinite-from-terms",
     build({ rng }) {
@@ -355,7 +358,7 @@
   reg({ ...GS, unknown: "term-from-u1-r", representation: "graph", format: "graph", levels: [1], skills: ["SL1.3.nth-term"], title: "Pick the graph of a geometric sequence",
     build({ rng }) {
       const T = rng.pick([16, 12, 8]), kind = rng.pick(["decay", "growth", "alternating", "swinging"]), K = GKIND[kind], ys = K.ys(T);
-      const dots = (v) => ({ x: [0, 6], y: [-10, 18], xStep: 1, yStep: 2, points: v.map((y, i) => ({ x: i + 1, y })), xLabel: "n", yLabel: "u", alt: "Five marked points, one for each of the first five terms" });
+      const dots = (v) => ({ x: [0, 6], y: [-10, 18], xStep: 1, yStep: 2, points: v.map((y, i) => ({ x: i + 1, y })), xLabel: "n", yLabel: "u", alt: `First five term values in order: ${v.join(", ")}.` });
       const wrongs = rng.shuffle(Object.keys(GKIND).filter((x) => x !== kind)).map((x) => ({ graph: dots(GKIND[x].ys(T)), value: GKIND[x].ys(T), why: GKIND[x].why }));
       return { params: { u1: ys[0], rn: K.r[0], rd: K.r[1] }, stem: `A geometric sequence has first term $u_{1} = ${frac(ys[0] * 16, 16)}$ and common ratio $r = ${frac(K.r[0], K.r[1])}$. The terms $u_{n}$ are plotted against $n$.`, parts: [
         P("Which graph shows the first five terms of the sequence?", 2, ans.graph(rng, { graph: dots(ys), value: ys }, wrongs), [
@@ -373,10 +376,10 @@
   reg({ ...GS, unknown: "sigma-evaluate", representation: "notation", levels: [3], skills: ["SL1.3.sigma", "SL1.3.sum"], title: "Sigma notation for a geometric series",
     build({ rng }) {
       const b = rng.pick([2, 3, 4]), a = rng.int(1, 5), n = b === 2 ? rng.int(5, 8) : b === 3 ? rng.int(4, 6) : rng.int(3, 5), u1 = a * b, sum = (u1 * (Math.pow(b, n) - 1)) / (b - 1);
-      const term = a === 1 ? `${b}^{r}` : `${a}\\left(${b}^{r}\\right)`;
-      return { params: { a, b, n }, stem: `Consider the series $\\displaystyle\\sum_{r=1}^{${n}} ${term}$.`, parts: [
-        P("Write down the first term of the series.", 1, ans.int(u1), [`When $r = 1$ the term is $${a === 1 ? b : `${a} \\times ${b} = ${u1}`}$.`]),
-        P("Write down the common ratio of the series.", 1, ans.int(b), [`Each term is $${b}$ times the one before, so the common ratio is $${b}$.`]),
+      const term = a === 1 ? `${b}^{k}` : `${a}\\left(${b}^{k}\\right)`;
+      return { params: { a, b, n }, stem: `Consider the series $\\displaystyle\\sum_{k=1}^{${n}} ${term}$.`, parts: [
+        P("Write down the first term of the series.", 1, ans.int(u1), [`When $k = 1$ the term is $${a === 1 ? b : `${a} \\times ${b} = ${u1}`}$.`]),
+        P("Write down the common ratio of the series.", 1, ans.int(b), [`Divide the second term by the first: $r = \\dfrac{u_{2}}{u_{1}} = \\dfrac{${u1 * b}}{${u1}} = ${b}$.`]),
         P("Find the sum of the series.", 3, ans.int(sum), [`There are $${n}$ terms, so the sum is $S_{${n}} = \\dfrac{u_{1}\\left(r^{n} - 1\\right)}{r - 1} = \\dfrac{${u1}\\left(${b}^{${n}} - 1\\right)}{${b} - 1}$`,
           b === 2 ? `$S_{${n}} = ${u1} \\times ${num(Math.pow(b, n) - 1)}$` : `$S_{${n}} = \\dfrac{${u1} \\times ${num(Math.pow(b, n) - 1)}}{${b - 1}}$`, `$S_{${n}} = ${num(sum)}$`])] };
     } });
@@ -596,12 +599,21 @@
   const LL = { type: "t1-log-laws", syllabus: ["1.7"], representation: "equation", format: "value" };
   reg({ ...LL, unknown: "value-hidden", levels: [2], skills: ["SL1.7.log-laws"], title: "Add and subtract logarithms to get a whole number",
     build({ rng }) {
-      const [b, m1, m2, k] = rng.pick([[6, 4, 9, 2], [6, 12, 3, 2], [6, 8, 27, 3], [10, 4, 25, 2], [10, 20, 5, 2], [10, 8, 125, 3], [10, 40, 25, 3], [12, 3, 48, 2], [12, 9, 16, 2], [15, 9, 25, 2], [6, 2, 18, 2], [6, 54, 4, 3], [15, 3, 75, 2], [10, 2, 50, 2]]);
-      let Q, j;
-      do { Q = rng.pick([2, 3, 4, 5, 7]); j = rng.int(1, 3); } while (Math.pow(b, j) * Q > 1000 || Q === m1 || Q === m2 || (j === 1 && b * b * Q <= 1000));
-      const top = Math.pow(b, j) * Q, L = (x) => `\\log_{${b}} ${x}`;
+      // Balance the answers first, then choose small arguments that require each law.
+      const k = rng.int(1, 3), j = rng.int(1, 3);
+      const b = rng.pick([4, 6, 8, 9, 10, 12, 15].filter(base => base ** k <= 1000 && 2 * base ** j <= 1000));
+      const product = b ** k, productPairs = [];
+      const isBasePower = n => [b, b ** 2, b ** 3].includes(n);
+      for (let a = 2; a * a <= product; a++) {
+        const c = product / a;
+        if (Number.isInteger(c) && !isBasePower(a) && !isBasePower(c)) productPairs.push([a, c]);
+      }
+      const [a, c] = rng.pick(productPairs);
+      const [m1, m2] = rng.bool() ? [a, c] : [c, a];
+      const Q = rng.pick([2, 3, 4, 5, 7].filter(n => n * b ** j <= 1000 && !isBasePower(n)));
+      const top = b ** j * Q, L = (x) => `\\log_{${b}} ${x}`;
       return { params: { b, m1, m2, top, Q }, stem: `Consider the expressions $${L(m1)} + ${L(m2)}$ and $${L(top)} - ${L(Q)}$.`, parts: [
-        P("Find the value of the first expression.", 2, ans.int(k), [`$${L(m1)} + ${L(m2)} = \\log_{${b}}(${m1} \\times ${m2}) = ${L(m1 * m2)}$`, `$${m1 * m2} = ${b}^{${k}}$, so the value is $${k}$.`]),
+        P("Find the value of the first expression.", 2, ans.int(k), [`$${L(m1)} + ${L(m2)} = \\log_{${b}}(${m1} \\times ${m2}) = ${L(m1 * m2)}$`, k === 1 ? `$${L(b)} = 1$` : `$${m1 * m2} = ${b}^{${k}}$, so the value is $${k}$.`]),
         P("Find the value of the second expression.", 2, ans.int(j), [`$${L(top)} - ${L(Q)} = \\log_{${b}}\\left(\\dfrac{${top}}{${Q}}\\right) = ${L(Math.pow(b, j))}$`,
           j === 1 ? `$${L(b)} = 1$` : `$${Math.pow(b, j)} = ${b}^{${j}}$, so the value is $${j}$.`])] };
     } });
@@ -691,15 +703,25 @@
   reg({ type: "t1-sum-to-infinity", syllabus: ["1.8"], representation: "words", format: "value", unknown: "recurring-decimal", levels: [3],
     skills: ["SL1.8.applications", "SL1.8.sum-to-infinity"], title: "A recurring decimal as a sum to infinity",
     build({ rng }) {
+      const k = rng.pick([1, 2, 3]), scale = 10 ** k, denom = scale - 1;
       let blk;
-      do { blk = rng.int(12, 98); } while (blk % 11 === 0 || blk % 10 === 0);
-      const s2 = String(blk).padStart(2, "0"), g = gcd2(blk, 99), p = blk / g, q = 99 / g;
-      const work = [`$S_{\\infty} = \\dfrac{u_{1}}{1 - r} = \\dfrac{0.${s2}}{1 - 0.01}$`, `$\\dfrac{0.${s2}}{0.99} = \\dfrac{${blk}}{99}$`];
-      work.push(g === 1 ? `This fraction is already in its lowest terms, so $p = ${p}$.` : `Dividing top and bottom by $${g}$ gives $${frac(p, q)}$, so $p = ${p}$.`);
-      return { params: { blk }, stem: `The recurring decimal $0.${s2}${s2}${s2}\\ldots$ can be written as the infinite geometric series $0.${s2} + 0.00${s2} + 0.0000${s2} + \\ldots$`, parts: [
-        P("Write down the common ratio of the series.", 1, ans.dec(0.01), [`$0.00${s2} \\div 0.${s2} = 0.01$`]),
+      do { blk = rng.int(1, denom - 1); }
+      while ((k === 2 && blk % 11 === 0) || (k === 3 && blk % 111 === 0));
+      const digits = String(blk).padStart(k, "0"), g = gcd2(blk, denom), p = blk / g, q = denom / g;
+      const term = i => {
+        const places = "0".repeat(i * k) + digits;
+        return "0." + (places.length > 6 ? places.match(/.{1,3}/g).join("\\,") : places);
+      };
+      const ratio = "0." + "0".repeat(k - 1) + "1";
+      const work = [
+        `$S_{\\infty} = \\dfrac{u_{1}}{1-r} = \\dfrac{${term(0)}}{1-${ratio}}$`,
+        `Multiplying the numerator and denominator by $${scale}$ gives $\\dfrac{${blk}}{${denom}}$.`
+      ];
+      work.push(g === 1 ? `This fraction is already in lowest terms, so $p=${p}$.` : `Dividing the numerator and denominator by $${g}$ gives $${frac(p,q)}$, so $p=${p}$.`);
+      return { params: { blk, k }, stem: `The recurring decimal $0.${digits.repeat(2)}\\ldots$ can be written as the infinite geometric series $${term(0)} + ${term(1)} + ${term(2)} + \\ldots$.`, parts: [
+        P("Write down the common ratio of the series.", 1, ans.dec(Number(ratio)), [`$${term(1)} \\div ${term(0)} = ${ratio}$`]),
         P("The decimal is equal to the fraction $\\dfrac{p}{q}$, where $p$ and $q$ are positive integers with no common factor. Find the value of $p$.", 2, ans.int(p), work),
-        P("Find the value of $q$.", 2, ans.int(q), [`The fraction in its lowest terms is $${frac(p, q)}$, so $q = ${q}$.`])] };
+        P("Find the value of $q$.", 2, ans.int(q), [`The fraction in lowest terms is $${frac(p,q)}$, so $q=${q}$.`])] };
     } });
   reg({ type: "t1-sum-to-infinity", syllabus: ["1.8"], representation: "equation", format: "value", unknown: "x-interval", levels: [3],
     skills: ["SL1.8.convergence", "SL1.8.sum-to-infinity"], title: "Values of x for which a series converges, and its sum",

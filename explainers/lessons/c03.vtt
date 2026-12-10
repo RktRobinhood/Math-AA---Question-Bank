@@ -1,0 +1,141 @@
+WEBVTT
+
+C03-01-1
+00:00:00.000 --> 00:00:03.520
+A cyclist can crest a hill and head down. They can also
+
+C03-01-2
+00:00:03.520 --> 00:00:07.040
+roll through a brief flat spot and carry on uphill. Both moments
+
+C03-01-3
+00:00:07.040 --> 00:00:10.560
+have zero slope. Look just to the left and just to the
+
+C03-01-4
+00:00:10.560 --> 00:00:14.080
+right. It’s the signs there, not the zero on its own, that
+
+C03-01-5
+00:00:14.080 --> 00:00:17.600
+tell you what happened.
+
+C03-02-1
+00:00:26.500 --> 00:00:30.817
+If the derivative is positive throughout an interval, the function is increasing
+
+C03-02-2
+00:00:30.817 --> 00:00:35.133
+there. If it’s negative, the function is decreasing. An isolated zero can
+
+C03-02-3
+00:00:35.133 --> 00:00:39.450
+sit inside a strictly increasing interval. To build a sign chart, find
+
+C03-02-4
+00:00:39.450 --> 00:00:43.767
+the derivative and its zeros. Split at places where the derivative is
+
+C03-02-5
+00:00:43.767 --> 00:00:48.083
+undefined and at domain boundaries too. Test between the cuts, not at
+
+C03-02-6
+00:00:48.083 --> 00:00:52.400
+a zero.
+
+C03-03-1
+00:01:01.800 --> 00:01:07.300
+Differentiate x cubed minus six x squared plus nine x plus two.
+
+C03-03-2
+00:01:07.300 --> 00:01:12.800
+It factors as three times x minus one times x minus three.
+
+C03-03-3
+00:01:12.800 --> 00:01:18.300
+So one and three split the number line. At zero the signs
+
+C03-03-4
+00:01:18.300 --> 00:01:23.800
+multiply to a positive. Try two: the signs differ, making a negative.
+
+C03-03-5
+00:01:23.800 --> 00:01:29.300
+At four both factors are positive. Now read the curve: up, down,
+
+C03-03-6
+00:01:29.300 --> 00:01:34.800
+up. Write the intervals, not just the two boundary numbers.
+
+C03-04-1
+00:01:48.300 --> 00:01:53.367
+Try negative x cubed plus three x. Find where the function increases
+
+C03-04-2
+00:01:53.367 --> 00:01:58.433
+and decreases. Start by differentiating, then find the zeros of that new
+
+C03-04-3
+00:01:58.433 --> 00:02:03.500
+expression. You can reason from its factors or sketch the derivative.
+
+C03-06-1
+00:02:49.100 --> 00:02:53.817
+The derivative is three times one minus x squared. Its zeros are
+
+C03-06-2
+00:02:53.817 --> 00:02:58.533
+negative one and one. Between them, x squared is less than one,
+
+C03-06-3
+00:02:58.533 --> 00:03:03.250
+so the derivative is positive; x equals zero confirms it. Outside those
+
+C03-06-4
+00:03:03.250 --> 00:03:07.967
+roots, x squared is bigger than one and the derivative is negative.
+
+C03-06-5
+00:03:07.967 --> 00:03:12.683
+The original curve falls, rises, then falls. Match the sign strip to
+
+C03-06-6
+00:03:12.683 --> 00:03:17.400
+the changes in the curve.
+
+C03-07-1
+00:03:23.600 --> 00:03:28.733
+Plot three minus three x squared. Open Analyze Graph, then Zero. Bracket
+
+C03-07-2
+00:03:28.733 --> 00:03:33.867
+the crossings separately so each pair of bounds contains one crossing. You
+
+C03-07-3
+00:03:33.867 --> 00:03:39.000
+get negative one and one. Then use Graph Trace. At zero, the
+
+C03-07-4
+00:03:39.000 --> 00:03:44.133
+y-value is three. At two, it’s negative nine. Those are signs of
+
+C03-07-5
+00:03:44.133 --> 00:03:49.267
+the derivative, telling us how the original curve moves. Use the given
+
+C03-07-6
+00:03:49.267 --> 00:03:54.400
+domain when setting the graph window.
+
+C03-08-1
+00:03:57.900 --> 00:04:01.533
+The boundary values split the domain; they aren’t the final answer. Test
+
+C03-08-2
+00:04:01.533 --> 00:04:05.167
+the derivative between them and write the intervals where the original function
+
+C03-08-3
+00:04:05.167 --> 00:04:08.800
+rises or falls.

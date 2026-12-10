@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
-<title>Linearizing with logarithms · Calculator Skills | IB Math Question Bank</title>
+<title>Log-linearize exponential data · Calculator Skills | IB Math Question Bank</title>
 <script>try{const t=localStorage.getItem("qb-theme");document.documentElement.dataset.theme=t==="dark"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="../../assets/css/styles.css?v=theme-3">
 <link rel="stylesheet" href="../../assets/css/calculator-integration.css?v=beta-fit-2">
@@ -13,26 +13,51 @@
 <script src="../../assets/js/basket.js" defer></script>
 <script src="../../assets/js/generate.js" defer></script>
 
-<link rel="stylesheet" href="../handheld/shell.css"><link rel="stylesheet" href="lesson.css?v=bank-shell-1">
-<script defer src="../handheld/shell.js"></script><script defer src="model.js"></script><script defer src="key-tape.js"></script><link rel="stylesheet" href="../paperclip-audio/recorded-watch.css?v=1"><script src="../paperclip-audio/recorded-watch.js?v=1" data-lesson="CT34" data-cue-sha="ae0c70429ad04fdae9853bd58bf1fb6a23e4711cd32500e008168c9af1958d15" data-transcript-sha="339bd41e52c7ea38dca35f1d771f5908e59249cc6ae4554b59acedc946d66d90" defer></script><script src="lesson.js?v=bank-shell-1&amp;narration=1" defer></script>
+<link rel="stylesheet" href="../handheld/shell.css">
+<link rel="stylesheet" href="lesson.css?v=power-fit-1">
+<link rel="stylesheet" href="../handheld/watch-lesson.css?v=clean-controls-1">
+<link rel="stylesheet" href="../handheld/watch-chapters.css?v=1">
+<script defer src="../handheld/shell.js"></script>
+<script defer src="../handheld/watch-handset.js?v=1"></script>
+<script defer src="model.js"></script>
+<script defer src="key-tape.js"></script>
+<script defer src="../handheld/watch-player.js?v=solve-player-2"></script>
+<script defer src="../handheld/hold-timeline.js?v=1"></script>
+<script defer src="../handheld/watch-chapters.js?v=1"></script>
+<script defer src="../handheld/watch-lesson.js?v=clean-controls-1"></script>
+<script defer src="lesson.js?v=shared-watch-1"></script>
+<script defer src="../handheld/watch-bootstrap.js?v=1"></script>
 </head>
 <body data-base="../../" data-nav="calculator-skills" class="qb-calculator-page"><main class="qb-calculator-lesson">
-<header class="head"><div><p class="trail"><a href="../skills.html">Calculator Skills</a></p><h1>Linearizing with logarithms</h1></div>
-</header>
-<div class="calc-tabs" role="tablist" aria-label="Lesson mode">
-<button id="watch-tab" type="button" role="tab" aria-controls="watch-panel" aria-selected="true">Watch</button>
-<button id="try-tab" type="button" role="tab" aria-controls="try-panel" aria-selected="false" tabindex="-1">Try</button></div>
-<section class="stage" id="stage" data-mode="watch" tabindex="0" aria-label="TI-Nspire CX II-T handheld">
-<div id="watch-message"><p id="caption"></p><p id="takeaway"></p></div>
-<div id="try-header" hidden><nav class="try-nav" aria-label="Try controls"><button type="button" id="return">Return to Watch</button><button type="button" id="back-to-data">Back to data</button><button type="button" id="reset">Reset Try</button></nav>
+<nav class="reg-trail" aria-label="Calculator Skills"><a href="../skills.html">Calculator Skills</a> / CT34</nav>
+<details class="ct34-loglog">
+<summary>Fit a power model with a log-log plot</summary>
+<p>For a power model <math><mi>y</mi><mo>=</mo><mi>A</mi><msup><mi>x</mi><mi>n</mi></msup></math>, take the natural log of <strong>both</strong> positive variables. In this lesson’s semi-log Watch the original <i>x</i> stays unchanged.</p>
+<ol>
+<li><strong>Transform the lists.</strong> In Lists &amp; Spreadsheet name two spare columns <code>lnx</code> and <code>lny</code>. Use <code>ln(xval)</code> and <code>ln(yval)</code> in their formula rows. A nonpositive value cannot be logged.</li>
+<li><strong>Fit the transformed data.</strong> Use Menu → 4 → 1 → 3. Choose <code>lnx</code> as X List and <code>lny</code> as Y List. In the linked practice calculator the pre-transformed lists are called <code>xval</code> and <code>yval</code>.</li>
+<li><strong>Return to the original units.</strong> The slope <i>m</i> is the power <i>n</i>. Exponentiate the intercept <i>b</i> to get <i>A</i>, not the power. Use the resulting power model to predict in the original units.</li>
+</ol>
+<p><strong>Worked pairs</strong> (<i>x</i>, <i>y</i>): (1, 3), (2, 12), (4, 48), (8, 192). The line gives slope 2 and intercept ln 3, so the model is <math><mi>y</mi><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></math>.</p>
+<p><a href="../linear-regression/index.html?course=ai-hl&amp;mode=try&amp;x=0.0000000000%2C0.6931471806%2C1.3862943611%2C2.0794415417&amp;y=1.0986122887%2C2.4849066498%2C3.8712010109%2C5.2574953720&amp;at=2.3025850930">Run the worked regression on the TI-Nspire</a></p>
+<p><strong>Try:</strong> Fit a power model to (1, 2), (4, 16), (9, 54), (16, 128). Predict <i>y</i> at <i>x</i> = 25. Are you interpolating or extrapolating?</p>
+<p><a href="../linear-regression/index.html?course=ai-hl&amp;mode=try&amp;x=0.0000000000%2C1.3862943611%2C2.1972245773%2C2.7725887222&amp;y=0.6931471806%2C2.7725887222%2C3.9889840466%2C4.8520302639&amp;at=3.2188758249">Run the independent regression on the TI-Nspire</a></p>
+<details class="ct34-loglog-answer"><summary>Check your answer</summary>
+<p>The slope is 1.5 and the intercept is ln 2. Hence <math><mi>y</mi><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>1.5</mn></msup></math>. At <i>x</i> = 25 the prediction is 250, an extrapolation beyond 16.</p>
+</details>
+</details>
+<div data-calculator-watch></div>
+<details id="watch-study" class="reg-study"><summary>Worked example chart</summary><div id="watch-picture" class="plot"></div></details>
+<section class="stage" id="stage" data-mode="try" tabindex="0" aria-label="Independent TI-Nspire CX II-T practice" hidden>
+<div id="try-header"><nav class="try-nav" aria-label="Try controls"><button type="button" id="return">Return to Watch</button><button type="button" id="back-to-data">Back to data</button><button type="button" id="reset">Reset Try</button></nav>
 <p id="try-context"></p></div>
-<div class="stage-grid">
+<div class="stage-grid" id="try-grid">
 <div id="handheld-host"><div id="lcd" class="lcd"><div class="lcd-status"><span>1.1</span><span>Lists &amp; Spreadsheet</span><strong>RAD</strong><span class="battery"></span></div><div class="lcd-body" id="lcd-body"></div><span id="lcd-text" class="sr" aria-live="off"></span></div>
-<button class="stage-play" id="start-overlay" type="button" aria-label="Play caption rehearsal"><svg width="23" height="25" viewBox="0 0 23 25" aria-hidden="true"><path fill="currentColor" d="M4 2l16 10.5L4 23z"/></svg></button></div>
+</div>
 <aside class="calc-side" id="watch-panel" role="tabpanel" aria-labelledby="watch-tab"><p class="eyebrow">Lists &amp; Spreadsheet</p>
 <p class="context">AI HL · Semi-log transformation for an exponential model.</p>
 <div id="watch-picture" class="plot"></div><ol id="chapters"></ol></aside>
-<aside class="calc-side" id="try-panel" role="tabpanel" aria-labelledby="try-tab" hidden>
+<aside class="calc-side" id="try-panel" aria-label="Log-linearization practice">
 <p id="tool-status" class="feedback" role="status"></p>
 <p class="keys" id="keys-help">Linear regression: <kbd>M</kbd>, <kbd>4</kbd>, <kbd>1</kbd>, <kbd>3</kbd>. Use arrows and Tab to select lists; Enter runs the calculation.</p>
 <details><summary>Build the transformed column</summary><p>Select the name cell of column C and type <code>lny</code>. Press Enter. In the formula cell below, enter <code>ln(yval)</code> and press Enter. On the handheld, Ctrl + eˣ inserts <code>ln(</code>; on the computer, type the formula. The list assignment is already there. Then choose <code>xval</code> for X and <code>lny</code> for Y.</p></details>
@@ -54,8 +79,5 @@
 <label for="answer-second" id="second-label">Second input</label><select id="answer-second"><option value="">Choose</option><option value="observed">Data already at this x</option><option value="inter">Interpolation</option><option value="extra">Extrapolation</option></select></div>
 <button type="submit" id="assess">Check</button><p class="feedback" id="assess-feedback" role="status"></p></form>
 </aside></div>
-<div id="watch-player" class="player" aria-label="Playback controls">
-<div class="transport"><button type="button" id="play" class="primary">Play</button><button type="button" id="back" aria-label="Back ten seconds">−10</button><button type="button" id="forward" aria-label="Forward ten seconds">+10</button><button type="button" id="replay" aria-label="Replay from start">↺</button><button type="button" id="focus" aria-pressed="false">Focus</button><button type="button" id="take">Open Try</button></div>
-<div class="timeline"><span id="clock"></span><label><span class="sr">Seek demonstration</span><input id="seek" type="range" min="0" step=".005" value="0"></label><span class="rehearsal">Captions only</span></div>
-</div></section>
+</section>
 </main></body></html>

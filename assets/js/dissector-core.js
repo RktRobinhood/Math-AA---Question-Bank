@@ -1,0 +1,528 @@
+/* dissector-core.js — the Question Dissector's rules, with no DOM.
+   A student takes a real exam question apart without solving it (docs/question-dissector.md,
+   docs/adr/0007-dissect-exam-questions-without-working.md). Everything here works from the
+   reviewed per-part tags in the data bundle; nothing reads a markscheme or an answer.
+
+   Recognition depth: 1 topic, 2 syllabus statement (quick-fire: one answer per question, on its
+   opening part); 3 skill, 4 start-point (dissection: every part, in printed order).
+   Statements are matched by their permanent id, so a question shared by SL and HL is read in the
+   codes of the course the student is studying.
+
+   Choices are offered in student wording (data/student-wording.json, carried in the bundle as
+   `plain`): a statement's short classroom title and, where its catalogue name is long, a skill's
+   rewording. The syllabus title is shown with the answer. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.QBDissector = factory();
+})(typeof window === 'undefined' ? globalThis : window, function () {
+  'use strict';
+
+  const DEPTHS = Object.freeze([
+    { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which topic is this question about?' },
+    { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the part of the syllabus the question opens with.' },
+    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for each part its part of the syllabus, the skill it tests, what its wording tells you and, for a part worth 4 marks or more, the plan.' },
+    { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, then the rule that starts each part and why it fits.' },
+    { id: 5, name: 'Walk-through', mode: 'dissect', adaptive: true, about: 'One quick question per part, at your level: the syllabus statement first, then the skill or the rule that starts the part once you recognise the statement.' },
+    // Focus options: one kind of step only, for a student who wants to drill one thing.
+    { id: 6, name: 'Statements only', mode: 'dissect', only: 'statement', about: 'Focus. For every part, only its syllabus statement.' },
+    { id: 7, name: 'Skills only', mode: 'dissect', only: 'skill', about: 'Focus. For every part, only the skill it assesses.' },
+    { id: 8, name: 'First step only', mode: 'dissect', only: 'rule', about: 'Focus. Only the rule that starts a part and why it fits, on questions that have one.' },
+    { id: 9, name: 'First step: triangles', mode: 'dissect', only: 'rule', group: 'triangle', about: 'Focus. Right-triangle ratios, Pythagoras, sine rule, cosine rule or area: which one starts the part.' },
+    { id: 10, name: 'First step: sequences', mode: 'dissect', only: 'rule', group: 'sequence', about: 'Focus. Arithmetic or geometric, a term or a sum: which one starts the part.' },
+    { id: 11, name: 'First step: differentiation', mode: 'dissect', only: 'rule', group: 'derivative', about: 'Focus. Chain, product or quotient rule: which one starts the part.' },
+  ]);
+
+  /* Start-points: the rule that begins a part, and what the part must give for that rule to fit.
+     Rules that students confuse with one another share a group, and a group's rules are each
+     other's wrong options. `formula` names an entry of the Practice reference registry
+     (assets/js/practice-formulas.js); `tex` is used where the registry has no single entry.
+     `needs` is the short reason offered as an option and `why` the full sentence shown after the
+     answer; neither mentions a value from any question. `credit` is the wording markschemes use
+     for the method mark that choosing the rule earns; it is the same for every question. */
+  const R = String.raw;
+  /* Big parts. A part worth BIG marks or more has several steps of working, and is where a student
+     who cannot see the end writes nothing. For these a dissection also asks for the plan: the
+     part's method line from the reviewed tags, the same line the archive prints under "Question
+     breakdown". It names the method in order; it is not working, an answer or the markscheme.
+     A line longer than PLAN_MAX is not offered as an option. */
+  const BIG = 4, PLAN_MAX = 150;
+  const isBig = p => typeof p.marks === 'number' && p.marks >= BIG;
+  // A method line as short chunks, in the order it is written: "A, then B and C" reads as steps.
+  const chunks = line => String(line || '').split(/\s*;\s+|,?\s+then\s+|,\s+and\s+(?:then\s+)?/).map(c => c.trim().replace(/\.$/, '')).filter(Boolean)
+    .map((c, i) => (i ? c.charAt(0).toUpperCase() + c.slice(1) : c));
+  const START = Object.freeze({
+    right: { group: 'triangle', label: 'Right-triangle ratios (SOH CAH TOA)',
+      tex: R`\sin\theta=\frac{\text{opp}}{\text{hyp}}\quad\cos\theta=\frac{\text{adj}}{\text{hyp}}\quad\tan\theta=\frac{\text{opp}}{\text{adj}}`,
+      needs: 'Right angle; an angle and two sides', why: 'It is a right-angled triangle, and the part involves an angle together with two of the sides.', credit: 'attempt to use a trigonometric ratio in a right-angled triangle' },
+    pythagoras: { group: 'triangle', label: 'Pythagoras’ theorem', formula: 'pythagoras',
+      needs: 'Right angle; sides only, no angle', why: 'It is a right-angled triangle, and the part involves its side lengths only, with no angle.', credit: 'attempt to use Pythagoras’ theorem' },
+    sine: { group: 'triangle', label: 'Sine rule', formula: 'sine',
+      needs: 'A side and its opposite angle are known', why: 'The triangle need not be right-angled. A side and the angle opposite it are both known, along with one other side or angle.', credit: 'attempt to use the sine rule' },
+    'cosine-side': { group: 'triangle', label: 'Cosine rule, to find a side', formula: 'cosine-side',
+      needs: 'Two sides and the angle between; side wanted', why: 'The triangle need not be right-angled. Two sides and the angle between them are known, and the third side is asked for.', credit: 'attempt to use the cosine rule' },
+    'cosine-angle': { group: 'triangle', label: 'Cosine rule, to find an angle', formula: 'cosine-angle',
+      needs: 'Three sides known; angle wanted', why: 'The triangle need not be right-angled. All three sides are known, and an angle is asked for.', credit: 'attempt to use the cosine rule' },
+    'triangle-area': { group: 'triangle', label: 'Triangle area', formula: 'triangle-area',
+      needs: 'Area, with two sides and the angle between', why: 'The part gives or asks for the area of a triangle, and involves two sides and the angle between them.', credit: 'attempt to use the area of a triangle formula' },
+    'arith-term': { group: 'sequence', label: 'Arithmetic sequence, nth term', formula: 'arith-term',
+      needs: 'Same amount added each time; one term', why: 'The terms go up or down by the same amount each time (a common difference), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of an arithmetic sequence' },
+    'arith-sum': { group: 'sequence', label: 'Arithmetic series, sum', formula: 'arith-sum',
+      needs: 'Same amount added each time; a total', why: 'The terms go up or down by the same amount each time (a common difference), and the part is about the total of several terms.', credit: 'attempt to use the sum of an arithmetic sequence' },
+    'geo-term': { group: 'sequence', label: 'Geometric sequence, nth term', formula: 'geo-term',
+      needs: 'Same multiplier each time; one term', why: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about one term: its value or its position.', credit: 'attempt to use the nth term of a geometric sequence' },
+    'geo-sum': { group: 'sequence', label: 'Geometric series, sum', formula: 'geo-sum',
+      needs: 'Same multiplier each time; a total', why: 'Each term is the previous one multiplied by the same number (a common ratio), and the part is about the total of several terms.', credit: 'attempt to use the sum of a geometric sequence' },
+    chain: { group: 'derivative', label: 'Chain rule', formula: 'chain',
+      needs: 'A function inside a function', why: 'The expression to differentiate is one function inside another, such as a bracket raised to a power.', credit: 'attempt to use the chain rule' },
+    product: { group: 'derivative', label: 'Product rule', formula: 'product',
+      needs: 'Two expressions multiplied', why: 'The expression to differentiate is two expressions in the variable multiplied together.', credit: 'attempt to use the product rule' },
+    quotient: { group: 'derivative', label: 'Quotient rule', formula: 'quotient',
+      needs: 'One expression divided by another', why: 'The expression to differentiate is one expression in the variable divided by another.', credit: 'attempt to use the quotient rule' },
+  });
+  const SKILL_START = Object.freeze({
+    'SL3.2.right-ratio': 'right', 'SL3.2.right-side': 'right', 'SL3.2.right-angle': 'right',
+    'SL3.2.sine-rule': 'sine', 'SL3.2.cosine-rule-side': 'cosine-side', 'SL3.2.cosine-rule-angle': 'cosine-angle',
+    'SL3.2.area-sine': 'triangle-area',
+    'SL1.2.nth-term': 'arith-term', 'SL1.2.sum': 'arith-sum', 'SL1.3.nth-term': 'geo-term', 'SL1.3.sum': 'geo-sum',
+    'SL5.6.chain-rule': 'chain', 'SL5.6.product-rule': 'product', 'SL5.6.quotient-rule': 'quotient',
+    'AI-AHL5.9.chain-rule': 'chain', 'AI-AHL5.9.product-rule': 'product', 'AI-AHL5.9.quotient-rule': 'quotient',
+  });
+  const groupOf = id => Object.keys(START).filter(k => START[k].group === START[id].group);
+
+  // ── random, seeded so a check can replay a draw ──────────────────────────
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(list, rand) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  const uniq = list => [...new Set(list)];
+  const codeOrder = (a, b) => a.code.localeCompare(b.code, 'en', { numeric: true });
+
+  // ── the course's questions, read in the course's own codes ───────────────
+  // How a part starts. The skill tags name the rules a part uses; where its markscheme has been
+  // read (firstMarks: {questionId: {partLabel: [first, rules, or?]}}), the rules the markscheme
+  // accepts as a start replace them, and a part whose markscheme starts with none has no start-point.
+  // A start-point can be asked only when some rule of its group is not an accepted start.
+  const startable = p => p.start.length > 0 && groupOf(p.start[0]).some(id => !p.start.includes(id));
+  // Whether a part has a start-point a focus option asks about (any group, or the one it names).
+  const focused = (p, d) => startable(p) && (!d.group || START[p.start[0]].group === d.group);
+  function startOf(q, p, firstMarks) {
+    const tagged = uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean));
+    const read = tagged.length && firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
+    if (!read) return { start: tagged, first: null };
+    return { start: read[1].filter(id => START[id]), first: { step: read[0], or: read[2] || [] } };
+  }
+  function prepare(data, courseId, firstMarks) {
+    const course = data.courses.find(c => c.id === courseId);
+    if (!course) throw new Error('Unknown course ' + courseId);
+    const statements = course.statements.slice().sort(codeOrder);
+    const byId = new Map(statements.map(s => [s.id, s]));
+    const homeIds = new Map(data.courses.map(c => [c.id, new Map(c.statements.map(s => [s.code, s.id]))]));
+    const skillHome = new Map();
+    for (const s of statements) for (const t of s.subtags || []) skillHome.set(t.id, s);
+    // How a skill is worded to the student, whichever course's list it sits in.
+    const said = new Map(data.courses.flatMap(c => c.statements).flatMap(s => s.subtags || []).map(t => [t.id, skillWords(t)]));
+    const questions = [];
+    for (const q of data.questions) {
+      if (!q.courses.includes(courseId) || !q.parts || !q.parts.length) continue;
+      const home = homeIds.get(q.course);
+      const parts = q.parts.map((p, index) => {
+        const st = uniq(p.syllabus.map(s => home.get(s.split(' ')[0]))).map(id => byId.get(id));
+        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, method: String(p.skill || '').trim(), signals: p.signals || [],
+          statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
+          skills: (p.sub || []).map(s => ({ id: s.id, name: said.get(s.id) || s.name })),
+          ...startOf(q, p, firstMarks) };
+      });
+      // A part the course's syllabus cannot name, or with no skill, cannot be checked: leave the question out.
+      if (parts.some(p => !p.statements.length || !p.statements.every(Boolean) || !p.skills.length)) continue;
+      const seen = (q.appearances || []).find(a => a.course === courseId);
+      questions.push({ origin: 'real', calculator: q.calculator === true, id: q.id, title: (seen && seen.title) || q.title, url: q.url, marks: q.marks,
+        images: q.paperImages || [], end: q.end || null, introSignals: q.introSignals || [], parts });
+    }
+    const topics = uniq(statements.map(s => String(s.topic))).map(t => ({ id: t, name: (data.topics && data.topics[t]) || 'Topic ' + t }));
+    // Every big part's plan, as the pool the wrong plans are drawn from.
+    const plans = questions.flatMap(q => q.parts.filter(hasPlan).map(p => ({ id: `${q.id}#${p.index}`, q: q.id, method: p.method, part: p })));
+    return { course, statements, byId, skillHome, topics, questions, plans, generated: [], lessons: [] };
+  }
+
+  /* Generated exercises from Practice, as a second and separately labelled source. A generator
+     is tagged as a whole, not part by part, so its exercise is dissected as one piece.
+     descriptors: QBEngine.generators({course}). Left out: multiple-choice forms (their options
+     are not shown here), forms above level 4, and any generator whose statements or skills the
+     course's syllabus cannot name or that carries more than three skills. */
+  function generated(ctx, descriptors) {
+    const out = [];
+    for (const d of descriptors || []) {
+      if (!['value', 'self'].includes(d.format)) continue;
+      const levels = (d.levels || []).filter(l => l >= 1 && l <= 4);
+      const st = uniq(d.statements || []).map(id => ctx.byId.get(id));
+      const skills = uniq(d.skills || []).map(id => ({ id, home: ctx.skillHome.get(id) }));
+      if (!levels.length || !st.length || !st.every(Boolean) || !skills.length || skills.length > 3 || !skills.every(s => s.home)) continue;
+      const names = new Map(st.concat(skills.map(s => s.home)).flatMap(s => s.subtags || []).map(t => [t.id, skillWords(t)]));
+      out.push({ origin: 'generated', id: 'generated:' + d.id, generator: d.id, levels, title: d.title, url: null, marks: null, images: [], end: null,
+        parts: [{ index: 0, label: '', marks: null, anchor: null, statements: st, topics: uniq(st.map(s => String(s.topic))),
+          skills: skills.map(s => ({ id: s.id, name: names.get(s.id) })),
+          start: uniq(skills.map(s => SKILL_START[s.id]).filter(Boolean)) }] });
+    }
+    return out;
+  }
+
+  /* Calculator Skills lessons, from the library's own catalogue (CalculatorGuideModel.courseRows).
+     A lesson is linked to syllabus statements, not to single questions, so the step that uses
+     these asks which lesson goes with a part's statement; it does not claim the part needs it. */
+  function lessons(rows) {
+    const seen = new Set();
+    return (rows || []).filter(r => r && r.title && r.href && Array.isArray(r.codes) && r.codes.length && !seen.has(r.href) && seen.add(r.href))
+      .map(r => ({ id: r.href, title: r.title, about: r.description || '', codes: r.codes.slice() }));
+  }
+  const lessonsFor = (ctx, part) => ctx.lessons.filter(l => part.statements.some(s => l.codes.includes(s.code)));
+  // Asked only where a calculator is allowed, and only when there are lessons to tell apart.
+  function calcStep(ctx, part) {
+    const mine = lessonsFor(ctx, part);
+    return mine.length > 0 && ctx.lessons.length - mine.length >= 2;
+  }
+
+  /* Signal words: wording in a question that tells the student something before any mathematics
+     is done, such as "given that" for conditional probability or "hence" for using the previous
+     result. The words are found in the question's own text (data/question-text.json, read from
+     the images by OCR) when the site is built, so a step quotes what is printed in the part or
+     in the opening. `find` is what to look for, `means` is the answer offered as an option and
+     `says` the sentence shown after. A signal with `skills` counts only where a tagged skill
+     matches, so "given that f(1) = 3" is not read as conditional probability; one without is a
+     command term and counts wherever it is printed. */
+  const SIGNALS = Object.freeze([
+    ['given-that', /given that/i, 'Conditional probability', 'Only the cases where the condition holds count: divide by the probability of the condition.', /conditional/],
+    ['roots-count', /(two|2) (distinct|different|equal)[a-z ]{0,12}(roots|solutions|zeros)|equal roots|no real (roots|solutions)|exactly (one|two) [a-z ]{0,12}(root|solution|point)|(one|two|no) (real )?(solutions?|roots?)|does not (intersect|meet|cross)|is (a )?tangent to/i, 'Use the discriminant', 'How many roots there are is decided by b² − 4ac: zero for equal roots, positive for two, negative for none.', /discriminant/],
+    ['at-least', /at least|at most|more than|fewer than|less than|no more than|not more than/i, 'A cumulative probability: a range of outcomes', 'A range of outcomes, so use the cumulative command. Check whether the end value is included.', /4\.8\.cumulative-probability/],
+    ['exactly-r', /exactly/i, 'The probability of one single outcome', 'One outcome only, so the probability of that one value.', /4\.8\.exact-probability/],
+    ['independent', /independent/i, 'Multiply the probabilities', 'For independent events P(A and B) = P(A) × P(B).', /4\.6\.independent/],
+    ['binomial-frame', /independent(ly)? of|independently/i, 'A binomial: fixed trials, same probability', 'A fixed number of independent trials with the same probability each time is a binomial distribution.', /4\.8\./],
+    ['normal-frame', /normally distributed|normal distribution/i, 'Normal distribution: use the mean and σ given', 'The opening hands you the mean and the standard deviation. Sketch the curve and shade what is asked.', /4\.9\.|4\.12\.|normal/],
+    ['without-replacement', /without replac/i, 'The probabilities change after each pick', 'Nothing is put back, so the totals drop by one for the next pick.', /4\.6\.|4\.5\.|4\.11\./],
+    ['mutually-exclusive', /mutually exclusive/i, 'P(A and B) = 0', 'The events cannot both happen, so P(A or B) is just P(A) + P(B).', /4\.6\./],
+    ['arith-frame', /(increas|decreas|ris|fall|grow|add)\w* by \$?\d[\d,.]*(?!\s?%)[ a-z$]{0,24}(each|every|per)\b|arithmetic (sequence|series|progression)/i, 'Arithmetic: the same amount added each time', 'A fixed amount added each time is an arithmetic sequence: that amount is d.', /1\.2\./],
+    ['geom-frame', /(increas|decreas|ris|fall|grow)\w* by \d[\d.]*\s?%[ a-z]{0,24}(each|every|per)\b|geometric (sequence|series|progression)/i, 'Geometric: multiplied by the same number', 'A fixed percentage change each time is a geometric sequence: the multiplier is r.', /1\.3\.|1\.4\.|1\.8\.|exp/],
+    ['rate', /rate of change|how fast|rate at which/i, 'Differentiate', 'A rate of change is a derivative: differentiate, then substitute.', /interpret-derivative|related-rates|5\.1\.|5\.3\./],
+    ['greatest', /greatest|least|maximum|minimum|largest|smallest|maximi[sz]e|minimi[sz]e/i, 'Set the derivative to zero', 'A largest or smallest value sits where the derivative is zero, or at an end of the domain.', /optimi|optimal-input|optimum-value|max-speed|stationary/],
+    ['total-distance', /total distance/i, 'Integrate speed, not velocity', 'Distance counts every movement, so integrate |v|. Displacement can cancel out.', /total-distance/],
+    ['at-rest', /changes direction|at rest|comes to rest|instantaneously at rest/i, 'The velocity is zero', 'At rest, or turning round, means v = 0. Solve that for t.', /5\.9\.|kinemat|velocity|3\.12\./],
+    ['forever', /sum to infinity|infinite (geometric )?(sequence|series)|in the long (run|term)|eventually/i, 'Sum to infinity', 'The terms shrink, so the total approaches u₁ ÷ (1 − r). It needs |r| < 1.', /sum-to-infinity|1\.8\./],
+    ['tangent', /tangent/i, 'Its gradient is the derivative at the point', 'The tangent has the gradient of the curve at that point: the derivative there.', /tangent-equation|tangent-gradient|tangent-meets|read-from-tangent/],
+    ['normal', /\bnormal\b/i, 'Gradient is −1 ÷ the derivative', 'The normal is perpendicular to the tangent: its gradient is −1 ÷ (the derivative there).', /normal-equation/],
+    ['perp-vectors', /perpendicular|right angle|orthogonal/i, 'The dot product is zero', 'Perpendicular vectors have a dot product of zero.', /perpendicular-test/],
+    ['perp-lines', /perpendicular/i, 'The gradients multiply to −1', 'Perpendicular lines have gradients that multiply to −1; parallel lines share a gradient.', /parallel-perpendicular|parallel-or-perpendicular|bisector-gradient|bisector-equation/],
+    ['increasing', /increasing|decreasing/i, 'Look at the sign of the first derivative', 'Increasing where the derivative is positive, decreasing where it is negative.', /increasing-decreasing|sign-at-point/],
+    ['concave', /concave|inflexion|inflection/i, 'Use the second derivative', 'Concavity is the sign of the second derivative; it changes sign at a point of inflexion.', /concavity|points-of-inflexion/],
+    ['expected-number', /expected number|expect/i, 'Number of trials × probability', 'Multiply how many times it is tried by the probability each time.', /expected-occurrences/],
+    ['fair', /\bfair\b/i, 'The expected gain is zero', 'Fair means the expected gain is zero: set E(X) equal to the cost of playing.', /fair-game/],
+    ['depreciates', /depreciat|loses? [\d.]+\s?%|decreases? by [\d.]+\s?%/i, 'A multiplier below 1 each year', 'A fall by a percentage each year is a geometric sequence with ratio 1 − r.', /depreciation/],
+    ['compounded', /compounded (annually|yearly|half-yearly|quarterly|monthly|weekly|daily)/i, 'How many times a year interest is added', 'It sets k in the formula, or C/Y on the Finance Solver.', /1\.4\./],
+    ['steady', /long[- ]term|steady[- ]state|long run/i, 'The steady state of the Markov chain', 'The state that no longer changes when multiplied by the transition matrix.', /steady-state/],
+    ['significance', /significance level|level of significance/i, 'Compare the p-value with it', 'A p-value smaller than the significance level means reject the null hypothesis.', /chi-squared|goodness-of-fit|t-test|mean-test|paired-test|proportion-test|poisson-test|correlation-test|test-conditions|hypotheses/],
+    ['bearing', /bearing/i, 'An angle clockwise from north', 'A bearing is measured clockwise from north. Draw the north line first.', /bearings/],
+    ['elevation', /angle of (elevation|depression)/i, 'An angle measured from the horizontal', 'Both are measured from the horizontal: up for elevation, down for depression.', /elevation/],
+    ['inverse', /inverse/i, 'Swap x and y, then rearrange', 'Swap x and y, then rearrange for y. Its domain is the range of f.', /find-inverse|inverse-undo/],
+    ['enclosed', /enclosed|bounded by|shaded region|area of the region/i, 'A definite integral', 'An area is a definite integral; the limits are where the graphs or axes meet.', /area-between-curves|area-expression|area-positive|area-with-negative/],
+    ['arranged', /arrang|in a row|in a line|different orders?/i, 'Order matters: count arrangements', 'Order matters, so count arrangements (permutations).', /\.permutations|restricted-arrangements/],
+    ['chosen', /chosen|selected|committee|choose/i, 'Order does not matter: count selections', 'Only who is picked matters, so count selections (combinations).', /\.combinations/],
+    ['initially', /initial(ly)?|at the start/i, 'Substitute t = 0', 'The starting value is what the model gives at t = 0.', /exp-model|exponential-model|find-parameters|5\.9\./],
+    ['outlier', /outlier/i, 'Check the 1.5 × IQR fences', 'An outlier is more than 1.5 × IQR below Q1 or above Q3.', /outlier-test/],
+    ['rotated', /rotated|revolved|revolution/i, 'A volume of revolution', 'Rotating a region about an axis makes a solid: π times the integral of the radius squared.', /volume-x-axis|volume-y-axis|5\.17\.|5\.12\./],
+    // Command terms: these count wherever they are printed.
+    ['hence-otherwise', /hence or otherwise/i, 'Using the last result is the quick way', 'The previous answer is the intended route, but another correct method is accepted.', null],
+    ['hence', /\bhence\b/i, 'You must use the result you just found', 'Start from the previous answer. A fresh method that ignores it can lose the marks.', null],
+    ['show-that', /show that|prove that/i, 'The answer is given: show every line', 'The result is printed, so the marks are for every line that leads to it. Do not start from the answer.', null],
+    ['write-down', /write down/i, 'No working needed', 'Read it off, or take it straight from the calculator. It is worth few marks for a reason.', null],
+    ['exact', /\bexact\b/i, 'No decimals in the answer', 'Leave fractions, surds, π, e or ln in the answer. A decimal loses the mark.', null],
+    ['values', /value\(s\)|values of|possible values|all (the )?values/i, 'There may be more than one answer', 'The plural is a warning: look for every value that works, not just the first.', null],
+    ['in-terms-of', /in terms of/i, 'The answer is an expression, not a number', 'Leave the letters in: the answer is a formula in the letters named.', null],
+    ['sketch', /\bsketch\b/i, 'Right shape and key points, not plotted', 'Show the shape with intercepts, turning points and asymptotes labelled. It is not an accurate plot.', null],
+    ['justify', /justify|give a reason|explain why/i, 'A number alone earns nothing: say why', 'The mark is for the reason. Quote the values you compared.', null],
+    ['rounding', /correct to|significant figures|decimal places|nearest/i, 'Round as instructed, not to 3 s.f.', 'The instruction replaces the usual three significant figures. Round only at the end.', null],
+  ].map(([id, find, means, says, skills]) => Object.freeze({ id, find, means, says, skills })));
+  const SIGNAL = new Map(SIGNALS.map(c => [c.id, c]));
+  /* The signals printed in a piece of text, for the build: [{ id, quote }] in table order, where
+     quote is the wording as printed. skillIds are the skills the text may be read against. */
+  function findSignals(text, skillIds) {
+    const out = [];
+    for (const c of SIGNALS) {
+      if (c.skills && !skillIds.some(id => c.skills.test(id))) continue;
+      const t = String(text || ''), m = t.match(c.find);
+      if (!m) continue;
+      // The quote runs to whole words: "arrang" is quoted as "arranged".
+      let from = m.index, to = m.index + m[0].length;
+      while (from > 0 && /[a-z]/i.test(t[from - 1])) from--;
+      while (to < t.length && /[a-z]/i.test(t[to])) to++;
+      out.push({ id: c.id, quote: t.slice(from, to).replace(/\s+/g, ' ').trim().toLowerCase() });
+    }
+    return out;
+  }
+  // Wrong meanings: other signals not printed here. A command term is set against command terms;
+  // a skill's signal against signals from what the student has learned, the part's topic first.
+  function signalRivals(ctx, part, learned, own, found) {
+    // "Hence" and "hence or otherwise" are too close to be set against each other.
+    const family = id => id.split('-')[0];
+    const not = new Set(found.map(f => f.id)), pool = SIGNALS.filter(c => !not.has(c.id) && c.means !== own.means && !(family(own.id) === 'hence' && family(c.id) === 'hence'));
+    if (!own.skills) return [pool.filter(c => !c.skills), []];
+    const homes = c => [...ctx.skillHome].filter(([id, st]) => learned.has(st.code) && c.skills.test(id)).map(([, st]) => String(st.topic));
+    const skilled = pool.filter(c => c.skills).map(c => ({ c, topics: homes(c) })).filter(x => x.topics.length);
+    const near = x => x.topics.some(t => part.topics.includes(t));
+    return [skilled.filter(near).map(x => x.c), skilled.filter(x => !near(x)).map(x => x.c)];
+  }
+  /* The signal steps of one question: up to two from the opening, then one for each part, a
+     skill's signal before a command term, and no signal twice in a question. */
+  function signalSteps(ctx, q, parts, learned) {
+    const asked = new Set(), out = new Map();
+    const take = (part, found, max, intro) => {
+      const steps = [];
+      for (const f of found) {
+        if (steps.length >= max || asked.has(f.id) || !SIGNAL.has(f.id)) continue;
+        if (signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
+        asked.add(f.id); steps.push({ signal: f.id, quote: f.quote, intro });
+      }
+      return steps;
+    };
+    const bySkillFirst = list => list.filter(f => SIGNAL.has(f.id) && SIGNAL.get(f.id).skills).concat(list.filter(f => SIGNAL.has(f.id) && !SIGNAL.get(f.id).skills));
+    const opening = parts[0] === q.parts[0] ? take(parts[0], bySkillFirst(q.introSignals || []).filter(f => SIGNAL.get(f.id).skills), 2, true) : [];
+    for (const p of parts) out.set(p.index, (p === parts[0] ? opening : []).concat(take(p, bySkillFirst(p.signals || []), 1, false)));
+    return out;
+  }
+
+  // ── the plan of a big part ───────────────────────────────────────────────
+  const hasPlan = p => isBig(p) && p.method.length > 0 && p.method.length <= PLAN_MAX;
+  /* Wrong plans come from other big parts inside what the student has learned that share no skill
+     with this part, so a wrong plan is never a second right one. Nearest first: the same
+     statement, then the same topic, then anything learned. */
+  function planRivals(ctx, part, learned) {
+    const own = new Set(part.skills.map(s => s.id)), said = new Set([part.method.toLowerCase()]);
+    const ok = ctx.plans.filter(x => x.part !== part && x.part.statements.every(s => learned.has(s.code)) && !x.part.skills.some(s => own.has(s.id)));
+    const rank = x => (x.part.statements.some(s => part.statements.includes(s)) ? 0 : x.part.topics.some(t => part.topics.includes(t)) ? 1 : 2);
+    return [0, 1, 2].map(r => ok.filter(x => rank(x) === r && !said.has(x.method.toLowerCase())));
+  }
+  const planStep = (ctx, part, learned) => hasPlan(part) && planRivals(ctx, part, learned).reduce((n, l) => n + new Set(l.map(x => x.method.toLowerCase())).size, 0) >= 2;
+
+  // ── which questions may be served ────────────────────────────────────────
+  // learned: a Set of the course's syllabus codes. Every part must sit inside it.
+  const inside = (q, learned) => q.parts.every(p => p.statements.every(s => learned.has(s.code)));
+  const learnedTopics = (ctx, learned) => ctx.topics.filter(t => ctx.statements.some(s => String(s.topic) === t.id && learned.has(s.code)));
+  // source: 'real' (exam questions), 'generated' (Practice exercises) or 'both'.
+  // `known` holds the ids of statements the student no longer needs the easy steps for (Practice
+  // rank at the recognition cap or above). A part wholly on known statements is not asked its topic
+  // or statement, and quick-fire, which asks nothing else, does not serve such a question.
+  // focus: 'big' keeps, in a dissection, only the exam questions that have a part worth BIG marks or more.
+  const knows = (part, known) => Boolean(known && known.size) && part.statements.every(s => known.has(s.id));
+  function eligible(ctx, learned, depth, source, known, focus) {
+    const from = source === 'generated' ? ctx.generated : source === 'both' ? ctx.questions.concat(ctx.generated) : ctx.questions;
+    const pool = from.filter(q => inside(q, learned) && (focus !== 'big' || depth < 3 || q.origin !== 'real' || q.parts.some(isBig)));
+    if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1 && !knows(q.parts[0], known));
+    if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1 && !knows(q.parts[0], known));
+    if (depth === 4) return pool.filter(q => q.parts.some(startable));
+    const d = DEPTHS[depth - 1];
+    if (d.only === 'rule') return pool.filter(q => q.parts.some(p => focused(p, d)));
+    if (d.only === 'statement') return learned.size < 2 ? [] : pool;
+    return pool;
+  }
+  // Why a pool is empty, in the student's words.
+  function emptyReason(ctx, learned, depth, source, known, focus) {
+    if (!learned.size) return 'Tick what you have learned so far in the list.';
+    if (depth <= 2 && known && known.size && eligible(ctx, learned, depth, source).length) return 'You already recognise everything ticked at this depth. Choose a deeper depth, or do the mathematics in Practice.';
+    const what = source === 'generated' ? 'generated exercise' : source === 'both' ? 'question' : 'exam question';
+    if (depth === 1 && learnedTopics(ctx, learned).length < 2) return 'Recognising the topic needs at least two topics ticked. Tick more, or choose a deeper recognition depth.';
+    if (depth === 4 || DEPTHS[depth - 1].only === 'rule') return `No ${what} inside what you have ticked has a start-point yet. Start-points cover triangle trigonometry, sequences and the differentiation rules so far.`;
+    if (focus === 'big' && depth >= 3 && source === 'real') return `No exam question with a part worth ${BIG} marks or more sits wholly inside what you have ticked. Tick more of the syllabus, or ask about every part.`;
+    return `No ${what} sits wholly inside what you have ticked. Tick more of the syllabus.`;
+  }
+
+  // ── steps ────────────────────────────────────────────────────────────────
+  const partName = (p, q) => (p.label ? `part (${p.label})` : q && q.origin === 'generated' ? 'this exercise' : 'this question');
+  /* The steps of one question at a depth. Each depth drills down from the top:
+       1  topic
+       2  topic, then statement                      (quick-fire: the opening part only)
+       3  topic, then for every part: statement, skill
+       4  the same, then the rule and why it fits where the part has a start-point
+     The topic is asked once, about the opening. A part's statement is asked only when it differs
+     from the statements already asked in this question, so a run of parts on one statement is not
+     the same answer five times. opts.from (1 to 3) starts the drill-down further in. opts: { ctx, learned } lets a step be left out when the learned
+     selection gives nothing to tell apart; { ctx, allowed } adds, in a dissection, one Calculator
+     Skills step for each new set of lessons the parts bring; with { ctx, learned } a big part
+     also gets its plan step, and a part of any size whose skill has a signal gets the signal step. opts.focus 'big' asks, in a dissection, only about the parts worth
+     BIG marks or more when the question has any; the topic is then asked about the first of them. */
+  function plan(q, depth, opts) {
+    const o = opts || {};
+    const quick = DEPTHS[depth - 1].mode === 'quick';
+    const big = !quick && o.focus === 'big' ? q.parts.filter(isBig) : [];
+    const parts = quick ? [q.parts[0]] : big.length ? big : q.parts;
+    // from: the depth the drill-down starts at, for a student who no longer needs the first steps.
+    const from = Math.min(Math.max(Number(o.from) || 1, 1), Math.min(depth, 3));
+    const canTopic = !(o.ctx && o.learned) || learnedTopics(o.ctx, o.learned).length >= 2;
+    const canStatement = p => !(o.ctx && o.learned) || o.ctx.statements.some(s => o.learned.has(s.code) && !p.statements.includes(s));
+    const statementsAsked = new Set(), lessonsAsked = new Set();
+    // What the wording says and, for a big part, the plan: asked in a full dissection and in the
+    // walk-through, never in a one-kind focus.
+    const extras = !DEPTHS[depth - 1].only && depth >= 3 && o.ctx && o.learned;
+    const signals = extras ? signalSteps(o.ctx, q, parts, o.learned) : new Map();
+    const said = (p, intro) => (signals.get(p.index) || []).filter(x => Boolean(x.intro) === intro).map(x => ({ part: p.index, kind: 'signal', quick: false, ...x }));
+    const planOf = p => (extras && planStep(o.ctx, p, o.learned) ? [{ part: p.index, kind: 'plan', quick: false }] : []);
+    // The walk-through asks one thing per part, where the student is: the statement until it is
+    // recognised (Practice rank at the cap), then how the part starts, or its skill when it has
+    // no start-point. Nothing is repeated for a run of parts on one statement.
+    const focus = DEPTHS[depth - 1];
+    if (focus.only) {
+      return parts.flatMap(p => {
+        if (focus.only === 'rule') return focused(p, focus) ? [{ part: p.index, kind: 'rule', quick: false }, { part: p.index, kind: 'match', quick: false }] : [];
+        if (focus.only === 'skill') return [{ part: p.index, kind: 'skill', quick: false }];
+        const key = p.statements.map(s => s.id).sort().join('|');
+        if (!canStatement(p) || statementsAsked.has(key)) return [];
+        statementsAsked.add(key);
+        return [{ part: p.index, kind: 'statement', quick: false }];
+      });
+    }
+    if (DEPTHS[depth - 1].adaptive) {
+      return parts.flatMap(p => {
+        const key = p.statements.map(s => s.id).sort().join('|');
+        let step;
+        if (!knows(p, o.known) && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); step = { part: p.index, kind: 'statement', quick: false }; }
+        else step = { part: p.index, kind: knows(p, o.known) && startable(p) ? 'rule' : 'skill', quick: false };
+        return [...said(p, true), step, ...said(p, false), ...planOf(p)];
+      });
+    }
+    return parts.flatMap(p => {
+      const steps = [];
+      const known = knows(p, o.known);
+      if (from <= 1 && p === parts[0] && canTopic && !known) steps.push('topic');
+      const key = p.statements.map(s => s.id).sort().join('|');
+      if (from <= 2 && depth >= 2 && canStatement(p) && !known && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
+      if (depth >= 3) steps.push('skill');
+      const mine = signals.get(p.index) || [];
+      // What the opening says comes before the skill; what the part says comes after it.
+      const at = steps.indexOf('skill');
+      steps.splice(at, 0, ...mine.filter(x => x.intro));
+      steps.push(...mine.filter(x => !x.intro));
+      if (extras && planStep(o.ctx, p, o.learned)) steps.push('plan');
+      if (depth >= 4 && startable(p)) steps.push('rule', 'match');
+      if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {
+        const set = lessonsFor(o.ctx, p).map(l => l.id).sort().join('|');
+        if (!lessonsAsked.has(set)) { lessonsAsked.add(set); steps.push('calc'); }
+      }
+      return steps.map(x => (typeof x === 'string' ? { part: p.index, kind: x, quick } : { part: p.index, kind: 'signal', quick, ...x }));
+    });
+  }
+
+  // Wrong options never include a tag the part carries, and come from what the student has learned.
+  function build(ctx, q, spec, learned, rand, chosenRule) {
+    const part = q.parts[spec.part];
+    const where = partName(part, q);
+    const whole = q.parts.length > 1 ? 'the opening of this question' : where;
+    if (spec.kind === 'topic') {
+      const options = learnedTopics(ctx, learned).map(t => ({ id: t.id, label: t.name }));
+      return { ...spec, multi: false, prompt: 'Which topic?', options, correct: part.topics.slice() };
+    }
+    if (spec.kind === 'statement') {
+      const own = new Set(part.statements.map(s => s.id));
+      const others = ctx.statements.filter(s => learned.has(s.code) && !own.has(s.id));
+      const near = shuffle(others.filter(s => part.topics.includes(String(s.topic))), rand);
+      const far = shuffle(others.filter(s => !part.topics.includes(String(s.topic))), rand);
+      // One of the part's statements is offered; any it carries would be right, and none is ever a wrong option.
+      const shown = shuffle(part.statements, rand)[0];
+      const picked = [shown, ...near.concat(far).slice(0, 2)].sort(codeOrder);
+      return { ...spec, multi: false, prompt: 'Which part of the syllabus?',
+        options: picked.map(s => ({ id: s.id, code: s.code, label: statementWords(s), full: s.title })), correct: [shown.id] };
+    }
+    if (spec.kind === 'skill') {
+      const own = new Set(part.skills.map(s => s.id));
+      const from = list => list.flatMap(s => s.subtags || []).filter(t => !own.has(t.id));
+      const learnedSt = ctx.statements.filter(s => learned.has(s.code));
+      const sibling = shuffle(from(part.statements), rand);
+      const near = shuffle(from(learnedSt.filter(s => !part.statements.includes(s) && part.topics.includes(String(s.topic)))), rand);
+      const far = shuffle(from(learnedSt.filter(s => !part.topics.includes(String(s.topic)))), rand);
+      // One of the part's skills is offered against two it does not carry: one quick choice, however
+      // many skills the part has. The rest are shown after the answer.
+      // A wrong option never reads the same as a skill the part carries, or as another option.
+      const mine = new Set(part.skills.map(s => s.name));
+      const wrong = uniqBy(uniqBy(sibling.concat(near, far), t => t.id).filter(t => !mine.has(skillWords(t))), skillWords).slice(0, 2);
+      const shown = shuffle(part.skills, rand)[0];
+      const options = shuffle([shown, ...wrong.map(t => ({ id: t.id, name: skillWords(t) }))], rand).map(t => ({ id: t.id, label: t.name }));
+      return { ...spec, multi: false, prompt: own.size > 1 ? 'Which of these is a skill here?' : 'Which skill?', options, correct: [shown.id] };
+    }
+    if (spec.kind === 'signal') {
+      const own = SIGNAL.get(spec.signal);
+      const found = (spec.intro ? q.introSignals : part.signals) || [];
+      const wrong = signalRivals(ctx, part, learned, own, found).flatMap(l => shuffle(l, rand)).slice(0, 2);
+      const said = spec.intro ? 'The opening' : part.label ? `Part (${part.label})` : 'The question';
+      return { ...spec, multi: false, says: own.says, prompt: `${said} says “${spec.quote}”. What does that tell you?`,
+        options: shuffle([own, ...wrong], rand).map(c => ({ id: c.id, label: c.means })), correct: [own.id] };
+    }
+    if (spec.kind === 'plan') {
+      const wrong = uniqBy(planRivals(ctx, part, learned).flatMap(l => shuffle(l, rand)), x => x.method.toLowerCase()).slice(0, 2);
+      const options = shuffle([{ id: 'own', label: part.method }, ...wrong.map(x => ({ id: x.id, label: x.method }))], rand);
+      return { ...spec, multi: false, marks: part.marks, chunks: chunks(part.method), prompt: 'What is the plan?', options, correct: ['own'] };
+    }
+    if (spec.kind === 'calc') {
+      const mine = lessonsFor(ctx, part);
+      const shown = shuffle(mine, rand)[0];
+      const titles = new Set(mine.map(l => l.title));
+      const wrong = shuffle(ctx.lessons.filter(l => !mine.includes(l) && !titles.has(l.title)), rand).slice(0, 2);
+      return { ...spec, multi: false, lessons: mine, prompt: 'Which Calculator Skill goes with this?',
+        options: shuffle([shown, ...wrong], rand).map(l => ({ id: l.id, label: l.title })), correct: [shown.id] };
+    }
+    const group = groupOf(part.start[0]);
+    const correct = part.start.filter(id => group.includes(id));
+    if (spec.kind === 'rule') {
+      let shown;
+      return { ...spec, multi: false, prompt: 'Which rule earns the method mark?',
+        options: (shown = rivals(group, shuffle(correct, rand), rand, correct)).map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })),
+        correct: correct.filter(id => shown.includes(id)), accepted: correct };
+    }
+    const rule = correct.includes(chosenRule) ? chosenRule : correct[0];
+    return { ...spec, multi: false, rule, prompt: `Why “${START[rule].label}”?`,
+      options: shuffle(rivals(group, [rule], rand), rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
+  }
+  // Three options at most: the right ones and the rules most often reached for by mistake. In the
+  // triangle group the right-triangle ratios are always among them.
+  function rivals(group, right, rand, never = right) {
+    const others = shuffle(group.filter(id => !never.includes(id)), rand);
+    const first = others.filter(id => id === 'right'), rest = others.filter(id => id !== 'right');
+    const kept = right.slice(0, 2);
+    const picked = [...kept, ...first.concat(rest).slice(0, 3 - kept.length)];
+    return group.filter(id => picked.includes(id));
+  }
+  // The student wording of a statement and of a skill. Without one, a long syllabus title is cut
+  // at a word so an option reads at a glance; the full title is shown after.
+  const clip = t => t.length <= 46 ? t : t.slice(0, 46).replace(/[\s,;:]+\S*$/, '') + '…';
+  const statementWords = s => s.plain || clip(s.title);
+  const skillWords = t => t.plain || t.name;
+  function uniqBy(list, key) { const seen = new Set(); return list.filter(x => !seen.has(key(x)) && seen.add(key(x))); }
+
+  // One choice: any of the part's tags is right. Several: exactly the part's tags.
+  function mark(step, chosen) {
+    const picked = uniq(chosen);
+    if (!step.multi) return picked.length === 1 && step.correct.includes(picked[0]);
+    return picked.length === step.correct.length && picked.every(id => step.correct.includes(id));
+  }
+
+  // The page from a part's anchor to the next part's anchor, for marking where the student is.
+  function regions(q, index) {
+    const from = q.parts[index].anchor;
+    if (!from || !q.images.length) return [];
+    const next = q.parts[index + 1];
+    const to = (next && next.anchor) || q.end || { image: q.images.length - 1, y: 1 };
+    const out = [];
+    for (let im = from.image; im <= to.image; im++) {
+      const y0 = im === from.image ? from.y : 0, y1 = im === to.image ? to.y : 1;
+      if (y1 > y0) out.push({ image: im, y0, y1 });
+    }
+    return out;
+  }
+
+  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, eligible, emptyReason, inside, plan, build, mark, regions, partName, startable });
+});

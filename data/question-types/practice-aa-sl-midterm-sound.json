@@ -1,0 +1,75 @@
+{
+  "about": "AA SL original logarithm practice using a sound meter.",
+  "types": [
+    {
+      "id": "t1-midterm-sound-meter",
+      "name": "Sound meter: readings and intensity",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "1.5",
+        "1.7",
+        "1.1"
+      ],
+      "skills": [
+        "SL1.5.exp-log-form",
+        "SL1.5.log-context",
+        "SL1.7.log-laws",
+        "SL1.7.log-equations",
+        "SL1.1.add-subtract"
+      ],
+      "unknowns": [
+        {
+          "id": "read-a-sound-meter",
+          "asked": "Evaluate a real meter reading",
+          "level": 1,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "recover-a-test-intensity-ratio",
+          "asked": "Invert the meter scale",
+          "level": 2,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "compare-two-intensities",
+          "asked": "Compare the two readings using the log quotient law",
+          "level": 3,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "combine-two-intensities",
+          "asked": "Combine small intensities before taking the logarithm",
+          "level": 4,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "choose-how-many-speakers",
+          "asked": "Use a log equation and standard-form budget",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

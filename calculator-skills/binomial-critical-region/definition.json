@@ -1,0 +1,395 @@
+{
+  "id": "SUP-BINOMIAL-CRITICAL-REGION",
+  "title": "Find a binomial critical region and power",
+  "intro": "Bracket an upper-tail cutoff under the null. Then change models to find the chance the test misses a specified increase.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "67099b1de4f342be42afb1032a219ef4460b30d82d6967d9028ca64e1461688a",
+    "scriptSha256": "1b1a05bedde3b7f50c88e68deb62078b507ac33e75203153a46c6ef033fd4ab8"
+  },
+  "chapters": [
+    {
+      "id": "setup",
+      "title": "Set the testing rule"
+    },
+    {
+      "id": "cutoff",
+      "title": "Find and check the cutoff"
+    },
+    {
+      "id": "power",
+      "title": "Find β and power"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "setup",
+      "spoken": "Twelve independent items are checked. The usual chance of a pass is one quarter. We want evidence of an increase, so only high counts can make us reject. Set five percent as the significance limit.",
+      "coach": "Under H₀: Bin(12, 0.25). For an increase, reject for X ≥ c. Use a 5% limit.",
+      "end": 13.3,
+      "hold": 4,
+      "keys": []
+    },
+    {
+      "chapter": "cutoff",
+      "spoken": "Try six as the first rejection count. On the Calculator page open Probability, Distributions, then Binomial C D F. Use twelve trials, the null chance zero point two five, and the inclusive bounds six to twelve.",
+      "coach": "Menu → 5 Probability → 5 Distributions → E Binomial Cdf. Enter 12, 0.25, 6, 12.",
+      "end": 30.608,
+      "hold": 14,
+      "keys": [
+        {
+          "id": "press-0",
+          "label": "Menu",
+          "ariaLabel": "Menu",
+          "at": 0.05263
+        },
+        {
+          "id": "press-1",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.10526
+        },
+        {
+          "id": "press-2",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.15789
+        },
+        {
+          "id": "press-3",
+          "label": "E",
+          "ariaLabel": "E",
+          "at": 0.21053
+        },
+        {
+          "id": "press-4",
+          "label": "1",
+          "ariaLabel": "1",
+          "at": 0.26316
+        },
+        {
+          "id": "press-5",
+          "label": "2",
+          "ariaLabel": "2",
+          "at": 0.31579
+        },
+        {
+          "id": "press-6",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.36842
+        },
+        {
+          "id": "press-7",
+          "label": "0",
+          "ariaLabel": "0",
+          "at": 0.42105
+        },
+        {
+          "id": "press-8",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "at": 0.47368
+        },
+        {
+          "id": "press-9",
+          "label": "2",
+          "ariaLabel": "2",
+          "at": 0.52632
+        },
+        {
+          "id": "press-10",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.57895
+        },
+        {
+          "id": "press-11",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.63158
+        },
+        {
+          "id": "press-12",
+          "label": "6",
+          "ariaLabel": "6",
+          "at": 0.68421
+        },
+        {
+          "id": "press-13",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.73684
+        },
+        {
+          "id": "press-14",
+          "label": "1",
+          "ariaLabel": "1",
+          "at": 0.78947
+        },
+        {
+          "id": "press-15",
+          "label": "2",
+          "ariaLabel": "2",
+          "at": 0.84211
+        },
+        {
+          "id": "press-16",
+          "label": "Enter",
+          "ariaLabel": "Enter",
+          "at": 0.89474
+        },
+        {
+          "id": "press-17",
+          "label": "Enter",
+          "ariaLabel": "Enter",
+          "at": 0.94737
+        }
+      ]
+    },
+    {
+      "chapter": "cutoff",
+      "spoken": "Five point four four percent is above our limit. Six is too early. Try starting at seven, keeping the null chance and the upper bound unchanged.",
+      "coach": "P₀(X ≥ 6) ≈ 0.0544. Change only the lower bound to 7.",
+      "end": 41.662,
+      "hold": 14,
+      "keys": [
+        {
+          "id": "press-18",
+          "label": "Menu",
+          "ariaLabel": "Menu",
+          "at": 0.05263
+        },
+        {
+          "id": "press-19",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.10526
+        },
+        {
+          "id": "press-20",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.15789
+        },
+        {
+          "id": "press-21",
+          "label": "E",
+          "ariaLabel": "E",
+          "at": 0.21053
+        },
+        {
+          "id": "press-22",
+          "label": "1",
+          "ariaLabel": "1",
+          "at": 0.26316
+        },
+        {
+          "id": "press-23",
+          "label": "2",
+          "ariaLabel": "2",
+          "at": 0.31579
+        },
+        {
+          "id": "press-24",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.36842
+        },
+        {
+          "id": "press-25",
+          "label": "0",
+          "ariaLabel": "0",
+          "at": 0.42105
+        },
+        {
+          "id": "press-26",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "at": 0.47368
+        },
+        {
+          "id": "press-27",
+          "label": "2",
+          "ariaLabel": "2",
+          "at": 0.52632
+        },
+        {
+          "id": "press-28",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.57895
+        },
+        {
+          "id": "press-29",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.63158
+        },
+        {
+          "id": "press-30",
+          "label": "7",
+          "ariaLabel": "7",
+          "at": 0.68421
+        },
+        {
+          "id": "press-31",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.73684
+        },
+        {
+          "id": "press-32",
+          "label": "1",
+          "ariaLabel": "1",
+          "at": 0.78947
+        },
+        {
+          "id": "press-33",
+          "label": "2",
+          "ariaLabel": "2",
+          "at": 0.84211
+        },
+        {
+          "id": "press-34",
+          "label": "Enter",
+          "ariaLabel": "Enter",
+          "at": 0.89474
+        },
+        {
+          "id": "press-35",
+          "label": "Enter",
+          "ariaLabel": "Enter",
+          "at": 0.94737
+        }
+      ]
+    },
+    {
+      "chapter": "cutoff",
+      "spoken": "Now the tail is about one point four three percent. Start the rejection region at seven. The next lower count failed, so seven is the first acceptable cutoff. This null tail is the actual chance of a Type One error, not five percent.",
+      "coach": "Reject for X ≥ 7. Actual Type I error: P₀(X ≥ 7) ≈ 0.0143.",
+      "end": 58.639,
+      "hold": 4,
+      "keys": []
+    },
+    {
+      "chapter": "power",
+      "spoken": "What if the real pass chance were zero point five five? A Type Two error means the test misses the increase. Keep the same cutoff, switch the success probability, and count from zero to six: the counts where we do not reject.",
+      "coach": "Under p = 0.55 use Binomial Cdf(12, 0.55, 0, 6). Keep the decision rule.",
+      "end": 74.258,
+      "hold": 14,
+      "keys": [
+        {
+          "id": "press-36",
+          "label": "Menu",
+          "ariaLabel": "Menu",
+          "at": 0.05556
+        },
+        {
+          "id": "press-37",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.11111
+        },
+        {
+          "id": "press-38",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.16667
+        },
+        {
+          "id": "press-39",
+          "label": "E",
+          "ariaLabel": "E",
+          "at": 0.22222
+        },
+        {
+          "id": "press-40",
+          "label": "1",
+          "ariaLabel": "1",
+          "at": 0.27778
+        },
+        {
+          "id": "press-41",
+          "label": "2",
+          "ariaLabel": "2",
+          "at": 0.33333
+        },
+        {
+          "id": "press-42",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.38889
+        },
+        {
+          "id": "press-43",
+          "label": "0",
+          "ariaLabel": "0",
+          "at": 0.44444
+        },
+        {
+          "id": "press-44",
+          "label": ".",
+          "ariaLabel": "Decimal point",
+          "at": 0.5
+        },
+        {
+          "id": "press-45",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.55556
+        },
+        {
+          "id": "press-46",
+          "label": "5",
+          "ariaLabel": "5",
+          "at": 0.61111
+        },
+        {
+          "id": "press-47",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.66667
+        },
+        {
+          "id": "press-48",
+          "label": "0",
+          "ariaLabel": "0",
+          "at": 0.72222
+        },
+        {
+          "id": "press-49",
+          "label": "Tab",
+          "ariaLabel": "Tab",
+          "at": 0.77778
+        },
+        {
+          "id": "press-50",
+          "label": "6",
+          "ariaLabel": "6",
+          "at": 0.83333
+        },
+        {
+          "id": "press-51",
+          "label": "Enter",
+          "ariaLabel": "Enter",
+          "at": 0.88889
+        },
+        {
+          "id": "press-52",
+          "label": "Enter",
+          "ariaLabel": "Enter",
+          "at": 0.94444
+        }
+      ]
+    },
+    {
+      "chapter": "power",
+      "spoken": "That gives beta about zero point four seven three. Power is one minus beta, about zero point five two seven. The sample size and rejection rule stayed the same. We changed only the probability model and the event.",
+      "coach": "β ≈ 0.473. Power = 1 − β ≈ 0.527.",
+      "end": 90.339,
+      "hold": 4,
+      "keys": []
+    }
+  ]
+}

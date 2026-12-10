@@ -1,0 +1,21 @@
+{
+  "about": "Original Wave 5 Challenge: infer and balance a box choice under two binomial reports",
+  "types": [{
+    "id": "t4-cw5-switch-reports",
+    "home": "aa-sl",
+    "courses": ["aa-sl"],
+    "topic": 4,
+    "source": "extension",
+    "kind": "skill",
+    "name": "How does the wording of a report change the odds?",
+    "syllabus": ["4.8", "4.11"],
+    "skills": ["SL4.8.exact-probability", "SL4.8.cumulative-probability", "SL4.11.conditional-formula", "SL4.11.reverse-conditional"],
+    "unknowns": [{
+      "id": "source-inference-from-two-binomial-reports",
+      "asked": "Infer the source under two binomial reports and solve for a neutral initial probability",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}

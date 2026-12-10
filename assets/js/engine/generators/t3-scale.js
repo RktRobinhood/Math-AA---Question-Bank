@@ -26,10 +26,11 @@ sh("hollow-basin","Infer the thickness of a hemispherical basin",["3.1"],["SL3.1
   P("Find the volume of material in the basin, in cubic centimetres.",3,calc(v),T`Subtract the inner hemisphere's volume from the outer one: $\dfrac{2\pi}{3}\left(${R}^{3}-${k}^{3}\right)\approx${fmt(v)}$.`));
 });
 sh("slant-floor","Separate a sloping strut from its floor projection",["3.1"],["SL3.1.angle-line-plane"],2,({rng:r})=>{
- const k=r.int(2,12);
- return Q({k},T`A strut has length $${2*k}\,\mathrm m$. One end is on a horizontal floor and the other is $${k}\,\mathrm m$ vertically above it.`,
-  P("Find the angle between the strut and the floor, in degrees.",2,int(30),T`The angle is between the strut and its horizontal projection. Since $\sin\theta=${frac(1,2)}$, $\theta=30^{\circ}$.`),
-  P("Find the exact horizontal projection length, in metres.",2,sqr(3*k*k),T`The projection is the horizontal leg of a right triangle: $\sqrt{${4*k*k}-${k*k}}=${surd(3*k*k)}$.`));
+ const k=r.int(2,12), j=r.int(1,3), theta=[30,45,60][j-1], length=2*k, heightSq=j*k*k, floorSq=length*length-heightSq;
+ const ratio=j===1?frac(1,2):T`\dfrac{\sqrt{${j}}}{2}`;
+ return Q({k,j,theta,length,heightSq,floorSq},T`A strut has length $${length}\,\mathrm m$. One end is on a horizontal floor and the other is $${surd(heightSq)}\,\mathrm m$ vertically above it.`,
+  P("Find the angle between the strut and the floor, in degrees.",2,int(theta),T`The angle $\theta$ is between the strut and its horizontal projection. Its sine is the vertical rise divided by the strut length: $\sin\theta=\dfrac{${surd(heightSq)}}{${length}}=${ratio}$. Thus $\theta=${theta}^{\circ}$.`),
+  P("Find the exact horizontal projection length, in metres.",2,sqr(floorSq),T`Use Pythagoras: the horizontal length is $\sqrt{${length}^{2}-${heightSq}}=${surd(floorSq)}\,\mathrm m$.`));
 });
 sh("ssa-perimeter","Choose the shorter of two possible SSA routes",["3.5","3.2"],["SL3.5.ambiguous-case","SL3.2.sine-rule"],4,({rng:r})=>{
  const b=r.int(14,22),a=b-r.int(2,4),g=r.pick([31,34,37,40,43]),s=b*Math.sin(g*D)/a,B=Math.asin(s)/D,c=a*Math.sin((B-g)*D)/Math.sin(g*D);

@@ -62,11 +62,64 @@
       return { params: { r, h }, stem: `A cylindrical ${thing} has radius $${dp(r, 1)}\\text{ m}$ and height $${dp(h, 1)}\\text{ m}$, each measured correct to one decimal place.`, parts: [
         P("Write down the upper bound of the radius, in metres.", 1, ans.dec(ru), [`The measurements are correct to the nearest $0.1\\text{ m}$, so each bound is $0.05\\text{ m}$ from the given value.`, `$${dp(r, 1)} + 0.05 = ${num(ru)}$`]),
         P(`Find the least possible volume of the ${thing}, in $\\text{m}^{3}$.`, 2, ans.sf(vmin), [`Use the lower bounds of both measurements: $r = ${num(rl)}$ and $h = ${num(hl)}$.`, `$V = \\pi ${br(rl)}^{2}${br(hl)} = ${sf(vmin)}$`]),
-        P(`Find the greatest possible volume of the ${thing}, in $\\text{m}^{3}$.`, 2, ans.sf(vmax), [`Use the upper bounds of both measurements: $r = ${num(ru)}$ and $h = ${num(hu)}$.`, `$V = \\pi ${br(ru)}^{2}${br(hu)} = ${sf(vmax)}$`]),
+        P(`Find the upper bound for the volume of the ${thing}, in $\\text{m}^{3}$.`, 2, ans.sf(vmax), [`Substitute the upper bounds: $r = ${num(ru)}$ and $h = ${num(hu)}$.`, `$V = \\pi ${br(ru)}^{2}${br(hu)} = ${sf(vmax)}$`, "Neither dimension can reach its upper bound, so the volume can approach this bound from below but cannot reach it."]),
         P(`The volume is calculated from the given measurements, but the true volume is in fact the least possible volume. Find the percentage error in the calculated volume.`, 2, ans.sf(pe), [
           `Calculated volume: $\\pi ${br(r)}^{2}${br(h)} = ${sf(vnom, 4)}$`,
           `Percentage error $= \\left|\\dfrac{${sf(vnom, 4)} - ${sf(vmin, 4)}}{${sf(vmin, 4)}}\\right| \\times 100\\% = ${sf(pe)}\\%$ (using unrounded values)`])] };
     } });
+
+  // R06-A: endpoint arithmetic, classifying a claim, and finding real witnesses.
+  reg({ type: "t1-ai-approx-bounds", unknown: "rounded-area-claim-and-witness", representation: "words", format: "value",
+    levels: [4], niceOk: true, // Exact quarter-unit endpoints are intrinsic to the reasoning task.
+    syllabus: ["1.6"], skills: ["AI-SL1.6.write-bounds", "AI-SL1.6.bounds-of-calculation"],
+    title: "Decide what a rounded area claim guarantees, and find a witness",
+    build({ rng }) {
+      const l = rng.int(7, 29), w = rng.int(4, 20);
+      const least = (l - 0.5) * (w - 0.5), upper = (l + 0.5) * (w + 0.5), interior = l * w;
+      const area = a => `$${num(a)}\\text{ m}^{2}$`;
+      const classes = {
+        guaranteed: "Guaranteed",
+        possible: "Possible, but not guaranteed",
+        impossible: "Impossible",
+      };
+      const cases = [
+        { t: least, key: "guaranteed", why: [`The smallest possible area is exactly ${area(least)}, so no valid measurements can give a smaller area.`] },
+        { t: interior, key: "possible", why: [`The exact lengths $${l}$ and $${w}$ give ${area(interior)}, so the claim can hold. The least area ${area(least)} is smaller, so the claim is not guaranteed.`] },
+        { t: upper, key: "impossible", why: [`The area is strictly less than ${area(upper)}. The upper length and width endpoints are excluded; their product is an upper bound, not an attainable area.`] },
+      ];
+      const statements = rng.shuffle(cases);
+      const verify = (test) => ans.choice(rng, {text:classes[test.key],value:test.key}, Object.entries(classes).filter(([v])=>v!==test.key).map(([v,text])=>({
+        text,value:v,why:"A guaranteed claim holds for every admissible area. A merely possible claim holds for some and fails for others. Check which bounds can be reached."
+      })),3);
+      const low = [l - 0.5, w - 0.5], mid = [l,w], tooHigh = [l + 0.5, w + 0.5], tooLow = [l - 1,w];
+      const makePair = (pair, why) => ({text:`$${num(pair[0])}\\text{ m}$ and $${num(pair[1])}\\text{ m}$`,value:pair,why});
+      const inadmissibleHigh = "A length at an upper endpoint would round up to the next whole metre.";
+      const inadmissibleLow = "This length is below the lower endpoint, so it would not give the stated rounded reading.";
+      return {
+        params: { l, w, claims: statements.map(test=>test.t) },
+        stem: `The length and width of a rectangular panel are reported as $${l}\\text{ m}$ and $${w}\\text{ m}$, respectively, after rounding each to the nearest metre. Half metres round up.`,
+        parts: [
+          P("Find the least possible area of the panel, in square metres.",1,ans.dec(least),[
+            `The smallest exact lengths are $${num(low[0])}$ and $${num(low[1])}$ metres; both values would round up to the stated readings.`,
+            `Their product is $${num(low[0])}\\times ${num(low[1])}=${num(least)}$.`
+          ]),
+          P("Find the upper bound of the area, in square metres.",1,ans.dec(upper),[
+            `The exact lengths are strictly less than $${num(tooHigh[0])}$ and $${num(tooHigh[1])}$ metres.`,
+            `Since the lengths are positive, the product approaches but cannot reach $${num(tooHigh[0])}\\times ${num(tooHigh[1])}=${num(upper)}$.`
+          ]),
+          ...statements.map((test) => P(`Classify this claim: the panel's area is at least ${area(test.t)}.`,1,verify(test),test.why)),
+          P(`Which exact length and width could give an area of at least ${area(interior)} and still produce the stated rounded readings?`,1,
+            ans.choice(rng,makePair(mid),[makePair(low,"These lengths round correctly but their product is smaller than the claimed threshold."),makePair(tooHigh,inadmissibleHigh),makePair(tooLow,inadmissibleLow)],4),[
+              `The exact lengths $${l}$ and $${w}$ metres round to themselves and give ${area(interior)}, satisfying the claim at equality.`
+            ]),
+          P(`Which exact length and width give a counterexample to the claim that the area is at least ${area(interior)}?`,1,
+            ans.choice(rng,makePair(low),[makePair(mid,"These lengths satisfy the area claim; a counterexample must make it false."),makePair(tooHigh,inadmissibleHigh),makePair(tooLow,inadmissibleLow)],4),[
+              `The exact lengths $${num(low[0])}$ and $${num(low[1])}$ metres both round correctly but their product, ${area(least)}, is less than ${area(interior)}.`
+            ]),
+        ],
+      };
+    },
+  });
 
   reg({ type: "t1-ai-percentage-error", unknown: "whole-items", representation: "words", format: "value", levels: [2], niceOk: true,
     syllabus: ["1.6"], skills: ["AI-SL1.6.whole-items-in-context", "AI-SL1.6.round-to-accuracy"], title: "Round up to a whole number of items and cost them",
@@ -330,9 +383,9 @@
           `It is the temperature of the surroundings: the temperature ${up} towards $${degC(s.c)}$ and gets closer and closer to it.`])] };
     } });
 
-  const SINE = [{ what: "The depth of water in a harbour, $h$ metres,", t: "hours after midnight", unit: "m", bs: [30], a: [8, 24], d: [35, 60], k: 10, q: "depth of the water", T: "hours", per: "a high tide and the next high tide" },
-    { what: "The height above the ground, $h$ metres, of a seat on a big wheel", t: "seconds after it passes the level of the axle on the way up", unit: "m", bs: [6, 8, 9, 10, 12], a: [60, 250], d: [70, 270], k: 10, q: "height of the seat", T: "seconds", per: "one complete turn" },
-    { what: "The temperature in a greenhouse, $h$ degrees Celsius,", t: "hours after the heating is switched on", unit: "degrees", bs: [15], a: [30, 90], d: [160, 240], k: 10, q: "temperature", T: "hours", per: "one maximum and the next" }];
+  const SINE = [{ what: "The depth of water in a harbour, $h$ metres,", t: "hours after midnight", unit: "m", bs: [30], a: [8, 24], d: [35, 60], k: 10, q: "depth of the water", T: "hours", periodText: "The time from one high tide to the next is" },
+    { what: "The height above the ground, $h$ metres, of a seat on a big wheel", t: "seconds after it passes the level of the axle on the way up", unit: "m", bs: [6, 8, 9, 10, 12], a: [60, 250], d: [70, 270], k: 10, q: "height of the seat", T: "seconds", periodText: "One complete turn takes" },
+    { what: "The temperature in a greenhouse, $h$ degrees Celsius,", t: "hours after the heating is switched on", unit: "degrees", bs: [15], a: [30, 90], d: [160, 240], k: 10, q: "temperature", T: "hours", periodText: "The time from one temperature maximum to the next is" }];
   function sineSit(rng) {
     let c, a, d, b;
     do { c = rng.pick(SINE); a = rng.int(c.a[0], c.a[1]) / c.k; d = rng.int(c.d[0], c.d[1]) / c.k; b = rng.pick(c.bs); } while (d - a < 0.4 || Number.isInteger(a));
@@ -355,12 +408,12 @@
   reg({ ...SIN, unknown: "build-from-max-min-period", representation: "words", levels: [4], skills: ["AI-SL2.5.sinusoidal-model"], title: "Build a sinusoidal model from its maximum, minimum and period",
     build({ sit: s }) {
       const c = SINE[s.ci], mx = Number((s.d + s.a).toFixed(1)), mn = Number((s.d - s.a).toFixed(1)), t1 = Math.asin((s.level - s.d) / s.a) * 180 / Math.PI / s.b;
-      return { params: { mx, mn, period: s.period, t0: s.t0, level: s.level }, stem: `${c.what} is modelled by $h(t) = a\\sin(bt^\\circ) + d$, where $t$ is the time in ${c.t} and $a$ and $b$ are positive. The maximum ${c.q} is $${num(mx)}$, the minimum is $${num(mn)}$, and the time between ${c.per} is $${num(s.period)}$ ${c.T}.`, parts: [
+      return { params: { context: s.ci, mx, mn, period: s.period, t0: s.t0, level: s.level }, stem: `${c.what} is modelled by $h(t) = a\\sin(bt^\\circ) + d$, where $t$ is the time in ${c.t} and $a$ and $b$ are positive. The maximum ${c.q} is $${num(mx)}$, the minimum is $${num(mn)}$, and $t \\ge 0$. ${c.periodText} $${num(s.period)}$ ${c.T}.`, parts: [
         P("Find the value of $a$.", 1, ans.dec(s.a), [`The amplitude is half the difference between the maximum and the minimum: $a = \\dfrac{${num(mx)} - ${num(mn)}}{2} = ${num(s.a)}$`]),
         P("Find the value of $d$.", 1, ans.dec(s.d), [`The principal axis is halfway between them: $d = \\dfrac{${num(mx)} + ${num(mn)}}{2} = ${num(s.d)}$`]),
         P("Find the value of $b$.", 2, ans.int(s.b), [`The period is $${num(s.period)}$, and the period of $\\sin(bt^\\circ)$ is $\\dfrac{360}{b}$.`, `$b = \\dfrac{360}{${num(s.period)}} = ${s.b}$`]),
         P(`Find the ${c.q} when $t = ${s.t0}$.`, 1, ans.sf(sineAt(s, s.t0)), [`$h(${s.t0}) = ${num(s.a)}\\sin(${s.b * s.t0}^\\circ) + ${num(s.d)} = ${sf(sineAt(s, s.t0))}$`]),
-        P(`Find the first value of $t$ for which the ${c.q} is $${num(s.level)}$.`, 2, ans.sf(t1), [`Solve $${sineModel(s)} = ${num(s.level)}$ with the GDC (degree mode), taking the first intersection of the graph with the line $y = ${num(s.level)}$.`, `$t = ${sf(t1)}$`])] };
+        P(`Find the first value of $t$ for which the ${c.q} is $${num(s.level)}$.`, 2, ans.sf(t1), [`Solve $${sineModel(s)} = ${num(s.level)}$ with the GDC (degree mode), taking the first intersection of the graph with $y = ${num(s.level)}$ for $t \\ge 0$.`, `$t = ${sf(t1)}$`])] };
     } });
 
   const VAR = [{ stem: "The time, $T$ hours, taken to fill a tank varies inversely with the rate, $r$ litres per minute, at which water is pumped in", y: "T", x: "r", n: -1, xs: [20, 25, 40, 50, 80], ys: [6, 8, 9, 12, 15], yu: "hours", xu: "litres per minute" },
@@ -368,6 +421,145 @@
     { stem: "The braking distance, $D$ metres, of a car varies directly with the square of its speed, $v$ kilometres per hour", y: "D", x: "v", n: 2, xs: [40, 50, 60, 80], ys: [9, 14, 17, 22, 26], yu: "metres", xu: "kilometres per hour" },
     { stem: "The mass, $M$ grams, of a steel ball varies directly with the cube of its radius, $r$ centimetres", y: "M", x: "r", n: 3, xs: [2, 3, 4, 5], ys: [260, 410, 890, 1050], yu: "grams", xu: "centimetres" },
     { stem: "The force, $F$ newtons, between two magnets varies inversely with the square of the distance, $d$ centimetres, between them", y: "F", x: "d", n: -2, xs: [2, 4, 5, 8], ys: [18, 27, 36, 54], yu: "newtons", xu: "centimetres" }];
+  // R17-A: same fraction in each complete cycle need not mean a fixed ordering in shared windows.
+  // Time is stored in quarters of a second so every crossing and window is exact.
+  const waveUnit = 4;
+  const waveIntervals = (period, last) => {
+    const intervals = [];
+    for (let center = 0; center - period / 6 <= last; center += period) {
+      const lo = Math.max(0,center-period/6), hi = Math.min(last,center+period/6);
+      if (lo < hi) intervals.push([lo,hi]);
+    }
+    return intervals;
+  };
+  const aboveDuration = (period, last) => waveIntervals(period,last).reduce((sum,[lo,hi])=>sum+hi-lo,0);
+  const windowReversals = [];
+  for (const slow of [48,60,72,96]) for (const fast of [24,30,36,48]) {
+    if (slow <= fast) continue;
+    const early = [], late = [];
+    for (let h=12;h<slow;h++) {
+      const diff = aboveDuration(slow,h)-aboveDuration(fast,h);
+      if (diff >= 2 && h < fast) early.push(h);
+      if (diff <= -2 && h > fast) late.push(h);
+    }
+    if (early.length && late.length) windowReversals.push({slow,fast,early,late});
+  }
+  reg({ type: "fn-ai-sinusoidal-model", unknown: "compare-threshold-time-across-observation-windows", representation: "graph", format: "value",
+    levels: [4], syllabus: ["2.5","2.6"], skills: ["AI-SL2.5.sinusoidal-model","AI-SL2.6.limitations"],
+    title: "Compare how long two sinusoidal readings meet a threshold as the window changes",
+    build({ rng }) {
+      const {slow,fast,early,late} = rng.pick(windowReversals), h1 = rng.pick(early), h2 = rng.pick(late);
+      const H = rng.int(9,16), amps = [rng.pick([2,4,6]),rng.pick([2,4,6])];
+      const periods = rng.bool() ? [slow,fast] : [fast,slow], names = ["A","B"];
+      const baselines = amps.map(a=>H-a/2);
+      const t = (k) => num(k/waveUnit);
+      const degree = (p) => 360*waveUnit/p;
+      const models = names.map((lab,i) => `${lab}(t)=${baselines[i]}+${amps[i]}\\cos((${degree(periods[i])}t)^\\circ)`);
+      const periodLess = periods[0] > periods[1], winner = periodLess ? "a-b" : "b-a";
+      const compares = {
+        "a-b": "A spends longer meeting the threshold in the shorter window, but B spends longer in the longer observation period.",
+        "b-a": "B spends longer meeting the threshold in the shorter window, but A spends longer in the longer observation period.",
+        equal: "They spend the same amount of time meeting the threshold in both windows.",
+        same: "Whichever setting has the longer duration in the shorter window must also have the longer duration in the longer observation period.",
+      };
+      const duration = (i,h) => {
+        const d = aboveDuration(periods[i],h);
+        const ranges = waveIntervals(periods[i],h).map(([lo,hi])=>`$${t(lo)}\\le t\\le ${t(hi)}$`);
+        return P(`From $t=0$ to $t=${t(h)}$, for how many seconds does setting $\\mathrm{${names[i]}}$ meet the threshold?`,1,ans.frac(d,waveUnit),[
+          `Compare the curve with the horizontal line $y=${H}$, in degree mode if you use the GDC. Keep only the crossings and the portions on or above the line inside this observation period.`,
+          `Inside this window, use ${fmt.list(ranges)}. The combined duration is $${t(d)}$ seconds.`,
+        ]);
+      };
+      const lo = Math.min(...baselines.map((d,i)=>d-amps[i]))-1, hi = Math.max(...baselines.map((d,i)=>d+amps[i]))+1;
+      return {
+        params: { periods, h1, h2, H, amps, baselines },
+        graph: { x:[0,Math.max(...periods)/waveUnit],y:[lo,hi],xStep:Math.max(...periods)>60?2:1,yStep:2,xLabel:"t",yLabel:"y",
+          functions: periods.map((p,i)=>({fn:{type:"trig",name:"cos",a:amps[i],b:2*Math.PI*waveUnit/p,d:baselines[i]},dashed:i===1})),
+          asymptotes: [{y:H}],
+          alt:"Two periodic sensor readings with a horizontal threshold. Setting A is the solid curve and setting B is the dashed curve. Their equations and the threshold are in the question." },
+        stem: `Two settings for a sensor have readings $${models[0]}$ and $${models[1]}$, with $t$ in seconds and angles in degrees. A reading meets the threshold when it is at least $${H}$. The solid curve is setting $\\mathrm A$, the dashed curve is setting $\\mathrm B$, and the horizontal line is the threshold.`,
+        parts: [
+          P("What fraction of its own complete cycle does either setting spend at or above the threshold?",1,ans.frac(1,3),[
+            "For either reading, the inequality reduces to a cosine value of at least $0.5$.",
+            "A complete cycle is $360^\\circ$. The accepted angles extend $60^\\circ$ on either side of a maximum, a total of $120^\\circ$.",
+            "The fraction is $\\dfrac{120}{360}=\\dfrac{1}{3}$ for each setting. A different period changes the number of seconds in a full cycle, not this fraction."
+          ]),
+          duration(0,h1),duration(1,h1),duration(0,h2),duration(1,h2),
+          P("What do the two observation windows show?",2,ans.choice(rng,{text:compares[winner],value:winner},
+            Object.keys(compares).filter(k=>k!==winner).map(k=>({text:compares[k],value:k,why:"Compare the time spent inside each actual observation observation period. The same full-cycle fraction does not fix a truncated observation period."})),4),[
+            compares[winner],
+            "A window can end partway through a cycle, so it may capture different parts of the two waves. Equal fractions for complete cycles do not guarantee equal fractions or the same ranking in a shared observation period.",
+          ]),
+        ],
+      };
+    },
+  });
+
+  // R17-B: intersect each sensor's acceptable set, not the graphs of the readings.
+  reg({ type:"fn-ai-sinusoidal-model", unknown:"overlap-of-two-sensor-threshold-intervals", representation:"graph", format:"value", levels:[4], niceOk:true,
+    syllabus:["2.6","2.5"], skills:["AI-SL2.6.test-model","AI-SL2.5.sinusoidal-model"],
+    title:"Find when two sinusoidal readings both reach a threshold",
+    build({rng}) {
+      const period=rng.pick([6,9,12,15,18,24]), H=rng.int(9,16), unit=12;
+      const sinLevel=rng.pick([-1,1]), cosLevel=rng.pick([-1,0,1]);
+      const sinAmp=rng.pick([2,4,6]), cosAmp=rng.pick([2,4,6]);
+      const sinRanges=sinLevel===1?[[1,5]]:[[0,7],[11,12]];
+      const cosRanges=cosLevel===1?[[0,2],[10,12]]:cosLevel===0?[[0,3],[9,12]]:[[0,4],[8,12]];
+      const sine={kind:"sin",amp:sinAmp,base:H-sinLevel*sinAmp/2,ranges:sinRanges};
+      const cosine={kind:"cos",amp:cosAmp,base:H-cosLevel*cosAmp/2,ranges:cosRanges};
+      const models=rng.bool()?[sine,cosine]:[cosine,sine];
+      const joint=sinRanges.flatMap(([l,r])=>cosRanges.map(([s,t])=>[Math.max(l,s),Math.min(r,t)]).filter(([a,b])=>a<b));
+      const total=joint.reduce((s,[l,r])=>s+r-l,0)*period;
+      const time=i=>num(i*period/unit);
+      const accepted=(rs)=>fmt.list(rs.map(([a,b])=>`$${time(a)}\\le t\\le ${time(b)}$`));
+      const uncovered=(m)=>{
+        const rs=m.ranges, out=[];
+        if(rs[0][0]>0) out.push(`$0\\le t<${time(rs[0][0])}$`);
+        for(let i=1;i<rs.length;i++) out.push(`$${time(rs[i-1][1])}<t<${time(rs[i][0])}$`);
+        if(rs.at(-1)[1]<12) out.push(`$${time(rs.at(-1)[1])}<t\\le ${period}$`);
+        return fmt.list(out);
+      };
+      const part=i=>{
+        const m=models[i], other=models[1-i], name="AB"[i];
+        return P(`For which times does sensor $\\mathrm ${name}$ meet the threshold?`,2,ans.choice(rng,{
+          text:accepted(m.ranges),value:m.ranges,
+        },[
+          {text:accepted(other.ranges),value:"other",why:"Read only this sensor's curve against the threshold line."},
+          {text:`$0\\le t\\le ${period}$`,value:"whole",why:"Part of this sensor's curve is below the horizontal threshold line."},
+          {text:uncovered(m),value:"below",why:"These are the times when the curve is below the threshold, not at or above it."},
+        ],4),[
+          `Find where sensor $\\mathrm ${name}$ meets the horizontal threshold $y=${H}$, in degree mode if you use the GDC.`,
+          `Within the given time interval, keep the parts of its curve at or above the line: ${accepted(m.ranges)}.`,
+        ]);
+      };
+      return{
+        params:{period,H,models:models.map(({kind,amp,base})=>({kind,amp,base}))},
+        graph:{x:[0,period],y:[Math.min(...models.map(m=>m.base-m.amp))-1,Math.max(...models.map(m=>m.base+m.amp))+1],
+          xStep:period>15?2:1,yStep:2,xLabel:"t",yLabel:"y",
+          functions:models.map((m,i)=>({fn:{type:"trig",name:m.kind,a:m.amp,b:2*Math.PI/period,d:m.base},dashed:i===1})),
+          asymptotes:[{y:H}],alt:"Two sensor curves over one full cycle with a horizontal threshold. Sensor A is solid and sensor B is dashed."},
+        stem:`Two sensors report $A(t)=${models[0].base}+${models[0].amp}\\${models[0].kind}((${360/period}t)^\\circ)$ and $B(t)=${models[1].base}+${models[1].amp}\\${models[1].kind}((${360/period}t)^\\circ)$, with $t$ in seconds. Observe them for $0\\le t\\le ${period}$. The controller is active only when both readings are at least $${H}$. Sensor $\\mathrm A$ is solid, sensor $\\mathrm B$ is dashed, and the horizontal line marks the threshold.`,
+        parts:[
+          part(0),part(1),
+          P("Find the total time, in seconds, for which the controller is active.",2,ans.frac(total,unit),[
+            `Use the intersection, not the union, of the two sets of acceptable times. The common interval${joint.length===1?" is":"s are"} ${accepted(joint)}.`,
+            `Adding the lengths of those intervals gives $${frac(total,unit)}$ seconds.`,
+          ]),
+          P("What determines where the controller changes between active and inactive?",1,ans.choice(rng,{
+            text:"An individual reading crosses the horizontal threshold while the other reading is high enough.",value:"threshold",
+          },[
+            {text:"The two sensors give equal readings, no matter what the common reading is.",value:"equal",why:"Two readings can agree while both are above the threshold, or while both are below it."},
+            {text:"Either reading crosses the threshold, even if the other is below it.",value:"either",why:"Both conditions must be true. One acceptable sensor cannot turn the controller on by itself."},
+            {text:"Only the first moment when either reading reaches its maximum.",value:"peak",why:"Above-threshold intervals are bounded by comparisons with the threshold, not by a maximum."},
+          ],4),[
+            "The controller uses two comparisons with a fixed threshold. A crossing of the sensor curves only says that their readings agree.",
+            "A change can occur inside the observation interval when one sensor crosses the threshold and the other meets it.",
+          ]),
+        ],
+      };
+    },
+  });
+
   reg({ type: "fn-ai-variation-model", unknown: "constant-and-values", representation: "words", format: "value", levels: [2],
     syllabus: ["2.5"], skills: ["AI-SL2.5.variation"], title: "Direct and inverse variation: find the constant and use the model",
     build({ rng }) {
@@ -687,11 +879,20 @@
     build({ rng }) {
       let r, th, g;
       do { th = rng.pick([30, 40, 45, 60, 72, 90, 120, 135, 150]); r = rng.pick([2, 3, 4, 5, 6, 8, 9, 10, 12]); g = sectorFig(r, th, { radius: `${r} cm` }); } while ((r * th) % 90 !== 0 || (r * r * th) % 180 !== 0 || !figOk(g));
-      const s = { r, th }, arcT = fmt.piFrac(r * th, 180), areaT = fmt.piFrac(r * r * th, 360), fr = frac(th, 360);
-      return { params: { r, th }, stem: `${secStem(s)} Give each answer as an exact multiple of $\\pi$, or in terms of $\\pi$.`, graph: g, parts: [
-        P("Find the length of the arc $\\mathrm{AB}$, in centimetres.", 2, ans.exact(arcOf(s), arcT), [`The sector is $\\dfrac{${th}}{360} = ${fr}$ of the circle.`, `Arc length $= ${fr} \\times 2\\pi${br(r)} = ${arcT}$`]),
-        P("Find the area of the sector, in $\\text{cm}^{2}$.", 2, ans.exact(areaOf(s), areaT), [`Area $= ${fr} \\times \\pi${br(r)}^{2}$`, `Area $= ${areaT}$`]),
-        P("Find the perimeter of the sector, in centimetres.", 1, ans.exact(arcOf(s) + 2 * r, `${2 * r} + ${arcT}`), [`Add the two radii to the arc: $${2 * r} + ${arcT}$`])] };
+      const arcT = fmt.piFrac(r * th, 180), areaT = fmt.piFrac(r * r * th, 360), fr = frac(th, 360);
+      const boundary = (n) => (n ? n + " + " : "") + arcT;
+      const option = (n, why) => ({ text: m(boundary(n)), value: n, why });
+      return { params: { r, th }, stem: secStem({ r, th }), graph: g, parts: [
+        P("The arc length is $k\\pi$ centimetres. Find the exact value of $k$.", 2, ans.frac(r * th, 180), [
+          "The sector is $\\dfrac{" + th + "}{360} = " + fr + "$ of the circle.",
+          "Arc length $= " + fr + " \\times 2\\pi" + br(r) + " = " + arcT + "$. Enter the coefficient $" + frac(r*th,180) + "$."]),
+        P("The sector area is $m\\pi$ square centimetres. Find the exact value of $m$.", 2, ans.frac(r * r * th, 360), [
+          "Area $= " + fr + " \\times \\pi" + br(r) + "^{2} = " + areaT + "$. Enter the coefficient $" + frac(r*r*th,360) + "$."]),
+        P("Which expression gives the exact perimeter of the sector, in centimetres?", 1, ans.choice(rng, option(2*r), [
+          option(0, "The arc is only the curved part. Add both straight radii."),
+          option(r, "You have added one radius. There are two straight radii along the boundary."),
+          option(4*r, "There are two straight radii, not two diameters.")
+        ]), ["The sector boundary includes the arc and two radii, so the exact perimeter is $" + boundary(2*r) + "$ centimetres."])] };
     } });
   reg({ ...SEC, unknown: "segment-area-and-perimeter", levels: [4], skills: ["AI-SL3.4.composite-region", "AI-SL3.4.sector-area", "AI-SL3.4.arc-length"], title: "A segment: sector minus triangle, and its perimeter",
     build({ rng }) {
@@ -905,6 +1106,138 @@
             `$${sf(vs[best].r)} > ${sf(vs[1 - best].r)}$, so $\\mathrm{${names[best]}}$ is farther from its nearest sites. Build it at $\\mathrm{${names[best]}}$.`])] };
     } });
 
+  // R10-A: D clips a finite old Voronoi edge rather than moving its bisector.
+  const clippedEdgeCases=[];
+  for (let m=3;m<=7;m++) for (let n=3;n<=7;n++) {
+    for (let a=m+1;a<2*m;a++) for (let b=2;b<2*n;b++) {
+      const twice=(a*a+b*b-2*a*m)/b;
+      if (Number.isInteger(twice) && twice>=1 && twice<=2*n-1) clippedEdgeCases.push({m,n,a,b});
+    }
+  }
+  reg({ type: "w3-functions-geometry-voronoi-added-edge", unknown: "trim-old-edge-after-site-insertion", representation: "graph", format: "value",
+    levels: [4], niceOk: true, // Keep exact, attainable tie coordinates for geometric interpretation.
+    syllabus: ["3.6"], skills: ["AI-SL3.6.draw-or-update","AI-SL3.6.vertex"],
+    title: "Trim an old Voronoi boundary when a new site opens",
+    build({ rng }) {
+      const {m,n,a,b}=rng.pick(clippedEdgeCases);
+      const A=[0,0], B=[2*m,0], C=[0,2*n], D=[a,b], numer=a*a+b*b-2*a*m, end=frac(numer,2*b);
+      const y=numer/(2*b);
+      const labelOpts={
+        lower:`$0\\le y\\le ${end}$`,
+        upper:`$${end}\\le y\\le ${n}$`,
+        original:`$0\\le y\\le ${n}$`,
+        only:`Only $y=${end}$`,
+      };
+      return {
+        params:{m,n,a,b},
+        graph:{ shapes:[
+          {type:"line",from:[m,0],to:[m,n],dashed:true},
+          ...[A,B,C,D].map((at,i)=>({type:"point",at,label:"ABCD"[i]})),
+        ],alt:"Map of sites A, B and C, and the new site D. The vertical dashed segment shows only the original boundary between A and B." },
+        stem:`The map is restricted to the first quadrant, including its axes. Sites $\\mathrm A${point(...A)}$, $\\mathrm B${point(...B)}$ and $\\mathrm C${point(...C)}$ originally serve whichever locations are nearest to them. The dashed segment is the old Voronoi boundary between $\\mathrm A$ and $\\mathrm B$. A fourth site opens at $\\mathrm D${point(...D)}$.`,
+        parts:[
+          P("Give the constant $x$-coordinate of the old boundary between $\\mathrm A$ and $\\mathrm B$.",1,ans.int(m),[
+            `The perpendicular bisector of $\\mathrm{AB}$ is $x=${m}$, halfway between their $x$-coordinates. On this line, site $\\mathrm C$ is at least as far away as the other two only when $y\\le ${n}$, so the old segment has $0\\le y\\le ${n}$.`,
+          ]),
+          P("On the old boundary, find the exact $y$-coordinate where $\\mathrm A$, $\\mathrm B$ and $\\mathrm D$ are tied for nearest.",2,ans.frac(numer,2*b),[
+            `Along $x=${m}$, the squared distance to $\\mathrm A$ is $${br(m)}^2+y^2$, and the squared distance to $\\mathrm D$ is $${br(m-a)}^2+(y-${b})^2$.`,
+            `Subtracting gives $d_{\\mathrm D}^{2}-d_{\\mathrm A}^{2}=${numer}-${2*b}y$. This is zero at $y=${end}$.`,
+            `At $${point(m,y)}$, all three sites are equally near, while $\\mathrm C$ is farther away. This is the new Voronoi vertex.`,
+          ]),
+          P(`Which part of the old line $x=${m}$ still forms the boundary between the cells of $\\mathrm A$ and $\\mathrm B$?`,2,
+            ans.choice(rng,{text:labelOpts.lower,value:"lower"},Object.keys(labelOpts).filter(k=>k!=="lower").map(k=>({
+              text:labelOpts[k],value:k,why:"A and B remain equidistant on the line. Check which side of the new triple tie makes D nearer than both of them."
+            })),4),[
+              `For $0\\le y\\le ${end}$, the squared distance to $\\mathrm D$ is at least the squared distance to $\\mathrm A$. Site $\\mathrm C$ is no closer on this part of the old edge.`,
+              `So the surviving part is $0\\le y\\le ${end}$, ending at the triple tie.`,
+            ]),
+          P("Why does the rest of the old segment no longer separate the two cells?",2,ans.choice(rng,{
+            text:"A and B stay equally far away, but the new site D is closer to those points.",value:"d-closer",
+          },[
+            {text:"A and B are no longer equally far away from points on the old segment.",value:"bisector-moves",why:"Adding a site does not affect distances to the original sites."},
+            {text:"The new site D is farther away, so the old segment automatically disappears.",value:"d-farther",why:"A farther new site cannot take over an old nearest-site boundary."},
+            {text:"A perpendicular bisector can never contain points in a Voronoi boundary.",value:"no-bisector",why:"An edge lies on the relevant bisector, but only where neither site is beaten by a closer site."},
+          ],4),[
+            `Above $y=${end}$ on the old segment, $d_{\\mathrm D}^{2}-d_{\\mathrm A}^{2}<0$, so $\\mathrm D$ is strictly closer than both $\\mathrm A$ and $\\mathrm B$.`,
+            "The perpendicular bisector is an equal-distance line. It is a Voronoi boundary only where those equal distances are the smallest.",
+          ]),
+        ],
+      };
+    },
+  });
+
+  // R10-B: vary the geometry as well as coordinates, and keep an exact two-way tie.
+  const closureMaps = [];
+  for (const b of [5, 6, 7, 8, 9]) for (let d = Math.floor(b / 2) + 1; d < b; d++) {
+    const sites = [[0, 0], [b, 0], [0, b], [d, d]];
+    const nearer = (p, i, start = 0) => sites.every((site, j) => j < start || i === j || d2(p, sites[i]) < d2(p, site));
+    const ps = [], ts = [], us = [];
+    for (let i = 1; i < 2 * b; i++) {
+      const x = i / 4, diagonal = [x, x];
+      if (nearer(diagonal, 0) && nearer(diagonal, 3, 1)) ts.push(diagonal);
+      for (let j = 1; j <= 4; j++) {
+        const p = [x, j / 4];
+        if (nearer(p, 0) && nearer(p, 1, 1)) ps.push(p);
+      }
+    }
+    for (let j = 1; j <= 8; j++) {
+      const y = j / 4, x = (2 * d * y + b ** 2 - 2 * d ** 2) / (2 * (b - d));
+      const u = [x, y];
+      if (Number.isInteger(4 * x) && x > y && nearer(u, 0) &&
+          d2(u, sites[1]) === d2(u, sites[3]) && d2(u, sites[1]) < d2(u, sites[2])) us.push(u);
+    }
+    if (ps.length && ts.length && us.length) closureMaps.push({ sites, ps, ts, us });
+  }
+  reg({ ...V36, unknown: "nearest-and-in-range-after-a-site-closes", representation: "words", format: "value",
+    levels: [4], niceOk: true, // Exact distances preserve ties and support a precise range decision.
+    skills: ["AI-SL3.6.nearest-site", "AI-SL3.6.interpret-model"],
+    title: "Reassign Voronoi points after a site closes, then check the service radius",
+    build({ rng }) {
+      const raw = rng.pick(closureMaps), scale = rng.int(1, 4), dx = rng.int(-6, 6), dy = rng.int(-6, 6);
+      const transform = ([x, y]) => [dx + scale * x, dy + scale * y];
+      const p = rng.pick(raw.ps), t = rng.pick(raw.ts), u = rng.pick(raw.us);
+      const ordered = [0, ...rng.shuffle([1, 2, 3])], sites = ordered.map(i => transform(raw.sites[i]));
+      const points = [p, [p[1], p[0]], t, u].map(transform);
+      const rightOwners = [1, 2, 3].map(i => ordered.indexOf(i));
+      const tie = [ordered.indexOf(1), ordered.indexOf(3)].sort(), other = ordered.indexOf(2);
+      const radius = scale * (Math.ceil(2 * Math.sqrt(d2(raw.sites[1], u))) - 1) / 2;
+      const labels = "ABCD", name = (i) => "$\\mathrm{" + labels[i] + "}$";
+      const opt = (i) => ({ text: name(i), value: i, why: i === 0 ? "Station A has closed, so leave it out." : "Compare the distances to all remaining sites, not just how close their horizontal or vertical coordinates look." });
+      const sqKm = (x) => '$' + num(x) + '\\text{ km}^2$';
+      const compare = (node) => [1, 2, 3].map((s) => name(s) + ": " + sqKm(d2(sites[s], node))).join(", ") + ".";
+      const nm = (i) => "$\\mathrm{" + "PQTU"[i] + "}$";
+      const reassign = (i) => P(`Which station is now nearest to ${nm(i)}?`, 1,
+        ans.choice(rng, opt(rightOwners[i]), [0, 1, 2, 3].filter((j) => j !== rightOwners[i]).map(opt), 4), [
+          `Compare the squared distances to the open stations. ${compare(points[i])}`,
+          `The smallest is for ${name(rightOwners[i])}.`,
+        ]);
+      const dU = d2(sites[tie[0]], points[3]);
+      const both = { text: name(tie[0]) + " and " + name(tie[1]) + ", equally near", value: tie.join(",") };
+      return {
+        params: { sites, points, radius },
+        stem: `Four service stations are at ${siteList(sites)}, where one coordinate unit is one kilometre. Each Voronoi cell assigns locations to their nearest station. Locations ${fmt.list(points.map((p, i) => pt("PQTU"[i], p)))} were all served by $\\mathrm{A}$. Station $\\mathrm{A}$ now closes. First work out the nearest open station for each location.`,
+        parts: [
+          reassign(0), reassign(1), reassign(2),
+          P("Which open station or stations are nearest to $\\mathrm{U}$, before applying the distance limit?", 2, ans.choice(rng, both, tie.concat(other).map(opt), 4), [
+            `Compare the squared distances to all open stations. ${compare(points[3])}`,
+            `${name(tie[0])} and ${name(tie[1])} tie for the smallest distance. Equal, smallest distances put $\\mathrm{U}$ on their common Voronoi boundary.`,
+          ]),
+          P("Find the exact squared distance from $\\mathrm{U}$ to the nearest open station, in square kilometres.", 1, ans.dec(dU), [
+            `Use ${name(tie[0])}: $${br(points[3][0] - sites[tie[0]][0])}^{2}+${br(points[3][1] - sites[tie[0]][1])}^{2}=${num(dU)}$.`,
+          ]),
+          P(`Each open station can serve locations at most ${m(unit(radius, "km"))} from it. Can any of them serve $\\mathrm{U}$?`, 1, ans.choice(rng, { text: "No: neither nearest station is in range.", value: "none" }, [
+            { text: "Yes: both nearest stations are in range.", value: "both", why: "Compare the squared distance with the square of the maximum radius." },
+            { text: "Yes: exactly one of the tied stations is in range.", value: "one", why: "Equal distances must give the same result under a shared distance limit." },
+            { text: "Yes: the other open station is in range.", value: "other", why: "A station farther away cannot be in range when the nearest two are already out of range." },
+          ], 4), [
+            `The squared radius is $${br(radius)}^2=${num(radius ** 2)}$. The nearest squared distance is $${num(dU)}$, which is greater.`,
+            "A station can be nearest without being close enough to serve the location.",
+          ]),
+        ],
+      };
+    },
+  });
+
   // =====================================================================================
   // 4.10 Spearman's rank correlation coefficient
   // =====================================================================================
@@ -967,28 +1300,30 @@
           why: k === "perfect" ? "That would need a coefficient of exactly one." : "Look at the sign of the coefficient and at how close it is to one or minus one." }))), [
           `$r_{s} = ${sf(rs)}$ is ${kind === "weak" ? "close to $0$" : kind === "strong-positive" ? "close to $1$" : "close to $-1$"}, so ${texts[kind].charAt(0).toLowerCase()}${texts[kind].slice(1)}`])] };
     } });
-  const RS_CRIT = { 7: 0.714, 8: 0.643, 9: 0.6, 10: 0.564 };
+  // Keep the legacy generator ID so saved learner rotation is carried forward.
   reg({ type: "t4-ai-spearman", unknown: "tied-ranks-and-significance", representation: "table", format: "value", levels: [4],
-    syllabus: ["4.10"], skills: ["AI-SL4.10.calculate-rs", "AI-SL4.10.rank-data", "AI-SL4.10.rs-test", "AI-SL4.10.compare-with-r"], title: "Spearman's coefficient with tied ranks, and what it shows",
+    syllabus: ["4.10"], skills: ["AI-SL4.10.calculate-rs", "AI-SL4.10.rank-data", "AI-SL4.10.compare-with-r"], title: "Compare Spearman and Pearson when measurements change",
     build({ rng }) {
-      const c = rng.pick(SPEAR.filter((k) => !k.neg)), n = rng.int(7, 9), crit = RS_CRIT[n];
-      let d, rs, ti, top;
-      do { d = rng.bool(0.3) ? { xs: distinctInts(rng, n, c.xs[0], c.xs[1]), ys: distinctInts(rng, n, c.ys[0], c.ys[1]) } : monotoneData(rng, n, rng.int(2, 6), false, c.xs, c.ys);
-        const order = d.ys.map((y, i) => i).sort((p, q) => d.ys[p] - d.ys[q]), k = rng.int(1, n - 3); d.ys[order[k]] = d.ys[order[k + 1]]; ti = order[k];   // make one tie, away from the largest value
-        rs = spearman(d.xs, d.ys); top = d.xs.indexOf(Math.max(...d.xs)); } while (Math.abs(rs - crit) < 0.04 || rs < 0.05 || rs > 0.995);
-      const rx = ranksOf(d.xs), ry = ranksOf(d.ys), sig = rs > crit, bigger = Math.round(Math.max(...d.xs) * 1.6);
-      const one = c.who.replace(/s$/, "");
-      const concl = { yes: `$r_{s}$ is greater than the critical value, so there is significant evidence of a positive association.`, no: `$r_{s}$ is less than the critical value, so there is not significant evidence of a positive association.`,
-        yesWrong: `$r_{s}$ is less than the critical value, so there is significant evidence of a positive association.`, noWrong: `$r_{s}$ is greater than the critical value, so there is not significant evidence of a positive association.` };
-      const right = sig ? "yes" : "no";
-      return { params: { xs: d.xs, ys: d.ys, ti, crit }, stem: `The table shows data for $${n}$ ${c.who}. Each variable is ranked, with rank $1$ for the largest value.`, table: dataTable(c, d.xs, d.ys), parts: [
+      const c = rng.pick(SPEAR.filter((k) => !k.neg)), n = rng.int(7, 9);
+      let d, rs, r, ti, top, bigger, corrected;
+      do {
+        d = rng.bool(0.3) ? { xs: distinctInts(rng, n, c.xs[0], c.xs[1]), ys: distinctInts(rng, n, c.ys[0], c.ys[1]) } : monotoneData(rng, n, rng.int(2, 6), false, c.xs, c.ys);
+        const order = d.ys.map((y, i) => i).sort((p, q) => d.ys[p] - d.ys[q]), k = rng.int(1, n - 3);
+        d.ys[order[k]] = d.ys[order[k + 1]]; ti = order[k];
+        rs = spearman(d.xs, d.ys); r = pearson(d.xs, d.ys);
+        top = d.xs.indexOf(Math.max(...d.xs)); bigger = Math.round(d.xs[top] * 1.6);
+        const xs2 = d.xs.slice(); xs2[top] = bigger;
+        corrected = pearson(xs2, d.ys);
+      } while (rs < 0.05 || rs > 0.995 || Math.abs(rs - r) < 0.02 || Math.abs(corrected - r) < 0.025);
+      const rx = ranksOf(d.xs), ry = ranksOf(d.ys), one = c.who.replace(/s$/, "");
+      return { params: { xs: d.xs, ys: d.ys, ti, top, bigger }, stem: `The table shows data for $${n}$ ${c.who}. Each variable is ranked, with rank $1$ for the largest value.`, table: dataTable(c, d.xs, d.ys), parts: [
         P(`Two ${c.who} have the same ${c.sy}. Write down the rank given to each of them for this variable.`, 1, ans.dec(ry[ti]), [`The value $${num(d.ys[ti])}$ appears twice, in positions $${ry[ti] - 0.5}$ and $${ry[ti] + 0.5}$ from the largest.`, `Each gets the mean of these positions: $${num(ry[ti])}$`]),
         P("Find Spearman's rank correlation coefficient, $r_{s}$.", 2, ans.sf(rs), [rankLine(c.sx, rx), rankLine(c.sy, ry), `Enter the two lists of ranks in the GDC and find the correlation coefficient: $r_{s} = ${sf(rs)}$`]),
-        P(`For $${n}$ pairs of data, the critical value of $r_{s}$ for a test at the $5\\%$ level for a positive association is $${num(crit)}$. Which conclusion is correct?`, 2, ans.choice(rng, { text: concl[right], value: right }, ["yes", "no", "yesWrong", "noWrong"].filter((k) => k !== right).map((k) => ({ text: concl[k], value: k,
-          why: "The association is significant only when the coefficient is greater than the critical value." }))), [`$${sf(rs)} ${sig ? ">" : "<"} ${num(crit)}$`, concl[right]]),
+        P("Use technology to find Pearson's correlation coefficient, $r$, for the original paired measurements. Give your answer to three significant figures.", 2, ans.sf(r), [
+          `Use the two original measurement lists rather than their ranks: $r = ${sf(r)}$.`]),
         P(`The ${c.sx} for ${one} $\\mathrm{${LET[top]}}$ was recorded wrongly: it should be $${num(bigger)}$, not $${num(d.xs[top])}$. What happens to $r_{s}$ when this is corrected?`, 1, ans.choice(rng, { text: "It does not change.", value: "same" }, [
           { text: "It increases.", value: "up", why: "Only the ranks matter. The largest value is still the largest." }, { text: "It decreases.", value: "down", why: "Only the ranks matter. The largest value is still the largest." },
-          { text: "It becomes $1$.", value: "one", why: "The ranks do not change, so the coefficient does not change." }]), [`$${num(d.xs[top])}$ was already the largest value, and $${num(bigger)}$ is still the largest, so every rank stays the same and $r_{s}$ does not change.`])] };
+          { text: "It becomes $1$.", value: "one", why: "The ranks do not change, so the coefficient does not change." }]), [`$${num(d.xs[top])}$ was already the largest value, and $${num(bigger)}$ is still the largest, so every rank stays the same and $r_{s}$ does not change.`, `Pearson uses the measurements themselves. For these data its value changes from $${sf(r)}$ to $${sf(corrected)}$.`])] };
     } });
 
   // =====================================================================================
@@ -1303,6 +1638,23 @@
         table: { head: [c.x].concat(ys.map((y, i) => m(i * h))), rows: [[c.y].concat(ys.map((y) => m(num(y))))] }, parts: [
           P(`Use the trapezoidal rule with all the values in the table to estimate ${c.q}.`, 3, ans.sf(est), [`There are $${n}$ intervals of width $h = ${h}$.`, `Area $\\approx \\dfrac{h}{2}\\left(y_{0} + y_{n} + 2(y_{1} + \\dots + y_{n-1})\\right) = ${trapLine(ys, h).slice(1, -1)}$`, `Area $\\approx ${sf(est)}$`])] };
     } });
+  reg({ ...TR, unknown: "missing-interior-reading", representation: "table", format: "value", levels: [2],
+    skills: ["AI-SL5.8.from-table", "AI-SL5.8.interval-width"], title: "Find a missing reading using the trapezoidal rule",
+    build({rng}) {
+      const h=rng.pick([2,4,6]), a=rng.int(3,9), b=rng.int(10,17), c=rng.int(18,25);
+      const estimated=h*(a+2*b+c)/2;
+      return { params:{h,a,b,c,estimated},
+        stem:`The table shows the widths of a pond measured across it at three positions. The trapezoidal rule gives an estimate of ${m(estimated)} square metres for the area of the pond over this section.`,
+        table:{head:["Distance along the pond (m)",m(0),m(h),m(2*h)],rows:[["Width across the pond (m)",m(a),m("w"),m(c)]]},
+        parts:[
+          P("State the distance between consecutive measuring positions, in metres.",1,ans.int(h),[`Consecutive positions are ${m(h)} metres apart.`]),
+          P("Find the missing width $w$, in metres.",2,ans.int(b),[
+            `The middle width is used in both trapezoids, so it is counted twice: $${h===2?"":h/2}(${a}+2w+${c})=${estimated}$.`,
+            `After subtracting the two outside widths from the sum inside the brackets, $2w=${2*b}$, so $w=${b}$.`
+          ])
+        ]
+      };
+    } });
   // a curve that is positive and bends one way only on [a, b], with values that are short decimals at the points used
   function curveSit(rng) {
     let a, n, h, cs, ys, xs, down;
@@ -1336,6 +1688,116 @@
           P("Is the estimate an overestimate or an underestimate, and why?", 1, ans.choice(rng, { text: t[right], value: right }, Object.keys(t).filter((k) => k !== right).map((k) => ({ text: t[k], value: k, why: "Sketch one trapezoid: its top is a chord of the curve. See whether the chord is above or below the curve." }))), [
             `${t[right]} Here $${sf(est, 5)} ${s.down ? "<" : ">"} ${sf(exact, 5)}$.`])] };
     } });
+  // R14-A: a one-sided estimate can certify a target without fixing the exact volume.
+  reg({ ...TR, unknown: "flow-limit-from-one-sided-estimate", representation: "words", format: "value",
+    levels: [4], niceOk: true, // This form judges guarantees; all answers are conceptual choices.
+    skills: ["AI-SL5.8.over-or-under", "AI-SL5.8.accumulated-quantity"],
+    title: "Use a trapezoidal estimate to decide whether a flow target is guaranteed",
+    build({ rng }) {
+      const makeRun = () => {
+        const estimate = rng.int(36, 180) / 2, n = rng.int(3, 7), h = rng.int(1, 4), lower = rng.bool();
+        const cut = rng.sample([-3,-2,-1,0,1,2,3],2).map(d => estimate + d / 2);
+        return { estimate, n, h, lower, cut };
+      };
+      const a = makeRun(), b = makeRun();
+      const litre = (v) => '$' + num(v) + '\\text{ L}$';
+      const opts = (labels, right) => ans.choice(rng, { text: labels[right], value: right }, Object.keys(labels).filter((k) => k !== right).map((k) => ({
+        text: labels[k], value: k, why: "Decide which side of the estimate the true volume must be on. A one-sided bound can certify some targets, but it does not give the true volume."
+      })), 4);
+      const claims = {
+        first: "Only the first claim is guaranteed.",
+        second: "Only the second claim is guaranteed.",
+        both: "Both claims are guaranteed.",
+        neither: "Neither claim is guaranteed.",
+      };
+      const side = run => run.lower ? "below" : "above";
+      const sym = run => run.lower ? "\\ge" : "\\le";
+      const rel = run => run.lower ? "at least" : "at most";
+      const runText = run => "The estimate is " + litre(run.estimate) + ". Between successive readings, each straight chord stays at or " + side(run) + " the flow-rate curve.";
+      const bound = run => "The true volume is " + rel(run) + " " + litre(run.estimate) + ".";
+      const ask = (run, intro) => {
+        const [p, q] = run.cut, [x, y] = run.cut.map(v => run.lower ? v <= run.estimate : v >= run.estimate);
+        const key = x ? (y ? "both" : "first") : (y ? "second" : "neither");
+        const decision = {first:"The bound guarantees the first claim but not the second.",second:"The bound guarantees the second claim but not the first.",both:"Both targets are guaranteed by that bound.",neither:"Neither target follows from that bound."};
+        return P(intro + "The first claim is that the tank received " + rel(run) + " " + litre(p) + ". The second is that it received " + rel(run) + " " + litre(q) + ". Which claims are guaranteed?", 2, opts(claims, key), [bound(run), decision[key]]);
+      };
+      return {
+        params: { a, b },
+        stem: "A positive flow rate into a tank is recorded over $" + a.n + "$ equal intervals of $" + a.h + "$ minutes. " + runText(a),
+        parts: [
+          P("Which statement about the true volume $V$, in litres, must be true?", 2, opts({
+            lower: '$V\\ge ' + num(a.estimate) + '$',
+            upper: '$V\\le ' + num(a.estimate) + '$',
+            exact: '$V=' + num(a.estimate) + '$',
+            none: "There is no bound on $V$ from the estimate.",
+          }, a.lower ? "lower" : "upper"), [
+            "The area of each trapezoid is " + (a.lower ? "no larger" : "no smaller") + " than the corresponding area under the curve. Adding the areas gives $V" + sym(a) + " " + num(a.estimate) + "$.",
+          ]),
+          ask(a, ""),
+          ask(b, "A second run uses $" + b.n + "$ equal intervals of $" + b.h + "$ minutes. " + runText(b) + " "),
+        ],
+      };
+
+    },
+  });
+
+  // R14-B: compare exact signed errors for symmetric and non-symmetric strips.
+  reg({...TR,syllabus:["5.8","5.5"],unknown:"cancellation-of-trapezoidal-error",representation:"equation",format:"value",
+    levels:[5],skills:["AI-SL5.8.from-function","AI-SL5.8.over-or-under","SL5.5.definite-integral-gdc"],
+    title:"Explain when trapezoidal errors cancel, and test a longer interval",
+    build({rng}) {
+      const center=rng.int(-4,4), b=rng.nonzero(-4,4), right=rng.bool();
+      const u=right?-1:-2, v=right?2:1, L=center+u, R=center+v;
+      const k=rng.int(4,16)-Math.min(b*u**3,b*v**3), g=x=>k+b*(x-center)**3;
+      const f=expr([[k,""],[b,`${fmt.factor(center)}^3`]]);
+      const anti=expr([[k,"x"],[fmt.rat.Q(b,4),`${fmt.factor(center)}^4`]]);
+      const F=x=>k*x+b*(x-center)**4/4;
+      const trap=(l,r)=>(g(l)+g(r))/2;
+      const sum=(l,r)=>Array.from({length:r-l},(_,i)=>trap(l+i,l+i+1)).reduce((acc,v)=>acc+v,0);
+      const I=(l,r)=>F(r)-F(l);
+      const p=center-1, q=center+1, left=trap(p,center), rght=trap(center,q), exL=I(p,center), exR=I(center,q);
+      const longT=sum(L,R), longI=I(L,R), net=longT-longI;
+      const exact=(l,r)=>`$\\int_{${l}}^{${r}} f(x)\\,\\mathrm{d}x=\\left[${anti}\\right]_{${l}}^{${r}}=${num(I(l,r))}$.`;
+      const strip=(l,r)=>`The width is $1$. The trapezoid area is $\\dfrac{${g(l)}+${g(r)}}2=${num(trap(l,r))}$.`;
+      const choice=(opts,key)=>ans.choice(rng,{text:opts[key],value:key},Object.keys(opts).filter(i=>i!==key).map(i=>({text:opts[i],value:i})),4);
+      const symmetric={
+        exact:"The combined estimate is exact because the two signed errors have equal magnitude and opposite signs.",
+        both:"Each estimate is individually exact, so their sum is exact.",
+        different:"The combined estimate is closer, but it is not exact because the two signed errors have different magnitudes.",
+        double:"The signed errors have the same sign, so adding the strips makes the absolute error larger.",
+      };
+      const extended={
+        extra:"The original pair of errors cancels, but the extra strip has a nonzero signed error left over.",
+        always:"Any two errors with opposite signs necessarily cancel, so the longer estimate must also be exact.",
+        length:"A longer interval can never give an exact trapezoidal estimate, regardless of the function.",
+        positive:"All strips have positive areas, so their errors must also all be positive.",
+      };
+      return {
+        params:{center,b,k,L,R},
+        stem:`Consider $f(x)=${f}$. The curve is above the $x$-axis on the intervals used here. Take two adjacent unit-width strips, from $x=${p}$ to $x=${center}$ and from $x=${center}$ to $x=${q}$.`,
+        parts:[
+          P("Find the trapezoidal estimate for the left-hand strip.",1,ans.dec(left),[strip(p,center)]),
+          P("Find the trapezoidal estimate for the right-hand strip.",1,ans.dec(rght),[strip(center,q)]),
+          P("Find the exact area under the curve for the left-hand strip.",2,ans.dec(exL),[exact(p,center)]),
+          P("Find the exact area under the curve for the right-hand strip.",2,ans.dec(exR),[exact(center,q)]),
+          P("How does the combined trapezoidal estimate compare with the exact total for these two strips?",2,choice(symmetric,"exact"),[
+            `The left error (estimate minus exact) is $${num(left-exL)}$, and the right error is $${num(rght-exR)}$. They are opposites.`,
+            `Therefore their sum is zero. The two-strip trapezoidal estimate equals the exact area, $${num(exL+exR)}$, even though neither strip is exact on its own.`,
+          ]),
+          P(`Extend the interval to $${L}\\le x\\le ${R}$. Find the trapezoidal estimate using the three unit-width strips.`,2,ans.dec(longT),[
+            strip(right?q:L,right?R:p),
+            `Add the extra strip to the original estimate of $${num(left+rght)}$. The longer estimate is $${num(longT)}$.`,
+          ]),
+          P("Find the exact area under the curve over this longer interval.",2,ans.dec(longI),[exact(L,R)]),
+          P("Why do errors of opposite signs no longer make the longer estimate exact?",2,choice(extended,"extra"),[
+            `The original two errors still cancel. The total estimate minus the exact total is $${num(longT)}-${num(longI)}=${num(net)}$, entirely due to the extra strip.`,
+            "Opposite signs are necessary for two nonzero errors to cancel, but their magnitudes must match too.",
+          ]),
+        ],
+      };
+    },
+  });
+
   reg({ ...TR, unknown: "river-cross-section-and-flow", representation: "table", format: "value", levels: [4], skills: ["AI-SL5.8.from-table", "AI-SL5.8.accumulated-quantity"], title: "Trapezoidal rule for a cross-section, then a rate of flow",
     build({ rng }) {
       const n = rng.int(4, 6), h = rng.pick([0.5, 1.5, 2, 2.5, 4]), peak = rng.int(12, 45) / 10, mid = rng.int(1, n - 1);

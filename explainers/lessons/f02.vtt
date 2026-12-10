@@ -1,0 +1,117 @@
+WEBVTT
+
+F02-01-1
+00:00:00.000 --> 00:00:03.800
+Think of a machine with a number going in and a number
+
+F02-01-2
+00:00:03.800 --> 00:00:07.600
+coming out. If putting the same number in can give two different
+
+F02-01-3
+00:00:07.600 --> 00:00:11.400
+answers, the input does not determine the output. A function gives exactly
+
+F02-01-4
+00:00:11.400 --> 00:00:15.200
+one output for each input in its domain.
+
+F02-02-1
+00:00:24.500 --> 00:00:29.033
+The domain is the allowed inputs and the range is the outputs
+
+F02-02-2
+00:00:29.033 --> 00:00:33.567
+you actually get. The vertical line test checks that each input has
+
+F02-02-3
+00:00:33.567 --> 00:00:38.100
+only one output. To reverse it, use a horizontal line. If one
+
+F02-02-4
+00:00:38.100 --> 00:00:42.633
+output comes from two inputs, you cannot tell which input to go
+
+F02-02-5
+00:00:42.633 --> 00:00:47.167
+back to. When the inverse is a function, reflect across y equals
+
+F02-02-6
+00:00:47.167 --> 00:00:51.700
+x. The minus one means inverse, not reciprocal.
+
+F02-03-1
+00:01:03.000 --> 00:01:07.800
+Take square root of two x minus six, plus one. The part
+
+F02-03-2
+00:01:07.800 --> 00:01:12.600
+under the square root must be nonnegative. That gives x at least
+
+F02-03-3
+00:01:12.600 --> 00:01:17.400
+three. At three, the output is one. The curve rises without bound,
+
+F02-03-4
+00:01:17.400 --> 00:01:22.200
+so the range starts at one and includes every larger value.
+
+F02-04-1
+00:01:32.500 --> 00:01:37.300
+Reflect the curve across y equals x. The point three, one becomes
+
+F02-04-2
+00:01:37.300 --> 00:01:42.100
+one, three. The old outputs become new inputs. So the inverse domain
+
+F02-04-3
+00:01:42.100 --> 00:01:46.900
+starts at one, and its range starts at three. Notice that the
+
+F02-04-4
+00:01:46.900 --> 00:01:51.700
+reflection gives a branch, not the entire parabola.
+
+F02-05-1
+00:02:05.000 --> 00:02:09.900
+Take x squared, but only for x at least zero. State the
+
+F02-05-2
+00:02:09.900 --> 00:02:14.800
+domain and range, and sketch the inverse graph. Would x squared on
+
+F02-05-3
+00:02:14.800 --> 00:02:19.700
+all real numbers give an inverse function? Try a horizontal line.
+
+F02-07-1
+00:03:12.500 --> 00:03:16.800
+The restricted function has both domain and range from zero upwards. Its
+
+F02-07-2
+00:03:16.800 --> 00:03:21.100
+reflection is the square-root curve, and three, nine becomes nine, three. The
+
+F02-07-3
+00:03:21.100 --> 00:03:25.400
+full parabola cannot have an inverse function: nine could come from three
+
+F02-07-4
+00:03:25.400 --> 00:03:29.700
+or negative three. Restricting the input to the right-hand branch removes that
+
+F02-07-5
+00:03:29.700 --> 00:03:34.000
+ambiguity.
+
+F02-08-1
+00:03:49.000 --> 00:03:51.933
+Domain is what you can put in. Range is what you can
+
+F02-08-2
+00:03:51.933 --> 00:03:54.867
+get out. An inverse swaps the two, when the way back is
+
+F02-08-3
+00:03:54.867 --> 00:03:57.800
+unique.

@@ -1,0 +1,117 @@
+WEBVTT
+
+C05-09-1
+00:00:00.000 --> 00:00:04.800
+A pump fills a tank for four minutes. The flow starts slowly,
+
+C05-09-2
+00:00:04.800 --> 00:00:09.600
+speeds up and slows down again. After three minutes the tank contains
+
+C05-09-3
+00:00:09.600 --> 00:00:14.400
+seventeen litres. How much water was already there when the pump started?
+
+C05-02-1
+00:00:27.500 --> 00:00:32.083
+Antidifferentiation reverses differentiation. For the power rule, add one to the exponent
+
+C05-02-2
+00:00:32.083 --> 00:00:36.667
+and divide by the new power. This rule cannot be used when
+
+C05-02-3
+00:00:36.667 --> 00:00:41.250
+the new power would be zero. Add a constant, because differentiating would
+
+C05-02-4
+00:00:41.250 --> 00:00:45.833
+erase it. A known point can tell you the constant. A definite
+
+C05-02-5
+00:00:45.833 --> 00:00:50.417
+integral gives signed change: subtract the antiderivative at the lower limit from
+
+C05-02-6
+00:00:50.417 --> 00:00:55.000
+its value at the upper limit.
+
+C05-10-1
+00:01:11.000 --> 00:01:14.725
+Integrate the flow rate to find the volume. At three minutes the
+
+C05-10-2
+00:01:14.725 --> 00:01:18.450
+part without the constant is nine litres. The actual reading is seventeen,
+
+C05-10-3
+00:01:18.450 --> 00:01:22.175
+so the tank started with eight. That is the vertical shift we
+
+C05-10-4
+00:01:22.175 --> 00:01:25.900
+needed.
+
+C05-11-1
+00:01:48.500 --> 00:01:51.833
+Find how many litres the pump adds from start to finish, then
+
+C05-11-2
+00:01:51.833 --> 00:01:55.167
+find how much water is in the tank when the pump stops.
+
+C05-11-3
+00:01:55.167 --> 00:01:58.500
+Those are two different answers.
+
+C05-12-1
+00:02:52.100 --> 00:02:56.575
+Subtract the antiderivative at zero from its value at four. That gives
+
+C05-12-2
+00:02:56.575 --> 00:03:01.050
+thirty-two thirds of a litre added. The tank already held eight litres,
+
+C05-12-3
+00:03:01.050 --> 00:03:05.525
+so it ends with fifty-six thirds of a litre. The constant cancels
+
+C05-12-4
+00:03:05.525 --> 00:03:10.000
+when we calculate the change, not when we report the total.
+
+C05-07-1
+00:03:24.600 --> 00:03:29.620
+The Graphs page already shows four x minus x squared. Select Analyze
+
+C05-07-2
+00:03:29.620 --> 00:03:34.640
+Graph, then Integral. Enter zero for the lower bound and four for
+
+C05-07-3
+00:03:34.640 --> 00:03:39.660
+the upper. Watch the region shade in. The display is about ten
+
+C05-07-4
+00:03:39.660 --> 00:03:44.680
+point six six seven to five significant figures. Write the integral you
+
+C05-07-5
+00:03:44.680 --> 00:03:49.700
+evaluated; the decimal alone doesn’t show which area you found.
+
+C05-08-1
+00:03:53.200 --> 00:03:57.025
+An indefinite integral gives a family of curves, so include C. A
+
+C05-08-2
+00:03:57.025 --> 00:04:00.850
+definite integral gives signed accumulation between two bounds. When the question asks
+
+C05-08-3
+00:04:00.850 --> 00:04:04.675
+for geometric area, check which side of the axis the region is
+
+C05-08-4
+00:04:04.675 --> 00:04:08.500
+on.

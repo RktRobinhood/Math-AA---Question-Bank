@@ -1,0 +1,193 @@
+WEBVTT
+
+F16-01-1
+00:00:00.000 --> 00:00:03.900
+Think of absolute value as distance from zero. Wrap the bars around
+
+F16-01-2
+00:00:03.900 --> 00:00:07.800
+the whole function and negative outputs fold upwards. Put the bars around
+
+F16-01-3
+00:00:07.800 --> 00:00:11.700
+x instead and the right half of the graph is copied into
+
+F16-01-4
+00:00:11.700 --> 00:00:15.600
+the left. The same two bars do a completely different job depending
+
+F16-01-5
+00:00:15.600 --> 00:00:19.500
+on where you put them.
+
+F16-02-1
+00:00:27.500 --> 00:00:32.138
+Start with the line x minus two. Absolute value of f keeps
+
+F16-02-2
+00:00:32.138 --> 00:00:36.775
+the part above the axis and reflects the part below. With f
+
+F16-02-3
+00:00:36.775 --> 00:00:41.412
+of absolute x, keep the right half and mirror it across the
+
+F16-02-4
+00:00:41.412 --> 00:00:46.050
+y-axis. The reciprocal is not defined where f is zero. Here that
+
+F16-02-5
+00:00:46.050 --> 00:00:50.688
+creates a vertical asymptote at two, and large outputs become small reciprocals.
+
+F16-02-6
+00:00:50.688 --> 00:00:55.325
+Squaring the outputs also makes them nonnegative, but it changes their sizes.
+
+F16-02-7
+00:00:55.325 --> 00:00:59.962
+That matters for inequalities: squaring preserves the order only when both sides
+
+F16-02-8
+00:00:59.962 --> 00:01:04.600
+are already nonnegative.
+
+F16-03-1
+00:01:08.100 --> 00:01:12.986
+Solve absolute value of two x minus five greater than absolute value
+
+F16-03-2
+00:01:12.986 --> 00:01:17.871
+of x plus one. Both sides are nonnegative, so squaring keeps the
+
+F16-03-3
+00:01:17.871 --> 00:01:22.757
+direction and gives an equivalent inequality. On the left you get four
+
+F16-03-4
+00:01:22.757 --> 00:01:27.643
+x squared minus twenty x plus twenty-five. Take away x squared plus
+
+F16-03-5
+00:01:27.643 --> 00:01:32.529
+two x plus one from the right, and simplify. Then factor: three
+
+F16-03-6
+00:01:32.529 --> 00:01:37.414
+x minus four times x minus six. Those two factors give the
+
+F16-03-7
+00:01:37.414 --> 00:01:42.300
+boundary values four thirds and six.
+
+F16-04-1
+00:01:47.600 --> 00:01:51.360
+The quadratic opens upward, so the product is positive outside the two
+
+F16-04-2
+00:01:51.360 --> 00:01:55.120
+roots. We leave both endpoints out because the inequality is strict. You
+
+F16-04-3
+00:01:55.120 --> 00:01:58.880
+can see the same thing on the original graphs: the first V
+
+F16-04-4
+00:01:58.880 --> 00:02:02.640
+is higher on the outside intervals, and the second is higher between
+
+F16-04-5
+00:02:02.640 --> 00:02:06.400
+the crossing points.
+
+F16-05-1
+00:02:15.100 --> 00:02:19.700
+Your turn. Sketch one over x squared minus four and give its
+
+F16-05-2
+00:02:19.700 --> 00:02:24.300
+vertical and horizontal asymptotes. Start with the denominator zeros. Then check the
+
+F16-05-3
+00:02:24.300 --> 00:02:28.900
+sign between them and outside them. Finally, what happens to the fraction
+
+F16-05-4
+00:02:28.900 --> 00:02:33.500
+far to the left or far to the right?
+
+F16-07-1
+00:03:17.000 --> 00:03:21.586
+The denominator is zero at negative two and two, but the numerator
+
+F16-07-2
+00:03:21.586 --> 00:03:26.171
+is one. Those are vertical asymptotes. Far from zero, the denominator grows
+
+F16-07-3
+00:03:26.171 --> 00:03:30.757
+and the fraction tends to zero, so y equals zero is the
+
+F16-07-4
+00:03:30.757 --> 00:03:35.343
+horizontal asymptote. The denominator is negative between the poles, putting the middle
+
+F16-07-5
+00:03:35.343 --> 00:03:39.929
+branch below the axis. At zero its value is negative one quarter.
+
+F16-07-6
+00:03:39.929 --> 00:03:44.514
+The two outside branches are positive, and the whole graph mirrors across
+
+F16-07-7
+00:03:44.514 --> 00:03:49.100
+the y-axis.
+
+F16-08-1
+00:03:53.700 --> 00:03:58.633
+In Graphs, use Catalog to insert abs. In the first line put
+
+F16-08-2
+00:03:58.633 --> 00:04:03.567
+two x minus five inside the brackets and press Enter. Press Tab
+
+F16-08-3
+00:04:03.567 --> 00:04:08.500
+for the second function. Insert abs again and put x plus one
+
+F16-08-4
+00:04:08.500 --> 00:04:13.433
+inside. Now find one crossing at a time. Open Analyze Graph, then
+
+F16-08-5
+00:04:13.433 --> 00:04:18.367
+Intersection. Put the first bounds at one and two. The crossing is
+
+F16-08-6
+00:04:18.367 --> 00:04:23.300
+about one point three three three, our exact four thirds. Repeat with
+
+F16-08-7
+00:04:23.300 --> 00:04:28.233
+bounds five and seven. The second crossing is six. Look for where
+
+F16-08-8
+00:04:28.233 --> 00:04:33.167
+the first graph is higher, not just where the graphs meet. The
+
+F16-08-9
+00:04:33.167 --> 00:04:38.100
+algebra lets us write the strict inequality with exact endpoints.
+
+F16-09-1
+00:04:41.600 --> 00:04:46.333
+Transform the right thing: the input or the output. For inequalities, find
+
+F16-09-2
+00:04:46.333 --> 00:04:51.067
+the boundaries and test the regions. For reciprocal graphs, start with the
+
+F16-09-3
+00:04:51.067 --> 00:04:55.800
+forbidden zeros and never join separate branches across them.

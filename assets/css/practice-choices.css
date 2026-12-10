@@ -1,0 +1,6 @@
+/* Reserve space for inline maths that cannot wrap inside a multiple-choice tile. */
+.qcard .opts:has(> .opt .katex) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.qcard .opts > .opt { min-inline-size: 0; }
+.qcard .opt > b.mono { flex: none; }

@@ -1,0 +1,80 @@
+{
+  "about": "Original visual practice.",
+  "types": [
+    {
+      "id": "t3-v2-optical-dial",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Optical Dial: compare and recover two sensor angles",
+      "syllabus": [
+        "3.11",
+        "3.10"
+      ],
+      "skills": [
+        "AHL3.11.symmetry-relations",
+        "AHL3.11.related-values",
+        "AHL3.10.compound-angle"
+      ],
+      "unknowns": [
+        {
+          "id": "dial-reflected-angle",
+          "asked": "identify the reflected sensor angle",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "dial-cancel-readings",
+          "asked": "add signed reflected readings",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "dial-nonzero-centre",
+          "asked": "compare two settings exactly",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "dial-zero-retest",
+          "asked": "choose a test that can distinguish two alignments",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "dial-detection-threshold",
+          "asked": "select a test under a sensitivity threshold",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "dial-infer-two-settings",
+          "asked": "recover two hidden settings",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

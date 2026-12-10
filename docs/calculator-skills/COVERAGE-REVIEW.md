@@ -22,17 +22,45 @@ Counts are **direct existing workflow + limited/transfer existing workflow**, no
 | Topic | AA SL | AA HL | AI SL | AI HL |
 |---|---:|---:|---:|---:|
 | Number and algebra | 4 + 0 | 5 + 0 | 3 + 1 | 7 + 1 |
-| Functions | 8 + 1 | 9 + 0 | 9 + 2 | 12 + 0 |
+| Functions | 8 + 1 | 9 + 0 | 7 + 4 | 12 + 0 |
 | Geometry and trigonometry | 3 + 0 | 4 + 0 | 3 + 1 | 8 + 0 |
 | Statistics and probability | 10 + 0 | 10 + 0 | 13 + 2 | 20 + 1 |
 | Calculus | 6 + 0 | 7 + 0 | 4 + 1 | 9 + 1 |
-| **All skills** | 31 + 1 | 35 + 0 | 32 + 7 | 56 + 3 |
+| **All skills** | 31 + 1 | 35 + 0 | 30 + 9 | 56 + 3 |
 
 The [full 59-row syllabus/route matrix](full-matrix.md) and [machine-readable census](course-topic-audit.json) specify the scope and representative actions. They make newer recommendations separately from the legacy four-course metadata; the historical inventory has 48 direct and 11 related reference pointers, not verified live exam placements or a source of Practice inputs.
 
-The student catalogue uses the native course selector and shows direct rows plus limited cases with a clearly scoped example or practice path. Enrichment alone is not listed for that course. Companions have independent scope: Graph Maximum is shared; Frequency Histograms is AI SL/HL. Three-variable LinSolve is AA HL and AI SL/HL. The Getting started guides for keys and setup are available in all four courses. They are not mapped to a Practice question or counted as additional syllabus skills. When updating the matrix or a companion, run `node scripts/check-calculator-catalogue.mjs --write` to refresh the shipped standalone filter, then run the check without `--write`. This filter does not control Practice placement or block direct lesson URLs.
+The student catalogue uses the native course selector and shows direct rows plus limited cases with a clearly scoped example or practice path. Enrichment alone is not listed for that course. Companions have independent scope: Graph Maximum is shared; Frequency Histograms is AI SL/HL. Three-variable LinSolve is AA HL and AI SL/HL. The Getting started guides for keys and setup are available in all four courses. They are not mapped to a Practice question or counted as additional syllabus skills. When updating the matrix or a companion, run `node scripts/check-calculator-catalogue.mjs --write` to refresh the shipped standalone filter, then run the check without `--write`. This filter does not control Practice placement or block direct lesson URLs. CT32 QuadReg and CT33 ExpReg are direct AI HL workflows and are omitted from the AI SL catalogue. AI SL still uses and interprets quadratic and exponential models, and can find parameters by methods such as substitution or solving simultaneous equations; it is not expected to perform nonlinear regression. [IB AI guide, SL2.6](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=44), [AHL2.10](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=47) and [AHL4.13](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=65).
 
 The sidebar uses the five IB topics and a separate Getting started filter. Primary topics come from the audited matrix. Cross-topic availability is explicit in the catalogue build (it does not broaden course scope or add duplicate cards). Course-limited variants may override tags: for example, the AI nCr lesson only appears under statistics and probability and opens a dedicated binomial-coefficient lesson, not the full AA counting workflow. [Student-facing descriptions](catalogue-copy.json) are separate from developer audit notes.
+
+## Need to know, nice to know, advanced
+
+Every lesson has a level for each course that lists it, set in `scripts/check-calculator-catalogue.mjs` (`levelOf`) and shown in the library as three tick boxes and a label on each card. The rule is a razor: a student should have fewer, more general workflows to remember.
+
+- **Need to know.** The simplest, most general workflow. Where a lesson is the only one for a syllabus statement, it is need to know.
+- **Nice to know.** A neater or quicker route to something a need-to-know workflow already does. Binomial Pdf is nice to know because Binomial Cdf with the same lower and upper bound gives "exactly"; the stationary-points lesson is nice to know because minimum and maximum on a graph find the same points.
+- **Advanced.** Saves time or deepens understanding; a student can get by without it.
+
+Levels differ by course: LinSolve for two equations and the polynomial root finder are need to know in AI, where the syllabus asks for them with technology, and nice to know in AA, where intersection and zeros on a graph do the job.
+
+The catalogue check fails if a listed lesson has no level, or if a syllabus statement has lessons but none is need to know. Eight statements are excepted, each with the need-to-know workflow that covers it written beside it (`noNeedLesson`): basic probability in AI (arithmetic only), and the numerical first- and second-derivative lessons (the tangent lesson's command and the graph tools do the job).
+
+Counts: AA SL 30 need, 7 nice, 2 advanced; AA HL 35, 6, 2; AI SL 35, 5, 2; AI HL 54, 9, 5. The need-to-know list is long because most statements have exactly one lesson, so the razor only bites where two lessons overlap. **The levels were set from the rule above and have not been reviewed by a teacher**; coverage is by syllabus statement, not by what Paper 2 has actually asked.
+
+## Core skills
+
+A lesson teaches one use of a handheld workflow, and several lessons share a workflow: zeros, intersections, minimum and maximum are all "Analyse a graph". The library therefore groups every lesson under one of 16 core skills (`coreSkills` and `coreOf` in `scripts/check-calculator-catalogue.mjs`), with the core skill as the heading and its lessons as the places to use it. This is the short list a student remembers; the lesson count is how many places it is used.
+
+Core skills that have a need-to-know lesson: AA SL 11, AA HL 13, AI SL 12, AI HL 16. The check fails if a lesson has no core skill or a course has more than 16.
+
+The grouping is by workflow, set from the lessons' own steps, and **has not been reviewed by a teacher**. The lessons themselves are unchanged: none was re-recorded to show its workflow in several topics. A bridging lesson per core skill (one recording that uses the workflow in three topics) is the next step if the grouping proves right.
+
+## A teacher's AI SL calculator checklist
+
+An AI SL teacher's list of the calculator skills taught in the course (December 2026) is recorded in [ai-sl-teacher-checklist.json](ai-sl-teacher-checklist.json) with the lesson or lessons that teach each one. All 21 were already covered by an AI SL lesson, so nothing was added to the course's scope. What was missing was the vocabulary: searching the library for "NormalCdf", "binomPdf", "invNorm" or "definite integral" found nothing. Lessons now carry search words (the handheld's menu names and the teacher's phrasing) in the catalogue build, and the catalogue check fails if a search in the teacher's words stops finding its lesson. The Normal and Inverse Normal descriptions name the menu command. Search words change no title, course scope or placement.
+
+"Using the GDC to investigate mathematical models" has no single workflow; it points to the two AI SL model lessons (a model on a restricted domain, and when a model reaches a target).
 
 ## Scope corrections before making a broad public claim
 
@@ -44,10 +72,14 @@ The sidebar uses the five IB topics and a separate Getting started filter. Prima
 
 ## Highest-value additions after launch
 
+The [worked-problem audit and realignment queue](TEACHING-AUDIT.md) adds an
+instructional acceptance gate across the five topics. It distinguishes missing
+workflows from an existing lesson that pairs unlike Watch and Try cases.
+
 | Priority | Smallest useful addition | Who benefits / why existing routes are not that lesson |
 |---|---|---|
 | 1 | **TVM recurring-payment companion:** solve a payment amount with END, then verify remaining balance or how the payment period differs from compounding. | Both AI levels, explicitly AI SL1.7. CT05 refuses nonzero PMT. [IB AI guide, printed p. 29](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=35). |
-| 2 | **Frequency histogram / cumulative frequency companion:** equal-width frequency histogram, then a cumulative-graph read-off for median/quartiles. The [histogram companion](../../calculator-skills/histogram/index.html) covers equal-width bins and a manual count below a cutoff. A cumulative-frequency graph and frequency density are not implemented. | Especially AI SL/HL. CT28/29 supply list prerequisites; CT30 does not implement histogram or ogive. [IB AI guide, SL4.2 printed p. 52](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=58). |
+| 2 | **Frequency histogram / cumulative frequency companion:** equal-width frequency histogram, then a cumulative-graph read-off for median/quartiles. The [histogram companion](../../calculator-skills/histogram/index.html) covers equal-width bins and a manual count below a cutoff. A cumulative-frequency graph is not implemented. Frequency-density histograms are not required by AI SL4.2. | Especially AI SL/HL. CT28/29 supply list prerequisites; CT30 does not implement histogram or ogive. [IB AI guide, SL4.2 printed p. 52](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=58). |
 | 3 | **AA SL/HL second-derivative rehearsal:** graph f′ and f″, then distinguish a nonstationary inflection from a point with f″ = 0 but no sign change. | AA SL5.7–5.8 and AI AHL5.10. CT51 measures f′ at one polynomial point; CT52 tests signs of f′ at a stationary candidate. Neither teaches f″-sign transfer. |
 | 4 | **AI HL one-tailed exact Poisson test**, reusing CT42 Cdf mechanics and CT50 inference, then choosing a critical threshold with attained Type-I error below α. Separately, add **test population Pearson ρ = 0** to CT31's paired-data workflow. | AI AHL4.18 requires both. A tail from CT42 or raw r from CT31 is not the inference. [IB AI guide, printed p. 61](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=67). |
 | 5 | **AA HL three equations/three unknowns:** build a numerical line–plane/plane-system case, report no/one/many solutions and interpret geometry. | AA AHL1.16/3.18. CT07 is two unknowns, CT19 is vector arithmetic, CT23 is AI-only matrix teaching. [IB AA guide, printed pp. 35 and 51](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-guide-en.pdf#page=41). |

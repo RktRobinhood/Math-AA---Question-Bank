@@ -1,0 +1,77 @@
+{
+  "about": "Original current-syllabus AA HL and AI SL/HL Wave 3 Challenge questions.",
+  "types": [
+    {
+      "id": "t5-wave3-weaker-score-optimisation",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Choose a setting that protects the weaker score",
+      "syllabus": [
+        "5.7",
+        "2.5"
+      ],
+      "skills": [
+        "AI-SL5.7.optimal-input",
+        "AI-SL5.7.optimum-value",
+        "AI-SL2.5.quadratic-model"
+      ],
+      "unknowns": [
+        {
+          "id": "optimise-two-tests",
+          "asked": "Choose a setting that protects the weaker score",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    },
+    {
+      "id": "t1-wave3-indistinguishable-root-powers",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Distinguish two powers from their Argand diagrams",
+      "syllabus": [
+        "1.14",
+        "1.13"
+      ],
+      "skills": [
+        "AHL1.14.de-moivre-power",
+        "AHL1.14.nth-roots",
+        "AHL1.14.roots-geometry",
+        "AHL1.13.cartesian-to-polar"
+      ],
+      "unknowns": [
+        {
+          "id": "distinguish-power-sets",
+          "asked": "Distinguish two powers from their Argand diagrams",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+WEBVTT
+
+G19-01-1
+00:00:00.000 --> 00:00:03.560
+A slice of pizza is a fraction of a whole circle. If
+
+G19-01-2
+00:00:03.560 --> 00:00:07.120
+we know the angle at the center, we know that fraction. That
+
+G19-01-3
+00:00:07.120 --> 00:00:10.680
+same idea gives us both the length of the curved crust and
+
+G19-01-4
+00:00:10.680 --> 00:00:14.240
+the area of the slice. Keep the two measurements separate: one is
+
+G19-01-5
+00:00:14.240 --> 00:00:17.800
+a length, the other is an area.
+
+G19-02-1
+00:00:28.500 --> 00:00:32.183
+A full circle contains three hundred sixty degrees, so an angle of
+
+G19-02-2
+00:00:32.183 --> 00:00:35.867
+theta degrees represents theta over three hundred sixty of the whole circle.
+
+G19-02-3
+00:00:35.867 --> 00:00:39.550
+Multiply that fraction by the circumference for arc length, or by the
+
+G19-02-4
+00:00:39.550 --> 00:00:43.233
+full circle area for sector area. The perimeter of the sector also
+
+G19-02-5
+00:00:43.233 --> 00:00:46.917
+includes two radii. If you see a straight chord, that is not
+
+G19-02-6
+00:00:46.917 --> 00:00:50.600
+the curved arc.
+
+G19-03-1
+00:01:00.000 --> 00:01:04.517
+A sector has radius ten centimeters and angle seventy-two degrees. Seventy-two over
+
+G19-03-2
+00:01:04.517 --> 00:01:09.033
+three hundred sixty is one fifth. The arc is one fifth of
+
+G19-03-3
+00:01:09.033 --> 00:01:13.550
+twenty pi, which is four pi centimeters. The area is one fifth
+
+G19-03-4
+00:01:13.550 --> 00:01:18.067
+of one hundred pi, twenty pi square centimeters. Its perimeter is twenty
+
+G19-03-5
+00:01:18.067 --> 00:01:22.583
+plus four pi centimeters. The same fraction appears twice, but the quantities
+
+G19-03-6
+00:01:22.583 --> 00:01:27.100
+and units are different.
+
+G19-04-1
+00:01:40.500 --> 00:01:45.033
+A sector with radius six centimeters has area twelve pi square centimeters.
+
+G19-04-2
+00:01:45.033 --> 00:01:49.567
+Find its angle in degrees, then its arc length. Can you determine
+
+G19-04-3
+00:01:49.567 --> 00:01:54.100
+the fraction of the full circle before solving for the angle?
+
+G19-06-1
+00:02:39.000 --> 00:02:43.350
+The whole circle has area thirty-six pi. Our slice is twelve pi
+
+G19-06-2
+00:02:43.350 --> 00:02:47.700
+divided by thirty-six pi, one third. One third of three hundred sixty
+
+G19-06-3
+00:02:47.700 --> 00:02:52.050
+is one hundred twenty degrees. The whole circumference is twelve pi, so
+
+G19-06-4
+00:02:52.050 --> 00:02:56.400
+the arc is one third of that, four pi centimeters. Notice how
+
+G19-06-5
+00:02:56.400 --> 00:03:00.750
+the pi cancels in the first division. We did not need to
+
+G19-06-6
+00:03:00.750 --> 00:03:05.100
+approximate it.
+
+G19-07-1
+00:03:12.500 --> 00:03:17.800
+Enter twelve pi divided by thirty-six pi, then multiply by three hundred
+
+G19-07-2
+00:03:17.800 --> 00:03:23.100
+sixty. To check the arc, enter two pi times six times the
+
+G19-07-3
+00:03:23.100 --> 00:03:28.400
+same fraction. The screen gives about twelve point five seven centimeters. Keep
+
+G19-07-4
+00:03:28.400 --> 00:03:33.700
+the exact answer four pi when the question requests it. For formulas
+
+G19-07-5
+00:03:33.700 --> 00:03:39.000
+using theta in degrees, divide by three hundred sixty, not two pi.
+
+G19-08-1
+00:03:42.500 --> 00:03:46.233
+Find the fraction of the circle first. Multiply by circumference for a
+
+G19-08-2
+00:03:46.233 --> 00:03:49.967
+length, by circle area for a sector, and add two radii only
+
+G19-08-3
+00:03:49.967 --> 00:03:53.700
+when perimeter is requested.

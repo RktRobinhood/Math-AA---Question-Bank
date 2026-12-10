@@ -773,6 +773,13 @@
    ],
    "unknowns": [
     {
+     "id": "quadratic-substitution-to-linear-partial-fractions",
+     "asked": "change the limits under u=x squared, then integrate after exposing two distinct linear factors",
+     "level": 3,
+     "reps": ["equation"],
+     "skills": ["AHL5.16.given-substitution", "AHL5.16.change-limits", "AHL5.15.partial-fraction-integral", "AHL1.11.distinct-linear-factors"]
+    },
+    {
      "id": "new-limits",
      "asked": "change the limits of an integral under a substitution",
      "level": 1,
@@ -907,6 +914,19 @@
      ],
      "skills": [
       "AHL5.16.cyclic-parts"
+     ]
+    },
+    {
+     "id": "choose-a-coefficient-to-cancel-the-logarithmic-term",
+     "asked": "choose the coefficient cancelling the logarithm and recognize the matching product derivative",
+     "level": 5,
+     "reps": [
+      "equation"
+     ],
+     "skills": [
+      "AHL5.16.by-parts",
+      "AHL5.15.inverse-trig-derivatives",
+      "AHL5.15.standard-integrals"
      ]
     }
    ],
@@ -1569,6 +1589,17 @@
       "AHL5.19.series-from-de",
       "AHL5.19.series-approximation",
       "AHL5.14.implicit-second-derivative"
+     ]
+    },
+    {
+     "id": "recover-de-parameters",
+     "asked": "recover differential equation parameters from Maclaurin coefficients",
+     "level": 4,
+     "reps": [
+      "equation"
+     ],
+     "skills": [
+      "AHL5.19.series-from-de"
      ]
     }
    ],

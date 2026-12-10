@@ -1,0 +1,137 @@
+WEBVTT
+
+N10-01-1
+00:00:00.000 --> 00:00:04.350
+The ruler reads twelve point four centimetres. That does not mean the
+
+N10-01-2
+00:00:04.350 --> 00:00:08.700
+length was exactly twelve point four. Rounding hides an interval. A length
+
+N10-01-3
+00:00:08.700 --> 00:00:13.050
+just above twelve point three five and one just below twelve point
+
+N10-01-4
+00:00:13.050 --> 00:00:17.400
+four five both give the same reading.
+
+N10-02-1
+00:00:22.700 --> 00:00:26.633
+To one decimal place, we are rounding to the nearest tenth. Under
+
+N10-02-2
+00:00:26.633 --> 00:00:30.567
+the usual half-up convention, the lower endpoint rounds to the displayed value
+
+N10-02-3
+00:00:30.567 --> 00:00:34.500
+and the upper endpoint rounds up to the next tenth. For a
+
+N10-02-4
+00:00:34.500 --> 00:00:38.433
+product of positive lengths, pair the two lower bounds and the two
+
+N10-02-5
+00:00:38.433 --> 00:00:42.367
+upper bounds. For a quotient, a larger numerator and a smaller positive
+
+N10-02-6
+00:00:42.367 --> 00:00:46.300
+denominator make a larger result.
+
+N10-03-1
+00:00:52.200 --> 00:00:57.220
+A rectangle measures twelve point four by eight point two centimetres, each
+
+N10-03-2
+00:00:57.220 --> 00:01:02.240
+to one decimal place. The lower product is one hundred point six
+
+N10-03-3
+00:01:02.240 --> 00:01:07.260
+five two five. The upper product is one hundred and two point
+
+N10-03-4
+00:01:07.260 --> 00:01:12.280
+seven one two five. This upper value is a bound, not an
+
+N10-03-5
+00:01:12.280 --> 00:01:17.300
+attainable maximum. Keep the full endpoints rather than rounding the interval inward.
+
+N10-04-1
+00:01:22.100 --> 00:01:26.075
+Percentage error measures the size of the difference relative to a nonzero
+
+N10-04-2
+00:01:26.075 --> 00:01:30.050
+exact or accepted value. Take the absolute difference, divide by the magnitude
+
+N10-04-3
+00:01:30.050 --> 00:01:34.025
+of the accepted value, and multiply by a hundred. The denominator is
+
+N10-04-4
+00:01:34.025 --> 00:01:38.000
+not the approximation.
+
+N10-10-1
+00:01:45.300 --> 00:01:49.300
+The workshop checks the same rectangle again. Take twelve point three six
+
+N10-10-2
+00:01:49.300 --> 00:01:53.300
+and eight point one six as the accepted lengths. How far off
+
+N10-10-3
+00:01:53.300 --> 00:01:57.300
+was the area you estimated from the rounded readings? Give the percentage
+
+N10-10-4
+00:01:57.300 --> 00:02:01.300
+error to three significant figures.
+
+N10-11-1
+00:02:39.000 --> 00:02:43.160
+The rounded lengths give one hundred one point six eight square centimetres.
+
+N10-11-2
+00:02:43.160 --> 00:02:47.320
+The accepted area is one hundred point eight five seven six. Divide
+
+N10-11-3
+00:02:47.320 --> 00:02:51.480
+the absolute difference by the accepted area, then multiply by a hundred.
+
+N10-11-4
+00:02:51.480 --> 00:02:55.640
+The percentage error is zero point eight one five percent to three
+
+N10-11-5
+00:02:55.640 --> 00:02:59.800
+significant figures.
+
+N10-12-1
+00:03:03.300 --> 00:03:07.567
+Group the difference in brackets. Here the estimate is higher, so the
+
+N10-12-2
+00:03:07.567 --> 00:03:11.833
+difference is already positive. Divide by the accepted area. Keep all the
+
+N10-12-3
+00:03:11.833 --> 00:03:16.100
+digits until you round your final answer.
+
+N10-09-1
+00:03:19.600 --> 00:03:23.933
+Bounds show the interval that rounding hides. Percentage error says how far
+
+N10-09-2
+00:03:23.933 --> 00:03:28.267
+an approximation is from an accepted value, relative to that value. A
+
+N10-09-3
+00:03:28.267 --> 00:03:32.600
+rounded answer is not an exact measurement.

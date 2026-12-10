@@ -312,6 +312,22 @@ window.HANDHELD_CATALOG_ROUTES={
         "path": "histogram/index.html",
         "label": "Frequency histograms (AI SL/HL) · narrated"
       }
+    ],
+    "CT05": [
+      {"path": "recurring-loan-payments/index.html", "label": "Find a recurring loan payment"}
+    ],
+    "CT01": [
+      {"path": "scalar-logarithms/index.html", "label": "Enter and check a logarithm"}
+    ],
+    "CT06": [
+      {"path": "polynomial-roots/index.html", "label": "Find the real roots of a polynomial"}
+    ],
+    "CT51": [
+      {"path": "numerical-first-derivative/index.html", "label": "Find a numerical first derivative"},
+      {"path": "second-derivative/index.html", "label": "Use the numerical second derivative"}
+    ],
+    "CT50": [
+      {"path": "binomial-critical-region/index.html", "label": "Find a binomial critical region and power"}
     ]
   }
 };

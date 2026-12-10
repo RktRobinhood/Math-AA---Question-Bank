@@ -268,6 +268,29 @@
         P(`Use the better model to predict the value of $y$ when $x = ${s.xp}$.`, 2, ans.dec(pred / 10), [`Model ${best}: $y = ${num(s.q[0] / 10)}${br(s.xp)}^{2} ${signed(s.q[1] / 10)}${br(s.xp)} ${signed(s.q[2] / 10)}$`, `$y = ${t10(pred)}$`])] };
     } });
 
+  reg({ type: "t4-ai-regression-residuals", unknown: "prediction-boundary", representation: "table", format: "value", levels: [4], syllabus: ["4.13"],
+    skills: ["AI-AHL4.13.compare-models", "AI-AHL4.13.r-squared", "AI-AHL4.13.ssres"],
+    title: "Find where the better prediction switches",
+    build({ rng }) {
+      const b=rng.int(13,27), c=rng.int(40,80), k=rng.int(1,4), x=rng.pick([1,3]);
+      const L=t=>b*t+c, Q=t=>L(t)+3*k*(t-2)**2-8*k;
+      const xs=[0,2,4], ys=xs.map(Q), p=L(x), q=Q(x), midpoint=(p+q)/2;
+      const y=(rng.bool()?p:q)+rng.pick([-0.75,-0.25,0.25,0.75]), eL=y-p, eQ=y-q;
+      const line=Math.abs(eL)<Math.abs(eQ), best=line?"L":"Q", other=line?"Q":"L";
+      const r2=b*b/(b*b+12*k*k);
+      const eqL=expr([[b,"x"],[c,""]]), eqQ=expr([[3*k,"x^{2}"],[b-12*k,"x"],[c+4*k,""]]);
+      return { params:{xs,ys,x,y}, table:{head:["$x$",...xs.map(t=>m(num(t)))],rows:[["$y$",...ys.map(t=>m(num(t)))]]},
+        stem:"An optical counter is calibrated at three settings. The table shows the original observations. Model $L(x)="+eqL+"$ has training $R^2\\approx "+sf(r2)+"$; model $Q(x)="+eqQ+"$ has training $R^2=1$. A separate reading at $x="+x+"$ gave $y="+num(y)+"$. Neither model was fitted using this separate reading.",
+        parts:[
+          P("Which model fits the three original readings better, judged by $R^2$?",1,ans.choice(rng,{text:"Model Q",value:"Q"},[{text:"Model L",value:"L",why:"Compare the two training values of $R^2$."},{text:"They fit equally well",value:"tie",why:"The two training values of $R^2$ are not equal."}]),["On the original data $R^2=1$ for Q, higher than the value for L."]),
+          P("Find the residual (observed minus predicted) of model L for the separate reading.",1,ans.dec(eL),["Model L predicts $"+num(p)+"$, so the residual is $"+num(y)+"-"+br(p)+"="+num(eL)+"$."]),
+          P("Find the residual of model Q for the same reading.",1,ans.dec(eQ),["Model Q predicts $"+num(q)+"$, so the residual is $"+num(y)+"-"+br(q)+"="+num(eQ)+"$."]),
+          P("Which prediction is closer to the separate reading?",1,ans.choice(rng,{text:"Model "+best,value:best},[{text:"Model "+other,value:other,why:"Smaller absolute residual means closer prediction."},{text:"The predictions are equally close",value:"tie",why:"The two absolute residuals differ."}]),["Compare $|"+num(eL)+"|="+num(Math.abs(eL))+"$ with $|"+num(eQ)+"|="+num(Math.abs(eQ))+"$. This observation favours model "+best+"."]),
+          P("Keep the same setting. At what observed value $y$ would the predictions be equally close?",2,ans.dec(midpoint),["Equal distances occur halfway between the two predictions: $\\dfrac{"+num(p)+"+"+num(q)+"}{2}="+num(midpoint)+"$."]),
+          P("On which side of that boundary is model L closer?",1,ans.choice(rng,{text:"Above the boundary",value:"above"},[{text:"Below the boundary",value:"below",why:"Model L gives the higher prediction at this setting."},{text:"Neither side",value:"neither",why:"The predictions have different values."}]),["Model L predicts the larger value, so it is closer above the midpoint. Below that midpoint, Q is closer."])
+        ] };
+    } });
+
   const FIT_CTX = [
     { x: "t", y: "h", stem: "A ball is thrown into the air. The table shows its height, $h$ metres, at time $t$ seconds.", xs: [0, 0.5, 1, 1.5, 2, 2.5, 3], a: [-52, -46], b: [130, 165], c: [10, 22], noise: 0.5, dp: 1 },
     { x: "x", y: "P", stem: "A bakery tries different prices for a loaf. The table shows the weekly profit, $P$ hundred euros, when the price is $x$ euros.", xs: [2, 3, 4, 5, 6, 7, 8], a: [-14, -8], b: [100, 130], c: [-150, -90], noise: 0.6, dp: 1 },
@@ -406,6 +429,74 @@
         P(`Find the probability that one randomly chosen ${s.c.a} has a ${s.c.q} more than $${unit(d, s.c.unit)}$ greater than that of one randomly chosen ${s.c.b}.`, 2, ans.sf(pD), [
           `Let $D$ be the difference. $\\mathrm{E}(D) = ${s.m1} - ${s.m2} = ${md}$ and $\\mathrm{Var}(D) = ${s.s1}^{2} + ${s.s2}^{2} = ${vd}$.`, `$D \\sim \\mathrm{N}(${md},\\, ${vd})$, so $\\mathrm{P}(D > ${d}) = ${sf(pD)}$.`])] };
     } });
+  // R16-B: conditional independence does not make the unconditional total normal.
+  const modeCases = { below: [], above: [] };
+  for (const quietPct of [65, 70, 75, 80, 85]) {
+    const w = quietPct / 100;
+    for (const vQ of [4, 9, 16, 25]) for (const factor of [4, 9, 16, 25, 36]) {
+      const vB = factor * vQ, vMix = w * vQ + (1 - w) * vB;
+      for (let d = 2; d <= 28; d++) {
+        const pQ = 1 - phi(d / Math.sqrt(vQ)), pB = 1 - phi(d / Math.sqrt(vB));
+        const proper = w * pQ + (1 - w) * pB, shortcut = 1 - phi(d / Math.sqrt(vMix));
+        // A whole percentage cap distinguishes the tails by at least 0.6 percentage points.
+        const minCap = Math.ceil(100 * (Math.min(proper, shortcut) + 0.006));
+        const maxCap = Math.floor(100 * (Math.max(proper, shortcut) - 0.006));
+        if (minCap <= maxCap && pQ >= 1e-10 && Math.min(proper, shortcut) >= 0.015) {
+          modeCases[proper < shortcut ? "below" : "above"].push({ quietPct, vQ, vB, vMix, d, pQ, pB, proper, shortcut, minCap, maxCap });
+        }
+      }
+    }
+  }
+
+  reg({ type: "t4-ai-normal-combination", unknown: "mode-weighted-tail-decision", representation: "words", format: "value",
+    levels: [5], syllabus: ["4.15", "4.6"], skills: ["AI-AHL4.15.normal-combination", "SL4.6.conditional-diagram"],
+    title: "Calculate a total's exceedance risk across two operating modes",
+    build({ rng }) {
+      const c = rng.pick(modeCases[rng.bool() ? "below" : "above"]);
+      const tailTex = (p) => {
+        if (p >= 0.001) return sf(p, 5);
+        const exponent = Math.floor(Math.log10(p));
+        return `${sf(p / 10 ** exponent, 5)}\\times 10^{${exponent}}`;
+      };
+      const mu = rng.int(24, 70), capPct = rng.int(c.minCap, c.maxCap), cut = 2 * mu + c.d;
+      const quietA = rng.int(1, c.vQ - 1), quietB = c.vQ - quietA;
+      const boostA = rng.int(Math.floor(c.vB / 4), Math.floor(3 * c.vB / 4)), boostB = c.vB - boostA;
+      const properMeets = c.proper < capPct / 100;
+      const labels = {
+        actual: "Only the calculation that uses the two separate modes gives a result below the limit.",
+        shortcut: "Only the single-normal shortcut gives a result below the limit.",
+        both: "Both calculations give a result below the limit.",
+        neither: "Neither calculation gives a result below the limit.",
+      };
+      const correct = properMeets ? "actual" : "shortcut";
+      const capTex = pct(capPct);
+      return {
+        params: { mu, cut, quietPct: c.quietPct, quietA, quietB, boostA, boostB, capPct },
+        stem: `A test rig is set to quiet mode for $${pct(c.quietPct)}$ of sessions and boost mode for the rest. In a session it records two normal measurements, $X$ and $Y$, which are independent once the mode is fixed. Each has mean $${mu}$ in either mode. In quiet mode their variances are $${quietA}$ and $${quietB}$, respectively. In boost mode their variances are $${boostA}$ and $${boostB}$. Let $T=X+Y$. The rig meets its operating limit if the chance that $T>${cut}$ is strictly below $${capTex}$.`,
+        parts: [
+          P("Find the mean of $T$ in either mode.", 1, ans.int(2 * mu), [`The means add: $\\mathrm{E}(T)=${mu}+${mu}=${2 * mu}$.`]),
+          P("Find the variance of $T$ in quiet mode.", 2, ans.int(c.vQ), [`In quiet mode the two measurements are independent. Add the variances, not the standard deviations: $${quietA}+${quietB}=${c.vQ}$.`]),
+          P("Find the variance of $T$ in boost mode.", 2, ans.int(c.vB), [`The sum is normal in boost mode too, with variance $${boostA}+${boostB}=${c.vB}$.`]),
+          P(`Find the probability that $T>${cut}$ for a randomly chosen session.`, 3, ans.sf(c.proper), [
+            `Find one upper tail per mode. In quiet mode, enter mean $${2 * mu}$ and standard deviation $\\sqrt{${c.vQ}}$ into the GDC's normal cumulative calculation. The tail above $${cut}$ is about $${tailTex(c.pQ)}$.`,
+            `In boost mode the mean is unchanged and the standard deviation is $\\sqrt{${c.vB}}$. The upper tail is about $${tailTex(c.pB)}$.`,
+            `Weight the two branches by how often the modes occur. The sum is approximately $${num(c.quietPct / 100)}\\times ${tailTex(c.pQ)}+${num((100 - c.quietPct) / 100)}\\times ${tailTex(c.pB)}=${sf(c.proper)}$.`,
+          ]),
+          P(`A shortcut treats $T$ as one normal variable with the same mean and a variance equal to the weighted average of the two mode variances. Find the probability that $T>${cut}$ using this shortcut.`, 3, ans.sf(c.shortcut), [
+            `The shortcut uses variance $${num(c.quietPct / 100)}\\times ${c.vQ}+${num((100 - c.quietPct) / 100)}\\times ${c.vB}=${num(c.vMix)}$.`,
+            `With mean $${2 * mu}$ and standard deviation $\\sqrt{${num(c.vMix)}}$, the upper tail is about $${sf(c.shortcut)}$.`,
+          ]),
+          P("Compare the decisions from the two calculations. Which statement is correct?", 1, ans.choice(rng, { text: labels[correct], value: correct },
+            Object.keys(labels).filter((k) => k !== correct).map((k) => ({ text: labels[k], value: k, why: "Compare each probability separately with the strict percentage limit. Use the probability from the two weighted tails for the real decision." })), 4), [
+            `The correct probability is about $${pct(sf(100 * c.proper))}$; the shortcut gives about $${pct(sf(100 * c.shortcut))}$. Compare each with $${capTex}$.`,
+            properMeets ? "The rig meets its limit using the real calculation." : "The rig does not meet its limit. The shortcut wrongly suggests it does.",
+            "Matching the mean and variance does not preserve the tail probabilities. Add the two conditional tails with their weights, not the variances inside a single normal model.",
+          ]),
+        ],
+      };
+    },
+  });
+
   const MEAN_CTX = [
     { x: "the mass of a bag of rice filled by a machine", unit: "g", mu: [495, 510], sd: [6, 14], item: "bags" }, { x: "the time a nurse spends with a patient", unit: "minutes", mu: [11, 19], sd: [3, 6], item: "patients" },
     { x: "the length of a bolt made by a machine", unit: "mm", mu: [58, 76], sd: [2, 5], item: "bolts" }, { x: "the volume of juice in a carton", unit: "ml", mu: [245, 255], sd: [4, 9], item: "cartons" }];
@@ -448,6 +539,52 @@
         P(`Find the probability that the total for the $${n}$ ${c.item} is more than $${num(tot)}$ ${c.unit}.`, 2, ans.sf(pT), [
           `The total $T$ is approximately normal with mean $${n}${br(mu)} = ${num(n * mu)}$ and variance $${n}${br(sd)}^{2} = ${num(Number((n * sd * sd).toPrecision(10)))}$.`, `$\\mathrm{P}(T > ${num(tot)}) = ${sf(pT)}$`])] };
     } });
+
+  // R16-A: repeating the same reading is not another independent observation.
+  reg({ type: "t4-ai-sample-mean", unknown: "independent-average-versus-copied-reading", representation: "words", format: "value",
+    levels: [4], syllabus: ["4.15"], skills: ["AI-AHL4.15.sample-mean","AI-AHL4.15.normal-combination"],
+    title: "Compare averaging independent readings with copying one reading",
+    build({ rng }) {
+      const mu=rng.int(30,75), se=rng.int(2,7), rootN=rng.int(2,4), n=rootN**2, sd=se*rootN;
+      const d=se*rng.pick([1,1.5,2,2.5])*(rng.bool()?1:-1), cut=mu+d;
+      const pA=1-phi(d/se), pB=1-phi(d/sd);
+      const opts={
+        a:"Report A is more likely to exceed the threshold.",
+        b:"Report B is more likely to exceed the threshold.",
+        equal:"Both reports have the same exceedance probability.",
+        unknowable:"There is not enough information to compare the reports.",
+      };
+      const correct=d>0?"b":"a";
+      return {
+        params:{mu,sd,n,cut},
+        stem:`Individual readings from an instrument are normally distributed with mean $${mu}$ and standard deviation $${sd}$. Report $\\mathrm A$ averages $${n}$ independent readings. Report $\\mathrm B$ takes one reading, enters its exact value $${n}$ times, and then averages those entries. Compare the two reports for a threshold of $${num(cut)}$.`,
+        parts:[
+          P("Find the standard deviation of report $\\mathrm A$.",1,ans.int(se),[
+            `For the sum of $${n}$ independent readings, the variances add. Dividing the sum by $${n}$ divides its variance by $${n}^{2}$.`,
+            `The standard deviation of the average is $\\dfrac{${sd}}{\\sqrt{${n}}}=${se}$.`,
+          ]),
+          P("Find the standard deviation of report $\\mathrm B$.",1,ans.int(sd),[
+            `Every entry is the same random reading, say $X$. Averaging the copies gives $\\dfrac{${n}X}{${n}}=X$, so the standard deviation stays at $${sd}$.`,
+          ]),
+          P(`Find the probability that report $\\mathrm A$ is above $${num(cut)}$.`,2,ans.sf(pA),[
+            `The average of independent normal readings is exactly normal, with mean $${mu}$ and standard deviation $${se}$.`,
+            `Use the GDC's normal cumulative calculation for the upper tail from $${num(cut)}$. The probability is $${sf(pA)}$.`,
+          ]),
+          P(`Find the probability that report $\\mathrm B$ is above $${num(cut)}$.`,2,ans.sf(pB),[
+            `The copied average is just one normal reading, with mean $${mu}$ and standard deviation $${sd}$.`,
+            `The upper-tail probability is $${sf(pB)}$.`,
+          ]),
+          P("Which statement is supported by your results?",1,ans.choice(rng,{text:opts[correct],value:correct},Object.keys(opts).filter(k=>k!==correct).map(k=>({
+            text:opts[k],value:k,why:"The means match but the spreads differ. Think about which side of the common mean the cutoff is on."
+          })),4),[
+            `The cutoff is ${d>0?"above":"below"} the common mean.`,
+            d>0?"A single reading has the wider spread, so the copied average in report B puts more probability above this high cutoff.":"The independent average is concentrated closer to the mean, so report A is more likely to beat a cutoff below that mean.",
+            "Averaging several independent measurements reduces the spread. Copying one measurement does not.",
+          ]),
+        ],
+      };
+    },
+  });
 
     // ======================= 4.16 confidence intervals for a mean =======================
   const CI_CTX = [
@@ -699,12 +836,12 @@
         const t = r * Math.sqrt((n - 2) / (1 - r * r));
         p = c.pos ? 1 - tCdf(t, n - 2) : tCdf(t, n - 2);
       } while (!(Math.abs(r) < 0.97) || ys.some((y) => y <= 0) || p < 0.0005 || p > 0.4 || (p > 0.75 * alpha && p < 1.3 * alpha));
-      const alt = `there is a ${c.pos ? "positive" : "negative"} correlation between the two variables`;
-      return { params: { xs, ys, pos: c.pos, alpha }, stem: `The table shows the ${c.x}, $x$, and the ${c.y}, $y$, for eight randomly chosen ${c.unit}. Both variables are assumed to be normally distributed, and $\\rho$ is the population product moment correlation coefficient. ` +
+      const alt = `there is a ${c.pos ? "positive" : "negative"} linear correlation between the two variables in the population`;
+      return { params: { xs, ys, pos: c.pos, alpha }, stem: `The table shows the ${c.x}, $x$, and the ${c.y}, $y$, for eight randomly chosen ${c.unit}. Assume the pairs are independent observations from a bivariate normal distribution. Let $\\rho$ be the population product moment correlation coefficient. ` +
         `The hypotheses $${H0}: \\rho = 0$ and $${H1}: \\rho ${tail(!c.pos)} 0$ are tested at the $${pct(alpha * 100)}$ significance level.`,
         table: { head: [c.rows[0]].concat(xs.map((x) => m(num(x)))), rows: [[c.rows[1]].concat(ys.map((y) => m(num(y))))] }, parts: [
           P("Find the value of the sample correlation coefficient, $r$.", 2, ans.sf(r), ["Enter the data in the GDC and run the linear regression $t$-test.", `$r = ${sf(r)}$`]),
-          P("Find the $p$-value for the test.", 2, ans.sf(p), [`The one-tailed test of $\\rho = 0$ on the GDC gives $p = ${sf(p)}$.`]),
+          P("Find the $p$-value for the test.", 2, ans.sf(p), [`Use the ${c.pos ? "positive" : "negative"} alternative in the GDC calculation. The one-tailed test of $\\rho = 0$ on the GDC gives $p = ${sf(p)}$.`]),
           P("State the conclusion of the test.", 1, conclusion(rng, p < alpha, alt), [compare(p, alpha), p < alpha ? `Reject $${H0}$.` : `Do not reject $${H0}$.`])] };
     } });
   const CR_SK = ["AI-AHL4.18.critical-region", "AI-AHL4.18.error-probability"];
@@ -1238,7 +1375,7 @@
     build({ rng }) {
       const qq = rng.int(1, 2), p = rng.nonzero(-2, 2), r = rng.nonzero(-3, 3), x0 = rng.int(-2, 2), y0 = rng.int(-2, 2), rhs = expr([[p, "x"], [-qq, "y"], [r, ""]]);
       const mQ = Q(p, qq), bQ = Q(r * qq - p, qq * qq), f = (x, y) => p * x - qq * y + r;
-      return { params: { p, qq, r, x0, y0 }, stem: `The diagram shows the slope field of the differential equation $${DE("y", "x")} = ${rhs}$.`, graph: slopeField((x, y) => Math.max(-9, Math.min(9, f(x, y))), [-3, 3], [-3, 3], "A slope field whose horizontal segments lie along a straight line"), parts: [
+      return { params: { p, qq, r, x0, y0 }, stem: `The diagram shows the slope field of the differential equation $${DE("y", "x")} = ${rhs}$.`, graph: slopeField(f, [-3, 3], [-3, 3], "A slope field whose horizontal segments lie along a straight line"), parts: [
         P(`Find the gradient at the point $${fmt.point(x0, y0)}$.`, 1, ans.int(f(x0, y0)), [`Substitute $x = ${x0}$ and $y = ${y0}$ into $${rhs}$: the gradient is $${f(x0, y0)}$.`]),
         P("The points at which the gradient is zero lie on a straight line. Find the $y$-intercept of this line.", 2, ans.frac(r, qq), [`$${rhs} = 0$ gives $y = ${expr([[Q(p, qq), "x"], [Q(r, qq), ""]])}$.`, `Its $y$-intercept is $${frac(r, qq)}$.`]),
         P("One solution curve is a straight line, $y = mx + b$. Find the value of $m$.", 2, ans.frac(mQ.n, mQ.d), [`Substitute $y = mx + b$, for which $${DE("y", "x")} = m$: $m = ${coef(p, "x")} - ${qq === 1 ? "" : qq}(mx + b) ${signed(r)}$ for every $x$.`, `The terms in $x$ must cancel: $${p} - ${coef(qq, "m")} = 0$, so $m = ${frac(mQ.n, mQ.d)}$.`]),
@@ -1329,7 +1466,7 @@
       const LT = { in: "It approaches the origin.", out: "It moves further and further away from the origin.", loop: "It keeps going round the origin on a closed curve.", rest: "It stays at the point where it started." };
       const parts = [P("Which of the following describes the equilibrium point at the origin?", 2, ppChoice(rng, kind), [ppReason(kind, eTex)])];
       if (level === 2) parts.push(P("What happens in the long term to a typical trajectory that starts close to the origin?", 2, ans.choice(rng, { text: LT[long], value: long }, Object.keys(LT).filter((k) => k !== long).map((k) => ({ text: LT[k], value: k, why: "Use the signs of the real parts of the eigenvalues." }))), [
-        long === "in" ? "The real parts of both eigenvalues are negative, so every solution decays towards the origin." : long === "loop" ? "The real parts are zero, so solutions neither grow nor decay: they circle the origin." : "An eigenvalue has a positive real part, so a typical solution grows without bound."]));
+        long === "in" ? "The real parts of both eigenvalues are negative, so every solution decays towards the origin." : long === "loop" ? "The real parts are zero. A nonzero trajectory repeats on a closed curve around the origin." : "An eigenvalue has a positive real part, so a typical solution grows without bound."]));
       return { params: { M, real, eig }, stem: `Consider the system ${sysTex(M)}. The matrix of coefficients has eigenvalues $${eTex}$.`, parts };
     } });
   reg({ type: "t5-ai-phase-portrait", unknown: "eigenvalues-exact", representation: "equation", format: "value", levels: [3], syllabus: ["5.17"], skills: ["AI-AHL5.17.classify-equilibrium", "AI-AHL5.17.gradient-direction", "AI-AHL5.17.matrix-form"],
@@ -1405,6 +1542,34 @@
         P("Find the approximate value of $y$ when $t = 0.1$.", 2, ans.sf(ys[1]), [`$y_{n+1} = y_{n} + 0.1(${secondRhs(-s.b, -s.a, s.g, "x_{n}", "y_{n}")})$`, `$y_{1} = ${s.v0} + 0.1 \\times ${paren(Number(f(s.x0, s.v0).toPrecision(6)))} = ${sf(ys[1])}$`]),
         P(`Find the approximate displacement when $t = ${T}$.`, 3, ans.sf(xs[s.n]), ["Iterate both recurrences together, each step using the values of $x$ and $y$ from the step before.", `The successive values of $x$ are $${xs.slice(1).map(v5).join(",\\ ")}$.`, `The displacement is approximately $${sf(xs[s.n])}\\text{ m}$.`]),
         P(`Find the approximate velocity when $t = ${T}$.`, 1, ans.sf(ys[s.n]), [`The velocity is $y$. Its successive values are $${ys.slice(1).map(v5).join(",\\ ")}$, so the velocity is approximately $${sf(ys[s.n])}\\text{ m s}^{-1}$.`])] };
+    } });
+
+  // Distinct real roots; the observation is a position, not a velocity datum.
+  reg({ type: "t5-ai-second-order", unknown: "exact-crossing-to-rest", representation: "equation", format: "value", levels: [4], syllabus: ["5.18"], skills: ["AI-AHL5.18.interpret-velocity"],
+    title: "Recover initial velocity from an observed equilibrium crossing", situationKey: "second-order-exact-crossing",
+    situation(rng) { return { p: rng.int(1, 4), m: rng.int(2, 5), q: rng.int(1, 5) }; },
+    build({ sit: { p, m: M, q } }) {
+      const r = p + 1, x0 = q * (M - 1), v0 = -q * (r * M - p);
+      const exponentialRatio = frac(r * M, p);
+      const t = Math.log(r * M / p), exactTime = "\\ln\\left(" + exponentialRatio + "\\right)";
+      const position = expr([[-q, "\\mathrm{e}^{-"+(p === 1 ? "" : p)+"t}"], [M*q, "\\mathrm{e}^{-"+r+"t}"]]);
+      const velocity = expr([[p*q, "\\mathrm{e}^{-"+(p === 1 ? "" : p)+"t}"], [-r*M*q, "\\mathrm{e}^{-"+r+"t}"]]);
+      return { params: { p, m: M, q }, stem: "A mass on a spring has signed displacement $x$ metres from equilibrium at time $t$ seconds. Its motion satisfies $"
+          + expr([[1, D2], [p+r, DE("x", "t")], [p*r, "x"]])
+          + "=0$. Initially $x=" + x0 + "$. The mass passes through equilibrium at $t=\\ln " + M + "$.",
+        parts: [
+          P("Find the initial velocity of the mass in $\\mathrm{m\\,s}^{-1}$.", 4, ans.int(v0), [
+            "The characteristic equation has roots $" + (-p) + "$ and $" + (-r) + "$, so write $x=A\\mathrm{e}^{-"+(p === 1 ? "" : p)+"t}+B\\mathrm{e}^{-"+r+"t}$.",
+            "The two observed positions give $A+B=" + x0 + "$ and $" + M + "A+B=0$ (multiply the crossing equation by $" + M + "^{" + r + "}$).",
+            "Thus $x=" + position + "$, and differentiating gives $" + DE("x", "t") + "=" + velocity + "$.",
+            "At $t=0$ both exponentials are $1$, so the initial velocity is $" + v0 + "\\,\\mathrm{m\\,s}^{-1}$."
+          ]),
+          P("Hence find the first positive time, in seconds, at which the mass is momentarily at rest. Give your answer to three significant figures.", 3, ans.sf(t), [
+            "Momentarily at rest means velocity is zero, not displacement is zero.",
+            "Setting the derivative to zero and multiplying by $\\mathrm{e}^{" + r + "t}$ gives $" + (p*q) + "\\mathrm{e}^t=" + (r*M*q) + "$.",
+            "Since $\\mathrm{e}^t$ is strictly increasing the positive solution is unique: $t=" + exactTime + "\\approx " + sf(t) + "$."
+          ])
+        ] };
     } });
 
   /*NEXT*/

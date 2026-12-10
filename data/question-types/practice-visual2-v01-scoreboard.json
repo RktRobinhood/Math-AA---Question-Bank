@@ -1,0 +1,83 @@
+{
+  "about": "Original regression and conversion of axes question family.",
+  "types": [
+    {
+      "id": "t4-v2-scoreboard-axes",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Scoreboard: regression after converting axes",
+      "syllabus": [
+        "4.4",
+        "2.1"
+      ],
+      "skills": [
+        "SL4.4.regression-y-on-x",
+        "SL4.4.predict",
+        "SL4.4.interpret-ab",
+        "SL4.4.mean-point",
+        "SL2.1.gradient",
+        "SL2.1.intercepts"
+      ],
+      "unknowns": [
+        {
+          "id": "read-scoreboard-position",
+          "asked": "Read the coordinates of a measured data point",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "interpret-fitted-rate",
+          "asked": "Interpret the fitted gradient and use it to predict",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "rebuild-fit-before-rescaling",
+          "asked": "Recover a fit from its own marked coordinates",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "rescale-fitted-score-axes",
+          "asked": "Find slope and intercept after both axes change",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "audit-rescaled-fit-and-threshold",
+          "asked": "Audit a unit conversion and classify a fitted target relative to the data",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "select-fit-within-data",
+          "asked": "Fit and compare two models within their measured ranges",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

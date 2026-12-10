@@ -1,0 +1,157 @@
+WEBVTT
+
+G07-01-1
+00:00:00.000 --> 00:00:03.375
+A trigonometric equation can have several answers because a point keeps travelling
+
+G07-01-2
+00:00:03.375 --> 00:00:06.750
+around the circle. An identity lets us simplify the equation, but the
+
+G07-01-3
+00:00:06.750 --> 00:00:10.125
+unit circle is what helps us find every solution in the requested
+
+G07-01-4
+00:00:10.125 --> 00:00:13.500
+interval.
+
+G07-02-1
+00:00:24.500 --> 00:00:28.550
+Sine of two x equals two sine x cosine x. Cosine of
+
+G07-02-2
+00:00:28.550 --> 00:00:32.600
+two x has three equivalent forms: cosine squared minus sine squared, two
+
+G07-02-3
+00:00:32.600 --> 00:00:36.650
+cosine squared minus one, or one minus two sine squared. Choose the
+
+G07-02-4
+00:00:36.650 --> 00:00:40.700
+form that matches the other terms in your equation. For a multiple
+
+G07-02-5
+00:00:40.700 --> 00:00:44.750
+angle, adjust the interval before finding all solutions, then divide back at
+
+G07-02-6
+00:00:44.750 --> 00:00:48.800
+the end.
+
+G07-03-1
+00:00:57.300 --> 00:01:02.450
+Solve cosine two x plus three sine x minus two equals zero,
+
+G07-03-2
+00:01:02.450 --> 00:01:07.600
+for zero through two pi. Use one minus two sine squared x,
+
+G07-03-3
+00:01:07.600 --> 00:01:12.750
+because the equation already contains sine x. Simplify to two sine squared
+
+G07-03-4
+00:01:12.750 --> 00:01:17.900
+x minus three sine x plus one equals zero. Factor as two
+
+G07-03-5
+00:01:17.900 --> 00:01:23.050
+sine x minus one times sine x minus one. The candidates are
+
+G07-03-6
+00:01:23.050 --> 00:01:28.200
+sine x equals one half or one.
+
+G07-04-1
+00:01:31.700 --> 00:01:35.217
+Sine is one half at pi over six and five pi over
+
+G07-04-2
+00:01:35.217 --> 00:01:38.733
+six. Sine is one at pi over two. All are in the
+
+G07-04-3
+00:01:38.733 --> 00:01:42.250
+interval, and no others are. The final answers are pi over six,
+
+G07-04-4
+00:01:42.250 --> 00:01:45.767
+pi over two and five pi over six. A graph of the
+
+G07-04-5
+00:01:45.767 --> 00:01:49.283
+sine function with the two horizontal target lines makes the complete solution
+
+G07-04-6
+00:01:49.283 --> 00:01:52.800
+set obvious.
+
+G07-05-1
+00:02:06.200 --> 00:02:10.200
+Solve sine of two x equals root three over two, for zero
+
+G07-05-2
+00:02:10.200 --> 00:02:14.200
+less than or equal to x less than or equal to two
+
+G07-05-3
+00:02:14.200 --> 00:02:18.200
+pi. The inside angle travels through two full revolutions. Find all of
+
+G07-05-4
+00:02:18.200 --> 00:02:22.200
+its solutions first.
+
+G07-07-1
+00:03:11.700 --> 00:03:15.771
+The reference angle is pi over three. For two x, the positive
+
+G07-07-2
+00:03:15.771 --> 00:03:19.843
+sine solutions in the first turn are pi over three and two
+
+G07-07-3
+00:03:19.843 --> 00:03:23.914
+pi over three. Add two pi for the second turn: seven pi
+
+G07-07-4
+00:03:23.914 --> 00:03:27.986
+over three and eight pi over three. Divide each by two to
+
+G07-07-5
+00:03:27.986 --> 00:03:32.057
+obtain pi over six, pi over three, seven pi over six and
+
+G07-07-6
+00:03:32.057 --> 00:03:36.129
+four pi over three. Four answers, because the inside angle completed two
+
+G07-07-7
+00:03:36.129 --> 00:03:40.200
+turns.
+
+G07-08-1
+00:03:49.200 --> 00:03:53.700
+In radian mode, graph sine of two x and the constant root
+
+G07-08-2
+00:03:53.700 --> 00:03:58.200
+three over two over zero to two pi. Locate every intersection. In
+
+G07-08-3
+00:03:58.200 --> 00:04:02.700
+Paper 1, use the circle and exact angles. In technology papers, the
+
+G07-08-4
+00:04:02.700 --> 00:04:07.200
+graph can help check that no solution was missed.
+
+G07-09-1
+00:04:10.700 --> 00:04:15.850
+Use identities to simplify; use the interval and circle to enumerate solutions.
+
+G07-09-2
+00:04:15.850 --> 00:04:21.000
+Never stop at the calculator’s first inverse-trig answer.

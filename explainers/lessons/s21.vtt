@@ -1,0 +1,145 @@
+WEBVTT
+
+S21-01-1
+00:00:00.000 --> 00:00:04.150
+A help desk is open for three equal ten-minute windows. One is
+
+S21-01-2
+00:00:04.150 --> 00:00:08.300
+quiet, the next is busy, and the next might have nobody. There
+
+S21-01-3
+00:00:08.300 --> 00:00:12.450
+is no fixed number of trials. We are counting events in time,
+
+S21-01-4
+00:00:12.450 --> 00:00:16.600
+not counting correct answers on a quiz.
+
+S21-02-1
+00:00:24.500 --> 00:00:29.083
+Lambda is the expected count in the chosen interval, not a probability.
+
+S21-02-2
+00:00:29.083 --> 00:00:33.667
+It is also the variance. Poisson can be a sensible model when
+
+S21-02-3
+00:00:33.667 --> 00:00:38.250
+events occur independently and at a constant average rate. Double the interval
+
+S21-02-4
+00:00:38.250 --> 00:00:42.833
+length and the mean doubles. If two Poisson counts are independent, their
+
+S21-02-5
+00:00:42.833 --> 00:00:47.417
+sum is Poisson with the two means added. A fixed number of
+
+S21-02-6
+00:00:47.417 --> 00:00:52.000
+independent yes-or-no trials instead suggests binomial.
+
+S21-03-1
+00:00:56.000 --> 00:01:00.233
+Suppose the desk averages three point two arrivals in ten minutes. In
+
+S21-03-2
+00:01:00.233 --> 00:01:04.467
+thirty minutes, the mean is nine point six. But if we ask
+
+S21-03-3
+00:01:04.467 --> 00:01:08.700
+for no arrivals in ten minutes, use three point two. In the
+
+S21-03-4
+00:01:08.700 --> 00:01:12.933
+Poisson formula the power of lambda is zero and zero factorial is
+
+S21-03-5
+00:01:12.933 --> 00:01:17.167
+one. That leaves e to the negative three point two. At least
+
+S21-03-6
+00:01:17.167 --> 00:01:21.400
+one means everything except zero, so subtract that from one.
+
+S21-04-1
+00:01:32.600 --> 00:01:37.600
+A bus stop averages two arrivals every five minutes. Find the probability
+
+S21-04-2
+00:01:37.600 --> 00:01:42.600
+of at least three in ten minutes. First find the mean for
+
+S21-04-3
+00:01:42.600 --> 00:01:47.600
+ten minutes. Then decide which whole-number counts belong to the complement.
+
+S21-06-1
+00:02:31.100 --> 00:02:35.250
+Ten minutes is two five-minute windows, so the mean is four. Zero,
+
+S21-06-2
+00:02:35.250 --> 00:02:39.400
+one and two contribute e to the negative four times one, four
+
+S21-06-3
+00:02:39.400 --> 00:02:43.550
+and eight. Those are the only counts to subtract. The total on
+
+S21-06-4
+00:02:43.550 --> 00:02:47.700
+that side is about zero point two three eight. The answer is
+
+S21-06-5
+00:02:47.700 --> 00:02:51.850
+about zero point seven six two. Notice the bar at three belongs
+
+S21-06-6
+00:02:51.850 --> 00:02:56.000
+to our answer, not the complement.
+
+S21-07-1
+00:03:00.300 --> 00:03:05.000
+On a Calculator page, type one minus, then poiss C D F.
+
+S21-07-2
+00:03:05.000 --> 00:03:09.700
+In the brackets enter four, zero, two, then close the brackets. Four
+
+S21-07-3
+00:03:09.700 --> 00:03:14.400
+is the mean. Zero to two are the inclusive counts you do
+
+S21-07-4
+00:03:14.400 --> 00:03:19.100
+not want. Press Enter once to evaluate the whole command.
+
+S21-08-1
+00:03:27.800 --> 00:03:32.475
+Back at the help desk, suppose we want exactly four arrivals in
+
+S21-08-2
+00:03:32.475 --> 00:03:37.150
+ten minutes. Type poiss P D F. In brackets enter three point
+
+S21-08-3
+00:03:37.150 --> 00:03:41.825
+two, then four. The first number is the mean; the second is
+
+S21-08-4
+00:03:41.825 --> 00:03:46.500
+the one count. The answer is about zero point one seven eight.
+
+S21-09-1
+00:03:54.800 --> 00:03:59.433
+Check whether a constant rate and independence make sense. Use the mean
+
+S21-09-2
+00:03:59.433 --> 00:04:04.067
+for the interval actually asked for. Then translate exactly, at least, or
+
+S21-09-3
+00:04:04.067 --> 00:04:08.700
+more than into whole-number counts before you type anything.

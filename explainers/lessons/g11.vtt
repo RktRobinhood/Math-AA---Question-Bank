@@ -1,0 +1,125 @@
+WEBVTT
+
+G11-01-1
+00:00:00.000 --> 00:00:03.975
+A scalar tells us how much. A vector tells us how much
+
+G11-01-2
+00:00:03.975 --> 00:00:07.950
+and in which direction. A wind speed of ten is not enough
+
+G11-01-3
+00:00:07.950 --> 00:00:11.925
+to fly a drone; we need its direction too. Vectors let us
+
+G11-01-4
+00:00:11.925 --> 00:00:15.900
+turn movement and geometry into arithmetic.
+
+G11-02-1
+00:00:26.500 --> 00:00:31.450
+Subtract endpoint coordinates minus starting coordinates to find a displacement vector. Add
+
+G11-02-2
+00:00:31.450 --> 00:00:36.400
+vectors componentwise, multiply by scalars, and find magnitude using Pythagoras. A unit
+
+G11-02-3
+00:00:36.400 --> 00:00:41.350
+vector has magnitude one and points in the same direction. The scalar
+
+G11-02-4
+00:00:41.350 --> 00:00:46.300
+or dot product multiplies matching components and adds. It also equals the
+
+G11-02-5
+00:00:46.300 --> 00:00:51.250
+product of magnitudes times cosine of the angle. If nonzero vectors have
+
+G11-02-6
+00:00:51.250 --> 00:00:56.200
+dot product zero, they are perpendicular.
+
+G11-03-1
+00:01:00.900 --> 00:01:06.017
+Take u equal to three, four, zero and v equal to one,
+
+G11-03-2
+00:01:06.017 --> 00:01:11.133
+zero, two. The magnitude of u is five, so its unit vector
+
+G11-03-3
+00:01:11.133 --> 00:01:16.250
+is three fifths, four fifths, zero. Dot product is three. Magnitude of
+
+G11-03-4
+00:01:16.250 --> 00:01:21.367
+v is root five. Cosine of the angle is three divided by
+
+G11-03-5
+00:01:21.367 --> 00:01:26.483
+five root five, so the angle is approximately seventy-four point four degrees.
+
+G11-03-6
+00:01:26.483 --> 00:01:31.600
+Because the dot product is positive, the angle should be acute.
+
+G11-04-1
+00:01:39.400 --> 00:01:43.633
+Find k so that vectors three, k, negative two and four, negative
+
+G11-04-2
+00:01:43.633 --> 00:01:47.867
+one, six are perpendicular. You do not need to find their magnitudes.
+
+G11-04-3
+00:01:47.867 --> 00:01:52.100
+Which condition makes the angle a right angle?
+
+G11-06-1
+00:02:30.600 --> 00:02:35.720
+Multiply components: three times four is twelve. k times negative one is
+
+G11-06-2
+00:02:35.720 --> 00:02:40.840
+negative k. Negative two times six is negative twelve. Add to get
+
+G11-06-3
+00:02:40.840 --> 00:02:45.960
+negative k. Set it equal to zero, so k equals zero. Notice
+
+G11-06-4
+00:02:45.960 --> 00:02:51.080
+that the other components cancel exactly. Dot product zero gives perpendicularity even
+
+G11-06-5
+00:02:51.080 --> 00:02:56.200
+if drawing these two arrows in space is difficult.
+
+G11-07-1
+00:03:09.100 --> 00:03:13.100
+Use calculator arithmetic or a dot-product function if available. Enter components in
+
+G11-07-2
+00:03:13.100 --> 00:03:17.100
+the same order. For an angle, divide dot product by both magnitudes
+
+G11-07-3
+00:03:17.100 --> 00:03:21.100
+and apply inverse cosine in the correct angle mode. To find the
+
+G11-07-4
+00:03:21.100 --> 00:03:25.100
+acute angle between two lines, take the absolute value of the cosine
+
+G11-07-5
+00:03:25.100 --> 00:03:29.100
+ratio.
+
+G11-08-1
+00:03:34.500 --> 00:03:39.700
+Components tell direction, magnitude tells length, and dot product tells alignment. A
+
+G11-08-2
+00:03:39.700 --> 00:03:44.900
+perpendicularity question often needs just one line of algebra.

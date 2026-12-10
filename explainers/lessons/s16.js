@@ -1,0 +1,28 @@
+window.QB_EXPLAINERS.lessons.S16={
+ title:'Bayes’ theorem: reversing conditional probability',duration: 211.7,board:'pen',
+ audio: {status:'ready', clipDirectory:'audio/s16/', clips:{'S16-01':'S16-01.mp3','S16-02':'S16-02.mp3','S16-03':'S16-03.mp3','S16-04':'S16-04.mp3','S16-06':'S16-06.mp3','S16-07':'S16-07.mp3'}},
+ beats:[
+  {id:'S16-01',at:0,voiceEnd:19.1,name:'Change which group you are looking at',heading:'A flag is not a fault.',mark:'HOOK',
+   visual:'stats-bayes-hook',diagramEnd:19,lines:[],write:[],
+   spoken:'A scanner catches almost every faulty part. Does that mean a flagged part is almost certainly faulty? Not if faults are rare. Most parts are good, so even a small false-flag rate can produce a lot of alerts. The question is what fraction of the alerts came from actual faults.'},
+  {id:'S16-02',at:22.6,voiceEnd:42.5,name:'Collect every way the given event can happen',heading:'Multiply along a path. Add across paths.',mark:'METHOD',
+   lines:[['m','P(A\\mid B)=\\dfrac{P(A)P(B\\mid A)}{P(B)}'],['m','P(B)=\\displaystyle\\sum_i P(A_i)P(B\\mid A_i)']],write:[[2.5,7.8],[10.3,14]],
+   spoken:'On the tree, multiply along the path for A and B. That gives the numerator. The denominator is all of B, not just the part from A. If the first branches are disjoint and cover every case, add every path that reaches B. The event after the bar tells you exactly which group to keep.'},
+  {id:'S16-03',at:50.4,voiceEnd:80.8,name:'Find the share of alerts that are real faults',heading:'Keep only the flagged parts.',mark:'WORKED EXAMPLE',
+   visual:'stats-bayes-worked',diagramEnd:35,
+   lines:[['m','P(F\\mid +)=\\dfrac{98}{98+396}'],['m','P(F\\mid +)\\approx0.198']],write:[[17.3,7.8],[25.1,10]],
+   spoken:'One percent of parts are faulty. Think of ten thousand parts. Of the hundred faulty parts, ninety-eight are flagged. Of the nine thousand nine hundred good parts, four percent are flagged: three hundred ninety-six. Ignore the unflagged parts now. There are four hundred ninety-four alerts, and only ninety-eight came from faults. Given a flag, the probability of a fault is about nineteen point eight percent, not ninety-eight percent.'},
+  {id:'S16-04',at:89,voiceEnd:105,name:'Your turn: choose the correct denominator for three sources',heading:'A defective bolt came from which machine?',mark:'YOUR TURN',
+   visual:'stats-bayes-three',diagramEnd:15,
+   lines:[['m','\\text{Find }P(B\\mid D).']],write:[[13.1,8]],
+   spoken:'Three machines supply fifty, thirty and twenty percent of the bolts. Their defect rates are two, five and ten percent, respectively. A randomly chosen bolt is defective. Find the probability it came from machine B.'},
+  {id:'S16-05',at:113.6,voiceEnd:113.6,name:'Think',heading:'Which paths reach a defect?',mark:'PAUSE & SOLVE',
+   visual:'stats-bayes-pause',challenge:true,hint:'Include defects from all three machines.',spoken:'',lines:[],write:[]},
+  {id:'S16-06',at:153.6,voiceEnd:180.8,name:'Add all three disjoint defect probabilities',heading:'B made 30% of bolts, not 30% of defects.',mark:'SOLUTION',
+   visual:'stats-bayes-reveal',diagramEnd:25,
+   lines:[['m','P(D)=0.010+0.015+0.020=0.045'],['m','P(B\\mid D)=\\dfrac{0.015}{0.045}=\\dfrac13']],write:[[16.7,7.8],[24.5,14]],
+   spoken:'For A, fifty percent times two percent gives zero point zero one. For B, thirty percent times five percent gives zero point zero one five. For C, twenty percent times ten percent gives zero point zero two. Those three paths add to zero point zero four five. B contributes zero point zero one five of that, so one third of the defective bolts came from B.'},
+  {id:'S16-07',at:195.6,voiceEnd:208.2,name:'Check which conditional direction you have',heading:'The given event defines the denominator.',mark:'KEEP THIS',
+   lines:[['m','P(D\\mid B)\\ne P(B\\mid D)']],write:[[2.5,10]],
+   spoken:'Defective given B and B given defective are different questions. For the reverse direction, collect every path to the given event. Then divide the matching path by their total.'}
+ ]};

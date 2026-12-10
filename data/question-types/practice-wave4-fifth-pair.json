@@ -1,0 +1,71 @@
+{
+  "about": "Original Wave 4 Standard Level Challenges.",
+  "types": [
+    {
+      "id": "t1-cw4-divisibility-remainder-proof",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Can two tests prove a divisibility claim?",
+      "syllabus": [
+        "1.6"
+      ],
+      "skills": [
+        "SL1.6.integer-proof",
+        "SL1.6.conditional-proof"
+      ],
+      "unknowns": [
+        {
+          "id": "test-and-repair-a-divisibility-claim",
+          "asked": "Check a counterexample, prove the repeating condition, and choose an offset with the required number of remainders",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    },
+    {
+      "id": "t2-cw4-capped-brightness-agreement",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "name": "When a meter hides the difference",
+      "syllabus": [
+        "2.4"
+      ],
+      "skills": [
+        "SL2.4.intersection",
+        "SL2.4.interval-from-graph"
+      ],
+      "unknowns": [
+        {
+          "id": "distinguish-display-agreement-from-true-intersection",
+          "asked": "Compare true and displayed intersections and determine a meter ceiling",
+          "level": 5,
+          "reps": [
+            "equation"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "equation"
+        }
+      ]
+    }
+  ]
+}

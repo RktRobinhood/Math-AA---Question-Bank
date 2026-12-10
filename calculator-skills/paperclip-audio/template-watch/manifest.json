@@ -28,6 +28,48 @@
       "transcript": "CT03-ai.txt",
       "transcriptSha256": "f17d82d39c3e9aebf406810f28170ff2ed6db03da69b8d20bf90f24b3106b807",
       "audioDestination": "../../counting-ai/narration.mp3"
+    },
+    {
+      "id": "SUP-SECOND-DERIVATIVE",
+      "definition": "../../second-derivative/definition.json",
+      "transcript": "SUP-SECOND-DERIVATIVE.txt",
+      "transcriptSha256": "d7ba871c351a86abe68091727fc5aaccf65f8cfd8f8a3180b23674a19f98a548",
+      "audioDestination": "../../second-derivative/narration.mp3"
+    },
+    {
+      "id": "SUP-RECURRING-PAYMENT",
+      "definition": "../../recurring-loan-payments/definition.json",
+      "transcript": "SUP-RECURRING-PAYMENT.txt",
+      "transcriptSha256": "a0947c034c59e06a306bafdc1a4e9c37d0195737aa66813fb22ca34aca3b4523",
+      "audioDestination": "../../recurring-loan-payments/narration.mp3"
+    },
+    {
+      "id": "SUP-SCALAR-LOGARITHMS",
+      "definition": "../../scalar-logarithms/definition.json",
+      "transcript": "SUP-SCALAR-LOGARITHMS.txt",
+      "transcriptSha256": "d300dff6225d34c7bb6d2efc55fcf2e0673ff8ee007405c5ed67a9bd87a28728",
+      "audioDestination": "../../scalar-logarithms/narration.mp3"
+    },
+    {
+      "id": "SUP-POLYNOMIAL-ROOTS",
+      "definition": "../../polynomial-roots/definition.json",
+      "transcript": "SUP-POLYNOMIAL-ROOTS.txt",
+      "transcriptSha256": "56c5a977241eb07c2bf958eff84055beefb638730b0f12af99ba3e98bbf07a3d",
+      "audioDestination": "../../polynomial-roots/narration.mp3"
+    },
+    {
+      "id": "SUP-NUMERICAL-FIRST-DERIVATIVE",
+      "definition": "../../numerical-first-derivative/definition.json",
+      "transcript": "SUP-NUMERICAL-FIRST-DERIVATIVE.txt",
+      "transcriptSha256": "25672c1c17d2096ae927c47db5530cccca47dba745c3c243fd3d1dc711e64b28",
+      "audioDestination": "../../numerical-first-derivative/narration.mp3"
+    },
+    {
+      "id": "SUP-BINOMIAL-CRITICAL-REGION",
+      "definition": "../../binomial-critical-region/definition.json",
+      "transcript": "binomial-critical-region.txt",
+      "transcriptSha256": "1b1a05bedde3b7f50c88e68deb62078b507ac33e75203153a46c6ef033fd4ab8",
+      "audioDestination": "../../binomial-critical-region/narration.mp3"
     }
   ]
 }

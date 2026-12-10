@@ -17,6 +17,8 @@
   L.CONFIG = {
     storageKey: "qb_practice_v1",
     startLevel: 2,          // where a subtopic with no history starts
+    recogniseCap: 3,        // recognition credit (Question Dissector) stops at this rank ...
+    recogniseWin: 10,       // ... and one recognised part is worth this much toward the next rank
     minLevel: 1,            // generated levels run from here ...
     maxLevel: 4,            // ... to here; above is the exam rung
     upStreak: 2,            // correct in a row at a level: move up
@@ -26,7 +28,7 @@
     reviewDays: [3, 7, 14], // exam-rung checks, days after the previous step
     reviewEvery: 4,         // while other work remains, at most one due review per this many questions
     activeUnits: 3,         // subtopics worked on side by side
-    synopticEvery: 5,       // at the exam rung, one synoptic (level 5) question per this many
+    synopticEvery: 5,       // leave room for regular work between adaptive Challenge questions
     attemptCap: 5000,       // attempts kept in the log
     seenCap: 40,            // recent question fingerprints remembered per generator
     retrySeeds: 6,          // new seeds tried to avoid showing a question already seen
@@ -44,6 +46,38 @@
       "real-secure": "Two past-paper questions right in a row. This one rests now and comes back for a check in {days} days.",
     },
   };
+
+
+  // The seven learner ranks are separate from the five question difficulty bands.
+  // Scores are local to one rank. Both a score threshold and recent evidence are required.
+  L.MASTERY = Object.freeze({ lowerWin: 2, matchedWin: 30, stretchWin: 52,
+    lowerMiss: 34, matchedMiss: 25, stretchMiss: 6, rise: 60, fall: -48 });
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+  L.masteryRank = function (u) {
+    if (Number.isInteger(u?.mastery?.rank)) return clamp(u.mastery.rank, 1, 7);
+    if (u?.challengeMilestone?.masteredAt != null) return 7;
+    if (u?.challengeMilestone) return 6;
+    if (!u?.started) return 0;
+    return u.rung === "exam" ? 5 : Number(u.level) || 0;
+  };
+  L.masteryEvidence = function (old, {correct, difficulty, form, challenge}) {
+    const rank = clamp(old.rank, 1, 7), p = L.MASTERY;
+    const relative = Math.sign(difficulty - Math.min(rank, 6));
+    const delta = correct ? (relative > 0 ? p.stretchWin : relative < 0 ? p.lowerWin : p.matchedWin)
+      : -(relative > 0 ? p.stretchMiss : relative < 0 ? p.lowerMiss : p.matchedMiss);
+    const qualifies = correct && (rank >= 5 ? challenge : relative >= 0);
+    const wins = qualifies ? Math.min((old.wins || 0) + 1, 4) : correct ? (old.wins || 0) : 0;
+    const misses = correct ? 0 : Math.min((old.misses || 0) + 1, 4);
+    const forms = qualifies && challenge ? [...new Set([...(old.forms || []), form].filter(Boolean))].slice(0, 4) : correct ? (old.forms || []) : [];
+    const score = clamp((old.score || 0) + delta, -100, rank === 7 ? 35 : 100);
+    const target = rank < 5 ? 2 : rank === 5 ? 3 : 4;
+    const up = rank < 7 && score >= p.rise && wins >= target && (rank < 6 || forms.length >= 2);
+    const down = rank > 1 && score <= p.fall && misses >= 2;
+    const state = up || down ? { rank: rank + (up ? 1 : -1), score: 0, wins: 0, misses: 0, forms: [] }
+      : { rank, score: rank === 1 ? Math.max(0, score) : score, wins, misses, forms };
+    return { state, delta, relative };
+  };
+
 
   // ---- storage ---------------------------------------------------------------------
   L.VERSION = 1;
@@ -205,10 +239,10 @@
     const nearest = (levels, want) => levels.reduce((best, l) => (Math.abs(l - want) < Math.abs(best - want) ? l : best), levels[0]);
     // The question types a subtopic can be practised with in this course, easiest first:
     // [{id, name, generators (ways of asking), levels}]. Empty for a subtopic with real questions only.
-    function typesOf(code) {
+    function typesOf(code, includeChallenge = false) {
       const out = [], by = new Map();
       for (const g of gens(code)) {
-        const ls = g.levels.filter(climbed);
+        const ls = g.levels.filter(l => climbed(l) || (includeChallenge && l === 5));
         if (!ls.length) continue;
         let t = by.get(g.type);
         if (!t) { t = { id: g.type, name: (typeById.get(g.type) || {}).name || g.title || g.type, generators: 0, levels: [] }; by.set(g.type, t); out.push(t); }
@@ -220,11 +254,11 @@
     }
     // A choice of question types per subtopic, {code: [typeIds]}, cleaned: only types the subtopic
     // has generators for, and only subtopics that are really narrowed (some types, not all of them).
-    function narrowing(types) {
+    function narrowing(types, includeChallenge = false) {
       const out = {};
       for (const code of Object.keys(types || {})) {
         const want = new Set(types[code] || []);
-        const all = typesOf(code).map((t) => t.id);
+        const all = typesOf(code, includeChallenge).map((t) => t.id);
         const keep = all.filter((id) => want.has(id));
         if (keep.length && keep.length < all.length) out[code] = keep;
       }
@@ -262,7 +296,9 @@
       }
       return u[code];
     }
-    const newSeed = () => `${me.state.salt}-${me.state.nextSeed++}`;
+    // The browser can start a fresh draw stream without treating Skip as an attempt.
+    const seedNonce = typeof opts.seedNonce === "string" && opts.seedNonce ? "-" + opts.seedNonce : "";
+    const newSeed = () => `${me.state.salt}${seedNonce}-${me.state.nextSeed++}`;
 
     // Serve the least-used ways of asking first. Prefer a different question type
     // only within the same usage tier; it must not force an earlier repeat.
@@ -270,7 +306,7 @@
     // State: courses[course].rot = {generatorId: [times served, tick of the last time]}, written by
     // served() when next() hands the question out, so a question built and not used does not count.
     const pending = new WeakMap();
-    function generated(pool, level) {
+    function generated(pool, level, avoid) {
       if (!pool.length) return null;
       const c = cs(), rot = c.rot || {};
       const raw = (g) => (rot[g.id] ? rot[g.id][0] : 0), tick = (g) => (rot[g.id] ? rot[g.id][1] : 0);
@@ -286,9 +322,11 @@
       for (const g of cands) {
         for (let t = 0; t < cfg.retrySeeds; t++) {
           const cand = E.make({ course, generator: g.id, level, seed: newSeed() });
+          const signature = E.signature(cand);
+          if (signature === avoid) continue;
           pending.set(cand, times(g) + 1);
           first = first || cand;
-          if (!(c.seen[g.id] || []).includes(E.signature(cand))) return cand;
+          if (!(c.seen[g.id] || []).includes(signature)) return cand;
         }
       }
       return first;
@@ -329,7 +367,7 @@
         if (q) return fromQuestion(code, "refresh", q, { refreshFor: code, refreshItem: { kind: it.kind, id: it.id, name: it.name } });
         u.refresh = null; // its generators have gone: carry on with the subtopic itself
       }
-      if (u.rung === "exam") {
+      if (u.rung === "exam" && L.masteryRank(u) >= 5) {
         const r = realQuestion(code, u);
         if (r) return fromReal(code, reason === "review" ? "review" : "exam", r);
         const ls = levelsOf(code, sel);
@@ -339,9 +377,39 @@
       // Narrowed to some question types: the level the student is at when those types have it,
       // otherwise the nearest level they have. Never a type that was not chosen.
       const ls = levelsOf(code, sel);
+      if (u.mastery) {
+        const target = Math.min(u.mastery.rank, cfg.maxLevel);
+        if (!sel && u.mastery.rank < 5 && !ls.some(level => level >= target)) {
+          const r = realQuestion(code, u);
+          if (r) return fromReal(code, "progress", r);
+        }
+        u.level = ls.find(level => level >= target) ?? ls.at(-1);
+      }
       if (!ls.includes(u.level)) u.level = sel ? nearest(ls, u.level || cfg.startLevel) : ls.find((l) => l >= (u.level || cfg.startLevel)) || ls[ls.length - 1];
       const q = generated(gens(code, u.level, sel), u.level);
       return q ? fromQuestion(code, u.started ? "progress" : "new", q) : null;
+    }
+
+    // The full Practice page treats a multi-subtopic selection as a shuffle bag.
+    // Count cards when served, not when marked: Skip must advance without changing mastery.
+    // This state is session-only and uses seeded ranks, so it needs no save migration.
+    const mix = { key: "", round: 0, used: new Set(), last: null };
+    function mixedOrder(codes, mode) {
+      const key = mode + "|" + codes.slice().sort().join(",");
+      if (key !== mix.key || codes.every(code => mix.used.has(code))) {
+        mix.key = key; mix.round++; mix.used.clear();
+      }
+      const rank = code => E.hash(`mix|${me.state.salt}|${course}|${key}|${mix.round}|${code}`);
+      return codes.slice().sort((a, b) =>
+        Number(mix.used.has(a)) - Number(mix.used.has(b)) ||
+        Number(a === mix.last) - Number(b === mix.last) ||
+        rank(a) - rank(b) || (a < b ? -1 : 1));
+    }
+    function mixedServed(it) {
+      // If unused codes could not produce a question, restart rather than stall.
+      if (mix.used.has(it.unit)) { mix.round++; mix.used.clear(); }
+      mix.used.add(it.unit); mix.last = it.unit;
+      return served(it);
     }
 
     // Fixed-level practice: the student chose a level range instead of "adapt to me". Subtopics
@@ -350,13 +418,17 @@
     const turns = {};
     const fixedVisits = new Map();
     let turn = 0;
-    function fixed(usable, levels) {
-      const order = usable.slice().sort((a, b) => (turns[a] || 0) - (turns[b] || 0));
+    function fixed(usable, levels, generatorIdsByCode, mixed) {
+      const order = mixed ? mixedOrder(usable, "fixed:" + levels.join(",")) : usable.slice().sort((a, b) => (turns[a] || 0) - (turns[b] || 0));
       for (const code of order) {
-        const u = unit(code, true), sel = narrow[code], ls = levelsOf(code, sel);
+        const u = unit(code, true), sel = narrow[code];
+        const ids = Object.hasOwn(generatorIdsByCode, code) ? new Set(generatorIdsByCode[code]) : null;
+        const eligible = level => ids ? gens(code, level, sel).filter(g => ids.has(g.id)) : gens(code, level, sel);
+        const ls = levelsOf(code, sel).filter(level => !ids || eligible(level).length);
         let it = null;
         if (ls.length) {
           let want = ls.filter((l) => levels.includes(l));
+          if (!want.length && ids) continue;
           if (!want.length) {
             const gap = (l) => Math.min(...levels.map((w) => Math.abs(w - l)));
             want = [ls.reduce((best, l) => (gap(l) < gap(best) ? l : best), ls[0])];
@@ -364,22 +436,81 @@
           // Each subtopic/range has its own cursor. An answered question increments
           // attempts as well as the global turn, so adding the two can skip a level
           // indefinitely. Advance only when a question in this range is served.
-          const key = code + "|" + want.join(",");
+          const key = code + "|" + want.join(",") + (ids ? "|" + [...ids].sort().join(",") : "");
           const visit = fixedVisits.get(key) ?? 0;
           const level = want[visit % want.length];
-          const q = generated(gens(code, level, sel), level);
+          const q = generated(eligible(level), level);
           if (q) {
             fixedVisits.set(key, visit + 1);
             it = fromQuestion(code, "fixed", q);
           }
-        } else {
+        } else if (!ids) {
           const r = realQuestion(code, u);
           if (r) it = fromReal(code, "fixed", r);
         }
-        if (it) { turns[code] = ++turn; return served(it); }
+        if (it) { turns[code] = ++turn; return mixed ? mixedServed(it) : served(it); }
       }
       return { kind: "none", why: "nothing to practise in this scope yet" };
     }
+
+    // A dice roll is optional generated practice, not a review or a missed answer.
+    // Keep exact fixed bands and use each unit's appropriate level in Adaptive.
+    const isChallenge = levels => levels?.length === 1 && levels[0] === 5;
+    function challengeGenerators(scope, types, allow = () => true) {
+      const selected = new Set(scope);
+      return E.generators({ course, level: 5 }).filter(g => g.syllabus.length && allow(g.syllabus[0]) &&
+        g.syllabus.every(code => selected.has(code) && !types[code]));
+    }
+    function luckyPools(scope, { levels, types = {} } = {}) {
+      if (isChallenge(levels)) {
+        const pools = new Map();
+        // Explicit Challenge is exploratory. One selected, type-compatible
+        // assessed code is enough; adaptive scheduling stays strict below.
+        const selected = new Set(scope.filter(code => stByCode.has(code)));
+        for (const g of E.generators({ course, level: 5 })) {
+          const code = g.syllabus.find(code => selected.has(code) && (!types[code] || types[code].includes(g.type)));
+          if (!code) continue;
+          if (!pools.has(code)) pools.set(code, new Map([[5, []]]));
+          pools.get(code).get(5).push(g);
+        }
+        return pools;
+      }
+      const units = me.state.courses[course]?.units || {};
+      return new Map([...new Set(scope)].filter(code => stByCode.has(code)).flatMap(code => {
+        const byLevel = new Map();
+        for (let l = cfg.minLevel; l <= cfg.maxLevel; l++) {
+          if (levels?.length && !levels.includes(l)) continue;
+          const pool = gens(code, l, types[code]);
+          if (pool.length) byLevel.set(l, pool);
+        }
+        const choices = [...byLevel.keys()];
+        if (!choices.length) return [];
+        if (!levels?.length) {
+          const u = units[code], at = u?.level ?? cfg.startLevel;
+          const l = u?.rung === "exam" ? choices.at(-1) : choices.includes(at) ? at
+            : types[code] ? nearest(choices, at) : choices.find(l => l >= at) ?? choices.at(-1);
+          return [[code, new Map([[l, byLevel.get(l)]])]];
+        }
+        return [[code, byLevel]];
+      }));
+    }
+    me.luckyAvailable = (scope, opts) => luckyPools(scope, opts).size > 0;
+    me.pickLucky = function (scope, opts = {}) {
+      const pools = luckyPools(scope, opts), codes = [...pools.keys()];
+      const mixed = Boolean(opts.mixUnits && codes.length > 1);
+      const band = opts.levels?.length ? "fixed:" + opts.levels.join(",") : "adaptive";
+      for (const code of mixed ? mixedOrder(codes, band) : codes) {
+        const rank = level => E.hash(`lucky|${me.state.salt}|${me.state.nextSeed}|${level}`);
+        const levels = [...pools.get(code)].sort(([a], [b]) => rank(a) - rank(b));
+        for (const [level, pool] of levels) {
+          const q = generated(pool, level, opts.avoid);
+          if (!q) continue;
+          const it = { course, unit: code, reason: "fixed", kind: "generated", level, request: q.request, question: q, type: q.type };
+          return mixed ? mixedServed(it) : served(it);
+        }
+      }
+      return { kind: "none", why: "no fresh generated question in these filters" };
+    };
 
     // The next thing to ask within a scope (a list of the course's syllabus codes). Returns an item:
     //   {kind: "generated", unit, level, reason, request, question, ...}
@@ -388,30 +519,62 @@
     // reason is one of new, progress, refresh, review, exam, synoptic, real-only, fixed.
     // opts.levels ([1, 2]) asks for fixed-level practice: questions at those levels, mixed over the
     // scope, whatever the student's own level is. Those answers are logged and change no level.
+    // opts.mixUnits shuffles the page’s selected subtopics, without changing how answers are marked.
     // opts.types ({"2.7": ["fn-discriminant", ...]}) narrows a subtopic to some of its question types
     // (see typesOf): its generated questions then come from those types only, at the student's
     // level or the nearest level those types have. Real questions (a subtopic without generators,
     // the exam rung, reviews) are not narrowed: they cover the whole subtopic.
     me.next = function (scope, opts) {
-      narrow = narrowing(opts && opts.types);
+      narrow = narrowing(opts && opts.types, isChallenge(opts?.levels));
       const codes = [...new Set(scope || [])];
+      // Level 5 is an opt-in fixed band. Never substitute easier or real exam questions.
+      if (isChallenge(opts?.levels)) return me.pickLucky(codes, { ...opts, types: narrow });
       const c = cs(), t = now();
       const usable = codes.filter((code) => levelsOf(code).length || (real[code] || []).length);
       if (!usable.length) return { kind: "none", why: codes.length ? "nothing to practise in this scope yet" : "empty scope" };
-      if (opts && Array.isArray(opts.levels) && opts.levels.length) return fixed(usable, opts.levels);
+      // Only fixed sessions can narrow by registered generator ID. An explicit
+      // empty list is empty; it must not fall through to a different or real question.
+      const mixed = Boolean(opts?.mixUnits && usable.length > 1);
+      if (opts?.mixUnits && !mixed) { mix.key = ""; mix.last = usable[0]; }
+      if (opts && Array.isArray(opts.levels) && opts.levels.length) return fixed(usable, opts.levels, opts.generatorIdsByCode || {}, mixed);
+      const mixedCandidates = mixed ? mixedOrder(usable, "adaptive") : null;
+      // Reviews and synoptic items still get priority, but a Skip must not let
+      // an unchanged due date or counter jump the same area back to the front.
+      const canPrioritize = code => !mixed || (!mix.used.has(code) && code !== mix.last);
       const st = (code) => c.units[code];
       const started = (code) => st(code) && st(code).started;
-      const atExam = (code) => started(code) && st(code).rung === "exam";
+      const examReady = (code) => L.masteryRank(st(code)) >= 5;
+      const atExam = (code) => examReady(code) && st(code).rung === "exam";
       const due = usable.filter((code) => atExam(code) && st(code).nextReview !== null && st(code).nextReview <= t)
         .sort((a, b) => st(a).nextReview - st(b).nextReview);
       const inProgress = usable.filter((code) => started(code) && !atExam(code)).sort((a, b) => st(a).lastSeen - st(b).lastSeen);
       const unstarted = usable.filter((code) => !started(code));
       const work = inProgress.length + unstarted.length;
       if (due.length && (!work || c.sinceReview >= cfg.reviewEvery)) {
-        const it = build(due[0], "review");
-        if (it) return served(it);
+        const code = mixed ? mixedCandidates.find(code => due.includes(code) && canPrioritize(code)) : due[0];
+        const it = code && build(code, "review");
+        if (it) return mixed ? mixedServed(it) : served(it);
       }
-      if (work) {
+      // A relevant Challenge can appear even while other selected topics are still developing.
+      // The visible rank controls access; the scheduling rung may temporarily suggest recovery.
+      // Each component must be Exam Ready; reviews and the shuffle still take priority.
+      if (!c.challengeOffered || c.sinceSynoptic >= cfg.synopticEvery) {
+        const pool = challengeGenerators(usable.filter(examReady), narrow, canPrioritize);
+        const q = generated(pool, 5);
+        if (q) {
+          c.challengeOffered = true;
+          c.sinceSynoptic = 0; // reset when served, so Skip does not immediately offer another
+          const it = fromQuestion(q.syllabus[0], "synoptic", q);
+          return mixed ? mixedServed(it) : served(it);
+        }
+      }
+      if (work && mixed) {
+        for (const code of mixedCandidates) {
+          const it = build(code);
+          if (it) return mixedServed(it);
+        }
+      }
+      if (work && !mixed) {
         const cands = unstarted.slice(0, Math.max(0, cfg.activeUnits - inProgress.length)).concat(inProgress);
         let fallback = null;
         for (const code of cands) {
@@ -424,15 +587,10 @@
       }
       // Everything in scope is at the exam rung and nothing is due.
       const exam = usable.filter(atExam).sort((a, b) => st(a).lastSeen - st(b).lastSeen);
-      if (c.sinceSynoptic >= cfg.synopticEvery) {
-        // A remembered exam rung outside the student's current taught scope
-        // does not authorize a mixed task, nor does a narrowed type selection.
-        const ready = new Set(exam.filter((code) => !narrow[code]));
-        const pool = E.generators({ course, level: 5 }).filter((g) => g.syllabus.every((code) => ready.has(code)));
-        const q = generated(pool, 5);
-        if (q) return served(fromQuestion(q.syllabus[0], "synoptic", q));
+      for (const code of mixed ? mixedCandidates.filter(atExam) : exam) {
+        const it = build(code, "exam");
+        if (it) return mixed ? mixedServed(it) : served(it);
       }
-      for (const code of exam) { const it = build(code, "exam"); if (it) return served(it); }
       return { kind: "none", why: "nothing to practise in this scope yet" };
     };
 
@@ -453,12 +611,39 @@
       return change(code, kind, { from: "exam", to: u.level });
     }
 
+    function noteMastery(it, ok) {
+      if (it.reason === "refresh" || it.level === 0) return [];
+      const q = it.question, challenge = Boolean(q && q.level === 5);
+      // A tagged extension question can demonstrate success across its units, but a
+      // whole-question miss cannot establish failure in each individual subtopic.
+      const scope = challenge && ok ? new Set([it.unit, ...q.syllabus]) : [it.unit];
+      const difficulty = challenge ? 6 : it.level === "exam" ? 5 : Number(it.level);
+      if (!(difficulty >= 1 && difficulty <= 6)) return [];
+      return [...scope].map(code => {
+        const u = unit(code, true);
+        const from = L.masteryRank(u) || u.level || 1;
+        const scored = L.masteryEvidence(u.mastery || {rank: from}, {correct: ok, difficulty, form: q?.type, challenge});
+        u.mastery = scored.state;
+        return {unit: code, from, to: scored.state.rank, delta: scored.delta};
+      });
+    }
+    function applyMasteryRung(u, entry, t) {
+      if (!entry || entry.from === entry.to) return;
+      if (entry.from < 5 && entry.to >= 5) {
+        u.rung = "exam"; u.recent = []; u.refresh = null;
+        if (u.nextReview == null && !u.reviewStage) u.nextReview = t + cfg.reviewDays[0] * DAY;
+      } else if (entry.from >= 5 && entry.to < 5) {
+        u.rung = "generated"; u.recent = [];
+      }
+    }
+
     // Records the answer to an item from next(). result: {correct, selfMarked, timeMs}.
     // Returns {change, saved}: change is null or {unit, kind, from, to, message}, where kind is
     // up, down, stay, exam-reached, refresh-start, refresh-done, review-passed, review-missed, exam-down.
     me.record = function (it, result) {
       const c = cs(), t = now(), ok = Boolean(result && result.correct);
       const code = it.unit, u = unit(code, true), q = it.question;
+      const alreadyMarked = q && (c.seen[q.generator] || []).includes(E.signature(q));
       // The levels this subtopic moves along: those of the chosen types when the item was narrowed.
       const sel = it.types ? narrowing({ [code]: it.types })[code] : undefined;
       me.state.attempts.push({
@@ -475,14 +660,16 @@
         c.lastType = null;
         if (!u.realSeen.includes(it.questionId)) u.realSeen.push(it.questionId);
       }
+      const mastery = alreadyMarked && ok ? [] : noteMastery(it, ok);
       if (it.reason === "fixed") {
-        // Fixed-level practice is logged and counted; it moves no level and starts no subtopic.
+        // Manual difficulty still controls what is served. Marked answers supply weighted evidence.
         u.lastSeen = t; u.attempts++; if (ok) u.correct++;
-        return { change: null, saved: store.save(me.state) };
+        for (const row of mastery) applyMasteryRung(unit(row.unit, false), row, t);
+        return { change: null, mastery, saved: store.save(me.state) };
       }
       u.started = true; u.lastSeen = t; u.attempts++; if (ok) u.correct++;
       c.sinceReview = it.reason === "review" ? 0 : c.sinceReview + 1;
-      c.sinceSynoptic = it.reason === "synoptic" ? 0 : c.sinceSynoptic + (u.rung === "exam" ? 1 : 0);
+      if (it.reason !== "synoptic") c.sinceSynoptic = (c.sinceSynoptic || 0) + 1;
       let ch = null;
       if (it.reason === "refresh" && u.refresh) {
         const cur = u.refresh.items.find((x) => x.kind === it.refreshItem.kind && x.id === it.refreshItem.id);
@@ -535,10 +722,17 @@
           ch = change(code, "real-secure", { from: "real", to: "exam", days: cfg.reviewDays[0] });
         }
       }
-      // synoptic answers are logged and counted, and change no level.
+      for (const row of mastery) applyMasteryRung(unit(row.unit, false), row, t);
+      // The old retry/review machinery remains; its placement messages must not
+      // claim a rank change unless the weighted evidence actually changed that rank.
+      if (ch && (ch.kind === "up" || ch.kind === "down" || ch.kind === "exam-reached")) ch = null;
+      if (ch && (ch.kind === "review-missed" || ch.kind === "exam-down")) {
+        ch.message = ch.to === "exam" ? "Try another past-paper question to check this skill."
+          : "Adapt will mix in some targeted practice on this skill.";
+      }
       if (u.recent.length > 12) u.recent.splice(0, u.recent.length - 12);
       const saved = store.save(me.state);
-      return { change: ch, saved };
+      return { change: ch, mastery, saved };
     };
     // The plain-words line for a change returned by record() ("" when nothing changed).
     me.explain = (ch) => (ch ? ch.message : "");
@@ -550,7 +744,8 @@
       const c = cs(), t = now();
       return [...new Set(scope || [])].map((code) => {
         const u = c.units[code], levels = levelsOf(code), hasReal = (real[code] || []).length > 0;
-        const row = { code, title: titleOf(code), status: "not-started", level: null, attempts: u ? u.attempts : 0, correct: u ? u.correct : 0,
+        const milestone = L.masteryRank(u);
+        const row = { code, title: titleOf(code), status: "not-started", level: null, milestone, attempts: u ? u.attempts : 0, correct: u ? u.correct : 0,
           nextReview: u ? u.nextReview : null, reviewDue: false, levels, hasReal, next: "" };
         if (!levels.length && !hasReal) { row.status = "unavailable"; row.next = "Nothing to practise here yet."; return row; }
         if (!levels.length) {
@@ -562,17 +757,39 @@
             : u.nextReview !== null ? `Secure for now. Next check in ${Math.max(1, Math.ceil((u.nextReview - t) / DAY))} day(s).` : "Secure.";
           return row;
         }
-        if (!u || !u.started) { row.next = `Start at level ${levels.find((l) => l >= cfg.startLevel) || levels[levels.length - 1]}.`; return row; }
-        row.level = u.rung === "exam" ? "exam" : u.level;
+        if (!u || (!u.started && !u.mastery)) { row.next = `Start at level ${levels.find((l) => l >= cfg.startLevel) || levels[levels.length - 1]}.`; return row; }
+        row.level = u.rung === "exam" && milestone >= 5 ? "exam" : u.mastery ? Math.min(milestone, cfg.maxLevel) : u.level;
         if (u.refresh && u.refresh.items.length) { row.status = "refresh"; row.next = `Refresh ${u.refresh.items.map((x) => x.name).join(", then ")}, then return at level ${levels[0]}.`; }
-        else if (u.rung === "exam") {
+        else if (row.level === "exam") {
           row.reviewDue = u.nextReview !== null && u.nextReview <= t;
           row.status = row.reviewDue ? "review-due" : "exam";
           row.next = row.reviewDue ? "A review question is due." : u.nextReview !== null ? `Exam questions. Next check in ${Math.max(1, Math.ceil((u.nextReview - t) / DAY))} day(s).` : "Secure. Keep sharp with exam questions.";
-        } else { row.status = "level"; row.next = `Two in a row at level ${u.level} moves you up.`; }
+        } else {
+          row.status = "level";
+          row.next = milestone >= 5 ? "Adapt mixes targeted practice with any matching Challenges." : "Keep building consistency on this topic.";
+        }
         return row;
       });
     };
+
+    // Recognition credit from the Question Dissector: the student named what a question part
+    // assesses without solving it. It counts toward the subtopic's rank only below
+    // cfg.recogniseCap; from there up it adds nothing, because only doing the mathematics shows
+    // more. It is never a miss, never an attempt, and never touches the level streaks or reviews.
+    // Returns {unit, from, to, score, need, capped} or null for a code this course does not have.
+    me.recognise = function (code) {
+      if (!stByCode.has(code)) return null;
+      const u = unit(code, true), from = L.masteryRank(u) || u.level || 1;
+      if (from >= cfg.recogniseCap) return { unit: code, from, to: from, score: 0, need: L.MASTERY.rise, capped: true };
+      const old = u.mastery || { rank: from };
+      const score = Math.min(100, (old.score || 0) + cfg.recogniseWin), up = score >= L.MASTERY.rise;
+      u.mastery = up ? { rank: from + 1, score: 0, wins: 0, misses: 0, forms: [] }
+        : { rank: from, score, wins: old.wins || 0, misses: old.misses || 0, forms: old.forms || [] };
+      const saved = store.save(me.state);
+      return { unit: code, from, to: u.mastery.rank, score: u.mastery.score, need: L.MASTERY.rise, capped: u.mastery.rank >= cfg.recogniseCap, saved };
+    };
+    // Whether recognition has nothing more to add for a subtopic (its rank is at the cap or above).
+    me.recognised = (code) => { const u = cs().units[code]; return Boolean(u) && (L.masteryRank(u) || u.level || 1) >= cfg.recogniseCap; };
 
     me.save = () => store.save(me.state);
     me.exportJSON = () => L.exportProgress(me.state, now());

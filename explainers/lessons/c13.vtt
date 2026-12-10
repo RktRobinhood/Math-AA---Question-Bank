@@ -1,0 +1,133 @@
+WEBVTT
+
+C13-01-1
+00:00:00.000 --> 00:00:04.200
+These two regions have the same size, but one is above the
+
+C13-01-2
+00:00:04.200 --> 00:00:08.400
+axis and one is below. Add their signed contributions and you get
+
+C13-01-3
+00:00:08.400 --> 00:00:12.600
+zero. That does not mean there is no area. It means the
+
+C13-01-4
+00:00:12.600 --> 00:00:16.800
+positive and negative contributions cancel.
+
+C13-02-1
+00:00:28.500 --> 00:00:32.175
+For the area between a curve and the x-axis, split where the
+
+C13-02-2
+00:00:32.175 --> 00:00:35.850
+curve changes sign and add the magnitudes. For two curves, integrate the
+
+C13-02-3
+00:00:35.850 --> 00:00:39.525
+upper function minus the lower one. If they swap order, start a
+
+C13-02-4
+00:00:39.525 --> 00:00:43.200
+new integral.
+
+C13-03-1
+00:00:47.500 --> 00:00:51.525
+Where do y equals x and y equals x squared meet? Set
+
+C13-03-2
+00:00:51.525 --> 00:00:55.550
+the expressions equal and factor. The intersections are at x equals zero
+
+C13-03-3
+00:00:55.550 --> 00:00:59.575
+and one. Between them, half is bigger than one quarter, so the
+
+C13-03-4
+00:00:59.575 --> 00:01:03.600
+line is above the parabola.
+
+C13-04-1
+00:01:15.000 --> 00:01:19.020
+Subtract the lower curve from the upper curve. Integrate x minus x
+
+C13-04-2
+00:01:19.020 --> 00:01:23.040
+squared from zero to one. The antiderivative is x squared over two
+
+C13-04-3
+00:01:23.040 --> 00:01:27.060
+minus x cubed over three. At one that is one half minus
+
+C13-04-4
+00:01:27.060 --> 00:01:31.080
+one third; at zero it is zero. The area is one sixth
+
+C13-04-5
+00:01:31.080 --> 00:01:35.100
+square units.
+
+C13-05-1
+00:01:44.100 --> 00:01:48.933
+Find the total area between the parabola y equals x squared minus
+
+C13-05-2
+00:01:48.933 --> 00:01:53.767
+one and the x-axis, from negative two to two. Find the roots
+
+C13-05-3
+00:01:53.767 --> 00:01:58.600
+and sketch the three regions. Decide which piece needs a sign change.
+
+C13-07-1
+00:02:52.600 --> 00:02:57.433
+The roots are negative one and one. Use the antiderivative x cubed
+
+C13-07-2
+00:02:57.433 --> 00:03:02.267
+over three minus x on each piece. Both outside integrals are positive
+
+C13-07-3
+00:03:02.267 --> 00:03:07.100
+four thirds; the middle integral is negative four thirds.
+
+C13-08-1
+00:03:17.000 --> 00:03:21.667
+The middle region still has area four thirds. Add all three magnitudes
+
+C13-08-2
+00:03:21.667 --> 00:03:26.333
+to get four square units. If you did just one signed integral
+
+C13-08-3
+00:03:26.333 --> 00:03:31.000
+from negative two to two, you would get only four thirds.
+
+C13-09-1
+00:03:41.500 --> 00:03:46.450
+To check the first example, plot the difference x minus x squared.
+
+C13-09-2
+00:03:46.450 --> 00:03:51.400
+From Analyze Graph choose Integral, then enter zero and one. The decimal
+
+C13-09-3
+00:03:51.400 --> 00:03:56.350
+agrees with one sixth. On a gap curve that changes sign, split
+
+C13-09-4
+00:03:56.350 --> 00:04:01.300
+at each zero and add the magnitudes instead of integrating straight through.
+
+C13-10-1
+00:04:04.800 --> 00:04:08.900
+First sketch the region. Next find the zeros or intersections that bound
+
+C13-10-2
+00:04:08.900 --> 00:04:13.000
+it. On each piece take top minus bottom. Add the areas, and
+
+C13-10-3
+00:04:13.000 --> 00:04:17.100
+check that your answer is nonnegative.

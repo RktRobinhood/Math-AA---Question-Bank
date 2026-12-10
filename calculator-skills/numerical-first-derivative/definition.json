@@ -1,0 +1,263 @@
+{
+  "id": "SUP-NUMERICAL-FIRST-DERIVATIVE",
+  "title": "Find a numerical first derivative",
+  "intro": "The curve is f(x) = 3 sin(x) + 2ˣ, with x in radians. Find the gradient of its tangent at x = 1. Give your answer to 3 significant figures.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "9fdb899edc33caa3cf885bc3b830b8da5fd09664d19165621b0ea0eff05fe05d",
+    "scriptSha256": "25672c1c17d2096ae927c47db5530cccca47dba745c3c243fd3d1dc711e64b28"
+  },
+  "chapters": [
+    {
+      "id": "read",
+      "title": "Read the tangent problem"
+    },
+    {
+      "id": "command",
+      "title": "Check radians and type the command"
+    },
+    {
+      "id": "expression",
+      "title": "Enter the function"
+    },
+    {
+      "id": "point",
+      "title": "Set x and evaluate"
+    },
+    {
+      "id": "interpret",
+      "title": "Interpret the slope"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "read",
+      "spoken": "We want the gradient of the tangent at x equals one. That is one number, not a formula for the derivative and not the height of the curve.",
+      "coach": "Find f′(1), the gradient at x = 1. You are not finding f(1).",
+      "end": 9.384,
+      "hold": 3,
+      "keys": []
+    },
+    {
+      "chapter": "command",
+      "spoken": "Check for R A D at the top. That means radians. Type n derivative, then an opening parenthesis.",
+      "coach": "Look for RAD, then type nDerivative(.",
+      "end": 18.644,
+      "hold": 13,
+      "keys": [
+        {
+          "id": "command-0",
+          "key": "n",
+          "label": "n",
+          "at": 0.0769
+        },
+        {
+          "id": "command-1",
+          "key": "d",
+          "label": "d",
+          "at": 0.1538
+        },
+        {
+          "id": "command-2",
+          "key": "e",
+          "label": "e",
+          "at": 0.2308
+        },
+        {
+          "id": "command-3",
+          "key": "r",
+          "label": "r",
+          "at": 0.3077
+        },
+        {
+          "id": "command-4",
+          "key": "i",
+          "label": "i",
+          "at": 0.3846
+        },
+        {
+          "id": "command-5",
+          "key": "v",
+          "label": "v",
+          "at": 0.4615
+        },
+        {
+          "id": "command-6",
+          "key": "a",
+          "label": "a",
+          "at": 0.5385
+        },
+        {
+          "id": "command-7",
+          "key": "t",
+          "label": "t",
+          "at": 0.6154
+        },
+        {
+          "id": "command-8",
+          "key": "i",
+          "label": "i",
+          "at": 0.6923
+        },
+        {
+          "id": "command-9",
+          "key": "v",
+          "label": "v",
+          "at": 0.7692
+        },
+        {
+          "id": "command-10",
+          "key": "e",
+          "label": "e",
+          "at": 0.8462
+        },
+        {
+          "id": "command-11",
+          "key": "lparen",
+          "label": "(",
+          "at": 0.9231
+        }
+      ]
+    },
+    {
+      "chapter": "expression",
+      "spoken": "Type three times sine of x, close the sine argument, then add two to the power x. Use the right arrow to leave the exponent on your TI-Nspire.",
+      "coach": "Enter 3 × sin(x) + 2ˣ. On your TI-Nspire, use the right arrow to leave the exponent.",
+      "end": 29.821,
+      "hold": 14,
+      "keys": [
+        {
+          "id": "expression-0",
+          "key": "3",
+          "label": "3",
+          "at": 0.0714
+        },
+        {
+          "id": "expression-1",
+          "key": "mul",
+          "label": "×",
+          "at": 0.1429
+        },
+        {
+          "id": "expression-2",
+          "key": "s",
+          "label": "s",
+          "at": 0.2143
+        },
+        {
+          "id": "expression-3",
+          "key": "i",
+          "label": "i",
+          "at": 0.2857
+        },
+        {
+          "id": "expression-4",
+          "key": "n",
+          "label": "n",
+          "at": 0.3571
+        },
+        {
+          "id": "expression-5",
+          "key": "lparen",
+          "label": "(",
+          "at": 0.4286
+        },
+        {
+          "id": "expression-6",
+          "key": "x",
+          "label": "x",
+          "at": 0.5
+        },
+        {
+          "id": "expression-7",
+          "key": "rparen",
+          "label": ")",
+          "at": 0.5714
+        },
+        {
+          "id": "expression-8",
+          "key": "plus",
+          "label": "+",
+          "at": 0.6429
+        },
+        {
+          "id": "expression-9",
+          "key": "2",
+          "label": "2",
+          "at": 0.7143
+        },
+        {
+          "id": "expression-10",
+          "key": "power",
+          "label": "^",
+          "at": 0.7857
+        },
+        {
+          "id": "expression-11",
+          "key": "x",
+          "label": "x",
+          "at": 0.8571
+        },
+        {
+          "id": "expression-12",
+          "key": "right",
+          "label": "→",
+          "at": 0.9286
+        }
+      ]
+    },
+    {
+      "chapter": "point",
+      "spoken": "After the comma, enter x equals one. With no order specified, the calculator finds the first derivative. Close the parenthesis and press Enter.",
+      "coach": "Complete nDerivative(3 × sin(x) + 2^x, x = 1), then press Enter.",
+      "end": 40.908,
+      "hold": 9,
+      "keys": [
+        {
+          "id": "point-0",
+          "key": "comma",
+          "label": ",",
+          "at": 0.1429
+        },
+        {
+          "id": "point-1",
+          "key": "x",
+          "label": "x",
+          "at": 0.2857
+        },
+        {
+          "id": "point-2",
+          "key": "eq",
+          "label": "=",
+          "at": 0.4286
+        },
+        {
+          "id": "point-3",
+          "key": "1",
+          "label": "1",
+          "at": 0.5714
+        },
+        {
+          "id": "point-4",
+          "key": "rparen",
+          "label": ")",
+          "at": 0.7143
+        },
+        {
+          "id": "point-5",
+          "key": "enter",
+          "label": "enter",
+          "at": 0.8571
+        }
+      ]
+    },
+    {
+      "chapter": "interpret",
+      "spoken": "The slope is about three point zero one to three significant figures. It is positive, so the curve is rising at that point. Keep the unrounded result if you need it for another step.",
+      "coach": "f′(1) ≈ 3.01 (3 s.f.). The tangent rises from left to right.",
+      "end": 53.395,
+      "hold": 4,
+      "keys": []
+    }
+  ]
+}

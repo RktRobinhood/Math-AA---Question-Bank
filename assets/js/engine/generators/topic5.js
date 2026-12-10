@@ -844,6 +844,95 @@
             `Below the axis there is a triangle with base $${t4 - t3}$ and height $${W}$, so its area is $${rat.tex(back)}$.`, `Total distance: $${rat.tex(fwd)} + ${rat.tex(back)} = ${rat.tex(total)}$`])] };
     } });
 
+  // R11-A: equality of velocities, equality of positions, and an extremum of
+  // separation are three different statements about the relative motion.
+  reg({ ...KD, syllabus: ["5.9"], unknown: "relative-velocity-gap-and-first-meeting", representation: "equation", format: "value",
+    levels: [3], notFor: ["ai-sl", "ai-hl"], skills: ["SL5.9.displacement-from-velocity", "SL5.9.velocity-acceleration"],
+    title: "Use relative velocity to find the widest gap and first meeting",
+    build({ rng }) {
+      const a = rng.int(1, 4), u = rng.int(1, 6), k = rng.int(1, 5), r = rng.int(1, 4);
+      const meet = 2 * (k + r), gap = a * meet * r, b = u + a * k;
+      const widest = rat.Q(2 * gap + a * k ** 2, 2), relative = lin(a, -a * k, "t");
+      const separation = expr([[rat.Q(a,2), "t^2"], [-a * k, "t"], [-gap, ""]]);
+      const factored = coef(rat.Q(a, 2), `(t-${meet})(t+${2 * r})`);
+      const ma = `v_{\\mathrm A}`, mb = `v_{\\mathrm B}`;
+      return {
+        params: { a, u, b, gap },
+        stem: `Two robots $\\mathrm A$ and $\\mathrm B$ travel along the same straight track in the same direction. At $t=0$, robot $\\mathrm A$ is $${gap}$ metres behind robot $\\mathrm B$. For $t\\ge0$, their velocities in metres per second are $${ma}(t)=${lin(a,u,"t")}$ and $${mb}(t)=${b}$, where $t$ is in seconds.`,
+        parts: [
+          P("At what time, in seconds, do their velocities first become equal?", 1, ans.int(k), [
+            `Set $${ma}(t)=${mb}(t)$. Then $${lin(a,u,"t")}=${b}$, so $t=${k}$.`,
+          ]),
+          P("Find the greatest distance between the robots before their first meeting, in metres.", 3, ans.frac(widest.n, widest.d), [
+            `Let $s=x_{\\mathrm A}-x_{\\mathrm B}$ be the signed position difference. The relative velocity is $s'(t)=${ma}(t)-${mb}(t)=${relative}$.`,
+            `Integrate and use $s(0)=-${gap}$: $s(t)=${separation}$.`,
+            `Before the first meeting, $s$ is negative. It decreases for $t<${k}$ and then increases, making the distance $-s(t)$ greatest at $t=${k}$. Its value is $${rat.tex(widest)}$ metres.`,
+          ]),
+          P("Find the first time, in seconds, when the robots meet.", 2, ans.int(meet), [
+            `Now set the signed position difference equal to zero: $${separation}=${factored}=0$.`,
+            `The roots are $${-2 * r}$ and $${meet}$. Only the positive time is in the given domain.`,
+          ]),
+          P("Which statement is true at the instant when the robots' velocities are equal?", 1, ans.choice(rng, {
+            text: "The signed position difference is momentarily stationary, but the robots are still apart.", value: "gap-stationary",
+          }, [
+            { text: "They must be at the same position.", value: "meet", why: "Equal velocities make the derivative of the signed position difference zero. Their positions need not be equal." },
+            { text: "They are both momentarily at rest.", value: "rest", why: "Their shared velocity is not zero." },
+            { text: "The signed position difference is changing as fast as possible.", value: "fast", why: "The difference of their velocities, which is the rate of change of the gap here, is zero." },
+          ], 4), [
+            `Relative velocity is zero at $t=${k}$, but their separation is $${rat.tex(widest)}$ metres then.`,
+            `Their positions become equal at $t=${meet}$, not when their velocities match.`,
+          ]),
+        ],
+      };
+    },
+  });
+  // R11-B: identify rising magnitude from the graph before adding signed or unsigned areas.
+  reg({ ...KD, syllabus: ["5.9"], unknown: "distance-only-while-speed-increases", representation: "graph", format: "value",
+    levels: [3], notFor: ["ai-sl", "ai-hl"], skills: ["SL5.9.motion-graphs", "SL5.9.total-distance", "SL5.9.displacement-from-velocity"],
+    title: "Find the distance travelled only while speed is increasing",
+    build({ rng }) {
+      const t1 = rng.int(1,3), t2 = t1 + rng.int(1,3), end = t2 + rng.int(1,3);
+      const u = rng.int(1,3), peak = u + rng.int(1,3), v = rng.int(1,4);
+      const reversed = rng.bool(0.33), sign = reversed || rng.bool() ? 1 : -1;
+      const raw = [[0,-u],[t1,-peak],[t2,0],[end,v]];
+      const pts = reversed ? raw.slice().reverse().map(([t,w]) => [end-t,w]) : raw.map(([t,w]) => [t, w === 0 ? 0 : sign*w]);
+      const segments = pts.slice(1).map(([t,v1], i) => {
+        const [start,v0] = pts[i];
+        return { start, t, v0, v1, rising: Math.abs(v1)>Math.abs(v0), twice: (t-start)*(v0+v1) };
+      });
+      const selected = segments.filter(s => s.rising);
+      const dist = selected.reduce((tot,s) => tot + Math.abs(s.twice),0);
+      const delta = selected.reduce((tot,s) => tot + s.twice,0);
+      const label = s => `$(${s.start},${s.t})$`;
+      const opts = { outer: `${label(segments[0])} and ${label(segments[2])}`, middle: label(segments[1]), first: label(segments[0]), last: label(segments[2]) };
+      const correct = reversed ? "middle" : "outer";
+      const absAreas = selected.map(s => `Over ${label(s)}, the area between the graph and the time axis is $\\dfrac{${s.t-s.start}}{2}(${Math.abs(s.v0)}+${Math.abs(s.v1)})=${frac(Math.abs(s.twice),2)}$.`);
+      const signs = selected.map(s => `Over ${label(s)}, use $${frac(s.twice,2)}$ metres because velocity is ${s.twice<0?"negative":"positive"} there.`);
+      return {
+        params: { pts },
+        graph: { x: [0,end+1], y: [Math.min(...pts.map(p=>p[1]))-1,Math.max(...pts.map(p=>p[1]))+1],
+          xStep: 1, yStep: 1, xLabel: "t", yLabel: "v",
+          // Give each line its exact endpoints so the renderer samples the corners.
+          functions: pts.slice(1).map((right,i) => ({domain:[pts[i][0],right[0]],fn:{type:"pwl",points:[pts[i],right]}})),
+          points: pts.map(([x,y])=>({x,y})), alt: `Velocity-time graph with straight segments through ${pts.map(([t,w])=>`(${t}, ${w})`).join(", ")}.` },
+        stem: "The graph shows a particle moving on a straight line. The time $t$ is in seconds and the velocity $v$ is in metres per second. Consecutive marked points are joined by straight lines.",
+        parts: [
+          P("On which open interval or intervals is the speed increasing?", 2, ans.choice(rng, {text:opts[correct],value:correct},
+            Object.keys(opts).filter(k=>k!==correct).map(k=>({text:opts[k],value:k,why:"Speed is the magnitude of velocity. Look for each section of the graph that moves away from the time axis, even below it."})),4), [
+              "Speed is the distance of the velocity from zero, so look for sections of the graph moving farther from the time axis.",
+              `That happens on ${opts[correct]}. A graph below the axis can show increasing speed if the velocity becomes more negative.`,
+            ]),
+          P("Find the total distance travelled during just those intervals of increasing speed, in metres.", 3, ans.frac(dist,2), [
+            ...absAreas, `Add the selected areas as positive quantities. The distance is $${frac(dist,2)}$ metres.`,
+          ]),
+          P("Find the signed displacement over those same intervals combined, in metres.", 2, ans.frac(delta,2), [
+            ...signs, `Add the signed areas. The displacement is $${frac(delta,2)}$ metres.`,
+          ]),
+        ],
+      };
+    },
+  });
+
   // ======================= 5.5 areas and integrals with the GDC =======================
   reg({ type: "t5-ext-area-under-curve", syllabus: ["5.5", "5.11"], unknown: "area-gdc-limits", representation: "graph", format: "value", levels: [4], calculator: true,
     skills: ["SL5.5.area-positive", "SL5.5.definite-integral-gdc", "SL5.5.area-expression"], title: "Area between a curve and the x-axis with the GDC",

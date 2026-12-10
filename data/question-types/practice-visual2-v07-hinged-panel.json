@@ -1,0 +1,78 @@
+{
+  "about": "Original AA HL vector-product tasks for panel area.",
+  "types": [
+    {
+      "id": "t3-v2-hinged-panel",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Hinged Panel: calculate the area of folded plates",
+      "syllabus": [
+        "3.16"
+      ],
+      "skills": [
+        "AHL3.16.area-triangle-parallelogram",
+        "AHL3.16.vector-product"
+      ],
+      "unknowns": [
+        {
+          "id": "hinge-plan-triangle",
+          "asked": "read the top-view area",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "hinge-normal-component",
+          "asked": "find a cross-product component",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "hinge-one-plate",
+          "asked": "distinguish plate and top-view areas",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "hinge-lost-area",
+          "asked": "compare total material and plan areas",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "hinge-recover-signed-height",
+          "asked": "recover a signed height from two views",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "hinge-material-budget",
+          "asked": "maximize height under a material cap",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

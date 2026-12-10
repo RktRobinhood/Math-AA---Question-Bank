@@ -1,0 +1,109 @@
+WEBVTT
+
+F10-01-1
+00:00:00.000 --> 00:00:03.700
+Think of a graph on stretchy paper. You can slide it, squeeze
+
+F10-01-2
+00:00:03.700 --> 00:00:07.400
+it, or flip it, while the axes stay still. The trick is
+
+F10-01-3
+00:00:07.400 --> 00:00:11.100
+that a change inside the function acts on the input. Instead of
+
+F10-01-4
+00:00:11.100 --> 00:00:14.800
+memorizing a sign rule, track one point.
+
+F10-02-1
+00:00:24.500 --> 00:00:29.620
+Start with an old point u, v. The new inside expression must
+
+F10-02-2
+00:00:29.620 --> 00:00:34.740
+equal the old input u. So the new x is u minus
+
+F10-02-3
+00:00:34.740 --> 00:00:39.860
+c, divided by b. The new output is a times v plus
+
+F10-02-4
+00:00:39.860 --> 00:00:44.980
+d. A negative a reflects vertically. A negative b reflects horizontally. That
+
+F10-02-5
+00:00:44.980 --> 00:00:50.100
+is why the inside multiplier divides the x-coordinate, instead of multiplying it.
+
+F10-03-1
+00:01:02.000 --> 00:01:06.875
+The old point is four, negative six. On the new graph, we
+
+F10-03-2
+00:01:06.875 --> 00:01:11.750
+need f to receive the same input four. Three x equals four,
+
+F10-03-3
+00:01:11.750 --> 00:01:16.625
+so x is four thirds. The output negative six is multiplied by
+
+F10-03-4
+00:01:16.625 --> 00:01:21.500
+negative two, then five is added, giving seventeen.
+
+F10-04-1
+00:01:39.500 --> 00:01:44.600
+Describe the translation from y equals x squared to y equals x
+
+F10-04-2
+00:01:44.600 --> 00:01:49.700
+plus four squared, then minus three outside. Where does the original vertex
+
+F10-04-3
+00:01:49.700 --> 00:01:54.800
+go? Check what new input puts zero inside the square.
+
+F10-06-1
+00:02:38.300 --> 00:02:42.625
+To put zero inside the square, x must be negative four. That
+
+F10-06-2
+00:02:42.625 --> 00:02:46.950
+is four units to the left, despite the plus sign. The minus
+
+F10-06-3
+00:02:46.950 --> 00:02:51.275
+three outside moves the curve down three. So the vertex moves from
+
+F10-06-4
+00:02:51.275 --> 00:02:55.600
+zero, zero to negative four, negative three.
+
+F10-07-1
+00:03:06.300 --> 00:03:10.520
+On a Graphs page, enter x squared. Then enter the second expression
+
+F10-07-2
+00:03:10.520 --> 00:03:14.740
+as another function. Keep the plus four inside brackets and the minus
+
+F10-07-3
+00:03:14.740 --> 00:03:18.960
+three outside. Both graphs open the same way. Their vertices are four
+
+F10-07-4
+00:03:18.960 --> 00:03:23.180
+units apart horizontally and three vertically. The algebra tells you the exact
+
+F10-07-5
+00:03:23.180 --> 00:03:27.400
+shift.
+
+F10-08-1
+00:03:30.900 --> 00:03:34.950
+Ask what new x gives the old input. Then transform the output.
+
+F10-08-2
+00:03:34.950 --> 00:03:39.000
+That is more reliable than guessing from the sign.

@@ -1,0 +1,129 @@
+WEBVTT
+
+S10-01-1
+00:00:00.000 --> 00:00:03.675
+Think of a set of scores piled up around the middle. Fewer
+
+S10-01-2
+00:00:03.675 --> 00:00:07.350
+scores are far from that centre. A normal curve models that pattern.
+
+S10-01-3
+00:00:07.350 --> 00:00:11.025
+The chance of landing in a range is the area over the
+
+S10-01-4
+00:00:11.025 --> 00:00:14.700
+range, not the height of the curve at one score.
+
+S10-02-1
+00:00:21.500 --> 00:00:26.083
+In the notation, mu is the mean and sigma squared is the
+
+S10-02-2
+00:00:26.083 --> 00:00:30.667
+variance. The calculator needs sigma, the standard deviation. Take the square root
+
+S10-02-3
+00:00:30.667 --> 00:00:35.250
+if you are given the variance. The whole area is one. Half
+
+S10-02-4
+00:00:35.250 --> 00:00:39.833
+lies on each side of the mean. One exact score has no
+
+S10-02-5
+00:00:39.833 --> 00:00:44.417
+width, and therefore no area. Normal Cdf takes bounds and gives an
+
+S10-02-6
+00:00:44.417 --> 00:00:49.000
+area. Inverse Normal takes an area and gives a boundary.
+
+S10-03-1
+00:00:55.000 --> 00:00:59.040
+The scores have mean one hundred and standard deviation fifteen. Mark eighty-five
+
+S10-03-2
+00:00:59.040 --> 00:01:03.080
+and one hundred twenty. Eighty-five is one standard deviation below the mean.
+
+S10-03-3
+00:01:03.080 --> 00:01:07.120
+The upper bound is a little more than one standard deviation above
+
+S10-03-4
+00:01:07.120 --> 00:01:11.160
+it. Shade between the bounds. We need the area of that whole
+
+S10-03-5
+00:01:11.160 --> 00:01:15.200
+band.
+
+S10-04-1
+00:01:32.500 --> 00:01:36.133
+Now find the cutoff for the top five percent. Shade the right
+
+S10-04-2
+00:01:36.133 --> 00:01:39.767
+tail first. Before opening Inverse Normal, work out what proportion lies to
+
+S10-04-3
+00:01:39.767 --> 00:01:43.400
+the left of the cutoff.
+
+S10-06-1
+00:02:30.000 --> 00:02:34.660
+Five percent lies to the right, so ninety-five percent lies to the
+
+S10-06-2
+00:02:34.660 --> 00:02:39.320
+left. Ask for the score at left area zero point nine five.
+
+S10-06-3
+00:02:39.320 --> 00:02:43.980
+The boundary is about one hundred twenty-four point seven. That is the
+
+S10-06-4
+00:02:43.980 --> 00:02:48.640
+continuous model’s cutoff. If the question asks about whole-number scores, use its
+
+S10-06-5
+00:02:48.640 --> 00:02:53.300
+rounding convention rather than rounding the boundary automatically.
+
+S10-07-1
+00:03:02.500 --> 00:03:08.033
+Open Probability, Distributions, Normal Cdf. Enter lower bound eighty-five, upper bound one
+
+S10-07-2
+00:03:08.033 --> 00:03:13.567
+hundred twenty, mean one hundred and standard deviation fifteen. The calculator gives
+
+S10-07-3
+00:03:13.567 --> 00:03:19.100
+about zero point seven five zero.
+
+S10-08-1
+00:03:29.200 --> 00:03:34.025
+Choose Inverse Normal. Enter the left area zero point nine five, mean
+
+S10-08-2
+00:03:34.025 --> 00:03:38.850
+one hundred and standard deviation fifteen. If your calculator offers a tail
+
+S10-08-3
+00:03:38.850 --> 00:03:43.675
+setting, select Left here. Don’t enter zero point zero five as a
+
+S10-08-4
+00:03:43.675 --> 00:03:48.500
+left area. That would fetch the other end of the distribution.
+
+S10-09-1
+00:03:55.800 --> 00:04:00.050
+Draw the bell curve and shade the region you need. Check the
+
+S10-09-2
+00:04:00.050 --> 00:04:04.300
+tail, and use standard deviation rather than variance in the calculator.

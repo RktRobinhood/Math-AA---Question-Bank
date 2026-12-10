@@ -1,0 +1,40 @@
+{
+  "about": "Original Wave 5 AI HL Challenge: infer a hidden affine transformation from partial readings and area",
+  "types": [
+    {
+      "id": "t3-cw5-affine-print-audit",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Recover a print transformation from area and partial coordinates",
+      "syllabus": [
+        "3.9",
+        "1.14"
+      ],
+      "skills": [
+        "AI-AHL3.9.work-back-from-images",
+        "AI-AHL3.9.area-scale-factor",
+        "AI-AHL1.14.unknown-entries"
+      ],
+      "unknowns": [
+        {
+          "id": "reconstruct-print-map-with-incomplete-measurements",
+          "asked": "Use area and orientation with point images to recover a matrix and audit whether a changed measurement is enough",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

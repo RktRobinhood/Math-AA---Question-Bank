@@ -1,0 +1,72 @@
+{
+  "about": "Visual Practice V20: an original two-resource phase portrait with signed deviations.",
+  "types": [
+    {
+      "id": "t5-v20-resource-portrait",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Resource board: phase portraits and stable directions",
+      "syllabus": [
+        "5.17"
+      ],
+      "skills": [
+        "AI-AHL5.17.classify-equilibrium",
+        "AI-AHL5.17.gradient-direction",
+        "AI-AHL5.17.matrix-form",
+        "AI-AHL5.17.long-term"
+      ],
+      "unknowns": [
+        {
+          "id": "read-motion-at-marked-state",
+          "asked": "Read motion at a marked state",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "evaluate-two-component-rates",
+          "asked": "Evaluate two component rates",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "read-rates-on-two-diagonals",
+          "asked": "Find two diagonal eigenvalues",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-nullcline-and-classify",
+          "asked": "Find a nullcline and classify the origin",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "restore-along-stable-diagonal",
+          "asked": "Recover from a saddle with one signed adjustment",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

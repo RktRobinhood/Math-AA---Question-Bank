@@ -1,0 +1,129 @@
+WEBVTT
+
+S04-01-1
+00:00:00.000 --> 00:00:03.425
+Before we ask the calculator for a number, look at the points.
+
+S04-01-2
+00:00:03.425 --> 00:00:06.850
+Some lean up, some lean down, and some don’t lean much at
+
+S04-01-3
+00:00:06.850 --> 00:00:10.275
+all. A regression line sums up a trend. Real observations don’t have
+
+S04-01-4
+00:00:10.275 --> 00:00:13.700
+to land on it.
+
+S04-02-1
+00:00:21.500 --> 00:00:26.500
+Pearson’s r measures the direction and strength of linear association. A curve
+
+S04-02-2
+00:00:26.500 --> 00:00:31.500
+can give an r near zero, so don’t skip the scatterplot. The
+
+S04-02-3
+00:00:31.500 --> 00:00:36.500
+regression line of y on x minimizes the sum of squared vertical
+
+S04-02-4
+00:00:36.500 --> 00:00:41.500
+gaps, called residuals. It passes through the mean point. Predicting inside the
+
+S04-02-5
+00:00:41.500 --> 00:00:46.500
+observed x range is interpolation. Outside that range, it’s extrapolation: the dashed
+
+S04-02-6
+00:00:46.500 --> 00:00:51.500
+extension may not describe what happens next.
+
+S04-03-1
+00:00:59.000 --> 00:01:04.100
+The mean x is fifteen. The mean point lies on the line,
+
+S04-03-2
+00:01:04.100 --> 00:01:09.200
+so substitute fifteen to get the mean y: forty-seven point five. Now
+
+S04-03-3
+00:01:09.200 --> 00:01:14.300
+substitute eighteen for a prediction: fifty-four point seven. That is the height
+
+S04-03-4
+00:01:14.300 --> 00:01:19.400
+of the line at eighteen, not a promise about an individual result.
+
+S04-04-1
+00:01:34.500 --> 00:01:38.800
+A fitted line for a fictional group models resting heart rate in
+
+S04-04-2
+00:01:38.800 --> 00:01:43.100
+beats per minute from weekly exercise hours. The mean point is ten,
+
+S04-04-3
+00:01:43.100 --> 00:01:47.400
+thirty-two. Find the missing intercept, then explain the gradient. What does the
+
+S04-04-4
+00:01:47.400 --> 00:01:51.700
+line predict for one extra hour per week?
+
+S04-06-1
+00:02:44.400 --> 00:02:48.740
+Thirty-two equals negative eighteen plus c. Add eighteen: c is fifty. Each
+
+S04-06-2
+00:02:48.740 --> 00:02:53.080
+additional hour of exercise per week is associated with a predicted decrease
+
+S04-06-3
+00:02:53.080 --> 00:02:57.420
+of one point eight beats per minute in resting heart rate. Say
+
+S04-06-4
+00:02:57.420 --> 00:03:01.760
+predicted and use the units. This fitted line does not show that
+
+S04-06-5
+00:03:01.760 --> 00:03:06.100
+exercise caused that decrease.
+
+S04-07-1
+00:03:17.900 --> 00:03:22.583
+We’ve put the pairs one and three, two and five, three and
+
+S04-07-2
+00:03:22.583 --> 00:03:27.267
+six, four and eight into Lists and Spreadsheet. Press Menu, four, one,
+
+S04-07-3
+00:03:27.267 --> 00:03:31.950
+three for Linear Regression, m x plus b. Choose x val as
+
+S04-07-4
+00:03:31.950 --> 00:03:36.633
+X List and y val as Y List. Press Enter. The slope
+
+S04-07-5
+00:03:36.633 --> 00:03:41.317
+is one point six, the intercept is one point five, and r
+
+S04-07-6
+00:03:41.317 --> 00:03:46.000
+is approximately zero point nine nine two three.
+
+S04-08-1
+00:03:54.800 --> 00:03:58.667
+Use the scatterplot to judge whether a line is useful. Interpret the
+
+S04-08-2
+00:03:58.667 --> 00:04:02.533
+slope with units, and watch the range of the data. A strong
+
+S04-08-3
+00:04:02.533 --> 00:04:06.400
+correlation does not establish a cause.

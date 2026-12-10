@@ -1,0 +1,37 @@
+(() => {
+ window.QB_EXPLAINERS.lessons.C01={
+  title:'Limits and the derivative as a rate of change',duration: 257.2,board:'pen',
+  audio: {status:'ready', clipDirectory:'audio/c01/', clips:{'C01-01':'C01-01.mp3','C01-02':'C01-02.mp3','C01-03':'C01-03.mp3','C01-04':'C01-04.mp3','C01-06':'C01-06.mp3','C01-07':'C01-07.mp3','C01-08':'C01-08.mp3'}},
+  calculator:{kind:'derivative-at-point',expression:'x^2',x:3,center:2,
+   replay:[[2.5,"x"],[2.9,"power"],[3.3,"2"],[3.8,"right"],[4.2,"enter"],[4.6,"menu"],[5.4,"6"],[6.2,"5"],[8.6,"right"],[9.1,"right"],[9.7,"right"],[10.2,"right"],[10.7,"select"]],
+   steps:[['X','^','2','→','Enter','On a Graphs page, plot x².'],['Menu','6','5','Choose Analyze Graph, then dy/dx.'],['→','→','→','→','Select','Move to x = 3 and select that one point.']],
+   path:'../calculator-skills/derivative/index.html?mode=try&expr=x%5E2&x=3'},
+  beats:[
+   {id:'C01-01',at:0,voiceEnd:21.1,name:'Average speed versus speed right now',heading:'What does the speedometer know?',mark:'HOOK',
+    visual:'calc-rate-hook',diagramEnd:26,lines:[],write:[],
+    spoken:'A cyclist covers more ground each second as they speed up. Over a whole interval, distance divided by time gives the average speed. But a speedometer reports something happening now, not across the whole road. On the distance-time graph, watch what happens when we measure over shorter and shorter intervals.'},
+   {id:'C01-02',at:29.5,voiceEnd:67.3,name:'Shrink a secant to find a tangent',heading:'Two points become one direction.',mark:'METHOD',
+    visual:'calc-rate-method',diagramEnd:40,
+    lines:[['m','\\text{Secant gradient}=\\dfrac{f(x+h)-f(x)}{h}'],['m','f\\prime(x)=\\lim_{h\\to0}\\dfrac{f(x+h)-f(x)}{h}'],['m','f\\prime(x)>0\\colon\\ \\text{rising}\\qquad f\\prime(x)<0\\colon\\ \\text{falling}']],write:[[3.5,9],[12.5,14.2],[26.7,12]],
+    spoken:'The secant connects two points on a curve. Its gradient is the change in height divided by the horizontal change, h. Keep one point fixed and move the other towards it. If the secant gradients approach the same finite value from both sides, that value is the derivative and gives the tangent gradient. Do not divide by zero: h gets close to zero but never equals it in the fraction. Positive means the curve rises there; negative means it falls. A zero gradient means a horizontal tangent, not necessarily a turning point.'},
+   {id:'C01-03',at:73,voiceEnd:100.3,name:'Use the two sides at x = 2',heading:'Both sides point to four.',mark:'WORKED EXAMPLE',
+    visual:'calc-rate-table',diagramEnd:43,
+    lines:[['m','f(x)=x^2,\\quad f(2)=4'],['m','\\dfrac{f(2.1)-f(2)}{0.1}=\\dfrac{4.41-4}{0.1}=4.1'],['m','f\\prime(2)=4,\\quad y-4=4(x-2)']],write:[[2.5,6.8],[9.3,12.4],[21.7,14]],
+    spoken:'For x squared at x equals two, start with the point three. The gradient is nine minus four over one, which is five. With the second point at two point one, it drops to four point one. With two point zero one, it is four point zero one. From the left the gradients are just below four instead. Both sides approach four. The tangent goes through two, four with gradient four.'},
+   {id:'C01-04',at:119.5,voiceEnd:133.5,name:'Your turn: move the fixed point to x = 3',heading:'Now anchor the secant at three.',mark:'YOUR TURN',
+    lines:[['m','f(x)=x^2,\\quad x=3'],['m','h=0.1,\\quad h=0.01'],['m','f\\prime(3)=\\,?']],write:[[2.5,4.2],[6.7,4.2],[10.9,5]],
+    spoken:'Now use x equals three as the fixed point. Work out the secant gradients for h equals point one and point zero one. What gradient do they seem to approach? What does it tell you about the curve at three?'},
+   {id:'C01-05',at:138.9,voiceEnd:138.9,name:'Think',heading:'Keep three as the starting point.',mark:'PAUSE & SOLVE',
+    lines:[['m','f(x)=x^2,\\quad x=3'],['m','h=0.1,\\quad h=0.01'],['m','f\\prime(3)=\\,?']],write:[[0,1],[0,1],[0,1]],
+    hint:'Square the two x-values first. Then subtract the heights and divide by h.',challenge:true,spoken:''},
+   {id:'C01-06',at:178.9,voiceEnd:208.6,name:'Read six as a local slope',heading:'The curve is rising at six units per unit.',mark:'SOLUTION',
+    visual:'calc-rate-solution',diagramEnd:32,
+    lines:[['m','\\dfrac{9.61-9}{0.1}=6.1'],['m','\\dfrac{9.0601-9}{0.01}=6.01'],['m','f\\prime(3)=6,\\quad y-9=6(x-3)']],write:[[2.6,6],[8.6,7.2],[15.8,14]],
+    spoken:'Three squared is nine. The first new height is nine point six one, giving gradient six point one. The second is nine point zero six zero one, giving six point zero one. The tangent gradient is six. Around three, a very small change in x produces about six times that change in y. The line goes through three, nine, so its equation is y minus nine equals six times x minus three.'},
+   {id:'C01-07',at:214.4,voiceEnd:234.8,name:'TI-Nspire: read dy/dx at a single point',heading:'Read the slope, not the height.',mark:'TI-NSPIRE CALCULATOR',calculator:true,
+    lines:[['m','\\left.\\dfrac{\\mathrm dy}{\\mathrm dx}\\right|_{x=3}=6']],write:[[12.5,9]],
+    spoken:'Plot x squared on a Graphs page. Open Menu, Analyze Graph, then d y by d x. Move to x equals three and select that one point. Read the slope, six. The height is nine. The calculator can check both numbers, but they describe different things.'},
+   {id:'C01-08',at:239.4,voiceEnd:253.7,name:'A derivative is a function of slopes',heading:'Average across. Instantaneous at.',mark:'KEEP THIS',lines:[],write:[],
+    spoken:'A secant gives the average rate across an interval. A tangent gives the instantaneous rate at one point. Find or estimate the derivative, then read its sign to decide whether the curve is rising or falling there.'}
+  ]};
+})();

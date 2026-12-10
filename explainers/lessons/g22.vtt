@@ -1,0 +1,141 @@
+WEBVTT
+
+G22-01-1
+00:00:00.000 --> 00:00:04.450
+The inspection crew starts at A. It needs to travel every road
+
+G22-01-2
+00:00:04.450 --> 00:00:08.900
+and finish back at A. Visiting every junction is not enough. Start
+
+G22-01-3
+00:00:08.900 --> 00:00:13.350
+by tracing the seven roads: a trip that travels them all at
+
+G22-01-4
+00:00:13.350 --> 00:00:17.800
+least once costs at least twenty-three kilometres.
+
+G22-02-1
+00:00:21.500 --> 00:00:25.300
+In a closed route, every arrival is paired with a departure. That
+
+G22-02-2
+00:00:25.300 --> 00:00:29.100
+includes the depot. On our map, A, B, C and D each
+
+G22-02-3
+00:00:29.100 --> 00:00:32.900
+have three roads; E has two. A repeated path adds one to
+
+G22-02-4
+00:00:32.900 --> 00:00:36.700
+the degree at each endpoint and two at any junction it passes
+
+G22-02-5
+00:00:36.700 --> 00:00:40.500
+through. So we pair the odd vertices and repeat a path for
+
+G22-02-6
+00:00:40.500 --> 00:00:44.300
+each pair.
+
+G22-03-1
+00:00:47.800 --> 00:00:51.683
+For each pair, find its shortest path. A to C is three
+
+G22-03-2
+00:00:51.683 --> 00:00:55.567
+through E. A to D is three through B. B to C
+
+G22-03-3
+00:00:55.567 --> 00:00:59.450
+is four through A and E, which beats the direct road of
+
+G22-03-4
+00:00:59.450 --> 00:01:03.333
+five. C to D is six through E, A and B. The
+
+G22-03-5
+00:01:03.333 --> 00:01:07.217
+direct road from C to D costs eight, so don't just copy
+
+G22-03-6
+00:01:07.217 --> 00:01:11.100
+the edge weight.
+
+G22-04-1
+00:01:16.300 --> 00:01:20.725
+Use our six shortest distances. Try all three ways to pair A,
+
+G22-04-2
+00:01:20.725 --> 00:01:25.150
+B, C and D, using every odd vertex exactly once. Which adds
+
+G22-04-3
+00:01:25.150 --> 00:01:29.575
+the fewest kilometres? Then include the twenty-three kilometres needed to cover the
+
+G22-04-4
+00:01:29.575 --> 00:01:34.000
+original roads.
+
+G22-06-1
+00:02:17.800 --> 00:02:21.883
+A to B is the cheapest single pair, but it leaves C
+
+G22-06-2
+00:02:21.883 --> 00:02:25.967
+to D, for a total of seven. A to C plus B
+
+G22-06-3
+00:02:25.967 --> 00:02:30.050
+to D is three plus two, which is five. A to D
+
+G22-06-4
+00:02:30.050 --> 00:02:34.133
+plus B to C is seven again. Repeat A to E to
+
+G22-06-5
+00:02:34.133 --> 00:02:38.217
+C, and repeat B to D. The distance is twenty-three plus five,
+
+G22-06-6
+00:02:38.217 --> 00:02:42.300
+or twenty-eight kilometres.
+
+G22-07-1
+00:02:45.800 --> 00:02:49.783
+Follow the route from A, and continue from C on the second
+
+G22-07-2
+00:02:49.783 --> 00:02:53.767
+line. We cover every road, including the direct road between C and
+
+G22-07-3
+00:02:53.767 --> 00:02:57.750
+D, even though that's not one of the repeated roads. Every vertex
+
+G22-07-4
+00:02:57.750 --> 00:03:01.733
+now has even degree. We have achieved the required minimum: the route
+
+G22-07-5
+00:03:01.733 --> 00:03:05.717
+pays for every road once, plus the cheapest possible repeats for all
+
+G22-07-6
+00:03:05.717 --> 00:03:09.700
+four odd vertices.
+
+G22-08-1
+00:03:13.300 --> 00:03:17.167
+Find the odd vertices, compare the full pairings using shortest paths, and
+
+G22-08-2
+00:03:17.167 --> 00:03:21.033
+repeat the cheapest routes. Then check your tour closes and covers every
+
+G22-08-3
+00:03:21.033 --> 00:03:24.900
+original road.

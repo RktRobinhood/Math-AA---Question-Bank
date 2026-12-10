@@ -488,6 +488,98 @@
     vopt([n[0], n[1], -n[2] || 0], "The last component has the wrong sign."),
     vopt([-n[0] || 0, n[1], n[2]], "The first component has the wrong sign.")]; };
 
+  // R03-A: the invariant sine term cancels, but the sign-changing reciprocal cosine does not.
+  reg({ type: "t3-ahl-trig-symmetry", unknown: "compare-heights-at-reflected-inputs", representation: "equation", format: "value",
+    levels: [3], syllabus: ["3.11"], skills: ["AHL3.11.symmetry-relations", "AHL3.11.simplify-expression"],
+    title: "Use reflection identities to rule out equal heights",
+    build({ rng }) {
+      const p=rng.int(1,6), d=rng.int(2,7), q=rng.nonzero(-5,5), angle=rng.pick([60,120]);
+      const ex=`\\dfrac{${p}}{${d}+\\sin x}${q<0?"-":"+"}\\dfrac{${Math.abs(q)}}{\\cos x}`;
+      const difference=(z) => `${z<0?"-":""}\\dfrac{${Math.abs(z)}}{\\cos x}`;
+      const exact=angle===60?4*q:-4*q, t=piFrac(angle,180), cosAt=angle===60?"\\dfrac{1}{2}":"-\\dfrac{1}{2}";
+      const right={text:`$${difference(2*q)}$`,value:"remaining"};
+      const wrong=[
+        {text:"$0$",value:"zero",why:"The sine term stays the same, but the cosine term changes sign under the reflection."},
+        {text:`$${difference(-2*q)}$`,value:"reversed",why:"Keep the displayed order of subtraction: subtract the value at the reflected input from the value at the original input."},
+        {text:`$\\dfrac{${2*p}}{${d}+\\sin x}$`,value:"sine",why:"This is the term that stays the same and cancels in the subtraction."},
+      ];
+      return {
+        params:{p,d,q,angle},
+        stem:`Let $f(x)=${ex}$ for $0<x<\\pi$ wherever this expression is defined. Compare the heights of the graph at $x$ and its reflection $\\pi-x$.`,
+        parts:[
+          P("When both values exist, which expression equals $f(x)-f(\\pi-x)$?",2,ans.choice(rng,right,wrong,4),[
+            "Use $\\sin(\\pi-x)=\\sin x$ and $\\cos(\\pi-x)=-\\cos x$.",
+            `The two sine-based terms cancel. The reciprocal cosine terms have opposite signs, so the difference is $${difference(2*q)}$.`,
+          ]),
+          P(`Find the exact difference in height $f(x)-f(\\pi-x)$ at $x=${t}$.`,2,ans.int(exact),[
+            `Here $\\cos x=${cosAt}$, so $${difference(2*q)}=${exact}$.`,
+            exact>0 ? "The height at the original input is greater." : "The height at the reflected input is greater.",
+          ]),
+          P("Can the two heights ever be equal for an admissible input?",2,ans.choice(rng,{
+            text:"No: the difference is never zero where it is defined, and the midpoint is outside the domain.", value:"no",
+          },[
+            {text:"Yes: the reflection gives equal heights at its midpoint.",value:"midpoint",why:"The fixed point would be a candidate only if the function were defined there."},
+            {text:"Yes: every reflected input has the same height because sine is unchanged.",value:"sine",why:"The sine term is only one part of the function; cosine changes sign."},
+            {text:"Yes: the heights are equal whenever the cosine is negative.",value:"negative",why:"A non-zero denominator can change the sign of the difference, but cannot make it zero."},
+          ],4),[
+            `The numerator in the difference is non-zero. At any admissible input a quotient with this numerator cannot equal zero.`,
+            "At the only fixed point $x=\\dfrac{\\pi}{2}$, $\\cos x=0$. The midpoint is outside the domain, so it does not supply an equal-height pair.",
+          ]),
+        ],
+      };
+    },
+  });
+
+  // R03-B: translate both coordinates, then check necessity and sufficiency.
+  reg({ type: "t3-ahl-trig-symmetry", unknown: "centres-of-a-two-harmonic-graph", representation: "equation", format: "value",
+    levels: [5], syllabus: ["3.11", "2.14"], skills: ["AHL3.11.symmetry-relations", "AHL2.14.odd-even-test"],
+    title: "Prove where a translated two-harmonic graph has rotational symmetry",
+    build({ rng }) {
+      const h = rng.int(-4, 6), k = rng.int(-5, 6), a = rng.nonzero(-5, 5), b = rng.bool() ? a : -a;
+      const third = h + (a === b ? 4 : 2);
+      const H = piFrac(h, 6), L = piFrac(h + 6, 6), R = piFrac(h + 12, 6);
+      const shifted = (v) => h ? `${v} ${h > 0 ? "-" : "+"} ${piFrac(Math.abs(h), 6)}` : v;
+      const F = expr([[a, `\\sin ${h ? `\\left(${shifted("x")}\\right)` : "x"}`],
+        [b, `\\sin ${h ? `\\left(2\\left(${shifted("x")}\\right)\\right)` : "(2x)"}`], [k, ""]]);
+      const proof = "$f(c+t)+f(c-t)=2f(c)$ for every real $t$.";
+      const fail = "For an opposite pair of inputs, the two heights do not sum to twice the centre height.";
+      const wave = (s) => expr([[s * a, "\\sin t"], [b, "\\sin(2t)"]]);
+      return {
+        params: { h, k, a, b, third },
+        stem: `The graph of $f(x)=${F}$ is defined for all real $x$. A rotation through $180^\\circ$ about a centre of symmetry takes the graph onto itself. Find the centres whose $x$-coordinates lie in $${H}\\le x<${R}$.`,
+        parts: [
+          P("Let $(c,f(c))$ be a candidate centre. Write a condition on $f$ that is necessary and sufficient for this point to be a centre.", 2, ans.self(proof), [
+            "After translating the origin to $(c,f(c))$, the graph is given by $g(t)=f(c+t)-f(c)$.",
+            "The translated graph has rotational symmetry about the origin exactly when $g$ is odd: $g(-t)=-g(t)$ for every $t$.",
+            `Rearrange this equation: ${proof}`,
+          ]),
+          P("Find the smaller possible $x$-coordinate, and show how to limit the possible values of $c$.", 3, piAns(h * 30), [
+            `Write $z=${shifted("c")}$. Test the condition at $t=\\pi$. The first sine changes sign at $z\\pm\\pi$, but the second repeats at $2z\\pm2\\pi$.`,
+            `Subtracting twice the centre height gives $f(c+\\pi)+f(c-\\pi)-2f(c)=${coef(-4 * a, "\\sin z")}$.`,
+            `Since $${a}\\ne0$, the result is zero only when $\\sin z=0$. On $0\\le z<2\\pi$, only $0$ and $\\pi$ are possible. The smaller $c$ is $${H}$.`,
+          ]),
+          P("Find the larger possible $x$-coordinate.", 1, piAns((h + 6) * 30), [
+            `At $z=\\pi$, the corresponding $x$-coordinate is $${L}$.`,
+          ]),
+          P("Give the common height of the two centres, and verify that both satisfy your condition for every real $t$.", 2, ans.self(`Height $${k}$. Both translated functions are odd.`, { value: k }), [
+            `Both sine terms vanish at each candidate, so the common height is $${k}$.`,
+            `Subtract the centre height after translation. At the smaller candidate the result is $${wave(1)}$, and at the larger it is $${wave(-1)}$.`,
+            "Each expression is a sum of odd functions of $t$, so both points are centres for the whole graph.",
+          ]),
+          P(`A student notices that the point with $x=${piFrac(third, 6)}$ has that same height and calls it another centre. Why does this argument fail?`, 2,
+            ans.choice(rng, { text: fail, value: "odd-test" }, [
+              { text: "The point is actually outside the specified interval.", value: "domain" },
+              { text: "The point does not have the same height as the two centres.", value: "height" },
+              { text: "It is a centre: equal heights alone are sufficient.", value: "level-line", why: "Having the same height only places the point on a horizontal line. Rotational symmetry compares pairs of graph points about the candidate." },
+            ], 4), [
+              `At this point $z=${piFrac(third - h, 6)}$. The two sine terms cancel in $f(c)$, but $\\sin z=\\dfrac{\\sqrt{3}}{2}$.`,
+              `For $t=\\pi$, $f(c+\\pi)+f(c-\\pi)-2f(c)=${surd(3, -2 * a)}\\ne0$. One failed pair is enough to rule it out.`,
+            ]),
+        ],
+      };
+    },
+  });
+
   // ======================= 3.12 vector algebra =======================
   reg({ type: "t3-ahl-vector-basics", unknown: "displacement", representation: "equation", format: "mcq", levels: [1], syllabus: ["3.12"],
     skills: ["AHL3.12.position-displacement"], title: "Find the displacement vector between two points",
@@ -1155,6 +1247,58 @@
           `The shortest distance is this length times $\\sin\\phi$: $\\dfrac{${top}}{\\sqrt{${n2(n)}}} = ${sf(dist)}$`])] };
     } });
 
+  reg({ type: "t3-ahl-line-plane", unknown: "direction-change", representation: "equation", format: "value", levels: [4],
+    syllabus: ["3.18"], calculator: true, notFor: ["aa-sl", "ai-sl", "ai-hl"],
+    skills: ["AHL3.18.line-meets-plane", "AHL3.18.angle-line-plane"],
+    title: "A changing line direction: parallel, intersecting, then angle",
+    build({ rng }) {
+      let a, n, tail, D, parallelQ, comparisonQ, d, angle, lambda;
+      do {
+        a = rvec(rng, -5, 5);
+        n = rvec(rng, -4, 4);
+        tail = [rng.nonzero(-5, 5), rng.nonzero(-5, 5)];
+        D = rng.int(-12, 12);
+        if (zeros(n) > 0 || !sameV(n, prim(n)) || D === dot(n, a)) continue;
+        parallelQ = -(n[1] * tail[0] + n[2] * tail[1]) / n[0];
+        if (!Number.isInteger(parallelQ) || Math.abs(parallelQ) > 7) continue;
+        comparisonQ = parallelQ + rng.pick([-4, -3, -2, 2, 3, 4]);
+        if (comparisonQ === 0 || Math.abs(comparisonQ) > 10) continue;
+        d = [comparisonQ, ...tail];
+        angle = Math.asin(Math.abs(dot(d, n)) / (norm(d) * norm(n))) * 180 / Math.PI;
+        lambda = rat.Q(D - dot(n, a), dot(n, d));
+        if (angle > 10 && angle < 77 && lambda.d >= 2 && lambda.d <= 12 && Math.abs(lambda.n / lambda.d) <= 9) break;
+      } while (true);
+      const normalProduct = dot(n, d), pointTest = dot(n, a), constantTerm = n[1] * tail[0] + n[2] * tail[1];
+      const line = `${bv("r")} = ${col(a)} + \\lambda\\begin{pmatrix}k\\\\${tail[0]}\\\\${tail[1]}\\end{pmatrix}`;
+      return {
+        params: { a, n, tail, D, comparisonQ },
+        stem: `The plane $\\Pi$ has equation $${planeT(n, D)}$. The line $L$ has vector equation $${line}$, where $k$ is a constant.`,
+        parts: [
+          P("Find the value of $k$ for which the direction of $L$ is parallel to $\\Pi$.", 2, ans.int(parallelQ), [
+            `A normal to $\\Pi$ is $${col(n)}$. A direction parallel to the plane is perpendicular to this normal.`,
+            `Set the scalar product equal to zero: $${expr([[n[0], "k"], [constantTerm, ""]])} = 0$.`,
+            `Therefore $k = ${parallelQ}$.`]),
+          P("For this value of $k$, which statement correctly describes $L$ and $\\Pi$?", 1, ans.choice(rng,
+            { text: "The line does not meet the plane. Its direction is parallel, but the point given in its equation is not in the plane.", value: "disjoint" },
+            [{ text: "The line lies entirely in the plane because every parallel direction lies in the plane.", value: "contained", why: "A parallel direction is not enough. Check a point on the line." },
+             { text: "The line meets the plane at exactly one point because its direction is perpendicular to the normal.", value: "once", why: "A perpendicular direction to the normal cannot produce a single crossing." },
+             { text: "The line is perpendicular to the plane because its direction is perpendicular to the normal.", value: "normal", why: "A direction perpendicular to the plane would be parallel to its normal." }]), [
+            `The point on $L$ with $\\lambda=0$ has position vector $${col(a)}$.`,
+            `Substituting this point into the plane's left side gives $${pointTest} \\ne ${D}$.`,
+            "The line has a direction parallel to the plane and does not lie in it, so there is no intersection."]),
+          P(`Now let $k=${comparisonQ}$. Find the value of $\\lambda$ at the point where $L$ meets $\\Pi$.`, 2, ans.frac(lambda.n, lambda.d), [
+            `Substitute the line into the plane: $${expr([[pointTest, ""], [normalProduct, "\\lambda"]])} = ${D}$.`,
+            `Hence $\\lambda = ${rat.tex(lambda)}$.`]),
+          P(`For $k=${comparisonQ}$, find the acute angle between $L$ and $\\Pi$, in degrees.`, 2, ans.sf(angle, 3, {
+            unit: "$^\\circ$", misconceptions: [{ value: 90 - angle, text: "That is the acute angle with the normal, not the angle with the plane." }]
+          }), [
+            `The direction of $L$ is now $${col(d)}$, and the absolute value of its scalar product with the normal is $${Math.abs(normalProduct)}$.`,
+            `If $\\theta$ is the acute angle with the plane, $\\sin\\theta = \\dfrac{${Math.abs(normalProduct)}}{\\sqrt{${n2(d)}}\\sqrt{${n2(n)}}}$.`,
+            `The angle is $\\theta \\approx ${sf(angle)}^\\circ$.`]),
+        ],
+      };
+    } });
+
   const PLANES3 = { line: "The three planes meet in a line.", none: "The three planes have no common point.", point: "The three planes meet at exactly one point.", same: "The three planes are the same plane." };
   reg({ type: "t3-ahl-line-plane", unknown: "three-planes", representation: "equation", format: "value", levels: [3], syllabus: ["3.18"],
     skills: ["AHL3.18.three-planes"], title: "Three planes with a parameter: when there is no unique common point",
@@ -1175,6 +1319,92 @@
           why: x === "point" ? "For this value of $k$ the equations cannot be solved for one point." : x === "same" ? "The normals of the planes are not parallel, so the planes are different." : x === "line" ? "The equations are inconsistent, so no point is on all three planes." : "The third equation is a combination of the first two, so every point on their line is on the third plane." }))), [
           `With $k = ${n3[2]}$ the left side of $\\Pi_{3}$ is the same combination of the left sides of $\\Pi_{1}$ and $\\Pi_{2}$, and the equations reduce to $0 = ${d3 - al * d1 - be * d2}$.`,
           line ? "This is always true, so the third plane contains the line where the first two planes meet: the planes meet in a line." : "This is never true, so the equations are inconsistent: no point lies on all three planes."])] };
+    } });
+
+  // Adjust the right side of one plane without changing any normal (IB AA AHL 3.18).
+  reg({ type: "t3-ahl-line-plane", unknown: "translated-third-plane", representation: "equation", format: "value", levels: [3], syllabus: ["3.18"],
+    skills: ["AHL3.18.three-planes"], title: "Move the common point by translating one of three planes",
+    build({ rng }) {
+      const axes = rng.shuffle([0, 1, 2]);
+      const frame = (v) => [0, 1, 2].map(i => v[axes.indexOf(i)]);
+      const u = rng.nonzero(-3, 3), v = rng.nonzero(-3, 3);
+      const n1 = frame([1, 0, -u]), n2v = frame([0, 1, -v]), d = frame([u, v, 1]);
+      const n3 = frame([rng.sign(), rng.sign(), 0]);
+      const offset = rng.pick([-6, -5, -4, -3, 3, 4, 5, 6]);
+      n3[axes[2]] = offset - dot(n3, d);
+      if (!n3[axes[2]]) n3[axes[2]] = 2 * offset;
+      const step = dot(n3, d);
+      const q = rvec(rng, -4, 4);
+      const rhs = [n1, n2v, n3].map(n => dot(n, q));
+      const shift = rng.pick([-5, -4, -3, -2, -1, 1, 2, 3, 4, 5].filter(h => h % step !== 0));
+      const observed = axes[2], targetAxis = rng.pick([axes[0], axes[1]]);
+      const want = q[targetAxis] + rng.nonzero(-5, 5);
+      const moved = rat.Q(q[observed] * step + shift, step);
+      const tGoal = rat.Q(want - q[targetAxis], d[targetAxis]);
+      const newK = rat.Q(rhs[2] * tGoal.d + step * tGoal.n, tGoal.d);
+      return { params: { normals: [n1, n2v, n3], rhs, q, shift, observed, targetAxis, want },
+        stem: `The planes $\\Pi_1$: $${planeT(n1, rhs[0])}$, $\\Pi_2$: $${planeT(n2v, rhs[1])}$ and $\\Pi_3$: $${planeT(n3, rhs[2])}$ meet at $${pt("Q", q)}$. Only $\\Pi_3$ is moved. Its left-hand side stays the same and its right-hand side is replaced by $k$.`,
+        parts: [
+          P(`Find the exact $${AX[observed]}$-coordinate of the new common point when $k = ${rhs[2] + shift}$.`, 3, ans.frac(moved.n, moved.d), [
+            `The first two planes do not change. Subtract the equations for $\\mathrm{Q}$ from those for the new point. If the change in $${AX[observed]}$ is $t$, the two fixed equations give changes $${expr([[u, "t"]])}$ in $${AX[axes[0]]}$ and $${expr([[v, "t"]])}$ in $${AX[axes[1]]}$.`,
+            `The change vector is $t${col(d)}$. Substitution into the third equation gives $${expr([[step, "t"]])} = ${shift}$, so $t = ${frac(shift, step)}$.`,
+            `The new $${AX[observed]}$-coordinate is $${q[observed]} ${shift * step < 0 ? "-" : "+"} ${frac(Math.abs(shift), Math.abs(step))} = ${rat.tex(moved)}$.`]),
+          P(`Instead, choose $k$ so the common point has $${AX[targetAxis]}$-coordinate $${want}$. Find the exact value of $k$.`, 2, ans.frac(newK.n, newK.d), [
+            `On the intersection of the two fixed planes, the $${AX[targetAxis]}$-coordinate is $${expr([[q[targetAxis], ""], [d[targetAxis], "t"]])}$. Set this equal to $${want}$ to obtain $t = ${rat.tex(tGoal)}$.`,
+            `The right-hand constant in the third equation is $${expr([[rhs[2], ""], [step, "t"]])}$. Substituting this value of $t$ gives $k = ${rat.tex(newK)}$.`])] };
+    } });
+
+
+  reg({ type: "t3-ahl-line-plane", unknown: "distance-bounded-three-planes", representation: "equation", format: "value", levels: [4], syllabus: ["3.18"],
+    skills: ["AHL3.18.three-planes", "AHL3.12.distance-between-points"], title: "Keep the common point of three planes within range",
+    build({ rng }) {
+      const axes = rng.shuffle([0, 1, 2]), signs = [rng.sign(), rng.sign(), rng.sign()];
+      const frame = v => axes.map((j, i) => signs[i]*v[j] || 0);
+      const n1 = frame([1, 2, 0]), n2v = frame([1, 0, -1]), n3 = frame([1, 1, 1]), d = frame([2, -1, 2]), perp = frame([2, 2, -1]);
+      const A = rvec(rng, -4, 4), j = rng.int(-3, 3);
+      const [m, b, R] = rng.pick([[1,4,5],[2,8,10],[4,5,13],[8,7,25]]);
+      const H = vadd(A, vmul(j,d)), Q = vadd(H,vmul(m,perp));
+      const rhs = [dot(n1,A),dot(n2v,A)], kA=dot(n3,A), k0=dot(n3,H), step=dot(n3,d);
+      const min2 = n2(perp)*m*m, R2 = R*R;
+      const lo=k0-b, hi=k0+b;
+      const kth = expr([[1,"k"],[-kA,""]]), shifted = expr([[1,"k"],[-k0,""]]);
+      const pos = (v,den,why) => {
+        const t=den===1?"("+kth+")":"\\dfrac{"+kth+"}{"+den+"}";
+        return {text:"$"+coords(A)+" + "+t+coords(v)+"$",value:{origin:A.map((x,i)=>x-kA*v[i]/den),slope:v.map(x=>x/den)},why};
+      };
+      const interval=(l,h,mode,why)=>({text:mode==="endpoints"?"$k="+l+"\\text{ or }k="+h+"$":"$"+l+(mode==="open"?" < ":" \\le ")+"k"+(mode==="open"?" < ":" \\le ")+h+"$",value:{lo:l,hi:h,mode},why});
+      const pEq = "\\Pi_3:\\;"+expr([[n3[0],"x"],[n3[1],"y"],[n3[2],"z"]])+" = k";
+      return { params:{normals:[n1,n2v,n3],rhs,Q,R2},
+        stem:"The planes $\\Pi_1$: $"+planeT(n1,rhs[0])+"$, $\\Pi_2$: $"+planeT(n2v,rhs[1])+"$ and $"+pEq+"$ meet at $P$, where $k\\in\\mathbb R$. Let $"+pt("Q",Q)+"$.",
+        parts:[
+          P("Which expression gives the coordinates of $P$ in terms of $k$?",2,ans.choice(rng,pos(d,step),[
+            pos(d,1,"Use the third plane to find the parameter of the fixed line. Do not equate that parameter directly to the change in k."),
+            pos(vmul(-1,d),step,"Check the direction of change: the parameter increases when k increases."),
+            pos(n3,step,"The third plane's normal is not the direction of the line shared by the first two planes.")
+          ]),[
+            "Intersect the two fixed planes to get $"+lineT(A,d,"t")+"$.",
+            "Substitute in $\\Pi_3$: $k="+expr([[kA,""],[step,"t"]])+"$, so $t=\\dfrac{"+kth+"}{"+step+"}$.",
+            "The point is $"+coords(A)+"+\\dfrac{"+kth+"}{"+step+"}"+coords(d)+"$."
+          ]),
+          P("Find the value of $k$ for which $PQ$ is least.",2,ans.int(k0),[
+            "The fixed line is parallel to $"+col(d)+"$. Through $"+pt("Q",Q)+"$, take the perpendicular to the line.",
+            "Use $t=\\dfrac{(\\boldsymbol q-\\boldsymbol a)\\cdot\\boldsymbol d}{\\boldsymbol d\\cdot\\boldsymbol d}="+j+"$. Its foot is $"+pt("H",H)+"$, because $\\overrightarrow{HQ}="+col(Q.map((x,i)=>x-H[i]))+"$ has scalar product zero with the direction vector.",
+            "Substitute $H$ into $\\Pi_3$ to obtain $k="+k0+"$."
+          ]),
+          P("Find the exact least distance $PQ$.",1,ans.int(Math.sqrt(min2),{misconceptions:[{value:min2,text:"That is the squared distance. Take its square root."}]}),[
+            "The foot of the perpendicular gives $PQ=QH$ at the minimum.",
+            "$QH^2="+min2+"$, so the least distance is $"+Math.sqrt(min2)+"$."
+          ]),
+          P("Find the set of values of $k$ for which $PQ\\le "+R+"$.",2,ans.choice(rng,interval(lo,hi,"closed"),[
+            interval(lo,hi,"open","At both endpoints the distance equals the limit, so the endpoints are included."),
+            interval(lo,hi,"endpoints","Those are the equal-distance boundaries. Values between them also satisfy at most."),
+            interval(lo-2,hi+2,"closed","The perpendicular distance from Q to the fixed line uses some of the distance allowance.")
+          ]),[
+            "$PH=|"+shifted+"|$: changing $k$ by one changes the line parameter by one third, and the direction vector has length three.",
+            "By Pythagoras, $PQ^2="+min2+"+("+shifted+")^2$. Solve $("+shifted+")^2\\le "+R2+"-"+min2+"="+b*b+"$.",
+            "Therefore $"+lo+"\\le k\\le "+hi+"$, including both endpoints."
+          ])
+        ]};
     } });
 
   // ======================= 4.13 Bayes' theorem =======================

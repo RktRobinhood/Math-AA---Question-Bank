@@ -36,6 +36,15 @@ export default {
     for (let k = 0; k <= n; k++) e += k * Math.exp(lnBinom(n, k) + k * Math.log(p) + (n - k) * Math.log(1 - p));
     return { a: T.approx(e, 1e-6), b: T.approx(n - e, 1e-6) };
   },
+  "t4-expected-occurrences/interpret-a-decimal-expectation/words": (q,T) => {
+    const match=/is \$(0\.[135])\$\. Consider a group of \$(\d+)\$/.exec(q.stem);
+    T.require(Boolean(match),"the chance and group size are given explicitly");
+    const p=Number(match[1]), n=Number(match[2]);
+    let e=0;
+    for(let k=1;k<=n;k++)e+=k*T.binomPmf(n,p,k);
+    T.require(Math.abs(Math.round(e)-e)>0.05,"the expected count is not a whole number");
+    return {a:T.approx(e,1e-6),b:T.option("average")};
+  },
   "t4-conditional-probability/reverse-from-tree/words": (q, T) => {
     const { pD, sens, fp } = q.params;
     T.require([pD, sens, fp].every((p) => p > 0 && p < 1), "probabilities between 0 and 1");
@@ -117,6 +126,8 @@ export default {
   },
   "t4-cumulative-frequency/median-from-graph/graph": (q, T) => {
     const g = cfRead(q, T), s = q.params.sit;
+    const count = q.parts[1];
+    T.require(count.prompt.includes(`at most $${s.xs[s.ic]}$`) && count.working.join(" ").includes("at or below"), "the count includes the stated upper endpoint");
     return { a: g.inv(g.n / 2), b: g.at(s.xs[s.ic]) };
   },
   "t4-cumulative-frequency/iqr-from-graph/graph": (q, T) => {
@@ -126,6 +137,9 @@ export default {
   "t4-cumulative-frequency/cutoff-top/graph": (q, T) => {
     const g = cfRead(q, T), s = q.params.sit, k = Number(/\$(\d+)\$/.exec(q.parts[2].prompt)[1]);
     T.require(s.ia < s.ib && k > 0 && k < g.n / 2, "the interval is not empty and the top group is less than half");
+    const [, interval, cutoff] = q.parts;
+    T.require(interval.prompt.includes(`greater than $${s.xs[s.ia]}$`) && interval.prompt.includes(`no greater than $${s.xs[s.ib]}$`), "the interval excludes its lower endpoint and includes its upper endpoint");
+    T.require(/estimate the .+ cut-off/.test(cutoff.prompt) && cutoff.working.join(" ").includes("at or below"), "the inverse reading estimates the boundary, with the top group above it");
     return { a: g.inv(g.n / 4), b: g.at(s.xs[s.ib]) - g.at(s.xs[s.ia]), c: g.inv(g.n - k) };
   },
   "t4-box-plot/read-median/graph": (q, T) => { const f = boxRead(q.graph, T); return { a: f[2], b: f[3] }; },
@@ -347,9 +361,14 @@ export default {
     return { a: bsum(n, p, a, b, T), b: bsum(n, p, c, n, T), c: T.sum(T.range(0, n), (k) => (k - mean) ** 2 * T.binomPmf(n, p, k)) };
   },
   "t4-normal-properties/empirical-count/words": (q, T) => {
-    const { mu, sig, N } = q.params;
-    // the rule of thumb is checked against the integrated density, within the rule's own accuracy
-    return { a: T.approx(100 * normalBetween(mu, sig, mu - sig, mu + sig, T), 0.5), b: T.approx(100 * normalBetween(mu, sig, mu + 2 * sig, mu + 12 * sig, T), 0.3), c: T.approx(N * normalBetween(mu, sig, mu - 12 * sig, mu - sig, T), 0.004 * N) };
+    const { mu, sig, N, centralK, tailK, countK, sign, countSign } = q.params;
+    const P=(a,b)=>normalBetween(mu,sig,a,b,T), tail=mu+sign*tailK*sig, count=mu+countSign*countK*sig;
+    T.require(sig>0 && [centralK,tailK,countK].every(k=>k===1||k===2), "the stated empirical rule applies");
+    return {
+      a:T.approx(100*P(mu-centralK*sig,mu+centralK*sig),0.5),
+      b:T.approx(100*(sign===1?P(tail,mu+12*sig):P(mu-12*sig,tail)),0.3),
+      c:T.approx(N*P(Math.min(mu,count),Math.max(mu,count)),0.004*N)
+    };
   },
   "t4-normal-properties/mirror-tail/equation": (q, T) => {
     const { mu, a, t } = q.params, b = 2 * mu - a;

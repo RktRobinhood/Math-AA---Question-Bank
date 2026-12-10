@@ -1,0 +1,73 @@
+{
+  "about": "Original plan view and clock comparison for moving along finite rails.",
+  "types": [
+    {
+      "id": "t3-v2-lift-handoff",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Lift handoff: distinguish crossings from meetings",
+      "syllabus": [
+        "3.12",
+        "3.15"
+      ],
+      "skills": [
+        "AHL3.12.position-displacement",
+        "AHL3.12.vector-algebra",
+        "AHL3.15.classify-lines",
+        "AHL3.15.intersection-point"
+      ],
+      "unknowns": [
+        {
+          "id": "read-a-route-endpoint",
+          "asked": "read an endpoint from map and table",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "calculate-a-route-displacement",
+          "asked": "calculate signed components of a displacement",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "check-a-map-crossing-in-space",
+          "asked": "check a map crossing in space",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "schedule-a-handoff-on-crossing-rails",
+          "asked": "set two clocks for the same meeting",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "distinguish-height-and-clock-faults",
+          "asked": "distinguish a height fault from a timing fault",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

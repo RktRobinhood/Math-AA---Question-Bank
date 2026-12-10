@@ -113,6 +113,13 @@
    ],
    "unknowns": [
     {
+     "id": "transport-decomposition-through-affine-input",
+     "asked": "rewrite an existing decomposition under a non-unit affine input, with monic denominators and sorted excluded values",
+     "level": 3,
+     "reps": ["equation"],
+     "skills": ["AHL1.11.distinct-linear-factors", "AHL1.11.cover-up-or-compare"]
+    },
+    {
      "id": "one-constant",
      "asked": "Find one constant of a partial fraction split",
      "level": 1,
@@ -1131,6 +1138,17 @@
      "skills": [
       "AHL2.13.range-rational",
       "AHL2.13.horizontal-asymptote"
+     ]
+    },
+    {
+     "id": "classify-range-through-a-reciprocal-coefficient",
+     "asked": "recover the reciprocal coefficient and determine how the range changes with its sign",
+     "level": 5,
+     "reps": [
+      "equation"
+     ],
+     "skills": [
+      "AHL2.13.range-rational"
      ]
     }
    ],

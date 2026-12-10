@@ -11,12 +11,14 @@ const verifier={
   V.require(start>0&&rate>0&&equal.length===1&&g0*g1<0,"positive tariffs and one integer price agreement between the known inputs");
   return {a:rate,b:start,c:equal[0]};
  },
- "blocked-input-range-gaps/table":({xs,f,miss},V)=>{
-  const counts=new Map();xs.forEach((x,i)=>counts.set(f[i],(counts.get(f[i])||0)+1));
-  for(const i of miss)counts.set(f[i],counts.get(f[i])-1);
-  const retained=[...counts].filter(([,n])=>n>0).map(([y])=>y).sort((a,b)=>a-b);
-  V.require(xs.length===6&&new Set(miss).size===2&&[2,3,4].includes(retained.length),"exactly two valid disabled inputs and no duplicate output counts");
-  return {a:retained.length,b:retained[0]};
+ "blocked-input-range-gaps/table":(_params,V,q)=>{
+  const disabled=[...q.stem.matchAll(/\$x=(\d+)\$/g)].map(m=>Number(m[1]));
+  const rows=q.table.rows.map(row=>row.map(cell=>Number(cell.match(/=(\d+)\$/)[1])));
+  V.require(rows.length===6&&new Set(rows.map(([x])=>x)).size===6,"six distinct displayed inputs");
+  V.require(disabled.length===2&&new Set(disabled).size===2&&disabled.every(x=>rows.some(([input])=>input===x)),"exactly two distinct displayed inputs are disabled");
+  const kept=new Set(rows.filter(([x])=>!disabled.includes(x)).map(([,y])=>y));
+  V.require(kept.size>=2&&kept.size<=4,"the displayed retained range has between two and four outputs");
+  return {a:kept.size,b:Math.min(...kept)};
  },
  "key-features-different-baseline/table":({x,y},V)=>{
   const f=t=>{
@@ -72,5 +74,5 @@ const verifier={
 };
 export default Object.fromEntries(Object.entries(verifier).map(([k,v])=>{
  const [n,rep]=k.split("/");
- return ["w6-fn-"+n+"/reasoning/"+rep,(q,T)=>v(q.params,T)];
+ return ["w6-fn-"+n+"/reasoning/"+rep,(q,T)=>v(q.params,T,q)];
 }));

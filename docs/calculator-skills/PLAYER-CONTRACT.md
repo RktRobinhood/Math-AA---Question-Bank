@@ -11,8 +11,8 @@ move to shared pieces in verified batches without changing their audio or maths.
   A standalone calculator has the same header. A Practice iframe gets only
   the blank handset, with no question data, answers or outer navigation.
   Desktop and mobile navigation draw labels and Beta flags from the same
-  link list in `assets/js/shell.js`. Keep app routes and new lessons on that
-  shell; exam archive detail pages keep their limited navigation profile.
+  link list in `assets/js/shell.js`. Exam archive detail pages use the same
+  navigation, theme and Beta labels without adding any inline study aids.
 - Watch has one video-shaped scene. Clicking or tapping its noninteractive
   surface toggles Play/Pause, with brief feedback in the center of the whole
   scene. Keep one transport below: scrub, Play/Pause (Replay at end), time,
@@ -58,6 +58,6 @@ move to shared pieces in verified batches without changing their audio or maths.
 Check the published catalogue entry, direct Watch and linked Try on a small
 phone, a short laptop, and a roomy desktop. Test change of framing while
 playing, persistence after reload, captions with the densest keys, seek and
-fullscreen, unsolicited focus/keyboard shortcuts, return from an unfinished
-Try, and failure without audio. `node scripts/check-calculator-shell.mjs`
+fullscreen, keyboard scope, return from an unfinished
+Try, and failure without audio. Playback shortcuts apply only while the player has focus; before the student enters it, Space and navigation keys keep their ordinary page behavior. `node scripts/check-calculator-shell.mjs`
 guards banner presence; it does not substitute for a browser review.

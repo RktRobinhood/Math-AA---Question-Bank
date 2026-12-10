@@ -1,0 +1,76 @@
+{
+  "about": "Original current-syllabus AA and AI Standard Level Wave 3 Challenge questions.",
+  "types": [
+    {
+      "id": "t3-wave3-rail-cable-choice",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Choose a cable socket on a rail",
+      "syllabus": [
+        "3.1",
+        "2.1"
+      ],
+      "skills": [
+        "SL3.1.distance-3d",
+        "SL2.1.gradient"
+      ],
+      "unknowns": [
+        {
+          "id": "compare-rail-sockets",
+          "asked": "Choose a cable socket on a rail",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    },
+    {
+      "id": "t1-wave3-withdrawal-two-reserves",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl",
+        "aa-hl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Compare timed withdrawals from two savings plans",
+      "syllabus": [
+        "1.4",
+        "2.10"
+      ],
+      "skills": [
+        "SL1.4.future-value",
+        "SL1.4.find-time",
+        "SL2.10.solve-gdc"
+      ],
+      "unknowns": [
+        {
+          "id": "compare-maximal-withdrawals",
+          "asked": "Compare timed withdrawals from two savings plans",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}

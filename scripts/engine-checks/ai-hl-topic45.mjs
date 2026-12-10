@@ -125,6 +125,16 @@ export default {
     return { a: c.df, b: c.stat, c: T.approx(c.p, 1e-5), d: T.option(decide(c.p, 0.05)) };
   },
   "t4-ai-regression-residuals/ss-res/table": (q) => { const r = ss(q); return { a: r.quad(r.s.xs[r.s.k]), b: r.ssQ }; },
+  "t4-ai-regression-residuals/prediction-boundary/table": (q,T) => {
+    const {xs,ys,x,y}=q.params, mx=mean(xs), my=mean(ys);
+    const slope=sum(xs.map((xi,i)=>(xi-mx)*(ys[i]-my)))/sum(xs.map(xi=>(xi-mx)**2));
+    const intercept=my-slope*mx;
+    const poly=t=>sum(ys.map((yi,i)=>yi*xs.reduce((f,xj,j)=>i===j?f:f*(t-xj)/(xs[i]-xj),1)));
+    const p=slope*x+intercept, r=poly(x);
+    T.require(p>r && Math.abs(y-p)!==Math.abs(y-r),"distinct predictions; test outcome is not on the boundary");
+    return {a:T.option("Q"),b:y-p,c:y-r,d:T.option(Math.abs(y-p)<Math.abs(y-r)?"L":"Q"),e:(p+r)/2,f:T.option("above")};
+  },
+
   "t4-ai-regression-residuals/compare-models/table": (q, T) => {
     const r = ss(q), first = r.s.quadFirst;
     T.require(r.ssQ < r.ssL, "the quadratic model is the better one");
@@ -422,6 +432,19 @@ export default {
   },
   "t5-ai-slope-field/linear-solution/graph": (q, T) => {
     const { p, qq, r, x0, y0 } = q.params, f = (x, y) => p * x - qq * y + r;
+    // Reconstruct each short line from its two domain endpoints. It must pass through
+    // its integer grid center and show the actual gradient, not a capped surrogate.
+    const segments = q.graph.functions;
+    const visited = new Set();
+    T.require(segments.length === 49, "one slope-field segment at each integer point");
+    for (const segment of segments) {
+      const [left, right] = segment.domain, x = Math.round((left + right) / 2);
+      const y = Math.round((T.evalGraph(segment.fn, left) + T.evalGraph(segment.fn, right)) / 2);
+      const gradient = (T.evalGraph(segment.fn, right) - T.evalGraph(segment.fn, left)) / (right - left);
+      T.require(right > left && x >= -3 && x <= 3 && y >= -3 && y <= 3 && !visited.has(x + "," + y), "distinct grid centers remain in the displayed field");
+      T.require(Math.abs(T.evalGraph(segment.fn, x) - y) < 1e-8 && Math.abs(gradient - f(x, y)) < 1e-7, "the segment shows the exact differential-equation gradient");
+      visited.add(x + "," + y);
+    }
     // y = mx + b solves the equation when m = f(x, mx + b) at two values of x: two linear equations for m and b
     const [mm, b] = solve([[1 + qq * 0, qq], [1 + qq * 1, qq]], [p * 0 + r, p * 1 + r]);
     const end = rk4((x, y) => [f(x, y[0])], 0, [b], 2, 4000)[0];
@@ -494,6 +517,17 @@ export default {
   "t5-ai-second-order/euler-system/equation": (q) => {
     const s = q.params.sit, out = euler((t, v) => [v[1], -s.a * v[1] - s.b * v[0] + s.g], 0, [s.x0, s.v0], q.params.h, s.n);
     return { a: out[1][0], b: out[1][1], c: out[s.n][0], d: out[s.n][1] };
+  },
+
+  "t5-ai-second-order/exact-crossing-to-rest/equation": (q, T) => {
+    const { p, m, q: scale } = q.params, x0 = scale * (m - 1), t0 = Math.log(m);
+    // Shoot numerically from two initial velocities and interpolate the equilibrium condition.
+    const system = (t, [x, v]) => [v, -(2*p + 1)*v - p*(p+1)*x];
+    const motion = (t,v0) => rk4(system, 0, [x0,v0], t, 640);
+    const zero = motion(t0,0)[0], one = motion(t0,1)[0], initial = -zero/(one-zero);
+    const at = T.bisect(t => motion(t,initial)[1], t0, 4, 45);
+    T.require(at > t0 && motion(at,initial)[0] < 0 && motion(t0,initial)[1] < 0, "crosses equilibrium before reversing direction");
+    return { a: T.approx(initial,1e-5), b: T.approx(at,1e-6) };
   },
 
   /*NEXTV*/

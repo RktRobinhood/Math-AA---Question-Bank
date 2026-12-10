@@ -2,6 +2,11 @@
   "id": "CT07-three",
   "title": "Solve a 3×3 linear system",
   "intro": "Use linSolve on a TI-Nspire CX II-T.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "cf8302cf984307b44a4748a0cdedf7bf6d4395c6372531e7b080a53baad59731",
+    "scriptSha256": "2107ffbf59a2c8abcbfb63f44b6f0f1c534965b8f38945322c0ba224d02dc93d"
+  },
   "chapters": [
     {
       "id": "open",
@@ -33,7 +38,7 @@
       "chapter": "open",
       "spoken": "In Calculator, open Menu, then Algebra, then Solve System of Linear Equations.",
       "coach": "Menu → 3: Algebra → 2: Solve System of Linear Equations.",
-      "end": 6,
+      "end": 7.26,
       "hold": 5.2,
       "keys": [
         {
@@ -60,7 +65,7 @@
       "chapter": "setup",
       "spoken": "Change the number of equations to three. Tab to Variables and enter x, y, z with commas, then confirm.",
       "coach": "Use three equations. The variable order is x, y, z.",
-      "end": 12.8,
+      "end": 16.093,
       "hold": 11,
       "keys": [
         {
@@ -117,7 +122,7 @@
       "chapter": "first",
       "spoken": "Type x plus y plus z equals six. Press Tab to move to the second equation.",
       "coach": "Row 1: x + y + z = 6.",
-      "end": 18.6,
+      "end": 22.993,
       "hold": 12,
       "keys": [
         {
@@ -174,7 +179,7 @@
       "chapter": "second",
       "spoken": "Type x minus y equals two. Press Tab to move to the third equation.",
       "coach": "Row 2: x − y = 2.",
-      "end": 24.1,
+      "end": 29.2,
       "hold": 9,
       "keys": [
         {
@@ -219,7 +224,7 @@
       "chapter": "third",
       "spoken": "Type z minus y equals one. Now press Enter to solve all three equations at once.",
       "coach": "Row 3: z − y = 1. Enter evaluates the template.",
-      "end": 30.4,
+      "end": 36.463,
       "hold": 8.5,
       "keys": [
         {
@@ -264,7 +269,7 @@
       "chapter": "check",
       "spoken": "Read the answers in the order x, y, z: three, one, two. Check that these values satisfy each original equation.",
       "coach": "Check: 3 + 1 + 2 = 6; 3 − 1 = 2; 2 − 1 = 1.",
-      "end": 38.7,
+      "end": 46.231,
       "hold": 6,
       "keys": []
     }

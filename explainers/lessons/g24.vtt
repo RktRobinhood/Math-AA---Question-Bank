@@ -1,0 +1,93 @@
+WEBVTT
+
+G24-01-1
+00:00:00.000 --> 00:00:03.900
+Open a laptop and look from the end of the hinge. In
+
+G24-01-2
+00:00:03.900 --> 00:00:07.800
+that side-on view, the lid and keyboard give you two lines. That
+
+G24-01-3
+00:00:07.800 --> 00:00:11.700
+is where we can see the angle between their planes.
+
+G24-02-1
+00:00:15.500 --> 00:00:19.075
+Each normal is perpendicular to its trace. Turning both traces through a
+
+G24-02-2
+00:00:19.075 --> 00:00:22.650
+right angle preserves their angle. Either normal can point the other way,
+
+G24-02-3
+00:00:22.650 --> 00:00:26.225
+so use the absolute value of the dot product to get the
+
+G24-02-4
+00:00:26.225 --> 00:00:29.800
+smaller angle.
+
+G24-03-1
+00:00:37.200 --> 00:00:41.425
+Start with z equals zero and y plus z equals three. Slide
+
+G24-03-2
+00:00:41.425 --> 00:00:45.650
+the second plane parallel to itself and its direction stays the same.
+
+G24-03-3
+00:00:45.650 --> 00:00:49.875
+Read the coefficients: the normals are zero, zero, one and zero, one,
+
+G24-03-4
+00:00:49.875 --> 00:00:54.100
+one.
+
+G24-04-1
+00:01:02.200 --> 00:01:06.667
+The dot product is one. The lengths are one and root two.
+
+G24-04-2
+00:01:06.667 --> 00:01:11.133
+Cosine theta is one over root two, so the smaller angle is
+
+G24-04-3
+00:01:11.133 --> 00:01:15.600
+forty-five degrees. Reversing either normal leaves the same result.
+
+G24-05-1
+00:01:19.100 --> 00:01:22.567
+Find the angle between x plus z equals four and x minus
+
+G24-05-2
+00:01:22.567 --> 00:01:26.033
+z equals zero. Choose the normals first. Can you tell the angle
+
+G24-05-3
+00:01:26.033 --> 00:01:29.500
+without a calculator?
+
+G24-07-1
+00:01:53.000 --> 00:01:58.000
+The normals are one, zero, one and one, zero, negative one. Their
+
+G24-07-2
+00:01:58.000 --> 00:02:03.000
+dot product is one minus one, or zero. The normals are perpendicular,
+
+G24-07-3
+00:02:03.000 --> 00:02:08.000
+so the planes meet at ninety degrees.
+
+G24-08-1
+00:02:14.100 --> 00:02:18.500
+For two planes, compare their normals and use cosine. Perpendicular normals give
+
+G24-08-2
+00:02:18.500 --> 00:02:22.900
+ninety degrees. Parallel normals give zero for the angle between the planes’
+
+G24-08-3
+00:02:22.900 --> 00:02:27.300
+orientations, even when the planes do not meet.

@@ -1,0 +1,71 @@
+{
+  "about": "Visual Practice V11: original crafting recipes and report consistency.",
+  "types": [
+    {
+      "id": "t1-v11-crafting-scoreboard-audit",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Crafting scoreboard: inventory audit",
+      "syllabus": [
+        "1.16"
+      ],
+      "skills": [
+        "AHL1.16.set-up-system",
+        "AHL1.16.row-reduction",
+        "AHL1.16.solve-unique"
+      ],
+      "unknowns": [
+        {
+          "id": "read-a-scoring-equation",
+          "asked": "Translate a recipe into an equation",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "eliminate-from-two-score-reports",
+          "asked": "Eliminate two shared variables",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "solve-the-three-score-reports",
+          "asked": "Solve a three-variable scoring system",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "audit-a-reported-total",
+          "asked": "Check whether a report gives allowed piece values",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-possible-scoreboard-corrections",
+          "asked": "Check several corrections subject to independent piece limits",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

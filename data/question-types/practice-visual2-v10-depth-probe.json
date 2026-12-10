@@ -1,0 +1,78 @@
+{
+  "about": "Original AA HL finite plane and measurement identification.",
+  "types": [
+    {
+      "id": "t3-v2-depth-probe",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Depth Probe: identify a triangular plane",
+      "syllabus": [
+        "3.17"
+      ],
+      "skills": [
+        "AHL3.17.plane-equation",
+        "AHL3.17.point-in-plane"
+      ],
+      "unknowns": [
+        {
+          "id": "depth-substitute-height",
+          "asked": "find a height from the plane equation",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "depth-plane-normal-ratio",
+          "asked": "find a coefficient of the plane equation",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "depth-infer-corner",
+          "asked": "recover a corner height",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "depth-face-versus-plane",
+          "asked": "test the limits of the face",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "depth-calibration",
+          "asked": "recover tilt despite calibration error",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "depth-which-reading",
+          "asked": "decide which readings actually identify the surface",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

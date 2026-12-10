@@ -1,0 +1,20 @@
+.recurring-handset {width:100%; min-width:0}
+.recurring-lcd {box-sizing:border-box; padding:.5em; color:#14202c; background:#edf2eb; min-height:100%; font:600 clamp(.55rem,1.6vw,.82rem)/1.2 system-ui,sans-serif}
+.recurring-lcd :is(p,small) {margin:.18em 0}
+.recurring-fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; margin:.25em 0}
+.recurring-lcd button {box-sizing:border-box; text-align:left; padding:.16em .35em; font:inherit; color:inherit; background:#f7faf6; border:1px solid transparent; border-radius:2px; white-space:nowrap}
+.recurring-lcd button.is-active,.recurring-lcd button:focus-visible {border-color:#275a90;background:#d9eaff}
+.recurring-lcd button:disabled {opacity:1}
+.recurring-try {width:min(100%,38rem); margin:0 auto; padding-inline:clamp(.25rem,2vw,1rem)}
+.recurring-try > p:first-child {line-height:1.45}
+
+/* Room for the solver values and the common Watch caption rail in this route.
+   The caption anchor stays part of the shared stage, directly above transport. */
+[data-calculator-watch] .lw-stage[data-mode="watch"] > .lw-caption-anchor {
+  block-size: 4.5rem;
+}
+@media (max-width: 430px) {
+  [data-calculator-watch] .lw-stage[data-mode="watch"] > .lw-caption-anchor {
+    block-size: 6rem;
+  }
+}

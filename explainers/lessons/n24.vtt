@@ -1,0 +1,117 @@
+WEBVTT
+
+N24-01-1
+00:00:00.000 --> 00:00:03.475
+This graph shows one crossing. But the screen only runs from zero
+
+N24-01-2
+00:00:03.475 --> 00:00:06.950
+point five to one point five. Can we say the cubic has
+
+N24-01-3
+00:00:06.950 --> 00:00:10.425
+just one real root, or can we only say we see one
+
+N24-01-4
+00:00:10.425 --> 00:00:13.900
+in this window?
+
+N24-02-1
+00:00:22.500 --> 00:00:26.375
+A cubic has at most three distinct real roots. To find all
+
+N24-02-2
+00:00:26.375 --> 00:00:30.250
+of them, start with zero on one side and read the coefficients
+
+N24-02-3
+00:00:30.250 --> 00:00:34.125
+from the cubic term down to the constant. Keep a slot for
+
+N24-02-4
+00:00:34.125 --> 00:00:38.000
+every power, even if its coefficient is zero.
+
+N24-03-1
+00:00:46.400 --> 00:00:51.840
+On the non-CAS calculator, use Menu, three for Algebra, three for Polynomial
+
+N24-03-2
+00:00:51.840 --> 00:00:57.280
+Tools, and one for Find Roots. Choose degree three and real roots.
+
+N24-03-3
+00:00:57.280 --> 00:01:02.720
+Enter one, negative six, eleven and negative six in descending order. Confirm
+
+N24-03-4
+00:01:02.720 --> 00:01:08.160
+and solve. If you graph instead, find each zero in its own
+
+N24-03-5
+00:01:08.160 --> 00:01:13.600
+bracket. Write the equation and all the solutions, not just a screenshot.
+
+N24-04-1
+00:01:17.100 --> 00:01:21.575
+The roots are one, two, and three. Check by substitution or factorization:
+
+N24-04-2
+00:01:21.575 --> 00:01:26.050
+x minus one, x minus two, times x minus three. If your
+
+N24-04-3
+00:01:26.050 --> 00:01:30.525
+graph only showed one root, check the window. A root outside the
+
+N24-04-4
+00:01:30.525 --> 00:01:35.000
+part of the graph you can see is still a root.
+
+N24-05-1
+00:01:45.600 --> 00:01:50.367
+Now solve two x cubed equals eighteen x. First move everything to
+
+N24-05-2
+00:01:50.367 --> 00:01:55.133
+one side. Which four coefficients go into the calculator, and which root
+
+N24-05-3
+00:01:55.133 --> 00:01:59.900
+would you miss if you simply divided both sides by x?
+
+N24-07-1
+00:02:41.400 --> 00:02:45.960
+The standard form is two x cubed minus eighteen x equals zero.
+
+N24-07-2
+00:02:45.960 --> 00:02:50.520
+The four entries are two, zero, negative eighteen, zero. By hand, factor
+
+N24-07-3
+00:02:50.520 --> 00:02:55.080
+out two x. The other factor is x squared minus nine. Zero
+
+N24-07-4
+00:02:55.080 --> 00:02:59.640
+makes the first factor zero; negative three and three make the other
+
+N24-07-5
+00:02:59.640 --> 00:03:04.200
+factor zero.
+
+N24-08-1
+00:03:07.800 --> 00:03:11.400
+A graph window can hide a root. A missing power still needs
+
+N24-08-2
+00:03:11.400 --> 00:03:15.000
+a zero entry. Check every answer in the original equation, and never
+
+N24-08-3
+00:03:15.000 --> 00:03:18.600
+divide by an expression that could be zero without checking that case
+
+N24-08-4
+00:03:18.600 --> 00:03:22.200
+separately.

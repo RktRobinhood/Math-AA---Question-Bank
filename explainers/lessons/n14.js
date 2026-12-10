@@ -1,0 +1,32 @@
+window.QB_EXPLAINERS.lessons.N14={
+ title:'Generalized binomial expansion',duration: 220.1,board:'pen',
+ audio: {status:'ready', clipDirectory:'audio/n14/', clips:{'N14-01':'N14-01.mp3','N14-02':'N14-02.mp3','N14-03':'N14-03.mp3','N14-04':'N14-04.mp3','N14-05':'N14-05.mp3','N14-07':'N14-07.mp3','N14-08':'N14-08.mp3'}},
+ beats:[
+  {id:'N14-01',at:0,voiceEnd:15.4,name:'What if it never ends?',heading:'Some expansions keep going.',mark:'HOOK',
+   visual:'finite-infinite-coefficients',diagramEnd:21,write:[[2.5,4.8],[7.3,8]],lines:[['m','(1+u)^3'],['m','(1+u)^{-1/2}']],
+   spoken:'With a power of three, the expansion ends after the cubic term. What if the power is negative a half? There is no last term. But you can still write the first few terms, as long as the expression added to one is small enough.'},
+  {id:'N14-02',at:24.5,voiceEnd:46.9,name:'Build the coefficients',heading:'Start the bracket with one.',mark:'METHOD',
+   write:[[2.5,7.2],[9.7,6],[15.7,5]],
+   lines:[['m','(1+u)^p=1+pu+\\frac{p(p-1)}{2!}u^2'],['m','\\phantom{(1+u)^p=}+\\frac{p(p-1)(p-2)}{3!}u^3+\\cdots'],['m','\\lvert u\\rvert<1']],
+   spoken:'Start with one, then p times u. For u squared, multiply p by p minus one and divide by two factorial. Each new coefficient picks up one more factor in the numerator and one more in the factorial. The rule here is the absolute value of u less than one: u is the whole expression after the one.'},
+  {id:'N14-03',at:50.4,voiceEnd:73.6,name:'Factor first',heading:'Get the constant outside.',mark:'WORKED EXAMPLE',
+   write:[[5.4,6.6],[12,11]],lines:[['m','\\frac1{\\sqrt{4-x}}=(4-x)^{-1/2}'],['m','=\\frac12\\left(1-\\frac x4\\right)^{-1/2}']],
+   spoken:'Expand one over the square root of four minus x, up to x squared. Rewrite the reciprocal square root as a power of negative a half. Factor out four inside the bracket. Four to the power negative a half is one half, so keep that factor outside. Now p is negative a half, and u is negative x over four.'},
+  {id:'N14-04',at:77.1,voiceEnd:106.5,name:'Expand and state validity',heading:'Multiply every term by a half.',mark:'WORKED EXAMPLE',
+   write:[[2.5,10],[20,7.2],[27.2,7]],
+   lines:[['m','\\frac12\\left(1+\\frac x8+\\frac{3x^2}{128}+\\cdots\\right)'],['m','=\\frac12+\\frac{x}{16}+\\frac{3x^2}{256}+\\cdots'],['m','\\lvert -x/4\\rvert<1\\;\\Rightarrow\\;-4<x<4']],
+   spoken:'The two negatives in the linear term cancel, giving x over eight inside. The quadratic factor is negative a half times negative three halves, divided by two factorial. Multiply by x squared over sixteen to get three x squared over one hundred twenty-eight inside. Multiply every term by the outer half. The condition is absolute x over four less than one, not absolute x less than one.'},
+  {id:'N14-05',at:114.8,voiceEnd:128.1,name:'Your turn',heading:'Expand through the cubic term.',mark:'YOUR TURN',
+   write:[[2.5,9]],lines:[['m','\\frac1{1+2x}=(1+2x)^{-1}']],
+   spoken:'Now expand the reciprocal of one plus two x, through the term in x cubed. State the interval of validity. Before you write any coefficients, say out loud what plays the role of u.'},
+  {id:'N14-06',at:131.6,voiceEnd:131.6,name:'Think',heading:'What is inside the bracket?',mark:'PAUSE & SOLVE',
+   write:[[0,1]],lines:[['m','(1+2x)^{-1}']],hint:'Use p = −1 and u = 2x. Apply the validity test to 2x.',challenge:true,spoken:''},
+  {id:'N14-07',at:171.6,voiceEnd:199.4,name:'Reveal and check',heading:'The lower powers cancel.',mark:'SOLUTION',
+   visual:'binomial-validity-interval',diagramEnd:32,write:[[2.5,10.5],[13,4.9],[17.9,10]],
+   lines:[['m','1-2x+4x^2-8x^3+\\cdots'],['m','\\lvert2x\\rvert<1\\;\\Rightarrow\\;-\\frac12<x<\\frac12'],['m','(1+2x)(1-2x+4x^2-8x^3)=1-16x^4']],
+   spoken:'For p equals negative one, the coefficients alternate. Replace u by two x each time. That gives one minus two x plus four x squared minus eight x cubed. Validity requires the absolute value of two x to be less than one. As a check, multiply your four terms by one plus two x: everything through the cubic term cancels, leaving one minus sixteen x to the fourth.'},
+  {id:'N14-08',at:207.1,voiceEnd:216.2,name:'Takeaway',heading:'Normalize. Expand. Check.',mark:'KEEP THIS',
+   write:[[2.5,7]],lines:[['m','\\lvert u\\rvert<1']],
+   spoken:'Get the constant outside. Identify p and the whole u. Then translate the condition on u back into a condition on x.'}
+ ]
+};

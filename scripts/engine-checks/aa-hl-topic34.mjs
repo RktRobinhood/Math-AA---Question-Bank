@@ -273,6 +273,21 @@ export default {
     if (q.level === 4) out.c = T.approx(T.extremum((t) => len(sub(add(A, mul(t, u)), C)), -30, 30, "min", 6000).value, 1e-6);
     return out;
   },
+  "t3-ahl-vector-product/area-to-oriented-coordinate/equation": (q, T) => {
+    const { A, B, C, areaNumerator } = q.params;
+    const base = sub(B, A), flat = sub([C[0], C[1], A[2]], A);
+    const base2 = dot(base, base);
+    T.require(base2 > 0 && base[2] === 0 && base[1] !== 0, "nonzero horizontal base with a nonzero y component");
+    // Height from C to the line AB splits into perpendicular horizontal and vertical legs.
+    const horizontal = sub(flat, mul(dot(flat, base) / base2, base));
+    const vertical2 = areaNumerator ** 2 / base2 - dot(horizontal, horizontal);
+    const vertical = Math.sqrt(vertical2), bigger = A[2] + Math.round(vertical), smaller = A[2] - Math.round(vertical);
+    T.require(vertical2 > 0 && Math.abs(vertical - Math.round(vertical)) < 1e-8, "two distinct whole-number heights");
+    const orientation = h => cross(base, sub([C[0], C[1], h], A))[0];
+    const valid = [bigger, smaller].filter(h => orientation(h) > 0);
+    T.require(valid.length === 1, "the positive x-component selects exactly one height");
+    return { a: cross(base, flat)[2], b: bigger, c: valid[0] };
+  },
   "t3-ahl-vector-product/exact-area-normal/equation": (q, T) => {
     const { A, B, C, vz } = q.params, u = sub(B, A), w = sub(C, A), hits = [];
     // the vector (p, q, vz) perpendicular to both: search whole numbers
@@ -337,6 +352,19 @@ export default {
     const { n1, n2 } = q.params, th = angleDeg(n1, n2);
     return { a: (dot(add(n1, n2), add(n1, n2)) - dot(sub(n1, n2), sub(n1, n2))) / 4, b: Math.min(th, 180 - th) };
   },
+  "t3-ahl-line-plane/direction-change/equation": (q, T) => {
+    const { a, n, tail, D, comparisonQ } = q.params;
+    const resides = (x) => dot(x, n) - D;
+    const direction = (k) => [k, ...tail];
+    const parallel = T.bisect((k) => resides(add(a, direction(k))) - resides(a), -8, 8);
+    T.require(!zero(direction(parallel)) && Math.abs(resides(a)) > 0, "the parallel line is genuinely disjoint");
+    const other = direction(comparisonQ);
+    T.require(Math.abs(dot(other, n)) > 0, "the changed line has one intersection");
+    const intersection = T.bisect((u) => resides(add(a, mul(u, other))), -10, 10);
+    const angle = linePlaneAngle(other, n);
+    T.require(Math.abs(resides(add(a, mul(intersection, other)))) < 1e-7, "substitute intersection back into the plane");
+    return { a: Math.round(parallel), b: T.optionWhere(q, "b", (x) => x === "disjoint"), c: intersection, d: angle };
+  },
   "t3-ahl-line-plane/line-plane-chain/equation": (q, T) => {
     const { a, d, n, D } = q.params, lam = T.bisect((l) => dot(n, add(a, mul(l, d))) - D, -500, 500), phi = linePlaneAngle(d, n);
     // distance from A to the plane: along the line to the meeting point, then the component perpendicular to the plane
@@ -351,6 +379,20 @@ export default {
     const on = (p) => Math.abs(dot(n3(k), p) - d3) < 1e-6;
     T.require(on(p0) === on(p1), "the third plane contains the whole line or none of it");
     return { a: k, b: T.option(on(p0) ? "line" : "none") };
+  },
+
+
+  "t3-ahl-line-plane/distance-bounded-three-planes/equation": (q, T) => {
+    const {normals:[A,B,C],rhs:[h,i],Q,R2}=q.params;
+    const den=det3(A,B,C), crossAB=cross(A,B);
+    T.require(Math.abs(den)>1e-9, "a unique common point for every k");
+    const P=k=>mul(1/den,add(add(mul(h,cross(B,C)),mul(i,cross(C,A))),mul(k,crossAB)));
+    const zero=P(0),d=sub(P(1),zero);
+    const k=dot(sub(Q,zero),d)/dot(d,d), min=len(sub(P(k),Q));
+    T.require(min*min<R2&&Math.abs(dot(sub(P(k),Q),d))<1e-8,"interior minimum is perpendicular to the line");
+    const span=Math.sqrt((R2-min*min)/dot(d,d));
+    for(const delta of [-span,span])T.require(Math.abs(len(sub(P(k+delta),Q))**2-R2)<1e-8&&len(sub(P(k+delta*1.1),Q))**2>R2,"closed endpoint and exterior point");
+    return {a:T.optionWhere(q,"a",v=>len(sub(v.origin,zero))<1e-8&&len(sub(v.slope,d))<1e-8),b:k,c:min,d:T.optionWhere(q,"d",v=>v.mode==="closed"&&Math.abs(v.lo-k+span)<1e-8&&Math.abs(v.hi-k-span)<1e-8)};
   },
 
   // ======================= 4.13 =======================

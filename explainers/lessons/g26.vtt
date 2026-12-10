@@ -1,0 +1,105 @@
+WEBVTT
+
+G26-01-1
+00:00:00.000 --> 00:00:04.133
+Two sheets of card meet along a seam. A third sheet can
+
+G26-01-2
+00:00:04.133 --> 00:00:08.267
+cut that seam at one point, lie along the whole seam, or
+
+G26-01-3
+00:00:08.267 --> 00:00:12.400
+miss it. Start with the seam, not three equations at once.
+
+G26-02-1
+00:00:16.500 --> 00:00:19.925
+Here are the same two planes we met last time. Their intersection
+
+G26-02-2
+00:00:19.925 --> 00:00:23.350
+is this line. Every value of t gives a point in both
+
+G26-02-3
+00:00:23.350 --> 00:00:26.775
+planes already. So now only the third equation has anything left to
+
+G26-02-4
+00:00:26.775 --> 00:00:30.200
+check.
+
+G26-03-1
+00:00:33.900 --> 00:00:39.167
+Let the third plane be y equals three. On the seam, y
+
+G26-03-2
+00:00:39.167 --> 00:00:44.433
+is two plus t. Only t equals one works. That gives two,
+
+G26-03-3
+00:00:44.433 --> 00:00:49.700
+three, zero. The third plane cuts the seam at that one point.
+
+G26-04-1
+00:00:53.600 --> 00:00:57.550
+Now use three x plus y plus two z equals nine. The
+
+G26-04-2
+00:00:57.550 --> 00:01:01.500
+t terms cancel and both sides are nine. Not just one point
+
+G26-04-3
+00:01:01.500 --> 00:01:05.450
+works. Every point on the seam is in the third plane, so
+
+G26-04-4
+00:01:05.450 --> 00:01:09.400
+the common intersection is a line.
+
+G26-05-1
+00:01:12.900 --> 00:01:16.350
+Change only the right side to sixteen. The seam still gives nine,
+
+G26-05-2
+00:01:16.350 --> 00:01:19.800
+so no value of t works. The sheets can still meet in
+
+G26-05-3
+00:01:19.800 --> 00:01:23.250
+pairs. What they don’t have is a point belonging to all three
+
+G26-05-4
+00:01:23.250 --> 00:01:26.700
+at once.
+
+G26-07-1
+00:01:54.200 --> 00:01:58.675
+Subtract the first two equations to get y equals two, then x
+
+G26-07-2
+00:01:58.675 --> 00:02:03.150
+plus z equals three. Compared with two x plus z equals four,
+
+G26-07-3
+00:02:03.150 --> 00:02:07.625
+the extra x must be one. So z is two. Check one,
+
+G26-07-4
+00:02:07.625 --> 00:02:12.100
+two, two in all three equations.
+
+G26-08-1
+00:02:16.600 --> 00:02:20.625
+Start with any pair that has a shared line. The third equation
+
+G26-08-2
+00:02:20.625 --> 00:02:24.650
+gives one, every, or no value of t. If all the planes
+
+G26-08-3
+00:02:24.650 --> 00:02:28.675
+are parallel in direction, compare their equations instead. Either they are all
+
+G26-08-4
+00:02:28.675 --> 00:02:32.700
+the same plane, or there is no common point.

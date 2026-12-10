@@ -1,0 +1,73 @@
+{
+  "about": "Original unit-circle reading and double-angle family.",
+  "types": [
+    {
+      "id": "t3-v2-twin-dial",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Twin dial: signed and unsigned heights",
+      "syllabus": [
+        "3.6",
+        "3.5"
+      ],
+      "skills": [
+        "SL3.6.double-angle-values",
+        "SL3.6.simplify",
+        "SL3.5.unit-circle",
+        "SL3.5.exact-special"
+      ],
+      "unknowns": [
+        {
+          "id": "read-a-pointer-sign",
+          "asked": "read a signed height",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-the-faster-reading-exactly",
+          "asked": "calculate the doubled height",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-mirrored-dial-positions",
+          "asked": "compare mirrored positions",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-the-nonzero-signed-match",
+          "asked": "recover a nonzero signed match",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "classify-distance-matches-with-side-rule",
+          "asked": "which distance matches count?",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

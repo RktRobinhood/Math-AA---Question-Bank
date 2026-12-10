@@ -1,0 +1,108 @@
+/* Practice uses the Questions shell and syllabus tree without its Boolean operators. */
+.practice-work.prac{width:100%;max-width:min(900px,100%);min-width:0;margin-inline:auto;padding-inline:var(--s4)}
+.practice-work .page-head{gap:var(--s2) var(--s3);margin-bottom:0}
+.practice-welcome{text-align:center;padding-block:clamp(28px,8vh,72px)}
+.practice-welcome .practice-start{justify-self:center;width:min(100%,320px);margin-inline:auto;min-height:44px;white-space:normal;margin-top:var(--s2)}
+.practice-filter-trigger,.practice-drawer-close,.practice-filter-done,.practice-drawer-message{display:none}
+.practice-filter-status{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk);color:var(--muted);font-size:var(--fs-sm)}
+.practice-filter-body{display:contents}
+.practice-side .side-fixed{gap:var(--s2)}
+.practice-side .side-fixed .syl-head em{margin-inline-start:auto}
+.practice-side .side-fixed input[type=search]{width:100%;min-width:0}
+.practice-side .mode-pick{display:flex;align-items:center;gap:var(--s2)}
+.practice-side .mode-pick select{min-width:0;flex:1}
+.practice-side{--practice-check-width:38px;--practice-rail-inset:4px;--practice-sub-indent:calc(var(--s3) + 10px)}
+.practice-side .scope-topic>summary{display:grid;grid-template-columns:10px auto minmax(0,1fr) auto var(--practice-check-width);
+ padding:0 var(--practice-rail-inset) 0 var(--s3);gap:var(--s2);min-height:44px}
+.practice-side .scope-topic>summary::before{width:6px;height:6px;margin:0;border-width:1.5px}
+.practice-side .scope-topic>summary .tn{font-weight:700;line-height:1.2}
+.practice-side .scope-topic>summary .n{white-space:nowrap}
+.practice-side .scope-topic>summary:hover,.practice-side .scope-row:not(.off) .scope-main:hover{background:var(--accent-soft)}
+.practice-side .scope-row{display:block;padding:0;cursor:default;box-shadow:inset 3px 0 transparent}
+.practice-side .scope-row.on{box-shadow:inset 3px 0 var(--accent)}
+.practice-side .scope-main{display:grid;grid-template-columns:auto minmax(0,1fr) var(--practice-check-width);gap:6px;
+ min-height:44px;padding-inline:var(--practice-sub-indent) var(--practice-rail-inset)}
+.practice-side .scope-main .t{font-weight:640;font-size:var(--fs-sm);line-height:1.23;overflow:visible}
+.practice-side .scope-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px var(--s2);
+ padding:0 calc(var(--practice-rail-inset) + var(--practice-check-width) + 6px) var(--s2) var(--practice-sub-indent)}
+.practice-side .scope-meta .lv{text-align:start;white-space:normal;max-width:none}
+.practice-side .scope-exp{margin:0;min-height:30px}
+.practice-side .scope-types{padding:0 var(--practice-rail-inset) var(--s2) calc(var(--practice-sub-indent) + var(--s3))}
+.practice-side .type-row{display:grid;grid-template-columns:minmax(0,1fr) var(--practice-check-width);gap:6px;padding-block:0;min-height:44px}
+.practice-side .type-row[hidden]{display:none}
+.practice-side .type-info{display:grid;gap:2px;padding-block:var(--s2)}
+.practice-side .type-info .lv{padding:0;white-space:normal}
+.practice-side .type-note{padding-inline-end:var(--practice-check-width)}
+.practice-side .scope-check{display:grid;place-items:center;min-height:38px;cursor:pointer}
+.practice-side .scope-check:focus-within{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+.practice-side .scope-check input[type=checkbox]{appearance:auto;width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+.practice-side .scope-check:has(input:disabled),.practice-side .scope-check input:disabled{cursor:default}
+.practice-side .scope-note{padding-top:var(--s3)}
+.practice-picked-tools{display:flex;gap:var(--s3);align-items:center;min-height:0}
+.practice-picked-tools:has(>[hidden]):not(:has(>:not([hidden]))){display:none}
+.practice-side .scope-picked{padding:0;border:0;max-height:76px;overflow:auto;overscroll-behavior:contain}
+.practice-side .scope-picked [aria-label^="Remove"]{min-height:25px;min-width:22px}
+.practice-side-foot{flex:none;border-top:1px solid var(--line);padding:var(--s3) var(--s4);display:grid;gap:var(--s2)}
+.practice-side-foot p{font-size:var(--fs-sm);margin:0}
+.practice-filter-dialog:not([open]),.practice-repeat-row>[hidden]{display:none}
+
+@media (min-width:861px){
+ .practice-side-foot-idle{display:none}
+ /* Expose the sidebar and work area as grid siblings of the existing tool docks.
+    The tools keep their modal/dock and state logic; only the available room changes. */
+ #app.practice-with-sidebar{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);width:100%;gap:0;align-items:start}
+ #app.practice-with-sidebar>.practice-content,
+ #app.practice-with-sidebar .practice-shell{display:contents}
+ #app.practice-with-sidebar .practice-side{grid-column:1;grid-row:1}
+ #app.practice-with-sidebar .practice-work{grid-column:2;grid-row:1}
+}
+@media (min-width:900px){
+ #app.practice-with-sidebar.with-practice-calc[data-practice-calc-mode=dock]{
+  --side-w:clamp(240px,27vw,330px);
+  --calc-width-budget:calc(100vw - var(--side-w) - 390px);
+  width:100%;grid-template-columns:var(--side-w) minmax(0,1fr) minmax(0,var(--calc-frame-w));gap:0
+ }
+ #app.practice-with-sidebar>.practice-calc-panel[open][data-mode=dock]{grid-column:3}
+}
+@media (min-width:1200px){
+ #app.practice-with-sidebar.with-practice-formulas:not(:has(.practice-formula-panel:modal)){
+  --formula-rail:clamp(185px,15vw,240px);
+  width:100%;padding:0;grid-template-columns:var(--side-w) var(--formula-rail) minmax(0,1fr);gap:0
+ }
+ #app.practice-with-sidebar.with-practice-formulas:not(:has(.practice-formula-panel:modal)) .practice-work{grid-column:3}
+ #app.practice-with-sidebar>.practice-formula-panel[open]:not(:modal){grid-column:2;margin-inline:10px 0;width:calc(100% - 10px)}
+ #app.practice-with-sidebar.with-practice-formulas.with-practice-calc[data-practice-calc-mode=dock]:not(:has(.practice-formula-panel:modal)){
+  --calc-width-budget:calc(100vw - var(--side-w) - var(--formula-rail) - 390px);
+  grid-template-columns:var(--side-w) var(--formula-rail) minmax(0,1fr) minmax(0,var(--calc-frame-w))
+ }
+ #app.practice-with-sidebar.with-practice-formulas:has(.practice-calc-panel[open][data-mode=dock]):not(:has(.practice-formula-panel:modal))>.practice-calc-panel{grid-column:4}
+}
+@media (max-width:860px){
+ .practice-work.prac{padding-inline:var(--s3)}
+ .practice-side{--practice-check-width:44px}
+ .practice-side .scope-check{min-height:44px}
+ .practice-filter-trigger,.practice-drawer-close{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+ .practice-filter-trigger{margin-inline-start:auto;border-radius:var(--r-pill)}
+ .practice-drawer-close{font-size:24px;width:44px}
+ .practice-filter-done{display:block;width:100%;min-height:44px}
+ .practice-drawer-message:not([hidden]){display:block;color:var(--accent)}
+ .practice-work .prac-tabs{overflow-x:auto;white-space:nowrap}
+ .practice-shell>.practice-side{display:none}
+ .practice-filter-dialog:modal{box-sizing:border-box;inset:auto 0 0;width:100%;max-width:none;height:min(82dvh,720px);max-height:none;margin:0;padding:0;
+  border:1px solid var(--line);border-bottom:0;border-radius:var(--r-lg) var(--r-lg) 0 0;background:var(--surface);color:var(--ink)}
+ .practice-filter-dialog::backdrop{background:var(--scrim)}
+ .practice-filter-dialog .practice-side{
+  position:static;transform:none;visibility:visible;inset:auto;height:100%;border:0;border-radius:0;
+ }
+ .practice-filter-dialog .side-fixed::before{display:none}
+ .practice-filter-dialog .practice-side-foot{padding-bottom:calc(var(--s3) + env(safe-area-inset-bottom,0px))}
+ .practice-filter-dialog .scope-row{min-height:44px}
+ .practice-filter-dialog .scope-row .scope-exp{min-height:40px}
+ html:has(.practice-filter-dialog:modal){overflow:hidden;overscroll-behavior:none}
+}
+@media (max-width:860px) and (max-height:460px){
+ /* The bulk-selection summary must not squeeze the tree out of a short drawer. */
+ .practice-filter-dialog:modal{height:min(94dvh,720px)}
+ .practice-filter-dialog .practice-filter-body{display:block;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ .practice-filter-dialog .practice-filter-tree{overflow:visible}
+}

@@ -1,0 +1,97 @@
+WEBVTT
+
+G21-01-1
+00:00:00.000 --> 00:00:03.575
+A buoy bobs past a marker, then comes back down past it.
+
+G21-01-2
+00:00:03.575 --> 00:00:07.150
+It has reached the same height twice already. If you ask a
+
+G21-01-3
+00:00:07.150 --> 00:00:10.725
+calculator for one intersection and stop, you can get a correct time
+
+G21-01-4
+00:00:10.725 --> 00:00:14.300
+and still miss most of the answer.
+
+G21-02-1
+00:00:19.500 --> 00:00:23.475
+The model runs for eight seconds. Graph the height and a horizontal
+
+G21-02-2
+00:00:23.475 --> 00:00:27.450
+line at fourteen. Set radians because the model uses sine of t
+
+G21-02-3
+00:00:27.450 --> 00:00:31.425
+in radians. A height window of seven to seventeen lets us see
+
+G21-02-4
+00:00:31.425 --> 00:00:35.400
+the full wave and the line.
+
+G21-03-1
+00:00:38.900 --> 00:00:43.933
+The window is already set from zero to eight. Enter twelve plus
+
+G21-03-2
+00:00:43.933 --> 00:00:48.967
+four sine x, then use Tab to enter fourteen as the second
+
+G21-03-3
+00:00:48.967 --> 00:00:54.000
+function. Open Menu, Analyze Graph, Intersection. Bracket the first crossing between zero
+
+G21-03-4
+00:00:54.000 --> 00:00:59.033
+and one. Repeat between two and three, then between six and seven.
+
+G21-03-5
+00:00:59.033 --> 00:01:04.067
+Read the x coordinate each time: about zero point five two four,
+
+G21-03-6
+00:01:04.067 --> 00:01:09.100
+two point six two, and six point eight one seconds.
+
+G21-04-1
+00:01:12.600 --> 00:01:17.000
+Try a different height model. Find every time between zero and eleven
+
+G21-04-2
+00:01:17.000 --> 00:01:21.400
+seconds when three plus two cosine t equals four. Use a window
+
+G21-04-3
+00:01:21.400 --> 00:01:25.800
+that shows the model and the target, and check the whole interval.
+
+G21-06-1
+00:02:09.500 --> 00:02:13.975
+The two graphs cross at about one point zero five, five point
+
+G21-06-2
+00:02:13.975 --> 00:02:18.450
+two four, and seven point three three seconds. The next crossing is
+
+G21-06-3
+00:02:18.450 --> 00:02:22.925
+around eleven point five two, outside our interval. The calculator practice uses
+
+G21-06-4
+00:02:22.925 --> 00:02:27.400
+the same equation rearranged as cosine t equals one half.
+
+G21-07-1
+00:02:30.900 --> 00:02:35.533
+Read the interval first. Use a graph window that shows the whole
+
+G21-07-2
+00:02:35.533 --> 00:02:40.167
+interval and both curves. Run Intersection once for each crossing, and report
+
+G21-07-3
+00:02:40.167 --> 00:02:44.800
+only the time coordinates inside the allowed interval.

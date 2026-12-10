@@ -307,6 +307,108 @@
         P("Use the inverse of the matrix to find the value of $x$.", 2, ans.int(x), [`$${B("A")}^{-1} = \\dfrac{1}{${D}}${mat(adj)}$`, `$${col("x", "y")} = ${B("A")}^{-1}${col(b[0], b[1])} = \\dfrac{1}{${D}}${col(t[0], t[1])}$`, `$x = \\dfrac{${t[0]}}{${D}} = ${x}$`]),
         P("Find the value of $y$.", 2, ans.int(y), [`From the second row, $y = \\dfrac{1}{${D}}\\left(${br(adj[1][0])}${br(b[0])} + ${br(adj[1][1])}${br(b[1])}\\right)$`, `$y = \\dfrac{${t[1]}}{${D}} = ${y}$`])] };
     } });
+  // R13-A: both inverse products are defined; only right multiplication solves XA=B.
+  reg({ ...MA, unknown: "right-inverse-and-multiply-back", levels: [4],
+    skills: ["AI-AHL1.14.solve-with-inverse", "AI-AHL1.14.inverse", "AI-AHL1.14.multiply"],
+    title: "Solve a matrix equation without reversing the multiplication order",
+    build({ rng }) {
+      let A, C, D, adj, Xn, Yn, YnA, cells;
+      do {
+        A = rm2(rng, -4, 5);
+        C = rm2(rng, -8, 8);
+        D = det2(A);
+        adj = [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]];
+        Xn = mul2(C, adj);
+        Yn = mul2(adj, C);
+        YnA = mul2(Yn, A);
+        cells = [[0, 0], [0, 1], [1, 0], [1, 1]].filter(([i, j]) => YnA[i][j] !== C[i][j] * D &&
+          Xn[i].some(v => Math.abs(v / D - Number((v / D).toPrecision(2))) > 1e-8));
+      } while (D < 3 || D > 25 || det2(C) === 0 || zeros(A) > 1 || A[0][1] === 0 || A[1][0] === 0 || !cells.length);
+      const [i, j] = rng.pick(cells), pos = `row $${i + 1}$ and column $${j + 1}$`;
+      const a = B("A"), b = B("B"), x = B("X"), y = B("Y"), inv = `${a}^{-1}`;
+      const product = (m, n) => `${B(m)}${B(n)}`;
+      const right = `${b}${inv}`, left = `${inv}${b}`;
+      const ratioMat = (M) => mat(M.map(r => r.map(v => fe(v, D))));
+      const rowTimesCol = (M) => `$${br(rat.Q(M[i][0], D))}${br(A[0][j])}+${br(rat.Q(M[i][1], D))}${br(A[1][j])}$`;
+      const opts = [
+        { text: `$${x}=${left}$`, value: "left", why: "Multiplying on the left does not place the inverse next to the A on the right of X." },
+        { text: `$${x}=${product("B", "A")}$`, value: "product", why: "Use the inverse of A, not A itself." },
+        { text: `$${x}=${product("A", "B")}$`, value: "reverse-product", why: "Use the inverse, and apply it on the right of both sides." },
+      ];
+      return {
+        params: { A, C, i, j },
+        stem: `The matrices are $${a}=${mat(A)}$ and $${b}=${mat(C)}$. The square matrix $${x}$ satisfies $${x}${a}=${b}$.`,
+        parts: [
+          P(`Which expression gives $${x}$?`, 1, ans.choice(rng, { text: `$${x}=${right}$`, value: "right" }, opts, 4), [
+            `Multiply both sides on the right by $${inv}$: $${x}${a}${inv}=${b}${inv}$.`,
+            `Since $${a}${inv}$ is the identity matrix, $${x}=${right}$. Both inverse products are defined, but the order matters.`,
+          ]),
+          P(`Find the exact entry in row $${i + 1}$ and column $1$ of $${x}$.`, 2, ans.frac(Xn[i][0], D), [
+            `The determinant is $${D}$, so $${inv}=\\dfrac{1}{${D}}${mat(adj)}$.`,
+            `Use row $${i + 1}$ of $${b}$ and column $1$ of $${inv}$ to get $${frac(Xn[i][0], D)}$.`,
+          ]),
+          P(`Find the exact entry in row $${i + 1}$ and column $2$ of $${x}$.`, 1, ans.frac(Xn[i][1], D), [
+            `Keeping the same order gives $${x}=${ratioMat(Xn)}$. The requested entry is $${frac(Xn[i][1], D)}$.`,
+          ]),
+          P(`Verify your result there: find the entry in ${pos} of $${x}${a}$.`, 1, ans.int(C[i][j]), [
+            `Multiply the row of your result by the column of $${a}$: ${rowTimesCol(Xn)}.`,
+            `This gives $${C[i][j]}$, which matches the corresponding entry of $${b}$.`,
+          ]),
+          P(`A student instead uses $${y}=${left}$. Find the exact entry in ${pos} of $${y}${a}$.`, 2, ans.frac(YnA[i][j], D), [
+            `The reverse order gives $${y}=${ratioMat(Yn)}$. Multiply back in the order of the original equation: ${rowTimesCol(Yn)}.`,
+            `This gives $${frac(YnA[i][j], D)}$, not $${C[i][j]}$. This single mismatch rules out $${y}$ as a solution.`,
+          ]),
+        ],
+      };
+    },
+  });
+
+  // R13-B: one recurrence, two ordered registers, and one incompatible product.
+  reg({ ...MA, unknown: "audit-a-recurrence-register-order", levels: [4], niceOk: true,
+    skills: ["AI-AHL1.14.matrix-form","AI-AHL1.14.multiply"],
+    title: "Build and test two matrices for the same recurrence in different orders",
+    build({ rng }) {
+      const a=rng.int(1,4), b=rng.int(2,5), previous=rng.int(1,7), current=previous+rng.int(1,6);
+      const next=a*current+b*previous, bad=a*previous+b*current;
+      const M=[[a,b],[1,0]], N=[[0,1],[b,a]], X=col(current,previous), Y=col(previous,current);
+      const standard=[next,current], reversed=[current,next], mistaken=[bad,previous];
+      const shown=(u,v)=>`$${col(...u)}$ and $${col(...v)}$, respectively`;
+      const pairOptions=[
+        {text:shown(standard,standard),value:[standard,standard],why:"The state orders differ, so the two outputs cannot use the same order."},
+        {text:shown(reversed,reversed),value:[reversed,reversed],why:"The original register stores the new current value first."},
+        {text:shown(standard,mistaken),value:[standard,mistaken],why:"The reversed register requires a different update matrix."},
+      ];
+      const audit=(v,why)=>({text:`$${col(...v)}$`,value:v,why});
+      return{
+        params:{a,b,previous,current},
+        stem:`A device stores a current value $C$ and a previous value $P$. The rule gives the next value $${expr([[a,"C"],[b,"P"]])}$, and the old current value then becomes the previous value. The original register stores the column ${m(col("C","P"))}; a second register stores ${m(col("P","C"))}. The rule itself does not change.`,
+        parts:[
+          P("Write the update matrix $M$ which acts on the original register. Work this out before checking your answer.",2,ans.self(`$M=${mat(M)}$`),[
+            `The top row $(${a},${b})$ gives the new current value. The bottom row $(1,0)$ copies the old current value into the new previous position.`,
+            `Therefore $M=${mat(M)}$.`,
+          ]),
+          P("Write the update matrix $N$ which acts on the reversed register.",2,ans.self(`$N=${mat(N)}$`),[
+            `The first output of the reversed register is the old current value, so the top row is $(0,1)$.`,
+            `With $P$ entered first and $C$ second, the new current value is $${expr([[b,"P"],[a,"C"]])}$. The bottom row is $(${b},${a})$, giving $N=${mat(N)}$.`,
+          ]),
+          P(`Initially $C=${current}$ and $P=${previous}$. What are the updated original and reversed registers, in that order?`,1,ans.choice(rng,{text:shown(standard,reversed),value:[standard,reversed]},pairOptions,4),[
+            `Apply each matrix to its own input ordering: $M${X}=${col(...standard)}$, and $N${Y}=${col(...reversed)}$.`,
+            "The results contain the same two numbers in opposite positions.",
+          ]),
+          P("A report used the original matrix on the reversed input without changing the order. Which column would the faulty calculation print?",2,
+            ans.choice(rng,audit(mistaken),[
+              audit(reversed,"This is the correct update for the reversed register, not the result of the error."),
+              audit(standard,"This is the correct result for the original input order."),
+              audit([previous,bad],"This swaps the entries after multiplying. The report printed the matrix output without reordering it."),
+            ],4),[
+              `The faulty multiplication is $M${Y}=${col(...mistaken)}$.`,
+              `Its second entry copies the old previous value $${previous}$ instead of recording the correct new current value $${next}$ in the second position. The update matrix depends on how the state is ordered.`,
+            ]),
+        ],
+      };
+    },
+  });
+
   const SYS3 = [
     { who: "A café sells coffee in three sizes: small, medium and large.", items: ["Small", "Medium", "Large"], row: "Day", rows: ["Monday", "Tuesday", "Wednesday"], total: "Takings (euros)", q: [8, 40], pr: [[30, 50], [50, 75], [70, 99]], v: ["s", "m", "l"], thing: (i) => `the price of a ${["small", "medium", "large"][i]} coffee`, sold: "The table shows how many of each size were sold on three days and the total takings each day." },
     { who: "A market stall sells cheese, olives and bread.", items: ["Cheese", "Olives", "Bread"], row: "Customer", rows: ["First", "Second", "Third"], total: "Cost (euros)", q: [1, 7], pr: [[45, 95], [20, 60], [15, 45]], v: ["c", "v", "b"], thing: (i) => `the price of one ${["piece of cheese", "tub of olives", "loaf of bread"][i]}`, sold: "The table shows how many of each item three customers bought and what each customer paid." },
@@ -1009,10 +1111,33 @@
         P(`Find the sum of the entries in the row of $${B("M")}$ for vertex ${vx(x)}.`, 1, ans.int(d[x]), [`The row has a $1$ for each vertex joined to ${vx(x)}: $${M[x].join(" + ")} = ${d[x]}$, the degree of ${vx(x)}.`]),
         P(`Find the sum of all the entries of $${B("M")}$.`, 1, ans.int(2 * s.edges.length), [`Each of the $${s.edges.length}$ edges gives two entries of $1$, so the sum is $${2 * s.edges.length}$.`])] };
     } });
+  let shortWalkPools;
+  function shortWalkCases() {
+    if (shortWalkPools) return shortWalkPools;
+    const pools = [[], [], []], seen = new Set();
+    for (const L of LAYS) {
+      const n = L.pos.length;
+      for (let mask = 0; mask < 2 ** L.cand.length; mask++) {
+        const edges = L.cand.filter((_, i) => mask & (1 << i));
+        if (edges.length < n || !isConn(n, edges)) continue;
+        const diagramKey = JSON.stringify([L.pos, edges.map(eN).sort()]);
+        if (seen.has(diagramKey)) continue;
+        seen.add(diagramKey);
+        const M = adjM(n, edges), M2 = mulN(M, M), M3 = mulN(M2, M);
+        for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
+          const two = M2[x][y];
+          if (x !== y && two <= 2 && M3[x][y] >= 2) pools[two].push({ L, n, edges, M, M2, M3, x, y });
+        }
+      }
+    }
+    shortWalkPools = pools;
+    return shortWalkPools;
+  }
   reg({ ...AW, unknown: "count-walks", levels: [2], niceOk: true, skills: ["AI-AHL3.15.write-adjacency-matrix", "AI-AHL3.15.count-walks"], title: "Count walks with powers of the adjacency matrix",
     build({ rng }) {
-      let s, M, M2, M3, x, y;
-      do { s = net(rng, 7); M = adjM(s.n, s.edges); M2 = mulN(M, M); M3 = mulN(M2, M); x = rng.int(0, s.n - 1); y = rng.int(0, s.n - 1); } while (x === y || M2[x][y] === 0 || M3[x][y] < 2);
+      // Choose the walk count before the graph so none of 0, 1 or 2 is a default answer.
+      const outcomes = shortWalkCases(), s = rng.pick(rng.pick(outcomes));
+      const { M, M2, M3, x, y } = s;
       return { params: { x, y }, graph: netFig(s.L, s.edges), stem: `The diagram shows a graph with vertices ${names(s.n)}. Its adjacency matrix is $${B("M")}$, with rows and columns ${order(s.n)}.`, parts: [
         P(`Find the number of walks of length $2$ from ${vx(x)} to ${vx(y)}.`, 2, ans.int(M2[x][y]), [`$${B("M")} = ${mat(M)}$`, `The number of walks of length $2$ is the entry of $${B("M")}^{2}$ in the row of ${vx(x)} and the column of ${vx(y)}: $${M2[x][y]}$.`]),
         P(`Find the number of walks of length $3$ from ${vx(x)} to ${vx(y)}.`, 2, ans.int(M3[x][y]), [`With technology, find $${B("M")}^{3}$.`, `The entry in the row of ${vx(x)} and the column of ${vx(y)} is $${M3[x][y]}$.`])] };
@@ -1056,6 +1181,46 @@
         P("Which statement about the graph is true?", 1, ans.choice(rng, { text: T[kind], value: kind }, ["circuit", "trail", "neither"].filter((k) => k !== kind).map((k) => ({ text: T[k], value: k, why: why[k] }))), [
           kind === "circuit" ? "The graph is connected and every vertex has even degree, so it has an Eulerian circuit." : kind === "trail" ? `Exactly two vertices have odd degree, so there is an Eulerian trail from one of them to the other, but no Eulerian circuit.` : `More than two vertices have odd degree, so no walk can use every edge exactly once.`])] };
     } });
+  reg({ ...GA, unknown:"add-one-edge-route-tests", levels:[4], skills:["AI-AHL3.16.eulerian"], title:"How adding one edge changes two different routes",
+    build({rng}) {
+      const label=rng.shuffle([0,1,2,3,4,5]), [c,a,b,d,e,f]=label;
+      const coords=[[3.5,1.8],[0,3.8],[0,0],[6.4,3.8],[8.1,1.8],[6.4,0]], pos=Array(6);
+      label.forEach((v,i)=>{pos[v]=coords[i];});
+      const shape=rng.pick(["square","centre-chord","outer-chord"]);
+      const edges=[[c,a],[a,b],[b,c],[c,d],[d,e],[e,f],[f,c]];
+      if(shape==="centre-chord") edges.push([c,e]);
+      if(shape==="outer-chord") edges.push([d,f]);
+      const x=rng.pick([a,b]), y=rng.pick([true,false])?e:rng.pick([d,f]), chosen=[x,y], notX=x===a?b:a;
+      const before=degOf(6,edges), after=degOf(6,[...edges,chosen]);
+      const odd=degrees=>degrees.map((v,i)=>v%2?i:-1).filter(i=>i>=0);
+      const oldOdd=odd(before), newOdd=odd(after), circuit=oldOdd.length===0;
+      const right=shape==="outer-chord"?[d,e,f]:[d,f], good=right.includes(y);
+      const cycleRight=y===d?[d,e,f]:y===f?[f,e,d]:[e,d,f];
+      const cycle=[c,notX,x,...cycleRight,c].map(v=>VN[v]).join("-");
+      const initial=[
+        {text:"Eulerian circuit, but no Hamiltonian cycle",value:"euler-only",why:"Check whether any stations have odd degree."},
+        {text:"Open Eulerian trail, but no Hamiltonian cycle",value:"trail-only",why:"An open Eulerian trail needs exactly two odd-degree vertices."},
+        {text:"Both an Eulerian circuit and a Hamiltonian cycle",value:"both",why:"A cycle visiting every vertex cannot pass through the shared station twice."},
+        {text:"Hamiltonian cycle, but no Eulerian trail or circuit",value:"ham-only",why:"Check the number of odd-degree stations and what happens if the shared station is removed."}
+      ], key=circuit?"euler-only":"trail-only";
+      return { params:{chosen,edges,shape}, graph:netFig({pos},edges), stem:`The diagram shows six stations in a connected network. A planner proposes adding a single direct edge from ${vx(x)} to ${vx(y)}.`, parts:[
+        P("Which statement is true of the network before the new edge is added?",2,ans.choice(rng,initial.find(o=>o.value===key),initial.filter(o=>o.value!==key),4),[
+          circuit?"All degrees are even, so there is an Eulerian circuit.":`Only ${fmt.list(oldOdd.map(vx))} have odd degree, so there is an open Eulerian trail but no Eulerian circuit.`,
+          `Removing ${vx(c)} leaves two disconnected groups, so a cycle through all stations would have to revisit that station before returning to its start.`]),
+        P("After the proposed edge is added, how many vertices have odd degree?",1,ans.int(newOdd.length),[
+          `Only the endpoints change degree: ${vx(x)} goes from $${before[x]}$ to $${after[x]}$, and ${vx(y)} goes from $${before[y]}$ to $${after[y]}$.`,
+          `The odd-degree stations are ${fmt.list(newOdd.map(vx))}, giving $${newOdd.length}$ in total.`]),
+        P("Does adding that edge give a Hamiltonian cycle?",2,ans.choice(rng,{text:good?"Yes: a cycle can use the new edge to visit both groups":"No: a station would still have to be skipped or repeated",value:good?"yes":"no"},[
+          {text:good?"No: the route must still repeat the common station":"Yes: any edge joining the two groups is enough",value:good?"no":"yes",why:good?"Try tracing a cycle using the new edge.":"The right-hand group is a path. Entering it in the middle prevents the route from visiting both ends."},
+          {text:"It depends on which station the cycle starts at",value:"start",why:"Changing where you start a cycle does not make one exist."}
+        ]),[good?`For example, the cycle ${cycle} visits every station once before returning to its start.`:`With ${vx(c)} removed, the right-hand path has ends ${vx(d)} and ${vx(f)}. Entering at ${vx(e)} leaves no way to visit both ends without repeating a station.`]),
+        P("Starting from the original network, how many different single edges could be added to create a Hamiltonian cycle?",2,ans.int(2*right.length),[
+          `An edge must connect the two different groups left when ${vx(c)} is removed. Either ${vx(a)} or ${vx(b)} works on the left.`,
+          shape==="outer-chord"?`The right-hand triangle has a path from any of its three stations through the other two to an exit at ${vx(d)} or ${vx(f)}.`:`The right-hand group is a path, so only its ends ${vx(d)} and ${vx(f)} work.`,
+          `There are $2 \\times ${right.length}=${2*right.length}$ possible edges.`])
+        ]};
+    }
+  });
   const wSit = (rng) => { const s = net(rng, 8); return { ...s, w: rng.sample([...Array(27).keys()].map((i) => i + 3), s.edges.length) }; };
   const kruskal = (n, edges, w) => { const p = [...Array(n).keys()], f = (x) => (p[x] === x ? x : (p[x] = f(p[x]))), steps = []; let count = 0;
     for (const i of edges.map((_, k) => k).sort((a, b) => w[a] - w[b])) { if (count === n - 1) break; const [a, b] = edges[i]; if (f(a) !== f(b)) { p[f(a)] = f(b); steps.push({ i, add: true }); count++; } else steps.push({ i, add: false }); } return steps; };
@@ -1134,4 +1299,72 @@
         P(`Vertex ${vx(0)} is deleted. Find the weight of the minimum spanning tree of the remaining graph.`, 2, ans.int(mst), [`Using Prim's algorithm from ${vx(1)}, the edges are ${fmt.list(order.map((e) => `${ed(e)} ($${D[e[0]][e[1]]}$)`))}.`, `Weight $= ${order.map(([a, b]) => D[a][b]).join(" + ")} = ${mst}$`]),
         P("Hence find a lower bound for the length of the shortest tour.", 2, ans.int(lower), [`Add the two shortest edges from ${vx(0)}: $${two[0]}$ and $${two[1]}$.`, `Lower bound $= ${mst} + ${two[0]} + ${two[1]} = ${lower}\\text{ km}$`])] };
     } });
+
+  // Original contrast problem: a feasible tour and a lower bound need not prove optimality.
+  const compareTsp = (D) => {
+    const route = [0], unvisited = [1, 2, 3, 4];
+    while (unvisited.length) {
+      const at = route.at(-1);
+      unvisited.sort((a, b) => D[at][a] - D[at][b]);
+      route.push(unvisited.shift());
+    }
+    route.push(0);
+    const legs = route.slice(1).map((b, i) => D[route[i]][b]);
+    const tree = prim(D, [1, 2, 3, 4], 1).map(([a, b]) => D[a][b]);
+    const links = D[0].slice(1).sort((a, b) => a - b).slice(0, 2);
+    return { route, legs, tree, links, upper: legs.reduce((a, b) => a + b, 0),
+      lower: [...tree, ...links].reduce((a, b) => a + b, 0) };
+  };
+  const boundSituation = (rng) => {
+    const equal = rng.bool();
+    if (equal) {
+      // Build a five-stop ring with varied edge lengths. Adjacent stops
+      // are closer than any non-adjacent pair, so the tour and bound can meet.
+      for (let attempt = 0; attempt < 22; attempt++) {
+        const ring = [0, ...rng.sample([1, 2, 3, 4], 4)];
+        const legs = rng.sample([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], 5);
+        const arc = [0];
+        legs.forEach(v => arc.push(arc.at(-1) + v));
+        const lap = arc.at(-1);
+        const D = Array.from({ length: 5 }, (_, i) => Array.from({ length: 5 }, (_, j) => {
+          const x = Math.abs(arc[ring.indexOf(i)] - arc[ring.indexOf(j)]);
+          return Math.min(x, lap - x);
+        }));
+        if (new Set(D.flatMap((row, i) => row.slice(i + 1))).size === 10) return D;
+      }
+      return [[0,14,38,31,36],[14,0,45,42,41],[38,45,0,15,7],[31,42,15,0,20],[36,41,7,20,0]];
+    }
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const { D } = tableSit(rng), x = compareTsp(D);
+      if (x.upper > x.lower) return D;
+    }
+    return [[0,9,25,34,11],[9,0,22,41,15],[25,22,0,33,17],[34,41,33,0,26],[11,15,17,26,0]];
+  };
+  reg({ ...GA, unknown: "tsp-bound-inference", representation: "table", format: "mcq", levels: [4], calculator: true,
+    skills: ["AI-AHL3.16.tsp-upper-bound", "AI-AHL3.16.tsp-lower-bound", "AI-AHL3.16.prim"],
+    title: "Do the bounds prove that a tour is shortest?",
+    build({ rng }) {
+      const D = boundSituation(rng), x = compareTsp(D), tight = x.upper === x.lower;
+      const who = rng.pick(["A courier must visit five collection points", "A technician must visit five monitoring stations", "A driver must visit five depots"]);
+      const outcomes = {
+        proved: { text: "The nearest-neighbour tour is a shortest tour.", value: "proved", why: "A feasible tour is known to be shortest only if the given lower bound reaches its length." },
+        undecided: { text: "The two bounds alone do not show whether the nearest-neighbour tour is shortest.", value: "undecided", why: "A gap leaves the shortest length undetermined; equal bounds fix it exactly." },
+        lowerIsTour: { text: "A tour of length equal to the lower bound must exist.", value: "lowerIsTour", why: "A lower bound is a limit, not necessarily the length of an actual tour." }
+      };
+      const correct = tight ? "proved" : "undecided";
+      // In the tight case a tour attaining the lower bound does exist. Offer
+      // a different incorrect conclusion so there is precisely one answer.
+      if (tight) outcomes.lowerIsTour = { text: "The bounds prove that there is only one shortest tour.", value: "unique", why: "Matching bounds determine the length but not how many shortest tours have that length." };
+      return { params: {}, table: distTable(D), stem: `${who}, ${names(5)}, once each, starting and finishing at ${vx(0)}. The table gives the least distances between points in kilometres.`, parts: [
+        P(`Use the nearest neighbour algorithm from ${vx(0)} to find an upper bound.`, 3, ans.int(x.upper),
+          [`The tour is $${x.route.map(i => "\\mathrm{" + VN[i] + "}").join(" \\to ")}$.`, `Length $= ${x.legs.join(" + ")} = ${x.upper}$ km.`]),
+        P(`Use the deleted vertex algorithm, deleting ${vx(0)}, to find a lower bound.`, 3, ans.int(x.lower),
+          [`The minimum spanning tree of the remaining vertices weighs $${x.tree.join(" + ")} = ${x.tree.reduce((a, b) => a + b, 0)}$ km.`, `Add the two lightest edges incident to ${vx(0)}: the lower bound is $${[...x.tree, ...x.links].join(" + ")} = ${x.lower}$ km.`]),
+        P("Which conclusion follows from the two bounds alone?", 1,
+          ans.choice(rng, outcomes[correct], Object.keys(outcomes).filter(k => k !== correct).map(k => outcomes[k])),
+          [tight ? `A tour of length $${x.upper}$ km exists, and no tour can be shorter than $${x.lower}$ km. The nearest-neighbour tour is therefore a shortest tour.`
+            : `The shortest length is between $${x.lower}$ and $${x.upper}$ km, inclusive. A gap does not prove there is a shorter tour, and it does not prove the given tour is shortest.`])
+      ] };
+    } });
+
 })(typeof globalThis !== "undefined" ? globalThis : this);

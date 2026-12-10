@@ -1,0 +1,121 @@
+WEBVTT
+
+F19-01-1
+00:00:00.000 --> 00:00:04.225
+A glow marker loses half its brightness every four minutes in our
+
+F19-01-2
+00:00:04.225 --> 00:00:08.450
+model. At first it loses forty units. In the next four minutes
+
+F19-01-3
+00:00:08.450 --> 00:00:12.675
+it loses twenty. The time is the same, but the amount lost
+
+F19-01-4
+00:00:12.675 --> 00:00:16.900
+is not. Watch what is left each time.
+
+F19-02-1
+00:00:21.500 --> 00:00:25.900
+Start with the initial brightness and multiply by a half for each
+
+F19-02-2
+00:00:25.900 --> 00:00:30.300
+half-life. The exponent is elapsed time divided by the half-life. Use the
+
+F19-02-3
+00:00:30.300 --> 00:00:34.700
+same time units for both. Eight minutes here is two half-lives, so
+
+F19-02-4
+00:00:34.700 --> 00:00:39.100
+the brightness is twenty units. If time is between the marked points,
+
+F19-02-5
+00:00:39.100 --> 00:00:43.500
+the exponent can be a fraction.
+
+F19-03-1
+00:00:47.000 --> 00:00:51.000
+Now ask when the same marker reaches fifteen units. Divide by the
+
+F19-03-2
+00:00:51.000 --> 00:00:55.000
+initial eighty to find the fraction remaining. Take reciprocals to write it
+
+F19-03-3
+00:00:55.000 --> 00:00:59.000
+as a power of two: two to the t over four is
+
+F19-03-4
+00:00:59.000 --> 00:01:03.000
+eighty over fifteen. The log gives the number of half-lives. Multiply by
+
+F19-03-5
+00:01:03.000 --> 00:01:07.000
+four to get about nine point six six minutes, between eight and
+
+F19-03-6
+00:01:07.000 --> 00:01:11.000
+twelve.
+
+F19-04-1
+00:01:17.400 --> 00:01:22.067
+A different marker starts at ninety-six units and has a six-minute half-life.
+
+F19-04-2
+00:01:22.067 --> 00:01:26.733
+Which model fits? Then work out when it reaches sixteen units. Predict
+
+F19-04-3
+00:01:26.733 --> 00:01:31.400
+the two whole half-lives between which that happens.
+
+F19-06-1
+00:02:14.900 --> 00:02:19.820
+After twelve minutes the brightness is twenty-four. After eighteen it is twelve.
+
+F19-06-2
+00:02:19.820 --> 00:02:24.740
+Sixteen lies between those values. Divide sixteen by ninety-six, then take the
+
+F19-06-3
+00:02:24.740 --> 00:02:29.660
+reciprocal to get two to the t over six equal to six.
+
+F19-06-4
+00:02:29.660 --> 00:02:34.580
+Log base two of six is about two point five eight five
+
+F19-06-5
+00:02:34.580 --> 00:02:39.500
+half-lives. Multiply by six: about fifteen point five minutes.
+
+F19-07-1
+00:02:43.400 --> 00:02:47.900
+On the calculator, use Control and ten to the x to open
+
+F19-07-2
+00:02:47.900 --> 00:02:52.400
+the log template. Enter base two, move to the argument, and enter
+
+F19-07-3
+00:02:52.400 --> 00:02:56.900
+six. The calculator gives the number of half-lives, not the number of
+
+F19-07-4
+00:02:56.900 --> 00:03:01.400
+minutes. Multiply that result by the six-minute half-life.
+
+F19-08-1
+00:03:07.800 --> 00:03:11.567
+Divide the elapsed time by the half-life when you build the model.
+
+F19-08-2
+00:03:11.567 --> 00:03:15.333
+When you solve for time, mark two known halvings first. They give
+
+F19-08-3
+00:03:15.333 --> 00:03:19.100
+a quick check on your calculator answer.

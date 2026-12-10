@@ -1,0 +1,117 @@
+WEBVTT
+
+F22-01-1
+00:00:00.000 --> 00:00:04.225
+A quadratic denominator can give two places where a graph is not
+
+F22-01-2
+00:00:04.225 --> 00:00:08.450
+defined. Sometimes there are two vertical asymptotes. Sometimes a common factor leaves
+
+F22-01-3
+00:00:08.450 --> 00:00:12.675
+only a hole. Start with the original domain, then see what is
+
+F22-01-4
+00:00:12.675 --> 00:00:16.900
+left after cancelling.
+
+F22-02-1
+00:00:28.500 --> 00:00:33.020
+Factor the denominator and keep every original exclusion. A factor that disappears
+
+F22-02-2
+00:00:33.020 --> 00:00:37.540
+entirely can leave a hole; if the denominator still vanishes, you have
+
+F22-02-3
+00:00:37.540 --> 00:00:42.060
+a vertical asymptote. For a linear numerator over a quadratic denominator, the
+
+F22-02-4
+00:00:42.060 --> 00:00:46.580
+fraction approaches zero at both ends. Then find the allowed zeros and
+
+F22-02-5
+00:00:46.580 --> 00:00:51.100
+evaluate at zero if it is in the domain.
+
+F22-03-1
+00:00:54.600 --> 00:00:58.614
+Neither factor cancels, so negative two and two are vertical asymptotes. The
+
+F22-03-2
+00:00:58.614 --> 00:01:02.629
+denominator grows faster than the numerator, giving the horizontal line y equals
+
+F22-03-3
+00:01:02.629 --> 00:01:06.643
+zero. The numerator is zero at negative one, and at x zero
+
+F22-03-4
+00:01:06.643 --> 00:01:10.657
+the value is negative one quarter. On the middle branch the signs
+
+F22-03-5
+00:01:10.657 --> 00:01:14.671
+change at negative one; on the far left the function is negative
+
+F22-03-6
+00:01:14.671 --> 00:01:18.686
+and on the far right it is positive. These features pin down
+
+F22-03-7
+00:01:18.686 --> 00:01:22.700
+the sketch.
+
+F22-04-1
+00:01:27.800 --> 00:01:31.625
+Now sketch the curve with numerator x minus two and denominator x
+
+F22-04-2
+00:01:31.625 --> 00:01:35.450
+squared minus four. Find its asymptotes and intercepts. What happens at x
+
+F22-04-3
+00:01:35.450 --> 00:01:39.275
+equals two? Decide whether it is an intercept, a vertical asymptote, or
+
+F22-04-4
+00:01:39.275 --> 00:01:43.100
+neither.
+
+F22-06-1
+00:02:21.600 --> 00:02:26.350
+Cancel x minus two and keep the original exclusions. The remaining zero
+
+F22-06-2
+00:02:26.350 --> 00:02:31.100
+of the denominator gives the vertical line x equals negative two. The
+
+F22-06-3
+00:02:31.100 --> 00:02:35.850
+horizontal asymptote is y equals zero. At two, the reduced formula would
+
+F22-06-4
+00:02:35.850 --> 00:02:40.600
+give a quarter, so we leave an open circle there. At zero
+
+F22-06-5
+00:02:40.600 --> 00:02:45.350
+the value is a half. There is no x-intercept because the reduced
+
+F22-06-6
+00:02:45.350 --> 00:02:50.100
+numerator is one and two was never in the domain.
+
+F22-07-1
+00:02:54.800 --> 00:02:58.933
+Use the original fraction to find missing inputs. Use the reduced fraction
+
+F22-07-2
+00:02:58.933 --> 00:03:03.067
+to see whether each missing input is a pole or a hole.
+
+F22-07-3
+00:03:03.067 --> 00:03:07.200
+For an intercept, the input must belong to the domain.

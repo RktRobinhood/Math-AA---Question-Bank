@@ -1,0 +1,125 @@
+WEBVTT
+
+N14-01-1
+00:00:00.000 --> 00:00:03.850
+With a power of three, the expansion ends after the cubic term.
+
+N14-01-2
+00:00:03.850 --> 00:00:07.700
+What if the power is negative a half? There is no last
+
+N14-01-3
+00:00:07.700 --> 00:00:11.550
+term. But you can still write the first few terms, as long
+
+N14-01-4
+00:00:11.550 --> 00:00:15.400
+as the expression added to one is small enough.
+
+N14-02-1
+00:00:24.500 --> 00:00:28.980
+Start with one, then p times u. For u squared, multiply p
+
+N14-02-2
+00:00:28.980 --> 00:00:33.460
+by p minus one and divide by two factorial. Each new coefficient
+
+N14-02-3
+00:00:33.460 --> 00:00:37.940
+picks up one more factor in the numerator and one more in
+
+N14-02-4
+00:00:37.940 --> 00:00:42.420
+the factorial. The rule here is the absolute value of u less
+
+N14-02-5
+00:00:42.420 --> 00:00:46.900
+than one: u is the whole expression after the one.
+
+N14-03-1
+00:00:50.400 --> 00:00:55.040
+Expand one over the square root of four minus x, up to
+
+N14-03-2
+00:00:55.040 --> 00:00:59.680
+x squared. Rewrite the reciprocal square root as a power of negative
+
+N14-03-3
+00:00:59.680 --> 00:01:04.320
+a half. Factor out four inside the bracket. Four to the power
+
+N14-03-4
+00:01:04.320 --> 00:01:08.960
+negative a half is one half, so keep that factor outside. Now
+
+N14-03-5
+00:01:08.960 --> 00:01:13.600
+p is negative a half, and u is negative x over four.
+
+N14-04-1
+00:01:17.100 --> 00:01:22.000
+The two negatives in the linear term cancel, giving x over eight
+
+N14-04-2
+00:01:22.000 --> 00:01:26.900
+inside. The quadratic factor is negative a half times negative three halves,
+
+N14-04-3
+00:01:26.900 --> 00:01:31.800
+divided by two factorial. Multiply by x squared over sixteen to get
+
+N14-04-4
+00:01:31.800 --> 00:01:36.700
+three x squared over one hundred twenty-eight inside. Multiply every term by
+
+N14-04-5
+00:01:36.700 --> 00:01:41.600
+the outer half. The condition is absolute x over four less than
+
+N14-04-6
+00:01:41.600 --> 00:01:46.500
+one, not absolute x less than one.
+
+N14-05-1
+00:01:54.800 --> 00:01:59.233
+Now expand the reciprocal of one plus two x, through the term
+
+N14-05-2
+00:01:59.233 --> 00:02:03.667
+in x cubed. State the interval of validity. Before you write any
+
+N14-05-3
+00:02:03.667 --> 00:02:08.100
+coefficients, say out loud what plays the role of u.
+
+N14-07-1
+00:02:51.600 --> 00:02:56.233
+For p equals negative one, the coefficients alternate. Replace u by two
+
+N14-07-2
+00:02:56.233 --> 00:03:00.867
+x each time. That gives one minus two x plus four x
+
+N14-07-3
+00:03:00.867 --> 00:03:05.500
+squared minus eight x cubed. Validity requires the absolute value of two
+
+N14-07-4
+00:03:05.500 --> 00:03:10.133
+x to be less than one. As a check, multiply your four
+
+N14-07-5
+00:03:10.133 --> 00:03:14.767
+terms by one plus two x: everything through the cubic term cancels,
+
+N14-07-6
+00:03:14.767 --> 00:03:19.400
+leaving one minus sixteen x to the fourth.
+
+N14-08-1
+00:03:27.100 --> 00:03:31.650
+Get the constant outside. Identify p and the whole u. Then translate
+
+N14-08-2
+00:03:31.650 --> 00:03:36.200
+the condition on u back into a condition on x.

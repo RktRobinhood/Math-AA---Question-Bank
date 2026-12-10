@@ -51,7 +51,7 @@ function screen(display){
     const trace=state==='trace';
     const body=c.createLinearGradient(0,0,0,21);body.addColorStop(0,'#24313a');body.addColorStop(1,'#101820');
     rect(0,0,W,H,'#fff');rect(0,0,W,20,body);
-    rect(3,4,25,15,'#eef5fa');rect(4,5,23,13,'#d4e5f0');txt('1.1',9,15,'#0b223a',10,'bold');txt('RAD',276,14,'#edf5f6',8,'bold');
+    rect(3,4,25,15,'#eef5fa');rect(4,5,23,13,'#d4e5f0');txt('1.1',9,15,'#0b223a',10,'bold');txt(data.angle==='DEG'?'DEG':'RAD',276,14,'#edf5f6',8,'bold');
     rect(303,7,12,7,'#254057');rect(304,8,10,5,'#9dd55e');rect(315,9,2,3,'#254057');
     line(0,19,320,19,'#349eb1',1);
     const pf=data.w||windowFor(q), left=SCREEN_X.l,right=table?150:SCREEN_X.r,top=34,bottom=219;
@@ -69,7 +69,14 @@ function screen(display){
     if(zeroY)txt('x',right-9,ax-6,'#333941',9);if(zeroX)txt('y',ay+5,top+9,'#333941',9);
     if(q){
       c.beginPath();c.lineWidth=1.65;c.strokeStyle='#1c55b4';
-      for(let px=left;px<=right;px++){const x=pf.x0+(px-left)/(right-left)*(pf.x1-pf.x0),y=clamp(uy(q.f(x)),-4000,4000);if(px===left)c.moveTo(px,y);else c.lineTo(px,y);}
+      let previous=null;
+      for(let px=left;px<=right;px++){
+        const x=pf.x0+(px-left)/(right-left)*(pf.x1-pf.x0),v=q.f(x);
+        if(!Number.isFinite(v)){previous=null;continue;}
+        const y=clamp(uy(v),-4000,4000);
+        if(previous===null||q.breaks?.some(p=>previous<p&&p<=x))c.moveTo(px,y);else c.lineTo(px,y);
+        previous=x;
+      }
       c.stroke();
     }
     const v=trace&&evaluate(q,cursor);
@@ -84,6 +91,16 @@ function screen(display){
     if(q){
       const formula='f₁(x)='+displayExpr(q.raw),limit=table?18:42;
       txt(formula.length>limit?formula.slice(0,limit-1)+'…':formula,right-4,31,'#174d99',table?9:11.5,'normal','right');
+    }
+    if(state==='trig'){
+      rect(53,74,214,78,'#f3f5f7');line(53,74,267,74,'#294c67',1);
+      const names=['sin','cos','tan','csc','sec','cot'];
+      names.forEach((v,i)=>{
+        const x=56+35*i,hot=i===data.trigChoice;
+        if(hot)rect(x,82,33,26,'#2a608e');
+        txt(v,x+5,101,hot?'#fff':'#213954',11,hot?'bold':'normal');
+        txt(v+'⁻¹',x+3,130,'#213954',10);
+      });
     }
     if(state==='entry'){
       rect(0,20,320,24,'#e5ebf0');line(0,44,320,44,'#8298ab',.6);

@@ -2,6 +2,11 @@
   "id": "SUP-HANDSET-SETTINGS",
   "title": "Set up the TI-Nspire CX II-T",
   "intro": "Choose a starting setup, then match the units and answer format to the question.",
+  "recording": {
+    "file": "narration.mp3",
+    "audioSha256": "c1cf3b99d9e9c8b7b1ef7f2b7f15727f3ebe907a016a7902398b6b3fe8eaf586",
+    "scriptSha256": "4c409e2140eef05fc98009571f03c6c311bdb5680af81aafd0548da23ed53ecf"
+  },
   "chapters": [
     {
       "id": "open",
@@ -33,7 +38,7 @@
       "chapter": "open",
       "spoken": "On the TI-Nspire CX II-T, press Home, then five for Settings, then two for Document Settings.",
       "coach": "From Calculator, use Home → 5: Settings → 2: Document Settings.",
-      "end": 5.8,
+      "end": 7.301,
       "hold": 5.5,
       "keys": [
         {
@@ -66,7 +71,7 @@
       "chapter": "digits",
       "spoken": "Keep Display Digits at Float six. You can see enough digits to round the final answer, without changing the stored value.",
       "coach": "Float 6 shows up to six significant digits. Round your written answer only at the end.",
-      "end": 13.0,
+      "end": 16.122,
       "hold": 4.0,
       "keys": [
         {
@@ -91,7 +96,7 @@
       "chapter": "angle",
       "spoken": "Tab to Angle and open the list with the right arrow. Degree is a useful starting setting for A I standard level geometry, bearings and problems marked in degrees.",
       "coach": "For AI SL geometry and bearings, start in Degree. Press Down to Degree, then Enter.",
-      "end": 22.7,
+      "end": 27.752,
       "hold": 7,
       "keys": [
         {
@@ -132,7 +137,7 @@
       "chapter": "angle",
       "spoken": "In A A, start in Radian. The A I higher level exam also assumes radians unless the question indicates otherwise. Switch units whenever the question tells you to.",
       "coach": "AA SL/HL and AI HL exams: Radian unless indicated. AI HL sinusoidal models also default to radians unless shown in degrees.",
-      "end": 33.0,
+      "end": 40.104,
       "hold": 6.5,
       "keys": [
         {
@@ -165,7 +170,7 @@
       "chapter": "answers",
       "spoken": "Tab to Calculation Mode. Choose Approximate if you want decimal results for routine work. Exact Arithmetic is separate and is not required. We leave it off for this setup.",
       "coach": "Calculation Mode → Approximate. Exact Arithmetic is optional; follow your school’s Press-to-Test setup in an exam.",
-      "end": 43.6,
+      "end": 52.604,
       "hold": 9.5,
       "keys": [
         {
@@ -262,7 +267,7 @@
       "chapter": "check",
       "spoken": "Check R A D in the status bar after returning to Calculator. Seven divided by three now gives a decimal. If the question asks for an exact answer, give seven thirds instead.",
       "coach": "RAD is shown for this run. 7 ÷ 3 displays 2.33333. Give 2.33 if 3 significant figures are asked for, or 7/3 if exact is asked for.",
-      "end": 53.6,
+      "end": 66.432,
       "hold": 8.5,
       "keys": [
         {
@@ -311,7 +316,7 @@
       "chapter": "templates",
       "spoken": "You can still enter a stacked fraction. Press Control and Divide. This changes how you enter the expression, not the calculation mode.",
       "coach": "Ctrl + ÷ opens the fraction boxes. For Auto and the one-off decimal shortcut, see Handset keys.",
-      "end": 60.6,
+      "end": 76.15,
       "hold": 4.0,
       "keys": [
         {

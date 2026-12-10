@@ -113,6 +113,29 @@
         P(`Find the expected number of ${what[2]} for which this happens.`, 2, ans.dec(e), [`Expected number $= np = ${n} \\times ${num(p)}$`, `Expected number $= ${num(e)}$`]),
         P(`Find the expected number of ${what[2]} for which this does not happen.`, 2, ans.dec(n - e), [`The probability of the complement is $1 - ${num(p)} = ${num(1 - p)}$.`, `Expected number $= ${n} \\times ${num(1 - p)} = ${num(n - e)}$`])] };
     } });
+  reg({
+    type:"t4-expected-occurrences",unknown:"interpret-a-decimal-expectation",representation:"words",
+    format:"value",levels:[2],syllabus:["4.5"],skills:["SL4.5.expected-occurrences"],
+    title:"Interpret an expected number that is not a whole number",
+    build({rng}){
+      const n=2*rng.int(11,29)+1, p10=rng.pick([1,3,5]), tenths=n*p10;
+      const p=p10/10, e=tenths/10;
+      const contexts=[
+        ["On each spin, the probability of landing on blue", "spins", "blue results"],
+        ["For each seed sown, the probability of germination", "seeds", "seeds that germinate"]
+      ];
+      const [event,plural,happens]=rng.pick(contexts);
+      const why=ans.choice(rng,
+        {text:"One group gives a whole number. The expected number is a long-run average across groups of this size.",value:"average"},
+        [{text:"Round the expected number to a whole number because one group can only give a whole number.",value:"round",why:"A single count is whole, but the average of many counts need not be."},
+         {text:"A group must give exactly the expected number whenever the probability stays the same.",value:"always",why:"Keeping the same probability does not force the same result in each group."}],3);
+      return {params:{n,p10},stem:`${event} is $${fmt.num(p)}$. Consider a group of $${n}$ ${plural}.`, parts:[
+        P(`Find the expected number of ${happens}. Give your answer as an exact decimal.`,2,ans.dec(e),[`Multiply the number of ${plural} by the probability: $${n} \\times ${fmt.num(p)} = ${fmt.num(e)}$.`]),
+        P("Which statement correctly interprets your answer?",1,why,["An actual count is a whole number. An expected count describes the long-run average if the same group size and probability are used repeatedly. Do not round it just because the outcomes are counted."])
+      ]};
+    }
+  });
+
   reg({ type: "t4-conditional-probability", syllabus: ["4.6", "4.11"], representation: "words", format: "value", unknown: "reverse-from-tree", levels: [4], calculator: true,
     skills: ["SL4.6.tree", "SL4.11.reverse-conditional", "SL4.11.conditional-formula"], title: "A test for a condition: total and reverse conditional probability", source: "conditional-tree-section-b",
     build({ rng }) {
@@ -200,6 +223,113 @@
         P(`Find $\\mathrm{P}(X = ${k})$.`, 3, ans.sf(pk), [`$X \\sim \\mathrm{B}(${n},\\, ${num(p)})$`, `$\\mathrm{P}(X = ${k}) = \\dbinom{${n}}{${k}}${br(p)}^{${k}}${br(Number((1 - p).toFixed(4)))}^{${n - k}}$`, `$\\mathrm{P}(X = ${k}) = ${sf(pk)}$`]),
         P(`Find $\\mathrm{P}(Y > ${num(x)})$.`, 3, ans.sf(above), [`$Y \\sim \\mathrm{N}(${num(mu)},\\, ${num(sigma)}^{2})$`, "Use the normal distribution function on a calculator.", `$\\mathrm{P}(Y > ${num(x)}) = ${sf(above)}$`])] };
     } });
+
+  // R21-B: exact reported moments can yield a plausible p but an impossible trial count.
+  const momentPairs = [];
+  for (let mu = 3; mu <= 14; mu++) {
+    for (let v = 3 * mu; v <= 7 * mu; v++) {
+      if ((10 * mu * mu) % (10 * mu - v)) continue;
+      for (const step of [-3, -2, -1, 1, 2, 3]) {
+        const w = v + step, den = 10 * mu - w;
+        if (w >= 2 * mu && w <= 8 * mu && (10 * mu * mu) % den) {
+          const n = 10 * mu * mu / den;
+          if (Math.abs(n - Math.round(n)) >= 0.13) momentPairs.push([mu, v, w]);
+        }
+      }
+    }
+  }
+  reg({ ...BIN, representation: "equation", unknown: "check-if-exact-moments-are-binomial", levels: [3], calculator: false,
+    notFor: ["ai-sl", "ai-hl"], skills: ["SL4.8.mean-variance", "SL4.8.find-n-or-p", "SL4.8.identify"],
+    title: "Spot exact moments that cannot come from a binomial model",
+    build({ rng }) {
+      const [mu, valid, invalid] = rng.pick(momentPairs);
+      const [v, w] = rng.bool() ? [valid, invalid] : [invalid, valid];
+      const den = (u) => 10 * mu - u, nNum = 10 * mu * mu;
+      const nShow = (u) => frac(nNum, den(u)), pShow = (u) => frac(den(u), 10 * mu);
+      const nAns = (u) => ans.frac(nNum, den(u));
+      const pAns = (u) => ans.frac(den(u), 10 * mu);
+      const only = v === valid ? "first" : "second";
+      const names = { first: "Only the first report is possible.", second: "Only the second report is possible.", both: "Both reports are possible.", neither: "Neither report is possible." };
+      return {
+        params: { mu, v, w },
+        stem: `Two reports claim to describe binomial distributions with the same exact mean $${mu}$. The first report gives exact variance $${num(v / 10)}$ and the second gives exact variance $${num(w / 10)}$. The two distributions may have different parameters $n$ and $p$.`,
+        parts: [
+          P("Find the exact value of $p$ required by the first report.", 2, pAns(v), [
+            `For a binomial variable, the mean is $np$ and the variance is $np(1-p)$.`,
+            `Divide the variance by the mean: $1-p=\\dfrac{${num(v / 10)}}{${mu}}$, so $p=${pShow(v)}$.`,
+          ]),
+          P("Find the exact value of $n$ implied by the first report, even if it is not a valid number of trials.", 1, nAns(v), [
+            `Use $np=${mu}$, so $n=\\dfrac{${mu}}{p}=${mu}\\div ${pShow(v)}=${nShow(v)}$.`,
+          ]),
+          P("Find the exact value of $p$ required by the second report.", 1, pAns(w), [
+            `The variance-to-mean ratio gives $1-p=\\dfrac{${num(w / 10)}}{${mu}}$, so $p=${pShow(w)}$.`,
+          ]),
+          P("Find the exact value of $n$ implied by the second report.", 1, nAns(w), [
+            `The mean is unchanged, so $n=\\dfrac{${mu}}{p}=${mu}\\div ${pShow(w)}=${nShow(w)}$.`,
+          ]),
+          P("Which report can describe a binomial distribution?", 1, ans.choice(rng, { text: names[only], value: only },
+            Object.keys(names).filter(k => k !== only).map(k => ({ text: names[k], value: k, why: "Having a valid probability is not enough. The implied number of trials has to be a positive integer without rounding." })), 4), [
+            `Both $p$ values are between $0$ and $1$. Only the ${only} report gives a whole number of trials: $n=${nShow(valid)}$.`,
+            `The other would need $n=${nShow(invalid)}$ trials, which is not an integer. Rounding the count would change at least one of the reported exact moments.`,
+          ]),
+        ],
+      };
+    },
+  });
+
+  // R21-A: both zero and one success must be removed, and the crossing is strict.
+  const atLeastTwo=(n,p)=>1-(1-p)**n-n*p*(1-p)**(n-1);
+  const twoThresholds=[];
+  for(let p100=10;p100<=50;p100++) for(const limit of [0.875,0.9,0.925,0.94,0.95,0.955,0.96,0.965,0.97,0.975,0.98,0.985,0.99]) {
+    const p=p100/100;
+    let n=2;
+    while(atLeastTwo(n,p)<=limit)n++;
+    const below=atLeastTwo(n-1,p), above=atLeastTwo(n,p);
+    if(limit-below>5e-7&&above-limit>5e-7) twoThresholds.push({p,limit,n});
+  }
+  reg({...BIN,representation:"words",unknown:"least-trials-for-at-least-two-successes",levels:[4],
+    notFor:["ai-sl","ai-hl"],skills:["SL4.8.cumulative-probability","SL4.8.find-n-or-p"],
+    title:"Find the least number of trials that makes two successes likely enough",
+    build({rng}) {
+      const {p,limit,n}=rng.pick(twoThresholds), below=atLeastTwo(n-1,p), above=atLeastTwo(n,p);
+      const pText=num(p), target=num(limit), six=v=>fmt.dp(v,6);
+      return {
+        params:{p,limit},
+        stem:`A device runs independent trials, each succeeding with probability $${pText}$. The count of successes in $n$ trials is $X$. The device is considered reliable only when the probability of at least two successes is strictly greater than $${target}$.`,
+        parts:[
+          P("Which expression gives the probability that needs to be compared with the limit?",1,ans.choice(rng,{
+            text:"$1-\\mathrm{P}(X=0)-\\mathrm{P}(X=1)$",value:"zero-and-one",
+          },[
+            {text:"$1-\\mathrm{P}(X=0)$",value:"zero",why:"This leaves exactly one success in the event. At least two excludes one as well as zero."},
+            {text:"$\\mathrm{P}(X=2)$",value:"exactly-two",why:"At least two includes more than two as well as exactly two."},
+            {text:"$1-\\mathrm{P}(X=1)$",value:"one",why:"Leaving zero successes in the event overstates the probability."},
+          ],4),[
+            "The event $X\\ge2$ excludes both $X=0$ and $X=1$, so subtract both from one.",
+          ]),
+          P("Find the least possible number of trials.",2,ans.int(n),[
+            `For a binomial count use $\\mathrm{P}(X\\ge2)=1-(1-p)^n-np(1-p)^{n-1}$. On a GDC, try increasing $n$ in $1-\\mathrm{P}(X\\le1)$ until the result is greater than $${target}$.`,
+            `The smallest passing count is $n=${n}$. Compare before rounding: a displayed value equal to the limit is not evidence that the limit has been exceeded.`,
+          ]),
+          P("Give the probability of at least two successes with one fewer trial than your answer, to six decimal places.",1,ans.dp(below,6),[
+            `At $n=${n-1}$, the probability is $${six(below)}$ to six decimal places, below $${target}$.`,
+          ]),
+          P("Give the probability of at least two successes at your chosen count, to six decimal places.",1,ans.dp(above,6),[
+            `At $n=${n}$, the probability is $${six(above)}$ to six decimal places, above $${target}$.`,
+          ]),
+          P("Why do these two consecutive trial counts establish that your answer is the least?",2,ans.choice(rng,{
+            text:"Adding a trial cannot undo successes already counted, so all earlier counts also fail when the preceding count fails.",value:"monotone",
+          },[
+            {text:"One fewer trial fails, but a smaller count might still pass because the probability can rise and fall.",value:"non-monotone",why:"Compare the same sequence of trials before and after adding one. A success that has already occurred cannot be undone."},
+            {text:"A count passes whenever its displayed probability rounds to the limit.",value:"rounded",why:"The true probability has to exceed the limit strictly."},
+            {text:"The probability must jump by the same amount every time one trial is added.",value:"constant",why:"Adding a trial increases the chance here, but the increments do not have to be equal."},
+          ],4),[
+            "Appending one trial leaves the number of successes unchanged or increases it. Thus the chance of at least two cannot decrease as the trial count grows.",
+            `Since $${n-1}$ fails and $${n}$ passes, no smaller trial count can pass.`,
+          ]),
+        ],
+      };
+    },
+  });
 
   // ======================= 4.9 and 4.12 normal distribution =======================
   reg({ type: "t4-normal-probability", syllabus: ["4.9"], representation: "words", format: "value", unknown: "prob-between", levels: [2], calculator: true,
@@ -305,11 +435,11 @@
   const CF_SHAPES = [[0, 1, 3, 6, 9, 11, 12], [0, 1, 2, 3, 6, 9, 11, 12], [0, 1, 3, 5, 6, 9, 11, 12], [0, 1, 2, 3, 6, 9, 10, 11, 12], [0, 1, 3, 6, 9, 10, 11, 12], [0, 2, 3, 6, 9, 11, 12], [0, 1, 3, 4, 6, 9, 11, 12]];
   const CF_CTX = [
     { stem: (n) => `The cumulative frequency graph shows the times, in minutes, that $${n}$ students took to finish a puzzle.`, noun: "students", meas: "time", measP: "times", units: "minutes", x0s: [0, 10, 20], ws: [5, 10],
-      top: (k) => `The $${k}$ students who took the longest are offered extra help. Find the least time, in minutes, taken by a student in this group.` },
+      top: (k) => `The $${k}$ students who took the longest are offered extra help. Use the graph to estimate the time cut-off, in minutes, above which students are offered extra help.` },
     { stem: (n) => `The cumulative frequency graph shows the masses, in grams, of $${n}$ apples picked from one tree.`, noun: "apples", meas: "mass", measP: "masses", units: "grams", x0s: [60, 80, 100], ws: [10, 20],
-      top: (k) => `The $${k}$ heaviest apples are sold as large apples. Find the least mass, in grams, of a large apple.` },
+      top: (k) => `The $${k}$ heaviest apples are sold as large apples. Use the graph to estimate the mass cut-off, in grams, above which apples are sold as large.` },
     { stem: (n) => `The cumulative frequency graph shows the heights, in centimetres, of $${n}$ plants in a greenhouse.`, noun: "plants", meas: "height", measP: "heights", units: "centimetres", x0s: [10, 20, 30], ws: [5, 10],
-      top: (k) => `The $${k}$ tallest plants are moved outside. Find the least height, in centimetres, of a plant that is moved.` }];
+      top: (k) => `The $${k}$ tallest plants are moved outside. Use the graph to estimate the height cut-off, in centimetres, above which plants are moved.` }];
   function cfSit(rng) {
     const ci = rng.int(0, CF_CTX.length - 1), c = CF_CTX[ci], n = rng.pick([24, 36, 48, 60, 72, 84, 96]), shape = rng.pick(CF_SHAPES), x0 = rng.pick(c.x0s), w = rng.pick(c.ws);
     const xs = shape.map((_, i) => x0 + i * w), cf = shape.map((v) => (v * n) / 12);
@@ -324,7 +454,7 @@
       const c = CF_CTX[s.ci], med = cfAt(s, 6);
       return { stem: c.stem(s.n), graph: cfGraph(s), parts: [
         P(`Use the graph to find the median ${c.meas}.`, 1, ans.int(med), [`Half of $${s.n}$ is $${s.n / 2}$. Reading across from $${s.n / 2}$ on the vertical axis to the curve, then down, gives $${med}$.`]),
-        P(`Find the number of ${c.noun} with a ${c.meas} of less than $${s.xs[s.ic]}$ ${c.units}.`, 1, ans.int(s.cf[s.ic]), [`Reading up from $${s.xs[s.ic]}$ to the curve, then across, gives a cumulative frequency of $${s.cf[s.ic]}$.`])] };
+        P(`Find the number of ${c.noun} with a ${c.meas} of at most $${s.xs[s.ic]}$ ${c.units}.`, 1, ans.int(s.cf[s.ic]), [`Reading up from $${s.xs[s.ic]}$ to the curve, then across, gives $${s.cf[s.ic]}$ ${c.noun} at or below that value.`])] };
     } });
   reg({ ...CF, unknown: "iqr-from-graph", levels: [2], skills: ["SL4.2.cumfreq-quartiles", "SL4.2.cumfreq-count"], title: "Median and interquartile range from a cumulative frequency graph",
     build({ sit: s }) {
@@ -341,10 +471,10 @@
       const c = CF_CTX[s.ci], q1 = cfAt(s, 3), a = s.ia, b = s.ib, t = s.it, k = s.n - s.cf[t];
       return { stem: c.stem(s.n), graph: cfGraph(s), parts: [
         P(`Use the graph to find the lower quartile of the ${c.measP}.`, 1, ans.int(q1), [`One quarter of $${s.n}$ is $${s.n / 4}$. Reading across from $${s.n / 4}$ to the curve, then down, gives $${q1}$.`]),
-        P(`Find the number of ${c.noun} with a ${c.meas} between $${s.xs[a]}$ and $${s.xs[b]}$ ${c.units}.`, 2, ans.int(s.cf[b] - s.cf[a]), [
-          `The cumulative frequencies at $${s.xs[a]}$ and $${s.xs[b]}$ are $${s.cf[a]}$ and $${s.cf[b]}$.`, `$${s.cf[b]} - ${s.cf[a]} = ${s.cf[b] - s.cf[a]}$`]),
+        P(`Find the number of ${c.noun} with a ${c.meas} greater than $${s.xs[a]}$ ${c.units} but no greater than $${s.xs[b]}$ ${c.units}.`, 2, ans.int(s.cf[b] - s.cf[a]), [
+          `At or below $${s.xs[b]}$: $${s.cf[b]}$ ${c.noun}. At or below $${s.xs[a]}$: $${s.cf[a]}$ ${c.noun}. Subtract to exclude the lower group.`, `$${s.cf[b]} - ${s.cf[a]} = ${s.cf[b] - s.cf[a]}$`]),
         P(c.top(k), 2, ans.int(s.xs[t]), [
-          `$${s.n} - ${k} = ${s.cf[t]}$ ${c.noun} are below this group.`, `Reading across from a cumulative frequency of $${s.cf[t]}$ to the curve, then down, gives $${s.xs[t]}$.`])] };
+          `$${s.n} - ${k} = ${s.cf[t]}$ ${c.noun} are at or below the cut-off.`, `Reading across from a cumulative frequency of $${s.cf[t]}$ to the curve, then down, gives $${s.xs[t]}$.`])] };
     } });
 
   // A box plot drawn from straight pieces: whiskers, box, median line and end caps.
@@ -993,12 +1123,21 @@
   reg({ type: "t4-normal-properties", syllabus: ["4.9"], representation: "words", format: "value", unknown: "empirical-count", levels: [2],
     skills: ["SL4.9.properties", "SL4.9.central-interval", "SL4.9.symmetry-probability"], title: "Percentages within one and two standard deviations of the mean",
     build({ rng }) {
-      const { c, mu, sig } = normPick(rng), N = rng.pick([50, 100, 200, 250, 500]);
-      return { params: { mu, sig, N }, stem: `${normStem(c, mu, sig)} For a normal distribution, about $68\\%$ of the values lie within one standard deviation of the mean and about $95\\%$ lie within two standard deviations of the mean.`, parts: [
-        P(`Write down the percentage of ${c.many} with ${c.meas} between $${unit(mu - sig, c.u)}$ and $${unit(mu + sig, c.u)}$.`, 1, pcAns(68), [`$${mu - sig}$ and $${mu + sig}$ are one standard deviation either side of the mean, so the answer is about $68\\%$.`]),
-        P(`Find the percentage of ${c.many} with ${c.meas} of more than $${unit(mu + 2 * sig, c.u)}$.`, 2, pcAns(2.5), [
-          `$${mu + 2 * sig}$ is two standard deviations above the mean, and $100\\% - 95\\% = 5\\%$ of values lie outside two standard deviations.`, `By symmetry, half of these are above: $2.5\\%$`]),
-        P(`In a sample of $${N}$ ${c.many}, estimate the number with ${c.meas} of less than $${unit(mu - sig, c.u)}$.`, 1, ans.int(0.16 * N), [`$100\\% - 68\\% = 32\\%$ lie outside one standard deviation, so $16\\%$ lie below $${mu - sig}$: $0.16 \\times ${N} = ${0.16 * N}$`])] };
+      const { c, mu, sig } = normPick(rng), N = rng.pick([200, 400, 600, 800, 1000]);
+      const centralK=rng.pick([1,2]), tailK=rng.pick([1,2]), countK=rng.pick([1,2]), sign=rng.sign(), countSign=rng.sign();
+      const rule=k=>k===1?68:95, central=rule(centralK), tail=(100-rule(tailK))/2, half=rule(countK)/2;
+      const x=mu+sign*tailK*sig, y=mu+countSign*countK*sig;
+      const measure=v=>`$${unit(v,c.u)}$`;
+      const countBounds=[mu,y].sort((a,b)=>a-b);
+      return { params: { mu, sig, N, centralK, tailK, countK, sign, countSign }, stem: `${normStem(c, mu, sig)} Use the rule of thumb that about $68\\%$ of values lie within one standard deviation of the mean and about $95\\%$ lie within two.`, parts: [
+        P(`Find the percentage of ${c.many} with ${c.meas} between ${measure(mu-centralK*sig)} and ${measure(mu+centralK*sig)}.`, 1, pcAns(central), [
+          `The limits are $${centralK}$ standard deviation${centralK===1?"":"s"} either side of the mean. About $${central}\\%$ lie between them.`]),
+        P(`Find the percentage of ${c.many} with ${c.meas} ${sign===1?"greater":"less"} than ${measure(x)}.`, 2, pcAns(tail), [
+          `The cutoff is $${tailK}$ standard deviation${tailK===1?"":"s"} ${sign===1?"above":"below"} the mean. Both tails together contain $100\\%-${rule(tailK)}\\% = ${100-rule(tailK)}\\%$.`,
+          `Symmetry gives half in the tail we want, or $${tail}\\%$.`]),
+        P(`In a sample of $${N}$ ${c.many}, estimate the number with ${c.meas} between ${measure(countBounds[0])} and ${measure(countBounds[1])}.`, 1, ans.int(half*N/100), [
+          `The interval covers only one half of the central $${rule(countK)}\\%$, giving $${half}\\%$.`,
+          `The estimated count is $\\dfrac{${half}}{100}\\times ${N} = ${half*N/100}$.`])] };
     } });
   reg({ type: "t4-normal-properties", syllabus: ["4.9"], representation: "equation", format: "value", unknown: "mirror-tail", levels: [3],
     skills: ["SL4.9.symmetry-probability", "SL4.9.properties"], title: "Probabilities from the symmetry of the normal curve",

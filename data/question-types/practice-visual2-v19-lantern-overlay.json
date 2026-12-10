@@ -1,0 +1,78 @@
+{
+  "about": "Original AI HL overlapping circular sectors.",
+  "types": [
+    {
+      "id": "t3-v2-lantern-overlay",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Lantern Overlay: overlap and union of sectors",
+      "syllabus": [
+        "3.7"
+      ],
+      "skills": [
+        "AI-AHL3.7.sector-area",
+        "AI-AHL3.7.composite-region"
+      ],
+      "unknowns": [
+        {
+          "id": "lantern-sector-area",
+          "asked": "find one sector area",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "lantern-overlap-angle",
+          "asked": "find the shared angle",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "lantern-union-area",
+          "asked": "find the area lit by either",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "lantern-radius-limit",
+          "asked": "find the largest permitted radius",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "lantern-aiming-interval",
+          "asked": "find which angles can light the exit",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "lantern-fixed-radius-two-presets",
+          "asked": "find whether one radius fits both presets",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

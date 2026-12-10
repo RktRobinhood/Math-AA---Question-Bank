@@ -1,0 +1,57 @@
+{
+  "about": "Original game scoreboards about association and interpretation of a 2×2 table.",
+  "types": [
+    {
+      "id": "t4-next20-arena-independence",
+      "name": "Arena Independence Check: did the arena change the result?",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "4.11"
+      ],
+      "skills": [
+        "AI-SL4.11.complete-contingency-table",
+        "AI-SL4.11.expected-frequencies",
+        "AI-SL4.11.chi-squared-independence",
+        "AI-SL4.11.conclusion"
+      ],
+      "unknowns": [
+        {
+          "id": "fill-a-scoreboard-cell",
+          "level": 3,
+          "asked": "Recover counts from a clipped scoreboard",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "test-an-arena-association",
+          "level": 4,
+          "asked": "Test whether wins are associated with arena mode",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "challenge-the-causal-story",
+          "level": 5,
+          "asked": "Test an association and challenge a causal explanation",
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

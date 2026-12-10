@@ -1,0 +1,129 @@
+WEBVTT
+
+C25-01-1
+00:00:00.000 --> 00:00:04.300
+Can a short polynomial pass for an exponential? Near zero, yes. First
+
+C25-01-2
+00:00:04.300 --> 00:00:08.600
+match its height. Then match its slope. Then match how its slope
+
+C25-01-3
+00:00:08.600 --> 00:00:12.900
+changes. Watch the curves: each extra term matches a little more of
+
+C25-01-4
+00:00:12.900 --> 00:00:17.200
+the shape near zero, not the whole graph.
+
+C25-02-1
+00:00:29.500 --> 00:00:34.300
+Start with the value at zero. The coefficient of x gives the
+
+C25-02-2
+00:00:34.300 --> 00:00:39.100
+slope there. Differentiating x squared twice gives two, so divide the second
+
+C25-02-3
+00:00:39.100 --> 00:00:43.900
+derivative by two factorial. In general the derivative of order n sets
+
+C25-02-4
+00:00:43.900 --> 00:00:48.700
+the coefficient of x to the n, after dividing by n factorial.
+
+C25-03-1
+00:00:56.100 --> 00:01:01.267
+The exponential keeps every power. Sine uses odd powers, cosine even powers.
+
+C25-03-2
+00:01:01.267 --> 00:01:06.433
+The trig signs alternate, and these three series converge for every real
+
+C25-03-3
+00:01:06.433 --> 00:01:11.600
+x. For sine and cosine the input is in radians.
+
+C25-04-1
+00:01:20.700 --> 00:01:26.400
+The logarithm alternates with ordinary denominators. Arctangent alternates with odd powers and
+
+C25-04-2
+00:01:26.400 --> 00:01:32.100
+ordinary odd denominators. A binomial power gives a falling product in the
+
+C25-04-3
+00:01:32.100 --> 00:01:37.800
+numerator. For these three, work safely inside absolute x less than one
+
+C25-04-4
+00:01:37.800 --> 00:01:43.500
+and check endpoints separately. Integer binomial powers may terminate.
+
+C25-05-1
+00:01:47.000 --> 00:01:51.420
+Find the Maclaurin polynomial of degree three for e to the x
+
+C25-05-2
+00:01:51.420 --> 00:01:55.840
+times cosine x. Write each expansion. For x squared, the positive and
+
+C25-05-3
+00:01:55.840 --> 00:02:00.260
+negative halves cancel. For x cubed, one sixth from the exponential and
+
+C25-05-4
+00:02:00.260 --> 00:02:04.680
+negative one half from the product give negative one third. Higher powers
+
+C25-05-5
+00:02:04.680 --> 00:02:09.100
+cannot change those coefficients.
+
+C25-06-1
+00:02:12.600 --> 00:02:16.633
+Find the first three nonzero terms of sine of two x. Use
+
+C25-06-2
+00:02:16.633 --> 00:02:20.667
+the standard sine series with two x as the input. Remember that
+
+C25-06-3
+00:02:20.667 --> 00:02:24.700
+the two is also raised to each power.
+
+C25-08-1
+00:03:13.200 --> 00:03:17.720
+The first term is two x. The cube brings a factor of
+
+C25-08-2
+00:03:17.720 --> 00:03:22.240
+eight, so the second coefficient is negative four thirds. The fifth power
+
+C25-08-3
+00:03:22.240 --> 00:03:26.760
+brings thirty-two, so the third is four fifteenths. The omitted terms start
+
+C25-08-4
+00:03:26.760 --> 00:03:31.280
+with degree seven. Only the finite polynomial is approximate; the full series
+
+C25-08-5
+00:03:31.280 --> 00:03:35.800
+equals sine.
+
+C25-09-1
+00:03:44.700 --> 00:03:49.325
+The curves almost agree near zero and drift apart farther away. Match
+
+C25-09-2
+00:03:49.325 --> 00:03:53.950
+derivatives or start with a known series. You can substitute, multiply, differentiate
+
+C25-09-3
+00:03:53.950 --> 00:03:58.575
+or integrate where the series is valid. Keep the requested terms and
+
+C25-09-4
+00:03:58.575 --> 00:04:03.200
+remember that a finite fit is only local.

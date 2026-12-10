@@ -1,0 +1,21 @@
+{
+  "about": "Original AA HL Challenge: infer two candidates from an incomplete asymptote report",
+  "types": [{
+    "id": "t1-cw5-asymptote-record",
+    "home": "aa-hl",
+    "courses": ["aa-hl"],
+    "topic": 1,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Which asymptote did the record leave out?",
+    "syllabus": ["1.11", "2.13"],
+    "skills": ["AHL1.11.distinct-linear-factors", "AHL1.11.cover-up-or-compare", "AHL2.13.horizontal-asymptote", "AHL2.13.vertical-asymptotes"],
+    "unknowns": [{
+      "id": "infer-and-test-two-rational-candidates",
+      "asked": "Use partial fractions to reconstruct possible numerators and choose a distinguishing observation",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}

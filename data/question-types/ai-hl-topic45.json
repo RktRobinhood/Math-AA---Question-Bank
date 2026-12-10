@@ -241,6 +241,24 @@
      "id": "total-probability",
      "asked": "Probabilities for sums and differences of normal variables",
      "level": 4
+    },
+    {
+     "id": "mode-weighted-tail-decision",
+     "given": [
+      "two conditional normal pairs",
+      "independence within each mode",
+      "mode frequencies and a probability limit"
+     ],
+     "asked": "form the sums, combine the two tails, and test the decision against a single-normal shortcut",
+     "level": 5,
+     "exam": false,
+     "reps": [
+      "words"
+     ],
+     "skills": [
+      "AI-AHL4.15.normal-combination",
+      "SL4.6.conditional-diagram"
+     ]
     }
    ],
    "representations": [
@@ -260,7 +278,8 @@
    ],
    "skills": [
     "AI-AHL4.15.sample-mean",
-    "AI-AHL4.15.central-limit-theorem"
+    "AI-AHL4.15.central-limit-theorem",
+    "AI-AHL4.15.normal-combination"
    ],
    "unknowns": [
     {
@@ -277,6 +296,19 @@
      "id": "central-limit-theorem",
      "asked": "The central limit theorem for a mean and a total",
      "level": 4
+    },
+    {
+     "id": "independent-average-versus-copied-reading",
+     "asked": "compare the spread and upper tails of independent measurements and exact copies of one measurement",
+     "level": 4,
+     "exam": true,
+     "reps": [
+      "words"
+     ],
+     "skills": [
+      "AI-AHL4.15.sample-mean",
+      "AI-AHL4.15.normal-combination"
+     ]
     }
    ],
    "representations": [
@@ -323,6 +355,11 @@
     {
      "id": "sample-size",
      "asked": "A confidence interval and the sample size for a given width",
+     "level": 4
+    },
+    {
+     "id": "paired-time-saving",
+     "asked": "A one-sample confidence interval for the mean of differences within pairs",
      "level": 4
     }
    ],
@@ -459,11 +496,26 @@
      "id": "p-value",
      "asked": "A one-tailed binomial test for a proportion",
      "level": 2
+    },
+    {
+     "id": "compare-a-directional-proportion-and-severity-association",
+     "asked": "choose the two tests and decide what merging the wait categories conceals",
+     "level": 5,
+     "reps": [
+      "table"
+     ],
+     "skills": [
+      "AI-AHL4.18.proportion-test",
+      "AI-SL4.11.chi-squared-independence"
+     ]
     }
    ],
    "representations": [
     {
      "rep": "words"
+    },
+    {
+     "rep": "table"
     }
    ]
   },
@@ -523,11 +575,22 @@
      "id": "normal",
      "asked": "Critical region and error probabilities for a test of a mean",
      "level": 4
-    }
+    },
+    {
+     "id": "design-with-two-error-limits",
+     "asked": "Design a one-tailed binomial rejection rule to meet two error limits",
+     "level": 4,
+     "reps": ["table"],
+     "skills": ["AI-AHL4.18.critical-region", "AI-AHL4.18.error-probability", "AI-AHL4.18.proportion-test"]
+    },{"id":"extra-trial-only-when-the-decision-is-open","asked":"Preserve a binomial rejection rule while taking an extra reading only when it changes the decision","level":5,"reps":["words"],"skills":["AI-AHL4.18.critical-region","AI-AHL4.18.error-probability","AI-AHL4.18.proportion-test"]}
    ],
    "representations": [
     {
      "rep": "words"
+    },
+    {
+     "rep": "table",
+     "how": "A test specification table gives separate limits for false alarms and missed changes."
     }
    ]
   },
@@ -590,6 +653,11 @@
     {
      "id": "three-state",
      "asked": "A three-state Markov chain: after n steps and in the long term",
+     "level": 4
+    },
+    {
+     "id": "first-visit-versus-location",
+     "asked": "Current location, whether a state has been visited, and the chance of a first visit on a specific step",
      "level": 4
     }
    ],
@@ -980,7 +1048,7 @@
    "topic": 5,
    "source": "extension",
    "kind": "skill",
-   "name": "Second-order differential equations as coupled systems",
+   "name": "Second-order differential equations: exact solutions and Euler's method",
    "syllabus": [
     "5.18"
    ],
@@ -998,6 +1066,11 @@
     {
      "id": "euler-system",
      "asked": "Euler's method for a second-order differential equation",
+     "level": 4
+    },
+    {
+     "id": "exact-crossing-to-rest",
+     "asked": "Recover initial velocity from an observed equilibrium crossing",
      "level": 4
     }
    ],

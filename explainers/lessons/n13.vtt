@@ -1,0 +1,109 @@
+WEBVTT
+
+N13-01-1
+00:00:00.000 --> 00:00:04.150
+If Ana and Bo swap chairs at a committee meeting, it is
+
+N13-01-2
+00:00:04.150 --> 00:00:08.300
+still the same committee. If they swap the jobs of chairperson and
+
+N13-01-3
+00:00:08.300 --> 00:00:12.450
+treasurer, the assignment changes. Same people. Different outcome. That is the distinction
+
+N13-01-4
+00:00:12.450 --> 00:00:16.600
+that matters in counting.
+
+N13-02-1
+00:00:24.500 --> 00:00:29.300
+For distinct items picked without replacement, multiply the choices at each successive
+
+N13-02-2
+00:00:29.300 --> 00:00:34.100
+step. If the order counts, stop there. When the order does not
+
+N13-02-3
+00:00:34.100 --> 00:00:38.900
+count, the same group of r people has r factorial different arrangements.
+
+N13-02-4
+00:00:38.900 --> 00:00:43.700
+Divide by that number to count each group once.
+
+N13-03-1
+00:01:02.000 --> 00:01:07.000
+Take three people from eight for a debate team. For three distinct
+
+N13-03-2
+00:01:07.000 --> 00:01:12.000
+jobs, there are eight choices, then seven, then six, for three hundred
+
+N13-03-3
+00:01:12.000 --> 00:01:17.000
+thirty-six assignments. For an ordinary team, each trio was counted six times.
+
+N13-03-4
+00:01:17.000 --> 00:01:22.000
+Divide by six. That gives fifty-six teams.
+
+N13-04-1
+00:01:27.500 --> 00:01:31.967
+Choose a five-person committee from six teachers and five students. At least
+
+N13-04-2
+00:01:31.967 --> 00:01:36.433
+three members must be teachers. How many different committees are possible? Start
+
+N13-04-3
+00:01:36.433 --> 00:01:40.900
+by listing the possible numbers of teachers.
+
+N13-06-1
+00:02:31.000 --> 00:02:35.200
+Choose three teachers and two students. The twenty teacher groups can each
+
+N13-06-2
+00:02:35.200 --> 00:02:39.400
+pair with any of the ten student groups, for two hundred. Four
+
+N13-06-3
+00:02:39.400 --> 00:02:43.600
+teachers and one student gives seventy-five. Five teachers and no students gives
+
+N13-06-4
+00:02:43.600 --> 00:02:47.800
+six. There is only one way to choose nobody. Add the three
+
+N13-06-5
+00:02:47.800 --> 00:02:52.000
+cases. No committee falls into two of them, so the total is
+
+N13-06-6
+00:02:52.000 --> 00:02:56.200
+two hundred eighty-one.
+
+N13-07-1
+00:02:59.700 --> 00:03:04.750
+On a Calculator page, open Menu, five for Probability, then three for
+
+N13-07-2
+00:03:04.750 --> 00:03:09.800
+Combinations. Enter six and three. That gives twenty teacher groups. Multiply by
+
+N13-07-3
+00:03:09.800 --> 00:03:14.850
+the ten student pairs. On an exam, keep the separate case expressions
+
+N13-07-4
+00:03:14.850 --> 00:03:19.900
+visible so your total can be checked.
+
+N13-08-1
+00:03:23.400 --> 00:03:27.350
+Ask whether a swap changes the outcome. Multiply the choices within a
+
+N13-08-2
+00:03:27.350 --> 00:03:31.300
+case. Add cases that cannot overlap.

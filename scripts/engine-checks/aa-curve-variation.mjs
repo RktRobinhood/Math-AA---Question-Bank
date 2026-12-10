@@ -28,28 +28,31 @@ export default {
     return {a:T.option(trend(1)>trend(0)?1:-1)};
   },
   "t5-ext-curve-sign-evidence/audit-inflexion-claim/words":(q,T)=>{
-    const {changes,sign}=q.params;
-    const h=x=>sign*x+sign*(changes?-(x**3):x**4);
+    const {changes,sign,gradient}=q.params;
+    const h=x=>gradient*x+sign*(changes?-(x**3):x**4);
     const curvature=x=>(h(x+.001)+h(x-.001)-2*h(x))/(.001**2);
-    // Compare the stated signs rather than read the generated correct choice.
     const left=Math.sign(curvature(-0.1)), right=Math.sign(curvature(0.1));
-    T.require(slope(h,0)!==0,"non-zero central gradient");
-    return {a:T.option(false),b:T.option(left!==right)};
+    const stationary=Math.abs(slope(h,0))<1e-6;
+    T.require(Math.abs(curvature(0))<1e-5,"zero second derivative at the candidate point");
+    const result=left===right?"no-inflexion":stationary?"stationary":"nonstationary";
+    return {a:T.option(stationary),b:T.option(result)};
   },
   "t5-ext-derivative-trends/gradient-graph-vertex/graph":(q,T)=>{
     const coeffs=q.graph.functions[0].fn.coeffs;
     const [lo,hi]=q.graph.x;
-    const x=Math.round(golden(x=>value(coeffs,x),lo,hi,coeffs[2]<0));
-    T.require(Math.abs(value(coeffs,x))>0.5,"gradient vertex off the axis");
-    return {a:x, b:T.option("ni")};
+    const x=Math.round(golden(x=>value(coeffs,x),lo,hi,coeffs[2]<0))||0;
+    const y=value(coeffs,x), dx=.25;
+    T.require(Math.sign(slope(t=>value(coeffs,t),x-dx))===-Math.sign(slope(t=>value(coeffs,t),x+dx)),"change of concavity");
+    T.require(q.graph.points[0].x===x && q.graph.points[0].y===y,"marked vertex agrees with the graph");
+    return {a:x, b:T.option(Math.abs(y)<1e-8?"si":"ni")};
   },
   "t5-ext-context-rate/interpret-cooling-curvature/words":(q,T)=>{
-    const {a,b,h,at}=q.params;
-    const f=x=>value([h,-b,a],x);
-    const v=slope(f,at);
-    T.require(v<0,"temperature is falling");
-    T.require(slope(f,at+0.1)>slope(f,at-0.1),"cooling magnitude is decreasing");
-    return {a:Math.round(v),b:T.option("cool-slower")};
+    const {a,b,h,at}=q.params, f=t=>a*t*t+b*t+h;
+    const gradient=slope(f,at);
+    const before=slope(f,at-0.01), after=slope(f,at+0.01);
+    T.require(Math.abs(gradient)>1 && before*after>0,"the direction of change is locally consistent");
+    T.require(Math.abs(Math.abs(after)-Math.abs(before))>1e-3,"the speed of change is not constant");
+    return {a:Math.round(gradient),b:T.option((gradient>0?"warm":"cool")+(Math.abs(after)>Math.abs(before)?"-faster":"-slower"))};
   },
   "t5-ext-degenerate-points/quartic-zero-second-derivative/equation":(q,T)=>{
     const {a,c,n}=q.params, f=x=>c+n*(x-a)**4;

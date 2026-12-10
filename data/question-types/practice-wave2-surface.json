@@ -1,0 +1,34 @@
+{
+  "about": "Original AA SL/HL 3D geometry Practice designs from the reviewed expansion ledger.",
+  "home": "aa-sl",
+  "types": [
+    {
+      "id": "t3-cuboid-surface-route",
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Cuboid surface routes",
+      "syllabus": [
+        "3.1"
+      ],
+      "skills": [
+        "SL3.1.distance-3d"
+      ],
+      "unknowns": [
+        {
+          "id": "compare-three-unfolded-strips-and-explain-ties",
+          "asked": "compare specified surface routes and explain possible ties",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

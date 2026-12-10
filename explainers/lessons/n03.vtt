@@ -1,0 +1,153 @@
+WEBVTT
+
+N03-01-1
+00:00:00.000 --> 00:00:04.650
+Fold a sheet of paper in half, and then half again. Each
+
+N03-01-2
+00:00:04.650 --> 00:00:09.300
+fold leaves the same fraction of the previous area. That is geometric
+
+N03-01-3
+00:00:09.300 --> 00:00:13.950
+change. Arithmetic is repeated addition; geometric is repeated multiplication. They behave very
+
+N03-01-4
+00:00:13.950 --> 00:00:18.600
+differently over time.
+
+N03-02-1
+00:00:22.100 --> 00:00:26.900
+The common ratio is the next term divided by the current term,
+
+N03-02-2
+00:00:26.900 --> 00:00:31.700
+where that division is defined. Term n is the first term multiplied
+
+N03-02-3
+00:00:31.700 --> 00:00:36.500
+by the ratio n minus one times. A ratio between zero and
+
+N03-02-4
+00:00:36.500 --> 00:00:41.300
+one shrinks positive terms. A negative ratio flips the sign every step.
+
+N03-02-5
+00:00:41.300 --> 00:00:46.100
+So never assume a geometric sequence has positive terms.
+
+N03-03-1
+00:00:49.600 --> 00:00:54.060
+A geometric series adds terms. Write the sum, multiply the whole thing
+
+N03-03-2
+00:00:54.060 --> 00:00:58.520
+by r, and subtract. Nearly every term cancels. The formula works for
+
+N03-03-3
+00:00:58.520 --> 00:01:02.980
+r not equal to one. If r is one, you simply have
+
+N03-03-4
+00:01:02.980 --> 00:01:07.440
+n copies of the first term. Sigma notation is just another compact
+
+N03-03-5
+00:01:07.440 --> 00:01:11.900
+way of saying add those terms.
+
+N03-04-1
+00:01:15.400 --> 00:01:20.000
+We know term two is twelve and term five is negative one
+
+N03-04-2
+00:01:20.000 --> 00:01:24.600
+point five. Write them as u one times r, and u one
+
+N03-04-3
+00:01:24.600 --> 00:01:29.200
+times r to the fourth. Divide the fifth by the second and
+
+N03-04-4
+00:01:29.200 --> 00:01:33.800
+the first term disappears. Three steps apart means r cubed, not r
+
+N03-04-5
+00:01:33.800 --> 00:01:38.400
+to the fifth. Negative one eighth has cube root negative one half.
+
+N03-05-1
+00:01:45.800 --> 00:01:50.560
+To add the first eight terms, use the finite sum formula with
+
+N03-05-2
+00:01:50.560 --> 00:01:55.320
+negative twenty-four and ratio negative one half. The eighth power is positive
+
+N03-05-3
+00:01:55.320 --> 00:02:00.080
+one over two hundred and fifty-six. Divide by one minus negative one
+
+N03-05-4
+00:02:00.080 --> 00:02:04.840
+half. The exact result is negative two hundred and fifty-five sixteenths. Alternating
+
+N03-05-5
+00:02:04.840 --> 00:02:09.600
+signs are doing the cancellation for us.
+
+N03-06-1
+00:02:13.100 --> 00:02:17.375
+Your turn: the first three terms are k minus two, k plus
+
+N03-06-2
+00:02:17.375 --> 00:02:21.650
+two, and three k minus two, with k positive. Find k and
+
+N03-06-3
+00:02:21.650 --> 00:02:25.925
+the fifth term. You know the ratios must agree. Set up that
+
+N03-06-4
+00:02:25.925 --> 00:02:30.200
+relationship before you look at any numbers.
+
+N03-08-1
+00:03:18.700 --> 00:03:23.414
+Cross multiply. The square of k plus two equals k minus two
+
+N03-08-2
+00:03:23.414 --> 00:03:28.129
+times three k minus two. Expand: k squared plus four k plus
+
+N03-08-3
+00:03:28.129 --> 00:03:32.843
+four equals three k squared minus eight k plus four. Simplify to
+
+N03-08-4
+00:03:32.843 --> 00:03:37.557
+two k squared minus twelve k equals zero. The roots are zero
+
+N03-08-5
+00:03:37.557 --> 00:03:42.271
+and six, but k is positive. At six the terms are four,
+
+N03-08-6
+00:03:42.271 --> 00:03:46.986
+eight, sixteen. Ratio two means the fifth term is four times two
+
+N03-08-7
+00:03:46.986 --> 00:03:51.700
+to the fourth, or sixty-four.
+
+N03-09-1
+00:03:55.200 --> 00:04:00.000
+When two terms are given, dividing often removes the unknown first term.
+
+N03-09-2
+00:04:00.000 --> 00:04:04.800
+When three consecutive terms are given, equal ratios often create an equation.
+
+N03-09-3
+00:04:04.800 --> 00:04:09.600
+These are patterns worth recognizing.

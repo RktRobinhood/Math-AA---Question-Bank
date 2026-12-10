@@ -1,0 +1,113 @@
+WEBVTT
+
+F15-01-1
+00:00:00.000 --> 00:00:03.550
+Hide half a graph. Could you sketch the missing half by holding
+
+F15-01-2
+00:00:03.550 --> 00:00:07.100
+up a mirror, or would you have to turn the page upside
+
+F15-01-3
+00:00:07.100 --> 00:00:10.650
+down? Try replacing x with negative x. The algebra tells you whether
+
+F15-01-4
+00:00:10.650 --> 00:00:14.200
+either move works.
+
+F15-08-1
+00:00:19.500 --> 00:00:23.440
+First check the domain. For each input you need its opposite as
+
+F15-08-2
+00:00:23.440 --> 00:00:27.380
+well. If the outputs match for every pair, the graph mirrors in
+
+F15-08-3
+00:00:27.380 --> 00:00:31.320
+the y axis: even. If every output changes sign, the half turn
+
+F15-08-4
+00:00:31.320 --> 00:00:35.260
+about the origin puts the graph back on itself: odd. A function
+
+F15-08-5
+00:00:35.260 --> 00:00:39.200
+can pass neither test.
+
+F15-03-1
+00:00:42.700 --> 00:00:47.114
+Is h odd? The denominator is positive for every real x, so
+
+F15-03-2
+00:00:47.114 --> 00:00:51.529
+the domain is all real numbers. Now replace every x with negative
+
+F15-03-3
+00:00:51.529 --> 00:00:55.943
+x, including the one in the denominator. The cube changes sign, and
+
+F15-03-4
+00:00:55.943 --> 00:01:00.357
+the square does not. That leaves exactly the negative of h of
+
+F15-03-5
+00:01:00.357 --> 00:01:04.771
+x, so every point x comma y has a partner at negative
+
+F15-03-6
+00:01:04.771 --> 00:01:09.186
+x comma negative y. Checking one pair of points could rule out
+
+F15-03-7
+00:01:09.186 --> 00:01:13.600
+a symmetry but could never prove it.
+
+F15-09-1
+00:01:17.100 --> 00:01:21.500
+Now try cosine of two x, with x measured in radians. Replacing
+
+F15-09-2
+00:01:21.500 --> 00:01:25.900
+x with negative x tests reflection. That tells you nothing by itself
+
+F15-09-3
+00:01:25.900 --> 00:01:30.300
+about repeats. For the second part, look for the smallest positive shift
+
+F15-09-4
+00:01:30.300 --> 00:01:34.700
+that gives the same output for every x.
+
+F15-11-1
+00:02:15.200 --> 00:02:19.600
+Cosine of negative two x equals cosine of two x for every
+
+F15-11-2
+00:02:19.600 --> 00:02:24.000
+x, so this function is even. To repeat the entire graph, shift
+
+F15-11-3
+00:02:24.000 --> 00:02:28.400
+x by T. The angle then shifts by two T. The smallest
+
+F15-11-4
+00:02:28.400 --> 00:02:32.800
+positive full repeat of cosine is two pi, so two T equals
+
+F15-11-5
+00:02:32.800 --> 00:02:37.200
+two pi and the period is pi.
+
+F15-12-1
+00:02:44.600 --> 00:02:49.200
+Changing the sign of the input tests even or odd symmetry. Adding
+
+F15-12-2
+00:02:49.200 --> 00:02:53.800
+a fixed positive amount tests periodicity. Each identity must work for every
+
+F15-12-3
+00:02:53.800 --> 00:02:58.400
+input, not just for a point you picked.

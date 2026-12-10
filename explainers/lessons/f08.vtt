@@ -1,0 +1,117 @@
+WEBVTT
+
+F08-01-1
+00:00:00.000 --> 00:00:04.325
+The graph of one over x approaches two invisible fences. It hugs
+
+F08-01-2
+00:00:04.325 --> 00:00:08.650
+the horizontal axis far from zero and shoots steeply near the vertical
+
+F08-01-3
+00:00:08.650 --> 00:00:12.975
+axis. Shift or stretch the graph and the fences move too. Find
+
+F08-01-4
+00:00:12.975 --> 00:00:17.300
+those first, then sketch the branches.
+
+F08-02-1
+00:00:24.500 --> 00:00:29.440
+With a linear numerator and denominator, write down the excluded input first.
+
+F08-02-2
+00:00:29.440 --> 00:00:34.380
+If the numerator is nonzero there, that gives the vertical asymptote. The
+
+F08-02-3
+00:00:34.380 --> 00:00:39.320
+ratio of leading coefficients gives the horizontal asymptote. If both factors cancel,
+
+F08-02-4
+00:00:39.320 --> 00:00:44.260
+you may get a hole instead. Here everything lies on y equals
+
+F08-02-5
+00:00:44.260 --> 00:00:49.200
+one, except the missing point at x equals one.
+
+F08-03-1
+00:00:54.700 --> 00:00:59.050
+The denominator is zero at negative one, so draw that vertical asymptote.
+
+F08-03-2
+00:00:59.050 --> 00:01:03.400
+The ratio of leading coefficients is two. The numerator is zero at
+
+F08-03-3
+00:01:03.400 --> 00:01:07.750
+three, and setting x to zero gives negative six. Rewrite the function
+
+F08-03-4
+00:01:07.750 --> 00:01:12.100
+as two minus eight over x plus one. Left of negative one,
+
+F08-03-5
+00:01:12.100 --> 00:01:16.450
+the fraction adds to two. Right of it, the fraction subtracts from
+
+F08-03-6
+00:01:16.450 --> 00:01:20.800
+two.
+
+F08-04-1
+00:01:39.200 --> 00:01:44.533
+Find a, b and c. The vertical asymptote is x equals three,
+
+F08-04-2
+00:01:44.533 --> 00:01:49.867
+the horizontal asymptote is y equals negative four, and the graph passes
+
+F08-04-3
+00:01:49.867 --> 00:01:55.200
+through one, zero. Which clue determines the denominator?
+
+F08-06-1
+00:02:39.200 --> 00:02:44.420
+The vertical asymptote gives c equals negative three. The horizontal asymptote determines
+
+F08-06-2
+00:02:44.420 --> 00:02:49.640
+a, since the denominator has leading coefficient one. At x equals one,
+
+F08-06-3
+00:02:49.640 --> 00:02:54.860
+the numerator must be zero, so b is four. Check x equals
+
+F08-06-4
+00:02:54.860 --> 00:03:00.080
+three in the numerator: it is negative eight, not zero. This confirms
+
+F08-06-5
+00:03:00.080 --> 00:03:05.300
+a real asymptote, not a removable hole.
+
+F08-07-1
+00:03:15.700 --> 00:03:20.250
+Graph the rational function and trace on both sides of three. At
+
+F08-07-2
+00:03:20.250 --> 00:03:24.800
+two point five, the output is twelve. At three point five, the
+
+F08-07-3
+00:03:24.800 --> 00:03:29.350
+output is negative twenty. The jump is not a connecting line: the
+
+F08-07-4
+00:03:29.350 --> 00:03:33.900
+function is undefined at three. Sketch two separate branches.
+
+F08-08-1
+00:03:37.400 --> 00:03:40.500
+Check for cancellation, then find the asymptotes and intercepts before sketching the
+
+F08-08-2
+00:03:40.500 --> 00:03:43.600
+branches.

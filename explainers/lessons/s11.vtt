@@ -1,0 +1,157 @@
+WEBVTT
+
+S11-01-1
+00:00:00.000 --> 00:00:03.920
+You score seventy on two tests. On the first test, the average
+
+S11-01-2
+00:00:03.920 --> 00:00:07.840
+is seventy. On the second, it is sixty, and the standard deviation
+
+S11-01-3
+00:00:07.840 --> 00:00:11.760
+is ten. Your score looks the same on paper. On a common
+
+S11-01-4
+00:00:11.760 --> 00:00:15.680
+scale, you are right at the centre on one test and one
+
+S11-01-5
+00:00:15.680 --> 00:00:19.600
+standard deviation above it on the other.
+
+S11-02-1
+00:00:23.100 --> 00:00:27.117
+Subtract the mean, then divide by the standard deviation. That tells you
+
+S11-02-2
+00:00:27.117 --> 00:00:31.133
+how many standard deviations the value lies from the mean, with a
+
+S11-02-3
+00:00:31.133 --> 00:00:35.150
+minus sign if it lies below. The standard normal has mean zero
+
+S11-02-4
+00:00:35.150 --> 00:00:39.167
+and standard deviation one. Given an area, Inverse Normal on that scale
+
+S11-02-5
+00:00:39.167 --> 00:00:43.183
+gives z. Multiplying back by sigma gives the signed distance in the
+
+S11-02-6
+00:00:43.183 --> 00:00:47.200
+original units.
+
+S11-03-1
+00:00:57.100 --> 00:01:01.783
+The masses of bars from a bakery are normally distributed. Twenty percent
+
+S11-03-2
+00:01:01.783 --> 00:01:06.467
+weigh less than one hundred twenty grams. Inverse Normal at left area
+
+S11-03-3
+00:01:06.467 --> 00:01:11.150
+zero point two gives a negative z. Ten percent weigh more than
+
+S11-03-4
+00:01:11.150 --> 00:01:15.833
+one hundred sixty-two grams. Now use left area zero point nine; the
+
+S11-03-5
+00:01:15.833 --> 00:01:20.517
+z is positive. Write each mass minus the unknown mean as its
+
+S11-03-6
+00:01:20.517 --> 00:01:25.200
+own z times the same unknown standard deviation.
+
+S11-04-1
+00:01:48.600 --> 00:01:52.920
+Subtract the equation for the lighter bar from the one for the
+
+S11-04-2
+00:01:52.920 --> 00:01:57.240
+heavier bar. The means cancel. The two cutoffs are forty-two grams apart,
+
+S11-04-3
+00:01:57.240 --> 00:02:01.560
+and a little over two standard deviations apart. Divide to get sigma.
+
+S11-04-4
+00:02:01.560 --> 00:02:05.880
+Use the unrounded result in either equation to recover the mean. It
+
+S11-04-5
+00:02:05.880 --> 00:02:10.200
+lies between the cutoffs, as the two z signs predict.
+
+S11-05-1
+00:02:21.900 --> 00:02:25.900
+This time the mean is fifty, and twenty percent of the observations
+
+S11-05-2
+00:02:25.900 --> 00:02:29.900
+lie above sixty. Find the standard deviation. Which area goes into Inverse
+
+S11-05-3
+00:02:29.900 --> 00:02:33.900
+Normal on the standard scale? What signed distance is sixty from the
+
+S11-05-4
+00:02:33.900 --> 00:02:37.900
+mean?
+
+S11-07-1
+00:03:21.400 --> 00:03:25.840
+The left area is eighty percent. On the standard normal, this gives
+
+S11-07-2
+00:03:25.840 --> 00:03:30.280
+z about zero point eight four one six. The original observation sits
+
+S11-07-3
+00:03:30.280 --> 00:03:34.720
+ten units to the right of the mean. Divide that distance by
+
+S11-07-4
+00:03:34.720 --> 00:03:39.160
+the unrounded z to find the size of one standard deviation. It
+
+S11-07-5
+00:03:39.160 --> 00:03:43.600
+is about eleven point nine in the original units.
+
+S11-08-1
+00:03:54.000 --> 00:03:59.600
+Open Probability, Distributions, Inverse Normal. Use the left area zero point eight,
+
+S11-08-2
+00:03:59.600 --> 00:04:05.200
+mean zero, standard deviation one. The calculator gives the standardized cutoff. Divide
+
+S11-08-3
+00:04:05.200 --> 00:04:10.800
+ten by Ans to avoid rounding z. For the bakery problem, repeat
+
+S11-08-4
+00:04:10.800 --> 00:04:16.400
+with left areas zero point two and zero point nine. Keep those
+
+S11-08-5
+00:04:16.400 --> 00:04:22.000
+z values unrounded when you solve the two equations.
+
+S11-09-1
+00:04:25.500 --> 00:04:29.633
+Get z from the left area. Write the signed distance in the
+
+S11-09-2
+00:04:29.633 --> 00:04:33.767
+original units, then solve. Check that the sign of z agrees with
+
+S11-09-3
+00:04:33.767 --> 00:04:37.900
+the side of the mean, and that your standard deviation is positive.
