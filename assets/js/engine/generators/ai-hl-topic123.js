@@ -1111,10 +1111,33 @@
         P(`Find the sum of the entries in the row of $${B("M")}$ for vertex ${vx(x)}.`, 1, ans.int(d[x]), [`The row has a $1$ for each vertex joined to ${vx(x)}: $${M[x].join(" + ")} = ${d[x]}$, the degree of ${vx(x)}.`]),
         P(`Find the sum of all the entries of $${B("M")}$.`, 1, ans.int(2 * s.edges.length), [`Each of the $${s.edges.length}$ edges gives two entries of $1$, so the sum is $${2 * s.edges.length}$.`])] };
     } });
+  let shortWalkPools;
+  function shortWalkCases() {
+    if (shortWalkPools) return shortWalkPools;
+    const pools = [[], [], []], seen = new Set();
+    for (const L of LAYS) {
+      const n = L.pos.length;
+      for (let mask = 0; mask < 2 ** L.cand.length; mask++) {
+        const edges = L.cand.filter((_, i) => mask & (1 << i));
+        if (edges.length < n || !isConn(n, edges)) continue;
+        const diagramKey = JSON.stringify([L.pos, edges.map(eN).sort()]);
+        if (seen.has(diagramKey)) continue;
+        seen.add(diagramKey);
+        const M = adjM(n, edges), M2 = mulN(M, M), M3 = mulN(M2, M);
+        for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
+          const two = M2[x][y];
+          if (x !== y && two <= 2 && M3[x][y] >= 2) pools[two].push({ L, n, edges, M, M2, M3, x, y });
+        }
+      }
+    }
+    shortWalkPools = pools;
+    return shortWalkPools;
+  }
   reg({ ...AW, unknown: "count-walks", levels: [2], niceOk: true, skills: ["AI-AHL3.15.write-adjacency-matrix", "AI-AHL3.15.count-walks"], title: "Count walks with powers of the adjacency matrix",
     build({ rng }) {
-      let s, M, M2, M3, x, y;
-      do { s = net(rng, 7); M = adjM(s.n, s.edges); M2 = mulN(M, M); M3 = mulN(M2, M); x = rng.int(0, s.n - 1); y = rng.int(0, s.n - 1); } while (x === y || M2[x][y] === 0 || M3[x][y] < 2);
+      // Choose the walk count before the graph so none of 0, 1 or 2 is a default answer.
+      const outcomes = shortWalkCases(), s = rng.pick(rng.pick(outcomes));
+      const { M, M2, M3, x, y } = s;
       return { params: { x, y }, graph: netFig(s.L, s.edges), stem: `The diagram shows a graph with vertices ${names(s.n)}. Its adjacency matrix is $${B("M")}$, with rows and columns ${order(s.n)}.`, parts: [
         P(`Find the number of walks of length $2$ from ${vx(x)} to ${vx(y)}.`, 2, ans.int(M2[x][y]), [`$${B("M")} = ${mat(M)}$`, `The number of walks of length $2$ is the entry of $${B("M")}^{2}$ in the row of ${vx(x)} and the column of ${vx(y)}: $${M2[x][y]}$.`]),
         P(`Find the number of walks of length $3$ from ${vx(x)} to ${vx(y)}.`, 2, ans.int(M3[x][y]), [`With technology, find $${B("M")}^{3}$.`, `The entry in the row of ${vx(x)} and the column of ${vx(y)} is $${M3[x][y]}$.`])] };
