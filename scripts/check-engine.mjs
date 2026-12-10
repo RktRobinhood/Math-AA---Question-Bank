@@ -1186,6 +1186,25 @@ test("calculator wording follows the course's papers", () => {
     }
   });
 
+  test("worksheet: new links can use different graphs without changing older sheets", () => {
+    const fixtures = [
+      ["aa-sl", "5.1", "t5-ext-gradient-from-graph"],
+      ["aa-hl", "2.15", "fn-wave2-ahl-comparison-at-discrete-inputs"],
+      ["ai-sl", "5.1", "t5-ext-gradient-from-graph"],
+      ["ai-hl", "5.1", "t5-ext-gradient-from-graph"],
+    ];
+    for (const [id, code, type] of fixtures) {
+      const opts = {course: id, scope: [code], count: 10, levels: {1: 1}, seed: 1, types: {[code]: [type]}};
+      const legacy = E.worksheet(opts);
+      const next = E.worksheet({...opts, selectionVersion: 2});
+      assert(JSON.stringify(legacy) === JSON.stringify(E.worksheet({...opts, selectionVersion: 1})), "a legacy shared worksheet changed");
+      assert(legacy.items.length === 4 && next.items.length === 10, "new worksheet discarded visibly different questions");
+      assert(JSON.stringify(next) === JSON.stringify(E.worksheet({...opts, selectionVersion: 2})), "a fresh shared worksheet changed");
+      assert(new Set(next.items.map(({question: q}) => JSON.stringify([q.stem, q.table, q.graph, q.parts.map(p => p.prompt)]))).size === 10, "new worksheet contains a visible repeat");
+      assert(next.items.every(({question: q}) => q.level === 1 && q.course === id && q.type === type), "worksheet changed the chosen course, type, or difficulty");
+    }
+  });
+
   test("worksheet: Challenge spans topics but honors a selected anchor, level and course", () => {
     for (const id of ["aa-sl", "aa-hl", "ai-sl", "ai-hl"]) {
       const scope = QB.statements[id].map(s => s.code);

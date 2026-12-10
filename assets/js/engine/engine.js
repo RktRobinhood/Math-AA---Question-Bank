@@ -635,14 +635,14 @@
   // nothing. Within a subtopic the generators are worked through before one is used again.
   // Keep old worksheet links reproducible. Mixes that include Challenge use the
   // selected scope and exact generated difficulty bands, with no archive fallback.
+  const worksheetVisibleKey = q => JSON.stringify([q.stem, q.table, q.graph, q.parts.map(p => [
+    p.prompt, p.answer.kind === "choice" || p.answer.kind === "graph"
+      ? p.answer.options.map(o => JSON.stringify(typeof o === "string" ? o : o?.text ?? o)).sort() : null,
+  ])]);
   function challengeWorksheet(opts, course, r, weights, wanted, count) {
     const scope = new Set(opts.scope), types = opts.types || {}, items = [], seen = new Set();
     const used = new Map(), usedType = new Map(), usedCode = new Map();
     const levelCount = {}, challengeTypesUsed = new Set(), byLevel = new Map();
-    const shown = q => JSON.stringify([q.stem, q.table, q.graph, q.parts.map(p => [
-      p.prompt, p.answer.kind === "choice" || p.answer.kind === "graph"
-        ? p.answer.options.map(o => JSON.stringify(typeof o === "string" ? o : o?.text ?? o)).sort() : null,
-    ])]);
     const size = (map, key) => map.get(key) || 0;
     const inc = (map, key) => map.set(key, size(map, key) + 1);
     const levelOrder = wanted.slice().sort((a, b) => a - b);
@@ -675,7 +675,7 @@
         for (const { g, code } of ordered) {
           for (let trial = 0; trial < 8; trial++) {
             const q = E.make({ course, generator: g.id, level, seed: `ws5-${opts.seed ?? 0}-${i}-${trial}` });
-            const signature = shown(q);
+            const signature = worksheetVisibleKey(q);
             if (seen.has(signature)) continue;
             items.push({ kind: "generated", code, question: q });
             seen.add(signature);
@@ -704,6 +704,7 @@
     const wanted = Object.keys(weights).map(Number).filter((l) => weights[l] > 0);
     const count = opts.count || 10;
     if (wanted.includes(5)) return challengeWorksheet(opts, course, r, weights, wanted, count);
+    const sheetKey = opts.selectionVersion === 2 ? worksheetVisibleKey : E.signature;
     const items = [];
     const seen = new Set();
     const realUsed = {};
@@ -752,10 +753,10 @@
       let q = null;
       for (let t = 0; t < 8 && !q; t++) {
         const cand = E.make({ course, generator: g.id, level, seed: `ws-${opts.seed === undefined ? 0 : opts.seed}-${i}-${t}` });
-        if (!seen.has(E.signature(cand))) q = cand;
+        if (!seen.has(sheetKey(cand))) q = cand;
       }
       if (!q) continue;
-      seen.add(E.signature(q));
+      seen.add(sheetKey(q));
       lastType = g.type;
       items.push({ kind: "generated", code, question: q });
     }
