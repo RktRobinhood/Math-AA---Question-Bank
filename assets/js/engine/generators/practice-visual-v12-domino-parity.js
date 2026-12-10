@@ -67,32 +67,54 @@
       P("How many complete coverings use a horizontal domino at A?",3,ans.int(ways[w-2]),"The square below A now also needs a horizontal domino, since a vertical one would overlap. The two dominoes leave "+N(w-2)+" complete columns. Count their coverings by the same two cases."),
       P("Find the total number of complete coverings.",1,ans.int(ways[w]),"The two starting orientations are disjoint and exhaustive. Add "+N(ways[w-1])+" and "+N(ways[w-2])+".")
     ]};}});
+  // A and C are ordered around their shared neighbour; the two repairs differ structurally.
+  const challengeBoards=[
+    ["A2 B2 B3 C1 C2 D2","B1 D3"],
+    ["A2 B2 B3 C1 C2 D2","B1 D1"],
+    ["A2 B2 B3 C1 D1 E1 C2 D2","B1 E2"],
+    ["A2 B2 B3 C1 C2 D2 E2 E3","D1 D3"],
+    ["A2 B2 B3 B1 C1 D1 E1 D2 E2 E3","D3 E4"],
+    ["A2 B2 B3 C1 D1 E1 C2 D2 E2 E3","D3 E4"]
+  ];
+  const decode=s=>s.split(" ").map(p=>[p.charCodeAt(0)-65,Number(p[1])-1]);
+  const beside=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])===1;
+  function covers(cells){
+    if (!cells.length) return [[]];
+    const head=cells[0],tail=cells.slice(1);
+    return tail.flatMap((p,i)=>beside(head,p)?covers(tail.filter((_,k)=>k!==i)).map(rest=>[[head,p],...rest]):[]);
+  }
   register({...core,unknown:"refute-balance-then-repair",title:"Domino board: balanced counts are not enough",levels:[5],
     build({rng}){
-      const turn=rng.int(0,3),mirror=rng.int(0,1),flip=rng.int(0,1),swap=rng.int(0,1),pool=[[1,0],[3,0],[3,2]];
-      const one=[0,2][rng.int(0,1)], cand=swap?[pool[1],pool[one]]:[pool[one],pool[1]];
-      const sample=[[0,1],[1,1],[2,1],[1,2],[3,1],[2,0]];
+      const shape=rng.int(0,challengeBoards.length-1),turn=rng.int(0,3),mirror=rng.int(0,1),flip=rng.int(0,1),swap=rng.int(0,1);
+      const proposed=["P","Q","R"],partner=proposed[rng.int(0,proposed.length-1)];
+      const alternatives=proposed.filter(label=>label!==partner), rawCells=decode(challengeBoards[shape][0]), rawCandidates=decode(challengeBoards[shape][1]);
+      if(swap)rawCandidates.reverse();
       const raw=([a,b])=>{if(mirror)a=-a;return [[a,b],[-b,a],[-a,-b],[b,-a]][turn];};
-      const bound=[...sample,...cand].map(raw), left=Math.min(...bound.map(p=>p[0])),bot=Math.min(...bound.map(p=>p[1]));
+      const bound=[...rawCells,...rawCandidates].map(raw),left=Math.min(...bound.map(p=>p[0])),bot=Math.min(...bound.map(p=>p[1]));
       const move=p=>{const [x,y]=raw(p);return [x-left,y-bot];};
-      const cells=sample.map(move), candidates=cand.map(move), active={};
-      ["A","B","D","C","E","F"].forEach((label,i)=>active[cells[i].join(",")]=label);
+      const cells=rawCells.map(move),candidates=rawCandidates.map(move);
+      const [a,shared,c,...other]=cells, active={};
+      const mark=(cell,label)=>{active[cell.join(",")]=label;};
+      mark(a,"A");mark(shared,partner);mark(c,"C");
+      other.forEach((cell,i)=>mark(cell,[...alternatives,"D","E","F","G","H"][i]));
       const ghosts=candidates.map((p,i)=>[...p,["X","Y"][i]]);
-      const coverings=(target)=>{
-        const i=target==="X"?0:1, rawX=cand[i][0], rawY=cand[i][1];
-        const list=(rawY===0?["BC, DE, F"+target]:[]).concat(rawX===3?["BC, DF, E"+target]:[]);
-        return "Pair B with C, since C still has only B as a neighbour. On the four remaining cells, the possible complete pairings give: "+list.join("; ")+".";
-      };
+      function repair(i){
+        const target=["X","Y"][i];
+        const completions=covers([...other,candidates[i]]);
+        const pairLabel=p=>p===candidates[i]?target:active[p.join(",")];
+        const list=completions.map(cover=>cover.map(([u,v])=>pairLabel(u)+"–"+pairLabel(v)).join(", "));
+        return P(i===0?"Remove A and make X playable, while Y stays unavailable. Find the number of complete coverings.":"Instead, remove A and make Y playable, while X stays unavailable. Find the number of complete coverings.",3,ans.int(completions.length),
+          "C still has only "+partner+" as a playable edge-neighbour, so pair them first.",
+          "For the remaining squares, pick an uncovered square and try each available edge-neighbour. Continue until all squares are paired.",
+          "Complete pairings of the remaining squares: "+list.join("; ")+".");
+      }
       return {stem:stem+" The squares marked X and Y are not initially playable. Two different coverings pair at least one square with a different neighbour.",
-        graph:figure(cells,flip,{labels:active,ghosts}),params:{cells,candidates,flip,active},
+        graph:figure(cells,flip,{labels:active,ghosts}),params:{cells,candidates,flip,active,shape},
         parts:[
           P("A player claims that equal filled and open dot counts guarantee a covering. Which square is the only possible partner for both A and C on the original board?",3,
-            ans.choice(rng,{text:"Square B",value:"B"},[{text:"Square D",value:"D"},{text:"Square X",value:"X"},{text:"Square Y",value:"Y"}]),
-            "The original board has equal dot counts, but A and C each have only B as a playable edge-neighbour. B cannot belong to two dominoes, so this board disproves the claim."),
-          P("Remove A and make X playable, while Y stays unavailable. Find the number of complete coverings.",3,ans.int(swap?2:1),
-            coverings("X")),
-          P("Instead, remove A and make Y playable, while X stays unavailable. Find the number of complete coverings.",3,ans.int(swap?1:2),
-            coverings("Y"))
+            ans.choice(rng,{text:"Square "+partner,value:partner},alternatives.map(label=>({text:"Square "+label,value:label}))),
+            "The original board has equal dot counts, but A and C each have only "+partner+" as a playable edge-neighbour. That square cannot belong to two dominoes, so the board disproves the claim."),
+          repair(0),repair(1)
         ]};
     }});
 })(typeof window==="undefined"?globalThis:window);
