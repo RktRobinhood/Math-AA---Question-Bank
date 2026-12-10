@@ -340,6 +340,25 @@ if (!ONLY) {
     }
   });
 
+  test("quadratic records require both floor crossings and the marked height", () => {
+    const generator = "fn-midterm-quadratic-profile/check-two-records-of-the-profile/graph";
+    const seen = new Set(), positions = new Set();
+    const value = ([a, b, c], x) => a + b * x + c * x * x;
+    for (let seed = 1; seed <= 768; seed++) {
+      const q = E.make({ course: "aa-sl", generator, level: 3, seed });
+      const [left, right, , marked] = q.graph.points;
+      const { values, correct } = q.parts[2].answer;
+      const floor = p => value(p, left.x) === 0 && value(p, right.x) === 0;
+      const height = p => value(p, marked.x) === marked.y;
+      assert(values.filter(floor).length === 2, "floor crossings alone identify the correct model");
+      assert(values.filter(height).length === 2, "the marked height alone identifies the correct model");
+      assert(values.filter(p => floor(p) && height(p)).length === 1 && floor(values[correct]) && height(values[correct]), "both records must identify one correct model");
+      seen.add(JSON.stringify(q.graph.points));
+      positions.add(correct);
+    }
+    assert(seen.size === 64 && positions.size === 4, "quadratic practice lost profiles or answer positions");
+  });
+
   test("rail drills cover all designed visible cases and answer outcomes", () => {
     const type = "t3-v10-rail-network-repair";
     for (const [level, unknown, caseCount, outcomes] of [

@@ -41,18 +41,22 @@
       if(level===1)parts=[crossL,vertex];
       if(level===2)parts=[crossL,crossR,A];
       if(level===3){
+        stem=stem0.replace("The three marked points","The marked points");
+        const shiftedLo=lo+2*t,shiftedHi=hi+2*t,otherMag=3-mag;
         const O=(n,s,why)=>({value:n,text:M(s),why});
         const variants=[
           O([-mag*lo*hi,mag*(lo+hi),-mag],fact(lo,hi,mag),""),
-          O([-mag*(lo+1)*(hi+1),mag*(lo+hi+2),-mag],fact(lo+1,hi+1,mag),"Both roots have been shifted right."),
+          O([-mag*shiftedLo*shiftedHi,mag*(shiftedLo+shiftedHi),-mag],fact(shiftedLo,shiftedHi,mag),"It fits P, but not the floor crossings."),
           O([v*v+k,-2*v,1],"("+fmt.lin(1,-v)+")^2+"+k,"This graph opens upwards."),
-          O([-v*v,2*v,-1],"-("+fmt.lin(1,-v)+")^2","This has its vertex on the floor.")
+          O([-otherMag*lo*hi,otherMag*(lo+hi),-otherMag],fact(lo,hi,otherMag),"It meets the floor at both crossings, but gives the wrong height at P.")
         ];
         graph.points.push({x:v+t,y:mid,label:"P"});
         graph.alt+=" Point P is ("+(v+t)+", "+mid+").";
         parts=[vertex,P("Read the height at the marked point P.",1,ans.int(mid),"Read the vertical coordinate of P: "+V(mid)+"."),
           P("Which expression gives the height everywhere across the arch?",3,ans.choice(rng,variants[0],variants.slice(1)),
-            "A correct expression gives both zero heights and the marked vertex.",M("f(x)="+fact(lo,hi,mag)+"="+form(v,k,mag))+".")];
+            "The floor crossings give the factors "+M(fmt.factor(lo))+" and "+M(fmt.factor(hi))+". Two options have those factors.",
+            "At "+M("x="+(v+t))+", the two options give heights "+V(mid)+" and "+V(otherMag*(r*r-1))+". Only "+V(mid)+" matches P.",
+            M("f(x)="+fact(lo,hi,mag)+"="+form(v,k,mag))+".")];
       }
       if(level===4){
         stem+=" A piece of equipment can pass wherever the height is at least "+V(need)+" metres.";
