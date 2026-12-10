@@ -470,6 +470,20 @@ if (!ONLY) {
     }
   });
 
+  test("disabled-input range varies the number of retained outputs", () => {
+    const generator="w6-fn-blocked-input-range-gaps/reasoning/table";
+    for(const course of ["aa-sl","aa-hl","ai-sl","ai-hl"]){
+      const counts=new Map(), answers=new Set();
+      for(let seed=1;seed<=384;seed++){
+        const q=E.make({course,generator,level:2,seed});
+        const [count,minimum]=q.parts.map(part=>part.answer.value);
+        counts.set(count,(counts.get(count)||0)+1);
+        answers.add(count+"/"+minimum);
+      }
+      T.require(counts.size===3&&[2,3,4].every(n=>counts.get(n)>=95&&counts.get(n)<=160),course+" retained counts are all well represented");
+      T.require(answers.size>=55,course+" keeps varied pairs of graded answers");
+    }
+  });
   test("chi independence varies table dimensions and both significance decisions", () => {
     const generator = "t4-scale-chi-decision-changed-level/chi-decision-changed-level/table";
     for (const course of ["ai-sl","ai-hl"]) {
