@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 
 DARK = 140          # grey level below which a pixel counts as ink
-RULE_SPAN = 0.88    # share of the width a row must cover to be the answer box's top edge
+RULE_SPAN = 0.93    # share of the width a row must cover to be the answer box's top edge (0.95); a wide table rule reaches 0.90
 PAD = 0.006         # breathing room below the last printed row, as a share of image height
 
 
