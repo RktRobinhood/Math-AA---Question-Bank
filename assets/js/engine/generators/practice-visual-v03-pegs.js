@@ -41,8 +41,10 @@
     ]};}});
   register({...core,unknown:"prove-the-total-score",title:"Three pegs: prove the score by induction",levels:[3],calculator:false,
     build({rng}){const {s,c,introScore}=setup(rng);return {graph,params:{s,c},stem:intro+" "+introScore+" Each largest-disk move adds "+N(c)+" points, so "+M(rec)+", where "+M("c="+c)+".",parts:[
-      P("Check the formula "+M(formula(s,c,"n"))+" for the base case.",1,ans.int(s),"Substituting the base case gives "+N(s)+", as required."),
-      P("Use induction to prove the formula for all positive integer stack sizes.",4,answer,...proof(s,c))
+      P("A student copies the rule as "+M("W_{n}="+(s+c)+"\\times2^{n}-"+c)+". What score does this rule predict for a stack of one disk?",1,ans.int(2*s+c),
+        "At "+M("n=1")+", "+M("W_{1}="+(s+c)+"\\times2-"+c+"="+(2*s+c))+". The actual score for one disk is "+N(s)+", so the copied rule fails the base case.",
+        "The copied rule follows the same recurrence. Checking the step without the base case would not catch the mistake."),
+      P("Use induction to prove that the correct score is "+M(formula(s,c,"n"))+" for all positive integer stack sizes.",4,answer,...proof(s,c))
     ]};}});
   // Scores and stack sizes are discrete, even when a calculator is allowed.
   register({...core,niceOk:true,unknown:"calibrate-prove-and-budget",title:"Three pegs: calibrate, prove and check the budget",levels:[4],calculator:true,

@@ -440,6 +440,17 @@ if (!ONLY) {
     assert(boundaryCases>=190&&boundaryCases<=320&&zeroSettings.size===2&&counts.size===7,"insufficient zero-root boundary or answer variety");
   });
 
+  test("Three Pegs induction cannot be answered by copying the initial score", () => {
+    const generator = "t1-v03-peg-score-proof/prove-the-total-score/graph", cases=new Set(), answers=new Set();
+    for(let seed=1;seed<=768;seed++){
+      const q=E.make({course:"aa-hl",generator,level:3,seed}), {s,c}=q.params, a=q.parts[0], b=q.parts[1];
+      assert(a.answer.value===2*s+c&&!E.mark(q,"a",s).correct&&!E.mark(q,"a",s+c).correct,"the copied rule must predict a distinct score");
+      assert(a.marks===1&&b.marks===4&&b.answer.kind==="self","the induction proof retains its four marks");
+      cases.add(s+"/"+c);answers.add(a.answer.value);
+    }
+    assert(cases.size===40&&answers.size===16,"lost coefficient or answer variety");
+  });
+
   test("rail drills cover all designed visible cases and answer outcomes", () => {
     const type = "t3-v10-rail-network-repair";
     for (const [level, unknown, caseCount, outcomes] of [
