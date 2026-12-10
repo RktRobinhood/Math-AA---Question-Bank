@@ -1,0 +1,138 @@
+{
+  "about": "Original game-year Practice questions; assessments use fictional data and no commercial artwork.",
+  "types": [
+    {
+      "id": "t3-games-2023-camp-voronoi",
+      "home": "ai-sl",
+      "name": "Rest-point territories (Baldur’s Gate 3 inspired)",
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "3.6"
+      ],
+      "skills": [
+        "AI-SL3.6.draw-or-update",
+        "AI-SL3.6.vertex",
+        "AI-SL3.6.nearest-site"
+      ],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "one-boundary",
+          "asked": "Locate a rest-point boundary from two sites",
+          "level": 2
+        },
+        {
+          "id": "new-site-at-vertex",
+          "asked": "Recheck a shared Voronoi vertex after adding a rest point",
+          "level": 4
+        }
+      ],
+      "representations": [
+        "table"
+      ],
+      "supports": []
+    },
+    {
+      "id": "t1-games-2024-card-hand-ranks",
+      "home": "aa-hl",
+      "name": "Card-hand workshop (Balatro inspired)",
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "1.10"
+      ],
+      "skills": [
+        "AHL1.10.combinations",
+        "AHL1.10.counting-principle"
+      ],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "choose-full-house",
+          "asked": "Count two distinct card-hand patterns",
+          "level": 3
+        },
+        {
+          "id": "balance-hand-tokens",
+          "asked": "Choose a payout using exact hand counts",
+          "level": 5
+        }
+      ],
+      "representations": [
+        "words"
+      ],
+      "supports": []
+    },
+    {
+      "id": "t3-games-2025-timing-window",
+      "home": "aa-sl",
+      "name": "Rhythm cue timing (Clair Obscur: Expedition 33 inspired)",
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "3.7",
+        "3.8"
+      ],
+      "skills": [
+        "SL3.7.model-context",
+        "SL3.7.transformations",
+        "SL3.8.solve-basic"
+      ],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "timing-window",
+          "asked": "Solve for an unshifted trigger window",
+          "level": 3
+        },
+        {
+          "id": "wrapped-window",
+          "asked": "Use phase and window overlap to predict a timed action",
+          "level": 5
+        }
+      ],
+      "representations": [
+        "words"
+      ],
+      "supports": []
+    },
+    {
+      "id": "t4-games-2026-shot-plan-comeback",
+      "home": "ai-sl",
+      "name": "Three-shot comeback (NBA 2K27 inspired)",
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "4.8",
+        "4.7"
+      ],
+      "skills": [
+        "SL4.8.cumulative-probability",
+        "SL4.8.binomial-in-context",
+        "SL4.7.expected-value"
+      ],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "score-target",
+          "asked": "Convert a score target to a binomial event",
+          "level": 4
+        },
+        {
+          "id": "change-target",
+          "asked": "Compare shooting strategies as the comeback target changes",
+          "level": 5
+        }
+      ],
+      "representations": [
+        "words"
+      ],
+      "supports": []
+    }
+  ]
+}
