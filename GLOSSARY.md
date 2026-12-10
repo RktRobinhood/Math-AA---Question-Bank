@@ -75,11 +75,16 @@ _Avoid_: “hints”, “worked answer” or “solver” for anything in this s
 **Recognition depth**: How far the student drills down on one question, always starting from the top: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. Depth 3 asks the topic, then the statement, then the skill. The student chooses it; it is not earned, is not recorded, and is not a **Practice level**.
 _Avoid_: “level” on its own for a recognition depth.
 
+**Recognition credit**: What a correctly recognised **Question part** adds to its **Syllabus statement**'s mastery rank in **Practice**. It counts only below rank 3 and is never an attempt; above that only marked answers in Practice move the rank. A statement at rank 3 or above loses its topic and statement steps in the **Question Dissector**.
+_Avoid_: “exp” or “points” in student-facing text.
+
+**Walk-through**: The default way through the **Question Dissector**: one question per **Question part**, in printed order, at the student's level (statement, then skill or **Start-point**). Not a worked solution.
+
 **Quick-fire**: Recognition depths 1–2. The topic, and at depth 2 then the statement, of a question's opening.
 
 **Dissection**: Recognition depths 3–4. Every **Question part** of one **Exam question**, in printed order, including parts that assess more than one skill; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.
 
-**Start-point**: The rule or formula a part calls for, together with what the part must give for that rule to fit (two sides and the included angle, so the cosine rule). It stops before any value is substituted.
+**Start-point**: The rule or formula a part calls for, together with what the part must give for that rule to fit (two sides and the included angle, so the cosine rule). It stops before any value is substituted. Where the part's markscheme has been read, the rules it accepts as a start decide the answer, and its first credited step is shown in words after the student answers.
 _Avoid_: “first step”, which suggests a line of working.
 
 **Learned selection**: The **Syllabus codes** a student has ticked in the Question Dissector as covered so far. A question is used only if everything it is tagged with is inside the selection. It is separate from the **Practice scope**, which is what the student is studying now.

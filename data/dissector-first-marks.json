@@ -1,0 +1,5376 @@
+{
+ "aa-hl-2021-may-tz1-p1-q12": {
+  "a": {
+   "first": "attempt to use the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  },
+  "c": {
+   "first": "attempt to use the product rule to find the first derivative",
+   "or": [
+    "attempt to find the maclaurin series of each factor and multiply them",
+    "attempt to apply the binomial theorem for rational exponents",
+    "finding the derivatives of the exponential factor, then using the product rule"
+   ],
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2021-may-tz1-p2-q09": {
+  "a": {
+   "first": "writing a tangent or cotangent ratio in the right triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "single answer mark, no method mark"
+  }
+ },
+ "aa-hl-2021-may-tz1-p2-q11": {
+  "b": {
+   "first": "attempt to use the quotient rule",
+   "or": [
+    "attempt to use the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2021-may-tz1-p3-q02": {
+  "b": {
+   "first": "use of the area formula with two sides and the included angle",
+   "or": [
+    "splitting into two right triangles and using half base times height"
+   ],
+   "rules": [
+    "triangle-area",
+    "right",
+    "pythagoras"
+   ],
+   "used": [
+    "triangle-area",
+    "right",
+    "pythagoras"
+   ],
+   "note": "single answer mark; right-triangle/pythagoras forms accepted only via a note"
+  },
+  "c": {
+   "first": "use of the sine ratio in half of the isosceles triangle",
+   "or": [
+    "use of pythagoras with the height written as a cosine ratio",
+    "use of the cosine rule",
+    "use of the sine rule"
+   ],
+   "rules": [
+    "right",
+    "pythagoras",
+    "cosine-side",
+    "sine"
+   ],
+   "used": [
+    "right",
+    "pythagoras",
+    "cosine-side",
+    "sine"
+   ],
+   "note": "four accepted methods"
+  },
+  "d": {
+   "first": "equating expressions for the area and the perimeter of the polygon",
+   "rules": [],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "tagged triangle-area; area expression is reused from an earlier part, first mark is for equating"
+  },
+  "g(ii)": {
+   "first": "calculating the area and perimeter from the side lengths found",
+   "rules": [],
+   "used": [],
+   "note": "tagged triangle-area but answer mark only; right triangles, no sine area formula in markscheme"
+  }
+ },
+ "aa-hl-2021-may-tz2-p2-q11": {
+  "d": {
+   "first": "recognition of the need to graph the first derivative",
+   "or": [
+    "recognition of the need to graph the second derivative",
+    "attempt to use the quotient rule or product rule to differentiate"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ],
+   "note": "calculator part; quotient/product rule credited only through a note"
+  }
+ },
+ "aa-hl-2021-may-tz2-p3-q01": {
+  "c": {
+   "first": "attempt to use the product rule",
+   "or": [
+    "rewriting the function as a single power, then attempt to use the chain rule"
+   ],
+   "rules": [
+    "product",
+    "chain"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2021-nov-tz0-p1-q11": {
+  "a": {
+   "first": "showing the base case by differentiating the product",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ],
+   "note": "induction proof; product rule used in base case and inductive step"
+  }
+ },
+ "aa-hl-2021-nov-tz0-p2-q08": {
+  "a": {
+   "first": "attempt to differentiate implicitly, including a use of the product rule",
+   "or": [
+    "expanding the logarithm first, then implicit differentiation with the product rule"
+   ],
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2021-nov-tz0-p3-q01": {
+  "a": {
+   "first": "differentiating the exponential terms to find the first derivative",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "answer marks only; chain rule is only implicit in the negative exponent"
+  }
+ },
+ "aa-hl-2021-nov-tz0-p3-q02": {
+  "c(ii)": {
+   "first": "differentiating the trial exponential solution twice",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "chain rule implicit in differentiating the exponential; not named"
+  },
+  "c(iii)": {
+   "first": "differentiating the proposed solution twice",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "chain rule implicit in differentiating the exponentials; not named"
+  }
+ },
+ "aa-hl-2022-may-tz1-p1-q12": {
+  "c": {
+   "first": "attempt to use the product rule at least once",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ]
+  }
+ },
+ "aa-hl-2022-may-tz1-p3-q01": {
+  "d": {
+   "first": "identifying the first term and common difference of the series",
+   "or": [
+    "identifying the first and last terms of the series",
+    "rewriting the series as a multiple of a sum of consecutive integers",
+    "attempt to find the arithmetic mean of the terms"
+   ],
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  }
+ },
+ "aa-hl-2022-may-tz1-p3-q02": {
+  "b": {
+   "first": "attempt to use the product rule to differentiate",
+   "or": [
+    "attempt to expand the function before differentiating",
+    "equating the curve and the line to form an equation"
+   ],
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ]
+  },
+  "d(i)": {
+   "first": "attempt to use the product rule to differentiate",
+   "or": [
+    "expanding the function, then attempt to differentiate"
+   ],
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ]
+  }
+ },
+ "aa-hl-2022-may-tz2-p1-q06": {
+  "b": {
+   "first": "attempt to use both the product rule and the chain rule to differentiate",
+   "rules": [
+    "product",
+    "chain"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2022-may-tz2-p2-q07": {
+  "b": {
+   "first": "differentiating numerator and denominator to apply l'hopital's rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain",
+    "quotient",
+    "product"
+   ],
+   "note": "tagged quotient; starts with chain rule, quotient (or product) only in the second application"
+  }
+ },
+ "aa-hl-2022-may-tz2-p2-q10": {
+  "d": {
+   "first": "recognition that the derivatives of both functions are required",
+   "rules": [],
+   "used": [],
+   "note": "tagged chain but markscheme shows no differentiation working (calculator solve)"
+  }
+ },
+ "aa-hl-2022-may-tz2-p3-q01": {
+  "d(i)": {
+   "first": "attempt to differentiate implicitly",
+   "or": [
+    "attempt to use the chain rule on the explicit square root form"
+   ],
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2022-nov-tz0-p1-q10": {
+  "b": {
+   "first": "attempt to use the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2022-nov-tz0-p2-q09": {
+  "a": {
+   "first": "attempt to use the cosine rule",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  },
+  "b": {
+   "first": "attempt to find the sum of two triangle areas using the sine area formula",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "aa-hl-2022-nov-tz0-p2-q11": {
+  "a": {
+   "first": "attempt to use the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2022-nov-tz0-p3-q01": {
+  "a": {
+   "first": "substitution into the arithmetic sum formula",
+   "or": [
+    "stating the first term and either the last term or the common difference",
+    "writing out the series explicitly"
+   ],
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ],
+   "note": "single answer mark"
+  },
+  "e": {
+   "first": "use of the geometric sum formula with the first term and common ratio",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  },
+  "f": {
+   "first": "attempt to use the quotient rule to find the derivative",
+   "or": [
+    "attempt to use the product rule to find the derivative",
+    "attempt to multiply the series by a linear factor and simplify"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product"
+   ]
+  }
+ },
+ "aa-hl-2022-nov-tz0-p3-q02": {
+  "c": {
+   "first": "attempt to use the chain rule to differentiate",
+   "or": [
+    "attempt to use implicit differentiation on the squared form of the equation"
+   ],
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  },
+  "e(iii)": {
+   "first": "attempt to use the chain rule to differentiate",
+   "or": [
+    "attempt to use implicit differentiation on the squared form of the equation"
+   ],
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2023-may-tz1-p1-q06": {
+  "": {
+   "first": "correct expression for the area of the triangle using the sine area formula",
+   "or": [
+    "use of pythagoras to find the height of the triangle"
+   ],
+   "rules": [
+    "triangle-area",
+    "pythagoras"
+   ],
+   "used": [
+    "triangle-area",
+    "pythagoras",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2023-may-tz1-p1-q11": {
+  "a": {
+   "first": "use of a right-triangle trig ratio to express one section of the required length",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "aa-hl-2023-may-tz1-p1-q12": {
+  "c": {
+   "first": "recognition that the shortest distance is perpendicular to the line",
+   "or": [
+    "use of a right-triangle trig ratio with the angle between the lines",
+    "recognition that the distance is a vector product magnitude over a magnitude",
+    "recognition that the base of the right triangle comes from a scalar product",
+    "attempt to find the vector from the point to a general point on the line"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right",
+    "pythagoras"
+   ]
+  }
+ },
+ "aa-hl-2023-may-tz1-p3-q02": {
+  "h": {
+   "first": "use of a logarithm law to rewrite the given equation as a product before differentiating",
+   "or": [
+    "attempt to use implicit differentiation, product rule and chain rule",
+    "attempt to make the equation explicit using an exponential"
+   ],
+   "rules": [
+    "product",
+    "chain"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ],
+   "note": "product rule is the second mark in two of three routes; it starts the route that skips the log law"
+  }
+ },
+ "aa-hl-2023-may-tz2-p1-q10": {
+  "c": {
+   "first": "attempt to use the product rule to find the derivative of the area",
+   "or": [
+    "attempt to find two linked derivatives and combine them using the chain rule"
+   ],
+   "rules": [
+    "product",
+    "chain"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2023-may-tz2-p2-q02": {
+  "": {
+   "first": "attempt to substitute into the cosine rule to find an angle",
+   "or": [
+    "attempt to express a horizontal or vertical distance using right-triangle trig"
+   ],
+   "rules": [
+    "cosine-angle",
+    "right"
+   ],
+   "used": [
+    "cosine-angle",
+    "right",
+    "pythagoras"
+   ]
+  }
+ },
+ "aa-hl-2023-nov-tz1-p1-q03": {
+  "b": {
+   "first": "recognition that the term is the difference of two consecutive sums",
+   "or": [
+    "substitution into the formula for the nth term of an arithmetic sequence",
+    "substitution into the formula for the sum of an arithmetic sequence"
+   ],
+   "rules": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "used": [
+    "arith-term",
+    "arith-sum"
+   ]
+  }
+ },
+ "aa-hl-2023-nov-tz1-p1-q04": {
+  "": {
+   "first": "attempt to use pythagoras' theorem in a right-angled triangle",
+   "or": [
+    "attempt to use the pythagorean identity to find the sine of the angle",
+    "attempt to find the perpendicular height of the triangle"
+   ],
+   "rules": [
+    "pythagoras",
+    "right"
+   ],
+   "used": [
+    "pythagoras",
+    "right",
+    "triangle-area"
+   ],
+   "note": "tagged triangle-area; it is the later step of method one only, never the first mark"
+  }
+ },
+ "aa-hl-2023-nov-tz1-p1-q09": {
+  "b": {
+   "first": "recognition that the limit is an indeterminate form needing l'hopital's rule",
+   "or": [
+    "attempt to express the sine function as a maclaurin series",
+    "splitting the function into a product and using the product of limits"
+   ],
+   "rules": [],
+   "used": [
+    "chain"
+   ],
+   "note": "tagged chain; chain rule only appears inside the l'hopital differentiation, not as the first step"
+  }
+ },
+ "aa-hl-2023-nov-tz1-p1-q11": {
+  "a": {
+   "first": "attempt to use the chain rule to find the first derivative",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  },
+  "b": {
+   "first": "attempt to differentiate the first derivative using the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2023-nov-tz1-p2-q01": {
+  "b": {
+   "first": "recognition that the triangle is isosceles with a known base",
+   "or": [
+    "attempt to use the cosine rule on the triangle for any angle",
+    "attempt to use sine or cosine in the right triangle formed by the midpoint of the base",
+    "attempt to use the scalar product formula for the angle between two edge vectors",
+    "attempt to use the vector product formula for the angle between two edge vectors"
+   ],
+   "rules": [
+    "cosine-angle",
+    "right"
+   ],
+   "used": [
+    "cosine-angle",
+    "right"
+   ]
+  }
+ },
+ "aa-hl-2023-nov-tz2-p1-q09": {
+  "b": {
+   "first": "recognition that the limit is an indeterminate form needing l'hopital's rule",
+   "or": [
+    "attempt to express the sine function as a maclaurin series",
+    "splitting the function into a product and using the product of limits"
+   ],
+   "rules": [],
+   "used": [
+    "chain"
+   ],
+   "note": "tagged chain; chain rule only appears inside the l'hopital differentiation, not as the first step"
+  }
+ },
+ "aa-hl-2023-nov-tz2-p1-q11": {
+  "a": {
+   "first": "attempt to use the chain rule to find the first derivative",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  },
+  "b": {
+   "first": "attempt to differentiate the first derivative using the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2024-may-tz1-p1-q12": {
+  "d": {
+   "first": "identification of the height and base of the triangle",
+   "or": [
+    "use of pythagoras to find the side length of the equilateral triangle",
+    "use of pythagoras to find the distance from the centre to a vertex"
+   ],
+   "rules": [
+    "pythagoras"
+   ],
+   "used": [
+    "pythagoras",
+    "triangle-area"
+   ],
+   "note": "tagged triangle-area; sine area formula is only the second step of methods two and three"
+  }
+ },
+ "aa-hl-2024-may-tz1-p3-q01": {
+  "c(i)": {
+   "first": "writing out the first few terms of the term-by-term derivative of the series",
+   "or": [
+    "attempt to differentiate the sum to infinity using the chain rule or quotient rule"
+   ],
+   "rules": [
+    "chain",
+    "quotient"
+   ],
+   "used": [
+    "chain",
+    "quotient"
+   ],
+   "note": "first mark is an accuracy mark for the series side; chain or quotient rule earns the method mark"
+  }
+ },
+ "aa-hl-2024-may-tz2-p3-q01": {
+  "a(i)": {
+   "first": "attempt to use the chain rule to find the derivative",
+   "or": [
+    "attempt to use the quotient rule on the reciprocal form"
+   ],
+   "rules": [
+    "chain",
+    "quotient"
+   ],
+   "used": [
+    "chain",
+    "quotient"
+   ]
+  },
+  "a(iii)": {
+   "first": "substitution of both functions and their derivatives into the given expression",
+   "or": [
+    "attempt to differentiate the product of the two functions directly"
+   ],
+   "rules": [],
+   "used": [],
+   "note": "tagged product but the part only substitutes into the given product rule expression"
+  },
+  "d": {
+   "first": "correct derivative of the given function using the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ]
+  }
+ },
+ "aa-hl-2024-nov-tz0-p1-q11": {
+  "b": {
+   "first": "attempt to use the quotient rule or product rule",
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product"
+   ]
+  }
+ },
+ "aa-hl-2024-nov-tz0-p2-q12": {
+  "a": {
+   "first": "attempt to use the quotient rule",
+   "or": [
+    "attempt to use the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product"
+   ]
+  }
+ },
+ "aa-hl-2024-nov-tz0-p3-q01": {
+  "c(i)": {
+   "first": "attempt to eliminate the denominator in the given formula",
+   "or": [
+    "attempt to express the given formula over a common denominator"
+   ],
+   "rules": [],
+   "used": [],
+   "note": "tagged geo-sum but the formula is given; the part is algebraic simplification only"
+  },
+  "c(ii)": {
+   "first": "attempt to find the required term using the explicit formula",
+   "or": [
+    "attempt to find the required term by repeated use of the recurrence relation",
+    "attempt to find the required term using a finance solver application"
+   ],
+   "rules": [],
+   "used": [],
+   "note": "tagged geo-term but the markscheme substitutes into the given explicit formula, not a geometric term"
+  }
+ },
+ "aa-hl-2025-may-tz1-p1-q11": {
+  "c": {
+   "first": "attempt to use the compound angle identity for sine",
+   "rules": [],
+   "used": [
+    "sine"
+   ],
+   "note": "sine rule starts the second subpart only; the first subpart is the compound angle identity"
+  }
+ },
+ "aa-hl-2025-may-tz1-p2-q07": {
+  "b": {
+   "first": "attempt to use a right-angled triangle with the horizontal speed",
+   "or": [
+    "attempt to find the angle between the velocity and its horizontal projection",
+    "attempt to find the angle between the velocity and a horizontal plane"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "aa-hl-2025-may-tz1-p3-q02": {
+  "e(i)": {
+   "first": "attempt to use the chain rule to find the first derivative",
+   "or": [
+    "attempt to use implicit differentiation on the squared form of the equation"
+   ],
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain",
+    "quotient",
+    "product"
+   ],
+   "note": "quotient or product rule is the second method mark, for the second derivative"
+  }
+ },
+ "aa-hl-2025-may-tz2-p2-q07": {
+  "a": {
+   "first": "attempt to find the common ratio using the nth term of a geometric sequence",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "b": {
+   "first": "attempt to find the common difference using the nth term of an arithmetic sequence",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "note": "tagged arith-sum only; the first mark is for the common difference, the sum comes later"
+  }
+ },
+ "aa-hl-2025-may-tz2-p3-q01": {
+  "c": {
+   "first": "attempt to use the quotient rule or product rule",
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product"
+   ]
+  }
+ },
+ "aa-hl-2025-may-tz2-p3-q02": {
+  "a(ii)": {
+   "first": "attempt to use an appropriate inverse trig ratio in the right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "aa-hl-2025-may-tz3-p2-q09": {
+  "a": {
+   "first": "recognition that the required angle is the difference of two angles",
+   "or": [
+    "use of the tangent ratio in each of the two right-angled triangles"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "first mark is for the angle difference (may be on the diagram); right-triangle tangent earns the next mark"
+  }
+ },
+ "aa-hl-2025-may-tz3-p3-q01": {
+  "b(ii)": {
+   "first": "generalising the pattern of the earlier results to write the general expression",
+   "rules": [],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "tagged geo-sum; closed form of the geometric sum is only an accepted equivalent, not required"
+  }
+ },
+ "aa-hl-2025-nov-tz1-p2-q09": {
+  "": {
+   "first": "attempt to find a relationship between the side and the angle using the cosine rule",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side",
+    "chain",
+    "triangle-area"
+   ],
+   "note": "triangle-area is used later, to find the angle from the given area"
+  }
+ },
+ "aa-hl-2025-nov-tz1-p3-q02": {
+  "b(iii)": {
+   "first": "attempt to differentiate the inner expression of a logarithm using the chain rule",
+   "or": [
+    "attempt to use the chain rule as a product of three expressions"
+   ],
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2025-nov-tz3-p3-q01": {
+  "d": {
+   "first": "attempt to find the derivative using the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  },
+  "f": {
+   "first": "consider the base case and show that both sides agree",
+   "rules": [],
+   "used": [
+    "chain"
+   ],
+   "note": "induction proof: first mark is the base case; chain rule is only used in the inductive step"
+  }
+ },
+ "aa-hl-2026-may-tz1-p2-q08": {
+  "d": {
+   "first": "valid approach to find the area of the triangle formed by the points",
+   "or": [
+    "attempt to use half base times height for the triangle"
+   ],
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "markscheme also accepts half base times perpendicular height, which is not a listed rule"
+  }
+ },
+ "aa-hl-2026-may-tz1-p2-q12": {
+  "d": {
+   "first": "attempt to use the quotient rule",
+   "or": [
+    "attempt to use the product rule",
+    "attempt to use the chain rule on the divided form"
+   ],
+   "rules": [
+    "quotient",
+    "product",
+    "chain"
+   ],
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ],
+   "note": "tagged quotient; markscheme equally credits product rule or chain rule"
+  }
+ },
+ "aa-hl-2026-may-tz1-p3-q01": {
+  "b": {
+   "first": "identify the first term and common difference of the arithmetic sequence",
+   "or": [
+    "identify the first term and last term of the arithmetic sequence"
+   ],
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ],
+   "note": "first mark is A1 for the sequence parameters; the method mark is the arithmetic sum formula"
+  }
+ },
+ "aa-hl-2026-may-tz1-p3-q02": {
+  "g": {
+   "first": "attempt to express the cartesian coordinates in terms of the angle",
+   "or": [
+    "attempt to use the product rule on one of the given identities",
+    "attempt to express the polar equation in cartesian form, then differentiate implicitly"
+   ],
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ],
+   "note": "product rule is the second step in the main route; one alternative converts to cartesian and differentiates implicitly"
+  }
+ },
+ "aa-hl-2026-may-tz2-p2-q08": {
+  "b": {
+   "first": "attempt to differentiate using the quotient rule",
+   "or": [
+    "attempt to differentiate using the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product"
+   ]
+  }
+ },
+ "aa-hl-2026-may-tz2-p3-q01": {
+  "f(i)": {
+   "first": "substitute the first index into the recurrence relation for consecutive differences",
+   "rules": [],
+   "used": [],
+   "note": "tagged geo-term but the mark is for substituting into the given difference relation, not a sequence formula"
+  },
+  "f(ii)": {
+   "first": "apply the recurrence relation for consecutive differences at the next index",
+   "rules": [],
+   "used": [],
+   "note": "tagged geo-term but markscheme applies the given difference relation twice; no sequence formula"
+  },
+  "f(iii)": {
+   "first": "recognition that the consecutive differences form a geometric sequence",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ],
+   "note": "one answer mark only; the general term of a geometric sequence is implied, not named"
+  },
+  "g(i)": {
+   "first": "write the sum of consecutive differences using the general expression for each difference",
+   "or": [
+    "recognition that the required term is a sum of consecutive differences"
+   ],
+   "rules": [],
+   "used": [],
+   "note": "tagged geo-term; markscheme is a telescoping sum using the earlier result, no nth-term formula applied here"
+  },
+  "g(ii)": {
+   "first": "recognition of the first term and common ratio of a geometric series",
+   "or": [
+    "multiply out the bracketed series so that the terms cancel in pairs"
+   ],
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "aa-hl-2026-may-tz3-p1-q07": {
+  "b": {
+   "first": "write the required term using the first term and a power of the common ratio",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  }
+ },
+ "aa-hl-2026-may-tz3-p1-q11": {
+  "d": {
+   "first": "attempt to use right-angled trigonometry with the sine ratio",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "aa-hl-2026-may-tz3-p1-q12": {
+  "b": {
+   "first": "use of the product rule to differentiate the first derivative",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ],
+   "note": "second method mark is implicit differentiation (chain rule) inside the product"
+  }
+ },
+ "aa-hl-2026-may-tz3-p2-q08": {
+  "a": {
+   "first": "attempt to use pythagoras theorem",
+   "rules": [
+    "pythagoras"
+   ],
+   "used": [
+    "pythagoras"
+   ],
+   "note": "tagged right but the markscheme uses pythagoras, no trig ratio"
+  },
+  "b": {
+   "first": "recognize the use of the chain rule for related rates",
+   "or": [
+    "recognize the use of the chain rule as a product and quotient of derivatives"
+   ],
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-hl-2026-may-tz3-p2-q11": {
+  "c": {
+   "first": "attempt to use the quotient rule to find the derivative",
+   "or": [
+    "attempt to use the product rule to find the derivative",
+    "rewrite the function using the oblique asymptote and a remainder term, then differentiate"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product"
+   ]
+  }
+ },
+ "aa-hl-2026-may-tz3-p3-q02": {
+  "b": {
+   "first": "differentiate the displacement with respect to time using the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "markscheme gives answer marks for each derivative; chain rule is implied, not named"
+  }
+ },
+ "aa-sl-2021-may-tz1-p1-q08": {
+  "a": {
+   "first": "attempt to use the quotient rule",
+   "or": [
+    "attempt to use the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product"
+   ]
+  }
+ },
+ "aa-sl-2021-may-tz1-p2-q07": {
+  "c": {
+   "first": "recognition that the payments form a geometric series",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "first M1 is recognition; (i) then uses sum to infinity OR finite sum for large n; (ii) uses finite geo sum"
+  }
+ },
+ "aa-sl-2021-may-tz1-p2-q08": {
+  "b": {
+   "first": "recognition that the area is the sum of a sector area and a triangle area",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  },
+  "e": {
+   "first": "finding the required angle of the triangle from the given bearings",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "(i) is an angle from bearings with no listed rule; the sine rule starts (ii) only"
+  }
+ },
+ "aa-sl-2021-may-tz1-p2-q09": {
+  "b": {
+   "first": "differentiating the exponential function using the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "markscheme gives the derivative as an A1 without naming the chain rule"
+  }
+ },
+ "aa-sl-2021-may-tz2-p1-q05": {
+  "b": {
+   "first": "attempt to differentiate the logarithmic function using the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "markscheme says attempt to differentiate; chain rule implied by the terms it requires"
+  }
+ },
+ "aa-sl-2021-may-tz2-p1-q06": {
+  "": {
+   "first": "attempt to use the cosine rule to find the unknown side",
+   "or": [
+    "attempt to find the height of the triangle in terms of the unknown side"
+   ],
+   "rules": [
+    "cosine-side",
+    "pythagoras"
+   ],
+   "used": [
+    "cosine-side",
+    "triangle-area",
+    "pythagoras"
+   ],
+   "note": "method 2 uses Pythagoras for the height and half base times height, no cosine rule or ab sin C"
+  }
+ },
+ "aa-sl-2021-may-tz2-p2-q03": {
+  "b": {
+   "first": "attempt to express the sum of the arithmetic sequence in terms of the number of terms",
+   "or": [
+    "recognition of which number of terms gives the maximum sum",
+    "attempt to calculate the sum of the terms before the sum starts to decrease"
+   ],
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  }
+ },
+ "aa-sl-2021-may-tz2-p2-q07": {
+  "a": {
+   "first": "attempt to use the tangent ratio in the right-angled triangle to find the height",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  },
+  "b": {
+   "first": "correct tangent ratio for the required angle in the right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "aa-sl-2021-may-tz2-p2-q09": {
+  "c": {
+   "first": "recognition of a geometric sequence and its common ratio",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  }
+ },
+ "aa-sl-2021-nov-tz0-p1-q05": {
+  "d": {
+   "first": "attempt to use the chain rule to find the derivative of the composite function",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2021-nov-tz0-p2-q03": {
+  "": {
+   "first": "attempt to use the cosine rule",
+   "or": [
+    "attempt to use the sine rule"
+   ],
+   "rules": [
+    "cosine-side",
+    "sine"
+   ],
+   "used": [
+    "cosine-side",
+    "sine"
+   ],
+   "note": "cosine rule gives a quadratic in the unknown side; sine-rule route may finish with cosine or sine rule"
+  }
+ },
+ "aa-sl-2021-nov-tz0-p2-q05": {
+  "a": {
+   "first": "attempt to find the area of either shaded region in terms of the radius and the angle",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "aa-sl-2021-nov-tz0-p2-q07": {
+  "a": {
+   "first": "dividing a distance by the corresponding speed to find a time",
+   "rules": [],
+   "used": [
+    "pythagoras"
+   ],
+   "note": "tagged right but no trig ratio is used: (i) is distance over speed, (ii) uses Pythagoras for the direct distance"
+  }
+ },
+ "aa-sl-2022-may-tz1-p1-q05": {
+  "": {
+   "first": "evidence of using the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ],
+   "note": "chain rule only inside the product, for the exponential factor"
+  }
+ },
+ "aa-sl-2022-may-tz1-p2-q03": {
+  "a": {
+   "first": "valid approach to find the area of the segment as area of sector minus area of triangle",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "aa-sl-2022-may-tz1-p2-q05": {
+  "b": {
+   "first": "recognition that the particle changes direction when the velocity is zero",
+   "rules": [],
+   "used": [],
+   "note": "tagged chain but the acceleration is read from technology; no differentiation rule is credited"
+  }
+ },
+ "aa-sl-2022-may-tz1-p2-q07": {
+  "b": {
+   "first": "attempt to apply the cosine rule or the sine rule to find the required side",
+   "or": [
+    "attempt to apply right-angled trigonometry using the midpoint of the required side"
+   ],
+   "rules": [
+    "cosine-side",
+    "sine",
+    "right"
+   ],
+   "used": [
+    "cosine-side",
+    "sine",
+    "right"
+   ]
+  }
+ },
+ "aa-sl-2022-may-tz2-p1-q02": {
+  "a": {
+   "first": "stating the first term from the given expression for the general term",
+   "rules": [],
+   "used": [],
+   "note": "tagged arith-term but this is a one-mark answer by substituting into the given general term"
+  }
+ },
+ "aa-sl-2022-may-tz2-p2-q01": {
+  "a": {
+   "first": "attempt to use the cosine rule",
+   "or": [
+    "attempt to use right-angled trigonometry",
+    "attempt to use the sine rule"
+   ],
+   "rules": [
+    "cosine-side",
+    "right",
+    "sine"
+   ],
+   "used": [
+    "cosine-side",
+    "right",
+    "sine"
+   ]
+  }
+ },
+ "aa-sl-2022-may-tz2-p2-q06": {
+  "b": {
+   "first": "recognition that the acceleration is the derivative of the velocity",
+   "rules": [],
+   "used": [],
+   "note": "tagged product but the times are found with technology; no differentiation rule is credited"
+  }
+ },
+ "aa-sl-2022-may-tz2-p2-q07": {
+  "a": {
+   "first": "finding the angle between the two known sides from the given directions",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ],
+   "note": "first mark is an A1 for the included angle; the cosine rule is the M1 that follows"
+  },
+  "b": {
+   "first": "correct substitution into the area formula for a triangle",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  },
+  "c": {
+   "first": "attempt to substitute into the sine rule",
+   "or": [
+    "attempt to substitute into the cosine rule"
+   ],
+   "rules": [
+    "sine",
+    "cosine-angle"
+   ],
+   "used": [
+    "sine",
+    "cosine-angle"
+   ]
+  },
+  "d": {
+   "first": "recognition that equal areas mean the point is the midpoint of the side",
+   "or": [
+    "correct expressions for the areas of the two smaller triangles using the required length"
+   ],
+   "rules": [
+    "cosine-side",
+    "triangle-area"
+   ],
+   "used": [
+    "cosine-side",
+    "triangle-area"
+   ],
+   "note": "method 1: midpoint recognition then cosine rule; method 2 starts with the triangle area formula"
+  }
+ },
+ "aa-sl-2022-may-tz2-p2-q08": {
+  "c": {
+   "first": "recognition that the derivatives of both functions are required",
+   "rules": [],
+   "used": [],
+   "note": "tagged chain but the derivatives are equated and solved with technology; no rule is credited"
+  }
+ },
+ "aa-sl-2022-nov-tz0-p1-q02": {
+  "": {
+   "first": "differentiating the exponential function using the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "markscheme awards the derivative as accuracy marks without naming the chain rule"
+  }
+ },
+ "aa-sl-2022-nov-tz0-p1-q04": {
+  "b": {
+   "first": "recognition of the base and height of the right-angled triangle",
+   "rules": [],
+   "used": [],
+   "note": "tagged triangle-area but the area is half base times height, not half ab sin C"
+  }
+ },
+ "aa-sl-2022-nov-tz0-p1-q09": {
+  "b": {
+   "first": "attempt to use the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2022-nov-tz0-p2-q02": {
+  "a": {
+   "first": "attempt to use the sine rule",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  },
+  "b": {
+   "first": "attempt to use the cosine rule",
+   "or": [
+    "attempt to use the sine rule"
+   ],
+   "rules": [
+    "cosine-side",
+    "sine"
+   ],
+   "used": [
+    "cosine-side",
+    "sine"
+   ]
+  }
+ },
+ "aa-sl-2022-nov-tz0-p2-q04": {
+  "": {
+   "first": "correct equation for the common ratio using the term formula of a geometric sequence",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term",
+    "geo-sum"
+   ],
+   "note": "tagged geo-sum only; the first marks are for the common ratio via the nth term, the sum comes after"
+  }
+ },
+ "aa-sl-2022-nov-tz0-p2-q08": {
+  "a": {
+   "first": "attempt to use right-angled trigonometry or the sine rule to find the required side",
+   "rules": [
+    "right",
+    "sine"
+   ],
+   "used": [
+    "right",
+    "sine"
+   ],
+   "note": "area then found from half base times height of the right-angled triangles"
+  }
+ },
+ "aa-sl-2023-may-tz1-p1-q07": {
+  "b": {
+   "first": "evidence of using the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ]
+  },
+  "d": {
+   "first": "differentiating the first derivative, using the product rule on the product term",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ],
+   "note": "markscheme awards accuracy marks for the second derivative without naming the product rule"
+  }
+ },
+ "aa-sl-2023-may-tz1-p1-q08": {
+  "a": {
+   "first": "recognition of the number of terms to substitute into the given expression for the sum",
+   "rules": [],
+   "used": [
+    "arith-sum",
+    "arith-term"
+   ],
+   "note": "(i) only substitutes into the given sum; (ii) starts with sum-minus-sum, arith-sum or arith-term as alternatives"
+  },
+  "c": {
+   "first": "valid attempt to find the common difference",
+   "or": [
+    "valid attempt to find the difference between consecutive sums",
+    "equating the given sum to the sum of an arithmetic sequence"
+   ],
+   "rules": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "used": [
+    "arith-term",
+    "arith-sum"
+   ]
+  },
+  "e": {
+   "first": "recognition that the common ratio is negative",
+   "rules": [],
+   "used": [
+    "geo-term"
+   ],
+   "note": "only method mark is for choosing the negative ratio; geo-term use is implied, not written in the markscheme"
+  }
+ },
+ "aa-sl-2023-may-tz1-p2-q01": {
+  "b": {
+   "first": "attempt to apply the sine rule",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  }
+ },
+ "aa-sl-2023-may-tz1-p2-q09": {
+  "b": {
+   "first": "evidence of using the cosine rule to find the width",
+   "or": [
+    "evidence of using the sine rule to find the width",
+    "using trig ratios in a right triangle with half the angle and half the width"
+   ],
+   "rules": [
+    "cosine-side",
+    "sine",
+    "right"
+   ],
+   "used": [
+    "cosine-side",
+    "sine",
+    "right",
+    "triangle-area"
+   ]
+  }
+ },
+ "aa-sl-2023-may-tz2-p1-q02": {
+  "b": {
+   "first": "finding a missing term of the arithmetic sequence",
+   "or": [
+    "attempt to use the sum of an arithmetic sequence"
+   ],
+   "rules": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "used": [
+    "arith-term",
+    "arith-sum"
+   ]
+  }
+ },
+ "aa-sl-2023-may-tz2-p1-q08": {
+  "b": {
+   "first": "attempt to use the sine rule with the values found earlier",
+   "or": [
+    "use of the sine rule followed by the double-angle identity"
+   ],
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  },
+  "c": {
+   "first": "recognition that the two angles are supplementary",
+   "or": [
+    "recognition that two sides are equal, then use of the sine rule"
+   ],
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "sine rule is only METHOD 2; METHOD 1 uses supplementary angles having the same sine"
+  },
+  "d": {
+   "first": "recognition of an equal angle or an equal side in the new triangle",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first two marks are A marks for recognising equal angle/sides; the method mark is the area formula"
+  }
+ },
+ "aa-sl-2023-may-tz2-p1-q09": {
+  "c": {
+   "first": "attempt to use the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2023-may-tz2-p2-q02": {
+  "a": {
+   "first": "attempt to substitute into the cosine rule",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle"
+   ]
+  },
+  "b": {
+   "first": "valid approach to find the angle of elevation",
+   "rules": [],
+   "used": [
+    "right"
+   ],
+   "note": "tagged right, but first mark is for angles on a straight line; the right-triangle ratio is the second M mark"
+  }
+ },
+ "aa-sl-2023-may-tz2-p2-q07": {
+  "d": {
+   "first": "attempt to use the chain rule or power rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2023-nov-tz1-p1-q04": {
+  "b": {
+   "first": "recognition that the term is the difference of two consecutive sums",
+   "or": [
+    "substituting the first term and common difference into the nth term formula",
+    "substituting the first term into the sum of an arithmetic sequence"
+   ],
+   "rules": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "used": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "note": "first-listed route is the difference of the two given sums, which is neither formula"
+  }
+ },
+ "aa-sl-2023-nov-tz1-p1-q05": {
+  "": {
+   "first": "attempt to use pythagoras' theorem in a right-angled triangle to find the sine",
+   "or": [
+    "attempt to use the pythagorean identity to find the sine of the angle",
+    "attempt to find the perpendicular height of the triangle"
+   ],
+   "rules": [
+    "pythagoras",
+    "right"
+   ],
+   "used": [
+    "pythagoras",
+    "right",
+    "triangle-area"
+   ],
+   "note": "tagged triangle-area: used in METHOD 1 only after the sine is found; METHOD 2 uses half base times height"
+  }
+ },
+ "aa-sl-2023-nov-tz1-p1-q09": {
+  "a": {
+   "first": "attempt to use the quotient rule",
+   "or": [
+    "attempt to use the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2023-nov-tz1-p2-q02": {
+  "b": {
+   "first": "recognition that the triangle is isosceles and finding its third side",
+   "or": [
+    "using the midpoint of the base to form a right-angled triangle"
+   ],
+   "rules": [
+    "cosine-angle",
+    "right"
+   ],
+   "used": [
+    "cosine-angle",
+    "right"
+   ],
+   "note": "first mark is an A mark for the side lengths; the method mark is the cosine rule (or right-triangle trig)"
+  }
+ },
+ "aa-sl-2023-nov-tz1-p2-q08": {
+  "a": {
+   "first": "multiplying the constant payment by the number of payments",
+   "rules": [],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "(i) is a plain multiplication; geo-sum is how (ii) starts (recognising a geometric sum is required)"
+  },
+  "c": {
+   "first": "finding the value of the compound interest investment after the given number of months",
+   "rules": [],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "geo-sum earns the second A mark in (i), after the compound interest value; no method marks in this part"
+  }
+ },
+ "aa-sl-2023-nov-tz2-p1-q04": {
+  "b": {
+   "first": "recognition that the term is the difference of two consecutive sums",
+   "or": [
+    "substituting the first term and common difference into the nth term formula",
+    "substituting the first term into the sum of an arithmetic sequence"
+   ],
+   "rules": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "used": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "note": "first-listed route is the difference of the two given sums, which is neither formula"
+  }
+ },
+ "aa-sl-2023-nov-tz2-p1-q05": {
+  "": {
+   "first": "attempt to use pythagoras' theorem in a right-angled triangle to find the sine",
+   "or": [
+    "attempt to use the pythagorean identity to find the sine of the angle",
+    "attempt to find the perpendicular height of the triangle"
+   ],
+   "rules": [
+    "pythagoras",
+    "right"
+   ],
+   "used": [
+    "pythagoras",
+    "right",
+    "triangle-area"
+   ],
+   "note": "tagged triangle-area: used in METHOD 1 only after the sine is found; METHOD 2 uses half base times height"
+  }
+ },
+ "aa-sl-2023-nov-tz2-p1-q09": {
+  "a": {
+   "first": "attempt to use the quotient rule",
+   "or": [
+    "attempt to use the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2023-nov-tz2-p2-q02": {
+  "b": {
+   "first": "recognition that the triangle is isosceles and finding its third side",
+   "or": [
+    "using the midpoint of the base to form a right-angled triangle"
+   ],
+   "rules": [
+    "cosine-angle",
+    "right"
+   ],
+   "used": [
+    "cosine-angle",
+    "right"
+   ],
+   "note": "first mark is an A mark for the side lengths; the method mark is the cosine rule (or right-triangle trig)"
+  }
+ },
+ "aa-sl-2023-nov-tz2-p2-q08": {
+  "a": {
+   "first": "multiplying the constant payment by the number of payments",
+   "rules": [],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "(i) is a plain multiplication; geo-sum is how (ii) starts (recognising a geometric sum is required)"
+  },
+  "c": {
+   "first": "finding the value of the compound interest investment after the given number of months",
+   "rules": [],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "geo-sum earns the second A mark in (i), after the compound interest value; no method marks in this part"
+  }
+ },
+ "aa-sl-2024-may-tz1-p1-q01": {
+  "b": {
+   "first": "finding the first term from a known term and the common difference",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  }
+ },
+ "aa-sl-2024-may-tz1-p1-q06": {
+  "a": {
+   "first": "substituting the first term and common ratio into the sum of a geometric sequence",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "single A mark for the answer; no method line is written in the markscheme"
+  },
+  "b": {
+   "first": "writing each sum using the expression found earlier and adding them",
+   "or": [
+    "attempt to write the total in sigma notation using the expression for the sum"
+   ],
+   "rules": [],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "geo-sum is the second step (M mark in METHOD 1), applied to the powers after the sums are written out"
+  }
+ },
+ "aa-sl-2024-may-tz1-p2-q03": {
+  "a": {
+   "first": "attempt to use trigonometry in the right-angled triangle formed by the line of sight",
+   "or": [
+    "attempt to use the sine rule in the same triangle"
+   ],
+   "rules": [
+    "right",
+    "sine"
+   ],
+   "used": [
+    "right",
+    "sine"
+   ]
+  }
+ },
+ "aa-sl-2024-may-tz1-p2-q08": {
+  "c": {
+   "first": "recognition that the derivative at the given time is required",
+   "rules": [],
+   "used": [],
+   "note": "tagged chain but the markscheme never differentiates by hand; calculator paper, derivative value only"
+  }
+ },
+ "aa-sl-2024-may-tz1-p2-q09": {
+  "a": {
+   "first": "attempt to use the sine rule to find the angle opposite the longer known side",
+   "or": [
+    "attempt to use the cosine rule to find the unknown side"
+   ],
+   "rules": [
+    "sine",
+    "cosine-side"
+   ],
+   "used": [
+    "sine",
+    "cosine-side",
+    "triangle-area"
+   ],
+   "note": "triangle-area is how (ii) starts, not (i)"
+  },
+  "b": {
+   "first": "attempt to use the cosine rule in the smaller triangle",
+   "or": [
+    "attempt to use the area formula in the smaller triangle"
+   ],
+   "rules": [
+    "cosine-side",
+    "triangle-area"
+   ],
+   "used": [
+    "cosine-side",
+    "triangle-area"
+   ],
+   "note": "markscheme credits the cosine rule and the area formula independently, in either order"
+  }
+ },
+ "aa-sl-2024-may-tz2-p1-q08": {
+  "b": {
+   "first": "stating the value for which the numerator of the derivative is zero",
+   "rules": [],
+   "used": [
+    "quotient"
+   ],
+   "note": "(i) is a write-down A mark; quotient is how (ii) starts (attempt to use the quotient rule)"
+  }
+ },
+ "aa-sl-2024-may-tz2-p1-q09": {
+  "a": {
+   "first": "attempt to find a difference between terms",
+   "or": [
+    "expressing the terms using the first term and the common difference"
+   ],
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  },
+  "c": {
+   "first": "combining the two earlier results into one equation using the given values",
+   "rules": [],
+   "used": [],
+   "note": "tagged arith-term and geo-term but the part only reuses the results shown in (a) and (b), then reasons on sign"
+  },
+  "e": {
+   "first": "attempt to find the difference between two consecutive terms",
+   "rules": [],
+   "used": [
+    "arith-sum",
+    "arith-term"
+   ],
+   "note": "arith-sum is how (ii) starts; (i) only subtracts consecutive terms. arith-term appears in (ii) METHOD 2"
+  }
+ },
+ "aa-sl-2024-may-tz2-p2-q09": {
+  "a": {
+   "first": "attempt to use pythagoras' theorem to find half of the chord",
+   "or": [
+    "finding the angle at the centre, then using a trigonometric ratio in the right triangle"
+   ],
+   "rules": [
+    "pythagoras",
+    "right"
+   ],
+   "used": [
+    "pythagoras",
+    "right"
+   ]
+  },
+  "c": {
+   "first": "attempt to find the angle at the centre subtended by the chord",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "angle comes from an inverse cosine in the right triangle, doubled; then angle divided by rate of rotation"
+  },
+  "e": {
+   "first": "applying the sine rule in the given triangle",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  }
+ },
+ "aa-sl-2024-nov-tz1-p1-q05": {
+  "": {
+   "first": "attempt to substitute into the cosine rule",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle"
+   ]
+  }
+ },
+ "aa-sl-2024-nov-tz1-p2-q05": {
+  "a": {
+   "first": "attempt to use right triangle trigonometry",
+   "or": [
+    "attempt to find the angle using the sine rule or cosine rule"
+   ],
+   "rules": [
+    "right",
+    "sine",
+    "cosine-angle"
+   ],
+   "used": [
+    "right",
+    "sine",
+    "cosine-angle"
+   ]
+  },
+  "b": {
+   "first": "attempt to find the sloping length using right angle trigonometry",
+   "or": [
+    "attempt to find the sloping length using the sine rule or cosine rule",
+    "using the gradient to find a vertical height, then pythagoras' theorem"
+   ],
+   "rules": [
+    "right",
+    "sine",
+    "cosine-side",
+    "pythagoras"
+   ],
+   "used": [
+    "right",
+    "sine",
+    "cosine-side",
+    "pythagoras"
+   ]
+  }
+ },
+ "aa-sl-2024-nov-tz1-p2-q09": {
+  "e": {
+   "first": "attempt to use the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2024-nov-tz2-p1-q05": {
+  "": {
+   "first": "attempt to substitute into the cosine rule",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle"
+   ]
+  }
+ },
+ "aa-sl-2024-nov-tz2-p2-q05": {
+  "a": {
+   "first": "attempt to use right triangle trigonometry",
+   "or": [
+    "attempt to find the angle using the sine rule or cosine rule"
+   ],
+   "rules": [
+    "right",
+    "sine",
+    "cosine-angle"
+   ],
+   "used": [
+    "right",
+    "sine",
+    "cosine-angle",
+    "pythagoras"
+   ]
+  },
+  "b": {
+   "first": "attempt to find the required length using right angle trigonometry",
+   "or": [
+    "attempt to find the length using a found angle and the sine rule or cosine rule",
+    "use of a ratio to find the length to a midpoint, then use of pythagoras"
+   ],
+   "rules": [
+    "right",
+    "sine",
+    "cosine-side"
+   ],
+   "used": [
+    "right",
+    "sine",
+    "cosine-side",
+    "pythagoras"
+   ]
+  }
+ },
+ "aa-sl-2024-nov-tz2-p2-q09": {
+  "e": {
+   "first": "attempt to use the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz1-p1-q06": {
+  "a": {
+   "first": "use of two consecutive terms to find a common ratio",
+   "or": [
+    "recognition that both dimensions form geometric sequences with the same common ratio"
+   ],
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term",
+    "geo-sum"
+   ],
+   "note": "geo-sum is used only in the second subpart; the part starts by finding the common ratio"
+  },
+  "b": {
+   "first": "recognition that the median lies between the two middle terms",
+   "rules": [],
+   "used": [
+    "geo-term"
+   ],
+   "note": "first mark is for locating the median; geometric terms are then substituted"
+  }
+ },
+ "aa-sl-2025-may-tz1-p1-q09": {
+  "a": {
+   "first": "recognition that the two sides of the right-angled triangle are diameters",
+   "rules": [
+    "right",
+    "sine"
+   ],
+   "used": [
+    "right",
+    "sine",
+    "pythagoras",
+    "cosine-side"
+   ],
+   "note": "first mark is a recognition; trig ratio or sine rule follows; later subpart also allows pythagoras or cosine rule"
+  }
+ },
+ "aa-sl-2025-may-tz1-p2-q06": {
+  "a": {
+   "first": "recognition of the need to differentiate",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "chain rule is not named in the markscheme but is needed for the derivative"
+  }
+ },
+ "aa-sl-2025-may-tz1-p2-q08": {
+  "b": {
+   "first": "attempt to add the cards of the next row onto the previous stack",
+   "or": [
+    "attempt to consider all the rows of the stack"
+   ],
+   "rules": [],
+   "used": [],
+   "note": "tagged arith-term but the markscheme adds the next row or counts rows; no term formula"
+  },
+  "c": {
+   "first": "recognition that the total is a sum of an arithmetic sequence",
+   "or": [
+    "attempt to split the total into two separate arithmetic sums",
+    "recognition that complete triangles with a row removed form an arithmetic sequence"
+   ],
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  },
+  "f": {
+   "first": "attempt to use pythagoras or trigonometry to find the height of an equilateral triangle",
+   "or": [
+    "attempt to use trigonometry to find the side of an equilateral triangle of given height"
+   ],
+   "rules": [
+    "right",
+    "pythagoras"
+   ],
+   "used": [
+    "right",
+    "pythagoras"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz2-p1-q04": {
+  "a": {
+   "first": "correct substitution into the sine rule",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  },
+  "c": {
+   "first": "correct substitution into the area of a triangle formula",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz2-p1-q06": {
+  "b": {
+   "first": "recognition that the derivative must equal zero",
+   "or": [
+    "attempt to use the chain rule on the square root expression",
+    "recognition that the expression under the root can be minimised, then the product rule"
+   ],
+   "rules": [
+    "chain",
+    "product"
+   ],
+   "used": [
+    "chain",
+    "product"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz2-p1-q08": {
+  "d": {
+   "first": "attempt to differentiate using the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz2-p2-q02": {
+  "c": {
+   "first": "valid attempt to use a trig ratio in a right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz2-p2-q06": {
+  "": {
+   "first": "recognition of the ratio of the segment area to the triangle area",
+   "or": [
+    "recognition of the segment area as a fraction of the sector area"
+   ],
+   "rules": [],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "triangle area formula appears only inside later equations; the start is a ratio of areas"
+  }
+ },
+ "aa-sl-2025-may-tz2-p2-q07": {
+  "a": {
+   "first": "finding the angle between the two known sides",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ],
+   "note": "first mark is for the included angle; the cosine rule is the method mark that follows"
+  },
+  "b": {
+   "first": "valid attempt to use a trigonometric ratio in the right-angled triangle",
+   "or": [
+    "valid attempt to use the sine rule in the triangle"
+   ],
+   "rules": [
+    "right",
+    "sine"
+   ],
+   "used": [
+    "right",
+    "sine"
+   ]
+  },
+  "e": {
+   "first": "attempt to use the cosine rule to find the required distance",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz2-p2-q09": {
+  "a": {
+   "first": "recognition of a geometric sequence and its common ratio",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "b": {
+   "first": "recognition of the need to use the sum of a geometric sequence",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz3-p1-q08": {
+  "a": {
+   "first": "attempt to equate differences of consecutive terms",
+   "or": [
+    "forming two correct equations involving the unknown and the common difference",
+    "equating the arithmetic sum formula to the sum of the given terms",
+    "attempt to find the mean of the first and third terms"
+   ],
+   "rules": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "used": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "note": "main method equates differences; term and sum formulas appear only in alternative methods"
+  },
+  "c": {
+   "first": "attempt to find ratios of consecutive terms and equate them",
+   "rules": [],
+   "used": [],
+   "note": "tagged geo-sum but the markscheme only states the value of the sum; no sum formula shown"
+  }
+ },
+ "aa-sl-2025-may-tz3-p2-q02": {
+  "a": {
+   "first": "substituting into the cosine rule",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  },
+  "b": {
+   "first": "substituting into the sine rule to find an angle",
+   "or": [
+    "substituting into the cosine rule to find an angle"
+   ],
+   "rules": [
+    "sine",
+    "cosine-angle"
+   ],
+   "used": [
+    "sine",
+    "cosine-angle"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz3-p2-q05": {
+  "": {
+   "first": "attempt to use the area formula for a triangle and equate it to the given area",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "aa-sl-2025-may-tz3-p2-q06": {
+  "a": {
+   "first": "use of the quotient rule",
+   "or": [
+    "use of the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ],
+   "note": "tagged chain: it is used inside the quotient or product rule but is not the first step"
+  }
+ },
+ "aa-sl-2025-nov-tz1-p1-q02": {
+  "a": {
+   "first": "attempt to find the common difference",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  }
+ },
+ "aa-sl-2025-nov-tz1-p2-q01": {
+  "b": {
+   "first": "attempt to find the area of at least one segment",
+   "or": [
+    "attempt to find the area of one triangle"
+   ],
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "aa-sl-2025-nov-tz1-p2-q07": {
+  "b": {
+   "first": "attempt to use the quotient rule",
+   "or": [
+    "attempt to use the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2025-nov-tz3-p1-q07": {
+  "a": {
+   "first": "attempt to use the cosine rule",
+   "or": [
+    "attempt to find the length of an altitude that creates two right-angled triangles"
+   ],
+   "rules": [
+    "cosine-side",
+    "right"
+   ],
+   "used": [
+    "cosine-side",
+    "right",
+    "pythagoras"
+   ]
+  },
+  "b": {
+   "first": "attempt to use the cosine rule",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  },
+  "c": {
+   "first": "equating the expression for the side to the given length",
+   "rules": [],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "area formula is used only in the second subpart; the part starts by solving for the unknown"
+  }
+ },
+ "aa-sl-2025-nov-tz3-p1-q09": {
+  "c": {
+   "first": "attempt to use the quotient rule",
+   "or": [
+    "attempt to use the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2025-nov-tz3-p2-q02": {
+  "b": {
+   "first": "finding the third angle of the triangle",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "first mark is for the missing angle; the sine rule is the method mark that follows"
+  }
+ },
+ "aa-sl-2025-nov-tz3-p2-q07": {
+  "a": {
+   "first": "finding the simple interest earned in one period",
+   "rules": [],
+   "used": [
+    "arith-term"
+   ],
+   "note": "answer-only marks; arithmetic term appears only as a linear expression, no method mark for it"
+  }
+ },
+ "aa-sl-2026-may-tz1-p1-q09": {
+  "c": {
+   "first": "attempting to use the quotient rule",
+   "or": [
+    "attempting to use the chain rule"
+   ],
+   "rules": [
+    "quotient",
+    "chain"
+   ],
+   "used": [
+    "quotient",
+    "chain"
+   ],
+   "note": "tagged quotient only; the markscheme also accepts the chain rule as a full method"
+  }
+ },
+ "aa-sl-2026-may-tz1-p2-q07": {
+  "d": {
+   "first": "finding the length of the third side of the triangle",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle",
+    "triangle-area"
+   ],
+   "note": "first mark is a side length; cosine rule for the angle follows; area formula is the second subpart"
+  },
+  "e": {
+   "first": "attempt to use the cosine rule in the triangle to find the required length",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  }
+ },
+ "aa-sl-2026-may-tz2-p1-q06": {
+  "a": {
+   "first": "attempt to use the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2026-may-tz2-p1-q09": {
+  "a": {
+   "first": "attempt to find the area of at least one triangle",
+   "or": [
+    "attempt to find the area of a trapezium using lengths found by trigonometry"
+   ],
+   "rules": [
+    "triangle-area",
+    "right"
+   ],
+   "used": [
+    "triangle-area",
+    "right"
+   ]
+  },
+  "b": {
+   "first": "attempt to sum the areas of the triangles that make up the shape",
+   "or": [
+    "attempt to find the area of the trapezium"
+   ],
+   "rules": [
+    "triangle-area",
+    "right"
+   ],
+   "used": [
+    "triangle-area",
+    "right"
+   ]
+  },
+  "c": {
+   "first": "differentiating the area function term by term",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "answer marks only; chain rule is implicit in the double-angle term, never named"
+  }
+ },
+ "aa-sl-2026-may-tz2-p2-q03": {
+  "": {
+   "first": "attempt to find a side of a right triangle using trigonometry",
+   "or": [
+    "attempt to find two vertical lengths using right-triangle trigonometry"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right",
+    "sine"
+   ]
+  }
+ },
+ "aa-sl-2026-may-tz2-p2-q07": {
+  "b": {
+   "first": "substitution of the first term and common ratio into the geometric sum formula",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  },
+  "c": {
+   "first": "recognition that the first term equals the sum of the first term alone",
+   "rules": [],
+   "used": [
+    "arith-term"
+   ],
+   "note": "tagged arith-term; starts from the given sum formula, nth term formula only in the last sub-part"
+  }
+ },
+ "aa-sl-2026-may-tz2-p2-q09": {
+  "b": {
+   "first": "attempt to use the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  },
+  "c": {
+   "first": "recognition of the need to differentiate the first derivative",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ],
+   "note": "first mark is the recognition; the product rule is how that derivative is then found"
+  }
+ },
+ "aa-sl-2026-may-tz3-p1-q02": {
+  "a": {
+   "first": "attempt to use the cosine rule",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  },
+  "b": {
+   "first": "attempt to use pythagoras to find the sine of the angle from its cosine",
+   "rules": [
+    "pythagoras"
+   ],
+   "used": [
+    "pythagoras",
+    "triangle-area"
+   ],
+   "note": "tagged triangle-area; part starts with pythagoras (sine from cosine), area formula comes second"
+  }
+ },
+ "aa-sl-2026-may-tz3-p1-q05": {
+  "a": {
+   "first": "differentiating term by term, using the chain rule on the composite term",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "no method mark; accuracy marks only, one per correct term"
+  }
+ },
+ "aa-sl-2026-may-tz3-p1-q09": {
+  "a": {
+   "first": "attempt to use the quotient rule",
+   "or": [
+    "attempt to use the product rule"
+   ],
+   "rules": [
+    "quotient",
+    "product"
+   ],
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "aa-sl-2026-may-tz3-p2-q02": {
+  "a": {
+   "first": "writing the tangent ratio in a right triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "answer marks only, no method mark"
+  },
+  "c": {
+   "first": "substitution of the found distance into a tangent ratio",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "aa-sl-2026-may-tz3-p2-q09": {
+  "e": {
+   "first": "attempt to substitute into a formula for the sum of the arithmetic sequence",
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum",
+    "geo-term"
+   ]
+  }
+ },
+ "ai-hl-2021-may-tz1-p2-q06": {
+  "a": {
+   "first": "use of the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ],
+   "note": "chain rule is only implicit, in differentiating the exponential factor"
+  }
+ },
+ "ai-hl-2021-may-tz2-p1-q04": {
+  "a": {
+   "first": "use of a tangent ratio in the right-angled triangle",
+   "or": [
+    "use of a sine ratio followed by pythagoras",
+    "use of the sine rule"
+   ],
+   "rules": [
+    "right",
+    "sine"
+   ],
+   "used": [
+    "right",
+    "pythagoras",
+    "sine"
+   ]
+  },
+  "b": {
+   "first": "attempt to find a horizontal distance using a tangent ratio",
+   "or": [
+    "attempt to find a slant distance using a sine ratio"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right",
+    "sine"
+   ],
+   "note": "method 2 finishes with the sine rule"
+  }
+ },
+ "ai-hl-2021-may-tz2-p1-q07": {
+  "a": {
+   "first": "recognition of a geometric sequence",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-hl-2021-may-tz2-p2-q03": {
+  "a": {
+   "first": "evidence of splitting the shape into equilateral triangles",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first M1 is splitting the hexagon into triangles; the area formula follows on the next line"
+  }
+ },
+ "ai-hl-2021-nov-tz0-p1-q11": {
+  "": {
+   "first": "attempt to find the unknown side using the cosine rule",
+   "or": [
+    "attempt to find the unknown angle using the sine rule"
+   ],
+   "rules": [
+    "cosine-side",
+    "sine"
+   ],
+   "used": [
+    "cosine-side",
+    "sine",
+    "triangle-area"
+   ],
+   "note": "tagged triangle-area but it is the last step; part starts with cosine rule or sine rule"
+  }
+ },
+ "ai-hl-2021-nov-tz0-p1-q15": {
+  "b": {
+   "first": "attempt to use the sector area to find the volume",
+   "rules": [],
+   "used": [
+    "quotient"
+   ],
+   "note": "quotient rule appears only in (b)(ii); (b) starts with sector area for the volume"
+  }
+ },
+ "ai-hl-2022-may-tz1-p1-q08": {
+  "a": {
+   "first": "use of the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ]
+  }
+ },
+ "ai-hl-2022-may-tz1-p2-q02": {
+  "a": {
+   "first": "use of a trigonometric ratio in a right-angled triangle to find an angle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right",
+    "triangle-area",
+    "pythagoras"
+   ],
+   "note": "other correct trig methods accepted for the angle; triangle-area is used later in (a)(ii)"
+  }
+ },
+ "ai-hl-2022-may-tz2-p1-q16": {
+  "a": {
+   "first": "attempt at the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  },
+  "b": {
+   "first": "attempt at the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ]
+  }
+ },
+ "ai-hl-2022-may-tz2-p2-q01": {
+  "c": {
+   "first": "attempt to use the geometric sequence term formula",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  }
+ },
+ "ai-hl-2022-may-tz2-p2-q04": {
+  "a": {
+   "first": "attempt to use the chain rule, including differentiating the reciprocal term",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "ai-hl-2022-may-tz2-p3-q02": {
+  "a": {
+   "first": "substitution into the cosine rule",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  },
+  "b": {
+   "first": "attempt to divide the total cost by the length found earlier",
+   "rules": [],
+   "used": [],
+   "note": "tagged cosine-side but the markscheme only divides by the length from part (a)"
+  }
+ },
+ "ai-hl-2022-nov-tz0-p1-q03": {
+  "a": {
+   "first": "use of a correct trigonometric ratio in a right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "ai-hl-2022-nov-tz0-p1-q14": {
+  "a": {
+   "first": "attempt to use the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ],
+   "note": "chain rule is needed inside the product but only the product rule is named"
+  }
+ },
+ "ai-hl-2022-nov-tz0-p2-q07": {
+  "a": {
+   "first": "use of the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "ai-hl-2022-nov-tz0-p3-q02": {
+  "d": {
+   "first": "identification of the first term and common ratio of the geometric series",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-hl-2023-may-tz1-p1-q07": {
+  "d": {
+   "first": "attempting to set up a trigonometric ratio",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "ai-hl-2023-may-tz1-p1-q17": {
+  "b": {
+   "first": "use of a trigonometric ratio in a right-angled triangle to express the required length",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "single A1 for the expression; no method mark worded"
+  },
+  "c": {
+   "first": "attempt to use the chain rule",
+   "or": [
+    "attempt to use the quotient rule"
+   ],
+   "rules": [
+    "chain",
+    "quotient"
+   ],
+   "used": [
+    "chain",
+    "quotient"
+   ]
+  }
+ },
+ "ai-hl-2023-may-tz1-p2-q07": {
+  "a": {
+   "first": "using the area of a trapezoid formula",
+   "rules": [],
+   "used": [],
+   "note": "tagged right but the markscheme credits only the trapezoid area formula"
+  }
+ },
+ "ai-hl-2023-may-tz2-p2-q01": {
+  "a": {
+   "first": "attempt to use the area of a triangle formula",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  },
+  "b": {
+   "first": "attempt to use the cosine rule",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  },
+  "c": {
+   "first": "attempt to use the sine rule",
+   "or": [
+    "sketch of the triangle with its angles and lengths, comparing angles and opposite sides"
+   ],
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  }
+ },
+ "ai-hl-2023-may-tz2-p3-q01": {
+  "a": {
+   "first": "use of a trigonometric ratio in a right-angled triangle to find the angle of the path",
+   "or": [
+    "use of similar triangles to identify a length along the boundary",
+    "attempt to use pythagoras for the larger triangle"
+   ],
+   "rules": [
+    "right",
+    "pythagoras"
+   ],
+   "used": [
+    "right",
+    "pythagoras"
+   ]
+  },
+  "c(i)": {
+   "first": "attempt at the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  },
+  "c(iii)": {
+   "first": "expressing the cosine of each angle as a ratio of sides in a right-angled triangle",
+   "or": [
+    "attempt to rearrange the equation into a quotient"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right",
+    "pythagoras"
+   ]
+  },
+  "d": {
+   "first": "attempt to find a horizontal distance in terms of the chosen unknown length",
+   "or": [
+    "combining the regions of the same type into one region"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right",
+    "pythagoras"
+   ],
+   "note": "first M1 is a geometric setup in both methods; right-triangle cosine ratios follow it"
+  }
+ },
+ "ai-hl-2023-nov-tz0-p1-q01": {
+  "a": {
+   "first": "attempt to use the term formula for a geometric sequence",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "b": {
+   "first": "attempt to use the sum formula for a geometric sequence",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-hl-2023-nov-tz0-p1-q09": {
+  "b": {
+   "first": "attempt at using the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "ai-hl-2023-nov-tz0-p2-q04": {
+  "c": {
+   "first": "rewriting the function with a negative power and attempting the chain rule",
+   "or": [
+    "attempt to use the quotient rule"
+   ],
+   "rules": [
+    "chain",
+    "quotient"
+   ],
+   "used": [
+    "chain",
+    "quotient"
+   ]
+  }
+ },
+ "ai-hl-2023-nov-tz0-p3-q01": {
+  "a(i)": {
+   "first": "use of the chain rule to write the required rate as a product of two rates",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "single A1 for the chain rule statement"
+  }
+ },
+ "ai-hl-2024-may-tz1-p1-q13": {
+  "b": {
+   "first": "finding the angle in the triangle as the difference of the two arguments",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first A1 is the included angle, then M1 area formula; cartesian or vector product methods also accepted"
+  }
+ },
+ "ai-hl-2024-may-tz1-p1-q16": {
+  "": {
+   "first": "attempt to find the gradient of the tangent from the given angle",
+   "rules": [],
+   "used": [
+    "chain"
+   ],
+   "note": "tagged chain; derivative needs it but first mark is the gradient from the angle, chain rule not named"
+  }
+ },
+ "ai-hl-2024-may-tz1-p2-q02": {
+  "c": {
+   "first": "using the sum of the angles in a triangle to find the third angle",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "first M1 is the angle sum; the sine rule follows"
+  }
+ },
+ "ai-hl-2024-may-tz1-p2-q05": {
+  "c": {
+   "first": "use of the chain rule",
+   "or": [
+    "use of implicit differentiation of the implicit form of the solution"
+   ],
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "ai-hl-2024-may-tz1-p3-q02": {
+  "a(i)": {
+   "first": "continuing the pattern of constant differences to state the next coordinates",
+   "rules": [],
+   "used": [],
+   "note": "answer-only A marks; markscheme credits no method, arithmetic pattern only implied"
+  },
+  "a(ii)": {
+   "first": "recognition that each coordinate forms an arithmetic sequence",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  },
+  "f": {
+   "first": "use of the arithmetic sequence found earlier to find the required term",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  }
+ },
+ "ai-hl-2024-may-tz2-p1-q05": {
+  "a": {
+   "first": "recognition that the previous growth is the difference between the two given heights",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ],
+   "note": "first M1 is finding last year's growth; then one multiplication by the ratio, no formula named"
+  },
+  "b": {
+   "first": "recognition that the sequence is geometric",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-hl-2024-may-tz2-p2-q03": {
+  "a": {
+   "first": "correct approach to find the missing length using pythagoras",
+   "rules": [
+    "pythagoras"
+   ],
+   "used": [
+    "pythagoras",
+    "right"
+   ],
+   "note": "tagged right; (a)(i),(ii) start with pythagoras, trig ratios only in (a)(iii)"
+  },
+  "b": {
+   "first": "expressing the missing lengths with trigonometric ratios in the volume formula",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "A1 for the expression; no method mark worded"
+  },
+  "e": {
+   "first": "recognition that the derivative is equal to zero",
+   "or": [
+    "use of the product rule"
+   ],
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ],
+   "note": "derivative-equals-zero M1 may be seen at any stage, so the product rule can come first"
+  }
+ },
+ "ai-hl-2024-may-tz2-p2-q06": {
+  "a": {
+   "first": "adding consecutive integers to evaluate the required triangle number",
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ],
+   "note": "(i) is answer only; arithmetic series formula is credited in (ii), with simultaneous equations or regression as OR"
+  },
+  "b": {
+   "first": "adding the two required triangle numbers",
+   "rules": [],
+   "used": [],
+   "note": "tagged arith-sum but markscheme only adds the part (a) formula for two consecutive values"
+  }
+ },
+ "ai-hl-2024-nov-tz0-p1-q12": {
+  "a": {
+   "first": "substituting the bounce number into the given exponential model",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ],
+   "note": "answers only (A1A1); the given model has the form of a geometric nth term"
+  }
+ },
+ "ai-hl-2024-nov-tz0-p1-q14": {
+  "b": {
+   "first": "attempt to differentiate using the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  },
+  "c": {
+   "first": "evaluating the derivative at the required point to find the gradient of the tangent",
+   "rules": [],
+   "used": [
+    "right"
+   ],
+   "note": "starts with gradient and negative reciprocal; right-angled triangle only as OR for the final tan step"
+  }
+ },
+ "ai-hl-2024-nov-tz0-p2-q03": {
+  "a": {
+   "first": "recognition that the sequence is geometric",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "b": {
+   "first": "attempt to sum a geometric sequence",
+   "or": [
+    "listing and adding the required terms"
+   ],
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  },
+  "f": {
+   "first": "finding the first term of the new geometric sequence",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "first mark (A1) is the first term; the sum formula is the first method mark"
+  }
+ },
+ "ai-hl-2024-nov-tz0-p2-q04": {
+  "b": {
+   "first": "finding the angle in one of the triangles that make up the base",
+   "or": [
+    "finding the altitude of one of the triangles that make up the base",
+    "finding the altitude of a trapezoid that forms half of the base"
+   ],
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first mark (A1) is the angle or altitude; area formula is the first method mark of method 1"
+  },
+  "c": {
+   "first": "correct use of the cosine ratio in a right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  },
+  "d": {
+   "first": "use of angles on a straight line to find an angle in the triangle",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "two A1 marks for angles come first; sine rule is the first method mark"
+  },
+  "e": {
+   "first": "attempt to substitute into the cosine rule to form a quadratic for the required side",
+   "or": [
+    "attempt to substitute into the sine rule to find an angle"
+   ],
+   "rules": [
+    "cosine-side",
+    "sine"
+   ],
+   "used": [
+    "cosine-side",
+    "sine"
+   ]
+  }
+ },
+ "ai-hl-2025-may-tz1-p1-q05": {
+  "a": {
+   "first": "finding the angle between the two legs of the journey from the bearings",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side",
+    "sine",
+    "cosine-angle"
+   ],
+   "note": "(i) angle A1 then cosine rule for the side; (ii) accepts sine rule or cosine rule for an angle"
+  }
+ },
+ "ai-hl-2025-may-tz1-p1-q11": {
+  "a": {
+   "first": "multiplying the first term by the common ratio",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ],
+   "note": "answers only (A1 each), no method worded"
+  }
+ },
+ "ai-hl-2025-may-tz1-p2-q03": {
+  "f": {
+   "first": "attempt to differentiate using the chain rule or the quotient rule",
+   "rules": [
+    "chain",
+    "quotient"
+   ],
+   "used": [
+    "chain",
+    "quotient"
+   ]
+  }
+ },
+ "ai-hl-2025-may-tz1-p2-q05": {
+  "d": {
+   "first": "correct use of any trigonometric ratio in the right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "ai-hl-2025-may-tz1-p3-q01": {
+  "h": {
+   "first": "attempt to apply the formula for the nth term of an arithmetic sequence",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  },
+  "i": {
+   "first": "finding the value given by the arithmetic model in the week the new scheme starts",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ],
+   "note": "value is A1 'seen anywhere'; no formula is worded; then one growth step is added"
+  },
+  "j": {
+   "first": "attempt to sum a geometric series for the new customers",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  },
+  "k": {
+   "first": "writing a general formula for the arithmetic model",
+   "or": [
+    "writing a general formula for the geometric series model"
+   ],
+   "rules": [
+    "arith-term",
+    "geo-sum"
+   ],
+   "used": [
+    "arith-term",
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-hl-2025-may-tz2-p1-q09": {
+  "a": {
+   "first": "writing the area as the product of the two dimensions",
+   "or": [
+    "writing the area as a product of two functions of time"
+   ],
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ],
+   "note": "method 2 only says 'attempt to differentiate' (product rule or expanding)"
+  }
+ },
+ "ai-hl-2025-may-tz2-p1-q15": {
+  "c": {
+   "first": "finding the angle each line makes with the horizontal from its gradient",
+   "or": [
+    "finding a second point on the normal to form a triangle",
+    "writing the ray and the normal as direction vectors"
+   ],
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle",
+    "pythagoras"
+   ],
+   "note": "tagged right; method 1 is arctan of gradients (no triangle), method 2 cosine rule, method 3 scalar product"
+  }
+ },
+ "ai-hl-2025-may-tz2-p3-q02": {
+  "a(ii)": {
+   "first": "attempt to use an appropriate inverse trigonometric ratio",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "ai-hl-2025-may-tz3-p1-q06": {
+  "a": {
+   "first": "use of the formula for the sum of an arithmetic sequence",
+   "or": [
+    "listing the first few terms to be added"
+   ],
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  }
+ },
+ "ai-hl-2025-may-tz3-p1-q09": {
+  "a": {
+   "first": "attempt to use the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ],
+   "note": "chain rule is a second, separate M1 for one factor"
+  }
+ },
+ "ai-hl-2025-may-tz3-p2-q05": {
+  "d": {
+   "first": "use of distance equals speed multiplied by time",
+   "or": [
+    "finding the position vectors of both objects at the required time"
+   ],
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ],
+   "note": "cosine rule is the second method mark of the EITHER route; OR route is vectors only"
+  }
+ },
+ "ai-hl-2025-may-tz3-p2-q07": {
+  "b": {
+   "first": "scaling the previous length to find the length of the branches in the next iteration",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum",
+    "geo-term"
+   ],
+   "note": "(i) starts by scaling (no rule); (ii) recognition of geometric series then sum formula, or nth term then summation"
+  }
+ },
+ "ai-hl-2025-nov-tz0-p1-q10": {
+  "a": {
+   "first": "attempt to use the chain rule or the quotient rule",
+   "rules": [
+    "chain",
+    "quotient"
+   ],
+   "used": [
+    "chain",
+    "quotient"
+   ]
+  }
+ },
+ "ai-hl-2025-nov-tz0-p3-q02": {
+  "b(iii)": {
+   "first": "attempt to differentiate a logarithm of a function using the chain rule",
+   "or": [
+    "attempt to apply the chain rule repeatedly without first simplifying the logarithm"
+   ],
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "ai-hl-2026-may-tz1-p1-q13": {
+  "c": {
+   "first": "attempt to use the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product"
+   ]
+  }
+ },
+ "ai-hl-2026-may-tz1-p2-q04": {
+  "c": {
+   "first": "recognition that velocity is the derivative of the position vector",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "first mark (A1) is the recognition; chain rule is the first method mark"
+  }
+ },
+ "ai-hl-2026-may-tz2-p1-q12": {
+  "a": {
+   "first": "recognition to use the reverse chain rule or integration by substitution",
+   "or": [
+    "differentiating a trial function of the expected form and comparing"
+   ],
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ],
+   "note": "part is an integration: chain rule appears reversed, or forwards only in the OR check"
+  }
+ },
+ "ai-hl-2026-may-tz2-p1-q14": {
+  "a": {
+   "first": "writing the tangent of the angle as a ratio of sides in the smaller right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "(i) answer only; (ii) tangent in the larger triangle, or similar-triangle proportion as method 2"
+  }
+ },
+ "ai-hl-2026-may-tz2-p2-q07": {
+  "d": {
+   "first": "rearranging the function as a power in preparation for using the chain rule",
+   "or": [
+    "attempt to use the quotient rule"
+   ],
+   "rules": [
+    "chain",
+    "quotient"
+   ],
+   "used": [
+    "chain",
+    "quotient"
+   ]
+  }
+ },
+ "ai-hl-2026-may-tz3-p1-q15": {
+  "a": {
+   "first": "attempt to differentiate using the chain rule",
+   "rules": [
+    "chain"
+   ],
+   "used": [
+    "chain"
+   ]
+  }
+ },
+ "ai-hl-2026-may-tz3-p1-q16": {
+  "c": {
+   "first": "attempt to use the cosine rule to find the required angle",
+   "or": [
+    "finding another angle of the triangle from the arguments, then attempting the sine rule"
+   ],
+   "rules": [
+    "cosine-angle",
+    "sine"
+   ],
+   "used": [
+    "cosine-angle",
+    "sine"
+   ]
+  }
+ },
+ "ai-hl-2026-may-tz3-p2-q07": {
+  "c": {
+   "first": "writing the required entry as a power by continuing the pattern from the earlier part",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "(i) answer only; (ii) starts with recognition of a geometric series then the sum formula"
+  }
+ },
+ "ai-hl-2026-may-tz3-p3-q02": {
+  "d(i)": {
+   "first": "use of the product rule",
+   "rules": [
+    "product"
+   ],
+   "used": [
+    "product",
+    "chain"
+   ],
+   "note": "derivative of the exponential factor is a separate independent A1"
+  }
+ },
+ "ai-sl-2021-may-tz1-p1-q08": {
+  "a": {
+   "first": "attempt to find the required term using an arithmetic sequence",
+   "rules": [
+    "arith-term",
+    "geo-term"
+   ],
+   "used": [
+    "arith-term",
+    "geo-term"
+   ],
+   "note": "first sub-part starts with arithmetic term; second sub-part states the common ratio then uses geometric term"
+  },
+  "b": {
+   "first": "set up an inequality comparing the geometric term with the arithmetic term",
+   "rules": [
+    "arith-term",
+    "geo-term"
+   ],
+   "used": [
+    "arith-term",
+    "geo-term"
+   ],
+   "note": "tagged arith-term only; the inequality needs both nth-term formulas"
+  }
+ },
+ "ai-sl-2021-may-tz1-p1-q09": {
+  "": {
+   "first": "attempt to find any relevant maximum value of the measurements",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first three marks are for upper bounds and smallest angle; area formula comes after"
+  }
+ },
+ "ai-sl-2021-may-tz1-p1-q12": {
+  "a": {
+   "first": "write the total area as a sum of triangle and rectangle areas",
+   "rules": [],
+   "used": [
+    "right"
+   ],
+   "note": "tagged right; first sub-part is an area expression; tangent ratios or similar triangles only in second sub-part"
+  }
+ },
+ "ai-sl-2021-may-tz1-p2-q02": {
+  "b": {
+   "first": "substitution in the cosine rule to find the required side",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  }
+ },
+ "ai-sl-2021-may-tz2-p1-q04": {
+  "b": {
+   "first": "attempt to use the tangent ratio in the right-angled triangle",
+   "or": [
+    "attempt to find the hypotenuse with the sine ratio, then use pythagoras",
+    "attempt to use the sine rule in the right-angled triangle"
+   ],
+   "rules": [
+    "right",
+    "sine"
+   ],
+   "used": [
+    "right",
+    "pythagoras",
+    "sine"
+   ],
+   "note": "sine rule also credited as a start"
+  },
+  "c": {
+   "first": "attempt to find the other horizontal distance using a trig ratio",
+   "or": [
+    "attempt to find the slant distance using a trig ratio, then use the sine rule"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right",
+    "sine"
+   ]
+  }
+ },
+ "ai-sl-2021-may-tz2-p1-q09": {
+  "b": {
+   "first": "evidence of splitting the region into a sector and a triangle",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first mark is for the split; then sector area minus triangle area"
+  }
+ },
+ "ai-sl-2021-may-tz2-p2-q02": {
+  "a": {
+   "first": "use of the cosine rule to find the required angle",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle"
+   ]
+  },
+  "b": {
+   "first": "use of the sine rule to find the required side",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  },
+  "c": {
+   "first": "find the third angle of the triangle using the angle sum",
+   "or": [
+    "use of the sine rule to find another side",
+    "use of the cosine rule to find another side"
+   ],
+   "rules": [
+    "triangle-area",
+    "sine",
+    "cosine-side"
+   ],
+   "used": [
+    "triangle-area",
+    "sine",
+    "cosine-side"
+   ],
+   "note": "main method: angle sum then area formula; cosine rule for a side also accepted but not tagged"
+  },
+  "d": {
+   "first": "find the required side length by subtraction",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first mark is a subtraction of lengths; then the area formula is equated to the earlier area"
+  }
+ },
+ "ai-sl-2021-may-tz2-p2-q03": {
+  "a": {
+   "first": "recognition of an arithmetic sequence and its common difference",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "note": "arithmetic sum is only used in the second sub-part"
+  },
+  "d": {
+   "first": "identify the number of terms to be summed",
+   "or": [
+    "sum the terms of the sequence individually"
+   ],
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "first mark is A1 for the number of terms; then geometric sum formula or adding the terms"
+  }
+ },
+ "ai-sl-2021-may-tz2-p2-q05": {
+  "a": {
+   "first": "evidence of splitting the shape into equilateral triangles",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first mark is for the split; triangle area formula follows"
+  }
+ },
+ "ai-sl-2021-nov-tz0-p1-q02": {
+  "a": {
+   "first": "attempt at substituting into the cosine rule to find the angle",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle"
+   ]
+  },
+  "b": {
+   "first": "correctly substituted area of triangle formula",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "ai-sl-2021-nov-tz0-p2-q02": {
+  "b": {
+   "first": "state the common ratio of the geometric sequence",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ],
+   "note": "first sub-part is the common ratio only; nth term formula from the second sub-part"
+  },
+  "c": {
+   "first": "substituting into the arithmetic sequence formula",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  },
+  "d": {
+   "first": "substitution into the sum of an arithmetic sequence formula",
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ],
+   "note": "a second method mark is for multiplying the sum by the cost per item"
+  }
+ },
+ "ai-sl-2021-nov-tz0-p2-q04": {
+  "a": {
+   "first": "attempt to use the tangent ratio in a right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  },
+  "b": {
+   "first": "attempt at trigonometry using the tangent ratio to find the height",
+   "or": [
+    "attempt to use similar triangles or ratios to find the height"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "similar triangles also accepted; second sub-part is a difference of pyramid volumes"
+  }
+ },
+ "ai-sl-2022-may-tz1-p1-q13": {
+  "a": {
+   "first": "use of a geometric sequence with the correct common ratio",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "c": {
+   "first": "find the one-direction distance using the sum of a geometric sequence",
+   "or": [
+    "add the individual terms of the geometric sequence"
+   ],
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum",
+    "geo-term"
+   ]
+  }
+ },
+ "ai-sl-2022-may-tz1-p2-q02": {
+  "a": {
+   "first": "continue the pattern in the table to state the missing value",
+   "rules": [],
+   "used": [],
+   "note": "tagged arith-term but both answers are written down from the pattern; no formula"
+  },
+  "b": {
+   "first": "recognition that the arithmetic sequence formula is needed",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  },
+  "c": {
+   "first": "equate the arithmetic sequence term to the given length",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  }
+ },
+ "ai-sl-2022-may-tz1-p2-q04": {
+  "a": {
+   "first": "attempt to use a trig ratio in a right-angled triangle to find half the angle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right",
+    "triangle-area",
+    "pythagoras"
+   ],
+   "note": "other correct trigonometric methods accepted; triangle area formula is in the second sub-part"
+  }
+ },
+ "ai-sl-2022-may-tz2-p1-q03": {
+  "a": {
+   "first": "attempt to use a trigonometric ratio in the right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  },
+  "b": {
+   "first": "attempt to use pythagoras' theorem or a trigonometric ratio to find the missing length",
+   "or": [
+    "attempt to use the cosine rule"
+   ],
+   "rules": [
+    "pythagoras",
+    "right",
+    "cosine-side"
+   ],
+   "used": [
+    "pythagoras",
+    "right",
+    "cosine-side"
+   ]
+  }
+ },
+ "ai-sl-2022-may-tz2-p2-q02": {
+  "c": {
+   "first": "attempt to use the geometric sequence term formula",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "d": {
+   "first": "finding the sum of the required number of terms of the geometric sequence",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "answer-only A1 for the sum (no method line shown); rest of part is interpretation"
+  }
+ },
+ "ai-sl-2022-may-tz2-p2-q03": {
+  "e": {
+   "first": "finding the length of the remaining side of the triangle",
+   "rules": [
+    "cosine-angle",
+    "right"
+   ],
+   "used": [
+    "cosine-angle",
+    "right"
+   ],
+   "note": "both methods first credit a side length (A1); then cosine rule, or right-angle trig in half the isosceles triangle"
+  },
+  "f": {
+   "first": "attempt to use the area of a triangle formula with two sides and the included angle",
+   "or": [
+    "attempt to use half base times height"
+   ],
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "ai-sl-2022-nov-tz0-p1-q01": {
+  "a": {
+   "first": "use of a correct trigonometric ratio for the required angle",
+   "or": [
+    "attempt to use the sine rule"
+   ],
+   "rules": [
+    "right",
+    "sine"
+   ],
+   "used": [
+    "right",
+    "sine"
+   ]
+  },
+  "b": {
+   "first": "attempt to use pythagoras' theorem",
+   "or": [
+    "attempt to use a trigonometric ratio in the right-angled triangle",
+    "attempt to use the sine rule"
+   ],
+   "rules": [
+    "pythagoras",
+    "right",
+    "sine"
+   ],
+   "used": [
+    "pythagoras",
+    "right",
+    "sine"
+   ],
+   "note": "tagged right only; Pythagoras is listed first and sine rule is also accepted"
+  }
+ },
+ "ai-sl-2022-nov-tz0-p1-q02": {
+  "a": {
+   "first": "use of the nth term of an arithmetic sequence formula",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  },
+  "b": {
+   "first": "use of the sum of n terms of an arithmetic sequence formula",
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  }
+ },
+ "ai-sl-2022-nov-tz0-p1-q11": {
+  "b": {
+   "first": "attempt to use the nth term of a geometric sequence formula",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "c": {
+   "first": "choosing the positive value of the common ratio for the distances",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ],
+   "note": "first mark (A1) is for the positive ratio; geometric sum formula is the M1 that follows"
+  }
+ },
+ "ai-sl-2022-nov-tz0-p2-q02": {
+  "a": {
+   "first": "finding the missing angle in the triangle",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "(a)(i) is an answer-only angle; sine rule is the method mark in (a)(ii)"
+  },
+  "b": {
+   "first": "attempt to substitute into the cosine rule to find the angle",
+   "or": [
+    "correct use of a trigonometric ratio in half of the isosceles triangle"
+   ],
+   "rules": [
+    "cosine-angle",
+    "right"
+   ],
+   "used": [
+    "cosine-angle",
+    "right"
+   ]
+  },
+  "c": {
+   "first": "attempt to substitute into the area of a triangle formula using two sides and an angle",
+   "or": [
+    "attempt to substitute into half base times height using trigonometric ratios"
+   ],
+   "rules": [
+    "triangle-area",
+    "right"
+   ],
+   "used": [
+    "triangle-area",
+    "right"
+   ]
+  }
+ },
+ "ai-sl-2023-may-tz1-p1-q02": {
+  "b": {
+   "first": "attempt to use the sine rule",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  }
+ },
+ "ai-sl-2023-may-tz1-p1-q13": {
+  "": {
+   "first": "diagram showing the correct directions of the stages of the journey",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "first mark is a diagram (A1); then recognising a right-angled triangle, or resolving into right triangles"
+  }
+ },
+ "ai-sl-2023-may-tz2-p2-q01": {
+  "a": {
+   "first": "attempt to use the sine rule",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  },
+  "b": {
+   "first": "finding the third angle of the triangle",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first mark (A1) is the included angle; area formula is the M1 that follows"
+  },
+  "c": {
+   "first": "attempt to use the cosine rule",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  },
+  "d": {
+   "first": "attempt to use the sine rule in the relevant triangle",
+   "or": [
+    "sketch of the triangle, then comparing its angles with the opposite sides"
+   ],
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  }
+ },
+ "ai-sl-2023-may-tz2-p2-q02": {
+  "a": {
+   "first": "recognition that the sequence is arithmetic",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  },
+  "b": {
+   "first": "correct substitution into the arithmetic series formula",
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  },
+  "d": {
+   "first": "recognition that the sequence is geometric",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "e": {
+   "first": "correct substitution into the geometric series formula",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  },
+  "f": {
+   "first": "correct method to find the term before the first term",
+   "or": [
+    "dividing the first term by the common ratio"
+   ],
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  }
+ },
+ "ai-sl-2023-nov-tz1-p1-q05": {
+  "b": {
+   "first": "finding the third angle of the triangle",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "first mark (A1) is the third angle; sine rule is the M1 that follows"
+  }
+ },
+ "ai-sl-2023-nov-tz1-p2-q02": {
+  "b": {
+   "first": "recognition of the need to use pythagoras' theorem",
+   "rules": [
+    "pythagoras"
+   ],
+   "used": [
+    "pythagoras",
+    "right"
+   ],
+   "note": "tagged right only; (b)(i) starts with Pythagoras, the trig ratio comes in (b)(ii)"
+  }
+ },
+ "ai-sl-2023-nov-tz2-p1-q05": {
+  "b": {
+   "first": "finding the third angle of the triangle",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "first mark (A1) is the third angle; sine rule is the M1 that follows"
+  }
+ },
+ "ai-sl-2023-nov-tz2-p2-q02": {
+  "b": {
+   "first": "recognition of the need to use pythagoras' theorem",
+   "rules": [
+    "pythagoras"
+   ],
+   "used": [
+    "pythagoras",
+    "right",
+    "cosine-angle"
+   ],
+   "note": "tagged right only; (b)(i) starts with Pythagoras; (b)(ii) trig ratio, note also accepts cosine rule"
+  }
+ },
+ "ai-sl-2024-may-tz1-p1-q03": {
+  "a": {
+   "first": "attempt to substitute into the geometric sequence formula for the required term",
+   "or": [
+    "listing the first few terms of the sequence correctly"
+   ],
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "b": {
+   "first": "attempt to substitute into the geometric series formula",
+   "or": [
+    "a sum of the first few terms of the sequence",
+    "sigma notation with the general term"
+   ],
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-sl-2024-may-tz1-p1-q11": {
+  "": {
+   "first": "recognition that the radius is found using pythagoras' theorem",
+   "rules": [
+    "pythagoras"
+   ],
+   "used": [
+    "pythagoras",
+    "right"
+   ],
+   "note": "tagged right only; first mark is Pythagoras for the radius, then an inverse tangent for the angle"
+  }
+ },
+ "ai-sl-2024-may-tz2-p1-q02": {
+  "a": {
+   "first": "attempt to substitute into the cosine rule formula",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  },
+  "b": {
+   "first": "selecting the sine rule formula",
+   "or": [
+    "selecting the cosine rule formula"
+   ],
+   "rules": [
+    "sine",
+    "cosine-angle"
+   ],
+   "used": [
+    "sine",
+    "cosine-angle"
+   ]
+  }
+ },
+ "ai-sl-2024-may-tz2-p1-q11": {
+  "": {
+   "first": "attempt to substitute into the area of a triangle formula",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "ai-sl-2024-may-tz2-p2-q02": {
+  "c": {
+   "first": "correct use of a trigonometric ratio to find an angle in the triangle",
+   "or": [
+    "correct use of a trigonometric ratio to find the angle the line makes with the horizontal",
+    "correct use of the cosine rule to find the angle"
+   ],
+   "rules": [
+    "right",
+    "cosine-angle"
+   ],
+   "used": [
+    "right",
+    "cosine-angle"
+   ],
+   "note": "tagged right only; the markscheme examples also accept the cosine rule for the angle"
+  }
+ },
+ "ai-sl-2024-may-tz2-p2-q05": {
+  "a": {
+   "first": "correct approach to find the missing length",
+   "rules": [
+    "pythagoras",
+    "right"
+   ],
+   "used": [
+    "pythagoras",
+    "right"
+   ],
+   "note": "tagged right only; (a)(i),(ii) start with Pythagoras; trig ratios only in (a)(iii)"
+  },
+  "b": {
+   "first": "correct expression for the volume using trigonometric ratios for the missing lengths",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "ai-sl-2024-nov-tz1-p1-q01": {
+  "b": {
+   "first": "correct use of the sine ratio in the right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "ai-sl-2024-nov-tz1-p1-q04": {
+  "a": {
+   "first": "attempt to use the cosine rule to find the angle",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle"
+   ]
+  },
+  "b": {
+   "first": "correct substitution into the area of a triangle formula",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "ai-sl-2024-nov-tz1-p1-q08": {
+  "b": {
+   "first": "correct inequality or equation using the general term of the arithmetic sequence",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  }
+ },
+ "ai-sl-2024-nov-tz1-p1-q13": {
+  "a": {
+   "first": "recognition that the sequence is geometric",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "b": {
+   "first": "identifying which term of the sequence matches the given time",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum",
+    "geo-term"
+   ],
+   "note": "(b)(i) is answer-only; (b)(ii) starts with recognition of summation, or subtracting the initial value from a term"
+  }
+ },
+ "ai-sl-2024-nov-tz1-p2-q05": {
+  "b": {
+   "first": "finding the angle of one of the triangles that make up the base",
+   "or": [
+    "finding the altitude of one of the triangles that make up the base",
+    "finding the altitude of one of the trapezoids that make up the base"
+   ],
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first mark (A1) is the angle or an altitude; area formula follows; half base times height also accepted"
+  },
+  "c": {
+   "first": "correct trigonometric ratio for the required angle in the right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  },
+  "d": {
+   "first": "finding the missing angles in the triangle",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "first marks (A1)(A1) are the two angles; sine rule is the M1 that follows"
+  },
+  "e": {
+   "first": "attempt to substitute into the cosine rule to form a quadratic for the required side",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  }
+ },
+ "ai-sl-2024-nov-tz2-p1-q01": {
+  "b": {
+   "first": "correct use of the sine ratio in the right-angled triangle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "ai-sl-2024-nov-tz2-p1-q04": {
+  "a": {
+   "first": "attempt to use the cosine rule to find the angle",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle"
+   ]
+  },
+  "b": {
+   "first": "correct substitution into the area of a triangle formula",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "ai-sl-2024-nov-tz2-p1-q08": {
+  "b": {
+   "first": "correct inequality or equation using the general term of the arithmetic sequence",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  }
+ },
+ "ai-sl-2024-nov-tz2-p1-q13": {
+  "a": {
+   "first": "recognition that the sequence is geometric",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "b": {
+   "first": "identify the number of terms that must be summed",
+   "or": [
+    "recognition of summation of the sequence",
+    "recognition that the total is the latest term minus the initial amount"
+   ],
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum",
+    "geo-term"
+   ],
+   "note": "first mark is an answer mark for the term number; method 2 avoids the sum formula"
+  }
+ },
+ "ai-sl-2024-nov-tz2-p2-q05": {
+  "b": {
+   "first": "find the angle in one of the equal triangles that make up the base",
+   "or": [
+    "find the altitude of one of the triangles that make up the base",
+    "find the altitude of one of the trapezoids that make up the base"
+   ],
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "first mark is A1 for the angle; half base times height and trapezoid area also accepted"
+  },
+  "c": {
+   "first": "correct right-angled trigonometric ratio for the required angle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  },
+  "d": {
+   "first": "find the two missing angles of the triangle from the previous answer",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ],
+   "note": "two A marks for angles come before the sine rule M mark"
+  },
+  "e": {
+   "first": "attempt to substitute into the cosine rule to form a quadratic for the required side",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  }
+ },
+ "ai-sl-2025-may-tz1-p1-q13": {
+  "a": {
+   "first": "find the angle between the two known sides from the given bearings",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side",
+    "sine",
+    "cosine-angle"
+   ],
+   "note": "first mark is A1 for an angle; sine rule OR cosine rule for an angle accepted in the last sub-part"
+  }
+ },
+ "ai-sl-2025-may-tz1-p2-q03": {
+  "b": {
+   "first": "attempt to substitute into the sum formula for a geometric sequence",
+   "or": [
+    "attempt to write the sum in sigma notation using the term formula",
+    "attempt to write out a sum of geometric sequence terms"
+   ],
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum",
+    "geo-term"
+   ]
+  },
+  "c": {
+   "first": "choose the term number that matches the required day",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ],
+   "note": "A1 for choosing the term number comes before the term formula M mark"
+  },
+  "e": {
+   "first": "attempt to substitute into the term formula of an arithmetic sequence",
+   "or": [
+    "recognise the first term and common difference of a related arithmetic sequence"
+   ],
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  }
+ },
+ "ai-sl-2025-may-tz2-p1-q03": {
+  "a": {
+   "first": "attempt to use the geometric sequence term formula",
+   "or": [
+    "list of several terms of the geometric sequence"
+   ],
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  }
+ },
+ "ai-sl-2025-may-tz2-p1-q05": {
+  "b": {
+   "first": "attempt to use the cosine rule",
+   "or": [
+    "attempt to use pythagoras in a right triangle built from the bearings"
+   ],
+   "rules": [
+    "cosine-side",
+    "pythagoras"
+   ],
+   "used": [
+    "cosine-side",
+    "pythagoras"
+   ]
+  },
+  "c": {
+   "first": "attempt to use the sine rule",
+   "or": [
+    "attempt to use the cosine rule to find an angle",
+    "attempt to use a tangent ratio in a right triangle built from the bearings"
+   ],
+   "rules": [
+    "sine",
+    "cosine-angle",
+    "right"
+   ],
+   "used": [
+    "sine",
+    "cosine-angle",
+    "right"
+   ]
+  }
+ },
+ "ai-sl-2025-may-tz2-p1-q11": {
+  "c": {
+   "first": "use of a right-angled trigonometric ratio for the required angle",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ]
+  }
+ },
+ "ai-sl-2025-may-tz2-p2-q01": {
+  "b": {
+   "first": "state the common difference of the sequence",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ],
+   "note": "A1 for the common difference comes before the term formula M mark"
+  },
+  "c": {
+   "first": "find the term for the bottom layer",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term",
+    "arith-sum"
+   ],
+   "note": "first sub-part is answer only (A1); sum formula or adding listed terms credited after"
+  },
+  "d": {
+   "first": "attempt to substitute into the sum of an arithmetic sequence formula",
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  },
+  "e": {
+   "first": "write down the total by counting from the diagram",
+   "rules": [],
+   "used": [],
+   "note": "tagged arith-sum but this is a one mark write down, answer only"
+  },
+  "f": {
+   "first": "attempt to use the sum of an arithmetic sequence",
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  },
+  "g": {
+   "first": "add the previous answer to the given expression",
+   "rules": [],
+   "used": [],
+   "note": "tagged arith-sum but the markscheme only adds and simplifies two expressions"
+  }
+ },
+ "ai-sl-2025-may-tz3-p1-q06": {
+  "a": {
+   "first": "attempt to use the cosine rule formula",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ]
+  },
+  "b": {
+   "first": "attempt to use the sine rule formula",
+   "or": [
+    "attempt to use the cosine rule formula to find an angle"
+   ],
+   "rules": [
+    "sine",
+    "cosine-angle"
+   ],
+   "used": [
+    "sine",
+    "cosine-angle"
+   ]
+  },
+  "c": {
+   "first": "recognition that the shortest distance is perpendicular to the opposite side",
+   "rules": [
+    "right",
+    "triangle-area"
+   ],
+   "used": [
+    "right",
+    "triangle-area"
+   ],
+   "note": "first M1 is the perpendicular recognition; then right triangle OR area method"
+  }
+ },
+ "ai-sl-2025-may-tz3-p2-q01": {
+  "a": {
+   "first": "identify the common difference of the sequence",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ],
+   "note": "A1 for the common difference comes before the term formula M mark"
+  },
+  "b": {
+   "first": "attempt to substitute into the sum of an arithmetic sequence formula",
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  },
+  "c": {
+   "first": "attempt to substitute the number of years into the given expression",
+   "rules": [],
+   "used": [],
+   "note": "tagged arith-sum but the markscheme only substitutes into the expression already given"
+  }
+ },
+ "ai-sl-2025-nov-tz1-p1-q01": {
+  "b": {
+   "first": "correct substitution into the geometric sequence term formula",
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "c": {
+   "first": "correct substitution into the geometric sequence sum formula",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-sl-2025-nov-tz1-p1-q06": {
+  "a": {
+   "first": "attempt to use the cosine rule",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle"
+   ]
+  },
+  "b": {
+   "first": "attempt to find the area of the triangle by substituting into the area formula",
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ]
+  }
+ },
+ "ai-sl-2025-nov-tz1-p2-q05": {
+  "a": {
+   "first": "find the angle the chair makes with the horizontal through the centre",
+   "or": [
+    "express the height as a fraction of the diameter above the lowest point"
+   ],
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "A1 for the angle, M1 for centre height plus another value; right-triangle ratio is implicit"
+  }
+ },
+ "ai-sl-2025-nov-tz3-p2-q01": {
+  "c": {
+   "first": "correct substitution into the sum of an arithmetic sequence formula",
+   "or": [
+    "summing the correct terms or listing correct cumulative values"
+   ],
+   "rules": [
+    "arith-sum"
+   ],
+   "used": [
+    "arith-sum"
+   ]
+  },
+  "d": {
+   "first": "correct substitution into the geometric sequence term formula",
+   "or": [
+    "list of values of the geometric sequence"
+   ],
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  },
+  "e": {
+   "first": "attempt to substitute into the geometric series formula",
+   "or": [
+    "evidence of using a table or adding successive terms"
+   ],
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-sl-2025-nov-tz3-p2-q03": {
+  "a": {
+   "first": "attempt to use the cosine rule to find an angle",
+   "rules": [
+    "cosine-angle"
+   ],
+   "used": [
+    "cosine-angle",
+    "triangle-area"
+   ]
+  }
+ },
+ "ai-sl-2025-nov-tz3-p2-q05": {
+  "b": {
+   "first": "find the coordinates of the local maximum using technology",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "first sub-part is coordinates from the GDC; the trig (inverse tangent) starts the second sub-part"
+  }
+ },
+ "ai-sl-2026-may-tz1-p1-q02": {
+  "a": {
+   "first": "attempt to use the sine rule with the given measurements",
+   "rules": [
+    "sine"
+   ],
+   "used": [
+    "sine"
+   ]
+  },
+  "b": {
+   "first": "find the third angle of the triangle",
+   "or": [
+    "find the third side of the triangle"
+   ],
+   "rules": [
+    "triangle-area"
+   ],
+   "used": [
+    "triangle-area"
+   ],
+   "note": "A1 for the included angle (or third side) comes before the area formula M mark"
+  }
+ },
+ "ai-sl-2026-may-tz1-p1-q08": {
+  "a": {
+   "first": "recognition that the sequence is geometric",
+   "or": [
+    "list of terms that form a geometric sequence"
+   ],
+   "rules": [
+    "geo-term"
+   ],
+   "used": [
+    "geo-term"
+   ]
+  }
+ },
+ "ai-sl-2026-may-tz1-p1-q11": {
+  "a": {
+   "first": "attempt to use the formula for the nth term of an arithmetic sequence",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  }
+ },
+ "ai-sl-2026-may-tz1-p2-q01": {
+  "a": {
+   "first": "find half the length of the base edge",
+   "rules": [
+    "right",
+    "sine"
+   ],
+   "used": [
+    "right",
+    "sine"
+   ],
+   "note": "first sub-part is answer only; then tangent ratio OR sine rule; the area is half base times height"
+  }
+ },
+ "ai-sl-2026-may-tz1-p2-q04": {
+  "a": {
+   "first": "find the angle between the two hands",
+   "rules": [
+    "cosine-side"
+   ],
+   "used": [
+    "cosine-side"
+   ],
+   "note": "A1 for the angle comes before the cosine rule M mark"
+  },
+  "e": {
+   "first": "find the angle the hand makes with the horizontal or vertical",
+   "rules": [
+    "right"
+   ],
+   "used": [
+    "right"
+   ],
+   "note": "A1 for the angle, M1 for a difference in heights; right-triangle ratio is implicit"
+  }
+ },
+ "ai-sl-2026-may-tz2-p1-q10": {
+  "c": {
+   "first": "substitute into the sum of a geometric sequence formula",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-sl-2026-may-tz2-p1-q11": {
+  "c": {
+   "first": "use of the cosine rule",
+   "or": [
+    "use of the sine rule",
+    "use of a right-angled ratio in half of the isosceles triangle"
+   ],
+   "rules": [
+    "cosine-side",
+    "sine",
+    "right"
+   ],
+   "used": [
+    "cosine-side",
+    "sine",
+    "right"
+   ]
+  }
+ },
+ "ai-sl-2026-may-tz3-p1-q02": {
+  "b": {
+   "first": "attempt to use the geometric series formula with the earlier values",
+   "rules": [
+    "geo-sum"
+   ],
+   "used": [
+    "geo-sum"
+   ]
+  }
+ },
+ "ai-sl-2026-may-tz3-p1-q12": {
+  "b": {
+   "first": "find the third angle of the triangle formed by the two viewpoints and the object",
+   "or": [
+    "attempt to find the horizontal distance using tangent ratios in two right triangles"
+   ],
+   "rules": [
+    "sine",
+    "right"
+   ],
+   "used": [
+    "sine",
+    "right"
+   ],
+   "note": "A1 for the angle comes before the sine rule; method with tangents only uses no sine rule"
+  }
+ },
+ "ai-sl-2026-may-tz3-p2-q01": {
+  "c": {
+   "first": "attempt to use the general term of an arithmetic sequence",
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  },
+  "d": {
+   "first": "valid approach setting the general term equal to the amount available",
+   "or": [
+    "continuing the sequence until it passes the amount available"
+   ],
+   "rules": [
+    "arith-term"
+   ],
+   "used": [
+    "arith-term"
+   ]
+  }
+ }
+}

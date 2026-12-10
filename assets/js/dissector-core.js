@@ -18,6 +18,14 @@
     { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the syllabus statement the question opens with.' },
     { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for every part its syllabus statement and the skill it assesses.' },
     { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, then the rule that starts each part and why it fits.' },
+    { id: 5, name: 'Walk-through', mode: 'dissect', adaptive: true, about: 'One quick question per part, at your level: the syllabus statement first, then the skill or the rule that starts the part once you recognise the statement.' },
+    // Focus options: one kind of step only, for a student who wants to drill one thing.
+    { id: 6, name: 'Statements only', mode: 'dissect', only: 'statement', about: 'Focus. For every part, only its syllabus statement.' },
+    { id: 7, name: 'Skills only', mode: 'dissect', only: 'skill', about: 'Focus. For every part, only the skill it assesses.' },
+    { id: 8, name: 'First step only', mode: 'dissect', only: 'rule', about: 'Focus. Only the rule that starts a part and why it fits, on questions that have one.' },
+    { id: 9, name: 'First step: triangles', mode: 'dissect', only: 'rule', group: 'triangle', about: 'Focus. Right-triangle ratios, Pythagoras, sine rule, cosine rule or area: which one starts the part.' },
+    { id: 10, name: 'First step: sequences', mode: 'dissect', only: 'rule', group: 'sequence', about: 'Focus. Arithmetic or geometric, a term or a sum: which one starts the part.' },
+    { id: 11, name: 'First step: differentiation', mode: 'dissect', only: 'rule', group: 'derivative', about: 'Focus. Chain, product or quotient rule: which one starts the part.' },
   ]);
 
   /* Start-points: the rule that begins a part, and what the part must give for that rule to fit.
@@ -87,7 +95,20 @@
   const codeOrder = (a, b) => a.code.localeCompare(b.code, 'en', { numeric: true });
 
   // ── the course's questions, read in the course's own codes ───────────────
-  function prepare(data, courseId) {
+  // How a part starts. The skill tags name the rules a part uses; where its markscheme has been
+  // read (firstMarks: {questionId: {partLabel: [first, rules, or?]}}), the rules the markscheme
+  // accepts as a start replace them, and a part whose markscheme starts with none has no start-point.
+  // A start-point can be asked only when some rule of its group is not an accepted start.
+  const startable = p => p.start.length > 0 && groupOf(p.start[0]).some(id => !p.start.includes(id));
+  // Whether a part has a start-point a focus option asks about (any group, or the one it names).
+  const focused = (p, d) => startable(p) && (!d.group || START[p.start[0]].group === d.group);
+  function startOf(q, p, firstMarks) {
+    const tagged = uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean));
+    const read = tagged.length && firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
+    if (!read) return { start: tagged, first: null };
+    return { start: read[1].filter(id => START[id]), first: { step: read[0], or: read[2] || [] } };
+  }
+  function prepare(data, courseId, firstMarks) {
     const course = data.courses.find(c => c.id === courseId);
     if (!course) throw new Error('Unknown course ' + courseId);
     const statements = course.statements.slice().sort(codeOrder);
@@ -104,7 +125,7 @@
         return { index, label: p.label, marks: p.marks, anchor: p.anchor || null,
           statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
           skills: (p.sub || []).map(s => ({ id: s.id, name: s.name })),
-          start: uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean)) };
+          ...startOf(q, p, firstMarks) };
       });
       // A part the course's syllabus cannot name, or with no skill, cannot be checked: leave the question out.
       if (parts.some(p => !p.statements.length || !p.statements.every(Boolean) || !p.skills.length)) continue;
@@ -158,20 +179,28 @@
   const inside = (q, learned) => q.parts.every(p => p.statements.every(s => learned.has(s.code)));
   const learnedTopics = (ctx, learned) => ctx.topics.filter(t => ctx.statements.some(s => String(s.topic) === t.id && learned.has(s.code)));
   // source: 'real' (exam questions), 'generated' (Practice exercises) or 'both'.
-  function eligible(ctx, learned, depth, source) {
+  // `known` holds the ids of statements the student no longer needs the easy steps for (Practice
+  // rank at the recognition cap or above). A part wholly on known statements is not asked its topic
+  // or statement, and quick-fire, which asks nothing else, does not serve such a question.
+  const knows = (part, known) => Boolean(known && known.size) && part.statements.every(s => known.has(s.id));
+  function eligible(ctx, learned, depth, source, known) {
     const from = source === 'generated' ? ctx.generated : source === 'both' ? ctx.questions.concat(ctx.generated) : ctx.questions;
     const pool = from.filter(q => inside(q, learned));
-    if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1);
-    if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1);
-    if (depth === 4) return pool.filter(q => q.parts.some(p => p.start.length));
+    if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1 && !knows(q.parts[0], known));
+    if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1 && !knows(q.parts[0], known));
+    if (depth === 4) return pool.filter(q => q.parts.some(startable));
+    const d = DEPTHS[depth - 1];
+    if (d.only === 'rule') return pool.filter(q => q.parts.some(p => focused(p, d)));
+    if (d.only === 'statement') return learned.size < 2 ? [] : pool;
     return pool;
   }
   // Why a pool is empty, in the student's words.
-  function emptyReason(ctx, learned, depth, source) {
+  function emptyReason(ctx, learned, depth, source, known) {
     if (!learned.size) return 'Tick what you have learned so far in the list.';
+    if (depth <= 2 && known && known.size && eligible(ctx, learned, depth, source).length) return 'You already recognise everything ticked at this depth. Choose a deeper depth, or do the mathematics in Practice.';
     const what = source === 'generated' ? 'generated exercise' : source === 'both' ? 'question' : 'exam question';
     if (depth === 1 && learnedTopics(ctx, learned).length < 2) return 'Recognising the topic needs at least two topics ticked. Tick more, or choose a deeper recognition depth.';
-    if (depth === 4) return `No ${what} inside what you have ticked has a start-point yet. Start-points cover triangle trigonometry, sequences and the differentiation rules so far.`;
+    if (depth === 4 || DEPTHS[depth - 1].only === 'rule') return `No ${what} inside what you have ticked has a start-point yet. Start-points cover triangle trigonometry, sequences and the differentiation rules so far.`;
     return `No ${what} sits wholly inside what you have ticked. Tick more of the syllabus.`;
   }
 
@@ -196,13 +225,35 @@
     const canTopic = !(o.ctx && o.learned) || learnedTopics(o.ctx, o.learned).length >= 2;
     const canStatement = p => !(o.ctx && o.learned) || o.ctx.statements.some(s => o.learned.has(s.code) && !p.statements.includes(s));
     const statementsAsked = new Set(), lessonsAsked = new Set();
+    // The walk-through asks one thing per part, where the student is: the statement until it is
+    // recognised (Practice rank at the cap), then how the part starts, or its skill when it has
+    // no start-point. Nothing is repeated for a run of parts on one statement.
+    const focus = DEPTHS[depth - 1];
+    if (focus.only) {
+      return parts.flatMap(p => {
+        if (focus.only === 'rule') return focused(p, focus) ? [{ part: p.index, kind: 'rule', quick: false }, { part: p.index, kind: 'match', quick: false }] : [];
+        if (focus.only === 'skill') return [{ part: p.index, kind: 'skill', quick: false }];
+        const key = p.statements.map(s => s.id).sort().join('|');
+        if (!canStatement(p) || statementsAsked.has(key)) return [];
+        statementsAsked.add(key);
+        return [{ part: p.index, kind: 'statement', quick: false }];
+      });
+    }
+    if (DEPTHS[depth - 1].adaptive) {
+      return parts.map(p => {
+        const key = p.statements.map(s => s.id).sort().join('|');
+        if (!knows(p, o.known) && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); return { part: p.index, kind: 'statement', quick: false }; }
+        return { part: p.index, kind: knows(p, o.known) && startable(p) ? 'rule' : 'skill', quick: false };
+      });
+    }
     return parts.flatMap(p => {
       const steps = [];
-      if (from <= 1 && p.index === 0 && canTopic) steps.push('topic');
+      const known = knows(p, o.known);
+      if (from <= 1 && p.index === 0 && canTopic && !known) steps.push('topic');
       const key = p.statements.map(s => s.id).sort().join('|');
-      if (from <= 2 && depth >= 2 && canStatement(p) && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
+      if (from <= 2 && depth >= 2 && canStatement(p) && !known && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
       if (depth >= 3) steps.push('skill');
-      if (depth >= 4 && p.start.length) steps.push('rule', 'match');
+      if (depth >= 4 && startable(p)) steps.push('rule', 'match');
       if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {
         const set = lessonsFor(o.ctx, p).map(l => l.id).sort().join('|');
         if (!lessonsAsked.has(set)) { lessonsAsked.add(set); steps.push('calc'); }
@@ -256,19 +307,22 @@
     const group = groupOf(part.start[0]);
     const correct = part.start.filter(id => group.includes(id));
     if (spec.kind === 'rule') {
+      let shown;
       return { ...spec, multi: false, prompt: 'Which rule earns the method mark?',
-        options: rivals(group, correct, rand).map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })), correct };
+        options: (shown = rivals(group, shuffle(correct, rand), rand, correct)).map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null })),
+        correct: correct.filter(id => shown.includes(id)), accepted: correct };
     }
     const rule = correct.includes(chosenRule) ? chosenRule : correct[0];
     return { ...spec, multi: false, rule, prompt: `Why “${START[rule].label}”?`,
-      options: shuffle(rivals(group, [rule], rand, correct), rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
+      options: shuffle(rivals(group, [rule], rand), rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
   }
   // Three options at most: the right ones and the rules most often reached for by mistake. In the
   // triangle group the right-triangle ratios are always among them.
   function rivals(group, right, rand, never = right) {
     const others = shuffle(group.filter(id => !never.includes(id)), rand);
     const first = others.filter(id => id === 'right'), rest = others.filter(id => id !== 'right');
-    const picked = [...right, ...first.concat(rest).slice(0, Math.max(0, 3 - right.length))];
+    const kept = right.slice(0, 2);
+    const picked = [...kept, ...first.concat(rest).slice(0, 3 - kept.length)];
     return group.filter(id => picked.includes(id));
   }
   // A long syllabus title is cut at a word so an option reads at a glance; the full title is shown after.
@@ -296,5 +350,5 @@
     return out;
   }
 
-  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, eligible, emptyReason, inside, plan, build, mark, regions, partName });
+  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, eligible, emptyReason, inside, plan, build, mark, regions, partName, startable });
 });

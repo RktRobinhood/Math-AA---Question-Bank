@@ -2,7 +2,8 @@
    The rules are in dissector-core.js; this file draws them.
    - Left panel, as in Practice: the recognition depth and what the student has learned so far.
      Both are the student's choice. Nothing here is earned, unlocked or recorded as mastery:
-     the only memory is the panel's own settings and a tally for the visit.
+     the panel's own settings and a tally for the visit are kept, and a correctly recognised part
+     gives the Practice save a little recognition credit while its statement is below rank 3.
    - A real exam question is shown as it was printed. The student never solves it here, and this
      page has no markscheme, calculator, Scratchpad, lesson or formula panel (ADR-0007). */
 (function () {
@@ -48,18 +49,18 @@
 
   const SOURCES = [['both', 'Exam questions and generated exercises'], ['real', 'Real exam questions only'], ['generated', 'Generated exercises only']];
   const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', calc: saved.calc !== false, from: [1, 2, 3].includes(saved.from) ? saved.from : 1, depth: 1, learned: new Set(), closed: new Set(), filter: '',
-    item: null, order: [], orderKey: '', tally: { right: 0, asked: 0 }, rand: D.rng((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0) };
+    item: null, order: [], orderKey: '', tally: { right: 0, asked: 0, credit: 0 }, known: new Set(), rand: D.rng((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0) };
 
   function useCourse(id) {
     state.course = id;
-    state.ctx = D.prepare(DATA, id);
+    state.ctx = D.prepare(DATA, id, window.QB_FIRST_MARKS);
     // The Calculator Skills library's own catalogue for this course.
     try { state.ctx.lessons = D.lessons(window.CalculatorGuideModel.courseRows(id)); } catch (_) { state.ctx.lessons = []; }
     const mine = saved.courses[id] || {};
     const codes = new Set(state.ctx.statements.map(s => s.code));
     state.learned = new Set(Array.isArray(mine.learned) ? mine.learned.filter(c => codes.has(c)) : codes);
-    state.depth = D.DEPTHS.some(d => d.id === mine.depth) ? mine.depth : 1;
-    state.item = null; state.order = []; state.orderKey = ''; state.tally = { right: 0, asked: 0 };
+    state.depth = D.DEPTHS.some(d => d.id === mine.depth) ? mine.depth : 5;
+    state.item = null; state.order = []; state.orderKey = ''; state.tally = { right: 0, asked: 0, credit: 0 }; state.known = known();
     render();
     useEngine();
   }
@@ -81,24 +82,43 @@
     }).then(() => { if (!window.QBEngine) throw new Error('Practice engine missing'); return window.QBEngine; });
     return engineReady;
   }
+  /* The Practice save, opened through the Practice engine. The Dissector only ever adds
+     recognition credit (capped at rank 3 by the engine) and reads which statements have reached
+     that cap, so their easy steps can be left out. It records no attempt and no answer. */
+  const practice = { course: null, book: null, shared: null };
+  function known() {
+    const out = new Set();
+    if (practice.book && practice.course === state.course) for (const s of state.ctx.statements) if (practice.book.recognised(s.code)) out.add(s.id);
+    return out;
+  }
+  function credit(part) {
+    if (!practice.book || practice.course !== state.course) return [];
+    return part.statements.map(s => practice.book.recognise(s.code)).filter(Boolean);
+  }
   function useEngine() {
-    if (state.source === 'real' || state.ctx.generated.length) return;
+    if (practice.course === state.course && (state.source === 'real' || state.ctx.generated.length)) return;
     const course = state.course;
-    state.engine = 'loading';
+    if (state.source !== 'real') state.engine = 'loading';
     loadEngine().then(E => {
       if (state.course !== course) return;
+      if (practice.course !== course) {
+        practice.book = E.learner.createLearner({ course, catalogue: window.QB_TYPES, state: practice.shared || undefined });
+        practice.shared = practice.book.state; practice.course = course;
+        state.known = known();
+      }
+      if (state.source === 'real') return;
       state.ctx.generated = D.generated(state.ctx, E.generators({ course }));
       state.engine = 'ready';
     }, () => { state.engine = 'failed'; }).then(() => { if (state.course !== course) return; if (!state.item || state.item.finished) render(); else syncPanel(); });
   }
 
-  const pool = () => D.eligible(state.ctx, state.learned, state.depth, state.source);
+  const pool = () => D.eligible(state.ctx, state.learned, state.depth, state.source, state.known);
   const depthInfo = () => D.DEPTHS[state.depth - 1];
 
   // Every eligible question comes up once before any comes up again.
   function draw() {
     const list = pool();
-    const key = [state.depth, state.source, state.ctx.generated.length, ...[...state.learned].sort()].join('|');
+    const key = [state.depth, state.source, state.ctx.generated.length, state.known.size, ...[...state.learned].sort()].join('|');
     if (key !== state.orderKey || !state.order.length) {
       const last = state.item && state.item.q.id;
       state.order = D.shuffle(list.map(q => q.id), state.rand);
@@ -110,6 +130,12 @@
     const byId = new Map(list.map(q => [q.id, q]));
     let at = state.order.length - 1;
     if (state.source === 'both') for (let i = state.order.length - 1; i >= 0; i--) if (byId.get(state.order[i]).origin === want) { at = i; break; }
+    // The walk-through leans toward questions where the student is ready for the start-point step
+    // (a part they recognise whose markscheme has been read), so that step is met often.
+    if (depthInfo().adaptive && state.known.size && state.rand() < 0.6) {
+      const ready = q => q.origin === 'real' && q.parts.some(p => D.startable(p) && p.statements.every(st => state.known.has(st.id)));
+      for (let i = state.order.length - 1; i >= 0; i--) if (ready(byId.get(state.order[i]))) { at = i; break; }
+    }
     const [id] = state.order.splice(at, 1);
     return byId.get(id) || null;
   }
@@ -128,8 +154,8 @@
     if (!q) { state.item = null; render(); return; }
     // AI allows a calculator on every paper; in AA it depends on the paper, or on the exercise.
     const allowed = state.calc && (!state.ctx.course.papers.some(p => p.calculator === false) || (made ? made.calculator === true : q.calculator));
-    const specs = D.plan(q, state.depth, { ctx: state.ctx, learned: state.learned, allowed, from: state.from });
-    state.item = { q, made, from: state.from, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, results: [], finished: false, chosenRule: null };
+    const specs = D.plan(q, state.depth, { ctx: state.ctx, learned: state.learned, allowed, from: state.from, known: state.known });
+    state.item = { q, made, from: state.from, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, results: [], credits: [], finished: false, chosenRule: null };
     openStep();
     render();
     window.scrollTo({ top: 0 });
@@ -148,6 +174,18 @@
     if (it.step.kind === 'rule') it.chosenRule = [...it.picked][0];
     it.results.push({ step: it.step, ok: it.ok });
     state.tally.asked++; if (it.ok) state.tally.right++;
+    // A part is recognised when every step asked about it was right. Naming only the topic is too
+    // little to count: the statement or the skill must have been asked.
+    const nextSpec = it.specs[it.i + 1];
+    if (!nextSpec || nextSpec.part !== it.step.part) {
+      const mine = it.results.filter(r => r.step.part === it.step.part);
+      if (mine.every(r => r.ok) && mine.some(r => r.step.kind === 'statement' || r.step.kind === 'skill')) {
+        const got = credit(it.q.parts[it.step.part]);
+        it.credits.push(...got);
+        state.tally.credit += got.filter(c => !(c.capped && c.from === c.to && !c.score)).length;
+        if (got.some(c => c.capped)) state.known = known();
+      }
+    }
     render();
     const next = app.querySelector('.dx-next');
     if (next) next.focus({ preventScroll: true });
@@ -195,22 +233,20 @@
       h('div', { class: 'dx-tags' }, part.statements.map(statementLine))];
     // How a markscheme words the method mark for choosing the rule. It is the general wording, the
     // same for every question: this question's own markscheme is never opened or quoted.
-    if (step.kind === 'rule') return [...step.correct.map(ruleCard),
+    if (step.kind === 'rule') return [...step.accepted.map(ruleCard),
       h('p', { class: 'dx-examiner' }, h('b', { text: 'How it is marked. ' }),
-        `“${[...new Set(step.correct.map(id => D.START[id].credit))].join('” or “')}” (M1): a mark for choosing the rule, before any answer.`)];
+        `“${[...new Set(step.accepted.map(id => D.START[id].credit))].join('” or “')}” (M1): a mark for choosing the rule, before any answer.`),
+      // What this part's markscheme credits first, in words only: no value, working or answer.
+      part.first ? h('p', { class: 'dx-examiner' }, h('b', { text: 'This markscheme credits first: ' }),
+        [part.first.step, ...part.first.or].map(x => `“${x}”`).join(' or ') + '.') : null];
     // The lesson is named. Only a generated exercise links to it: nothing opens a lesson from a real exam question.
     if (step.kind === 'calc') return [
       h('p', { class: 'muted', text: `Calculator Skills taught with ${part.statements.map(s => s.code).join(' and ')}. This ${state.item.made ? 'exercise' : 'part'} may not need every one.` }),
       h('ul', { class: 'dx-skills dx-lessons' }, step.lessons.map(l => h('li', null,
         state.item.made ? h('a', { class: 'link', href: `${base}calculator-skills/${l.id}?course=${state.course}`, text: l.title }) : h('b', { text: l.title }),
-        l.about ? h('span', { class: 'muted', text: ' ' + l.about }) : null))),
-      state.item.made ? null : h('p', { class: 'muted', text: 'Find them under Calculator Skills in the banner.' })];
+        l.about ? h('span', { class: 'muted', text: ' ' + l.about }) : null)))];
     return [h('p', { text: D.START[step.rule].why })];
   }
-  const practiceLink = part => {
-    const s = part.statements[0];
-    return h('a', { class: 'link', href: `${base}practice.html?course=${state.course}&scope=${encodeURIComponent(s.code)}`, text: `Practise ${s.code} in Practice →` });
-  };
 
   // ── the question as printed, with the current part marked ────────────────
   function mx(str, tag) {
@@ -336,11 +372,19 @@
       it.answered ? h('div', { class: 'dx-feedback' },
         h('p', { class: `verdict ${it.ok ? 'ok' : 'no'}`, text: it.ok ? 'Yes.' : step.multi ? 'Not quite. This part is tagged:' : step.kind === 'calc' ? 'Not this time.' : 'Not this time. It is:' }),
         reveal(step, part),
-        h('div', { class: 'dx-after' }, practiceLink(part),
-          h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'See the dissection' : 'Next question', onclick: advance }))) : null,
-      !it.answered ? h('p', { class: 'muted dx-hint', text: step.multi ? 'Keys 1–9 tick an option, Enter checks.' : 'Keys 1–9 answer. You do not need to solve anything.' }) : null);
+        h('div', { class: 'dx-after' },
+          h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'See the dissection' : 'Next question', onclick: advance }))) : null);
   }
 
+  // What the recognised parts added to Practice, one line per statement.
+  function creditLines(it) {
+    const by = new Map();
+    for (const c of it.credits) by.set(c.unit, c);
+    if (!by.size) return null;
+    return h('ul', { class: 'dx-credit' }, [...by.values()].map(c => h('li', null, chip(c.unit), ' ',
+      c.capped ? (c.to > c.from ? `Practice rank ${c.to} reached. ` : '') + 'Recognition adds nothing more here: do the mathematics in Practice to go further.'
+        : `Recognition credit: ${c.score} of ${c.need} toward Practice rank ${c.to + 1}.`)));
+  }
   function summary(it) {
     const rows = it.q.parts.map(p => {
       const mine = it.results.filter(r => r.step.part === p.index);
@@ -355,10 +399,10 @@
     return h('section', { class: 'qcard dx-card dx-summary' },
       h('div', { class: 'cap', text: 'Dissection' }),
       h('h2', { class: 'dx-prompt', text: it.made ? 'Generated exercise' : it.q.title }),
-      h('p', { class: 'muted', text: it.made ? 'This is what the exercise is about. Nothing has been solved.' : 'This is what each part is about. Nothing has been solved: now try the question yourself.' }),
       h('ol', { class: 'dx-sum' }, rows),
+      creditLines(it),
       h('div', { class: 'dx-after' },
-        it.made ? practiceLink(it.q.parts[0]) : h('a', { class: 'link', href: base + it.q.url, text: 'Open this question in the archive →' }),
+        it.made ? null : h('a', { class: 'link', href: base + it.q.url, text: 'Open this question in the archive →' }),
         h('button', { class: 'btn dx-next', type: 'button', text: 'Next question', onclick: start })));
   }
 
@@ -370,7 +414,8 @@
     const poolLine = h('p', { class: 'dx-pool' });
     const about = h('p', { class: 'muted dx-depth-about' });
     const depth = h('select', { class: 'select', 'aria-label': 'Recognition depth', onchange: e => { state.depth = Number(e.target.value); changed(); } },
-      D.DEPTHS.map(d => h('option', { value: d.id, text: `${d.id} · ${d.name}`, selected: d.id === state.depth })));
+      [['Recommended', D.DEPTHS.filter(d => d.adaptive)], ['Depth', D.DEPTHS.filter(d => !d.adaptive && !d.only)], ['Focus on one thing', D.DEPTHS.filter(d => d.only)]]
+        .map(([label, list]) => h('optgroup', { label }, list.map(d => h('option', { value: d.id, text: d.adaptive ? `${d.name} · adapts to you` : d.only ? d.name : `${d.id} · ${d.name}`, selected: d.id === state.depth })))));
     // Where the drill-down starts: the student's own choice, for steps they no longer need.
     const from = h('select', { class: 'select', 'aria-label': 'Where the drill-down starts', onchange: e => { state.from = Number(e.target.value); changed(); } });
     const fromRow = h('label', { class: 'mode-pick' }, h('span', { class: 'cap', text: 'Start at' }), from);
@@ -405,11 +450,11 @@
       about.textContent = depthInfo().about;
       const last = Math.min(state.depth, 3), start = Math.min(state.from, last);
       from.replaceChildren(...D.DEPTHS.slice(0, last).map(d => h('option', { value: d.id, text: d.name, selected: d.id === start })));
-      fromRow.hidden = last < 2;
+      fromRow.hidden = last < 2 || Boolean(depthInfo().adaptive || depthInfo().only);
       const list = pool(), real = list.filter(q => q.origin === 'real').length, made = list.length - real;
       const waiting = state.source !== 'real' && state.engine === 'loading', failed = state.source !== 'real' && state.engine === 'failed';
       const counts = [real && plural(real, 'exam question'), made && plural(made, 'kind') + ' of generated exercise'].filter(Boolean).join(' and ');
-      poolLine.textContent = (list.length ? `${counts} fit this.` : waiting ? '' : D.emptyReason(ctx, state.learned, state.depth, state.source))
+      poolLine.textContent = (list.length ? `${counts} fit this.` : waiting ? '' : D.emptyReason(ctx, state.learned, state.depth, state.source, state.known))
         + (waiting ? ' Loading generated exercises…' : failed ? ' Generated exercises could not be loaded.' : '');
       poolLine.classList.toggle('dx-pool-empty', !list.length && !waiting);
     }
@@ -445,16 +490,16 @@
     const it = state.item, info = depthInfo();
     const settings = h('button', { class: 'btn ghost practice-filter-trigger', type: 'button', 'aria-haspopup': 'dialog', text: 'Settings', onclick: () => openDrawer() });
     const pending = h('p', { class: 'practice-filter-status', role: 'status', hidden: true });
-    const tally = state.tally.asked ? h('span', { class: 'dx-tally', title: 'This visit only. Nothing is saved.', text: `${state.tally.right} of ${state.tally.asked} this visit` }) : null;
+    const tally = state.tally.asked ? h('span', { class: 'dx-tally', title: 'The tally is for this visit only. Recognition credit is kept in your Practice progress.', text: `${state.tally.right} of ${state.tally.asked} this visit${state.tally.credit ? ` · ${state.tally.credit} recognition credit${state.tally.credit === 1 ? '' : 's'}` : ''}` }) : null;
     let body;
     if (!it) {
       const n = pool().length;
       body = [h('section', { class: 'dx-welcome' },
         h('p', { class: 'dx-lead', text: 'Take a question apart without solving it.' }),
         h('p', { class: 'muted', text: 'Recognise what a question is about and where to start. Choose a recognition depth and tick what you have learned so far. Questions are real exam questions or generated exercises, always labelled. There is no working, no answer and no markscheme here.' }),
-        h('ol', { class: 'dx-depths' }, D.DEPTHS.map(d => h('li', { class: d.id === state.depth ? 'on' : '' }, h('b', { text: d.name }), h('span', { text: ' ' + d.about })))),
+        h('p', { class: 'dx-depths' }, h('b', { text: info.name + '. ' }), info.about),
         n ? h('button', { class: 'btn dx-start', type: 'button', text: info.mode === 'quick' ? `Start quick-fire · ${info.name.toLowerCase()}` : `Start a dissection · ${info.name.toLowerCase()}`, onclick: start })
-          : h('p', { class: 'verdict info', text: state.source !== 'real' && state.engine === 'loading' ? 'Loading generated exercises…' : D.emptyReason(state.ctx, state.learned, state.depth, state.source) }))];
+          : h('p', { class: 'verdict info', text: state.source !== 'real' && state.engine === 'loading' ? 'Loading generated exercises…' : D.emptyReason(state.ctx, state.learned, state.depth, state.source, state.known) }))];
     } else {
       const current = it.finished ? null : it.step.part;
       body = [h('div', { class: 'dx-work' },
@@ -465,7 +510,7 @@
           h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: start })))];
     }
     const main = h('main', { class: 'prac practice-work dx-main' },
-      h('div', { class: 'page-head' }, h('h1', { text: 'Question Dissector' }), h('span', { class: 'muted', text: `${state.ctx.course.short} · depth ${info.id}, ${info.name.toLowerCase()}` }), tally, settings),
+      h('div', { class: 'page-head' }, h('h1', { text: 'Question Dissector' }), h('span', { class: 'muted', text: `${state.ctx.course.short} · ${info.adaptive || info.only ? info.name.toLowerCase() : `depth ${info.id}, ${info.name.toLowerCase()}`}` }), tally, settings),
       pending, body);
     const side = panel();
     const drawer = h('dialog', { id: 'practice-filter-dialog', class: 'practice-filter-dialog', 'aria-label': 'Question Dissector settings' });

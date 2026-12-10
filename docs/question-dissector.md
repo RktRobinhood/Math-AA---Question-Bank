@@ -25,7 +25,7 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 - **A dissection** never starts mid-question. It ends with a summary of every part's tags and a link to the question in the archive, where the student can attempt it.
 - **Calculator Skills step.** In a dissection, where a calculator is allowed, the student is also asked which Calculator Skill goes with the part: one lesson the library links to the part's syllabus statement, against three it does not. It is asked once for each new set of lessons a question brings, and can be switched off in the left panel. A calculator counts as allowed on every AI paper, on AA Paper 2 and 3, and on a generated AA exercise set for a calculator.
 - **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
-- **No progression.** The depth is chosen in the left panel. Nothing is unlocked or recorded as mastery; the only things kept on the device are the panel's own settings, and the tally shown is for the visit. Practice remains the place where understanding is assessed, and each answer links to Practice for that statement.
+- **Recognition credit, capped.** The student still chooses the depth and nothing is unlocked. A part recognised with every step right (and its statement or skill asked) adds **recognition credit** to that statement's mastery rank in Practice, but only while the rank is below 3; from rank 3 up the Dissector adds nothing, because only doing the mathematics shows more. A wrong answer costs nothing and no attempt is recorded. Once a statement is at rank 3 or above, its topic and statement steps are skipped, and quick-fire no longer serves questions that open on it. See [decision record 0008](adr/0008-recognition-credit-capped-at-rank-three.md).
 - **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
 - **Two sources, always labelled.** Real exam questions, shown as printed with the working space under the question cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
 
@@ -98,3 +98,21 @@ A part is marked from the first blank row under the previous part's marks line t
 ## Rapid fire
 
 Every step is one quick choice. Prompts are a few words ("Which topic?", "Which rule earns the method mark?", "Why the cosine rule?"), a step offers three options at most (the topic step offers the learned topics), long syllabus titles are cut at a word, and the reasons in the match step are short phrases; the full sentence is shown after the answer. A part with several skills is asked "which of these is a skill here?" with one of its skills against two it does not carry, instead of "pick all". In quick-fire a right answer moves on by itself; a wrong one waits to be read. `scripts/check-dissector.mjs` holds these limits.
+
+## Markscheme readings
+
+`data/dissector-first-marks.json` holds, for every part that has a start-point (436 parts in 289 questions), what its markscheme credits first: `first` and `or` in words only, `rules` (the start-point rules the markscheme accepts as a way to start), `used` (rules used anywhere in the part) and an optional `note` for the reviewer. `scripts/build-dissector-data.mjs` bundles `first`, `or` and `rules` for the page.
+
+Where a part has a reading, `rules` replaces the skill tags as the part's start-point, and a part whose markscheme starts with none of the rules loses its start-point steps. Tags and markscheme agreed exactly on 281 of the 436 parts; in 91 a tagged rule is not how the part starts, in 28 a tagged rule is never used, and in 85 the markscheme accepts a start the tags do not give. After the rule step the student sees the first credited step and its alternatives.
+
+The readings were made by automated reading of the markscheme images, not by a teacher, and the readers did not all treat two cases the same way: a preparatory mark before the rule (finding an angle first), and a part whose rule starts a later sub-part. 196 parts carry a note. They need review before this is relied on; see [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) and issue 491.
+
+## Walk-through (the default)
+
+The walk-through asks one quick question per part, in printed order, at the student's level: the syllabus statement until the student recognises it (Practice rank 3 for that statement), then the rule that starts the part, or its skill where the part has no start-point. After a rule step the student sees what that part's markscheme credits first. It favours questions where the student is ready for the rule step. The numbered depths remain for a fixed drill.
+
+It is not a walk through the whole solution: the readings hold only the first credited step of a part, and only for parts with a start-point. A step-by-step outline of each part would need the full markscheme process read per part and a change to decision records 0001 and 0007.
+
+## Focus options
+
+Below the numbered depths the panel offers options that ask one kind of step only: statements only, skills only, first step only (the rule that starts a part and why it fits), and first step for one family of rules (triangles, sequences, differentiation). A first-step option serves only questions that have such a part and asks only about those parts.

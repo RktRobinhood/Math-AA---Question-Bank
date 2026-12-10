@@ -42,7 +42,7 @@
 .dx-skills{margin:0;padding-inline-start:1.2em;display:grid;gap:2px;font-size:var(--fs-sm)}
 .dx-rule{display:grid;gap:2px;font-size:var(--fs-sm)}
 .dx-rule .dx-math{overflow-x:auto;overflow-y:hidden;padding-block:2px}
-.dx-after{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;justify-content:space-between}
+.dx-after{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;justify-content:flex-end}
 .dx-skip{justify-self:end;font-size:var(--fs-sm)}
 .dx-sum{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
 .dx-sum-part{display:grid;gap:4px;padding-top:var(--s3);border-top:1px solid var(--line)}
@@ -85,3 +85,5 @@
 .dx-trail .dx-trail-missed{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
 
 .dx-examiner{margin-block-start:10px;padding:8px 10px;border-inline-start:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:4px;font-size:.95em}
+
+.dx-credit{list-style:none;margin:10px 0 0;padding:8px 10px;border-radius:6px;background:color-mix(in srgb,var(--accent) 6%,transparent);font-size:.95em;display:grid;gap:4px}
