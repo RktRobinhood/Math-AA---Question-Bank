@@ -41,14 +41,16 @@
     build({rng}){
       const {f,g,a,b,c,graph}=graphCase(rng,level);
       const u=f[c],v=g[u],w=g[b], forward=g[f[a]];
-      const bound=rng.pick([1,2,3].filter(x=>f[x+2]<=6));
+      const span=level===5?rng.pick([1,2]):2;
+      const bound=rng.pick([1,2,3].filter(x=>f[x+span]<=6));
+      const upper=bound+span;
       const get=P("Write down "+M("f("+a+")")+".",1,ans.int(f[a]),graphRead("f",a,f[a]));
       const chain=P("Find "+M("(g\\circ f)("+a+")")+".",2,ans.int(forward),...composition(a,f[a],forward));
       const undo=P("Find "+M("g^{-1}("+w+")")+".",2,ans.int(b),inverse("g",b,w));
       const back=P("Find "+M("x")+" when "+M("(g\\circ f)(x)="+v)+".",3,ans.int(c),...rev(c,u,v),
         "The original input is "+F(c)+".");
       const stem="The graph shows two converters. The solid line is "+M("y=f(x)")+" and the dashed line is "+M("y=g(x)")+". All marked points have integer coordinates. The converters are connected: the output of the first becomes the input of the second.";
-      const bandLow=g[f[bound+2]],bandHigh=g[f[bound]];
+      const bandLow=g[f[upper]],bandHigh=g[f[bound]];
       let parts;
       if(level===1)parts=[get,P("Write down "+M("g^{-1}("+w+")")+".",1,ans.int(b),inverse("g",b,w))];
       if(level===2)parts=[chain,undo];
@@ -58,7 +60,7 @@
         P("Only whole-number inputs are allowed. The final output of "+M("g\\circ f")+" must be at least "+F(bandLow)+" and at most "+F(bandHigh)+". Find the smallest allowed input.",2,ans.int(bound),
           "Work backwards from the upper output limit.",...rev(bound,f[bound],bandHigh),
           "The composite decreases on its domain: the solid graph rises, then the dashed graph reverses the order."),
-        P("Find the greatest allowed input.",2,ans.int(bound+2),"Work backwards from the lower output limit.",...rev(bound+2,f[bound+2],bandLow),"Both boundary inputs are included.")];
+        P("Find the greatest allowed input.",2,ans.int(upper),"Work backwards from the lower output limit.",...rev(upper,f[upper],bandLow),"Both boundary inputs are included.")];
       const out={params:{f,g,a,b,c,bound},graph,stem,parts};
       if(level===5)out.stem+=" Use the converters in the order "+M("f")+" then "+M("g")+".";
       return out;
