@@ -229,5 +229,6 @@
     }
     return Object.freeze({toggle,bind,close});
   }
-  return Object.freeze({forQuestion,mount});
+  // formulas: read-only labels and expressions, also used by the Question Dissector's start-point options.
+  return Object.freeze({forQuestion,mount,formulas});
 });
