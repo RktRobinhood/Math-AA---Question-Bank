@@ -27,7 +27,7 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 - **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
 - **No progression.** The depth is chosen in the left panel. Nothing is unlocked or recorded as mastery; the only things kept on the device are the panel's own settings, and the tally shown is for the visit. Practice remains the place where understanding is assessed, and each answer links to Practice for that statement.
 - **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
-- **Two sources, always labelled.** Real exam questions, shown as printed with the answer lines cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
+- **Two sources, always labelled.** Real exam questions, shown as printed with the working space under the question cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
 
 ## What it must never do
 

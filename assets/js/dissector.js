@@ -236,18 +236,19 @@
   function paper(q, partIndex) {
     const marks = partIndex === null ? [] : D.regions(q, partIndex);
     const pct = x => `${+(x * 100).toFixed(2)}%`;
-    // The printed answer lines after the question's end are cut off: there is nothing to write here.
+    // The printed working space after the question's end is cut off: there is nothing to write here.
+    // The archive puts a question's end on the top rule of that space, so the cut sits just above it.
     // While a question is being worked through, it is shown only as far as the part the student
     // is on: the setup and part (a) first, then each later part as it is reached.
     const next = partIndex === null ? null : q.parts[partIndex + 1];
-    const end = next && next.anchor ? { image: next.anchor.image, y: Math.max(next.anchor.y - 0.012, 0.001) }
-      : q.end && q.end.y > 0 ? q.end : null;
+    const end = next && next.anchor ? { image: next.anchor.image, y: Math.max(next.anchor.y, 0.001) }
+      : q.end && q.end.y > 0 ? { image: q.end.image, y: Math.max(q.end.y - 0.003, 0.001), space: true } : null;
     const images = end ? q.images.slice(0, end.image + 1) : q.images;
     return h('div', { class: 'real-q dx-paper' }, images.map((src, im) => {
       const page = h('div', { class: 'qpage' });
       const img = h('img', { src: base + src, alt: `Exam question, page ${im + 1}`, loading: im ? 'lazy' : null });
-      if (end && im === end.image && end.y < 0.97) {
-        const crop = () => { if (img.naturalWidth) { page.style.aspectRatio = `${img.naturalWidth} / ${Math.round(img.naturalHeight * Math.min(1, end.y + 0.012))}`; page.classList.add('dx-cropped'); } };
+      if (end && im === end.image && end.y < 1) {
+        const crop = () => { if (img.naturalWidth && (!end.space || (1 - q.end.y) * img.naturalHeight > 0.04 * img.naturalWidth)) { page.style.aspectRatio = `${img.naturalWidth} / ${Math.max(1, Math.round(img.naturalHeight * end.y))}`; page.classList.add('dx-cropped'); } };
         img.addEventListener('load', crop); crop();
       }
       // The marks are placed against the whole printed page, so they sit in a layer of its full height.
