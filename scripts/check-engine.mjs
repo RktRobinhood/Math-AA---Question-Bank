@@ -325,6 +325,21 @@ if (!ONLY) {
     assert(stems.size >= 90, "too few distinct modulus equations");
   });
 
+  test("arch widths vary in Exam and Challenge without changing the assessed method", () => {
+    const type = "fn-midterm-quadratic-profile";
+    for (const [level, unknown, part] of [[4, "check-the-width-at-a-marked-height", 3], [5, "find-the-shared-access-width", 2]]) {
+      const counts = new Map(), stems = new Set();
+      for (let seed = 1; seed <= 512; seed++) {
+        const q = E.make({ course: "aa-sl", generator: type + "/" + unknown + "/graph", level, seed });
+        const width = q.parts[part].answer.value;
+        counts.set(width, (counts.get(width) || 0) + 1);
+        stems.add(q.stem + JSON.stringify(q.graph.points));
+      }
+      assert(counts.size === 2 && [2, 4].every(w => counts.get(w) >= 175), "arch width outcomes are missing or skewed: " + JSON.stringify([...counts]));
+      assert(stems.size >= 45, "too few distinct arch profiles");
+    }
+  });
+
   // Guard repaired families against cosmetic rerolls. Use choice meaning, not option position.
   test("repaired generators vary the answers pupils solve for", () => {
     const cases = [
