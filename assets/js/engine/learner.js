@@ -294,7 +294,9 @@
       }
       return u[code];
     }
-    const newSeed = () => `${me.state.salt}-${me.state.nextSeed++}`;
+    // The browser can start a fresh draw stream without treating Skip as an attempt.
+    const seedNonce = typeof opts.seedNonce === "string" && opts.seedNonce ? "-" + opts.seedNonce : "";
+    const newSeed = () => `${me.state.salt}${seedNonce}-${me.state.nextSeed++}`;
 
     // Serve the least-used ways of asking first. Prefer a different question type
     // only within the same usage tier; it must not force an earlier repeat.

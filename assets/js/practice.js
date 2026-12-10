@@ -63,12 +63,14 @@
   // ── courses ──────────────────────────────────────────────────────────────
   // One learner per course over one saved state, so switching course never works on a stale copy.
   const store = L.createStore();
+  // Refreshing or reopening Practice must not replay all unmarked draws from the last saved attempt.
+  const seedNonce = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
   const learners = new Map();
   let firstLoad = null;
   function learnerFor(course) {
     if (!learners.has(course)) {
       const any = learners.values().next().value;
-      const lr = L.createLearner({ course, catalogue: TYPES, store, state: any ? any.state : undefined });
+      const lr = L.createLearner({ course, catalogue: TYPES, store, seedNonce, state: any ? any.state : undefined });
       if (!firstLoad) firstLoad = lr.loadStatus;
       learners.set(course, lr);
     }
