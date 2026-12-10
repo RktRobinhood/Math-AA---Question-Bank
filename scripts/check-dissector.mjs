@@ -74,7 +74,7 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
           assert.ok(!o.label.includes('…'), `${q.id}: ${o.code} is not cut off`);
         }
         if (spec.kind === 'skill') {
-          assert.ok(step.options.every(o => o.label.length <= 60), `${q.id}: skills read at a glance`);
+          assert.ok(step.options.every(o => o.label.length <= 44), `${q.id}: skills read at a glance`);
           assert.equal(new Set(step.options.map(o => o.label)).size, step.options.length, `${q.id}: no two skills read the same`);
         }
         assert.ok(D.mark(step, step.multi ? step.correct : [step.correct[0]]), `${q.id} ${spec.kind}: the answer is accepted`);

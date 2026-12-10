@@ -129,7 +129,7 @@ const wording = readJson("data/student-wording.json");
       const skills = new Map();
       for (const t of s.subtags) {
         const shown = wording.skills[t.id] || t.name;
-        if (shown.length > 60) errors.push(`student wording: skill ${t.id} is ${shown.length} characters, at most 60`);
+        if (shown.length > 44) errors.push(`student wording: skill ${t.id} is ${shown.length} characters, at most 44`);
         if (skills.has(shown)) errors.push(`student wording: skills ${t.id} and ${skills.get(shown)} read the same`);
         skills.set(shown, t.id);
       }

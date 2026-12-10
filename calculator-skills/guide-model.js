@@ -33,6 +33,11 @@
     return href?[{id:row.id,href,title:row.title,topics:row.topics,description:row.note,
       companion:true,direct:row.direct}]:[];
   });
+  const levels=[
+    {key:'need',title:'Need to know',about:'The simplest, most general ways. Enough for everything the course can ask.'},
+    {key:'nice',title:'Nice to know',about:'A neater or quicker way to do something you can already do.'},
+    {key:'advanced',title:'Advanced',about:'Saves time or deepens understanding. You can get by without it.'},
+  ];
   function rowsFor(id){
     const primary=rows.flatMap(r=>{
       const entry=scope?.skills?.[r.id], limited=entry?.scoped?.[id];
@@ -51,7 +56,7 @@
       const general=row.topics.filter(topic=>!codes.some(code=>statements.get(code)?.topic===topic));
       const priorCodes=(row.companion?prior.routes[row.href]:prior.skills[row.id])??[];
       const priorGroups=[...new Set(priorCodes.map(priorGroup))];
-      return {...row,codes,priorCodes,topics:priorGroups.length?[...row.topics,'prior']:row.topics,
+      return {...row,level:scope?.levels?.[id]?.[row.href]||'need',codes,priorCodes,topics:priorGroups.length?[...row.topics,'prior']:row.topics,
         groups:[...codes,...general.map(topic=>topic==='start'?topic:topic+':general'),...priorGroups],
         labels:[...codes.map(code=>statements.get(code).title),...priorGroups.map(key=>prior.groups[key.slice(6)])]};
     });
@@ -85,14 +90,16 @@
     }
     return next;
   }
-  function matchingRows(rows,filters,query){
+  // wanted: the levels ticked. None ticked, or none given, shows every level.
+  function matchingRows(rows,filters,query,wanted){
     const bits=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return rows.filter(row=>{
+      if(wanted?.size&&!wanted.has(row.level))return false;
       if(filters.size&&![...row.topics,...row.groups].some(key=>filters.has(key)))return false;
       const text=[row.title,row.description,row.tag,...row.topics.map(topic=>topicText[topic]),...row.labels,...row.codes,...row.priorCodes].join(' ').toLowerCase();
       return bits.every(bit=>text.includes(bit));
     });
   }
   const portableFilter=key=>Object.hasOwn(topicText,key)||(key.startsWith('prior:')&&Object.hasOwn(prior.groups,key.slice(6)));
-  window.CalculatorGuideModel=Object.freeze({scope,topicText,courseRows,scopes,validFilters,matchingRows,portableFilter});
+  window.CalculatorGuideModel=Object.freeze({scope,topicText,levels,courseRows,scopes,validFilters,matchingRows,portableFilter});
 })();

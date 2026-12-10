@@ -34,7 +34,7 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 The choices are worded the way a student or teacher talks in class, not the way the syllabus is written: "Compound interest and depreciation" for "Financial applications of geometric sequences and series", "Arithmetic series: find the sum of n terms" for "Find the sum of a finite arithmetic series". The wording follows a teacher's AI SL skills checklist (December 2026) and is kept in one file, `data/student-wording.json`:
 
 - **Every syllabus statement** has a short title of at most 46 characters, so an option is never a syllabus title cut off mid-phrase. The same title is used in the learned list in the left panel.
-- **A skill** is reworded only where its catalogue name is long or leans on notation, to at most 60 characters. A skill not in the file is shown with its catalogue name.
+- **A skill** is reworded only where its catalogue name is long or leans on notation, as a short chunk a student takes in at a glance ("Cosine rule: find a side", "Binomial: find n or p"), not a sentence. Every skill offered, reworded or not, is at most 44 characters.
 - **The syllabus title is not hidden.** After an answer and in the summary, each statement shows its student title with "In the syllabus: …" underneath, so the student learns to match the two. The exam archive, Practice and the syllabus pages keep the syllabus titles and catalogue skill names.
 - A wrong skill option never reads the same as a skill the part carries.
 

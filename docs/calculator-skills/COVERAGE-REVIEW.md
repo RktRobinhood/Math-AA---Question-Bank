@@ -34,6 +34,20 @@ The student catalogue uses the native course selector and shows direct rows plus
 
 The sidebar uses the five IB topics and a separate Getting started filter. Primary topics come from the audited matrix. Cross-topic availability is explicit in the catalogue build (it does not broaden course scope or add duplicate cards). Course-limited variants may override tags: for example, the AI nCr lesson only appears under statistics and probability and opens a dedicated binomial-coefficient lesson, not the full AA counting workflow. [Student-facing descriptions](catalogue-copy.json) are separate from developer audit notes.
 
+## Need to know, nice to know, advanced
+
+Every lesson has a level for each course that lists it, set in `scripts/check-calculator-catalogue.mjs` (`levelOf`) and shown in the library as three tick boxes and a label on each card. The rule is a razor: a student should have fewer, more general workflows to remember.
+
+- **Need to know.** The simplest, most general workflow. Where a lesson is the only one for a syllabus statement, it is need to know.
+- **Nice to know.** A neater or quicker route to something a need-to-know workflow already does. Binomial Pdf is nice to know because Binomial Cdf with the same lower and upper bound gives "exactly"; the stationary-points lesson is nice to know because minimum and maximum on a graph find the same points.
+- **Advanced.** Saves time or deepens understanding; a student can get by without it.
+
+Levels differ by course: LinSolve for two equations and the polynomial root finder are need to know in AI, where the syllabus asks for them with technology, and nice to know in AA, where intersection and zeros on a graph do the job.
+
+The catalogue check fails if a listed lesson has no level, or if a syllabus statement has lessons but none is need to know. Eight statements are excepted, each with the need-to-know workflow that covers it written beside it (`noNeedLesson`): basic probability in AI (arithmetic only), and the numerical first- and second-derivative lessons (the tangent lesson's command and the graph tools do the job).
+
+Counts: AA SL 30 need, 7 nice, 2 advanced; AA HL 35, 6, 2; AI SL 35, 5, 2; AI HL 54, 9, 5. The need-to-know list is long because most statements have exactly one lesson, so the razor only bites where two lessons overlap. **The levels were set from the rule above and have not been reviewed by a teacher**; coverage is by syllabus statement, not by what Paper 2 has actually asked.
+
 ## A teacher's AI SL calculator checklist
 
 An AI SL teacher's list of the calculator skills taught in the course (December 2026) is recorded in [ai-sl-teacher-checklist.json](ai-sl-teacher-checklist.json) with the lesson or lessons that teach each one. All 21 were already covered by an AI SL lesson, so nothing was added to the course's scope. What was missing was the vocabulary: searching the library for "NormalCdf", "binomPdf", "invNorm" or "definite integral" found nothing. Lessons now carry search words (the handheld's menu names and the teacher's phrasing) in the catalogue build, and the catalogue check fails if a search in the teacher's words stops finding its lesson. The Normal and Inverse Normal descriptions name the menu command. Search words change no title, course scope or placement.

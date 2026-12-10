@@ -41,6 +41,9 @@ _Avoid_: “Variant” without saying whether the form changed or only the numbe
 **Calculator Skills**: The standalone library of lessons on specific TI-Nspire CX II-T workflows. Lessons have **Watch**, and **Try** where the relevant calculator workflow can be practised.
 _Avoid_: “Scratchpad” or “full emulator” for the lessons.
 
+**Calculator level**: How much a student of a **Course** needs a **Calculator Skills** lesson: **Need to know** (the simplest, most general workflow, enough for everything the course can ask), **Nice to know** (a neater or quicker route to something a need-to-know workflow already does) or **Advanced** (saves time or deepens understanding; a student can get by without it). The same lesson can sit at different levels in different courses.
+_Avoid_: “level” alone, which also means SL/HL and a **Practice level**; “difficulty”, since a level says how much the lesson is needed, not how hard it is.
+
 **Watch**: The worked problem in a **Calculator Skills** lesson. It states what to find, shows the handheld method and interprets the result.
 
 **Matched practice case**: A distinct original **Try** problem that exercises the same mathematical decision, calculator workflow and interpretation as **Watch**, at the relevant **Course** level.

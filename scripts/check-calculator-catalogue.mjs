@@ -188,9 +188,79 @@ for(const [id,rows] of Object.entries(registry.companions)){
 assert.deepEqual([...paths],Object.keys(companions));
 for(const [route,entry] of Object.entries(companions))validTopics(entry.topics,route);
 
+/* Levels: how much a student of each course needs a lesson (GLOSSARY: Calculator level).
+   need     the simplest, most general workflow; enough for everything the course can ask.
+   nice     a neater or quicker route to something a need-to-know workflow already does.
+   advanced worth having for speed or understanding; a student can get by without it.
+   The razor: fewer, more general workflows to remember. So where one lesson is the only one for
+   a syllabus statement it is need-to-know; where two do the same job the more general one is.
+   Each lesson has a default and, where courses differ, a per-course level. */
+const levelNames=['need','nice','advanced'];
+const levelOf={
+ 'handset-keys/index.html':'need','handset-settings/index.html':'need','number-entry/index.html':'need',
+ 'scalar-logarithms/index.html':'need','angle-modes/index.html':'need','counting/index.html':'need',
+ 'counting-ai/index.html':'advanced',       // Binomial Cdf gives the probability without the coefficient
+ 'sequences/index.html':'need','finance-solver/index.html':'need','recurring-loan-payments/index.html':'need',
+ 'solve/index.html':'need',
+ 'polynomial-roots/index.html':{'aa-sl':'nice','aa-hl':'nice','ai-sl':'need','ai-hl':'need'}, // AA: zeros on a graph does it
+ 'linear-system/index.html':{'aa-sl':'nice','aa-hl':'nice','ai-sl':'need','ai-hl':'need'},    // AA: intersection on a graph does it
+ 'linear-system-three/index.html':{'aa-hl':'need','ai-sl':'nice','ai-hl':'nice'},              // AI: the same command with one more equation
+ 'window/index.html':'need','trace-table/index.html':'need','zeros/index.html':'need','intersection/index.html':'need',
+ 'index.html':'need','maximum/index.html':'need',
+ 'inequalities/index.html':{'aa-sl':'nice','aa-hl':'need','ai-hl':'advanced'},
+ 'trig-interval/index.html':'need',
+ 'piecewise/index.html':{'aa-sl':'advanced','aa-hl':'advanced','ai-sl':'nice','ai-hl':'need'},
+ 'threshold/index.html':'need','lengths-bearings/index.html':'need','voronoi/index.html':'need',
+ 'named-lists/index.html':'need','one-variable-stats/index.html':'need','boxplots/index.html':'need',
+ 'histogram/index.html':'nice','linear-regression/index.html':'need','spearman/index.html':'need',
+ 'expectation/index.html':'need',
+ 'binomial-pdf/index.html':'nice',          // Binomial Cdf with the same lower and upper bound gives "exactly"
+ 'binomial/index.html':'need','normal/index.html':'need','inverse-normal/index.html':'need',
+ 'normal-parameter/index.html':'need','random-simulation/index.html':'advanced',
+ 't-tests/index.html':'need','chi-square-independence/index.html':'need','chi-square-goodness-of-fit/index.html':'need',
+ 'derivative/index.html':'need','numerical-first-derivative/index.html':'nice','second-derivative/index.html':'advanced',
+ 'stationary/index.html':'nice',            // minimum and maximum on a graph find the same points
+ 'displacement-distance/index.html':'need','integral/index.html':'need','area-between/index.html':'nice',
+ 'trapezoidal/index.html':'need','volume-revolution/index.html':'need','vectors/index.html':'need','complex/index.html':'need',
+ 'matrices/index.html':'need','matrix-transformations/index.html':'need','matrix-systems/index.html':'nice',
+ 'markov-chains/index.html':'need','eigenvalues/index.html':'need','adjacency-walks/index.html':'need',
+ 'minimum-route-table/index.html':'need','quadratic-regression/index.html':'need','exponential-regression/index.html':'nice',
+ 'log-linearization/index.html':'need','poisson/index.html':'need','sampling-means/index.html':'need',
+ 'z-test/index.html':'nice','confidence-intervals/index.html':'need','binomial-test/index.html':'nice',
+ 'binomial-critical-region/index.html':'advanced','euler-method/index.html':'need','coupled-euler/index.html':'need'
+};
+// A statement whose lessons are all above need-to-know, with the need-to-know way of doing it.
+const noNeedLesson={
+ 'ai-sl 4.5':'Basic probability needs only arithmetic on the calculator.',
+ 'ai-hl 4.5':'Basic probability needs only arithmetic on the calculator.',
+ 'aa-sl 5.6':'The numerical derivative in the tangent lesson (5.4) is the same command.',
+ 'aa-hl 5.6':'The numerical derivative in the tangent lesson (5.4) is the same command.',
+ 'ai-hl 5.9':'The numerical derivative in the tangent lesson (5.4) is the same command.',
+ 'aa-sl 5.7':'Graph the derivative and use the need-to-know graph tools.',
+ 'aa-hl 5.7':'Graph the derivative and use the need-to-know graph tools.',
+ 'ai-hl 5.10':'Graph the derivative and use the need-to-know graph tools.'
+};
+const levels=Object.fromEntries(courses.map(c=>[c,{}]));
+{
+ const routesOf=c=>[
+  ...Object.entries(foundations).filter(([,v])=>v.direct.includes(c)).map(([route])=>route),
+  ...Object.entries(skills).flatMap(([id,v])=>v.direct.includes(c)||v.scoped?.[c]?[v.scoped?.[c]?.path||registry.skills[id].path]:[]),
+  ...Object.entries(companions).filter(([,v])=>v.direct.includes(c)).map(([route])=>route)];
+ const listed=new Set();
+ for(const c of courses)for(const route of routesOf(c)){
+  const entry=levelOf[route],level=typeof entry==='string'?entry:entry?.[c];
+  assert(levelNames.includes(level),route+' needs a level for '+c);
+  levels[c][route]=level;listed.add(route);
+ }
+ for(const [route,entry] of Object.entries(levelOf)){
+  assert(listed.has(route),route+' has a level but is in no course');
+  if(typeof entry!=='string')for(const c of Object.keys(entry))assert(Object.hasOwn(levels[c],route),route+' has a level for '+c+', where it is not listed');
+ }
+}
+
 const lines=record=>Object.entries(record).map(([k,v])=>'  '+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n');
 const out='/* Generated by scripts/check-calculator-catalogue.mjs --write from the audited 2021 teaching matrix. */\n'+
- 'window.CALCULATOR_COURSE_SCOPE={skills:{\n'+lines(skills)+'\n},companions:{\n'+lines(companions)+'\n},foundations:{\n'+lines(foundations)+'\n},prior:'+JSON.stringify(prior)+'};\n';
+ 'window.CALCULATOR_COURSE_SCOPE={skills:{\n'+lines(skills)+'\n},companions:{\n'+lines(companions)+'\n},foundations:{\n'+lines(foundations)+'\n},levels:{\n'+lines(levels)+'\n},prior:'+JSON.stringify(prior)+'};\n';
 const runtime='calculator-skills/guide-course-scope.js';
 if(process.argv.includes('--write'))fs.writeFileSync(new URL(runtime,base),out);
 assert.equal(read(runtime),out,'course scope is stale; run node scripts/check-calculator-catalogue.mjs --write');
@@ -222,6 +292,29 @@ for(const course of courses){
  assert.equal(sections.filter(row=>row.key==='prior').length,1);
  assert(catalogueModel.portableFilter('prior:P3'));
  assert(!catalogueModel.portableFilter('3.2'));
+}
+
+// Levels: every listed lesson has one, and every syllabus statement with a lesson has a need-to-know
+// lesson unless the exception says which need-to-know workflow does the job.
+{
+ const used=new Set();
+ for(const course of courses){
+  const rows=catalogueModel.courseRows(course),byCode=new Map();
+  for(const row of rows){
+   assert(levelNames.includes(row.level),course+' '+row.href+' level');
+   for(const code of row.codes)byCode.set(code,[...(byCode.get(code)??[]),row.level]);
+  }
+  for(const [code,found] of byCode){
+   const key=course+' '+code;
+   if(found.includes('need'))assert(!noNeedLesson[key],key+' has a need-to-know lesson; drop the exception');
+   else{assert(noNeedLesson[key],key+' has lessons but none is need-to-know');used.add(key);}
+  }
+  const count=name=>catalogueModel.matchingRows(rows,new Set(),'',new Set([name])).length;
+  assert.equal(count('need')+count('nice')+count('advanced'),rows.length);
+  assert.equal(catalogueModel.matchingRows(rows,new Set(),'',new Set()).length,rows.length,'no level ticked shows everything');
+  console.log(`${course} levels: ${count('need')} need to know, ${count('nice')} nice to know, ${count('advanced')} advanced`);
+ }
+ assert.deepEqual(Object.keys(noNeedLesson).filter(key=>!used.has(key)),[],'unused level exception');
 }
 
 // A teacher's AI SL calculator checklist (docs/calculator-skills/ai-sl-teacher-checklist.json):
