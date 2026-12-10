@@ -17,6 +17,8 @@
   L.CONFIG = {
     storageKey: "qb_practice_v1",
     startLevel: 2,          // where a subtopic with no history starts
+    recogniseCap: 3,        // recognition credit (Question Dissector) stops at this rank ...
+    recogniseWin: 10,       // ... and one recognised part is worth this much toward the next rank
     minLevel: 1,            // generated levels run from here ...
     maxLevel: 4,            // ... to here; above is the exam rung
     upStreak: 2,            // correct in a row at a level: move up
@@ -237,10 +239,10 @@
     const nearest = (levels, want) => levels.reduce((best, l) => (Math.abs(l - want) < Math.abs(best - want) ? l : best), levels[0]);
     // The question types a subtopic can be practised with in this course, easiest first:
     // [{id, name, generators (ways of asking), levels}]. Empty for a subtopic with real questions only.
-    function typesOf(code) {
+    function typesOf(code, includeChallenge = false) {
       const out = [], by = new Map();
       for (const g of gens(code)) {
-        const ls = g.levels.filter(climbed);
+        const ls = g.levels.filter(l => climbed(l) || (includeChallenge && l === 5));
         if (!ls.length) continue;
         let t = by.get(g.type);
         if (!t) { t = { id: g.type, name: (typeById.get(g.type) || {}).name || g.title || g.type, generators: 0, levels: [] }; by.set(g.type, t); out.push(t); }
@@ -252,11 +254,11 @@
     }
     // A choice of question types per subtopic, {code: [typeIds]}, cleaned: only types the subtopic
     // has generators for, and only subtopics that are really narrowed (some types, not all of them).
-    function narrowing(types) {
+    function narrowing(types, includeChallenge = false) {
       const out = {};
       for (const code of Object.keys(types || {})) {
         const want = new Set(types[code] || []);
-        const all = typesOf(code).map((t) => t.id);
+        const all = typesOf(code, includeChallenge).map((t) => t.id);
         const keep = all.filter((id) => want.has(id));
         if (keep.length && keep.length < all.length) out[code] = keep;
       }
@@ -294,7 +296,9 @@
       }
       return u[code];
     }
-    const newSeed = () => `${me.state.salt}-${me.state.nextSeed++}`;
+    // The browser can start a fresh draw stream without treating Skip as an attempt.
+    const seedNonce = typeof opts.seedNonce === "string" && opts.seedNonce ? "-" + opts.seedNonce : "";
+    const newSeed = () => `${me.state.salt}${seedNonce}-${me.state.nextSeed++}`;
 
     // Serve the least-used ways of asking first. Prefer a different question type
     // only within the same usage tier; it must not force an earlier repeat.
@@ -521,7 +525,7 @@
     // level or the nearest level those types have. Real questions (a subtopic without generators,
     // the exam rung, reviews) are not narrowed: they cover the whole subtopic.
     me.next = function (scope, opts) {
-      narrow = narrowing(opts && opts.types);
+      narrow = narrowing(opts && opts.types, isChallenge(opts?.levels));
       const codes = [...new Set(scope || [])];
       // Level 5 is an opt-in fixed band. Never substitute easier or real exam questions.
       if (isChallenge(opts?.levels)) return me.pickLucky(codes, { ...opts, types: narrow });
@@ -767,6 +771,25 @@
         return row;
       });
     };
+
+    // Recognition credit from the Question Dissector: the student named what a question part
+    // assesses without solving it. It counts toward the subtopic's rank only below
+    // cfg.recogniseCap; from there up it adds nothing, because only doing the mathematics shows
+    // more. It is never a miss, never an attempt, and never touches the level streaks or reviews.
+    // Returns {unit, from, to, score, need, capped} or null for a code this course does not have.
+    me.recognise = function (code) {
+      if (!stByCode.has(code)) return null;
+      const u = unit(code, true), from = L.masteryRank(u) || u.level || 1;
+      if (from >= cfg.recogniseCap) return { unit: code, from, to: from, score: 0, need: L.MASTERY.rise, capped: true };
+      const old = u.mastery || { rank: from };
+      const score = Math.min(100, (old.score || 0) + cfg.recogniseWin), up = score >= L.MASTERY.rise;
+      u.mastery = up ? { rank: from + 1, score: 0, wins: 0, misses: 0, forms: [] }
+        : { rank: from, score, wins: old.wins || 0, misses: old.misses || 0, forms: old.forms || [] };
+      const saved = store.save(me.state);
+      return { unit: code, from, to: u.mastery.rank, score: u.mastery.score, need: L.MASTERY.rise, capped: u.mastery.rank >= cfg.recogniseCap, saved };
+    };
+    // Whether recognition has nothing more to add for a subtopic (its rank is at the cap or above).
+    me.recognised = (code) => { const u = cs().units[code]; return Boolean(u) && (L.masteryRank(u) || u.level || 1) >= cfg.recogniseCap; };
 
     me.save = () => store.save(me.state);
     me.exportJSON = () => L.exportProgress(me.state, now());

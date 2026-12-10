@@ -1,0 +1,65 @@
+{
+  "about": "Original game-context AI normal distribution tasks, including independent track qualification.",
+  "types": [
+    {
+      "id": "t4-next20-ghost-trial",
+      "name": "Ghost Time Trial: set the timer",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "4.9",
+        "4.6"
+      ],
+      "skills": [
+        "SL4.9.normal-probability",
+        "SL4.9.inverse-normal",
+        "SL4.6.independent"
+      ],
+      "unknowns": [
+        {
+          "id": "find-one-track-chance",
+          "level": 2,
+          "asked": "Find a qualifying chance",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "set-one-track-cutoff",
+          "level": 3,
+          "asked": "Invert a single-track threshold",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "read-either-or-both",
+          "level": 4,
+          "asked": "Combine independent chances",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "set-the-shared-timer",
+          "level": 5,
+          "asked": "Choose a feasible whole-second threshold",
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

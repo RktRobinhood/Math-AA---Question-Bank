@@ -1,0 +1,43 @@
+{
+  "about": "Original Wave 4 AA HL complex-input recovery Challenge.",
+  "types": [
+    {
+      "id": "t1-cw4-conjugate-modulus-recovery",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Can a modulus recover a lost complex coordinate?",
+      "syllabus": [
+        "1.12",
+        "1.16"
+      ],
+      "skills": [
+        "AHL1.12.conjugate",
+        "AHL1.12.equate-parts",
+        "AHL1.12.modulus-argument-values",
+        "AHL1.16.set-up-system",
+        "AHL1.16.consistency-condition",
+        "AHL1.16.general-solution"
+      ],
+      "unknowns": [
+        {
+          "id": "test-when-a-modulus-restores-unique-recovery",
+          "asked": "Test consistency of singular complex systems and recover exact values from a modulus constraint",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    }
+  ]
+}

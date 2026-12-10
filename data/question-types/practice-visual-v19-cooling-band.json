@@ -1,0 +1,71 @@
+{
+  "about": "Visual Practice V19: a game chamber with different model parameters and a temperature threshold.",
+  "types": [
+    {
+      "id": "t5-v19-euler-cooling-band",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Cooling chamber: Euler estimates and release limits",
+      "syllabus": [
+        "5.16"
+      ],
+      "skills": [
+        "AI-AHL5.16.single-equation",
+        "AI-AHL5.16.compare-values",
+        "AI-AHL5.16.use-output"
+      ],
+      "unknowns": [
+        {
+          "id": "read-initial-cooling-rate",
+          "asked": "Evaluate the initial cooling rate",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "take-one-euler-step",
+          "asked": "Make the first Euler estimate",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recompute-rate-at-second-row",
+          "asked": "Recompute the rate for the second row",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-coarse-and-fine-estimates",
+          "asked": "Compare two step sizes at the same time",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "certify-across-two-model-settings",
+          "asked": "Check a release threshold under two models",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

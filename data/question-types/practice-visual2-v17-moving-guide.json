@@ -1,0 +1,81 @@
+{
+  "about": "Original visual practice.",
+  "types": [
+    {
+      "id": "t5-v2-moving-guide",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Moving Guide: read slope fields and compare Euler paths",
+      "syllabus": [
+        "5.15",
+        "5.16"
+      ],
+      "skills": [
+        "AI-AHL5.15.gradient-at-point",
+        "AI-AHL5.16.single-equation",
+        "AI-AHL5.16.use-output",
+        "AI-AHL5.16.accuracy"
+      ],
+      "unknowns": [
+        {
+          "id": "guide-direction-at-mark",
+          "asked": "read the local direction",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "guide-gradient-at-mark",
+          "asked": "calculate a marked tangent slope",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "guide-closes-gap",
+          "asked": "compare a moving guide and an approaching path",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "guide-advance-from-stroke",
+          "asked": "step from a marked point and compare positions",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "guide-inverse-gates",
+          "asked": "work backwards from checkpoint bands",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "guide-select-step-size",
+          "asked": "select an Euler step that meets two checks",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

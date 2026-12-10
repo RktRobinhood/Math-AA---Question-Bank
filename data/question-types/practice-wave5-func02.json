@@ -1,0 +1,21 @@
+{
+  "about": "Original AI SL Challenge: compare fitted models before a planning decision",
+  "types": [{
+    "id": "t2-cw5-model-agreement",
+    "home": "ai-sl",
+    "courses": ["ai-sl"],
+    "topic": 2,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Make a decision before choosing a model",
+    "syllabus": ["2.5", "2.6"],
+    "skills": ["AI-SL2.5.quadratic-model", "AI-SL2.5.exponential-model", "AI-SL2.6.find-parameters", "AI-SL2.6.test-model"],
+    "unknowns": [{
+      "id": "plan-before-choosing-a-model",
+      "asked": "Fit two models and infer first agreement and exact integer decision limits",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}

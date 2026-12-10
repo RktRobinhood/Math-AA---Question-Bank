@@ -1,0 +1,81 @@
+{
+  "about": "Original finite rail contact problem family.",
+  "types": [
+    {
+      "id": "t2-v2-raised-gate",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Raised gate: contact on a finite rail",
+      "syllabus": [
+        "2.10",
+        "2.6"
+      ],
+      "skills": [
+        "SL2.10.number-of-solutions",
+        "SL2.10.solve-analytic",
+        "SL2.10.context-apply",
+        "SL2.6.vertex"
+      ],
+      "unknowns": [
+        {
+          "id": "read-marked-rail-end",
+          "asked": "Read the end of the solid rail",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "check-a-contact-candidate",
+          "asked": "Check a candidate contact by substitution",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "filter-contacts-by-rail-ends",
+          "asked": "Filter the extended solutions to the actual rail",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "lift-to-an-edge-contact",
+          "asked": "Recover the lift from an edge contact",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "classify-two-distinct-contacts",
+          "asked": "Classify exactly when two distinct contacts remain on the rail",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "four-contacts-with-required-span",
+          "asked": "fit four contacts with a minimum span",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

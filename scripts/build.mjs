@@ -19,11 +19,11 @@
 // Usage: node scripts/build.mjs [--check] [--strict]
 //        node scripts/build.mjs --todo <course> [prefix]       list questions still to tag, as JSON lines
 //        node scripts/build.mjs --todo-sub <course> [prefix]   list tagged questions with parts still missing sub-tags
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkPractice, writePractice } from "./lib/practice-build.mjs";
+import { practiceAsset, practiceScripts, practiceVersion } from "./lib/practice-entry.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const exists = (p) => fs.existsSync(path.join(ROOT, p));
@@ -401,22 +401,13 @@ for (const [topic, name] of Object.entries(topics)) {
 }
 
 // ---- practice (#35) -----------------------------------------------------------------
-// The engine files load in the order docs/practice-engine.md gives; every generator file in the
-// folder is included, so adding a topic file needs no change here.
-const generatorFiles = fs.readdirSync(path.join(ROOT, "assets/js/engine/generators")).filter((f) => f.endsWith(".js")).sort();
-// Generated Practice data is written above; hash the final asset bytes.
-const practiceVersion = (rel) => createHash("sha256").update(fs.readFileSync(path.join(ROOT, "assets", rel))).digest("hex").slice(0, 8);
-const practiceAsset = (rel) => "assets/" + rel + "?v=" + practiceVersion(rel);
 write("practice.html", page({
   sharedCssVersion: "worksheet-diagrams-1",
-  base: "./", title: "Practice | IB Math Question Bank", nav: "practice", calcNav: true, shellVersion: "nav-5-lucky", calcCssVersion: practiceVersion("css/calculator-integration.css"),
+  base: "./", title: "Practice | IB Math Question Bank", nav: "practice", calcNav: true, shellVersion: "nav-5-lucky", calcCssVersion: practiceVersion(ROOT, "css/calculator-integration.css"),
   description: "Adaptive IB Mathematics practice for AA and AI, SL and HL: generated questions with worked solutions, by subtopic.",
-  head: `\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-formulas.css")}">\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-sidebar.css")}">\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-choices.css")}">\n    <link rel="stylesheet" href="./${practiceAsset("css/practice-worksheet.css")}">\n    <link rel="stylesheet" href="${practiceAsset("vendor/katex/katex.min.css")}">`,
+  head: `\n    <link rel="stylesheet" href="./${practiceAsset(ROOT, "css/practice-formulas.css")}">\n    <link rel="stylesheet" href="./${practiceAsset(ROOT, "css/practice-sidebar.css")}">\n    <link rel="stylesheet" href="./${practiceAsset(ROOT, "css/practice-choices.css")}">\n    <link rel="stylesheet" href="./${practiceAsset(ROOT, "css/practice-worksheet.css")}">\n    <link rel="stylesheet" href="${practiceAsset(ROOT, "vendor/katex/katex.min.css")}">`,
   body: `    <div id="app"><div class="loading">Loading practice…</div></div>`,
-  scripts: [
-    "vendor/katex/katex.min.js", "js/question-types.js", "js/engine/engine.js", "js/engine/graph.js", "js/engine/learner.js",
-    ...generatorFiles.map((f) => `js/engine/generators/${f}`), "js/basket.js", "js/generate.js", "js/practice-calculator.js", "js/practice-formulas.js", "js/practice.js",
-  ].map((f) => `<script src="${practiceAsset(f)}"></script>`),
+  scripts: practiceScripts(ROOT),
 }));
 
 // ---- question pages ---------------------------------------------------------------

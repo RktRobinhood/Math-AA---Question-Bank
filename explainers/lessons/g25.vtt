@@ -1,105 +1,105 @@
 WEBVTT
 
 G25-01-1
-00:00:00.000 --> 00:00:03.750
+00:00:00.000 --> 00:00:03.075
 Think of two sheets of card that meet at a seam. The
 
 G25-01-2
-00:00:03.750 --> 00:00:07.500
+00:00:03.075 --> 00:00:06.150
 seam runs in a direction that lies in both sheets. But to
 
 G25-01-3
-00:00:07.500 --> 00:00:11.250
+00:00:06.150 --> 00:00:09.225
 pin down the line itself, we also need one point on that
 
 G25-01-4
-00:00:11.250 --> 00:00:15.000
+00:00:09.225 --> 00:00:12.300
 seam.
 
 G25-02-1
-00:00:20.000 --> 00:00:26.000
+00:00:16.500 --> 00:00:21.167
 Here are the two plane equations. Subtract the first from the second.
 
 G25-02-2
-00:00:26.000 --> 00:00:32.000
+00:00:21.167 --> 00:00:25.833
 The z terms cancel, leaving x minus three y equals negative seven.
 
 G25-02-3
-00:00:32.000 --> 00:00:38.000
+00:00:25.833 --> 00:00:30.500
 Choose a y-value next, then work out x and z.
 
 G25-03-1
-00:00:44.000 --> 00:00:48.750
+00:00:35.200 --> 00:00:39.325
 Take y equal to two. That makes x negative one. The first
 
 G25-03-2
-00:00:48.750 --> 00:00:53.500
+00:00:39.325 --> 00:00:43.450
 equation then gives z equal to five. Check the second equation too:
 
 G25-03-3
-00:00:53.500 --> 00:00:58.250
+00:00:43.450 --> 00:00:47.575
 negative two minus two plus five is one. So this point belongs
 
 G25-03-4
-00:00:58.250 --> 00:01:03.000
+00:00:47.575 --> 00:00:51.700
 to both planes.
 
 G25-04-1
-00:01:10.000 --> 00:01:15.500
+00:00:55.200 --> 00:00:59.400
 Read the normals from the coefficients. Their cross product is three, one,
 
 G25-04-2
-00:01:15.500 --> 00:01:21.000
+00:00:59.400 --> 00:01:03.600
 negative five. This direction is perpendicular to both normals, so it lies
 
 G25-04-3
-00:01:21.000 --> 00:01:26.500
+00:01:03.600 --> 00:01:07.800
 in both planes. Start at the point we found and travel any
 
 G25-04-4
-00:01:26.500 --> 00:01:32.000
+00:01:07.800 --> 00:01:12.000
 distance along that direction.
 
 G25-05-1
-00:01:40.000 --> 00:01:44.333
+00:01:18.100 --> 00:01:21.467
 Now try these two planes. Find one point they share, then a
 
 G25-05-2
-00:01:44.333 --> 00:01:48.667
+00:01:21.467 --> 00:01:24.833
 direction for the line. Look for an operation that cancels two terms
 
 G25-05-3
-00:01:48.667 --> 00:01:53.000
+00:01:24.833 --> 00:01:28.200
 at once.
 
 G25-07-1
-00:02:19.000 --> 00:02:23.200
+00:01:52.700 --> 00:01:56.940
 Add the equations to get three x equals six. Put x equal
 
 G25-07-2
-00:02:23.200 --> 00:02:27.400
+00:01:56.940 --> 00:02:01.180
 to two back in either plane: y and z are equal. Set
 
 G25-07-3
-00:02:27.400 --> 00:02:31.600
+00:02:01.180 --> 00:02:05.420
 both equal to t. The line starts at two, zero, zero and
 
 G25-07-4
-00:02:31.600 --> 00:02:35.800
+00:02:05.420 --> 00:02:09.660
 travels in direction zero, one, one. In either equation the t terms
 
 G25-07-5
-00:02:35.800 --> 00:02:40.000
+00:02:09.660 --> 00:02:13.900
 cancel.
 
 G25-08-1
-00:02:46.000 --> 00:02:49.667
+00:02:17.400 --> 00:02:21.167
 Find a point in both planes and a direction parallel to both.
 
 G25-08-2
-00:02:49.667 --> 00:02:53.333
+00:02:21.167 --> 00:02:24.933
 If the normals are parallel, check the equations. The planes are either
 
 G25-08-3
-00:02:53.333 --> 00:02:57.000
+00:02:24.933 --> 00:02:28.700
 the same or have no intersection.

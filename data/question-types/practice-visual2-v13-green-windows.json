@@ -1,0 +1,66 @@
+{
+  "about": "Original AA/AI-separated visual practice: an AI SL score rule over two marked windows.",
+  "types": [
+    {
+      "id": "t5-v2-green-windows",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Green Windows: gradients on checked intervals",
+      "syllabus": [
+        "5.3"
+      ],
+      "skills": [
+        "SL5.3.power-rule",
+        "SL5.3.gradient-at-point",
+        "SL5.3.unknown-coefficients"
+      ],
+      "unknowns": [
+        {
+          "id": "read-unchecked-gap",
+          "asked": "read an unchecked interval",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "gradient-at-marked-boundary",
+          "asked": "find the gradient at a marked boundary",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-control-from-gradient",
+          "asked": "recover a coefficient from a gradient",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "audit-continuous-gradient-rule",
+          "asked": "find the least gradient over checked windows",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "design-two-check-windows",
+          "asked": "choose a setting or move that meets the rule",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ]
+    }
+  ]
+}

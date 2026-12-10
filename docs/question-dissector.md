@@ -1,0 +1,118 @@
+# Question Dissector: need, scope and how it is built
+
+Status: Alpha, at `dissect.html` and in the top banner. Tracked in [issue 486](https://github.com/RktRobinhood/Math-AA---Question-Bank/issues/486). Terms are in the [glossary](../GLOSSARY.md#question-dissector-alpha); the boundary with the exam archive is [ADR-0007](adr/0007-dissect-exam-questions-without-working.md).
+
+## The need
+
+Students use the wrong part of the syllabus on a question: SOH CAH TOA on a triangle with no right angle is the standing example. The mathematics is known; the failure is recognising which mathematics the question wants, and so where to start. Practice and Explainers both tell the student the topic before they begin, so neither exercises that decision. The exam archive is tagged per question part down to the skill, and every Practice generator is tagged too: those tags are the answer key for recognition.
+
+## What the student does
+
+Each depth drills down on the same question from the top, so a deeper depth asks everything the shallower ones do.
+
+| Recognition depth | Mode | Asked, in order |
+| --- | --- | --- |
+| 1 Topic | Quick-fire | The topic of the question's opening, from the topics ticked as learned |
+| 2 Syllabus statement | Quick-fire | The topic, then the statement the question opens with, against three near neighbours |
+| 3 Skill | Dissection | The topic once; then for every part in printed order its statement and the skill it assesses. A part with several skills asks for all of them |
+| 4 Start-point | Dissection | As depth 3; then, where the part has a start-point, the rule it calls for and what the part must give for that rule to fit |
+
+- **No repeats.** The topic is asked once per question. A part's statement is asked only when it differs from the statements already asked in that question. A step is left out when the learned selection gives nothing to tell apart (one topic ticked, so no topic step).
+- **Start at.** A student who no longer needs the first steps can start the drill-down at the statement or at the skill. It is their choice in the left panel, like the depth; nothing decides it for them.
+- **Part by part.** A real exam question is revealed as it is worked through: the setup and part (a) first, then each later part when the student reaches it. The part being asked about is marked on the question, and a row of part markers on the card shows which parts are done, current and still to come. The whole question is shown again in the summary.
+- **Several statements on one part.** One of them is offered and counts as right; none of the others is ever a wrong option, and all are shown afterwards.
+- **Quick-fire** stays on the question's opening. Only questions whose opening carries a single topic (depth 1) or a single statement (depth 2) are used.
+- **A dissection** never starts mid-question. It ends with a summary of every part's tags and a link to the question in the archive, where the student can attempt it.
+- **Calculator Skills step.** In a dissection, where a calculator is allowed, the student is also asked which Calculator Skill goes with the part: one lesson the library links to the part's syllabus statement, against three it does not. It is asked once for each new set of lessons a question brings, and can be switched off in the left panel. A calculator counts as allowed on every AI paper, on AA Paper 2 and 3, and on a generated AA exercise set for a calculator.
+- **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
+- **Recognition credit, capped.** The student still chooses the depth and nothing is unlocked. A part recognised with every step right (and its statement or skill asked) adds **recognition credit** to that statement's mastery rank in Practice, but only while the rank is below 3; from rank 3 up the Dissector adds nothing, because only doing the mathematics shows more. A wrong answer costs nothing and no attempt is recorded. Once a statement is at rank 3 or above, its topic and statement steps are skipped, and quick-fire no longer serves questions that open on it. See [decision record 0008](adr/0008-recognition-credit-capped-at-rank-three.md).
+- **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
+- **Two sources, always labelled.** Real exam questions, shown as printed with the working space under the question cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
+
+## What it must never do
+
+Checked by `scripts/check-dissector.mjs` and to be checked through the page on review:
+
+- No markscheme, worked solution or answer, for either source. The page does not load the markscheme images and never reads a generated exercise's solution.
+- No Scratchpad, calculator, Watch player or Practice formula panel.
+- No Calculator Skills step in quick-fire or where a calculator is not allowed, and no link to a lesson from a real exam question: the lesson is named, and the student finds it in the banner ([ADR-0003](adr/0003-reuse-watch-for-contextual-practice-help.md) keeps lesson shortcuts off real exam questions). A generated exercise links to the lesson page.
+- No value from a question inside a start-point: each condition is a general statement about the rule.
+- A generated exercise is never called a question or an exam question, and an exam question never loses its origin.
+
+## Start-points
+
+A start-point is authored once per rule, not per question: `START` in `assets/js/dissector-core.js` holds the rule's label, its formula (from the Practice reference registry where it has one) and the condition for it to fit. Rules that students confuse share a group and are each other's wrong options.
+
+| Group | Rules |
+| --- | --- |
+| Triangle | Right-triangle ratios, Pythagoras, sine rule, cosine rule for a side, cosine rule for an angle, triangle area |
+| Sequence | Arithmetic term, arithmetic sum, geometric term, geometric sum |
+| Derivative | Chain, product and quotient rules |
+
+`SKILL_START` links a skill to its rule. A part or exercise gets the start-point steps only if one of its skills is linked. **The conditions were written for this Alpha and have not yet been reviewed by a teacher.**
+
+## Calculator Skills lessons
+
+The lessons and their syllabus statements come from the library's own catalogue (`CalculatorGuideModel.courseRows`, the same model the Calculator Skills page uses), so nothing is kept twice. That link is by statement, not by question: the step says which lesson is taught with the statement and tells the student the part may not need every one. Across the four courses 2,906 such steps exist on real exam questions.
+
+## What the data supports today
+
+With everything ticked as learned:
+
+| Course | Exam questions at depth 1 / 2 / 3 / 4 | Kinds of generated exercise at depth 1 / 2 / 3 / 4 |
+| --- | --- | --- |
+| AA SL | 360 / 278 / 396 / 95 | 556 / 461 / 567 / 59 |
+| AA HL | 468 / 343 / 541 / 110 | 732 / 632 / 744 / 54 |
+| AI SL | 374 / 338 / 386 / 70 | 428 / 399 / 430 / 38 |
+| AI HL | 460 / 399 / 484 / 85 | 722 / 689 / 724 / 44 |
+
+AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 115 / 188 / 283. A kind of generated exercise is one Practice generator; each gives a fresh set of numbers every time. Multiple-choice generators, forms above Practice level 4, and generators with more than three skills are left out.
+
+## How it is built
+
+- `dissect.html`, `assets/js/dissector.js` (the page) and `assets/js/dissector-core.js` (the rules, no DOM, used by the checks).
+- Exam questions come from the data bundle (`assets/js/data.js`). Statements are matched by permanent id, so a question shared by SL and HL is read in the codes of the course being studied.
+- The Practice engine is loaded only when generated exercises are wanted. Its script list is read from `practice.html`, which the build already writes, so there is no second list to maintain.
+- The banner entry is in `assets/js/shell.js`. Adding a seventh section meant the header compacts on every page the way pages with the dice already did, and the Alpha and Beta badges now sit under their labels.
+
+## Open questions
+
+1. **Review of start-point conditions** by a teacher, and which further groups to add (arc and sector, probability rules, logarithm laws).
+2. **Near-neighbour lists.** Wrong options are chosen by closeness in the syllabus, not by a reviewed list of what students actually confuse.
+3. **Learned selection and Practice scope** are separate. Whether the Dissector should offer to copy the Practice scope, or read Practice progress to suggest what counts as learned.
+4. **After an answer** the student sees the correct tags only. A line on what in the wording signals them would have to be written and reviewed per part.
+5. **Quick-fire on an opening with several tags** is left out rather than accepting any of its tags.
+6. **Calculator Skills by question, not by statement.** A reviewed match between a skill and a lesson would let the step say a part needs a lesson, and would let it mark "no calculator skill needed here" as a right answer.
+7. **Lesson links from real exam questions** are withheld to respect ADR-0003. Decide whether naming the lesson is enough or the link should be allowed after the dissection is finished.
+
+## Examiner wording at the start-point
+
+The two start-point steps are worded the way a markscheme words a method mark. The rule step asks which rule the part has a method mark for attempting; after the answer the student sees the general markscheme wording for that mark ("attempt to use the cosine rule", M1) and that the mark is for choosing and setting up the rule. The match step asks what in the part tells you to use that rule.
+
+This wording is general: it is the same for every question and comes from how markschemes phrase method marks. No question's own markscheme is opened, quoted or summarised, so [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) is unchanged. The step does not claim the rule is the *first* mark in the part: the tags say a rule is used, not where in the markscheme it comes. Saying what each part's markscheme credits first would need a reviewed line per part taken from its markscheme, and a change to 0007.
+
+## Marking the part
+
+A part is marked from the first blank row under the previous part's marks line to its own last line, so its heading and lead-in text are marked with it. The archive anchors a part at the line carrying its label; the page finds the previous part's "[n]" in the right margin of the image to place the true start. The reveal uses the same position.
+
+## Rapid fire
+
+Every step is one quick choice. Prompts are a few words ("Which topic?", "Which rule earns the method mark?", "Why the cosine rule?"), a step offers three options at most (the topic step offers the learned topics), long syllabus titles are cut at a word, and the reasons in the match step are short phrases; the full sentence is shown after the answer. A part with several skills is asked "which of these is a skill here?" with one of its skills against two it does not carry, instead of "pick all". In quick-fire a right answer moves on by itself; a wrong one waits to be read. `scripts/check-dissector.mjs` holds these limits.
+
+## Markscheme readings
+
+`data/dissector-first-marks.json` holds, for every part that has a start-point (436 parts in 289 questions), what its markscheme credits first: `first` and `or` in words only, `rules` (the start-point rules the markscheme accepts as a way to start), `used` (rules used anywhere in the part) and an optional `note` for the reviewer. `scripts/build-dissector-data.mjs` bundles `first`, `or` and `rules` for the page.
+
+Where a part has a reading, `rules` replaces the skill tags as the part's start-point, and a part whose markscheme starts with none of the rules loses its start-point steps. Tags and markscheme agreed exactly on 281 of the 436 parts; in 91 a tagged rule is not how the part starts, in 28 a tagged rule is never used, and in 85 the markscheme accepts a start the tags do not give. After the rule step the student sees the first credited step and its alternatives.
+
+The readings were made by automated reading of the markscheme images, not by a teacher, and the readers did not all treat two cases the same way: a preparatory mark before the rule (finding an angle first), and a part whose rule starts a later sub-part. 196 parts carry a note. They need review before this is relied on; see [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) and issue 491.
+
+## Walk-through (the default)
+
+The walk-through asks one quick question per part, in printed order, at the student's level: the syllabus statement until the student recognises it (Practice rank 3 for that statement), then the rule that starts the part, or its skill where the part has no start-point. After a rule step the student sees what that part's markscheme credits first. It favours questions where the student is ready for the rule step. The numbered depths remain for a fixed drill.
+
+It is not a walk through the whole solution: the readings hold only the first credited step of a part, and only for parts with a start-point. A step-by-step outline of each part would need the full markscheme process read per part and a change to decision records 0001 and 0007.
+
+## Focus options
+
+Below the numbered depths the panel offers options that ask one kind of step only: statements only, skills only, first step only (the rule that starts a part and why it fits), and first step for one family of rules (triangles, sequences, differentiation). A first-step option serves only questions that have such a part and asks only about those parts.

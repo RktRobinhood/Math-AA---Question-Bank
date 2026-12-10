@@ -66,30 +66,48 @@
   }});
 
   reg({type:"t5-ext-curve-sign-evidence",unknown:"audit-inflexion-claim",representation:"words",format:"mcq",levels:[2],syllabus:["5.8","5.7"],skills:[s.inflect,s.concavity],title:"Decide what the evidence proves about an inflexion",build({rng}){
-    const a=rng.int(-7,7), sign=rng.sign(), changes=rng.bool();
-    return q(`A smooth curve has $f'( ${a} ) ${sign>0?">":"<"} 0$ and $f''( ${a} ) = 0$. Immediately to the left, $f''$ is ${dir(sign)}; immediately to the right it is ${dir(changes?-sign:sign)}.`,{a,sign,changes},[
-      P(`Does the curve have a stationary point at $x = ${a}$?`,1,ans.choice(rng,{text:"No",value:false},[{text:"Yes",value:true,why:"It is the first derivative, not the second, that must be zero."},{text:"Cannot be determined",value:"unknown",why:"The sign of the first derivative at the point is already given."}]),`Since $f'(${a}) \\ne 0$, the point is not stationary.`),
-      P(`Which conclusion about inflexion follows at $x = ${a}$?`,2,ans.choice(rng,{text:changes?"There is a non-stationary point of inflexion.":"There is no point of inflexion.",value:changes},[{text:changes?"There is no point of inflexion.":"There is a non-stationary point of inflexion.",value:!changes,why:"Check whether the second derivative changes sign."},{text:"There is a stationary point of inflexion.",value:"stationary",why:"The gradient at this point is not zero."}]),changes?"The second derivative changes sign. This is a non-stationary point of inflexion.":"The second derivative has the same sign on both sides. Its zero alone does not imply inflexion.")
+    const a=rng.int(-7,7), sign=rng.sign(), changes=rng.bool(), gradient=rng.pick([-1,0,0,1]);
+    const stationary=gradient===0;
+    const cmp=gradient===0?"=":gradient>0?">":"<";
+    const category=changes?(stationary?"stationary":"nonstationary"):"no-inflexion";
+    const conclusions=[
+      {text:"There is no point of inflexion.",value:"no-inflexion",why:"A change in the sign of the second derivative means the concavity changes."},
+      {text:"There is a stationary point of inflexion.",value:"stationary",why:changes?"The gradient at the point is non-zero.":"There is no change in concavity."},
+      {text:"There is a non-stationary point of inflexion.",value:"nonstationary",why:changes?"The gradient at the point is zero.":"There is no change in concavity."}
+    ];
+    return q(`A smooth curve has $f'(${a}) ${cmp} 0$ and $f''(${a}) = 0$. Immediately to the left of $x=${a}$, $f''$ is ${dir(sign)}; immediately to the right it is ${dir(changes?-sign:sign)}.`,{a,sign,changes,gradient},[
+      P(`Does the curve have a stationary point at $x = ${a}$?`,1,ans.choice(rng,{text:stationary?"Yes":"No",value:stationary},[
+        {text:stationary?"No":"Yes",value:!stationary,why:"A point is stationary exactly when its first derivative is zero."},
+        {text:"Cannot be determined",value:"unknown",why:"The first derivative at this point is given."}
+      ]),`Here $f'(${a}) ${stationary?"=":"\\ne"} 0$, so the point is ${stationary?"":"not "}stationary.`),
+      P(`Which conclusion about inflexion follows at $x = ${a}$?`,2,ans.choice(rng,conclusions.find(o=>o.value===category),conclusions.filter(o=>o.value!==category)),
+        changes?`The second derivative changes sign, so there is a point of inflexion. It is ${stationary?"stationary":"non-stationary"} because the first derivative is ${stationary?"zero":"non-zero"}.`:"The second derivative has the same sign on both sides. Its zero alone does not imply a point of inflexion.")
     ]);
   }});
 
   reg({type:"t5-ext-derivative-trends",unknown:"gradient-graph-vertex",representation:"graph",format:"mcq",levels:[2],syllabus:["5.7","5.8"],skills:[s.graph,s.concavity,s.inflect],title:"Read concavity from the turning point of a gradient graph",build({rng}){
-    const a=rng.int(-4,4), sign=rng.sign(), k=rng.int(1,3);
-    const graph={x:[a-3,a+3],y:[-10,10],xStep:1,yStep:2,functions:[{fn:{type:"poly",coeffs:[sign*(a*a-k),-2*a*sign,sign]}}],points:[{x:a,y:-sign*k}],alt:"The graph of the first derivative is a parabola with one marked vertex."};
+    const a=rng.int(-4,4), sign=rng.sign(), k=rng.pick([-2,0,0,2]), y=k===0?0:-sign*k;
+    const graph={x:[a-3,a+3],y:[-12,12],xStep:1,yStep:2,functions:[{fn:{type:"poly",coeffs:[sign*(a*a-k),-2*a*sign,sign]}}],points:[{x:a,y}],alt:"The graph of the first derivative is a parabola with one marked vertex."};
     return q("The diagram shows the graph of $f'$, not the graph of $f$.",{a,sign,k},[
       P("Write down the $x$-coordinate of the marked vertex on this diagram.",1,ans.int(a),`Read the horizontal coordinate $x = ${a}$.`),
-      P("At that same input, what happens on the graph of $f$?",2,classify(rng,"ni"),"The graph of $f'$ changes from rising to falling or from falling to rising, so $f''$ changes sign.",`The vertex is off the horizontal axis: $f'(${a}) = ${-sign*k} \\ne 0$. Thus the inflexion is non-stationary.`)
+      P("At that same input, what happens on the graph of $f$?",2,classify(rng,y===0?"si":"ni"),"The graph of $f'$ changes from rising to falling or from falling to rising, so $f''$ changes sign.",y===0?`The vertex is on the horizontal axis: $f'(${a}) = 0$. Thus the inflexion is stationary.`:`The vertex is off the horizontal axis: $f'(${a}) = ${y} \\ne 0$. Thus the inflexion is non-stationary.`)
     ],{graph});
   }});
 
-  reg({type:"t5-ext-context-rate",unknown:"interpret-cooling-curvature",representation:"words",format:"mcq",levels:[2],syllabus:["5.7"],skills:[s.second,s.interpret],title:"Interpret whether a changing quantity is slowing down",build({rng}){
-    const a=rng.int(1,3), b=6*a+rng.int(3,7), h=rng.int(70,96), at=rng.int(1,3), v=2*a*at-b;
-    return q(`For the first three minutes, the temperature of a mug is modelled by $T(t) = ${poly([a,-b,h],"t")}$, in degrees Celsius, with $t$ in minutes.`,{a,b,h,at},[
-      P(`Find $T'(${at})$.`,2,ans.int(v),`$T'(t) = ${poly([2*a,-b],"t")}$.`,`$T'(${at}) = ${v}$.`),
-      P(`At $t = ${at}$, which interpretation is correct?`,2,ans.choice(rng,{text:"The mug is cooling, and the rate of cooling is falling.",value:"cool-slower"},[
-        {text:"The mug is heating, and the rate of heating is rising.",value:"warm-faster",why:"A negative first derivative means the temperature is falling."},
-        {text:"The mug is cooling, and the rate of cooling is rising.",value:"cool-faster",why:"A positive second derivative makes the negative gradient less negative."}]),
-        `$T'(${at}) < 0$, so the mug cools.`,`$T''(t) = ${2*a} > 0$, so the negative gradient moves towards zero and the cooling slows.`)
+  reg({type:"t5-ext-context-rate",unknown:"interpret-cooling-curvature",representation:"words",format:"mcq",levels:[2],syllabus:["5.7"],skills:[s.second,s.interpret],title:"Interpret whether a temperature changes faster or slower",build({rng}){
+    const a=rng.sign()*rng.int(1,2), b=rng.sign()*(6*Math.abs(a)+rng.int(2,6)), h=rng.int(85,105), at=rng.int(1,2), v=2*a*at+b;
+    const warm=v>0, faster=a*v>0, key=(warm?"warm":"cool")+(faster?"-faster":"-slower");
+    const options=[
+      {text:"The chamber is warming up faster.",value:"warm-faster"},
+      {text:"The chamber is warming up more slowly.",value:"warm-slower"},
+      {text:"The chamber is cooling down faster.",value:"cool-faster"},
+      {text:"The chamber is cooling down more slowly.",value:"cool-slower"}
+    ];
+    return q(`During a three-minute test, the air temperature in a chamber is modelled by $T(t) = ${poly([a,b,h],"t")}$, in degrees Celsius, with $t$ in minutes.`,{a,b,h,at},[
+      P(`Find $T'(${at})$.`,2,ans.int(v),`$T'(t) = ${poly([2*a,b],"t")}$.`,`$T'(${at}) = ${v}$.`),
+      P(`Which statement describes the temperature and how quickly it is changing at $t = ${at}$?`,2,ans.choice(rng,options.find(o=>o.value===key),options.filter(o=>o.value!==key),4),
+        `$T'(${at})$ is ${warm?"positive":"negative"}, so the chamber is ${warm?"warming up":"cooling down"}.`,
+        `$T''(${at})=${2*a}$, so $T'$ is moving ${faster?"away from":"towards"} zero. The magnitude of the rate therefore ${faster?"increases":"decreases"}.`)
     ]);
   }});
 

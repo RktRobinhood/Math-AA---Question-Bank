@@ -84,11 +84,13 @@ const corr=(A,B)=>{const c=(A.length+1)/2;return sum(A.map((x,i)=>(x-c)*(B[i]-c)
 const C=B.slice();[C[u],C[v]]=[C[v],C[u]]; return {a:T.approx(corr(A,B),1e-10),b:T.approx(corr(A,C),1e-10)};
 },
 "t4-scale-chi-decision-changed-level/chi-decision-changed-level/table":(q,T)=>{
-const {a,b,c,u,v,w,n,p}=q.params;const A=[a,b,c],B=[u,v,w],pairs=A.map((x,i)=>x+B[i]);
-T.require(p>.01&&p<.05,"significance decision changes");
-return {a:T.approx(pairs[0]*sum(A)/n,1e-10),b:(A.length-1)};
-},
-"t4-scale-merge-tail-df-cost/merge-tail-df-cost/table":(q,T)=>{
+ const {A,B,n,p}=q.params,rs=[sum(A),sum(B)],total=sum(rs),cs=A.map((x,i)=>x+B[i]);
+ T.require(n===total&&A.length===B.length&&[2,3,4].includes(A.length),"rectangular table with correct sample total");
+ T.require(rs.every(r=>cs.every(c=>r*c/total>=5)),"sufficient expected cell counts");
+ T.require(p!==.01&&p!==.05,"unambiguous significance comparisons");
+ return {a:T.approx(cs[0]*rs[0]/total,1e-10),b:(A.length-1)};
+  },
+  "t4-scale-merge-tail-df-cost/merge-tail-df-cost/table":(q,T)=>{
 const {n,p,d,e,largest}=q.params;const r=[...largest,d,e];const tail=r.pop()+r.pop();r.push(tail);
 T.require(r.every(x=>x>=5),"all expected counts satisfy the stated threshold");
 return {a:tail,b:r.length,c:r.length-1-p};

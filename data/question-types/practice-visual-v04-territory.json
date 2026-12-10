@@ -1,0 +1,72 @@
+{
+  "about": "Visual Practice V04: clipped playable Voronoi cells, reverse quota and feasible placements.",
+  "types": [
+    {
+      "id": "t3-v04-voronoi-territory-rail",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Map territory: allocate the board",
+      "syllabus": [
+        "3.6"
+      ],
+      "skills": [
+        "AI-SL3.6.nearest-site",
+        "AI-SL3.6.draw-or-update",
+        "AI-SL3.6.cell-measure",
+        "AI-SL3.6.locate-site"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-nearest-piece",
+          "asked": "Read nearest distance on a map rail",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-the-two-new-boundaries",
+          "asked": "Locate perpendicular boundaries after insertion",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "measure-which-player-lost-area",
+          "asked": "Distinguish area lost by each original owner",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "place-a-piece-from-a-territory-quota",
+          "asked": "Reverse an area quota to recover a site",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "choose-a-rail-position-with-two-quotas",
+          "asked": "Find a discrete feasible window under two quotas",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

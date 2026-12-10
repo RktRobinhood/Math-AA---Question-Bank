@@ -8,13 +8,26 @@
   const pairs=[[[0,1],2],[[0,2],1],[[1,2],0]];
   const labels=["A","B","C"], letters=["x","y","z"];
   function cuboid() {
-    const V={P:[0,0],B:[8,0],C:[10.8,1.8],D:[2.8,1.8],E:[0,5.4],F:[8,5.4],Q:[10.8,7.2],H:[2.8,7.2]};
-    const edge=(ab,extra={})=>({type:"line",from:V[ab[0]],to:V[ab[1]],...extra});
-    return {alt:"Cuboid with opposite vertices P and Q and edge lengths x, y and z. No cable route is drawn.",shapes:[
+    const V={P:[0,0],B:[8,0],C:[10.8,1.8],D:[2.8,1.8],E:[0,5.4],F:[8,5.4],Q:[10.8,7.2],H:[2.8,7.2],R:[8,3.24]};
+    const line=(from,to,extra={})=>({type:"line",from,to,...extra});
+    const edge=(ab,extra={})=>line(V[ab[0]],V[ab[1]],extra);
+    const pt=(at,label,dir)=>({type:"point",at,label,dir});
+    const text=(at,value)=>({type:"text",at,text:value});
+    // One schematic example: joining the x-wide and y-wide faces. No sample dimensions are supplied.
+    const left=[0.6,-7.2], lowerSeam=[6.6,-7.2], right=[10.6,-7.2];
+    const tl=[0.6,-2.8], upperSeam=[6.6,-2.8], tr=[10.6,-2.8];
+    const seam=[6.6,-4.56];
+    return {alt:"Two views of one surface route. On the cuboid, the cable goes from P to Q across two adjoining faces. Unfolding the faces makes one rectangle, of width x plus y and height z. The cable is its diagonal; the dashed line is the fold between the faces.",shapes:[
+      text([5.4,8.5],"On the cuboid"),
       edge("PB",{label:"x"}),edge("BC",{label:"y"}),edge("PE",{label:"z"}),
       ...["BF","EF","CQ","FQ","QH","EH"].map(ab=>edge(ab)),
       ...["PD","DC","DH"].map(ab=>edge(ab,{dashed:true})),
-      ...["P","Q"].map(label=>({type:"point",at:V[label],label})),
+      edge("PR",{arrow:"mid"}),edge("RQ",{arrow:"mid"}),pt(V.P,"P",[-1,0]),pt(V.Q,"Q",[1,0]),
+      text([5.4,-1.55],"Faces laid flat"),
+      line(left,lowerSeam,{label:"x",side:-1}),line(lowerSeam,right,{label:"y",side:-1}),
+      line(left,tl,{label:"z"}),line(tl,tr),line(tr,right),
+      line(lowerSeam,upperSeam,{dashed:true}),line(left,seam,{arrow:"mid"}),line(seam,tr,{arrow:"mid"}),
+      pt(left,"P",[-1,1]),pt(tr,"Q",[1,1])
     ]};
   }
   E.register({
@@ -40,10 +53,10 @@
       ];
       return {
         graph:cuboid(),params:{dims,plans,mode},
-        stem:"A cable connects opposite vertices "+M("P")+" and "+M("Q")+" of a cuboid. Its edge lengths "+M("x,y,z")+" in centimetres are "+dims.map(N).join(", ")+", respectively. Only the three surface plans in the table are available. Each plan uses two adjoining faces. Unfold those faces to get a rectangle: the two listed widths are placed side by side, and the remaining dimension is its height. The cable becomes the rectangle's diagonal. The cuboid sketch is not to scale.",
+        stem:"A cable connects opposite vertices "+M("P")+" and "+M("Q")+" of a cuboid. Its edge lengths "+M("x,y,z")+" in centimetres are "+dims.map(N).join(", ")+", respectively. The cable stays on the surface. The table gives three plans, each using two faces that share an edge. In the example, the faces of widths $x$ and $y$ are laid flat side by side. In the flat view, the dashed line is the edge where the two faces meet. The cable becomes the diagonal from $P$ to $Q$. Use the table to do the same for each plan.",
         table:{head:["Plan","Widths joined","Height of strip"],rows:plans.map(([[i,j],k],row)=>[labels[row],M(letters[i]+"\\text{ and }"+letters[j]),M(letters[k])])},
         parts:[
-          ...plans.map(([[i,j],k],row)=>P("Find the squared length of the cable under plan "+labels[row]+".",1,ans.int(val[row]),[
+          ...plans.map(([[i,j],k],row)=>P("Find the square of the cable length for plan "+labels[row]+".",1,ans.int(val[row]),[
             "After unfolding, the rectangular strip has width "+N(dims[i]+dims[j])+" and height "+N(dims[k])+".",
             "By Pythagoras, the square of its diagonal is "+M("("+dims[i]+"+"+dims[j]+")^2+"+dims[k]+"^2="+num(val[row]))+"."])),
           P("Which plan or plans are shortest?",2,ans.choice(rng,equalOpts.find(c=>c.value===mask),rng.shuffle(plausible),4),[

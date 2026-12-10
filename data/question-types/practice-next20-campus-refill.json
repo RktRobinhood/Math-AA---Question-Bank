@@ -1,0 +1,66 @@
+{
+  "about": "Original AI station catchments, proportional sampling and proxy bias.",
+  "types": [
+    {
+      "id": "t3-next20-campus-refill",
+      "name": "Campus Refill Survey: who should be sampled?",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl",
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "3.6",
+        "4.1"
+      ],
+      "skills": [
+        "AI-SL3.6.nearest-site",
+        "AI-SL3.6.draw-or-update",
+        "SL4.1.stratified-numbers",
+        "SL4.1.bias-reliability"
+      ],
+      "unknowns": [
+        {
+          "id": "nearest-station",
+          "level": 2,
+          "asked": "Use map distances to choose a site",
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "plan-a-station-sample",
+          "level": 3,
+          "asked": "Calculate a representative sample",
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "replace-a-boundary",
+          "level": 4,
+          "asked": "Reallocate groups and redraw the boundary",
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "audit-water-based-quotas",
+          "level": 5,
+          "asked": "Compare student and water-use quotas",
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

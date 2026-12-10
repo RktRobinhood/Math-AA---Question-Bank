@@ -1,0 +1,78 @@
+{
+  "about": "Original Wave 4 Standard Level Challenges.",
+  "types": [
+    {
+      "id": "t4-cw4-first-success-attribution",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Which method is credited with the first success?",
+      "syllabus": [
+        "4.6",
+        "1.3",
+        "1.8"
+      ],
+      "skills": [
+        "SL4.6.tree",
+        "SL4.6.conditional-diagram",
+        "SL4.6.independent",
+        "SL1.3.sum",
+        "SL1.3.find-n",
+        "SL1.8.sum-to-infinity"
+      ],
+      "unknowns": [
+        {
+          "id": "design-the-first-success-share-under-a-round-cap",
+          "asked": "Calculate first-success attribution and design the order mix or the finite cap",
+          "level": 5,
+          "reps": [
+            "words"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "words"
+        }
+      ]
+    },
+    {
+      "id": "t5-cw4-stationary-boundary-vs-global-max",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "name": "When a stationary point leaves before or after the maximum switches",
+      "syllabus": [
+        "5.6"
+      ],
+      "skills": [
+        "AI-SL5.6.solve-gradient-zero",
+        "AI-SL5.6.classify-from-derivative",
+        "AI-SL5.6.turning-point"
+      ],
+      "unknowns": [
+        {
+          "id": "separate-stationary-boundary-from-global-maximum-switch",
+          "asked": "Compare parameters where a stationary point exits and where the maximum changes",
+          "level": 5,
+          "reps": [
+            "equation"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "equation"
+        }
+      ]
+    }
+  ]
+}

@@ -6,10 +6,10 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 629 |
-| AA HL | 83 | 83 | 0 | 0 | 889 |
-| AI SL | 39 | 39 | 0 | 0 | 464 |
-| AI HL | 78 | 78 | 0 | 0 | 787 |
+| AA SL | 51 | 51 | 0 | 0 | 771 |
+| AA HL | 83 | 83 | 0 | 0 | 971 |
+| AI SL | 39 | 39 | 0 | 0 | 549 |
+| AI HL | 78 | 78 | 0 | 0 | 877 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
 - **Full:** every exam question type the catalogue lists for the subtopic has at least two generators (two unknowns or representations).
@@ -19,73 +19,73 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-629 generators over 357 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+771 generators over 395 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 11): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.10 Indefinite integration, reverse chain and substitution (8 ways, 4 types); 1.6 Simple deductive proof (8 ways, 6 types); 4.10 Regression line of x on y (9 ways, 4 types); 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 3.4 Circle: radians, arcs and sectors (9 ways, 5 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (9 ways, 6 types); 3.6 Pythagorean identity and double angles (9 ways, 6 types).
+**Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 13): 5.6 Differentiating polynomials n in Q, chain, product and quotient rules (9 ways, 4 types); 4.11 Formal conditional probability and independence (10 ways, 4 types); 5.4 Tangents and normals (10 ways, 4 types); 4.7 Discrete random variables (10 ways, 6 types); 4.12 Standardization of normal variables (10 ways, 6 types); 3.7 Circular functions: graphs, composites and transformations (10 ways, 7 types); 5.3 Differentiating polynomials, n in Z (10 ways, 7 types); 5.9 Kinematics problems (11 ways, 3 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4 | 5 | 10 | 11 | 3 | no |
-| 1.2 Arithmetic sequences and series | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 8 | 17 | 19 | 21 | no |
-| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 19 | no |
+| 1.1 Scientific notation | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 14 | 18 | 3 | no |
+| 1.2 Arithmetic sequences and series | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 21 | 21 | no |
+| 1.3 Geometric sequences and series | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 15 | 15 | 19 | no |
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 8 | 12 | 13 | 10 | no |
-| 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | yes | 5 of 5 | 0, 1, 2, 3, 4 | 6 | 10 | 11 | 11 | no |
-| 1.6 Simple deductive proof | yes | no | 3 of 3 | 1, 2, 3, 4 | 6 | 8 | 8 | 14 | no |
-| 1.7 Laws of exponents and logarithms | yes | yes | 7 of 7 | 1, 2, 3, 4, 5 | 8 | 15 | 16 | 32 | no |
+| 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 9 | 17 | 20 | 11 | no |
+| 1.6 Simple deductive proof | yes | no | 3 of 3 | 1, 2, 3, 4, 5 | 7 | 12 | 14 | 14 | no |
+| 1.7 Laws of exponents and logarithms | yes | yes | 7 of 7 | 1, 2, 3, 4, 5 | 9 | 17 | 20 | 32 | no |
 | 1.8 Sum of infinite geometric sequences | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 6 | 12 | 14 | 7 | no |
 | 1.9 Binomial theorem | yes | yes | 2 of 2 | 1, 2, 3, 4 | 7 | 11 | 11 | 16 | no |
-| 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 7 | 12 | 15 | 12 | no |
+| 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 8 | 14 | 19 | 12 | no |
 | 2.2 Functions, notation, domain, range and inverse as reflection | yes | yes | 8 of 8 | 0, 1, 2, 3, 4 | 10 | 13 | 15 | 25 | no |
 | 2.3 Graphs of functions | yes | yes | 7 of 7 | 1, 2, 3, 4 | 10 | 13 | 13 | 23 | no |
 | 2.4 Key features of graphs | yes | yes | 12 of 12 | 0, 1, 2, 3, 4 | 10 | 14 | 15 | 42 | no |
-| 2.5 Composite functions, identity and finding inverse | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 4 | 10 | 12 | 27 | no |
-| 2.6 Quadratic function | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 8 | 15 | 17 | 19 | no |
-| 2.7 Solutions of quadratic equations and inequalities, discriminant and nature of roots | yes | yes | 7 of 7 | 0, 1, 2, 3, 4 | 7 | 12 | 13 | 51 | no |
-| 2.8 Reciprocal and simple rational functions, equations of asymptotes | yes | yes | 6 of 6 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 12 | 15 | no |
-| 2.9 Exponential and logarithmic functions | yes | yes | 5 of 5 | 0, 1, 2, 3, 4 | 7 | 10 | 11 | 15 | no |
-| 2.10 Solving equations graphically and analytically | yes | yes | 7 of 7 | 1, 2, 3, 4 | 7 | 9 | 9 | 33 | no |
+| 2.5 Composite functions, identity and finding inverse | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 5 | 14 | 17 | 27 | no |
+| 2.6 Quadratic function | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 10 | 23 | 27 | 19 | no |
+| 2.7 Solutions of quadratic equations and inequalities, discriminant and nature of roots | yes | yes | 7 of 7 | 0, 1, 2, 3, 4, 5 | 9 | 20 | 23 | 51 | no |
+| 2.8 Reciprocal and simple rational functions, equations of asymptotes | yes | yes | 6 of 6 | 0, 1, 2, 3, 4, 5 | 8 | 17 | 22 | 15 | no |
+| 2.9 Exponential and logarithmic functions | yes | yes | 5 of 5 | 0, 1, 2, 3, 4, 5 | 9 | 21 | 24 | 15 | no |
+| 2.10 Solving equations graphically and analytically | yes | yes | 7 of 7 | 1, 2, 3, 4, 5 | 8 | 13 | 15 | 33 | no |
 | 2.11 Transformations of graphs | yes | yes | 7 of 7 | 0, 1, 2, 3, 4 | 8 | 13 | 14 | 17 | no |
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 4 of 4 | 1, 2, 3, 4, 5 | 7 | 12 | 13 | 20 | no |
-| 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 6 of 6 | 0, 1, 2, 3, 4 | 6 | 12 | 13 | 44 | no |
+| 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 6 of 6 | 0, 1, 2, 3, 4, 5 | 7 | 14 | 16 | 44 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 13 | 15 | 13 | no |
-| 3.4 Circle: radians, arcs and sectors | yes | no | 2 of 3 | 0, 1, 2, 3, 4, 5 | 5 | 9 | 12 | 22 | no |
-| 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 10 | 10 | 19 | no |
-| 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4 | 6 | 9 | 9 | 20 | no |
+| 3.4 Circle: radians, arcs and sectors | yes | no | 2 of 3 | 0, 1, 2, 3, 4, 5 | 6 | 13 | 17 | 22 | no |
+| 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule | yes | yes | 2 of 2 | 1, 2, 3, 4 | 5 | 11 | 11 | 19 | no |
+| 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4, 5 | 7 | 12 | 13 | 20 | no |
 | 3.7 Circular functions: graphs, composites and transformations | yes | yes | 5 of 5 | 1, 2, 3, 4 | 7 | 10 | 10 | 21 | no |
 | 3.8 Solving trigonometric equations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 11 | 11 | 26 | no |
-| 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 11 | 11 | 5 | no |
+| 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 9 | 14 | 15 | 5 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 7 | 13 | 14 | 13 | no |
-| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4 | 6 | 11 | 11 | 22 | no |
-| 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 8 | 8 | 16 | no |
-| 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4 | 7 | 12 | 14 | 20 | no |
-| 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 7 | 11 | 13 | 30 | no |
+| 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 6 | 11 | 12 | 22 | no |
+| 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 5 | 12 | 14 | 16 | no |
+| 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 23 | 20 | no |
+| 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 7 | 11 | 15 | 30 | no |
 | 4.7 Discrete random variables | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 6 | 10 | 11 | 20 | no |
-| 4.8 Binomial distribution | yes | yes | 1 of 1 | 1, 2, 3, 4 | 6 | 16 | 16 | 19 | no |
+| 4.8 Binomial distribution | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 6 | 16 | 17 | 19 | no |
 | 4.9 Normal distribution and calculations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 6 | 11 | 11 | 20 | no |
-| 4.10 Regression line of x on y | yes | yes | 1 of 1 | 1, 2, 3, 4 | 4 | 9 | 9 | 4 | no |
+| 4.10 Regression line of x on y | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 5 | 13 | 14 | 4 | no |
 | 4.11 Formal conditional probability and independence | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 10 | 10 | 34 | no |
 | 4.12 Standardization of normal variables | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 10 | 12 | 14 | no |
-| 5.1 Introduction to calculus | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 11 | 9 | no |
+| 5.1 Introduction to calculus | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 7 | 13 | 17 | 9 | no |
 | 5.2 Increasing and decreasing functions | yes | yes | 2 of 2 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 12 | no |
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 1, 2, 3, 4 | 7 | 10 | 10 | 21 | no |
-| 5.4 Tangents and normals | yes | yes | 5 of 5 | 1, 2, 3, 4 | 4 | 10 | 10 | 23 | no |
+| 5.4 Tangents and normals | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 23 | no |
 | 5.5 Integration introduction, areas between curve and x-axis | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 12 | 13 | 15 | 21 | no |
 | 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4 | 4 | 9 | 9 | 34 | no |
-| 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 14 | 14 | 18 | no |
+| 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 7 | 14 | 15 | 18 | no |
 | 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 8 | 18 | 19 | 35 | no |
 | 5.9 Kinematics problems | yes | yes | 2 of 2 | 1, 2, 3, 4 | 3 | 11 | 11 | 22 | no |
-| 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4 | 4 | 8 | 8 | 26 | no |
+| 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4 | 3 | 15 | 15 | 35 | no |
 
-Generators per level: level 0: 23, level 1: 85, level 2: 173, level 3: 194, level 4: 133, level 5: 22.
+Generators per level: level 0: 23, level 1: 107, level 2: 197, level 3: 224, level 4: 159, level 5: 62.
 
 ## AA HL
 
-889 generators over 461 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+971 generators over 485 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
-**Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 1.13 Modulus-argument and Euler forms of complex numbers (5 ways, 1 type); 4.13 Bayes' theorem (5 ways, 2 types); 1.15 Proof by induction, by contradiction and by counterexample (6 ways, 2 types); 1.16 Systems of linear equations in up to three unknowns (6 ways, 2 types); 3.16 The vector product (6 ways, 2 types); 3.11 Relationships between trigonometric functions and the symmetry of their graphs (6 ways, 3 types); 3.15 Coincident, parallel, intersecting and skew lines (6 ways, 3 types); 3.17 Vector and Cartesian equations of a plane (6 ways, 3 types).
+**Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 10): 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers (7 ways, 2 types); 1.11 Partial fractions (7 ways, 3 types); 2.13 Rational functions with a quadratic numerator or denominator (7 ways, 3 types); 3.13 The scalar product and the angle between vectors (7 ways, 3 types); 5.15 Further standard derivatives and integrals (7 ways, 3 types); 2.14 Odd and even functions, inverses with a restricted domain, self-inverse functions (7 ways, 5 types); 2.15 Solving inequalities g(x) ≥ f(x) graphically and analytically (7 ways, 5 types); 1.12 Complex numbers in Cartesian form and the complex plane (8 ways, 2 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -98,14 +98,14 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 1.7 Laws of exponents and logarithms | yes | yes | 7 of 7 | 1, 2, 3, 4, 5 | 8 | 15 | 16 | 40 | no |
 | 1.8 Sum of infinite geometric sequences | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 6 | 12 | 14 | 10 | no |
 | 1.9 Binomial theorem | yes | yes | 2 of 2 | 1, 2, 3, 4 | 7 | 11 | 11 | 17 | no |
-| 1.10 Counting principles and the binomial theorem for rational indices | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 7 | 7 | 28 | no |
-| 1.11 Partial fractions | yes | no | 0 of 0 | 0, 1, 2, 3, 4 | 3 | 7 | 8 | 11 | no |
-| 1.12 Complex numbers in Cartesian form and the complex plane | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 8 | 8 | 29 | no |
-| 1.13 Modulus-argument and Euler forms of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4 | 1 | 5 | 5 | 18 | no |
-| 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 7 | 8 | 24 | no |
-| 1.15 Proof by induction, by contradiction and by counterexample | yes | no | 0 of 0 | 1, 2, 3, 5 | 2 | 6 | 7 | 24 | no |
-| 1.16 Systems of linear equations in up to three unknowns | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 6 | 6 | 8 | no |
-| 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 7 | 12 | 15 | 9 | no |
+| 1.10 Counting principles and the binomial theorem for rational indices | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 11 | 12 | 28 | no |
+| 1.11 Partial fractions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 3 | 7 | 9 | 11 | no |
+| 1.12 Complex numbers in Cartesian form and the complex plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 8 | 9 | 29 | no |
+| 1.13 Modulus-argument and Euler forms of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 9 | 10 | 18 | no |
+| 1.14 Conjugate roots, De Moivre's theorem, powers and roots of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 7 | 9 | 24 | no |
+| 1.15 Proof by induction, by contradiction and by counterexample | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 11 | 24 | no |
+| 1.16 Systems of linear equations in up to three unknowns | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 11 | 8 | no |
+| 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 8 | 14 | 18 | 9 | no |
 | 2.2 Functions, notation, domain, range and inverse as reflection | yes | yes | 8 of 8 | 0, 1, 2, 3, 4 | 10 | 13 | 15 | 34 | no |
 | 2.3 Graphs of functions | yes | yes | 7 of 7 | 1, 2, 3, 4 | 10 | 13 | 13 | 29 | no |
 | 2.4 Key features of graphs | yes | yes | 12 of 12 | 0, 1, 2, 3, 4 | 10 | 14 | 15 | 47 | no |
@@ -115,10 +115,10 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 2.8 Reciprocal and simple rational functions, equations of asymptotes | yes | yes | 6 of 6 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 12 | 12 | no |
 | 2.9 Exponential and logarithmic functions | yes | yes | 5 of 5 | 0, 1, 2, 3, 4 | 7 | 10 | 11 | 9 | no |
 | 2.10 Solving equations graphically and analytically | yes | yes | 7 of 7 | 1, 2, 3, 4 | 7 | 9 | 9 | 39 | no |
-| 2.11 Transformations of graphs | yes | yes | 7 of 7 | 0, 1, 2, 3, 4 | 8 | 13 | 14 | 18 | no |
+| 2.11 Transformations of graphs | yes | yes | 7 of 7 | 0, 1, 2, 3, 4, 5 | 8 | 13 | 15 | 18 | no |
 | 2.12 Polynomial functions: factor and remainder theorems, sum and product of roots | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 9 | 10 | 33 | no |
 | 2.13 Rational functions with a quadratic numerator or denominator | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 7 | 8 | 11 | no |
-| 2.14 Odd and even functions, inverses with a restricted domain, self-inverse functions | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 15 | no |
+| 2.14 Odd and even functions, inverses with a restricted domain, self-inverse functions | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 7 | 8 | 15 | no |
 | 2.15 Solving inequalities g(x) ≥ f(x) graphically and analytically | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 9 | no |
 | 2.16 Graphs of |f(x)|, f(|x|), 1/f(x), f(ax + b) and [f(x)]²; modulus equations and inequalities | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 9 | 9 | 10 | no |
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 4 of 4 | 1, 2, 3, 4, 5 | 7 | 12 | 13 | 19 | no |
@@ -129,36 +129,36 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4 | 6 | 9 | 9 | 35 | no |
 | 3.7 Circular functions: graphs, composites and transformations | yes | yes | 5 of 5 | 1, 2, 3, 4 | 7 | 10 | 10 | 20 | no |
 | 3.8 Solving trigonometric equations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 8 | 11 | 11 | 32 | no |
-| 3.9 Reciprocal trigonometric ratios, Pythagorean identities and inverse trigonometric functions | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 8 | 8 | 24 | no |
+| 3.9 Reciprocal trigonometric ratios, Pythagorean identities and inverse trigonometric functions | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 8 | 10 | 24 | no |
 | 3.10 Compound angle identities | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 8 | 8 | 8 | no |
-| 3.11 Relationships between trigonometric functions and the symmetry of their graphs | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 6 | 7 | 4 | no |
-| 3.12 Vectors: concepts, components and algebra | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 7 | 7 | 20 | no |
+| 3.11 Relationships between trigonometric functions and the symmetry of their graphs | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 13 | 4 | no |
+| 3.12 Vectors: concepts, components and algebra | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 11 | 12 | 20 | no |
 | 3.13 The scalar product and the angle between vectors | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 7 | 8 | 24 | no |
 | 3.14 Vector equation of a line in two and three dimensions | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 8 | 8 | 20 | no |
-| 3.15 Coincident, parallel, intersecting and skew lines | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 6 | 6 | 11 | no |
-| 3.16 The vector product | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 6 | 6 | 19 | no |
-| 3.17 Vector and Cartesian equations of a plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 6 | 7 | 16 | no |
+| 3.15 Coincident, parallel, intersecting and skew lines | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 11 | no |
+| 3.16 The vector product | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 12 | 19 | no |
+| 3.17 Vector and Cartesian equations of a plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 13 | 16 | no |
 | 3.18 Intersections and angles between lines and planes | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 13 | 14 | 17 | no |
-| 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 11 | 11 | 2 | no |
+| 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 9 | 14 | 15 | 2 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 7 | no |
 | 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4 | 6 | 11 | 11 | 17 | no |
 | 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 8 | 8 | 13 | no |
-| 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4 | 7 | 12 | 14 | 12 | no |
+| 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 23 | 12 | no |
 | 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 7 | 11 | 12 | 29 | no |
-| 4.7 Discrete random variables | yes | yes | 2 of 2 | 1, 2, 3, 4 | 6 | 10 | 10 | 12 | no |
+| 4.7 Discrete random variables | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 7 | 13 | 14 | 12 | no |
 | 4.8 Binomial distribution | yes | yes | 1 of 1 | 1, 2, 3, 4 | 6 | 16 | 16 | 19 | no |
 | 4.9 Normal distribution and calculations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 6 | 11 | 11 | 18 | no |
 | 4.10 Regression line of x on y | yes | yes | 1 of 1 | 1, 2, 3, 4 | 4 | 9 | 9 | 5 | no |
 | 4.11 Formal conditional probability and independence | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 10 | 10 | 29 | no |
 | 4.12 Standardization of normal variables | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 6 | 10 | 12 | 12 | no |
-| 4.13 Bayes' theorem | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 5 | 6 | 4 | no |
+| 4.13 Bayes' theorem | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 9 | 11 | 4 | no |
 | 4.14 Discrete and continuous random variables: pdfs, mean, variance, median and mode | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 10 | 12 | 23 | no |
 | 5.1 Introduction to calculus | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 11 | 9 | no |
 | 5.2 Increasing and decreasing functions | yes | yes | 2 of 2 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 8 | no |
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 1, 2, 3, 4 | 7 | 10 | 10 | 14 | no |
 | 5.4 Tangents and normals | yes | yes | 5 of 5 | 1, 2, 3, 4 | 4 | 10 | 10 | 24 | no |
 | 5.5 Integration introduction, areas between curve and x-axis | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 12 | 13 | 15 | 19 | no |
-| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4 | 4 | 9 | 9 | 55 | no |
+| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 4 | 9 | 10 | 55 | no |
 | 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 14 | 14 | 25 | no |
 | 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 8 | 18 | 19 | 40 | no |
 | 5.9 Kinematics problems | yes | yes | 2 of 2 | 1, 2, 3, 4 | 3 | 11 | 11 | 18 | no |
@@ -171,16 +171,16 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.16 Integration by substitution and by parts | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 11 | 12 | no |
 | 5.17 Areas against the y-axis and volumes of revolution | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 9 | 10 | 17 | no |
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 14 | 15 | 27 | no |
-| 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 9 | 9 | 17 | no |
+| 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 17 | no |
 
-Generators per level: level 0: 24, level 1: 123, level 2: 246, level 3: 290, level 4: 177, level 5: 33.
+Generators per level: level 0: 24, level 1: 134, level 2: 260, level 3: 305, level 4: 193, level 5: 59.
 
 ## AI SL
 
-464 generators over 297 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
+549 generators over 322 question types are offered in AI SL. 39 of 39 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **39 of 39** subtopics; full tier for 13.
 
-**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 11): 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types); 5.4 Tangents and normals (8 ways, 4 types); 3.5 Equations of perpendicular bisectors (8 ways, 5 types); 3.6 Voronoi diagrams (9 ways, 4 types); 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams (9 ways, 5 types); 5.6 Stationary points: local maxima and minima (9 ways, 5 types); 5.1 Introduction to calculus (9 ways, 6 types); 5.3 Differentiating polynomials, n in Z (9 ways, 7 types).
+**Thinnest subtopics** (fewest ways of asking among the 39 with generated questions; the middle one has 12): 1.1 Scientific notation (10 ways, 5 types); 1.5 Laws of exponents with integer exponents and introduction to logarithms (10 ways, 6 types); 1.6 Approximation, bounds, percentage error and estimation (10 ways, 6 types); 1.7 Amortization and annuities using technology (10 ways, 6 types); 4.7 Discrete random variables (10 ways, 6 types); 1.8 Solving linear systems and polynomial equations with technology (10 ways, 7 types); 3.2 2D and 3D trigonometry, sine rule, cosine rule and area (11 ways, 6 types); 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR (11 ways, 6 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -190,48 +190,48 @@ Release minimum reached for **39 of 39** subtopics; full tier for 13.
 | 1.4 Financial applications of geometric sequences and series | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 12 | 12 | 11 | no |
 | 1.5 Laws of exponents with integer exponents and introduction to logarithms | yes | no | 1 of 5 | 0, 1, 2, 3, 4 | 6 | 10 | 11 | 9 | no |
 | 1.6 Approximation, bounds, percentage error and estimation | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 10 | 10 | 33 | no |
-| 1.7 Amortization and annuities using technology | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 10 | 11 | 19 | no |
+| 1.7 Amortization and annuities using technology | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 10 | 12 | 19 | no |
 | 1.8 Solving linear systems and polynomial equations with technology | yes | no | 0 of 0 | 1, 2, 3, 4 | 7 | 10 | 10 | 17 | no |
 | 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 7 | 12 | 15 | 24 | no |
 | 2.2 Functions, notation, domain, range and inverse as reflection | yes | no | 4 of 8 | 0, 1, 2, 3, 4 | 9 | 11 | 13 | 25 | no |
 | 2.3 Graphs of functions | yes | no | 4 of 7 | 1, 2, 3, 4 | 9 | 11 | 11 | 11 | no |
-| 2.4 Key features of graphs | yes | no | 8 of 12 | 0, 1, 2, 3, 4 | 10 | 12 | 13 | 54 | no |
-| 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 19 | 61 | no |
+| 2.4 Key features of graphs | yes | no | 8 of 12 | 0, 1, 2, 3, 4, 5 | 10 | 12 | 15 | 54 | no |
+| 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 20 | 61 | no |
 | 2.6 The modelling process: choose, fit, test and use a model | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 12 | 15 | 16 | 36 | no |
-| 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 7 | 12 | 14 | 42 | no |
-| 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 45 | no |
+| 3.1 3D space, volume, angles, distance and midpoints | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 9 | 15 | 18 | 42 | no |
+| 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 4 of 6 | 0, 1, 2, 3, 4, 5 | 6 | 11 | 14 | 45 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 12 | 14 | 16 | no |
-| 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 10 | 11 | 21 | no |
-| 3.5 Equations of perpendicular bisectors | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 8 | 8 | 17 | no |
-| 3.6 Voronoi diagrams | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 9 | 9 | 16 | no |
-| 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 11 | 11 | 9 | no |
+| 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 14 | 17 | 21 | no |
+| 3.5 Equations of perpendicular bisectors | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 12 | 13 | 17 | no |
+| 3.6 Voronoi diagrams | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 16 | 18 | 16 | no |
+| 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 9 | 14 | 15 | 9 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 19 | no |
 | 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 6 | 11 | 12 | 24 | no |
-| 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 8 | 8 | 12 | no |
-| 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4 | 7 | 12 | 14 | 17 | no |
-| 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 5 | 9 | 11 | 32 | no |
+| 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 12 | no |
+| 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 23 | 17 | no |
+| 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 6 | 13 | 16 | 32 | no |
 | 4.7 Discrete random variables | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 6 | 10 | 11 | 13 | no |
 | 4.8 Binomial distribution | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 21 | no |
-| 4.9 Normal distribution and calculations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 6 | 11 | 11 | 21 | no |
+| 4.9 Normal distribution and calculations | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 7 | 14 | 15 | 21 | no |
 | 4.10 Spearman's rank correlation coefficient | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 10 | 12 | 13 | 11 | no |
-| 4.11 Hypothesis testing: χ² tests and the t-test | yes | no | 0 of 0 | 1, 2, 3, 4 | 8 | 11 | 11 | 35 | no |
-| 5.1 Introduction to calculus | yes | no | 1 of 2 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 11 | 3 | no |
+| 4.11 Hypothesis testing: χ² tests and the t-test | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 35 | no |
+| 5.1 Introduction to calculus | yes | no | 1 of 2 | 0, 1, 2, 3, 4, 5 | 7 | 13 | 17 | 3 | no |
 | 5.2 Increasing and decreasing functions | yes | no | 1 of 2 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 11 | no |
-| 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 7 | 9 | 10 | 37 | no |
-| 5.4 Tangents and normals | yes | no | 3 of 5 | 1, 2, 3, 4, 5 | 4 | 8 | 9 | 13 | no |
+| 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 1, 2, 3, 4, 5 | 8 | 13 | 15 | 37 | no |
+| 5.4 Tangents and normals | yes | no | 3 of 5 | 1, 2, 3, 4, 5 | 5 | 12 | 14 | 13 | no |
 | 5.5 Integration introduction, areas between curve and x-axis | yes | no | 1 of 3 | 0, 1, 2, 3, 4, 5 | 11 | 12 | 14 | 28 | no |
-| 5.6 Stationary points: local maxima and minima | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 9 | 9 | 6 | no |
+| 5.6 Stationary points: local maxima and minima | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 11 | 13 | 6 | no |
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 22 | no |
-| 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 15 | no |
+| 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 14 | 16 | 15 | no |
 
-Generators per level: level 0: 16, level 1: 77, level 2: 125, level 3: 105, level 4: 120, level 5: 22.
+Generators per level: level 0: 16, level 1: 88, level 2: 140, level 3: 121, level 4: 137, level 5: 48.
 
 ## AI HL
 
-787 generators over 480 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
+877 generators over 505 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **78 of 78** subtopics; full tier for 15.
 
-**Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 9): 5.9 Further differentiation: standard derivatives, chain, product and quotient rules, related rates (5 ways, 3 types); 5.16 Euler's method for single and coupled first-order equations (5 ways, 3 types); 3.7 Radian measure (6 ways, 2 types); 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations (6 ways, 2 types); 3.13 Scalar and vector products (6 ways, 2 types); 5.12 Areas against either axis and volumes of revolution (6 ways, 3 types); 5.15 Slope fields (6 ways, 3 types); 5.17 Phase portraits for coupled linear differential equations (6 ways, 3 types).
+**Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 10): 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations (6 ways, 2 types); 5.13 Kinematics problems (7 ways, 3 types); 1.15 Eigenvalues, eigenvectors and diagonalisation of 2 × 2 matrices (7 ways, 4 types); 3.11 Vector equation of a line (7 ways, 4 types); 4.14 Linear combinations of random variables and unbiased estimates (7 ways, 4 types); 5.14 Setting up differential equations and separating variables (7 ways, 4 types); 5.18 Second-order differential equations by Euler's method (7 ways, 5 types); 4.4 Pearson's, scatter diagrams and equation of y on x (8 ways, 4 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -249,13 +249,13 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 1.12 Complex numbers in Cartesian form | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 9 | 9 | 12 | no |
 | 1.13 Polar and exponential forms of complex numbers | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 8 | 8 | 18 | no |
 | 1.14 Matrices: algebra, determinants, inverses and linear systems | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 10 | 10 | 13 | no |
-| 1.15 Eigenvalues, eigenvectors and diagonalisation of 2 × 2 matrices | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 24 | no |
+| 1.15 Eigenvalues, eigenvectors and diagonalisation of 2 × 2 matrices | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 7 | 8 | 24 | no |
 | 2.1 Equations of straight lines, parallel and perpendicular | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 7 | 12 | 15 | 20 | no |
 | 2.2 Functions, notation, domain, range and inverse as reflection | yes | no | 5 of 8 | 0, 1, 2, 3, 4 | 9 | 11 | 13 | 13 | no |
 | 2.3 Graphs of functions | yes | no | 5 of 7 | 1, 2, 3, 4 | 9 | 11 | 11 | 18 | no |
 | 2.4 Key features of graphs | yes | no | 8 of 12 | 0, 1, 2, 3, 4 | 10 | 12 | 13 | 54 | no |
 | 2.5 Modelling with linear, quadratic, exponential, power, cubic and sinusoidal functions | yes | no | 0 of 0 | 0, 1, 2, 3, 4, 5 | 13 | 16 | 19 | 45 | no |
-| 2.6 The modelling process: choose, fit, test and use a model | yes | no | 0 of 0 | 1, 2, 3, 4 | 12 | 14 | 14 | 43 | no |
+| 2.6 The modelling process: choose, fit, test and use a model | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 12 | 14 | 15 | 43 | no |
 | 2.7 Composite and inverse functions in context | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 9 | 9 | 11 | no |
 | 2.8 Transformations of graphs (aa-sl 2.11) | yes | no | 2 of 7 | 0, 1, 2, 3, 4 | 5 | 9 | 10 | 12 | no |
 | 2.9 Further models: half-life, logarithmic, sinusoidal, logistic and piecewise | yes | no | 0 of 0 | 1, 2, 3, 4 | 7 | 11 | 11 | 16 | no |
@@ -265,36 +265,36 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 8 | 12 | 14 | 13 | no |
 | 3.4 Arc length and sector area in degrees | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 2 | 10 | 11 | 12 | no |
 | 3.5 Equations of perpendicular bisectors | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 8 | 8 | 12 | no |
-| 3.6 Voronoi diagrams | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 9 | 9 | 13 | no |
-| 3.7 Radian measure | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 6 | 6 | 4 | no |
+| 3.6 Voronoi diagrams | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 12 | 13 | 13 | no |
+| 3.7 Radian measure | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 12 | 4 | no |
 | 3.8 The unit circle, the Pythagorean identity, the ambiguous case and graphical trigonometric equations | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 6 | 6 | 9 | no |
-| 3.9 Matrix transformations of the plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 11 | 12 | 14 | no |
-| 3.10 Vectors and scalars: representation and components | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 7 | 7 | 10 | no |
+| 3.9 Matrix transformations of the plane | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 11 | 13 | 14 | no |
+| 3.10 Vectors and scalars: representation and components | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 11 | 12 | 10 | no |
 | 3.11 Vector equation of a line | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 8 | no |
-| 3.12 Vector kinematics | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 9 | 9 | 21 | no |
-| 3.13 Scalar and vector products | yes | no | 0 of 0 | 1, 2, 3, 4 | 2 | 6 | 6 | 18 | no |
-| 3.14 Graph theory: vertices, edges, degree and types of graph | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 6 | no |
+| 3.12 Vector kinematics | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 7 | 10 | 11 | 21 | no |
+| 3.13 Scalar and vector products | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 10 | 12 | 18 | no |
+| 3.14 Graph theory: vertices, edges, degree and types of graph | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 11 | 12 | 6 | no |
 | 3.15 Adjacency matrices, walks and transition matrices for graphs | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 8 | 9 | 14 | no |
 | 3.16 Graph algorithms: Eulerian and Hamiltonian routes, spanning trees, Chinese postman and travelling salesman | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 13 | 14 | 19 | no |
-| 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4 | 8 | 11 | 11 | 10 | no |
+| 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 9 | 14 | 15 | 10 | no |
 | 4.2 Histograms, cumulative frequency graphs and box plots | yes | yes | 3 of 3 | 1, 2, 3, 4 | 7 | 13 | 13 | 8 | no |
 | 4.3 Mean, median, mode, grouped mean, standard deviation, quartiles and IQR | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 6 | 11 | 12 | 16 | no |
 | 4.4 Pearson's, scatter diagrams and equation of y on x | yes | yes | 2 of 2 | 1, 2, 3, 4 | 4 | 8 | 8 | 18 | no |
-| 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4 | 7 | 12 | 14 | 13 | no |
+| 4.5 Probability concepts and expected numbers | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 9 | 19 | 23 | 13 | no |
 | 4.6 Combined, mutually exclusive, conditional, independence and probability diagrams | yes | no | 3 of 4 | 1, 2, 3, 4, 5 | 5 | 9 | 10 | 28 | no |
 | 4.7 Discrete random variables | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 6 | 10 | 11 | 11 | no |
 | 4.8 Binomial distribution | yes | yes | 1 of 1 | 1, 2, 3, 4 | 5 | 12 | 12 | 23 | no |
-| 4.9 Normal distribution and calculations | yes | yes | 3 of 3 | 1, 2, 3, 4 | 6 | 11 | 11 | 21 | no |
+| 4.9 Normal distribution and calculations | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 7 | 14 | 15 | 21 | no |
 | 4.10 Spearman's rank correlation coefficient | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 10 | 12 | 13 | 8 | no |
-| 4.11 Hypothesis testing: χ² tests and the t-test | yes | no | 0 of 0 | 1, 2, 3, 4 | 8 | 11 | 11 | 28 | no |
-| 4.12 Designing data collection; reliability and validity | yes | no | 0 of 0 | 1, 2, 3, 4 | 7 | 8 | 8 | 9 | no |
+| 4.11 Hypothesis testing: χ² tests and the t-test | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 28 | no |
+| 4.12 Designing data collection; reliability and validity | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 7 | 8 | 9 | 9 | no |
 | 4.13 Non-linear regression and the coefficient of determination | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 8 | 8 | 15 | no |
-| 4.14 Linear combinations of random variables and unbiased estimates | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 18 | no |
+| 4.14 Linear combinations of random variables and unbiased estimates | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 7 | 8 | 18 | no |
 | 4.15 Combining normal variables and the central limit theorem | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 6 | 9 | 10 | 15 | no |
 | 4.16 Confidence intervals for a mean | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 9 | 9 | 4 | no |
-| 4.17 The Poisson distribution | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 9 | 9 | 16 | no |
+| 4.17 The Poisson distribution | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 7 | 11 | 12 | 16 | no |
 | 4.18 Critical regions, tests for a mean, a proportion or a correlation, and type I and II errors | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 7 | 12 | 15 | 30 | no |
-| 4.19 Transition matrices and Markov chains | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 8 | 9 | 18 | no |
+| 4.19 Transition matrices and Markov chains | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 8 | 10 | 18 | no |
 | 5.1 Introduction to calculus | yes | no | 1 of 2 | 0, 1, 2, 3, 4, 5 | 6 | 9 | 11 | 5 | no |
 | 5.2 Increasing and decreasing functions | yes | no | 1 of 2 | 0, 1, 2, 3, 4 | 6 | 11 | 12 | 7 | no |
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 1, 2, 3, 4 | 7 | 9 | 9 | 21 | no |
@@ -303,18 +303,18 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 5.6 Stationary points: local maxima and minima | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 9 | 9 | 8 | no |
 | 5.7 Optimisation in context | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 9 | 13 | 14 | 17 | no |
 | 5.8 Approximating areas with the trapezoidal rule | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 10 | no |
-| 5.9 Further differentiation: standard derivatives, chain, product and quotient rules, related rates | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 5 | 5 | 37 | no |
+| 5.9 Further differentiation: standard derivatives, chain, product and quotient rules, related rates | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 9 | 10 | 37 | no |
 | 5.10 The second derivative and the second derivative test | yes | no | 0 of 0 | 1, 2, 3, 4 | 6 | 8 | 8 | 10 | no |
-| 5.11 Further integration: standard integrals, inspection and substitution | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 6 | 6 | 15 | no |
-| 5.12 Areas against either axis and volumes of revolution | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 6 | 7 | 18 | no |
+| 5.11 Further integration: standard integrals, inspection and substitution | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 5 | 10 | 12 | 15 | no |
+| 5.12 Areas against either axis and volumes of revolution | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 12 | 18 | no |
 | 5.13 Kinematics problems (aa-sl 5.9) | yes | yes | 2 of 2 | 1, 2, 3, 4 | 3 | 7 | 7 | 8 | no |
 | 5.14 Setting up differential equations and separating variables | yes | no | 0 of 0 | 1, 2, 3, 4 | 4 | 7 | 7 | 21 | no |
-| 5.15 Slope fields | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 6 | 6 | 9 | no |
-| 5.16 Euler's method for single and coupled first-order equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 3 | 5 | 6 | 14 | no |
-| 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4 | 3 | 6 | 6 | 18 | no |
+| 5.15 Slope fields | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 13 | 9 | no |
+| 5.16 Euler's method for single and coupled first-order equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 9 | 11 | 14 | no |
+| 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 4 | 10 | 11 | 18 | no |
 | 5.18 Second-order differential equations by Euler's method | yes | no | 0 of 0 | 1, 2, 3, 4 | 5 | 7 | 7 | 9 | no |
 
-Generators per level: level 0: 17, level 1: 127, level 2: 221, level 3: 184, level 4: 213, level 5: 29.
+Generators per level: level 0: 17, level 1: 138, level 2: 236, level 3: 201, level 4: 231, level 5: 58.
 
 ## Bank parts not assigned to a question type
 

@@ -45,17 +45,28 @@
     } });
   reg({ ...CT, unknown: "together", levels: [3], skills: ["AHL1.10.restricted-arrangements", "AHL1.10.permutations"], title: "People in a row: together, apart, at the ends",
     build({ rng }) {
-      const n = rng.int(5, 7), [A, B] = two(rng), all = fact(n), tog = 2 * fact(n - 1), ends = 2 * fact(n - 2);
-      return { params: { n },
-        stem: `$${n}$ friends, including ${A} and ${B}, stand in a row for a photograph.`,
+      const n = rng.int(5, 8), [A, B] = two(rng), all = fact(n), together = 2 * fact(n - 1);
+      const orderedBlock=rng.bool(), endCase=rng.pick(["either","fixed","inside"]);
+      const selectedBlock=(orderedBlock?1:2)*fact(n-1);
+      const endPositions=endCase==="either"?2:endCase==="fixed"?1:n-2;
+      const endTotal=endPositions*fact(n-2);
+      const endPrompt=endCase==="either"?`${A} and ${B} stand at opposite ends of the row`:
+        endCase==="fixed"?`${A} stands at the left end and ${B} at the right end`:`${A} stands at the left end and ${B} does not stand at either end`;
+      const endReason=endCase==="either"?`The two friends can take opposite ends in $2$ ways.`:
+        endCase==="fixed"?`Both end positions are fixed.`:`With ${A} at the left end, ${B} has $${n-2}$ interior places to choose from.`;
+      return { params: { n, orderedBlock, endCase },
+        stem: `$${n}$ friends, including ${A} and ${B}, stand in a row for a photograph. Treat each part as a separate question about the original group.`,
         parts: [
           P("Find the number of different orders in which they can stand.", 1, ans.int(all), [`$${n}! = ${num(all)}$`]),
-          P(`Find the number of orders in which ${A} and ${B} stand next to each other.`, 2, ans.int(tog, { misconceptions: [{ value: fact(n - 1), text: "The two friends can also swap places inside their block." }] }), [
-            `Treat ${A} and ${B} as one block. There are then $${n - 1}$ objects to arrange: $${n - 1}! = ${fact(n - 1)}$ ways.`, `The two can swap places inside the block: $2 \\times ${fact(n - 1)} = ${num(tog)}$`]),
-          P(`Find the number of orders in which ${A} and ${B} do not stand next to each other.`, 2, ans.int(all - tog, { misconceptions: [{ value: all - 2, text: "Subtract every order in which the two are together, not just the two people." }] }), [
-            `Subtract the orders in which they are together from all the orders.`, `$${num(all)} - ${num(tog)} = ${num(all - tog)}$`]),
-          P(`Find the number of orders in which ${A} and ${B} stand at the two ends of the row.`, 2, ans.int(ends), [
-            `${A} and ${B} can take the two ends in $2$ ways.`, `The other $${n - 2}$ friends fill the middle places in $${n - 2}! = ${fact(n - 2)}$ ways.`, `$2 \\times ${fact(n - 2)} = ${ends}$`])] };
+          P(`Find the number of orders in which ${A} and ${B} stand next to each other${orderedBlock?", with "+A+" immediately to the left of "+B:""}.`, 2, ans.int(selectedBlock), [
+            `Treat ${A} and ${B} as one block. There are $${n-1}$ objects to arrange, giving $${n-1}!$ orders.`,
+            `The two friends ${orderedBlock?"must stay in the stated order":"can swap places"} inside the block. The count is $${orderedBlock?"":"2 \\times "}${n-1}! = ${num(selectedBlock)}$.`]),
+          P(`Find the number of orders in which ${A} and ${B} do not stand next to each other.`, 2, ans.int(all-together), [
+            `Subtract every order in which the two are together, including both orders within their block.`,
+            `$${num(all)} - ${num(together)} = ${num(all-together)}$.`]),
+          P(`Find the number of orders in which ${endPrompt}.`, 2, ans.int(endTotal), [
+            endReason,`The other $${n-2}$ friends fill the remaining places in $${n-2}!$ orders.`,
+            `$${endPositions} \\times ${n-2}! = ${num(endTotal)}$.`])] };
     } });
   reg({ ...CT, unknown: "committee-at-least-one", levels: [4], calculator: true, skills: ["AHL1.10.combinations", "AHL1.10.restricted-arrangements", "AHL1.10.probability-by-counting"], title: "Committees: exactly, at least one, and a probability",
     build({ rng }) {
@@ -815,21 +826,26 @@
         P("Find the value of $q$.", 1, ans.int(mm), [`The oblique asymptote is $y = ${lin(a, mm)}$, so $q = ${mm}$.`]),
         P("Find the $y$-intercept of the graph of $f$.", 1, ansQ(y0), [`Substitute $x = 0$: $f(0) = ${cs[2]} \\div ${paren(-h)} = ${rat.tex(y0)}$`])] };
     } });
-  reg({ ...RQ, unknown: "linear-over-quadratic-graph", representation: "graph", format: "graph-pick", levels: [2], skills: ["AHL2.13.sketch-rational", "AHL2.13.horizontal-asymptote", "AHL2.13.vertical-asymptotes"], title: "Pick the graph of a linear over a quadratic function",
+  reg({ ...RQ, unknown: "linear-over-quadratic-graph", representation: "graph", format: "graph-pick", levels: [2], skills: ["AHL2.13.sketch-rational", "AHL2.13.horizontal-asymptote", "AHL2.13.vertical-asymptotes"], title: "Pick the graph of a rational function with two vertical asymptotes",
     build({ rng }) {
       let p, q, r, right, wrongs;
-      const gr = (k, r2, p2, q2, why) => ({ value: [k, r2, p2, q2], why, graph: win([-6, 6], [-6, 6], { functions: [{ fn: { type: "rational", num: r2 === null ? [k] : [-k * r2, k], den: [p2 * q2, -(p2 + q2), 1] } }], asymptotes: [{ x: p2 }, { x: q2 }], alt: "The graph of a rational function with two vertical asymptotes" }) });
+      const shift = rng.int(-3, 3);
+      const gr = (k, r2, p2, q2, why) => ({ value: [k, r2, p2, q2], why, graph: win([-6, 6], [-6, 6], { functions: [{ fn: { type: "rational", num: [shift * p2 * q2 + (r2 === null ? k : -k * r2), k * (r2 !== null) - shift * (p2 + q2), shift], den: [p2 * q2, -(p2 + q2), 1] } }], asymptotes: [{ x: p2 }, { x: q2 }, { y: shift }], alt: "The graph of a rational function with two vertical asymptotes" }) });
       const k = rng.pick([2, 3, -2, -3]);
       do {
         p = rng.int(-4, 2); q = p + rng.int(2, 4); r = rng.int(-5, 5); right = gr(k, r, p, q);
-        wrongs = G.pickDistinct(right.graph, [gr(-k, r, p, q, "The curve is reflected in the $x$-axis: check the sign of $f(x)$ for large positive $x$."), gr(k, -r, -q, -p, "The asymptotes and the zero have the wrong signs."),
-          gr(k, p + q - r, p, q, "The graph crosses the $x$-axis at the wrong place: the zero comes from the numerator."), gr(k, null, p, q, "This graph never crosses the $x$-axis, but the numerator is zero for one value of $x$."), gr(-k, -r, -q, -p)], 3);
+        wrongs = G.pickDistinct(right.graph, [gr(-k, r, p, q, "The curve is reflected across the horizontal asymptote: check which side the right branch approaches from."), gr(k, -r, -q, -p, "Check the locations of the vertical asymptotes and where the curve crosses its horizontal asymptote."),
+          gr(k, p + q - r, p, q, "The curve crosses its horizontal asymptote at the wrong input."), gr(k, null, p, q, "This curve never crosses its horizontal asymptote, but the difference from that asymptote is zero at one input."), gr(-k, -r, -q, -p)], 3);
       } while (r === p || r === q || q > 4 || wrongs.length < 3);
-      return { params: { k, r, p, q }, stem: `Let $f(x) = \\dfrac{${lin(k, -k * r)}}{${factor(p)}${factor(q)}}$.`, parts: [
-        P("The graph of $f$ has a horizontal asymptote $y = c$. Write down the value of $c$.", 1, ans.int(0), [`The degree of the denominator is greater than the degree of the numerator, so $f(x) \\to 0$ as $x \\to \\pm\\infty$ and $c = 0$.`]),
+      const cs=[shift, k - shift * (p + q), shift * p * q - k * r];
+      const limitReason = shift === 0
+        ? `The numerator has smaller degree than the denominator, so the ratio approaches $0$.`
+        : `The terms of degree two dominate. Their coefficient ratio is $${shift} \\div 1 = ${shift}$.`;
+      return { params: { k, r, p, q, cs }, stem: `Let $f(x) = \\dfrac{${poly(cs)}}{${factor(p)}${factor(q)}}$.`, parts: [
+        P("The graph of $f$ has a horizontal asymptote $y = c$. Write down the value of $c$.", 1, ans.int(shift), [limitReason]),
         P("Which graph shows $y = f(x)$?", 2, ans.graph(rng, right, wrongs), [
-          `The vertical asymptotes are $x = ${p}$ and $x = ${q}$, and the graph crosses the $x$-axis at $x = ${r}$.`,
-          `For large positive $x$, $f(x)$ is ${k > 0 ? "positive" : "negative"}, so on the right the curve approaches the $x$-axis from ${k > 0 ? "above" : "below"}.`])] };
+          `The vertical asymptotes are $x = ${p}$ and $x = ${q}$. The curve crosses its horizontal asymptote when $x = ${r}$.`,
+          `Subtract $c$ from $f(x)$ to see that the right branch approaches the horizontal asymptote from ${k > 0 ? "above" : "below"}.`])] };
     } });
   reg({ ...RQ, unknown: "quadratic-over-linear-graph", representation: "graph", format: "graph-pick", levels: [3], skills: ["AHL2.13.sketch-rational", "AHL2.13.oblique-asymptote", "AHL2.13.intercepts"], title: "Asymptotes and intercepts, then the graph of a quadratic over a linear function",
     build({ rng }) {
@@ -852,20 +868,21 @@
     } });
   const INF = 99;
   const setT = (iv, strict, f) => iv.map(([lo, hi]) => { const le = strict ? "<" : "\\le", ge = strict ? ">" : "\\ge"; f = f || num; return lo <= -INF ? `$x ${le} ${f(hi)}$` : hi >= INF ? `$x ${ge} ${f(lo)}$` : `$${f(lo)} ${le} x ${le} ${f(hi)}$`; }).join(" or ");
-  reg({ ...RQ, unknown: "range-rational", levels: [4], calculator: true, skills: ["AHL2.13.range-rational", "AHL2.13.horizontal-asymptote"], title: "Range of a linear over a quadratic function from its turning points",
+  reg({ ...RQ, unknown: "range-rational", levels: [4], calculator: true, skills: ["AHL2.13.range-rational", "AHL2.13.horizontal-asymptote"], title: "Range of a rational function from its turning points",
     build({ rng }) {
       let a, b, c, D;
       do { a = rng.int(-4, 4); b = rng.pick([0, 2, -2, 4, -4]); c = (b * b) / 4 + rng.int(1, 5); D = a * a + a * b + c; } while (Number.isInteger(Math.sqrt(D)));
-      const f = (x) => (x - a) / (x * x + b * x + c), xM = a + Math.sqrt(D), xm = a - Math.sqrt(D), yM = f(xM), ym = f(xm);
+      const shift = rng.int(-3, 3), cs = [shift, 1 + shift * b, shift * c - a];
+      const f = (x) => shift + (x - a) / (x * x + b * x + c), xM = a + Math.sqrt(D), xm = a - Math.sqrt(D), yM = f(xM), ym = f(xm);
       const opt = (lo, hi, text, why) => ({ text, value: [lo, hi], why });
-      return { params: { a, b, c }, stem: `Let $f(x) = \\dfrac{${lin(1, -a)}}{${poly([1, b, c])}}$, for $x \\in \\mathbb{R}$.`, parts: [
-        P("The graph of $f$ has a horizontal asymptote $y = k$. Write down the value of $k$.", 1, ans.int(0), [`The degree of the denominator is greater than the degree of the numerator, so $f(x) \\to 0$ as $x \\to \\pm\\infty$ and $k = 0$.`]),
+      return { params: { b, c, cs }, stem: `Let $f(x) = \\dfrac{${poly(cs)}}{${poly([1, b, c])}}$, for $x \\in \\mathbb{R}$.`, parts: [
+        P("The graph of $f$ has a horizontal asymptote $y = k$. Write down the value of $k$.", 1, ans.int(shift), [shift === 0 ? "The numerator has smaller degree than the denominator, so the ratio approaches zero." : `The terms of degree two dominate. Their coefficient ratio is $${shift}$.`]),
         P("Find the maximum value of $f(x)$.", 2, ans.sf(yM), [`Draw the graph of $f$ on a calculator. The denominator is never zero, so the graph is one continuous curve.`, `The maximum point is approximately $${point(sf(xM), sf(yM))}$, so the maximum value is $${sf(yM)}$.`]),
         P("Find the minimum value of $f(x)$.", 2, ans.sf(ym), [`The minimum point is approximately $${point(sf(xm), sf(ym))}$, so the minimum value is $${sf(ym)}$.`]),
         P("Which of these is the range of $f$?", 1, ans.choice(rng, opt(ym, yM, `$${sf(ym)} \\le f(x) \\le ${sf(yM)}$`), [
           opt(-INF, yM, `$f(x) \\le ${sf(yM)}$`, "The function also has a least value, at its minimum point."), opt(ym, INF, `$f(x) \\ge ${sf(ym)}$`, "The function also has a greatest value, at its maximum point."),
           opt(-INF, INF, "$f(x) \\in \\mathbb{R}$", "The graph stays between its minimum and its maximum values.")]), [
-          `The curve is continuous and tends to $0$ at both ends, so $f(x)$ takes every value from the minimum to the maximum.`, `The range is $${sf(ym)} \\le f(x) \\le ${sf(yM)}$.`])] };
+          `The curve is continuous and tends to $${shift}$ at both ends, so $f(x)$ takes every value from the minimum to the maximum.`, `The range is $${sf(ym)} \\le f(x) \\le ${sf(yM)}$.`])] };
     } });
 
   // ======================= 2.14 odd and even functions, inverses =======================
@@ -1087,22 +1104,29 @@
           `The graph of $f$ is a V shape. The line $y = g(x)$ crosses it at $x = ${rat.tex(x2)}$ and $x = ${rat.tex(x1)}$, and between these values the line is above the V.`,
           `So $f(x) ${lt ? "<" : ">"} g(x)$ for ${setT(right, true, tx)}.`])] };
     } });
+  function modulusQuadraticRoots(a, c) {
+    const xs = [];
+    const dA = 1 + 4 * (a + c), dB = 1 + 4 * (a - c);
+    if (dA > 0) for (const sg of [-1, 1]) { const x = (1 + sg * Math.sqrt(dA)) / 2; if (x * x - a > 0.03) xs.push(x); else if (x * x - a > -0.03) return null; }
+    if (dB > 0) for (const sg of [-1, 1]) { const x = (-1 + sg * Math.sqrt(dB)) / 2; if (x * x - a < -0.03) xs.push(x); else if (x * x - a < 0.03) return null; }
+    xs.sort((u, v) => u - v);
+    if (Math.abs(dA) < 0.5 || Math.abs(dB) < 0.5 || xs.length < 2) return null;
+    return xs.every((x, i) => i === 0 || x - xs[i - 1] > 0.1) && (!Number.isInteger(xs[0]) || !Number.isInteger(xs[xs.length - 1])) ? xs : null;
+  }
+  const modulusQuadraticCases = [[], []];
+  for (let a = 2; a <= 9; a++) for (let c = -2; c <= 5; c++) {
+    const xs = modulusQuadraticRoots(a, c);
+    if (xs?.length === 2 || xs?.length === 4) modulusQuadraticCases[xs.length === 2 ? 0 : 1].push({ a, c, xs });
+  }
   reg({ ...ME, unknown: "modulus-vs-quadratic", levels: [4], calculator: true, skills: ["AHL2.16.modulus-equation"], title: "A modulus of a quadratic against a line, with technology",
     build({ rng }) {
-      let a, c, xs;
-      const ok = () => {
-        xs = [];
-        const dA = 1 + 4 * (a + c), dB = 1 + 4 * (a - c);
-        if (dA > 0) for (const sg of [-1, 1]) { const x = (1 + sg * Math.sqrt(dA)) / 2; if (x * x - a > 0.03) xs.push(x); else if (x * x - a > -0.03) return false; }
-        if (dB > 0) for (const sg of [-1, 1]) { const x = (-1 + sg * Math.sqrt(dB)) / 2; if (x * x - a < -0.03) xs.push(x); else if (x * x - a < 0.03) return false; }
-        xs.sort((u, v) => u - v);
-        if (Math.abs(dA) < 0.5 || Math.abs(dB) < 0.5 || xs.length < 2) return false;
-        return xs.every((x, i) => i === 0 || x - xs[i - 1] > 0.1) && (!Number.isInteger(xs[0]) || !Number.isInteger(xs[xs.length - 1]));
-      };
-      do { a = rng.int(2, 9); c = rng.int(-2, 5); } while (!ok());
+      // Balance the intersection counts without changing the existing validated equations.
+      const { a, c, xs: roots } = rng.pick(rng.pick(modulusQuadraticCases));
+      const slope = rng.bool() ? 1 : -1;
+      const xs = slope === 1 ? roots : roots.map(x => -x).reverse();
       const n = xs.length;
-      return { params: { a, c }, stem: `Consider the equation $|x^{2} - ${a}| = ${lin(1, c)}$.`, parts: [
-        P("Find the number of solutions of the equation.", 1, ans.int(n), [`Draw the graphs of $y = |x^{2} - ${a}|$ and $y = ${lin(1, c)}$ on a calculator. They intersect at $${n}$ points.`]),
+      return { params: { a, c, slope }, stem: `Consider the equation $|x^{2} - ${a}| = ${lin(slope, c)}$.`, parts: [
+        P("Find the number of solutions of the equation.", 1, ans.int(n), [`Draw the graphs of $y = |x^{2} - ${a}|$ and $y = ${lin(slope, c)}$ on a calculator. They intersect at $${n}$ points.`]),
         P("Find the least solution of the equation.", 2, ans.sf(xs[0]), [`The intersection furthest to the left is at $x \\approx ${sf(xs[0])}$.`]),
         P("Find the greatest solution of the equation.", 2, ans.sf(xs[n - 1]), [`The intersection furthest to the right is at $x \\approx ${sf(xs[n - 1])}$.`])] };
     } });

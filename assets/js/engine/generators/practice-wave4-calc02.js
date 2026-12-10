@@ -11,6 +11,18 @@
   const c = n => n === 1 ? "" : v(n);
   const sum = (n, term) => n === 0 ? "" : n < 0 ? "-" + c(-n) + term : c(n) + term;
 
+  // Illustrative geometry only: the values are deliberately not the ones in the generated tasks.
+  const example = {
+    alt: "Example setup. P lies on the curve. The tangent at P meets the dashed vertical line at M. The coordinates of M are b and h.",
+    shapes: [
+      ...Array.from({length:24},(_,i)=>({type:"line",from:[i/8,(i/8)**2],to:[(i+1)/8,((i+1)/8)**2]})),
+      {type:"line",from:[0.5,-3],to:[0.5,6.5],dashed:true,label:"Marker line"},
+      {type:"line",from:[0.5,-2],to:[3,8],label:"Tangent"},
+      {type:"point",at:[2,4],label:"P",dir:[-1,1]},
+      {type:"point",at:[0.5,-2],label:"M",dir:[1,-1]},
+      {type:"point",at:[2.78,7.73],label:"Curve",dot:false,dir:[-1,1]}
+    ]
+  };
   E.register({
     type:"t5-cw4-finite-rail-tangents", home:"ai-sl", notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["5.4","2.2"], skills:["SL5.4.tangent-equation","SL2.2.domain","SL2.2.range"],
@@ -42,28 +54,29 @@
       const reverse = sum(a * b, "u") + (b === 0 ? "" : "+") + c(k) + T`u^{2}`;
       const wrong = sum(a * b, "u^{2}") + "-" + c(k) + "u";
       const classify = outside
-        ? T`The height changes in one direction on the rail, from ${F(0)} to ${F(end)}. There is one guide for $h\in[\,${v(low)},\,${v(peak)}\,]$ and none elsewhere.`
+        ? T`The value of $h$ changes in one direction on the stated interval, from ${F(0)} to ${F(end)}. There is one guide for $h\in[\,${v(low)},\,${v(peak)}\,]$ and none elsewhere.`
         : T`The height rises to ${F(peak)} at $u=${v(b)}$ and then falls. Two distinct contacts occur exactly for $${v(highEnd)}\le h<${v(peak)}$; the right-hand inequality is strict because at the peak the contacts coincide.`;
       const one = low === highEnd ? T`When $h=${v(peak)}$ exactly one contact is possible. Outside $[${v(low)},\,${v(peak)}]$ there is no contact.`
         : T`There is one guide for $${v(low)}\le h<${v(highEnd)}$ or $h=${v(peak)}$, and none outside $[${v(low)},\,${v(peak)}]$.`;
       return {
         params:{L,b,a,position,end,low,highEnd,peak,points,tested,window,window2,decision},
-        stem:T`The cross-section of a garden feature is $y=${c(k)}x^{2}$. A straight guide is tangent to the cross-section at coordinate $x=u$, with $0\le u\le${v(L)}$. Its extended line crosses the vertical marker $x=${v(b)}$ at height $h$. Each distinct allowed contact gives one guide.`,
+        graph:example,
+        stem:T`A cross-section has equation $y=${c(k)}x^{2}$. Choose a point $P$ on the curve with $x$-coordinate $u$, where $0\le u\le${v(L)}$. Draw the tangent at $P$ and extend it to meet the vertical line $x=${v(b)}$ at $M$. Let $h$ be the $y$-coordinate of $M$; it can be negative. The sketch uses one example to show how the points are related.`,
         parts:[
           P("Write the derivative as $Ax$. Find $A$.",1,ans.int(a),T`Differentiation gives $\dfrac{\mathrm{d}y}{\mathrm{d}x}=${v(a)}x$.`),
-          P("Write the tangent at $x=u$. Which expression for $h$ follows?",3,choice(rng,[
+          P("Write the equation of the tangent at $P$. Which expression gives the $y$-coordinate $h$ at $M$?",3,choice(rng,[
             O("height",T`$h=${expression}$`,"Use the curve value and the derivative at the contact."),
             O("reverse",T`$h=${reverse}$`,"The tangent is shifted to pass through the curve point, not through the vertical axis."),
             O("wrong",T`$h=${wrong}$`,"The gradient is linear in the contact coordinate, not quadratic.")
           ],"height"),T`Differentiation gives $\dfrac{\mathrm{d}y}{\mathrm{d}x}=${v(a)}x$, so at $x=u$ the tangent is $y=${v(a)}u(x-u)+${c(k)}u^{2}$.`,
           T`Substituting $x=${v(b)}$ and simplifying gives $h=${expression}$.`),
-          P(T`Sketch the marker height against contact coordinate on the full rail. How many different guides give $h=${v(tested)}$?`,5,ans.int(count(tested)),
+          P(T`Sketch $h$ against $u$ on the stated interval. How many different values of $u$ give $h=${v(tested)}$?`,5,ans.int(count(tested)),
             T`Write the height as $h=${v(h(b))}-${c(k)}(u${b > 0 ? '-' + v(b) : b < 0 ? '+' + v(-b) : ''})^{2}$. Only contact coordinates on $0\le u\le${v(L)}$ count.`,
             classify,...(outside?[]:[one]),T`At the stated height there are ${F(count(tested))} distinct guides.`),
-          P(T`The height is somewhere in the closed interval $[${v(window2[0],2)},\,${v(window2[1],2)}]$. Is it guaranteed, possible but not guaranteed, or impossible to fit exactly two guides?`,4,choice(rng,[
-            O("all","Guaranteed.","Every height in the interval would need to admit two distinct contacts."),
-            O("some","Possible, but not guaranteed.","Some, but not all, heights in the interval would need to admit two distinct contacts."),
-            O("none","Impossible.","No allowed height in the interval would admit two distinct contacts.")
+          P(T`The value of $h$ lies in the closed interval $[${v(window2[0],2)},\,${v(window2[1],2)}]$. For every, some but not all, or none of the values of $h$ in this interval, are there exactly two possible positions for $P$?`,4,choice(rng,[
+            O("all","Every value.","Every height in the interval would need to admit two distinct contacts."),
+            O("some","Some values, but not all.","Some, but not all, heights in the interval would need to admit two distinct contacts."),
+            O("none","No values.","No allowed height in the interval would admit two distinct contacts.")
           ],decision),classify,decision === "all" ? "The whole measured interval is in the two-contact range."
             : decision === "some" ? "The measured interval overlaps the two-contact range but also includes a height outside it."
             : "No height in the measured interval gives two distinct contacts.")

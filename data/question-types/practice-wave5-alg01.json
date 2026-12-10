@@ -1,0 +1,21 @@
+{
+  "about": "Original AA HL Challenge: quartic roots on a common circle",
+  "types": [{
+    "id": "t1-cw5-quartic-circle",
+    "home": "aa-hl",
+    "courses": ["aa-hl"],
+    "topic": 1,
+    "source": "extension",
+    "kind": "skill",
+    "name": "When are all four roots on one circle?",
+    "syllabus": ["1.14", "2.12"],
+    "skills": ["AHL1.14.conjugate-root", "AHL1.14.roots-geometry", "AHL2.12.factorise-solve", "AHL2.12.root-property"],
+    "unknowns": [{
+      "id": "certify-four-roots-on-one-circle",
+      "asked": "Derive and classify the parameter interval for a full circular set of quartic roots",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}

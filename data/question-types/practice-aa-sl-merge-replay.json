@@ -1,0 +1,47 @@
+{
+  "about": "Original AA SL power and integer-constraint practice using a tile merge replay.",
+  "types": [
+    {
+      "id": "t1-merge-replay",
+      "name": "Merge replay: powers and hidden tile counts",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "1.5",
+        "1.6"
+      ],
+      "skills": [
+        "SL1.5.integer-exponent-laws",
+        "SL1.6.integer-proof"
+      ],
+      "unknowns": [
+        {
+          "id": "recover-two-tile-counts",
+          "asked": "Recover starting counts from a tile merge log",
+          "level": 4,
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "resolve-a-merge-audit",
+          "asked": "Use integer constraints to resolve an ambiguous merge score",
+          "level": 5,
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

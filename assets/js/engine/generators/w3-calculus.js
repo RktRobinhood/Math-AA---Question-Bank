@@ -92,11 +92,23 @@ add("phase-portrait-angular-direction","axis-crossing-and-radius","equation",3,H
 
 add("perpendicular-motion-closest","closest-time","words",3,HI,"5.9","AI-AHL5.9.related-rates AI-AHL5.9.chain-rule","Use a distance derivative to find when approaching turns to receding",({rng:r})=>{
  const u=r.int(2,8),v=r.int(2,8),x=r.int(1,6),y=Math.floor(u*x/v)+r.int(2,12),den=u*u+v*v,tn=v*y-u*x;
- return q(R`Two floor robots move along perpendicular tracks that meet at a crossing. At $t=0$ robot P is $${x}$ metres east of the crossing and travels east at $${u}$ metres per second. Robot Q is $${y}$ metres north of the crossing and travels south at $${v}$ metres per second. Consider the time before Q reaches the crossing.`, {u,v,x,y},
-  p("For their separation $D$, write an expression for $D^2$ in terms of $t$.",2,show(R`$D^2=(${x}+${u}t)^2+(${y}-${v}t)^2$`),"Apply Pythagoras to their distances from the crossing."),
+ const task=q(R`Two robots move along straight tracks that meet at a right angle at C. At $t=0$, P is $${x}$ metres east of C and moves east at $${u}$ metres per second. Q is $${y}$ metres north of C and moves south at $${v}$ metres per second. Here $t$ is the time in seconds. Stop counting when Q reaches C.`, {u,v,x,y},
+  p("Let $D$ be the straight-line distance between the robots. Write an expression for $D^2$ in terms of $t$.",2,show(R`$D^2=(${x}+${u}t)^2+(${y}-${v}t)^2$`),"Apply Pythagoras to their distances from the crossing."),
   p("Find the exact time when they are closest together.",2,exact(tn,den),R`Minimising $D$ is equivalent to minimising $D^2$. Its derivative is zero when $${u}(${x}+${u}t)=${v}(${y}-${v}t)$, so $t=${frac(tn,den)}$.`),
-  p("Explain why this stationary time is a minimum, not a maximum.",1,show("The quadratic for squared distance has a positive leading coefficient."),
+  p("Explain why the distance is smallest at this time.",1,show("The quadratic for squared distance has a positive leading coefficient."),
    R`$D^2$ is a quadratic with positive coefficient $${den}$ on $t^2$. Also $D$ increases whenever $D^2$ increases, since distance is non-negative.`));
+ const C=[0,0],P=[3,0],Q=[0,3];
+ return {...task,graph:{
+  alt:"Start positions. The tracks meet at a right angle at C. P starts to the right of C and moves right, away from C. Q starts above C and moves down, towards C.",
+  shapes:[
+   {type:"line",from:C,to:P},
+   {type:"line",from:P,to:[5,0],arrow:"mid"},
+   {type:"line",from:Q,to:C,arrow:"mid"},
+   {type:"angle",at:C,from:P,to:Q,right:true,label:"90°"},
+   {type:"point",at:C,label:"C",dir:[-1,-1]},
+   {type:"point",at:P,label:"P",dir:[0,-1]},
+   {type:"point",at:Q,label:"Q",dir:[0,1]},
+  ]}};
 });
 
 add("gradient-from-uneven-times","compare-secant-estimates","table",2,SA,"5.1","SL5.1.gradient-from-graph","Choose and compare secants using unequal sampling intervals",({rng:r})=>{

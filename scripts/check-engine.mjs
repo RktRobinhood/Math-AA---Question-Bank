@@ -312,6 +312,377 @@ if (!ONLY) {
 
   test("catalogue and generators validate", () => assert(!errors.length, errors.slice(0, 3).join("; ")));
 
+  test("quadratic modulus exercises cover both intersection counts and line directions", () => {
+    const generator = "fn-ahl-modulus-equations/modulus-vs-quadratic/equation";
+    const seen = new Map(), stems = new Set();
+    for (let seed = 1; seed <= 512; seed++) {
+      const q = E.make({ course: "aa-hl", generator, level: 4, seed });
+      const outcome = q.parts[0].answer.value + "/" + q.params.slope;
+      seen.set(outcome, (seen.get(outcome) || 0) + 1);
+      stems.add(q.stem);
+    }
+    assert(seen.size === 4 && ["2/-1", "2/1", "4/-1", "4/1"].every(k => seen.get(k) >= 70), "modulus outcomes are missing or skewed: " + JSON.stringify([...seen]));
+    assert(stems.size >= 90, "too few distinct modulus equations");
+  });
+
+  test("arch widths vary in Exam and Challenge without changing the assessed method", () => {
+    const type = "fn-midterm-quadratic-profile";
+    for (const [level, unknown, part] of [[4, "check-the-width-at-a-marked-height", 3], [5, "find-the-shared-access-width", 2]]) {
+      const counts = new Map(), stems = new Set();
+      for (let seed = 1; seed <= 512; seed++) {
+        const q = E.make({ course: "aa-sl", generator: type + "/" + unknown + "/graph", level, seed });
+        const width = q.parts[part].answer.value;
+        counts.set(width, (counts.get(width) || 0) + 1);
+        stems.add(q.stem + JSON.stringify(q.graph.points));
+      }
+      assert(counts.size === 2 && [2, 4].every(w => counts.get(w) >= 175), "arch width outcomes are missing or skewed: " + JSON.stringify([...counts]));
+      assert(stems.size >= 45, "too few distinct arch profiles");
+    }
+  });
+
+  test("quadratic records require both floor crossings and the marked height", () => {
+    const generator = "fn-midterm-quadratic-profile/check-two-records-of-the-profile/graph";
+    const seen = new Set(), positions = new Set();
+    const value = ([a, b, c], x) => a + b * x + c * x * x;
+    for (let seed = 1; seed <= 768; seed++) {
+      const q = E.make({ course: "aa-sl", generator, level: 3, seed });
+      const [left, right, , marked] = q.graph.points;
+      const { values, correct } = q.parts[2].answer;
+      const floor = p => value(p, left.x) === 0 && value(p, right.x) === 0;
+      const height = p => value(p, marked.x) === marked.y;
+      assert(values.filter(floor).length === 2, "floor crossings alone identify the correct model");
+      assert(values.filter(height).length === 2, "the marked height alone identifies the correct model");
+      assert(values.filter(p => floor(p) && height(p)).length === 1 && floor(values[correct]) && height(values[correct]), "both records must identify one correct model");
+      seen.add(JSON.stringify(q.graph.points));
+      positions.add(correct);
+    }
+    assert(seen.size === 64 && positions.size === 4, "quadratic practice lost profiles or answer positions");
+  });
+
+  test("composite graph questions do not give away other parts", () => {
+    const type = "fn-midterm-graph-converter/";
+    for (const [level, name] of [[2, "chain-two-graphs"], [3, "reverse-the-two-stage-converter"], [4, "check-a-recorded-pair"], [5, "choose-inputs-for-an-output-band"]]) {
+      const tuples = new Set();
+      for (let seed = 1; seed <= 512; seed++) {
+        const q = E.make({ course: "aa-sl", generator: type + name + "/graph", level, seed });
+        const { a, b, c } = q.params;
+        const [solid, dashed] = q.graph.functions.map(s => s.fn.points);
+        const f = x => solid[x][1], g = x => dashed[x][1];
+        if (level === 2 || level === 4) {
+          const undo = q.parts[1];
+          assert(b !== f(a) && b !== a && g(b) !== a && b !== g(a), "inverse question cues the composite step");
+          assert(undo.answer.value === b && undo.prompt.includes("(" + g(b) + ")"), "inverse prompt and plotted answer disagree");
+        }
+        if (level >= 3) {
+          const back = q.parts[level === 5 ? 1 : 2];
+          assert(c !== a, "forward and reverse tasks reuse one input");
+          assert(back.answer.value === c && back.prompt.includes("=" + g(f(c)) + "$"), "reverse prompt and plotted answer disagree");
+        }
+        tuples.add(q.parts.map(p => p.answer.value).join("/"));
+      }
+      assert(tuples.size >= 24, "not enough composite answers at level " + level);
+    }
+  });
+
+  test("Challenge converter bands require both endpoint readings", () => {
+    const generator = "fn-midterm-graph-converter/choose-inputs-for-an-output-band/graph";
+    const pairs = new Set(), widths = new Map();
+    for (let seed = 1; seed <= 512; seed++) {
+      const q = E.make({ course: "aa-sl", generator, level: 5, seed });
+      const [f, g] = q.graph.functions.map(s => s.fn.points);
+      const [low, high] = Array.from(q.parts[2].prompt.matchAll(/\$(-?\d+)\$/g), m => Number(m[1]));
+      const allowed = f.filter(([, y]) => g[y] && g[y][1] >= low && g[y][1] <= high).map(([x]) => x);
+      const a = allowed[0], b = allowed.at(-1), width = b-a;
+      assert(allowed.length === width+1 && [1,2].includes(width), "missing allowed integer inputs or unsupported band shape");
+      assert(q.parts[2].answer.value === a && q.parts[3].answer.value === b, "endpoint answers disagree with the plotted converters");
+      pairs.add(a + "/" + b);
+      widths.set(width, (widths.get(width) || 0) + 1);
+    }
+    assert(pairs.size === 6 && [1,2].every(w => widths.get(w) >= 175), "insufficient variation among the Challenge band endpoints");
+  });
+
+  test("domino Challenge repairs vary both counts and the forced partner", () => {
+    const generator = "t1-v12-domino-parity/refute-balance-then-repair/graph";
+    const pairs = new Map(), tuples = new Set(), boards = new Set(), positions = [0,0,0];
+    for (let seed = 1; seed <= 768; seed++) {
+      const q = E.make({ course: "aa-sl", generator, level: 5, seed });
+      const [a,b,c] = q.parts.map(p=>p.answer);
+      const key=b.value+"/"+c.value;
+      pairs.set(key,(pairs.get(key)||0)+1);
+      tuples.add(a.values[a.correct]+"/"+key);
+      boards.add(q.params.shape);
+      positions[a.correct]++;
+    }
+    assert(boards.size===6 && pairs.size===10 && pairs.has("1/1") && pairs.has("2/2"), "domino repairs lost a count case");
+    assert(tuples.size===30 && positions.every(n=>n>=195&&n<=325), "domino repairs lost answer or position variety");
+  });
+
+  test("Challenge discriminants include zero roots that must be excluded", () => {
+    const generator = "fn-midterm-parameter-parabolas/count-positive-intersections/equation";
+    const zeroSettings=new Set(), counts=new Set();
+    let boundaryCases=0;
+    for(let seed=1;seed<=768;seed++){
+      const q=E.make({course:"aa-sl",generator,level:5,seed});
+      const {m,s,n,c0}=q.params, a=q.parts[3];
+      let total=0, zero=0;
+      for(let k=-n;k<=n+m+s;k++){
+        const c=2*m*k+c0, d=k*k-c;
+        if(d>0&&k-Math.sqrt(d)>0)total++;
+        if(d>0&&c===0&&k>0){zero++;zeroSettings.add(k);}
+      }
+      assert(a.answer.value===total,"positive-root count differs from the actual roots");
+      if(zero){
+        boundaryCases++;
+        assert(!E.mark(q,"d",total+zero).correct && a.working.some(line=>line.includes("One root is zero")),"zero-root case is not explicitly excluded");
+      }
+      counts.add(total);
+    }
+    assert(boundaryCases>=190&&boundaryCases<=320&&zeroSettings.size===2&&counts.size===7,"insufficient zero-root boundary or answer variety");
+  });
+
+  test("Three Pegs induction cannot be answered by copying the initial score", () => {
+    const generator = "t1-v03-peg-score-proof/prove-the-total-score/graph", cases=new Set(), answers=new Set();
+    for(let seed=1;seed<=768;seed++){
+      const q=E.make({course:"aa-hl",generator,level:3,seed}), {s,c}=q.params, a=q.parts[0], b=q.parts[1];
+      assert(a.answer.value===2*s+c&&!E.mark(q,"a",s).correct&&!E.mark(q,"a",s+c).correct,"the copied rule must predict a distinct score");
+      assert(a.marks===1&&b.marks===4&&b.answer.kind==="self","the induction proof retains its four marks");
+      cases.add(s+"/"+c);answers.add(a.answer.value);
+    }
+    assert(cases.size===40&&answers.size===16,"lost coefficient or answer variety");
+  });
+
+  test("rail drills cover all designed visible cases and answer outcomes", () => {
+    const type = "t3-v10-rail-network-repair";
+    for (const [level, unknown, caseCount, outcomes] of [
+      [2, "join-two-rows-with-one-link", 9, ["2/6", "3/6", "4/6"]],
+      [3, "enumerate-two-row-repairs", 16, ["1/0", "1/1", "2/1"]],
+    ]) {
+      const byOutcome = new Map(), visible = new Set();
+      for (let seed = 1; seed <= 512; seed++) {
+        const q = E.make({ course: "ai-hl", generator: type + "/" + unknown + "/graph", level, seed });
+        visible.add(q.stem + "\n" + q.parts[1].prompt);
+        const key = q.parts.map(p => p.answer.value).join("/");
+        byOutcome.set(key, (byOutcome.get(key) || 0) + 1);
+      }
+      assert(visible.size === caseCount, "rail visible coverage changed: " + visible.size);
+      assert(byOutcome.size === 3 && outcomes.every(k => byOutcome.get(k) >= 120), "rail answers fixed or skewed: " + JSON.stringify([...byOutcome]));
+    }
+  });
+
+  // Guard repaired families against cosmetic rerolls. Use choice meaning, not option position.
+  test("repaired generators vary the answers pupils solve for", () => {
+    const cases = [
+      ["aa-hl", "t1-v2-code-board/count-restricted-codes/table", 2, [6, 4], 8],
+      ["ai-hl", "t1-w2-log-ratio-compare/log-ratio-compare/equation", 1, [8], 8],
+      ["ai-sl", "t3-next20-campus-refill/nearest-station/graph", 2, [3, 3], 8],
+      ["aa-sl", "fn-midterm-discriminant-plot/infer-the-number-of-intersections/graph", 2, [3, 3, 3], 18],
+      ["aa-hl", "fn-scale-ahl-reciprocal-symmetry/reasoning/equation", 2, [25, 2], 30],
+    ];
+    const key = (answer) => {
+      if (answer.kind === "choice") return answer.values[answer.correct] ?? answer.options[answer.correct];
+      if (answer.kind === "number") return answer.exact || !answer.sigfigs ? answer.value : Number(answer.value.toPrecision(answer.sigfigs));
+      throw new Error("Missing semantic key for answer kind " + answer.kind);
+    };
+    for (const [course, generator, level, minimumParts, minimumTuples] of cases) {
+      const byPart = minimumParts.map(() => new Set());
+      const tuples = new Set();
+      for (let seed = 1; seed <= 256; seed++) {
+        const { parts } = E.make({ course, generator, level, seed });
+        assert(parts.length === byPart.length, generator + " changed its assessed parts; review variety targets");
+        const values = parts.map((p, index) => {
+          const value = key(p.answer);
+          byPart[index].add(value);
+          return value;
+        });
+        tuples.add(JSON.stringify(values));
+      }
+      assert(tuples.size >= minimumTuples, generator + ": only " + tuples.size + " distinct answer sets");
+      byPart.forEach((s, i) => assert(s.size >= minimumParts[i], generator + ": part " + (i + 1) + " only has " + s.size + " distinct answers"));
+    }
+  });
+
+  test("diagnostic code boards and network routes vary what must be inferred", () => {
+    const codeKeys = new Set(), diagnostics = new Set(), routeKeys = new Set();
+    for (let seed = 1; seed <= 256; seed++) {
+      const code = E.make({ course: "aa-hl", generator: "t1-v2-code-board/choose-a-diagnostic-code-test/table", level: 5, seed });
+      codeKeys.add(JSON.stringify(code.parts.slice(0, 2).map(p => p.answer.value)));
+      diagnostics.add(code.params.diagnostic.length);
+      const route = E.make({ course: "ai-hl", generator: "w3-graph-cycle-chord-route/reasoning/words", level: 3, seed });
+      routeKeys.add(JSON.stringify([route.parts[0].answer.value, route.parts[3].answer.display]));
+    }
+    assert(codeKeys.size >= 12 && diagnostics.size === 3, "the code boards lost diagnostic variation");
+    assert(routeKeys.size === 3, "the network routes lost an odd-degree or circuit outcome");
+  });
+
+  test("both rational families vary their horizontal asymptote", () => {
+    const ids = ["fn-ahl-rational-quadratic/linear-over-quadratic-graph/graph", "fn-ahl-rational-quadratic/range-rational/equation"];
+    for (const [i, generator] of ids.entries()) {
+      const seen = new Set(Array.from({ length: 256 }, (_, seed) => E.make({ course: "aa-hl", generator, level: i === 0 ? 2 : 4, seed: seed + 1 }).parts[0].answer.value));
+      assert(seen.size === 7, generator + " lost horizontal asymptote variety");
+    }
+
+  });
+
+  test("one-sided flow estimates vary which claims are guaranteed", () => {
+    const generator = "t5-ai-trapezoidal/flow-limit-from-one-sided-estimate/words";
+    for (const course of ["ai-sl","ai-hl"]) {
+      const sets = new Set(Array.from({length: 400}, (_, i) => E.make({course,generator,level:4,seed:i+1}).parts.map(p => p.answer.values[p.answer.correct]).join("/")));
+      assert(sets.size >= 28, course + " lost variation in which bounds guarantee a target");
+    }
+  });
+
+  test("model limits and divisibility can reach different mathematical decisions", () => {
+    const cases = [
+      ["ai-sl","w5-fn-in-range-unphysical-model/reasoning/words",3],
+      ["ai-hl","w5-fn-in-range-unphysical-model/reasoning/words",3],
+      ["aa-sl","w4-t1-divisibility-condition/reasoning/equation",2],
+      ["aa-hl","w4-t1-divisibility-condition/reasoning/equation",2],
+    ];
+    for (const [course,generator,count] of cases) {
+      const sets = new Set(Array.from({length: 256}, (_, i) => {
+        const {answer} = E.make({course,generator,level:1,seed:i+1}).parts[0];
+        return answer.values[answer.correct];
+      }));
+      assert(sets.size === count, course + " lost actual decisions in " + generator);
+    }
+  });
+
+  test("a proposed edge changes the actual Euler and Hamilton answers across diagrams", () => {
+    const generator = "t3-ai-graph-algorithms/add-one-edge-route-tests/diagram";
+    const choices = p => p.answer.values[p.answer.correct];
+    const tuples = new Set(Array.from({length: 256}, (_, i) => {
+      const {parts} = E.make({course:"ai-hl", generator, level:4, seed:i+1});
+      return [choices(parts[0]), parts[1].answer.value, choices(parts[2]), parts[3].answer.value].join("/");
+    }));
+    assert(tuples.size === 6 && tuples.has("euler-only/2/no/4") && tuples.has("trail-only/4/yes/6"),
+      "Network diagrams lost meaningful answer variation");
+  });
+
+  test("normal rule estimates vary intervals rather than only measurements", () => {
+    const generator = "t4-normal-properties/empirical-count/words";
+    for (const course of ["aa-sl","aa-hl"]) {
+      const sets = new Set(Array.from({length: 384}, (_, i) =>
+        E.make({course,generator,level:2,seed:i+1}).parts.map(p => p.answer.value).join("/")));
+      assert(sets.size === 40, course+" lost central interval, tail or sample-count variety");
+    }
+  });
+
+  test("inflexion evidence varies both stationarity and concavity", () => {
+    const generator = "t5-ext-curve-sign-evidence/audit-inflexion-claim/words";
+    for (const course of ["aa-sl","aa-hl"]) {
+      const sets = new Set(Array.from({length: 256}, (_, i) =>
+        E.make({course,generator,level:2,seed:i+1}).parts.map(({answer}) => answer.values[answer.correct]).join("/")));
+      assert(sets.size === 4 && sets.has("true/no-inflexion") && sets.has("true/stationary") &&
+        sets.has("false/no-inflexion") && sets.has("false/nonstationary"), course+" lost a valid case");
+    }
+  });
+
+  test("temperature rates vary direction and whether the change speeds up", () => {
+    const generator = "t5-ext-context-rate/interpret-cooling-curvature/words";
+    for (const course of ["aa-sl","aa-hl"]) {
+      const sets = new Set(), pairs = new Set();
+      for (let seed=1; seed<=384; seed++) {
+        const [a,b]=E.make({course,generator,level:2,seed}).parts;
+        const key=b.answer.values[b.answer.correct];
+        sets.add(key); pairs.add(a.answer.value+"/"+key);
+      }
+      assert(sets.size===4 && pairs.size===54, course+" lost meaningful temperature rate variation");
+    }
+  });
+
+  test("restricted rows vary both adjacency and end conditions", () => {
+    const sets = new Set(Array.from({length: 256}, (_, i) =>
+      E.make({course:"aa-hl",generator:"t1-ahl-counting/together/words",level:3,seed:i+1}).parts.map(({answer}) => answer.value).join("/")));
+    assert(sets.size === 24, "expected all 24 restricted-row answer tuples");
+  });
+
+  test("gradient vertices can mark both stationary and non-stationary inflexions", () => {
+    const generator = "t5-ext-derivative-trends/gradient-graph-vertex/graph";
+    for (const course of ["aa-sl","aa-hl"]) {
+      const sets = new Set(Array.from({length: 384}, (_, i) => {
+        const {parts:p}=E.make({course,generator,level:2,seed:i+1});
+        return [p[0].answer.value,p[1].answer.values[p[1].answer.correct]].join("/");
+      }));
+      assert(sets.size === 18, course+" lost answer diversity");
+    }
+  });
+
+  test("slant floor varies angle and horizontal projection", () => {
+    const generator = "t3-scale-slant-floor/solve/words";
+    for (const course of ["aa-sl","aa-hl","ai-sl","ai-hl"]) {
+      const sets = new Set(Array.from({length: 384}, (_, i) =>
+        E.make({course,generator,level:2,seed:i+1}).parts.map(p=>p.answer.value).join("/")));
+      assert(sets.size === 33, course+" lost answer diversity");
+    }
+  });
+
+  test("normal timer questions vary scores, probabilities and timer direction", () => {
+    const generator = "t4-next20-ghost-trial/set-one-track-cutoff/table";
+    for (const course of ["ai-sl","ai-hl"]) {
+      const questions=Array.from({length:384},(_,i)=>E.make({course,generator,level:3,seed:i+1}));
+      const sets=new Set(questions.map(q=>q.parts.map(p=>p.answer.value).join("/")));
+      assert(sets.size>=120 && new Set(questions.map(q=>q.parts[0].answer.value)).size===4 &&
+        new Set(questions.map(q=>q.parts[1].answer.value)).size===4 &&
+        new Set(questions.map(q=>Math.sign(q.params.z1-q.params.z0))).size===2,course+" lost substantive answer variation");
+    }
+  });
+
+  test("short graph walks vary the two-step count across zero, one and two", () => {
+    const generator = "t3-ai-adjacency-walks/count-walks/diagram", frequency = [0, 0, 0], diagrams = new Set();
+    for (let seed = 1; seed <= 768; seed++) {
+      const q = E.make({ course: "ai-hl", generator, level: 2, seed });
+      const n = q.parts[0].answer.value;
+      assert(Number.isInteger(n) && n >= 0 && n <= 2 && q.parts[1].answer.value >= 2, "short-walk route left its designed answer cases");
+      frequency[n]++;
+      diagrams.add(JSON.stringify(q.graph));
+    }
+    assert(frequency.every(n => n >= 210 && n <= 300), "one two-step walk answer dominated the varied input");
+    assert(diagrams.size >= 24, "not enough different graph inputs");
+  });
+
+  test("product and quotient log laws cover all designed answer cases", () => {
+    const generator = "t1-log-laws/value-hidden/equation";
+    for (const course of ["aa-sl", "aa-hl"]) {
+      const pairs = new Map(), bases = new Set();
+      for (let seed = 1; seed <= 768; seed++) {
+        const q = E.make({ course, generator, level: 2, seed });
+        const [a, b] = q.parts.map(p => p.answer.value), key = [a, b].join("/");
+        pairs.set(key, (pairs.get(key) || 0) + 1);
+        bases.add([q.params.b, a, b].join("/"));
+      }
+      T.require(pairs.size === 9 && [...pairs.values()].every(n => n >= 55 && n <= 120), course + " all nine answer pairs are well represented");
+      T.require(bases.size === 44, course + " all 44 legal base and exponent branches appear");
+    }
+  });
+  test("disabled-input range varies the number of retained outputs", () => {
+    const generator="w6-fn-blocked-input-range-gaps/reasoning/table";
+    for(const course of ["aa-sl","aa-hl","ai-sl","ai-hl"]){
+      const counts=new Map(), answers=new Set();
+      for(let seed=1;seed<=384;seed++){
+        const q=E.make({course,generator,level:2,seed});
+        const [count,minimum]=q.parts.map(part=>part.answer.value);
+        counts.set(count,(counts.get(count)||0)+1);
+        answers.add(count+"/"+minimum);
+      }
+      T.require(counts.size===3&&[2,3,4].every(n=>counts.get(n)>=95&&counts.get(n)<=160),course+" retained counts are all well represented");
+      T.require(answers.size>=55,course+" keeps varied pairs of graded answers");
+    }
+  });
+  test("chi independence varies table dimensions and both significance decisions", () => {
+    const generator = "t4-scale-chi-decision-changed-level/chi-decision-changed-level/table";
+    for (const course of ["ai-sl","ai-hl"]) {
+      const decisions = new Set(), combinations = new Set();
+      for(let seed=1;seed<=384;seed++){
+        const q=E.make({course,generator,level:4,seed}), p=q.params.p;
+        const key=q.parts[2].answer.display;
+        decisions.add(key);
+        combinations.add(q.parts[1].answer.value+"/"+key);
+        assert(key.includes(p<.01?"at both":p<.05?"at the lower level; reject":"at either"),"wrong follow-up conclusion");
+      }
+      assert(decisions.size===3 && combinations.size===9,course+" lost decision variety");
+    }
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
@@ -793,6 +1164,29 @@ if (!ONLY) {
     }
   });
 
+  test("explicit Challenge types survive normalization, Skip, dice and worksheets, without changing Adapt", () => {
+    const c="ai-hl", lr=L.createLearner({course:c,catalogue:QB,store:L.createStore({backend:null,now:()=>Date.UTC(2026,0,1)}),now:()=>Date.UTC(2026,0,1)});
+    const g=E.generators({course:c,level:5}).find(x=>x.type==="t4-cw4-markov-stay-in-band");
+    assert(g && g.syllabus.join()==="4.19","missing Markov fixture");
+    const code=g.syllabus[0], wanted={[code]:[g.type]}, opts={levels:[5],types:wanted};
+    assert(!lr.typesOf(code).some(x=>x.id===g.type),"core catalogue must stay unchanged");
+    assert(lr.typesOf(code,true).some(x=>x.id===g.type&&x.levels.join()==="5"),"Challenge catalogue dropped a level-five-only type");
+    assert(lr.narrowing(wanted,true)[code]?.includes(g.type),"normalization lost chosen Challenge type");
+    assert(!lr.narrowing(wanted)[code],"core normalization changed");
+    const before=lr.state.attempts.length;
+    const seen=new Set();
+    for(let i=0;i<12;i++){
+      const it=lr.next([code],opts), die=lr.pickLucky([code],opts);
+      assert(it.kind==="generated"&&it.question.type===g.type&&die.kind==="generated"&&die.question.type===g.type,"skip or dice ignored the type");
+      seen.add(E.signature(it.question));
+    }
+    assert(seen.size>1&&lr.state.attempts.length===before,"questions must vary and skips must stay neutral");
+    const adaptive=lr.next([code],{types:wanted});
+    assert(adaptive.kind!=="generated"||adaptive.question.level<5,"new learner must not be put into Challenge");
+    const sheet=E.worksheet({course:c,scope:[code],types:wanted,count:5,levels:{5:1},seed:19});
+    assert(sheet.items.length===5&&sheet.items.every(it=>it.question.type===g.type&&it.question.level===5),"strict sheet dropped chosen type");
+  });
+
   test("Level 5 has the Challenge student label in all four courses", () => {
   for (const course of ["aa-sl", "aa-hl", "ai-sl", "ai-hl"]) assert(E.levelName(5, course) === "Challenge", course + " shows the wrong level name");
 });
@@ -825,6 +1219,27 @@ test("calculator wording follows the course's papers", () => {
       assert(scope.includes(it.code), "item outside the scope");
       if (it.code === noGen) assert(it.kind === "real" && QB.real[c][noGen].some((r) => r[0] === it.questionId), "the AI-only subtopic should give its real questions");
       else assert(it.kind === "generated" && it.question.course === c && it.question.syllabus[0] === it.code, "generated item is not under the AI code");
+    }
+  });
+
+  test("a fresh Practice page does not replay the skipped seed stream", () => {
+    const scope = ["1.1", "2.2", "4.5"];
+    for (const c of COURSES) {
+      const backend = L.memoryBackend(), key = L.CONFIG.storageKey;
+      const open = seedNonce => learnerFor(c, { backend, seedNonce }).lr;
+      const old = open();
+      assert(old.record(old.next(["2.2"], { levels: [2] }), { correct: true }).saved, c + ": fixture save failed");
+      const saved = backend.getItem(key), oldAttempts = JSON.stringify(JSON.parse(saved).attempts);
+      const first = open("test-first-session"), second = open("test-second-session");
+      const draw = lr => Array.from({ length: 9 }, () => {
+        const it = lr.next(scope, { levels: [2,3], mixUnits: true });
+        assert(it.kind === "generated" && scope.includes(it.unit), c + ": selected topics changed");
+        return it.question.seed;
+      });
+      const firstSeeds = new Set(draw(first)), secondSeeds = draw(second);
+      assert(firstSeeds.size === 9 && new Set(secondSeeds).size === 9 && secondSeeds.every(s => !firstSeeds.has(s)), c + ": replayed a skipped seed");
+      assert(backend.getItem(key) === saved && JSON.stringify(second.state.attempts) === oldAttempts, c + ": Skip altered saved attempts");
+      assert(JSON.stringify(draw(open())) === JSON.stringify(draw(open())), c + ": non-browser deterministic calls changed");
     }
   });
 
@@ -938,6 +1353,25 @@ test("calculator wording follows the course's papers", () => {
     if (noGen.length) {
       const w = E.worksheet({ course, scope: [noGen[0]], count: 3, seed: 1, real });
       assert(w.items.length > 0 && w.items.every((it) => it.kind === "real"), "a subtopic without generators should give real questions on a worksheet");
+    }
+  });
+
+  test("worksheet: new links can use different graphs without changing older sheets", () => {
+    const fixtures = [
+      ["aa-sl", "5.1", "t5-ext-gradient-from-graph"],
+      ["aa-hl", "2.15", "fn-wave2-ahl-comparison-at-discrete-inputs"],
+      ["ai-sl", "5.1", "t5-ext-gradient-from-graph"],
+      ["ai-hl", "5.1", "t5-ext-gradient-from-graph"],
+    ];
+    for (const [id, code, type] of fixtures) {
+      const opts = {course: id, scope: [code], count: 10, levels: {1: 1}, seed: 1, types: {[code]: [type]}};
+      const legacy = E.worksheet(opts);
+      const next = E.worksheet({...opts, selectionVersion: 2});
+      assert(JSON.stringify(legacy) === JSON.stringify(E.worksheet({...opts, selectionVersion: 1})), "a legacy shared worksheet changed");
+      assert(legacy.items.length === 4 && next.items.length === 10, "new worksheet discarded visibly different questions");
+      assert(JSON.stringify(next) === JSON.stringify(E.worksheet({...opts, selectionVersion: 2})), "a fresh shared worksheet changed");
+      assert(new Set(next.items.map(({question: q}) => JSON.stringify([q.stem, q.table, q.graph, q.parts.map(p => p.prompt)]))).size === 10, "new worksheet contains a visible repeat");
+      assert(next.items.every(({question: q}) => q.level === 1 && q.course === id && q.type === type), "worksheet changed the chosen course, type, or difficulty");
     }
   });
 

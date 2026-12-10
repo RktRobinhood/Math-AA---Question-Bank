@@ -1,0 +1,68 @@
+{
+  "about": "Original AI HL coordinate projections and route length.",
+  "types": [
+    {
+      "id": "t3-v2-bead-delivery",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Bead Delivery: two projections and route length",
+      "syllabus": [
+        "3.10",
+        "3.1"
+      ],
+      "skills": [
+        "AI-AHL3.10.displacement-vector",
+        "AI-AHL3.10.magnitude",
+        "AI-AHL3.10.vector-arithmetic",
+        "SL3.1.distance-3d"
+      ],
+      "unknowns": [
+        {
+          "id": "read-a-projected-coordinate",
+          "asked": "read one labelled coordinate",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-directed-component",
+          "asked": "recover signed displacement components",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "compare-move-length-and-component",
+          "asked": "relate components to a displacement length",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "separate-spool-from-displacement",
+          "asked": "compare a travelled route with its displacement",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "choose-route-under-constraints",
+          "asked": "select a route subject to a constraint",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "about": "Original AA HL Challenge: infer an inverse when the recording drops a sign",
+  "types": [{
+    "id": "t2-cw5-hidden-modulus-branch",
+    "home": "aa-hl",
+    "courses": ["aa-hl"],
+    "topic": 2,
+    "source": "extension",
+    "kind": "skill",
+    "name": "Recover an input when the reading hides its sign",
+    "syllabus": ["2.14", "2.16"],
+    "skills": ["AHL2.14.inverse-restricted", "AHL2.14.restrict-domain", "AHL2.16.modulus-equation", "AHL2.16.modulus-graph"],
+    "unknowns": [{
+      "id": "identify-input-after-taking-output-modulus",
+      "asked": "Compare branches of a modulus graph and design an interval with a unique inverse",
+      "level": 5,
+      "reps": ["words"]
+    }],
+    "representations": [{"rep": "words"}]
+  }]
+}

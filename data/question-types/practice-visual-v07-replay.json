@@ -1,0 +1,74 @@
+{
+  "about": "Visual Practice V07: original arcade calibration dataset across Levels 1–5.",
+  "types": [
+    {
+      "id": "t4-v07-reverse-replay-calibration",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Replay calibration: regression in the right direction",
+      "syllabus": [
+        "4.10",
+        "4.4"
+      ],
+      "skills": [
+        "SL4.10.x-on-y-line",
+        "SL4.10.predict-x",
+        "SL4.10.choose-line",
+        "SL4.10.mean-point-intersection",
+        "SL4.4.regression-y-on-x"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-mean-score-estimate",
+          "asked": "Use the correct fitted response at the mean score",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-an-x-direction-residual",
+          "asked": "Compute a prediction and its residual in the horizontal direction",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "rebuild-a-centered-calibration",
+          "asked": "Rebuild a line through the means and predict",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "fit-and-predict-length-from-data",
+          "asked": "Model route length from score data using a calculator",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "diagnose-the-wrong-fit-decision",
+          "asked": "Compare directional regressions when an acceptance decision changes",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

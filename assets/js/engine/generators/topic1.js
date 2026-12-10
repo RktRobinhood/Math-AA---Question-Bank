@@ -599,12 +599,21 @@
   const LL = { type: "t1-log-laws", syllabus: ["1.7"], representation: "equation", format: "value" };
   reg({ ...LL, unknown: "value-hidden", levels: [2], skills: ["SL1.7.log-laws"], title: "Add and subtract logarithms to get a whole number",
     build({ rng }) {
-      const [b, m1, m2, k] = rng.pick([[6, 4, 9, 2], [6, 12, 3, 2], [6, 8, 27, 3], [10, 4, 25, 2], [10, 20, 5, 2], [10, 8, 125, 3], [10, 40, 25, 3], [12, 3, 48, 2], [12, 9, 16, 2], [15, 9, 25, 2], [6, 2, 18, 2], [6, 54, 4, 3], [15, 3, 75, 2], [10, 2, 50, 2]]);
-      let Q, j;
-      do { Q = rng.pick([2, 3, 4, 5, 7]); j = rng.int(1, 3); } while (Math.pow(b, j) * Q > 1000 || Q === m1 || Q === m2 || (j === 1 && b * b * Q <= 1000));
-      const top = Math.pow(b, j) * Q, L = (x) => `\\log_{${b}} ${x}`;
+      // Balance the answers first, then choose small arguments that require each law.
+      const k = rng.int(1, 3), j = rng.int(1, 3);
+      const b = rng.pick([4, 6, 8, 9, 10, 12, 15].filter(base => base ** k <= 1000 && 2 * base ** j <= 1000));
+      const product = b ** k, productPairs = [];
+      const isBasePower = n => [b, b ** 2, b ** 3].includes(n);
+      for (let a = 2; a * a <= product; a++) {
+        const c = product / a;
+        if (Number.isInteger(c) && !isBasePower(a) && !isBasePower(c)) productPairs.push([a, c]);
+      }
+      const [a, c] = rng.pick(productPairs);
+      const [m1, m2] = rng.bool() ? [a, c] : [c, a];
+      const Q = rng.pick([2, 3, 4, 5, 7].filter(n => n * b ** j <= 1000 && !isBasePower(n)));
+      const top = b ** j * Q, L = (x) => `\\log_{${b}} ${x}`;
       return { params: { b, m1, m2, top, Q }, stem: `Consider the expressions $${L(m1)} + ${L(m2)}$ and $${L(top)} - ${L(Q)}$.`, parts: [
-        P("Find the value of the first expression.", 2, ans.int(k), [`$${L(m1)} + ${L(m2)} = \\log_{${b}}(${m1} \\times ${m2}) = ${L(m1 * m2)}$`, `$${m1 * m2} = ${b}^{${k}}$, so the value is $${k}$.`]),
+        P("Find the value of the first expression.", 2, ans.int(k), [`$${L(m1)} + ${L(m2)} = \\log_{${b}}(${m1} \\times ${m2}) = ${L(m1 * m2)}$`, k === 1 ? `$${L(b)} = 1$` : `$${m1 * m2} = ${b}^{${k}}$, so the value is $${k}$.`]),
         P("Find the value of the second expression.", 2, ans.int(j), [`$${L(top)} - ${L(Q)} = \\log_{${b}}\\left(\\dfrac{${top}}{${Q}}\\right) = ${L(Math.pow(b, j))}$`,
           j === 1 ? `$${L(b)} = 1$` : `$${Math.pow(b, j)} = ${b}^{${j}}$, so the value is $${j}$.`])] };
     } });
@@ -694,15 +703,25 @@
   reg({ type: "t1-sum-to-infinity", syllabus: ["1.8"], representation: "words", format: "value", unknown: "recurring-decimal", levels: [3],
     skills: ["SL1.8.applications", "SL1.8.sum-to-infinity"], title: "A recurring decimal as a sum to infinity",
     build({ rng }) {
+      const k = rng.pick([1, 2, 3]), scale = 10 ** k, denom = scale - 1;
       let blk;
-      do { blk = rng.int(12, 98); } while (blk % 11 === 0 || blk % 10 === 0);
-      const s2 = String(blk).padStart(2, "0"), g = gcd2(blk, 99), p = blk / g, q = 99 / g;
-      const work = [`$S_{\\infty} = \\dfrac{u_{1}}{1 - r} = \\dfrac{0.${s2}}{1 - 0.01}$`, `$\\dfrac{0.${s2}}{0.99} = \\dfrac{${blk}}{99}$`];
-      work.push(g === 1 ? `This fraction is already in its lowest terms, so $p = ${p}$.` : `Dividing top and bottom by $${g}$ gives $${frac(p, q)}$, so $p = ${p}$.`);
-      return { params: { blk }, stem: `The recurring decimal $0.${s2}${s2}${s2}\\ldots$ can be written as the infinite geometric series $0.${s2} + 0.00${s2} + 0.0000${s2} + \\ldots$`, parts: [
-        P("Write down the common ratio of the series.", 1, ans.dec(0.01), [`$0.00${s2} \\div 0.${s2} = 0.01$`]),
+      do { blk = rng.int(1, denom - 1); }
+      while ((k === 2 && blk % 11 === 0) || (k === 3 && blk % 111 === 0));
+      const digits = String(blk).padStart(k, "0"), g = gcd2(blk, denom), p = blk / g, q = denom / g;
+      const term = i => {
+        const places = "0".repeat(i * k) + digits;
+        return "0." + (places.length > 6 ? places.match(/.{1,3}/g).join("\\,") : places);
+      };
+      const ratio = "0." + "0".repeat(k - 1) + "1";
+      const work = [
+        `$S_{\\infty} = \\dfrac{u_{1}}{1-r} = \\dfrac{${term(0)}}{1-${ratio}}$`,
+        `Multiplying the numerator and denominator by $${scale}$ gives $\\dfrac{${blk}}{${denom}}$.`
+      ];
+      work.push(g === 1 ? `This fraction is already in lowest terms, so $p=${p}$.` : `Dividing the numerator and denominator by $${g}$ gives $${frac(p,q)}$, so $p=${p}$.`);
+      return { params: { blk, k }, stem: `The recurring decimal $0.${digits.repeat(2)}\\ldots$ can be written as the infinite geometric series $${term(0)} + ${term(1)} + ${term(2)} + \\ldots$.`, parts: [
+        P("Write down the common ratio of the series.", 1, ans.dec(Number(ratio)), [`$${term(1)} \\div ${term(0)} = ${ratio}$`]),
         P("The decimal is equal to the fraction $\\dfrac{p}{q}$, where $p$ and $q$ are positive integers with no common factor. Find the value of $p$.", 2, ans.int(p), work),
-        P("Find the value of $q$.", 2, ans.int(q), [`The fraction in its lowest terms is $${frac(p, q)}$, so $q = ${q}$.`])] };
+        P("Find the value of $q$.", 2, ans.int(q), [`The fraction in lowest terms is $${frac(p,q)}$, so $q=${q}$.`])] };
     } });
   reg({ type: "t1-sum-to-infinity", syllabus: ["1.8"], representation: "equation", format: "value", unknown: "x-interval", levels: [3],
     skills: ["SL1.8.convergence", "SL1.8.sum-to-infinity"], title: "Values of x for which a series converges, and its sum",

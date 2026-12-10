@@ -1,0 +1,61 @@
+{
+  "about": "Visual Practice V03: same three-peg scoring model; adds AA HL proof at Level 4.",
+  "types": [
+    {
+      "id": "t1-v03-peg-score-proof",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 1,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Three pegs: recursive score and proof",
+      "syllabus": [
+        "1.15"
+      ],
+      "skills": [
+        "AHL1.15.induction-structure"
+      ],
+      "unknowns": [
+        {
+          "id": "identify-the-start-and-next-case",
+          "asked": "Identify the base case and compute the next score",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "reverse-the-recursive-step",
+          "asked": "Reverse a recursive move score to recover earlier cases",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "prove-the-total-score",
+          "asked": "Prove a closed form using induction",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "calibrate-prove-and-budget",
+          "asked": "Fit a rule, prove its formula, then apply a budget",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

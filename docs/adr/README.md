@@ -10,5 +10,7 @@ These notes explain the choices behind the learning experience: why exams and Pr
 | [0004 · Build new explainers from one player template](0004-standard-watch-template.md) | Accepted |
 | [0005 · Keep Watch controls and appearance shared](0005-one-learner-facing-watch-chrome.md) | Accepted |
 | [0006 · Teach the concept before demonstrating the calculator](0006-teach-with-a-live-worked-board.md) | Proposed (Alpha trial) |
+| [0007 · Dissect real exam questions without working them](0007-dissect-exam-questions-without-working.md) | Proposed (Alpha trial) |
+| [0008 · Recognition credit counts toward Practice mastery, capped at rank 3](0008-recognition-credit-capped-at-rank-three.md) | Proposed (Alpha trial) |
 
 Contributors: use the [decision template](TEMPLATE.md) and [glossary](../../GLOSSARY.md) to document significant design choices.

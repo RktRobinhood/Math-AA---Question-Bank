@@ -63,12 +63,14 @@
   // ── courses ──────────────────────────────────────────────────────────────
   // One learner per course over one saved state, so switching course never works on a stale copy.
   const store = L.createStore();
+  // Refreshing or reopening Practice must not replay all unmarked draws from the last saved attempt.
+  const seedNonce = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
   const learners = new Map();
   let firstLoad = null;
   function learnerFor(course) {
     if (!learners.has(course)) {
       const any = learners.values().next().value;
-      const lr = L.createLearner({ course, catalogue: TYPES, store, state: any ? any.state : undefined });
+      const lr = L.createLearner({ course, catalogue: TYPES, store, seedNonce, state: any ? any.state : undefined });
       if (!firstLoad) firstLoad = lr.loadStatus;
       learners.set(course, lr);
     }
@@ -84,7 +86,11 @@
     const typeLists = new Map();
     return {
       // the question types a subtopic has generators for: [{id, name, generators, levels}]
-      typesOf: code => { if (!typeLists.has(code)) typeLists.set(code, learner.typesOf(code)); return typeLists.get(code); },
+      typesOf: code => {
+        const include = includeChallengeTypes(), key = code + (include ? ':challenge' : ':regular');
+        if (!typeLists.has(key)) typeLists.set(key, learner.typesOf(code, include));
+        return typeLists.get(key);
+      },
       id, info, short: info.short, statements, learner,
       byCode: new Map(statements.map(s => [s.code, s])),
       topics: [...new Set(statements.map(s => String(s.topic)))],
@@ -130,14 +136,17 @@
     }
     return out;
   }
+  function includeChallengeTypes() {
+    return state.tab === 'worksheet' ? Boolean(MIXES[state.ws.mix][1][5]) : state.mode === 'challenge';
+  }
   // The chosen types as the engine takes them, {code: [typeIds]}: narrowed subtopics of the scope only.
   function typesOpt() {
     const out = {};
     for (const [code, ids] of state.types) if (state.scope.has(code)) out[code] = [...ids];
-    return C.learner.narrowing(out);
+    return C.learner.narrowing(out, includeChallengeTypes());
   }
   function setTypes(obj) {
-    state.types = new Map(Object.entries(C.learner.narrowing(obj || {})).filter(([code]) => state.scope.has(code)).map(([code, ids]) => [code, new Set(ids)]));
+    state.types = new Map(Object.entries(C.learner.narrowing(obj || {}, includeChallengeTypes())).filter(([code]) => state.scope.has(code)).map(([code, ids]) => [code, new Set(ids)]));
     state.openTypes = new Set(state.types.keys());
   }
   const state = {
@@ -148,8 +157,13 @@
     ws: parseWs(params.get('ws')), sheet: null,
   };
   function parseWs(text) {
-    const [count, mix, seed, space, challengeScope] = String(text || '').split(',');
-    return { count: [5, 10, 15, 20].includes(+count) ? +count : 10, mix: MIXES[mix] ? mix : 'mixed', seed: Math.max(1, parseInt(seed, 10) || 1), space: ['none', 'extra'].includes(space) ? space : 'standard', challengeScope: challengeScope === 'related' ? 'related' : 'strict' };
+    const [count, mix, seed, space, challengeScope, version] = String(text || '').split(',');
+    return { count: [5, 10, 15, 20].includes(+count) ? +count : 10, mix: MIXES[mix] ? mix : 'mixed', seed: Math.max(1, parseInt(seed, 10) || 1), space: ['none', 'extra'].includes(space) ? space : 'standard', challengeScope: challengeScope === 'related' ? 'related' : 'strict', selectionVersion: !text || version === 'v2' ? 2 : 1 };
+  }
+  function serializeWs(ws) {
+    const base = `${ws.count},${ws.mix},${ws.seed},${ws.space}`;
+    if (ws.selectionVersion === 2) return `${base},${ws.challengeScope},v2`;
+    return base + (ws.challengeScope === 'related' ? ',related' : '');
   }
   function clearQuestion() {
     Object.assign(state, { item: null, itemMode: null, question: null, extra: false, responses: {}, results: null, selfLeft: 0, change: null, showMs: false, realImages: null, hint: '', plan: null, itemTitle: '', filterNotice: '' });
@@ -160,10 +174,10 @@
     const fromLink = link ? (link.get('scope') || '').split(',').filter(c => C.byCode.has(c)) : [];
     const saved = (savedScopes()[C.id] || []).filter(c => C.byCode.has(c));
     state.scope = new Set(explainerPane || fromLink.length ? fromLink : saved);
+    state.mode = explainerPane ? 'focused' : link && MODES[link.get('level')] ? link.get('level') : 'adapt';
     setTypes(explainerPane ? {} : fromLink.length ? parseTypes(link.get('types')) : savedTypes()[C.id]);
     state.title = fromLink.length ? (link.get('title') || '') : '';
     state.autoStart = Boolean(fromLink.length);
-    state.mode = explainerPane ? 'focused' : link && MODES[link.get('level')] ? link.get('level') : 'adapt';
     state.filter = ''; state.closed = new Set(C.topics.filter(t => !scopeList().some(c => c.split('.')[0] === t))); state.sheet = null; state.note = '';
     clearQuestion();
   }
@@ -220,7 +234,12 @@
     history.replaceState(null, '', `${location.pathname}?${query()}`);
   }
   // A subtopic narrowed to some of its question types: "2 of 5 types", and their names.
-  const narrowed = code => (state.scope.has(code) && state.types.has(code) ? state.types.get(code) : null);
+  const narrowed = code => {
+    if (!state.scope.has(code) || !state.types.has(code)) return null;
+    const selected = state.types.get(code), available = C.typesOf(code);
+    const active = available.filter(t => selected.has(t.id));
+    return active.length && active.length < available.length ? new Set(active.map(t => t.id)) : null;
+  };
   const typeCount = code => { const sel = narrowed(code); return sel ? `${sel.size} of ${C.typesOf(code).length} types` : ''; };
   const typeNames = code => { const sel = narrowed(code); return sel ? C.typesOf(code).filter(t => sel.has(t.id)).map(t => t.name) : []; };
   const pickText = code => (narrowed(code) ? `${code} · ${typeCount(code)}` : code);
@@ -230,7 +249,7 @@
     if (!codes.length) return null;
     return `Narrowed to some question types: ${codes.map(c => `${c} (${typeNames(c).join('; ')})`).join(', ')}. Exam questions and reviews cover the whole subtopic.`;
   }
-  const levelsText = ls => (ls.length === 1 ? `level ${ls[0]}` : ls[ls.length - 1] - ls[0] === ls.length - 1 ? `levels ${ls[0]}–${ls[ls.length - 1]}` : `levels ${ls.join(', ')}`);
+  const levelsText = ls => (ls.length === 1 && ls[0] === 5 ? 'Challenge' : ls.length === 1 ? `level ${ls[0]}` : ls[ls.length - 1] - ls[0] === ls.length - 1 ? `levels ${ls[0]}–${ls[ls.length - 1]}` : `levels ${ls.join(', ')}`);
   // Fixed-level selection has no out-of-scope prerequisite detours.
   const modeLevels = mode => mode === 'focused' ? [1, 2, 3, 4] : MODES[mode][1];
   const noMatchingQuestions = () => state.mode === 'challenge'
@@ -298,7 +317,7 @@
     catch (_) { prompt('Copy this link', text); }
     setTimeout(() => { btn.textContent = was; }, 1600);
   }
-  const svg = (graph, opts) => h('div', { class: 'graph', html: E.graph.toSVG(graph, opts || { width: 420, height: 320 }), role: 'img', 'aria-label': graph.alt || 'Graph' });
+  const svg = (graph, opts) => h('div', { class: 'graph', html: E.graph.toSVG(graph, opts || (graph.compact === true ? { width: 320, height: 240 } : { width: 420, height: 320 })), role: 'img', 'aria-label': graph.alt || 'Graph' });
   function tableOf(t) {
     return h('div', { class: 'tbl-wrap qtable-wrap' }, h('table', { class: 'tbl qtable' },
       h('thead', {}, h('tr', {}, ...t.head.map(c => h('th', { scope: 'col' }, mx(c))))),
@@ -361,6 +380,7 @@
       onPractice ? pending : null,
       ...body);
     if (onPractice && !explainerPane) {
+      const start = main.querySelector('.practice-start');
       updateFilterStatus = () => {
         const text = state.filterNotice || (activeItem() && state.plan !== plan() ? 'Filters updated. They apply to the next question.' : '');
         if (pending.textContent !== text) pending.textContent = text;
@@ -369,6 +389,11 @@
         drawerNotice.hidden = !state.filterNotice;
         const name = state.scope.size ? `Filters (${state.scope.size})` : 'Filters';
         if (filterButton.textContent !== name) filterButton.textContent = name;
+        if (start) {
+          const n = state.scope.size;
+          start.disabled = !n;
+          start.textContent = n === 1 ? 'Start practice on 1 subtopic' : n ? `Start mixed practice on ${n} subtopics` : 'Start practice';
+        }
         updateRepeatChoices();
       };
       const side = scopeView(drawerNotice);
@@ -462,7 +487,6 @@
       return g;
     });
     const none = h('p', { class: 'scope-none', hidden: true, text: 'No subtopic matches. Try a code such as 2.7 or a word from its title.' });
-    const start = h('button', { class: 'btn practice-start', type: 'button', onclick: nextQuestion });
     const count = h('em', {});
     const note = h('p', { class: 'scope-note' });
     const picked = h('div', { class: 'scope-picked' });
@@ -478,7 +502,7 @@
     // narrowed while some but not all of them are.
     function toggleType(code, id, on) {
       const all = C.typesOf(code).map(t => t.id);
-      const cur = new Set(state.scope.has(code) ? state.types.get(code) || all : []);
+      const cur = new Set(state.scope.has(code) ? narrowed(code) || all : []);
       on ? cur.add(id) : cur.delete(id);
       state.types.delete(code);
       if (!cur.size) state.scope.delete(code);
@@ -545,8 +569,6 @@
       picked.hidden = !n;
       clear.hidden = !n;
       copyScope.hidden = !n;
-      start.disabled = !n;
-      start.textContent = n === 1 ? 'Start practice on 1 subtopic' : n ? `Start mixed practice on ${n} subtopics` : 'Start practice';
       updateFilterStatus();
       syncLucky();
     }
@@ -558,13 +580,18 @@
             h('button', { class: 'practice-drawer-close', type: 'button', 'aria-label': 'Close filters', text: '×', onclick: () => closeFilters() })),
           h('input', { class: 'input', type: 'search', placeholder: 'Find a subtopic or question type…', 'aria-label': 'Find a subtopic', value: state.filter,
             oninput: e => { state.filter = e.target.value; applyFilter(); } }),
-          modeSelect(v => { state.mode = v; state.filterNotice = ''; saveScope(); sync(); }),
+          modeSelect(v => {
+            const previous = includeChallengeTypes();
+            state.mode = v; state.filterNotice = ''; saveScope();
+            if (previous !== includeChallengeTypes()) { render(); openFilters(); }
+            else sync();
+          }),
           h('div', { class: 'practice-picked-tools' }, clear, copyScope),
           picked),
         h('div', { class: 'tree practice-filter-tree' }, ...groups.map(g => g.node), none, note)),
-      h('div', { class: 'practice-side-foot' },
+      h('div', { class: activeItem() ? 'practice-side-foot' : 'practice-side-foot practice-side-foot-idle' },
         drawerNotice,
-        activeItem() ? h('p', { class: 'muted', text: 'New selections apply to the next question.' }) : start,
+        activeItem() ? h('p', { class: 'muted', text: 'New selections apply to the next question.' }) : null,
         h('button', { class: 'btn practice-filter-done', type: 'button', text: 'Done', onclick: () => closeFilters() })));
   }
 
@@ -873,9 +900,10 @@
     if (!activeItem() && explainerPane) return [h('section', { class: 'block qcard practice-empty' },
       h('h2', { text: 'No matching questions yet' }),
       h('p', { class: 'muted', text: 'Return to the explainer, or open full Practice to choose another topic.' }))];
-    if (!activeItem()) return [h('section', { class: 'block qcard practice-empty' },
+    if (!activeItem()) return [h('section', { class: 'block qcard practice-empty practice-welcome' },
       h('h2', { text: 'What are you practising?' }),
-      h('p', { class: 'muted', text: 'Choose topics, subtopics or question types in the syllabus filters, then start practice. Your progress is saved in this browser.' }))];
+      h('p', { class: 'muted', text: 'Choose a subtopic or question type to begin.' }),
+      h('button', { class: 'btn practice-start', type: 'button', text: 'Start practice', onclick: nextQuestion }))];
     return [state.item.kind === 'real' ? realView() : generatedView()];
   }
 
@@ -939,7 +967,7 @@
 
   // ── print a worksheet ────────────────────────────────────────────────────
   function makeSheet() {
-    state.sheet = E.worksheet({ course: C.id, scope: scopeList(), count: state.ws.count, levels: MIXES[state.ws.mix][1], seed: state.ws.seed, real: C.real, types: typesOpt(), related: state.ws.challengeScope === 'related' });
+    state.sheet = E.worksheet({ course: C.id, scope: scopeList(), count: state.ws.count, levels: MIXES[state.ws.mix][1], seed: state.ws.seed, real: C.real, types: typesOpt(), related: state.ws.challengeScope === 'related', selectionVersion: state.ws.selectionVersion });
     if (state.sheet.items.some(it => it.kind === 'real')) loadData().then(render, render);
   }
   const worksheetChallengeNote = () => state.ws.challengeScope === 'related'
@@ -1035,9 +1063,9 @@
         h('div', { class: 'f' }, h('label', { for: 'ws-space', text: 'Working space in print' }),
           h('select', { class: 'select', id: 'ws-space', onchange: e => { state.ws.space = e.target.value; render(); document.getElementById('ws-space')?.focus(); } },
             ...[['standard', 'Standard'], ['extra', 'Extra'], ['none', 'None']].map(([value, text]) => h('option', { value, text, selected: value === state.ws.space })))),
-        h('button', { class: 'btn ghost', type: 'button', text: 'New set of questions', onclick: () => set('seed', state.ws.seed + 1) }),
+        h('button', { class: 'btn ghost', type: 'button', text: 'New set of questions', onclick: () => { state.ws.selectionVersion = 2; set('seed', state.ws.seed + 1); } }),
         h('span', { class: 'sp' }),
-        h('button', { class: 'btn ghost', type: 'button', text: 'Copy link to this worksheet', onclick: e => copy(scopeLink({ ws: `${state.ws.count},${state.ws.mix},${state.ws.seed},${state.ws.space}${state.ws.challengeScope === 'related' ? ',related' : ''}` }), e.target) }),
+        h('button', { class: 'btn ghost', type: 'button', text: 'Copy link to this worksheet', onclick: e => copy(scopeLink({ ws: serializeWs(state.ws) }), e.target) }),
         h('button', { class: 'btn', type: 'button', text: 'Print or save as PDF', disabled: !state.sheet.items.length, onclick: () => window.print() }))),
       state.sheet.items.length ? sheetDoc() : null];
   }

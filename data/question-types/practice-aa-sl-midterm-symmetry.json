@@ -1,0 +1,73 @@
+{
+  "about": "AA SL: calculate using the axis of symmetry of a quadratic profile.",
+  "types": [
+    {
+      "id": "fn-midterm-symmetry-profile",
+      "name": "Stage profile: use the axis of symmetry",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "2.6",
+        "2.7"
+      ],
+      "skills": [
+        "SL2.6.axis-symmetry",
+        "SL2.6.find-equation",
+        "SL2.7.solve-equation",
+        "SL2.7.inequality"
+      ],
+      "unknowns": [
+        {
+          "id": "find-the-symmetry-axis",
+          "asked": "Find the axis from equal-height points",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "find-the-other-side",
+          "asked": "Calculate a reflected coordinate",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-curvature-from-symmetry",
+          "asked": "Use the axis to recover vertex form",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "measure-clearance-width",
+          "asked": "Find the width at a specified height",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "count-platform-positions",
+          "asked": "Count positions meeting two height bounds",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

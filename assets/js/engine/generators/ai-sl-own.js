@@ -1694,10 +1694,12 @@
     skills: ["AI-SL5.8.over-or-under", "AI-SL5.8.accumulated-quantity"],
     title: "Use a trapezoidal estimate to decide whether a flow target is guaranteed",
     build({ rng }) {
-      const estimate = rng.int(36, 180) / 2, second = rng.int(36, 180) / 2;
-      const n = rng.int(3, 7), h = rng.int(1, 4), n2 = rng.int(3, 7), h2 = rng.int(1, 4);
-      const lowTarget = estimate - rng.int(1, 7) / 2, highTarget = estimate + rng.int(1, 7) / 2;
-      const lowCap = second - rng.int(1, 7) / 2, highCap = second + rng.int(1, 7) / 2;
+      const makeRun = () => {
+        const estimate = rng.int(36, 180) / 2, n = rng.int(3, 7), h = rng.int(1, 4), lower = rng.bool();
+        const cut = rng.sample([-3,-2,-1,0,1,2,3],2).map(d => estimate + d / 2);
+        return { estimate, n, h, lower, cut };
+      };
+      const a = makeRun(), b = makeRun();
       const litre = (v) => '$' + num(v) + '\\text{ L}$';
       const opts = (labels, right) => ans.choice(rng, { text: labels[right], value: right }, Object.keys(labels).filter((k) => k !== right).map((k) => ({
         text: labels[k], value: k, why: "Decide which side of the estimate the true volume must be on. A one-sided bound can certify some targets, but it does not give the true volume."
@@ -1708,28 +1710,34 @@
         both: "Both claims are guaranteed.",
         neither: "Neither claim is guaranteed.",
       };
+      const side = run => run.lower ? "below" : "above";
+      const sym = run => run.lower ? "\\ge" : "\\le";
+      const rel = run => run.lower ? "at least" : "at most";
+      const runText = run => "The estimate is " + litre(run.estimate) + ". Between successive readings, each straight chord stays at or " + side(run) + " the flow-rate curve.";
+      const bound = run => "The true volume is " + rel(run) + " " + litre(run.estimate) + ".";
+      const ask = (run, intro) => {
+        const [p, q] = run.cut, [x, y] = run.cut.map(v => run.lower ? v <= run.estimate : v >= run.estimate);
+        const key = x ? (y ? "both" : "first") : (y ? "second" : "neither");
+        const decision = {first:"The bound guarantees the first claim but not the second.",second:"The bound guarantees the second claim but not the first.",both:"Both targets are guaranteed by that bound.",neither:"Neither target follows from that bound."};
+        return P(intro + "The first claim is that the tank received " + rel(run) + " " + litre(p) + ". The second is that it received " + rel(run) + " " + litre(q) + ". Which claims are guaranteed?", 2, opts(claims, key), [bound(run), decision[key]]);
+      };
       return {
-        params: { estimate, second, n, h, n2, h2, lowTarget, highTarget, lowCap, highCap },
-        stem: `A positive flow rate into a tank is recorded over $${n}$ equal intervals of $${h}$ minutes. The trapezoidal rule gives an estimated volume of ${litre(estimate)}. Between successive readings, each straight chord stays at or below the flow-rate curve.`,
+        params: { a, b },
+        stem: "A positive flow rate into a tank is recorded over $" + a.n + "$ equal intervals of $" + a.h + "$ minutes. " + runText(a),
         parts: [
           P("Which statement about the true volume $V$, in litres, must be true?", 2, opts({
-            lower: '$V\\ge ' + num(estimate) + '$',
-            upper: '$V\\le ' + num(estimate) + '$',
-            exact: '$V=' + num(estimate) + '$',
+            lower: '$V\\ge ' + num(a.estimate) + '$',
+            upper: '$V\\le ' + num(a.estimate) + '$',
+            exact: '$V=' + num(a.estimate) + '$',
             none: "There is no bound on $V$ from the estimate.",
-          }, "lower"), [
-            'The area of every trapezoid is no larger than the corresponding area under the curve. Adding the areas gives $V\\ge ' + num(estimate) + '$.',
+          }, a.lower ? "lower" : "upper"), [
+            "The area of each trapezoid is " + (a.lower ? "no larger" : "no smaller") + " than the corresponding area under the curve. Adding the areas gives $V" + sym(a) + " " + num(a.estimate) + "$.",
           ]),
-          P(`Consider these two claims: first, the tank received at least ${litre(lowTarget)}; second, it received at least ${litre(highTarget)}. Which claims are guaranteed?`, 2, opts(claims, "first"), [
-            `The true volume is at least ${litre(estimate)}, so the first claim is guaranteed.`,
-            `A small gap between curve and chords could leave the volume below ${litre(highTarget)}. A larger gap could take it past that target. The second claim could be true, but is not guaranteed.`,
-          ]),
-          P(`A second run uses $${n2}$ equal intervals of $${h2}$ minutes. Its estimate is ${litre(second)}, with every chord on or above its positive flow-rate curve. The first claim is that the tank received at most ${litre(lowCap)}. The second claim is that it received at most ${litre(highCap)}. Which claims are guaranteed?`, 2, opts(claims, "second"), [
-            `Here every trapezoid's area is at least as large as the true area for that interval. The true volume is at most ${litre(second)}.`,
-            `That guarantees the second claim. The first could hold if the overestimate is large enough, but the size of the error is not known.`,
-          ]),
+          ask(a, ""),
+          ask(b, "A second run uses $" + b.n + "$ equal intervals of $" + b.h + "$ minutes. " + runText(b) + " "),
         ],
       };
+
     },
   });
 

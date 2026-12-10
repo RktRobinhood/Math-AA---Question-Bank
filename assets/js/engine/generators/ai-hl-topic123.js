@@ -1111,10 +1111,33 @@
         P(`Find the sum of the entries in the row of $${B("M")}$ for vertex ${vx(x)}.`, 1, ans.int(d[x]), [`The row has a $1$ for each vertex joined to ${vx(x)}: $${M[x].join(" + ")} = ${d[x]}$, the degree of ${vx(x)}.`]),
         P(`Find the sum of all the entries of $${B("M")}$.`, 1, ans.int(2 * s.edges.length), [`Each of the $${s.edges.length}$ edges gives two entries of $1$, so the sum is $${2 * s.edges.length}$.`])] };
     } });
+  let shortWalkPools;
+  function shortWalkCases() {
+    if (shortWalkPools) return shortWalkPools;
+    const pools = [[], [], []], seen = new Set();
+    for (const L of LAYS) {
+      const n = L.pos.length;
+      for (let mask = 0; mask < 2 ** L.cand.length; mask++) {
+        const edges = L.cand.filter((_, i) => mask & (1 << i));
+        if (edges.length < n || !isConn(n, edges)) continue;
+        const diagramKey = JSON.stringify([L.pos, edges.map(eN).sort()]);
+        if (seen.has(diagramKey)) continue;
+        seen.add(diagramKey);
+        const M = adjM(n, edges), M2 = mulN(M, M), M3 = mulN(M2, M);
+        for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) {
+          const two = M2[x][y];
+          if (x !== y && two <= 2 && M3[x][y] >= 2) pools[two].push({ L, n, edges, M, M2, M3, x, y });
+        }
+      }
+    }
+    shortWalkPools = pools;
+    return shortWalkPools;
+  }
   reg({ ...AW, unknown: "count-walks", levels: [2], niceOk: true, skills: ["AI-AHL3.15.write-adjacency-matrix", "AI-AHL3.15.count-walks"], title: "Count walks with powers of the adjacency matrix",
     build({ rng }) {
-      let s, M, M2, M3, x, y;
-      do { s = net(rng, 7); M = adjM(s.n, s.edges); M2 = mulN(M, M); M3 = mulN(M2, M); x = rng.int(0, s.n - 1); y = rng.int(0, s.n - 1); } while (x === y || M2[x][y] === 0 || M3[x][y] < 2);
+      // Choose the walk count before the graph so none of 0, 1 or 2 is a default answer.
+      const outcomes = shortWalkCases(), s = rng.pick(rng.pick(outcomes));
+      const { M, M2, M3, x, y } = s;
       return { params: { x, y }, graph: netFig(s.L, s.edges), stem: `The diagram shows a graph with vertices ${names(s.n)}. Its adjacency matrix is $${B("M")}$, with rows and columns ${order(s.n)}.`, parts: [
         P(`Find the number of walks of length $2$ from ${vx(x)} to ${vx(y)}.`, 2, ans.int(M2[x][y]), [`$${B("M")} = ${mat(M)}$`, `The number of walks of length $2$ is the entry of $${B("M")}^{2}$ in the row of ${vx(x)} and the column of ${vx(y)}: $${M2[x][y]}$.`]),
         P(`Find the number of walks of length $3$ from ${vx(x)} to ${vx(y)}.`, 2, ans.int(M3[x][y]), [`With technology, find $${B("M")}^{3}$.`, `The entry in the row of ${vx(x)} and the column of ${vx(y)} is $${M3[x][y]}$.`])] };
@@ -1163,24 +1186,38 @@
       const label=rng.shuffle([0,1,2,3,4,5]), [c,a,b,d,e,f]=label;
       const coords=[[3.5,1.8],[0,3.8],[0,0],[6.4,3.8],[8.1,1.8],[6.4,0]], pos=Array(6);
       label.forEach((v,i)=>{pos[v]=coords[i];});
-      const E0=[[c,a],[a,b],[b,c],[c,d],[d,e],[e,f],[f,c]];
-      const x=rng.pick([a,b]), y=rng.pick([d,e,f]), good=y!==e;
-      const chosen=[x,y], notX=x===a?b:a;
-      const cyc=[c,notX,x,y,e,y===d?f:d,c].map(v=>VN[v]).join("–");
-      return { params:{chosen}, graph:netFig({pos},E0), stem:`The diagram shows six stations in a connected network. A planner proposes adding a single direct edge from ${vx(x)} to ${vx(y)}.`, parts:[
-        P("Which statement is true of the network before the new edge is added?",2,ans.choice(rng,{text:"Eulerian circuit, but no Hamiltonian cycle",value:"euler-only"},[
-          {text:"Both an Eulerian circuit and a Hamiltonian cycle",value:"both",why:"Even degrees guarantee an Eulerian circuit, not a Hamiltonian cycle."},
-          {text:"Hamiltonian cycle, but no Eulerian circuit",value:"ham-only",why:"The degrees are all even. Check which station a cycle must revisit."},
-          {text:"Neither kind of route",value:"neither",why:"The graph is connected and every degree is even."}
-        ]),[`All degrees are even, so there is an Eulerian circuit. Removing ${vx(c)} leaves two disconnected groups, so a cycle through all stations would have to revisit that station before returning to its start.`]),
-        P("After the proposed edge is added, how many vertices have odd degree?",1,ans.int(2),[`Only the two ends of ${ed(chosen)} gain an edge. their degrees change from $2$ to $3$, giving two odd degrees and no Eulerian circuit.`]),
+      const shape=rng.pick(["square","centre-chord","outer-chord"]);
+      const edges=[[c,a],[a,b],[b,c],[c,d],[d,e],[e,f],[f,c]];
+      if(shape==="centre-chord") edges.push([c,e]);
+      if(shape==="outer-chord") edges.push([d,f]);
+      const x=rng.pick([a,b]), y=rng.pick([true,false])?e:rng.pick([d,f]), chosen=[x,y], notX=x===a?b:a;
+      const before=degOf(6,edges), after=degOf(6,[...edges,chosen]);
+      const odd=degrees=>degrees.map((v,i)=>v%2?i:-1).filter(i=>i>=0);
+      const oldOdd=odd(before), newOdd=odd(after), circuit=oldOdd.length===0;
+      const right=shape==="outer-chord"?[d,e,f]:[d,f], good=right.includes(y);
+      const cycleRight=y===d?[d,e,f]:y===f?[f,e,d]:[e,d,f];
+      const cycle=[c,notX,x,...cycleRight,c].map(v=>VN[v]).join("-");
+      const initial=[
+        {text:"Eulerian circuit, but no Hamiltonian cycle",value:"euler-only",why:"Check whether any stations have odd degree."},
+        {text:"Open Eulerian trail, but no Hamiltonian cycle",value:"trail-only",why:"An open Eulerian trail needs exactly two odd-degree vertices."},
+        {text:"Both an Eulerian circuit and a Hamiltonian cycle",value:"both",why:"A cycle visiting every vertex cannot pass through the shared station twice."},
+        {text:"Hamiltonian cycle, but no Eulerian trail or circuit",value:"ham-only",why:"Check the number of odd-degree stations and what happens if the shared station is removed."}
+      ], key=circuit?"euler-only":"trail-only";
+      return { params:{chosen,edges,shape}, graph:netFig({pos},edges), stem:`The diagram shows six stations in a connected network. A planner proposes adding a single direct edge from ${vx(x)} to ${vx(y)}.`, parts:[
+        P("Which statement is true of the network before the new edge is added?",2,ans.choice(rng,initial.find(o=>o.value===key),initial.filter(o=>o.value!==key),4),[
+          circuit?"All degrees are even, so there is an Eulerian circuit.":`Only ${fmt.list(oldOdd.map(vx))} have odd degree, so there is an open Eulerian trail but no Eulerian circuit.`,
+          `Removing ${vx(c)} leaves two disconnected groups, so a cycle through all stations would have to revisit that station before returning to its start.`]),
+        P("After the proposed edge is added, how many vertices have odd degree?",1,ans.int(newOdd.length),[
+          `Only the endpoints change degree: ${vx(x)} goes from $${before[x]}$ to $${after[x]}$, and ${vx(y)} goes from $${before[y]}$ to $${after[y]}$.`,
+          `The odd-degree stations are ${fmt.list(newOdd.map(vx))}, giving $${newOdd.length}$ in total.`]),
         P("Does adding that edge give a Hamiltonian cycle?",2,ans.choice(rng,{text:good?"Yes: a cycle can use the new edge to visit both groups":"No: a station would still have to be skipped or repeated",value:good?"yes":"no"},[
-          {text:good?"No: the route must still repeat the common station":"Yes: any edge joining the two groups is enough",value:good?"no":"yes",why:good?"The new edge lets the route leave one group without repeating the shared vertex.":"One endpoint of the added edge has to be an end of the remaining path through its group."},
-          {text:"It depends on which station the cycle starts at",value:"start",why:"A cycle can be named from any of its stations. Changing the start does not make a cycle exist."}
-        ]),[good?`For example, the cycle ${cyc} visits every station once before returning to its start.`:`With ${vx(c)} removed, the right-hand group is a path with ends ${vx(d)} and ${vx(f)}. A cycle using the proposed edge through the middle station ${vx(e)} cannot include both ends without repeating a station.`]),
-        P("Starting from the original network, how many different single edges could be added to create a Hamiltonian cycle?",2,ans.int(4,{misconceptions:[{value:6,text:"Only endpoints of each group’s path work, not the middle station."}]}),[
-          `The new edge must connect the two different groups left when ${vx(c)} is removed. It must join an end of one remaining path to an end of the other.`,
-          `The two options in the smaller group are ${vx(a)} and ${vx(b)}; the two in the larger group are ${vx(d)} and ${vx(f)}. There are $2 \\times 2=4$ possible edges.`])
+          {text:good?"No: the route must still repeat the common station":"Yes: any edge joining the two groups is enough",value:good?"no":"yes",why:good?"Try tracing a cycle using the new edge.":"The right-hand group is a path. Entering it in the middle prevents the route from visiting both ends."},
+          {text:"It depends on which station the cycle starts at",value:"start",why:"Changing where you start a cycle does not make one exist."}
+        ]),[good?`For example, the cycle ${cycle} visits every station once before returning to its start.`:`With ${vx(c)} removed, the right-hand path has ends ${vx(d)} and ${vx(f)}. Entering at ${vx(e)} leaves no way to visit both ends without repeating a station.`]),
+        P("Starting from the original network, how many different single edges could be added to create a Hamiltonian cycle?",2,ans.int(2*right.length),[
+          `An edge must connect the two different groups left when ${vx(c)} is removed. Either ${vx(a)} or ${vx(b)} works on the left.`,
+          shape==="outer-chord"?`The right-hand triangle has a path from any of its three stations through the other two to an exit at ${vx(d)} or ${vx(f)}.`:`The right-hand group is a path, so only its ends ${vx(d)} and ${vx(f)} work.`,
+          `There are $2 \\times ${right.length}=${2*right.length}$ possible edges.`])
         ]};
     }
   });

@@ -1,0 +1,97 @@
+{
+  "about": "AA SL growing signals and logarithmic readback, graph-dependent from recall to applied Challenge.",
+  "types": [
+    {
+      "id": "fn-midterm-growth-readback",
+      "name": "Exponential charts and logarithmic readback",
+      "home": "aa-sl",
+      "courses": [
+        "aa-sl"
+      ],
+      "topic": 2,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "2.9",
+        "1.7"
+      ],
+      "skills": [
+        "SL2.9.exp-graph",
+        "SL2.9.log-graph",
+        "SL2.9.exp-log-inverse",
+        "SL1.7.solve-with-logs"
+      ],
+      "unknowns": [
+        {
+          "id": "read-the-growth-chart",
+          "asked": "Read a value and an asymptote on an exponential plot",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "read-the-log-chart",
+          "asked": "Read a value and an asymptote on a logarithmic plot",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "reverse-a-marked-reading",
+          "asked": "Use a plotted exponential curve to find an inverse value",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "read-back-a-log-setting",
+          "asked": "Read a logarithmic graph in both directions",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-a-growth-rule",
+          "asked": "Recover an exponential base from the graph and predict outside it",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "recover-a-log-rule",
+          "asked": "Recover a logarithmic base from the graph and predict outside it",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "choose-the-first-calibrated-setting",
+          "asked": "Find the threshold of a visual exponential model and choose a whole setting",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "limit-the-next-step-increase",
+          "asked": "Work backwards from a signal limit and a bound on a one-step change",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}

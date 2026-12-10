@@ -1,0 +1,47 @@
+{
+  "about": "An original AA HL replay zoom calibration linking Maclaurin and binomial expansion.",
+  "types": [
+    {
+      "id": "t5-next20-animation-dial",
+      "name": "Animation Dial: tune the replay zoom",
+      "home": "aa-hl",
+      "courses": [
+        "aa-hl"
+      ],
+      "topic": 5,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "5.19",
+        "1.9"
+      ],
+      "skills": [
+        "AHL5.19.multiply-series",
+        "SL1.9.specific-term"
+      ],
+      "unknowns": [
+        {
+          "id": "make-the-cut-flat",
+          "level": 4,
+          "asked": "Remove the first-order zoom change",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "recover-allowed-zoom-dials",
+          "level": 5,
+          "asked": "Infer allowed settings from measured coefficients",
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "table"
+        }
+      ]
+    }
+  ]
+}

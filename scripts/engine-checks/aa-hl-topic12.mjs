@@ -71,10 +71,15 @@ export default {
     return { a: all, b: withFirst };
   },
   "t1-ahl-counting/together/words": (q) => {
-    const n = q.params.n, ps = perms(n);
-    const tog = ps.filter((p) => Math.abs(p.indexOf(0) - p.indexOf(1)) === 1).length;
-    const ends = ps.filter((p) => (p[0] === 0 && p[n - 1] === 1) || (p[0] === 1 && p[n - 1] === 0)).length;
-    return { a: ps.length, b: tog, c: ps.length - tog, d: ends };
+    const {n,orderedBlock,endCase}=q.params, ps=perms(n);
+    let b=0,c=0,d=0;
+    for(const p of ps){
+      const x=p.indexOf(0), y=p.indexOf(1), together=Math.abs(x-y)===1;
+      if(together&&(!orderedBlock||x<y))b++;
+      if(!together)c++;
+      if(endCase==="either"?Math.abs(x-y)===n-1:endCase==="fixed"?x===0&&y===n-1:x===0&&y>0&&y<n-1)d++;
+    }
+    return {a:ps.length,b,c,d};
   },
   "t1-ahl-counting/committee-at-least-one/words": (q, T) => {
     const { M, W, k, j } = q.params, n = M + W;      // people 0..W-1 are the women
@@ -363,9 +368,13 @@ export default {
     return { a: T.bisect((x) => x - h, -50, 50), b: T.approx(p, 1e-4), c: T.approx(f(X) - Math.round(p) * X, 1e-3), d: f(0) };
   },
   "fn-ahl-rational-quadratic/linear-over-quadratic-graph/graph": (q, T) => {
-    const { k, r, p, q: z } = q.params, f = (x) => (k * (x - r)) / ((x - p) * (x - z));
-    T.require(r !== p && r !== z, "no common factor");
-    return { a: T.approx(f(1e7), 1e-5), b: whichGraph(q, "b", f, T) };
+    const { p, q: z, cs } = q.params;
+    const f = (x) => T.poly(cs, x) / ((x - p) * (x - z));
+    const a = cs[0];
+    T.require(T.poly(cs, p) !== 0 && T.poly(cs, z) !== 0, "neither vertical asymptote is cancelled");
+    T.require(Math.abs(f(1e7) - a) < 1e-5 && Math.abs(f(-1e7) - a) < 1e-5, "both branches approach the same horizontal asymptote");
+    T.require(q.parts[1].answer.options.every(o => o.asymptotes.some(line => line.y === a)), "horizontal asymptote alone does not give away the graph");
+    return { a, b: whichGraph(q, "b", f, T) };
   },
   "fn-ahl-rational-quadratic/quadratic-over-linear-graph/graph": (q, T) => {
     const { cs, h } = q.params, f = (x) => T.poly(cs, x) / (x - h), X = 1e6;
@@ -375,7 +384,7 @@ export default {
     return { a: T.bisect((x) => x - h, -50, 50), b: T.approx(f(X) - X, 1e-3), c: f(0), d: pick };
   },
   "fn-ahl-rational-quadratic/range-rational/equation": (q, T) => {
-    const { a, b, c } = q.params, f = (x) => (x - a) / (x * x + b * x + c);
+    const { b, c, cs } = q.params, f = (x) => T.poly(cs, x) / (x * x + b * x + c);
     T.require(b * b - 4 * c < 0, "the denominator has no real zeros");
     const mx = T.extremum(f, -80, 80, "max", 40000).value, mn = T.extremum(f, -80, 80, "min", 40000).value;
     return { a: T.approx(f(1e8), 1e-6), b: T.approx(mx, 1e-7), c: T.approx(mn, 1e-7), d: T.optionWhere(q, "d", (v) => Math.abs(v[0] - mn) < 1e-6 && Math.abs(v[1] - mx) < 1e-6) };
@@ -456,8 +465,8 @@ export default {
     return { a: T.approx(rs[0], 1e-6), b: T.approx(rs[1], 1e-6), c: T.optionWhere(q, "c", (iv) => sameSet(iv, (x) => holds(lt ? "lt" : "gt", h(x)), -70, 70)) };
   },
   "fn-ahl-modulus-equations/modulus-vs-quadratic/equation": (q, T) => {
-    const { a, c } = q.params, rs = T.roots((x) => Math.abs(x * x - a) - (x + c), -12.013, 12.017, 48000);
-    T.require(rs.length >= 2, "at least two solutions");
+    const { a, c, slope } = q.params, rs = T.roots((x) => Math.abs(x * x - a) - (slope * x + c), -12.013, 12.017, 48000);
+    T.require(rs.length === 2 || rs.length === 4, "two or four intersections");
     return { a: rs.length, b: T.approx(rs[0], 1e-7), c: T.approx(rs[rs.length - 1], 1e-7) };
   },
 };

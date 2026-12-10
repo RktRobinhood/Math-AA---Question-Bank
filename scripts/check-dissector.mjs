@@ -1,0 +1,312 @@
+// Checks the Question Dissector's rules (assets/js/dissector-core.js) against the built data bundle.
+// Run by `npm run check`. See docs/question-dissector.md and ADR-0007.
+import { createRequire } from 'node:module';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const require = createRequire(import.meta.url);
+globalThis.window = {};
+require('../assets/js/data.js');
+const DATA = globalThis.window.AASL_DATA;
+const RAW = JSON.parse(readFileSync(new URL('../data/dissector-first-marks.json', import.meta.url), 'utf8'));
+const FIRST = Object.fromEntries(Object.entries(RAW).map(([id, parts]) => [id, Object.fromEntries(Object.entries(parts).map(([l, e]) => [l, [e.first, e.rules, e.or || []]]))]));
+const D = require('../assets/js/dissector-core.js');
+const F = require('../assets/js/practice-formulas.js');
+
+let steps = 0;
+for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+  const ctx = D.prepare(DATA, course, FIRST);
+  const all = new Set(ctx.statements.map(s => s.code));
+  assert.ok(ctx.questions.length > 300, `${course}: questions`);
+  for (const depth of [1, 2, 3, 4]) {
+    const pool = D.eligible(ctx, all, depth);
+    assert.ok(pool.length > 50, `${course} depth ${depth}: a usable pool (${pool.length})`);
+    const rand = D.rng(depth * 7 + 1);
+    for (const q of pool) {
+      const plan = D.plan(q, depth);
+      // Quick-fire asks once; a dissection covers every part, in printed order, from the first.
+      // Every depth drills down from the topic: quick-fire stays on the opening part.
+      assert.equal(plan[0].kind, 'topic', `${q.id}: the drill-down starts with the topic`);
+      assert.equal(plan.filter(s => s.kind === 'topic').length, 1, `${q.id}: the topic is asked once`);
+      if (depth <= 2) assert.deepEqual(plan.map(s => [s.part, s.kind]), depth === 1 ? [[0, 'topic']] : [[0, 'topic'], [0, 'statement']], `${q.id}: quick-fire drill-down`);
+      else {
+        for (const p of q.parts) {
+          const mine = plan.filter(s => s.part === p.index).map(s => s.kind).filter(k => k !== 'topic');
+          const want = [...(mine[0] === 'statement' ? ['statement'] : []), 'skill', ...(depth === 4 && D.startable(p) ? ['rule', 'match'] : [])];
+          assert.deepEqual(mine, want, `${q.id} ${p.label}: statement, then skill, then start-point`);
+        }
+        const asked = plan.filter(s => s.kind === 'statement').map(s => q.parts[s.part].statements.map(x => x.id).sort().join('|'));
+        assert.equal(new Set(asked).size, asked.length, `${q.id}: a statement set is asked once`);
+        assert.equal(new Set(q.parts.map(p => p.statements.map(x => x.id).sort().join('|'))).size, asked.length, `${q.id}: every new statement set is asked`);
+      }
+      // Starting further in drops exactly the earlier steps, and never empties the question.
+      for (const from of [2, 3]) {
+        const cut = D.plan(q, depth, { from }), drop = from === 2 || depth < 3 ? ['topic'] : ['topic', 'statement'];
+        if (depth === 1) assert.deepEqual(cut, plan, `${q.id}: depth 1 cannot skip its only step`);
+        else assert.deepEqual(cut, plan.filter(s => !(from > depth ? ['topic'] : drop).includes(s.kind)), `${q.id}: start at ${from}`);
+        assert.ok(cut.length, `${q.id}: something is always asked`);
+      }
+      if (depth > 2) assert.deepEqual([...new Set(plan.map(s => s.part))], q.parts.map(p => p.index), `${q.id}: every part in order`);
+      for (const spec of plan) {
+        const part = q.parts[spec.part];
+        const step = D.build(ctx, q, spec, all, rand, null);
+        steps++;
+        const ids = step.options.map(o => o.id);
+        assert.equal(new Set(ids).size, ids.length, `${q.id} ${spec.kind}: distinct options`);
+        assert.ok(ids.length >= 2, `${q.id} ${spec.kind}: a real choice`);
+        assert.ok(step.correct.length && step.correct.every(id => ids.includes(id)), `${q.id} ${spec.kind}: the answer is offered`);
+        const wrong = ids.filter(id => !step.correct.includes(id));
+        assert.ok(wrong.length, `${q.id} ${spec.kind}: at least one wrong option`);
+        // No tag the part carries is ever a wrong option.
+        const carried = new Set([...part.topics, ...part.statements.map(s => s.id), ...part.skills.map(s => s.id), ...part.start]);
+        // A topic id and a start-point id can share a name with nothing else; compare within the step's own kind.
+        const carriedHere = spec.kind === 'topic' ? new Set(part.topics) : spec.kind === 'statement' ? new Set(part.statements.map(s => s.id)) : carried;
+        if (spec.kind !== 'match') assert.ok(wrong.every(id => !carriedHere.has(id)), `${q.id} ${spec.kind}: a carried tag was offered as wrong`);
+        assert.equal(step.multi, false, `${q.id} ${spec.kind}: every step is one quick choice`);
+        // Rapid fire: three options at most (topics: the learned topics), a short prompt, short reasons.
+        if (spec.kind !== 'topic') assert.ok(step.options.length <= 3, `${q.id} ${spec.kind}: at most three options`);
+        assert.ok(step.prompt.length <= 60, `${q.id} ${spec.kind}: the prompt is short`);
+        if (spec.kind === 'match' || spec.kind === 'statement') assert.ok(step.options.every(o => o.label.length <= 48), `${q.id} ${spec.kind}: options read at a glance`);
+        assert.ok(D.mark(step, step.multi ? step.correct : [step.correct[0]]), `${q.id} ${spec.kind}: the answer is accepted`);
+        for (const id of wrong) assert.ok(!D.mark(step, [id]), `${q.id} ${spec.kind}: a wrong option was accepted`);
+        if (step.multi) {
+          assert.ok(!D.mark(step, step.correct.slice(1)), `${q.id}: part of the skills is not all of them`);
+          assert.ok(!D.mark(step, [...step.correct, wrong[0]]), `${q.id}: an extra skill is not accepted`);
+        }
+        assert.ok(!D.mark(step, []), `${q.id} ${spec.kind}: no answer is not right`);
+      }
+    }
+  }
+}
+
+// What has been learned: only questions wholly inside it, and wrong options only from it.
+{
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST);
+  const learned = new Set(ctx.statements.filter(s => ['1', '2'].includes(String(s.topic))).map(s => s.code));
+  const pool = D.eligible(ctx, learned, 3);
+  assert.equal(pool.length, 115, 'AA SL topics 1–2: questions wholly inside');
+  const rand = D.rng(11);
+  for (const q of pool) {
+    assert.ok(q.parts.every(p => p.statements.every(s => learned.has(s.code))), `${q.id}: a part is outside what was learned`);
+    for (const spec of D.plan(q, 3, { ctx, learned }).filter(s => s.kind === 'skill')) {
+      for (const o of D.build(ctx, q, spec, learned, rand).options) assert.ok(learned.has(ctx.skillHome.get(o.id).code), `${q.id}: an option from outside what was learned`);
+    }
+  }
+  for (const q of D.eligible(ctx, learned, 2)) {
+    for (const o of D.build(ctx, q, D.plan(q, 2)[1], learned, rand).options) assert.ok(learned.has(o.code), `${q.id}: a statement from outside what was learned`);
+  }
+  for (const q of D.eligible(ctx, learned, 1).slice(0, 20)) assert.equal(D.build(ctx, q, D.plan(q, 1)[0], learned, rand).options.length, 2, 'only learned topics are offered');
+  // Must not work.
+  assert.equal(D.eligible(ctx, new Set(), 3).length, 0, 'nothing learned, nothing served');
+  const one = new Set(ctx.statements.filter(s => String(s.topic) === '3').map(s => s.code));
+  assert.equal(D.eligible(ctx, one, 1).length, 0, 'one topic learned: recognising the topic is not a question');
+  assert.ok(D.emptyReason(ctx, one, 1).includes('two topics'));
+  // With one topic learned there is nothing to tell the topic apart from, so a dissection skips that step.
+  const q3 = D.eligible(ctx, one, 3)[0];
+  assert.ok(D.plan(q3, 3, { ctx, learned: one }).every(s => s.kind !== 'topic'), 'one topic learned: no topic step');
+  assert.equal(D.plan(q3, 3, { ctx, learned: new Set(ctx.statements.map(s => s.code)) })[0].kind, 'topic');
+  const noStart = new Set(ctx.statements.filter(s => String(s.topic) === '4').map(s => s.code));
+  assert.equal(D.eligible(ctx, noStart, 4).length, 0, 'no start-point data, no depth 4 question');
+}
+
+// A question shared by SL and HL is read in the HL course's own statements.
+{
+  const hl = D.prepare(DATA, 'aa-hl', FIRST);
+  const shared = hl.questions.find(q => q.id.startsWith('aa-sl-'));
+  assert.ok(shared, 'AA HL serves shared SL questions');
+  assert.ok(shared.parts.every(p => p.statements.every(s => hl.statements.includes(s))));
+}
+
+// Start-points: every rule has a formula to show and a condition that quotes no question.
+for (const [id, rule] of Object.entries(D.START)) {
+  assert.ok(rule.tex || F.formulas[rule.formula], `${id}: a formula`);
+  assert.ok(rule.needs && !/\d/.test(rule.needs) && rule.why && !/\d/.test(rule.why), `${id}: the condition must not contain a value`);
+  assert.ok(/^attempt to use /.test(rule.credit) && !/\d/.test(rule.credit), `${id}: the method-mark wording must be the general one`);
+  assert.ok(Object.values(D.START).filter(r => r.group === rule.group).length >= 3, `${id}: a group of at least three`);
+}
+for (const [skill, id] of Object.entries(D.SKILL_START)) assert.ok(D.START[id], `${skill}: unknown start-point`);
+const known = new Set(DATA.courses.flatMap(c => c.statements.flatMap(s => (s.subtags || []).map(t => t.id))));
+for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${skill}: not a skill in any syllabus`);
+
+// Calculator Skills step: only in a dissection, only where a calculator is allowed, and only naming
+// lessons the library itself links to the part's statement.
+{
+  const dir = new URL('../', import.meta.url);
+  const w = globalThis.window = globalThis;
+  w.location = w.location || { search: '' };
+  for (const file of ['calculator-skills/guide-links.js', 'calculator-skills/lessons-data.js', 'calculator-skills/handheld-catalog-routes.js',
+    'calculator-skills/guide-launch-scope.js', 'calculator-skills/guide-course-scope.js', 'explainers/syllabus-index.js',
+    'calculator-skills/guide-syllabus-scope.js', 'calculator-skills/guide-model.js']) (0, eval)(readFileSync(new URL(file, dir), 'utf8'));
+  let asked = 0;
+  for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const ctx = D.prepare(DATA, course, FIRST);
+    ctx.lessons = D.lessons(w.CalculatorGuideModel.courseRows(course));
+    assert.ok(ctx.lessons.length >= 20, `${course}: Calculator Skills lessons (${ctx.lessons.length})`);
+    for (const l of ctx.lessons) assert.ok(existsSync(new URL('calculator-skills/' + l.id, dir)), `${course}: ${l.id} is a lesson page`);
+    const all = new Set(ctx.statements.map(s => s.code));
+    const rand = D.rng(9);
+    for (const q of ctx.questions) {
+      for (const depth of [1, 2]) assert.ok(D.plan(q, depth, { ctx, allowed: true }).every(s => s.kind !== 'calc'), `${q.id}: quick-fire never asks about the calculator`);
+      assert.ok(D.plan(q, 3, { ctx, allowed: false }).every(s => s.kind !== 'calc'), `${q.id}: no calculator, no Calculator Skills step`);
+      assert.deepEqual(D.plan(q, 3), D.plan(q, 3, { ctx, allowed: false }));
+      const plan = D.plan(q, 3, { ctx, allowed: true });
+      const sets = plan.filter(s => s.kind === 'calc').map(s => D.lessonsFor(ctx, q.parts[s.part]).map(l => l.id).sort().join('|'));
+      assert.equal(new Set(sets).size, sets.length, `${q.id}: the same lessons are asked about once`);
+      for (const spec of plan.filter(s => s.kind === 'calc')) {
+        const part = q.parts[spec.part], step = D.build(ctx, q, spec, all, rand, null);
+        asked++;
+        const mine = new Set(D.lessonsFor(ctx, part).map(l => l.id));
+        assert.equal(step.correct.length, 1);
+        assert.ok(mine.has(step.correct[0]) && step.options.some(o => o.id === step.correct[0]), `${q.id}: the lesson offered belongs to the part's statement`);
+        const wrong = step.options.filter(o => o.id !== step.correct[0]);
+        assert.ok(wrong.length >= 2 && wrong.every(o => !mine.has(o.id)), `${q.id}: a lesson for this statement was offered as wrong`);
+        assert.ok(D.mark(step, step.correct) && wrong.every(o => !D.mark(step, [o.id])));
+      }
+    }
+  }
+  console.log(`Question Dissector: ${asked} Calculator Skills steps checked.`);
+}
+
+// The markscheme readings: every entry names a real part, in words only, with known rules.
+{
+  const byId = new Map(DATA.questions.map(q => [q.id, q]));
+  let n = 0;
+  for (const [id, parts] of Object.entries(RAW)) {
+    const q = byId.get(id);
+    assert.ok(q, `${id}: a reading for a question that is not in the archive`);
+    for (const [label, e] of Object.entries(parts)) {
+      n++;
+      assert.ok(q.parts.some(p => (p.label || '') === label), `${id} (${label}): no such part`);
+      for (const text of [e.first, ...(e.or || [])]) assert.ok(text && !/\d/.test(text) && text.length <= 90, `${id} (${label}): words only, short: ${text}`);
+      for (const r of [...e.rules, ...e.used]) assert.ok(D.START[r], `${id} (${label}): unknown rule ${r}`);
+    }
+  }
+  // Where a markscheme was read, it decides the start-point; the skill tags no longer do.
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST), plain = D.prepare(DATA, 'aa-sl');
+  const read = ctx.questions.flatMap(q => q.parts).filter(p => p.first);
+  assert.ok(read.length > 100, `aa-sl parts with a reading (${read.length})`);
+  assert.ok(plain.questions.flatMap(q => q.parts).filter(p => p.start.length).length >= read.length);
+  for (const q of ctx.questions) for (const p of q.parts) if (p.first) assert.deepEqual(p.start, RAW[q.id][p.label || ''].rules.filter(r => D.START[r]));
+  console.log(`Question Dissector: ${n} markscheme readings checked.`);
+}
+
+// ADR-0007: the page has no markscheme, calculator, Scratchpad, lesson or formula panel.
+for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissector-core.js']) {
+  const src = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+  for (const banned of ['markschemeImages', 'practice-calculator', 'QBPracticeCalculator', 'forQuestion', '.mount('])
+    assert.ok(!src.includes(banned), `${file} must not use ${banned}`);
+  // The Practice save is touched in one way only: capped recognition credit. No attempt, answer or reset.
+  for (const banned of ['.record(', '.importJSON(', '.reset(', '.resetCourse(', 'qb_practice_v1']) assert.ok(!src.includes(banned), `${file} must not use ${banned}`);
+  // A generated exercise is shown as asked: its solution and its answer are never read.
+  assert.ok(!/\.(working|answer)\b/.test(src), `${file} must not read a worked solution or an answer`);
+}
+
+// Generated exercises from Practice: a second source, tagged per exercise and dissected as one piece.
+{
+  const dir = new URL('../assets/js/', import.meta.url);
+  const load = file => (0, eval)(readFileSync(new URL(file, dir), 'utf8'));
+  const window = globalThis.window = globalThis;
+  for (const file of ['question-types.js', 'engine/engine.js', 'engine/graph.js']) load(file);
+  for (const file of readdirSync(new URL('engine/generators/', dir)).filter(f => f.endsWith('.js')).sort()) load('engine/generators/' + file);
+  load('engine/learner.js');
+  const E = window.QBEngine;
+  // Recognition credit: it reaches rank 3 and stops, and never looks like an attempt.
+  {
+    const L = E.learner, lr = L.createLearner({ course: 'aa-sl', catalogue: window.QB_TYPES, backend: L.memoryBackend() });
+    assert.equal(lr.recognise('99.9'), null, 'a code the course does not have earns nothing');
+    assert.equal(lr.recognised('3.2'), false, 'a fresh subtopic still gets the easy steps');
+    let last, n = 0;
+    while (!(last = lr.recognise('3.2')).capped && n < 50) n++;
+    assert.equal(last.to, L.CONFIG.recogniseCap, 'recognition stops at the cap');
+    assert.ok(n >= 4, `one recognised part is not enough to rise (${n + 1})`);
+    assert.equal(lr.recognised('3.2'), true);
+    const before = JSON.stringify(lr.state.courses['aa-sl'].units['3.2']);
+    for (let i = 0; i < 20; i++) assert.equal(lr.recognise('3.2').to, L.CONFIG.recogniseCap, 'recognition never passes the cap');
+    assert.equal(JSON.stringify(lr.state.courses['aa-sl'].units['3.2']), before, 'at the cap recognition changes nothing');
+    const u = lr.state.courses['aa-sl'].units['3.2'];
+    assert.equal(u.attempts, 0); assert.equal(u.started, false); assert.equal(lr.state.attempts.length, 0, 'recognition is not an attempt');
+    assert.equal(lr.summary(['3.2'])[0].level, 3, 'Practice then serves the subtopic at level 3');
+    // A subtopic already past the cap in Practice is left alone.
+    lr.state.courses['aa-sl'].units['1.2'] = Object.assign({}, u, { mastery: { rank: 5, score: 40, wins: 1, misses: 0, forms: [] } });
+    assert.equal(lr.recognise('1.2').to, 5); assert.equal(lr.state.courses['aa-sl'].units['1.2'].mastery.score, 40, 'a higher rank is untouched');
+    // Known statements lose the easy steps, and quick-fire does not serve them.
+    const ctx = D.prepare(DATA, 'aa-sl', FIRST), all = new Set(ctx.statements.map(s => s.code));
+    const known = new Set(ctx.statements.filter(s => lr.recognised(s.code)).map(s => s.id));
+    assert.equal(known.size, 2);
+    const q = ctx.questions.find(x => x.parts.length > 1 && x.parts.every(p => p.statements.every(st => st.code === '3.2')));
+    assert.ok(q, 'a question wholly on 3.2');
+    assert.deepEqual([...new Set(D.plan(q, 3, { ctx, learned: all, known }).map(x => x.kind))], ['skill'], 'only the skill is asked once the statement is known');
+    assert.ok(D.plan(q, 3, { ctx, learned: all }).some(x => x.kind === 'topic'), 'without the credit the topic is asked');
+    for (const depth of [1, 2]) {
+      assert.ok(D.eligible(ctx, all, depth, 'real', known).every(x => !x.parts[0].statements.every(st => known.has(st.id))), 'quick-fire leaves known openings out');
+      assert.ok(D.eligible(ctx, all, depth, 'real', known).length < D.eligible(ctx, all, depth, 'real').length);
+    }
+    const only = new Set(['3.2', '1.2']);
+    assert.match(D.emptyReason(ctx, only, 2, 'real', known), /already recognise/, 'an emptied quick-fire pool says why');
+  }
+  // The walk-through: one step per part, at the student's level.
+  {
+    const ctx = D.prepare(DATA, 'aa-sl', FIRST), all = new Set(ctx.statements.map(s => s.code));
+    const everything = new Set(ctx.statements.map(s => s.id));
+    let rules = 0;
+    for (const q of D.eligible(ctx, all, 5, 'real')) {
+      const fresh = D.plan(q, 5, { ctx, learned: all }), known = D.plan(q, 5, { ctx, learned: all, known: everything });
+      assert.deepEqual(fresh.map(s => s.part), q.parts.map(p => p.index), `${q.id}: one step per part, in order`);
+      assert.equal(fresh[0].kind, 'statement', `${q.id}: a new student is asked the statement first`);
+      assert.ok(fresh.every(s => s.kind === 'statement' || s.kind === 'skill'));
+      assert.deepEqual(known.map(s => s.kind), q.parts.map(p => D.startable(p) ? 'rule' : 'skill'), `${q.id}: once recognised, how the part starts`);
+      rules += known.filter(s => s.kind === 'rule').length;
+      for (const spec of known) { const step = D.build(ctx, q, spec, all, D.rng(5)); assert.ok(step.options.length >= 2 && step.options.length <= 3); }
+    }
+    assert.ok(rules > 80, `walk-through rule steps (${rules})`);
+  }
+  // Focus options ask one kind of step only.
+  {
+    const ctx = D.prepare(DATA, 'aa-sl', FIRST), all = new Set(ctx.statements.map(s => s.code));
+    for (const d of D.DEPTHS.filter(x => x.only)) {
+      const pool = D.eligible(ctx, all, d.id, 'real');
+      assert.ok(pool.length >= 10, `${d.name}: questions to ask (${pool.length})`);
+      for (const q of pool) {
+        const plan = D.plan(q, d.id, { ctx, learned: all });
+        assert.ok(plan.length, `${q.id} ${d.name}: something is asked`);
+        assert.ok(plan.every(s => d.only === 'rule' ? s.kind === 'rule' || s.kind === 'match' : s.kind === d.only), `${q.id} ${d.name}: only that kind`);
+        if (d.group) for (const s of plan) assert.equal(D.START[q.parts[s.part].start[0]].group, d.group, `${q.id}: only the ${d.group} group`);
+        for (const spec of plan) assert.ok(D.build(ctx, q, spec, all, D.rng(7)).options.length >= 2);
+      }
+    }
+    assert.equal(D.eligible(ctx, new Set(), 8, 'real').length, 0, 'nothing ticked, nothing served');
+  }
+  let made = 0;
+  for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const ctx = D.prepare(DATA, course, FIRST);
+    ctx.generated = D.generated(ctx, E.generators({ course }));
+    const all = new Set(ctx.statements.map(s => s.code));
+    assert.ok(ctx.generated.length > 100, `${course}: generated exercises (${ctx.generated.length})`);
+    assert.equal(D.eligible(ctx, all, 3, 'real').length, ctx.questions.length, `${course}: exam questions only when asked`);
+    assert.ok(D.eligible(ctx, all, 3, 'generated').every(q => q.origin === 'generated'), `${course}: generated only when asked`);
+    assert.equal(D.eligible(ctx, all, 3, 'both').length, ctx.questions.length + ctx.generated.length);
+    assert.ok(ctx.questions.every(q => q.origin === 'real'), 'an exam question never loses its origin');
+    const rand = D.rng(5);
+    for (const g of ctx.generated) {
+      assert.equal(g.parts.length, 1, `${g.id}: dissected as one piece`);
+      assert.ok(g.parts[0].skills.every(s => s.name) && g.parts[0].skills.length <= 3, `${g.id}: named skills`);
+      const q = E.make({ generator: g.generator, course, level: g.levels[0], seed: 3 });
+      made++;
+      assert.notEqual(q.format, 'mcq', `${g.id}: multiple choice is left out`);
+      assert.deepEqual([...new Set(q.skills)].sort(), g.parts[0].skills.map(s => s.id).sort(), `${g.id}: the exercise carries its generator's skills`);
+      assert.deepEqual([...new Set(q.syllabus)].sort(), g.parts[0].statements.map(s => s.code).sort(), `${g.id}: the exercise carries its generator's statements`);
+      for (const depth of [1, 2, 3, 4]) {
+        if (!D.eligible(ctx, all, depth, 'generated').includes(g)) continue;
+        for (const spec of D.plan(g, depth)) {
+          const step = D.build(ctx, g, spec, all, rand, null);
+          const ids = step.options.map(o => o.id);
+          assert.ok(step.correct.every(id => ids.includes(id)) && ids.length > step.correct.length, `${g.id} ${spec.kind}: a real choice`);
+          assert.ok(!/question/.test(step.prompt), `${g.id}: never called a question`);
+        }
+      }
+    }
+  }
+  console.log(`Question Dissector: ${made} generated exercises checked.`);
+}
+
+console.log(`Question Dissector: ${steps} steps checked across four courses.`);

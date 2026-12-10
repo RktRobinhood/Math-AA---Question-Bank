@@ -37,7 +37,12 @@ add("rate-gap-reconstruct-plans","Recover two competing linear tariffs from two 
 
 add("blocked-input-range-gaps","Recover a discrete function’s range after removing unavailable inputs",aa,"2.2","SL2.2.domain SL2.2.range",2,"table",({rng:r})=>{
  const x=r.int(3,15),y=r.int(14,32),d=r.int(2,7), f=[y,y+d,y+d,y+2*d,y+3*d,y+3*d];
- const miss=r.pick([[1,3],[2,3],[0,4],[0,5],[3,4],[3,5],[0,3],[1,4],[4,5]]), xs=f.map((_,i)=>x+i),out=f.filter((_,i)=>!miss.includes(i)), vals=[...new Set(out)];
+ const masks={2:[],3:[],4:[]};
+ for(let i=0;i<f.length-1;i++)for(let j=i+1;j<f.length;j++){
+  const remaining=f.filter((_,k)=>k!==i && k!==j);
+  masks[new Set(remaining).size].push([i,j]);
+ }
+ const miss=r.pick(masks[r.pick([2,3,4])]), xs=f.map((_,i)=>x+i),out=f.filter((_,i)=>!miss.includes(i)), vals=[...new Set(out)];
  return table(Q(R`A controller maps each available input $x$ to one output. The table shows the output that each setting would give. Two settings, $x=${xs[miss[0]]}$ and $x=${xs[miss[1]]}$, are disabled and every other table input remains available. There are no other inputs.`,{xs,f,miss},
  P("How many distinct outputs are in the actual range?",2,A.int(vals.length),
  R`Remove the disabled rows. The remaining outputs are $${out.join(",")}$, so the range is $@{${vals.join(",")}@}$ with $${vals.length}$ distinct values.`),

@@ -1,0 +1,82 @@
+{
+  "about": "Original AI SL sectors and room limits.",
+  "types": [
+    {
+      "id": "t3-v2-room-fit-fan",
+      "home": "ai-sl",
+      "courses": [
+        "ai-sl"
+      ],
+      "topic": 3,
+      "source": "extension",
+      "kind": "skill",
+      "name": "Room-fit Fan: fit and trim a circular sector",
+      "syllabus": [
+        "3.4",
+        "3.2"
+      ],
+      "skills": [
+        "SL3.4.arc-length",
+        "SL3.4.sector-area",
+        "SL3.4.sector-two-conditions",
+        "SL3.2.right-ratio",
+        "SL3.2.right-side"
+      ],
+      "unknowns": [
+        {
+          "id": "fan-angle-between-rays",
+          "asked": "find the opening angle",
+          "level": 1,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "fan-curved-edge-length",
+          "asked": "calculate the curved edge",
+          "level": 2,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "fan-area-versus-edge",
+          "asked": "compare floor coverage and edging",
+          "level": 3,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "fan-largest-radius",
+          "asked": "find the radius that clears both walls",
+          "level": 4,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "fan-choose-preset",
+          "asked": "choose a preset under two constraints",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        },
+        {
+          "id": "fan-trim-one-boundary",
+          "asked": "trim the sector without shortening its reach",
+          "level": 5,
+          "reps": [
+            "graph"
+          ]
+        }
+      ],
+      "representations": [
+        {
+          "rep": "graph"
+        }
+      ]
+    }
+  ]
+}
