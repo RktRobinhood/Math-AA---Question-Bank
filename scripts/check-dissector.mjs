@@ -638,7 +638,7 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
   for (const [id, expected] of [
     ['ai-sl-2025-may-tz1-p2-q05', { a: null, c: null, d: null }],
     ['aa-sl-2024-may-tz1-p2-q09', { b: null, c: 'b' }],
-    ['aa-sl-2025-may-tz1-p1-q09', { a: null, b: 'a', c: 'b' }],
+    ['aa-sl-2025-may-tz1-p1-q09', { a: null, b: 'a', c: 'b', d: 'c' }],
     ['aa-sl-2025-may-tz2-p1-q06', { a: null, b: 'a' }],
   ]) {
     const ctx = D.prepare(DATA, id.slice(0, 5), FIRST), learned = new Set(ctx.statements.map(s => s.code));
@@ -665,6 +665,7 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
     ['aa-sl-2021-nov-tz0-p1-q04', { a: null, b: 'a' }],
     ['aa-sl-2026-may-tz1-p1-q06', { a: null, b: 'a' }],
     ['aa-sl-2023-may-tz2-p2-q09', { b: null, c: 'b', d: 'c', e: null }],
+    ['aa-sl-2025-nov-tz3-p1-q04', { a: null, b: 'a' }],
     ['aa-sl-2021-may-tz2-p1-q06', { '': null }],
   ]) {
     const q = ctx.questions.find(q => q.id === id);
