@@ -72,3 +72,5 @@ The AA SL/HL shared archive tags now distinguish the gradient in (a), substituti
 ## Mark evidence baseline
 
 Use the [teaching and evidence contract](dissector-teaching-contract.md) before signing off a part. Eight independent teaching summaries have been checked against the exact printed marking for the reported four-part tangent/composition item, the two-box probability and justification item, a “show that” composition step, and an optimization/second-derivative justification. This count is separate from the broader content review. Only this verified subset has an exact mark breakdown; remaining parts show the printed total without inferring the allocation.
+
+The next evidence batch includes AI SL May 2026 TZ3 P2 Q5 (c–d) and AI HL November 2021 P1 Q17 (a–b). In the cone problem, the exact scheme accepts backwards reasoning, but still needs to see the right-triangle relationship; the calculator part instead separates the maximizing angle, volume and dependent radius. In the bowl problem, the correct variable and limits matter to the derivation, and the next part can reuse the printed result. The source-checked evidence set now totals 12 parts.

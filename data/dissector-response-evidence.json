@@ -70,5 +70,41 @@
       "evidence": [["M", 1, "Find a minimizing candidate by an accepted method."], ["A", 1, "Give the corresponding surface area."], ["M", 1, "Evaluate the second derivative at the candidate."], ["A", 1, "Give its correct value."], ["R", 1, "Use its sign to justify the minimum."]],
       "write": "Keep the candidate, minimum area and justification distinct. The sign of the second derivative is part of the argument, not an extra answer to leave unexplained."
     }
+  },
+  "ai-sl-2026-may-tz3-p2-q05": {
+    "c": {
+      "status": "source-checked",
+      "source": "markscheme-02.webp",
+      "marks": 3,
+      "demand": "establish",
+      "evidence": [["A", 1, "Use the radius expression from the previous part."], ["M", 1, "Identify the right triangle linking the height, radius and slant height."], ["A", 1, "Use the corresponding height in the cone volume and reach the stated result."]],
+      "write": "Show the right-triangle relationship before substituting the radius. The markscheme allows working backwards; a substituted expression on its own does not show the Pythagoras step."
+    },
+    "d": {
+      "status": "source-checked",
+      "source": "markscheme-02.webp",
+      "marks": 5,
+      "demand": "construct",
+      "evidence": [["A", 2, "Give the angle that maximizes the volume."], ["A", 1, "Give the corresponding maximum volume."], ["M", 1, "Use the maximizing angle in the radius expression."], ["A", 1, "Give the corresponding radius."]],
+      "write": "Keep the calculator input and the resulting volume separate. Then use that same angle to find the radius. An extra differentiation step is not what this calculator part asks for."
+    }
+  },
+  "ai-hl-2021-nov-tz0-p1-q17": {
+    "a": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 5,
+      "demand": "establish",
+      "evidence": [["M", 1, "Set up a disk-volume integral around the vertical axis."], ["M", 1, "Express the horizontal radius in terms of the vertical coordinate."], ["A", 1, "Use the correct integrand and limits."], ["A", 1, "Find the antiderivative."], ["A", 1, "Evaluate at the bounds to reach the given expression."]],
+      "write": "Show which variable measures the stack of disks and keep the bounds in that variable. Put the correct limits in the integral, then show how the evaluated bounds give the stated volume."
+    },
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 2,
+      "demand": "evaluate",
+      "evidence": [["M", 1, "Use the complete height of the bowl in the supplied volume function."], ["A", 1, "Find the full capacity."]],
+      "write": "Use the answer printed in the previous part with the full height. Do not start a new integral or search for a stationary point."
+    }
   }
 }

@@ -745,17 +745,18 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
   require('../assets/js/dissector-response-evidence.js');
   const response = window.QB_RESPONSE_EVIDENCE;
   const ctx = D.prepare(DATA, 'aa-sl', FIRST, response);
-  const scope = new Set(ctx.statements.map(s => s.code));
-  assert.equal(Object.values(response).flatMap(Object.values).length, 8);
+  assert.equal(Object.values(response).flatMap(Object.values).length, 12);
   for (const [id, rows] of Object.entries(response)) {
-    const q = ctx.questions.find(q => q.id === id);
+    const current = D.prepare(DATA, id.slice(0, 5), FIRST, response);
+    const scope = new Set(current.statements.map(s => s.code));
+    const q = current.questions.find(q => q.id === id);
     assert.ok(q, id);
-    const plan = D.plan(q, 5, { ctx, learned: scope });
+    const plan = D.plan(q, 5, { ctx: current, learned: scope });
     for (const [label, row] of Object.entries(rows)) {
       const part = q.parts.find(p => p.label === label);
       assert.equal(part.response, row, id);
       assert.equal(row.evidence.reduce((total, [, count]) => total + count, 0), part.marks, id);
-      assert.ok(plan.filter(s => s.part === part.index).some(s => D.build(ctx, q, s, scope, D.rng(9)).reviewed), id);
+      assert.ok(plan.filter(s => s.part === part.index).some(s => D.build(current, q, s, scope, D.rng(9)).reviewed), id);
       assert.ok(!('source' in row), 'crop metadata is not exposed');
     }
   }
