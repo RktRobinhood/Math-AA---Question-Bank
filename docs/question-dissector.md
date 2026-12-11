@@ -30,7 +30,7 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 - **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
 - **Recognition credit, capped.** The student still chooses the depth and nothing is unlocked. A part with every step right, none of them answered with help, adds **recognition credit** to the mastery rank in Practice of the statements those answers showed: the statement named, or the home statement of the skill or rule chosen. A statement the part carries that was not asked about earns nothing, but only while the rank is below 3; from rank 3 up the Dissector adds nothing, because only doing the mathematics shows more. A wrong answer costs nothing and no attempt is recorded. Once a statement is at rank 3 or above, its topic and statement steps are skipped, and quick-fire no longer serves questions that open on it. See [decision record 0008](adr/0008-recognition-credit-capped-at-rank-three.md).
 - **Learned selection.** The left panel lists the course's syllabus under "Topics to use"; a question is used only if everything it is tagged with is ticked. It starts with everything ticked, so it is a filter the student narrows, not a record of what they have learned.
-- **Two sources, always labelled.** Real exam questions, shown as printed with the working space under the question cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
+- **Two sources, always labelled.** Real exam questions, shown as printed with the working space under the question cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance. **Challenge exercises only** is an opt-in source for authored level-five reading routes, not part of the ordinary draw. It uses the walk-through regardless of the previous depth setting and keeps the selected syllabus scope.
 
 ## Student wording
 
@@ -82,7 +82,7 @@ With everything ticked as learned:
 | AI SL | 374 / 338 / 386 / 70 | 428 / 399 / 430 / 38 |
 | AI HL | 460 / 399 / 484 / 85 | 722 / 689 / 724 / 44 |
 
-AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 115 / 188 / 283. A kind of generated exercise is one Practice generator; each gives a fresh set of numbers every time. Multiple-choice generators, forms above Practice level 4, and generators with more than three skills are left out.
+AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 115 / 188 / 283. A kind of generated exercise is one Practice generator; each gives a fresh set of numbers every time. The ordinary pool excludes multiple-choice generators, forms above Practice level 4, and generators with more than three skills. The separate Challenge source admits only level-five families with an authored route; it reveals the printed parts as they are discussed. It never shows the Practice choices, calculations or answers. The first Challenge routes cover overlapping dice outcomes, a tray with a cutting tolerance, linked graphs, and a domino counterexample. Each teaches what to notice, a first move, and how to carry it into a later decision.
 
 ## How it is built
 

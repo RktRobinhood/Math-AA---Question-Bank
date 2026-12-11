@@ -158,22 +158,23 @@
 
   /* Generated exercises from Practice, as a second and separately labelled source. A generator
      is tagged as a whole, not part by part, so its exercise is dissected as one piece.
-     descriptors: QBEngine.generators({course}). Left out: multiple-choice forms (their options
-     are not shown here), forms above level 4, and any generator whose statements or skills the
-     course's syllabus cannot name or that carries more than three skills. */
+     A level-five family is admitted only by an authored, Challenge-only reading route.
+     Quick-fire and the ordinary generated pool keep the existing eligibility rules. */
   function generated(ctx, descriptors, routes) {
     const out = [];
     for (const d of descriptors || []) {
       if (!['value', 'self'].includes(d.format)) continue;
-      const levels = (d.levels || []).filter(l => l >= 1 && l <= 4);
       const st = uniq(d.statements || []).map(id => ctx.byId.get(id));
       const skills = uniq(d.skills || []).map(id => ({ id, home: ctx.skillHome.get(id) }));
-      if (!levels.length || !st.length || !st.every(Boolean) || !skills.length || skills.length > 3 || !skills.every(s => s.home)) continue;
-      const names = new Map(st.concat(skills.map(s => s.home)).flatMap(s => s.subtags || []).map(t => [t.id, skillWords(t)]));
+      if (!st.length || !st.every(Boolean) || !skills.length || !skills.every(s => s.home)) continue;
       // A reading route is used only when every skill it credits is one of the generator's own.
       const route = routes && routes[d.id];
       const routed = route && route.decisions.every(x => x.skills.every(id => skills.some(s => s.id === id))) ? route : null;
-      out.push({ origin: 'generated', id: 'generated:' + d.id, generator: d.id, levels, title: d.title, url: null, marks: null, images: [], end: null, route: routed,
+      const challenge = Boolean(routed?.challenge && d.levels?.includes(5));
+      const levels = challenge ? [5] : (d.levels || []).filter(l => l >= 1 && l <= 4);
+      if (!levels.length || (!challenge && skills.length > 3)) continue;
+      const names = new Map(st.concat(skills.map(s => s.home)).flatMap(s => s.subtags || []).map(t => [t.id, skillWords(t)]));
+      out.push({ origin: 'generated', id: 'generated:' + d.id, generator: d.id, levels, title: d.title, url: null, marks: null, images: [], end: null, challenge, route: routed?.challenge && !challenge ? null : routed,
         parts: [{ index: 0, label: '', marks: null, anchor: null, statements: st, topics: uniq(st.map(s => String(s.topic))),
           skills: skills.map(s => ({ id: s.id, name: names.get(s.id) })),
           start: uniq(skills.map(s => SKILL_START[s.id]).filter(Boolean)) }] });
@@ -469,14 +470,16 @@
   // learned: a Set of the course's syllabus codes. Every part must sit inside it.
   const inside = (q, learned) => q.parts.every(p => p.statements.every(s => learned.has(s.code)));
   const learnedTopics = (ctx, learned) => ctx.topics.filter(t => ctx.statements.some(s => String(s.topic) === t.id && learned.has(s.code)));
-  // source: 'real' (exam questions), 'generated' (Practice exercises) or 'both'.
+  // 'challenge' offers only authored level-five routes and only in the walk-through.
   // `known` holds the ids of statements the student no longer needs the easy steps for (Practice
   // rank at the recognition cap or above). A part wholly on known statements is not asked its topic
   // or statement, and quick-fire, which asks nothing else, does not serve such a question.
   // focus: 'big' keeps, in a dissection, only the exam questions that have a part worth BIG marks or more.
   const knows = (part, known) => Boolean(known && known.size) && part.statements.every(s => known.has(s.id));
   function eligible(ctx, learned, depth, source, known, focus) {
-    const from = source === 'generated' ? ctx.generated : source === 'both' ? ctx.questions.concat(ctx.generated) : ctx.questions;
+    const ordinary = ctx.generated.filter(q => !q.challenge);
+    const from = source === 'challenge' ? ctx.generated.filter(q => q.challenge && DEPTHS[depth - 1].adaptive)
+      : source === 'generated' ? ordinary : source === 'both' ? ctx.questions.concat(ordinary) : ctx.questions;
     const pool = from.filter(q => inside(q, learned) && (focus !== 'big' || depth < 3 || q.origin !== 'real' || q.parts.some(isBig)));
     if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1 && !knows(q.parts[0], known));
     if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1 && !knows(q.parts[0], known));
@@ -489,6 +492,7 @@
   // Why a pool is empty, in the student's words.
   function emptyReason(ctx, learned, depth, source, known, focus) {
     if (!learned.size) return 'Tick what you have learned so far in the list.';
+    if (source === 'challenge') return 'No Challenge reading route fits these topics yet. Tick more topics or switch sources.';
     if (depth <= 2 && known && known.size && eligible(ctx, learned, depth, source).length) return 'You already recognise everything ticked at this depth. Choose a deeper depth, or do the mathematics in Practice.';
     const what = source === 'generated' ? 'generated exercise' : source === 'both' ? 'question' : 'exam question';
     if (depth === 1 && learnedTopics(ctx, learned).length < 2) return 'Recognising the topic needs at least two topics ticked. Tick more, or choose a deeper recognition depth.';

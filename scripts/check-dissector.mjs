@@ -401,6 +401,24 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
       const all = new Set(ctx.statements.map(s => s.code));
       assert.ok(plain.every(g => !g.route), 'no route unless the routes are given');
       const routed = ctx.generated.filter(g => g.route);
+      const walk = D.DEPTHS.find(d => d.adaptive).id;
+      const challenge = D.eligible(ctx, all, walk, 'challenge');
+      assert.ok(challenge.length, `${course}: at least one Challenge reading route`);
+      assert.deepEqual(challenge.map(g => g.generator), routed.filter(g => g.route.challenge).map(g => g.generator),
+        `${course}: the Challenge source offers authored Challenge routes only`);
+      for (const d of D.DEPTHS.filter(d => !d.adaptive)) assert.deepEqual(D.eligible(ctx, all, d.id, 'challenge'), [],
+        `${course}: Challenge never becomes a label quiz`);
+      for (const source of ['real', 'both', 'generated']) assert.ok(D.eligible(ctx, all, walk, source).every(g => !g.challenge),
+        `${course}: Challenge is opt-in`);
+      for (const g of challenge) {
+        assert.deepEqual(g.levels, [5], `${g.id}: a Challenge source never draws a lower level`);
+        assert.equal(g.challenge, true);
+        const wanted = new Set(g.parts[0].statements.map(st => st.code));
+        for (const code of wanted) assert.ok(!D.eligible(ctx, new Set([...all].filter(s => s !== code)), walk, 'challenge').includes(g),
+          `${g.id}: Challenge never bypasses syllabus scope`);
+        for (const id of g.route.contrast) assert.ok(ROUTES[id].challenge, `${g.id}: contrast must stay in the Challenge source`);
+        assert.ok(g.route.decisions.every(x => x.evidence), `${g.id}: each Challenge decision has a printed clue to anchor it`);
+      }
       for (const g of ctx.generated) if (ROUTES[g.generator]) assert.ok(g.route, `${course} ${g.generator}: its route credits only the generator's own skills`);
       for (const g of routed) {
         served.add(g.generator);
@@ -419,9 +437,17 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
           assert.deepEqual(showed.map(st => st.id).sort(), homes.map(st => st.id).sort(), `${g.id}: credit for the skills of that decision only`);
         }
         // Printed parts and the wording each decision leans on, for every level and many seeds.
-        for (const level of g.levels) for (let seed = 1; seed <= 25; seed++) {
+        for (const level of g.levels) for (let seed = 1; seed <= (g.challenge ? 128 : 25); seed++) {
           const q = E.make({ generator: g.generator, course, level, seed });
           exercises++;
+          if (g.challenge) {
+            assert.equal(q.level, 5);
+            assert.ok(q.parts.length >= 3, `${g.id}: a multi-part Challenge`);
+            assert.deepEqual([...new Set(q.syllabus)].sort(), g.parts[0].statements.map(s => s.code).sort());
+            assert.deepEqual([...new Set(q.skills)].sort(), g.parts[0].skills.map(s => s.id).sort());
+            const labels = g.route.decisions.map(x => x.at === 'stem' ? -1 : q.parts.findIndex(p => p.label === x.at));
+            assert.ok(labels.every((n, i) => !i || n >= labels[i - 1]), `${g.id}: printed parts are revealed in order`);
+          }
           for (const x of g.route.decisions) {
             const printed = x.at === 'stem' ? q.stem : (q.parts.find(p => p.label === x.at) || {}).prompt;
             assert.ok(printed, `${g.id} level ${level} seed ${seed}: part ${x.at} is printed`);
