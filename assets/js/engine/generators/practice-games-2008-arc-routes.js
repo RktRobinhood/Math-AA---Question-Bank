@@ -3,7 +3,7 @@
   "use strict";
   const {register,fmt,ans}=root.QBEngine, M=fmt.m, F=x=>M(fmt.num(x));
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
-  const O=[{text:"Track A is faster.",value:"A"},{text:"Track B is faster.",value:"B"},{text:"The routes tie.",value:"tie"}];
+  const O=[{text:"The kart on Track A finishes in less time.",value:"A"},{text:"The kart on Track B finishes in less time.",value:"B"},{text:"Both karts take the same time.",value:"tie"}];
   const angle=value=>M(value+"^{\\circ}");
   const modes=[[2,"arc-length-and-angle","Find an arc length and recover an angle"],
     [4,"race-and-tie-speed","Compare route times and find a tie speed"]];
@@ -46,9 +46,9 @@
         table={head:["Track","$r$ (m)","Angle","$v$ (m/s)"],rows:[["A",F(rA),angle(theta),F(speedA)],["B",F(rB),angle(theta),F(speedB)]]};
         parts=[arcA,P("Find the time to finish Track B in seconds. Give three significant figures.",2,ans.sf(tB,3),
           "Use the arc formula to get "+M(fmt.piFrac(rB*theta,180))+" m. Divide by "+F(speedB)+" m/s."),
-          P("Which result follows from the model? Compare the times before rounding.",1,ans.choice(r,O.find(x=>x.value===target),O.filter(x=>x.value!==target)),
+          P("Which kart finishes in less time, if either? Compare the times before rounding.",1,ans.choice(r,O.find(x=>x.value===target),O.filter(x=>x.value!==target)),
             "Compare "+M("t_A=\\left("+fmt.piFrac(rA*theta,180)+"\\right)\\div "+fmt.num(speedA)+"")+" and "+M("t_B=\\left("+fmt.piFrac(rB*theta,180)+"\\right)\\div "+speedB+"")+". A tie means the exact times agree."),
-          P("What constant speed in m/s would make Track A tie Track B? Give three significant figures.",2,ans.sf(tieSpeed,3),
+          P("What constant speed in m/s would the kart on Track A need for both karts to take the same time? Give three significant figures.",2,ans.sf(tieSpeed,3),
             "The turn angles are equal, so the arc lengths are in the same ratio as the radii.",
             M("v_A="+fmt.frac(rA,rB)+"\\times "+speedB+"="+fmt.frac(speedB,ratio))+" m/s.")];
         params={rA,theta,rB,speedA,speedB};
