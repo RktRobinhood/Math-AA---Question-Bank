@@ -67,7 +67,7 @@
         load('../explainers/syllabus-index.js?v=syllabus-1','QB_EXPLAINER_SYLLABUS'),
         load('guide-syllabus-scope.js?v=polynomial-roots-1','CALCULATOR_CATALOGUE_SYLLABUS')
       ]);
-      await load('guide-model.js?v=core-1','CalculatorGuideModel');
+      await load('guide-model.js?v=core-2','CalculatorGuideModel');
     }
     const model=window.CalculatorGuideModel;
     if(!model||!course.list.some(c=>model.courseRows(c.id).some(row=>row.href===current)))return;
