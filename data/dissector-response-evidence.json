@@ -203,5 +203,39 @@
       "evidence": [["M", 1, "Use addition and subtraction laws to obtain one logarithm on each side.", "implied"], ["A", 1, "Use equality of arguments and simplify to a correct power equation.", "implied"], ["A", 1, "Give the correct value satisfying the domain."]],
       "write": "Replace the old-base term with the result printed in the first part. Show the common-base equation before dropping the logs and solving."
     }
+  },
+  "ai-sl-2025-may-tz1-p2-q05": {
+    "a": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 6,
+      "demand": "construct",
+      "evidence": [["M", 1, "Set up a midpoint calculation for the two sites.", "implied"], ["A", 1, "Give the midpoint as a coordinate pair."], ["M", 1, "Use the coordinates to find the gradient of the segment.", "implied"], ["A", 1, "Find the correct gradient of the segment.", "implied"], ["A", 1, "Find the gradient of the perpendicular bisector."], ["A", 1, "Give a line equation through the midpoint with that gradient."]],
+      "write": "Keep the midpoint, the original gradient and the perpendicular gradient distinct. Use the midpoint and the perpendicular gradient to write the line. An equivalent correct line equation is fine."
+    },
+    "c": {
+      "status": "source-checked",
+      "marks": 4,
+      "demand": "justify",
+      "write": "First show how you find the distance to the second station. Then justify the tie with all the stations, not just two, and state what that means for which station could respond.",
+      "routes": [{"source": "markscheme-02.webp", "title": "Compare the three distances", "evidence": [["M", 1, "Set up a distance calculation for the second station.", "implied"], ["A", 1, "Use its coordinates to give a correct distance expression."], ["A", 1, "Find the distance to the third station."], ["R", 1, "Explain that the equal distances allow any of the stations to respond."]]}, {"source": "markscheme-02.webp", "title": "Use the bisector intersection", "evidence": [["M", 1, "Set up a distance calculation for the second station.", "implied"], ["A", 1, "Use its coordinates to give a correct distance expression."], ["A", 1, "Show that the location is where the two perpendicular bisectors meet."], ["R", 1, "Explain why this makes all the stations equidistant and eligible to respond."]]}]
+    }
+  },
+  "aa-sl-2024-may-tz1-p2-q09": {
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-02.webp",
+      "marks": 5,
+      "demand": "establish",
+      "evidence": [["M", 1, "Choose the cosine rule for the triangle with the known included angle.", "implied"], ["A", 1, "Use the correct sides and angle in the cosine-rule relation."], ["M", 1, "Use the triangle area formula with the two enclosing sides.", "implied"], ["A", 1, "Use the fixed area and angle to obtain the side-product relation."], ["A", 1, "Combine the relations to reach the given sum of squared sides."]],
+      "write": "Write the cosine-rule relation and the area relation separately. Each can earn credit independently. Then use the area to remove the side product from the cosine-rule relation."
+    },
+    "c": {
+      "status": "source-checked",
+      "marks": 3,
+      "demand": "model",
+      "write": "Use the printed relation and the fixed-area relation together. Either eliminate one unknown or meet both constraints graphically. Give both possible lengths, with units where appropriate.",
+      "routes": [{"source": "markscheme-03.webp", "title": "Eliminate one unknown", "evidence": [["M", 1, "Use the two relations to eliminate one unknown.", "implied"], ["A", 1, "Give one valid length."], ["A", 1, "Give the other valid length."]]}, {"source": "markscheme-03.webp", "title": "Find the graph intersections", "evidence": [["M", 1, "Find where the two relations meet, expressing both graphs with the same subject.", "implied"], ["A", 1, "Give one valid length."], ["A", 1, "Give the other valid length."]]}]
+    }
   }
 }
