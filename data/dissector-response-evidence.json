@@ -281,16 +281,16 @@
         [
           "M",
           1,
-          "Use the conditional probability and its conditioning event to set up the overlap.",
+          "Set up the overlap using the conditional product.",
           "implied"
         ],
         [
           "A",
           1,
-          "Give the correct overlap probability."
+          "Find the overlap probability."
         ]
       ],
-      "write": "Write the conditional-product setup before evaluating it. The two whole-event probabilities alone are not the right product."
+      "write": "Show the product before you calculate."
     },
     "b": {
       "status": "source-checked",
@@ -301,28 +301,28 @@
         [
           "A",
           1,
-          "Find either the probability of the complement of B or the overlap of A with that complement.",
+          "Find the chance of not B, or of A and not B.",
           "implied"
         ],
         [
           "M",
           1,
-          "Set up a conditional probability with the complement of B as the condition.",
+          "Set up the conditional ratio given not B.",
           "implied"
         ],
         [
           "A",
           1,
-          "Use the correct numerator and denominator in that ratio.",
+          "Put the correct probabilities into the ratio.",
           "implied"
         ],
         [
           "A",
           1,
-          "Give the correct conditional probability."
+          "Find the conditional probability."
         ]
       ],
-      "write": "Write the complement first if that is the part you know. For the numerator, remove the overlap from part (a) from the whole of A; keep the numerator and denominator distinct."
+      "write": "Stuck? Find the chance of not B first."
     }
   },
   "aa-sl-2025-may-tz1-p1-q09": {
@@ -335,27 +335,27 @@
         [
           "M",
           1,
-          "Identify both diameters in the triangle.",
+          "Identify both diameters.",
           "implied"
         ],
         [
           "A",
           1,
-          "Write a correct relation for the cylinder radius."
+          "Relate the cylinder radius to the angle."
         ],
         [
           "M",
           1,
-          "Use trigonometry or Pythagoras to set up the height.",
+          "Set up the height using trig or Pythagoras.",
           "implied"
         ],
         [
           "A",
           1,
-          "Give the height in the requested variables."
+          "Express the height in the requested variables."
         ]
       ],
-      "write": "Label the diameters before choosing a rule. The radius relation and the height calculation ask for different sides."
+      "write": "Label both diameters before choosing a ratio."
     },
     "b": {
       "status": "source-checked",
@@ -366,17 +366,17 @@
         [
           "A",
           1,
-          "Find the area of one circular end using the cylinder radius."
+          "Find one circular end’s area using the cylinder radius."
         ],
         [
           "A",
           1,
-          "Find the curved surface area using the cylinder height and radius."
+          "Find the curved area using the cylinder height and radius."
         ],
         [
           "M",
           1,
-          "Combine both circular ends and the curved side."
+          "Add both ends and the curved side."
         ],
         [
           "A",
@@ -384,7 +384,7 @@
           "Simplify to the requested form."
         ]
       ],
-      "write": "Write the end area and the curved area separately. The scheme credits each calculation independently, so show the one you know even if you are unsure how to simplify the total."
+      "write": "The end area and curved area earn marks separately."
     },
     "c": {
       "status": "source-checked",
@@ -395,25 +395,25 @@
         [
           "M",
           1,
-          "Equate the sphere area to twice the cylinder area."
+          "Set sphere area equal to twice cylinder area."
         ],
         [
           "A",
           1,
-          "Simplify to a correct equation in sine and cosine."
+          "Simplify to an equation in sine and cosine."
         ],
         [
           "R",
           1,
-          "State that the sine of the angle is nonzero before cancelling it."
+          "State that sine is nonzero before cancelling."
         ],
         [
           "A",
           1,
-          "Obtain the reduced relation that establishes the stated tangent value."
+          "Reduce to establish the given tangent value."
         ]
       ],
-      "write": "Show the area equation first. Before dividing by the sine factor, state why the cylinder cannot have zero height. Do not start from the tangent value you are being asked to establish."
+      "write": "Show the setup even if you cannot finish the proof."
     },
     "d": {
       "status": "source-checked",
@@ -424,32 +424,32 @@
         [
           "M",
           1,
-          "Attempt to express the cylinder volume in terms of the sphere radius and angle.",
+          "Set up volume using the sphere radius and angle.",
           "implied"
         ],
         [
           "A",
           1,
-          "Obtain a correct volume expression in those variables."
+          "Obtain the correct volume expression."
         ],
         [
           "M",
           1,
-          "Use a right triangle to obtain the exact ratios needed for the volume.",
+          "Use a right triangle for the exact ratios.",
           "implied"
         ],
         [
           "A",
           1,
-          "Substitute the correct exact ratios into the volume expression."
+          "Substitute the exact ratios into the volume."
         ],
         [
           "A",
           1,
-          "Give the volume in the requested exact form or identify its rational coefficient."
+          "Give the exact volume or its rational coefficient."
         ]
       ],
-      "write": "Even if part (c) went badly, use its printed tangent ratio. Write the volume expression and sketch a right triangle for the exact ratios. Those are useful steps even if the final simplification is unfinished."
+      "write": "Stuck on the exact form? Show the volume setup and ratio sketch."
     }
   }
 }
