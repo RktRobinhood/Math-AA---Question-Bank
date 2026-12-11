@@ -745,7 +745,18 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
   require('../assets/js/dissector-response-evidence.js');
   const response = window.QB_RESPONSE_EVIDENCE;
   const ctx = D.prepare(DATA, 'aa-sl', FIRST, response);
-  assert.equal(Object.values(response).flatMap(Object.values).length, 17);
+  const fixtures = {
+    'aa-sl-2021-nov-tz0-p1-q05': ['a', 'b', 'c', 'd'],
+    'aa-sl-2021-nov-tz0-p1-q04': ['a', 'b'],
+    'aa-sl-2026-may-tz2-p1-q04': ['a'],
+    'aa-sl-2026-may-tz3-p2-q07': ['d'],
+    'ai-sl-2026-may-tz3-p2-q05': ['c', 'd'],
+    'ai-hl-2021-nov-tz0-p1-q17': ['a', 'b'],
+    'aa-hl-2026-may-tz3-p2-q12': ['b', 'c'],
+    'ai-hl-2025-nov-tz0-p2-q07': ['c', 'd', 'f', 'g'],
+  };
+  for (const [id, labels] of Object.entries(fixtures)) for (const label of labels)
+    assert.ok(response[id]?.[label], `Missing baseline evidence: ${id} ${label}`);
   for (const [id, rows] of Object.entries(response)) {
     const current = D.prepare(DATA, id.slice(0, 5), FIRST, response);
     const scope = new Set(current.statements.map(s => s.code));
@@ -755,7 +766,11 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
     for (const [label, row] of Object.entries(rows)) {
       const part = q.parts.find(p => p.label === label);
       assert.equal(part.response, row, id);
-      assert.equal(row.evidence.reduce((total, [, count]) => total + count, 0), part.marks, id);
+      assert.ok(Boolean(row.evidence) !== Boolean(row.routes), id + ': flat or alternative, not both');
+      for (const route of row.routes || [row]) {
+        assert.equal(route.evidence.reduce((total, [, count]) => total + count, 0), part.marks, id);
+        assert.ok(!('source' in route), 'crop metadata is not exposed');
+      }
       assert.ok(plan.filter(s => s.part === part.index).some(s => D.build(current, q, s, scope, D.rng(9)).reviewed), id);
       assert.ok(!('source' in row), 'crop metadata is not exposed');
     }
@@ -773,7 +788,13 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
   assert.deepEqual(matrices.d.evidence.map(([code]) => code), ['A', 'A']);
   assert.deepEqual(matrices.f.evidence.map(([code]) => code), ['M', 'A', 'A', 'A']);
   assert.match(matrices.f.write, /do not change the order/);
-  assert.ok(!response['aa-hl-2026-may-tz3-p2-q12'].c, 'a route requiring separate review is not published');
+  const ode = response['aa-hl-2026-may-tz3-p2-q12'].c;
+  assert.equal(ode.routes.length, 2);
+  assert.notEqual(ode.routes[0].title, ode.routes[1].title);
+  for (const route of ode.routes) {
+    assert.equal(route.evidence.filter(e => e[3] === 'implied').length, 2);
+    assert.deepEqual(route.evidence.map(([code]) => code), ['M','A','A','A','M','M','A']);
+  }
   const stale = D.prepare(DATA, 'aa-sl', FIRST, { [id]: { a: { ...a.response, marks: 2 } } });
   assert.equal(stale.questions.find(q => q.id === id).parts[0].response, null);
   assert.equal(stale.questions.find(q => q.id === id).parts[1].response, null);

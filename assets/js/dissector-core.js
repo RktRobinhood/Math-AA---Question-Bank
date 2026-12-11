@@ -405,7 +405,7 @@
         ['Treat the new unknown as a constant when differentiating', 'It depends on x just as the original unknown does.']],
       c: ['hence', 'How do you use the transformed equation to start?',
         'Solve the linear equation first, then return to the original variable',
-        'Use the equation printed in part (b), even if you did not finish its derivation. An integrating factor turns the left side into a product derivative. Transfer the initial condition using the substitution and convert back to the requested form.',
+        'Use the equation printed in part (b), even if you did not finish its derivation. An integrating factor works. A further substitution to get a separable equation also works. Use the initial condition and convert back to the requested form.',
         ['Use the original equation as a separable equation', 'Its terms mix x and y. The transformed equation is linear and gives a direct route.'],
         ['Use the approximation from part (a) as the exact solution', 'The approximation is a numerical estimate at one input. It cannot supply an exact solution function.'], 'b'],
     },

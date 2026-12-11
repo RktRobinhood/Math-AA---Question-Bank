@@ -466,11 +466,18 @@
   };
   const MARK_TYPES = { M: 'Method', A: 'Answer or accuracy', R: 'Reasoning' };
   function responseEvidence(row) {
+    const list = entries => h('ul', { class: 'dx-answer-list' }, entries.map(([code, count, text, visibility]) =>
+      h('li', null, h('b', { text: `${MARK_TYPES[code]} · ${plural(count, 'mark')}: ` }), text,
+        visibility === 'implied' ? h('span', { class: 'muted', text: ' (This may be implied by other working.)' }) : null)));
+    const routes = row.routes ? [
+      h('p', { class: 'dx-answer-write', text: 'These are alternatives. You do not need to show both.' }),
+      ...row.routes.map(route => h('details', { class: 'dx-answer-route' },
+        h('summary', { text: route.title }), list(route.evidence))),
+    ] : list(row.evidence);
     return h('details', { class: 'dx-help dx-answer-evidence' },
       h('summary', { text: 'What earns the marks?' }),
       h('p', { class: 'dx-answer-write' }, h('b', { text: RESPONSE_TYPES[row.demand] + ': ' }), row.write),
-      h('ul', { class: 'dx-answer-list' }, row.evidence.map(([code, count, text]) =>
-        h('li', null, h('b', { text: `${MARK_TYPES[code]} · ${plural(count, 'mark')}: ` }), text))));
+      routes);
   }
   function stepCard(it) {
     const step = it.step, part = it.q.parts[step.part];

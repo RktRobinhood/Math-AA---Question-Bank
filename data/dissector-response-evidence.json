@@ -115,6 +115,24 @@
       "demand": "establish",
       "evidence": [["M", 1, "Differentiate the relation between the two unknown functions."], ["A", 1, "Give the correct derivative relation."], ["M", 1, "Use the original equation and the substitution to replace the old variable and derivative."], ["A", 1, "Simplify to the required differential equation."]],
       "write": "Show the chain rule in the derivative relation first. Then show what you substituted and how the equation in the new variable follows. Copying that printed equation would not show the two methods."
+    },
+    "c": {
+      "status": "source-checked",
+      "marks": 7,
+      "demand": "construct",
+      "write": "Use the transformed equation from the previous part. Choose one valid method to solve it. In either route, use the initial condition, return to the original variable and give the requested solution function.",
+      "routes": [
+        {
+          "source": "markscheme-02.webp",
+          "title": "Use an integrating factor",
+          "evidence": [["M",1,"Set up an integrating factor."],["A",1,"Obtain the correct integrating factor."],["A",1,"Use it to rewrite the equation for integration."],["A",1,"Obtain a correct integrated relation."],["M",1,"Use the initial condition to determine the constant.","implied"],["M",1,"Return to the original variable using the given substitution.","implied"],["A",1,"Give a correct expression in the requested form."]]
+        },
+        {
+          "source": "markscheme-03.webp",
+          "title": "Substitute again, then separate variables",
+          "evidence": [["M",1,"Use a substitution that reduces the transformed equation to a separable equation."],["A",1,"Obtain the correct equation in the new unknown."],["A",1,"Separate the variables for integration."],["A",1,"Obtain a correct integrated relation."],["M",1,"Use the initial condition to determine the constant.","implied"],["M",1,"Return to the original variable using the given substitution.","implied"],["A",1,"Give a correct expression in the requested form."]]
+        }
+      ]
     }
   },
   "ai-hl-2025-nov-tz0-p2-q07": {
