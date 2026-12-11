@@ -212,16 +212,16 @@
     ['exactly-r', /exactly/i, 'The probability of one single outcome', 'One outcome only, so the probability of that one value.', /4\.8\.exact-probability/, '“exactly”'],
     ['independent', /independent/i, 'Multiply the probabilities', 'For independent events P(A and B) = P(A) × P(B).', /4\.6\.independent/, '“independent”'],
     ['binomial-frame', /independent(ly)? of|independently/i, 'A binomial: fixed trials, same probability', 'A fixed number of independent trials with the same probability each time is a binomial distribution.', /4\.8\./, '“independently”'],
-    ['normal-frame', /normally distributed|normal distribution/i, 'Normal distribution: use the mean and σ given', 'The opening hands you the mean and the standard deviation. Sketch the curve and shade what is asked.', /4\.9\.|4\.12\.|normal/, '“normally distributed”'],
+    ['normal-frame', /normally distributed|normal distribution/i, 'Use the given mean and standard deviation', 'The opening hands you the mean and the standard deviation. Sketch the curve and shade what is asked.', /4\.9\.|4\.12\.|normal/, '“normally distributed”'],
     ['without-replacement', /without replac/i, 'The probabilities change after each pick', 'Nothing is put back, so the totals drop by one for the next pick.', /4\.6\.|4\.5\.|4\.11\./, '“without replacement”'],
     ['mutually-exclusive', /mutually exclusive/i, 'P(A and B) = 0', 'The events cannot both happen, so P(A or B) is just P(A) + P(B).', /4\.6\./, '“mutually exclusive”'],
-    ['arith-frame', /(increas|decreas|ris|fall|grow|add)\w* by \$?\d[\d,.]*(?!\s?%)[ a-z$]{0,24}(each|every|per)\b|arithmetic (sequence|series|progression)/i, 'Arithmetic: the same amount added each time', 'A fixed amount added each time is an arithmetic sequence: that amount is d.', /1\.2\./, '“increases by the same amount each year”'],
-    ['geom-frame', /(increas|decreas|ris|fall|grow)\w* by \d[\d.]*\s?%[ a-z]{0,24}(each|every|per)\b|geometric (sequence|series|progression)/i, 'Geometric: multiplied by the same number', 'A fixed percentage change each time is a geometric sequence: the multiplier is r.', /1\.3\.|1\.4\.|1\.8\.|exp/, '“increases by a percentage each year”'],
+    ['arith-frame', /(increas|decreas|ris|fall|grow|add)\w* by \$?\d[\d,.]*(?!\s?%)[ a-z$]{0,24}(each|every|per)\b|arithmetic (sequence|series|progression)/i, 'Add the same amount each time', 'A fixed amount added each time is an arithmetic sequence: that amount is d.', /1\.2\./, '“increases by the same amount each year”'],
+    ['geom-frame', /(increas|decreas|ris|fall|grow)\w* by \d[\d.]*\s?%[ a-z]{0,24}(each|every|per)\b|geometric (sequence|series|progression)/i, 'Multiply by the same ratio each time', 'A fixed percentage change each time is a geometric sequence: the multiplier is r.', /1\.3\.|1\.4\.|1\.8\.|exp/, '“increases by a percentage each year”'],
     ['rate', /rate of change|how fast|rate at which/i, 'Differentiate', 'A rate of change is a derivative: differentiate, then substitute.', /interpret-derivative|related-rates|5\.1\.|5\.3\./, '“rate of change”'],
     ['greatest', /greatest|least|maximum|minimum|largest|smallest|maximi[sz]e|minimi[sz]e/i, 'Set the derivative to zero', 'A largest or smallest value sits where the derivative is zero, or at an end of the domain.', /optimi|optimal-input|optimum-value|max-speed|stationary/, '“greatest”, “least” or “maximum”'],
     ['total-distance', /total distance/i, 'Integrate speed, not velocity', 'Distance counts every movement, so integrate |v|. Displacement can cancel out.', /total-distance/, '“total distance”'],
     ['at-rest', /changes direction|at rest|comes to rest|instantaneously at rest/i, 'The velocity is zero', 'At rest, or turning round, means v = 0. Solve that for t.', /5\.9\.|kinemat|velocity|3\.12\./, '“at rest” or “changes direction”'],
-    ['forever', /sum to infinity|infinite (geometric )?(sequence|series)|in the long (run|term)|eventually/i, 'Sum to infinity', 'The terms shrink, so the total approaches u₁ ÷ (1 − r). It needs |r| < 1.', /sum-to-infinity|1\.8\./, '“sum to infinity” or “in the long run”'],
+    ['forever', /sum to infinity|infinite (geometric )?(sequence|series)|in the long (run|term)|eventually/i, 'Find the limit of the running total', 'The terms shrink, so the total approaches u₁ ÷ (1 − r). It needs |r| < 1.', /sum-to-infinity|1\.8\./, '“sum to infinity” or “in the long run”'],
     ['tangent', /tangent/i, 'Its gradient is the derivative at the point', 'The tangent has the gradient of the curve at that point: the derivative there.', /tangent-equation|tangent-gradient|tangent-meets|read-from-tangent/, '“tangent”'],
     ['normal', /\bnormal\b/i, 'Gradient is −1 ÷ the derivative', 'The normal is perpendicular to the tangent: its gradient is −1 ÷ (the derivative there).', /normal-equation/, '“normal” to a curve'],
     ['perp-vectors', /perpendicular|right angle|orthogonal/i, 'The dot product is zero', 'Perpendicular vectors have a dot product of zero.', /perpendicular-test/, '“perpendicular” vectors'],
@@ -232,7 +232,7 @@
     ['fair', /\bfair\b/i, 'The expected gain is zero', 'Fair means the expected gain is zero: set E(X) equal to the cost of playing.', /fair-game/, 'a “fair” game'],
     ['depreciates', /depreciat|loses? [\d.]+\s?%|decreases? by [\d.]+\s?%/i, 'A multiplier below 1 each year', 'A fall by a percentage each year is a geometric sequence with ratio 1 − r.', /depreciation/, '“depreciates”'],
     ['compounded', /compounded (annually|yearly|half-yearly|quarterly|monthly|weekly|daily)/i, 'How many times a year interest is added', 'Annually is once a year, half-yearly 2, quarterly 4, monthly 12. That number is k in the formula, or C/Y on the Finance Solver.', /1\.4\./, '“compounded monthly”'],
-    ['steady', /long[- ]term|steady[- ]state|long run/i, 'The steady state of the Markov chain', 'The state that no longer changes when multiplied by the transition matrix.', /steady-state/, '“steady state” or “long term”'],
+    ['steady', /long[- ]term|steady[- ]state|long run/i, 'A state unchanged by the next step', 'The state that no longer changes when multiplied by the transition matrix.', /steady-state/, '“steady state” or “long term”'],
     ['significance', /significance level|level of significance/i, 'Compare the p-value with it', 'A p-value smaller than the significance level means reject the null hypothesis.', /chi-squared|goodness-of-fit|t-test|mean-test|paired-test|proportion-test|poisson-test|correlation-test|test-conditions|hypotheses/, '“significance level”'],
     ['bearing', /bearing/i, 'An angle clockwise from north', 'A bearing is measured clockwise from north. Draw the north line first.', /bearings/, '“bearing”'],
     ['elevation', /angle of (elevation|depression)/i, 'An angle measured from the horizontal', 'Both are measured from the horizontal: up for elevation, down for depression.', /elevation/, '“angle of elevation”'],
@@ -242,13 +242,13 @@
     ['chosen', /chosen|selected|committee|choose/i, 'Order does not matter: count selections', 'Only who is picked matters, so count selections (combinations).', /\.combinations/, '“chosen” or “selected”'],
     ['initially', /initial(ly)?|at the start/i, 'Substitute t = 0', 'The starting value is what the model gives at t = 0.', /exp-model|exponential-model|find-parameters|5\.9\./, '“initially”'],
     ['outlier', /outlier/i, 'Check the 1.5 × IQR fences', 'An outlier is more than 1.5 × IQR below Q1 or above Q3.', /outlier-test/, '“outlier”'],
-    ['rotated', /rotated|revolved|revolution/i, 'A volume of revolution', 'Rotating a region about an axis makes a solid: π times the integral of the radius squared.', /volume-x-axis|volume-y-axis|5\.17\.|5\.12\./, '“rotated”'],
+    ['rotated', /rotated|revolved|revolution/i, 'The volume of the resulting solid', 'Rotating a region about an axis makes a solid: π times the integral of the radius squared.', /volume-x-axis|volume-y-axis|5\.17\.|5\.12\./, '“rotated”'],
     // Command terms: these count wherever they are printed.
     ['hence-otherwise', /hence or otherwise/i, 'Use the earlier result, or another valid way', 'An earlier result is the intended route and usually the shortest, but any correct method earns the marks.', null, '“hence or otherwise”'],
     ['hence', /\bhence\b(?! or otherwise)/i, 'You must use a result already found', 'Use a result you have already found in this question, usually the part just before. A fresh method that ignores it can lose the marks, even with a right answer.', null, '“hence”'],
     ['show-that', /show that|prove that/i, 'The answer is given: show every line', 'The result is printed, so the marks are for every line that leads to it. Do not start from the answer.', null, '“show that”'],
     ['write-down', /write down/i, 'No working needed', 'Read it off, or take it straight from the calculator. It is worth few marks for a reason.', null, '“write down”'],
-    ['exact', /\bexact\b/i, 'Do not round: give the exact value', 'Do not round. Keep fractions, surds, π, e or ln as they are. A decimal is fine only when it is the whole value (0.125 is exact; 0.333 is not).', null, '“exact”'],
+    ['exact', /\bexact\b/i, 'Keep the full value without rounding', 'Do not round. Keep fractions, surds, π, e or ln as they are. A decimal is fine only when it is the whole value (0.125 is exact; 0.333 is not).', null, '“exact”'],
     ['values', /value\(s\)|values of|possible values|all (the )?values/i, 'There may be more than one answer', 'The plural is a warning: look for every value that works, not just the first.', null, '“values of”'],
     ['in-terms-of', /in terms of/i, 'The answer is an expression, not a number', 'Leave the letters in: the answer is a formula in the letters named.', null, '“in terms of”'],
     ['sketch', /\bsketch\b/i, 'Right shape and key points, not plotted', 'Show the shape with intercepts, turning points and asymptotes labelled. It is not an accurate plot.', null, '“sketch”'],
@@ -274,6 +274,27 @@
   }
   // Wrong meanings: other signals not printed here. A command term is set against command terms;
   // a skill's signal against signals from what the student has learned, the part's topic first.
+  // Compare operations rather than the category printed in the exam opening.
+  const sequenceFrame = id => id === 'arith-frame' || id === 'geom-frame';
+  function sequenceReading(q, spec, rand) {
+    // Teacher-reviewed application of the clue to the two terms in this opening.
+    const twoSteps = q.id === 'aa-sl-2026-may-tz1-p1-q04' && spec.part === 0 && spec.intro && spec.signal === 'geom-frame';
+    const options = twoSteps ? [
+      { id: spec.signal, label: 'Multiply by the common ratio twice' },
+      { id: 'sequence-once', label: 'Multiply by the common ratio once', reason: 'One multiplication moves one term forward. Count the two index steps between the terms given.' },
+      { id: 'sequence-add', label: 'Add the common ratio twice', reason: 'A common ratio multiplies the term at each step; it is not an amount to add.' },
+    ] : [
+      { id: 'geom-frame', label: SIGNAL.get('geom-frame').means, reason: 'Multiplying by a fixed factor keeps the ratio between consecutive terms constant.' },
+      { id: 'arith-frame', label: SIGNAL.get('arith-frame').means, reason: 'Adding a fixed amount keeps the difference between consecutive terms constant.' },
+      { id: 'sequence-vary', label: 'Use a different multiplier at each step', reason: 'This pattern uses a fixed rule, not a changing multiplier.' },
+    ];
+    return { ...spec, reading: true, multi: false,
+      prompt: twoSteps ? 'Look at the two terms given. How do you get from the earlier term to the later term?'
+        : spec.intro ? 'Look at the opening. What rule links one term to the next?'
+        : 'Look at this part. What rule links one term to the next?',
+      says: twoSteps ? 'There are two steps between the given terms. Multiply by the same ratio once for each step.' : SIGNAL.get(spec.signal).says,
+      options: shuffle(options, rand), correct: [spec.signal] };
+  }
   function signalRivals(ctx, part, learned, own, found) {
     // "Hence" and "hence or otherwise" differ in one thing, whether another method is allowed, and
     // that is what a student has to read: each is always set against the other.
@@ -296,7 +317,8 @@
       const steps = [];
       for (const f of found) {
         if (steps.length >= max || asked.has(f.id) || !SIGNAL.has(f.id)) continue;
-        if (signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
+        if (sequenceFrame(f.id) && found.some(other => other.id !== f.id && sequenceFrame(other.id))) continue;
+        if (!sequenceFrame(f.id) && signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
         asked.add(f.id); steps.push({ signal: f.id, quote: f.quote, intro });
       }
       return steps;
@@ -472,6 +494,7 @@
         options: shuffle(x.options, rand).map(o => ({ id: o.id, label: o.label, why: o.why || null })), correct: x.correct.slice() };
     }
     if (spec.kind === 'signal') {
+      if (sequenceFrame(spec.signal)) return sequenceReading(q, spec, rand);
       const own = SIGNAL.get(spec.signal);
       const found = (spec.intro ? q.introSignals : part.signals) || [];
       const wrong = signalRivals(ctx, part, learned, own, found).flatMap(l => shuffle(l, rand)).slice(0, 2);
