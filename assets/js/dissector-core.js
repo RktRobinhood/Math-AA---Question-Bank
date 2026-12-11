@@ -218,18 +218,18 @@
     ['arith-frame', /(increas|decreas|ris|fall|grow|add)\w* by \$?\d[\d,.]*(?!\s?%)[ a-z$]{0,24}(each|every|per)\b|arithmetic (sequence|series|progression)/i, 'Add the same amount each time', 'A fixed amount added each time is an arithmetic sequence: that amount is d.', /1\.2\./, '“increases by the same amount each year”'],
     ['geom-frame', /(increas|decreas|ris|fall|grow)\w* by \d[\d.]*\s?%[ a-z]{0,24}(each|every|per)\b|geometric (sequence|series|progression)/i, 'Multiply by the same ratio each time', 'A fixed percentage change each time is a geometric sequence: the multiplier is r.', /1\.3\.|1\.4\.|1\.8\.|exp/, '“increases by a percentage each year”'],
     ['rate', /rate of change|how fast|rate at which/i, 'Differentiate', 'A rate of change is a derivative: differentiate, then substitute.', /interpret-derivative|related-rates|5\.1\.|5\.3\./, '“rate of change”'],
-    ['greatest', /greatest|least|maximum|minimum|largest|smallest|maximi[sz]e|minimi[sz]e/i, 'Set the derivative to zero', 'A largest or smallest value sits where the derivative is zero, or at an end of the domain.', /optimi|optimal-input|optimum-value|max-speed|stationary/, '“greatest”, “least” or “maximum”'],
+    ['greatest', /greatest|least|maximum|minimum|largest|smallest|maximi[sz]e|minimi[sz]e/i, 'Set the derivative to zero', 'Check where the derivative is zero or undefined, and any endpoints in the domain. Compare candidates when the question asks for the overall maximum or minimum.', /optimi|optimal-input|optimum-value|max-speed|stationary/, '“greatest”, “least” or “maximum”'],
     ['total-distance', /total distance/i, 'Integrate speed, not velocity', 'Distance counts every movement, so integrate |v|. Displacement can cancel out.', /total-distance/, '“total distance”'],
-    ['at-rest', /changes direction|at rest|comes to rest|instantaneously at rest/i, 'The velocity is zero', 'At rest, or turning round, means v = 0. Solve that for t.', /5\.9\.|kinemat|velocity|3\.12\./, '“at rest” or “changes direction”'],
+    ['at-rest', /changes direction|at rest|comes to rest|instantaneously at rest/i, 'The velocity is zero', 'Solve v = 0 for candidate times. Being at rest only requires zero velocity. To show a change of direction, check that the velocity changes sign.', /5\.9\.|kinemat|velocity|3\.12\./, '“at rest” or “changes direction”'],
     ['forever', /sum to infinity|infinite (geometric )?(sequence|series)|in the long (run|term)|eventually/i, 'Find the limit of the running total', 'The terms shrink, so the total approaches u₁ ÷ (1 − r). It needs |r| < 1.', /sum-to-infinity|1\.8\./, '“sum to infinity” or “in the long run”'],
     ['tangent', /tangent/i, 'Its gradient is the derivative at the point', 'The tangent has the gradient of the curve at that point: the derivative there.', /tangent-equation|tangent-gradient|tangent-meets|read-from-tangent/, '“tangent”'],
-    ['normal', /\bnormal\b/i, 'Gradient is −1 ÷ the derivative', 'The normal is perpendicular to the tangent: its gradient is −1 ÷ (the derivative there).', /normal-equation/, '“normal” to a curve'],
+    ['normal', /\bnormal\b/i, 'Gradient is −1 ÷ the derivative', 'For a finite nonzero tangent gradient, take its negative reciprocal. If the tangent is horizontal, the normal is vertical.', /normal-equation/, '“normal” to a curve'],
     ['perp-vectors', /perpendicular|right angle|orthogonal/i, 'The dot product is zero', 'Perpendicular vectors have a dot product of zero.', /perpendicular-test/, '“perpendicular” vectors'],
-    ['perp-lines', /perpendicular/i, 'The gradients multiply to −1', 'Perpendicular lines have gradients that multiply to −1; parallel lines share a gradient.', /parallel-perpendicular|parallel-or-perpendicular|bisector-gradient|bisector-equation/, '“perpendicular” lines'],
+    ['perp-lines', /perpendicular/i, 'The gradients multiply to −1', 'For lines with defined gradients, perpendicular gradients multiply to −1. A horizontal and a vertical line are also perpendicular.', /parallel-perpendicular|parallel-or-perpendicular|bisector-gradient|bisector-equation/, '“perpendicular” lines'],
     ['increasing', /increasing|decreasing/i, 'Look at the sign of the first derivative', 'Increasing where the derivative is positive, decreasing where it is negative.', /increasing-decreasing|sign-at-point/, '“increasing” or “decreasing”'],
     ['concave', /concave|inflexion|inflection/i, 'Use the second derivative', 'Concavity is the sign of the second derivative; it changes sign at a point of inflexion.', /concavity|points-of-inflexion/, '“concave” or “point of inflexion”'],
     ['expected-number', /expected number|expect/i, 'Number of trials × probability', 'Multiply how many times it is tried by the probability each time.', /expected-occurrences/, '“expected number”'],
-    ['fair', /\bfair\b/i, 'The expected gain is zero', 'Fair means the expected gain is zero: set E(X) equal to the cost of playing.', /fair-game/, 'a “fair” game'],
+    ['fair', /\bfair\b/i, 'The expected gain is zero', 'For a fair game, expected net gain is zero. If the random variable is the payout before the entry fee, set its expectation equal to the fee.', /fair-game/, 'a “fair” game'],
     ['depreciates', /depreciat|loses? [\d.]+\s?%|decreases? by [\d.]+\s?%/i, 'A multiplier below 1 each year', 'A fall by a percentage each year is a geometric sequence with ratio 1 − r.', /depreciation/, '“depreciates”'],
     ['compounded', /compounded (annually|yearly|half-yearly|quarterly|monthly|weekly|daily)/i, 'How many times a year interest is added', 'Annually is once a year, half-yearly 2, quarterly 4, monthly 12. That number is k in the formula, or C/Y on the Finance Solver.', /1\.4\./, '“compounded monthly”'],
     ['steady', /long[- ]term|steady[- ]state|long run/i, 'A state unchanged by the next step', 'The state that no longer changes when multiplied by the transition matrix.', /steady-state/, '“steady state” or “long term”'],
@@ -237,7 +237,7 @@
     ['bearing', /bearing/i, 'An angle clockwise from north', 'A bearing is measured clockwise from north. Draw the north line first.', /bearings/, '“bearing”'],
     ['elevation', /angle of (elevation|depression)/i, 'An angle measured from the horizontal', 'Both are measured from the horizontal: up for elevation, down for depression.', /elevation/, '“angle of elevation”'],
     ['inverse', /inverse/i, 'Swap x and y, then rearrange', 'Swap x and y, then rearrange for y. Its domain is the range of f.', /find-inverse|inverse-undo/, '“inverse”'],
-    ['enclosed', /enclosed|bounded by|shaded region|area of the region/i, 'A definite integral', 'An area is a definite integral; the limits are where the graphs or axes meet.', /area-between-curves|area-expression|area-positive|area-with-negative/, '“enclosed” or “bounded by”'],
+    ['enclosed', /enclosed|bounded by|shaded region|area of the region/i, 'A definite integral', 'Use the region’s boundaries for the limits. For area between curves, subtract the lower curve from the upper one and split where their order changes.', /area-between-curves|area-expression|area-positive|area-with-negative/, '“enclosed” or “bounded by”'],
     ['arranged', /arrang|in a row|in a line|different orders?/i, 'Order matters: count arrangements', 'Order matters, so count arrangements (permutations).', /\.permutations|restricted-arrangements/, '“arranged” or “in a row”'],
     ['chosen', /chosen|selected|committee|choose/i, 'Order does not matter: count selections', 'Only who is picked matters, so count selections (combinations).', /\.combinations/, '“chosen” or “selected”'],
     ['initially', /initial(ly)?|at the start/i, 'Substitute t = 0', 'The starting value is what the model gives at t = 0.', /exp-model|exponential-model|find-parameters|5\.9\./, '“initially”'],
@@ -246,7 +246,7 @@
     // Command terms: these count wherever they are printed.
     ['hence-otherwise', /hence or otherwise/i, 'Use the earlier result, or another valid way', 'An earlier result is the intended route and usually the shortest, but any correct method earns the marks.', null, '“hence or otherwise”'],
     ['hence', /\bhence\b(?! or otherwise)/i, 'You must use a result already found', 'Use a result you have already found in this question, usually the part just before. A fresh method that ignores it can lose the marks, even with a right answer.', null, '“hence”'],
-    ['show-that', /show that|prove that/i, 'The answer is given: show every line', 'The result is printed, so the marks are for every line that leads to it. Do not start from the answer.', null, '“show that”'],
+    ['show-that', /show that|prove that/i, 'Prove the result from what you know', 'The printed result is your target, not a starting assumption. Begin with a definition, a given fact or a result proved earlier. Show the key steps that make the target follow.', null, '“show that”'],
     ['write-down', /write down/i, 'No working needed', 'Read it off, or take it straight from the calculator. It is worth few marks for a reason.', null, '“write down”'],
     ['exact', /\bexact\b/i, 'Keep the full value without rounding', 'Do not round. Keep fractions, surds, π, e or ln as they are. A decimal is fine only when it is the whole value (0.125 is exact; 0.333 is not).', null, '“exact”'],
     ['values', /value\(s\)|values of|possible values|all (the )?values/i, 'There may be more than one answer', 'The plural is a warning: look for every value that works, not just the first.', null, '“values of”'],
@@ -295,6 +295,128 @@
       says: twoSteps ? 'There are two steps between the given terms. Multiply by the same ratio once for each step.' : SIGNAL.get(spec.signal).says,
       options: shuffle(options, rand), correct: [spec.signal] };
   }
+  // Read against the actual printed parts. Keep the starting move and the later use separate;
+  // never store the numeric result or claim an unreviewed link to the preceding part.
+  const EXAM_READINGS = {
+    'aa-sl-2026-may-tz1-p1-q05': {
+      a: ['show-that', 'What would you rewrite first?',
+        'Rewrite the base-25 log in base 5',
+        'Start with the left side. Once both sides use the same base, the power and product laws can split the left side into simpler terms.',
+        ['Split the log at the multiplication and change only one term to base 5', 'When you change base, the factor applies to the whole logarithm.'],
+        ['Treat the log of a product as a product of logs', 'A log of a product splits into a sum of logs, not a product.']],
+      b: ['hence', 'Where can you use the result from part (a)?',
+        'Replace the base-25 log in this equation',
+        'Part (a) gives an equivalent base-5 expression. Use it where the base-25 log appears so you can combine terms with a common base.',
+        ['Set the two logs in part (a) equal to each other', 'The identity gives a sum; its individual terms are not being set equal.'],
+        ['Drop the logs while the right side is still a difference', 'First combine or rearrange the logs. You can compare arguments once each side is a single log of the same base.'], 'a'],
+    },
+    'aa-sl-2026-may-tz2-p1-q04': {
+      a: ['show-that', 'Which expression do you put inside the other?',
+        'Put the expression for g into f',
+        'In f(g(x)), g gives the input for f. Replace every x in f before you expand. The printed formula is there to check where you end up.',
+        ['Put the expression for f into g', 'That reverses the order and gives g(f(x)).'],
+        ['Multiply the two functions at the same x', 'Composition feeds one output into the other function. It is not multiplication.']],
+      b: ['hence', 'How can part (a) simplify the next equation?',
+        'Use the expanded expression and group powers of the same exponential',
+        'The printed expression from part (a) can be used even if you got stuck proving it. The square of the exponential and the exponential itself now behave like the terms of a quadratic. Any candidate for the exponential must be positive.',
+        ['Take logs of each term in the sum', 'A logarithm does not distribute over addition. Look for a common exponential first.'],
+        ['Substitute the target output for x', 'The given number is the target output, not the input. Set the expression equal to it.'], 'a'],
+    },
+    'aa-sl-2026-may-tz3-p1-q04': {
+      a: ['show-that', 'How can you get from logs to a relation between p and r?',
+        'Collect the logs into one log, then rewrite in exponential form',
+        'The logs use the same base. Use a log law to collect them, then use what a logarithm means to get a relation between p and r.',
+        ['Move the logs together by subtracting their arguments', 'A difference of logs is the log of a quotient, not of a difference.'],
+        ['Raise p and r to the power 3', 'The number in the log equation tells you the exponent of the base, not an exponent to apply to each variable.']],
+      b: ['hence', 'Which two pieces can you put together first?',
+        'Use the relation from part (a) and rewrite the other log as a power',
+        'Writing both relations without logs gives two expressions for the same variable. Equate them before trying to find either variable.',
+        ['Use the relation from part (a) by itself to find both variables', 'One relation does not determine both values here. The other equation still matters.'],
+        ['Replace the variable base of the second log with the base in part (a)', 'The second base is one of the unknowns. Keep it when you convert the equation.'], 'a'],
+    },
+    'aa-sl-2026-may-tz3-p2-q07': {
+      c: ['show-that', 'What lets you write the surface area using only x?',
+        'Use the fixed volume to write the height in terms of x',
+        'Write the volume as base area times height. Isolate the height, then use it in the sum of the three pairs of faces. The printed area expression is what your working should lead to.',
+        ['Solve the fixed-volume equation for x without using the height', 'The volume depends on both dimensions. Rearrange it to eliminate the height rather than expecting one value of x.'],
+        ['Set the area equal to the fixed volume', 'Area and volume measure different things. Use the fixed volume as a constraint, not as the surface area.']],
+      d: ['greatest', 'Which expression should you use to start the minimization?',
+        'Differentiate the surface area in x from part (c)',
+        'Part (c) turns this into a one-variable problem. Set the first derivative to zero to find a stationary candidate, then use the second derivative there to justify the minimum.',
+        ['Differentiate the fixed volume and set its derivative to zero', 'The volume stays fixed. It is the surface area that you are minimizing.'],
+        ['Set the second derivative to zero to find the minimum', 'A stationary point is found using the first derivative. The second derivative is used here to classify it.'], 'c'],
+    },
+    'aa-hl-2026-may-tz2-p1-q11': {
+      c: ['show-that', 'How could you get a quadratic approximation from the fractions?',
+        'Rewrite each denominator as a constant times 1 plus a multiple of x',
+        'The partial fractions from part (a) give two separate reciprocals. Put each into a form you can expand with exponent −1, then combine like powers up to the requested degree.',
+        ['Apply the finite binomial formula directly to the whole rational function', 'A reciprocal has exponent −1. Its series is not a finite polynomial; keep only the orders requested.'],
+        ['Expand the denominators and invert each coefficient separately', 'Inverting individual coefficients does not give the reciprocal of a sum.'], 'a'],
+      d: ['hence', 'How can the approximation from part (c) help with the integral?',
+        'Integrate the polynomial from part (c) term by term',
+        'Use the earlier polynomial on the same interval. Keep the signed integral separate from the positive area requested in the next subpart.',
+        ['Integrate the original function again and call it the approximation', 'That would give the exact integral, not the result of using the series.'],
+        ['Evaluate the polynomial only at the two endpoints and subtract', 'The endpoint subtraction uses an antiderivative, not the original polynomial.'], 'c'],
+    },
+    'ai-sl-2026-may-tz3-p2-q05': {
+      c: ['show-that', 'Which lengths let you find the cone’s vertical height?',
+        'Use the radius and slant height as sides of a right triangle',
+        'The slant height is the hypotenuse. Find the vertical height with Pythagoras and use the radius in terms of the angle so the volume depends on one input.',
+        ['Use the slant height as the vertical height in the volume formula', 'The slant follows the side of the cone. The height is perpendicular to the base.'],
+        ['Use the remaining arc as the cone’s vertical height', 'The remaining arc wraps around the base; it does not measure height.'], 'b'],
+      d: ['greatest', 'What should the calculator graph to find the best angle?',
+        'Graph the printed volume against the angle',
+        'Part (c) already gives the one-variable volume function. Find its highest point over the feasible angles. The input is the angle; the output is the volume.',
+        ['Graph the cone radius and find its highest point', 'The angle giving the largest radius need not give the largest volume: the height changes too.'],
+        ['Enter the printed volume as a constant', 'The expression changes with the angle. Graph it as a function rather than as one value.'], 'c'],
+    },
+    'ai-hl-2021-nov-tz0-p1-q17': {
+      a: ['show-that', 'For a horizontal slice, what gives the radius of the water?',
+        'Solve the curve equation for x in terms of the height y',
+        'The bowl is formed around the y-axis. The radius is the horizontal distance to that axis, so square x as a function of y and integrate the disk areas up to the water height.',
+        ['Use the height y as the disk radius', 'The height locates a slice. Its radius is measured sideways from the y-axis.'],
+        ['Use y as a function of x and integrate disks about the x-axis', 'The bowl is formed around the y-axis, so the disks are stacked vertically.']],
+      b: ['hence', 'What does “maximum capacity” tell you about the input?',
+        'Use the full bowl height in the printed volume formula',
+        'The bowl is full when the water reaches the top of the stated height range. Added slices have positive area, so capacity is the volume at that endpoint.',
+        ['Set the derivative of the volume to zero first', 'This volume grows as more slices are added. The maximum here is an endpoint, not a stationary point.'],
+        ['Use the bowl’s radius as the input to the volume formula', 'The input to the printed formula is the water height, not its radius.'], 'a'],
+    },
+  };
+  function examReading(q, part, signal) {
+    const card = q.origin === 'real' && EXAM_READINGS[q.id]?.[part.label];
+    return card && card[0] === signal ? card : null;
+  }
+  const EVIDENCE_READINGS = {
+    'show-that': [
+      'The result is printed. What should your first line use?',
+      'A given fact, definition or result already proved',
+      SIGNAL.get('show-that').says + ' If a later part needs this result, you can still use the printed result there even if you got stuck proving it.',
+      ['The printed result, treated as a fact to prove itself', 'Using the target as your only premise does not establish that it follows.'],
+      ['The same result copied without any reasoning', 'Repeating what you were asked to show does not explain why it follows.'],
+    ],
+    'without-replacement': [
+      'After one item is picked, what should the next calculation use?',
+      'The items that remain after that pick',
+      'The first pick removes one item. Update the total and the count of that kind before finding the next probabilities. On a tree, do this separately on each first branch.',
+      ['The original counts, even on the next pick', 'These counts would apply if the item had been put back.'],
+      ['A smaller total but the same count of every kind', 'The total drops because an item of a particular kind is gone. That count has to change too.'],
+    ],
+    'given-that': [
+      'Which outcomes count as the starting group?',
+      'Only the outcomes that satisfy the given condition',
+      'Treat the given condition as the new whole group. Within that group, look for outcomes that also satisfy the event you are asked about.',
+      ['Every outcome in the original group', 'That would not reflect the extra information supplied by the condition.'],
+      ['Only the outcomes that satisfy the event you are asked about', 'That reverses the roles of the event and the condition. Start with what you already know happened.'],
+    ],
+  };
+  function commandReading(q, part, spec, rand, card) {
+    const [prompt, right, says, a, b, earlier] = card ? card.slice(1) : EVIDENCE_READINGS[spec.signal];
+    const back = earlier && q.parts.find(p => p.label === earlier && p.index < part.index);
+    return { ...spec, reading: true, multi: false, reviewed: Boolean(card), prompt, says, back: back ? back.index : null,
+      options: shuffle([{ id: spec.signal, label: right }, { id: 'command-near-a', label: a[0], reason: a[1] },
+        { id: 'command-near-b', label: b[0], reason: b[1] }], rand), correct: [spec.signal] };
+  }
   function signalRivals(ctx, part, learned, own, found) {
     // "Hence" and "hence or otherwise" differ in one thing, whether another method is allowed, and
     // that is what a student has to read: each is always set against the other.
@@ -316,16 +438,17 @@
     const take = (part, found, max, intro) => {
       const steps = [];
       for (const f of found) {
-        if (steps.length >= max || asked.has(f.id) || !SIGNAL.has(f.id)) continue;
+        const bespoke = !intro && examReading(q, part, f.id);
+        if (steps.length >= max || (!bespoke && asked.has(f.id)) || !SIGNAL.has(f.id)) continue;
         if (sequenceFrame(f.id) && found.some(other => other.id !== f.id && sequenceFrame(other.id))) continue;
-        if (!sequenceFrame(f.id) && signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
+        if (!bespoke && !EVIDENCE_READINGS[f.id] && !sequenceFrame(f.id) && signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
         asked.add(f.id); steps.push({ signal: f.id, quote: f.quote, intro });
       }
       return steps;
     };
     const bySkillFirst = list => list.filter(f => SIGNAL.has(f.id) && SIGNAL.get(f.id).skills).concat(list.filter(f => SIGNAL.has(f.id) && !SIGNAL.get(f.id).skills));
     const opening = parts[0] === q.parts[0] ? take(parts[0], bySkillFirst(q.introSignals || []).filter(f => SIGNAL.get(f.id).skills), 2, true) : [];
-    for (const p of parts) out.set(p.index, (p === parts[0] ? opening : []).concat(take(p, bySkillFirst(p.signals || []), 1, false)));
+    for (const p of parts) out.set(p.index, (p === parts[0] ? opening : []).concat(take(p, [...(p.signals || []).filter(f => examReading(q, p, f.id)), ...bySkillFirst(p.signals || [])], 1, false)));
     return out;
   }
 
@@ -424,7 +547,9 @@
       if (q.route) return q.route.decisions.map((x, n) => ({ part: 0, kind: 'decision', n, quick: false }));
       return parts.flatMap(p => {
         const step = { part: p.index, kind: startable(p) ? 'rule' : 'skill', quick: false };
-        return [...said(p, true), ...said(p, false), step, ...planOf(p)];
+        const local = said(p, false);
+        if (local.some(s => examReading(q, p, s.signal))) return [...said(p, true), ...local];
+        return [...said(p, true), ...local, step, ...planOf(p)];
       });
     }
     return parts.flatMap(p => {
@@ -495,6 +620,8 @@
     }
     if (spec.kind === 'signal') {
       if (sequenceFrame(spec.signal)) return sequenceReading(q, spec, rand);
+      const card = !spec.intro && examReading(q, part, spec.signal);
+      if (card || EVIDENCE_READINGS[spec.signal]) return commandReading(q, part, spec, rand, card);
       const own = SIGNAL.get(spec.signal);
       const found = (spec.intro ? q.introSignals : part.signals) || [];
       const wrong = signalRivals(ctx, part, learned, own, found).flatMap(l => shuffle(l, rand)).slice(0, 2);

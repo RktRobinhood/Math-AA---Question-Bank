@@ -296,16 +296,18 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
     let rules = 0;
     for (const q of D.eligible(ctx, all, 5, 'real')) {
       // Signal and plan steps are added around the one step per part; they are checked further down.
-      const core = list => list.filter(s => s.kind !== 'signal' && s.kind !== 'plan');
+      const reviewed = s => s.kind === 'signal' && D.build(ctx, q, s, all, D.rng(9)).reviewed;
+      const core = list => list.filter(s => reviewed(s) || (s.kind !== 'signal' && s.kind !== 'plan'));
       const walk = D.plan(q, 5, { ctx, learned: all });
       assert.ok(walk.findIndex(s => s.kind === 'plan') !== 0 && walk.filter(s => s.kind === 'plan').every(s => D.isBig(q.parts[s.part])), `${q.id}: the walk-through asks only big parts for the plan`);
       const fresh = core(walk), known = core(D.plan(q, 5, { ctx, learned: all, known: everything }));
       assert.deepEqual(fresh.map(s => s.part), q.parts.map(p => p.index), `${q.id}: one step per part, in order`);
       assert.ok(walk.every(s => s.kind !== 'topic' && s.kind !== 'statement' && s.kind !== 'match'), `${q.id}: the walk-through never asks for a topic or a syllabus statement`);
-      assert.deepEqual(fresh.map(s => s.kind), q.parts.map(p => D.startable(p) ? 'rule' : 'skill'), `${q.id}: the first move of each part`);
+      assert.deepEqual(fresh.map(s => s.kind), q.parts.map(p => fresh.some(s => s.part === p.index && reviewed(s)) ? 'signal' : D.startable(p) ? 'rule' : 'skill'), `${q.id}: the first move of each part`);
       assert.deepEqual(known, fresh, `${q.id}: the walk-through is the same whatever the Practice rank`);
       // The clue comes before the move: what a part's wording says is asked before its decision.
       for (const p of q.parts) {
+        if (fresh.some(s => s.part === p.index && reviewed(s))) continue;
         const mine = walk.filter(s => s.part === p.index).map(s => s.kind), at = mine.findIndex(k => k === 'rule' || k === 'skill');
         assert.ok(mine.lastIndexOf('signal') < at, `${q.id} ${p.label}: the clue is asked before the first move`);
         assert.ok(!mine.includes('plan') || mine.indexOf('plan') > at, `${q.id} ${p.label}: the plan comes after the first move, so it cannot give it away`);
@@ -504,7 +506,8 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
       if (t && (t.intro || t.parts.some(p => p.text))) withText++;
       assert.ok(D.plan(q, 3, { ctx, allowed: true }).every(s => s.kind !== 'signal') && D.plan(q, 2, { ctx, learned: all }).every(s => s.kind !== 'signal'), `${q.id}: no signal step in quick-fire`);
       const specs = D.plan(q, 3, { ctx, learned: all }), mine = specs.filter(s => s.kind === 'signal');
-      assert.equal(new Set(mine.map(s => s.signal)).size, mine.length, `${q.id}: a signal is asked once`);
+      const generic = mine.filter(s => !D.build(ctx, q, s, all, D.rng(9)).reviewed);
+      assert.equal(new Set(generic.map(s => s.signal)).size, generic.length, `${q.id}: a signal is asked once`);
       assert.ok(mine.filter(s => s.intro).length <= 2 && mine.filter(s => s.intro).every(s => s.part === 0), `${q.id}: at most two signals from the opening, asked with the first part`);
       for (const p of q.parts) assert.ok(mine.filter(s => !s.intro && s.part === p.index).length <= 1, `${q.id} ${p.label}: one signal per part`);
       for (const spec of mine) {
@@ -519,7 +522,10 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         assert.equal(new Set(step.options.map(o => o.label)).size, 3, `${q.id} ${p.label}: meanings read differently`);
         const printed = new Set((spec.intro ? q.introSignals : p.signals).map(f => f.id));
         assert.ok(step.options.every(o => o.id === spec.signal || !printed.has(o.id)), `${q.id} ${p.label}: no wrong option is another signal printed there`);
-        if (step.reading) {
+        if (step.reading && (step.reviewed || ['show-that', 'without-replacement', 'given-that'].includes(spec.signal))) {
+          assert.ok(step.options.filter(o => !step.correct.includes(o.id)).every(o => o.reason));
+          assert.ok(!step.prompt.includes('What does that tell you?'));
+        } else if (step.reading) {
           assert.ok(['arith-frame', 'geom-frame'].includes(spec.signal));
           assert.ok(!step.prompt.includes(spec.quote), 'sequence reading does not give the label away');
           assert.ok(step.options.every(o => !/^(?:arithmetic|geometric)[: ]/i.test(o.label)), 'sequence choices describe operations, not categories');
@@ -533,7 +539,7 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         // "Hence" and "hence or otherwise" are always set against each other.
         { const twin = spec.signal === 'hence' ? 'hence-otherwise' : 'hence';
           // (Unless the part prints both, when neither can be a wrong reading of it.)
-          if (/^hence/.test(spec.signal) && !printed.has(twin)) assert.ok(step.options.some(o => o.id === twin), `${q.id} ${p.label}: hence is contrasted with hence or otherwise`); }
+          if (/^hence/.test(spec.signal) && !step.reviewed && !printed.has(twin)) assert.ok(step.options.some(o => o.id === twin), `${q.id} ${p.label}: hence is contrasted with hence or otherwise`); }
         signals++; usedSignals.add(spec.signal); if (spec.intro) openings++; else if (!D.isBig(p)) small++;
       }
     }
@@ -548,3 +554,33 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
 }
 
 console.log(`Question Dissector: ${steps} steps checked across four courses.`);
+
+// The reviewed proof-to-application chain does not quiz the same first move twice.
+{
+  for (const [id, proof, use, prior] of [
+    ['aa-sl-2026-may-tz1-p1-q05', 'a', 'b'],
+    ['aa-sl-2026-may-tz2-p1-q04', 'a', 'b'],
+    ['aa-sl-2026-may-tz3-p1-q04', 'a', 'b'],
+    ['aa-sl-2026-may-tz3-p2-q07', 'c', 'd'],
+    ['aa-hl-2026-may-tz2-p1-q11', 'c', 'd', 'a'],
+    ['ai-sl-2026-may-tz3-p2-q05', 'c', 'd', 'b'],
+    ['ai-hl-2021-nov-tz0-p1-q17', 'a', 'b'],
+  ]) {
+    const ctx = D.prepare(DATA, id.slice(0, 5), FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    const q = ctx.questions.find(q => q.id === id);
+    const cards = D.plan(q, 5, { ctx, learned }).map(spec => D.build(ctx, q, spec, learned, D.rng(41))).filter(s => s.reviewed);
+    assert.deepEqual(cards.map(s => q.parts[s.part].label), [proof, use], id);
+    assert.equal(cards[0].back == null ? null : q.parts[cards[0].back].label, prior || null, id);
+    assert.equal(q.parts[cards[1].back].label, proof, id);
+    assert.equal(cards[0].signal, 'show-that', id);
+    assert.notEqual(cards[0].says, cards[1].says, id);
+    for (const card of cards) for (const option of card.options)
+      assert.equal(D.mark(card, [option.id]), card.correct.includes(option.id));
+  }
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST), learned = new Set(ctx.statements.map(s => s.code));
+  const q = ctx.questions.find(q => q.id === 'aa-sl-2026-may-tz2-p1-q04');
+  const big = D.plan(q, 5, { ctx, learned, focus: 'big' }).map(spec => D.build(ctx, q, spec, learned, D.rng(41)));
+  assert.equal(big.length, 1, 'short mode skips the proof without losing the handoff');
+  assert.equal(q.parts[big[0].back].label, 'a', 'short mode links the printed result in the skipped part');
+  console.log('Question Dissector: seven reviewed proof-to-application pairs, including short-mode handoff.');
+}

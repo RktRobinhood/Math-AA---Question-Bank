@@ -333,7 +333,9 @@
     if (step.kind === 'signal') {
       if (step.reading) {
         const wrong = !it.ok && step.options.find(o => o.id === picked);
+        const back = step.back != null ? it.q.parts[step.back] : null;
         return [h('p', { class: 'dx-fits', text: step.says }),
+          back?.anchor ? h('button', { class: 'link dx-back', type: 'button', text: `Show part (${back.label})`, onclick: () => showPart(back.index) }) : null,
           wrong?.reason ? h('p', { class: 'dx-whynot', text: wrong.reason }) : null];
       }
       const wrong = !it.ok && D.SIGNAL(picked);
@@ -342,7 +344,7 @@
       return [
       h('p', null, h('b', { text: `“${step.quote}” ` }), step.says),
       wrong && wrong.cue ? h('p', { class: 'dx-whynot' }, h('b', { text: `You chose “${wrong.means}”. ` }), `That is what ${wrong.cue} would tell you.`) : null,
-      back && back.label ? h('p', { class: 'dx-back' }, `The result is usually from the part just before, here part (${back.label}). Check which earlier result this part needs. `,
+      back && back.label ? h('p', { class: 'dx-back' }, `Check which earlier result this part needs. You can look back at the previous part. `,
         back.anchor ? h('button', { class: 'link', type: 'button', text: `Show part (${back.label})`, onclick: () => showPart(back.index) }) : null) : null,
       h('p', { class: 'muted', text: `Find the words in ${step.intro ? 'the opening of the question' : 'the part'}. The text was read from the image by machine, so check it against the page.` })];
     }
@@ -458,6 +460,7 @@
   // ── the step card ────────────────────────────────────────────────────────
   function stepCard(it) {
     const step = it.step, part = it.q.parts[step.part];
+    const earlier = step.back != null ? it.q.parts[step.back] : null;
     const dissect = D.DEPTHS[it.depth - 1].mode === 'dissect';
     const here = step.kind === 'decision' ? `${STAGES[step.stage]} · ${step.at === 'stem' ? 'the opening' : `part (${step.at})`} · step ${it.i + 1} of ${it.specs.length}` : `${dissect && step.kind !== 'topic' ? (part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question') + ' · ' + (D.isBig(part) ? `${part.marks} marks · ` : '') : ''}step ${it.i + 1} of ${it.specs.length}`;
     const options = step.options.map((o, i) => {
@@ -484,6 +487,7 @@
       h('div', { class: 'cap dx-where', text: here }),
       it.made || !part.anchor ? null : h('button', { class: 'link dx-toq', type: 'button', text: '↑ Back to the question', onclick: () => showPart(step.part) }),
       h('h2', { class: 'dx-prompt', tabindex: '-1', text: step.prompt }),
+      !it.answered && earlier?.anchor ? h('button', { class: 'link dx-back', type: 'button', text: `Show part (${earlier.label})`, onclick: () => showPart(earlier.index) }) : null,
       it.thought ? h('div', { class: 'opts dx-opts' }, options)
         : h('div', { class: 'dx-think' }, h('p', { class: 'muted', text: 'Look at the marked part of the exercise and decide on your own answer first.' }),
           h('button', { class: 'btn dx-show', type: 'button', text: 'I have an answer · show the choices', onclick: think })),

@@ -216,3 +216,13 @@ The card sits under the question on a narrow screen. A new part is scrolled to t
 - Signal steps on generated exercises without a route.
 - A text equivalent of the exam image in the Dissector.
 - Accepting a second valid representation (a table where the tag says tree) as right. The tags name one; the feedback now explains the difference but the choice is still marked against the tag.
+
+## Review the reading, not the tag
+
+For archived questions, use the actual printed parts. Open with a decision the student must make from the wording or figure. A useful wrong option is a nearby mathematical mistake, not a random method from the same syllabus area. Do not copy the target expression into only the right answer. Feedback points back to the clue and explains one next move without working through the whole part.
+
+For **Show that**, start from an allowed given, definition, or earlier result. Explain that the printed target is a check, not a premise that proves itself. Where a later part actually uses it, name the exact earlier part; let the student revisit it even when the shorter mode skipped that part. A student who did not establish the result can still use the printed result in the later part. Do not guess that “hence” always points to the immediately preceding part. Preserve the distinction between “hence” and “hence or otherwise.”
+
+The seven source-checked pairs in `EXAM_READINGS` are the first batch. In the recommended walk-through, an authored decision replaces the generic skill and plan choices *for that part*; explicit skill and quick-fire modes are unchanged. Where there is no authored decision, keep the clearly separate generic reading rather than claiming the part was reviewed.
+
+Run `node scripts/inventory-dissector-reading.mjs --full` to enumerate the archive parts currently served in the walk-through. It deduplicates shared papers across courses and flags proofs, possible earlier dependencies, large parts and possible answer echoes without copying exam text. A flag is not an error and an unflagged part is not signed off. Check the paper image and any relevant existing method notes, then record each part as either good unchanged, improved and tested, or still uncertain. Start with proof/dependency pairs, then candidate answer echoes, then the remaining parts. See [the archive review ledger](dissector-archive-review.md).
