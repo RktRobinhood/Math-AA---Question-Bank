@@ -302,9 +302,9 @@
   // never store the numeric result or claim an unreviewed link to the preceding part.
   const EXAM_READINGS = {
     'aa-sl-2026-may-tz1-p1-q05': {
-      a: ['show-that', 'What would you rewrite first?',
+      a: ['show-that', 'Which rewrite lets you compare the log terms directly?',
         'Rewrite the base-25 log in base 5',
-        'Start with the left side. Once both sides use the same base, the power and product laws can split the left side into simpler terms.',
+        'A shared base lets you split the logarithm with the power and product laws. You can also start in exponential form and translate back.',
         ['Change the base of only one term after splitting', 'When you change base, the factor applies to the whole logarithm.'],
         ['Treat the log of a product as a product of logs', 'A log of a product splits into a sum of logs, not a product.']],
       b: ['hence', 'Where can you use the result from part (a)?',

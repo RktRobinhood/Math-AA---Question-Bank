@@ -168,5 +168,40 @@
       "evidence": [["M", 1, "Use a suitable exact quadratic-solving method on the earlier characteristic equation."], ["A", 1, "Find the two exact eigenvalues."], ["A", 1, "Substitute both exact values into the sequence expression."]],
       "write": "Use the printed results from the earlier parts. Keep the two roots exact and substitute them into the existing expression; there is no need to redo the matrix multiplication."
     }
+  },
+  "aa-sl-2026-may-tz1-p1-q06": {
+    "a": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 3,
+      "demand": "establish",
+      "evidence": [["M", 1, "Set up the two regions in the event, using a labelled diagram or probability notation.", "implied"], ["A", 1, "Add the correct region probabilities.", "implied"], ["A", 1, "Combine the fractions correctly to arrive at the stated result."]],
+      "write": "Show that you are adding the event-only region and the overlap. Put their fractions over a common denominator before simplifying."
+    },
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 6,
+      "demand": "model",
+      "evidence": [["A", 1, "Find the complete probability of the other event.", "implied"], ["M", 1, "Use independence to build an equation from the overlap and both events.", "implied"], ["A", 1, "Substitute the correct probability expressions into that equation.", "implied"], ["A", 1, "Rearrange to a correct quadratic."], ["M", 1, "Use a suitable method to solve the quadratic.", "implied"], ["A", 1, "Give the correct allowable values."]],
+      "write": "Keep the whole-event probabilities distinct from the overlap. Use the printed result from the first part, write the independence equation before solving it, and check possible values against the stated interval."
+    }
+  },
+  "aa-sl-2026-may-tz1-p1-q05": {
+    "a": {
+      "status": "source-checked",
+      "marks": 4,
+      "demand": "establish",
+      "write": "Choose one valid way to put the expression in the base used by the target. Then show a justified split into the requested sum of logarithms.",
+      "routes": [{"source": "markscheme-01.webp", "title": "Use the change-of-base identity", "evidence": [["M", 1, "Set up the change-of-base identity."], ["M", 1, "Use a logarithm power law."], ["A", 1, "Obtain the correct relationship between the bases."], ["A", 1, "Carry the algebra through to the requested form."]]}, {"source": "markscheme-01.webp", "title": "Treat the old base as a power of the new one", "evidence": [["M", 1, "Identify and use the powered-base logarithm relationship."], ["M", 1, "Use the power law on the logarithm."], ["A", 1, "Rewrite the whole expression correctly in the target base."], ["A", 1, "Carry the algebra through to the requested form."]]}, {"source": "markscheme-01.webp", "title": "Rewrite in exponential form first", "evidence": [["M", 1, "Translate the logarithm into an exponential relationship."], ["M", 1, "Express both sides as compatible powers."], ["A", 1, "Use the positive domain to obtain the equivalent relationship."], ["A", 1, "Convert back to a logarithm in the target base and split it correctly."]]}]
+    },
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-02.webp",
+      "marks": 3,
+      "demand": "evaluate",
+      "evidence": [["M", 1, "Use addition and subtraction laws to obtain one logarithm on each side.", "implied"], ["A", 1, "Use equality of arguments and simplify to a correct power equation.", "implied"], ["A", 1, "Give the correct value satisfying the domain."]],
+      "write": "Replace the old-base term with the result printed in the first part. Show the common-base equation before dropping the logs and solving."
+    }
   }
 }

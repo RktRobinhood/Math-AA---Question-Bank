@@ -470,7 +470,7 @@
       h('li', null, h('b', { text: `${MARK_TYPES[code]} · ${plural(count, 'mark')}: ` }), text,
         visibility === 'implied' ? h('span', { class: 'muted', text: ' (This may be implied by other working.)' }) : null)));
     const routes = row.routes ? [
-      h('p', { class: 'dx-answer-write', text: 'These are alternatives. You do not need to show both.' }),
+      h('p', { class: 'dx-answer-write', text: 'These are alternatives. You only need one valid method.' }),
       ...row.routes.map(route => h('details', { class: 'dx-answer-route' },
         h('summary', { text: route.title }), list(route.evidence))),
     ] : list(row.evidence);
