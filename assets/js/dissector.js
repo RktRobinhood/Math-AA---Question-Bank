@@ -207,7 +207,7 @@
     it.ok = D.mark(it.step, [...it.picked]);
     it.answered = true;
     if (it.step.kind === 'rule') it.chosenRule = [...it.picked][0];
-    it.results.push({ step: it.step, ok: it.ok, helped: it.helped, picked: [...it.picked][0] });
+    it.results.push({ step: it.step, ok: it.ok, helped: it.helped, picked: [...it.picked] });
     state.tally.asked++; if (it.ok) state.tally.right++;
     // A part is recognised when every step asked about it was right and none was answered with
     // help. Credit goes only to the statements those answers showed: the one named, or the home of
@@ -235,6 +235,7 @@
     if (it.i + 1 < it.specs.length) { const was = it.step.part; it.i++; openStep(); render(); focusPart(it.step.part !== was); focusPrompt(); return; }
     if (D.DEPTHS[it.depth - 1].mode === 'quick') { start(); return; }
     it.finished = true; render();
+    app.querySelector('.dx-summary .dx-prompt')?.focus();
   }
   function pick(id) {
     const it = state.item;
@@ -526,7 +527,7 @@
         reveal(step, part),
         !it.made && D.DEPTHS[it.depth - 1].adaptive && step.reviewed && part.response ? responseEvidence(part.response) : null,
         h('div', { class: 'dx-after' },
-          h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'See the dissection' : 'Next question', onclick: advance }))) : null);
+          h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'Review dissection' : 'Next question', onclick: advance }))) : null);
   }
 
   // What the recognised parts added to Practice, one line per statement.
@@ -539,32 +540,48 @@
         : `Recognition credit: ${c.score} of ${c.need} toward Practice rank ${c.to + 1}.`)));
   }
   const STAGES = { notice: 'Notice', choose: 'Choose', check: 'Check' };
+  function reviewDecision(r) {
+    const { step, picked, ok, helped } = r;
+    const correct = step.options.filter(o => step.correct.includes(o.id));
+    const selected = picked.map(id => step.options.find(o => o.id === id)).filter(Boolean);
+    const reason = step.because || step.says
+      || (step.kind === 'skill' ? D.clue(correct[0]?.id) : null)
+      || (step.kind === 'rule' ? (step.accepted || []).map(id => D.START[id].why).join(' Or: ') : null)
+      || (step.kind === 'match' ? D.START[step.rule]?.why : null);
+    const near = selected.filter(o => !step.correct.includes(o.id)).map(o => o.reason || o.why).filter(Boolean);
+    const labels = (options, separator) => options.map(o => o.label).join(separator);
+    const verdict = !ok ? 'Needs review' : helped ? 'Right with help' : 'Correct';
+    return h('li', { class: 'dx-review-step ' + (!ok ? 'dx-review-missed' : helped ? 'dx-review-assisted' : 'dx-review-correct') },
+      h('div', { class: 'dx-review-line' },
+        h('b', { text: step.prompt }),
+        h('span', { class: !ok ? 'dx-bad' : helped ? 'dx-helpedmark' : 'dx-good', text: verdict })),
+      !ok && selected.length ? h('p', { class: 'dx-review-choice' }, h('b', { text: 'You chose: ' }), labels(selected, '; ')) : null,
+      correct.length ? h('p', null, h('b', { text: correct.length > 1 ? (step.multi ? 'Correct choices: ' : 'Valid choices: ') : 'What fits: ' }),
+        labels(correct, step.multi ? '; ' : ' or ')) : null,
+      reason ? h('p', { class: 'dx-review-reason', text: reason }) : null,
+      near.length ? h('p', { class: 'dx-review-reason', text: near.join(' ') }) : null);
+  }
+
   function summary(it) {
     const next = contrastOf(it.q);
+    const right = it.results.filter(r => r.ok && !r.helped).length;
+    const helped = it.results.filter(r => r.ok && r.helped).length;
+    const missed = it.results.filter(r => !r.ok).length;
     const rows = it.q.parts.map(p => {
       const mine = it.results.filter(r => r.step.part === p.index);
-      const ok = mine.every(r => r.ok), asked = it.specs.some(x => x.part === p.index);
-      // Name what the student showed on this part, not a general "recognised".
-      const kinds = new Set(mine.map(r => r.step.kind)), helped = mine.some(r => r.helped);
-      const did = helped ? 'right, with help' : kinds.has('decision') ? 'every decision right' : kinds.has('rule') ? 'found a first move' : kinds.has('skill') ? 'recognised the skill' : kinds.has('statement') ? 'named the statement' : 'every step right';
-      const steps = D.hasPlan(p) && asked ? D.chunks(p.method) : [];
-      return h('li', { class: 'dx-sum-part' + (asked ? '' : ' dx-sum-skipped') },
-        h('div', { class: 'dx-sum-head' }, h('b', { text: (p.label ? `Part (${p.label})` : it.made ? 'Exercise' : 'Question') + (typeof p.marks === 'number' ? ` · ${plural(p.marks, 'mark')}` : '') }),
-          h('span', { class: !asked ? 'muted' : ok ? (helped ? 'dx-helpedmark' : 'dx-good') : 'dx-bad', text: !asked ? 'not asked' : ok ? did : `${mine.filter(r => r.ok).length} of ${mine.length} steps` })),
-        // A reading route is summed up by its decisions: what was asked, and what fits.
-        it.q.route ? h('ol', { class: 'dx-sum-route' }, mine.map(r => h('li', { class: r.ok ? 'dx-route-ok' : 'dx-route-no' },
-          h('span', { class: 'cap', text: `${STAGES[r.step.stage]} ${r.ok ? '✓' : '✗'}` }), h('span', { class: 'dx-route-q', text: r.step.prompt }),
-          h('b', { text: r.step.options.find(o => r.step.correct.includes(o.id)).label })))) : null,
-        it.q.route ? h('p', { class: 'dx-idea' }, h('b', { text: 'The idea to keep: ' }), it.q.route.idea) : null,
-        h('div', { class: 'dx-tags' }, p.statements.map(statementLine)),
-        it.q.route ? null : h('ul', { class: 'dx-skills' }, p.skills.map(s => h('li', { text: s.name }))),
-        steps.length ? h('div', { class: 'dx-sum-plan' }, h('span', { class: 'cap', text: 'The plan' }), h('ol', { class: 'dx-plan' }, steps.map(c => h('li', { text: c })))) : null,
-        p.start.length ? h('div', { class: 'dx-sum-rules' }, p.start.map(ruleCard)) : null);
+      const covered = mine.length > 0;
+      const title = p.label ? `Part (${p.label})` : it.made ? 'Exercise' : 'Question';
+      return h('li', { class: 'dx-sum-part' + (covered ? '' : ' dx-sum-skipped') },
+        h('div', { class: 'dx-sum-head' }, h('h3', { text: title + (!it.made && p.marks > 0 ? ` · ${plural(p.marks, 'exam mark')}` : '') }),
+          covered ? null : h('span', { class: 'muted', text: 'Not covered in this round' })),
+        covered ? h('ol', { class: 'dx-review-steps' }, mine.map(reviewDecision)) : null,
+        !it.made && covered && D.DEPTHS[it.depth - 1].adaptive && p.response && mine.some(r => r.step.reviewed) ? responseEvidence(p.response) : null);
     });
     return h('section', { class: 'qcard dx-card dx-summary' },
-      h('div', { class: 'cap', text: 'Dissection' }),
-      h('h2', { class: 'dx-prompt', text: it.made ? 'Generated exercise' : it.q.title }),
-      h('ol', { class: 'dx-sum' }, rows),
+      h('h2', { class: 'dx-prompt', tabindex: '-1', text: 'Dissection review' }),
+      h('p', { class: 'dx-review-total', text: [`${right} correct`, ...(helped ? [`${helped} right with help`] : []), `${missed} to review`].join(' · ') }),
+      h('ol', { class: 'dx-sum', 'aria-label': 'Review by question part' }, rows),
+      it.q.route?.idea ? h('p', { class: 'dx-idea' }, h('b', { text: 'Takeaway: ' }), it.q.route.idea) : null,
       creditLines(it),
       // A matched exercise: it looks like this one, and one of the decisions comes out differently.
       next ? h('div', { class: 'dx-contrast' }, h('p', null, h('b', { text: 'Now try one that looks similar. ' }), 'Same area, but the reading is not the same: decide what has changed before you choose.'),
@@ -716,7 +733,7 @@
           ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: it.q.challenge ? 'Generated exercise · Challenge (level 5)' : 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made, !it.finished && it.step.kind === 'decision' ? it.step.at : null, Boolean(it.q.route)))
           : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 ? current : null, !it.finished && it.step.kind === 'signal' && it.step.reading && it.step.intro)),
         h('div', { class: 'dx-card-col' }, it.finished ? summary(it) : stepCard(it),
-          h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: () => start() })))];
+          it.finished ? null : h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: () => start() })))];
     }
     const main = h('main', { class: 'prac practice-work dx-main' },
       h('div', { class: 'page-head' }, h('h1', { text: 'Question Dissector' }), h('span', { class: 'muted', text: `${state.ctx.course.short} · ${info.adaptive || info.only ? info.name.toLowerCase() : `depth ${info.id}, ${info.name.toLowerCase()}`}` }), tally, settings),
