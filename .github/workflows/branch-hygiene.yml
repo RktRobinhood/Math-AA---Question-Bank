@@ -1,0 +1,37 @@
+name: Branch hygiene
+
+# Deletes branches whose work is on main, archives abandoned ones as tags,
+# and keeps one issue open while more than 5 working branches exist (FAL-2095).
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  create:
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: branch-hygiene
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # A new branch only refreshes the over-limit issue; deleting waits for the
+      # nightly run or a closed PR, so nothing is removed while an agent is mid-push.
+      - run: node scripts/branch-hygiene.mjs --apply ${{ github.event_name == 'create' && '--report-only' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}

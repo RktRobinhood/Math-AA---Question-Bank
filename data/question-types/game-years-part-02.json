@@ -1,0 +1,153 @@
+{
+  "about": "Original game-year Practice questions; assessments use fictional data and no commercial artwork.",
+  "types": [
+    {
+      "id": "t3-games-2007-navigation",
+      "name": "Waypoint Navigation (Halo 3 inspired)",
+      "topic": 3,
+      "kind": "skill",
+      "home": "aa-sl",
+      "syllabus": [
+        "3.3",
+        "3.2"
+      ],
+      "skills": [
+        "SL3.3.bearings",
+        "SL3.2.right-side"
+      ],
+      "supports": [],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "waypoint-bearings",
+          "asked": "Find forward bearings from a waypoint map",
+          "level": 2
+        },
+        {
+          "id": "route-distance-limit",
+          "asked": "Compare two navigation routes under a distance limit",
+          "level": 4
+        }
+      ],
+      "representations": [
+        "diagram"
+      ],
+      "source": "extension"
+    },
+    {
+      "id": "t3-games-2008-arc-routes",
+      "name": "Corner Time Trial (Mario Kart Wii inspired)",
+      "topic": 3,
+      "kind": "skill",
+      "home": "ai-sl",
+      "syllabus": [
+        "3.4"
+      ],
+      "skills": [
+        "AI-SL3.4.arc-length",
+        "AI-SL3.4.angle-of-turn"
+      ],
+      "supports": [],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "arc-length-and-angle",
+          "asked": "Find an arc length and recover an angle",
+          "level": 2
+        },
+        {
+          "id": "race-and-tie-speed",
+          "asked": "Compare route times and find a tie speed",
+          "level": 4
+        }
+      ],
+      "representations": [
+        "diagram"
+      ],
+      "source": "extension"
+    },
+    {
+      "id": "t1-games-2009-deck-composition",
+      "name": "Coin-Card Upgrade (Dominion inspired)",
+      "topic": 1,
+      "kind": "skill",
+      "home": "aa-hl",
+      "syllabus": [
+        "1.10",
+        "4.6"
+      ],
+      "skills": [
+        "AHL1.10.combinations",
+        "AHL1.10.multiplication-addition",
+        "AHL1.10.probability-by-counting",
+        "SL4.6.mutually-exclusive",
+        "SL4.6.independent"
+      ],
+      "supports": [],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "exact-hand-count",
+          "asked": "Count hands with an exact number of coin cards",
+          "level": 2
+        },
+        {
+          "id": "buy-upgrade-chance",
+          "asked": "Find the probability of drawing enough coin cards",
+          "level": 4
+        },
+        {
+          "id": "upgrade-deck-threshold",
+          "asked": "Choose a deck under an exact probability target",
+          "level": 5
+        }
+      ],
+      "representations": [
+        "table"
+      ],
+      "source": "extension"
+    },
+    {
+      "id": "t2-games-2010-quadratic-clearance",
+      "name": "Cartoon Path Clearance (Angry Birds inspired)",
+      "topic": 2,
+      "kind": "skill",
+      "home": "aa-sl",
+      "syllabus": [
+        "2.6",
+        "2.7"
+      ],
+      "skills": [
+        "SL2.6.factorised-form",
+        "SL2.6.model",
+        "SL2.6.find-equation",
+        "SL2.6.axis-symmetry",
+        "SL2.6.vertex",
+        "SL2.7.inequality"
+      ],
+      "supports": [],
+      "parts": [],
+      "unknowns": [
+        {
+          "id": "read-cartoon-height",
+          "asked": "Substitute into a path model and check clearance",
+          "level": 2
+        },
+        {
+          "id": "rebuild-cartoon-arc",
+          "asked": "Reconstruct the path and locate its highest point",
+          "level": 4
+        },
+        {
+          "id": "wide-barrier-boost",
+          "asked": "Find the minimum height multiplier over a wide barrier",
+          "level": 5
+        }
+      ],
+      "representations": [
+        "graph"
+      ],
+      "source": "extension"
+    }
+  ]
+}

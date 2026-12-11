@@ -204,7 +204,7 @@ const levelOf={
  'solve/index.html':'need',
  'polynomial-roots/index.html':{'aa-sl':'nice','aa-hl':'nice','ai-sl':'need','ai-hl':'need'}, // AA: zeros on a graph does it
  'linear-system/index.html':{'aa-sl':'nice','aa-hl':'nice','ai-sl':'need','ai-hl':'need'},    // AA: intersection on a graph does it
- 'linear-system-three/index.html':{'aa-hl':'need','ai-sl':'nice','ai-hl':'nice'},              // AI: the same command with one more equation
+ 'linear-system-three/index.html':'need',  // AA AHL 1.16 and AI SL 1.8: the two-equation demo does not teach the three-variable setup.
  'window/index.html':'need','trace-table/index.html':'need','zeros/index.html':'need','intersection/index.html':'need',
  'index.html':'need','maximum/index.html':'need',
  'inequalities/index.html':{'aa-sl':'nice','aa-hl':'need','ai-hl':'advanced'},
@@ -227,7 +227,8 @@ const levelOf={
  'minimum-route-table/index.html':'need','quadratic-regression/index.html':'need','exponential-regression/index.html':'nice',
  'log-linearization/index.html':'need','poisson/index.html':'need','sampling-means/index.html':'need',
  'z-test/index.html':'nice','confidence-intervals/index.html':'need','binomial-test/index.html':'nice',
- 'binomial-critical-region/index.html':'advanced','euler-method/index.html':'need','coupled-euler/index.html':'need'
+ 'binomial-critical-region/index.html':'need', // AI AHL 4.18: critical regions and Type II probability are not in the p-value lesson.
+ 'euler-method/index.html':'need','coupled-euler/index.html':'need'
 };
 // A statement whose lessons are all above need-to-know, with the need-to-know way of doing it.
 const noNeedLesson={
@@ -337,6 +338,21 @@ for(const course of courses){
  assert.equal(sections.filter(row=>row.key==='prior').length,1);
  assert(catalogueModel.portableFilter('prior:P3'));
  assert(!catalogueModel.portableFilter('3.2'));
+}
+
+// Protect required worked routes, not just a generic Need lesson elsewhere under the same statement.
+for(const [path,codes] of Object.entries({
+ 'linear-system-three/index.html':{'aa-hl':'1.16','ai-sl':'1.8','ai-hl':'1.8'},
+ 'binomial-critical-region/index.html':{'ai-hl':'4.18'}
+})){
+ for(const course of courses){
+  const code=codes[course], rows=catalogueModel.courseRows(course);
+  const target=rows.find(row=>row.href===path);
+  if(!code){assert.equal(target,undefined,course+' must not gain '+path);continue;}
+  assert(target?.codes.includes(code),course+' '+path+' belongs to '+code);
+  assert(catalogueModel.matchingRows(rows,new Set([code]),'',new Set(['need']))
+   .some(row=>row.href===path),course+' '+code+' Need filter must retain '+path);
+ }
 }
 
 // Levels: every listed lesson has one, and every syllabus statement with a lesson has a need-to-know

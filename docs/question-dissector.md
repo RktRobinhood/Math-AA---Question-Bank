@@ -15,7 +15,7 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 | 1 Topic | Quick-fire | The topic of the question's opening, from the topics ticked as learned |
 | 2 Syllabus statement | Quick-fire | The topic, then the statement the question opens with, against three near neighbours |
 | 3 Skill | Dissection | The topic once; then for each part asked about, in printed order, its statement and the skill it assesses; then what a signal word printed in the part tells you; then, for a part worth 4 marks or more, the plan |
-| 4 Start-point | Dissection | As depth 3; then, where the part has a start-point, the rule it calls for and what the part must give for that rule to fit |
+| 4 Start-point | Dissection | As depth 3, but a part with a start-point is asked the rule it calls for and what the part must give for that rule to fit, in place of its skill (the rule and the skill name each other, so the second would be given away) |
 
 - **Signal words.** The opening and a part of any size are asked what their wording tells you: "Part (b) says “given that”. What does that tell you?" A 1-mark part can need as much decoding as a long one. See [Signal words](#signal-words).
 - **Big parts.** A part worth 4 marks or more is where a student who cannot see the end writes nothing. In a dissection the student chooses which parts are asked about: "Every part", the default, or "Big parts only (4+ marks)". With big parts only, an exam question is used only if it has such a part, the smaller parts are shown on the page but not asked about, and the part markers show them dashed. Quick-fire and generated exercises are unaffected.
@@ -28,8 +28,8 @@ Each depth drills down on the same question from the top, so a deeper depth asks
 - **A dissection** never starts mid-question. It ends with a summary of every part's tags and a link to the question in the archive, where the student can attempt it.
 - **Calculator Skills step.** In a dissection, where a calculator is allowed, the student is also asked which Calculator Skill goes with the part: one lesson the library links to the part's syllabus statement, against three it does not. It is asked once for each new set of lessons a question brings, and can be switched off in the left panel. A calculator counts as allowed on every AI paper, on AA Paper 2 and 3, and on a generated AA exercise set for a calculator.
 - **Wrong options** never include a tag the part carries, and come only from what the student has ticked as learned. Statement and skill options prefer near neighbours: the same statement first, then the same topic.
-- **Recognition credit, capped.** The student still chooses the depth and nothing is unlocked. A part recognised with every step right (and its statement or skill asked) adds **recognition credit** to that statement's mastery rank in Practice, but only while the rank is below 3; from rank 3 up the Dissector adds nothing, because only doing the mathematics shows more. A wrong answer costs nothing and no attempt is recorded. Once a statement is at rank 3 or above, its topic and statement steps are skipped, and quick-fire no longer serves questions that open on it. See [decision record 0008](adr/0008-recognition-credit-capped-at-rank-three.md).
-- **Learned selection.** The left panel lists the course's syllabus; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
+- **Recognition credit, capped.** The student still chooses the depth and nothing is unlocked. A part with every step right, none of them answered with help, adds **recognition credit** to the mastery rank in Practice of the statements those answers showed: the statement named, or the home statement of the skill or rule chosen. A statement the part carries that was not asked about earns nothing, but only while the rank is below 3; from rank 3 up the Dissector adds nothing, because only doing the mathematics shows more. A wrong answer costs nothing and no attempt is recorded. Once a statement is at rank 3 or above, its topic and statement steps are skipped, and quick-fire no longer serves questions that open on it. See [decision record 0008](adr/0008-recognition-credit-capped-at-rank-three.md).
+- **Learned selection.** The left panel lists the course's syllabus under "Topics to use"; a question is used only if everything it is tagged with is ticked. It starts with everything ticked, so it is a filter the student narrows, not a record of what they have learned.
 - **Two sources, always labelled.** Real exam questions, shown as printed with the working space under the question cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. The student can choose either or both; with both, each has an even chance.
 
 ## Student wording
@@ -106,9 +106,11 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 
 A signal is wording in a question that tells the student something before any mathematics is done. The step quotes the words from the question and asks what they mean: "Part (b) says “hence”. What does that tell you?" or "The opening says “normally distributed”. What does that tell you?"
 
-- **Where the words come from.** `scripts/ocr-questions.mjs` reads every exam question image with Tesseract into `data/question-text.json`: the opening (the text before the first part) and each part's own text, split with the part anchors the archive already holds. The build then looks for each signal in that text and stores only the signal and the words matched in the bundle. The text itself is not shipped and is never shown in place of the image.
-- **Two kinds of signal**, 46 in all, in `SIGNALS` in `assets/js/dissector-core.js`. A signal tied to skills ("given that" for conditional probability, "two equal roots" for the discriminant, "increases by 3 % each year" for a geometric sequence) counts only where one of those skills is tagged, so "given that f(1) = 3" is not read as conditional probability. A command term ("hence", "show that", "write down", "exact", "values of", "in terms of", "sketch", "justify") counts wherever it is printed.
-- **Asked** in a dissection only. Up to two skill signals from the opening come before the first part's skill; then one signal per part after its skill, a skill's signal before a command term; no signal twice in a question. Wrong options are the meanings of other signals not printed there: command terms against command terms, skill signals against signals from the learned selection, the part's topic first.
+- **Where the words come from.** `scripts/ocr-questions.mjs` reads every exam question image with Tesseract into `data/question-text.json`: the opening (the text before the first part) and each part's own text, split with the part anchors the archive already holds. The build then looks for each signal in that text and stores only the signal and the words matched in the bundle. The Dissector does not ship the text and never shows it in place of the image. (The archive question pages use the same OCR run, with each line's position from `data/question-lines.json`, to lay readable lines invisibly over the image so they can be selected and read aloud; lines that are mostly garbled mathematics are left out.)
+- **Two kinds of signal**, 47 in all, in `SIGNALS` in `assets/js/dissector-core.js`. A signal tied to skills ("given that" for conditional probability, "two equal roots" for the discriminant, "increases by 3 % each year" for a geometric sequence) counts only where one of those skills is tagged, so "given that f(1) = 3" is not read as conditional probability. A command term ("hence", "show that", "write down", "exact", "values of", "in terms of", "sketch", "justify") counts wherever it is printed.
+- **Asked** in a dissection only. Up to two skill signals from the opening come before the first part's skill; then one signal per part (after its skill in a numbered depth, before the first move in the walk-through), a skill's signal before a command term; no signal twice in a question. Wrong options are the meanings of other signals not printed there: command terms against command terms, skill signals against signals from the learned selection, the part's topic first. "Hence" and "hence or otherwise" are always set against each other, because whether another method is allowed is the thing to read.
+- **After a wrong choice** the student is told which wording the meaning they chose goes with ("That is what “write down” would tell you"). After a "hence" on a later part, the part before is named and can be brought into view, with a reminder to check which earlier result is needed.
+- **"Exact"** means do not round. A decimal that is the whole value is exact, so the explanation no longer says a decimal loses the mark.
 - **Reach.** About four in five exam questions in each course have at least one signal step (322 of 396 in AA SL). "Write down", "show that" and "hence" are by far the most common.
 - **Limits.** OCR reads words well and mathematics badly, so signals are words only, and a word the OCR misread is a signal missed. The text has not been proofread, and a line can land in the neighbouring part when a part's anchor is off. After the answer the page says the text was read by machine and to check it against the page. The list of signals and their explanations have not been reviewed by a teacher. Generated exercises have no signal step yet.
 - **Decision record 0007** is unchanged by this: a signal quotes words already printed on the page beside it and says what they mean in general.
@@ -125,7 +127,7 @@ This is the change to [decision record 0007](adr/0007-dissect-exam-questions-wit
 
 ## Examiner wording at the start-point
 
-The two start-point steps are worded the way a markscheme words a method mark. The rule step asks which rule the part has a method mark for attempting; after the answer the student sees the general markscheme wording for that mark ("attempt to use the cosine rule", M1) and that the mark is for choosing and setting up the rule. The match step asks what in the part tells you to use that rule.
+The rule step asks which rule gets the part started. Before answering, the student can ask to see what each rule on offer needs; the step then counts as answered with help, earns no recognition credit, and the "why does it fit" step is dropped because it has been shown. After the answer the student sees the general markscheme wording for that mark ("attempt to use the cosine rule", M1) and that the mark is for choosing and setting up the rule. The match step asks what in the part tells you to use that rule.
 
 This wording is general: it is the same for every question and comes from how markschemes phrase method marks. No question's own markscheme is opened, quoted or summarised, so [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) is unchanged. The step does not claim the rule is the *first* mark in the part: the tags say a rule is used, not where in the markscheme it comes. Saying what each part's markscheme credits first would need a reviewed line per part taken from its markscheme. The plan step does not do that: it uses the tags' method line.
 
@@ -141,16 +143,44 @@ Every step is one quick choice. Prompts are a few words ("Which topic?", "Which 
 
 `data/dissector-first-marks.json` holds, for every part that has a start-point (436 parts in 289 questions), what its markscheme credits first: `first` and `or` in words only, `rules` (the start-point rules the markscheme accepts as a way to start), `used` (rules used anywhere in the part) and an optional `note` for the reviewer. `scripts/build-dissector-data.mjs` bundles `first`, `or` and `rules` for the page.
 
+A reading is shown to the student as "One way to start", with a line saying it was read by machine and is not yet checked, and a wrong choice is answered "Not the start we have for this part". Only a reading marked `"reviewed": true` in the file, which a teacher sets after checking it against the markscheme, is shown as "This markscheme credits first"; none is yet.
+
 Where a part has a reading, `rules` replaces the skill tags as the part's start-point, and a part whose markscheme starts with none of the rules loses its start-point steps. Tags and markscheme agreed exactly on 281 of the 436 parts; in 91 a tagged rule is not how the part starts, in 28 a tagged rule is never used, and in 85 the markscheme accepts a start the tags do not give. After the rule step the student sees the first credited step and its alternatives.
 
 The readings were made by automated reading of the markscheme images, not by a teacher, and the readers did not all treat two cases the same way: a preparatory mark before the rule (finding an angle first), and a part whose rule starts a later sub-part. 196 parts carry a note. They need review before this is relied on; see [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) and issue 491.
 
 ## Walk-through (the default)
 
-The walk-through asks one quick question per part, in printed order, at the student's level: the syllabus statement until the student recognises it (Practice rank 3 for that statement), then the rule that starts the part, or its skill where the part has no start-point. After a rule step the student sees what that part's markscheme credits first. It favours questions where the student is ready for the rule step. The numbered depths remain for a fixed drill. Around that one question, the walk-through also asks what a signal word printed in the opening or the part tells you and, for a part worth 4 marks or more, the plan; the focus options below ask neither.
+The walk-through is clue, then first move. For each part, in printed order, it asks what a signal word printed in the opening or the part tells you, then one decision: the rule that gets the part started, or its skill where the part has no start-point. For a part worth 4 marks or more the plan follows, after the first move so it cannot give it away. It never asks for a topic or a syllabus statement: those are shown with the answer and in the summary, and the numbered depths and "Statements only" still drill them. It leans a little toward questions that have a start-point. The focus options below ask neither signals nor the plan.
+
+This replaced an earlier walk-through that asked the syllabus statement until Practice rank 3 and only then the rule. An outside review (December 2026) found that a new student was asked to name a syllabus bucket before being shown anything to notice, and that one statement ("Venn and tree diagrams") was the right answer to two different decisions.
 
 It is not a walk through the whole solution: the readings hold only the first credited step of a part, and only for parts with a start-point. A step-by-step outline of each part would need the full markscheme process read per part and a change to decision records 0001 and 0007.
+
+The welcome screen has an optional, original exponential-equation comparison. It asks which operation gets the exponential term on its own and lets students reveal that first move, without finding the exponent. The example is not part of either question source, and opening it records no attempt, tally or recognition credit.
 
 ## Focus options
 
 Below the numbered depths the panel offers options that ask one kind of step only: statements only, skills only, first step only (the rule that starts a part and why it fits), and first step for one family of rules (triangles, sequences, differentiation). A first-step option serves only questions that have such a part and asks only about those parts.
+
+## What an answer explains
+
+After an answer the card says what in a question points to the right choice, and after a wrong one what the choice made would have needed, so the student has something to read the next question with:
+
+- **Rule step.** Why the rule fits (its condition from `START`), and for a wrong choice what that rule needs. Left out where the next step asks why the rule fits.
+- **Skill step.** A clue for each skill that has one: the condition of its start-point rule, or a line in `CLUES` in `assets/js/dissector-core.js`. `CLUES` starts with the probability diagrams (tree, Venn, grid, union, mutually exclusive, independent, conditional), which share one statement and are told apart only by what the question describes. Other skills have no clue yet and show their name only. **The clues were written for this Alpha and have not been reviewed by a teacher.**
+- **Signal step.** Which wording the chosen meaning goes with.
+
+The summary names what was shown on each part ("found a first move", "recognised the skill", "named the statement", "right, with help") instead of "recognised" for everything.
+
+## On a phone and with a keyboard
+
+The card sits under the question on a narrow screen. A new part is scrolled to the top so it is read before the choices, the card has a "Back to the question" link, and after "Next step" focus moves to the new prompt. The exam image's alternative text is still only "Exam question, page n": the Dissector does not ship the OCR text.
+
+## Review of December 2026: what was not taken up
+
+- A separate cold attempt and assisted attempt on every step. Help exists on the rule step only, where there is something general to show.
+- Clues for every skill, and an unseen contrast question after a miss. Both need writing and review per skill.
+- Signal steps on generated exercises.
+- A text equivalent of the exam image in the Dissector.
+- Accepting a second valid representation (a table where the tag says tree) as right. The tags name one; the feedback now explains the difference but the choice is still marked against the tag.

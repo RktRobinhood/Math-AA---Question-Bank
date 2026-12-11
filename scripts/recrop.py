@@ -361,6 +361,11 @@ def part_labels(doc, segs, qx, clean=False):
         above = [q for q in parts if (q["page"], q["y"] - 6) <= (p, y)]
         if above and above[-1]["marks"] is None:
             above[-1]["marks"] = n
+    # A letter's first sub-part starts at the letter's line: "(a) Find the equation of" belongs to (a)(i).
+    for q in parts:
+        head = next((l for l in labels if l["label"] == q["label"].split("(")[0]), None)
+        if q["sub"] and head and next(s for s in parts if s["sub"] and s["label"].startswith(head["label"] + "(")) is q:
+            q["page"], q["y"] = head["page"], head["y"]
     # Sub-parts that share one [n] (e.g. (a)(i), (a)(ii) [2]) collapse into their letter.
     out = []
     for q in parts:
@@ -369,7 +374,9 @@ def part_labels(doc, segs, qx, clean=False):
         if q["sub"] and any(s["marks"] is None for s in siblings):
             if siblings[0] is q:
                 total = sum(s["marks"] or 0 for s in siblings)
-                out.append({**q, "label": letter, "marks": total or None, "sub": False})
+                # The part starts at its letter's line, not at the "(i)" line under it.
+                head = next((l for l in labels if l["label"] == letter), q)
+                out.append({**q, "page": head["page"], "y": head["y"], "label": letter, "marks": total or None, "sub": False})
             continue
         out.append(q)
     return out

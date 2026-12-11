@@ -948,11 +948,11 @@
    ]
   },
   "aa-hl-2022-may-tz1-p1-q10": {
-   "intro": "10. Consider the series Inst pinx+sinx tn, where x € R,x>1 andpe R,p¥0. (a) Consider the case where the series is geometric. (i) Show that pate.",
+   "intro": "10. Consider the series Inst pinx+sinx tn, where x € R,x>1 andpe R,p¥0.",
    "parts": [
     {
      "label": "a",
-     "text": "(ii) Hence or otherwise, show that the series is convergent. (iii) Given that p>0 and S, = 3+, , find the value of x. [6]"
+     "text": "(a) Consider the case where the series is geometric. (i) Show that pate. (ii) Hence or otherwise, show that the series is convergent. (iii) Given that p>0 and S, = 3+, , find the value of x. [6]"
     },
     {
      "label": "b",
@@ -2512,11 +2512,11 @@
    ]
   },
   "aa-hl-2023-nov-tz0-p3-q02": {
-   "intro": "2. This question begins by asking you to examine families of curves that intersect every member of another family of curves at right-angles. You will then examine a family of curves that intersects every member of another family of curves at an acute angle, a. (a) Consider a family of straight lines, L, with equation y = mx, where m is a parameter. Each member of L intersects every member of a family of curves, C, at right-angles. Note: In parts (i), (ii) and (iii), you are not required to consider the case where x = 0.",
+   "intro": "2. This question begins by asking you to examine families of curves that intersect every member of another family of curves at right-angles. You will then examine a family of curves that intersects every member of another family of curves at an acute angle, a.",
    "parts": [
     {
      "label": "a(i)",
-     "text": "(i) Write down an expression for the gradient of L in terms of x and y. [1]"
+     "text": "(a) Consider a family of straight lines, L, with equation y = mx, where m is a parameter. Each member of L intersects every member of a family of curves, C, at right-angles. Note: In parts (i), (ii) and (iii), you are not required to consider the case where x = 0. (i) Write down an expression for the gradient of L in terms of x and y. [1]"
     },
     {
      "label": "a(ii)",
@@ -5118,11 +5118,11 @@
    ]
   },
   "aa-hl-2025-nov-tz1-p3-q02": {
-   "intro": "2. In this question researchers are trying to find the most accurate model to use when modelling a population of wolves. Historically, a population of wolves in an area had a stable size of 200. After some years of disruption, the population was reduced to 40 wolves. At this point, the area became a protected space and the population began to grow again. Researchers in the area wish to model the size of the wolf population, x, as a function of f, where ¢ is the time, in years, since the area became protected. (a) _ Initially, the researchers consider using the logistic model L + x =———_,, , where L,C,keR’*. 1+Ce The researchers decide to let L = 200.",
+   "intro": "2. In this question researchers are trying to find the most accurate model to use when modelling a population of wolves. Historically, a population of wolves in an area had a stable size of 200. After some years of disruption, the population was reduced to 40 wolves. At this point, the area became a protected space and the population began to grow again. Researchers in the area wish to model the size of the wolf population, x, as a function of f, where ¢ is the time, in years, since the area became protected.",
    "parts": [
     {
      "label": "a(i)",
-     "text": "(i) State the assumption being made in assuming L = 200. [1]"
+     "text": "(a) _ Initially, the researchers consider using the logistic model L + x =———_,, , where L,C,keR’*. 1+Ce The researchers decide to let L = 200. (i) State the assumption being made in assuming L = 200. [1]"
     },
     {
      "label": "a(ii)",
@@ -5731,11 +5731,11 @@
    ]
   },
   "aa-hl-2026-may-tz1-p3-q02": {
-   "intro": "2. This question asks you to explore curves in the complex plane defined by r=a+bsin0, where a and b are real constants. Acomplex number z can be represented by a point in the complex plane whose position is determined by the modulus, 7, and the argument, 0, of z. The set of points which satisfy a given relationship between r and @ forma curve in the complex plane. Consider a family of curves defined by r= a+ bsin@, where a and b are real constants. First consider the case where a = 4 and b=0 so that r=4. The curve defined by r= 4 is the set of points in the complex plane which represent complex numbers with a modulus of 4. (a) Suppose that z is a complex number such that r=4. Find all possible values of z such that",
+   "intro": "2. This question asks you to explore curves in the complex plane defined by r=a+bsin0, where a and b are real constants. Acomplex number z can be represented by a point in the complex plane whose position is determined by the modulus, 7, and the argument, 0, of z. The set of points which satisfy a given relationship between r and @ forma curve in the complex plane. Consider a family of curves defined by r= a+ bsin@, where a and b are real constants. First consider the case where a = 4 and b=0 so that r=4. The curve defined by r= 4 is the set of points in the complex plane which represent complex numbers with a modulus of 4.",
    "parts": [
     {
      "label": "a(i)",
-     "text": "(i) z is purely real; [1]"
+     "text": "(a) Suppose that z is a complex number such that r=4. Find all possible values of z such that (i) z is purely real; [1]"
     },
     {
      "label": "a(ii)",
@@ -6692,11 +6692,11 @@
    ]
   },
   "aa-sl-2021-may-tz1-p2-q07": {
-   "intro": "7. Two friends Amelia and Bill, each set themselves a target of saving $20 000. They each have $9000 to invest. (a) Amelia invests her $9000 in an account that offers an interest rate of 7% per annum compounded annually.",
+   "intro": "7. Two friends Amelia and Bill, each set themselves a target of saving $20 000. They each have $9000 to invest.",
    "parts": [
     {
      "label": "a",
-     "text": "(i) Find the value of Amelia’s investment after 5 years to the nearest hundred dollars. (ii) Determine the number of years required for Amelia’s investment to reach the target. [5]"
+     "text": "(a) Amelia invests her $9000 in an account that offers an interest rate of 7% per annum compounded annually. (i) Find the value of Amelia’s investment after 5 years to the nearest hundred dollars. (ii) Determine the number of years required for Amelia’s investment to reach the target. [5]"
     },
     {
      "label": "b",
@@ -7176,11 +7176,11 @@
     },
     {
      "label": "c",
-     "text": "(c) _ Find the value of f'(v32). 3] (d) Consider the arithmetic sequence log, 27, log, p, log, g, log, 125, where p> 1 and q>1."
+     "text": "(c) _ Find the value of f'(v32). 3]"
     },
     {
      "label": "d",
-     "text": "(i) Show that 27, p, g and 125 are four consecutive terms in a geometric sequence. (ii) Find the value of p and the value of q. [9]"
+     "text": "(d) Consider the arithmetic sequence log, 27, log, p, log, g, log, 125, where p> 1 and q>1. (i) Show that 27, p, g and 125 are four consecutive terms in a geometric sequence. (ii) Find the value of p and the value of q. [9]"
     }
    ]
   },
@@ -7454,11 +7454,11 @@
    ]
   },
   "aa-sl-2022-may-tz1-p1-q08": {
-   "intro": "8. 1 Consider the series Inx+pinx+>Inx+..., where xe R,x>1 andpe R,p#0. (a) Consider the case where the series is geometric. (i) Show that p= gt",
+   "intro": "8. 1 Consider the series Inx+pinx+>Inx+..., where xe R,x>1 andpe R,p#0.",
    "parts": [
     {
      "label": "a",
-     "text": "part BR (ii) Given that p>0 and S, = 343 , find the value of x. [5]"
+     "text": "(a) Consider the case where the series is geometric. (i) Show that p= gt part BR (ii) Given that p>0 and S, = 343 , find the value of x. [5]"
     },
     {
      "label": "b",
@@ -7676,11 +7676,11 @@
    ]
   },
   "aa-sl-2022-may-tz2-p1-q04": {
-   "intro": "4. . : . 2x-1 A function f is defined by f(x)=— where x e R, x#-1. x+ (a) The graph of y=/(x) has a vertical asymptote and a horizontal asymptote. Write down the equation of",
+   "intro": "4. . : . 2x-1 A function f is defined by f(x)=— where x e R, x#-1. x+",
    "parts": [
     {
      "label": "a",
-     "text": "(i) the vertical asymptote; (ii) the horizontal asymptote. [2]"
+     "text": "(a) The graph of y=/(x) has a vertical asymptote and a horizontal asymptote. Write down the equation of (i) the vertical asymptote; (ii) the horizontal asymptote. [2]"
     },
     {
      "label": "b",
@@ -8018,11 +8018,11 @@
    ]
   },
   "aa-sl-2022-nov-tz0-p1-q08": {
-   "intro": "8. (a) Calculate the value of each of the following logarithms: 1",
+   "intro": "8.",
    "parts": [
     {
      "label": "a",
-     "text": "i log, —; ( ) > 16 (ii) — log, 3; (iii) log , 81. [7]"
+     "text": "(a) Calculate the value of each of the following logarithms: 1 i log, —; ( ) > 16 (ii) — log, 3; (iii) log , 81. [7]"
     },
     {
      "label": "b",
@@ -9419,11 +9419,11 @@
    ]
   },
   "aa-sl-2024-may-tz1-p1-q07": {
-   "intro": "7. Consider the curve with equation y=x° —x°-x+1. (a) Find . dy",
+   "intro": "7. Consider the curve with equation y=x° —x°-x+1.",
    "parts": [
     {
      "label": "a",
-     "text": "oo ia i) oa (3] The curve has a local maximum at A."
+     "text": "(a) Find . dy oo ia i) oa (3] The curve has a local maximum at A."
     },
     {
      "label": "b",
@@ -10048,11 +10048,11 @@
    ]
   },
   "aa-sl-2024-nov-tz1-p1-q08": {
-   "intro": "8. The function f is defined as f(x) = log, (8x), where x > 0. (a) Find the value of",
+   "intro": "8. The function f is defined as f(x) = log, (8x), where x > 0.",
    "parts": [
     {
      "label": "a",
-     "text": "(i) =f); co) iG (3 8"
+     "text": "(a) Find the value of (i) =f); co) iG (3 8"
     },
     {
      "label": "b",
@@ -10350,11 +10350,11 @@
    ]
   },
   "aa-sl-2024-nov-tz2-p1-q08": {
-   "intro": "8. The function f is defined as f(x) = log,(4x), where x >0. (a) Find the value of",
+   "intro": "8. The function f is defined as f(x) = log,(4x), where x >0.",
    "parts": [
     {
      "label": "a",
-     "text": "(i) — F (8); (i) s(t}. [31 4"
+     "text": "(a) Find the value of (i) — F (8); (i) s(t}. [31 4"
     },
     {
      "label": "b",
@@ -12423,11 +12423,11 @@
    ]
   },
   "aa-sl-2026-may-tz2-p1-q07": {
-   "intro": "7. The function f is defined by f(x)= =. where xe R,x# >. (a) Find the value of",
+   "intro": "7. The function f is defined by f(x)= =. where xe R,x# >.",
    "parts": [
     {
      "label": "a",
-     "text": "(i) the y-intercept; (ii) the x-intercept. [2]"
+     "text": "(a) Find the value of (i) the y-intercept; (ii) the x-intercept. [2]"
     },
     {
      "label": "b",
@@ -15328,11 +15328,11 @@
     },
     {
      "label": "f(ii)",
-     "text": "(ii) ( al [3] H ii) Sin] —* =T. 3 It is known that this drug is ineffective if the long-term concentration is less than 0.06 mgm! ' and safe if it never exceeds 0.28mgml\". (g) Hence, for this drug, find a suitable value for"
+     "text": "(ii) ( al [3] H ii) Sin] —* =T. 3 It is known that this drug is ineffective if the long-term concentration is less than 0.06 mgm! ' and safe if it never exceeds 0.28mgml\"."
     },
     {
      "label": "g(i)",
-     "text": "(i) d. [1]"
+     "text": "(g) Hence, for this drug, find a suitable value for (i) d. [1]"
     },
     {
      "label": "g(ii)",
@@ -17611,11 +17611,11 @@
    ]
   },
   "ai-hl-2024-nov-tz0-p1-q17": {
-   "intro": "17. The fish in a lake feed on insects. Let F be the population of fish and L be the population of insects at time ¢ (weeks). The populations can be modelled using the coupled differential equations dF =0.000004FL -0.2F dt dL — =0.06L —0.00003FL dt where F'>0 and L>0. When t=0, it is estimated that / = 5000 and L = 80000. (a) For 0<t<52, use Euler's method, with a step length = 4, to find an approximate value for",
+   "intro": "17. The fish in a lake feed on insects. Let F be the population of fish and L be the population of insects at time ¢ (weeks). The populations can be modelled using the coupled differential equations dF =0.000004FL -0.2F dt dL — =0.06L —0.00003FL dt where F'>0 and L>0. When t=0, it is estimated that / = 5000 and L = 80000.",
    "parts": [
     {
      "label": "a",
-     "text": "(i) the maximum value of F (ii) the minimum value of L. [5]"
+     "text": "(a) For 0<t<52, use Euler's method, with a step length = 4, to find an approximate value for (i) the maximum value of F (ii) the minimum value of L. [5]"
     },
     {
      "label": "b",
@@ -18055,11 +18055,11 @@
    ]
   },
   "ai-hl-2025-may-tz1-p1-q15": {
-   "intro": "15. Quentin is investigating the motion of a mass hanging on a large spring. From research, Quentin thinks the displacement, x, in metres, of the mass at time f, in seconds, will satisfy the differential equation a da 9.8=25 4424 +8, dt dt Quentin begins his investigation when the mass is at a displacement of 0.5 metres and is moving such that & =9.8. dt (a) Byusing Euler’s method with 4 = 0.1 to estimate the motion of the mass after being released, find:",
+   "intro": "15. Quentin is investigating the motion of a mass hanging on a large spring. From research, Quentin thinks the displacement, x, in metres, of the mass at time f, in seconds, will satisfy the differential equation a da 9.8=25 4424 +8, dt dt Quentin begins his investigation when the mass is at a displacement of 0.5 metres and is moving such that & =9.8. dt",
    "parts": [
     {
      "label": "a",
-     "text": "(i) the displacement of the mass after 1 second, (ii) the first estimated time the mass reaches x =0. [5]"
+     "text": "(a) Byusing Euler’s method with 4 = 0.1 to estimate the motion of the mass after being released, find: (i) the displacement of the mass after 1 second, (ii) the first estimated time the mass reaches x =0. [5]"
     },
     {
      "label": "b",
@@ -19409,11 +19409,11 @@
    ]
   },
   "ai-hl-2025-nov-tz0-p3-q02": {
-   "intro": "2. In this question researchers are trying to find the most accurate model to use when modelling a population of wolves. Historically, a population of wolves in an area had a stable size of 200. After some years of disruption, the population was reduced to 40 wolves. At this point, the area became a protected space and the population began to grow again. Researchers in the area wish to model the size of the wolf population, x, as a function of f, where ¢ is the time, in years, since the area became protected. (a) _ Initially, the researchers consider using the logistic model L + x =———_,, , where L,C,keR’*. 1+Ce The researchers decide to let L = 200.",
+   "intro": "2. In this question researchers are trying to find the most accurate model to use when modelling a population of wolves. Historically, a population of wolves in an area had a stable size of 200. After some years of disruption, the population was reduced to 40 wolves. At this point, the area became a protected space and the population began to grow again. Researchers in the area wish to model the size of the wolf population, x, as a function of f, where ¢ is the time, in years, since the area became protected.",
    "parts": [
     {
      "label": "a(i)",
-     "text": "(i) State the assumption being made in assuming L = 200. [1]"
+     "text": "(a) _ Initially, the researchers consider using the logistic model L + x =———_,, , where L,C,keR’*. 1+Ce The researchers decide to let L = 200. (i) State the assumption being made in assuming L = 200. [1]"
     },
     {
      "label": "a(ii)",
@@ -23661,11 +23661,11 @@
    ]
   },
   "ai-sl-2023-nov-tz1-p2-q04": {
-   "intro": "4. Ruben wants to buy a car for a price of 285000 South African rand (ZAR). He goes to a bank to get a loan to buy the car. To be eligible for the loan, Ruben must make an initial down payment equal to 25% of the price of the car. The bank offers him a 5-year loan for the remaining balance, with a 4.5% nominal interest rate per annum, compounded monthly. Ruben will pay the loan in fixed payments at the end of each month. (a) (i) Find the original amount of the loan after the down payment is paid. Give the exact answer.",
+   "intro": "4. Ruben wants to buy a car for a price of 285000 South African rand (ZAR). He goes to a bank to get a loan to buy the car. To be eligible for the loan, Ruben must make an initial down payment equal to 25% of the price of the car. The bank offers him a 5-year loan for the remaining balance, with a 4.5% nominal interest rate per annum, compounded monthly. Ruben will pay the loan in fixed payments at the end of each month.",
    "parts": [
     {
      "label": "a",
-     "text": "(ii) Calculate Ruben’s monthly payment for this loan, to two decimal places. [5]"
+     "text": "(a) (i) Find the original amount of the loan after the down payment is paid. Give the exact answer. (ii) Calculate Ruben’s monthly payment for this loan, to two decimal places. [5]"
     },
     {
      "label": "b",
@@ -23994,11 +23994,11 @@
    ]
   },
   "ai-sl-2023-nov-tz2-p2-q04": {
-   "intro": "4. Tiffany wants to buy a house for a price of 285000 US Dollars (USD). She goes to a bank to get a loan to buy the house. To be eligible for the loan, Tiffany must make an initial down payment equal to 15% of the price of the house. The bank offers her a 30-year loan for the remaining balance, with a 4% nominal interest rate per annum, compounded monthly. Tiffany will pay the loan in fixed payments at the end of each month. (a) (i) Find the original amount of the loan after the down payment is paid. Give the exact answer.",
+   "intro": "4. Tiffany wants to buy a house for a price of 285000 US Dollars (USD). She goes to a bank to get a loan to buy the house. To be eligible for the loan, Tiffany must make an initial down payment equal to 15% of the price of the house. The bank offers her a 30-year loan for the remaining balance, with a 4% nominal interest rate per annum, compounded monthly. Tiffany will pay the loan in fixed payments at the end of each month.",
    "parts": [
     {
      "label": "a",
-     "text": "(ii) Calculate Tiffany's monthly payment for this loan, to two decimal places. [5]"
+     "text": "(a) (i) Find the original amount of the loan after the down payment is paid. Give the exact answer. (ii) Calculate Tiffany's monthly payment for this loan, to two decimal places. [5]"
     },
     {
      "label": "b",

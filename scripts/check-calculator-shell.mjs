@@ -13,7 +13,8 @@ const attr = (tag, name) => tag.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)
 const values = (html, tag, name) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>`, 'gi'))].map(m => attr(m[0], name)).filter(Boolean);
 const versionedShell = '?v=nav-4';
 const luckyShellPages = new Set(['index.html', 'question-bank/index.html', 'practice.html', 'calculator-skills/skills.html']);
-const docExamples = 'docs/redesign-proposal/mockups/';
+// Design mockups and research prototypes are kept as-is; they are not site routes.
+const docExamples = ['docs/redesign-proposal/mockups/', 'docs/research/'];
 const scratchpadPage = 'calculator-skills/scratchpad/index.html';
 const mainRoutes = new Set(['', 'statistics/', 'syllabus/', 'practice.html', 'calculator-skills/skills.html']
   .map(path => new URL(path, siteURL).href));
@@ -87,7 +88,7 @@ const pages = new Set(htmlFiles());
 const count = { app: 0, skills: 0, standaloneScratchpad: 0, questions: 0, examYears: 0, aliases: 0, examples: 0, other: 0 };
 for (const page of pages) {
   const html = read(page);
-  if (page.startsWith(docExamples)) { count.examples++; continue; }
+  if (docExamples.some(prefix => page.startsWith(prefix))) { count.examples++; continue; }
   if (page === scratchpadPage) {
     const bankShell = read('calculator-skills/scratchpad/bank-shell.js');
     assert.match(html, /src="bank-shell\.js\?v=nav-4"/);
