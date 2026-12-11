@@ -157,6 +157,8 @@ This replaced an earlier walk-through that asked the syllabus statement until Pr
 
 It is not a walk through the whole solution: the readings hold only the first credited step of a part, and only for parts with a start-point. A step-by-step outline of each part would need the full markscheme process read per part and a change to decision records 0001 and 0007.
 
+The welcome screen has an optional, original exponential-equation comparison. It asks which operation gets the exponential term on its own and lets students reveal that first move, without finding the exponent. The example is not part of either question source, and opening it records no attempt, tally or recognition credit.
+
 ## Focus options
 
 Below the numbered depths the panel offers options that ask one kind of step only: statements only, skills only, first step only (the rule that starts a part and why it fits), and first step for one family of rules (triangles, sequences, differentiation). A first-step option serves only questions that have such a part and asks only about those parts.
