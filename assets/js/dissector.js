@@ -689,7 +689,7 @@
       const current = it.finished ? null : it.step.part;
       body = [h('div', { class: 'dx-work' },
         it.made
-          ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: it.q.challenge ? 'Generated exercise · Challenge (level 5)' : 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made, !it.finished && it.step.kind === 'decision' ? it.step.at : null, it.q.challenge))
+          ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: it.q.challenge ? 'Generated exercise · Challenge (level 5)' : 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made, !it.finished && it.step.kind === 'decision' ? it.step.at : null, Boolean(it.q.route)))
           : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 ? current : null, !it.finished && it.step.kind === 'signal' && it.step.reading && it.step.intro)),
         h('div', { class: 'dx-card-col' }, it.finished ? summary(it) : stepCard(it),
           h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: () => start() })))];
