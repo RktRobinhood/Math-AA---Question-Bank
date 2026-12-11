@@ -296,16 +296,18 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
     let rules = 0;
     for (const q of D.eligible(ctx, all, 5, 'real')) {
       // Signal and plan steps are added around the one step per part; they are checked further down.
-      const core = list => list.filter(s => s.kind !== 'signal' && s.kind !== 'plan');
+      const reviewed = s => s.kind === 'exam-decision' || (s.kind === 'signal' && D.build(ctx, q, s, all, D.rng(9)).reviewed);
+      const core = list => list.filter(s => reviewed(s) || (s.kind !== 'signal' && s.kind !== 'plan'));
       const walk = D.plan(q, 5, { ctx, learned: all });
       assert.ok(walk.findIndex(s => s.kind === 'plan') !== 0 && walk.filter(s => s.kind === 'plan').every(s => D.isBig(q.parts[s.part])), `${q.id}: the walk-through asks only big parts for the plan`);
       const fresh = core(walk), known = core(D.plan(q, 5, { ctx, learned: all, known: everything }));
       assert.deepEqual(fresh.map(s => s.part), q.parts.map(p => p.index), `${q.id}: one step per part, in order`);
       assert.ok(walk.every(s => s.kind !== 'topic' && s.kind !== 'statement' && s.kind !== 'match'), `${q.id}: the walk-through never asks for a topic or a syllabus statement`);
-      assert.deepEqual(fresh.map(s => s.kind), q.parts.map(p => D.startable(p) ? 'rule' : 'skill'), `${q.id}: the first move of each part`);
+      assert.deepEqual(fresh.map(s => s.kind), q.parts.map(p => fresh.find(s => s.part === p.index && reviewed(s))?.kind || (D.startable(p) ? 'rule' : 'skill')), `${q.id}: the first move of each part`);
       assert.deepEqual(known, fresh, `${q.id}: the walk-through is the same whatever the Practice rank`);
       // The clue comes before the move: what a part's wording says is asked before its decision.
       for (const p of q.parts) {
+        if (fresh.some(s => s.part === p.index && reviewed(s))) continue;
         const mine = walk.filter(s => s.part === p.index).map(s => s.kind), at = mine.findIndex(k => k === 'rule' || k === 'skill');
         assert.ok(mine.lastIndexOf('signal') < at, `${q.id} ${p.label}: the clue is asked before the first move`);
         assert.ok(!mine.includes('plan') || mine.indexOf('plan') > at, `${q.id} ${p.label}: the plan comes after the first move, so it cannot give it away`);
@@ -399,6 +401,24 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
       const all = new Set(ctx.statements.map(s => s.code));
       assert.ok(plain.every(g => !g.route), 'no route unless the routes are given');
       const routed = ctx.generated.filter(g => g.route);
+      const walk = D.DEPTHS.find(d => d.adaptive).id;
+      const challenge = D.eligible(ctx, all, walk, 'challenge');
+      assert.ok(challenge.length, `${course}: at least one Challenge reading route`);
+      assert.deepEqual(challenge.map(g => g.generator), routed.filter(g => g.route.challenge).map(g => g.generator),
+        `${course}: the Challenge source offers authored Challenge routes only`);
+      for (const d of D.DEPTHS.filter(d => !d.adaptive)) assert.deepEqual(D.eligible(ctx, all, d.id, 'challenge'), [],
+        `${course}: Challenge never becomes a label quiz`);
+      for (const source of ['real', 'both', 'generated']) assert.ok(D.eligible(ctx, all, walk, source).every(g => !g.challenge),
+        `${course}: Challenge is opt-in`);
+      for (const g of challenge) {
+        assert.deepEqual(g.levels, [5], `${g.id}: a Challenge source never draws a lower level`);
+        assert.equal(g.challenge, true);
+        const wanted = new Set(g.parts[0].statements.map(st => st.code));
+        for (const code of wanted) assert.ok(!D.eligible(ctx, new Set([...all].filter(s => s !== code)), walk, 'challenge').includes(g),
+          `${g.id}: Challenge never bypasses syllabus scope`);
+        for (const id of g.route.contrast) assert.ok(ROUTES[id].challenge, `${g.id}: contrast must stay in the Challenge source`);
+        assert.ok(g.route.decisions.every(x => x.evidence), `${g.id}: each Challenge decision has a printed clue to anchor it`);
+      }
       for (const g of ctx.generated) if (ROUTES[g.generator]) assert.ok(g.route, `${course} ${g.generator}: its route credits only the generator's own skills`);
       for (const g of routed) {
         served.add(g.generator);
@@ -417,9 +437,17 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
           assert.deepEqual(showed.map(st => st.id).sort(), homes.map(st => st.id).sort(), `${g.id}: credit for the skills of that decision only`);
         }
         // Printed parts and the wording each decision leans on, for every level and many seeds.
-        for (const level of g.levels) for (let seed = 1; seed <= 25; seed++) {
+        for (const level of g.levels) for (let seed = 1; seed <= (g.challenge ? 128 : 25); seed++) {
           const q = E.make({ generator: g.generator, course, level, seed });
           exercises++;
+          if (g.challenge) {
+            assert.equal(q.level, 5);
+            assert.ok(q.parts.length >= 3, `${g.id}: a multi-part Challenge`);
+            assert.deepEqual([...new Set(q.syllabus)].sort(), g.parts[0].statements.map(s => s.code).sort());
+            assert.deepEqual([...new Set(q.skills)].sort(), g.parts[0].skills.map(s => s.id).sort());
+          }
+          const labels = g.route.decisions.map(x => x.at === 'stem' ? -1 : q.parts.findIndex(p => p.label === x.at));
+          assert.ok(labels.every((n, i) => !i || n >= labels[i - 1]), `${g.id}: printed parts are revealed in order`);
           for (const x of g.route.decisions) {
             const printed = x.at === 'stem' ? q.stem : (q.parts.find(p => p.label === x.at) || {}).prompt;
             assert.ok(printed, `${g.id} level ${level} seed ${seed}: part ${x.at} is printed`);
@@ -504,7 +532,8 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
       if (t && (t.intro || t.parts.some(p => p.text))) withText++;
       assert.ok(D.plan(q, 3, { ctx, allowed: true }).every(s => s.kind !== 'signal') && D.plan(q, 2, { ctx, learned: all }).every(s => s.kind !== 'signal'), `${q.id}: no signal step in quick-fire`);
       const specs = D.plan(q, 3, { ctx, learned: all }), mine = specs.filter(s => s.kind === 'signal');
-      assert.equal(new Set(mine.map(s => s.signal)).size, mine.length, `${q.id}: a signal is asked once`);
+      const generic = mine.filter(s => !D.build(ctx, q, s, all, D.rng(9)).reviewed);
+      assert.equal(new Set(generic.map(s => s.signal)).size, generic.length, `${q.id}: a signal is asked once`);
       assert.ok(mine.filter(s => s.intro).length <= 2 && mine.filter(s => s.intro).every(s => s.part === 0), `${q.id}: at most two signals from the opening, asked with the first part`);
       for (const p of q.parts) assert.ok(mine.filter(s => !s.intro && s.part === p.index).length <= 1, `${q.id} ${p.label}: one signal per part`);
       for (const spec of mine) {
@@ -519,7 +548,10 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         assert.equal(new Set(step.options.map(o => o.label)).size, 3, `${q.id} ${p.label}: meanings read differently`);
         const printed = new Set((spec.intro ? q.introSignals : p.signals).map(f => f.id));
         assert.ok(step.options.every(o => o.id === spec.signal || !printed.has(o.id)), `${q.id} ${p.label}: no wrong option is another signal printed there`);
-        if (step.reading) {
+        if (step.reading && (step.reviewed || ['show-that', 'without-replacement', 'given-that'].includes(spec.signal))) {
+          assert.ok(step.options.filter(o => !step.correct.includes(o.id)).every(o => o.reason));
+          assert.ok(!step.prompt.includes('What does that tell you?'));
+        } else if (step.reading) {
           assert.ok(['arith-frame', 'geom-frame'].includes(spec.signal));
           assert.ok(!step.prompt.includes(spec.quote), 'sequence reading does not give the label away');
           assert.ok(step.options.every(o => !/^(?:arithmetic|geometric)[: ]/i.test(o.label)), 'sequence choices describe operations, not categories');
@@ -533,7 +565,7 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         // "Hence" and "hence or otherwise" are always set against each other.
         { const twin = spec.signal === 'hence' ? 'hence-otherwise' : 'hence';
           // (Unless the part prints both, when neither can be a wrong reading of it.)
-          if (/^hence/.test(spec.signal) && !printed.has(twin)) assert.ok(step.options.some(o => o.id === twin), `${q.id} ${p.label}: hence is contrasted with hence or otherwise`); }
+          if (/^hence/.test(spec.signal) && !step.reviewed && !printed.has(twin)) assert.ok(step.options.some(o => o.id === twin), `${q.id} ${p.label}: hence is contrasted with hence or otherwise`); }
         signals++; usedSignals.add(spec.signal); if (spec.intro) openings++; else if (!D.isBig(p)) small++;
       }
     }
@@ -548,3 +580,223 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
 }
 
 console.log(`Question Dissector: ${steps} steps checked across four courses.`);
+
+// The reviewed proof-to-application chain does not quiz the same first move twice.
+{
+  for (const [id, proof, use, prior] of [
+    ['aa-sl-2026-may-tz1-p1-q05', 'a', 'b'],
+    ['aa-sl-2026-may-tz2-p1-q04', 'a', 'b'],
+    ['aa-sl-2026-may-tz3-p1-q04', 'a', 'b'],
+    ['aa-sl-2026-may-tz3-p2-q07', 'c', 'd'],
+    ['aa-hl-2026-may-tz2-p1-q11', 'c', 'd', 'a'],
+    ['ai-sl-2026-may-tz3-p2-q05', 'c', 'd', 'b'],
+    ['ai-hl-2021-nov-tz0-p1-q17', 'a', 'b'],
+  ]) {
+    const ctx = D.prepare(DATA, id.slice(0, 5), FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    const q = ctx.questions.find(q => q.id === id);
+    const cards = D.plan(q, 5, { ctx, learned }).map(spec => D.build(ctx, q, spec, learned, D.rng(41))).filter(s => s.reviewed);
+    assert.deepEqual(cards.map(s => q.parts[s.part].label), [proof, use], id);
+    assert.equal(cards[0].back == null ? null : q.parts[cards[0].back].label, prior || null, id);
+    assert.equal(q.parts[cards[1].back].label, proof, id);
+    assert.equal(cards[0].signal, 'show-that', id);
+    assert.notEqual(cards[0].says, cards[1].says, id);
+    for (const card of cards) for (const option of card.options)
+      assert.equal(D.mark(card, [option.id]), card.correct.includes(option.id));
+  }
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST), learned = new Set(ctx.statements.map(s => s.code));
+  const q = ctx.questions.find(q => q.id === 'aa-sl-2026-may-tz2-p1-q04');
+  const big = D.plan(q, 5, { ctx, learned, focus: 'big' }).map(spec => D.build(ctx, q, spec, learned, D.rng(41)));
+  assert.equal(big.length, 1, 'short mode skips the proof without losing the handoff');
+  assert.equal(q.parts[big[0].back].label, 'a', 'short mode links the printed result in the skipped part');
+  console.log('Question Dissector: seven reviewed proof-to-application pairs, including short-mode handoff.');
+}
+
+// Dependency cases from the next archival batch, including a non-consecutive and a cross-page link.
+{
+  for (const [id, expected] of [
+    ['aa-sl-2026-may-tz2-p1-q05', { a: null, b: 'a' }],
+    ['aa-hl-2026-may-tz3-p2-q12', { b: null, c: 'b' }],
+    ['ai-hl-2023-may-tz2-p1-q17', { b: null, c: 'b' }],
+    ['ai-hl-2025-nov-tz0-p2-q07', { c: null, d: 'c', f: 'e', g: 'f' }],
+  ]) {
+    const ctx = D.prepare(DATA, id.slice(0, 5), FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    const q = ctx.questions.find(q => q.id === id);
+    const plan = D.plan(q, 5, { ctx, learned });
+    const cards = plan.map(s => D.build(ctx, q, s, learned, D.rng(9))).filter(s => s.reviewed);
+    assert.deepEqual(Object.fromEntries(cards.map(s => [q.parts[s.part].label, s.back == null ? null : q.parts[s.back].label])), expected, id);
+    for (const card of cards) {
+      assert.equal(plan.filter(s => s.part === card.part && !s.intro).length, 1, 'no second quiz of the reviewed move');
+      assert.equal(card.options.length, 3);
+      assert.ok(card.options.filter(o => !card.correct.includes(o.id)).every(o => o.reason));
+    }
+  }
+  console.log('Question Dissector: 10 additional source-reviewed choices and exact proof handoffs.');
+}
+
+// Diagram questions: "hence" can point inside the same lettered part.
+{
+  for (const [id, expected] of [
+    ['ai-sl-2025-may-tz1-p2-q05', { a: null, c: null, d: null }],
+    ['aa-sl-2024-may-tz1-p2-q09', { b: null, c: 'b' }],
+    ['aa-sl-2025-may-tz1-p1-q09', { a: null, b: 'a', c: 'b' }],
+    ['aa-sl-2025-may-tz2-p1-q06', { a: null, b: 'a' }],
+  ]) {
+    const ctx = D.prepare(DATA, id.slice(0, 5), FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    const q = ctx.questions.find(q => q.id === id);
+    const cards = D.plan(q, 5, { ctx, learned }).map(s => D.build(ctx, q, s, learned, D.rng(9))).filter(s => s.reviewed);
+    assert.deepEqual(Object.fromEntries(cards.map(s => [q.parts[s.part].label, s.back == null ? null : q.parts[s.back].label])), expected, id);
+    for (const card of cards) {
+      assert.equal(card.options.length, 3);
+      assert.ok(card.options.filter(o => !card.correct.includes(o.id)).every(o => o.reason));
+    }
+    if (id.startsWith('ai-sl')) {
+      assert.match(cards[2].says, /from \(d\)\(i\)/);
+      assert.match(cards[2].says, /squared/);
+    }
+    if (id === 'aa-sl-2025-may-tz1-p1-q09') assert.match(cards[1].says, /another valid derivation/);
+  }
+  console.log('Question Dissector: 10 additional source-reviewed diagram decisions and handoffs.');
+}
+
+// Reviewed structural clues need not come from a command word read by OCR.
+{
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST), learned = new Set(ctx.statements.map(s => s.code));
+  for (const [id, expected] of [
+    ['aa-sl-2021-nov-tz0-p1-q04', { a: null, b: 'a' }],
+    ['aa-sl-2026-may-tz1-p1-q06', { a: null, b: 'a' }],
+    ['aa-sl-2023-may-tz2-p2-q09', { b: null, c: 'b', d: 'c', e: null }],
+    ['aa-sl-2021-may-tz2-p1-q06', { '': null }],
+  ]) {
+    const q = ctx.questions.find(q => q.id === id);
+    const cards = D.plan(q, 5, { ctx, learned }).map(s => D.build(ctx, q, s, learned, D.rng(9))).filter(s => s.reviewed);
+    assert.deepEqual(Object.fromEntries(cards.map(s => [q.parts[s.part].label, s.back == null ? null : q.parts[s.back].label])), expected, id);
+    for (const card of cards.filter(s => s.kind === 'exam-decision')) {
+      assert.equal(card.correct.length, 1);
+      assert.ok(D.mark(card, card.correct));
+      assert.ok(card.options.filter(o => !card.correct.includes(o.id)).every(o => o.reason && !D.mark(card, [o.id])));
+      assert.deepEqual(D.shown(ctx, q.parts[card.part], card), []);
+    }
+    assert.ok(D.plan(q, 3, { ctx, learned }).every(s => s.kind !== 'exam-decision'));
+  }
+  console.log('Question Dissector: nine reviewed representation and dependency choices.');
+}
+
+// A generic definition is not evidence that the student understood this particular proof.
+{
+  let oriented = 0, reviewed = 0;
+  for (const id of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const ctx = D.prepare(DATA, id, FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    for (const q of D.eligible(ctx, learned, 5, 'real')) {
+      const plan = D.plan(q, 5, { ctx, learned });
+      const cards = plan.map(s => D.build(ctx, q, s, learned, D.rng(9)));
+      const tips = cards.filter(s => s.proofTip);
+      assert.ok(tips.length <= 1, q.id);
+      for (const tip of tips) {
+        assert.ok(q.parts[tip.part].signals.some(f => f.id === 'show-that'), q.id);
+        assert.ok(['rule', 'skill'].includes(tip.kind), q.id);
+        oriented++;
+      }
+      for (const card of cards.filter(s => s.signal === 'show-that')) {
+        assert.ok(card.reviewed, q.id + ': no generic scored command in the walkthrough');
+        reviewed++;
+      }
+    }
+  }
+  assert.ok(oriented > 200 && reviewed > 12, `proof tips: ${oriented}; reviewed proofs: ${reviewed}`);
+  console.log(`Question Dissector: ${oriented} optional proof tips and ${reviewed} item-specific proof decisions across course appearances.`);
+}
+
+// Same marks, different mathematical actions: direct reading versus brief substitution.
+{
+  let uses = 0;
+  for (const id of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const ctx = D.prepare(DATA, id, FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    for (const q of D.eligible(ctx, learned, 5, 'real')) for (const depth of [3, 5]) {
+      for (const s of D.plan(q, depth, { ctx, learned }).filter(s => s.kind === 'signal')) {
+        const card = D.build(ctx, q, s, learned, D.rng(9));
+        if (s.signal === 'write-down') { assert.ok(card.reviewed, q.id); uses++; }
+        else assert.ok(!card.options.some(o => o.id === 'write-down'), q.id + ': no unrelated command-word foil');
+      }
+    }
+  }
+  assert.ok(uses > 0);
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST), learned = new Set(ctx.statements.map(s => s.code));
+  const q = ctx.questions.find(q => q.id === 'aa-sl-2021-nov-tz0-p1-q05');
+  const cards = D.plan(q, 5, { ctx, learned }).map(s => D.build(ctx, q, s, learned, D.rng(61)));
+  assert.deepEqual(cards.map(s => s.part), [0, 1, 2, 3], 'no earlier tangent clue gives away the first reviewed step');
+  assert.deepEqual(q.parts.map(p => p.marks), [1, 1, 2, 3]);
+  for (const course of ['aa-sl', 'aa-hl']) {
+    const shared = D.prepare(DATA, course, FIRST).questions.find(item => item.id === q.id);
+    assert.deepEqual(shared.parts[0].skills.map(s => s.id), ['SL5.4.tangent-gradient']);
+    assert.deepEqual(shared.parts[1].skills.map(s => s.id), ['SL2.2.evaluate-notation']);
+    assert.deepEqual(shared.parts[2].skills.map(s => s.id), ['SL2.5.composite-value']);
+    assert.ok(shared.parts[3].skills.some(s => s.id === 'SL5.6.chain-rule'));
+    assert.ok(shared.parts[3].skills.some(s => s.id === 'SL5.4.tangent-equation'));
+  }
+  assert.ok(cards.every(s => s.reviewed));
+  assert.match(cards[0].says, /no working or box/);
+  assert.match(cards[1].says, /short substitution/);
+  assert.equal(cards[3].back, 2);
+  console.log('Question Dissector: removed generic Write down questions; source-checked the reported four-part item.');
+}
+
+// Response evidence is attached to verified real parts only, and a stale count fails closed.
+{
+  require('../assets/js/dissector-response-evidence.js');
+  const response = window.QB_RESPONSE_EVIDENCE;
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST, response);
+  const fixtures = {
+    'aa-sl-2021-nov-tz0-p1-q05': ['a', 'b', 'c', 'd'],
+    'aa-sl-2021-nov-tz0-p1-q04': ['a', 'b'],
+    'aa-sl-2026-may-tz2-p1-q04': ['a'],
+    'aa-sl-2026-may-tz3-p2-q07': ['d'],
+    'ai-sl-2026-may-tz3-p2-q05': ['c', 'd'],
+    'ai-hl-2021-nov-tz0-p1-q17': ['a', 'b'],
+    'aa-hl-2026-may-tz3-p2-q12': ['b', 'c'],
+    'ai-hl-2025-nov-tz0-p2-q07': ['c', 'd', 'f', 'g'],
+  };
+  for (const [id, labels] of Object.entries(fixtures)) for (const label of labels)
+    assert.ok(response[id]?.[label], `Missing baseline evidence: ${id} ${label}`);
+  for (const [id, rows] of Object.entries(response)) {
+    const current = D.prepare(DATA, id.slice(0, 5), FIRST, response);
+    const scope = new Set(current.statements.map(s => s.code));
+    const q = current.questions.find(q => q.id === id);
+    assert.ok(q, id);
+    const plan = D.plan(q, 5, { ctx: current, learned: scope });
+    for (const [label, row] of Object.entries(rows)) {
+      const part = q.parts.find(p => p.label === label);
+      assert.equal(part.response, row, id);
+      assert.ok(Boolean(row.evidence) !== Boolean(row.routes), id + ': flat or alternative, not both');
+      for (const route of row.routes || [row]) {
+        assert.equal(route.evidence.reduce((total, [, count]) => total + count, 0), part.marks, id);
+        assert.ok(!('source' in route), 'crop metadata is not exposed');
+      }
+      assert.ok(plan.filter(s => s.part === part.index).some(s => D.build(current, q, s, scope, D.rng(9)).reviewed), id);
+      assert.ok(!('source' in row), 'crop metadata is not exposed');
+    }
+  }
+  const id = 'aa-sl-2021-nov-tz0-p1-q05';
+  const [a, b, c, d] = ctx.questions.find(q => q.id === id).parts;
+  assert.equal(a.response.demand, 'read');
+  assert.equal(b.response.demand, 'evaluate');
+  assert.deepEqual(c.response.evidence.map(([code]) => code), ['M', 'A']);
+  assert.deepEqual(d.response.evidence.map(([code]) => code), ['M', 'A', 'A']);
+  const grouped = ctx.questions.find(q => q.id === 'aa-sl-2021-nov-tz0-p1-q04').parts[1].response;
+  assert.deepEqual(grouped.evidence.map(([code, count]) => [code, count]), [['A', 2]]);
+  assert.equal(c.marks, grouped.marks, 'same mark total, different evidence');
+  const matrices = response['ai-hl-2025-nov-tz0-p2-q07'];
+  assert.deepEqual(matrices.d.evidence.map(([code]) => code), ['A', 'A']);
+  assert.deepEqual(matrices.f.evidence.map(([code]) => code), ['M', 'A', 'A', 'A']);
+  assert.match(matrices.f.write, /do not change the order/);
+  const ode = response['aa-hl-2026-may-tz3-p2-q12'].c;
+  assert.equal(ode.routes.length, 2);
+  assert.notEqual(ode.routes[0].title, ode.routes[1].title);
+  for (const route of ode.routes) {
+    assert.equal(route.evidence.filter(e => e[3] === 'implied').length, 2);
+    assert.deepEqual(route.evidence.map(([code]) => code), ['M','A','A','A','M','M','A']);
+  }
+  const stale = D.prepare(DATA, 'aa-sl', FIRST, { [id]: { a: { ...a.response, marks: 2 } } });
+  assert.equal(stale.questions.find(q => q.id === id).parts[0].response, null);
+  assert.equal(stale.questions.find(q => q.id === id).parts[1].response, null);
+  console.log('Question Dissector: verified response evidence, two equal-total demand contrasts, and no fabricated fallback.');
+}

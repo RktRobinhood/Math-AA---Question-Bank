@@ -123,7 +123,7 @@
     // read[3] is set only where a teacher has checked the reading against the markscheme.
     return { start: read[1].filter(id => START[id]), first: { step: read[0], or: read[2] || [], reviewed: read[3] === 1 } };
   }
-  function prepare(data, courseId, firstMarks) {
+  function prepare(data, courseId, firstMarks, responses) {
     const course = data.courses.find(c => c.id === courseId);
     if (!course) throw new Error('Unknown course ' + courseId);
     const statements = course.statements.slice().sort(codeOrder);
@@ -139,7 +139,9 @@
       const home = homeIds.get(q.course);
       const parts = q.parts.map((p, index) => {
         const st = uniq(p.syllabus.map(s => home.get(s.split(' ')[0]))).map(id => byId.get(id));
-        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, method: String(p.skill || '').trim(), signals: p.signals || [],
+        const evidence = responses?.[q.id]?.[p.label];
+        const response = evidence?.marks === p.marks ? evidence : null;
+        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, response, method: String(p.skill || '').trim(), signals: p.signals || [],
           statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
           skills: (p.sub || []).map(s => ({ id: s.id, name: said.get(s.id) || s.name })),
           ...startOf(q, p, firstMarks) };
@@ -158,22 +160,23 @@
 
   /* Generated exercises from Practice, as a second and separately labelled source. A generator
      is tagged as a whole, not part by part, so its exercise is dissected as one piece.
-     descriptors: QBEngine.generators({course}). Left out: multiple-choice forms (their options
-     are not shown here), forms above level 4, and any generator whose statements or skills the
-     course's syllabus cannot name or that carries more than three skills. */
+     A level-five family is admitted only by an authored, Challenge-only reading route.
+     Quick-fire and the ordinary generated pool keep the existing eligibility rules. */
   function generated(ctx, descriptors, routes) {
     const out = [];
     for (const d of descriptors || []) {
       if (!['value', 'self'].includes(d.format)) continue;
-      const levels = (d.levels || []).filter(l => l >= 1 && l <= 4);
       const st = uniq(d.statements || []).map(id => ctx.byId.get(id));
       const skills = uniq(d.skills || []).map(id => ({ id, home: ctx.skillHome.get(id) }));
-      if (!levels.length || !st.length || !st.every(Boolean) || !skills.length || skills.length > 3 || !skills.every(s => s.home)) continue;
-      const names = new Map(st.concat(skills.map(s => s.home)).flatMap(s => s.subtags || []).map(t => [t.id, skillWords(t)]));
+      if (!st.length || !st.every(Boolean) || !skills.length || !skills.every(s => s.home)) continue;
       // A reading route is used only when every skill it credits is one of the generator's own.
       const route = routes && routes[d.id];
       const routed = route && route.decisions.every(x => x.skills.every(id => skills.some(s => s.id === id))) ? route : null;
-      out.push({ origin: 'generated', id: 'generated:' + d.id, generator: d.id, levels, title: d.title, url: null, marks: null, images: [], end: null, route: routed,
+      const challenge = Boolean(routed?.challenge && d.levels?.includes(5));
+      const levels = challenge ? [5] : (d.levels || []).filter(l => l >= 1 && l <= 4);
+      if (!levels.length || (!challenge && skills.length > 3)) continue;
+      const names = new Map(st.concat(skills.map(s => s.home)).flatMap(s => s.subtags || []).map(t => [t.id, skillWords(t)]));
+      out.push({ origin: 'generated', id: 'generated:' + d.id, generator: d.id, levels, title: d.title, url: null, marks: null, images: [], end: null, challenge, route: routed?.challenge && !challenge ? null : routed,
         parts: [{ index: 0, label: '', marks: null, anchor: null, statements: st, topics: uniq(st.map(s => String(s.topic))),
           skills: skills.map(s => ({ id: s.id, name: names.get(s.id) })),
           start: uniq(skills.map(s => SKILL_START[s.id]).filter(Boolean)) }] });
@@ -218,18 +221,18 @@
     ['arith-frame', /(increas|decreas|ris|fall|grow|add)\w* by \$?\d[\d,.]*(?!\s?%)[ a-z$]{0,24}(each|every|per)\b|arithmetic (sequence|series|progression)/i, 'Add the same amount each time', 'A fixed amount added each time is an arithmetic sequence: that amount is d.', /1\.2\./, '“increases by the same amount each year”'],
     ['geom-frame', /(increas|decreas|ris|fall|grow)\w* by \d[\d.]*\s?%[ a-z]{0,24}(each|every|per)\b|geometric (sequence|series|progression)/i, 'Multiply by the same ratio each time', 'A fixed percentage change each time is a geometric sequence: the multiplier is r.', /1\.3\.|1\.4\.|1\.8\.|exp/, '“increases by a percentage each year”'],
     ['rate', /rate of change|how fast|rate at which/i, 'Differentiate', 'A rate of change is a derivative: differentiate, then substitute.', /interpret-derivative|related-rates|5\.1\.|5\.3\./, '“rate of change”'],
-    ['greatest', /greatest|least|maximum|minimum|largest|smallest|maximi[sz]e|minimi[sz]e/i, 'Set the derivative to zero', 'A largest or smallest value sits where the derivative is zero, or at an end of the domain.', /optimi|optimal-input|optimum-value|max-speed|stationary/, '“greatest”, “least” or “maximum”'],
+    ['greatest', /greatest|least|maximum|minimum|largest|smallest|maximi[sz]e|minimi[sz]e/i, 'Set the derivative to zero', 'Check where the derivative is zero or undefined, and any endpoints in the domain. Compare candidates when the question asks for the overall maximum or minimum.', /optimi|optimal-input|optimum-value|max-speed|stationary/, '“greatest”, “least” or “maximum”'],
     ['total-distance', /total distance/i, 'Integrate speed, not velocity', 'Distance counts every movement, so integrate |v|. Displacement can cancel out.', /total-distance/, '“total distance”'],
-    ['at-rest', /changes direction|at rest|comes to rest|instantaneously at rest/i, 'The velocity is zero', 'At rest, or turning round, means v = 0. Solve that for t.', /5\.9\.|kinemat|velocity|3\.12\./, '“at rest” or “changes direction”'],
+    ['at-rest', /changes direction|at rest|comes to rest|instantaneously at rest/i, 'The velocity is zero', 'Solve v = 0 for candidate times. Being at rest only requires zero velocity. To show a change of direction, check that the velocity changes sign.', /5\.9\.|kinemat|velocity|3\.12\./, '“at rest” or “changes direction”'],
     ['forever', /sum to infinity|infinite (geometric )?(sequence|series)|in the long (run|term)|eventually/i, 'Find the limit of the running total', 'The terms shrink, so the total approaches u₁ ÷ (1 − r). It needs |r| < 1.', /sum-to-infinity|1\.8\./, '“sum to infinity” or “in the long run”'],
     ['tangent', /tangent/i, 'Its gradient is the derivative at the point', 'The tangent has the gradient of the curve at that point: the derivative there.', /tangent-equation|tangent-gradient|tangent-meets|read-from-tangent/, '“tangent”'],
-    ['normal', /\bnormal\b/i, 'Gradient is −1 ÷ the derivative', 'The normal is perpendicular to the tangent: its gradient is −1 ÷ (the derivative there).', /normal-equation/, '“normal” to a curve'],
+    ['normal', /\bnormal\b/i, 'Gradient is −1 ÷ the derivative', 'For a finite nonzero tangent gradient, take its negative reciprocal. If the tangent is horizontal, the normal is vertical.', /normal-equation/, '“normal” to a curve'],
     ['perp-vectors', /perpendicular|right angle|orthogonal/i, 'The dot product is zero', 'Perpendicular vectors have a dot product of zero.', /perpendicular-test/, '“perpendicular” vectors'],
-    ['perp-lines', /perpendicular/i, 'The gradients multiply to −1', 'Perpendicular lines have gradients that multiply to −1; parallel lines share a gradient.', /parallel-perpendicular|parallel-or-perpendicular|bisector-gradient|bisector-equation/, '“perpendicular” lines'],
+    ['perp-lines', /perpendicular/i, 'The gradients multiply to −1', 'For lines with defined gradients, perpendicular gradients multiply to −1. A horizontal and a vertical line are also perpendicular.', /parallel-perpendicular|parallel-or-perpendicular|bisector-gradient|bisector-equation/, '“perpendicular” lines'],
     ['increasing', /increasing|decreasing/i, 'Look at the sign of the first derivative', 'Increasing where the derivative is positive, decreasing where it is negative.', /increasing-decreasing|sign-at-point/, '“increasing” or “decreasing”'],
     ['concave', /concave|inflexion|inflection/i, 'Use the second derivative', 'Concavity is the sign of the second derivative; it changes sign at a point of inflexion.', /concavity|points-of-inflexion/, '“concave” or “point of inflexion”'],
     ['expected-number', /expected number|expect/i, 'Number of trials × probability', 'Multiply how many times it is tried by the probability each time.', /expected-occurrences/, '“expected number”'],
-    ['fair', /\bfair\b/i, 'The expected gain is zero', 'Fair means the expected gain is zero: set E(X) equal to the cost of playing.', /fair-game/, 'a “fair” game'],
+    ['fair', /\bfair\b/i, 'The expected gain is zero', 'For a fair game, expected net gain is zero. If the random variable is the payout before the entry fee, set its expectation equal to the fee.', /fair-game/, 'a “fair” game'],
     ['depreciates', /depreciat|loses? [\d.]+\s?%|decreases? by [\d.]+\s?%/i, 'A multiplier below 1 each year', 'A fall by a percentage each year is a geometric sequence with ratio 1 − r.', /depreciation/, '“depreciates”'],
     ['compounded', /compounded (annually|yearly|half-yearly|quarterly|monthly|weekly|daily)/i, 'How many times a year interest is added', 'Annually is once a year, half-yearly 2, quarterly 4, monthly 12. That number is k in the formula, or C/Y on the Finance Solver.', /1\.4\./, '“compounded monthly”'],
     ['steady', /long[- ]term|steady[- ]state|long run/i, 'A state unchanged by the next step', 'The state that no longer changes when multiplied by the transition matrix.', /steady-state/, '“steady state” or “long term”'],
@@ -237,7 +240,7 @@
     ['bearing', /bearing/i, 'An angle clockwise from north', 'A bearing is measured clockwise from north. Draw the north line first.', /bearings/, '“bearing”'],
     ['elevation', /angle of (elevation|depression)/i, 'An angle measured from the horizontal', 'Both are measured from the horizontal: up for elevation, down for depression.', /elevation/, '“angle of elevation”'],
     ['inverse', /inverse/i, 'Swap x and y, then rearrange', 'Swap x and y, then rearrange for y. Its domain is the range of f.', /find-inverse|inverse-undo/, '“inverse”'],
-    ['enclosed', /enclosed|bounded by|shaded region|area of the region/i, 'A definite integral', 'An area is a definite integral; the limits are where the graphs or axes meet.', /area-between-curves|area-expression|area-positive|area-with-negative/, '“enclosed” or “bounded by”'],
+    ['enclosed', /enclosed|bounded by|shaded region|area of the region/i, 'A definite integral', 'Use the region’s boundaries for the limits. For area between curves, subtract the lower curve from the upper one and split where their order changes.', /area-between-curves|area-expression|area-positive|area-with-negative/, '“enclosed” or “bounded by”'],
     ['arranged', /arrang|in a row|in a line|different orders?/i, 'Order matters: count arrangements', 'Order matters, so count arrangements (permutations).', /\.permutations|restricted-arrangements/, '“arranged” or “in a row”'],
     ['chosen', /chosen|selected|committee|choose/i, 'Order does not matter: count selections', 'Only who is picked matters, so count selections (combinations).', /\.combinations/, '“chosen” or “selected”'],
     ['initially', /initial(ly)?|at the start/i, 'Substitute t = 0', 'The starting value is what the model gives at t = 0.', /exp-model|exponential-model|find-parameters|5\.9\./, '“initially”'],
@@ -246,7 +249,7 @@
     // Command terms: these count wherever they are printed.
     ['hence-otherwise', /hence or otherwise/i, 'Use the earlier result, or another valid way', 'An earlier result is the intended route and usually the shortest, but any correct method earns the marks.', null, '“hence or otherwise”'],
     ['hence', /\bhence\b(?! or otherwise)/i, 'You must use a result already found', 'Use a result you have already found in this question, usually the part just before. A fresh method that ignores it can lose the marks, even with a right answer.', null, '“hence”'],
-    ['show-that', /show that|prove that/i, 'The answer is given: show every line', 'The result is printed, so the marks are for every line that leads to it. Do not start from the answer.', null, '“show that”'],
+    ['show-that', /show that|prove that/i, 'Prove the result from what you know', 'The printed result is your target, not a starting assumption. Begin with a definition, a given fact or a result proved earlier. Show the key steps that make the target follow.', null, '“show that”'],
     ['write-down', /write down/i, 'No working needed', 'Read it off, or take it straight from the calculator. It is worth few marks for a reason.', null, '“write down”'],
     ['exact', /\bexact\b/i, 'Keep the full value without rounding', 'Do not round. Keep fractions, surds, π, e or ln as they are. A decimal is fine only when it is the whole value (0.125 is exact; 0.333 is not).', null, '“exact”'],
     ['values', /value\(s\)|values of|possible values|all (the )?values/i, 'There may be more than one answer', 'The plural is a warning: look for every value that works, not just the first.', null, '“values of”'],
@@ -295,11 +298,325 @@
       says: twoSteps ? 'There are two steps between the given terms. Multiply by the same ratio once for each step.' : SIGNAL.get(spec.signal).says,
       options: shuffle(options, rand), correct: [spec.signal] };
   }
+  // Read against the actual printed parts. Keep the starting move and the later use separate;
+  // never store the numeric result or claim an unreviewed link to the preceding part.
+  const EXAM_READINGS = {
+    'aa-sl-2026-may-tz1-p1-q05': {
+      a: ['show-that', 'Which rewrite lets you compare the log terms directly?',
+        'Rewrite the base-25 log in base 5',
+        'A shared base lets you split the logarithm with the power and product laws. You can also start in exponential form and translate back.',
+        ['Change the base of only one term after splitting', 'When you change base, the factor applies to the whole logarithm.'],
+        ['Treat the log of a product as a product of logs', 'A log of a product splits into a sum of logs, not a product.']],
+      b: ['hence', 'Where can you use the result from part (a)?',
+        'Replace the base-25 log in this equation',
+        'Part (a) gives an equivalent base-5 expression. Use it where the base-25 log appears so you can combine terms with a common base.',
+        ['Set the two logs in part (a) equal to each other', 'The identity gives a sum; its individual terms are not being set equal.'],
+        ['Drop the logs while the right side is still a difference', 'First combine or rearrange the logs. You can compare arguments once each side is a single log of the same base.'], 'a'],
+    },
+    'aa-sl-2026-may-tz2-p1-q04': {
+      a: ['show-that', 'Which expression do you put inside the other?',
+        'Put the expression for g into f',
+        'In f(g(x)), g gives the input for f. Replace every x in f before you expand. The printed formula is there to check where you end up.',
+        ['Put the expression for f into g', 'That reverses the order and gives g(f(x)).'],
+        ['Multiply the two functions at the same x', 'Composition feeds one output into the other function. It is not multiplication.']],
+      b: ['hence', 'How can part (a) simplify the next equation?',
+        'Use the expansion and group the exponential terms',
+        'The printed expression from part (a) can be used even if you got stuck proving it. The square of the exponential and the exponential itself now behave like the terms of a quadratic. Any candidate for the exponential must be positive.',
+        ['Take logs of each term in the sum', 'A logarithm does not distribute over addition. Look for a common exponential first.'],
+        ['Substitute the target output for x', 'The given number is the target output, not the input. Set the expression equal to it.'], 'a'],
+    },
+    'aa-sl-2026-may-tz3-p1-q04': {
+      a: ['show-that', 'How can you get from logs to a relation between p and r?',
+        'Combine the logs and rewrite as a power',
+        'The logs use the same base. Use a log law to collect them, then use what a logarithm means to get a relation between p and r.',
+        ['Move the logs together by subtracting their arguments', 'A difference of logs is the log of a quotient, not of a difference.'],
+        ['Raise p and r to the power 3', 'The number in the log equation tells you the exponent of the base, not an exponent to apply to each variable.']],
+      b: ['hence', 'Which two pieces can you put together first?',
+        'Use the relation from part (a) and rewrite the other log as a power',
+        'Writing both relations without logs gives two expressions for the same variable. Equate them before trying to find either variable.',
+        ['Use the relation from part (a) by itself to find both variables', 'One relation does not determine both values here. The other equation still matters.'],
+        ['Replace the variable base of the second log with the base in part (a)', 'The second base is one of the unknowns. Keep it when you convert the equation.'], 'a'],
+    },
+    'aa-sl-2026-may-tz3-p2-q07': {
+      c: ['show-that', 'What lets you write the surface area using only x?',
+        'Use the fixed volume to write the height in terms of x',
+        'Write the volume as base area times height. Isolate the height, then use it in the sum of the three pairs of faces. The printed area expression is what your working should lead to.',
+        ['Solve the fixed-volume equation for x without using the height', 'The volume depends on both dimensions. Rearrange it to eliminate the height rather than expecting one value of x.'],
+        ['Set the area equal to the fixed volume', 'Area and volume measure different things. Use the fixed volume as a constraint, not as the surface area.']],
+      d: ['greatest', 'Which expression should you use to start the minimization?',
+        'Differentiate the surface area in x from part (c)',
+        'Part (c) turns this into a one-variable problem. Set the first derivative to zero to find a stationary candidate, then use the second derivative there to justify the minimum.',
+        ['Differentiate the fixed volume and set its derivative to zero', 'The volume stays fixed. It is the surface area that you are minimizing.'],
+        ['Set the second derivative to zero to find the minimum', 'A stationary point is found using the first derivative. The second derivative is used here to classify it.'], 'c'],
+    },
+    'aa-hl-2026-may-tz2-p1-q11': {
+      c: ['show-that', 'How could you get a quadratic approximation from the fractions?',
+        'Rewrite each denominator as a constant times 1 plus a multiple of x',
+        'The partial fractions from part (a) give two separate reciprocals. Put each into a form you can expand with exponent −1, then combine like powers up to the requested degree.',
+        ['Apply the finite binomial formula directly to the whole rational function', 'A reciprocal has exponent −1. Its series is not a finite polynomial; keep only the orders requested.'],
+        ['Expand the denominators and invert each coefficient separately', 'Inverting individual coefficients does not give the reciprocal of a sum.'], 'a'],
+      d: ['hence', 'How can the approximation from part (c) help with the integral?',
+        'Integrate the polynomial from part (c) term by term',
+        'Use the earlier polynomial on the same interval. Keep the signed integral separate from the positive area requested in the next subpart.',
+        ['Integrate the original function again and call it the approximation', 'That would give the exact integral, not the result of using the series.'],
+        ['Evaluate the polynomial only at the two endpoints and subtract', 'The endpoint subtraction uses an antiderivative, not the original polynomial.'], 'c'],
+    },
+    'ai-sl-2026-may-tz3-p2-q05': {
+      c: ['show-that', 'Which lengths let you find the cone’s vertical height?',
+        'Use the radius and slant height as sides of a right triangle',
+        'The slant height is the hypotenuse. Find the vertical height with Pythagoras and use the radius in terms of the angle so the volume depends on one input.',
+        ['Use the slant height as the vertical height in the volume formula', 'The slant follows the side of the cone. The height is perpendicular to the base.'],
+        ['Use the remaining arc as the cone’s vertical height', 'The remaining arc wraps around the base; it does not measure height.'], 'b'],
+      d: ['greatest', 'What should the calculator graph to find the best angle?',
+        'Graph the printed volume against the angle',
+        'Part (c) already gives the one-variable volume function. Find its highest point over the feasible angles. The input is the angle; the output is the volume.',
+        ['Graph the cone radius and find its highest point', 'The angle giving the largest radius need not give the largest volume: the height changes too.'],
+        ['Enter the printed volume as a constant', 'The expression changes with the angle. Graph it as a function rather than as one value.'], 'c'],
+    },
+    'ai-hl-2021-nov-tz0-p1-q17': {
+      a: ['show-that', 'For a horizontal slice, what gives the radius of the water?',
+        'Solve the curve equation for x in terms of the height y',
+        'The bowl is formed around the y-axis. The radius is the horizontal distance to that axis, so square x as a function of y and integrate the disk areas up to the water height.',
+        ['Use the height y as the disk radius', 'The height locates a slice. Its radius is measured sideways from the y-axis.'],
+        ['Use y as a function of x and integrate disks about the x-axis', 'The bowl is formed around the y-axis, so the disks are stacked vertically.']],
+      b: ['hence', 'What does “maximum capacity” tell you about the input?',
+        'Use the full bowl height in the printed volume formula',
+        'The bowl is full when the water reaches the top of the stated height range. Added slices have positive area, so capacity is the volume at that endpoint.',
+        ['Set the derivative of the volume to zero first', 'This volume grows as more slices are added. The maximum here is an endpoint, not a stationary point.'],
+        ['Use the bowl’s radius as the input to the volume formula', 'The input to the printed formula is the water height, not its radius.'], 'a'],
+    },
+    'aa-sl-2026-may-tz2-p1-q05': {
+      a: ['show-that', 'What rewrite lets you see what cancels?',
+        'Turn the sum of logs into the log of a product',
+        'Rewrite each argument as a fraction. In the product the denominator of one factor matches the numerator of the next. The endpoints survive; the middle factors cancel.',
+        ['Combine the logs by adding their arguments', 'Adding logarithms corresponds to multiplying, not adding, their arguments.'],
+        ['Try to cancel the fractions inside separate logarithms', 'The matching factors can cancel once they are in one product. They cannot cancel across an addition sign.']],
+      b: ['hence', 'What changes when the upper limit gets larger?',
+        'The last uncancelled factor changes; the same cancellation works',
+        'Part (a) shows a pattern, not just a value for one upper limit. Keep the same starting index and check which factor is left at the new upper end.',
+        ['Every term now needs to be evaluated separately', 'The intermediate factors still cancel in pairs; their number is not what matters.'],
+        ['Multiply the earlier sum by the number of additional terms', 'The summands differ. The useful feature is how adjacent factors cancel.'], 'a'],
+    },
+    'aa-hl-2026-may-tz3-p2-q12': {
+      b: ['show-that', 'What should you do with the given substitution first?',
+        'Differentiate the relation between the two unknown functions',
+        'Both unknowns depend on x. Differentiate using the chain rule, replace the original derivative using the given equation, then use the substitution to collect terms in the new unknown.',
+        ['Substitute only for y and leave the derivative unchanged', 'The equation must also express the derivative in the new variable. Differentiating the relation gives that link.'],
+        ['Treat the new unknown as a constant when differentiating', 'It depends on x just as the original unknown does.']],
+      c: ['hence', 'How do you use the transformed equation to start?',
+        'Solve the linear equation first, then return to the original variable',
+        'Use the equation printed in part (b), even if you did not finish its derivation. An integrating factor works. A further substitution to get a separable equation also works. Use the initial condition and convert back to the requested form.',
+        ['Use the original equation as a separable equation', 'Its terms mix x and y. The transformed equation is linear and gives a direct route.'],
+        ['Use the approximation from part (a) as the exact solution', 'The approximation is a numerical estimate at one input. It cannot supply an exact solution function.'], 'b'],
+    },
+    'ai-hl-2023-may-tz2-p1-q17': {
+      b: ['show-that', 'If the numerical method cannot start, what can you still do?',
+        'Separate the variables away from the initial point',
+        'Group terms by variable and integrate where the equation is defined. Use the initial value to fix the resulting relation and the stated range of y to select the square-root branch.',
+        ['Reject the initial value and choose a different one', 'The initial value still identifies the solution branch and constant; it cannot be replaced arbitrarily.'],
+        ['Start Euler’s method by treating an undefined gradient as zero', 'An undefined expression is not a zero slope. Use an algebraic route instead.']],
+      c: ['hence', 'How can you find the requested value without restarting Euler’s method?',
+        'Put the requested input into the explicit solution',
+        'The expression printed in part (b) gives y directly from x. Even if you could not derive it, use it here to evaluate the requested value.',
+        ['Substitute the input into the differential equation and report its slope', 'The differential equation describes a rate of change. This part asks for the value of y, not its gradient.'],
+        ['Choose a new starting point for Euler’s method', 'A different starting point is not needed: the printed solution can be evaluated directly.'], 'b'],
+    },
+    'ai-hl-2025-nov-tz0-p2-q07': {
+      c: ['show-that', 'What condition produces the characteristic equation?',
+        'Set the determinant of the shifted matrix equal to zero',
+        'An eigenvector is nonzero. After shifting by an eigenvalue times the identity, the matrix must send a nonzero vector to zero, so that matrix is singular.',
+        ['Set the determinant of the original matrix equal to zero', 'The eigenvalue enters through the shift. The determinant without the shift cannot give the characteristic equation.'],
+        ['Subtract the eigenvalue from every entry of the matrix', 'The shift is a multiple of the identity. Only its diagonal entries change.']],
+      d: ['values', 'How can you verify the eigenvector without solving for the eigenvalue?',
+        'Multiply both sides out and use part (c) to replace the squared term',
+        'The characteristic equation gives an equality the eigenvalue already satisfies. Use that equality to compare matching components; no decimal approximation or exact root is needed.',
+        ['Solve the characteristic equation and substitute a decimal root', 'The instruction asks for a symbolic check without finding the eigenvalue. Use the equation it obeys.'],
+        ['Compare the sum of the two vector components on each side', 'Equal sums do not show vectors are equal. Compare each component.'], 'c'],
+      f: ['show-that', 'What makes the high matrix power manageable?',
+        'Raise the diagonal entries to the power before multiplying in order',
+        'Use the diagonal matrix and change-of-basis matrices from part (e). Only the diagonal matrix carries the power. The requested sequence term is one component of the resulting column.',
+        ['Raise the entries of all three matrices to the power', 'The power is on the diagonal matrix. The other matrices change the basis and change it back.'],
+        ['Swap the two outside matrices to simplify the product', 'The order of matrix multiplication matters. Keep the order given.'], 'e'],
+      g: ['hence', 'How do the two earlier results give a formula in n alone?',
+        'Find the roots using part (c) and put both into the formula from part (f)',
+        'The characteristic equation gives the exact eigenvalues. The printed expression from part (f) is already a formula in those values and n, so substitute instead of repeating the matrix multiplication.',
+        ['Replace the eigenvalues with the first two sequence terms', 'The eigenvalues are roots of the characteristic equation, not terms of the sequence.'],
+        ['Use one eigenvalue and leave the other as an unknown', 'The printed formula includes both eigenvalues. Replace both to leave only n.'], 'f'],
+    },
+    'ai-sl-2025-may-tz1-p2-q05': {
+      a: ['hence', 'Which two results belong in the equation of the edge?',
+        'A point at the midpoint and the perpendicular gradient',
+        'The edge is part of the perpendicular bisector. Use the midpoint from (i) as the point and the gradient from (ii) as the slope in a line equation.',
+        ['The midpoint with the gradient between the two stations', 'That slope follows the segment, not the perpendicular bisector.'],
+        ['One station with the perpendicular gradient', 'A station is a site, not a point on the edge. The midpoint lies on the edge.']],
+      c: ['show-that', 'How can you check the distance from the reported location to station B?',
+        'Use the two coordinate differences between the location and B',
+        'Use horizontal and vertical differences in the distance formula. For the three-way tie, reason from the intersection of the perpendicular bisectors or check all three distances; matching two alone is not enough.',
+        ['Compare the reported location’s x-coordinate with the x-coordinate of B', 'Distance uses the differences in both directions.'],
+        ['Measure directly from the drawing and round to six significant figures', 'A reading from the drawing cannot justify that precision. Use the coordinates.']],
+      d: ['hence', 'How do you turn the area from (d)(i) into actual area?',
+        'Apply the length scale in both dimensions',
+        'The earlier result is the area in grid square units from (d)(i), not the distance in part (c). A scale for length must be squared when converting an area.',
+        ['Multiply the area once by the length scale', 'That converts only one dimension. Area has two dimensions.'],
+        ['Square the grid area and multiply by the length scale once', 'Square the conversion factor, not the area you already calculated.']],
+    },
+    'aa-sl-2024-may-tz1-p2-q09': {
+      b: ['show-that', 'How can the known area help you eliminate a term from the cosine rule?',
+        'Express the side product using the area formula',
+        'Both formulas use the two sides enclosing the known angle. The area formula gives their product. Replace that product in the cosine-rule expression for the fixed fence length.',
+        ['Use the fence length as a perpendicular height in the area formula', 'The diagram does not make the fence perpendicular to either adjacent side.'],
+        ['Use the sine rule to find a side without a known opposite pair', 'No known side–opposite angle pair is supplied for this small triangle. Use the included angle and the fixed area.']],
+      c: ['hence', 'What second relation can you pair with the result from part (b)?',
+        'The product of the two sides obtained from the fixed area',
+        'Part (b) gives the sum of their squares, not the individual sides. Use the fixed area for the product, solve the two relations and check which lengths fit the geometry.',
+        ['Assume the two sides are equal and split the sum of squares equally', 'Nothing says the two sides are equal. Using the fixed area supplies the missing relation.'],
+        ['Treat the sum of the squares as the square of the sum', 'Squaring the sum would also introduce twice the product. You still need that second relation.'], 'b'],
+    },
+    'aa-sl-2025-may-tz1-p1-q09': {
+      a: ['show-that', 'In the triangle, what does the side BC measure?',
+        'The diameter of the cylinder’s base',
+        'The triangle has the sphere diameter as its hypotenuse and the cylinder diameter adjacent to the marked angle. The height is opposite. Use these lengths when choosing each trig ratio.',
+        ['The cylinder radius, measured from its central axis to the rim', 'The named side spans both sides of the axis, so it is the full diameter.'],
+        ['The sphere diameter, from one contact point to the other', 'That is the slanted hypotenuse, not the width of the cylinder’s base.']],
+      b: ['hence-otherwise', 'How can the earlier lengths help you build the total surface area?',
+        'Substitute into the curved side area and both circular ends',
+        'Part (a) gives the radius and height in usable terms. Add the curved surface and the two ends before simplifying. “Or otherwise” allows another valid derivation.',
+        ['Substitute only into the curved side area', 'That omits the two circular ends. This asks for total surface area.'],
+        ['Substitute the sphere radius for the cylinder radius', 'They are different radii in the diagram. Use the cylinder’s actual dimensions.'], 'a'],
+      c: ['show-that', 'What would you substitute before working with the angle?',
+        'Put the expression from part (b) in for the cylinder area',
+        'Use the printed cylinder expression from part (b) in the new surface-area relationship. Simplify the resulting trig equation and keep only angles that fit the nonzero cylinder.',
+        ['Substitute the angle implied by the result you are asked to show', 'That assumes the target. Start with the area relationship instead.'],
+        ['Use the expression from part (b) for the area of the sphere', 'Part (b) describes the cylinder. The sphere needs its own area formula.'], 'b'],
+    },
+    'aa-sl-2025-may-tz2-p1-q06': {
+      a: ['show-that', 'What two lengths go into the distance from the origin?',
+        'The horizontal coordinate and the curve’s height at that coordinate',
+        'The graph point has coordinates x and f(x). Use these as the perpendicular components in the distance formula, then simplify the square of the height.',
+        ['Only the curve’s height, since the starting point is the origin', 'A graph point usually differs from the origin in both coordinates.'],
+        ['The coordinate and the slope of the graph there', 'A slope describes direction, not the second distance component.']],
+      b: ['hence', 'What can you minimize to avoid differentiating the outer square root?',
+        'The squared distance from part (a)',
+        'Distance is nonnegative, so squaring keeps the order of the distances. Use the printed expression to form the simpler objective, then check where the minimum actually occurs.',
+        ['The height of the point above the x-axis', 'A lower point can also be farther to the right and farther from the origin. Both components matter.'],
+        ['The slope of the curve at the point', 'The question minimizes distance, not slope. Use the distance expression as the objective.'], 'a'],
+    },
+    'aa-sl-2021-nov-tz0-p1-q04': {
+      a: [null, 'Which two routes contribute to the requested chance?',
+        'Red from box 1 and red from box 2, each weighted by the box choice',
+        'The box is selected first. A tree can show both routes to a red draw. Multiply along each route and add the two separate routes.',
+        ['Add the two red chances without using either box choice', 'The chance from a particular box assumes it was selected. Multiply by the chance of selecting that box before adding.'],
+        ['Use only the box with the higher chance of drawing red', 'Either box can be selected. Both routes contribute.']],
+      b: ['independent', 'What comparison would test whether knowing the box matters?',
+        'Compare the chance of red from box 1 with the overall chance of red',
+        'Use the overall chance from part (a). If being told box 1 changes that chance, the events are not independent. Comparing the joint chance with the product of the individual chances also works.',
+        ['Compare the chance of choosing box 1 with the chance of drawing red', 'These are probabilities of different events. Independence asks whether conditioning on one changes the chance of the other.'],
+        ['Check whether both boxes contain some red balls', 'That makes both routes possible but says nothing about whether the chances are the same.'], 'a'],
+    },
+    'aa-sl-2026-may-tz1-p1-q06': {
+      a: ['show-that', 'Which regions contribute to the probability of A?',
+        'The A-only region and the overlap, each included once',
+        'A includes everything inside its circle, regardless of whether B also happens. Add the two disjoint regions inside A.',
+        ['The A-only region, leaving out the overlap', 'An outcome in the overlap still belongs to A.'],
+        ['Both A’s and B’s full circles, counting the overlap just once', 'That is the union. It also includes the B-only region, which does not belong to A.']],
+      b: ['values', 'How can you make an equation for the unknown from these probabilities?',
+        'Equate the overlap to the product of the two whole-circle probabilities',
+        'Use the supplied expression for A from part (a). Build B by adding its disjoint regions, then use the independence condition. Check any candidate against the stated interval.',
+        ['Multiply the A-only and B-only regions and equate that to the overlap', 'Independence is a condition on the complete events, not on their exclusive regions.'],
+        ['Set the two whole-circle probabilities equal', 'Independent events need not be equally likely. The condition involves the overlap.'], 'a'],
+    },
+    'aa-sl-2023-may-tz2-p2-q09': {
+      b: ['show-that', 'How would you build the probability in this part?',
+        'Multiply the first red chance by the red chance from what remains',
+        'The first red draw removes one red ball. Update both the red count and the total before using the second chance. The printed probability is a check, not a starting assumption.',
+        ['Square the first red probability', 'That treats the counts as unchanged. Here the ball is not returned.'],
+        ['Reduce the total after the first red draw but keep the red count', 'The item taken out was red. Both counts must decrease.']],
+      c: [null, 'How can you use the result from part (b) for one more draw?',
+        'Extend the two-red path using the red chance after two reds',
+        'You can start with the two-red probability printed in (b), even if you did not prove it. Multiply it by the red chance based on the bag now missing two red balls.',
+        ['Multiply by the chance of red before any ball is drawn', 'The third draw starts from the bag left after two reds, not the original bag.'],
+        ['Multiply the two-red probability by itself', 'That does not extend the same path by one draw. It combines two separate two-red events.'], 'b'],
+      d: [null, 'Which single outcome can you rule out instead of listing all the wanted paths?',
+        'All of the first three draws are red',
+        'A path has no green exactly when all three draws are red. Use the result from part (c), subtracting it from the whole probability.',
+        ['All of the first three draws are green', 'That outcome satisfies the question. It is not the event excluded.'],
+        ['Exactly one of the first three draws is green', 'Exactly one is only one of several ways to get at least one.'], 'c'],
+      e: ['without-replacement', 'How should you combine the chances for the scoring outcomes?',
+        'Weight each possible score by the chance of first reaching green on its draw',
+        'For a scoring path, every earlier pick must be red. Update the bag within each game, then use the per-game expectation for repeated games because the balls are returned between games.',
+        ['Use the chance of green on each scoring draw without checking the earlier draws', 'An earlier green means that the later green is not the first one and does not earn that score.'],
+        ['Keep reducing the same bag across all games', 'The draws change the bag within one game, but the balls are returned before the next game.']],
+    },
+    'aa-sl-2021-may-tz2-p1-q06': {
+      '': [null, 'How could you use the given angle information before finding the area?',
+        'Relate the opposite side to the two sides beside the angle',
+        'The cosine rule links those sides directly using the cosine already given. Pythagoras is also possible after constructing a right triangle: extend BC beyond B and drop a perpendicular; the printed triangle is not itself right-angled.',
+        ['Apply Pythagoras directly to the triangle shown', 'The printed triangle has no right angle. Pythagoras first needs a right-triangle construction.'],
+        ['Use the cosine in place of the sine in the triangle area formula', 'The area formula needs the sine of the included angle. A given cosine cannot simply replace it.']],
+    },
+    'aa-sl-2021-nov-tz0-p1-q05': {
+      a: ['write-down', 'Where would you read the requested value?',
+        'The coefficient of x in the tangent equation',
+        'The derivative at the point is the tangent’s gradient. Here the gradient is already in the line equation. Write the value clearly in the answer space; no working or box is required for this instruction.',
+        ['The constant term in the tangent equation', 'That is the line’s y-intercept, not its gradient.'],
+        ['The x-coordinate where the tangent touches the curve', 'That tells you where to read the gradient, not what the gradient is.']],
+      b: [null, 'What changes in this part even though it also carries one mark?',
+        'Use the tangent equation at the point of contact to get the height',
+        'Now the question asks for the function value rather than the gradient. The curve and tangent have the same height at the contact point. A short substitution is enough to show how you got it.',
+        ['Read the coefficient of x again', 'The coefficient gives the gradient, which is what part (a) asked for.'],
+        ['Use the y-intercept as the curve’s height at the contact point', 'The intercept is the line’s height at x = 0, not at the given point.']],
+      c: [null, 'Which calculation tells you what to feed into the outer function?',
+        'Evaluate the inner function at the given input',
+        'Use the value from g as the input to f. Check if that lets you reuse the function value from part (b), instead of trying to find a formula for the entire curve.',
+        ['Evaluate only the outer function at the original input', 'That skips the inner function. The answer can happen to match here, but the method does not show why.'],
+        ['Feed the value of the outer function into the inner function', 'That is the opposite composition order. The definition of h tells you which goes first.'], 'b'],
+      d: ['hence', 'What will you need in order to write the new tangent equation?',
+        'The point from part (c) and the slope of the composite function',
+        'The previous part gives the height of the point. For the slope, use the chain rule: the derivative of f at the inner value times the derivative of g at the input. The derivative from part (a) is useful again.',
+        ['The point from part (c) and the original tangent slope unchanged', 'The original slope only supplies one factor. The inner function also changes the slope.'],
+        ['The derivative of the inner function alone', 'That omits the outer derivative and does not give the new tangent’s point.'], 'c'],
+    },
+  };
+  function examReading(q, part, signal) {
+    const card = q.origin === 'real' && EXAM_READINGS[q.id]?.[part.label];
+    return card && card[0] === signal ? card : null;
+  }
+  const EVIDENCE_READINGS = {
+    'show-that': [
+      'The result is printed. What should your first line use?',
+      'A given fact, definition or result already proved',
+      SIGNAL.get('show-that').says + ' If a later part needs this result, you can still use the printed result there even if you got stuck proving it.',
+      ['The printed result, treated as a fact to prove itself', 'Using the target as your only premise does not establish that it follows.'],
+      ['The same result copied without any reasoning', 'Repeating what you were asked to show does not explain why it follows.'],
+    ],
+    'without-replacement': [
+      'After one item is picked, what should the next calculation use?',
+      'The items that remain after that pick',
+      'The first pick removes one item. Update the total and the count of that kind before finding the next probabilities. On a tree, do this separately on each first branch.',
+      ['The original counts, even on the next pick', 'These counts would apply if the item had been put back.'],
+      ['A smaller total but the same count of every kind', 'The total drops because an item of a particular kind is gone. That count has to change too.'],
+    ],
+    'given-that': [
+      'Which outcomes count as the starting group?',
+      'Only the outcomes that satisfy the given condition',
+      'Treat the given condition as the new whole group. Within that group, look for outcomes that also satisfy the event you are asked about.',
+      ['Every outcome in the original group', 'That would not reflect the extra information supplied by the condition.'],
+      ['Only the outcomes that satisfy the event you are asked about', 'That reverses the roles of the event and the condition. Start with what you already know happened.'],
+    ],
+  };
+  function commandReading(q, part, spec, rand, card) {
+    const [prompt, right, says, a, b, earlier] = card ? card.slice(1) : EVIDENCE_READINGS[spec.signal];
+    const answerId = spec.signal ?? 'exam-reading-right';
+    const back = earlier && q.parts.find(p => p.label === earlier && p.index < part.index);
+    return { ...spec, reading: true, multi: false, reviewed: Boolean(card), prompt, says, back: back ? back.index : null,
+      options: shuffle([{ id: answerId, label: right }, { id: 'command-near-a', label: a[0], reason: a[1] },
+        { id: 'command-near-b', label: b[0], reason: b[1] }], rand), correct: [answerId] };
+  }
   function signalRivals(ctx, part, learned, own, found) {
     // "Hence" and "hence or otherwise" differ in one thing, whether another method is allowed, and
     // that is what a student has to read: each is always set against the other.
     const family = id => id.split('-')[0];
-    const not = new Set(found.map(f => f.id)), pool = SIGNALS.filter(c => !not.has(c.id) && c.means !== own.means);
+    const not = new Set(found.map(f => f.id)), pool = SIGNALS.filter(c => !not.has(c.id) && c.id !== 'write-down' && c.means !== own.means);
     if (!own.skills) {
       const twin = c => family(own.id) === 'hence' && family(c.id) === 'hence';
       return [pool.filter(twin), pool.filter(c => !c.skills && !twin(c))];
@@ -311,21 +628,24 @@
   }
   /* The signal steps of one question: up to two from the opening, then one for each part, a
      skill's signal before a command term, and no signal twice in a question. */
-  function signalSteps(ctx, q, parts, learned) {
+  function signalSteps(ctx, q, parts, learned, hideGenericProof) {
     const asked = new Set(), out = new Map();
     const take = (part, found, max, intro) => {
       const steps = [];
       for (const f of found) {
-        if (steps.length >= max || asked.has(f.id) || !SIGNAL.has(f.id)) continue;
+        const bespoke = !intro && examReading(q, part, f.id);
+        if (f.id === 'write-down' && !bespoke) continue;
+        if (hideGenericProof && f.id === 'show-that' && !bespoke) continue;
+        if (steps.length >= max || (!bespoke && asked.has(f.id)) || !SIGNAL.has(f.id)) continue;
         if (sequenceFrame(f.id) && found.some(other => other.id !== f.id && sequenceFrame(other.id))) continue;
-        if (!sequenceFrame(f.id) && signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
+        if (!bespoke && !EVIDENCE_READINGS[f.id] && !sequenceFrame(f.id) && signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
         asked.add(f.id); steps.push({ signal: f.id, quote: f.quote, intro });
       }
       return steps;
     };
     const bySkillFirst = list => list.filter(f => SIGNAL.has(f.id) && SIGNAL.get(f.id).skills).concat(list.filter(f => SIGNAL.has(f.id) && !SIGNAL.get(f.id).skills));
     const opening = parts[0] === q.parts[0] ? take(parts[0], bySkillFirst(q.introSignals || []).filter(f => SIGNAL.get(f.id).skills), 2, true) : [];
-    for (const p of parts) out.set(p.index, (p === parts[0] ? opening : []).concat(take(p, bySkillFirst(p.signals || []), 1, false)));
+    for (const p of parts) out.set(p.index, (p === parts[0] ? opening : []).concat(take(p, [...(p.signals || []).filter(f => examReading(q, p, f.id)), ...bySkillFirst(p.signals || [])], 1, false)));
     return out;
   }
 
@@ -346,14 +666,16 @@
   // learned: a Set of the course's syllabus codes. Every part must sit inside it.
   const inside = (q, learned) => q.parts.every(p => p.statements.every(s => learned.has(s.code)));
   const learnedTopics = (ctx, learned) => ctx.topics.filter(t => ctx.statements.some(s => String(s.topic) === t.id && learned.has(s.code)));
-  // source: 'real' (exam questions), 'generated' (Practice exercises) or 'both'.
+  // 'challenge' offers only authored level-five routes and only in the walk-through.
   // `known` holds the ids of statements the student no longer needs the easy steps for (Practice
   // rank at the recognition cap or above). A part wholly on known statements is not asked its topic
   // or statement, and quick-fire, which asks nothing else, does not serve such a question.
   // focus: 'big' keeps, in a dissection, only the exam questions that have a part worth BIG marks or more.
   const knows = (part, known) => Boolean(known && known.size) && part.statements.every(s => known.has(s.id));
   function eligible(ctx, learned, depth, source, known, focus) {
-    const from = source === 'generated' ? ctx.generated : source === 'both' ? ctx.questions.concat(ctx.generated) : ctx.questions;
+    const ordinary = ctx.generated.filter(q => !q.challenge);
+    const from = source === 'challenge' ? ctx.generated.filter(q => q.challenge && DEPTHS[depth - 1].adaptive)
+      : source === 'generated' ? ordinary : source === 'both' ? ctx.questions.concat(ordinary) : ctx.questions;
     const pool = from.filter(q => inside(q, learned) && (focus !== 'big' || depth < 3 || q.origin !== 'real' || q.parts.some(isBig)));
     if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1 && !knows(q.parts[0], known));
     if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1 && !knows(q.parts[0], known));
@@ -366,6 +688,7 @@
   // Why a pool is empty, in the student's words.
   function emptyReason(ctx, learned, depth, source, known, focus) {
     if (!learned.size) return 'Tick what you have learned so far in the list.';
+    if (source === 'challenge') return 'No Challenge reading route fits these topics yet. Tick more topics or switch sources.';
     if (depth <= 2 && known && known.size && eligible(ctx, learned, depth, source).length) return 'You already recognise everything ticked at this depth. Choose a deeper depth, or do the mathematics in Practice.';
     const what = source === 'generated' ? 'generated exercise' : source === 'both' ? 'question' : 'exam question';
     if (depth === 1 && learnedTopics(ctx, learned).length < 2) return 'Recognising the topic needs at least two topics ticked. Tick more, or choose a deeper recognition depth.';
@@ -401,7 +724,7 @@
     // What the wording says and, for a big part, the plan: asked in a full dissection and in the
     // walk-through, never in a one-kind focus.
     const extras = !DEPTHS[depth - 1].only && depth >= 3 && o.ctx && o.learned;
-    const signals = extras ? signalSteps(o.ctx, q, parts, o.learned) : new Map();
+    const signals = extras ? signalSteps(o.ctx, q, parts, o.learned, DEPTHS[depth - 1].adaptive) : new Map();
     const said = (p, intro) => (signals.get(p.index) || []).filter(x => Boolean(x.intro) === intro).map(x => ({ part: p.index, kind: 'signal', quick: false, ...x }));
     const planOf = p => (extras && planStep(o.ctx, p, o.learned) ? [{ part: p.index, kind: 'plan', quick: false }] : []);
     // The walk-through is clue, then first move: what the wording of the opening and of the part
@@ -422,9 +745,16 @@
       // A generated exercise with a reading route is read through its authored decisions (Notice,
       // Choose, Check) in place of the one skill step.
       if (q.route) return q.route.decisions.map((x, n) => ({ part: 0, kind: 'decision', n, quick: false }));
+      let showedProofTip = false;
       return parts.flatMap(p => {
-        const step = { part: p.index, kind: startable(p) ? 'rule' : 'skill', quick: false };
-        return [...said(p, true), ...said(p, false), step, ...planOf(p)];
+        const local = said(p, false);
+        if (examReading(q, p, null)) return [{ part: p.index, kind: 'exam-decision', quick: false }];
+        // The reviewed decision already uses the source; a preceding generic clue can give it away.
+        if (local.some(s => examReading(q, p, s.signal))) return local;
+        const proofTip = !showedProofTip && q.origin === 'real' && p.signals.some(f => f.id === 'show-that');
+        if (proofTip) showedProofTip = true;
+        const step = { part: p.index, kind: startable(p) ? 'rule' : 'skill', quick: false, ...(proofTip ? { proofTip } : {}) };
+        return [...said(p, true), ...local, step, ...planOf(p)];
       });
     }
     return parts.flatMap(p => {
@@ -454,6 +784,7 @@
   // Wrong options never include a tag the part carries, and come from what the student has learned.
   function build(ctx, q, spec, learned, rand, chosenRule) {
     const part = q.parts[spec.part];
+    if (spec.kind === 'exam-decision') return commandReading(q, part, spec, rand, examReading(q, part, null));
     const where = partName(part, q);
     const whole = q.parts.length > 1 ? 'the opening of this question' : where;
     if (spec.kind === 'topic') {
@@ -495,6 +826,8 @@
     }
     if (spec.kind === 'signal') {
       if (sequenceFrame(spec.signal)) return sequenceReading(q, spec, rand);
+      const card = !spec.intro && examReading(q, part, spec.signal);
+      if (card || EVIDENCE_READINGS[spec.signal]) return commandReading(q, part, spec, rand, card);
       const own = SIGNAL.get(spec.signal);
       const found = (spec.intro ? q.introSignals : part.signals) || [];
       const wrong = signalRivals(ctx, part, learned, own, found).flatMap(l => shuffle(l, rand)).slice(0, 2);

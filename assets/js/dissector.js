@@ -47,13 +47,13 @@
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (_) {}
   }
 
-  const SOURCES = [['both', 'Exam questions and generated exercises'], ['real', 'Real exam questions only'], ['generated', 'Generated exercises only']];
+  const SOURCES = [['both', 'Exam questions and generated exercises'], ['real', 'Real exam questions only'], ['generated', 'Generated exercises only'], ['challenge', 'Challenge exercises only']];
   const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', calc: saved.calc !== false, from: [1, 2, 3].includes(saved.from) ? saved.from : 1, focus: saved.focus === 'big' ? 'big' : 'all', depth: 1, learned: new Set(), closed: new Set(), filter: '',
     item: null, order: [], orderKey: '', tally: { right: 0, asked: 0, credit: 0 }, known: new Set(), rand: D.rng((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0) };
 
   function useCourse(id) {
     state.course = id;
-    state.ctx = D.prepare(DATA, id, window.QB_FIRST_MARKS);
+    state.ctx = D.prepare(DATA, id, window.QB_FIRST_MARKS, window.QB_RESPONSE_EVIDENCE);
     // The Calculator Skills library's own catalogue for this course.
     try { state.ctx.lessons = D.lessons(window.CalculatorGuideModel.courseRows(id)); } catch (_) { state.ctx.lessons = []; }
     const mine = saved.courses[id] || {};
@@ -112,8 +112,9 @@
     }, () => { state.engine = 'failed'; }).then(() => { if (state.course !== course) return; if (!state.item || state.item.finished) render(); else syncPanel(); });
   }
 
-  const pool = () => D.eligible(state.ctx, state.learned, state.depth, state.source, state.known, state.focus);
-  const depthInfo = () => D.DEPTHS[state.depth - 1];
+  const pool = () => D.eligible(state.ctx, state.learned, activeDepth(), state.source, state.known, state.focus);
+  const activeDepth = () => state.source === 'challenge' ? D.DEPTHS.find(d => d.adaptive).id : state.depth;
+  const depthInfo = () => D.DEPTHS[activeDepth() - 1];
 
   // Every eligible question comes up once before any comes up again.
   function draw() {
@@ -138,7 +139,7 @@
     }
     // A generated exercise in the walk-through is more often one with a reading route, where
     // there is more than one decision to make.
-    if (depthInfo().adaptive && byId.get(state.order[at]).origin === 'generated' && !byId.get(state.order[at]).route && state.rand() < 0.6) {
+    if (depthInfo().adaptive && byId.get(state.order[at])?.origin === 'generated' && !byId.get(state.order[at]).route && state.rand() < 0.6) {
       for (let i = state.order.length - 1; i >= 0; i--) if (byId.get(state.order[i]).route) { at = i; break; }
     }
     const [id] = state.order.splice(at, 1);
@@ -170,8 +171,8 @@
     if (!q) { state.item = null; render(); return; }
     // AI allows a calculator on every paper; in AA it depends on the paper, or on the exercise.
     const allowed = state.calc && (!state.ctx.course.papers.some(p => p.calculator === false) || (made ? made.calculator === true : q.calculator));
-    const specs = D.plan(q, state.depth, { ctx: state.ctx, learned: state.learned, allowed, from: state.from, known: state.known, focus: state.focus });
-    state.item = { q, made, chain, from: state.from, focus: state.focus, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, helped: false, results: [], credits: [], finished: false, chosenRule: null };
+    const specs = D.plan(q, activeDepth(), { ctx: state.ctx, learned: state.learned, allowed, from: state.from, known: state.known, focus: state.focus });
+    state.item = { q, made, chain, from: state.from, focus: state.focus, depth: activeDepth(), learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, helped: false, results: [], credits: [], finished: false, chosenRule: null };
     openStep();
     render();
     window.scrollTo({ top: 0 });
@@ -330,10 +331,12 @@
           part.first.reviewed ? null : h('span', { class: 'muted', text: ' Read from the markscheme by machine and not yet checked by a teacher; another correct start may also be credited.' })) : null];
     }
     // The words are quoted from the question's own text; what they mean is general exam knowledge.
-    if (step.kind === 'signal') {
+    if (step.kind === 'signal' || step.kind === 'exam-decision') {
       if (step.reading) {
         const wrong = !it.ok && step.options.find(o => o.id === picked);
+        const back = step.back != null ? it.q.parts[step.back] : null;
         return [h('p', { class: 'dx-fits', text: step.says }),
+          back?.anchor ? h('button', { class: 'link dx-back', type: 'button', text: `Show part (${back.label})`, onclick: () => showPart(back.index) }) : null,
           wrong?.reason ? h('p', { class: 'dx-whynot', text: wrong.reason }) : null];
       }
       const wrong = !it.ok && D.SIGNAL(picked);
@@ -342,7 +345,7 @@
       return [
       h('p', null, h('b', { text: `“${step.quote}” ` }), step.says),
       wrong && wrong.cue ? h('p', { class: 'dx-whynot' }, h('b', { text: `You chose “${wrong.means}”. ` }), `That is what ${wrong.cue} would tell you.`) : null,
-      back && back.label ? h('p', { class: 'dx-back' }, `The result is usually from the part just before, here part (${back.label}). Check which earlier result this part needs. `,
+      back && back.label ? h('p', { class: 'dx-back' }, `Check which earlier result this part needs. You can look back at the previous part. `,
         back.anchor ? h('button', { class: 'link', type: 'button', text: `Show part (${back.label})`, onclick: () => showPart(back.index) }) : null) : null,
       h('p', { class: 'muted', text: `Find the words in ${step.intro ? 'the opening of the question' : 'the part'}. The text was read from the image by machine, so check it against the page.` })];
     }
@@ -372,7 +375,7 @@
     return node;
   }
   // A generated exercise as Practice words it, with nothing to type and no solution.
-  function exercise(g, at) {
+  function exercise(g, at, revealThrough = false) {
     const table = g.table ? h('div', { class: 'dx-table-wrap' }, h('table', { class: 'dx-table' },
       g.table.head ? h('thead', null, h('tr', null, g.table.head.map(c => mx(c, 'th')))) : null,
       h('tbody', null, g.table.rows.map(r => h('tr', null, r.map((c, i) => mx(c, i ? 'td' : 'th'))))))) : null;
@@ -382,9 +385,10 @@
       try { graph.innerHTML = window.QBEngine.graph.toSVG(g.graph, g.graph.compact === true ? { width: 320, height: 240 } : { width: 420, height: 320 }); } catch (_) { graph = null; }
     }
     const lettered = g.parts.length > 1;
+    const shown = revealThrough && at ? g.parts.slice(0, g.parts.findIndex(p => p.label === at) + 1) : g.parts;
     return h('div', { class: 'dx-exercise' },
       g.stem ? Object.assign(mx(g.stem, 'div'), { className: 'stem' + (at === 'stem' ? ' dx-ex-on' : '') }) : null, table, graph,
-      g.parts.map(p => h('div', { class: 'dx-ex-part' + (at === p.label ? ' dx-ex-on' : '') }, lettered ? h('b', { text: `(${p.label})` }) : null, mx(p.prompt, 'span'), h('span', { class: 'mono dx-ex-marks', text: `[${p.marks}]` }))));
+      shown.map(p => h('div', { class: 'dx-ex-part' + (at === p.label ? ' dx-ex-on' : '') }, lettered ? h('b', { text: `(${p.label})` }) : null, mx(p.prompt, 'span'), h('span', { class: 'mono dx-ex-marks', text: `[${p.marks}]` }))));
   }
 
   // Where each part really starts on a page. The archive anchors a part at the line that carries its
@@ -456,10 +460,30 @@
   }
 
   // ── the step card ────────────────────────────────────────────────────────
+  const RESPONSE_TYPES = {
+    read: 'Read a value', evaluate: 'Evaluate', model: 'Set up a model',
+    establish: 'Show a result', construct: 'Build the requested result', justify: 'Give a reason',
+  };
+  const MARK_TYPES = { M: 'Method', A: 'Answer or accuracy', R: 'Reasoning' };
+  function responseEvidence(row) {
+    const list = entries => h('ul', { class: 'dx-answer-list' }, entries.map(([code, count, text, visibility]) =>
+      h('li', null, h('b', { text: `${MARK_TYPES[code]} · ${plural(count, 'mark')}: ` }), text,
+        visibility === 'implied' ? h('span', { class: 'muted', text: ' (This may be implied by other working.)' }) : null)));
+    const routes = row.routes ? [
+      h('p', { class: 'dx-answer-write', text: 'These are alternatives. You only need one valid method.' }),
+      ...row.routes.map(route => h('details', { class: 'dx-answer-route' },
+        h('summary', { text: route.title }), list(route.evidence))),
+    ] : list(row.evidence);
+    return h('details', { class: 'dx-help dx-answer-evidence' },
+      h('summary', { text: 'What earns the marks?' }),
+      h('p', { class: 'dx-answer-write' }, h('b', { text: RESPONSE_TYPES[row.demand] + ': ' }), row.write),
+      routes);
+  }
   function stepCard(it) {
     const step = it.step, part = it.q.parts[step.part];
+    const earlier = step.back != null ? it.q.parts[step.back] : null;
     const dissect = D.DEPTHS[it.depth - 1].mode === 'dissect';
-    const here = step.kind === 'decision' ? `${STAGES[step.stage]} · ${step.at === 'stem' ? 'the opening' : `part (${step.at})`} · step ${it.i + 1} of ${it.specs.length}` : `${dissect && step.kind !== 'topic' ? (part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question') + ' · ' + (D.isBig(part) ? `${part.marks} marks · ` : '') : ''}step ${it.i + 1} of ${it.specs.length}`;
+    const here = step.kind === 'decision' ? `${STAGES[step.stage]} · ${step.at === 'stem' ? 'the opening' : `part (${step.at})`} · step ${it.i + 1} of ${it.specs.length}` : `${dissect && step.kind !== 'topic' ? (part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question') + ' · ' + (!it.made && part.marks > 0 ? `${plural(part.marks, 'mark')} · ` : '') : ''}step ${it.i + 1} of ${it.specs.length}`;
     const options = step.options.map((o, i) => {
       const on = it.picked.has(o.id), right = step.correct.includes(o.id);
       const cls = ['opt', 'dx-opt', on && 'sel', it.answered && right && 'dx-right', it.answered && on && !right && 'dx-wrong'].filter(Boolean).join(' ');
@@ -484,6 +508,11 @@
       h('div', { class: 'cap dx-where', text: here }),
       it.made || !part.anchor ? null : h('button', { class: 'link dx-toq', type: 'button', text: '↑ Back to the question', onclick: () => showPart(step.part) }),
       h('h2', { class: 'dx-prompt', tabindex: '-1', text: step.prompt }),
+      !it.answered && earlier?.anchor ? h('button', { class: 'link dx-back', type: 'button', text: `Show part (${earlier.label})`, onclick: () => showPart(earlier.index) }) : null,
+      step.proofTip && !it.answered ? h('details', { class: 'dx-help dx-proof-tip' },
+        h('summary', { text: 'What does “show that” mean?' }),
+        h('p', { text: 'The result is a target, not a premise. Start from what is given. If you work backwards, check that each step is reversible or write the reasoning forward.' }),
+        h('p', { text: 'If a later part needs the printed result, use it there even if you could not prove it.' })) : null,
       it.thought ? h('div', { class: 'opts dx-opts' }, options)
         : h('div', { class: 'dx-think' }, h('p', { class: 'muted', text: 'Look at the marked part of the exercise and decide on your own answer first.' }),
           h('button', { class: 'btn dx-show', type: 'button', text: 'I have an answer · show the choices', onclick: think })),
@@ -493,8 +522,9 @@
       step.multi && !it.answered ? h('button', { class: 'btn dx-check', type: 'button', disabled: it.picked.size === 0, text: 'Check', onclick: answer }) : null,
       it.answered ? h('div', { class: 'dx-feedback' },
         h('p', { class: `verdict ${it.ok ? 'ok' : 'no'}`, text: it.ok ? (it.helped ? 'Yes, with help.' : 'Yes.') : step.multi ? 'Not quite. This part is tagged:' : step.kind === 'calc' ? 'Not this time.'
-          : step.kind === 'rule' && part.first && !part.first.reviewed ? 'Not the start we have for this part. We have:' : step.kind === 'decision' ? 'Not this time.' : 'Not this time. It is:' }),
+          : step.kind === 'rule' && part.first && !part.first.reviewed ? 'Not the start we have for this part. We have:' : (step.kind === 'decision' || step.kind === 'exam-decision') ? 'Not this time.' : 'Not this time. It is:' }),
         reveal(step, part),
+        !it.made && D.DEPTHS[it.depth - 1].adaptive && step.reviewed && part.response ? responseEvidence(part.response) : null,
         h('div', { class: 'dx-after' },
           h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'See the dissection' : 'Next question', onclick: advance }))) : null);
   }
@@ -590,15 +620,17 @@
         g.count.textContent = `${n}/${g.rows.length}`;
       }
       count.textContent = `${state.learned.size} of ${ctx.statements.length}`;
-      about.textContent = depthInfo().about;
+      depth.value = activeDepth();
+      depth.disabled = state.source === 'challenge';
+      about.textContent = state.source === 'challenge' ? 'Read a multi-part Challenge and choose how to start. No calculations needed.' : depthInfo().about;
       const last = Math.min(state.depth, 3), start = Math.min(state.from, last);
       from.replaceChildren(...D.DEPTHS.slice(0, last).map(d => h('option', { value: d.id, text: d.name, selected: d.id === start })));
       fromRow.hidden = last < 2 || Boolean(depthInfo().adaptive || depthInfo().only);
-      focusRow.hidden = state.depth < 3;
+      focusRow.hidden = state.depth < 3 || state.source === 'challenge';
       const list = pool(), real = list.filter(q => q.origin === 'real').length, made = list.length - real;
       const waiting = state.source !== 'real' && state.engine === 'loading', failed = state.source !== 'real' && state.engine === 'failed';
-      const counts = [real && plural(real, 'exam question'), made && plural(made, 'kind') + ' of generated exercise'].filter(Boolean).join(' and ');
-      poolLine.textContent = (list.length ? `${counts} fit this.` : waiting ? '' : D.emptyReason(ctx, state.learned, state.depth, state.source, state.known, state.focus))
+      const counts = [real && plural(real, 'exam question'), made && (state.source === 'challenge' ? plural(made, 'Challenge reading route') : plural(made, 'kind') + ' of generated exercise')].filter(Boolean).join(' and ');
+      poolLine.textContent = (list.length ? `${counts} fit this.` : waiting ? '' : D.emptyReason(ctx, state.learned, activeDepth(), state.source, state.known, state.focus))
         + (waiting ? ' Loading generated exercises…' : failed ? ' Generated exercises could not be loaded.' : '');
       poolLine.classList.toggle('dx-pool-empty', !list.length && !waiting);
     }
@@ -675,13 +707,13 @@
           h('span', null, 'A triangle with two sides and the angle between them, and no right angle. SOH CAH TOA does not fit; the cosine rule does. Choosing that is the first move.')),
         h('p', { class: 'muted dx-depths' }, h('b', { text: info.name + '. ' }), info.about, ' Other ways to drill, and which topics are used, are under Settings.'),
         n ? h('button', { class: 'btn dx-start', type: 'button', text: info.mode === 'quick' ? `Start quick-fire · ${info.name.toLowerCase()}` : `Start a dissection · ${info.name.toLowerCase()}`, onclick: () => start() })
-          : h('p', { class: 'verdict info', text: state.source !== 'real' && state.engine === 'loading' ? 'Loading generated exercises…' : D.emptyReason(state.ctx, state.learned, state.depth, state.source, state.known, state.focus) }),
+          : h('p', { class: 'verdict info', text: state.source !== 'real' && state.engine === 'loading' ? 'Loading generated exercises…' : D.emptyReason(state.ctx, state.learned, activeDepth(), state.source, state.known, state.focus) }),
         prepExample)];
     } else {
       const current = it.finished ? null : it.step.part;
       body = [h('div', { class: 'dx-work' },
         it.made
-          ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made, !it.finished && it.step.kind === 'decision' ? it.step.at : null))
+          ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: it.q.challenge ? 'Generated exercise · Challenge (level 5)' : 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made, !it.finished && it.step.kind === 'decision' ? it.step.at : null, Boolean(it.q.route)))
           : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 ? current : null, !it.finished && it.step.kind === 'signal' && it.step.reading && it.step.intro)),
         h('div', { class: 'dx-card-col' }, it.finished ? summary(it) : stepCard(it),
           h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: () => start() })))];
@@ -696,7 +728,9 @@
     const openDrawer = () => { if (!phone.matches || drawer.open) return; drawer.append(side); drawer.showModal(); };
     drawer.addEventListener('cancel', e => { e.preventDefault(); closeDrawer(); });
     updateStatus = () => {
-      const stale = it && !it.finished && (it.depth !== state.depth || it.from !== state.from || it.focus !== state.focus || (state.source !== 'both' && it.q.origin !== state.source) || it.learned.size !== state.learned.size || [...it.learned].some(c => !state.learned.has(c)));
+      const sourceFits = it && (it.q.challenge ? state.source === 'challenge'
+        : state.source === 'both' || it.q.origin === state.source);
+      const stale = it && !it.finished && (it.depth !== activeDepth() || it.from !== state.from || it.focus !== state.focus || !sourceFits || it.learned.size !== state.learned.size || [...it.learned].some(c => !state.learned.has(c)));
       pending.textContent = stale ? 'Settings updated. They apply to the next question.' : '';
       pending.hidden = !stale;
     };
