@@ -2133,25 +2133,23 @@
     {
      "label": "a",
      "syllabus": [
-      "5.4",
-      "5.1"
+      "5.4"
      ],
      "skill": "Read f'(4) as the gradient of the given tangent",
      "review": "agreed",
      "sub": [
-      "SL5.4.read-from-tangent",
-      "SL5.1.interpret-derivative"
+      "SL5.4.tangent-gradient"
      ]
     },
     {
      "label": "b",
      "syllabus": [
-      "5.4"
+      "2.2"
      ],
-     "skill": "Find f(4) from the tangent line equation",
+     "skill": "Evaluate the line equation at the point of contact to get the function value",
      "review": "agreed",
      "sub": [
-      "SL5.4.read-from-tangent"
+      "SL2.2.evaluate-notation"
      ]
     },
     {

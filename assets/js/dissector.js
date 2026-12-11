@@ -464,7 +464,7 @@
     const step = it.step, part = it.q.parts[step.part];
     const earlier = step.back != null ? it.q.parts[step.back] : null;
     const dissect = D.DEPTHS[it.depth - 1].mode === 'dissect';
-    const here = step.kind === 'decision' ? `${STAGES[step.stage]} · ${step.at === 'stem' ? 'the opening' : `part (${step.at})`} · step ${it.i + 1} of ${it.specs.length}` : `${dissect && step.kind !== 'topic' ? (part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question') + ' · ' + (D.isBig(part) ? `${part.marks} marks · ` : '') : ''}step ${it.i + 1} of ${it.specs.length}`;
+    const here = step.kind === 'decision' ? `${STAGES[step.stage]} · ${step.at === 'stem' ? 'the opening' : `part (${step.at})`} · step ${it.i + 1} of ${it.specs.length}` : `${dissect && step.kind !== 'topic' ? (part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question') + ' · ' + (!it.made && part.marks > 0 ? `${plural(part.marks, 'mark')} · ` : '') : ''}step ${it.i + 1} of ${it.specs.length}`;
     const options = step.options.map((o, i) => {
       const on = it.picked.has(o.id), right = step.correct.includes(o.id);
       const cls = ['opt', 'dx-opt', on && 'sel', it.answered && right && 'dx-right', it.answered && on && !right && 'dx-wrong'].filter(Boolean).join(' ');

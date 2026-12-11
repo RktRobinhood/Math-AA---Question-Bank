@@ -705,3 +705,37 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
   assert.ok(oriented > 200 && reviewed > 12, `proof tips: ${oriented}; reviewed proofs: ${reviewed}`);
   console.log(`Question Dissector: ${oriented} optional proof tips and ${reviewed} item-specific proof decisions across course appearances.`);
 }
+
+// Same marks, different mathematical actions: direct reading versus brief substitution.
+{
+  let uses = 0;
+  for (const id of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const ctx = D.prepare(DATA, id, FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    for (const q of D.eligible(ctx, learned, 5, 'real')) for (const depth of [3, 5]) {
+      for (const s of D.plan(q, depth, { ctx, learned }).filter(s => s.kind === 'signal')) {
+        const card = D.build(ctx, q, s, learned, D.rng(9));
+        if (s.signal === 'write-down') { assert.ok(card.reviewed, q.id); uses++; }
+        else assert.ok(!card.options.some(o => o.id === 'write-down'), q.id + ': no unrelated command-word foil');
+      }
+    }
+  }
+  assert.ok(uses > 0);
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST), learned = new Set(ctx.statements.map(s => s.code));
+  const q = ctx.questions.find(q => q.id === 'aa-sl-2021-nov-tz0-p1-q05');
+  const cards = D.plan(q, 5, { ctx, learned }).map(s => D.build(ctx, q, s, learned, D.rng(61)));
+  assert.deepEqual(cards.map(s => s.part), [0, 1, 2, 3], 'no earlier tangent clue gives away the first reviewed step');
+  assert.deepEqual(q.parts.map(p => p.marks), [1, 1, 2, 3]);
+  for (const course of ['aa-sl', 'aa-hl']) {
+    const shared = D.prepare(DATA, course, FIRST).questions.find(item => item.id === q.id);
+    assert.deepEqual(shared.parts[0].skills.map(s => s.id), ['SL5.4.tangent-gradient']);
+    assert.deepEqual(shared.parts[1].skills.map(s => s.id), ['SL2.2.evaluate-notation']);
+    assert.deepEqual(shared.parts[2].skills.map(s => s.id), ['SL2.5.composite-value']);
+    assert.ok(shared.parts[3].skills.some(s => s.id === 'SL5.6.chain-rule'));
+    assert.ok(shared.parts[3].skills.some(s => s.id === 'SL5.4.tangent-equation'));
+  }
+  assert.ok(cards.every(s => s.reviewed));
+  assert.match(cards[0].says, /no working or box/);
+  assert.match(cards[1].says, /short substitution/);
+  assert.equal(cards[3].back, 2);
+  console.log('Question Dissector: removed generic Write down questions; source-checked the reported four-part item.');
+}

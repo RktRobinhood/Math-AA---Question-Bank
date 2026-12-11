@@ -552,6 +552,28 @@
         ['Apply Pythagoras directly to the triangle shown', 'The printed triangle has no right angle. Pythagoras first needs a right-triangle construction.'],
         ['Use the cosine in place of the sine in the triangle area formula', 'The area formula needs the sine of the included angle. A given cosine cannot simply replace it.']],
     },
+    'aa-sl-2021-nov-tz0-p1-q05': {
+      a: ['write-down', 'Where would you read the requested value?',
+        'The coefficient of x in the tangent equation',
+        'The derivative at the point is the tangent’s gradient. Here the gradient is already in the line equation. Write the value clearly in the answer space; no working or box is required for this instruction.',
+        ['The constant term in the tangent equation', 'That is the line’s y-intercept, not its gradient.'],
+        ['The x-coordinate where the tangent touches the curve', 'That tells you where to read the gradient, not what the gradient is.']],
+      b: [null, 'What changes in this part even though it also carries one mark?',
+        'Use the tangent equation at the point of contact to get the height',
+        'Now the question asks for the function value rather than the gradient. The curve and tangent have the same height at the contact point. A short substitution is enough to show how you got it.',
+        ['Read the coefficient of x again', 'The coefficient gives the gradient, which is what part (a) asked for.'],
+        ['Use the y-intercept as the curve’s height at the contact point', 'The intercept is the line’s height at x = 0, not at the given point.']],
+      c: [null, 'Which calculation tells you what to feed into the outer function?',
+        'Evaluate the inner function at the given input',
+        'Use the value from g as the input to f. Check if that lets you reuse the function value from part (b), instead of trying to find a formula for the entire curve.',
+        ['Evaluate only the outer function at the original input', 'That skips the inner function. The answer can happen to match here, but the method does not show why.'],
+        ['Feed the value of the outer function into the inner function', 'That is the opposite composition order. The definition of h tells you which goes first.'], 'b'],
+      d: ['hence', 'What will you need in order to write the new tangent equation?',
+        'The point from part (c) and the slope of the composite function',
+        'The previous part gives the height of the point. For the slope, use the chain rule: the derivative of f at the inner value times the derivative of g at the input. The derivative from part (a) is useful again.',
+        ['The point from part (c) and the original tangent slope unchanged', 'The original slope only supplies one factor. The inner function also changes the slope.'],
+        ['The derivative of the inner function alone', 'That omits the outer derivative and does not give the new tangent’s point.'], 'c'],
+    },
   };
   function examReading(q, part, signal) {
     const card = q.origin === 'real' && EXAM_READINGS[q.id]?.[part.label];
@@ -592,7 +614,7 @@
     // "Hence" and "hence or otherwise" differ in one thing, whether another method is allowed, and
     // that is what a student has to read: each is always set against the other.
     const family = id => id.split('-')[0];
-    const not = new Set(found.map(f => f.id)), pool = SIGNALS.filter(c => !not.has(c.id) && c.means !== own.means);
+    const not = new Set(found.map(f => f.id)), pool = SIGNALS.filter(c => !not.has(c.id) && c.id !== 'write-down' && c.means !== own.means);
     if (!own.skills) {
       const twin = c => family(own.id) === 'hence' && family(c.id) === 'hence';
       return [pool.filter(twin), pool.filter(c => !c.skills && !twin(c))];
@@ -610,6 +632,7 @@
       const steps = [];
       for (const f of found) {
         const bespoke = !intro && examReading(q, part, f.id);
+        if (f.id === 'write-down' && !bespoke) continue;
         if (hideGenericProof && f.id === 'show-that' && !bespoke) continue;
         if (steps.length >= max || (!bespoke && asked.has(f.id)) || !SIGNAL.has(f.id)) continue;
         if (sequenceFrame(f.id) && found.some(other => other.id !== f.id && sequenceFrame(other.id))) continue;
@@ -724,7 +747,8 @@
       return parts.flatMap(p => {
         const local = said(p, false);
         if (examReading(q, p, null)) return [{ part: p.index, kind: 'exam-decision', quick: false }];
-        if (local.some(s => examReading(q, p, s.signal))) return [...said(p, true), ...local];
+        // The reviewed decision already uses the source; a preceding generic clue can give it away.
+        if (local.some(s => examReading(q, p, s.signal))) return local;
         const proofTip = !showedProofTip && q.origin === 'real' && p.signals.some(f => f.id === 'show-that');
         if (proofTip) showedProofTip = true;
         const step = { part: p.index, kind: startable(p) ? 'rule' : 'skill', quick: false, ...(proofTip ? { proofTip } : {}) };

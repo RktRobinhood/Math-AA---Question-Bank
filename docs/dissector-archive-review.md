@@ -60,3 +60,11 @@ The script samples three fixed seeds when choices can vary and flags source word
 The recommended walk-through can show a reviewed decision about a representation even when no command term was extracted from the paper. These replace generic choices at that part only and do not award syllabus-tag credit.
 
 In the recommended walk-through, an unreviewed generic “Show that” definition is optional orientation rather than a scored question. It appears at most once per question, next to an actual first-move decision, and explains how to continue from a printed result. Reviewed proof decisions still ask the student to choose a mathematical action. Legacy recognition depths retain their command-term practice.
+
+## Marks and command terms
+
+Do not ask students to define “Write down” as a multiple-choice exercise. A command-term card should change what they actually write, or distinguish a plausible incorrect approach. In the reported AA SL November 2021 P1 Q5, both (a) and (b) carry one mark: (a) reads the tangent gradient directly; (b) needs a substitution to find the height. The third part uses the inner function before the outer one; the final part needs the earlier point and a slope from the chain rule. Review the mark allocation alongside the command and mathematical demand, not as a rule that one mark always means “no working.” Boxing is not part of the command; write the requested answer clearly in the answer space.
+
+Primary reference: IB Mathematics [Analysis and approaches glossary](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-guide-en.pdf#page=96) and [Applications and interpretation glossary](https://ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=97).
+
+The AA SL/HL shared archive tags now distinguish the gradient in (a), substitution and function notation in (b), composition in (c), and chain rule plus tangent construction in (d). Tag the operation that earns the method marks, not every idea mentioned in the setup. The tangent still explains why the height can be read from its line; it is not the operation assessed in (b).
