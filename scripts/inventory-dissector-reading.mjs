@@ -12,12 +12,47 @@ const rawFirst = JSON.parse(readFileSync(new URL('../data/dissector-first-marks.
 const first = Object.fromEntries(Object.entries(rawFirst).map(([id, parts]) => [id, Object.fromEntries(
   Object.entries(parts).map(([label, row]) => [label, [row.first, row.rules, row.or || [], row.reviewed ? 1 : 0]]))]));
 const papers = new Map(), examined = new Set();
-const tok = s => String(s ?? '').toLowerCase().match(/[a-z][a-z-]+/g) || [];
+const words = s => String(s ?? '').normalize('NFKC').toLowerCase().match(/[a-z][a-z-]+/g) || [];
 const phrases = s => {
-  const tokens = tok(s);
+  const tokens = words(s);
+  // A short complete label can be a giveaway even though it has no three-word span.
+  if (tokens.length === 2) return new Set([tokens.join(' ')]);
   return new Set(tokens.slice(2).map((w, j) => [tokens[j], tokens[j + 1], w].join(' ')));
 };
-const see = (s, body) => [...phrases(s)].some(p => body.has(p));
+const contains = (haystack, phrase) => haystack.includes(' ' + phrase + ' ');
+const wordIndex = s => ' ' + words(s).join(' ') + ' ';
+function symbols(s) {
+  const normalized = String(s ?? '').replace(/[−–]/g, '-').replace(/[×·]/g, '*')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => '^' + '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))
+    .replace(/\s*([=+*/^<>≤≥−-])\s*/g, '$1');
+  return new Set((normalized.match(/[A-Za-z0-9.(][A-Za-z0-9.()=+*/^<>≤≥-]{4,}/g) || [])
+    .filter(x => /[=<>≤≥]/.test(x) && /[0-9]/.test(x)));
+}
+function flags(card, source, caches) {
+  const all = card.options.map(o => ({ right: card.correct.includes(o.id), words: wordIndex(o.label), phrases: phrases(o.label), math: symbols(o.label) }));
+  const common = (piece, kind) => all.some(o => !o.right && (kind === 'math' ? o.math.has(piece) : contains(o.words, piece)));
+  const right = all.filter(o => o.right);
+  const hits = (index, kind) => right.some(o => [...o[kind === 'math' ? 'math' : 'phrases']]
+    .some(piece => !common(piece, kind) && (kind === 'math' ? index.has(piece) : contains(index, piece))));
+  const found = [];
+  if (hits(caches?.words ?? wordIndex(source), 'words')) found.push('possible-source-echo');
+  if (hits(wordIndex(card.prompt), 'words')) found.push('possible-prompt-echo');
+  if (hits(caches?.math ?? symbols(source), 'math') || hits(symbols(card.prompt), 'math')) found.push('possible-symbolic-echo');
+  if (card.reading && !card.reviewed && card.signal === 'show-that') found.push('generic-proof-orientation');
+  return found;
+}
+if (process.argv.includes('--self-test')) {
+  const assert = (await import('node:assert/strict')).default;
+  const card = (prompt, right, ...wrong) => ({ prompt, options: [right, ...wrong].map((label, id) => ({ id, label })), correct: [0] });
+  assert.deepEqual(flags(card('Which approach fits?', 'geometric sequence', 'additive sequence'), 'This geometric sequence has terms.'), ['possible-source-echo']);
+  assert.ok(flags(card('Which line fits? This is a geometric sequence.', 'geometric sequence', 'additive sequence'), '').includes('possible-prompt-echo'));
+  assert.ok(flags(card('Which approach fits?', 'find a common multiplier', 'add a fixed amount'), 'find a common multiplier or add a fixed amount').includes('possible-source-echo'));
+  assert.deepEqual(flags(card('Think about the common ratio.', 'multiply by the common ratio once', 'multiply by the common ratio twice', 'add the common ratio twice'), ''), []);
+  assert.ok(flags(card('Which form?', '4x² + 9 = 0', '4x² + 3 = 0'), '4x^2+9=0').includes('possible-symbolic-echo'));
+  assert.ok(flags({ ...card('What do you use?', 'A given fact', 'Copy the result'), reading: true, signal: 'show-that' }, '').includes('generic-proof-orientation'));
+  console.log('Six reading-triage controls passed.');
+  process.exit(0);
+}
 for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
   const ctx = D.prepare(data, course, first);
   const scope = new Set(ctx.statements.map(s => s.code));
@@ -35,13 +70,15 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
       if (/\b(?:show|prove|verify)\s+that\b/i.test(line)) flag('proof');
       if (/\b(?:hence|using your|use your|using the result|use the result)\b/i.test(line)) flag('check-earlier-result');
       if (p.marks >= D.BIG) flag('multi-step-plan');
-      const ips = phrases((raw?.intro || '') + ' ' + line);
+      const source = (raw?.intro || '') + ' ' + line;
+      const caches = { words: wordIndex(source), math: symbols(source) };
       for (const spec of plan.filter(s => s.part === p.index)) {
-        const card = D.build(ctx, q, spec, scope, D.rng(811));
-        if (card.reviewed) row.reviewed = true;
-        const right = card.options.filter(o => card.correct.includes(o.id));
-        const wrong = card.options.filter(o => !card.correct.includes(o.id));
-        if (right.some(o => see(o.label, ips)) && !wrong.some(o => see(o.label, ips))) flag('possible-source-echo');
+        const seeds = ['skill', 'rule', 'plan', 'signal'].includes(spec.kind) ? [811, 17, 89] : [811];
+        for (const seed of seeds) {
+          const card = D.build(ctx, q, spec, scope, D.rng(seed));
+          if (card.reviewed) row.reviewed = true;
+          for (const finding of flags(card, source, caches)) flag(finding);
+        }
       }
     }
   }

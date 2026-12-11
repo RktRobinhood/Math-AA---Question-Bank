@@ -36,3 +36,14 @@ This batch checks 10 more parts against the printed questions. Other parts in th
 | AA SL May 2025 TZ2 P1 Q6 | a, b | Use both perpendicular coordinate components | Minimize the squared distance, not height or slope |
 
 The within-part handoffs in the Voronoi problem intentionally do not show a jump to the preceding lettered part.
+
+## Before marking an item reviewed
+
+1. Hide the printed question. Read the decision and choices as a cold student. If the correct choice stands out from repeated words, option length, or having the only credible method, rewrite it. A general command-term reminder can still be useful as an orientation tip; it is not evidence that the student understood this particular question.
+2. Restore the printed question and verify the actual clue. Each wrong option should follow from a plausible misreading or mathematical error. Keep shared terminology where it helps; the choices must differ in what students do with it.
+3. For a proof, check what the student may assume. Planning backwards is fine: an argument presented backwards needs reversible steps under the stated conditions, or it should be written forward. Simply assuming the target does not prove it. In a linked part, the result printed by the exam can be used without proving it again.
+4. Verify the decision, feedback and linked part in the actual student view. Keep the optional hint, a wrong choice and an independently correct method distinct.
+
+The script samples three fixed seeds when choices can vary and flags source wording, wording in the decision itself, and some symbolic matches separately. It also labels generic proof orientation separately. Use `--self-test` to check a few known false-positive and false-negative patterns. These are review queues for the current walk-through, not measures of teaching quality or evidence of complete coverage.
+
+**Original proof-to-use control for future routes.** For positive x, the target x + 1/x ≥ 2 follows from (x − 1)² ≥ 0. A student can start with the square, or start with the target and use only equivalent steps: multiply by the positive x, then factor the difference as a square. Do not mark the second approach as circular. A useful follow-up asks whether a value strictly below 2 can occur, whether or not the proof step was completed. Contrast with trying to prove √(x²) = x for arbitrary real x by squaring: the squared equality does not imply the original for negative x. This is a review fixture, not a live exercise.
