@@ -106,5 +106,49 @@
       "evidence": [["M", 1, "Use the complete height of the bowl in the supplied volume function."], ["A", 1, "Find the full capacity."]],
       "write": "Use the answer printed in the previous part with the full height. Do not start a new integral or search for a stationary point."
     }
+  },
+  "aa-hl-2026-may-tz3-p2-q12": {
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 4,
+      "demand": "establish",
+      "evidence": [["M", 1, "Differentiate the relation between the two unknown functions."], ["A", 1, "Give the correct derivative relation."], ["M", 1, "Use the original equation and the substitution to replace the old variable and derivative."], ["A", 1, "Simplify to the required differential equation."]],
+      "write": "Show the chain rule in the derivative relation first. Then show what you substituted and how the equation in the new variable follows. Copying that printed equation would not show the two methods."
+    }
+  },
+  "ai-hl-2025-nov-tz0-p2-q07": {
+    "c": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 2,
+      "demand": "establish",
+      "evidence": [["M", 1, "Set up a valid characteristic-equation method."], ["A", 1, "Show the determinant equation leading to the printed polynomial, or the equivalent trace-and-determinant route."]],
+      "write": "Show the shifted determinant, or use the trace and determinant of the original matrix with the characteristic-polynomial rule. Reach the printed polynomial rather than just copying it."
+    },
+    "d": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 2,
+      "demand": "establish",
+      "evidence": [["A", 1, "Give the correct components after multiplying the matrix by the proposed vector."], ["A", 1, "Use the characteristic equation to make the components agree with the eigenvector relation."]],
+      "write": "Show the component comparison in terms of the eigenvalue. The earlier polynomial gives the equality you need; finding a decimal eigenvalue does not meet the stated condition."
+    },
+    "f": {
+      "status": "source-checked",
+      "source": "markscheme-02.webp",
+      "marks": 4,
+      "demand": "establish",
+      "evidence": [["M", 1, "Begin multiplying the stated matrix product."], ["A", 1, "Obtain a correct first intermediate product."], ["A", 1, "Continue with a correct intermediate product."], ["A", 1, "Equate the correct result to the sequence column and identify the requested component."]],
+      "write": "You may group the multiplication from the left or the right, but do not change the order of the factors. Show useful intermediate products and link the final column to the sequence before extracting the requested term."
+    },
+    "g": {
+      "status": "source-checked",
+      "source": "markscheme-02.webp",
+      "marks": 3,
+      "demand": "construct",
+      "evidence": [["M", 1, "Use a suitable exact quadratic-solving method on the earlier characteristic equation."], ["A", 1, "Find the two exact eigenvalues."], ["A", 1, "Substitute both exact values into the sequence expression."]],
+      "write": "Use the printed results from the earlier parts. Keep the two roots exact and substitute them into the existing expression; there is no need to redo the matrix multiplication."
+    }
   }
 }
