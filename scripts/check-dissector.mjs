@@ -32,8 +32,10 @@ for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
       else {
         for (const p of q.parts) {
           const mine = plan.filter(s => s.part === p.index).map(s => s.kind).filter(k => k !== 'topic');
-          const want = [...(mine[0] === 'statement' ? ['statement'] : []), 'skill', ...(depth === 4 && D.startable(p) ? ['rule', 'match'] : [])];
-          assert.deepEqual(mine, want, `${q.id} ${p.label}: statement, then skill, then start-point`);
+          // A part with a start-point is asked its rule and why it fits, not its skill: the two name
+          // each other, so whichever came second would have been given away.
+          const want = [...(mine[0] === 'statement' ? ['statement'] : []), ...(depth === 4 && D.startable(p) ? ['rule', 'match'] : ['skill'])];
+          assert.deepEqual(mine, want, `${q.id} ${p.label}: statement, then the skill or the start-point`);
         }
         const asked = plan.filter(s => s.kind === 'statement').map(s => q.parts[s.part].statements.map(x => x.id).sort().join('|'));
         assert.equal(new Set(asked).size, asked.length, `${q.id}: a statement set is asked once`);
@@ -202,6 +204,37 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
   console.log(`Question Dissector: ${n} markscheme readings checked.`);
 }
 
+// What points to a skill: skills under one statement are told apart by the question, not the tag.
+{
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST);
+  assert.equal(ctx.skillHome.get('SL4.6.tree'), ctx.skillHome.get('SL4.6.venn'), 'tree and Venn share a syllabus statement');
+  assert.ok(D.clue('SL4.6.tree') && D.clue('SL4.6.venn') && D.clue('SL4.6.tree') !== D.clue('SL4.6.venn'), 'tree and Venn have different clues');
+  assert.equal(D.clue('SL3.2.cosine-rule-side'), D.START['cosine-side'].why, 'a skill with a start-point uses the rule\'s condition');
+  for (const id of known) { const c = D.clue(id); if (c) assert.ok(!/\d/.test(c), `${id}: a clue holds no value`); }
+  // Recognition credit goes only to what an answer showed, never to a tag that was not asked about.
+  const rand = D.rng(3), all = new Set(ctx.statements.map(s => s.code));
+  let two = 0;
+  for (const q of ctx.questions) for (const p of q.parts) {
+    for (const kind of ['statement', 'skill', ...(D.startable(p) ? ['rule'] : [])]) {
+      const step = D.build(ctx, q, { part: p.index, kind }, all, rand), got = D.shown(ctx, p, step);
+      assert.ok(got.every(st => p.statements.includes(st)), `${q.id} ${p.label} ${kind}: credit stays inside the part's statements`);
+      if (kind !== 'rule') assert.ok(got.length <= 1, `${q.id} ${p.label} ${kind}: one choice shows one statement`);
+      if (kind === 'statement') assert.deepEqual(got.map(st => st.id), step.correct);
+      if (kind === 'skill') assert.deepEqual(got, [ctx.skillHome.get(step.correct[0])].filter(st => p.statements.includes(st)));
+      if (p.statements.length > 1 && kind !== 'rule') two++;
+    }
+    for (const kind of ['signal', 'plan', 'topic']) assert.deepEqual(D.shown(ctx, p, { kind, correct: ['x'] }), [], `${kind}: shows no statement by itself`);
+  }
+  assert.ok(two > 50, `parts with two statements checked (${two})`);
+  // A reading is attributed to the markscheme only once a teacher has checked it.
+  assert.ok(ctx.questions.flatMap(q => q.parts).filter(p => p.first).every(p => p.first.reviewed === false), 'no reading is marked reviewed yet');
+  const [qid, parts] = Object.entries(FIRST).find(([id]) => ctx.questions.some(q => q.id === id)), label = Object.keys(parts)[0];
+  const checked = D.prepare(DATA, 'aa-sl', { ...FIRST, [qid]: { ...parts, [label]: [...parts[label].slice(0, 3), 1] } });
+  assert.equal(checked.questions.find(q => q.id === qid).parts.find(p => (p.label || '') === label).first.reviewed, true, 'a checked reading is marked reviewed');
+  const page = readFileSync(new URL('../assets/js/dissector.js', import.meta.url), 'utf8');
+  assert.ok(/part\.first\.reviewed \? 'This markscheme credits first: ' : 'One way to start: '/.test(page), 'the page attributes only a reviewed reading to the markscheme');
+}
+
 // ADR-0007: the page has no markscheme, calculator, Scratchpad, lesson or formula panel.
 for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissector-core.js']) {
   const src = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
@@ -256,7 +289,7 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
     const only = new Set(['3.2', '1.2']);
     assert.match(D.emptyReason(ctx, only, 2, 'real', known), /already recognise/, 'an emptied quick-fire pool says why');
   }
-  // The walk-through: one step per part, at the student's level.
+  // The walk-through: clue, then first move. One decision per part, and never a syllabus label.
   {
     const ctx = D.prepare(DATA, 'aa-sl', FIRST), all = new Set(ctx.statements.map(s => s.code));
     const everything = new Set(ctx.statements.map(s => s.id));
@@ -268,9 +301,15 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
       assert.ok(walk.findIndex(s => s.kind === 'plan') !== 0 && walk.filter(s => s.kind === 'plan').every(s => D.isBig(q.parts[s.part])), `${q.id}: the walk-through asks only big parts for the plan`);
       const fresh = core(walk), known = core(D.plan(q, 5, { ctx, learned: all, known: everything }));
       assert.deepEqual(fresh.map(s => s.part), q.parts.map(p => p.index), `${q.id}: one step per part, in order`);
-      assert.equal(fresh[0].kind, 'statement', `${q.id}: a new student is asked the statement first`);
-      assert.ok(fresh.every(s => s.kind === 'statement' || s.kind === 'skill'));
-      assert.deepEqual(known.map(s => s.kind), q.parts.map(p => D.startable(p) ? 'rule' : 'skill'), `${q.id}: once recognised, how the part starts`);
+      assert.ok(walk.every(s => s.kind !== 'topic' && s.kind !== 'statement' && s.kind !== 'match'), `${q.id}: the walk-through never asks for a topic or a syllabus statement`);
+      assert.deepEqual(fresh.map(s => s.kind), q.parts.map(p => D.startable(p) ? 'rule' : 'skill'), `${q.id}: the first move of each part`);
+      assert.deepEqual(known, fresh, `${q.id}: the walk-through is the same whatever the Practice rank`);
+      // The clue comes before the move: what a part's wording says is asked before its decision.
+      for (const p of q.parts) {
+        const mine = walk.filter(s => s.part === p.index).map(s => s.kind), at = mine.findIndex(k => k === 'rule' || k === 'skill');
+        assert.ok(mine.lastIndexOf('signal') < at, `${q.id} ${p.label}: the clue is asked before the first move`);
+        assert.ok(!mine.includes('plan') || mine.indexOf('plan') > at, `${q.id} ${p.label}: the plan comes after the first move, so it cannot give it away`);
+      }
       rules += known.filter(s => s.kind === 'rule').length;
       for (const spec of known) { const step = D.build(ctx, q, spec, all, D.rng(5)); assert.ok(step.options.length >= 2 && step.options.length <= 3); }
     }
@@ -377,6 +416,10 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
   let signals = 0, openings = 0;
   assert.equal(new Set(D.SIGNALS.map(c => c.id)).size, D.SIGNALS.length, 'signal ids are unique');
   for (const c of D.SIGNALS) assert.ok(c.means.length <= 46, `${c.id}: a signal's meaning is a chunk (${c.means.length})`);
+  for (const c of D.SIGNALS) assert.ok(c.cue && c.cue.includes('“'), `${c.id}: the wording it goes with, for explaining a wrong choice`);
+  // "Exact" is about not rounding. A decimal that is the whole value is exact, so nothing says a decimal loses the mark.
+  { const exact = D.SIGNALS.find(c => c.id === 'exact'); assert.ok(/round/i.test(exact.means) && !/no decimals/i.test(exact.means) && !/decimal loses/i.test(exact.says), 'exact: do not round, not "no decimals"'); }
+  assert.deepEqual(D.findSignals('Hence or otherwise, solve the equation.', []).map(f => f.id), ['hence-otherwise'], '"hence or otherwise" is not also read as "hence"');
   assert.deepEqual(D.findSignals('Find the probability, given that it rains.', ['SL4.6.conditional-formula']).map(f => f.id), ['given-that']);
   assert.deepEqual(D.findSignals('Given that f(1) = 3, find c.', ['SL5.5.boundary-condition']), [], 'a signal with skills needs one of them tagged');
   assert.deepEqual(D.findSignals('Hence find the exact value.', []).map(f => f.id), ['hence', 'exact'], 'command terms count wherever printed');
@@ -406,6 +449,10 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         const printed = new Set((spec.intro ? q.introSignals : p.signals).map(f => f.id));
         assert.ok(step.options.every(o => o.id === spec.signal || !printed.has(o.id)), `${q.id} ${p.label}: no wrong option is another signal printed there`);
         assert.ok(step.prompt.includes(`“${spec.quote}”`) && step.prompt.endsWith('What does that tell you?'));
+        // "Hence" and "hence or otherwise" are always set against each other.
+        { const twin = spec.signal === 'hence' ? 'hence-otherwise' : 'hence';
+          // (Unless the part prints both, when neither can be a wrong reading of it.)
+          if (/^hence/.test(spec.signal) && !printed.has(twin)) assert.ok(step.options.some(o => o.id === twin), `${q.id} ${p.label}: hence is contrasted with hence or otherwise`); }
         signals++; usedSignals.add(spec.signal); if (spec.intro) openings++; else if (!D.isBig(p)) small++;
       }
     }

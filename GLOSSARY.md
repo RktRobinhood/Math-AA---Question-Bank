@@ -81,10 +81,10 @@ _Avoid_: “hints”, “worked answer” or “solver” for anything in this s
 **Recognition depth**: How far the student drills down on one question, always starting from the top: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. Depth 3 asks the topic, then the statement, then the skill. The student chooses it; it is not earned, is not recorded, and is not a **Practice level**.
 _Avoid_: “level” on its own for a recognition depth.
 
-**Recognition credit**: What a correctly recognised **Question part** adds to its **Syllabus statement**'s mastery rank in **Practice**. It counts only below rank 3 and is never an attempt; above that only marked answers in Practice move the rank. A statement at rank 3 or above loses its topic and statement steps in the **Question Dissector**.
+**Recognition credit**: What a correctly recognised **Question part** adds to the mastery rank in **Practice** of the **Syllabus statements** the student's answers showed (the one named, or the home of the skill or rule chosen), and only when no step was answered with help. It counts only below rank 3 and is never an attempt; above that only marked answers in Practice move the rank. A statement at rank 3 or above loses its topic and statement steps in the **Question Dissector**.
 _Avoid_: “exp” or “points” in student-facing text.
 
-**Walk-through**: The default way through the **Question Dissector**: one question per **Question part**, in printed order, at the student's level (statement, then skill or **Start-point**). Not a worked solution.
+**Walk-through**: The default way through the **Question Dissector**: for each **Question part**, in printed order, what its **Signal words** tell you, then one first move (its **Start-point** rule, or its skill). It never asks for a topic or a **Syllabus statement**. Not a worked solution.
 
 **Quick-fire**: Recognition depths 1–2. The topic, and at depth 2 then the statement, of a question's opening.
 
