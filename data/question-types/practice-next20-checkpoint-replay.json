@@ -1,0 +1,56 @@
+{
+  "about": "Original game checkpoints comparing a fixed transition plan with independent plan choices.",
+  "types": [
+    {
+      "id": "t4-next20-checkpoint-replay",
+      "name": "Checkpoint Replay: keep or redraw the plan?",
+      "home": "ai-hl",
+      "courses": [
+        "ai-hl"
+      ],
+      "topic": 4,
+      "source": "extension",
+      "kind": "skill",
+      "syllabus": [
+        "4.19",
+        "4.6"
+      ],
+      "skills": [
+        "AI-AHL4.19.transition-matrix",
+        "AI-AHL4.19.n-step",
+        "AI-AHL4.19.sequence-probability",
+        "SL4.6.conditional-diagram",
+        "SL4.6.independent"
+      ],
+      "unknowns": [
+        {
+          "id": "read-move-table",
+          "level": 2,
+          "asked": "Complete probabilities from a transition table",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "two-move-policy",
+          "level": 4,
+          "asked": "Follow a fixed replay policy for two moves",
+          "reps": [
+            "table"
+          ]
+        },
+        {
+          "id": "mix-policy-timing",
+          "level": 5,
+          "asked": "Choose once or redraw the replay policy",
+          "reps": [
+            "table"
+          ]
+        }
+      ],
+      "representations": [
+        "table"
+      ]
+    }
+  ]
+}
