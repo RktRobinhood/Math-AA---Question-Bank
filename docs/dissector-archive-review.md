@@ -13,3 +13,14 @@ Track checks against the printed question, at part level. A checked choice shoul
 | AI HL November 2021 P1 Q17 | a, b | Choose disk radius and axis of integration | Interpret a full bowl as an endpoint |
 
 The reading inventory includes 1,466 distinct archive questions and 5,167 parts at the baseline used for this batch. The triage pass is not equivalent to a source check. Only parts listed above are signed off in this batch. Work through the OCR flags with an image check, add findings here, and keep the shared-paper cross-listings deduplicated.
+
+## Batch 2: transferring a result across representations
+
+| Archive question | Parts improved | Student decision | Later use |
+| --- | --- | --- | --- |
+| AA SL May 2026 TZ2 P1 Q5 | a, b | Convert a log sum to a product to see cancellation | Reuse the cancellation pattern with a different endpoint |
+| AA HL May 2026 TZ3 P2 Q12 | b, c | Differentiate the given substitution relation | Solve the transformed equation, then return to the requested variable |
+| AI HL May 2023 TZ2 P1 Q17 | b, c | Separate variables when the first numerical step is undefined | Evaluate the supplied explicit solution instead of restarting Euler |
+| AI HL November 2025 P2 Q7 | c, d, f, g | Use singularity, then exploit a symbolic relation or a diagonal power | Combine exact eigenvalues and the supplied sequence formula, without redoing the matrix work |
+
+This batch checks 10 more parts against the printed questions. Other parts in those questions retain their existing reading unless listed.

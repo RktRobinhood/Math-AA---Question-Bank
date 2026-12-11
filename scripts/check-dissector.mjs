@@ -610,3 +610,25 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
   assert.equal(q.parts[big[0].back].label, 'a', 'short mode links the printed result in the skipped part');
   console.log('Question Dissector: seven reviewed proof-to-application pairs, including short-mode handoff.');
 }
+
+// Dependency cases from the next archival batch, including a non-consecutive and a cross-page link.
+{
+  for (const [id, expected] of [
+    ['aa-sl-2026-may-tz2-p1-q05', { a: null, b: 'a' }],
+    ['aa-hl-2026-may-tz3-p2-q12', { b: null, c: 'b' }],
+    ['ai-hl-2023-may-tz2-p1-q17', { b: null, c: 'b' }],
+    ['ai-hl-2025-nov-tz0-p2-q07', { c: null, d: 'c', f: 'e', g: 'f' }],
+  ]) {
+    const ctx = D.prepare(DATA, id.slice(0, 5), FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    const q = ctx.questions.find(q => q.id === id);
+    const plan = D.plan(q, 5, { ctx, learned });
+    const cards = plan.map(s => D.build(ctx, q, s, learned, D.rng(9))).filter(s => s.reviewed);
+    assert.deepEqual(Object.fromEntries(cards.map(s => [q.parts[s.part].label, s.back == null ? null : q.parts[s.back].label])), expected, id);
+    for (const card of cards) {
+      assert.equal(plan.filter(s => s.part === card.part && !s.intro).length, 1, 'no second quiz of the reviewed move');
+      assert.equal(card.options.length, 3);
+      assert.ok(card.options.filter(o => !card.correct.includes(o.id)).every(o => o.reason));
+    }
+  }
+  console.log('Question Dissector: 10 additional source-reviewed choices and exact proof handoffs.');
+}
