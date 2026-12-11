@@ -143,3 +143,14 @@
 .dx-idea{margin:0;font-size:var(--fs-sm);line-height:1.45}
 .dx-contrast{display:grid;gap:var(--s2);justify-items:start;padding:var(--s3);border:1px solid var(--accent);border-radius:var(--r-lg);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .dx-contrast p{margin:0;font-size:var(--fs-sm);line-height:1.45}
+
+.dx-summary .dx-sum-head{flex-wrap:wrap}
+.dx-summary .dx-sum-head h3{margin:0;font-size:var(--fs-sm)}
+.dx-review-total{margin:.25rem 0 1rem;color:var(--muted)}
+.dx-review-steps{display:grid;gap:.45rem;list-style:none;padding:0;margin:.35rem 0}
+.dx-review-step{border:1px solid var(--line);border-inline-start-width:3px;border-radius:.4rem;padding:.55rem .65rem;font-size:var(--fs-sm);overflow-wrap:anywhere}
+.dx-review-step.dx-review-missed{border-inline-start-color:var(--bad)}
+.dx-review-step.dx-review-assisted{border-inline-start-color:var(--faint)}
+.dx-review-line{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem .65rem;flex-wrap:wrap}
+.dx-review-step p{margin:.22rem 0 0}
+.dx-review-choice,.dx-review-reason{color:var(--muted)}

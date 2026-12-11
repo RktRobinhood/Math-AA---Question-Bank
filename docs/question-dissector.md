@@ -206,7 +206,7 @@ After an answer the card says what in a question points to the right choice, and
 - **Skill step.** A clue for each skill that has one: the condition of its start-point rule, or a line in `CLUES` in `assets/js/dissector-core.js`. `CLUES` starts with the probability diagrams (tree, Venn, grid, union, mutually exclusive, independent, conditional), which share one statement and are told apart only by what the question describes. Other skills have no clue yet and show their name only. **The clues were written for this Alpha and have not been reviewed by a teacher.**
 - **Signal step.** Which wording the chosen meaning goes with.
 
-The summary names what was shown on each part ("found a first move", "recognised the skill", "named the statement", "right, with help") instead of "recognised" for everything.
+The end-of-round Dissection review uses the same format for archived and generated questions. It shows every decision made, in order within each printed part, with the appropriate answer or alternatives. Missed responses show the student’s choice and available feedback; assisted right answers are labelled separately. Other parts are marked “Not covered in this round”. Exam marks and decisions are not the same score. Source-checked marking guidance can be opened where it was available during the round. The review does not add worked solutions or raw markschemes.
 
 ## On a phone and with a keyboard
 
