@@ -237,5 +237,38 @@
       "write": "Use the printed relation and the fixed-area relation together. Either eliminate one unknown or meet both constraints graphically. Give both possible lengths, with units where appropriate.",
       "routes": [{"source": "markscheme-03.webp", "title": "Eliminate one unknown", "evidence": [["M", 1, "Use the two relations to eliminate one unknown.", "implied"], ["A", 1, "Give one valid length."], ["A", 1, "Give the other valid length."]]}, {"source": "markscheme-03.webp", "title": "Find the graph intersections", "evidence": [["M", 1, "Find where the two relations meet, expressing both graphs with the same subject.", "implied"], ["A", 1, "Give one valid length."], ["A", 1, "Give the other valid length."]]}]
     }
+  },
+  "aa-sl-2023-may-tz2-p2-q09": {
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 2,
+      "demand": "establish",
+      "evidence": [["A", 1, "Identify both red-draw probabilities, updating the bag after the first red.", "implied"], ["A", 1, "Combine the two probabilities in a correct product or equivalent expression."]],
+      "write": "Start with the contents of the bag. Show the two chances and how they combine. The printed decimal is the target, not a starting assumption."
+    },
+    "c": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 2,
+      "demand": "evaluate",
+      "evidence": [["A", 1, "Use the full three-draw product or extend the printed two-draw probability by one correct factor.", "implied"], ["A", 1, "Give the correct probability of three reds."]],
+      "write": "You can use the result printed in part (b), even if your proof did not work. Add the third draw to that path using the contents left after two reds."
+    },
+    "d": {
+      "status": "source-checked",
+      "marks": 2,
+      "demand": "model",
+      "write": "Treat one, two or three greens as success. The earlier probability makes the complement short; adding all the successful cases is also valid.",
+      "routes": [{"source": "markscheme-02.webp", "title": "Use the complement", "evidence": [["M", 1, "Subtract the probability of no green from one.", "implied"], ["A", 1, "Give the correct probability of one or more greens."]]}, {"source": "markscheme-02.webp", "title": "Add the successful cases", "evidence": [["M", 1, "Add the probabilities for exactly one, two and three greens, accounting for the possible orders.", "implied"], ["A", 1, "Give the correct probability of one or more greens."]]}]
+    },
+    "e": {
+      "status": "source-checked",
+      "source": "markscheme-02.webp",
+      "marks": 6,
+      "demand": "model",
+      "evidence": [["A", 1, "Find the probability that the first green occurs on draw three.", "implied"], ["A", 1, "Find the probability that the first green occurs on draw four.", "implied"], ["M", 1, "Use the scoring probabilities in an expected-value calculation.", "implied"], ["A", 1, "Find the correct expected score for one game.", "implied"], ["M", 1, "Set up a threshold equation or inequality for the number of games.", "implied"], ["A", 1, "Give the least whole number of games that strictly exceeds the target."]],
+      "write": "Update the counts within a game, then reset for the next one. Show the two scoring paths separately: each can earn credit independently. Weight their scores, then show how the expected total leads to the least valid whole number."
+    }
   }
 }
