@@ -270,5 +270,186 @@
       "evidence": [["A", 1, "Find the probability that the first green occurs on draw three.", "implied"], ["A", 1, "Find the probability that the first green occurs on draw four.", "implied"], ["M", 1, "Use the scoring probabilities in an expected-value calculation.", "implied"], ["A", 1, "Find the correct expected score for one game.", "implied"], ["M", 1, "Set up a threshold equation or inequality for the number of games.", "implied"], ["A", 1, "Give the least whole number of games that strictly exceeds the target."]],
       "write": "Update the counts within a game, then reset for the next one. Show the two scoring paths separately: each can earn credit independently. Weight their scores, then show how the expected total leads to the least valid whole number."
     }
+  },
+  "aa-sl-2025-nov-tz3-p1-q04": {
+    "a": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 2,
+      "demand": "model",
+      "evidence": [
+        [
+          "M",
+          1,
+          "Set up the overlap using the conditional product.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Find the overlap probability."
+        ]
+      ],
+      "write": "Show the product before you calculate."
+    },
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 4,
+      "demand": "model",
+      "evidence": [
+        [
+          "A",
+          1,
+          "Find the chance of not B, or of A and not B.",
+          "implied"
+        ],
+        [
+          "M",
+          1,
+          "Set up the conditional ratio given not B.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Put the correct probabilities into the ratio.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Find the conditional probability."
+        ]
+      ],
+      "write": "Stuck? Find the chance of not B first."
+    }
+  },
+  "aa-sl-2025-may-tz1-p1-q09": {
+    "a": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 4,
+      "demand": "establish",
+      "evidence": [
+        [
+          "M",
+          1,
+          "Identify both diameters.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Relate the cylinder radius to the angle."
+        ],
+        [
+          "M",
+          1,
+          "Set up the height using trig or Pythagoras.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Express the height in the requested variables."
+        ]
+      ],
+      "write": "Label both diameters before choosing a ratio."
+    },
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 4,
+      "demand": "establish",
+      "evidence": [
+        [
+          "A",
+          1,
+          "Find one circular end’s area using the cylinder radius."
+        ],
+        [
+          "A",
+          1,
+          "Find the curved area using the cylinder height and radius."
+        ],
+        [
+          "M",
+          1,
+          "Add both ends and the curved side."
+        ],
+        [
+          "A",
+          1,
+          "Simplify to the requested form."
+        ]
+      ],
+      "write": "The end area and curved area earn marks separately."
+    },
+    "c": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 4,
+      "demand": "establish",
+      "evidence": [
+        [
+          "M",
+          1,
+          "Set sphere area equal to twice cylinder area."
+        ],
+        [
+          "A",
+          1,
+          "Simplify to an equation in sine and cosine."
+        ],
+        [
+          "R",
+          1,
+          "State that sine is nonzero before cancelling."
+        ],
+        [
+          "A",
+          1,
+          "Reduce to establish the given tangent value."
+        ]
+      ],
+      "write": "Show the setup even if you cannot finish the proof."
+    },
+    "d": {
+      "status": "source-checked",
+      "source": "markscheme-02.webp",
+      "marks": 5,
+      "demand": "evaluate",
+      "evidence": [
+        [
+          "M",
+          1,
+          "Set up volume using the sphere radius and angle.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Obtain the correct volume expression."
+        ],
+        [
+          "M",
+          1,
+          "Use a right triangle for the exact ratios.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Substitute the exact ratios into the volume."
+        ],
+        [
+          "A",
+          1,
+          "Give the exact volume or its rational coefficient."
+        ]
+      ],
+      "write": "Stuck on the exact form? Show the volume setup and ratio sketch."
+    }
   }
 }
