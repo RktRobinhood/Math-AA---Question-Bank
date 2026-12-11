@@ -2,6 +2,9 @@
 
 Status: Alpha, at `dissect.html` and in the top banner. Tracked in [issue 486](https://github.com/RktRobinhood/Math-AA---Question-Bank/issues/486). Terms are in the [glossary](../GLOSSARY.md#question-dissector-alpha); the boundary with the exam archive is [ADR-0007](adr/0007-dissect-exam-questions-without-working.md).
 
+
+Use the [teaching and evidence contract](dissector-teaching-contract.md) when writing or reviewing student decisions. The contract separates the mathematical demand, the evidence to put on the page, and the part’s checked mark allocation.
+
 ## The need
 
 Students use the wrong part of the syllabus on a question: SOH CAH TOA on a triangle with no right angle is the standing example. The mathematics is known; the failure is recognising which mathematics the question wants, and so where to start. Practice and Explainers both tell the student the topic before they begin, so neither exercises that decision. The exam archive is tagged per question part down to the skill, and every Practice generator is tagged too: those tags are the answer key for recognition.

@@ -81,6 +81,10 @@ _Avoid_: “hints”, “worked answer” or “solver” for anything in this s
 **Recognition depth**: How far the student drills down on one question, always starting from the top: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. Depth 3 asks the topic, then the statement, then the skill. The student chooses it; it is not earned, is not recorded, and is not a **Practice level**.
 _Avoid_: “level” on its own for a recognition depth.
 
+**Response demand**: What the student must do in this printed part, such as read a value, evaluate, model, establish, construct or justify. The mark total is a cue, not a rule for how much to write.
+
+**Response evidence**: A source-checked teaching paraphrase of what earns marks in an exact **Question part**. Shown only after a reviewed decision, without the numerical answer or worked solution. See the [teaching and evidence contract](docs/dissector-teaching-contract.md).
+
 **Recognition credit**: What a correctly recognised **Question part** adds to the mastery rank in **Practice** of the **Syllabus statements** the student's answers showed (the one named, or the home of the skill or rule chosen), and only when no step was answered with help. It counts only below rank 3 and is never an attempt; above that only marked answers in Practice move the rank. A statement at rank 3 or above loses its topic and statement steps in the **Question Dissector**.
 _Avoid_: “exp” or “points” in student-facing text.
 

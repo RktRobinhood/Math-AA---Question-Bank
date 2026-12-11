@@ -68,3 +68,7 @@ Do not ask students to define “Write down” as a multiple-choice exercise. A 
 Primary reference: IB Mathematics [Analysis and approaches glossary](https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-guide-en.pdf#page=96) and [Applications and interpretation glossary](https://ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf#page=97).
 
 The AA SL/HL shared archive tags now distinguish the gradient in (a), substitution and function notation in (b), composition in (c), and chain rule plus tangent construction in (d). Tag the operation that earns the method marks, not every idea mentioned in the setup. The tangent still explains why the height can be read from its line; it is not the operation assessed in (b).
+
+## Mark evidence baseline
+
+Use the [teaching and evidence contract](dissector-teaching-contract.md) before signing off a part. Eight independent teaching summaries have been checked against the exact printed marking for the reported four-part tangent/composition item, the two-box probability and justification item, a “show that” composition step, and an optimization/second-derivative justification. This count is separate from the broader content review. Only this verified subset has an exact mark breakdown; remaining parts show the printed total without inferring the allocation.

@@ -53,7 +53,7 @@
 
   function useCourse(id) {
     state.course = id;
-    state.ctx = D.prepare(DATA, id, window.QB_FIRST_MARKS);
+    state.ctx = D.prepare(DATA, id, window.QB_FIRST_MARKS, window.QB_RESPONSE_EVIDENCE);
     // The Calculator Skills library's own catalogue for this course.
     try { state.ctx.lessons = D.lessons(window.CalculatorGuideModel.courseRows(id)); } catch (_) { state.ctx.lessons = []; }
     const mine = saved.courses[id] || {};
@@ -460,6 +460,18 @@
   }
 
   // ── the step card ────────────────────────────────────────────────────────
+  const RESPONSE_TYPES = {
+    read: 'Read a value', evaluate: 'Evaluate', model: 'Set up a model',
+    establish: 'Show a result', construct: 'Build the requested result', justify: 'Give a reason',
+  };
+  const MARK_TYPES = { M: 'Method', A: 'Answer or accuracy', R: 'Reasoning' };
+  function responseEvidence(row) {
+    return h('details', { class: 'dx-help dx-answer-evidence' },
+      h('summary', { text: 'What earns the marks?' }),
+      h('p', { class: 'dx-answer-write' }, h('b', { text: RESPONSE_TYPES[row.demand] + ': ' }), row.write),
+      h('ul', { class: 'dx-answer-list' }, row.evidence.map(([code, count, text]) =>
+        h('li', null, h('b', { text: `${MARK_TYPES[code]} · ${plural(count, 'mark')}: ` }), text))));
+  }
   function stepCard(it) {
     const step = it.step, part = it.q.parts[step.part];
     const earlier = step.back != null ? it.q.parts[step.back] : null;
@@ -505,6 +517,7 @@
         h('p', { class: `verdict ${it.ok ? 'ok' : 'no'}`, text: it.ok ? (it.helped ? 'Yes, with help.' : 'Yes.') : step.multi ? 'Not quite. This part is tagged:' : step.kind === 'calc' ? 'Not this time.'
           : step.kind === 'rule' && part.first && !part.first.reviewed ? 'Not the start we have for this part. We have:' : (step.kind === 'decision' || step.kind === 'exam-decision') ? 'Not this time.' : 'Not this time. It is:' }),
         reveal(step, part),
+        !it.made && D.DEPTHS[it.depth - 1].adaptive && step.reviewed && part.response ? responseEvidence(part.response) : null,
         h('div', { class: 'dx-after' },
           h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'See the dissection' : 'Next question', onclick: advance }))) : null);
   }

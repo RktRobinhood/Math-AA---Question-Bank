@@ -739,3 +739,37 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
   assert.equal(cards[3].back, 2);
   console.log('Question Dissector: removed generic Write down questions; source-checked the reported four-part item.');
 }
+
+// Response evidence is attached to verified real parts only, and a stale count fails closed.
+{
+  require('../assets/js/dissector-response-evidence.js');
+  const response = window.QB_RESPONSE_EVIDENCE;
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST, response);
+  const scope = new Set(ctx.statements.map(s => s.code));
+  assert.equal(Object.values(response).flatMap(Object.values).length, 8);
+  for (const [id, rows] of Object.entries(response)) {
+    const q = ctx.questions.find(q => q.id === id);
+    assert.ok(q, id);
+    const plan = D.plan(q, 5, { ctx, learned: scope });
+    for (const [label, row] of Object.entries(rows)) {
+      const part = q.parts.find(p => p.label === label);
+      assert.equal(part.response, row, id);
+      assert.equal(row.evidence.reduce((total, [, count]) => total + count, 0), part.marks, id);
+      assert.ok(plan.filter(s => s.part === part.index).some(s => D.build(ctx, q, s, scope, D.rng(9)).reviewed), id);
+      assert.ok(!('source' in row), 'crop metadata is not exposed');
+    }
+  }
+  const id = 'aa-sl-2021-nov-tz0-p1-q05';
+  const [a, b, c, d] = ctx.questions.find(q => q.id === id).parts;
+  assert.equal(a.response.demand, 'read');
+  assert.equal(b.response.demand, 'evaluate');
+  assert.deepEqual(c.response.evidence.map(([code]) => code), ['M', 'A']);
+  assert.deepEqual(d.response.evidence.map(([code]) => code), ['M', 'A', 'A']);
+  const grouped = ctx.questions.find(q => q.id === 'aa-sl-2021-nov-tz0-p1-q04').parts[1].response;
+  assert.deepEqual(grouped.evidence.map(([code, count]) => [code, count]), [['A', 2]]);
+  assert.equal(c.marks, grouped.marks, 'same mark total, different evidence');
+  const stale = D.prepare(DATA, 'aa-sl', FIRST, { [id]: { a: { ...a.response, marks: 2 } } });
+  assert.equal(stale.questions.find(q => q.id === id).parts[0].response, null);
+  assert.equal(stale.questions.find(q => q.id === id).parts[1].response, null);
+  console.log('Question Dissector: verified response evidence, two equal-total demand contrasts, and no fabricated fallback.');
+}

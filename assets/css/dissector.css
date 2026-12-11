@@ -99,6 +99,11 @@
 .dx-whynot,.dx-fits,.dx-back{margin:0;font-size:var(--fs-sm);line-height:1.45}
 .dx-whynot{padding:8px 10px;border-inline-start:3px solid var(--bad);background:var(--bad-soft);border-radius:4px}
 .dx-help{justify-self:start;font-size:var(--fs-sm)}
+.dx-answer-evidence{min-width:0;max-width:100%;margin:.4rem 0}
+.dx-answer-evidence>summary{cursor:pointer;font-weight:650}
+.dx-answer-write{margin:.45rem 0}
+.dx-answer-list{margin:.35rem 0 .45rem;padding-inline-start:1.15rem}
+.dx-answer-list>li+li{margin-top:.25rem}
 .dx-helped{margin:0;font-size:var(--fs-sm)}
 .dx-needs{flex-basis:100%;color:var(--muted);font-size:var(--fs-sm)}
 .dx-helpedmark{color:var(--warn);font-size:var(--fs-sm);font-weight:600}

@@ -1,0 +1,74 @@
+{
+  "aa-sl-2021-nov-tz0-p1-q05": {
+    "a": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 1,
+      "demand": "read",
+      "evidence": [["A", 1, "The correct derivative value."]],
+      "write": "Write the value clearly. You can read it from the gradient of the line; no calculation or box is required."
+    },
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 1,
+      "demand": "evaluate",
+      "evidence": [["A", 1, "The correct function value. There is no separate method mark."]],
+      "write": "Substitute the contact point’s input into the given line. One short line makes the substitution visible; the mark here is for the correct value."
+    },
+    "c": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 2,
+      "demand": "evaluate",
+      "evidence": [["M", 1, "Evaluate the composition in the right order."], ["A", 1, "Give the resulting function value."]],
+      "write": "Show what the inner function gives before using it as the outer function’s input. That makes clear that you did not simply skip the inner function."
+    },
+    "d": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 3,
+      "demand": "construct",
+      "evidence": [["M", 1, "Apply the chain rule to the composite function."], ["A", 1, "Find the tangent gradient at the specified input."], ["A", 1, "Write a correct tangent equation."]],
+      "write": "Show where the new slope comes from, then use it and the earlier point to write the line. The final equation alone does not make the chain rule visible."
+    }
+  },
+  "aa-sl-2021-nov-tz0-p1-q04": {
+    "a": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 3,
+      "demand": "model",
+      "evidence": [["M", 1, "Set up a valid route to the overall probability."], ["A", 1, "Use the correct box-choice and draw probabilities."], ["A", 1, "Give the combined probability."]],
+      "write": "Show both weighted paths, either on a tree with labelled branches or using probability notation. Add the paths that end in the event asked for."
+    },
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 2,
+      "demand": "justify",
+      "evidence": [["A", 2, "Give the conclusion together with a valid reason. The two marks are grouped."]],
+      "write": "State your conclusion and show a comparison that supports it. A conditional versus overall probability or a joint versus product comparison can work."
+    }
+  },
+  "aa-sl-2026-may-tz2-p1-q04": {
+    "a": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 2,
+      "demand": "establish",
+      "evidence": [["M", 1, "Set up the composition in the correct order."], ["A", 1, "Obtain an equivalent expanded expression."]],
+      "write": "Show the inner expression going into the outer function, then show enough expansion to reach the given target. Copying that target does not show the method."
+    }
+  },
+  "aa-sl-2026-may-tz3-p2-q07": {
+    "d": {
+      "status": "source-checked",
+      "source": "markscheme-02.webp",
+      "marks": 5,
+      "demand": "justify",
+      "evidence": [["M", 1, "Find a minimizing candidate by an accepted method."], ["A", 1, "Give the corresponding surface area."], ["M", 1, "Evaluate the second derivative at the candidate."], ["A", 1, "Give its correct value."], ["R", 1, "Use its sign to justify the minimum."]],
+      "write": "Keep the candidate, minimum area and justification distinct. The sign of the second derivative is part of the argument, not an extra answer to leave unexplained."
+    }
+  }
+}

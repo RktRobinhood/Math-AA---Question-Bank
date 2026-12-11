@@ -123,7 +123,7 @@
     // read[3] is set only where a teacher has checked the reading against the markscheme.
     return { start: read[1].filter(id => START[id]), first: { step: read[0], or: read[2] || [], reviewed: read[3] === 1 } };
   }
-  function prepare(data, courseId, firstMarks) {
+  function prepare(data, courseId, firstMarks, responses) {
     const course = data.courses.find(c => c.id === courseId);
     if (!course) throw new Error('Unknown course ' + courseId);
     const statements = course.statements.slice().sort(codeOrder);
@@ -139,7 +139,9 @@
       const home = homeIds.get(q.course);
       const parts = q.parts.map((p, index) => {
         const st = uniq(p.syllabus.map(s => home.get(s.split(' ')[0]))).map(id => byId.get(id));
-        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, method: String(p.skill || '').trim(), signals: p.signals || [],
+        const evidence = responses?.[q.id]?.[p.label];
+        const response = evidence?.marks === p.marks ? evidence : null;
+        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, response, method: String(p.skill || '').trim(), signals: p.signals || [],
           statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
           skills: (p.sub || []).map(s => ({ id: s.id, name: said.get(s.id) || s.name })),
           ...startOf(q, p, firstMarks) };
