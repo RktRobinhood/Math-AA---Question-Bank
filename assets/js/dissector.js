@@ -580,8 +580,33 @@
   // ── page ─────────────────────────────────────────────────────────────────
   const phone = matchMedia('(max-width: 860px)');
   let closeDrawer = () => {}, updateStatus = () => {};
+  function exponentialPrep() {
+    // This original welcome example is not an exam item or a scored step.
+    const equation = tex => h('li', { class: 'dx-prep-pair dx-prep-equation' }, math(tex));
+    const firstMove = (label, operation, bothSides, isolated, why) => h('li', { class: 'dx-prep-pair dx-prep-step' },
+      h('p', { class: 'cap', text: label }),
+      h('p', null, h('b', { text: operation })),
+      h('p', { class: 'dx-prep-working' }, math(bothSides)),
+      h('p', { class: 'dx-prep-working' }, math(isolated)),
+      h('p', { text: why }));
+    return h('details', { class: 'dx-example dx-prep' },
+      h('summary', { text: 'Example: where to start with an exponential equation' }),
+      h('div', { class: 'dx-prep-body' },
+        h('p', { text: 'Original example · not scored', class: 'muted dx-prep-origin' }),
+        h('p', { text: 'How would you get the exponential term on its own in each equation?' }),
+        h('ul', { class: 'dx-prep-grid', 'aria-label': 'Equations to compare' },
+          equation(String.raw`3\times 2^x=15`), equation(String.raw`3+2^x=15`)),
+        h('details', { class: 'dx-prep-reveal' },
+          h('summary', { text: 'Show the first moves' }),
+          h('ul', { class: 'dx-prep-grid', 'aria-label': 'First moves' },
+            firstMove('Multiplication', 'Divide both sides by 3:', String.raw`\dfrac{3\cdot 2^x}{3}=\dfrac{15}{3}`, String.raw`2^x=5`, 'The 3 multiplies the whole exponential term.'),
+            firstMove('Addition', 'Subtract 3 from both sides:', String.raw`3+2^x-3=15-3`, String.raw`2^x=12`, 'The 3 is added, not multiplied.')),
+          h('p', { class: 'dx-prep-stop', text: 'Stop here: the exponential term is on its own. A graph or logarithms can help you find x next, but you do not need to solve it here.' }))));
+  }
+  const prepExample = exponentialPrep();
   function render() {
     closeDrawer();
+    const prepFocus = prepExample.contains(document.activeElement) ? document.activeElement : null;
     const it = state.item, info = depthInfo();
     const settings = h('button', { class: 'btn ghost practice-filter-trigger', type: 'button', 'aria-haspopup': 'dialog', text: 'Settings', onclick: () => openDrawer() });
     const pending = h('p', { class: 'practice-filter-status', role: 'status', hidden: true });
@@ -594,12 +619,13 @@
         h('ol', { class: 'dx-how' },
           h('li', null, h('b', { text: 'Read the question. ' }), 'A real exam question or a generated exercise, always labelled.'),
           h('li', null, h('b', { text: 'Spot the clue. ' }), 'What the wording tells you before any mathematics.'),
-          h('li', null, h('b', { text: 'Choose a first move. ' }), 'You will not solve it here: no working, no answer, no markscheme.')),
+          h('li', null, h('b', { text: 'Choose a first move. ' }), 'The drill stops before solving: no worked answer or markscheme.')),
         h('p', { class: 'dx-example' }, h('span', { class: 'cap', text: 'For example' }),
           h('span', null, 'A triangle with two sides and the angle between them, and no right angle. SOH CAH TOA does not fit; the cosine rule does. Choosing that is the first move.')),
         h('p', { class: 'muted dx-depths' }, h('b', { text: info.name + '. ' }), info.about, ' Other ways to drill, and which topics are used, are under Settings.'),
         n ? h('button', { class: 'btn dx-start', type: 'button', text: info.mode === 'quick' ? `Start quick-fire · ${info.name.toLowerCase()}` : `Start a dissection · ${info.name.toLowerCase()}`, onclick: start })
-          : h('p', { class: 'verdict info', text: state.source !== 'real' && state.engine === 'loading' ? 'Loading generated exercises…' : D.emptyReason(state.ctx, state.learned, state.depth, state.source, state.known, state.focus) }))];
+          : h('p', { class: 'verdict info', text: state.source !== 'real' && state.engine === 'loading' ? 'Loading generated exercises…' : D.emptyReason(state.ctx, state.learned, state.depth, state.source, state.known, state.focus) }),
+        prepExample)];
     } else {
       const current = it.finished ? null : it.step.part;
       body = [h('div', { class: 'dx-work' },
@@ -626,6 +652,7 @@
     updateStatus();
     app.classList.add('practice-with-sidebar');
     app.replaceChildren(shell);
+    if (prepFocus?.isConnected) prepFocus.focus({ preventScroll: true });
   }
 
   document.addEventListener('keydown', e => {
