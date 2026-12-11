@@ -172,7 +172,7 @@
     // AI allows a calculator on every paper; in AA it depends on the paper, or on the exercise.
     const allowed = state.calc && (!state.ctx.course.papers.some(p => p.calculator === false) || (made ? made.calculator === true : q.calculator));
     const specs = D.plan(q, activeDepth(), { ctx: state.ctx, learned: state.learned, allowed, from: state.from, known: state.known, focus: state.focus });
-    state.item = { q, made, chain, from: state.from, focus: state.focus, depth: activeDepth(), learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, helped: false, results: [], credits: [], finished: false, chosenRule: null };
+    state.item = { q, made, chain, from: state.from, focus: state.focus, depth: activeDepth(), learned: new Set(state.learned), specs, calculatorAllowed: allowed, i: 0, step: null, picked: new Set(), answered: false, ok: null, helped: false, results: [], credits: [], finished: false, chosenRule: null };
     openStep();
     render();
     window.scrollTo({ top: 0 });
@@ -524,6 +524,8 @@
         h('p', { class: `verdict ${it.ok ? 'ok' : 'no'}`, text: it.ok ? (it.helped ? 'Yes, with help.' : 'Yes.') : step.multi ? 'Not quite. This part is tagged:' : step.kind === 'calc' ? 'Not this time.'
           : step.kind === 'rule' && part.first && !part.first.reviewed ? 'Not the start we have for this part. We have:' : (step.kind === 'decision' || step.kind === 'exam-decision') ? 'Not this time.' : 'Not this time. It is:' }),
         reveal(step, part),
+        it.calculatorAllowed && state.calc && step.reviewed && it.q.id === 'ai-hl-2025-may-tz1-p1-q09' && part.label === 'a'
+          ? h('p', { class: 'dx-calc-link' }, h('a', { class: 'link', href: `${base}calculator-skills/normal/?course=${state.course}`, text: 'TI-Nspire: finding a normal tail' })) : null,
         !it.made && D.DEPTHS[it.depth - 1].adaptive && step.reviewed && part.response ? responseEvidence(part.response) : null,
         h('div', { class: 'dx-after' },
           h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'See the dissection' : 'Next question', onclick: advance }))) : null);

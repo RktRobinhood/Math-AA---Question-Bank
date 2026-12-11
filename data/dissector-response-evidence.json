@@ -270,5 +270,128 @@
       "evidence": [["A", 1, "Find the probability that the first green occurs on draw three.", "implied"], ["A", 1, "Find the probability that the first green occurs on draw four.", "implied"], ["M", 1, "Use the scoring probabilities in an expected-value calculation.", "implied"], ["A", 1, "Find the correct expected score for one game.", "implied"], ["M", 1, "Set up a threshold equation or inequality for the number of games.", "implied"], ["A", 1, "Give the least whole number of games that strictly exceeds the target."]],
       "write": "Update the counts within a game, then reset for the next one. Show the two scoring paths separately: each can earn credit independently. Weight their scores, then show how the expected total leads to the least valid whole number."
     }
+  },
+  "ai-hl-2025-may-tz1-p1-q09": {
+    "a": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 4,
+      "demand": "model",
+      "write": "A labelled sketch of the upper normal tail can earn the first method mark. Then name what the binomial model counts.",
+      "evidence": [
+        [
+          "M",
+          1,
+          "Show the normal tail at the stated cutoff, using CDF or a labelled sketch.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Find the daily late probability.",
+          "implied"
+        ],
+        [
+          "M",
+          1,
+          "Use that probability in a binomial model for the total days.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Give the correct upper-tail probability."
+        ]
+      ]
+    },
+    "b": {
+      "status": "source-checked",
+      "source": "markscheme-01.webp",
+      "marks": 3,
+      "demand": "model",
+      "write": "Write what a recorded late day means. Update the daily probability before setting up the yearly count.",
+      "evidence": [
+        [
+          "A",
+          1,
+          "Find the daily probability of being late and recorded late.",
+          "implied"
+        ],
+        [
+          "M",
+          1,
+          "Set up the binomial model and its requested upper tail.",
+          "implied"
+        ],
+        [
+          "A",
+          1,
+          "Give the correct detention probability."
+        ]
+      ]
+    }
+  },
+  "aa-sl-2025-may-tz1-p2-q09": {
+    "c": {
+      "status": "source-checked",
+      "marks": 2,
+      "demand": "construct",
+      "write": "Give equations, not just numbers or intercepts.",
+      "source": "markscheme-02.webp",
+      "evidence": [
+        [
+          "A",
+          1,
+          "Give the correct vertical-line equation."
+        ],
+        [
+          "A",
+          1,
+          "Give the correct horizontal-line equation."
+        ]
+      ]
+    },
+    "d": {
+      "status": "source-checked",
+      "marks": 2,
+      "demand": "model",
+      "write": "Choose a graph or algebra route, then state the parameter.",
+      "routes": [
+        {
+          "title": "Reflect the asymptotes",
+          "source": "markscheme-02.webp",
+          "evidence": [
+            [
+              "A",
+              1,
+              "Match the constants of the two reflected lines.",
+              "implied"
+            ],
+            [
+              "A",
+              1,
+              "Give the correct parameter."
+            ]
+          ]
+        },
+        {
+          "title": "Find the inverse",
+          "source": "markscheme-02.webp",
+          "evidence": [
+            [
+              "A",
+              1,
+              "Obtain the inverse expression.",
+              "implied"
+            ],
+            [
+              "A",
+              1,
+              "Give the correct parameter."
+            ]
+          ]
+        }
+      ]
+    }
   }
 }
