@@ -24,3 +24,15 @@ The reading inventory includes 1,466 distinct archive questions and 5,167 parts 
 | AI HL November 2025 P2 Q7 | c, d, f, g | Use singularity, then exploit a symbolic relation or a diagonal power | Combine exact eigenvalues and the supplied sequence formula, without redoing the matrix work |
 
 This batch checks 10 more parts against the printed questions. Other parts in those questions retain their existing reading unless listed.
+
+
+## Batch 3: read the diagram, then use the right result
+
+| Archive question | Parts improved | Student decision | Later use |
+| --- | --- | --- | --- |
+| AI SL May 2025 TZ1 P2 Q5 | a, c, d | Use the midpoint and bisector gradient; check distances from coordinates | Use the grid area in (d)(i), not the distance in (c), and scale both dimensions |
+| AA SL May 2024 TZ1 P2 Q9 | b, c | Combine the fixed area with the cosine rule | Use the side product and the sum of squared sides together |
+| AA SL May 2025 TZ1 P1 Q9 | a, b, c | Read diameter versus radius and include both cylinder ends | Reuse the earlier lengths or another valid derivation; relate the two surface areas |
+| AA SL May 2025 TZ2 P1 Q6 | a, b | Use both perpendicular coordinate components | Minimize the squared distance, not height or slope |
+
+The within-part handoffs in the Voronoi problem intentionally do not show a jump to the preceding lettered part.

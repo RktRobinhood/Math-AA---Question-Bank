@@ -632,3 +632,28 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
   }
   console.log('Question Dissector: 10 additional source-reviewed choices and exact proof handoffs.');
 }
+
+// Diagram questions: "hence" can point inside the same lettered part.
+{
+  for (const [id, expected] of [
+    ['ai-sl-2025-may-tz1-p2-q05', { a: null, c: null, d: null }],
+    ['aa-sl-2024-may-tz1-p2-q09', { b: null, c: 'b' }],
+    ['aa-sl-2025-may-tz1-p1-q09', { a: null, b: 'a', c: 'b' }],
+    ['aa-sl-2025-may-tz2-p1-q06', { a: null, b: 'a' }],
+  ]) {
+    const ctx = D.prepare(DATA, id.slice(0, 5), FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    const q = ctx.questions.find(q => q.id === id);
+    const cards = D.plan(q, 5, { ctx, learned }).map(s => D.build(ctx, q, s, learned, D.rng(9))).filter(s => s.reviewed);
+    assert.deepEqual(Object.fromEntries(cards.map(s => [q.parts[s.part].label, s.back == null ? null : q.parts[s.back].label])), expected, id);
+    for (const card of cards) {
+      assert.equal(card.options.length, 3);
+      assert.ok(card.options.filter(o => !card.correct.includes(o.id)).every(o => o.reason));
+    }
+    if (id.startsWith('ai-sl')) {
+      assert.match(cards[2].says, /from \(d\)\(i\)/);
+      assert.match(cards[2].says, /squared/);
+    }
+    if (id === 'aa-sl-2025-may-tz1-p1-q09') assert.match(cards[1].says, /another valid derivation/);
+  }
+  console.log('Question Dissector: 10 additional source-reviewed diagram decisions and handoffs.');
+}
