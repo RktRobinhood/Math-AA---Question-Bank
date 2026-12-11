@@ -84,7 +84,10 @@ _Avoid_: “level” on its own for a recognition depth.
 **Recognition credit**: What a correctly recognised **Question part** adds to the mastery rank in **Practice** of the **Syllabus statements** the student's answers showed (the one named, or the home of the skill or rule chosen), and only when no step was answered with help. It counts only below rank 3 and is never an attempt; above that only marked answers in Practice move the rank. A statement at rank 3 or above loses its topic and statement steps in the **Question Dissector**.
 _Avoid_: “exp” or “points” in student-facing text.
 
-**Walk-through**: The default way through the **Question Dissector**: for each **Question part**, in printed order, what its **Signal words** tell you, then one first move (its **Start-point** rule, or its skill). It never asks for a topic or a **Syllabus statement**. Not a worked solution.
+**Walk-through**: The default way through the **Question Dissector**: for each **Question part**, in printed order, what its **Signal words** tell you, then one first move (its **Start-point** rule, or its skill). A **Generated exercise** with a **Reading route** is asked that route's decisions instead. It never asks for a topic or a **Syllabus statement**. Not a worked solution.
+
+**Reading route**: An authored list of two or three decisions for one kind of **Generated exercise**, asked by the **Walk-through** in place of the skill step: Notice (what the wording or figure tells you), Choose (a valid first move), and Check where a limit or an earlier result matters. It holds no value from any exercise. A pilot; see the [need and scope](docs/question-dissector.md#reading-routes-pilot).
+_Avoid_: “hint sequence” or “solution steps”; a route stops before any working.
 
 **Quick-fire**: Recognition depths 1–2. The topic, and at depth 2 then the statement, of a question's opening.
 
