@@ -331,7 +331,7 @@
           part.first.reviewed ? null : h('span', { class: 'muted', text: ' Read from the markscheme by machine and not yet checked by a teacher; another correct start may also be credited.' })) : null];
     }
     // The words are quoted from the question's own text; what they mean is general exam knowledge.
-    if (step.kind === 'signal') {
+    if (step.kind === 'signal' || step.kind === 'exam-decision') {
       if (step.reading) {
         const wrong = !it.ok && step.options.find(o => o.id === picked);
         const back = step.back != null ? it.q.parts[step.back] : null;
@@ -499,7 +499,7 @@
       step.multi && !it.answered ? h('button', { class: 'btn dx-check', type: 'button', disabled: it.picked.size === 0, text: 'Check', onclick: answer }) : null,
       it.answered ? h('div', { class: 'dx-feedback' },
         h('p', { class: `verdict ${it.ok ? 'ok' : 'no'}`, text: it.ok ? (it.helped ? 'Yes, with help.' : 'Yes.') : step.multi ? 'Not quite. This part is tagged:' : step.kind === 'calc' ? 'Not this time.'
-          : step.kind === 'rule' && part.first && !part.first.reviewed ? 'Not the start we have for this part. We have:' : step.kind === 'decision' ? 'Not this time.' : 'Not this time. It is:' }),
+          : step.kind === 'rule' && part.first && !part.first.reviewed ? 'Not the start we have for this part. We have:' : (step.kind === 'decision' || step.kind === 'exam-decision') ? 'Not this time.' : 'Not this time. It is:' }),
         reveal(step, part),
         h('div', { class: 'dx-after' },
           h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'See the dissection' : 'Next question', onclick: advance }))) : null);

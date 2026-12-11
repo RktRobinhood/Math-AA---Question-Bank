@@ -47,3 +47,14 @@ The within-part handoffs in the Voronoi problem intentionally do not show a jump
 The script samples three fixed seeds when choices can vary and flags source wording, wording in the decision itself, and some symbolic matches separately. It also labels generic proof orientation separately. Use `--self-test` to check a few known false-positive and false-negative patterns. These are review queues for the current walk-through, not measures of teaching quality or evidence of complete coverage.
 
 **Original proof-to-use control for future routes.** For positive x, the target x + 1/x ≥ 2 follows from (x − 1)² ≥ 0. A student can start with the square, or start with the target and use only equivalent steps: multiply by the positive x, then factor the difference as a square. Do not mark the second approach as circular. A useful follow-up asks whether a value strictly below 2 can occur, whether or not the proof step was completed. Contrast with trying to prove √(x²) = x for arbitrary real x by squaring: the squared equality does not imply the original for negative x. This is a review fixture, not a live exercise.
+
+## Batch 4: distinguish the actual representation or first move
+
+| Archive question | Parts improved | Student decision | Later use |
+| --- | --- | --- | --- |
+| AA SL November 2021 P1 Q4 | a, b | Consider the two weighted branches, not one pooled draw | Compare a conditional probability with the overall probability |
+| AA SL May 2026 TZ1 P1 Q6 | a, b | Count the overlap once, in the event that includes it | Use whole-event probabilities in the independence relationship |
+| AA SL May 2023 TZ2 P2 Q9 | b, c, d, e | Update one bag within a game and reset between games | Extend the earlier probability, take its complement, then model the scoring paths |
+| AA SL May 2021 TZ2 P1 Q6 | whole item | Start from the given cosine and the adjacent sides | A constructed right triangle is valid; the original triangle is not right-angled |
+
+The recommended walk-through can show a reviewed decision about a representation even when no command term was extracted from the paper. These replace generic choices at that part only and do not award syllabus-tag credit.

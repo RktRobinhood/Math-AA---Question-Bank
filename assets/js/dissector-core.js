@@ -499,6 +499,59 @@
         ['The height of the point above the x-axis', 'A lower point can also be farther to the right and farther from the origin. Both components matter.'],
         ['The slope of the curve at the point', 'The question minimizes distance, not slope. Use the distance expression as the objective.'], 'a'],
     },
+    'aa-sl-2021-nov-tz0-p1-q04': {
+      a: [null, 'Which two routes contribute to the requested chance?',
+        'Red from box 1 and red from box 2, each weighted by the box choice',
+        'The box is selected first. A tree can show both routes to a red draw. Multiply along each route and add the two separate routes.',
+        ['Add the two red chances without using either box choice', 'The chance from a particular box assumes it was selected. Multiply by the chance of selecting that box before adding.'],
+        ['Use only the box with the higher chance of drawing red', 'Either box can be selected. Both routes contribute.']],
+      b: ['independent', 'What comparison would test whether knowing the box matters?',
+        'Compare the chance of red from box 1 with the overall chance of red',
+        'Use the overall chance from part (a). If being told box 1 changes that chance, the events are not independent. Comparing the joint chance with the product of the individual chances also works.',
+        ['Compare the chance of choosing box 1 with the chance of drawing red', 'These are probabilities of different events. Independence asks whether conditioning on one changes the chance of the other.'],
+        ['Check whether both boxes contain some red balls', 'That makes both routes possible but says nothing about whether the chances are the same.'], 'a'],
+    },
+    'aa-sl-2026-may-tz1-p1-q06': {
+      a: ['show-that', 'Which regions contribute to the probability of A?',
+        'The A-only region and the overlap, each included once',
+        'A includes everything inside its circle, regardless of whether B also happens. Add the two disjoint regions inside A.',
+        ['The A-only region, leaving out the overlap', 'An outcome in the overlap still belongs to A.'],
+        ['Both A’s and B’s full circles, counting the overlap just once', 'That is the union. It also includes the B-only region, which does not belong to A.']],
+      b: ['values', 'How can you make an equation for the unknown from these probabilities?',
+        'Equate the overlap to the product of the two whole-circle probabilities',
+        'Use the supplied expression for A from part (a). Build B by adding its disjoint regions, then use the independence condition. Check any candidate against the stated interval.',
+        ['Multiply the A-only and B-only regions and equate that to the overlap', 'Independence is a condition on the complete events, not on their exclusive regions.'],
+        ['Set the two whole-circle probabilities equal', 'Independent events need not be equally likely. The condition involves the overlap.'], 'a'],
+    },
+    'aa-sl-2023-may-tz2-p2-q09': {
+      b: ['show-that', 'How would you build the probability in this part?',
+        'Multiply the first red chance by the red chance from what remains',
+        'The first red draw removes one red ball. Update both the red count and the total before using the second chance. The printed probability is a check, not a starting assumption.',
+        ['Square the first red probability', 'That treats the counts as unchanged. Here the ball is not returned.'],
+        ['Reduce the total after the first red draw but keep the red count', 'The item taken out was red. Both counts must decrease.']],
+      c: [null, 'How can you use the result from part (b) for one more draw?',
+        'Extend the two-red path using the red chance after two reds',
+        'You can start with the two-red probability printed in (b), even if you did not prove it. Multiply it by the red chance based on the bag now missing two red balls.',
+        ['Multiply by the chance of red before any ball is drawn', 'The third draw starts from the bag left after two reds, not the original bag.'],
+        ['Multiply the two-red probability by itself', 'That does not extend the same path by one draw. It combines two separate two-red events.'], 'b'],
+      d: [null, 'Which single outcome can you rule out instead of listing all the wanted paths?',
+        'All of the first three draws are red',
+        'A path has no green exactly when all three draws are red. Use the result from part (c), subtracting it from the whole probability.',
+        ['All of the first three draws are green', 'That outcome satisfies the question. It is not the event excluded.'],
+        ['Exactly one of the first three draws is green', 'Exactly one is only one of several ways to get at least one.'], 'c'],
+      e: ['without-replacement', 'How should you combine the chances for the scoring outcomes?',
+        'Weight each possible score by the chance of first reaching green on its draw',
+        'For a scoring path, every earlier pick must be red. Update the bag within each game, then use the per-game expectation for repeated games because the balls are returned between games.',
+        ['Use the chance of green on each scoring draw without checking the earlier draws', 'An earlier green means that the later green is not the first one and does not earn that score.'],
+        ['Keep reducing the same bag across all games', 'The draws change the bag within one game, but the balls are returned before the next game.']],
+    },
+    'aa-sl-2021-may-tz2-p1-q06': {
+      '': [null, 'How could you use the given angle information before finding the area?',
+        'Relate the opposite side to the two sides beside the angle',
+        'The cosine rule links those sides directly using the cosine already given. Pythagoras is also possible after constructing a right triangle: extend BC beyond B and drop a perpendicular; the printed triangle is not itself right-angled.',
+        ['Apply Pythagoras directly to the triangle shown', 'The printed triangle has no right angle. Pythagoras first needs a right-triangle construction.'],
+        ['Use the cosine in place of the sine in the triangle area formula', 'The area formula needs the sine of the included angle. A given cosine cannot simply replace it.']],
+    },
   };
   function examReading(q, part, signal) {
     const card = q.origin === 'real' && EXAM_READINGS[q.id]?.[part.label];
@@ -529,10 +582,11 @@
   };
   function commandReading(q, part, spec, rand, card) {
     const [prompt, right, says, a, b, earlier] = card ? card.slice(1) : EVIDENCE_READINGS[spec.signal];
+    const answerId = spec.signal ?? 'exam-reading-right';
     const back = earlier && q.parts.find(p => p.label === earlier && p.index < part.index);
     return { ...spec, reading: true, multi: false, reviewed: Boolean(card), prompt, says, back: back ? back.index : null,
-      options: shuffle([{ id: spec.signal, label: right }, { id: 'command-near-a', label: a[0], reason: a[1] },
-        { id: 'command-near-b', label: b[0], reason: b[1] }], rand), correct: [spec.signal] };
+      options: shuffle([{ id: answerId, label: right }, { id: 'command-near-a', label: a[0], reason: a[1] },
+        { id: 'command-near-b', label: b[0], reason: b[1] }], rand), correct: [answerId] };
   }
   function signalRivals(ctx, part, learned, own, found) {
     // "Hence" and "hence or otherwise" differ in one thing, whether another method is allowed, and
@@ -668,6 +722,7 @@
       return parts.flatMap(p => {
         const step = { part: p.index, kind: startable(p) ? 'rule' : 'skill', quick: false };
         const local = said(p, false);
+        if (examReading(q, p, null)) return [{ part: p.index, kind: 'exam-decision', quick: false }];
         if (local.some(s => examReading(q, p, s.signal))) return [...said(p, true), ...local];
         return [...said(p, true), ...local, step, ...planOf(p)];
       });
@@ -699,6 +754,7 @@
   // Wrong options never include a tag the part carries, and come from what the student has learned.
   function build(ctx, q, spec, learned, rand, chosenRule) {
     const part = q.parts[spec.part];
+    if (spec.kind === 'exam-decision') return commandReading(q, part, spec, rand, examReading(q, part, null));
     const where = partName(part, q);
     const whole = q.parts.length > 1 ? 'the opening of this question' : where;
     if (spec.kind === 'topic') {

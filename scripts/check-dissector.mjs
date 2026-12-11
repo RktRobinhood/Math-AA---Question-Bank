@@ -296,14 +296,14 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
     let rules = 0;
     for (const q of D.eligible(ctx, all, 5, 'real')) {
       // Signal and plan steps are added around the one step per part; they are checked further down.
-      const reviewed = s => s.kind === 'signal' && D.build(ctx, q, s, all, D.rng(9)).reviewed;
+      const reviewed = s => s.kind === 'exam-decision' || (s.kind === 'signal' && D.build(ctx, q, s, all, D.rng(9)).reviewed);
       const core = list => list.filter(s => reviewed(s) || (s.kind !== 'signal' && s.kind !== 'plan'));
       const walk = D.plan(q, 5, { ctx, learned: all });
       assert.ok(walk.findIndex(s => s.kind === 'plan') !== 0 && walk.filter(s => s.kind === 'plan').every(s => D.isBig(q.parts[s.part])), `${q.id}: the walk-through asks only big parts for the plan`);
       const fresh = core(walk), known = core(D.plan(q, 5, { ctx, learned: all, known: everything }));
       assert.deepEqual(fresh.map(s => s.part), q.parts.map(p => p.index), `${q.id}: one step per part, in order`);
       assert.ok(walk.every(s => s.kind !== 'topic' && s.kind !== 'statement' && s.kind !== 'match'), `${q.id}: the walk-through never asks for a topic or a syllabus statement`);
-      assert.deepEqual(fresh.map(s => s.kind), q.parts.map(p => fresh.some(s => s.part === p.index && reviewed(s)) ? 'signal' : D.startable(p) ? 'rule' : 'skill'), `${q.id}: the first move of each part`);
+      assert.deepEqual(fresh.map(s => s.kind), q.parts.map(p => fresh.find(s => s.part === p.index && reviewed(s))?.kind || (D.startable(p) ? 'rule' : 'skill')), `${q.id}: the first move of each part`);
       assert.deepEqual(known, fresh, `${q.id}: the walk-through is the same whatever the Practice rank`);
       // The clue comes before the move: what a part's wording says is asked before its decision.
       for (const p of q.parts) {
@@ -656,4 +656,27 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
     if (id === 'aa-sl-2025-may-tz1-p1-q09') assert.match(cards[1].says, /another valid derivation/);
   }
   console.log('Question Dissector: 10 additional source-reviewed diagram decisions and handoffs.');
+}
+
+// Reviewed structural clues need not come from a command word read by OCR.
+{
+  const ctx = D.prepare(DATA, 'aa-sl', FIRST), learned = new Set(ctx.statements.map(s => s.code));
+  for (const [id, expected] of [
+    ['aa-sl-2021-nov-tz0-p1-q04', { a: null, b: 'a' }],
+    ['aa-sl-2026-may-tz1-p1-q06', { a: null, b: 'a' }],
+    ['aa-sl-2023-may-tz2-p2-q09', { b: null, c: 'b', d: 'c', e: null }],
+    ['aa-sl-2021-may-tz2-p1-q06', { '': null }],
+  ]) {
+    const q = ctx.questions.find(q => q.id === id);
+    const cards = D.plan(q, 5, { ctx, learned }).map(s => D.build(ctx, q, s, learned, D.rng(9))).filter(s => s.reviewed);
+    assert.deepEqual(Object.fromEntries(cards.map(s => [q.parts[s.part].label, s.back == null ? null : q.parts[s.back].label])), expected, id);
+    for (const card of cards.filter(s => s.kind === 'exam-decision')) {
+      assert.equal(card.correct.length, 1);
+      assert.ok(D.mark(card, card.correct));
+      assert.ok(card.options.filter(o => !card.correct.includes(o.id)).every(o => o.reason && !D.mark(card, [o.id])));
+      assert.deepEqual(D.shown(ctx, q.parts[card.part], card), []);
+    }
+    assert.ok(D.plan(q, 3, { ctx, learned }).every(s => s.kind !== 'exam-decision'));
+  }
+  console.log('Question Dissector: nine reviewed representation and dependency choices.');
 }
