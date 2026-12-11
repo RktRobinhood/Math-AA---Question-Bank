@@ -29,8 +29,9 @@
         points:[{x:lo,y:0},{x:hi,y:0}],
         alt:"Cartoon path from the left to the right ground crossing. All exact coordinates and barrier measurements are given in the question."};
       const risePart=P("Find the value of "+M("a")+".",2,ans.frac(-c4,4),
-        "Use the measured point in the model: "+M(py+"=a"+fmt.paren(px-lo)+fmt.paren(px-hi))+".",
-        "Divide by the product of those two displacements: "+M("a=\\dfrac{"+fmt.num(py)+"}{"+fmt.num((px-lo)*(px-hi))+"}="+fmt.frac(-c4,4))+".");
+        "Substitute the point "+M(fmt.point(px,py))+": "+M(fmt.num(py)+"=a("+px+"-"+lo+")("+px+"-"+hi+")")+".",
+        "Simplify the factors and multiply: "+M(fmt.num(py)+"=a\\cdot "+(px-lo)+"\\cdot "+fmt.paren(px-hi)+"="+fmt.num((px-lo)*(px-hi))+"a")+".",
+        "Divide by "+F((px-lo)*(px-hi))+": "+M("a=\\dfrac{"+fmt.num(py)+"}{"+fmt.num((px-lo)*(px-hi))+"}="+fmt.frac(-c4,4))+".");
       const check=(hValue,needed)=>P("What happens at the barrier?",1,ans.choice(r,O.find(t=>t.value===(hValue>needed?"above":hValue===needed?"touch":"below")),O.filter(t=>t.value!==(hValue>needed?"above":hValue===needed?"touch":"below"))),
         "Compare the path height "+F(hValue)+" with the barrier height "+F(needed)+". Equal heights mean the path just touches.");
       let stem="A cartoon game uses a quadratic path. The horizontal position is "+M("x")+" and the height above the ground is "+M("f(x)")+". All distances are in game units.";
@@ -47,7 +48,7 @@
         stem+=" The path meets the ground at "+M("x="+lo)+" and "+M("x="+hi)+" and passes through "+M(fmt.point(px,py))+". Write it as "+M("f(x)=a"+fmt.factor(lo)+fmt.factor(hi))+".";
         graph.points.push({x:px,y:py,label:"P"});
         const axis=P("Find the horizontal position of the highest point.",1,ans.int(v),
-          "The highest point is above the midpoint of the two roots: "+M(fmt.frac(lo+hi,2)+"="+v)+".");
+          "The highest point is above the midpoint of the roots: "+M("x=\\dfrac{"+lo+"+"+hi+"}{2}="+v)+".");
         if(level===4){
           stem+=" A barrier of height "+F(height)+" stands at "+M("x="+x)+".";
           graph.points.push({x,y:height,label:"Top"});

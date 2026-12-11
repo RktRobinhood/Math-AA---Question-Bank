@@ -24,6 +24,13 @@
         {type:"point",at:[m-1,-1.3],label:String(m-1),dir:[-1,-1]},{type:"point",at:[m+1,-1.3],label:String(m+1),dir:[1,-1]}
       ]};
       const bound="On the full interval the area equals "+F(minimum)+" plus $"+(2*m*k)+"\\left(t-"+m+"\\right)^2$.";
+      const integrate=[
+        "Use the gap from part (b): $A(t)=\\displaystyle\\int_{0}^{"+right+"}"+k+"(x-t)^2\\,\\mathrm{d}x$.",
+        "Integrate: $A(t)="+(k/3)+"\\left[(x-t)^3\\right]_0^{"+right+"}$.",
+        "Apply the limits: $A(t)="+(k/3)+"\\bigl[("+right+"-t)^3+t^3\\bigr]$.",
+        "Expand and collect: $A(t)="+(2*m*k)+"t^2-"+(4*m*m*k)+"t+"+maximum+"$.",
+        "Complete the square: $A(t)="+minimum+"+"+(2*m*k)+"(t-"+m+")^2$."
+      ];
       const tang=(sg,coef=2*k)=>"$y=\\left("+coef+"t+"+b+"\\right)x"+sg+k+"t^2+"+c+"$";
       let final;
       if(mode==="identify"){
@@ -46,8 +53,10 @@
           P("At any $x$, the vertical gap between the curve and the tangent is $M\\left(x-t\\right)^2$. Find $M$.",2,ans.int(k),
             "Subtract the tangent expression from the curve. Collect terms to get $"+k+"x^2-"+(2*k)+"tx+"+k+"t^2$, which factorises as stated. It is never negative."),
           P("The full-interval area is "+F(full)+". Find the smaller possible value of $t$.",3,ans.int(leftT),
-            "Integrate the squared gap between the full-interval endpoints.",bound,
-            "The two solutions are "+F(leftT)+" and "+F(rightT)+". Both lie in the allowed interval."),
+            ...integrate,
+            "Set the area to "+F(full)+" and subtract "+F(minimum)+": $"+(full-minimum)+"="+(2*m*k)+"(t-"+m+")^2$.",
+            "Divide by "+F(2*m*k)+": $(t-"+m+")^2="+(delta*delta)+"$.",
+            "Take both square roots: $t="+m+"\\pm "+delta+"$. Both "+F(leftT)+" and "+F(rightT)+" are allowed; choose the smaller."),
           P("Which shorter window can distinguish the two possible tangents using one area reading?",2,pick(rng,"a",[
             O("a","A only"),O("b","B only"),O("both","Either window"),O("none","Neither window")
           ]),"The two tangent positions are symmetric about "+F(m)+". Window B is centred there, so reflecting the squared gap gives the same area. Window A is not centred there; its areas are "+F(early)+" and "+F(late)+"."),

@@ -21,7 +21,8 @@
         ["Lower",M("\\mathrm{L}_1")+" to "+M("\\mathrm{L}_{"+n+"}")]
       ]};
       const tail=m=>M(m+"!");
-      let stem="A knockout tournament has the labelled open first-round slots shown in the table. There is one qualifier per open slot and each qualifier is assigned once. All possible assignments are equally likely before rules are applied. A, B, C and D are four different qualifiers.";
+      let stem="A knockout tournament has the labelled open first-round slots shown in the table. There is one qualifier per open slot and each qualifier is assigned once. All possible assignments are equally likely before rules are applied.";
+      stem+=level===5 ? " A, B, C, D and E are five distinct qualifiers in both policies." : " A, B, C and D are four different qualifiers.";
       let parts;
       if(level===2){
         stem+=" A has already been placed in the "+A+" half. B must go in "+relation(relB)+" A, with a slot number at most "+M(cap)+". A’s slot number is "+M(relC===0?cap:cap+1)+".";
@@ -48,7 +49,7 @@
             "The total number of assignments without rules is "+tail(f)+", so the probability is "+F(ways,fact(f))+".")];
       }
       if(level===5){
-        stem+=" Both policies require D to be in "+relation(relD)+" C. Policy One places A and B in the same half. Policy Two places them in opposite halves and puts another qualifier, E, in "+relation(relB)+" A. Within each policy, choose uniformly from assignments that meet its rules.";
+        stem+=" Both policies require D to be in "+relation(relD)+" C. Policy One places A and B in the same half. Policy Two places them in opposite halves and puts E in "+relation(relB)+" A. Within each policy, choose uniformly from assignments that meet its rules.";
         const calc=rb=>{
           const available=rb===0?[n-2,n]:relB===0?[n-2,n-1]:[n-1,n-2];
           const aCount=available.map((k,i)=>k*(available[i^relD]-Number(relD===0)));

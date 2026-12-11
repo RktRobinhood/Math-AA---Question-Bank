@@ -46,7 +46,7 @@
       }
       if(level>=4){
         if(level===4)stem+=" Both start moving at clock time zero. The replay shows clock times from zero to "+M(T)+" seconds inclusive.";
-        if(level===5)stem+=" The ball starts moving at clock time zero. The car waits at its starting point for "+M("\\delta")+" seconds, then follows its listed velocity. The replay ends at "+M(T)+" seconds. The car can wait at most "+M(limit)+" seconds.";
+        if(level===5)stem+=" The ball starts at clock time zero. Let "+M("\\delta")+" be the car’s start time in seconds: positive means after the ball starts, negative means before. In this replay the car can start at zero or wait at its starting point for up to "+M(limit)+" seconds. The replay ends at "+M(T)+" seconds.";
         parts.push(
           P("Ignoring the replay time limit, how many seconds after the car starts moving does it reach the crossing point of the two straight paths?",level===4?2:3,ans.int(tc),setup,equations,solved),
           P("Ignoring the replay time limit, how many seconds after the ball starts moving does it reach that crossing point?",level===4?2:2,ans.int(tb),setup,equations,solved));
@@ -71,7 +71,7 @@
           "The required wait is longer than the allowed maximum."
         ].map((text,value)=>({text,value}));
         parts.push(
-          P("Find the signed wait "+M("\\delta")+" needed for them to reach the crossing point together.",2,ans.int(wait),
+          P("Find the car’s required start time "+M("\\delta")+" for them to reach the crossing point together, even if the replay rules would not allow it.",2,ans.int(wait),
             "Match the clock times: "+M("\\delta+"+tc+"="+tb)+".",
             "So "+M("\\delta="+tb+"-"+tc+"="+wait)+". A negative result means the car would have to start early."),
           P("Which conclusion follows for this replay?",2,ans.choice(rng,options[verdict],options.filter((_,i)=>i!==verdict)),
