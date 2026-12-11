@@ -519,7 +519,17 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         assert.equal(new Set(step.options.map(o => o.label)).size, 3, `${q.id} ${p.label}: meanings read differently`);
         const printed = new Set((spec.intro ? q.introSignals : p.signals).map(f => f.id));
         assert.ok(step.options.every(o => o.id === spec.signal || !printed.has(o.id)), `${q.id} ${p.label}: no wrong option is another signal printed there`);
-        assert.ok(step.prompt.includes(`“${spec.quote}”`) && step.prompt.endsWith('What does that tell you?'));
+        if (step.reading) {
+          assert.ok(['arith-frame', 'geom-frame'].includes(spec.signal));
+          assert.ok(!step.prompt.includes(spec.quote), 'sequence reading does not give the label away');
+          assert.ok(step.options.every(o => !/^(?:arithmetic|geometric)[: ]/i.test(o.label)), 'sequence choices describe operations, not categories');
+          assert.ok(step.options.filter(o => !step.correct.includes(o.id)).every(o => o.reason), 'every near-miss has a reason');
+          if (q.id === 'aa-sl-2026-may-tz1-p1-q04' && spec.part === 0 && spec.intro) {
+            assert.equal(step.options.find(o => o.id === spec.signal).label, 'Multiply by the common ratio twice');
+            assert.ok(step.options.some(o => o.label === 'Multiply by the common ratio once'), 'one step is a plausible competing action');
+            assert.ok(!/6\.4|1\.6|r =/.test(step.says), 'opening feedback does not solve for r');
+          }
+        } else assert.ok(step.prompt.includes(`“${spec.quote}”`) && step.prompt.endsWith('What does that tell you?'));
         // "Hence" and "hence or otherwise" are always set against each other.
         { const twin = spec.signal === 'hence' ? 'hence-otherwise' : 'hence';
           // (Unless the part prints both, when neither can be a wrong reading of it.)

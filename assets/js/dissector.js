@@ -331,6 +331,11 @@
     }
     // The words are quoted from the question's own text; what they mean is general exam knowledge.
     if (step.kind === 'signal') {
+      if (step.reading) {
+        const wrong = !it.ok && step.options.find(o => o.id === picked);
+        return [h('p', { class: 'dx-fits', text: step.says }),
+          wrong?.reason ? h('p', { class: 'dx-whynot', text: wrong.reason }) : null];
+      }
       const wrong = !it.ok && D.SIGNAL(picked);
       // "Hence" points back at an earlier result: name the part before, and offer to show it.
       const back = /^hence/.test(step.signal) && !step.intro && part.index > 0 ? it.q.parts[part.index - 1] : null;
@@ -412,7 +417,7 @@
     return tops;
   }
 
-  function paper(q, partIndex) {
+  function paper(q, partIndex, opening = false) {
     const pct = x => `${+(x * 100).toFixed(2)}%`;
     // While a question is being worked through, it is shown only as far as the part the student
     // is on: the setup and part (a) first, then each later part as it is reached.
@@ -435,7 +440,10 @@
         if (stop < 1) { page.style.aspectRatio = `${W} / ${Math.max(1, Math.round(H * stop))}`; page.classList.add('dx-cropped'); }
         // The part being asked about is marked, from its first line to its last.
         full.querySelectorAll('.region').forEach(x => x.remove());
-        if (part && part.anchor && im >= part.anchor.image) {
+        if (opening && part?.anchor) {
+          const y1 = im < part.anchor.image ? stop : im === part.anchor.image ? Math.max(part.anchor.y - 0.006, 0) : 0;
+          if (y1 > 0) full.append(h('span', { class: 'region on dx-opening-region', style: `top:0;height:${pct(y1)}` }));
+        } else if (part && part.anchor && im >= part.anchor.image) {
           const y0 = im > part.anchor.image ? 0 : Math.max((tops[partIndex] !== undefined ? tops[partIndex] : part.anchor.y) - 0.002, 0);
           const y1 = stop < 1 ? stop : q.end && q.end.image === im ? q.end.y : 1;
           if (y1 > y0) full.append(h('span', { class: 'region on', style: `top:${pct(y0)};height:${pct(y1 - y0)}` }));
@@ -674,7 +682,7 @@
       body = [h('div', { class: 'dx-work' },
         it.made
           ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made, !it.finished && it.step.kind === 'decision' ? it.step.at : null))
-          : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 ? current : null)),
+          : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 ? current : null, !it.finished && it.step.kind === 'signal' && it.step.reading && it.step.intro)),
         h('div', { class: 'dx-card-col' }, it.finished ? summary(it) : stepCard(it),
           h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: () => start() })))];
     }
