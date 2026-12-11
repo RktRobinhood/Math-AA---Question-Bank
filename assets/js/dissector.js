@@ -107,7 +107,7 @@
         state.known = known();
       }
       if (state.source === 'real') return;
-      state.ctx.generated = D.generated(state.ctx, E.generators({ course }));
+      state.ctx.generated = D.generated(state.ctx, E.generators({ course }), window.QB_DISSECTOR_ROUTES);
       state.engine = 'ready';
     }, () => { state.engine = 'failed'; }).then(() => { if (state.course !== course) return; if (!state.item || state.item.finished) render(); else syncPanel(); });
   }
@@ -136,6 +136,11 @@
       const ready = q => q.origin === 'real' && q.parts.some(D.startable);
       for (let i = state.order.length - 1; i >= 0; i--) if (ready(byId.get(state.order[i]))) { at = i; break; }
     }
+    // A generated exercise in the walk-through is more often one with a reading route, where
+    // there is more than one decision to make.
+    if (depthInfo().adaptive && byId.get(state.order[at]).origin === 'generated' && !byId.get(state.order[at]).route && state.rand() < 0.6) {
+      for (let i = state.order.length - 1; i >= 0; i--) if (byId.get(state.order[i]).route) { at = i; break; }
+    }
     const [id] = state.order.splice(at, 1);
     return byId.get(id) || null;
   }
@@ -145,8 +150,19 @@
     return window.QBEngine.make({ generator: q.generator, course: state.course, level, seed: Math.floor(state.rand() * 1e6) });
   }
 
-  function start() {
-    let q = draw(), made = null;
+  // The first routed exercise a route's contrast names that the current settings allow.
+  function contrastOf(q) {
+    if (!q.route) return null;
+    const list = pool();
+    // One the student has not just come from: a chain of matched exercises does not loop.
+    const seen = (state.item && state.item.chain) || [];
+    for (const g of q.route.contrast) { const hit = list.find(x => x.generator === g && x.route && !seen.includes(g)); if (hit) return hit; }
+    return null;
+  }
+  function start(chosen) {
+    const matched = Boolean(chosen && chosen.origin);
+    const chain = matched && state.item ? [...(state.item.chain || []), state.item.q.generator] : [];
+    let q = matched ? chosen : draw(), made = null;
     for (let tries = 0; q && q.origin === 'generated' && !made && tries < 5; tries++) {
       try { made = makeExercise(q); } catch (_) { q = draw(); }
     }
@@ -155,7 +171,7 @@
     // AI allows a calculator on every paper; in AA it depends on the paper, or on the exercise.
     const allowed = state.calc && (!state.ctx.course.papers.some(p => p.calculator === false) || (made ? made.calculator === true : q.calculator));
     const specs = D.plan(q, state.depth, { ctx: state.ctx, learned: state.learned, allowed, from: state.from, known: state.known, focus: state.focus });
-    state.item = { q, made, from: state.from, focus: state.focus, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, helped: false, results: [], credits: [], finished: false, chosenRule: null };
+    state.item = { q, made, chain, from: state.from, focus: state.focus, depth: state.depth, learned: new Set(state.learned), specs, i: 0, step: null, picked: new Set(), answered: false, ok: null, helped: false, results: [], credits: [], finished: false, chosenRule: null };
     openStep();
     render();
     window.scrollTo({ top: 0 });
@@ -164,7 +180,14 @@
   function openStep() {
     const it = state.item;
     it.step = D.build(state.ctx, it.q, it.specs[it.i], it.learned, state.rand, it.chosenRule);
-    it.picked = new Set(); it.answered = false; it.ok = null; it.helped = false;
+    it.picked = new Set(); it.answered = false; it.ok = null; it.helped = false; it.thought = !it.step.think;
+  }
+  // The choices of a route's first decision appear once the student has an answer in mind.
+  function think() {
+    const it = state.item;
+    if (!it || it.thought) return;
+    it.thought = true; render();
+    const first = app.querySelector('.dx-opt'); if (first) first.focus({ preventScroll: true });
   }
   // Help before answering: what each rule on offer needs. The step can still be answered, but it
   // no longer counts as recognised alone, and the "why does it fit" step it gave away is dropped.
@@ -214,7 +237,7 @@
   }
   function pick(id) {
     const it = state.item;
-    if (!it || it.answered) return;
+    if (!it || it.answered || !it.thought) return;
     if (!it.step.multi) { it.picked = new Set([id]); answer(); return; }
     it.picked.has(id) ? it.picked.delete(id) : it.picked.add(id);
     render();
@@ -281,6 +304,13 @@
         wrong && D.clue(wrong.id) ? h('p', { class: 'dx-whynot' }, h('b', { text: `You chose “${wrong.label}”. ` }), `That fits when: ${D.clue(wrong.id)}`) : null,
         h('div', { class: 'dx-tags' }, part.statements.map(statementLine))];
     }
+    // A decision of a reading route: why the right choice fits, and why the one picked does not.
+    if (step.kind === 'decision') {
+      const wrong = !it.ok && step.options.find(o => o.id === picked);
+      return [h('p', { class: 'dx-right-said', text: step.options.find(o => step.correct.includes(o.id)).label + '.' }),
+        h('p', { class: 'dx-fits' }, h('b', { text: 'Why: ' }), step.because),
+        wrong && wrong.why ? h('p', { class: 'dx-whynot' }, h('b', { text: `You chose “${wrong.label}”. ` }), wrong.why) : null];
+    }
     // How a markscheme words the method mark for choosing the rule. It is the general wording, the
     // same for every question: this question's own markscheme is never opened or quoted.
     if (step.kind === 'rule') {
@@ -337,7 +367,7 @@
     return node;
   }
   // A generated exercise as Practice words it, with nothing to type and no solution.
-  function exercise(g) {
+  function exercise(g, at) {
     const table = g.table ? h('div', { class: 'dx-table-wrap' }, h('table', { class: 'dx-table' },
       g.table.head ? h('thead', null, h('tr', null, g.table.head.map(c => mx(c, 'th')))) : null,
       h('tbody', null, g.table.rows.map(r => h('tr', null, r.map((c, i) => mx(c, i ? 'td' : 'th'))))))) : null;
@@ -348,8 +378,8 @@
     }
     const lettered = g.parts.length > 1;
     return h('div', { class: 'dx-exercise' },
-      g.stem ? Object.assign(mx(g.stem, 'div'), { className: 'stem' }) : null, table, graph,
-      g.parts.map(p => h('div', { class: 'dx-ex-part' }, lettered ? h('b', { text: `(${p.label})` }) : null, mx(p.prompt, 'span'), h('span', { class: 'mono dx-ex-marks', text: `[${p.marks}]` }))));
+      g.stem ? Object.assign(mx(g.stem, 'div'), { className: 'stem' + (at === 'stem' ? ' dx-ex-on' : '') }) : null, table, graph,
+      g.parts.map(p => h('div', { class: 'dx-ex-part' + (at === p.label ? ' dx-ex-on' : '') }, lettered ? h('b', { text: `(${p.label})` }) : null, mx(p.prompt, 'span'), h('span', { class: 'mono dx-ex-marks', text: `[${p.marks}]` }))));
   }
 
   // Where each part really starts on a page. The archive anchors a part at the line that carries its
@@ -421,7 +451,7 @@
   function stepCard(it) {
     const step = it.step, part = it.q.parts[step.part];
     const dissect = D.DEPTHS[it.depth - 1].mode === 'dissect';
-    const here = `${dissect && step.kind !== 'topic' ? (part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question') + ' · ' + (D.isBig(part) ? `${part.marks} marks · ` : '') : ''}step ${it.i + 1} of ${it.specs.length}`;
+    const here = step.kind === 'decision' ? `${STAGES[step.stage]} · ${step.at === 'stem' ? 'the opening' : `part (${step.at})`} · step ${it.i + 1} of ${it.specs.length}` : `${dissect && step.kind !== 'topic' ? (part.label ? `Part (${part.label})` : it.made ? 'Exercise' : 'Question') + ' · ' + (D.isBig(part) ? `${part.marks} marks · ` : '') : ''}step ${it.i + 1} of ${it.specs.length}`;
     const options = step.options.map((o, i) => {
       const on = it.picked.has(o.id), right = step.correct.includes(o.id);
       const cls = ['opt', 'dx-opt', on && 'sel', it.answered && right && 'dx-right', it.answered && on && !right && 'dx-wrong'].filter(Boolean).join(' ');
@@ -446,14 +476,16 @@
       h('div', { class: 'cap dx-where', text: here }),
       it.made || !part.anchor ? null : h('button', { class: 'link dx-toq', type: 'button', text: '↑ Back to the question', onclick: () => showPart(step.part) }),
       h('h2', { class: 'dx-prompt', tabindex: '-1', text: step.prompt }),
-      h('div', { class: 'opts dx-opts' }, options),
+      it.thought ? h('div', { class: 'opts dx-opts' }, options)
+        : h('div', { class: 'dx-think' }, h('p', { class: 'muted', text: 'Look at the marked part of the exercise and decide on your own answer first.' }),
+          h('button', { class: 'btn dx-show', type: 'button', text: 'I have an answer · show the choices', onclick: think })),
       step.kind === 'rule' && !it.answered ? (it.helped
         ? h('p', { class: 'muted dx-helped', text: 'Shown: what each rule needs. This step now counts as answered with help.' })
         : h('button', { class: 'link dx-help', type: 'button', text: 'Not sure? Show what each rule needs', onclick: help })) : null,
       step.multi && !it.answered ? h('button', { class: 'btn dx-check', type: 'button', disabled: it.picked.size === 0, text: 'Check', onclick: answer }) : null,
       it.answered ? h('div', { class: 'dx-feedback' },
         h('p', { class: `verdict ${it.ok ? 'ok' : 'no'}`, text: it.ok ? (it.helped ? 'Yes, with help.' : 'Yes.') : step.multi ? 'Not quite. This part is tagged:' : step.kind === 'calc' ? 'Not this time.'
-          : step.kind === 'rule' && part.first && !part.first.reviewed ? 'Not the start we have for this part. We have:' : 'Not this time. It is:' }),
+          : step.kind === 'rule' && part.first && !part.first.reviewed ? 'Not the start we have for this part. We have:' : step.kind === 'decision' ? 'Not this time.' : 'Not this time. It is:' }),
         reveal(step, part),
         h('div', { class: 'dx-after' },
           h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : dissect ? 'See the dissection' : 'Next question', onclick: advance }))) : null);
@@ -468,19 +500,26 @@
       c.capped ? (c.to > c.from ? `Practice rank ${c.to} reached. ` : '') + 'Recognition adds nothing more here: do the mathematics in Practice to go further.'
         : `Recognition credit: ${c.score} of ${c.need} toward Practice rank ${c.to + 1}.`)));
   }
+  const STAGES = { notice: 'Notice', choose: 'Choose', check: 'Check' };
   function summary(it) {
+    const next = contrastOf(it.q);
     const rows = it.q.parts.map(p => {
       const mine = it.results.filter(r => r.step.part === p.index);
       const ok = mine.every(r => r.ok), asked = it.specs.some(x => x.part === p.index);
       // Name what the student showed on this part, not a general "recognised".
       const kinds = new Set(mine.map(r => r.step.kind)), helped = mine.some(r => r.helped);
-      const did = helped ? 'right, with help' : kinds.has('rule') ? 'found a first move' : kinds.has('skill') ? 'recognised the skill' : kinds.has('statement') ? 'named the statement' : 'every step right';
+      const did = helped ? 'right, with help' : kinds.has('decision') ? 'every decision right' : kinds.has('rule') ? 'found a first move' : kinds.has('skill') ? 'recognised the skill' : kinds.has('statement') ? 'named the statement' : 'every step right';
       const steps = D.hasPlan(p) && asked ? D.chunks(p.method) : [];
       return h('li', { class: 'dx-sum-part' + (asked ? '' : ' dx-sum-skipped') },
         h('div', { class: 'dx-sum-head' }, h('b', { text: (p.label ? `Part (${p.label})` : it.made ? 'Exercise' : 'Question') + (typeof p.marks === 'number' ? ` · ${plural(p.marks, 'mark')}` : '') }),
           h('span', { class: !asked ? 'muted' : ok ? (helped ? 'dx-helpedmark' : 'dx-good') : 'dx-bad', text: !asked ? 'not asked' : ok ? did : `${mine.filter(r => r.ok).length} of ${mine.length} steps` })),
+        // A reading route is summed up by its decisions: what was asked, and what fits.
+        it.q.route ? h('ol', { class: 'dx-sum-route' }, mine.map(r => h('li', { class: r.ok ? 'dx-route-ok' : 'dx-route-no' },
+          h('span', { class: 'cap', text: `${STAGES[r.step.stage]} ${r.ok ? '✓' : '✗'}` }), h('span', { class: 'dx-route-q', text: r.step.prompt }),
+          h('b', { text: r.step.options.find(o => r.step.correct.includes(o.id)).label })))) : null,
+        it.q.route ? h('p', { class: 'dx-idea' }, h('b', { text: 'The idea to keep: ' }), it.q.route.idea) : null,
         h('div', { class: 'dx-tags' }, p.statements.map(statementLine)),
-        h('ul', { class: 'dx-skills' }, p.skills.map(s => h('li', { text: s.name }))),
+        it.q.route ? null : h('ul', { class: 'dx-skills' }, p.skills.map(s => h('li', { text: s.name }))),
         steps.length ? h('div', { class: 'dx-sum-plan' }, h('span', { class: 'cap', text: 'The plan' }), h('ol', { class: 'dx-plan' }, steps.map(c => h('li', { text: c })))) : null,
         p.start.length ? h('div', { class: 'dx-sum-rules' }, p.start.map(ruleCard)) : null);
     });
@@ -489,9 +528,12 @@
       h('h2', { class: 'dx-prompt', text: it.made ? 'Generated exercise' : it.q.title }),
       h('ol', { class: 'dx-sum' }, rows),
       creditLines(it),
+      // A matched exercise: it looks like this one, and one of the decisions comes out differently.
+      next ? h('div', { class: 'dx-contrast' }, h('p', null, h('b', { text: 'Now try one that looks similar. ' }), 'Same area, but the reading is not the same: decide what has changed before you choose.'),
+        h('button', { class: 'btn dx-contrast-go', type: 'button', text: 'Try the matched exercise', onclick: () => start(next) })) : null,
       h('div', { class: 'dx-after' },
         it.made ? null : h('a', { class: 'link', href: base + it.q.url, text: 'Open this question in the archive →' }),
-        h('button', { class: 'btn dx-next', type: 'button', text: 'Next question', onclick: start })));
+        h('button', { class: (next ? 'btn ghost' : 'btn') + ' dx-next', type: 'button', text: 'Next question', onclick: () => start() })));
   }
 
   // ── the left panel ───────────────────────────────────────────────────────
@@ -618,22 +660,23 @@
         h('p', { class: 'dx-lead', text: 'Take a question apart without solving it.' }),
         h('ol', { class: 'dx-how' },
           h('li', null, h('b', { text: 'Read the question. ' }), 'A real exam question or a generated exercise, always labelled.'),
-          h('li', null, h('b', { text: 'Spot the clue. ' }), 'What the wording tells you before any mathematics.'),
-          h('li', null, h('b', { text: 'Choose a first move. ' }), 'The drill stops before solving: no worked answer or markscheme.')),
+          h('li', null, h('b', { text: 'Notice. ' }), 'What am I asked for, and what do the wording and the figure tell me?'),
+          h('li', null, h('b', { text: 'Choose. ' }), 'What is a valid first move, and why does it fit here?'),
+          h('li', null, h('b', { text: 'Check. ' }), 'Is there a limit, an earlier result or a condition that changes the answer? The drill stops before solving: no worked answer or markscheme.')),
         h('p', { class: 'dx-example' }, h('span', { class: 'cap', text: 'For example' }),
           h('span', null, 'A triangle with two sides and the angle between them, and no right angle. SOH CAH TOA does not fit; the cosine rule does. Choosing that is the first move.')),
         h('p', { class: 'muted dx-depths' }, h('b', { text: info.name + '. ' }), info.about, ' Other ways to drill, and which topics are used, are under Settings.'),
-        n ? h('button', { class: 'btn dx-start', type: 'button', text: info.mode === 'quick' ? `Start quick-fire · ${info.name.toLowerCase()}` : `Start a dissection · ${info.name.toLowerCase()}`, onclick: start })
+        n ? h('button', { class: 'btn dx-start', type: 'button', text: info.mode === 'quick' ? `Start quick-fire · ${info.name.toLowerCase()}` : `Start a dissection · ${info.name.toLowerCase()}`, onclick: () => start() })
           : h('p', { class: 'verdict info', text: state.source !== 'real' && state.engine === 'loading' ? 'Loading generated exercises…' : D.emptyReason(state.ctx, state.learned, state.depth, state.source, state.known, state.focus) }),
         prepExample)];
     } else {
       const current = it.finished ? null : it.step.part;
       body = [h('div', { class: 'dx-work' },
         it.made
-          ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made))
+          ? h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin', text: 'Generated exercise' }), ' Written for practice in the style of the course. Not an IB exam question.'), exercise(it.made, !it.finished && it.step.kind === 'decision' ? it.step.at : null))
           : h('div', { class: 'dx-paper-col' }, h('p', { class: 'muted dx-source' }, h('span', { class: 'chip dx-origin dx-origin-real', text: 'Real exam question' }), ` ${state.ctx.course.short} · ${it.q.title}`), paper(it.q, it.q.parts.length > 1 ? current : null)),
         h('div', { class: 'dx-card-col' }, it.finished ? summary(it) : stepCard(it),
-          h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: start })))];
+          h('button', { class: 'link dx-skip', type: 'button', text: 'Skip this question', onclick: () => start() })))];
     }
     const main = h('main', { class: 'prac practice-work dx-main' },
       h('div', { class: 'page-head' }, h('h1', { text: 'Question Dissector' }), h('span', { class: 'muted', text: `${state.ctx.course.short} · ${info.adaptive || info.only ? info.name.toLowerCase() : `depth ${info.id}, ${info.name.toLowerCase()}`}` }), tally, settings),
@@ -659,6 +702,7 @@
     const it = state.item;
     if (!it || it.finished || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
     if (document.querySelector('dialog[open]')) return;
+    if (!it.thought) { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); think(); } return; }
     if (/^[1-9]$/.test(e.key) && !it.answered) {
       const o = it.step.options[Number(e.key) - 1];
       if (o) { e.preventDefault(); pick(o.id); }

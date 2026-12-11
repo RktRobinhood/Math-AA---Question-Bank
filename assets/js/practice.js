@@ -490,6 +490,15 @@
     const count = h('em', {});
     const note = h('p', { class: 'scope-note' });
     const picked = h('div', { class: 'scope-picked' });
+    const allCodes = groups.flatMap(g => g.can);
+    const selectAll = h('button', { class: 'link', type: 'button', text: 'Select all',
+      title: 'Select all available subtopics and question types in this course', disabled: !allCodes.length,
+      onclick: () => {
+        // Search only changes visibility. Whole-course revision includes hidden rows and any previously narrowed types.
+        state.scope = new Set(allCodes);
+        state.types.clear();
+        scopeChanged();
+      } });
     const clear = h('button', { class: 'link', type: 'button', text: 'Clear', onclick: () => toggle([...state.scope], false) });
     const copyScope = h('button', { class: 'link', type: 'button', text: 'Copy link', onclick: e => copy(scopeLink(), e.target) });
 
@@ -586,7 +595,7 @@
             if (previous !== includeChallengeTypes()) { render(); openFilters(); }
             else sync();
           }),
-          h('div', { class: 'practice-picked-tools' }, clear, copyScope),
+          h('div', { class: 'practice-picked-tools' }, selectAll, clear, copyScope),
           picked),
         h('div', { class: 'tree practice-filter-tree' }, ...groups.map(g => g.node), none, note)),
       h('div', { class: activeItem() ? 'practice-side-foot' : 'practice-side-foot practice-side-foot-idle' },

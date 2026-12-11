@@ -161,7 +161,7 @@
      descriptors: QBEngine.generators({course}). Left out: multiple-choice forms (their options
      are not shown here), forms above level 4, and any generator whose statements or skills the
      course's syllabus cannot name or that carries more than three skills. */
-  function generated(ctx, descriptors) {
+  function generated(ctx, descriptors, routes) {
     const out = [];
     for (const d of descriptors || []) {
       if (!['value', 'self'].includes(d.format)) continue;
@@ -170,7 +170,10 @@
       const skills = uniq(d.skills || []).map(id => ({ id, home: ctx.skillHome.get(id) }));
       if (!levels.length || !st.length || !st.every(Boolean) || !skills.length || skills.length > 3 || !skills.every(s => s.home)) continue;
       const names = new Map(st.concat(skills.map(s => s.home)).flatMap(s => s.subtags || []).map(t => [t.id, skillWords(t)]));
-      out.push({ origin: 'generated', id: 'generated:' + d.id, generator: d.id, levels, title: d.title, url: null, marks: null, images: [], end: null,
+      // A reading route is used only when every skill it credits is one of the generator's own.
+      const route = routes && routes[d.id];
+      const routed = route && route.decisions.every(x => x.skills.every(id => skills.some(s => s.id === id))) ? route : null;
+      out.push({ origin: 'generated', id: 'generated:' + d.id, generator: d.id, levels, title: d.title, url: null, marks: null, images: [], end: null, route: routed,
         parts: [{ index: 0, label: '', marks: null, anchor: null, statements: st, topics: uniq(st.map(s => String(s.topic))),
           skills: skills.map(s => ({ id: s.id, name: names.get(s.id) })),
           start: uniq(skills.map(s => SKILL_START[s.id]).filter(Boolean)) }] });
@@ -394,6 +397,9 @@
       });
     }
     if (DEPTHS[depth - 1].adaptive) {
+      // A generated exercise with a reading route is read through its authored decisions (Notice,
+      // Choose, Check) in place of the one skill step.
+      if (q.route) return q.route.decisions.map((x, n) => ({ part: 0, kind: 'decision', n, quick: false }));
       return parts.flatMap(p => {
         const step = { part: p.index, kind: startable(p) ? 'rule' : 'skill', quick: false };
         return [...said(p, true), ...said(p, false), step, ...planOf(p)];
@@ -458,6 +464,12 @@
       const shown = shuffle(part.skills, rand)[0];
       const options = shuffle([shown, ...wrong.map(t => ({ id: t.id, name: skillWords(t) }))], rand).map(t => ({ id: t.id, label: t.name }));
       return { ...spec, multi: false, prompt: own.size > 1 ? 'Which of these is a skill here?' : 'Which skill?', options, correct: [shown.id] };
+    }
+    if (spec.kind === 'decision') {
+      const x = q.route.decisions[spec.n];
+      // The first decision of a route is thought about before the choices are shown.
+      return { ...spec, multi: false, stage: x.stage, at: x.at, think: spec.n === 0, prompt: x.prompt, because: x.because, skills: x.skills,
+        options: shuffle(x.options, rand).map(o => ({ id: o.id, label: o.label, why: o.why || null })), correct: x.correct.slice() };
     }
     if (spec.kind === 'signal') {
       const own = SIGNAL.get(spec.signal);
@@ -535,6 +547,7 @@
     const mine = st => (st && part.statements.includes(st) ? [st] : []);
     if (step.kind === 'statement') return mine(ctx.byId.get(step.correct[0]));
     if (step.kind === 'skill') return mine(ctx.skillHome.get(step.correct[0]));
+    if (step.kind === 'decision') return uniq(step.skills.flatMap(id => mine(ctx.skillHome.get(id))));
     if (step.kind === 'rule') return uniq(part.skills.filter(s => (step.accepted || []).includes(SKILL_START[s.id])).flatMap(s => mine(ctx.skillHome.get(s.id))));
     return [];
   }

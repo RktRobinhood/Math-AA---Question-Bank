@@ -236,7 +236,7 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
 }
 
 // ADR-0007: the page has no markscheme, calculator, Scratchpad, lesson or formula panel.
-for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissector-core.js']) {
+for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissector-core.js', 'assets/js/dissector-routes.js']) {
   const src = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
   for (const banned of ['markschemeImages', 'practice-calculator', 'QBPracticeCalculator', 'forQuestion', '.mount('])
     assert.ok(!src.includes(banned), `${file} must not use ${banned}`);
@@ -360,6 +360,77 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         }
       }
     }
+  }
+  // Reading routes: authored decisions (Notice, Choose, Check) for some generators, used by the
+  // walk-through in place of the one skill step. Every line must hold for every exercise the
+  // generator can make, so it carries no value, and the wording it leans on must be printed.
+  {
+    const ROUTES = require('../assets/js/dissector-routes.js');
+    const ORDER = ['notice', 'choose', 'check'];
+    const served = new Set();
+    let decisions = 0, exercises = 0;
+    for (const [id, route] of Object.entries(ROUTES)) {
+      assert.ok(route.area && route.idea && Array.isArray(route.contrast), `${id}: an area, an idea and a contrast list`);
+      assert.ok(route.decisions.length >= 2 && route.decisions.length <= 3, `${id}: two or three decisions`);
+      assert.equal(route.decisions[0].stage, 'notice', `${id}: starts by noticing`);
+      const at = route.decisions.map(x => ORDER.indexOf(x.stage));
+      assert.ok(at.every((n, i) => n >= 0 && (!i || n >= at[i - 1])), `${id}: Notice, then Choose, then Check`);
+      assert.ok(at.some(n => n > 0), `${id}: more than noticing`);
+      assert.equal(new Set(route.decisions.map(x => x.prompt)).size, route.decisions.length, `${id}: each decision asks something different`);
+      for (const x of route.decisions) {
+        decisions++;
+        assert.equal(x.options.length, 3, `${id}: three choices`);
+        assert.equal(new Set(x.options.map(o => o.label.toLowerCase())).size, 3, `${id}: no two choices read the same`);
+        assert.deepEqual(x.correct, ['right'], `${id}: one right choice`);
+        assert.ok(x.because && x.options.filter(o => o.id !== 'right').every(o => o.why), `${id}: the right choice and every near miss is explained`);
+        assert.ok(x.skills.length, `${id}: a decision shows at least one skill`);
+        for (const text of [x.prompt, x.because, ...x.options.flatMap(o => [o.label, o.why || ''])]) {
+          assert.ok(!/\d/.test(text), `${id}: no value in “${text}”`);
+          assert.ok(!/\b(hint|question|markscheme|worked (answer|solution))\b/i.test(text), `${id}: wording kept out of the Dissector in “${text}”`);
+          assert.ok(text.length <= 190, `${id}: short enough to read at a glance: “${text}”`);
+        }
+      }
+      for (const other of route.contrast) assert.ok(ROUTES[other] && other !== id && ROUTES[other].area === route.area, `${id}: contrast ${other} is a routed exercise in the same area`);
+    }
+    for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+      const ctx = D.prepare(DATA, course, FIRST);
+      const plain = D.generated(ctx, E.generators({ course }));
+      ctx.generated = D.generated(ctx, E.generators({ course }), ROUTES);
+      const all = new Set(ctx.statements.map(s => s.code));
+      assert.ok(plain.every(g => !g.route), 'no route unless the routes are given');
+      const routed = ctx.generated.filter(g => g.route);
+      for (const g of ctx.generated) if (ROUTES[g.generator]) assert.ok(g.route, `${course} ${g.generator}: its route credits only the generator's own skills`);
+      for (const g of routed) {
+        served.add(g.generator);
+        const walk = D.DEPTHS.find(d => d.adaptive).id;
+        const plan = D.plan(g, walk, { ctx, learned: all });
+        assert.ok(plan.length === g.route.decisions.length && plan.every(s => s.kind === 'decision'), `${g.id}: the walk-through asks its decisions and nothing else`);
+        for (const depth of [1, 2, 3, 4]) assert.ok(D.plan(g, depth, { ctx, learned: all }).every(s => s.kind !== 'decision'), `${g.id}: decisions belong to the walk-through only`);
+        assert.ok(g.route.decisions.some(x => x.skills.some(sk => g.parts[0].statements.includes(ctx.skillHome.get(sk)))), `${g.id}: some decision shows a statement of the exercise`);
+        const steps = plan.map(spec => D.build(ctx, g, spec, all, D.rng(11), null));
+        assert.ok(steps[0].think && steps.slice(1).every(s => !s.think), `${g.id}: only the first decision is thought about before the choices`);
+        for (const step of steps) {
+          assert.ok(D.mark(step, ['right']) && !D.mark(step, ['near1']) && !D.mark(step, ['near2']), `${g.id}: one choice is right`);
+          const showed = D.shown(ctx, g.parts[0], step);
+          // A skill whose home statement the exercise is not tagged with earns nothing.
+          const homes = [...new Set(step.skills.map(sk => ctx.skillHome.get(sk)))].filter(st => g.parts[0].statements.includes(st));
+          assert.deepEqual(showed.map(st => st.id).sort(), homes.map(st => st.id).sort(), `${g.id}: credit for the skills of that decision only`);
+        }
+        // Printed parts and the wording each decision leans on, for every level and many seeds.
+        for (const level of g.levels) for (let seed = 1; seed <= 25; seed++) {
+          const q = E.make({ generator: g.generator, course, level, seed });
+          exercises++;
+          for (const x of g.route.decisions) {
+            const printed = x.at === 'stem' ? q.stem : (q.parts.find(p => p.label === x.at) || {}).prompt;
+            assert.ok(printed, `${g.id} level ${level} seed ${seed}: part ${x.at} is printed`);
+            if (x.evidence) assert.ok(printed.includes(x.evidence), `${g.id} level ${level} seed ${seed}: “${x.evidence}” is printed in ${x.at}`);
+          }
+        }
+        for (const other of g.route.contrast) if (course === 'aa-sl') assert.ok(routed.some(r => r.generator === other) || !E.generators({ course }).some(d => d.id === other), `${g.id}: its contrast ${other} is served too`);
+      }
+    }
+    assert.deepEqual(Object.keys(ROUTES).filter(id => !served.has(id)), [], 'every route is served in some course');
+    console.log(`Question Dissector: ${Object.keys(ROUTES).length} reading routes with ${decisions} decisions checked against ${exercises} generated exercises.`);
   }
   console.log(`Question Dissector: ${made} generated exercises checked.`);
 }

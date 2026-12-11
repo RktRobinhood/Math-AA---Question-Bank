@@ -87,6 +87,7 @@ AA SL exam questions wholly inside topic 1 / topics 1–2 / 1–3 / 1–4: 46 / 
 ## How it is built
 
 - `dissect.html`, `assets/js/dissector.js` (the page) and `assets/js/dissector-core.js` (the rules, no DOM, used by the checks).
+- `assets/js/dissector-routes.js` holds the reading routes: authored decisions keyed by Practice generator id.
 - Exam questions come from the data bundle (`assets/js/data.js`), which also carries the student wording as `plain` on a statement and on a reworded skill. Statements are matched by permanent id, so a question shared by SL and HL is read in the codes of the course being studied.
 - The Practice engine is loaded only when generated exercises are wanted. Its script list is read from `practice.html`, which the build already writes, so there is no second list to maintain.
 - The banner entry is in `assets/js/shell.js`. Adding a seventh section meant the header compacts on every page the way pages with the dice already did, and the Alpha and Beta badges now sit under their labels.
@@ -159,6 +160,37 @@ It is not a walk through the whole solution: the readings hold only the first cr
 
 The welcome screen has an optional, original exponential-equation comparison. It asks which operation gets the exponential term on its own and lets students reveal that first move, without finding the exponent. The example is not part of either question source, and opening it records no attempt, tally or recognition credit.
 
+## Reading routes (pilot)
+
+A second review (December 2026, "Reading the Mathematics") found that every one of the 2,520 generated exercises got exactly one scored decision in the walk-through, and that for 92% of them it was choosing a skill label. The exercise prints several parts; the adapter saw one piece. Naming a label is not reading the mathematics: the student should come away with a relation ("a fixed percentage means the same multiplier"), not a tag.
+
+A **reading route** is an authored, ordered list of two or three decisions for one kind of generated exercise. The walk-through asks them in place of the one skill step:
+
+| Stage | What it asks | Example |
+| --- | --- | --- |
+| Notice | What the wording or figure tells you | "The opening says “without replacement”. What does that change?" |
+| Choose | A valid first move, and why it fits | "Part (b) says “the same colour”. How many paths through the tree give that?" |
+| Check | A limit, an earlier result or a condition that changes the answer; only where one matters | "Solving gives more than one value of x. How do you decide which to keep?" |
+
+- **Think first.** The first decision of a route shows its prompt and marks the printed part it is about; the choices appear when the student says they have an answer. Number keys do nothing until then.
+- **Near misses.** Each decision has three choices. The two wrong ones are mistakes students make (simple interest for compound, the drop height as the first term), and each is answered with why it does not fit here.
+- **Tied to a printed part.** A decision names the opening or a part, and that part is marked on the exercise.
+- **Seed-safe.** A route is written in general words, with no value from any exercise, so it is true for every set of numbers the generator makes. Where a decision leans on wording ("without replacement", "complete years"), `scripts/check-dissector.mjs` makes the exercise at every level for 25 seeds and checks the words are printed in that part.
+- **Credit for what was shown.** Each decision lists the generator's own skills that a right answer shows. Recognition credit goes to the statements of those skills, and only when every decision was right.
+- **A matched exercise.** The summary states the idea to keep and offers one routed exercise from the same area that looks similar and reads differently: a reciprocal graph, then an exponential one with a single asymptote; a fixed weekly increase, then compound interest. A chain of matched exercises does not return to one already done.
+- **Where they come up.** With generated exercises in use, the walk-through draws a routed exercise more often than chance. Other depths and the focus options are unchanged, and a generator without a route keeps the one skill step.
+
+The pilot covers fourteen generators in four areas, in `assets/js/dissector-routes.js`:
+
+| Area | Idea | Generated exercises |
+| --- | --- | --- |
+| Reciprocal graphs | An asymptote is a value the curve gets close to but never takes | Asymptotes from a reciprocal graph; from an equation; one asymptote on an exponential graph |
+| Additive or multiplicative change | The same amount added, or the same multiplier | A fixed step with a term and a total; a bouncing ball; compound interest; depreciation to a level |
+| Conditional probability | What has already happened changes the group you choose from | Two draws without replacement; a two-way table; the formula in symbols; a test for a condition |
+| Roots under constraints | A value that solves the final equation still has to fit the start | A log equation with a domain; squaring both sides; a box cut from card (AI) |
+
+**The routes were written for this pilot and have not been reviewed by a teacher.** Not done: routes for real exam questions (their parts are already asked one by one, but by label), routes for the other generators, and any measure of whether students who use routes start Practice exercises better.
+
 ## Focus options
 
 Below the numbered depths the panel offers options that ask one kind of step only: statements only, skills only, first step only (the rule that starts a part and why it fits), and first step for one family of rules (triangles, sequences, differentiation). A first-step option serves only questions that have such a part and asks only about those parts.
@@ -180,7 +212,7 @@ The card sits under the question on a narrow screen. A new part is scrolled to t
 ## Review of December 2026: what was not taken up
 
 - A separate cold attempt and assisted attempt on every step. Help exists on the rule step only, where there is something general to show.
-- Clues for every skill, and an unseen contrast question after a miss. Both need writing and review per skill.
-- Signal steps on generated exercises.
+- Clues for every skill. An unseen contrast now follows a routed generated exercise (see [Reading routes](#reading-routes-pilot)); real exam questions have none.
+- Signal steps on generated exercises without a route.
 - A text equivalent of the exam image in the Dissector.
 - Accepting a second valid representation (a table where the tag says tree) as right. The tags name one; the feedback now explains the difference but the choice is still marked against the tag.

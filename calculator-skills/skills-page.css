@@ -64,25 +64,37 @@
 .skills-shell .catalog-entry h3 a::after{content:"";position:absolute;inset:0}
 .skills-shell .catalog-entry:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
 
-/* Levels: need to know, nice to know, advanced */
-.skills-shell .skills-levels{display:grid;gap:2px;margin-top:10px}
-.skills-shell .skills-level{display:flex;align-items:flex-start;gap:8px;padding:6px 4px;border-radius:6px;cursor:pointer}
+/* Levels: need to know, nice to know, advanced. One line each in the rail; the meaning is the row's tooltip. */
+.skills-shell .skills-levels{display:grid}
+.skills-shell .skills-level{display:flex;align-items:center;gap:8px;min-height:28px;padding:2px 4px;border-radius:6px;cursor:pointer;font-size:var(--fs-sm);font-weight:640;line-height:1.2}
 .skills-shell .skills-level:hover{background:var(--sunk)}
-.skills-shell .skills-level input{margin-top:3px}
-.skills-shell .skills-level-text{display:grid;flex:1;min-width:0}
-.skills-shell .skills-level-text b{font-size:.9rem;line-height:1.2}
-.skills-shell .skills-level-text small{color:var(--muted);font-size:.74rem;line-height:1.3}
-.skills-shell .skills-level-dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none}
+.skills-shell .skills-level input{margin:0}
+.skills-shell .skills-level-text{flex:1;min-width:0}
+.skills-shell .skills-level-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--level)}
+.skills-shell .skills-topic-count.is-empty{opacity:.45}
 .skills-shell .level-need{--level:#1f8a5b}
 .skills-shell .level-nice{--level:#2f6fde}
 .skills-shell .level-advanced{--level:#8a55d6}
-.skills-shell .skills-level-dot{background:var(--level)}
-.skills-shell .skills-level-badge{display:block;width:fit-content;margin-top:8px;padding:1px 8px;border:1px solid var(--level);border-radius:999px;color:var(--level);font-size:.72rem;font-weight:700;line-height:1.5}
+[data-theme=dark] .skills-shell .level-need{--level:#5cc596}
+[data-theme=dark] .skills-shell .level-nice{--level:#7fa9f5}
+[data-theme=dark] .skills-shell .level-advanced{--level:#b794ee}
+/* On a card the level is a small label at the end of the title line, not a row of its own. */
+.skills-shell .catalog-entry .cb{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;align-content:start}
+.skills-shell .catalog-entry h3{grid-column:1}
+.skills-shell .catalog-scope{grid-column:1/-1}
+.skills-shell .skills-level-badge{grid-column:2;grid-row:1;position:relative;z-index:1;padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--level) 13%,transparent);color:var(--level);font-size:.68rem;font-weight:700;line-height:1.6;white-space:nowrap;cursor:default}
+/* List layout: one line per lesson. Title, what it covers, level. */
+@media(min-width:861px){
+ .skills-shell .grid[data-view=list] .catalog-entry .cb{grid-template-columns:minmax(0,21rem) minmax(0,1fr) auto;column-gap:var(--s4);padding-block:6px}
+ .skills-shell .grid[data-view=list] .catalog-scope{grid-column:2;grid-row:1;padding:0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .skills-shell .grid[data-view=list] .skills-level-badge{grid-column:3}
+}
 
 /* Core skills: the group a lesson is one use of */
 .skills-shell .skills-summary{margin:0 0 12px;color:var(--muted);font-size:.88rem}
 .skills-shell .skills-core{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .skills-shell .skills-core:first-child{margin-top:0;padding-top:0;border-top:0}
+.skills-shell .grid[data-view=list] .skills-core,.skills-shell .grid[data-view=list] .skills-core:first-child{margin-top:0;padding:var(--s2) var(--s3);background:var(--sunk)}
 .skills-shell .skills-core h2{margin:0;font-size:1.05rem}
 .skills-shell .skills-core-count{color:var(--muted);font-size:.78rem}
 .skills-shell .skills-core p{flex-basis:100%;margin:0;color:var(--muted);font-size:.86rem}
