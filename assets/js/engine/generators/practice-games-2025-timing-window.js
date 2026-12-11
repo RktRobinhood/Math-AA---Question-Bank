@@ -21,7 +21,7 @@
    const h=level===3?0:r.pick(candidates), R=ranges(T,h,z), threshold=m+z*amp/2, L=R.reduce((a,[x,y])=>a+y-x,0);
    const W=R.reduce((a,[x,y])=>a+Math.max(0,y-Math.max(x,T/2)),0);
    const eq=M("y="+m+"+"+amp+"\\sin\\left(\\frac{\\pi "+(h?"(t-"+h+")":"t")+"}{"+T/2+"}\\right)");
-   const stem="A turn-based game's timing meter is "+eq+" for "+M("0\\le t\\le "+T)+", with t measured continuously in frame intervals. A press succeeds if the meter is at least "+N(threshold)+".";
+   const stem="A turn-based game's timing meter is "+eq+" for "+M("0\\le t\\le "+T)+". Time is measured in frame intervals, but a press can happen between frame ticks. A press succeeds if the meter is at least "+N(threshold)+"."+(level===5?" The display runs once; the end does not join back to the start.":"");
    const phase="Subtract "+N(m)+" and divide by "+N(amp)+" so the sine must be at least "+F(z,2)+".";
    let parts;
    if(level===3)parts=[
@@ -31,7 +31,7 @@
    ];else parts=[
      P("How many separate time intervals of positive length give success?",2,ans.int(R.length),phase+" Shift the sine windows by "+N(h)+" frame intervals. Retain the parts within the stated time range."),
      P("Find the total duration, in frame intervals, of all successful windows.",3,ans.int(L),"Use the intervals "+M(R.map(([a,b])=>"["+a+","+b+"]").join("\\cup"))+". Add their lengths: "+N(L)+" frame intervals."),
-     P("A player presses at a uniformly random time in the second half of the cycle. Find the exact probability of success.",3,ans.frac(W,T/2),
+     P("A player presses at a uniformly random time in the second half of the displayed time interval. Find the exact probability of success.",3,ans.frac(W,T/2),
        "Intersect each successful interval with "+M("["+T/2+","+T+"]")+". The successful duration in that half is "+N(W)+" frame intervals; divide it by "+N(T/2)+".")
    ];
    return {stem,parts,params:{T,m,amp,z,h,threshold}};

@@ -4,7 +4,7 @@
   const {register,fmt,ans}=root.QBEngine, M=fmt.m, N=fmt.num, I=n=>M(N(n));
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
   const type="t1-games-2014-merge-scoring", title="Merge Tiles: Count the Score";
-  const rules="In this simplified tile puzzle, each round replaces every pair of equal tiles with one tile of twice the value. A new tile cannot merge again until the next round. Each new tile adds its value to the score once. No new tiles appear between rounds. Play stops when one tile remains in the tray.";
+  const rules="At the start of each round, group the tiles into pairs of the same value. Use each tile just once. Replace each pair with one tile worth twice as much and add that new tile’s value to the score. Only merges create tiles; the new tiles cannot merge until the next round. Play stops when one tile remains.";
   const A1=M("\\mathrm{A}_1"),A2=M("\\mathrm{A}_2"),B1=M("\\mathrm{B}_1"),B2=M("\\mathrm{B}_2");
   const rounds=k=>I(k)+(k===1?" round":" rounds");
   const cmp=[{value:-1,text:"Plan B scores more."},{value:0,text:"Both plans score the same."},{value:1,text:"Plan A scores more."}];

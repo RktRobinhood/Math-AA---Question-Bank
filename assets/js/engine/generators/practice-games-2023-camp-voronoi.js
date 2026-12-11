@@ -16,7 +16,7 @@
    const ds=([x,y],[u,v])=>(x-u)**2+(y-v)**2, old=ds(v,A), newer=ds(v,D);
    const sites=level===2?[["A",A],["B",B]]:[["A",A],["B",B],["C",C],["D",D]];
    const table={head:["Rest point","x","y"],rows:sites.map(([label,xy])=>[label,...xy.map(N)])};
-   const stem="On a role-playing map, a cell belongs to the nearest rest point. If distances tie, the point is shared. Distances are straight-line distances on the grid."+ (level===4?" The three original rest points are A, B and C; D is added later.":"");
+   const stem="On a role-playing map, each location belongs to its nearest rest point. If the nearest rest points are equally far away, they share that location. Measure straight-line distances; locations are not restricted to grid squares."+ (level===4?" The three original rest points are A, B and C; D is added later.":"");
    const parts=level===2?[
      P("The boundary between A and B is vertical. Find its x-coordinate.",1,ans.int(a),"The boundary passes through the midpoint of the two x-coordinates: "+N(a)+"."),
      P("A player stands at "+M("("+probe.join(",")+")")+". Find the square of the distance from the player to B.",2,ans.int(ds(probe,B)),"Square the horizontal and vertical differences and add them: "+N(ds(probe,B))+".")
