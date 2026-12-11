@@ -20,9 +20,8 @@
       commitFilters(filters);
     });
     const count=el('span','','skills-topic-count');
-    const text=el('span',null,'skills-level-text');
-    text.append(el('b',level.title),el('small',level.about));
-    row.append(box,el('span',null,'skills-level-dot level-'+level.key),text,count);
+    row.title=level.about;
+    row.append(box,el('span',null,'skills-level-dot level-'+level.key),el('span',level.title,'skills-level-text'),count);
     levelBoxes.set(level.key,box);levelCounts.set(level.key,count);levelHost.append(row);
   }
   function el(tag,text,cls){
@@ -86,7 +85,8 @@
       const dot=el('span',null,dotClass(section.key));
       dot.setAttribute('aria-hidden','true');
       const title=el('button',null,'skills-topic-summary');title.type='button';
-      title.append(arrow,dot,name,tally(section.count));
+      const total=tally(section.count);
+      title.append(arrow,dot,name,total);
       const header=el('div',null,'skills-topic-head');
       const node=el('div',null,'skills-topic');
       const field=checkbox('Select all '+section.title,checked=>{
@@ -95,7 +95,7 @@
         if(checked)next.add(section.key);else next.delete(section.key);
         commitFilters(next);
       });
-      Object.assign(section,{node,box:field.box});
+      Object.assign(section,{node,box:field.box,tally:total});
       header.append(title,field.target);node.append(header);
       if(leafless){
         title.addEventListener('click',()=>{commitFilters(new Set([section.key]));if(compact.matches)setFilters(false,true);});
@@ -108,7 +108,8 @@
           const leaf=el('div',null,'skills-topic-leaf');
           const link=el('a',null,'skills-topic-subtopic');
           if(child.code)link.append(el('span',child.code,'skills-syllabus-code'));
-          link.append(el('span',child.title,'skills-syllabus-title'),tally(child.count));
+          const total=tally(child.count);
+          link.append(el('span',child.title,'skills-syllabus-title'),total);
           link.addEventListener('click',e=>{
             if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
             e.preventDefault();commitFilters(new Set([child.key]));
@@ -120,7 +121,7 @@
             if(checked)next.add(child.key);else next.delete(child.key);
             commitFilters(next);
           });
-          Object.assign(child,{node:leaf,box:field.box,link});
+          Object.assign(child,{node:leaf,box:field.box,link,tally:total});
           leaf.append(link,field.target);list.append(leaf);
         }
         node.append(list);
@@ -193,9 +194,13 @@
     const color=el('span',null,dotClass(colorTopic));
     color.setAttribute('aria-hidden','true');
     link.href=skillURL(r);title.append(color,link);record.append(title);
-    record.append(el('p',r.description,'catalog-scope'));
+    // The level sits on the title line, so it never costs the card a row of its own.
     const level=model.levels.find(item=>item.key===r.level);
-    if(level){const badge=el('span',level.title,'skills-level-badge level-'+level.key);badge.title=level.about;record.append(badge);}
+    if(level){
+      const badge=el('span',level.short,'skills-level-badge level-'+level.key);
+      badge.title=level.title+'. '+level.about;badge.setAttribute('aria-label',level.title);record.append(badge);
+    }
+    record.append(el('p',r.description,'catalog-scope'));
     card.dataset.level=r.level;
     card.append(record);
     return card;
@@ -204,6 +209,13 @@
     const found=model.matchingRows(visible,filters,search.value,wanted);
     const inScope=model.matchingRows(visible,filters,search.value);
     for(const key of levelKeys)levelCounts.get(key).textContent=inScope.filter(row=>row.level===key).length;
+    // Each filter's number is what ticking it would show, given the other filters: topics count within the ticked levels and the search.
+    const inLevels=model.matchingRows(visible,new Set(),search.value,wanted);
+    const recount=(item,count)=>{item.tally.textContent=count;item.tally.classList.toggle('is-empty',!count);};
+    for(const section of sections){
+      recount(section,inLevels.filter(row=>row.topics.includes(section.key)).length);
+      for(const child of section.children)recount(child,inLevels.filter(row=>row.groups.includes(child.key)).length);
+    }
     currentResults=found;
     setLucky?.(found.length>0);
     // Lessons sit under the core skill they are a use of: a short list to remember, many places to use it.
