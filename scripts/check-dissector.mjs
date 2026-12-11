@@ -680,3 +680,28 @@ console.log(`Question Dissector: ${steps} steps checked across four courses.`);
   }
   console.log('Question Dissector: nine reviewed representation and dependency choices.');
 }
+
+// A generic definition is not evidence that the student understood this particular proof.
+{
+  let oriented = 0, reviewed = 0;
+  for (const id of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const ctx = D.prepare(DATA, id, FIRST), learned = new Set(ctx.statements.map(s => s.code));
+    for (const q of D.eligible(ctx, learned, 5, 'real')) {
+      const plan = D.plan(q, 5, { ctx, learned });
+      const cards = plan.map(s => D.build(ctx, q, s, learned, D.rng(9)));
+      const tips = cards.filter(s => s.proofTip);
+      assert.ok(tips.length <= 1, q.id);
+      for (const tip of tips) {
+        assert.ok(q.parts[tip.part].signals.some(f => f.id === 'show-that'), q.id);
+        assert.ok(['rule', 'skill'].includes(tip.kind), q.id);
+        oriented++;
+      }
+      for (const card of cards.filter(s => s.signal === 'show-that')) {
+        assert.ok(card.reviewed, q.id + ': no generic scored command in the walkthrough');
+        reviewed++;
+      }
+    }
+  }
+  assert.ok(oriented > 200 && reviewed > 12, `proof tips: ${oriented}; reviewed proofs: ${reviewed}`);
+  console.log(`Question Dissector: ${oriented} optional proof tips and ${reviewed} item-specific proof decisions across course appearances.`);
+}

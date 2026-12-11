@@ -490,6 +490,10 @@
       it.made || !part.anchor ? null : h('button', { class: 'link dx-toq', type: 'button', text: '↑ Back to the question', onclick: () => showPart(step.part) }),
       h('h2', { class: 'dx-prompt', tabindex: '-1', text: step.prompt }),
       !it.answered && earlier?.anchor ? h('button', { class: 'link dx-back', type: 'button', text: `Show part (${earlier.label})`, onclick: () => showPart(earlier.index) }) : null,
+      step.proofTip && !it.answered ? h('details', { class: 'dx-help dx-proof-tip' },
+        h('summary', { text: 'What does “show that” mean?' }),
+        h('p', { text: 'The result is a target, not a premise. Start from what is given. If you work backwards, check that each step is reversible or write the reasoning forward.' }),
+        h('p', { text: 'If a later part needs the printed result, use it there even if you could not prove it.' })) : null,
       it.thought ? h('div', { class: 'opts dx-opts' }, options)
         : h('div', { class: 'dx-think' }, h('p', { class: 'muted', text: 'Look at the marked part of the exercise and decide on your own answer first.' }),
           h('button', { class: 'btn dx-show', type: 'button', text: 'I have an answer · show the choices', onclick: think })),

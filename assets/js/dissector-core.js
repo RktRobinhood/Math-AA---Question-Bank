@@ -604,12 +604,13 @@
   }
   /* The signal steps of one question: up to two from the opening, then one for each part, a
      skill's signal before a command term, and no signal twice in a question. */
-  function signalSteps(ctx, q, parts, learned) {
+  function signalSteps(ctx, q, parts, learned, hideGenericProof) {
     const asked = new Set(), out = new Map();
     const take = (part, found, max, intro) => {
       const steps = [];
       for (const f of found) {
         const bespoke = !intro && examReading(q, part, f.id);
+        if (hideGenericProof && f.id === 'show-that' && !bespoke) continue;
         if (steps.length >= max || (!bespoke && asked.has(f.id)) || !SIGNAL.has(f.id)) continue;
         if (sequenceFrame(f.id) && found.some(other => other.id !== f.id && sequenceFrame(other.id))) continue;
         if (!bespoke && !EVIDENCE_READINGS[f.id] && !sequenceFrame(f.id) && signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
@@ -698,7 +699,7 @@
     // What the wording says and, for a big part, the plan: asked in a full dissection and in the
     // walk-through, never in a one-kind focus.
     const extras = !DEPTHS[depth - 1].only && depth >= 3 && o.ctx && o.learned;
-    const signals = extras ? signalSteps(o.ctx, q, parts, o.learned) : new Map();
+    const signals = extras ? signalSteps(o.ctx, q, parts, o.learned, DEPTHS[depth - 1].adaptive) : new Map();
     const said = (p, intro) => (signals.get(p.index) || []).filter(x => Boolean(x.intro) === intro).map(x => ({ part: p.index, kind: 'signal', quick: false, ...x }));
     const planOf = p => (extras && planStep(o.ctx, p, o.learned) ? [{ part: p.index, kind: 'plan', quick: false }] : []);
     // The walk-through is clue, then first move: what the wording of the opening and of the part
@@ -719,11 +720,14 @@
       // A generated exercise with a reading route is read through its authored decisions (Notice,
       // Choose, Check) in place of the one skill step.
       if (q.route) return q.route.decisions.map((x, n) => ({ part: 0, kind: 'decision', n, quick: false }));
+      let showedProofTip = false;
       return parts.flatMap(p => {
-        const step = { part: p.index, kind: startable(p) ? 'rule' : 'skill', quick: false };
         const local = said(p, false);
         if (examReading(q, p, null)) return [{ part: p.index, kind: 'exam-decision', quick: false }];
         if (local.some(s => examReading(q, p, s.signal))) return [...said(p, true), ...local];
+        const proofTip = !showedProofTip && q.origin === 'real' && p.signals.some(f => f.id === 'show-that');
+        if (proofTip) showedProofTip = true;
+        const step = { part: p.index, kind: startable(p) ? 'rule' : 'skill', quick: false, ...(proofTip ? { proofTip } : {}) };
         return [...said(p, true), ...local, step, ...planOf(p)];
       });
     }

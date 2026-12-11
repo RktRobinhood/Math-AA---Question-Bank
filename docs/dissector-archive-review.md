@@ -58,3 +58,5 @@ The script samples three fixed seeds when choices can vary and flags source word
 | AA SL May 2021 TZ2 P1 Q6 | whole item | Start from the given cosine and the adjacent sides | A constructed right triangle is valid; the original triangle is not right-angled |
 
 The recommended walk-through can show a reviewed decision about a representation even when no command term was extracted from the paper. These replace generic choices at that part only and do not award syllabus-tag credit.
+
+In the recommended walk-through, an unreviewed generic “Show that” definition is optional orientation rather than a scored question. It appears at most once per question, next to an actual first-move decision, and explains how to continue from a printed result. Reviewed proof decisions still ask the student to choose a mathematical action. Legacy recognition depths retain their command-term practice.

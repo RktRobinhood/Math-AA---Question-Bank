@@ -38,7 +38,7 @@ function flags(card, source, caches) {
   if (hits(caches?.words ?? wordIndex(source), 'words')) found.push('possible-source-echo');
   if (hits(wordIndex(card.prompt), 'words')) found.push('possible-prompt-echo');
   if (hits(caches?.math ?? symbols(source), 'math') || hits(symbols(card.prompt), 'math')) found.push('possible-symbolic-echo');
-  if (card.reading && !card.reviewed && card.signal === 'show-that') found.push('generic-proof-orientation');
+  if (card.proofTip || (card.reading && !card.reviewed && card.signal === 'show-that')) found.push('generic-proof-orientation');
   return found;
 }
 if (process.argv.includes('--self-test')) {
