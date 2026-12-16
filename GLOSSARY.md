@@ -77,7 +77,7 @@ _Avoid_: “level” alone, which also means SL/HL and a **Practice level**; “
 _Avoid_: “hints”, “worked answer” or “solver” for anything in this section.
 
 **Recognition**: Deciding what a question wants from its wording and figures alone, before any mathematics is done. The answer is checked against the reviewed tags: per **Question part** for an **Exam question**, per exercise for a **Generated exercise**.
-_Avoid_: “recognition depth”, “quick-fire”; the Question Dissector no longer asks a student to name a topic or a **Syllabus statement**.
+_Avoid_: “recognition depth”, “quick-fire”, “recognition credit”; the Question Dissector no longer asks a student to name a topic or a **Syllabus statement**, and adds nothing to a mastery rank in **Practice**.
 
 **Subject-report finding**: One or two sentences saying what examiners report students getting wrong, shown in the Question Dissector after the answer to the step that heads that error off. A paraphrase of the IB subject reports, never a quotation. See the [research](docs/research/ib-subject-report-common-errors.md).
 _Avoid_: “examiner comment” or “markscheme note”; it is about a recurring error, not about this question.
@@ -85,9 +85,6 @@ _Avoid_: “examiner comment” or “markscheme note”; it is about a recurrin
 **Response demand**: What the student must do in this printed part, such as read a value, evaluate, model, establish, construct or justify. The mark total is a cue, not a rule for how much to write.
 
 **Response evidence**: A source-checked teaching paraphrase of what earns marks in an exact **Question part**. Shown only after a reviewed decision, without the numerical answer or worked solution. See the [teaching and evidence contract](docs/dissector-teaching-contract.md).
-
-**Recognition credit**: What a correctly read **Question part** adds to the mastery rank in **Practice** of the **Syllabus statements** the student's first move showed (the home of the skill or rule chosen), and only when no step was answered with help. It counts only below rank 3 and is never an attempt; above that only marked answers in Practice move the rank.
-_Avoid_: “exp” or “points” in student-facing text.
 
 **Dissection**: The one way through a question in the **Question Dissector**: for each **Question part**, in printed order, what its **Signal words** tell you, then one first move (its **Start-point** rule, or its skill where a clue tells that skill apart), then the **Plan** of a **Big part**. A part with nothing to teach is shown and not asked about. A **Generated exercise** with a **Reading route** is asked that route's decisions instead. A dissection never starts in the middle of a question and is not a worked solution.
 _Avoid_: “walk-through” as a mode; there is only one.

@@ -3,8 +3,8 @@
    - One way through a question: for each part, what its wording signals, the first move, and for a
      part worth 4 marks or more the plan. What examiners report is shown with the answer.
    - Left panel: where the questions come from, which parts are asked about, and the topics to use.
-     Nothing here is earned or unlocked. A tally is kept for the visit, and a correctly read part
-     gives the Practice save a little recognition credit while its statement is below rank 3.
+     Nothing here is earned, unlocked or recorded: only a tally for the visit. The Practice save
+     is never opened.
    - A real exam question is shown as it was printed. The student never solves it here, and this
      page has no markscheme, calculator, Scratchpad, lesson or formula panel (ADR-0007). */
 (function () {
@@ -50,7 +50,7 @@
 
   const SOURCES = [['both', 'Exam questions and generated exercises'], ['real', 'Real exam questions only'], ['generated', 'Generated exercises only'], ['challenge', 'Challenge exercises only']];
   const state = { course: null, ctx: null, source: SOURCES.some(s => s[0] === saved.source) ? saved.source : 'both', engine: 'idle', focus: saved.focus === 'big' ? 'big' : 'all', learned: new Set(), closed: new Set(), filter: '',
-    item: null, order: [], orderKey: '', tally: { right: 0, asked: 0, credit: 0 }, rand: D.rng((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0) };
+    item: null, order: [], orderKey: '', tally: { right: 0, asked: 0 }, rand: D.rng((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0) };
 
   function useCourse(id) {
     state.course = id;
@@ -58,14 +58,15 @@
     const mine = saved.courses[id] || {};
     const codes = new Set(state.ctx.statements.map(s => s.code));
     state.learned = new Set(Array.isArray(mine.learned) ? mine.learned.filter(c => codes.has(c)) : codes);
-    state.item = null; state.order = []; state.orderKey = ''; state.tally = { right: 0, asked: 0, credit: 0 };
+    state.item = null; state.order = []; state.orderKey = ''; state.tally = { right: 0, asked: 0 };
     render();
     useEngine();
   }
 
   /* Generated exercises come from the Practice engine. Its script list (the engine, then every
      generator file) is written into practice.html by the build, so it is read from there rather
-     than kept as a second list. It is fetched only when generated exercises are wanted. */
+     than kept as a second list. It is fetched only when generated exercises are wanted, and only
+     to make exercises: no save is opened. */
   let engineReady = null;
   function loadEngine() {
     if (engineReady) return engineReady;
@@ -80,24 +81,12 @@
     }).then(() => { if (!window.QBEngine) throw new Error('Practice engine missing'); return window.QBEngine; });
     return engineReady;
   }
-  /* The Practice save, opened through the Practice engine. The Dissector only ever adds
-     recognition credit (capped at rank 3 by the engine). It records no attempt and no answer. */
-  const practice = { course: null, book: null, shared: null };
-  function credit(statements) {
-    if (!practice.book || practice.course !== state.course) return [];
-    return statements.map(s => practice.book.recognise(s.code)).filter(Boolean);
-  }
   function useEngine() {
-    if (practice.course === state.course && (state.source === 'real' || state.ctx.generated.length)) return;
+    if (state.source === 'real' || state.ctx.generated.length) return;
     const course = state.course;
-    if (state.source !== 'real') state.engine = 'loading';
+    state.engine = 'loading';
     loadEngine().then(E => {
       if (state.course !== course) return;
-      if (practice.course !== course) {
-        practice.book = E.learner.createLearner({ course, catalogue: window.QB_TYPES, state: practice.shared || undefined });
-        practice.shared = practice.book.state; practice.course = course;
-      }
-      if (state.source === 'real') return;
       state.ctx.generated = D.generated(state.ctx, E.generators({ course }), window.QB_DISSECTOR_ROUTES);
       state.engine = 'ready';
     }, () => { state.engine = 'failed'; }).then(() => { if (state.course !== course) return; if (!state.item || state.item.finished) render(); else syncPanel(); });
@@ -164,7 +153,7 @@
     if (!q || !specs.length) { state.item = null; render(); return; }
     // AI allows a calculator on every paper; in AA it depends on the paper, or on the exercise.
     const allowed = !state.ctx.course.papers.some(p => p.calculator === false) || (made ? made.calculator === true : q.calculator);
-    state.item = { q, made, chain, focus: state.focus, learned: new Set(state.learned), specs, calculatorAllowed: allowed, i: 0, step: null, picked: new Set(), answered: false, ok: null, helped: false, results: [], credits: [], finished: false };
+    state.item = { q, made, chain, focus: state.focus, learned: new Set(state.learned), specs, calculatorAllowed: allowed, i: 0, step: null, picked: new Set(), answered: false, ok: null, helped: false, results: [], finished: false };
     openStep();
     render();
     window.scrollTo({ top: 0 });
@@ -182,8 +171,7 @@
     it.thought = true; render();
     const first = app.querySelector('.dx-opt'); if (first) first.focus({ preventScroll: true });
   }
-  // Help before answering: what each rule on offer needs. The step can still be answered, but it
-  // no longer counts as read alone.
+  // Help before answering: what each rule on offer needs. The step can still be answered.
   function help() {
     const it = state.item;
     if (!it || it.answered || it.helped || it.step.kind !== 'rule') return;
@@ -198,18 +186,6 @@
     it.answered = true;
     it.results.push({ step: it.step, ok: it.ok, helped: it.helped, picked: [...it.picked][0] });
     state.tally.asked++; if (it.ok) state.tally.right++;
-    // A part is read when every step asked about it was right and none was answered with help.
-    // Credit goes only to the statements those answers showed: the home of the skill or rule chosen.
-    const nextSpec = it.specs[it.i + 1];
-    if (!nextSpec || nextSpec.part !== it.step.part) {
-      const part = it.q.parts[it.step.part], mine = it.results.filter(r => r.step.part === it.step.part);
-      const showed = [...new Set(mine.flatMap(r => D.shown(state.ctx, part, r.step)))];
-      if (mine.every(r => r.ok && !r.helped) && showed.length) {
-        const got = credit(showed);
-        it.credits.push(...got);
-        state.tally.credit += got.filter(c => !(c.capped && c.from === c.to && !c.score)).length;
-      }
-    }
     render();
     const next = app.querySelector('.dx-next');
     if (next) next.focus({ preventScroll: true });
@@ -499,15 +475,6 @@
           h('button', { class: 'btn dx-next', type: 'button', text: !last ? 'Next step' : 'See the dissection', onclick: advance }))) : null);
   }
 
-  // What the recognised parts added to Practice, one line per statement.
-  function creditLines(it) {
-    const by = new Map();
-    for (const c of it.credits) by.set(c.unit, c);
-    if (!by.size) return null;
-    return h('ul', { class: 'dx-credit' }, [...by.values()].map(c => h('li', null, chip(c.unit), ' ',
-      c.capped ? (c.to > c.from ? `Practice rank ${c.to} reached. ` : '') + 'Recognition adds nothing more here: do the mathematics in Practice to go further.'
-        : `Recognition credit: ${c.score} of ${c.need} toward Practice rank ${c.to + 1}.`)));
-  }
   const STAGES = { notice: 'Notice', choose: 'Choose', check: 'Check' };
   function summary(it) {
     const next = contrastOf(it.q);
@@ -535,7 +502,6 @@
       h('div', { class: 'cap', text: 'Dissection' }),
       h('h2', { class: 'dx-prompt', text: it.made ? 'Generated exercise' : it.q.title }),
       h('ol', { class: 'dx-sum' }, rows),
-      creditLines(it),
       // A matched exercise: it looks like this one, and one of the decisions comes out differently.
       next ? h('div', { class: 'dx-contrast' }, h('p', null, h('b', { text: 'Now try one that looks similar. ' }), 'Same area, but the reading is not the same: decide what has changed before you choose.'),
         h('button', { class: 'btn dx-contrast-go', type: 'button', text: 'Try the matched exercise', onclick: () => start(next) })) : null,
@@ -643,7 +609,7 @@
     const it = state.item;
     const settings = h('button', { class: 'btn ghost practice-filter-trigger', type: 'button', 'aria-haspopup': 'dialog', text: 'Settings', onclick: () => openDrawer() });
     const pending = h('p', { class: 'practice-filter-status', role: 'status', hidden: true });
-    const tally = state.tally.asked ? h('span', { class: 'dx-tally', title: 'The tally is for this visit only. Recognition credit is kept in your Practice progress.', text: `${state.tally.right} of ${state.tally.asked} this visit${state.tally.credit ? ` · ${state.tally.credit} recognition credit${state.tally.credit === 1 ? '' : 's'}` : ''}` }) : null;
+    const tally = state.tally.asked ? h('span', { class: 'dx-tally', title: 'The tally is for this visit only. Nothing is saved.', text: `${state.tally.right} of ${state.tally.asked} this visit` }) : null;
     let body;
     if (!it) {
       const n = pool().length;

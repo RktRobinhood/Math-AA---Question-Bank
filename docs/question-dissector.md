@@ -36,7 +36,7 @@ There is one way through a question. Parts are taken in printed order, and a par
 - **Wrong options** never include a tag the part carries, and come only from what the student has ticked. Three options at most.
 - **Learned selection.** The left panel lists the course's syllabus under "Topics to use"; a question is used only if everything it is tagged with is ticked. It starts with everything ticked.
 - **Two sources, always labelled.** Real exam questions, shown as printed with the working space cut off, and generated exercises from Practice, shown as Practice words them with nothing to type. A generated exercise is served only if it has a [reading route](#reading-routes-generated-exercises) or a rule to choose. **Challenge exercises only** is an opt-in source for authored level-five reading routes.
-- **Recognition credit, capped.** A part with every step right, none answered with help, adds recognition credit to the Practice rank of the statements its first move showed, below rank 3 only. See [decision record 0008](adr/0008-recognition-credit-capped-at-rank-three.md).
+- **Nothing is recorded.** A tally is kept for the visit. The Dissector does not open the Practice save and adds nothing to a Practice rank; [decision record 0008](adr/0008-recognition-credit-capped-at-rank-three.md) is withdrawn.
 
 With everything ticked (December 2026):
 
@@ -177,7 +177,7 @@ A **reading route** is an authored, ordered list of two or three decisions for o
 - **Near misses.** Each decision has three choices. The two wrong ones are mistakes students make (simple interest for compound, the drop height as the first term), and each is answered with why it does not fit here.
 - **Tied to a printed part.** A decision names the opening or a part, and that part is marked on the exercise.
 - **Seed-safe.** A route is written in general words, with no value from any exercise, so it is true for every set of numbers the generator makes. Where a decision leans on wording ("without replacement", "complete years"), `scripts/check-dissector.mjs` makes the exercise at every level for 25 seeds and checks the words are printed in that part.
-- **Credit for what was shown.** Each decision lists the generator's own skills that a right answer shows. Recognition credit goes to the statements of those skills, and only when every decision was right.
+- **Tied to the generator's skills.** Each decision lists the generator's own skills it is about; a route naming a skill the generator does not carry is not used.
 - **A matched exercise.** The summary states the idea to keep and offers one routed exercise from the same area that looks similar and reads differently: a reciprocal graph, then an exponential one with a single asymptote; a fixed weekly increase, then compound interest. A chain of matched exercises does not return to one already done.
 - **Where they come up.** With generated exercises in use, a routed exercise is drawn more often than chance. A generator without a route is served only where it has a first move to choose (see [What is asked](#what-is-asked)).
 
@@ -208,7 +208,7 @@ The card sits under the question on a narrow screen. A new part is scrolled to t
 - `dissect.html`, `assets/js/dissector.js` (the page) and `assets/js/dissector-core.js` (the rules, no DOM, used by the checks).
 - `assets/js/dissector-routes.js` holds the reading routes: authored decisions keyed by Practice generator id.
 - Exam questions come from the data bundle (`assets/js/data.js`), which also carries the student wording as `plain` on a statement and on a reworded skill. Statements are matched by permanent id, so a question shared by SL and HL is read in the codes of the course being studied.
-- The Practice engine's script list is read from `practice.html`, which the build already writes, so there is no second list to maintain.
+- The Practice engine is loaded only when generated exercises are wanted. Its script list is read from `practice.html`, which the build already writes, so there is no second list to maintain.
 - The banner entry is in `assets/js/shell.js`.
 
 ## Simplified in December 2026
@@ -218,6 +218,7 @@ The Dissector had grown eleven modes and was asking more than it taught: in AA S
 - **Recognition depths 1–4 and quick-fire** (name the topic, the syllabus statement, the skill), "Start at", and the six focus options. One way through remains.
 - **The skill-label step** wherever the skill has no clue to explain it. Parts and generated exercises that had nothing else are no longer asked about.
 - **The Calculator Skills step** (which lesson is taught with this statement): it was about the statement, not the part.
+- **Recognition credit** toward Practice ranks ([decision record 0008](adr/0008-recognition-credit-capped-at-rank-three.md), withdrawn). It existed so a student who could name every topic stopped being asked; nothing asks that now. The page no longer loads the Practice engine unless generated exercises are wanted.
 - **The optional "show that" tip**, replaced by the scored general question, because the subject reports name it more than any other command term.
 
 Added: the subject-report findings, and a "speed" signal (E14).

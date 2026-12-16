@@ -151,20 +151,7 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
   assert.ok(D.clue('SL4.6.tree') && D.clue('SL4.6.venn') && D.clue('SL4.6.tree') !== D.clue('SL4.6.venn'), 'tree and Venn have different clues');
   assert.equal(D.clue('SL3.2.cosine-rule-side'), D.START['cosine-side'].why, 'a skill with a start-point uses the rule\'s condition');
   for (const id of known) { const c = D.clue(id); if (c) assert.ok(!/\d/.test(c), `${id}: a clue holds no value`); }
-  // Recognition credit goes only to what an answer showed, never to a tag that was not asked about.
-  const rand = D.rng(3), all = new Set(ctx.statements.map(s => s.code));
-  let two = 0;
-  for (const q of ctx.questions) for (const p of q.parts) {
-    for (const kind of ['skill', ...(D.startable(p) ? ['rule'] : [])]) {
-      const step = D.build(ctx, q, { part: p.index, kind }, all, rand), got = D.shown(ctx, p, step);
-      assert.ok(got.every(st => p.statements.includes(st)), `${q.id} ${p.label} ${kind}: credit stays inside the part's statements`);
-      if (kind !== 'rule') assert.ok(got.length <= 1, `${q.id} ${p.label} ${kind}: one choice shows one statement`);
-      if (kind === 'skill') assert.deepEqual(got, [ctx.skillHome.get(step.correct[0])].filter(st => p.statements.includes(st)));
-      if (p.statements.length > 1 && kind !== 'rule') two++;
-    }
-    for (const kind of ['signal', 'plan']) assert.deepEqual(D.shown(ctx, p, { kind, correct: ['x'] }), [], `${kind}: shows no statement by itself`);
-  }
-  assert.ok(two > 50, `parts with two statements checked (${two})`);
+  const all = new Set(ctx.statements.map(s => s.code));
   // A reading is attributed to the markscheme only once a teacher has checked it.
   assert.ok(ctx.questions.flatMap(q => q.parts).filter(p => p.first).every(p => p.first.reviewed === false), 'no reading is marked reviewed yet');
   const [qid, parts] = Object.entries(FIRST).find(([id]) => ctx.questions.some(q => q.id === id)), label = Object.keys(parts)[0];
@@ -179,8 +166,8 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
   const src = readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
   for (const banned of ['markschemeImages', 'practice-calculator', 'QBPracticeCalculator', 'forQuestion', '.mount('])
     assert.ok(!src.includes(banned), `${file} must not use ${banned}`);
-  // The Practice save is touched in one way only: capped recognition credit. No attempt, answer or reset.
-  for (const banned of ['.record(', '.importJSON(', '.reset(', '.resetCourse(', 'qb_practice_v1']) assert.ok(!src.includes(banned), `${file} must not use ${banned}`);
+  // The Practice save is never opened: no recognition credit, attempt, answer or reset.
+  for (const banned of ['.record(', '.recognise(', 'createLearner', '.importJSON(', '.reset(', '.resetCourse(', 'qb_practice_v1']) assert.ok(!src.includes(banned), `${file} must not use ${banned}`);
   // A generated exercise is shown as asked: its solution and its answer are never read.
   assert.ok(!/\.(working|answer)\b/.test(src), `${file} must not read a worked solution or an answer`);
 }
@@ -192,28 +179,7 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
   const window = globalThis.window = globalThis;
   for (const file of ['question-types.js', 'engine/engine.js', 'engine/graph.js']) load(file);
   for (const file of readdirSync(new URL('engine/generators/', dir)).filter(f => f.endsWith('.js')).sort()) load('engine/generators/' + file);
-  load('engine/learner.js');
   const E = window.QBEngine;
-  // Recognition credit: it reaches rank 3 and stops, and never looks like an attempt.
-  {
-    const L = E.learner, lr = L.createLearner({ course: 'aa-sl', catalogue: window.QB_TYPES, backend: L.memoryBackend() });
-    assert.equal(lr.recognise('99.9'), null, 'a code the course does not have earns nothing');
-    assert.equal(lr.recognised('3.2'), false, 'a fresh subtopic still gets the easy steps');
-    let last, n = 0;
-    while (!(last = lr.recognise('3.2')).capped && n < 50) n++;
-    assert.equal(last.to, L.CONFIG.recogniseCap, 'recognition stops at the cap');
-    assert.ok(n >= 4, `one recognised part is not enough to rise (${n + 1})`);
-    assert.equal(lr.recognised('3.2'), true);
-    const before = JSON.stringify(lr.state.courses['aa-sl'].units['3.2']);
-    for (let i = 0; i < 20; i++) assert.equal(lr.recognise('3.2').to, L.CONFIG.recogniseCap, 'recognition never passes the cap');
-    assert.equal(JSON.stringify(lr.state.courses['aa-sl'].units['3.2']), before, 'at the cap recognition changes nothing');
-    const u = lr.state.courses['aa-sl'].units['3.2'];
-    assert.equal(u.attempts, 0); assert.equal(u.started, false); assert.equal(lr.state.attempts.length, 0, 'recognition is not an attempt');
-    assert.equal(lr.summary(['3.2'])[0].level, 3, 'Practice then serves the subtopic at level 3');
-    // A subtopic already past the cap in Practice is left alone.
-    lr.state.courses['aa-sl'].units['1.2'] = Object.assign({}, u, { mastery: { rank: 5, score: 40, wins: 1, misses: 0, forms: [] } });
-    assert.equal(lr.recognise('1.2').to, 5); assert.equal(lr.state.courses['aa-sl'].units['1.2'].mastery.score, 40, 'a higher rank is untouched');
-  }
   let made = 0;
   for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
     const ctx = D.prepare(DATA, course, FIRST);
@@ -298,7 +264,7 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         for (const id of g.route.contrast) assert.ok(ROUTES[id].challenge, `${g.id}: contrast must stay in the Challenge source`);
         assert.ok(g.route.decisions.every(x => x.evidence), `${g.id}: each Challenge decision has a printed clue to anchor it`);
       }
-      for (const g of ctx.generated) if (ROUTES[g.generator]) assert.ok(g.route, `${course} ${g.generator}: its route credits only the generator's own skills`);
+      for (const g of ctx.generated) if (ROUTES[g.generator]) assert.ok(g.route, `${course} ${g.generator}: its route names only the generator's own skills`);
       for (const g of routed) {
         served.add(g.generator);
         const plan = D.plan(g, { ctx, learned: all });
@@ -308,10 +274,6 @@ for (const file of ['dissect.html', 'assets/js/dissector.js', 'assets/js/dissect
         assert.ok(steps[0].think && steps.slice(1).every(s => !s.think), `${g.id}: only the first decision is thought about before the choices`);
         for (const step of steps) {
           assert.ok(D.mark(step, ['right']) && !D.mark(step, ['near1']) && !D.mark(step, ['near2']), `${g.id}: one choice is right`);
-          const showed = D.shown(ctx, g.parts[0], step);
-          // A skill whose home statement the exercise is not tagged with earns nothing.
-          const homes = [...new Set(step.skills.map(sk => ctx.skillHome.get(sk)))].filter(st => g.parts[0].statements.includes(st));
-          assert.deepEqual(showed.map(st => st.id).sort(), homes.map(st => st.id).sort(), `${g.id}: credit for the skills of that decision only`);
         }
         // Printed parts and the wording each decision leans on, for every level and many seeds.
         for (const level of g.levels) for (let seed = 1; seed <= (g.challenge ? 128 : 25); seed++) {
@@ -545,7 +507,6 @@ console.log(`Question Dissector: ${steps} steps checked across four courses, ${r
       assert.equal(card.correct.length, 1);
       assert.ok(D.mark(card, card.correct));
       assert.ok(card.options.filter(o => !card.correct.includes(o.id)).every(o => o.reason && !D.mark(card, [o.id])));
-      assert.deepEqual(D.shown(ctx, q.parts[card.part], card), []);
     }
   }
   console.log('Question Dissector: nine reviewed representation and dependency choices.');

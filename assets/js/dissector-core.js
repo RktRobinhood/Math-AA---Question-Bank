@@ -187,7 +187,7 @@
       const st = uniq(d.statements || []).map(id => ctx.byId.get(id));
       const skills = uniq(d.skills || []).map(id => ({ id, home: ctx.skillHome.get(id) }));
       if (!st.length || !st.every(Boolean) || !skills.length || !skills.every(s => s.home)) continue;
-      // A reading route is used only when every skill it credits is one of the generator's own.
+      // A reading route is used only when every skill its decisions name is one of the generator's own.
       const route = routes && routes[d.id];
       const routed = route && route.decisions.every(x => x.skills.every(id => skills.some(s => s.id === id))) ? route : null;
       const challenge = Boolean(routed?.challenge && d.levels?.includes(5));
@@ -831,16 +831,6 @@
   });
   const clue = id => CLUES[id] || (SKILL_START[id] ? START[SKILL_START[id]].why : null);
 
-  /* The syllabus statements a right answer to a step actually showed: the home of the skill offered, or the home of the skills behind the rule chosen. Recognition
-     credit goes to these only, never to a tag of the part that was not asked about. */
-  function shown(ctx, part, step) {
-    const mine = st => (st && part.statements.includes(st) ? [st] : []);
-    if (step.kind === 'skill') return mine(ctx.skillHome.get(step.correct[0]));
-    if (step.kind === 'decision') return uniq(step.skills.flatMap(id => mine(ctx.skillHome.get(id))));
-    if (step.kind === 'rule') return uniq(part.skills.filter(s => (step.accepted || []).includes(SKILL_START[s.id])).flatMap(s => mine(ctx.skillHome.get(s.id))));
-    return [];
-  }
-
   // One choice: any of the part's tags is right. Several: exactly the part's tags.
   function mark(step, chosen) {
     const picked = uniq(chosen);
@@ -862,5 +852,5 @@
     return out;
   }
 
-  return Object.freeze({ START, SKILL_START, REPORT, rng, shuffle, prepare, generated, teaches, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, clue, shown, SIGNAL: id => SIGNAL.get(id), eligible, emptyReason, inside, plan, build, mark, regions, partName, startable });
+  return Object.freeze({ START, SKILL_START, REPORT, rng, shuffle, prepare, generated, teaches, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, clue, SIGNAL: id => SIGNAL.get(id), eligible, emptyReason, inside, plan, build, mark, regions, partName, startable });
 });

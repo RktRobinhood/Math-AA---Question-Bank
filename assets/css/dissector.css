@@ -79,7 +79,6 @@
 .dx-report{margin-block-start:10px;padding:8px 10px;border-inline-start:3px solid var(--warn,#b7791f);background:color-mix(in srgb,var(--warn,#b7791f) 8%,transparent);border-radius:4px;font-size:.95em}
 .dx-report .cap{display:block;margin-block-end:2px}
 
-.dx-credit{list-style:none;margin:10px 0 0;padding:8px 10px;border-radius:6px;background:color-mix(in srgb,var(--accent) 6%,transparent);font-size:.95em;display:grid;gap:4px}
 /* Big parts: the plan, and parts a big-parts dissection leaves out. */
 .dx-plan{margin:0;padding-inline-start:1.4em;display:grid;gap:4px}
 .dx-plan-one{margin:0}
