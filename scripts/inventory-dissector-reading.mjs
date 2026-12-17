@@ -38,7 +38,7 @@ function flags(card, source, caches) {
   if (hits(caches?.words ?? wordIndex(source), 'words')) found.push('possible-source-echo');
   if (hits(wordIndex(card.prompt), 'words')) found.push('possible-prompt-echo');
   if (hits(caches?.math ?? symbols(source), 'math') || hits(symbols(card.prompt), 'math')) found.push('possible-symbolic-echo');
-  if (card.proofTip || (card.reading && !card.reviewed && card.signal === 'show-that')) found.push('generic-proof-orientation');
+  if (card.reading && !card.reviewed && card.signal === 'show-that') found.push('generic-proof-orientation');
   return found;
 }
 if (process.argv.includes('--self-test')) {
@@ -56,9 +56,9 @@ if (process.argv.includes('--self-test')) {
 for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
   const ctx = D.prepare(data, course, first);
   const scope = new Set(ctx.statements.map(s => s.code));
-  for (const q of D.eligible(ctx, scope, 5, 'real')) {
+  for (const q of D.eligible(ctx, scope, 'real')) {
     examined.add(q.id);
-    const plan = D.plan(q, 5, { ctx, learned: scope });
+    const plan = D.plan(q, { ctx, learned: scope });
     for (const p of q.parts) {
       const key = q.id + '#' + (p.label || 'opening');
       const raw = ocr[q.id], line = raw?.parts?.[p.index]?.text ?? '';

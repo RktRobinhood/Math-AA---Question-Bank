@@ -73,34 +73,29 @@ _Avoid_: “level” alone, which also means SL/HL and a **Practice level**; “
 
 ## Question Dissector (Alpha)
 
-**Question Dissector**: The section where a student takes a question apart without solving it: what it is about, and where to start. Questions are **Exam questions** or **Generated exercises**, always labelled as one or the other. It never shows working, a substituted formula, an answer or the markscheme. See the [need and scope](docs/question-dissector.md).
+**Question Dissector**: The section where a student takes a question apart without solving it: what its wording tells them, where to start, and how to plan a **Big part**. It is deliberately small and repetitive, unlike **Practice**. Questions are **Exam questions** or **Generated exercises**, always labelled as one or the other. It never shows working, a substituted formula, an answer or the markscheme. See the [need and scope](docs/question-dissector.md).
 _Avoid_: “hints”, “worked answer” or “solver” for anything in this section.
 
-**Recognition**: Naming what a question assesses from its wording and figures alone, before any mathematics is done. The answer is checked against the reviewed tags: per **Question part** for an **Exam question**, per exercise for a **Generated exercise**.
+**Recognition**: Deciding what a question wants from its wording and figures alone, before any mathematics is done. The answer is checked against the reviewed tags: per **Question part** for an **Exam question**, per exercise for a **Generated exercise**.
+_Avoid_: “recognition depth”, “quick-fire”, “recognition credit”; the Question Dissector no longer asks a student to name a topic or a **Syllabus statement**, and adds nothing to a mastery rank in **Practice**.
 
-**Recognition depth**: How far the student drills down on one question, always starting from the top: 1 topic, 2 **Syllabus statement**, 3 skill, 4 **Start-point**. Depth 3 asks the topic, then the statement, then the skill. The student chooses it; it is not earned, is not recorded, and is not a **Practice level**.
-_Avoid_: “level” on its own for a recognition depth.
+**Subject-report finding**: One or two sentences saying what examiners report students getting wrong, shown in the Question Dissector after the answer to the step that heads that error off. A paraphrase of the IB subject reports, never a quotation. See the [research](docs/research/ib-subject-report-common-errors.md).
+_Avoid_: “examiner comment” or “markscheme note”; it is about a recurring error, not about this question.
 
 **Response demand**: What the student must do in this printed part, such as read a value, evaluate, model, establish, construct or justify. The mark total is a cue, not a rule for how much to write.
 
 **Response evidence**: A source-checked teaching paraphrase of what earns marks in an exact **Question part**. Shown only after a reviewed decision, without the numerical answer or worked solution. See the [teaching and evidence contract](docs/dissector-teaching-contract.md).
 
-**Recognition credit**: What a correctly recognised **Question part** adds to the mastery rank in **Practice** of the **Syllabus statements** the student's answers showed (the one named, or the home of the skill or rule chosen), and only when no step was answered with help. It counts only below rank 3 and is never an attempt; above that only marked answers in Practice move the rank. A statement at rank 3 or above loses its topic and statement steps in the **Question Dissector**.
-_Avoid_: “exp” or “points” in student-facing text.
+**Dissection**: The one way through a question in the **Question Dissector**: for each **Question part**, in printed order, what its **Signal words** tell you, then one first move (its **Start-point** rule, or its skill where a clue tells that skill apart), then the **Plan** of a **Big part**. A part with nothing to teach is shown and not asked about. A **Generated exercise** with a **Reading route** is asked that route's decisions instead. A dissection never starts in the middle of a question and is not a worked solution.
+_Avoid_: “walk-through” as a mode; there is only one.
 
-**Walk-through**: The default way through the **Question Dissector**: for each **Question part**, in printed order, what its **Signal words** tell you, then one first move (its **Start-point** rule, or its skill). A **Generated exercise** with a **Reading route** is asked that route's decisions instead. It never asks for a topic or a **Syllabus statement**. Not a worked solution.
-
-**Reading route**: An authored list of two or three decisions for one kind of **Generated exercise**, asked by the **Walk-through** in place of the skill step: Notice (what the wording or figure tells you), Choose (a valid first move), and Check where a limit or an earlier result matters. It holds no value from any exercise. A pilot; see the [need and scope](docs/question-dissector.md#reading-routes-pilot).
+**Reading route**: An authored list of two or three decisions for one kind of **Generated exercise**, asked in a **Dissection**: Notice (what the wording or figure tells you), Choose (a valid first move), and Check where a limit or an earlier result matters. It holds no value from any exercise. See the [need and scope](docs/question-dissector.md#reading-routes-generated-exercises).
 _Avoid_: “hint sequence” or “solution steps”; a route stops before any working.
-
-**Quick-fire**: Recognition depths 1–2. The topic, and at depth 2 then the statement, of a question's opening.
-
-**Dissection**: Recognition depths 3–4. The **Question parts** of one **Exam question**, in printed order, including parts that assess more than one skill: every part, or only each **Big part** when the student chooses that; a **Generated exercise** is dissected as one piece. A dissection never starts in the middle of a question. Where a calculator is allowed it can also ask which **Calculator Skills** lesson goes with the part's **Syllabus statement**.
 
 **Student wording**: The short classroom title a **Syllabus statement** or skill is offered under in the Question Dissector, such as "Compound interest and depreciation". It does not replace the syllabus title, which is shown with the answer and used everywhere else.
 _Avoid_: “plain title” or “simplified syllabus”; nothing in the syllabus is changed.
 
-**Big part**: A **Question part** worth 4 marks or more. A **Dissection** asks each one for its **Plan**, and can be limited to big parts.
+**Big part**: A **Question part** worth 4 marks or more, where a student who cannot see the end writes nothing. A **Dissection** asks each one for its **Plan**, and can be limited to big parts.
 
 **Signal words**: Wording printed in an **Exam question** that tells the student something before any mathematics is done: tied to a skill ("given that" for conditional probability) or a command term ("hence", "exact"). Found in the **Question text**; the Question Dissector quotes them and asks what they mean.
 

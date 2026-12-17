@@ -1,36 +1,52 @@
 /* dissector-core.js — the Question Dissector's rules, with no DOM.
-   A student takes a real exam question apart without solving it (docs/question-dissector.md,
-   docs/adr/0007-dissect-exam-questions-without-working.md). Everything here works from the
-   reviewed per-part tags in the data bundle; nothing reads a markscheme or an answer.
+   A student takes a question apart without solving it (docs/question-dissector.md,
+   docs/adr/0007-dissect-exam-questions-without-working.md).
 
-   Recognition depth: 1 topic, 2 syllabus statement (quick-fire: one answer per question, on its
-   opening part); 3 skill, 4 start-point (dissection: every part, in printed order).
+   There is one way through a question. A part is asked about only where there is something to
+   teach, and each step is one of four kinds:
+     - a signal: what wording printed in the question tells you ("hence", "given that");
+     - a first move: rules or skills that students confuse, told apart by what the part gives;
+     - a plan, for a part worth 4 marks or more;
+     - a reviewed decision, written for one printed part.
+   Where a step answers an error the IB subject reports keep naming, it carries that as `report`
+   (docs/research/ib-subject-report-common-errors.md), shown with the answer.
    Statements are matched by their permanent id, so a question shared by SL and HL is read in the
-   codes of the course the student is studying.
-
-   Choices are offered in student wording (data/student-wording.json, carried in the bundle as
-   `plain`): a statement's short classroom title and, where its catalogue name is long, a skill's
-   rewording. The syllabus title is shown with the answer. */
+   codes of the course the student is studying. Skills are offered in student wording
+   (data/student-wording.json, carried in the bundle as `plain`). */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.QBDissector = factory();
 })(typeof window === 'undefined' ? globalThis : window, function () {
   'use strict';
 
-  const DEPTHS = Object.freeze([
-    { id: 1, name: 'Topic', mode: 'quick', about: 'Quick-fire. Which topic is this question about?' },
-    { id: 2, name: 'Syllabus statement', mode: 'quick', about: 'Quick-fire. The topic, then the part of the syllabus the question opens with.' },
-    { id: 3, name: 'Skill', mode: 'dissect', about: 'Dissection. The topic, then for each part its part of the syllabus, the skill it tests, what its wording tells you and, for a part worth 4 marks or more, the plan.' },
-    { id: 4, name: 'Start-point', mode: 'dissect', about: 'Dissection. As for skill, but where a part starts with a rule you choose the rule and say why it fits.' },
-    { id: 5, name: 'Walk-through', mode: 'dissect', adaptive: true, about: 'For each part: spot what the wording tells you, then choose the first move. No syllabus codes to name, and nothing to solve.' },
-    // Focus options: one kind of step only, for a student who wants to drill one thing.
-    { id: 6, name: 'Statements only', mode: 'dissect', only: 'statement', about: 'Focus. For every part, only its syllabus statement.' },
-    { id: 7, name: 'Skills only', mode: 'dissect', only: 'skill', about: 'Focus. For every part, only the skill it assesses.' },
-    { id: 8, name: 'First step only', mode: 'dissect', only: 'rule', about: 'Focus. Only the rule that starts a part and why it fits, on questions that have one.' },
-    { id: 9, name: 'First step: triangles', mode: 'dissect', only: 'rule', group: 'triangle', about: 'Focus. Right-triangle ratios, Pythagoras, sine rule, cosine rule or area: which one starts the part.' },
-    { id: 10, name: 'First step: sequences', mode: 'dissect', only: 'rule', group: 'sequence', about: 'Focus. Arithmetic or geometric, a term or a sum: which one starts the part.' },
-    { id: 11, name: 'First step: differentiation', mode: 'dissect', only: 'rule', group: 'derivative', about: 'Focus. Chain, product or quotient rule: which one starts the part.' },
-  ]);
+  /* What examiners report, session after session, in the IB subject reports: the error a step is
+     there to head off. Paraphrased from docs/research/ib-subject-report-common-errors.md (the E
+     numbers are that table's rows); no report is quoted. Shown after the answer. */
+  const REPORT = Object.freeze({
+    triangle: 'Examiners report SOH CAH TOA being used in triangles with no right angle, in every course. Look for a right angle before you choose.', // E9–E11
+    derivative: 'Examiners report the chain rule being missed more than any other: check for a function inside a function before you choose.', // E34
+    conditional: 'Examiners report the condition being ignored: the probability is found out of everything, not out of the cases where the condition holds.', // E2
+    independent: 'Examiners report independent being mixed up with mutually exclusive. Independent events can happen together; mutually exclusive events cannot.', // E17
+    testIndependence: 'Examiners report independence being assumed in order to prove it. Test it: compare P(A and B) with P(A) × P(B).', // E17
+    binomial: 'Examiners report the binomial not being recognised when it is described in words and not named.', // E16
+    normal: 'Examiners report the inverse normal not being used when a probability is given and a value is wanted.', // E18
+    bounds: 'Examiners report the wrong end value on the calculator: “at least 5” starts at 5, “more than 5” starts at 6.', // E19
+    byHand: 'On a calculator paper, examiners report long differentiation by hand where the graph gives the maximum or minimum directly.', // E5
+    speed: 'Examiners report the largest velocity being given when the greatest speed is asked.', // E14
+    distance: 'Examiners report displacement being given for distance travelled: without |v|, moving back cancels moving forward.', // E15
+    bearing: 'Examiners report bearings not being measured clockwise from north.', // E12
+    elevation: 'Examiners report these angles being measured from the vertical.', // E12
+    inverse: 'Examiners report f⁻¹ being read as the reciprocal, or as the derivative.', // E33
+    finance: 'Examiners report Finance Solver slips here: payments and compounding periods per year not set, and money paid out not given the opposite sign to money received.', // E7
+    conclusion: 'Examiners report conclusions with no reason and no context: state the comparison, then say what it means for the situation.', // E8
+    hence: 'Examiners report “hence” being ignored and the part started again from nothing.', // E21
+    showThat: 'Examiners report “show that” being answered by working back from the printed result, or by putting it in and checking.', // E6
+    exact: 'Examiners report a calculator decimal being given where an exact value is asked.', // E23
+    rounding: 'Examiners report the stated accuracy being ignored and three significant figures given anyway.', // E24
+    sketch: 'Examiners report sketches without intercepts, turning points, asymptotes or the ends of the domain.', // E29
+    justify: 'Examiners report vague reasons, with no values and no context.', // E46
+    plan: 'Examiners report big parts left blank, and on calculator papers a bare answer with no working. Either way a slip then scores nothing.', // E27 and the reports' recommendations
+  });
 
   /* Start-points: the rule that begins a part, and what the part must give for that rule to fit.
      Rules that students confuse with one another share a group, and a group's rules are each
@@ -88,6 +104,10 @@
     'AI-AHL5.9.chain-rule': 'chain', 'AI-AHL5.9.product-rule': 'product', 'AI-AHL5.9.quotient-rule': 'quotient',
   });
   const groupOf = id => Object.keys(START).filter(k => START[k].group === START[id].group);
+  const SIGNAL_REPORT = Object.freeze({ 'given-that': 'conditional', 'at-least': 'bounds', independent: 'independent', 'mutually-exclusive': 'independent', 'binomial-frame': 'binomial', 'normal-frame': 'normal',
+    speed: 'speed', greatest: 'byHand', 'total-distance': 'distance', bearing: 'bearing', elevation: 'elevation', inverse: 'inverse', compounded: 'finance', significance: 'conclusion',
+    hence: 'hence', 'show-that': 'showThat', exact: 'exact', rounding: 'rounding', sketch: 'sketch', justify: 'justify' });
+  const SKILL_REPORT = Object.freeze({ 'SL4.6.independent': 'independent', 'SL4.6.mutually-exclusive': 'independent', 'SL4.6.conditional-diagram': 'conditional', 'SL4.11.conditional-formula': 'conditional', 'SL4.11.test-independence': 'testIndependence' });
 
   // ── random, seeded so a check can replay a draw ──────────────────────────
   function rng(seed) {
@@ -114,8 +134,6 @@
   // accepts as a start replace them, and a part whose markscheme starts with none has no start-point.
   // A start-point can be asked only when some rule of its group is not an accepted start.
   const startable = p => p.start.length > 0 && groupOf(p.start[0]).some(id => !p.start.includes(id));
-  // Whether a part has a start-point a focus option asks about (any group, or the one it names).
-  const focused = (p, d) => startable(p) && (!d.group || START[p.start[0]].group === d.group);
   function startOf(q, p, firstMarks) {
     const tagged = uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean));
     const read = tagged.length && firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
@@ -155,13 +173,13 @@
     const topics = uniq(statements.map(s => String(s.topic))).map(t => ({ id: t, name: (data.topics && data.topics[t]) || 'Topic ' + t }));
     // Every big part's plan, as the pool the wrong plans are drawn from.
     const plans = questions.flatMap(q => q.parts.filter(hasPlan).map(p => ({ id: `${q.id}#${p.index}`, q: q.id, method: p.method, part: p })));
-    return { course, statements, byId, skillHome, topics, questions, plans, generated: [], lessons: [] };
+    return { course, statements, byId, skillHome, topics, questions, plans, generated: [] };
   }
 
   /* Generated exercises from Practice, as a second and separately labelled source. A generator
      is tagged as a whole, not part by part, so its exercise is dissected as one piece.
      A level-five family is admitted only by an authored, Challenge-only reading route.
-     Quick-fire and the ordinary generated pool keep the existing eligibility rules. */
+     An exercise is served only where it has a reading route or a first move to choose. */
   function generated(ctx, descriptors, routes) {
     const out = [];
     for (const d of descriptors || []) {
@@ -169,7 +187,7 @@
       const st = uniq(d.statements || []).map(id => ctx.byId.get(id));
       const skills = uniq(d.skills || []).map(id => ({ id, home: ctx.skillHome.get(id) }));
       if (!st.length || !st.every(Boolean) || !skills.length || !skills.every(s => s.home)) continue;
-      // A reading route is used only when every skill it credits is one of the generator's own.
+      // A reading route is used only when every skill its decisions name is one of the generator's own.
       const route = routes && routes[d.id];
       const routed = route && route.decisions.every(x => x.skills.every(id => skills.some(s => s.id === id))) ? route : null;
       const challenge = Boolean(routed?.challenge && d.levels?.includes(5));
@@ -184,27 +202,12 @@
     return out;
   }
 
-  /* Calculator Skills lessons, from the library's own catalogue (CalculatorGuideModel.courseRows).
-     A lesson is linked to syllabus statements, not to single questions, so the step that uses
-     these asks which lesson goes with a part's statement; it does not claim the part needs it. */
-  function lessons(rows) {
-    const seen = new Set();
-    return (rows || []).filter(r => r && r.title && r.href && Array.isArray(r.codes) && r.codes.length && !seen.has(r.href) && seen.add(r.href))
-      .map(r => ({ id: r.href, title: r.title, about: r.description || '', codes: r.codes.slice() }));
-  }
-  const lessonsFor = (ctx, part) => ctx.lessons.filter(l => part.statements.some(s => l.codes.includes(s.code)));
-  // Asked only where a calculator is allowed, and only when there are lessons to tell apart.
-  function calcStep(ctx, part) {
-    const mine = lessonsFor(ctx, part);
-    return mine.length > 0 && ctx.lessons.length - mine.length >= 2;
-  }
-
   /* Signal words: wording in a question that tells the student something before any mathematics
      is done, such as "given that" for conditional probability or "hence" for using the previous
      result. The words are found in the question's own text (data/question-text.json, read from
      the images by OCR) when the site is built, so a step quotes what is printed in the part or
      in the opening. `find` is what to look for, `means` is the answer offered as an option and
-     `says` the sentence shown after; `cue` names the wording, for telling a student who chose
+     `says` the sentence shown after; `report` is what examiners report about it, where they do; `cue` names the wording, for telling a student who chose
      another signal's meaning which words that meaning goes with. A signal with `skills` counts only where a tagged skill
      matches, so "given that f(1) = 3" is not read as conditional probability; one without is a
      command term and counts wherever it is printed. */
@@ -221,7 +224,8 @@
     ['arith-frame', /(increas|decreas|ris|fall|grow|add)\w* by \$?\d[\d,.]*(?!\s?%)[ a-z$]{0,24}(each|every|per)\b|arithmetic (sequence|series|progression)/i, 'Add the same amount each time', 'A fixed amount added each time is an arithmetic sequence: that amount is d.', /1\.2\./, '“increases by the same amount each year”'],
     ['geom-frame', /(increas|decreas|ris|fall|grow)\w* by \d[\d.]*\s?%[ a-z]{0,24}(each|every|per)\b|geometric (sequence|series|progression)/i, 'Multiply by the same ratio each time', 'A fixed percentage change each time is a geometric sequence: the multiplier is r.', /1\.3\.|1\.4\.|1\.8\.|exp/, '“increases by a percentage each year”'],
     ['rate', /rate of change|how fast|rate at which/i, 'Differentiate', 'A rate of change is a derivative: differentiate, then substitute.', /interpret-derivative|related-rates|5\.1\.|5\.3\./, '“rate of change”'],
-    ['greatest', /greatest|least|maximum|minimum|largest|smallest|maximi[sz]e|minimi[sz]e/i, 'Set the derivative to zero', 'Check where the derivative is zero or undefined, and any endpoints in the domain. Compare candidates when the question asks for the overall maximum or minimum.', /optimi|optimal-input|optimum-value|max-speed|stationary/, '“greatest”, “least” or “maximum”'],
+    ['speed', /\bspeed\b/i, 'The size of the velocity, never negative', 'Speed is |v|. The greatest speed can come where the velocity is most negative, so compare sizes, not signs.', /5\.9\.max-speed/, '“speed”'],
+    ['greatest', /greatest|least|maximum|minimum|largest|smallest|maximi[sz]e|minimi[sz]e/i, 'Set the derivative to zero', 'Check where the derivative is zero or undefined, and any endpoints in the domain. Compare candidates when the question asks for the overall maximum or minimum.', /optimi|optimal-input|optimum-value|stationary/, '“greatest”, “least” or “maximum”'],
     ['total-distance', /total distance/i, 'Integrate speed, not velocity', 'Distance counts every movement, so integrate |v|. Displacement can cancel out.', /total-distance/, '“total distance”'],
     ['at-rest', /changes direction|at rest|comes to rest|instantaneously at rest/i, 'The velocity is zero', 'Solve v = 0 for candidate times. Being at rest only requires zero velocity. To show a change of direction, check that the velocity changes sign.', /5\.9\.|kinemat|velocity|3\.12\./, '“at rest” or “changes direction”'],
     ['forever', /sum to infinity|infinite (geometric )?(sequence|series)|in the long (run|term)|eventually/i, 'Find the limit of the running total', 'The terms shrink, so the total approaches u₁ ÷ (1 − r). It needs |r| < 1.', /sum-to-infinity|1\.8\./, '“sum to infinity” or “in the long run”'],
@@ -257,7 +261,7 @@
     ['sketch', /\bsketch\b/i, 'Right shape and key points, not plotted', 'Show the shape with intercepts, turning points and asymptotes labelled. It is not an accurate plot.', null, '“sketch”'],
     ['justify', /justify|give a reason|explain why/i, 'A number alone earns nothing: say why', 'The mark is for the reason. Quote the values you compared.', null, '“justify”'],
     ['rounding', /correct to|significant figures|decimal places|nearest/i, 'Round as instructed, not to 3 s.f.', 'The instruction replaces the usual three significant figures. Round only at the end.', null, '“correct to” or “to the nearest”'],
-  ].map(([id, find, means, says, skills, cue]) => Object.freeze({ id, find, means, says, skills, cue })));
+  ].map(([id, find, means, says, skills, cue]) => Object.freeze({ id, find, means, says, skills, cue, report: REPORT[SIGNAL_REPORT[id]] || null })));
   const SIGNAL = new Map(SIGNALS.map(c => [c.id, c]));
   /* The signals printed in a piece of text, for the build: [{ id, quote }] in table order, where
      quote is the wording as printed. skillIds are the skills the text may be read against. */
@@ -607,11 +611,11 @@
   }
   const EVIDENCE_READINGS = {
     'show-that': [
-      'The result is printed. What should your first line use?',
-      'A given fact, definition or result already proved',
+      'The result is printed. Where does your working start?',
+      'From what is given or already found, ending on the result',
       SIGNAL.get('show-that').says + ' If a later part needs this result, you can still use the printed result there even if you got stuck proving it.',
-      ['The printed result, treated as a fact to prove itself', 'Using the target as your only premise does not establish that it follows.'],
-      ['The same result copied without any reasoning', 'Repeating what you were asked to show does not explain why it follows.'],
+      ['From the printed result, working back to something true', 'Working back shows the result only if every step can be reversed. Plan backwards if it helps, then write it forwards.'],
+      ['Put the printed result in and check that it works', 'Checking that the result fits does not show why it must be true. Start from what you are given.'],
     ],
     'without-replacement': [
       'After one item is picked, what should the next calculation use?',
@@ -632,7 +636,7 @@
     const [prompt, right, says, a, b, earlier] = card ? card.slice(1) : EVIDENCE_READINGS[spec.signal];
     const answerId = spec.signal ?? 'exam-reading-right';
     const back = earlier && q.parts.find(p => p.label === earlier && p.index < part.index);
-    return { ...spec, reading: true, multi: false, reviewed: Boolean(card), prompt, says, back: back ? back.index : null,
+    return { ...spec, reading: true, multi: false, reviewed: Boolean(card), prompt, says, back: back ? back.index : null, report: (spec.signal && SIGNAL.get(spec.signal)?.report) || null,
       options: shuffle([{ id: answerId, label: right }, { id: 'command-near-a', label: a[0], reason: a[1] },
         { id: 'command-near-b', label: b[0], reason: b[1] }], rand), correct: [answerId] };
   }
@@ -652,14 +656,13 @@
   }
   /* The signal steps of one question: up to two from the opening, then one for each part, a
      skill's signal before a command term, and no signal twice in a question. */
-  function signalSteps(ctx, q, parts, learned, hideGenericProof) {
+  function signalSteps(ctx, q, parts, learned) {
     const asked = new Set(), out = new Map();
     const take = (part, found, max, intro) => {
       const steps = [];
       for (const f of found) {
         const bespoke = !intro && examReading(q, part, f.id);
         if (f.id === 'write-down' && !bespoke) continue;
-        if (hideGenericProof && f.id === 'show-that' && !bespoke) continue;
         if (steps.length >= max || (!bespoke && asked.has(f.id)) || !SIGNAL.has(f.id)) continue;
         if (sequenceFrame(f.id) && found.some(other => other.id !== f.id && sequenceFrame(other.id))) continue;
         if (!bespoke && !EVIDENCE_READINGS[f.id] && !sequenceFrame(f.id) && signalRivals(ctx, part, learned, SIGNAL.get(f.id), found).flat().length < 2) continue;
@@ -689,119 +692,56 @@
   // ── which questions may be served ────────────────────────────────────────
   // learned: a Set of the course's syllabus codes. Every part must sit inside it.
   const inside = (q, learned) => q.parts.every(p => p.statements.every(s => learned.has(s.code)));
-  const learnedTopics = (ctx, learned) => ctx.topics.filter(t => ctx.statements.some(s => String(s.topic) === t.id && learned.has(s.code)));
-  // 'challenge' offers only authored level-five routes and only in the walk-through.
-  // `known` holds the ids of statements the student no longer needs the easy steps for (Practice
-  // rank at the recognition cap or above). A part wholly on known statements is not asked its topic
-  // or statement, and quick-fire, which asks nothing else, does not serve such a question.
-  // focus: 'big' keeps, in a dissection, only the exam questions that have a part worth BIG marks or more.
-  const knows = (part, known) => Boolean(known && known.size) && part.statements.every(s => known.has(s.id));
-  function eligible(ctx, learned, depth, source, known, focus) {
+  /* A part is asked about only where there is something to teach: a reviewed decision, a signal
+     word, rules or skills that are confused with one another, or a plan. A part that offers none
+     of these is shown on the page and not asked about, and a question with no such part is not
+     served. `teaches` is the quick test used to list questions; `plan` is the full answer. */
+  const clued = p => p.skills.some(s => CLUES[s.id]);
+  const worded = (q, list) => (list || []).some(f => f.id !== 'write-down' && SIGNAL.has(f.id));
+  const teaches = (q, p) => Boolean((q.origin === 'real' && EXAM_READINGS[q.id]?.[p.label]) || startable(p) || clued(p) || hasPlan(p) || worded(q, p.signals) || (p.index === 0 && worded(q, (q.introSignals || []).filter(f => SIGNAL.get(f.id)?.skills))));
+  // source: 'real', 'generated', 'both', or 'challenge' (authored level-five reading routes only).
+  // focus: 'big' keeps only the exam questions that have a part worth BIG marks or more.
+  function eligible(ctx, learned, source, focus) {
     const ordinary = ctx.generated.filter(q => !q.challenge);
-    const from = source === 'challenge' ? ctx.generated.filter(q => q.challenge && DEPTHS[depth - 1].adaptive)
+    const from = source === 'challenge' ? ctx.generated.filter(q => q.challenge)
       : source === 'generated' ? ordinary : source === 'both' ? ctx.questions.concat(ordinary) : ctx.questions;
-    const pool = from.filter(q => inside(q, learned) && (focus !== 'big' || depth < 3 || q.origin !== 'real' || q.parts.some(isBig)));
-    if (depth === 1) return learnedTopics(ctx, learned).length < 2 ? [] : pool.filter(q => q.parts[0].topics.length === 1 && !knows(q.parts[0], known));
-    if (depth === 2) return learned.size < 2 ? [] : pool.filter(q => q.parts[0].statements.length === 1 && !knows(q.parts[0], known));
-    if (depth === 4) return pool.filter(q => q.parts.some(startable));
-    const d = DEPTHS[depth - 1];
-    if (d.only === 'rule') return pool.filter(q => q.parts.some(p => focused(p, d)));
-    if (d.only === 'statement') return learned.size < 2 ? [] : pool;
-    return pool;
+    return from.filter(q => inside(q, learned) && (q.route || (focus === 'big' && q.origin === 'real' ? q.parts.filter(isBig) : q.parts).some(p => teaches(q, p))));
   }
   // Why a pool is empty, in the student's words.
-  function emptyReason(ctx, learned, depth, source, known, focus) {
+  function emptyReason(ctx, learned, source, focus) {
     if (!learned.size) return 'Tick what you have learned so far in the list.';
     if (source === 'challenge') return 'No Challenge reading route fits these topics yet. Tick more topics or switch sources.';
-    if (depth <= 2 && known && known.size && eligible(ctx, learned, depth, source).length) return 'You already recognise everything ticked at this depth. Choose a deeper depth, or do the mathematics in Practice.';
     const what = source === 'generated' ? 'generated exercise' : source === 'both' ? 'question' : 'exam question';
-    if (depth === 1 && learnedTopics(ctx, learned).length < 2) return 'Recognising the topic needs at least two topics ticked. Tick more, or choose a deeper recognition depth.';
-    if (depth === 4 || DEPTHS[depth - 1].only === 'rule') return `No ${what} inside what you have ticked has a start-point yet. Start-points cover triangle trigonometry, sequences and the differentiation rules so far.`;
-    if (focus === 'big' && depth >= 3 && source === 'real') return `No exam question with a part worth ${BIG} marks or more sits wholly inside what you have ticked. Tick more of the syllabus, or ask about every part.`;
+    if (focus === 'big' && source === 'real') return `No exam question with a part worth ${BIG} marks or more sits wholly inside what you have ticked. Tick more of the syllabus, or ask about every part.`;
     return `No ${what} sits wholly inside what you have ticked. Tick more of the syllabus.`;
   }
 
   // ── steps ────────────────────────────────────────────────────────────────
   const partName = (p, q) => (p.label ? `part (${p.label})` : q && q.origin === 'generated' ? 'this exercise' : 'this question');
-  /* The steps of one question at a depth. Each depth drills down from the top:
-       1  topic
-       2  topic, then statement                      (quick-fire: the opening part only)
-       3  topic, then for every part: statement, skill
-       4  the same, but a part with a start-point is asked its rule and why it fits, not its skill
-     The topic is asked once, about the opening. A part's statement is asked only when it differs
-     from the statements already asked in this question, so a run of parts on one statement is not
-     the same answer five times. opts.from (1 to 3) starts the drill-down further in. opts: { ctx, learned } lets a step be left out when the learned
-     selection gives nothing to tell apart; { ctx, allowed } adds, in a dissection, one Calculator
-     Skills step for each new set of lessons the parts bring; with { ctx, learned } a big part
-     also gets its plan step, and a part of any size whose skill has a signal gets the signal step. opts.focus 'big' asks, in a dissection, only about the parts worth
-     BIG marks or more when the question has any; the topic is then asked about the first of them. */
-  function plan(q, depth, opts) {
+  /* The steps of one question, part by part in printed order: clue, then first move, then plan.
+       - what a signal word in the opening or the part tells you;
+       - the rule that starts the part, where rules are confused; or its skill, where the skill has
+         a clue that tells it apart from its neighbours;
+       - for a part worth BIG marks or more, the plan, after the first move so it cannot give it away.
+     A part with a reviewed decision is asked that instead. A generated exercise with a reading
+     route is asked its authored decisions (Notice, Choose, Check). Nothing asks for a topic or a
+     syllabus statement: those are shown with the answer and in the summary.
+     opts: { ctx, learned }; focus 'big' asks only about the parts worth BIG marks or more. */
+  function plan(q, opts) {
     const o = opts || {};
-    const quick = DEPTHS[depth - 1].mode === 'quick';
-    const big = !quick && o.focus === 'big' ? q.parts.filter(isBig) : [];
-    const parts = quick ? [q.parts[0]] : big.length ? big : q.parts;
-    // from: the depth the drill-down starts at, for a student who no longer needs the first steps.
-    const from = Math.min(Math.max(Number(o.from) || 1, 1), Math.min(depth, 3));
-    const canTopic = !(o.ctx && o.learned) || learnedTopics(o.ctx, o.learned).length >= 2;
-    const canStatement = p => !(o.ctx && o.learned) || o.ctx.statements.some(s => o.learned.has(s.code) && !p.statements.includes(s));
-    const statementsAsked = new Set(), lessonsAsked = new Set();
-    // What the wording says and, for a big part, the plan: asked in a full dissection and in the
-    // walk-through, never in a one-kind focus.
-    const extras = !DEPTHS[depth - 1].only && depth >= 3 && o.ctx && o.learned;
-    const signals = extras ? signalSteps(o.ctx, q, parts, o.learned, DEPTHS[depth - 1].adaptive) : new Map();
-    const said = (p, intro) => (signals.get(p.index) || []).filter(x => Boolean(x.intro) === intro).map(x => ({ part: p.index, kind: 'signal', quick: false, ...x }));
-    const planOf = p => (extras && planStep(o.ctx, p, o.learned) ? [{ part: p.index, kind: 'plan', quick: false }] : []);
-    // The walk-through is clue, then first move: what the wording of the opening and of the part
-    // tells you, then the rule that starts the part, or its skill when it has no start-point. It
-    // never asks for a topic or a syllabus statement; those are shown with the answer.
-    const focus = DEPTHS[depth - 1];
-    if (focus.only) {
-      return parts.flatMap(p => {
-        if (focus.only === 'rule') return focused(p, focus) ? [{ part: p.index, kind: 'rule', quick: false }, { part: p.index, kind: 'match', quick: false }] : [];
-        if (focus.only === 'skill') return [{ part: p.index, kind: 'skill', quick: false }];
-        const key = p.statements.map(s => s.id).sort().join('|');
-        if (!canStatement(p) || statementsAsked.has(key)) return [];
-        statementsAsked.add(key);
-        return [{ part: p.index, kind: 'statement', quick: false }];
-      });
-    }
-    if (DEPTHS[depth - 1].adaptive) {
-      // A generated exercise with a reading route is read through its authored decisions (Notice,
-      // Choose, Check) in place of the one skill step.
-      if (q.route) return q.route.decisions.map((x, n) => ({ part: 0, kind: 'decision', n, quick: false }));
-      let showedProofTip = false;
-      return parts.flatMap(p => {
-        const local = said(p, false);
-        if (examReading(q, p, null)) return [{ part: p.index, kind: 'exam-decision', quick: false }];
-        // The reviewed decision already uses the source; a preceding generic clue can give it away.
-        if (local.some(s => examReading(q, p, s.signal))) return local;
-        const proofTip = !showedProofTip && q.origin === 'real' && p.signals.some(f => f.id === 'show-that');
-        if (proofTip) showedProofTip = true;
-        const step = { part: p.index, kind: startable(p) ? 'rule' : 'skill', quick: false, ...(proofTip ? { proofTip } : {}) };
-        return [...said(p, true), ...local, step, ...planOf(p)];
-      });
-    }
+    if (q.route) return q.route.decisions.map((x, n) => ({ part: 0, kind: 'decision', n }));
+    const big = o.focus === 'big' ? q.parts.filter(isBig) : [];
+    const parts = big.length || (o.focus === 'big' && q.origin === 'real') ? big : q.parts;
+    const signals = o.ctx && o.learned ? signalSteps(o.ctx, q, parts, o.learned) : new Map();
+    const said = (p, intro) => (signals.get(p.index) || []).filter(x => Boolean(x.intro) === intro).map(x => ({ part: p.index, kind: 'signal', ...x }));
     return parts.flatMap(p => {
-      const steps = [];
-      const known = knows(p, o.known);
-      if (from <= 1 && p === parts[0] && canTopic && !known) steps.push('topic');
-      const key = p.statements.map(s => s.id).sort().join('|');
-      if (from <= 2 && depth >= 2 && canStatement(p) && !known && !statementsAsked.has(key)) { statementsAsked.add(key); steps.push('statement'); }
-      // The rule and the skill name each other ("Cosine rule: find a side"), so a part is asked one
-      // of them: whichever came second would have been given away by the first.
-      const byRule = depth >= 4 && startable(p);
-      if (depth >= 3) steps.push(...(byRule ? ['rule', 'match'] : ['skill']));
-      const mine = signals.get(p.index) || [];
-      // What the opening says comes before the skill; what the part says comes after it.
-      const at = steps.indexOf(byRule ? 'rule' : 'skill');
-      steps.splice(at, 0, ...mine.filter(x => x.intro));
-      steps.push(...mine.filter(x => !x.intro));
-      if (extras && planStep(o.ctx, p, o.learned)) steps.push('plan');
-      if (!quick && o.allowed && o.ctx && calcStep(o.ctx, p)) {
-        const set = lessonsFor(o.ctx, p).map(l => l.id).sort().join('|');
-        if (!lessonsAsked.has(set)) { lessonsAsked.add(set); steps.push('calc'); }
-      }
-      return steps.map(x => (typeof x === 'string' ? { part: p.index, kind: x, quick } : { part: p.index, kind: 'signal', quick, ...x }));
+      const local = said(p, false);
+      if (examReading(q, p, null)) return [{ part: p.index, kind: 'exam-decision' }];
+      // The reviewed decision already uses the source; a preceding generic clue can give it away.
+      if (local.some(s => examReading(q, p, s.signal))) return local;
+      const move = startable(p) ? [{ part: p.index, kind: 'rule' }] : clued(p) ? [{ part: p.index, kind: 'skill' }] : [];
+      const planned = o.ctx && o.learned && planStep(o.ctx, p, o.learned) ? [{ part: p.index, kind: 'plan' }] : [];
+      return [...said(p, true), ...local, ...move, ...planned];
     });
   }
 
@@ -809,38 +749,22 @@
   function build(ctx, q, spec, learned, rand, chosenRule) {
     const part = q.parts[spec.part];
     if (spec.kind === 'exam-decision') return commandReading(q, part, spec, rand, examReading(q, part, null));
-    const where = partName(part, q);
-    const whole = q.parts.length > 1 ? 'the opening of this question' : where;
-    if (spec.kind === 'topic') {
-      const options = learnedTopics(ctx, learned).map(t => ({ id: t.id, label: t.name }));
-      return { ...spec, multi: false, prompt: 'Which topic?', options, correct: part.topics.slice() };
-    }
-    if (spec.kind === 'statement') {
-      const own = new Set(part.statements.map(s => s.id));
-      const others = ctx.statements.filter(s => learned.has(s.code) && !own.has(s.id));
-      const near = shuffle(others.filter(s => part.topics.includes(String(s.topic))), rand);
-      const far = shuffle(others.filter(s => !part.topics.includes(String(s.topic))), rand);
-      // One of the part's statements is offered; any it carries would be right, and none is ever a wrong option.
-      const shown = shuffle(part.statements, rand)[0];
-      const picked = [shown, ...near.concat(far).slice(0, 2)].sort(codeOrder);
-      return { ...spec, multi: false, prompt: 'Which part of the syllabus?',
-        options: picked.map(s => ({ id: s.id, code: s.code, label: statementWords(s), full: s.title })), correct: [shown.id] };
-    }
     if (spec.kind === 'skill') {
       const own = new Set(part.skills.map(s => s.id));
       const from = list => list.flatMap(s => s.subtags || []).filter(t => !own.has(t.id));
       const learnedSt = ctx.statements.filter(s => learned.has(s.code));
-      const sibling = shuffle(from(part.statements), rand);
-      const near = shuffle(from(learnedSt.filter(s => !part.statements.includes(s) && part.topics.includes(String(s.topic)))), rand);
+      // Neighbours first, and among them the ones with a clue, so a wrong choice can be explained.
+      const cluedFirst = list => list.filter(t => CLUES[t.id]).concat(list.filter(t => !CLUES[t.id]));
+      const sibling = cluedFirst(shuffle(from(part.statements), rand));
+      const near = cluedFirst(shuffle(from(learnedSt.filter(s => !part.statements.includes(s) && part.topics.includes(String(s.topic)))), rand));
       const far = shuffle(from(learnedSt.filter(s => !part.topics.includes(String(s.topic)))), rand);
-      // One of the part's skills is offered against two it does not carry: one quick choice, however
-      // many skills the part has. The rest are shown after the answer.
+      // One of the part's skills that has a clue is offered against two the part does not carry.
       // A wrong option never reads the same as a skill the part carries, or as another option.
       const mine = new Set(part.skills.map(s => s.name));
       const wrong = uniqBy(uniqBy(sibling.concat(near, far), t => t.id).filter(t => !mine.has(skillWords(t))), skillWords).slice(0, 2);
-      const shown = shuffle(part.skills, rand)[0];
+      const shown = shuffle(part.skills.filter(s => CLUES[s.id]), rand)[0] || shuffle(part.skills, rand)[0];
       const options = shuffle([shown, ...wrong.map(t => ({ id: t.id, name: skillWords(t) }))], rand).map(t => ({ id: t.id, label: t.name }));
-      return { ...spec, multi: false, prompt: own.size > 1 ? 'Which of these is a skill here?' : 'Which skill?', options, correct: [shown.id] };
+      return { ...spec, multi: false, prompt: `What does ${partName(part, q)} call for?`, report: REPORT[SKILL_REPORT[shown.id]] || null, options, correct: [shown.id] };
     }
     if (spec.kind === 'decision') {
       const x = q.route.decisions[spec.n];
@@ -856,7 +780,7 @@
       const found = (spec.intro ? q.introSignals : part.signals) || [];
       const wrong = signalRivals(ctx, part, learned, own, found).flatMap(l => shuffle(l, rand)).slice(0, 2);
       const said = spec.intro ? 'The opening' : part.label ? `Part (${part.label})` : 'The question';
-      return { ...spec, multi: false, says: own.says, prompt: `${said} says “${spec.quote}”. What does that tell you?`,
+      return { ...spec, multi: false, says: own.says, report: own.report, prompt: `${said} says “${spec.quote}”. What does that tell you?`,
         options: shuffle([own, ...wrong], rand).map(c => ({ id: c.id, label: c.means })), correct: [own.id] };
     }
     if (spec.kind === 'plan') {
@@ -864,26 +788,13 @@
       const options = shuffle([{ id: 'own', label: part.method }, ...wrong.map(x => ({ id: x.id, label: x.method }))], rand);
       return { ...spec, multi: false, marks: part.marks, chunks: chunks(part.method), prompt: 'What is the plan?', options, correct: ['own'] };
     }
-    if (spec.kind === 'calc') {
-      const mine = lessonsFor(ctx, part);
-      const shown = shuffle(mine, rand)[0];
-      const titles = new Set(mine.map(l => l.title));
-      const wrong = shuffle(ctx.lessons.filter(l => !mine.includes(l) && !titles.has(l.title)), rand).slice(0, 2);
-      return { ...spec, multi: false, lessons: mine, prompt: 'Which Calculator Skill goes with this?',
-        options: shuffle([shown, ...wrong], rand).map(l => ({ id: l.id, label: l.title })), correct: [shown.id] };
-    }
     const group = groupOf(part.start[0]);
     const correct = part.start.filter(id => group.includes(id));
-    if (spec.kind === 'rule') {
-      let shown;
-      // `needs` is what each rule asks of the part: shown on request before answering, and after a wrong choice.
-      return { ...spec, multi: false, prompt: 'Which rule gets you started?',
-        options: (shown = rivals(group, shuffle(correct, rand), rand, correct)).map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null, needs: START[id].needs })),
-        correct: correct.filter(id => shown.includes(id)), accepted: correct };
-    }
-    const rule = correct.includes(chosenRule) ? chosenRule : correct[0];
-    return { ...spec, multi: false, rule, prompt: `Why “${START[rule].label}”?`,
-      options: shuffle(rivals(group, [rule], rand), rand).map(id => ({ id, label: START[id].needs })), correct: [rule] };
+    let shown;
+    // `needs` is what each rule asks of the part: shown on request before answering, and after a wrong choice.
+    return { ...spec, multi: false, prompt: 'Which rule gets you started?', report: REPORT[START[group[0]].group] || null,
+      options: (shown = rivals(group, shuffle(correct, rand), rand, correct)).map(id => ({ id, label: START[id].label, formula: START[id].formula || null, tex: START[id].tex || null, needs: START[id].needs })),
+      correct: correct.filter(id => shown.includes(id)), accepted: correct };
   }
   // Three options at most: the right ones and the rules most often reached for by mistake. In the
   // triangle group the right-triangle ratios are always among them.
@@ -920,18 +831,6 @@
   });
   const clue = id => CLUES[id] || (SKILL_START[id] ? START[SKILL_START[id]].why : null);
 
-  /* The syllabus statements a right answer to a step actually showed: the statement named, the
-     home of the skill offered, or the home of the skills behind the rule chosen. Recognition
-     credit goes to these only, never to a tag of the part that was not asked about. */
-  function shown(ctx, part, step) {
-    const mine = st => (st && part.statements.includes(st) ? [st] : []);
-    if (step.kind === 'statement') return mine(ctx.byId.get(step.correct[0]));
-    if (step.kind === 'skill') return mine(ctx.skillHome.get(step.correct[0]));
-    if (step.kind === 'decision') return uniq(step.skills.flatMap(id => mine(ctx.skillHome.get(id))));
-    if (step.kind === 'rule') return uniq(part.skills.filter(s => (step.accepted || []).includes(SKILL_START[s.id])).flatMap(s => mine(ctx.skillHome.get(s.id))));
-    return [];
-  }
-
   // One choice: any of the part's tags is right. Several: exactly the part's tags.
   function mark(step, chosen) {
     const picked = uniq(chosen);
@@ -953,5 +852,5 @@
     return out;
   }
 
-  return Object.freeze({ DEPTHS, START, SKILL_START, rng, shuffle, prepare, generated, lessons, lessonsFor, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, clue, shown, SIGNAL: id => SIGNAL.get(id), eligible, emptyReason, inside, plan, build, mark, regions, partName, startable });
+  return Object.freeze({ START, SKILL_START, REPORT, rng, shuffle, prepare, generated, teaches, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, clue, SIGNAL: id => SIGNAL.get(id), eligible, emptyReason, inside, plan, build, mark, regions, partName, startable });
 });

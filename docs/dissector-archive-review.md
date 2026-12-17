@@ -57,9 +57,9 @@ The script samples three fixed seeds when choices can vary and flags source word
 | AA SL May 2023 TZ2 P2 Q9 | b, c, d, e | Update one bag within a game and reset between games | Extend the earlier probability, take its complement, then model the scoring paths |
 | AA SL May 2021 TZ2 P1 Q6 | whole item | Start from the given cosine and the adjacent sides | A constructed right triangle is valid; the original triangle is not right-angled |
 
-The recommended walk-through can show a reviewed decision about a representation even when no command term was extracted from the paper. These replace generic choices at that part only and do not award syllabus-tag credit.
+The Dissector can show a reviewed decision about a representation even when no command term was extracted from the paper. These replace generic choices at that part only and do not award syllabus-tag credit.
 
-In the recommended walk-through, an unreviewed generic “Show that” definition is optional orientation rather than a scored question. It appears at most once per question, next to an actual first-move decision, and explains how to continue from a printed result. Reviewed proof decisions still ask the student to choose a mathematical action. Legacy recognition depths retain their command-term practice.
+Where a “Show that” part has no reviewed decision, the general question (where does the working start?) is asked once per question, with the two errors the subject reports name as its wrong options: working back from the printed result, and putting it in to check. This replaced an optional tip in December 2026, because the reports name this error more than any other command term. Reviewed proof decisions still ask the student to choose a mathematical action.
 
 ## Marks and command terms
 
