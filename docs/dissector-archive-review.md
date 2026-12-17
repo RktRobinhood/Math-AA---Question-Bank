@@ -88,3 +88,10 @@ AA SL May 2023 TZ2 P2 Q9(b–e) adds four source-checked parts. Two equally weig
 **Calculator-allowed exemplar, AI HL May 2025 TZ1 P1 Q9(a–b).** Keep the daily continuous cutoff and pass the unrounded probability to the discrete count. The exact scheme credits a labelled normal-tail sketch or evidence of CDF. An optional TI-Nspire normal-tail lesson is offered only for this reviewed decision on a calculator-allowed paper with the option enabled. The distinct second decision is what gets counted after the recording condition changes.
 
 **Reading two asymptotes, AA SL May 2025 TZ1 P2 Q9(c–d).** Distinguish an input restriction from a limiting output; require equations for both. Then reuse those lines under inverse reflection. The exact scheme also credits rearranging to find the inverse, so the two short marking routes are shown separately. No calculator step or reciprocal-sketch mark breakdown added.
+
+## Two examiner-informed lessons
+
+- **AA SL November 2025 TZ3 P1 Q4 (a–b):** distinguish an overlap from a union and a given conditional chance from a whole-event chance. Then reuse the overlap with the new conditioning set. The November report identifies independence assumptions and the wrong numerator; the exact markscheme supports showing a correct complement or numerator and the conditional setup even when a student cannot finish.
+- **AA SL May 2025 TZ1 P1 Q9 (a–d):** see what the triangle measures, set up both surface pieces, justify why cancellation is allowed, and use the printed tangent result in the volume step. The May report identifies the missing nonzero condition and unused tangent relationship. The exact scheme shows what to leave on the page even if the proof or final simplification stalls.
+
+Both are Paper 1, so the lesson focuses on diagram and algebra rather than calculator use. These are exemplars for transferable decisions, not a coverage target. The optional marking summaries are independently checked against the applicable scheme.
