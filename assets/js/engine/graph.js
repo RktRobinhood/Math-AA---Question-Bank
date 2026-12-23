@@ -190,20 +190,45 @@
     for (const pts of G.regionOutlines(graph)) {
       if (pts.length > 2) out.push(`<path class="qb-graph-shade" d="${pts.map((p, j) => `${j ? "L" : "M"}${r2(sx(p.x))} ${r2(sy(p.y))}`).join("")}Z" fill="currentColor" fill-opacity="0.16" stroke="none"/>`);
     }
-    G.pieces(graph).forEach((pieces, i) => {
+    const names = []; // drawn last, over every curve
+    const all = G.pieces(graph), busy = []; // everything a name has to keep clear of, in pixels
+    all.forEach((pieces) => pieces.forEach((piece) => piece.forEach((p, j) => {
+      const q = piece[j + 1] || p, n = Math.min(40, Math.ceil(Math.hypot(sx(q.x) - sx(p.x), sy(q.y) - sy(p.y)) / 4)) || 1;
+      for (let k = 0; k < n; k++) busy.push([sx(p.x + ((q.x - p.x) * k) / n), sy(p.y + ((q.y - p.y) * k) / n)]);
+    })));
+    for (const p of graph.points || []) { busy.push([sx(p.x), sy(p.y)]); if (p.label) busy.push([sx(p.x) + 9, sy(p.y) - 9]); }
+    for (let x = pad; x <= W - pad; x += 6) busy.push([x, sy(ay)], [x, sy(ay) + 8]); // the axes and their numbers
+    for (let y = pad; y <= H - pad; y += 6) busy.push([sx(ax), y], [sx(ax) - 9, y]);
+    // The first place beside the curve that is clear; failing that, the clearest.
+    const placeName = (piece) => {
+      let best = null;
+      for (const at of [0.85, 0.75, 0.93, 0.6, 0.15, 0.25, 0.4]) for (const [dx, dy] of [[8, -8], [-8, -8], [9, 5], [-9, 5], [0, -11], [0, 11]]) {
+        const p = piece[Math.floor((piece.length - 1) * at)], x = sx(p.x) + dx, y = sy(p.y) + dy;
+        if (x < 8 || x > W - 12 || y < 10 || y > H - 8) continue;
+        const room = Math.min(...busy.map(([u, v]) => Math.hypot(u - x, v - y)));
+        if (!best || room > best.room + 0.5) best = { x, y, room };
+        if (room >= 8) return best;
+      }
+      return best;
+    };
+    all.forEach((pieces, i) => {
       const f = graph.functions[i];
       const path = pieces.map((piece) => piece.map((p, j) => `${j ? "L" : "M"}${r2(sx(p.x))} ${r2(sy(p.y))}`).join("")).join("");
       if (path) out.push(`<path class="qb-graph-curve qb-graph-curve-${i}" d="${path}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"${f.dashed ? ' stroke-dasharray="6 4"' : ""}/>`);
       if (f.label && pieces.length) {
-        const last = pieces[pieces.length - 1], p = last[Math.floor(last.length * 0.85)];
-        out.push(`<text class="qb-graph-label" x="${r2(Math.min(sx(p.x) + 5, W - 12))}" y="${r2(Math.max(sy(p.y) - 5, 10))}" fill="currentColor" font-style="italic">${esc(f.label)}</text>`);
+        const long = pieces.reduce((u, v) => (v.length > u.length ? v : u)), at = placeName(long);
+        if (at) {
+          busy.push([at.x, at.y]);
+          names.push(`<text class="qb-graph-label" x="${r2(at.x)}" y="${r2(at.y + 3.5)}" text-anchor="middle" fill="currentColor" font-style="italic">${esc(f.label)}</text>`);
+        }
       }
     });
     for (const p of graph.points || []) {
       if (p.x < x0 || p.x > x1 || p.y < y0 || p.y > y1) continue;
       out.push(`<circle class="qb-graph-point" cx="${r2(sx(p.x))}" cy="${r2(sy(p.y))}" r="3.2" fill="${p.open ? "none" : "currentColor"}" stroke="currentColor" stroke-width="1.4"/>`);
-      if (p.label) out.push(`<text class="qb-graph-label" x="${r2(Math.min(sx(p.x) + 6, W - 14))}" y="${r2(Math.max(sy(p.y) - 6, 10))}" fill="currentColor">${esc(p.label)}</text>`);
+      if (p.label) names.push(`<text class="qb-graph-label" x="${r2(Math.min(sx(p.x) + 6, W - 14))}" y="${r2(Math.max(sy(p.y) - 6, 10))}" fill="currentColor">${esc(p.label)}</text>`);
     }
+    out.push(...names);
     if (opts.label) out.push(`<text class="qb-graph-option" x="${W - 6}" y="${H - 6}" text-anchor="end" font-size="13" font-weight="bold" fill="currentColor">${esc(opts.label)}</text>`);
     out.push("</svg>");
     return out.join("");

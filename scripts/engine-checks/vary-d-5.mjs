@@ -35,7 +35,7 @@ export default {
     const { m, A, k, c, h, y } = q.params, N = (t) => k * (m + A * Math.sin((Math.PI * t) / 12)) + c; return { a: near(T, N(h)), b: near(T, T.extremum(N, 0, 12, "max").value), c: near(T, T.bisect((t) => N(t) - y, 0, 6)) };
   },
   "fn-vary-ai-whole-half-lives/mass-and-number-of-half-lives/words": (q, T) => { const { h, n, M0, e } = q.params, m = (t) => M0 * Math.exp((-Math.LN2 * t) / h); return { a: near(T, m(h * n)), b: near(T, T.bisect((t) => m(t) - e, 0, 50 * h)) }; },
-  "fn-vary-ai-read-logistic/start-and-limit-of-a-logistic-model/words": (q, T) => { const { L, C0, k } = q.params, P = (t) => L / (1 + C0 * Math.exp(-k * t)); return { a: near(T, P(0)), b: near(T, P(1e4)) }; },
+  "fn-vary-ai-build-logistic/constants-of-a-logistic-model/words": (q, T) => { const { L, p0 } = q.params, f = (A, c, t) => A / (1 + c * Math.exp(-0.3 * t)), A = only(T, whole(1, 3000, (A) => eq(f(A, 5, 1e4), L, 1e-6)), "limit"); return { a: A, b: only(T, whole(1, 200, (c) => eq(f(A, c, 0), p0, 1e-7)), "constant") }; },
   "fn-vary-ai-which-piece/choose-the-rule-then-use-it/equation": (q, T) => { const { a, r1, r2, x } = q.params; let c = 0; for (let i = 1; i <= x; i++) c += i <= a ? r1 : r2; return { a: T.option(x <= a ? "one" : "two"), b: c }; },
   "fn-vary-ai-shifted-wave/greatest-value-and-first-time/words": (q, T) => { const { A, Q, c, d } = q.params, f = (t) => A * Math.sin(((t - c) * Math.PI) / (2 * Q)) + d, m = T.extremum(f, c, c + 2 * Q, "max"); return { a: near(T, m.value), b: T.approx(m.x, 1e-3) }; },
   "fn-vary-ai-fit-log-model/constants-of-a-log-model/table": (q, T) => { const { a, x2, y2, x3 } = q.params, b = T.bisect((b) => a + b * Math.log(x2) - y2, -100, 100); return { a, b: near(T, b), c: near(T, a + b * Math.log(x3)) }; },
@@ -58,11 +58,11 @@ export default {
   "fn-vary-ai-model-from-logs/choose-the-model-from-tables/table": (q, T) => {
     const LX = nums(q.table.rows[0].slice(1)), Y = nums(q.table.rows[1].slice(1)), x = [1, 2, 3, 4], r = (u, v) => Math.abs(fit(u, v).r), R = { exp: r(x, Y), pow: r(LX, Y), lin: r(x, Y.map(Math.exp)) }, best = Object.keys(R).reduce((a, b) => (R[b] > R[a] ? b : a));
     T.require(Math.abs(R.exp - R.pow) > 0.002, "clear difference between the two lines"); const g = fit(best === "exp" ? x : LX, Y);
-    return { a: T.option(R.exp > R.pow ? "exp" : "pow"), b: T.approx(R.exp > R.pow ? 2 * Y[3] - Y[2] : Y[0], 1e-6), c: T.approx(Math.round(10 * (R.exp > R.pow ? fit(x, Y).slope : g.slope)) / 10, 1e-6) };
+    return { a: T.option(R.exp > R.pow ? "exp" : "pow"), b: Y[x.indexOf(1)], c: T.approx(Math.round(10 * (R.exp > R.pow ? fit(x, Y).slope : g.slope)) / 10, 1e-6) };
   },
   "fn-vary-ai-input-from-line/input-for-a-given-output/words": (q, T) => { const { c, m, y, x0 } = q.params, f = (x) => Math.exp(c) * Math.exp(m) ** x; return { a: near(T, f(x0)), b: near(T, T.bisect((x) => f(x) - y, 0, 60)) }; },
   "fn-vary-ai-wrong-base/constants-after-a-base-error/equation": (q, T) => { const { c, m } = q.params, y = (x) => 10 ** (m * x + c); return { a: T.option("base"), b: near(T, y(0)), c: near(T, y(4) / y(3)) }; },
-  "fn-vary-ai-parallel-log-lines/compare-two-power-models/words": (q, T) => { const { n, c, G, u, k } = q.params, f = (c0) => (x) => 10 ** (n * Math.log10(x) + c0); return { a: near(T, f(c)(u)), b: near(T, f(G)(3) / f(c)(3)), c: only(T, whole(0, 6, (e) => eq(f(G)(10 ** e) / 10 ** (G + k), 1, 1e-6)), "power") === k / n ? 10 ** (k / n) : NaN }; },
+  "fn-vary-ai-parallel-log-lines/compare-two-power-models/words": (q, T) => { const { n, c, G, u, Y } = q.params, f = (c0) => (x) => 10 ** (n * Math.log10(x) + c0); return { a: near(T, f(c)(u)), b: near(T, f(G)(3) / f(c)(3)), c: near(T, T.bisect((x) => f(G)(x) - Y, 0.01, 1000)) }; },
   "fn-vary-ai-semi-log-by-hand/exact-model-from-a-semi-log-line/graph": (q, T) => {
     const f = (t) => 10 ** T.evalGraph(q.graph.functions[0].fn, t), c = q.params.p[1], down = (r) => T.bisect((t) => f(t) * r - f(0), 0, 200), e = Math.log10(f(1)) - Math.log10(f(0)), target = c - q.params.q[1] + q.params.j; return { a: near(T, f(0)), b: near(T, down(10)), c: near(T, e), d: near(T, down(10 ** target)) };
   },

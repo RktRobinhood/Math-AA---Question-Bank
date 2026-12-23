@@ -93,11 +93,11 @@
       P(`Find how far ${v[0] ? (v[0] > 0 ? "east" : "west") : v[1] > 0 ? "north" : "south"} it moves in $${n}$ seconds, in metres.`, 1, ans.int(k * n), `$${k} \\times ${n} = ${k * n}$`),
     ] };
   });
-  add("t3-vary-ai-lands-on-the-ground", "time-when-height-is-zero", "words", 1, N, "3.12", "position-at-time", "Find when an object with constant velocity reaches the ground", ({ rng }) => {
-    const t = rng.int(3, 20), w = rng.int(2, 8), a = [rng.int(-20, 20), rng.int(-20, 20), w * t], v = [rng.nonzero(-9, 9), rng.nonzero(-9, 9), -w], s = rng.pick(["A drone", "A parachute", "A small aircraft without an engine"]);
-    return { params: { a, v }, stem: `${s} has position vector $${RL} = ${col(...a)} + t${col(...v)}$ after $t$ seconds. The units are metres, and the third component is the height above level ground.`, parts: [
-      P("Find the time in seconds when it reaches the ground.", 1, ans.int(t), `$${a[2]} - ${w}t = 0$, so $t = ${t}$.`),
-      P("Find the first component of its position at this time.", 1, ans.int(a[0] + t * v[0]), `$${num(a[0])} + ${t} \\times ${paren(v[0])} = ${num(a[0] + t * v[0])}$`),
+  add("t3-vary-ai-speed-in-the-air", "height-and-speed", "words", 1, N, "3.12", "position-at-time speed-direction", "Find a height and a speed from a position vector", ({ rng }) => {
+    const { v, m } = until(() => { const q = rng.pick([[1, 2, 2], [2, 3, 6], [1, 4, 8], [4, 4, 7], [2, 6, 9], [6, 6, 7], [2, 4, 4], [3, 6, 6]]), v = rng.shuffle(q).map((x) => x * rng.sign()); return { v, m: Math.round(len(v)) }; }), t = rng.int(3, 9), a = [rng.int(-20, 20), rng.int(-20, 20), Math.max(0, -v[2] * t) + rng.int(5, 40)], s = rng.pick(["A drone", "A bird", "A small aircraft without an engine"]), L = v[2] > 0 && s.includes("without") ? "A kite" : s;
+    return { params: { a, v, t }, stem: `${L} has position vector $${RL} = ${col(...a)} + t${col(...v)}$ after $t$ seconds. The units are metres, and the third component is the height above level ground.`, parts: [
+      P(`Find its height after $${t}$ seconds, in metres.`, 1, ans.int(a[2] + t * v[2]), `$${num(a[2])} + ${t} \\times ${paren(v[2])} = ${num(a[2] + t * v[2])}$`),
+      P("Find its speed in metres per second.", 1, ans.int(m), `The speed is the magnitude of the velocity: $\\sqrt{${v.map((x) => `${paren(x)}^{2}`).join(" + ")}} = ${m}$`),
     ] };
   });
   add("t3-vary-ai-velocity-from-two-fixes", "velocity-components-from-positions", "table", 1, N, "3.12", "speed-direction position-at-time", "Find a constant velocity from two positions", ({ rng }) => {
@@ -153,8 +153,8 @@
     ] };
   });
   add("t3-vary-ai-part-along-a-direction", "component-in-a-direction", "words", 2, C, "3.13", "scalar-product angle-between-vectors", "Find the component of a vector in a direction", ({ rng }) => {
-    const { a, b, c, h } = until(() => { const a = v3(rng, 9), b = v3(rng, 6), c = dot(a, b) / len(b), h = Math.sqrt(dot(a, a) - c * c); return c > 0.5 && !Number.isInteger(len(b)) && h > 0.5 && !edge(c) && !edge(h) && { a, b, c, h }; }), s = rng.pick([["The wind has velocity", "An aircraft flies"], ["The water in a river has velocity", "A diver moves"], ["The air in a tunnel has velocity", "A drone flies"]]);
-    return { params: { a, b }, stem: `${s[0]} $\\boldsymbol{v} = ${col(...a)}$, in metres per second. ${s[1]} in the direction of the vector $\\boldsymbol{d} = ${col(...b)}$.`, parts: [
+    const { a, b, c, h, s } = until(() => { const s = rng.pick([["The wind has velocity", "metres", "An aircraft flies", 9, 1], ["The water in a river has velocity", "centimetres", "A diver moves", 60, 3], ["The air in a wide tunnel has velocity", "metres", "A drone flies", 6, 1]]), a = [rng.nonzero(-s[3], s[3]), rng.nonzero(-s[3], s[3]), rng.nonzero(-s[4], s[4])], b = [rng.nonzero(-6, 6), rng.nonzero(-6, 6), rng.nonzero(-3, 3)], c = dot(a, b) / len(b), h = Math.sqrt(dot(a, a) - c * c); return c > 0.5 && !Number.isInteger(len(b)) && h > 0.5 && !edge(c) && !edge(h) && { a, b, c, h, s }; });
+    return { params: { a, b }, stem: `${s[0]} $\\boldsymbol{v} = ${col(...a)}$, in ${s[1]} per second. The third component is vertical. ${s[2]} in the direction of the vector $\\boldsymbol{d} = ${col(...b)}$.`, parts: [
       P("Find the component of $\\boldsymbol{v}$ in the direction of $\\boldsymbol{d}$.", 2, ans.sf(c), `$\\dfrac{\\boldsymbol{v} \\cdot \\boldsymbol{d}}{|\\boldsymbol{d}|} = \\dfrac{${dot(a, b)}}{\\sqrt{${dot(b, b)}}}$`, `$= ${sf(c)}$`),
       P("Find the size of the component of $\\boldsymbol{v}$ that is perpendicular to $\\boldsymbol{d}$.", 2, ans.sf(h), `$|\\boldsymbol{v}|^{2} = ${dot(a, a)}$, and the two components are at right angles.`, `$\\sqrt{${dot(a, a)} - ${sf(c, 5)}^{2}} = ${sf(h)}$`),
     ] };

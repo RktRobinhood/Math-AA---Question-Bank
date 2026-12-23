@@ -26,8 +26,9 @@ export default {
   "t5-vary-exact-trig-gradient/exact-gradient-of-trig/equation": (q, T) => { const { a, b, sn, d } = q.params, f = (x) => a * (sn ? Math.sin(b * x) : Math.cos(b * x)), g = (x) => (sn ? Math.cos(b * x) : Math.sin(b * x)); return { a: T.approx(slope(f, 0.2) / g(0.2), 1e-6), b: T.approx(slope(f, Math.PI / (b * d)), 1e-6) }; },
   "t5-vary-chain-rule-with-values/derivatives-from-known-values/table": (q, T) => { const { a, f, g, n, h, k } = q.params, F = (x) => f + g * (x - a) + (x - a) ** 2, G = (x) => h + k * (x - a) - (x - a) ** 2; return { a: T.approx(slope((x) => F(x) ** n, a), 1e-4), b: T.approx(slope((x) => F(x) / G(x), a), 1e-4) }; },
   "t5-vary-logarithm-over-power/form-then-greatest-value/equation": (q, T) => {
-    const { a, n } = q.params, f = (x) => (a * Math.log(x)) / x ** n, ms = whole(1, 15, (m) => { const g = (x) => slope(f, x) * x ** m, [u, v, w] = [1, 2, 3].map((x) => [Math.log(x), g(x)]), s = (v[1] - u[1]) / (v[0] - u[0]); return near(u[1] + s * (w[0] - u[0]), w[1], 1e-5); });
-    const m = T.extremum(f, 0.5, 6, "max", 6000); return { a: only(T, ms, "m"), b: T.approx(m.x, 1e-4), c: T.approx(m.value, 1e-7) };
+    // the derivative times x^m is a straight line in ln x for one power m only; its gradient is -q
+    const { a, n } = q.params, f = (x) => (a * Math.log(x)) / x ** n, line = (m) => { const g = (x) => slope(f, x) * x ** m, [u, v, w] = [1, 2, 3].map((x) => [Math.log(x), g(x)]), s = (v[1] - u[1]) / (v[0] - u[0]); return near(u[1] + s * (w[0] - u[0]), w[1], 1e-5) ? s : 0; };
+    const m = T.extremum(f, 0.5, 6, "max", 6000), k = only(T, whole(1, 15, (j) => line(j)), "m"); return { a: T.approx(-line(k), 1e-4), b: T.approx(m.x, 1e-4), c: T.approx(m.value, 1e-7) };
   },
   "t5-vary-rising-fast-enough/time-rate-exceeds-value/words": (q, T) => {
     const { a, b, c, t0, r } = q.params, f = (t) => c - a * Math.cos(b * t), P = 6.2831853 / b, z = zeros(T, (t) => slope(f, t) - r, 0.001, Math.floor(P)); T.require(z.length === 2 && slope(f, (z[0] + z[1]) / 2) > r, "one stretch of time"); return { a: T.approx(slope(f, t0), 1e-6), b: T.approx(T.extremum((t) => slope(f, t), 0, P, "max", 2000).value, 1e-5), c: T.approx(z[1] - z[0], 1e-5) };

@@ -607,6 +607,8 @@ table.heat { border-collapse: separate; border-spacing: 2px; font-size: 12px; }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .graph svg { background: var(--paper); border-radius: var(--r-sm); max-width: 100%; height: auto; display: block; }
 .graph { align-self: center; max-width: 100%; color: var(--paper-ink); }
+/* letters stay readable where they cross a line */
+.graph .qb-graph-label { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
 .opt .graph, .ws-doc .graph { color: var(--paper-ink); }
 .opt { color: inherit; }
 .opt:disabled { cursor: default; opacity: 1; }

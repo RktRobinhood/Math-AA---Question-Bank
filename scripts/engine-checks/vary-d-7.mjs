@@ -29,7 +29,7 @@ export default {
   "t3-vary-ai-compass-direction/direction-from-velocity-signs/words": (q, T) => {
     const { v, n } = q.params, bearing = ((90 - (Math.atan2(v[1], v[0]) * 180) / Math.PI) + 360) % 360; let e = 0, m = 0; for (let i = 0; i < n; i++) { e += v[0]; m += v[1]; } return { a: T.option(Math.round(bearing / 45) % 8), b: Math.abs(v[0] ? e : m) };
   },
-  "t3-vary-ai-lands-on-the-ground/time-when-height-is-zero/words": (q, T) => { let p = q.params.a.slice(), t = 0; while (p[2] > 0) { p = at(p, q.params.v, 1); t++; } T.require(p[2] === 0, "lands at a whole second"); return { a: t, b: p[0] }; },
+  "t3-vary-ai-speed-in-the-air/height-and-speed/words": (q, T) => { const { a, v, t } = q.params; let p = a.slice(); for (let i = 0; i < t; i++) { p = at(p, v, 1); T.require(p[2] > 0, "above the ground"); } return { a: p[2], b: near(T, dist(a, p) / t) }; },
   "t3-vary-ai-velocity-from-two-fixes/velocity-components-from-positions/table": (q, T) => { const { t1, t2, a, b } = q.params, f = (i) => only(T, whole(-30, 30, (v) => { let x = a[i]; for (let t = t1; t < t2; t++) x += v; return x === b[i]; }), "component"); return { a: f(0), b: f(1) }; },
   "t3-vary-ai-due-north-of-a-light/time-in-line-with-a-lighthouse/words": (q, T) => {
     const { a, v, l, i } = q.params, t = only(T, whole(0, 60, (t) => at(a, v, t)[i] === l[i]), "time"), p = at(a, v, t); return { a: t, b: near(T, dist(p, l)), c: T.option(i ? (p[0] < l[0] ? "west" : "east") : p[1] < l[1] ? "south" : "north") };

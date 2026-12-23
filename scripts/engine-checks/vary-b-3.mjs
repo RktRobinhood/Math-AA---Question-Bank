@@ -18,9 +18,11 @@ export default {
   },
   "t4-vary-known-y-in-range/reliable-y-value/words": (q, T) => ({ a: T.optionWhere(q, "a", (v) => v >= q.params.y0 && v <= q.params.y1) }),
   "t4-vary-limits-without-extrapolation/smallest-and-largest-estimate/words": (q) => { const { c, d, y0, y1, h } = q.params, v = whole(y0, y1, () => true).map((y) => c * y + d); return { a: Math.min(...v), b: Math.max(...v), c: v[h] - v[0] }; },
-  "t4-vary-wrong-line-used/find-mistake-and-correct/words": (q, T) => { const { c, d, y } = q.params; return { a: T.option("line"), b: T.bisect((x) => (x - d) / c - y, -1000, 1000) }; },
+  "t4-vary-wrong-line-used/find-mistake-and-correct/words": (q, T) => { const { c, d, y, a, b, lo, hi, y0 } = q.params, w = Number(/ = (-?[\d.]+)\$\.$/.exec(q.stem)[1]), kind = y0 < lo || y0 > hi ? "ext" : eq(a * w + b, y0, 1e-6) ? "line" : eq((w - d) / c, y0, 1e-6) ? "" : "calc"; return { a: T.option(kind), b: T.bisect((x) => (x - d) / c - y, -1000, 1000) }; },
   "t4-vary-missing-x-in-data/x-value-from-line/table": (q, T) => {
-    const { c, d, xs, ys } = q.params, at = (p) => xs.map((x) => (x === null ? p : x)), p = only(T, whole(-200, 400, (p) => { const [m, k] = fit(ys, at(p)); return eq(m, c, 1e-7) && eq(k, d, 1e-6); }), "p"); return { a: T.mean(at(p)), b: p };
+    // the mean point lies on both lines: search for it, then try whole numbers for p
+    const { a, b, c, d, xs, y0 } = q.params, m = T.bisect((x) => c * (a * x + b) + d - x, -500, 500); T.require(a * c > 0 && a * c < 1, "possible pair of lines");
+    return { a: only(T, whole(-200, 400, (p) => eq(T.mean(xs.map((x) => (x === null ? p : x))), m, 1e-6)), "p"), b: T.bisect((x) => (x - d) / c - y0, -1000, 1000) };
   },
   "t4-vary-missing-pair-from-two-lines/two-values-from-lines/table": (q, T) => {
     const { a, b, c, d, xs, ys } = q.params, hits = []; for (let p = 0; p <= 40; p++) for (let r = 0; r <= 120; r++) { const X = xs.map((x) => (x === null ? p : x)), Y = ys.map((y) => (y === null ? r : y)); if (new Set(X).size < 2 || new Set(Y).size < 2) continue; const [m, k] = fit(X, Y), [n, l] = fit(Y, X); if (eq(m, a, 1e-7) && eq(k, b, 1e-6) && eq(n, c, 1e-5) && eq(l, d, 1e-4)) hits.push([p, r]); }

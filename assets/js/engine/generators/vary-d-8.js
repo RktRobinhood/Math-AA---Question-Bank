@@ -57,11 +57,11 @@
     return { params: { n }, stem: `A graph has the vertices ${names(n)}. Each option below is a list of all its edges.`, parts: [P("Which list of edges makes the graph a tree?", 1, ans.choice(rng, O(good, t(good)), [O(cyc, t(cyc), "This graph has a cycle, and one or more vertices are not connected to the others."), O(more, t(more), "This graph is connected but it has a cycle."), O(few, t(few), "This graph is not connected.")]), "A tree is connected and has no cycle.", `A tree with $${n}$ vertices has $${n - 1}$ edges.`)] };
   });
   add("t3-vary-ai-impossible-degrees", "which-list-of-degrees-is-impossible", "equation", 2, N, "3.14", "vertex-degree classify-graph", "Which list of degrees is impossible?", ({ rng }) => {
-    const n = rng.int(5, 6), simple = () => until(() => { const e = pairs(n).filter(() => rng.bool()), d = degs(n, e).sort((a, b) => b - a); return comps(n, e) === 1 && d; }), ok = until(() => { const a = [simple(), simple(), simple()]; return new Set(a.map(String)).size === 3 && a; }), bad = until(() => { const d = simple(), i = rng.int(0, n - 1); d[i] += rng.pick([1, -1]); d.sort((a, b) => b - a); return d[n - 1] > 0 && d[0] < n && d; }), t = (d) => M(d.join(",\\, "));
-    const m = sum(ok[0]) / 2;
-    return { params: { n, good: ok[0] }, stem: `A graph shows which of $${n}$ villages are joined directly by a road. No two villages have more than one direct road.`, parts: [
+    const n = rng.int(5, 6), simple = () => until(() => { const e = pairs(n).filter(() => rng.bool()), d = degs(n, e).sort((a, b) => b - a); return comps(n, e) === 1 && d; }), [own, ...ok] = until(() => { const a = [simple(), simple(), simple(), simple()]; return new Set(a.map(String)).size === 4 && a; }), bad = until(() => { const d = simple(), i = rng.int(0, n - 1); d[i] += rng.pick([1, -1]); d.sort((a, b) => b - a); return d[n - 1] > 0 && d[0] < n && d; }), t = (d) => M(d.join(",\\, "));
+    const m = sum(own) / 2;
+    return { params: { n, good: own }, stem: `A graph shows which of $${n}$ villages are joined directly by a road. No two villages have more than one direct road.`, parts: [
       P("Which list cannot be the degrees of the vertices?", 2, ans.choice(rng, O(bad, t(bad)), ok.map((d) => O(d, t(d), "The sum of these degrees is even, and a graph with these degrees exists."))), "Each edge adds $2$ to the sum of the degrees, so the sum must be even.", `$${bad.join(" + ")} = ${sum(bad)}$, which is odd.`),
-      P(`A graph has the degrees ${t(ok[0])}. Find the number of roads.`, 2, ans.int(m), `$${ok[0].join(" + ")} = ${2 * m}$`, `$${2 * m} \\div 2 = ${m}$`),
+      P(`In another region with $${n}$ villages, the degrees are ${t(own)}. Find the number of roads.`, 2, ans.int(m), `$${own.join(" + ")} = ${2 * m}$`, `$${2 * m} \\div 2 = ${m}$`),
     ] };
   });
   add("t3-vary-ai-two-kinds-of-vertex", "number-of-vertices-of-each-degree", "words", 2, N, "3.14", "vertex-degree model-as-graph", "Find how many vertices have each degree", ({ rng }) => {

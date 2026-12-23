@@ -33,9 +33,9 @@
   });
   add("t1-vary-ai-known-logs", "build-from-two-logs", "equation", 1, N, "1.9", "expand combine", "Use two known logarithms to find others", ({ rng }) => {
     const [a, b, la, lb] = rng.pick([[2, 3, 0.301, 0.477], [2, 7, 0.301, 0.845], [3, 5, 0.477, 0.699], [3, 7, 0.477, 0.845], [5, 7, 0.699, 0.845], [2, 11, 0.301, 1.041]]);
-    const pool = [[a * b, `${LG}${a} + ${LG}${b}`, la + lb, `${a} \\times ${b}`], [a * a, `2${LG}${a}`, 2 * la, `${a}^{2}`], [b * b, `2${LG}${b}`, 2 * lb, `${b}^{2}`], [b / a, `${LG}${b} - ${LG}${a}`, lb - la, `\\dfrac{${b}}{${a}}`], [10 * a, `${LG}${a} + ${LG}10`, la + 1, `${a} \\times 10`], [10 * b, `${LG}${b} + ${LG}10`, lb + 1, `${b} \\times 10`], [a * a * b, `2${LG}${a} + ${LG}${b}`, 2 * la + lb, `${a}^{2} \\times ${b}`]];
-    const s = rng.sample(pool, 2), sh = (v, t) => (Number.isInteger(v) ? num(v) : t);
-    return { params: { a, b, la, lb, n: s.map((x) => x[0]) }, stem: `Use the values $${LG}${a} \\approx ${num(la)}$ and $${LG}${b} \\approx ${num(lb)}$.`, parts: s.map((x) => P(`Find an approximate value of $${LG}${Number.isInteger(x[0]) ? x[0] : `\\left(${x[3]}\\right)`}$ to three decimal places.`, 1, ans.dec(r9(x[2])), `$${sh(x[0], x[3])}${Number.isInteger(x[0]) ? ` = ${x[3]}` : ""}$, so use $${x[1]}$.`, `The value is $${num(r9(x[2]))}$.`)) };
+    const A3 = la.toFixed(3), B3 = lb.toFixed(3), pool = [[a * b, `${LG}${a} + ${LG}${b}`, la + lb, `${a} \\times ${b}`, `${A3} + ${B3}`], [a * a, `2${LG}${a}`, 2 * la, `${a}^{2}`, `2 \\times ${A3}`], [b * b, `2${LG}${b}`, 2 * lb, `${b}^{2}`, `2 \\times ${B3}`], [b / a, `${LG}${b} - ${LG}${a}`, lb - la, `\\dfrac{${b}}{${a}}`, `${B3} - ${A3}`], [10 * a, `${LG}${a} + ${LG}10`, la + 1, `${a} \\times 10`, `${A3} + 1`], [10 * b, `${LG}${b} + ${LG}10`, lb + 1, `${b} \\times 10`, `${B3} + 1`], [a * a * b, `2${LG}${a} + ${LG}${b}`, 2 * la + lb, `${a}^{2} \\times ${b}`, `2 \\times ${A3} + ${B3}`]];
+    const s = rng.sample(pool, 2);
+    return { params: { a, b, la, lb, n: s.map((x) => x[0]) }, stem: `Use the values $${LG}${a} \\approx ${num(la)}$ and $${LG}${b} \\approx ${num(lb)}$.`, parts: s.map((x) => P(`Find an approximate value of $${LG}${Number.isInteger(x[0]) ? x[0] : `\\left(${x[3]}\\right)`}$ to three decimal places.`, 1, ans.dec(r9(x[2])), Number.isInteger(x[0]) ? `$${x[0]} = ${x[3]}$, so the logarithm is $${x[1]}$.` : `This is the logarithm of a quotient, so subtract: $${x[1]}$`, `$${x[4]} = ${r9(x[2]).toFixed(3)}$`)) };
   });
   add("t1-vary-ai-undo-one-log", "number-from-its-logarithm", "equation", 1, N, "1.9", "solve-equation", "Solve an equation with one logarithm", ({ rng }) => {
     const n = rng.int(-2, 4), k = rng.pick([2, 4, 5, 8, 10, 20, 25, 50]), f = rng.int(0, 2), T = 10 ** n, [eq, x, w] = [[`${LG}(${k}x) = ${n}`, T / k, `$${k}x = ${ten(n)}$`], [`${LG}x - ${LG}${k} = ${n}`, T * k, `$${LG}\\left(\\dfrac{x}{${k}}\\right) = ${n}$, so $\\dfrac{x}{${k}} = ${ten(n)}$.`], [`${LG}x + ${LG}${k} = ${n}`, T / k, `$${LG}(${k}x) = ${n}$, so $${k}x = ${ten(n)}$.`]][f];
@@ -64,16 +64,16 @@
     ] };
   });
   add("t1-vary-ai-repair-log-solution", "first-wrong-line-and-solution", "equation", 3, N, "1.9", "solve-equation combine", "Find the mistake in a solution with logarithms, then correct it", ({ rng }) => {
-    const { a, k, b, x, bad } = until(() => { const k = rng.int(2, 5), x = rng.int(1, 9), b = rng.int(0, 6), a = k * (x + b) - x; return a > 1 && a !== b * k && a - b !== k && { a, k, b, x, bad: rng.int(1, 2) }; });
+    const { a, k, b, x, bad } = until(() => { const k = rng.int(2, 5), x = rng.int(1, 14), b = rng.int(0, 4), a = k * (x + b) - x; return a > 1 && a > b * k * k && a < 60 && a !== b * k && a - b !== k && { a, k, b, x, bad: rng.int(1, 2) }; });
     const R = b ? `x + ${b}` : "x", l1 = `\\ln(x + ${a}) - \\ln${b ? `(${R})` : " x"} = \\ln ${k}`;
     // the student either subtracts the arguments (line two) or inverts the quotient when clearing it (line three)
     const lines = bad === 1 ? [l1, `\\ln\\left(x + ${a} - (${R})\\right) = \\ln ${k}`, `${a - b} = ${k}`] : [l1, `\\ln\\left(\\dfrac{x + ${a}}{${R}}\\right) = \\ln ${k}`, `${k}(x + ${a}) = ${R}`, `${coef(k - 1, "x")} = ${num(b - a * k)}`];
-    const y = x + a, set = { 0: O(0, "The first line", "This line is only the equation itself."), 1: O(1, "The second line", "Check how the two logarithms are combined."), 2: O(2, "The third line", "Check whether each line follows from the line before it."), 3: O(3, "The fourth line", "This line follows from the line before it. The mistake is earlier.") };
+    const set = { 0: O(0, "The first line", "This line is only the equation itself."), 1: O(1, "The second line", "Check how the two logarithms are combined."), 2: O(2, "The third line", "Check whether each line follows from the line before it."), 3: O(3, "The fourth line", "This line follows from the line before it. The mistake is earlier.") };
     if (bad === 1) delete set[3];
     return { params: { a, b, k, bad }, stem: `A student tries to solve the equation $${l1}$, where $x > 0$. The lines of the student's work, in order, are: ${lines.map(M).join("; ")}.`, parts: [
       P("Which line contains the first mistake?", 1, pickOne(rng, set, String(bad)), bad === 1 ? "A difference of logarithms is the logarithm of a quotient, not of a difference." : `The quotient is equal to $${k}$, so $x + ${a} = ${k}${b ? `(${R})` : "x"}$. The student multiplied the wrong side.`),
-      P("Find the correct value of $x$.", 3, ans.int(x), `$\\dfrac{x + ${a}}{${R}} = ${k}$`, `$x + ${a} = ${k}${b ? `(${R})` : "x"}$`, `$${k === 2 ? "" : k - 1}x = ${a - b * k}$, so $x = ${x}$.`),
-      P(`For this value of $x$, find the integer $n$ for which $\\ln(x + ${a}) = \\ln n$.`, 1, ans.int(y), `$n = ${x} + ${a} = ${y}$`),
+      P("Find the correct value of $x$.", 3, ans.int(x), `$\\dfrac{x + ${a}}{${R}} = ${k}$`, `$x + ${a} = ${k}${b ? `(${R})` : "x"}$`, k === 2 ? `$x = ${x}$` : `$${k - 1}x = ${a - b * k}$, so $x = ${x}$.`),
+      P(`The right side of the equation is changed to $2\\ln ${k}$. Find the new solution.`, 2, ans.frac((a - b * k * k) / fmt.gcd(a - b * k * k, k * k - 1), (k * k - 1) / fmt.gcd(a - b * k * k, k * k - 1)), `$2\\ln ${k} = \\ln ${k * k}$, so $x + ${a} = ${k * k}${b ? `(${R})` : "x"}$.`, `$${k * k - 1}x = ${a - b * k * k}$, so $x = ${frac(a - b * k * k, k * k - 1)}$.`),
     ] };
   });
   add("t1-vary-ai-growth-crossing", "time-from-two-growth-models", "words", 4, C, "1.9", "solve-equation ratio-quotient-law", "Use logarithms to compare two growing amounts", ({ rng }) => {
@@ -111,7 +111,7 @@
     const ok = Object.keys(all).filter((k) => all[k][0] !== right && Number.isInteger(all[k][0]) && Object.keys(all).filter((j) => all[j][0] === all[k][0]).length === 1), k = rng.pick(ok);
     return { params: { b, n, d, w: all[k][0] }, stem: `A student writes $${b}^{\\frac{${n}}{${d}}} = ${num(all[k][0])}$. This is wrong.`, parts: [
       P(`Find the correct value of $${b}^{\\frac{${n}}{${d}}}$.`, 1, ans.int(right), `The ${D} root of $${b}$ is $${r}$, and $${r}^{${n}} = ${right}$.`),
-      P("Which mistake gives the student's value?", 1, ans.choice(rng, O(k, all[k][1]), Object.keys(all).filter((j) => j !== k).map((j) => O(j, all[j][1], `This mistake gives $${Number.isInteger(all[j][0]) ? num(all[j][0]) : frac(b * n, d)}$.`))), { mult: `$${b} \\times ${frac(n, d)} = ${num(all[k][0])}$`, root: `The ${D} root of $${b}$ is $${r}$.`, pow: `$${b}^{${n}} = ${num(all[k][0])}$`, sum: `$${r} \\times ${n} = ${num(all[k][0])}$` }[k]),
+      P("Which mistake gives the student's value?", 1, ans.choice(rng, O(k, all[k][1]), Object.keys(all).filter((j) => j !== k).map((j) => O(j, all[j][1], `This mistake gives $${Number.isInteger(all[j][0]) ? num(all[j][0]) : frac(b * n, d)}$.`))), { mult: `$${b} \\times ${frac(n, d)} = ${num(all[k][0])}$. The exponent is not a factor.`, root: `The ${D} root of $${b}$ is $${r}$. The student did not raise it to the power $${n}$.`, pow: `$${b}^{${n}} = ${num(all[k][0])}$. The student did not take the ${D} root of $${b}$.`, sum: `The ${D} root of $${b}$ is $${r}$, and $${r} \\times ${n} = ${num(all[k][0])}$. The root must be raised to the power $${n}$, not multiplied by it.` }[k]),
     ] };
   });
   add("t1-vary-ai-undo-fraction-power", "base-from-a-power", "equation", 2, N, "1.10", "evaluate-numerical simplify-algebraic", "Solve equations with a fractional power", ({ rng }) => {
@@ -122,8 +122,7 @@
     ] };
   });
   add("t1-vary-ai-scaling-by-powers", "factor-in-and-factor-out", "words", 2, N, "1.10", "evaluate-numerical simplify-algebraic", "How a fractional power changes a scale factor", ({ rng }) => {
-    const { n, d, u, v } = until(() => { const [n, d] = rng.pick([[3, 2], [2, 3], [3, 4], [1, 2], [1, 3], [5, 2], [4, 3]]), u = rng.int(2, 5), v = rng.int(2, 4); return u !== v && u ** d < 700 && { n, d, u, v }; });
-    const s = rng.pick([["The cost $T$ of a storage tank", "its volume $x$"], ["The strength $T$ of a rope", "its area of cross-section $x$"], ["The time $T$ for a chemical process", "the volume of liquid $x$"], ["The number $T$ of plant species on an island", "the area of the island $x$"]]);
+    const { s, n, d, u, v } = until(() => { const [s, e] = rng.pick([[["The cost $T$ of a storage tank", "its volume $x$"], [[2, 3], [3, 4]]], [["The energy $T$ that an animal uses in one day", "its mass $x$"], [[2, 3], [3, 4]]], [["The time $T$ for a planet to go once around its star", "its mean distance $x$ from the star"], [[3, 2]]], [["The number $T$ of plant species on an island", "the area $x$ of the island"], [[1, 3], [1, 4]]], [["The time $T$ for a ball to fall to the ground", "the height $x$ of the fall"], [[1, 2]]], [["The amount $T$ of water that flows each second through a V-shaped gap in a wall", "the depth $x$ of the water"], [[5, 2]]]]), [n, d] = rng.pick(e), u = rng.int(2, 5), v = rng.int(2, 4); return u !== v && u ** d < 700 && { s, n, d, u, v }; });
     return { params: { n, d, u, v }, stem: `${s[0]} is modelled by $T = kx^{\\frac{${n}}{${d}}}$, where $x$ is ${s[1].replace(" $x$", "")} and $k$ is a positive constant.`, parts: [
       P(`The value of $x$ is multiplied by $${u ** d}$. Find the number by which $T$ is multiplied.`, 2, ans.int(u ** n), `$T$ is multiplied by $${u ** d}^{\\frac{${n}}{${d}}}$.`, `$${u ** d}^{\\frac{1}{${d}}} = ${u}$, and $${u}^{${n}} = ${u ** n}$.`.replace(`$${u}^{1} = ${u}$`, `the exponent has numerator $1$, so the number is $${u}$`)),
       P(`Find the number by which $x$ must be multiplied so that $T$ is multiplied by $${v ** n}$.`, 2, ans.int(v ** d), `$m^{\\frac{${n}}{${d}}} = ${v ** n}$, so $m = ${v ** n}^{${n === 1 ? d : `\\frac{${d}}{${n}}`}}$.`, `$m = ${v}^{${d}} = ${v ** d}$`),
@@ -175,8 +174,8 @@
     const a = rng.nonzero(-7, 7), b = rng.nonzero(-8, 8);
     return { params: { a, b }, stem: `The equation $x^{2} + px + q = 0$ has real coefficients. One root is $${cx(a, b)}$.`, parts: [
       P("Write down the imaginary part of the other root.", 1, ans.int(-b), `The coefficients are real, so the other root is the conjugate, $${cx(a, -b)}$.`),
-      P("Find the value of $p$.", 1, ans.int(-2 * a), `The sum of the roots is $-p$: $-p = ${num(a)} + ${paren(a)} = ${num(2 * a)}$, so $p = ${num(-2 * a)}$.`),
-      P("Find the value of $q$.", 2, ans.int(a * a + b * b), `The product of the roots is $q$: $q = (${cx(a, b)})(${cx(a, -b)})$`, `$q = ${paren(a)}^{2} + ${paren(b)}^{2} = ${a * a + b * b}$`),
+      P("Find the value of $p$.", 1, ans.int(-2 * a), `$\\left(x - (${cx(a, b)})\\right)\\left(x - (${cx(a, -b)})\\right) = 0$`, `The brackets multiply to give $(x ${signed(-a)})^{2} + ${b * b} = 0$.`, `The coefficient of $x$ is $${num(-2 * a)}$.`),
+      P("Find the value of $q$.", 2, ans.int(a * a + b * b), `Expand $(x ${signed(-a)})^{2} + ${b * b} = 0$ to get $${poly([1, -2 * a, a * a + b * b])} = 0$.`, `$q = ${a * a} + ${b * b} = ${a * a + b * b}$`),
     ] };
   });
   add("t1-vary-ai-make-it-real", "parameter-for-a-real-product", "equation", 2, N, "1.12", "arithmetic equate-parts", "Choose a real number that makes a product real", ({ rng }) => {

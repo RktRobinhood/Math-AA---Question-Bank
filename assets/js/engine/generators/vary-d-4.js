@@ -55,7 +55,7 @@
     return { params: { r, a, d }, stem: `Let $z = ${r}${ep(a, d)}$, and let $n$ be a positive integer.`, parts: [
       P("Find the smallest value of $n$ for which $z^{n}$ is a real number.", 2, ans.int(k), `The argument of $z^{n}$ is $${piFrac(a, d)} \\times n$. It must be a multiple of $\\pi$.`, `The smallest value is $n = ${k}$.`),
       P("Find the smallest value of $n$ for which $z^{n}$ is a positive real number.", 1, ans.int(n), `The argument must be a multiple of $2\\pi$, so $n = ${n}$.`),
-      P(`Find $z^{${n}}$.`, 1, ans.int(r ** n), `$${r}^{${n}} = ${num(r ** n)}$`),
+      P("Find the value of $z^{n}$ for the value of $n$ that makes $z^{n}$ positive.", 1, ans.int(r ** n), `$${r}^{${n}} = ${num(r ** n)}$`),
     ] };
   });
   add("t1-vary-ai-find-the-multiplier", "scale-and-turn-between-points", "equation", 2, C, "1.13", "geometric-interpretation cartesian-to-polar", "Find the multiplier that moves one point to another", ({ rng }) => {
@@ -143,10 +143,10 @@
     ] };
   });
   add("t1-vary-ai-age-groups", "matrix-power-population", "table", 4, C, "1.14", "powers multiply", "Predict a population in two age groups with a matrix power", ({ rng }) => {
-    const { b1, b2, s, u, x, n, A, tot, pc, one } = until(() => { const b1 = rng.int(2, 8) / 10, b2 = rng.int(8, 25) / 10, s = rng.int(3, 7) / 10, u = rng.int(3, 8) / 10, x = [10 * rng.int(8, 60), 10 * rng.int(8, 60)], n = rng.int(4, 9), A = [[b1, b2], [s, u]]; let v = x; const one = mv(A, x); for (let i = 0; i < n; i++) v = mv(A, v); const tot = v[0] + v[1], pc = (100 * v[0]) / tot; return one[0] % 1 === 0 && tot > 100 && tot < 5 * (x[0] + x[1]) && !edge(tot) && !edge(pc) && !edge(v[0]) && { b1, b2, s, u, x, n, A, tot, pc, one }; });
+    const { b1, b2, s, u, x, n, A, tot, pc, one } = until(() => { const b1 = rng.int(1, 5) / 10, b2 = rng.int(5, 20) / 10, s = rng.int(2, 7) / 10, u = rng.int(3, 8) / 10, x = [10 * rng.int(8, 60), 10 * rng.int(8, 60)], n = rng.int(4, 9), A = [[b1, b2], [s, u]]; let v = x; const one = mv(A, x); for (let i = 0; i < n; i++) v = mv(A, v); const tot = v[0] + v[1], pc = (100 * v[0]) / tot; const grow = (b1 + u + Math.sqrt((b1 - u) ** 2 + 4 * b2 * s)) / 2; return one[0] % 1 === 0 && b1 + s <= 0.9 && ![b1, b2, u].includes(s) && grow > 0.85 && grow < 1.25 && tot > 100 && !edge(tot) && !edge(pc) && !edge(v[0]) && { b1, b2, s, u, x, n, A, tot, pc, one }; });
     const an = rng.pick(["birds", "deer", "seals", "turtles", "foxes"]); let v = x; for (let i = 0; i < n; i++) v = mv(A, v);
     return { params: { A, x, n }, stem: `A population of ${an} has $${x[0]}$ young animals and $${x[1]}$ adults. Each year the numbers change by the matrix $${V("M")} = ${mat(A)}$. The first row gives the new number of young animals and the second row gives the new number of adults.`, parts: [
-      P(`What does the entry $${num(s)}$ in $${V("M")}$ mean?`, 1, ans.choice(rng, O("sy", "The fraction of young animals that become adults in one year"), [O("ya", "The mean number of young animals from each adult in one year", "This is the entry in the first row and the second column."), O("aa", "The fraction of adults that are still alive after one year", "This is the entry in the second row and the second column."), O("yy", "The fraction of the population that is young", "The entries are rates of change. They do not describe the present population.")]), "The entry is in the row for adults and the column for young animals."),
+      P(`What does the entry in the second row and the first column of $${V("M")}$ mean?`, 1, ans.choice(rng, O("sy", "The fraction of young animals that become adults in one year"), [O("ya", "The mean number of young animals from each adult in one year", "This is the entry in the first row and the second column."), O("aa", "The fraction of adults that are still alive after one year", "This is the entry in the second row and the second column."), O("yy", "The fraction of the population that is young", "The entries are rates of change. They do not describe the present population.")]), "The entry is in the row for adults and the column for young animals."),
       P(`Find the total population after $${n}$ years.`, 3, ans.sf(tot), `With technology, $${V("M")}^{${n}}${col(...x)} = ${col(num(Number(v[0].toFixed(1))), num(Number(v[1].toFixed(1))))}$.`, `The total is $${sf(tot)}$.`),
       P(`Find the percentage of the population that is young after $${n}$ years.`, 2, ans.sf(pc), `$\\dfrac{${num(Number(v[0].toFixed(1)))}}{${num(Number(tot.toFixed(1)))}} \\times 100\\% = ${sf(pc)}\\%$`),
     ] };
@@ -188,7 +188,7 @@
     const { A, l, k } = eigen(rng, (A, l) => A[0][0] !== l && A[1][1] !== l), [[a, b], [c, d]] = A;
     return { params: { a, b, c, l }, stem: `One eigenvalue of $${V("A")} = ${mat([[a, b], [c, "k"]])}$ is $${num(l)}$, where $k$ is a real number.`, parts: [
       P("Find the value of $k$.", 2, ans.int(d), `$(${num(a)} - ${paren(l)})(k - ${paren(l)}) - ${paren(b)} \\times ${paren(c)} = 0$`, `$${coef(a - l, `(k ${signed(-l)})`)} = ${num(b * c)}$, so $k = ${num(d)}$.`),
-      P("Find the other eigenvalue.", 2, ans.int(k), "The sum of the eigenvalues is the sum of the entries on the leading diagonal.", `$${num(a)} + ${paren(d)} - ${paren(l)} = ${num(k)}$`),
+      P("Find the other eigenvalue.", 2, ans.int(k), `$(${num(a)} - \\lambda)(${num(d)} - \\lambda) ${signed(-b * c)} = 0$`, `$${poly([1, -(a + d), a * d - b * c], "\\lambda")} = 0$`, `$${factor(l, "\\lambda")}${factor(k, "\\lambda")} = 0$, so the other eigenvalue is $${num(k)}$.`),
     ] };
   });
   add("t1-vary-ai-eigenvector-ratio", "missing-part-of-an-eigenvector", "equation", 2, N, "1.15", "eigenvectors verify-eigenvector", "Complete two eigenvectors", ({ rng }) => {

@@ -38,7 +38,7 @@ export default {
     const [b, c] = only(T, hits, "pair"), f = at([s, b, c, 0]); T.require(rises(T, (x) => -s * f(x), p, r) && rises(T, (x) => s * f(x), r, r + 4), "interval"); return { a: p, b, c };
   },
   "t5-vary-missing-half-of-solution/find-missing-interval/words": (q, T) => {
-    const { c, q: r } = q.params, f = at(c), z = zeros(T, (x) => slope(f, x), -20.03, 20); T.require(z.length === 2 && near(z[1], r) && rises(T, f, r, r + 9) && rises(T, f, z[0] - 9, z[0]) && !rises(T, f, z[0], z[0] + 0.5), "shape"); return { a: T.option("part"), b: T.approx(z[0], 1e-5) };
+    const { c, q: r, u, w } = q.params, f = at(c), z = zeros(T, (x) => slope(f, x), -20.03, 20); T.require(z.length === 2 && near(z[1], r) && rises(T, f, r, r + 9) && rises(T, f, z[0] - 9, z[0]) && !rises(T, f, z[0], z[0] + 0.5), "shape"); return { a: T.option(near(slope(f, u), 0, 1e-4) && near(slope(f, w), 0, 1e-4) ? (q.stem.includes(`for $${u} < x < ${w}$`) ? "dir" : "part") : "roots"), b: T.approx(z[0], 1e-5) };
   },
   "t5-vary-fall-then-rise/time-decrease-stops/words": (q, T) => { const { A, k, b } = q.params, f = (t) => A * Math.exp(-k * t) + b * t, m = T.extremum(f, 0, 40, "min", 4000); return { a: T.approx(m.x, 1e-3), b: T.approx(m.value, 1e-6), c: T.approx(T.bisect((t) => f(t) - A, m.x, 300), 1e-6) }; },
   "t5-vary-fraction-as-power/rewrite-as-power/equation": (q, T) => { const { a, d, n } = q.params; return { a: T.optionWhere(q, "a", ([c, p]) => [0.7, 1.3, 2].every((x) => near(c * Math.exp(p * Math.log(x)), a / (d * Array(n).fill(x).reduce((s, v) => s * v, 1)), 1e-9))) }; },

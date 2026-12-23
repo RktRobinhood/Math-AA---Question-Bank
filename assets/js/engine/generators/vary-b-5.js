@@ -79,7 +79,7 @@
   L3("t5-vary-logarithm-over-power", "form-then-greatest-value", "equation", "5.6", ["quotient-rule", "show-derivative-form"], "Differentiate a logarithm divided by a power", ({ rng }) => {
     const n = rng.int(1, 6), a = rng.int(1, 6);
     return { params: { a, n }, stem: `The function $f$ is given by $f(x) = \\dfrac{${coef(a, "\\ln x")}}{${X(n)}}$, for $x > 0$. Its derivative can be written as $f'(x) = \\dfrac{p - q \\ln x}{x^{m}}$, where $p$, $q$ and $m$ are positive integers.`, parts: [
-      P("Find the value of $m$.", 3, ans.int(n + 1, mis(n + 1, [2 * n, `The top of the fraction has a common factor $${n === 1 ? "1" : X(n - 1)}$. Simplify first.`])), "Use the quotient rule.", `The derivative of $${coef(a, "\\ln x")}$ is $\\dfrac{${a}}{x}$, and $\\dfrac{${a}}{x} \\times ${X(n)} = ${coef(a, n === 1 ? "" : X(n - 1))}$.`, `$f'(x) = \\dfrac{${coef(a, n === 1 ? "" : X(n - 1))} - ${n === 1 ? coef(a, "\\ln x") : `${coef(a * n, X(n - 1))} \\ln x`}}{x^{${2 * n}}}$`, n === 1 ? "The power of $x$ on the bottom is $2$, so $m = 2$." : `Divide the top and the bottom by $${X(n - 1)}$: $f'(x) = \\dfrac{${a} - ${coef(a * n, "\\ln x")}}{x^{${n + 1}}}$, so $m = ${n + 1}$.`),
+      P("Find the value of $q$.", 3, ans.int(a * n, mis(a * n, [a, "That is $p$. Differentiate the power of $x$ as well."], [n, "Remember the number in front of the logarithm."])), "Use the quotient rule.", `The derivative of $${coef(a, "\\ln x")}$ is $\\dfrac{${a}}{x}$, and $\\dfrac{${a}}{x} \\times ${X(n)} = ${coef(a, n === 1 ? "" : X(n - 1))}$.`, `$f'(x) = \\dfrac{${coef(a, n === 1 ? "" : X(n - 1))} - ${n === 1 ? coef(a, "\\ln x") : `${coef(a * n, X(n - 1))} \\ln x`}}{x^{${2 * n}}}$`, n === 1 ? `The number in front of $\\ln x$ is $${a}$, so $q = ${a}$.` : `Divide the top and the bottom by $${X(n - 1)}$: $f'(x) = \\dfrac{${a} - ${coef(a * n, "\\ln x")}}{x^{${n + 1}}}$, so $q = ${a * n}$.`),
       P("Find the exact value of $x$ for which $f'(x) = 0$.", 2, ans.exact(E1 ** (1 / n), n === 1 ? "\\mathrm{e}" : `\\mathrm{e}^{\\frac{1}{${n}}}`), `$${a} - ${coef(a * n, "\\ln x")} = 0$, so $\\ln x = ${frac(1, n)}$.`, `$x = ${n === 1 ? "\\mathrm{e}" : `\\mathrm{e}^{\\frac{1}{${n}}}`}$`),
       P("Find the exact value of $f(x)$ at this value of $x$.", 1, ans.exact(a / (n * E1), `\\dfrac{${a / gcd(a, n)}}{${n / gcd(a, n) === 1 ? "" : n / gcd(a, n)}\\mathrm{e}}`), `$\\ln x = ${frac(1, n)}$ and $${X(n)} = \\mathrm{e}$, so $f(x) = \\dfrac{${a / gcd(a, n)}}{${n / gcd(a, n) === 1 ? "" : n / gcd(a, n)}\\mathrm{e}}$.`),
     ] };
@@ -89,7 +89,7 @@
     return { params: { a, b, c, t0, r }, stem: `${w} is modelled by $D(t) = ${c} - ${num(a)} \\cos (${num(b)}t)$, where $t$ is the time in ${tt}, $0 \\le t \\le ${Math.floor(T)}$, and the angle is in radians.`, parts: [
       P(`Find the rate of change of $D$ when $t = ${t0}$, in ${u}.`, 2, ans.sf(M * Math.sin(b * t0)), `$D'(t) = ${num(a)} \\times ${num(b)} \\sin (${num(b)}t)$`, `$D'(${t0}) = ${sf(M * Math.sin(b * t0))}$`),
       P(`Find the greatest rate of change of $D$, in ${u}.`, 2, ans.sf(M), "The greatest value of the sine function is $1$.", `$${num(a)} \\times ${num(b)} = ${sf(M)}$`),
-      P(`Find the length of time, in ${tt}, during which $D$ is increasing at a rate greater than $${num(r)}$ ${u}.`, 3, ans.sf(tm), `Solve $${num(a)} \\times ${num(b)} \\sin (${num(b)}t) = ${num(r)}$ on the GDC.`, `$t = ${sf(Math.asin(r / M) / b, 4)}$ or $t = ${sf(T / 2 - Math.asin(r / M) / b, 4)}$`, `Between these times the rate is greater, so the length of time is $${sf(tm)}$ ${tt}.`),
+      P(`Find the length of time, in ${tt}, during which $D$ is increasing at a rate greater than $${num(r)}$ ${r === 1 ? u.replace("metres", "metre").replace("degrees", "degree") : u}.`, 3, ans.sf(tm), `Solve $${num(a)} \\times ${num(b)} \\sin (${num(b)}t) = ${num(r)}$ on the GDC.`, `$t = ${sf(Math.asin(r / M) / b, 4)}$ or $t = ${sf(T / 2 - Math.asin(r / M) / b, 4)}$`, `Between these times the rate is greater, so the length of time is $${sf(tm)}$ ${tt}.`),
     ] };
   });
 
@@ -148,10 +148,10 @@
     ] };
   });
   L2("t5-vary-greatest-product", "maximise-with-fixed-sum", "words", "5.8", ["optimisation-modelling", "optimise-given-function"], "Find the greatest product of two numbers with a fixed sum", ({ rng }) => {
-    const k = rng.pick([1, 1, 2, 3]), S = 3 * rng.int(2, 8), x = (2 * S) / 3, m = k * x * x * (S - x);
+    const k = rng.pick([1, 1, 2, 3]), S = 3 * rng.int(2, 12), x = (2 * S) / 3, m = k * x * x * (S - x);
     return { params: { S, k }, stem: `Two positive numbers $x$ and $y$ have sum $${S}$. Let $P = ${k === 1 ? "" : k}x^{2}y$.`, parts: [
-      P("Find the value of $x$ for which $P$ is greatest.", 3, ans.int(x, mis(x, [S / 2, "The product has $x$ squared, so the best split is not into two equal numbers."])), `$y = ${S} - x$, so $P = ${coef(k, "x^{2}")}(${S} - x) = ${fmt.expr([[k * S, "x^{2}"], [-k, "x^{3}"]])}$.`, `$\\dfrac{\\mathrm{d}P}{\\mathrm{d}x} = ${2 * k * S}x - ${3 * k}x^{2} = ${coef(k, "x")}(${2 * S} - 3x)$`, `The derivative is zero when $x = 0$ or $x = ${x}$. Since $x$ is positive, $x = ${x}$.`),
-      P("Find the greatest value of $P$.", 1, ans.int(m), `$y = ${S} - ${x} = ${S - x}$`, `$P = ${k === 1 ? "" : `${k} \\times `}${x}^{2} \\times ${S - x} = ${m}$`),
+      P("Find the value of $x$ for which $P$ is greatest.", 3, ans.int(x, mis(x, [S / 2, "The product has $x$ squared, so the best split is not into two equal numbers."])), `$y = ${S} - x$, so $P = ${coef(k, "x^{2}")}(${S} - x) = ${fmt.expr([[k * S, "x^{2}"], [-k, "x^{3}"]])}$.`, `$\\dfrac{\\mathrm{d}P}{\\mathrm{d}x} = ${2 * k * S}x - ${3 * k}x^{2} = ${coef(k, "x")}(${2 * S} - 3x)$`, `The derivative is zero when $x = 0$ or $x = ${x}$. Since $x$ is positive, $x = ${x}$.`, `$\\dfrac{\\mathrm{d}P}{\\mathrm{d}x}$ is positive for $0 < x < ${x}$ and negative for $${x} < x < ${S}$, so $P$ is greatest when $x = ${x}$.`),
+      P("Find the greatest value of $P$.", 1, ans.int(m), `$y = ${S} - ${x} = ${S - x}$`, `$P = ${k === 1 ? "" : `${k} \\times `}${x}^{2} \\times ${S - x} = ${num(m)}$`),
     ] };
   });
   L2("t5-vary-three-solutions", "k-for-three-solutions", "equation", "5.8", ["find-stationary-points", "stationary-point-conditions"], "Use turning points to count the solutions of an equation", ({ rng }) => {

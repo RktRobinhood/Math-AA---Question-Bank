@@ -28,7 +28,7 @@ export default {
   "t1-vary-ai-repair-log-solution/first-wrong-line-and-solution/equation": (q, T) => {
     const { a, b, k, bad } = q.params, x = only(T, whole(1, 60, (x) => eq(Math.log(x + a) - Math.log(x + b), Math.log(k))), "solution");
     const line2 = bad === 1 ? Math.log(a - b) - Math.log(k) : Math.log((x + a) / (x + b)) - Math.log(k); // the true x must satisfy every correct line
-    return { a: T.option(Math.abs(line2) > 1e-9 ? 1 : k * (x + a) === x + b ? 3 : 2), b: x, c: Math.round(Math.exp(Math.log(x + a))) };
+    return { a: T.option(Math.abs(line2) > 1e-9 ? 1 : k * (x + a) === x + b ? 3 : 2), b: x, c: near(T, T.bisect((x) => Math.log(x + a) - Math.log(x + b) - 2 * Math.log(k), 1e-6, 100)) };
   },
   "t1-vary-ai-growth-crossing/time-from-two-growth-models/words": (q, T) => { const { A, B, p, q: Q, m } = q.params, t = (k) => T.bisect((t) => A * (1 + p / 100) ** t - k * B * (1 + Q / 100) ** t, 0, 300); return { a: near(T, t(1)), b: near(T, t(m)) }; },
   "t1-vary-ai-between-integers/consecutive-integers-around-a-root/equation": (q, T) => ({ a: whole(1, 100, (m) => m ** q.params.d < q.params.n).pop() }),
