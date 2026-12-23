@@ -45,7 +45,7 @@ export const more = {
   "t4-scale-inverse-regression-disagreement/inverse-regression-disagreement/equation": () => ({ c: v("residuals") }),
   "t4-scale-standardise-opposite-scales/standardise-opposite-scales/table": ({ params: { a, b, s, t, x, y } }) => { const d = (a - x) / s - (y - b) / t; return { c: v(Math.abs(d) < 1e-9 ? "equal" : d > 0 ? "time" : "score") }; },
   "t4-scale-chi-decision-changed-level/chi-decision-changed-level/table": ({ params: { p } }) => ({ c: v([0.01, 0.05].filter((s) => p >= s).length) }),
-  "t4-scale-residual-score-model-switch/residual-score-model-switch/table": ({ params: { y, a, b } }) => { const s = (m) => y.reduce((t, o, i) => t + (o - m[i]) ** 2, 0); return { c: v(s(a) < s(b) ? "A" : "B-lower") }; },
+  "t4-scale-residual-score-model-switch/residual-score-model-switch/table": ({ params: { y, a, b } }) => { const s = (m) => y.reduce((t, o, i) => t + (o - m[i]) ** 2, 0); return { c: v(s(a) < s(b) ? "A" : "B") }; },
   "t4-scale-confidence-interval-deconstruct/confidence-interval-deconstruct/equation": ({ params: { m, r, test } }) => ({ c: v(test >= m - r && test <= m + r ? "inside" : "outside") }),
   "t4-scale-critical-region-from-tail-table/critical-region-from-tail-table/table": () => ({ c: v("keep") }),
   "t5-scale-reciprocal-target-slope/result/words": ({ params: { a, p } }) => ({ a: ({ x }) => slope((s) => a * s ** -p, x) }),

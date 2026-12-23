@@ -126,12 +126,12 @@
  });
 
  add("annuity-shifted-stream","ai-sl","1.7",["AI-SL1.7.future-value-deposits","AI-SL1.7.compare-interpret"],3,"table","Compare deposit streams shifted by one period",({rng})=>{
-  const d=rng.int(3,13),rate=rng.pick([1,2,4,5,8]),t=rng.int(3,7);
-  return{params:{d,rate,t},stem:"Two simulated plans each make "+N(t)+" deposits of "+N(d)+" euros, one per month. Plan A's first deposit is at the end of month one; Plan B starts one month later. Both accounts pay "+N(rate)+" percent interest each month before that month's deposit. Compare both balances just after Plan B's last deposit.",
-   table:{head:["Plan","First deposit","Last deposit"],rows:[["A","End of month one",N(t)],["B","End of month two",N(t+1)]]},parts:[
-    P("Which plan has the greater balance?",1,choice(rng,item("Plan A","A"),item("Plan B","B"),item("They have the same balance","same")),"Every deposit in A was made one period earlier, so it earns one extra period of interest."),
-    P("By what exact percentage does A's balance exceed B's?",2,ans.int(rate),"Each term of A's balance is the corresponding term of B's balance multiplied by the same one-period growth factor."),
-    P("Find the exact ratio of B's balance to A's balance. Give your answer as a fraction.",2,ans.frac(100,100+rate),"Reverse the direction of the comparison by taking the reciprocal of the multiplier.")
+  const d=rng.int(3,13),rate=rng.pick([1,2,4,5,8]),t=rng.int(3,7),first=rng.bool(),X=first?"A":"B",Y=first?"B":"A",when=[["End of month one","End of month "+N(t)],["End of month two","End of month "+N(t+1)]];
+  return{params:{d,rate,t,first},stem:"Two simulated plans each make "+N(t)+" deposits of "+N(d)+" euros, one per month. Plan "+X+"'s first deposit is at the end of month one; Plan "+Y+" starts one month later. Both accounts pay "+N(rate)+" percent interest each month before that month's deposit. Compare both balances just after Plan "+Y+"'s last deposit.",
+   table:{head:["Plan","First deposit","Last deposit"],rows:[["A",...when[first?0:1]],["B",...when[first?1:0]]]},parts:[
+    P("Which plan has the greater balance?",1,choice(rng,item("Plan "+X,X),item("Plan "+Y,Y),item("They have the same balance","same")),"Every deposit in "+X+" was made one period earlier, so it earns one extra period of interest."),
+    P("By what exact percentage does "+X+"'s balance exceed "+Y+"'s?",2,ans.int(rate),"Each term of "+X+"'s balance is the corresponding term of "+Y+"'s balance multiplied by the same one-period growth factor."),
+    P("Find the exact ratio of "+Y+"'s balance to "+X+"'s balance. Give your answer as a fraction.",2,ans.frac(100,100+rate),"Reverse the direction of the comparison by taking the reciprocal of the multiplier.")
   ]};
  });
 

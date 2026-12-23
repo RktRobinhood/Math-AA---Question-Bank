@@ -39,16 +39,16 @@ add("floor-from-exponential-differences","Find the unobserved floor of an expone
 });
 
 add("two-decays-with-reversing-order","Locate when a smaller initial reading becomes larger","ai-sl","2.5","AI-SL2.5.exponential-model AI-SL2.5.horizontal-asymptote",3,"equation",({rng:r})=>{
- const B=r.int(8,31),d=r.int(2,9),b=r.pick([2,3]),k=r.int(2,5),h=r.int(1,4),C=d*b**k;
- const models=["Model A","Model B","The models remain equal"];
+ const B=r.int(8,31),d=r.int(2,9),b=r.pick([2,3]),k=r.int(2,5),h=r.int(1,4),C=d*b**k,[X,Y]=r.bool()?["A","B"]:["B","A"];
+ const models=["Model "+X,"Model "+Y,"The models remain equal"];
  const exponent=h>1?R`-@dfrac{t}{${h}}`:"-t";
- return q(R`Two calibrations give readings at time $t@ge0$ hours: $A(t)=${B}+${2*C}@cdot${b}^{${exponent}}$ and $B(t)=${B+d}+${C}@cdot${b}^{${exponent}}$.`, {B,d,b,h,C},
-  p("Find the long-run value of $B(t)-A(t)$.",1,A.int(d),
+ return q(R`Two calibrations give readings at time $t@ge0$ hours: $${X}(t)=${B}+${2*C}@cdot${b}^{${exponent}}$ and $${Y}(t)=${B+d}+${C}@cdot${b}^{${exponent}}$.`, {B,d,b,h,C},
+  p(`Find the long-run value of $${Y}(t)-${X}(t)$.`,1,A.int(d),
    R`The exponential terms tend to zero. The difference then tends to $(${B+d})-${B}=${d}$.`),
   p("Find the exact time in hours when the two readings are equal.",3,A.int(h*k),
    R`At equality, $${C}@cdot${b}^{${exponent}}=${d}$. Since $${C}=${d}@cdot${b}^{${k}}$, the exponent equals $-${k}$. This gives $t=${h*k}$.`),
   p("Which model gives the lower reading after this time?",1,choose(r,models,0),
-   R`The difference $B(t)-A(t)$ is the positive floor difference minus a shrinking positive exponential term. It starts increasing through zero at equality and stays positive. Model A is lower.`));
+   R`The difference $${Y}(t)-${X}(t)$ is the positive floor difference minus a shrinking positive exponential term. It starts increasing through zero at equality and stays positive. Model ${X} is lower.`));
 });
 
 

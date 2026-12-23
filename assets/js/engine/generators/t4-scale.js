@@ -179,13 +179,13 @@ return Q({n,p,d,e,largest},`A goodness-of-fit model has ${N(p)} parameters estim
   }}]);
   E.registerAll({ }, [{"home": "ai-hl", "type": "t4-scale-residual-score-model-switch", "unknown": "residual-score-model-switch", "representation": "table", "syllabus": ["4.13"], "levels": [4], "skills": ["AI-AHL4.13.ssres", "AI-AHL4.13.compare-models"], "format": "value", "calculator": true, "title": "Choose the better model by squared residuals", "source": "ai-hl-2025-may-tz3-p3-q02.e", build({rng}) {
 const shift=rng.int(3,15),w=rng.int(5,18)/10,z=rng.int(4,13)/10;
-const y=[shift,shift+2,shift+6],a=[shift+w,shift+2-w,shift+6+z],b=[shift-2*w,shift+2+z,shift+6+2*z];
+const y=[shift,shift+2,shift+6],close=[shift+w,shift+2-w,shift+6+z],far=[shift-2*w,shift+2+z,shift+6+2*z],[a,b]=rng.bool()?[close,far]:[far,close],X=a===close?"A":"B",Y=a===close?"B":"A";
 const E=(p)=>p.reduce((s,v,i)=>s+(y[i]-v)**2,0),ea=E(a),eb=E(b);
 const table=tb(["Observed","Model A prediction","Model B prediction"],y.map((x,i)=>[N(x),N(a[i]),N(b[i])]));
 return Q({y,a,b},"Two fitted models were evaluated on the same three observations.",[
  P("Calculate the sum of squared residuals for model A.",2,ans.sf(ea),[`Square each observed-minus-predicted value and sum. The result is $${sf(ea)}$.`]),
  P("Calculate the sum of squared residuals for model B.",2,ans.sf(eb),[`Repeat with the model B predictions. The result is $${sf(eb)}$.`]),
- P("Which model fits better on these observations?",2,ans.pick({text:"Model A, because its sum of squared residuals is lower",value:"A"},[{text:"Model B, because its sum of squared residuals is higher",value:"B-higher",why:"Smaller residuals mean a closer fit."},{text:"Model B, because its sum of squared residuals is lower",value:"B-lower",why:"Compare the two sums again."},{text:"Neither, because no residual is zero",value:"neither",why:"A model can fit better without passing through any point."}]),["Compare aggregate squared errors; fitting better in the sample does not prove better performance on unseen data."])
+ P("Which model fits better on these observations?",2,ans.pick({text:"Model "+X+", because its sum of squared residuals is lower",value:X},[{text:"Model "+Y+", because its sum of squared residuals is higher",value:"higher",why:"Smaller residuals mean a closer fit."},{text:"Model "+Y+", because its sum of squared residuals is lower",value:Y,why:"Compare the two sums again."},{text:"Neither, because no residual is zero",value:"neither",why:"A model can fit better without passing through any point."}]),["Compare aggregate squared errors; fitting better in the sample does not prove better performance on unseen data."])
 ],{table});
   }}]);
   E.registerAll({ }, [{"home": "ai-hl", "type": "t4-scale-unbias-and-rescale", "unknown": "unbias-and-rescale", "representation": "words", "syllabus": ["4.14"], "levels": [3], "skills": ["AI-AHL4.14.unbiased-variance", "AI-AHL4.14.linear-transformation"], "format": "value", "calculator": false, "title": "Correct a variance divisor and then change units", "source": "ai-hl-2026-may-tz2-p3-q02.e", build({rng}) {

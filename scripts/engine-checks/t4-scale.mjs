@@ -97,7 +97,7 @@ return {a:tail,b:r.length,c:r.length-1-p};
 },
 "t4-scale-residual-score-model-switch/residual-score-model-switch/table":(q,T)=>{
 const {y,a,b}=q.params;const ss=x=>sum(x.map((v,i)=>v*v-2*v*y[i]+y[i]*y[i]));
-T.require(ss(a)<ss(b),"distinct empirical model fit");return {a:T.approx(ss(a),1e-8),b:T.approx(ss(b),1e-8)};
+T.require(Math.abs(ss(a)-ss(b))>0.5,"distinct empirical model fit");return {a:T.approx(ss(a),1e-8),b:T.approx(ss(b),1e-8)};
 },
 "t4-scale-unbias-and-rescale/unbias-and-rescale/words":(q,T)=>{
 const {n,v,k}=q.params;const z=Array(n).fill(v),s=sum(z);return {a:s,b:Math.round(s/(n-1)),c:Math.round(sum(z.map(x=>x*k*k))/(n-1))};
