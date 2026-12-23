@@ -58,12 +58,12 @@
     } });
 
   // ---- 2.5 variation at exam level ----
-  const VARY = [["The light intensity, $I$, measured in lux, at a distance of $d$ metres from a lamp", "I", "d", -2, "metres", "intensity"], ["The mass, $m$, in grams, of a metal ball with radius $r$ centimetres", "m", "r", 3, "centimetres", "mass"], ["The wind force, $F$, in newtons, on a sail when the wind speed is $v$ metres per second", "F", "v", 2, "metres per second", "force"], ["The time, $T$, in hours, to paint a hall with $n$ litres of paint sprayed per hour", "T", "n", -1, "litres per hour", "time"]];
+  const VARY = [["The light intensity, $I$, measured in lux, at a distance of $d$ metres from a lamp", "I", "d", -2, "metres", "intensity", (r) => r.int(35, 480)], ["The mass, $m$, in grams, of a metal ball with radius $r$ centimetres", "m", "r", 3, "centimetres", "mass", (r, x) => Math.round((r.int(27, 110) / 10) * (4 / 3) * Math.PI * x ** 3)], ["The wind force, $F$, in newtons, on a sail when the wind speed is $v$ metres per second", "F", "v", 2, "metres per second", "force", (r, x) => Math.round(0.6 * r.int(20, 60) * x * x)], ["The time, $T$, in hours, taken to paint a hall when paint is sprayed at a rate of $n$ litres per hour", "T", "n", -1, "litres per hour", "time", (r) => r.int(4, 40)]];
   reg({ type: "fn-gap-variation", unknown: "form-use-invert", representation: "words", levels: [4], syllabus: ["2.5"],
     skills: ["AI-SL2.5.variation"], title: "Form a variation model, use it and work backwards",
     build({ rng }) {
       let s, x0, y0, k, x1, y1, y2, x2, up, change;
-      do { s = rng.pick(VARY); x0 = rng.int(12, 60) / 10; y0 = rng.int(35, 480); k = y0 / x0 ** s[3]; x1 = Math.round(x0 * rng.int(12, 25)) / 10; y1 = k * x1 ** s[3]; y2 = Math.round(y0 * rng.int(3, 25)) / 10; x2 = (y2 / k) ** (1 / s[3]); up = 5 * rng.int(2, 8); change = ((1 + up / 100) ** s[3] - 1) * 100; } while (x1 === x0 || edge(k) || edge(y1) || edge(x2) || edge(change) || Math.abs(y2 - y0) < 0.1 * y0);
+      do { s = rng.pick(VARY); x0 = rng.int(12, 60) / 10; y0 = s[6](rng, x0); k = y0 / x0 ** s[3]; x1 = Math.round(x0 * rng.int(12, 25)) / 10; y1 = k * x1 ** s[3]; y2 = Math.round(y0 * rng.int(3, 25)) / 10; x2 = (y2 / k) ** (1 / s[3]); up = 5 * rng.int(2, 8); change = ((1 + up / 100) ** s[3] - 1) * 100; } while (x1 === x0 || edge(k) || edge(y1) || edge(x2) || edge(change) || Math.abs(y2 - y0) < 0.1 * y0);
       const [text, Y, X, p, un, noun] = s, kind = p > 0 ? { 2: "directly proportional to the square of", 3: "directly proportional to the cube of" }[p] : { "-1": "inversely proportional to", "-2": "inversely proportional to the square of" }[p];
       const model = (c) => (p > 0 ? `${c}${X}^{${p}}` : `\\dfrac{${c}}{${X}${p === -1 ? "" : "^{2}"}}`);
       return { params: { p, x0, y0, x1, y2, up }, stem: `${text}, is ${kind} $${X}$. When $${X} = ${num(x0)}$, $${Y} = ${num(y0)}$.`,
@@ -77,7 +77,7 @@
 
   // ---- 4.10 test with a critical value ----
   const CV = { 7: 0.714, 8: 0.643, 9: 0.6, 10: 0.564 }; // one-tailed, 5 % level
-  const SETS = [["Two judges rank the same dancers.", "Judge A", "Judge B", "the two judges tend to agree"], ["A teacher ranks the same students in mathematics and in music.", "Mathematics", "Music", "the two subjects have similar rankings"], ["Two critics rank the same films.", "Critic A", "Critic B", "the two critics tend to agree"]];
+  const SETS = [["Two judges rank the same dancers.", "First judge", "Second judge", "the two judges tend to agree"], ["A teacher ranks the same students in mathematics and in music.", "Mathematics", "Music", "the two subjects have similar rankings"], ["Two critics rank the same films.", "First critic", "Second critic", "the two critics tend to agree"]];
   const pearson = (x, y) => { const n = x.length, a = x.reduce((s, v) => s + v, 0) / n, b = y.reduce((s, v) => s + v, 0) / n; let c = 0, u = 0, w = 0; x.forEach((v, i) => { c += (v - a) * (y[i] - b); u += (v - a) ** 2; w += (y[i] - b) ** 2; }); return c / Math.sqrt(u * w); };
   const mix = (rng, n) => { const y = Array.from({ length: n }, (_, i) => i + 1), t = rng.int(2, 9); for (let k = 0; k < t; k++) { const i = rng.int(0, n - 2), j = Math.min(n - 1, i + rng.int(1, 3)); [y[i], y[j]] = [y[j], y[i]]; } return y; };
   const HEADS = "ABCDEFGHIJ".split("").map((c) => M(`\\mathrm{${c}}`));
@@ -101,11 +101,11 @@
       const val = ([lo, hi, step]) => { const u = rng.int(0, Math.floor((hi - lo) / (step < 1 ? 1 : step))); return step < 1 ? (lo + u) * step : lo + u * step; };
       const pickSet = (spec) => { const o = new Set(); while (o.size < n) o.add(Number(val(spec).toFixed(1))); return [...o].sort((a, b) => a - b); };
       do { const sx = pickSet(s[3]), sy = pickSet(s[4]), order = rng.shuffle(Array.from({ length: n }, (_, i) => i)), m = mix(rng, n); xs = order.map((i) => sx[i]); ys = order.map((i) => sy[n - m[i]]); const rank = (v, all) => all.filter((w) => w < v).length + 1; rx = xs.map((v) => rank(v, xs)); ry = ys.map((v) => rank(v, ys)); rs = pearson(rx, ry); } while (rs < -0.98 || rs > -0.2 || Math.abs(-rs - CV[n]) < 0.02 || edge(rs));
-      const sig = -rs > CV[n], pos = rng.int(0, n - 1);
+      const sig = -rs > CV[n], pos = rng.pick(rx.map((_, i) => i).filter((i) => rx[i] > 1 && rx[i] < n));
       return { params: { xs, ys, cv: CV[n], pos }, table: { head: [s[1], ...xs.map((v) => M(num(v)))], rows: [[s[2], ...ys.map((v) => M(num(v)))]] },
         stem: `The table shows ${s[0]}. A researcher tests at the $5\\%$ significance level whether there is a negative association. The critical value is $${num(-CV[n])}$: the result is significant if $r_{s}$ is less than this.`,
         parts: [
-          P(`The smallest value of ${s[1]} is given rank $1$. Find the rank of $${num(xs[pos])}$ in this list.`, 1, ans.int(rx[pos]), `In increasing order the values are ${list(xs.slice().sort((a, b) => a - b).map((v) => M(num(v))))}.`),
+          P(`The smallest value of ${s[1]} is given rank $1$. Find the rank of the value $${num(xs[pos])}$.`, 1, ans.int(rx[pos]), `In increasing order the values are ${list(xs.slice().sort((a, b) => a - b).map((v) => M(num(v))))}.`),
           P("Find Spearman's rank correlation coefficient, $r_{s}$, for the data.", 3, ans.sf(rs), `Ranks of ${s[1]}: ${list(rx.map((v) => M(v)))}.`, `Ranks of ${s[2]}: ${list(ry.map((v) => M(v)))}.`, `The correlation coefficient of the ranks is $r_{s} = ${sf(rs)}$.`),
           P("What is the conclusion of the test?", 1, ans.choice(rng, sig ? O("yes", "There is significant evidence of a negative association.") : O("no", "There is not enough evidence of a negative association."), [sig ? O("no", "There is not enough evidence of a negative association.", "The coefficient is less than the critical value.") : O("yes", "There is significant evidence of a negative association.", "The coefficient is not less than the critical value."), O("cause", "An increase in one variable causes a decrease in the other.", "Correlation does not show a cause."), O("pos", "There is significant evidence of a positive association.", "The coefficient is negative.")]), `$${sf(rs)} ${sig ? "<" : ">"} ${num(-CV[n])}$, so the result is ${sig ? "" : "not "}significant.`),
           P(`The greatest value of ${s[1]} was recorded wrongly. The correct value is even greater. What happens to $r_{s}$?`, 1, ans.choice(rng, O("same", "It does not change."), [O("up", "It increases.", "The rank of this value is unchanged."), O("down", "It decreases.", "The rank of this value is unchanged."), O("unknown", "It cannot be decided without the correct value.", "Only the order of the values matters.")]), "It is still the greatest value, so every rank stays the same."),
@@ -120,12 +120,12 @@
       do { y = mix(rng, n); C = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (y[j] > y[i]) C++; D = total - C; } while (D < 2 || C === D);
       const x = y.map((_, i) => i + 1), h = HEADS.slice(0, n);
       return { params: { y }, table: { head: ["Ranking", ...h], rows: [[s[1], ...x.map((v) => M(v))], [s[2], ...y.map((v) => M(v))]] },
-        stem: `${s[0]} The table shows the rankings. For two of the items, the rankings agree if both place the same item higher, and disagree otherwise. Let $C$ be the number of pairs of items on which the rankings agree and $D$ the number on which they disagree. A coefficient is defined by $t = \\dfrac{C - D}{C + D}$.`,
+        stem: `${s[0]} The table shows the rankings. A pair of items is concordant if both rankings place the same item of the pair higher, and discordant otherwise. Let $u$ be the number of concordant pairs and $v$ the number of discordant pairs. A coefficient is defined by $t = \\dfrac{u - v}{u + v}$.`,
         parts: [
           P("Find the total number of pairs of items.", 1, ans.int(total), `Each of the $${n}$ items pairs with $${n - 1}$ others, and each pair is counted twice: $\\dfrac{${n} \\times ${n - 1}}{2} = ${total}$.`),
-          P("Find the value of $D$.", 3, ans.int(D), `The first ranking is in order, so count the pairs in the second row where a greater number comes before a smaller one.`, `There are $${D}$ such pairs, so $D = ${D}$ and $C = ${C}$.`),
+          P("Find the value of $v$.", 3, ans.int(D), `The first ranking is in order, so count the pairs in the second row where a greater number comes before a smaller one.`, `There are $${D}$ such pairs, so $v = ${D}$ and $u = ${C}$.`),
           P("Find the value of $t$.", 1, ans.frac(C - D, total), `$t = \\dfrac{${C} - ${D}}{${total}} = ${fmt.frac(C - D, total)}$`),
-          P("What does $t = 1$ mean?", 1, ans.choice(rng, O("same", "The two rankings are the same."), [O("reverse", "One ranking is the reverse of the other.", "Then every pair would disagree and $t$ would be negative."), O("none", "There is no association.", "That would give a value near zero."), O("half", "Half of the pairs agree.", "Then $C$ and $D$ would be equal, so $t$ would be zero.")]), "$t = 1$ needs $D = 0$, so every pair is in the same order in both rankings."),
+          P("What does $t = 1$ mean?", 1, ans.choice(rng, O("same", "The two rankings are the same."), [O("reverse", "One ranking is the reverse of the other.", "Then every pair would disagree and $t$ would be negative."), O("none", "There is no association.", "That would give a value near zero."), O("half", "Half of the pairs agree.", "Then $u$ and $v$ would be equal, so $t$ would be zero.")]), "$t = 1$ needs $v = 0$, so every pair is in the same order in both rankings."),
         ] };
     } });
 })(typeof window !== "undefined" ? window : globalThis);

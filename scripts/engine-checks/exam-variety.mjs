@@ -13,8 +13,8 @@ const hits = (f, k) => { let n = 0; const st = 1 / 64; for (let i = -40 * 64; i 
 
 export default {
   "t5-more-limit-product/rewrite-as-quotient/equation": (q, T) => {
-    const { a, b, c } = q.params, x = 1e7;
-    return { a: T.approx(b * x * Math.log1p(a / x), 1e-3), b: T.approx((b * x + c) * Math.log1p(a / x), 1e-3) };
+    const { a, b, c, m } = q.params, x = 1e7;
+    return { a: T.approx(b * x * Math.log1p(a / x), 1e-3), b: T.approx((m * b * x + c) * Math.log1p(a / x), 1e-3) };
   },
   "t5-more-limit-away-from-zero/limit-at-a-point/equation": (q, T) => {
     const { a, n, m } = q.params, lim = (k) => { const F = (h) => ((a + h) ** n - a ** n - k * h) / Math.expm1(h); return (F(1e-4) + F(-1e-4)) / 2; };
@@ -31,9 +31,9 @@ export default {
   },
   "t5-more-inverse-tan-limit/upper-limit-of-integral/equation": (q, T) => {
     const { a, d, m } = q.params, F = (k) => simpson((x) => (m * a) / (x * x + a * a), 0, k, 400), k = bisect((x) => F(x) - (m * Math.PI) / d, 0.01, 2 * a);
-    // m + n: as k grows the integral tends to m pi / 2, and n is where it reaches half of that
+    // as k grows the integral tends to m pi / 2, so m is read from half of that
     const M = only(T, whole(1, 9, (v) => eq(F(a), (v * Math.PI) / 4, 1e-6)), "multiplier");
-    return { a: M + a, b: near(T, k) };
+    return { a: only(T, whole(1, 30, (n) => eq(M * Math.atan(k / n), (m * Math.PI) / d, 1e-6)), "n"), b: M, c: near(T, k) };
   },
   "t5-more-differentiate-to-integrate/hence-integrate-arctan/equation": (q, T) => {
     const { k, c } = q.params;

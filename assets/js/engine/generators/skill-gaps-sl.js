@@ -20,7 +20,7 @@
     build({ rng }) {
       let x1, y1, x2, y2;
       do { x1 = rng.int(-8, 8); y1 = rng.int(-8, 8); x2 = rng.int(-8, 8); y2 = rng.int(-8, 8); } while (x1 === x2 || y1 === y2 || (x1 + x2) % 2 || (y1 + y2) % 2 || x1 + x2 === 0);
-      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, g = rng.nonzero(-4, 4);
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2; let g; do { g = rng.nonzero(-4, 4); } while (my - g * mx === 1); // M is not on the given line
       return { params: { x1, y1, x2, y2, g },
         stem: `The points $\\mathrm{A}${pt(x1, y1)}$ and $\\mathrm{B}${pt(x2, y2)}$ are the ends of a line segment. $\\mathrm{M}$ is the midpoint of $[\\mathrm{AB}]$.`,
         parts: [
@@ -176,13 +176,13 @@
     const w = rng.pick([5, 10, 20]), n = 5, fs = []; for (let i = 0; i < n; i++) fs.push(rng.int(3, 24));
     const cf = fs.map((_, i) => fs.slice(0, i + 1).reduce((s, x) => s + x, 0)); return { w, fs, cf, total: cf[n - 1] };
   };
-  const CTX = [["times, in minutes, taken by visitors to cross a park", "visitors"], ["distances, in kilometres, cycled by members of a club", "members"], ["masses, in grams, of a sample of tomatoes", "tomatoes"]];
+  const CTX = [["times, $x$ minutes, taken by visitors to cross a park", "visitors"], ["distances, $x$ kilometres, cycled by members of a club", "members"], ["masses, $x$ grams, of a sample of tomatoes", "tomatoes"]];
   const cumTable = (s) => ({ head: ["Upper boundary $u$", "Number of values with $x \\le u$"], rows: s.cf.map((c, i) => [M(num(s.w * (i + 1))), M(num(c))]) });
   reg({ type: "t4-gap-cumulative-table", unknown: "recover-frequencies", representation: "table", levels: [2], syllabus: ["4.2"], calculator: false,
     skills: ["SL4.2.cumfreq-build", "SL4.2.cumfreq-count"], title: "Recover class frequencies from a cumulative table",
     build({ rng }) {
       let s; const i = rng.int(1, 3); do { s = cum(rng); } while (new Set(s.fs).size < 5);
-      const c = rng.pick(CTX), top = s.fs.indexOf(Math.max(...s.fs)), iv = (k) => `$${num(s.w * k)} < x \\le ${num(s.w * (k + 1))}$`;
+      const c = rng.pick(s.w === 20 ? CTX : CTX.slice(0, 2)), top = s.fs.indexOf(Math.max(...s.fs)), iv = (k) => `$${num(s.w * k)} < x \\le ${num(s.w * (k + 1))}$`;
       return { params: { w: s.w, cf: s.cf, i }, table: cumTable(s), stem: `The cumulative frequency table shows the ${c[0]}. All values are positive.`,
         parts: [
           P(`Find the number of ${c[1]} with ${iv(i)}.`, 1, ans.int(s.fs[i], { misconceptions: [{ value: s.cf[i], text: "That is the running total. Subtract the total for the class before." }] }), `$${s.cf[i]} - ${s.cf[i - 1]} = ${s.fs[i]}$`),
@@ -195,7 +195,7 @@
     build({ rng }) {
       let s, mu, sd, i;
       do { s = cum(rng); const xs = s.fs.map((_, k) => s.w * (k + 0.5)); mu = s.fs.reduce((t, f, k) => t + f * xs[k], 0) / s.total; sd = Math.sqrt(s.fs.reduce((t, f, k) => t + f * (xs[k] - mu) ** 2, 0) / s.total); i = rng.int(1, 3); } while (new Set(s.fs).size < 4 || edge(mu) || edge(sd));
-      const c = rng.pick(CTX);
+      const c = rng.pick(s.w === 20 ? CTX : CTX.slice(0, 2));
       return { params: { w: s.w, cf: s.cf, i }, table: cumTable(s), stem: `The cumulative frequency table shows the ${c[0]}. All values are positive.`,
         parts: [
           P(`Find the number of ${c[1]} with $${num(s.w * i)} < x \\le ${num(s.w * (i + 1))}$.`, 1, ans.int(s.fs[i]), `$${s.cf[i]} - ${s.cf[i - 1]} = ${s.fs[i]}$`),
@@ -274,7 +274,7 @@
     build({ rng }) {
       // y = x^3 + bx + c, tangent gradient m at x = +-t
       let t, b; do { t = rng.int(1, 4); b = rng.nonzero(-9, 9); } while (3 * t * t + b === 0);
-      const c = rng.nonzero(-9, 9), m = 3 * t * t + b, e = rng.nonzero(-9, 9);
+      const c = rng.nonzero(-9, 9), m = 3 * t * t + b; let e; do { e = rng.nonzero(-9, 9); } while (Math.abs(e - c) === 2 * t ** 3); // L is not itself a tangent
       const y = t ** 3 + b * t + c, y2 = -(t ** 3) - b * t + c;
       return { params: { t, b, c, m }, stem: `The curve $C$ has equation $y = ${poly([1, 0, b, c])}$. The line $L$ has equation $y = ${lin(m, e)}$. Two tangents to $C$ are parallel to $L$.`,
         parts: [
@@ -360,7 +360,7 @@
     skills: ["SL5.11.form-integral", "SL5.11.area-between-curves"], title: "Set up the integral for an enclosed area",
     build({ rng }) {
       // line above parabola between p and q
-      let p, q; do { p = rng.int(-4, 2); q = p + rng.int(2, 6); } while (p + q === 0);
+      let p, q; do { p = rng.int(-4, 2); q = p + rng.int(2, 6); } while (p + q === 0 || p * q === 0);
       const g = rng.nonzero(-4, 4), e = rng.nonzero(-6, 6); const B = g - (p + q), C = e + p * q; const n = q - p;
       const I = (a, b, first, second) => `\\displaystyle\\int_{${a}}^{${b}} \\left(\\left(${first}\\right) - \\left(${second}\\right)\\right)\\mathrm{d}x`;
       const par = poly([1, B, C]), line = lin(g, e), s = p + q;
@@ -368,7 +368,7 @@
       return { params: { p, q, g, e }, stem: `The curve $y = ${par}$ and the line $y = ${line}$ enclose a region $R$.`,
         parts: [
           P("Find the smaller $x$-coordinate where the curve and the line meet.", 2, ans.int(p), `$${par} = ${line}$ gives $${poly([1, -(p + q), p * q])} = 0$.`, `$${factor(p)}${factor(q)} = 0$, so $x = ${num(p)}$ or $x = ${num(q)}$.`),
-          P("Which integral gives the area of $R$?", 1, ans.choice(rng, O("ok", M(I(p, q, line, par))), [O("order", M(I(p, q, par, line)), "The line is above the curve between the two points, so this gives a negative value."), O("limits", M(I(0, q, line, par)), "The region starts where the graphs meet, not at the $y$-axis."), O("single", M(`\\displaystyle\\int_{${p}}^{${q}} \\left(${par}\\right)\\mathrm{d}x`), "This ignores the line.")].filter((o) => o.value !== "limits" || p !== 0)), "Between the intersections the line is above the curve, so integrate line minus curve between the two $x$-values."),
+          P("Which integral gives the area of $R$?", 1, ans.choice(rng, O("ok", M(I(p, q, line, par))), [O("order", M(I(p, q, par, line)), "The line is above the curve between the two points, so this gives a negative value."), O("limits", M(I(0, q, line, par)), "The region starts where the graphs meet, not at the $y$-axis."), O("single", M(`\\displaystyle\\int_{${p}}^{${q}} \\left(${par}\\right)\\mathrm{d}x`), "This ignores the line.")]), "Between the intersections the line is above the curve, so integrate line minus curve between the two $x$-values."),
           P("Find the exact area of $R$.", 3, ans.frac(n ** 3, 6), `The integrand simplifies to $${poly([-1, p + q, -p * q])}$.`, `An antiderivative is $-\\dfrac{x^{3}}{3} ${s > 0 ? "+" : "-"} ${square}${p * q ? ` ${p * q < 0 ? "+" : "-"} ${coef(Math.abs(p * q), "x")}` : ""}$.`, `Between $x = ${num(p)}$ and $x = ${num(q)}$ this changes by $${frac(n ** 3, 6)}$.`),
         ] };
     } });

@@ -62,12 +62,12 @@
     skills: ["AI-AHL3.7.sector-conditions", "AI-AHL3.7.arc-length", "AI-AHL3.7.sector-area"], title: "Find a sector from its perimeter and area",
     build({ rng }) {
       let p, A, r1, r2, th; do { p = rng.int(20, 90); A = rng.int(20, 400); const disc = (p * p) / 4 - 4 * A; r1 = (p / 2 + Math.sqrt(disc)) / 2; r2 = (p / 2 - Math.sqrt(disc)) / 2; th = (2 * A) / (r1 * r1); } while (!(r1 > 0) || !((2 * A) / (r2 * r2) > 2 * Math.PI + 0.1) || edge(r1) || edge(th) || th < 0.3 || edge((p * p) / 16));
-      return { params: { p, A }, stem: `A flower bed is a sector of a circle with radius $r$ metres and angle $\\theta$ radians, where $0 < \\theta < 2\\pi$. Its perimeter is $${unit(p, "m")}$ and its area is $${num(A)}\\text{ m}^{2}$.`,
+      return { params: { p, A }, stem: `A lawn is a sector of a circle with radius $r$ metres and angle $\\theta$ radians, where $0 < \\theta < 2\\pi$. Its perimeter is $${unit(p, "m")}$ and its area is $${num(A)}\\text{ m}^{2}$.`,
         parts: [
           P("Which equation in $r$ follows from these two conditions?", 2, ans.choice(rng, O("ok", `$\\dfrac{1}{2}r(${p} - 2r) = ${num(A)}$`), [O("arc", `$\\dfrac{1}{2}r^{2}(${p} - 2r) = ${num(A)}$`, `$${p} - 2r$ is the arc length $r\\theta$, not the angle.`), O("one", `$\\dfrac{1}{2}r(${p} - r) = ${num(A)}$`, "The perimeter includes two radii."), O("half", `$r(${p} - 2r) = ${num(A)}$`, "The area of a sector has a factor of one half.")]), `The perimeter gives $2r + r\\theta = ${p}$, so $r\\theta = ${p} - 2r$.`, `The area is $\\dfrac{1}{2}r^{2}\\theta = \\dfrac{1}{2}r(r\\theta)$.`),
-          P("Find the value of $r$.", 3, ans.sf(r1), `The equation has solutions $r = ${sf(r1)}$ and $r = ${sf(r2)}$.`, `The smaller radius needs an angle greater than $2\\pi$, so $r = ${sf(r1)}$.`),
+          P("Find the value of $r$.", 2, ans.sf(r1), `The equation has solutions $r = ${sf(r1)}$ and $r = ${sf(r2)}$.`, `The smaller radius needs an angle greater than $2\\pi$, so $r = ${sf(r1)}$.`),
           P("Find the value of $\\theta$.", 1, ans.sf(th), `$\\theta = \\dfrac{${p} - 2r}{r} = ${sf(th)}$, using the unrounded radius.`),
-          P(`Find the greatest possible area of a sector with perimeter $${unit(p, "m")}$, in square metres.`, 1, ans.sf((p * p) / 16), `The greatest value of $\\dfrac{1}{2}r(${p} - 2r)$ is at $r = ${num(p / 4)}$, and is $${sf((p * p) / 16)}$.`),
+          P(`Find the greatest possible area of a sector with perimeter $${unit(p, "m")}$, in square metres.`, 2, ans.sf((p * p) / 16), `The greatest value of $\\dfrac{1}{2}r(${p} - 2r)$ is at $r = ${num(p / 4)}$, and is $${sf((p * p) / 16)}$.`),
         ] };
     } });
 
@@ -105,7 +105,7 @@
       return { params: { a, b, e, f }, stem: `Two straight pipes lie along the lines $${line(p, a, "\\lambda")}$ and $${line(q, b, "\\mu")}$.`,
         parts: [
           P("Find the scalar product of the two direction vectors.", 2, ans.int(c), `$${a.map((x, i) => `${i ? paren(x) : num(x)}${br(b[i])}`).join(" + ")} = ${num(c)}$`),
-          P("Find the acute angle between the directions of the pipes, in degrees.", 3, ans.sf(th, 3, obt ? { misconceptions: [{ value: 180 - th, text: "That is the obtuse angle between the direction vectors. The acute angle is asked for." }] } : {}), `$\\cos\\theta = \\dfrac{${num(c)}}{\\sqrt{${dot(a, a)}}\\sqrt{${dot(b, b)}}}$`, obt ? `This gives $\\theta = ${sf(180 - th)}^\\circ$, so the acute angle is $180^\\circ - \\theta = ${sf(th)}^\\circ$.` : `$\\theta = ${sf(th)}^\\circ$`),
+          P("Find the acute angle between the directions of the pipes, in degrees.", 3, ans.sf(th, 3, obt ? { misconceptions: [{ value: 180 - th, text: "That is the obtuse angle between the direction vectors. The acute angle is asked for." }] } : {}), `$\\cos\\theta = \\dfrac{${num(c)}}{\\sqrt{${dot(a, a)}}\\sqrt{${dot(b, b)}}}$`, obt ? `This gives $\\theta = ${sf(180 - th, 4)}^\\circ$, so the acute angle is $180^\\circ - \\theta = ${sf(th)}^\\circ$.` : `$\\theta = ${sf(th)}^\\circ$`),
           P(`A third pipe has direction $${col(e, f, "k")}$ and is perpendicular to the first. Find the value of $k$.`, 2, ans.int(k), `The scalar product with the first direction is zero: $${num(a[0] * e)} ${signed(a[1] * f)} ${a[2] < 0 ? "-" : "+"} ${Math.abs(a[2]) === 1 ? "" : Math.abs(a[2])}k = 0$.`, `$k = ${num(k)}$`),
         ] };
     } });
@@ -120,12 +120,12 @@
         A = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i !== j && rng.int(1, 100) <= 33 ? 1 : 0)));
         dist = [0, null, null, null, null]; for (let s = 1; s < n; s++) for (let i = 0; i < n; i++) if (dist[i] === s - 1) A[i].forEach((x, j) => { if (x && dist[j] === null) dist[j] = s; });
         two = mulM(A, A)[0]; far = Math.max(...dist.map((x) => (x === null ? 99 : x))); w = two.filter((x) => x > 0).length;
-      } while (far > 4 || far < 2 || w < 2 || Math.max(...two) < 2);
-      const to = two.indexOf(Math.max(...two));
+      } while (far > 4 || far < 2 || w < 2 || Math.max(...two.slice(1)) < 2);
+      const to = two.indexOf(Math.max(...two.slice(1)), 1);
       return { params: { A, to }, stem: `A town's one-way system joins five squares, ${list([0, 1, 2, 3, 4].map(R))}. Its adjacency matrix is $${V("M")} = ${mat(A)}$. The rows and columns are in alphabetical order. The entry in row $i$, column $j$ is $1$ if a street leads from square $i$ to square $j$.`,
         parts: [
           P(`Find the number of routes from ${R(0)} to ${R(to)} that use exactly two streets.`, 1, ans.int(two[to]), `This is the entry in the first row of $${V("M")}^{2}$, in the column for ${R(to)}: $${two[to]}$.`),
-          P(`How many of the five squares can be reached from ${R(0)} by using exactly two streets?`, 1, ans.int(w), `The first row of $${V("M")}^{2}$ is $${mat([two])}$.`, `It has $${w}$ non-zero entries.`),
+          P(`How many of the five squares can be reached from ${R(0)} by using exactly two streets? Count ${R(0)} itself if it is possible to return to it.`, 1, ans.int(w), `The first row of $${V("M")}^{2}$ is $${mat([two])}$.`, `It has $${w}$ non-zero entries.`),
           P(`Find the smallest $k$ for which every other square can be reached from ${R(0)} by using at most $k$ streets.`, 2, ans.int(far), `Add powers of $${V("M")}$ until the first row of $${V("M")} + ${V("M")}^{2} + \\dots$ has no zero for the other squares.`, `The first power that reaches the last of them is $k = ${far}$.`),
         ] };
     } });
@@ -160,7 +160,7 @@
     } });
 
   // ---- 4.18 an unfamiliar test, fully defined ----
-  const PAIR = [["the reaction times, in milliseconds, of some drivers before and after a rest", "the rest reduces reaction times"], ["the resting heart rates, in beats per minute, of some students before and after a fitness course", "the course reduces resting heart rates"], ["the times, in seconds, that some swimmers take before and after a coaching session", "the coaching reduces times"]];
+  const PAIR = [["the reaction times, in milliseconds, of some drivers before and after a rest", "the rest reduces reaction times"], ["the resting heart rates, in beats per minute, of some students before and after a fitness course", "the course reduces resting heart rates"], ["the times, in tenths of a second, that some swimmers take for a race before and after a coaching session", "the coaching reduces times"]];
   const CRIT = { 7: 3, 8: 5, 9: 8 };
   reg({ type: "t4-gap-signed-rank", unknown: "rank-sums-and-decision", representation: "table", levels: [4], syllabus: ["4.18"], niceOk: true,
     skills: ["AI-AHL4.18.unfamiliar-test"], title: "Carry out a new test that is defined in the question",
@@ -184,17 +184,17 @@
     build({ rng }) {
       const c = rng.pick([["A delivery van is at one of three depots each night", "depot"], ["A phone user has one of three plans each year", "plan"], ["A fox sleeps in one of three dens each night", "den"]]);
       let m; do { m = [0, 1, 2].map(() => { const a = rng.int(1, 7), b = rng.int(1, 9 - a); return rng.shuffle([a, b, 10 - a - b]); }); } while (m.some((r) => r[2] < 1) || m[0][1] === m[1][0]);
-      const f = (i, j) => m[i][j] / 10, arrow = (i, j) => M(`\\mathrm{${LET[i]}} \\to \\mathrm{${LET[j]}}`), hide = [[0, 0, "p"], [1, 2, "q"], [2, 1, "r"]];
+      const f = (i, j) => m[i][j] / 10, arrow = (i, j) => M(`\\mathrm{${LET[i]}} \\to \\mathrm{${LET[j]}}`), hide = [[0, 0, "p"], [1, 2, "q"]], cell = (i, j) => { const h = hide.find((x) => x[0] === i && x[1] === j); return h ? h[2] : f(i, j); };
       const lab = (i, j) => { const h = hide.find((x) => x[0] === i && x[1] === j); return h ? M(h[2]) : M(num(f(i, j))); };
-      const T3 = [0, 1, 2].map((to) => [0, 1, 2].map((from) => f(from, to)));
-      const rowsWrong = [0, 1, 2].map((a) => [0, 1, 2].map((b) => f(a, b)));
+      const T3 = [0, 1, 2].map((to) => [0, 1, 2].map((from) => cell(from, to)));
+      const rowsWrong = [0, 1, 2].map((a) => [0, 1, 2].map((b) => cell(a, b)));
       const swap = [1, 0, 2].map((k) => T3[k]);
       return { params: { m }, table: { head: ["Arrow", "Probability"], rows: [0, 1, 2].flatMap((i) => [0, 1, 2].map((k) => [arrow(i, k), lab(i, k)])) },
-        stem: `${c[0]}, called ${R(0)}, ${R(1)} and ${R(2)}. The table lists every arrow of the transition diagram, with its probability. For example, ${arrow(0, 1)} is the probability of moving from ${c[1]} ${R(0)} to ${c[1]} ${R(1)}.`,
+        stem: `${c[0]}, called ${R(0)}, ${R(1)} and ${R(2)}. The table lists every arrow of the transition diagram, with its probability. For example, ${arrow(0, 1)} shows the probability of moving from ${c[1]} ${R(0)} to ${c[1]} ${R(1)}.`,
         parts: [
           P("Find the value of $p$.", 1, ans.dec(f(0, 0)), `The arrows that leave ${R(0)} have total probability $1$.`, `$p = 1 - ${num(f(0, 1))} - ${num(f(0, 2))} = ${num(f(0, 0))}$`),
           P("Find the value of $q$.", 1, ans.dec(f(1, 2)), `$q = 1 - ${num(f(1, 0))} - ${num(f(1, 1))} = ${num(f(1, 2))}$`),
-          P(`In the transition matrix, columns give the present ${c[1]} and rows give the next ${c[1]}, in alphabetical order. Which is the matrix?`, 2, ans.choice(rng, O("ok", M(mat(T3))), [O("rows", M(mat(rowsWrong)), "Here the rows give the present state. Each column should add to one."), O("swap", M(mat(swap)), "The first two rows are in the wrong order.")]), `The first column holds the arrows that leave ${R(0)}: $${num(f(0, 0))}$, $${num(f(0, 1))}$ and $${num(f(0, 2))}$.`),
+          P(`In the transition matrix, columns give the present ${c[1]} and rows give the next ${c[1]}, in alphabetical order. Which is the matrix, in terms of $p$ and $q$?`, 2, ans.choice(rng, O("ok", M(mat(T3))), [O("rows", M(mat(rowsWrong)), "Here the rows give the present state. Each column should add to one."), O("swap", M(mat(swap)), "The first two rows are in the wrong order.")]), `The first column holds the arrows that leave ${R(0)}: $p$, $${num(f(0, 1))}$ and $${num(f(0, 2))}$.`),
         ] };
     } });
 
@@ -229,8 +229,8 @@
   reg({ type: "t5-gap-variable-limit", unknown: "depth-from-volume", representation: "words", levels: [4], syllabus: ["5.12"],
     skills: ["AI-AHL5.12.variable-limit", "AI-AHL5.12.volume-y-axis", "AI-AHL5.12.rearrange-for-x"], title: "Find the depth of water in a bowl",
     build({ rng }) {
-      let a, H, c, full, vol, h, part; do { a = rng.int(2, 9); H = rng.int(8, 24); c = rng.int(0, 6); const F = (y) => Math.PI * (a * y * y / 2 + c * y); full = F(H); vol = Math.round((full * rng.int(2, 8)) / 100) * 10; let l = 0, u = H; for (let i = 0; i < 100; i++) { const x = (l + u) / 2; if (F(x) < vol) l = x; else u = x; } h = (l + u) / 2; part = (F(H / 2) / full) * 100; } while (edge(full) || edge(h) || edge(part) || h > 0.95 * H || h < 1);
-      const area = c === 0 ? `${a}y` : `${a}y + ${c}`, V1 = c === 0 ? `\\dfrac{${a}h^{2}}{2}` : `\\dfrac{${a}h^{2}}{2} + ${c === 1 ? "" : c}h`;
+      let a, H, c, full, vol, h, part; do { a = rng.int(2, 9); H = rng.int(8, 24); c = rng.int(1, 6); const F = (y) => Math.PI * (a * y * y / 2 + c * y); full = F(H); vol = Math.round((full * rng.int(2, 8)) / 100) * 10; let l = 0, u = H; for (let i = 0; i < 100; i++) { const x = (l + u) / 2; if (F(x) < vol) l = x; else u = x; } h = (l + u) / 2; part = (F(H / 2) / full) * 100; } while (edge(full) || edge(h) || edge(part) || h > 0.95 * H || h < 1);
+      const area = c === 0 ? `${a}y` : `${a}y + ${c}`, V1 = `${a % 2 ? `\\dfrac{${a}h^{2}}{2}` : coef(a / 2, "h^{2}")} + ${coef(c, "h")}`;
       return { params: { a, c, H, vol }, stem: `The inside of a bowl is formed by rotating the curve $x^{2} = ${area}$, for $0 \\le y \\le ${H}$, through $2\\pi$ radians about the $y$-axis. All lengths are in centimetres. The bowl contains water to a depth of $h\\text{ cm}$.`,
         parts: [
           P("Which expression gives the volume of the water, in cubic centimetres?", 2, ans.choice(rng, O("ok", `$\\pi\\left(${V1}\\right)$`), [O("rate", `$\\pi\\left(${c === 0 ? `${a}h` : `${a}h + ${c}`}\\right)$`, "This is the area of the water surface. It must be integrated."), O("sq", `$\\pi\\displaystyle\\int_{0}^{h} \\left(${area}\\right)^{2}\\,\\mathrm{d}y$`, "The curve already gives $x^{2}$, so it is not squared again."), O("full", `$\\pi\\displaystyle\\int_{h}^{${H}} \\left(${area}\\right)\\,\\mathrm{d}y$`, "This is the empty part of the bowl above the water.")]), `$V = \\pi\\displaystyle\\int_{0}^{h} x^{2}\\,\\mathrm{d}y = \\pi\\displaystyle\\int_{0}^{h} \\left(${area}\\right)\\mathrm{d}y$`),
@@ -287,7 +287,7 @@
       return { params: { p, q, x0, y0 }, stem: `Two quantities satisfy $${D("x", "t")} = ${coef(p, "y")}$ and $${D("y", "t")} = ${coef(-q, "x")}$. At $t = 0$, $x = ${x0}$ and $y = ${y0}$.`,
         parts: [
           P(`Which expression is equal to $${D("y", "x")}$?`, 2, ans.choice(rng, O("ok", `$-${gr}$`), [O("sign", `$${gr}$`, "Keep the negative sign."), O("inv", `$-\\dfrac{${coef(p / g, "y")}}{${coef(q / g, "x")}}$`, "Divide the rate for $y$ by the rate for $x$."), O("prod", `$-${p * q === 1 ? "" : p * q}xy$`, "Divide the two rates; do not multiply them.")]), `$${D("y", "x")} = ${D("y", "t")} \\div ${D("x", "t")}$`),
-          P(`Hence show that $${coef(p, "y^{2}")} + ${coef(q, "x^{2}")}$ is constant on the trajectory. Find the value of this constant.`, 3, ans.int(C), `Separate the variables: $\\displaystyle\\int ${coef(p, "y")}\\,\\mathrm{d}y = -\\displaystyle\\int ${coef(q, "x")}\\,\\mathrm{d}x$, so $${coef(p, "y^{2}")} + ${coef(q, "x^{2}")} = C$.`, `At the start, $C = ${p}(${y0})^{2} + ${q}(${x0})^{2} = ${C}$.`),
+          P(`On the trajectory, $${coef(p, "y^{2}")} + ${coef(q, "x^{2}")}$ is constant. Use your answer to the previous part to show this and to find the constant.`, 3, ans.int(C), `Separate the variables: $\\displaystyle\\int ${coef(p, "y")}\\,\\mathrm{d}y = -\\displaystyle\\int ${coef(q, "x")}\\,\\mathrm{d}x$. Integrate and double both sides: $${coef(p, "y^{2}")} + ${coef(q, "x^{2}")} = C$.`, `At the start, $C = ${p}(${y0})^{2} + ${q}(${x0})^{2} = ${C}$.`),
           P("Find the exact greatest value of $y$ on the trajectory.", 2, root ? (Number.isInteger(Math.sqrt(sq)) ? ans.int(Math.sqrt(sq)) : ans.exact(Math.sqrt(sq), surd(sq))) : ans.exact(Math.sqrt(sq), `\\sqrt{${frac(C, p)}}`), `$y$ is greatest when $x = 0$: $${coef(p, "y^{2}")} = ${C}$.`, `$y = \\sqrt{${frac(C, p)}}$`),
         ] };
     } });

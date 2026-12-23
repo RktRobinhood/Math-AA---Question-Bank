@@ -33,6 +33,7 @@
     seenCap: 40,            // recent question fingerprints remembered per generator
     realEvery: 5,           // Adapt: at least this many generated questions between two past-paper ones
     recentForms: 6,         // Adapt: a way of asking among the last this many served waits while another is free
+    sameChallengeEvery: 15, // Adapt: the only Challenge a scope has waits this many answers before it returns
     retrySeeds: 6,          // new seeds tried to avoid showing a question already seen
     messages: {
       up: "Two in a row. Moving up to level {to}.",
@@ -296,7 +297,13 @@
         if (levels.length) level = levels.find((l) => l >= cfg.startLevel) || levels[levels.length - 1];
         u[code] = { level, rung: levels.length ? "generated" : "real", recent: [], lastSeen: 0, nextReview: null, reviewStage: 0, refresh: null, realSeen: [], attempts: 0, correct: 0, started: false };
       }
-      return u[code];
+      const own = u[code];
+      if (own) {
+        own.realSeen = own.realSeen || [];
+        // Saved before the subtopic had exercises: carry on with them now.
+        if (own.rung === "real" && levelsOf(code).length) { own.rung = "generated"; own.recent = []; own.level = own.level || cfg.startLevel; }
+      }
+      return own;
     }
     // The browser can start a fresh draw stream without treating Skip as an attempt.
     const seedNonce = typeof opts.seedNonce === "string" && opts.seedNonce ? "-" + opts.seedNonce : "";
@@ -347,6 +354,7 @@
         cs().sinceReal = 0;
         // Skipped or marked, a past-paper question is not handed out again where exercises can take its place.
         if (levelsOf(it.unit).length && !u.realSeen.includes(it.questionId)) u.realSeen.push(it.questionId);
+        store.save(me.state); // so that a reload does not bring a skipped one back
       }
       return it;
     }
@@ -363,23 +371,23 @@
       return (real[code] || []).find((r) => !u.realSeen.includes(r.id)) || null;
     }
     // Adapt: a question at one of the first group of levels, in a way of asking not served lately. When
-    // that group has none left, the next group is tried, then a shorter memory. With "strict" the
-    // answer is null instead, so the caller can offer something else.
+    // that group has none left, the next group is tried, then a shorter memory, down to "least" forms.
+    // Given "least", the answer is null when that fails too, so the caller can offer something else.
     const recentForms = (n) => new Set((cs().recentForms || []).slice(-n));
-    function varied(code, groups, sel, strict) {
+    function varied(code, groups, sel, least) {
       const poolOf = (levels) => [...new Map(levels.flatMap((l) => gens(code, l, sel)).map((g) => [g.id, g])).values()];
       const draw = (pool, levels) => generated(pool, (g) => {
         const own = levels.filter((l) => g.levels.includes(l)), r = (cs().rot || {})[g.id];
         return own[(r ? r[0] : 0) % own.length];
       });
-      for (let n = cfg.recentForms; n > 0; n -= 2) {
+      for (let n = cfg.recentForms; n >= (least || 1); n -= 2) {
         const recent = recentForms(n);
         for (const levels of groups) {
           const fresh = poolOf(levels).filter((g) => !recent.has(g.id));
           if (fresh.length) return draw(fresh, levels);
         }
-        if (strict) return null;
       }
+      if (least) return null;
       const all = [...new Set(groups.slice(0, 2).flat())];
       return draw(poolOf(all), all);
     }
@@ -398,7 +406,8 @@
         // The prerequisites take turns, in forms not served lately. When they have none left, the
         // subtopic's own easiest questions fill in, so a refresher is never one form over and over.
         let live = false;
-        for (const it of u.refresh.items) {
+        const items = u.refresh.items, turn = items.findIndex((x) => x.id === u.refresh.last) + 1;
+        for (const it of items.slice(turn).concat(items.slice(0, turn))) {
           let q;
           if (it.kind === "type") {
             const pool = E.generators({ course, type: it.id, level: 0 }), recent = recentForms(cfg.recentForms);
@@ -407,9 +416,11 @@
           } else {
             const ls = levelsOf(it.id, narrow[it.id]);
             live = live || ls.length > 0;
-            q = varied(it.id, ls.slice(0, 2).map((l) => [l]), narrow[it.id], true);
+            q = varied(it.id, ls.slice(0, 2).map((l) => [l]), narrow[it.id], cfg.recentForms);
           }
-          if (q) return fromQuestion(code, "refresh", q, { refreshFor: code, refreshItem: { kind: it.kind, id: it.id, name: it.name } });
+          if (!q) continue;
+          u.refresh.last = it.id;
+          return fromQuestion(code, "refresh", q, { refreshFor: code, refreshItem: { kind: it.kind, id: it.id, name: it.name } });
         }
         if (live) {
           const q = varied(code, levelsOf(code, sel).slice(0, 2).map((l) => [l]), sel);
@@ -420,9 +431,11 @@
       if (u.rung === "exam" && L.masteryRank(u) >= 5) {
         const r = occasionalReal(code, u);
         if (r) return fromReal(code, reason === "review" ? "review" : "exam", r);
-        // Exam-level exercises first, then the level below them when those would repeat.
+        // Exam-level exercises first, then the level below them when those would repeat. A review
+        // stays at exam level: an easier question could not show that the subtopic is still secure.
         const ls = levelsOf(code, sel), top = ls.filter((l) => l >= 3);
-        const q = varied(code, top.length ? [top, ls.filter((l) => l === 2)] : [ls.slice(-1), ls.slice(-2, -1)], sel);
+        const groups = top.length ? [top, ls.filter((l) => l === 2)] : [ls.slice(-1), ls.slice(-2, -1)];
+        const q = varied(code, reason === "review" ? groups.slice(0, 1) : groups, sel);
         return q ? fromQuestion(code, reason === "review" ? "review" : "exam", q) : null;
       }
       // Narrowed to some question types: the level the student is at when those types have it,
@@ -437,10 +450,11 @@
         u.level = ls.find(level => level >= target) ?? ls.at(-1);
       }
       if (!ls.includes(u.level)) u.level = sel ? nearest(ls, u.level || cfg.startLevel) : ls.find((l) => l >= (u.level || cfg.startLevel)) || ls[ls.length - 1];
-      // When every form at this level came up lately, borrow from the next level: up after a right answer, down after a miss.
-      const at = ls.indexOf(u.level), near = [ls[at - 1], ls[at + 1]].filter((l) => l !== undefined);
-      if (u.recent.at(-1) === 1) near.reverse();
-      const q = varied(code, [[u.level], ...near.map((l) => [l])], sel);
+      // When every form at this level came up lately, borrow from the next level: up after a right answer, down
+      // otherwise. Without a right answer, a harder one comes only when the last four forms are all there is.
+      const at = ls.indexOf(u.level), own = [u.level], below = ls.slice(0, at).slice(-1), above = ls.slice(at + 1, at + 2);
+      const q = u.last === 1 ? varied(code, [own, above, below], sel)
+        : varied(code, [own, below], sel, 4) || varied(code, [own, below, above], sel);
       return q ? fromQuestion(code, u.started ? "progress" : "new", q) : null;
     }
 
@@ -541,6 +555,8 @@
         if (!choices.length) return [];
         if (!levels?.length) {
           const u = units[code], at = u?.level ?? cfg.startLevel;
+          const top = choices.filter((l) => l >= 3);
+          if (u?.rung === "exam" && top.length) return [[code, new Map(top.map((l) => [l, byLevel.get(l)]))]];
           const l = u?.rung === "exam" ? choices.at(-1) : choices.includes(at) ? at
             : types[code] ? nearest(choices, at) : choices.find(l => l >= at) ?? choices.at(-1);
           return [[code, new Map([[l, byLevel.get(l)]])]];
@@ -556,7 +572,9 @@
       for (const code of mixed ? mixedOrder(codes, band) : codes) {
         const rank = level => E.hash(`lucky|${me.state.salt}|${me.state.nextSeed}|${level}`);
         const levels = [...pools.get(code)].sort(([a], [b]) => rank(a) - rank(b));
-        for (const [level, pool] of levels) {
+        // Ways of asking that did not come up lately first, at any of the levels.
+        const recent = recentForms(cfg.recentForms), fresh = levels.map(([l, pool]) => [l, pool.filter((g) => !recent.has(g.id))]);
+        for (const [level, pool] of [...fresh, ...levels]) {
           const q = generated(pool, level, opts.avoid);
           if (!q) continue;
           const it = { course, unit: code, reason: "fixed", kind: "generated", level, request: q.request, question: q, type: q.type };
@@ -613,9 +631,12 @@
       // The visible rank controls access; the scheduling rung may temporarily suggest recovery.
       // Each component must be Exam Ready; reviews and the shuffle still take priority.
       if (!c.challengeOffered || c.sinceSynoptic >= cfg.synopticEvery) {
-        const pool = challengeGenerators(usable.filter(examReady), narrow, canPrioritize);
+        const eligible = challengeGenerators(usable.filter(examReady), narrow, canPrioritize);
+        const others = eligible.filter((g) => g.id !== c.lastChallenge);
+        const pool = others.length || c.sinceSynoptic >= cfg.sameChallengeEvery ? (others.length ? others : eligible) : [];
         const q = generated(pool, 5);
         if (q) {
+          c.lastChallenge = q.generator;
           c.challengeOffered = true;
           c.sinceSynoptic = 0; // reset when served, so Skip does not immediately offer another
           const it = fromQuestion(q.syllabus[0], "synoptic", q);
@@ -671,7 +692,9 @@
       // A tagged extension question can demonstrate success across its units, but a
       // whole-question miss cannot establish failure in each individual subtopic.
       const scope = challenge && ok ? new Set([it.unit, ...q.syllabus]) : [it.unit];
-      const difficulty = challenge ? 6 : it.level === "exam" ? 5 : Number(it.level);
+      // On the exam rung an exam-level exercise stands where a past-paper question would, and counts like one.
+      const atExam = (it.reason === "exam" || it.reason === "review") && Number(it.level) >= 3;
+      const difficulty = challenge ? 6 : it.level === "exam" || atExam ? 5 : Number(it.level);
       if (!(difficulty >= 1 && difficulty <= 6)) return [];
       return [...scope].map(code => {
         const u = unit(code, true);
@@ -748,9 +771,14 @@
         u.recent.push(ok ? 1 : 0);
         if (u.recent.slice(-cfg.downWindow).filter((r) => !r).length >= cfg.downWrong) ch = toTop(code, u, "exam-down", sel);
       } else if (it.reason === "new" || it.reason === "progress") {
-        u.recent.push(ok ? 1 : 0);
+        u.last = ok ? 1 : 0;
+        // A miss on a harder borrowed question, or a right answer on an easier one, says nothing
+        // about the student's own level, so it does not count towards moving down or up.
+        const telling = ok ? it.level >= u.level : it.level <= u.level;
+        if (telling) u.recent.push(ok ? 1 : 0);
         const ls = levelsOf(code, sel), last = u.recent.slice(-cfg.downWindow);
-        if (u.recent.length >= cfg.upStreak && u.recent.slice(-cfg.upStreak).every(Boolean)) {
+        if (!telling) { /* no change */ }
+        else if (u.recent.length >= cfg.upStreak && u.recent.slice(-cfg.upStreak).every(Boolean)) {
           const up = ls.find((l) => l > u.level);
           if (u.refresh) { u.refresh = null; u.recent = []; u.level = ls[0]; ch = change(code, "refresh-done", { from: "refresh", to: u.level }); } // two right on the subtopic itself: no refresher needed
           else if (up === undefined) ch = toExam(code, u, t);

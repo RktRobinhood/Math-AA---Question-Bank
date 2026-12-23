@@ -74,7 +74,7 @@ export default {
   "t4-gap-transition-diagram/complete-the-arrows/table": (q, T) => {
     const m = q.params.m, from = (i) => m[i].reduce((s, x) => s + x, 0);
     T.require([0, 1, 2].every((i) => from(i) === 10), "arrows out of each state add to one");
-    return { a: T.approx((10 - m[0][1] - m[0][2]) / 10, 1e-9), b: T.approx((10 - m[1][0] - m[1][1]) / 10, 1e-9), c: T.optionWhere(q, "c", (_, i, text) => parseMat(text).every((r, to) => r.every((x, f) => Math.abs(x - m[f][to] / 10) < 1e-9))) };
+    return { a: T.approx((10 - m[0][1] - m[0][2]) / 10, 1e-9), b: T.approx((10 - m[1][0] - m[1][1]) / 10, 1e-9), c: T.optionWhere(q, "c", (_, i, text) => parseMat(text.replace(/ p (?=[&\\])/g, ` ${m[0][0] / 10} `).replace(/ q (?=[&\\])/g, ` ${m[1][2] / 10} `)).every((r, to) => r.every((x, f) => Math.abs(x - m[f][to] / 10) < 1e-9))) };
   },
   "t5-gap-show-derivative/show-then-use/equation": (q, T) => {
     const { n, a, t } = q.params, f = (x) => x ** n * Math.exp(-a * x);

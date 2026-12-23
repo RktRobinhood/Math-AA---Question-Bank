@@ -50,7 +50,7 @@
       return { params: { n, f: s.f, p, q }, stem: `By De Moivre's theorem, $\\left(\\cos\\theta + ${I}\\sin\\theta\\right)^{${n}} = \\cos ${n}\\theta + ${I}\\sin ${n}\\theta$.`,
         parts: [
           P(`Expand the left-hand side with the binomial theorem. Find the coefficient of $${powC}$ in the ${s.real ? "real" : "imaginary"} part.`, 2, ans.int(raw[s.real ? 1 : 0][0]), `The ${s.real ? "even" : "odd"} powers of $${I}\\sin\\theta$ give the ${s.real ? "real" : "imaginary"} part.`, `It is $${expr(raw)}$.`),
-          P(`Hence $${fn} ${n}\\theta = ${shown}$, where the coefficients are integers. Find the value of $A$.`, 3, ans.int(s.co[0]), `Compare ${s.real ? "real" : "imaginary"} parts, then use $\\sin^{2}\\theta + \\cos^{2}\\theta = 1$ to leave only $${fn}\\theta$.`, `$${fn} ${n}\\theta = ${full}$, so $A = ${num(s.co[0])}$.`),
+          P(`Hence $${fn} ${n}\\theta = ${shown}$, where the coefficients are integers. Find the value of $A$.`, 3, ans.int(s.co[0]), `Compare ${s.real ? "real" : "imaginary"} parts, then use $\\sin^{2}\\theta + \\cos^{2}\\theta = 1$ to leave only $${fn}\\theta$.`, `$${fn} ${n}\\theta = ${raw.map(([c, ], i) => { const r = 2 * i + (s.real ? 0 : 1), cp = n - r, one = s.real ? `\\left(1 - \\cos^{2}\\theta\\right)` : `\\left(1 - \\sin^{2}\\theta\\right)`, e = (s.real ? r : cp) / 2, keep = s.real ? cp : r, kp = keep === 0 ? "" : `${fn}${keep === 1 ? "" : `^{${keep}}`}\\theta`; return `${i ? (c < 0 ? " - " : " + ") : c < 0 ? "-" : ""}${Math.abs(c) === 1 ? "" : Math.abs(c)}${kp}${e === 0 ? "" : one + (e === 1 ? "" : `^{${e}}`)}`; }).join("")}$`, `$${fn} ${n}\\theta = ${full}$, so $A = ${num(s.co[0])}$.`),
           P(`Given that $${fn}\\theta = ${frac(p, q)}$, find the exact value of $${fn} ${n}\\theta$.`, 2, ans.frac(top, q ** n), `Substitute into $${full}$.`, `$${fn} ${n}\\theta = ${frac(top, q ** n)}$`),
         ] };
     } });
@@ -75,10 +75,10 @@
             ans.choice(rng, cos ? O("ok", "$2\\cos m\\theta$") : O("ok", `$2${I}\\sin m\\theta$`), [cos ? O("other", `$2${I}\\sin m\\theta$`, "The imaginary parts cancel when the two terms are added.") : O("other", "$2\\cos m\\theta$", "The real parts cancel when one term is subtracted from the other."), O("power", cos ? "$2\\cos^{m}\\theta$" : `$2${I}\\sin^{m}\\theta$`, "Raising to a power multiplies the angle; it does not raise the trigonometric function to that power."), O("half", cos ? "$\\cos m\\theta$" : `$${I}\\sin m\\theta$`, "Both terms contribute the same amount.")]),
             `$z^{m} = \\cos m\\theta + ${I}\\sin m\\theta$ and $z^{-m} = \\cos m\\theta - ${I}\\sin m\\theta$.`),
           P(`By expanding $\\left(z ${cos ? "+" : "-"} z^{-1}\\right)^{${n}}$, ${cm === 0 ? `find the constant term when $${T2}\\${f}^{${n}}\\theta$ is written as a sum of cosines of multiple angles` : `find the coefficient of $${terms[at][1]}$ when $${T2}\\${f}^{${n}}\\theta$ is written as a sum of cosines of multiple angles`}.`, 3, ans.int(cc),
-            `$${cos ? "2\\cos\\theta" : `2${I}\\sin\\theta`} = z ${cos ? "+" : "-"} z^{-1}$. Expand with the binomial theorem and pair the terms $z^{m}$ and $z^{-m}$.`, `$${T2}\\${f}^{${n}}\\theta = ${expr(half)}$`),
+            `$${cos ? "2\\cos\\theta" : `2${I}\\sin\\theta`} = z ${cos ? "+" : "-"} z^{-1}$. The binomial expansion of the power is $${expr(Array.from({ length: n + 1 }, (_, r) => [(cos || r % 2 === 0 ? 1 : -1) * nCr(n, r), n === 2 * r ? "" : n - 2 * r === 1 ? "z" : `z^{${n - 2 * r}}`]))}$.`, `Pair the terms $z^{m}$ and $z^{-m}$.${cos ? "" : ` On the left, $${I}^{${n}} = ${n === 2 ? -1 : 1}$, so the power is $${n === 2 ? -T2 : T2}\\sin^{${n}}\\theta$.`}`, `$${T2}\\${f}^{${n}}\\theta = ${expr(half)}$`),
           P(`Hence find the exact value of $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}} ${k}\\${f}^{${n}}\\theta \\,\\mathrm{d}\\theta$.`, 3,
             odd ? ans.frac(N, D) : ans.exact((N / D) * Math.PI, piFrac(N, D)),
-            `Integrate $\\dfrac{${k}}{${T2}}\\left(${expr(half)}\\right)$ term by term.`, odd ? "At the upper limit, use the sine of odd multiples of a right angle; at the lower limit every sine is zero." : "Each sine term is zero at both limits, so only the constant term contributes.", `The value is $${odd ? frac(N, D) : piFrac(N, D)}$.`),
+            `Integrate $\\dfrac{${k}}{${T2}}\\left(${expr(half)}\\right)$ term by term: $\\dfrac{${k}}{${T2}}\\left[${terms.map(([c, , m], i) => { const w = Math.abs(c), sg = i ? (c < 0 ? " - " : " + ") : c < 0 ? "-" : "", tr = m === 0 ? coef(w, "\\theta") : `${w === m ? "" : frac(w, m)}\\sin ${m === 1 ? "" : m}\\theta`; return sg + tr; }).join("")}\\right]_{0}^{\\frac{\\pi}{2}}$`, odd ? "At the upper limit, use the sine of odd multiples of a right angle; at the lower limit every sine is zero." : "Each sine term is zero at both limits, so only the constant term contributes.", `The value is $${odd ? frac(N, D) : piFrac(N, D)}$.`),
         ] };
     } });
 
@@ -91,9 +91,9 @@
       const form = b === 0 ? `\\left(${base}^{n}x + n${base === String(a) ? "\\times " : ""}${base}^{n-1}\\right)${ex}` : `\\left(${base}^{n}(x + ${b}) + n${base === String(a) ? "\\times " : ""}${base}^{n-1}\\right)${ex}`;
       return { params: { a, b, n }, stem: `Let $f(x) = ${f}$, and let $f^{(n)}$ be the $n$th derivative of $f$.`,
         parts: [
-          P("Find $f'(0)$.", 2, ans.int(a * b + 1), `By the product rule, $f'(x) = ${ex} + ${paren(a)}${b === 0 ? "x" : `(x + ${b})`}${ex}$.`, `$f'(0) = 1${b === 0 ? "" : ` ${signed(a * b)} = ${num(a * b + 1)}`}$`),
-          P(`Prove by induction that $f^{(n)}(x) = ${form}$ for all $n \\in \\mathbb{Z}^{+}$.`, 4, ans.self(`Check $n = 1$ with $f'(x)$. Assume the result for $n = k$, differentiate it with the product rule, and collect terms to reach the same form with $n = k + 1$. Then state the conclusion.`),
-            `For $n = 1$ the formula gives $f'(x)$ as found above, so it is true.`, `Assume it is true for $n = k$. Differentiate: the $${ex}$ factor multiplies everything by $${a}$, and the $x$ term adds $${base}^{k}${ex}$.`, `The constant terms become $k${base === String(a) ? "\\times " : ""}${base}^{k} + ${base}^{k} = (k+1)${base === String(a) ? "\\times " : ""}${base}^{k}$, which is the formula with $n = k + 1$.`, "True for $n = 1$, and true for $n = k + 1$ whenever it is true for $n = k$, so it is true for all $n \\in \\mathbb{Z}^{+}$."),
+          P("Find $f'(0)$.", 1, ans.int(a * b + 1), `By the product rule, $f'(x) = ${ex} + ${paren(a)}${b === 0 ? "x" : `(x + ${b})`}${ex}$.`, `$f'(0) = 1${b === 0 ? "" : ` ${signed(a * b)} = ${num(a * b + 1)}`}$`),
+          P(`Prove by induction that $f^{(n)}(x) = ${form}$ for all $n \\in \\mathbb{Z}^{+}$.`, 5, ans.self(`Check $n = 1$ with $f'(x)$. Assume the result for $n = k$, differentiate it with the product rule, and collect terms to reach the same form with $n = k + 1$. Then state the conclusion.`),
+            `For $n = 1$ the formula gives $f'(x)$ as found above, so it is true.`, `Assume $f^{(k)}(x) = \\left(${base}^{k}${b === 0 ? "x" : `(x + ${b})`} + k${base === String(a) ? "\\times " : ""}${base}^{k-1}\\right)${ex}$. Differentiate with the product rule.`, `$f^{(k+1)}(x) = ${base}^{k}${ex} ${signed(a)}\\left(${base}^{k}${b === 0 ? "x" : `(x + ${b})`} + k${base === String(a) ? "\\times " : ""}${base}^{k-1}\\right)${ex}$`, `$= \\left(${base}^{k+1}${b === 0 ? "x" : `(x + ${b})`} + (k + 1)${base === String(a) ? "\\times " : ""}${base}^{k}\\right)${ex}$, which is the formula with $n = k + 1$.`, "True for $n = 1$, and true for $n = k + 1$ whenever it is true for $n = k$, so it is true for all $n \\in \\mathbb{Z}^{+}$."),
           P(`Find $f^{(${n})}(0)$.`, 1, ans.int(b * a ** n + n * a ** (n - 1)), `Put $x = 0$ and $n = ${n}$: $${b === 0 ? "" : `${b}${br(a)}^{${n}} + `}${n}${br(a)}^{${n - 1}} = ${num(b * a ** n + n * a ** (n - 1))}$.`),
         ] };
     } });
@@ -107,7 +107,7 @@
       return { params: { a, b, c }, stem: `Consider the inequality $${a}^{n} > ${rhs}$, for $n \\in \\mathbb{Z}^{+}$.`,
         parts: [
           P("Find the smallest positive integer $N$ for which the inequality is true.", 2, ans.int(N), "Compare the two sides for successive values of $n$.", `At $n = ${N - 1}$: $${num(a ** (N - 1))}$ and $${num(b * (N - 1) + c)}$, so it is false. At $n = ${N}$: $${num(a ** N)}$ and $${num(b * N + c)}$, so it is true.`),
-          P(`Prove by induction that the inequality is true for all $n \\ge ${N}$.`, 5, ans.self(`Base case $n = ${N}$. Assume $${a}^{k} > ${lin(b, c, "k")}$ for some $k \\ge ${N}$. Then $${a}^{k+1} > ${a}(${lin(b, c, "k")})$, and this is greater than $${lin(b, b + c, "k")}$. State the conclusion.`),
+          P(`Prove by induction that the inequality is true for all integers $n \\ge N$, for the value of $N$ found in the previous part.`, 5, ans.self(`Base case $n = ${N}$. Assume $${a}^{k} > ${lin(b, c, "k")}$ for some $k \\ge ${N}$. Then $${a}^{k+1} > ${a}(${lin(b, c, "k")})$, and this is greater than $${lin(b, b + c, "k")}$. State the conclusion.`),
             `The case $n = ${N}$ was checked above.`, `Assume $${a}^{k} > ${lin(b, c, "k")}$ for some $k \\ge ${N}$. Multiply by $${a}$: $${a}^{k+1} > ${lin(a * b, a * c, "k")}$.`, `$${lin(a * b, a * c, "k")} - \\left(${lin(b, b + c, "k")}\\right) = ${lin((a - 1) * b, a * c - b - c, "k")}$, which is positive for $k \\ge ${N}$.`, `So $${a}^{k+1} > ${b}(k + 1) + ${c}$: the result for $n = k$ gives the result for $n = k + 1$.`, `Since it is true for $n = ${N}$, it is true for all integers $n \\ge ${N}$.`),
         ] };
     } });
@@ -122,9 +122,9 @@
       const den = (n) => a * (a + n * d);
       return { params: { a, d }, stem: `Let $S_{n} = \\displaystyle\\sum_{r=1}^{n} \\dfrac{1}{${wrapT(gen)}${wrapT(next)}}$, for $n \\in \\mathbb{Z}^{+}$.`,
         parts: [
-          P("Find $S_{2}$ as a fraction.", 2, ans.frac(2, den(2)), `$S_{2} = \\dfrac{1}{${t(1)} \\times ${t(2)}} + \\dfrac{1}{${t(2)} \\times ${t(3)}} = ${frac(2, den(2))}$`),
-          P(`The values of $S_{1}$, $S_{2}$ and $S_{3}$ suggest that $S_{n} = \\dfrac{n}{pn + ${a * a}}$. Find the value of $p$.`, 2, ans.int(a * d), `$S_{1} = \\dfrac{1}{${t(1)} \\times ${t(2)}} = ${frac(1, t(1) * t(2))}$, so $p + ${a * a} = ${t(1) * t(2)}$ and $p = ${a * d}$.`, `Check: $S_{2} = \\dfrac{2}{2(${a * d}) + ${a * a}} = ${frac(2, den(2))}$.`),
-          P("Prove your conjecture by induction.", 3, ans.self(`Base case $n = 1$. Assume $S_{k} = \\dfrac{k}{${lin(a * d, a * a, "k")}}$, add the term with $r = k + 1$ and simplify to $\\dfrac{k + 1}{${lin(a * d, a * d + a * a, "k")}}$. State the conclusion.`),
+          P("Find $S_{2}$ as a fraction.", 1, ans.frac(2, den(2)), `$S_{2} = \\dfrac{1}{${t(1)} \\times ${t(2)}} + \\dfrac{1}{${t(2)} \\times ${t(3)}} = ${frac(2, den(2))}$`),
+          P(`The values of $S_{1}$, $S_{2}$ and $S_{3}$ suggest that $S_{n} = \\dfrac{n}{pn + ${a * a}}$. Find the value of $p$.`, 1, ans.int(a * d), `$S_{1} = \\dfrac{1}{${t(1)} \\times ${t(2)}} = ${frac(1, t(1) * t(2))}$, so $p + ${a * a} = ${t(1) * t(2)}$ and $p = ${a * d}$.`, `Check: $S_{2} = \\dfrac{2}{2(${a * d}) + ${a * a}} = ${frac(2, den(2))}$.`),
+          P("Prove your conjecture by induction.", 5, ans.self(`Base case $n = 1$. Assume $S_{k} = \\dfrac{k}{${lin(a * d, a * a, "k")}}$, add the term with $r = k + 1$ and simplify to $\\dfrac{k + 1}{${lin(a * d, a * d + a * a, "k")}}$. State the conclusion.`),
             "The formula is true for $n = 1$.", `Assume $S_{k} = \\dfrac{k}{${a === 1 ? "" : a}(${lin(d, a, "k")})}$. The next term is $\\dfrac{1}{(${lin(d, a, "k")})(${lin(d, a + d, "k")})}$.`, `$S_{k+1} = \\dfrac{k(${lin(d, a + d, "k")}) + ${a}}{${a === 1 ? "" : a}(${lin(d, a, "k")})(${lin(d, a + d, "k")})}$ and the numerator is $(k + 1)(${lin(d, a, "k")})$.`, `So $S_{k+1} = \\dfrac{k + 1}{${a === 1 ? "" : a}(${lin(d, a + d, "k")})}$, the formula with $n = k + 1$. By induction it is true for all $n \\in \\mathbb{Z}^{+}$.`),
         ] };
     } });
@@ -146,7 +146,7 @@
   reg({ type: "fn-gap-root-property", unknown: "roots-in-sequence", representation: "words", levels: [3], syllabus: ["2.12", "1.2"],
     skills: ["AHL2.12.root-property", "AHL2.12.sum-product-roots"], title: "A cubic whose roots form an arithmetic sequence",
     build({ rng }) {
-      const m = rng.nonzero(-5, 5), d = rng.int(1, 6);
+      let m, d; do { m = rng.nonzero(-5, 5); d = rng.int(1, 6); } while (d === Math.abs(m));
       const p = -3 * m, q = 3 * m * m - d * d, k = -m * (m * m - d * d);
       return { params: { p, q, m, d }, stem: `The roots of $${poly([1, p, q, 0])} + k = 0$ are three terms of an arithmetic sequence, $\\alpha - d$, $\\alpha$ and $\\alpha + d$, where $d > 0$.`,
         parts: [
@@ -163,7 +163,7 @@
         a = rng.int(1, 3); b = rng.nonzero(-6, 6); c = -rng.int(4, 14); d = rng.nonzero(-9, 9); f = (x) => ((a * x + b) * x + c) * x + d;
         const disc = Math.sqrt(4 * b * b - 12 * a * c); x1 = (-2 * b - disc) / (6 * a); x2 = (-2 * b + disc) / (6 * a); top = f(x1); low = f(x2);
         let l = x2, h = 40; for (let i = 0; i < 100; i++) { const x = (l + h) / 2; if (f(x) < 0) l = x; else h = x; } z = (l + h) / 2;
-      } while (low >= -0.5 || edge(top) || edge(low) || edge(z) || Math.abs(top - Math.round(top)) < 0.02 || Math.abs(low - Math.round(low)) < 0.02 || top - low > 150);
+      } while (low >= -0.5 || edge(top) || edge(low) || edge(z) || Math.abs(top - Math.round(top)) < 0.1 || Math.abs(low - Math.round(low)) < 0.1 || Math.max(top, -low) > 99);
       return { params: { a, b, c, d }, stem: `Consider the graph of $y = f(x)$, where $f(x) = ${poly([a, b, c, d])}$ and $x \\in \\mathbb{R}$.`,
         parts: [
           P("Find the greatest $x$-intercept of the graph.", 1, ans.sf(z), "Graph $f$ in a window that shows both turning points and find the zeros.", `The greatest is $x = ${sf(z)}$.`),
@@ -202,7 +202,7 @@
       return { params: { id: s.id, k, rhs }, stem: `Consider the expression $${s.left(u, v)}$, for $0 < x < \\dfrac{\\pi}{${2 * k}}$.`,
         parts: [
           P(`Show that $${s.left(u, v)} = ${s.right(u, v)}$.`, 3, ans.self(s.why(u, v).join(" ")), ...s.why(u, v)),
-          P(`Hence find the smallest solution of $${s.left(u, v)} = ${rhs}$ in this interval. Give your answer as an exact multiple of $\\pi$.`, 3, ans.exact((n / (d * k)) * Math.PI, piFrac(n, d * k)), `Solve $${s.right(u, v)} = ${rhs}$ with $0 < ${u} < \\dfrac{\\pi}{2}$.`, `The smallest solution has $${u} = ${piFrac(n, d)}$, ${k === 1 ? "which is the answer" : `so $x = ${piFrac(n, d * k)}$`}.`),
+          P(`Hence ${s.id === "tan-cot" ? "find the smallest solution of" : "solve"} $${s.left(u, v)} = ${rhs}$ in this interval. Give your answer as an exact multiple of $\\pi$.`, 3, ans.exact((n / (d * k)) * Math.PI, piFrac(n, d * k)), `Solve $${s.right(u, v)} = ${rhs}$ with $0 < ${u} < \\dfrac{\\pi}{2}$.`, `The ${s.id === "tan-cot" ? "smallest " : ""}solution has $${u} = ${piFrac(n, d)}$, ${k === 1 ? "which is the answer" : `so $x = ${piFrac(n, d * k)}$`}.`),
         ] };
     } });
 
@@ -262,7 +262,7 @@
       return { params: { mode, k }, stem: `Let $I_{n} = ${Iname}$, for $n = 0, 1, 2, \\dots$`,
         parts: [
           P(`Show that $${rec}$ for $n \\ge 1$.`, 3, ans.self(`${how} The bracket gives the first term, and the remaining integral is $I_{n-1}$.`), how, "Evaluate the bracket at both limits. It is zero at the lower limit because $n \\ge 1$."),
-          P(`$I_{2} = a${val} + b$, where $a$ and $b$ are integers. Find the value of $a$.`, 2, ans.int(two[0]), `$${zero}$. Use the formula twice.`, `$I_{2} = ${expr([[two[0], val], [two[1], ""]])}$, so $a = ${num(two[0])}$.`),
+          P(`$I_{2} = a${val} + b$, where $a$ and $b$ are integers. Find the value of $a$.`, 2, ans.int(two[0]), `$${zero}$`, `$I_{1} = ${mode === "decay" ? `I_{0} - ${coef(k, val)}` : `${coef(k, val)} - I_{0}`} = ${mode === "decay" ? expr([[1, ""], [-(k + 1), val]]) : expr([[k - 1, val], [1, ""]])}$`, `$I_{2} = ${mode === "decay" ? `2I_{1} - ${coef(k * k, val)}` : `${coef(k * k, val)} - 2I_{1}`}$`, `$I_{2} = ${expr([[two[0], val], [two[1], ""]])}$, so $a = ${num(two[0])}$.`),
           P(`Hence find the integer $m$ for which $I_{3} = m${val} ${signed(three[1])}$.`, 2, ans.int(three[0]), `$I_{3} = ${mode === "decay" ? `3I_{2} - ${k ** 3 === 1 ? "" : k ** 3}${val}` : `${k ** 3 === 1 ? "" : k ** 3}${val} - 3I_{2}`}$`, `$= ${expr([[three[0], val], [three[1], ""]])}$, so $m = ${num(three[0])}$.`),
         ] };
     } });

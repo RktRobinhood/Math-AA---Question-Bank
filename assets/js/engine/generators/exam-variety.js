@@ -16,10 +16,10 @@
 
   // ======== AA HL ========
   HL("t5-more-limit-product", "rewrite-as-quotient", ["5.13"], ["AHL5.13.lhopital", "AHL5.13.indeterminate-form-condition"], "Turn a product into a quotient before using l'Hôpital's rule", ({ rng }) => {
-    const a = rng.int(2, 9), b = rng.int(2, 9), c = rng.int(1, 4);
-    return { params: { a, b, c }, stem: `Let $g(x) = ${b}x\\ln\\left(1 + \\dfrac{${a}}{x}\\right)$ for $x > 0$.`, parts: [
+    const a = rng.int(2, 9), b = rng.int(2, 9), c = rng.int(1, 4), m = rng.int(2, 3);
+    return { params: { a, b, c, m }, stem: `Let $g(x) = ${b}x\\ln\\left(1 + \\dfrac{${a}}{x}\\right)$ for $x > 0$.`, parts: [
       P(`By writing $x = \\dfrac{1}{u}$, use l'Hôpital's rule to find $${LIM("\\infty")}g(x)$.`, 4, ans.int(a * b), `As $x \\to \\infty$, $u \\to 0$ and $g(x) = \\dfrac{${b}\\ln\\left(1 + ${a}u\\right)}{u}$.`, `At $u = 0$ the numerator and the denominator are both zero, so the rule applies.`, `$\\displaystyle\\lim_{u \\to 0} \\dfrac{${b} \\times ${a}}{1 + ${a}u} = ${b} \\times ${a}$`, `$= ${a * b}$`),
-      P(`Hence $${LIM("\\infty")}\\left(1 + \\dfrac{${a}}{x}\\right)^{${b}x + ${c}} = ${EX}^{k}$. Find the value of $k$.`, 2, ans.int(a * b), `The logarithm of the expression is $g(x) + ${c === 1 ? "" : c}\\ln\\left(1 + \\dfrac{${a}}{x}\\right)$.`, `The second term tends to $0$, so $k = ${a * b}$.`),
+      P(`Hence $${LIM("\\infty")}\\left(1 + \\dfrac{${a}}{x}\\right)^{${m * b}x + ${c}} = ${EX}^{k}$. Find the value of $k$.`, 2, ans.int(m * a * b), `The logarithm of the expression is $${m}g(x) + ${c === 1 ? "" : c}\\ln\\left(1 + \\dfrac{${a}}{x}\\right)$.`, `The second term tends to $0$, so $k = ${m} \\times ${a * b} = ${m * a * b}$.`),
     ] };
   });
   HL("t5-more-limit-away-from-zero", "limit-at-a-point", ["5.13"], ["AHL5.13.lhopital", "AHL5.13.indeterminate-form-condition"], "Use l'Hôpital's rule at a point other than zero", ({ rng }) => {
@@ -48,7 +48,8 @@
   HL("t5-more-inverse-tan-limit", "upper-limit-of-integral", ["5.15"], ["AHL5.15.standard-integrals", "AHL5.15.inverse-trig-derivatives"], "Find the limit of an integral that gives an inverse tangent", ({ rng }) => {
     const a = rng.int(2, 9), [d, v, tex] = rng.pick([[3, Math.sqrt(3), surd(3, a)], [4, 1, num(a)], [6, 1 / Math.sqrt(3), a % 3 ? `\\dfrac{${surd(3, a)}}{3}` : surd(3, a / 3)]]), m = rng.int(1, 5) ;
     return { params: { a, d, m }, stem: `It is given that $\\displaystyle\\int_{0}^{k} \\dfrac{${m * a}}{x^{2} + ${a * a}}\\,\\mathrm{d}x = ${piFrac(m, d)}$, where $0 < k < ${2 * a}$.`, parts: [
-      P(`Write the integral in the form $m\\arctan\\left(\\dfrac{k}{n}\\right)$, where $n > 0$. Find the value of $m + n$.`, 3, ans.int(m + a), `$\\displaystyle\\int \\dfrac{1}{x^{2} + ${a * a}}\\,\\mathrm{d}x = \\dfrac{1}{${a}}\\arctan\\left(\\dfrac{x}{${a}}\\right) + C$`, `The integral is $${m === 1 ? "" : m}\\arctan\\left(\\dfrac{k}{${a}}\\right)$, so $m = ${m}$ and $n = ${a}$.`, `$m + n = ${m + a}$`),
+      P(`The value of the integral can be written as $m\\arctan\\left(\\dfrac{k}{n}\\right)$, where $n > 0$. Find the value of $n$.`, 2, ans.int(a), `$\\displaystyle\\int \\dfrac{1}{x^{2} + ${a * a}}\\,\\mathrm{d}x = \\dfrac{1}{${a}}\\arctan\\left(\\dfrac{x}{${a}}\\right) + C$`, `The integral is $${m === 1 ? "" : m}\\arctan\\left(\\dfrac{k}{${a}}\\right)$, so $n = ${a}$.`),
+      P(`Write down the value of $m$.`, 1, ans.int(m), `From the same expression, $m = ${m}$.`),
       P(`Find the exact value of $k$.`, 3, ans.exact(a * v, tex), `$\\arctan\\left(\\dfrac{k}{${a}}\\right) = ${piFrac(1, d)}$`, `$k = ${a}\\tan ${piFrac(1, d)}$`, `$k = ${tex}$`),
     ] };
   });
@@ -99,7 +100,7 @@
     const { A, B, p, q, r } = until(() => { const p = rng.int(1, 5), q = rng.int(p + 1, 7), A = rng.pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]), B = rng.pick([-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]), r = -(A * q + B * p) / (A + B); return A + B && Number.isInteger(r) && r && r !== -p && r !== -q && Math.abs(r) < 13 && { A, B, p, q, r }; });
     const f0 = A * q + B * p;
     return { params: { p, q, r, f0 }, stem: `Let $f(x) = \\dfrac{A}{x + ${p}} + \\dfrac{B}{x + ${q}}$, where $A$ and $B$ are constants. The graph of $f$ passes through $\\left(0,\\, ${frac(f0, p * q)}\\right)$ and $(${num(r)},\\, 0)$.`, parts: [
-      P(`Find the value of $A$.`, 4, ans.int(A), `As one fraction the numerator is $A(x + ${q}) + B(x + ${p})$.`, `At $x = 0$: $${q}A + ${p === 1 ? "" : p}B = ${num(f0)}$`, `At $x = ${num(r)}$: $${expr([[r + q, "A"], [r + p, "B"]])} = 0$`, `Solving the two equations gives $A = ${num(A)}$.`),
+      P(`Find the value of $A$.`, 4, ans.int(A), `As one fraction the numerator is $A(x + ${q}) + B(x + ${p})$.`, `At $x = 0$: $${q}A + ${p === 1 ? "" : p}B = ${num(f0)}$`, `At $x = ${num(r)}$: $${expr([[r + q, "A"], [r + p, "B"]])} = 0$`, `Eliminate $B$: multiply the first equation by $${num(r + p)}$ and subtract $${p}$ times the second, which gives $${coef(r * (q - p), "A")} = ${num(f0 * (r + p))}$.`, `$A = ${num(A)}$`),
       P(`Find the value of $B$.`, 1, ans.int(B), `Substitute into the first equation: $B = ${num(B)}$`),
       P(`The numerator of $f(x)$, written as a single fraction over $(x + ${p})(x + ${q})$, is $ax + b$. Find the value of $a$.`, 1, ans.int(A + B), `$a = A + B = ${num(A + B)}$`),
     ] };
@@ -158,7 +159,7 @@
     const { x, y } = until(() => { const x = rng.int(1, 7), y = rng.pick([-7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7]); return x * x !== y * y && { x, y }; }), a = x * x - y * y, b = 2 * x * y;
     return { params: { a, b }, stem: `Let $w = ${num(a)} ${b < 0 ? "-" : "+"} ${Math.abs(b)}${I}$. The complex number $z = x + ${I}y$ satisfies $z^{2} = w$, where $x, y \\in \\mathbb{R}$ and $x > 0$.`, parts: [
       P(`Find the value of $xy$.`, 2, ans.int(x * y), `$z^{2} = x^{2} - y^{2} + 2xy${I}$`, `Compare the imaginary parts: $2xy = ${num(b)}$, so $xy = ${num(x * y)}$.`),
-      P(`Find the value of $x$.`, 3, ans.int(x), `Compare the real parts: $x^{2} - y^{2} = ${num(a)}$`, `Substitute $y = \\dfrac{${num(x * y)}}{x}$ and multiply by $x^{2}$: $${expr([[1, "x^{4}"], [-a, "x^{2}"], [-x * x * y * y, ""]])} = 0$`, `$x^{2} = ${x * x}$, since $x^{2}$ cannot be negative, so $x = ${x}$.`),
+      P(`Find the value of $x$.`, 3, ans.int(x), `Compare the real parts: $x^{2} - y^{2} = ${num(a)}$`, `Substitute $y = \\dfrac{${num(x * y)}}{x}$ and multiply by $x^{2}$: $${expr([[1, "x^{4}"], [-a, "x^{2}"], [-x * x * y * y, ""]])} = 0$`, `$(x^{2} - ${x * x})(x^{2} + ${y * y}) = 0$`, `$x^{2}$ cannot be negative, so $x^{2} = ${x * x}$ and $x = ${x}$.`),
       P(`Write down the value of $y$.`, 1, ans.int(y), `$y = ${num(x * y)} \\div ${x} = ${num(y)}$`),
     ] };
   });
@@ -238,7 +239,7 @@
     ] };
   });
   AIH4("t3-more-ai-line-reaches-ground", "where-the-line-reaches-ground", ["3.11"], ["AI-AHL3.11.line-equation", "AI-AHL3.11.point-on-line"], "Find where a straight path through two points reaches the ground", ({ rng }) => {
-    const t = rng.int(3, 8), dz = -rng.int(1, 5), z0 = -t * dz, dx = rng.int(1, 7), dy = rng.pick([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6]), x0 = rng.int(-9, 9), y0 = rng.int(-9, 9), p = [x0, y0, z0], q = [x0 + dx, y0 + dy, z0 + dz], X = x0 + t * dx, Y = y0 + t * dy, L = t * Math.hypot(dx, dy, dz);
+    const t = rng.int(3, 8), dz = -rng.int(1, 2), z0 = -t * dz, dx = rng.int(3, 9), dy = rng.pick([-8, -7, -6, -5, -4, -3, 3, 4, 5, 6, 7, 8]), x0 = rng.int(-9, 9), y0 = rng.int(-9, 9), p = [x0, y0, z0], q = [x0 + dx, y0 + dy, z0 + dz], X = x0 + t * dx, Y = y0 + t * dy, L = t * Math.hypot(dx, dy, dz);
     return { params: { p, q }, stem: `A straight zip wire passes through the points $\\mathrm{A}(${p.map(num).join(",\\, ")})$ and $\\mathrm{B}(${q.map(num).join(",\\, ")})$, where distances are in metres and the ground is the plane $z = 0$. The wire has equation $${V("r")} = \\overrightarrow{\\mathrm{OA}} + \\lambda\\overrightarrow{\\mathrm{AB}}$ and reaches the ground at $\\mathrm{G}$.`, parts: [
       P(`Find the value of $\\lambda$ at $\\mathrm{G}$.`, 3, ans.int(t), `$\\overrightarrow{\\mathrm{AB}} = ${col(dx, dy, dz)}$`, `The $z$-coordinate is zero: $${expr([[z0, ""], [dz, "\\lambda"]])} = 0$`, `$\\lambda = ${t}$`),
       P(`Find the $x$-coordinate of $\\mathrm{G}$.`, 1, ans.int(X), `$${num(x0)} + ${t} \\times ${dx} = ${num(X)}$`),
@@ -246,31 +247,31 @@
     ] };
   });
   AIH("t4-more-ai-sum-or-multiple", "sum-against-multiple", ["4.14"], ["AI-AHL4.14.linear-combination", "AI-AHL4.14.linear-transformation"], "Tell the sum of several items from a multiple of one item", ({ rng }) => {
-    const mu = rng.int(20, 90), s = rng.int(2, 6), n = rng.int(3, 9), c = rng.int(5, 30);
-    return { params: { mu, s, n, c }, stem: `The mass of an apple has mean $${mu}\\text{ g}$ and standard deviation $${s}\\text{ g}$. The masses of different apples are independent. A bag of mass $${c}\\text{ g}$ holds $${n}$ apples, and $T$ is the total mass in grams of the bag and its apples.`, parts: [
+    const mu = rng.int(120, 200), s = rng.int(5, 15), n = rng.int(3, 9), c = rng.int(5, 30);
+    return { params: { mu, s, n, c }, stem: `The mass of an apple has mean $${mu}\\text{ g}$ and standard deviation $${s}\\text{ g}$. The masses of different apples are independent of each other. A bag of mass $${c}\\text{ g}$ holds $${n}$ apples, and $T$ is the total mass in grams of the bag and its apples.`, parts: [
       P(`Find $\\mathrm{E}(T)$.`, 1, ans.int(n * mu + c), `$${n} \\times ${mu} + ${c} = ${num(n * mu + c)}$`),
       P(`Find $\\mathrm{Var}(T)$.`, 2, ans.int(n * s * s), `The variances of the $${n}$ independent masses add, and the constant $${c}$ adds nothing.`, `$${n} \\times ${s}^{2} = ${num(n * s * s)}$`),
-      P(`A scale shows $Y$, which is $${n}$ times the mass in grams of one apple. Find $\\mathrm{Var}(Y)$.`, 2, ans.int(n * n * s * s), `Multiplying one variable by $${n}$ multiplies its variance by $${n}^{2}$.`, `$${n * n} \\times ${s * s} = ${num(n * n * s * s)}$`),
+      P(`Let $Y = ${n}X$, where $X$ is the mass in grams of one apple. Find $\\mathrm{Var}(Y)$.`, 2, ans.int(n * n * s * s), `Multiplying one variable by $${n}$ multiplies its variance by $${n}^{2}$.`, `$${n * n} \\times ${s * s} = ${num(n * n * s * s)}$`),
     ] };
   });
   AIH4("t4-more-ai-pooled-mean", "combine-two-samples", ["4.14"], ["AI-AHL4.14.unbiased-mean", "AI-AHL4.14.unbiased-variance"], "Combine two samples and estimate the population mean and variance", ({ rng }) => {
     const n = rng.int(5, 12), m = rng.int(5, 12), a = rng.int(20, 50), b = a + rng.pick([-4, -3, -2, 2, 3, 4]), v = rng.int(2, 9), w = rng.int(2, 9), N = n + m, sx = n * a + m * b, sq = n * (v + a * a) + m * (w + b * b), mean = sx / N, un = (sq - N * mean * mean) / (N - 1);
     return { params: { n, m, a, b, v, w }, stem: `Two samples are taken from the same population. The first has size $${n}$, mean $${a}$ and variance $${v}$. The second has size $${m}$, mean $${b}$ and variance $${w}$. Each variance was found by dividing by the sample size. The two samples are put together.`, parts: [
       P(`Find an unbiased estimate of the population mean from the combined sample.`, 2, ans.sf(mean), `$\\dfrac{${n} \\times ${a} + ${m} \\times ${b}}{${N}} = \\dfrac{${sx}}{${N}}$`, `$= ${sf(mean, 3)}$`),
-      P(`Find the sum of the squares of all the values in the combined sample.`, 2, ans.int(sq), `For each sample, the sum of squares is the size times the variance plus the square of the mean.`, `$${n}(${v} + ${a}^{2}) + ${m}(${w} + ${b}^{2}) = ${num(sq)}$`),
+      P(`Find the sum of the squares of all the values in the combined sample.`, 2, ans.int(sq), `For each sample of size $n$, $\\sum x^{2} = n\\left(\\sigma^{2} + \\bar{x}^{2}\\right)$.`, `$${n}(${v} + ${a}^{2}) + ${m}(${w} + ${b}^{2}) = ${num(sq)}$`),
       P(`Find an unbiased estimate of the population variance from the combined sample.`, 2, ans.sf(un), `$s_{n-1}^{2} = \\dfrac{1}{${N - 1}}\\left(${num(sq)} - \\dfrac{${sx}^{2}}{${N}}\\right)$`, `$= ${sf(un, 3)}$`),
     ] };
   });
   AIS("t5-more-ai-profit-from-derivative", "greatest-value-from-derivative", ["5.6", "5.5"], ["AI-SL5.6.solve-gradient-zero", "AI-SL5.6.classify-from-derivative"], "Go from a rate of change to the greatest value of a model", ({ rng }) => {
-    const p = rng.int(1, 3), q = p + 2 * rng.int(1, 4), c = rng.int(2, 30), b = 3 * (p + q) / 2, F = (x) => -(x ** 3) + b * x * x - 3 * p * q * x + c;
-    return { params: { p, q, c }, stem: `The profit $P$, in thousands of euros, from selling $x$ thousand items satisfies $\\dfrac{\\mathrm{d}P}{\\mathrm{d}x} = ${poly([-3, 3 * (p + q), -3 * p * q])}$ for $x \\ge 0$. When $x = 0$, $P = ${c}$.`, parts: [
+    const [p, q] = rng.pick([[1, 5], [1, 7], [1, 9], [1, 11], [2, 8], [2, 10], [2, 12], [3, 11], [3, 13]]), c = -rng.int(2, 24), b = 3 * (p + q) / 2, F = (x) => -(x ** 3) + b * x * x - 3 * p * q * x + c;
+    return { params: { p, q, c }, stem: `The profit $P$, in thousands of euros, from selling $x$ thousand items satisfies $\\dfrac{\\mathrm{d}P}{\\mathrm{d}x} = ${poly([-3, 3 * (p + q), -3 * p * q])}$ for $x \\ge 0$. When $x = 0$, $P = ${num(c)}$ because of fixed costs.`, parts: [
       P(`Find the value of $x$ at which $P$ has a local maximum.`, 3, ans.int(q), `$${poly([-3, 3 * (p + q), -3 * p * q])} = 0$ gives $x = ${p}$ or $x = ${q}$.`, `The derivative is positive between $${p}$ and $${q}$ and negative after $${q}$.`, `The local maximum is at $x = ${q}$.`),
-      P(`Find the value of $P$ at this local maximum.`, 3, ans.int(F(q)), `Integrate: $P = ${poly([-1, b, -3 * p * q, c])}$`, `The constant is $${c}$ because $P = ${c}$ when $x = 0$.`, `At $x = ${q}$, $P = ${num(F(q))}$.`),
+      P(`Find the value of $P$ at this local maximum.`, 3, ans.int(F(q)), `Integrate: $P = ${poly([-1, b, -3 * p * q, c])}$`, `The constant is $${num(c)}$ because $P = ${num(c)}$ when $x = 0$.`, `At $x = ${q}$, $P = ${num(F(q))}$.`),
     ] };
   });
   AIS("t5-more-ai-fit-minimum", "coefficients-from-minimum", ["5.6"], ["AI-SL5.6.conditions-for-unknowns", "AI-SL5.6.turning-point"], "Fit a cost model to a known minimum point", ({ rng }) => {
     const a = rng.int(1, 9), m = rng.int(2, 9), b = a * m * m, x = until(() => { const x = rng.int(1, 12); return x !== m && b % x === 0 && x; });
-    return { params: { m, v: 2 * a * m, x }, stem: `The daily cost $C$, in hundreds of euros, of running a machine at speed $x$ is modelled by $C = ax + \\dfrac{b}{x}$ for $x > 0$, where $a$ and $b$ are constants. The graph of $C$ has its minimum point at $(${m},\\, ${2 * a * m})$.`, parts: [
+    return { params: { m, v: 2 * a * m, x }, stem: `The daily cost $C$, in hundreds of euros, of running a machine at a speed of $x$ metres per second is modelled by $C = ax + \\dfrac{b}{x}$ for $x > 0$, where $a$ and $b$ are constants. The graph of $C$ has its minimum point at $(${m},\\, ${2 * a * m})$.`, parts: [
       P(`Find the value of $a$.`, 4, ans.int(a), `$\\dfrac{\\mathrm{d}C}{\\mathrm{d}x} = a - \\dfrac{b}{x^{2}}$ is zero at $x = ${m}$, so $b = ${m * m}a$.`, `The point is on the graph: $${m}a + \\dfrac{b}{${m}} = ${2 * a * m}$`, `$${m}a + ${m}a = ${2 * a * m}$`, `$a = ${a}$`),
       P(`Find the value of $b$.`, 1, ans.int(b), `$b = ${m * m} \\times ${a} = ${b}$`),
       P(`Find the value of $C$ when $x = ${x}$.`, 1, ans.int(a * x + b / x), `$${a} \\times ${x} + ${b} \\div ${x} = ${a * x + b / x}$`),
