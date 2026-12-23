@@ -25,12 +25,14 @@
 
   const E = window.QBEngine;
   const TYPES = window.QB_TYPES;
+  const LOAD = window.QB_PRACTICE_LOAD;
   const CALC = window.QBPracticeCalculator;
   const FORMULAS = window.QBPracticeFormulas;
   const app = document.getElementById('app');
-  if (!E || !TYPES) { app.textContent = 'Practice could not load. Run node scripts/build.mjs.'; return; }
+  if (!E || !TYPES || !LOAD) { app.textContent = 'Practice could not load. Run node scripts/build.mjs.'; return; }
   const practiceContent = document.createElement('div');
   practiceContent.className = 'practice-content';
+  practiceContent.append(loadingNote());
   app.replaceChildren(practiceContent);
   const formulaPanel = FORMULAS?.mount(app, mx);
 
@@ -409,8 +411,8 @@
         if (filterButton.textContent !== name) filterButton.textContent = name;
         if (start) {
           const n = state.scope.size;
-          start.disabled = !n;
-          start.textContent = n === 1 ? 'Start practice on 1 subtopic' : n ? `Start mixed practice on ${n} subtopics` : 'Start practice';
+          start.textContent = n === 1 ? 'Start practice on 1 subtopic' : n ? `Start mixed practice on ${n} subtopics` : 'Choose topics';
+          start.previousElementSibling.textContent = n ? 'You get questions at your level, with worked solutions. You can change the topics at any time.' : 'First choose one or more topics. You then get questions at your level, with worked solutions.';
         }
         updateRepeatChoices();
       };
@@ -946,8 +948,8 @@
       h('p', { class: 'muted', text: 'Return to the explainer, or open full Practice to choose another topic.' }))];
     if (!activeItem()) return [h('section', { class: 'block qcard practice-empty practice-welcome' },
       h('h2', { text: 'What are you practising?' }),
-      h('p', { class: 'muted', text: 'Choose a subtopic or question type to begin.' }),
-      h('button', { class: 'btn practice-start', type: 'button', text: 'Start practice', onclick: nextQuestion }))];
+      h('p', { class: 'muted', text: '' }),
+      h('button', { class: 'btn practice-start', type: 'button', text: 'Choose topics', onclick: () => (state.scope.size ? nextQuestion() : openFilters()) }))];
     return [state.item.kind === 'real' ? realView() : generatedView()];
   }
 
@@ -1115,11 +1117,36 @@
   }
 
   // ── start ────────────────────────────────────────────────────────────────
-  useCourse(window.QB_COURSE ? window.QB_COURSE.get() : params.get('course') || HOME, params);
-  if (!explainerPane) setLuckyEnabled = window.QBLucky?.register({ pick: pickLucky });
-  window.QB_PRACTICE = { state, get learner() { return C.learner; }, get course() { return C.id; } };   // for tests and debugging
+  // A course's generators arrive after the page (practice-load.js). wanted: the last course asked for.
+  let wanted = null;
+  function loadingNote() { const n = document.createElement('div'); n.className = 'loading'; n.setAttribute('role', 'status'); n.textContent = 'Loading practice…'; return n; }
+  function withCourse(id, then) {
+    wanted = id;
+    if (LOAD.ready(id)) return then();
+    closeFilters(false);
+    practiceContent.replaceChildren(loadingNote());
+    LOAD.load(id).then(() => { if (wanted === id) then(); }, () => {
+      if (wanted !== id) return;
+      practiceContent.replaceChildren(h('main', { class: 'prac' }, h('section', { class: 'block qcard practice-empty practice-welcome', role: 'alert' },
+        h('h2', { text: 'Practice could not load' }),
+        h('p', { class: 'muted', text: 'Check your internet connection, then try again. Your progress is safe.' }),
+        h('button', { class: 'btn', type: 'button', text: 'Try again', onclick: () => withCourse(id, then) }))));
+    });
+  }
+  let started = false;
+  function openCourse(id) {
+    if (started && id !== C.id) { useCourse(id, null); saveScope(); }
+    if (!started) {
+      started = true;
+      useCourse(id, params);
+      if (!explainerPane) setLuckyEnabled = window.QBLucky?.register({ pick: pickLucky });
+      window.QB_PRACTICE = { state, get learner() { return C.learner; }, get course() { return C.id; } };   // for tests and debugging
+      mobileFilters.addEventListener('change', () => closeFilters(false));
+    }
+    render();
+  }
   // The course switch in the top bar: the same page, the other course's scope and progress.
-  if (window.QB_COURSE && !explainerPane) window.QB_COURSE.onChange(id => { if (id === C.id) return; useCourse(id, null); saveScope(); render(); });
-  mobileFilters.addEventListener('change', () => closeFilters(false));
-  render();
+  if (window.QB_COURSE && !explainerPane) window.QB_COURSE.onChange(id => { if (id !== wanted) withCourse(id, () => openCourse(id)); });
+  const firstCourse = validCourse(window.QB_COURSE ? window.QB_COURSE.get() : params.get('course') || HOME);
+  withCourse(firstCourse, () => openCourse(firstCourse));
 })();

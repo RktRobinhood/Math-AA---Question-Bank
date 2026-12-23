@@ -1930,6 +1930,58 @@ test("calculator wording follows the course's papers", () => {
     assert(new Set(one.items.map((x) => x.question.generator)).size === big[1], `${big[1]} questions on ${big[0]} used ${new Set(one.items.map((x) => x.question.generator)).size} generators of ${big[1]}`);
   });
 
+  // The page downloads one course at a time (practice-load.js and practice-bundle/). Run the scripts of
+  // practice.html as a browser would, and compare with an engine that has every generator file.
+  const same = "the Practice page's downloads: each course gets the same questions, worksheets and sessions as the full engine";
+  try {
+    const html = fs.readFileSync(path.join(ROOT, "practice.html"), "utf8");
+    const read = (src) => fs.readFileSync(path.join(ROOT, src.replace(/\?.*/, "")), "utf8");
+    const scripts = [...html.matchAll(/<script src="(?:\.\/)?(assets\/js\/(?:practice-load|practice-bundle\/|engine\/)[^"]*)"([^>]*)>/g)];
+    assert(!/engine\/generators\//.test(html), "practice.html still loads the generator files one by one");
+    const box = () => { const b = { setTimeout }; b.window = b.globalThis = b; return vm.createContext(b); };
+    const full = box();
+    vm.runInContext("window.QB_TYPES = " + JSON.stringify(QB) + ";", full);
+    for (const f of [...ENGINE_FILES, ...generatorFiles().sort().map((g) => "generators/" + g)]) vm.runInContext(fs.readFileSync(path.join(ROOT, ENGINE_DIR, f), "utf8"), full, { filename: f });
+    const probe = (box, course) => vm.runInContext(`(function (course) {
+      var E = QBEngine, L = E.learner, codes = QB_TYPES.statements[course].map(function (s) { return s.code; }), out = [];
+      out.push(E.generators({ course: course }).map(function (g) { return [g.id, g.title, g.levels, g.syllabus, g.skills]; }));
+      [1, 2, 3].forEach(function (seed) {
+        out.push(E.worksheet({ course: course, scope: codes.filter(function (c, i) { return i % 7 === seed; }), count: 15, levels: { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 }, seed: seed, real: L.realIndex(QB_TYPES, course) }).items.map(function (x) { return x.question ? [x.question.generator, E.signature(x.question)] : x.questionId; }));
+      });
+      codes.forEach(function (code, i) {
+        var t = 1800000000000, lr = L.createLearner({ course: course, catalogue: QB_TYPES, backend: L.memoryBackend(), seedNonce: "same", now: function () { return (t += 60000); } });
+        out.push(lr.typesOf(code, true), lr.prerequisites(code));
+        for (var k = 0; k < 12; k++) {
+          var it = lr.next([code]);
+          out.push(it.kind === "generated" ? [it.question.generator, it.reason, it.message || "", E.signature(it.question)] : [it.kind, it.questionId]);
+          if (it.kind === "none") break;
+          lr.record(it, { correct: i % 3 === 0 || (i % 3 === 1 && k % 2 === 0) });
+        }
+      });
+      return JSON.stringify(out);
+    })(${JSON.stringify(course)})`, box);
+    const courses = Object.keys(QB.statements);
+    // a fresh page for each course, then one page that opens all four, the last course first
+    const visits = [...courses.map((c) => [c]), courses.slice().reverse()];
+    for (const visit of visits) {
+      const page = box(), asked = [];
+      page.QB_COURSE = { get: () => visit[0] };
+      page.document = {
+        currentScript: { getAttribute: (name) => (scripts.find((x) => x[1].includes("practice-load"))[2].match(new RegExp(name + '="([^"]*)"')) || [])[1] || null },
+        createElement: () => ({ remove() {} }),
+        head: { append(s) { asked.push(s.src); setTimeout(() => { vm.runInContext(read(s.src), page, { filename: s.src }); s.onload(); }, asked.length % 3); } },
+      };
+      for (const [, src] of scripts) vm.runInContext(read(src), page, { filename: src });
+      for (const course of visit) {
+        await page.QB_PRACTICE_LOAD.load(course);
+        assert(probe(page, course) === probe(full, course), `${course} differs from the full engine${visit.length > 1 ? " after switching course" : ""}`);
+      }
+      assert(new Set(asked).size === asked.length, "a file was downloaded twice");
+      if (visit.length === 1) assert(page.QBEngine.registry.length < full.QBEngine.registry.length, `${visit[0]} downloads every generator`);
+    }
+    tests.push([same, null]);
+  } catch (e) { tests.push([same, e.stack || String(e)]); }
+
   let failedTests = 0;
   for (const [name, err] of tests) { if (err) failedTests++; console.log(`${err ? "FAIL" : "ok  "} ${name}${err ? "\n       " + err : ""}`); }
   console.log(`Engine tests: ${tests.length - failedTests} passed, ${failedTests} failed`);

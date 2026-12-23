@@ -15,15 +15,17 @@ The engine is plain JavaScript with no DOM access, no `Math.random()` and no net
 <!-- ... then every other file in generators/ (topic2.js ... topic5.js and any file added beside them) -->
 ```
 
-`engine.js` first, `graph.js` before any generator file, then **every file in `generators/`**, in any order. The build, the checks and `practice.html` pick up every `.js` file of that folder by themselves; a new file needs no entry anywhere. `question-types.js` gives the engine each course's syllabus (see Courses) and the learner its prerequisites, titles and real-question lists. `assets/js/data.js` is not needed.
+`engine.js` first, `graph.js` before any generator file, then **every file in `generators/`**, in any order. The build, the checks and the bundles for `practice.html` pick up every `.js` file of that folder by themselves; a new file needs no entry anywhere. `question-types.js` gives the engine each course's syllabus (see Courses) and the learner its prerequisites, titles and real-question lists. `assets/js/data.js` is not needed.
 
 | File | Holds |
 |---|---|
 | `data/question-types/*.json` | Catalogue fragments: more question types (and subtopic prerequisites), merged into the catalogue at build time. New content goes here, one file per batch, so nobody edits the big file. See its README and "Writing generators for AA HL, AI SL and AI HL content". |
 | `data/question-types.json` | The catalogue: question types, their syllabus codes, skills, levels, unknowns, representations, constraints, misconceptions, bank part IDs, and the subtopic prerequisites. Seeded from wasteland-academy; type IDs and skill IDs are identical to it. Maintained here. |
 | `assets/js/question-types.js` | Generated. What a page needs from the catalogue, plus the real past-paper questions per course and subtopic. |
+| `assets/js/practice-bundle/` | Generated, and what the Practice page downloads: the generator files joined by the courses that use them (`all`, `aa`, `ai`, `hl` and one per course), and `catalogue.js`, a short form of `question-types.js`. Edit `engine/generators/`, never these. |
+| `assets/js/practice-load.js` | Downloads the bundles of the course being practised and registers them in the usual file order, so a worksheet link gives the same sheet whichever course was opened first. |
 | `docs/practice-coverage.md` | Generated. One row per subtopic, with the number of question types and of ways of asking, and the thinnest subtopics of each course. |
-| `scripts/lib/practice-build.mjs` | Validation and the two generated files. Called by `scripts/build.mjs`; `node scripts/build-practice.mjs` regenerates just these two files. |
+| `scripts/lib/practice-build.mjs` | Validation and the generated files. Called by `scripts/build.mjs`; `node scripts/build-practice.mjs` regenerates just these files. |
 | `scripts/check-engine.mjs` | Every automated check. The independent answer verifiers are in `scripts/engine-checks/`: every `.mjs` file there except `tools.mjs` is loaded (`topicN.mjs` and any file added beside them). |
 | `scripts/sample-engine.mjs` | Prints sample questions: `node scripts/sample-engine.mjs fn-composite --seed 3`. |
 

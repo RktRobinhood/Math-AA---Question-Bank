@@ -2,6 +2,7 @@
 // Regenerates only the practice engine's generated files, without rebuilding the whole site:
 //   assets/js/question-types.js   window.QB_TYPES
 //   docs/practice-coverage.md     the coverage table
+//   assets/js/practice-bundle/   what the Practice page downloads: generators by course, and a short catalogue
 //   practice.html                the generated Practice script list and cache versions
 // `node scripts/build.mjs` also writes these files as part of a full build.
 //   node scripts/build-practice.mjs [--check]   (--check: fail if the files on disk are out of date)
