@@ -11,6 +11,14 @@ The review compared the skill list of each course with the generators offered at
 - **Skills with no exercise below Challenge** were closed in four batches: `skill-gaps-sl.js`, `skill-gaps-aa-hl.js`, `skill-gaps-ai-sl.js` and `skill-gaps-ai-hl.js`.
 - **Challenge questions that needed a method outside the course** were changed so that the stem gives the rule, or were withdrawn from that course.
 
+A second pass then added variety, so that a long session on one subtopic does not repeat itself:
+
+- **Ways of asking** (`vary-*.js`): new question types at levels 1 to 4 in every subtopic. The aim was five each at levels 1 and 2, four at level 3 and three at level 4.
+- **Challenges** (`chal-*.js`): multi-step and word problems at level 5, so that every subtopic of every course appears in at least two.
+- **Investigations** (`chal-a-3.js`): long questions in the style of HL Paper 3.
+- **Warm-ups** (`warm-*.js`): prior-learning questions at level 0 for a student who is stuck at level 1.
+- **Typed algebra** (`ans.expr`) replaced self-marking wherever the answer can be checked. What is still self-marked is proofs, "show that" questions, sketches and written explanations.
+
 ## 2. Skills still without a generated exercise
 
 | Course | Skill | Why |
@@ -23,14 +31,12 @@ Some skills have exercises at levels 1 and 2 only. Most are single steps (read a
 
 ## 3. Kinds of practice that do not exist yet
 
-- **Prior-learning refreshers (level 0)** exist for a few subtopics only.
 - **Sketching tasks.** The engine can draw graphs and ask a student to pick one, but cannot ask them to sketch. These would be self-marked against a drawn answer.
 - **Long proofs.** Proof exercises are self-marked, so they are kept few.
-- **HL Paper 3 investigations.** Practice has no generated ones.
 
 ## 4. Smaller known limits
 
-- **Worked solutions are checked for notation, not for teaching quality.** Every answer is verified at 300 seeds, but the lines of working were read by eye at a few seeds only. Report any that students find unhelpful.
+- **Worked solutions are checked for notation, not for teaching quality.** Every answer is verified at 300 seeds, but the lines of working were read at a few seeds only, by reviewers who were AI, not teachers. Report any that students find unhelpful.
 - **The lint rejects the word "null"**, so hypothesis-test questions say $H_0$ rather than "null hypothesis".
 - **Practice worksheets print through the browser** rather than through Set up and export, so they have no cover sheet or Word version.
 

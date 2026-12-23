@@ -33,13 +33,13 @@ export default {
   },
   "t4-chal-two-machines/accept-reject-and-profit/words": (q, T) => {
     const { q: g, t, sA, mB, sB, lo, hi, bx, k, a, c } = q.params, bad = (m, s) => 1 - T.integrate((x) => T.normalPdf((x - m) / s) / s, lo, hi), w = g / 100, A = bad(t, sA), B = bad(mB, sB), r = w * A + (1 - w) * B; let two = 0; for (let x = 2; x <= bx; x++) two += T.binomPmf(bx, r, x);
-    const profit = (N, x, cost) => N * ((1 - x) * a - x * c) - cost; return { a: abs(T, A), b: abs(T, 1 - (w * A) / r), c: abs(T, two), d: least(T, (N) => profit(N, w * A, k) > profit(N, r, 0), 30000, "number") };
+    const profit = (N, x, cost) => N * ((1 - x) * a - x * c) - cost; return { a: abs(T, A), b: abs(T, 1 - (w * A) / r), c: abs(T, two), d: abs(T, T.bisect((N) => profit(N, w * A, k) - profit(N, r, 0), 1, 40000), 1e-4) };
   },
   "t4-chal-ranks-and-line/two-coefficients-and-a-correction/table": (q, T) => {
-    const { X, Y, g, s } = q.params, r = pear(T, X, Y), rs = spear(T, X, Y); T.require(Math.abs(rs) > Math.abs(r) && Math.abs(r) < 0.96, "line fits less well");
+    const { X, Y, g, s } = q.params, r = pear(T, X, Y), rs = spear(T, X, Y); T.require(Math.abs(Math.abs(rs) - Math.abs(r)) > 0.03, "clear difference");
     const top = Math.max(...Y) + 50, ok = ints(Y[g] + 1, top, (v) => { const Z = [...Y]; Z[g] = v; return new Set(Z).size === Z.length && Z.every((u, i) => Z.every((w, j) => (w > u) === (Y[j] > Y[i]))); });
     const hi = Math.max(...ok);
-    return { a: abs(T, rs), b: abs(T, r), c: T.optionWhere(q, "c", (_, i, t) => / tends to increase/.test(t) === r > 0 && /not close/.test(t)), d: hi, e: abs(T, spear(T, [...X, 1e6], [...Y, s > 0 ? -1e6 : 1e6])) };
+    return { a: abs(T, rs), b: abs(T, r), c: T.optionWhere(q, "c", (_, i, t) => / tends to increase/.test(t) === r > 0 && /The order of the values shows a stronger/.test(t) === Math.abs(rs) > Math.abs(r)), d: hi, e: abs(T, spear(T, [...X, 1e6], [...Y, s > 0 ? -1e6 : 1e6])) };
   },
   "t4-chal-timing-mistake/t-test-after-a-correction/table": (q, T) => {
     const { a, b, c, yes } = q.params, v = a.length + b.length - 2, p = tail(T, tstat(T, a, b), v); T.require(nums(q.table.rows[0]).join() === a.join() && nums(q.table.rows[1]).join() === b.join(), "table");
@@ -52,7 +52,7 @@ export default {
     return { a: abs(T, (ppl.filter(([a]) => a === i).length / N) * ppl.filter(([, c]) => c === j).length), b: abs(T, chiTail(T, stat(1), 2), 1e-3), c: abs(T, (2 * same) / N / (N - 1)), d: least(T, (k) => stat(k) > 5.991, 60, "factor") };
   },
   "t5-chal-beam-on-a-curve/chord-limit-and-tangent/words": (q, T) => {
-    const { A, b, c, p, dd } = q.params, y = (x) => c + x * (b - x / A), g = T.deriv(y, p, 1e-3), t = (x) => y(p) + g * (x - p); return { a: ({ h }) => (y(p + h) - y(p)) / h, b: near(T, g, 1e-6), c: ({ x, y: v }) => v - t(x), d: near(T, T.bisect((h) => t(p + h) - y(p + h) - dd, 0, 60), 1e-4) };
+    const { A, b, c, p, dd } = q.params, y = (x) => c + x * (b - x / A), g = T.deriv(y, p, 1e-3), t = (x) => y(p) + g * (x - p); return { a: near(T, y(p + 1) - y(p), 1e-9), b: near(T, g, 1e-6), c: ({ x, y: v }) => v - t(x), d: near(T, T.bisect((h) => t(p + h) - y(p + h) - dd, 0, 60), 1e-4) };
   },
   "t5-chal-behind-the-hill/tangent-from-outside-point/words": (q, T) => {
     const { d, A, H0, b, away } = q.params, y = (x) => H0 - (x * x) / A, w = Math.sqrt(H0 * A), view = (D) => T.extremum((x) => y(x) / (x + D), -w, w, "max", 4000), v = view(d), ht = (D) => view(D).value * (b + D); T.require(b > w && d > w, "outside the hill");
@@ -72,7 +72,7 @@ export default {
     let n = 4; while (I - tr(n) >= e) n *= 2; return { a: abs(T, tr(4)), b: abs(T, I), c: abs(T, (100 * (I - tr(4))) / I), d: n };
   },
   "t5-chal-curve-that-touches-the-axis/function-from-derivative-and-area/equation": (q, T) => {
-    const { fp, mn } = q.params, g = (x) => T.poly(fp, x), rt = T.roots(g, -60.013, 60.027, 9000), x0 = one(T, rt.filter((x) => (g(x + 0.1) > 0) === mn), "turning point"), f = (x) => T.integrate(g, x0, x, 200), oth = one(T, T.roots(f, -40.013, 40.027, 900).filter((x) => Math.abs(x - x0) > 0.5), "other crossing");
-    return { a: near(T, x0), b: ({ x }) => f(x), c: abs(T, Math.abs(T.integrate(f, x0, oth, 200)), 1e-3), d: near(T, T.extremum(g, -60, 60, "min", 6000).value, 1e-4) };
+    const { fp } = q.params, g = (x) => T.poly(fp, x), rt = T.roots(g, -60.013, 60.027, 9000), x0 = one(T, rt.filter((x) => g(x + 0.1) > 0), "turning point"), f = (x) => T.integrate(g, x0, x, 200), oth = one(T, T.roots(f, -40.013, 40.027, 900).filter((x) => Math.abs(x - x0) > 0.5), "other crossing");
+    T.require(f((x0 + oth) / 2) > 0, "region above the axis"); return { a: near(T, x0), b: ({ x }) => f(x), c: abs(T, Math.abs(T.integrate(f, x0, oth, 200)), 1e-3), d: near(T, T.extremum(g, -60, 60, "min", 6000).value, 1e-4) };
   },
 };

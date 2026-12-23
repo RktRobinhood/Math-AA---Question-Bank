@@ -24,7 +24,7 @@ export default {
     return { a: abs(T, b, 1e-6), b: abs(T, a, 1e-6), c: abs(T, s2, 1e-6), d: T.optionWhere(q, "d", (_, i, t) => t.includes(`Model $${s1 < s2 ? 1 : 2}$`) && /is less/.test(t)), e: abs(T, 100 * Math.abs(f(14) / f(7) - 1), 1e-5) };
   },
   "t4-chal-best-constant/ssres-as-a-function/table": (q, T) => {
-    const { X, Y, g, S } = q.params, ss = (k) => T.sum(X.map((x, i) => (Y[i] - k * x ** g) ** 2)), e = T.extremum(ss, 0, 40, "min", 20000); let hi = e.x; while (ss(hi) <= S) hi += 1e-3;
+    const { X, Y, g, S } = q.params, ss = (k) => T.sum(X.map((x, i) => (Y[i] - k * x ** g) ** 2)), e = T.extremum(ss, 0, 40, "min", 20000); T.require(!/cyclist/.test(q.stem) || 1 / (2 * e.x) < 5.6, "a bicycle can brake like this"); let hi = e.x; while (ss(hi) <= S) hi += 1e-3;
     return { a: ({ k }) => ss(k), b: abs(T, T.bisect((k) => T.deriv(ss, k, 1e-3), 0, 40), 1e-5), c: abs(T, e.value, 1e-4), d: abs(T, T.bisect((k) => ss(k) - S, hi - 2e-3, hi + 1e-3), 1e-5) };
   },
   "t4-chal-poisson-fit/estimated-mean-and-merged-classes/table": (q, T) => {
