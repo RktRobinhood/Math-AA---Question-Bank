@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // Automated checks for the practice engine. Exits non-zero on any failure.
 //
-//   node scripts/check-engine.mjs [--seeds 300] [--only <text in generator id>] [--verbose]
+//   node scripts/check-engine.mjs [--seeds 300] [--only <text in generator id>] [--jobs <n>] [--verbose]
+//
+// The full run is shared between processes, one per processor up to four (--jobs changes that):
+// each checks its part of the generators (--part 0/4, 1/4, ...) and one more runs the tests
+// (--part tests). Nothing is left out, and the run fails if any process does.
 //
 // For every generator, every level it offers, and --seeds seeds (300 unless told otherwise):
 //   1 deterministic      the same request and seed give an identical question
@@ -17,6 +21,7 @@
 //                        figures are sound, with every label drawn clear of the lines; shaded regions show;
 //                        wrong graph options differ visibly from the correct one
 // Then: selection rules (scripted students), storage and migration, variants and worksheets.
+import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -31,6 +36,23 @@ const argOf = (flag, def) => (args.includes(flag) ? args[args.indexOf(flag) + 1]
 const SEEDS = Number(argOf("--seeds", 300));
 const ONLY = argOf("--only", null);
 const VERBOSE = args.includes("--verbose");
+const PART = argOf("--part", null), JOBS = Number(argOf("--jobs", Math.min(4, os.availableParallelism())));
+if (!ONLY && !PART && JOBS > 1) {
+  const run = (part) => new Promise((done) => {
+    const child = spawn(process.execPath, [new URL(import.meta.url).pathname, ...args, "--part", part], { stdio: ["ignore", "pipe", "pipe"] });
+    let text = "";
+    child.stdout.on("data", (d) => (text += d));
+    child.stderr.on("data", (d) => (text += d));
+    child.on("error", (e) => { console.log(`---- part ${part} ----\n${e}`); done(false); });
+    child.on("close", (code) => { console.log(`---- part ${part} ----\n${text.trimEnd()}`); done(code === 0); });
+  });
+  const results = await Promise.all(["tests", ...Array.from({ length: JOBS }, (_, i) => `${i}/${JOBS}`)].map(run));
+  if (!results.every(Boolean)) { console.error("check-engine: FAILED (see the part above)"); process.exit(1); }
+  console.log("check-engine: every part passed");
+  process.exit(0);
+}
+const [PART_AT, PARTS] = PART && PART !== "tests" ? PART.split("/").map(Number) : [0, 1];
+if (!(PARTS >= 1 && PART_AT >= 0 && PART_AT < PARTS)) throw new Error(`bad --part ${PART}`);
 
 const E = loadEngine();
 const T = makeTools(E);
@@ -264,7 +286,7 @@ function checkQuestion(g, level, seed, stats) {
 }
 
 // ---- run the generators ---------------------------------------------------------------------
-const gens = E.registry.filter((g) => !ONLY || g.id.includes(ONLY));
+const gens = PART === "tests" ? [] : E.registry.filter((g) => !ONLY || g.id.includes(ONLY)).filter((g, i) => i % PARTS === PART_AT);
 let failedGens = 0, questions = 0;
 const totals = { verified: 0, graphs: 0, p2: 0, p2nice: 0 };
 const started = Date.now();
@@ -298,7 +320,7 @@ const tests = [];
 const test = (name, fn) => { try { fn(); tests.push([name, null]); } catch (e) { if (process.env.QB_TRACE) console.error(e); tests.push([name, e.message || String(e)]); } };
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
 
-if (!ONLY) {
+if (!ONLY && (!PART || PART === "tests")) {
   const ctx = standaloneContext();
   const errors = [];
   const quiet = console.log; console.log = () => {};
@@ -943,6 +965,26 @@ if (!ONLY) {
     const backend = extra.backend || L.memoryBackend();
     return { lr: L.createLearner({ course: c, catalogue: QB, now: () => clock.t, ...extra, backend }), clock, backend };
   };
+
+  test("refreshers: every subtopic has one, it is short, and it asks in a different way each time", () => {
+    for (const c of Object.keys(QB.statements)) for (const { code } of QB.statements[c]) {
+      const store = L.createStore({ getItem: () => null, setItem: () => {}, removeItem: () => {} });
+      let t = 1e12, inside = false, asked = [], message = "";
+      const lr = L.createLearner({ course: c, catalogue: QB, store, now: () => (t += 60000) });
+      for (let i = 0; i < 60; i++) {
+        const it = lr.next([code]);
+        if (it.kind !== "generated") break;
+        if (inside) asked.push(it.question.generator);
+        const { change } = lr.record(it, { correct: inside });
+        if (change && change.kind === "refresh-start") { inside = true; message = change.message; }
+        if (change && change.kind === "refresh-done") { inside = false; break; }
+      }
+      assert(asked.length && !inside, `${c} ${code}: no refresher, or one that does not end`);
+      assert(asked.length <= lr.config.refreshRight + 1, `${c} ${code}: ${asked.length} questions in a refresher answered right`);
+      assert(new Set(asked).size === asked.length, `${c} ${code}: a refresher asks the same way twice`);
+      assert(message.length < 200, `${c} ${code}: the refresher message is too long: ${message}`);
+    }
+  });
 
   test("borrowed questions do not mislead: no needless refreshers, steady Exam Ready, reviews at exam level", () => {
     for (const c of COURSES) {
