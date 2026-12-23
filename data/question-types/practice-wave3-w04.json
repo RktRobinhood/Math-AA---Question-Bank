@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Choose an Euler step count for a decaying signal",
+      "name": "Number of steps and percentage error in Euler's method",
       "syllabus": [
         "5.16",
         "5.14"

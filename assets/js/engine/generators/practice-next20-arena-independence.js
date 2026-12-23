@@ -41,14 +41,14 @@
       const parts=[], fields=[];
       for(let i=0;i<2;i++)fields.push(sizes[i]+" players · "+(i===shown?mat[i][0]+" wins":"Wins not shown"));
       const graph=scoreboard(fields);
-      let stem="Players chose Arena A or Arena B in an online game. The scoreboard gives counts from a random sample of players, with one independently played round per player. Across both arenas, "+F(totalWins)+" players won.";
-      parts.push(P("Find how many players "+(askLoss?"did not win":"won")+" in Arena "+name+".",level===3?2:1,ans.int(mat[which][askLoss?1:0]),"Subtract Arena "+other+"'s wins from the combined total."+(askLoss?" Then subtract those wins from Arena "+name+"'s player count.":"")));
+      let stem="In an online game, each player chooses Arena A or Arena B. The scoreboard shows the results for a random sample of players. Each of these players played one round, and the rounds were independent. In total, "+F(totalWins)+" of the players won.";
+      parts.push(P("Find the number of players who "+(askLoss?"did not win":"won")+" in Arena "+name+".",level===3?2:1,ans.int(mat[which][askLoss?1:0]),"Subtract Arena "+other+"'s wins from the total number of wins."+(askLoss?" Then subtract those wins from Arena "+name+"'s player count.":"")));
       if(level===3){
         parts.push(P("Calculate the expected number of wins in Arena "+name+" if arena and result are independent. Give an exact answer.",3,ans.frac(sizes[which]*totalWins,grand),
           "Multiply Arena "+name+"'s total by the combined proportion of wins."));
       }else{
-        stem+=" Use a chi-squared test of independence at the "+M("5\\%")+" level. The critical value for one degree of freedom is "+F(3.841)+".";
-        if(level===4)parts.push(P("Write down the degrees of freedom of the complete win/not-win table.",1,ans.int(1),"The table has two arena rows and two result columns."));
+        stem+=" A chi-squared test for independence between arena and result is carried out at the "+M("5\\%")+" significance level. The critical value for one degree of freedom is "+F(3.841)+".";
+        if(level===4)parts.push(P("Write down the number of degrees of freedom for this test.",1,ans.int(1),"The table has two arena rows and two result columns."));
         parts.push(P("Calculate the chi-squared statistic. Give your answer to three significant figures.",3,ans.sf(f.chi,3),
           "Use Arena A and B as the rows and won/not won as the columns. Subtract the shown wins from each arena total to obtain the not-won counts. Enter this table into the independence test. The expected count for wins in Arena "+name+" is "+F(exp)+"."));
         const reject={text:"There is evidence of an association.",value:"reject"};
@@ -59,13 +59,13 @@
       }
       let table;
       if(level===5){
-        stem+=" The table gives wins out of players, by arena and experience group.";
-        table={head:["Group","A","B"],rows:[0,1].map(j=>[j?"Veteran":"New",...order.map(i=>F(f.wins[i][j])+" of "+F(f.attendance[i][j]))])};
-        const good={text:"The arenas have equal win rates within each experience group.",value:"same"};
-        const wrong=[{text:"The same arena has a higher win rate within both groups.",value:"both"},{text:"The arena with the higher win rate switches between groups.",value:"switch"}];
-        parts.push(P("Compare the win rates within each experience group. Which statement fits the table?",2,ans.choice(r,good,wrong),
+        stem+=" The table shows the number of wins out of the number of players in each arena, for new players and for experienced players.";
+        table={head:["Group","A","B"],rows:[0,1].map(j=>[j?"Experienced":"New",...order.map(i=>F(f.wins[i][j])+" of "+F(f.attendance[i][j]))])};
+        const good={text:"The two arenas have equal win rates within each group.",value:"same"};
+        const wrong=[{text:"The same arena has a higher win rate within both groups.",value:"both"},{text:"The arena with the higher win rate is different in the two groups.",value:"switch"}];
+        parts.push(P("Compare the win rates in the two arenas within each group of players. Which statement is correct?",2,ans.choice(r,good,wrong),
           "Divide wins by players separately for each experience group and arena. For both arenas, the new-player rate is "+F(f.rates[0]*20)+" percent and the experienced-player rate is "+F(f.rates[1]*20)+" percent."));
-        parts.push(P("Why could a combined result alone, even a significant one, not show that switching arenas changes an individual player's chance of winning?",2,
+        parts.push(P("Explain why a significant result for the combined data would not show that changing arena changes a player's chance of winning.",2,
           ans.self("Players chose their arenas, and the arenas attracted different proportions of experienced players. Experience is an alternative explanation for different overall win rates."),
           "The mix of new and experienced players differs between the two arenas. Comparing their overall win rates does not hold experience fixed."));
       }

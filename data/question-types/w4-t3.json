@@ -4,7 +4,7 @@
     {
       "id": "w4-t3-two-roots-recover-target",
       "home": "aa-sl",
-      "name": "Recover a shifted cosine equation from two known solutions",
+      "name": "Shifted cosine equation from two known solutions",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -30,7 +30,7 @@
     {
       "id": "w4-t3-tangent-endpoint-policy",
       "home": "aa-sl",
-      "name": "Distinguish open and closed ends of a shifted tangent solution interval",
+      "name": "Number of solutions of a shifted tangent equation",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -57,7 +57,7 @@
     {
       "id": "w4-t3-fundamental-harmonic-crossings",
       "home": "aa-sl",
-      "name": "Discard an infeasible cosine level, then track crossings in a shifted interval",
+      "name": "Intersections of cos x with a function of cos 2x",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -84,7 +84,7 @@
     {
       "id": "w4-t3-unsigned-signal-tolerance",
       "home": "aa-sl",
-      "name": "Choose both branches of an unsigned trig tolerance",
+      "name": "Sine equations from an absolute difference, signal and reference level",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -111,7 +111,7 @@
     {
       "id": "w4-t3-double-angle-recover-signed-ratio",
       "home": "aa-sl",
-      "name": "Recover a signed ratio from a same-angle and doubled-angle signal",
+      "name": "Exact cosine from the sines of an angle and its double",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -138,7 +138,7 @@
     {
       "id": "w4-t3-double-angle-interval-compatibility",
       "home": "aa-sl",
-      "name": "Use the doubled-cosine interval to check two measurement channels",
+      "name": "Range of cos 2θ from a range of sin θ",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -165,7 +165,7 @@
     {
       "id": "w4-t3-annular-ribbon-from-two-edges",
       "home": "aa-sl",
-      "name": "Use the difference in two curved edge lengths to recover an annular sector",
+      "name": "Region between two concentric arcs",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -192,7 +192,7 @@
     {
       "id": "w4-t3-two-overlapping-circular-sweeps",
       "home": "aa-sl",
-      "name": "Combine two unequal segments to measure an overlap",
+      "name": "Area of overlap of two circles",
       "topic": 3,
       "kind": "link",
       "source": "extension",
@@ -225,7 +225,7 @@
     {
       "id": "w4-t3-fraction-turn-to-degrees",
       "home": "aa-sl",
-      "name": "Read the degrees in a proper fraction of one turn",
+      "name": "Fraction of a full turn in degrees",
       "topic": 3,
       "kind": "prior-learning",
       "source": "extension",
@@ -258,7 +258,7 @@
     {
       "id": "w4-t3-quarter-cycle-model-direction",
       "home": "aa-sl",
-      "name": "Use table order to recover the sign and period of a sine model",
+      "name": "Period and amplitude of a sine model from a table",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -285,7 +285,7 @@
     {
       "id": "w4-t3-compass-turn-wrap",
       "home": "aa-sl",
-      "name": "Normalize a clockwise compass turn across north",
+      "name": "Bearing after a clockwise turn",
       "topic": 3,
       "kind": "prior-learning",
       "source": "extension",

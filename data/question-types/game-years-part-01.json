@@ -4,7 +4,7 @@
     {
       "id": "t1-games-2011-square-layers",
       "home": "aa-hl",
-      "name": "Block-build Staircase (Minecraft inspired)",
+      "name": "Proof by induction for a sum of squares (Minecraft inspired)",
       "topic": 1,
       "source": "extension",
       "kind": "skill",
@@ -36,7 +36,7 @@
     {
       "id": "t1-games-2017-mars-budget",
       "home": "ai-hl",
-      "name": "Mars colony: whole-project budget (Terraforming Mars inspired)",
+      "name": "Matrix multiplication for a resource budget (Terraforming Mars inspired)",
       "topic": 1,
       "source": "extension",
       "kind": "skill",
@@ -76,7 +76,7 @@
       "id": "t4-games-2020-team-log-rates",
       "home": "ai-sl",
       "topic": 4,
-      "name": "Team log: compare success rates by map size (Among Us inspired)",
+      "name": "Comparing success rates in groups and overall (Among Us inspired)",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -109,7 +109,7 @@
       "id": "t5-games-2021-racing-trapezia",
       "home": "ai-sl",
       "topic": 5,
-      "name": "Racing replay: estimate distance on two equal-width grids (Forza Horizon 5 inspired)",
+      "name": "Distance estimated with the trapezoidal rule (Forza Horizon 5 inspired)",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

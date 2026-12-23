@@ -5,7 +5,7 @@
     {
       "id": "w6-statistics-rank-swap-local-audit",
       "topic": 4,
-      "name": "Update Spearman's coefficient when two assigned ranks were transposed",
+      "name": "Correcting Spearman's coefficient from the sum of squared differences",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -35,7 +35,7 @@
     {
       "id": "w6-statistics-chi-square-equal-residuals",
       "topic": 4,
-      "name": "Compare contributions from equal raw residuals and different expected counts",
+      "name": "Contributions of cells to a chi-squared statistic",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

@@ -107,7 +107,7 @@
       return { params: { a, b, c }, stem: `Consider the inequality $${a}^{n} > ${rhs}$, for $n \\in \\mathbb{Z}^{+}$.`,
         parts: [
           P("Find the smallest positive integer $N$ for which the inequality is true.", 2, ans.int(N), "Compare the two sides for successive values of $n$.", `At $n = ${N - 1}$: $${num(a ** (N - 1))}$ and $${num(b * (N - 1) + c)}$, so it is false. At $n = ${N}$: $${num(a ** N)}$ and $${num(b * N + c)}$, so it is true.`),
-          P(`Prove by induction that the inequality is true for all integers $n \\ge N$, for the value of $N$ found in the previous part.`, 5, ans.self(`Base case $n = ${N}$. Assume $${a}^{k} > ${lin(b, c, "k")}$ for some $k \\ge ${N}$. Then $${a}^{k+1} > ${a}(${lin(b, c, "k")})$, and this is greater than $${lin(b, b + c, "k")}$. State the conclusion.`),
+          P(`Prove by induction that the inequality is true for all integers $n \\ge N$, where $N$ is the value found in part (a).`, 5, ans.self(`Base case $n = ${N}$. Assume $${a}^{k} > ${lin(b, c, "k")}$ for some $k \\ge ${N}$. Then $${a}^{k+1} > ${a}(${lin(b, c, "k")})$, and this is greater than $${lin(b, b + c, "k")}$. State the conclusion.`),
             `The case $n = ${N}$ was checked above.`, `Assume $${a}^{k} > ${lin(b, c, "k")}$ for some $k \\ge ${N}$. Multiply by $${a}$: $${a}^{k+1} > ${lin(a * b, a * c, "k")}$.`, `$${lin(a * b, a * c, "k")} - \\left(${lin(b, b + c, "k")}\\right) = ${lin((a - 1) * b, a * c - b - c, "k")}$, which is positive for $k \\ge ${N}$.`, `So $${a}^{k+1} > ${b}(k + 1) + ${c}$: the result for $n = k$ gives the result for $n = k + 1$.`, `Since it is true for $n = ${N}$, it is true for all integers $n \\ge ${N}$.`),
         ] };
     } });

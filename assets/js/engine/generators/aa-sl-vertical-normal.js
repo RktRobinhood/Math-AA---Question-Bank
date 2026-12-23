@@ -17,12 +17,12 @@
         {value:"y-axis",text:eq("x",0),why:"A vertical line need not be the y-axis. The normal passes through P."},
         {value:"x-axis",text:eq("y",0),why:"The normal to a horizontal tangent is vertical, not horizontal."}
       ]);
-      return {params:{h,k,a,d}, stem:`The curve has equation $y=${fmt.coef(a,`(${x})^{2}`)} ${fmt.signed(k)}$. Let $P$ be its stationary point and $Q$ the point on the curve with $x=${qx}$.`,parts:[
+      return {params:{h,k,a,d}, stem:`A curve has equation $y=${fmt.coef(a,`(${x})^{2}`)} ${fmt.signed(k)}$. Let $P$ be its stationary point, and let $Q$ be the point on the curve with $x=${qx}$.`,parts:[
         P("Find the gradient of the tangent at $P$.",1,ans.int(0),["The derivative is zero at a stationary point."]),
-        P("Which is the equation of the normal at $P$?",2,opts,[`The tangent at $P$ is horizontal. The perpendicular line through $P$ is vertical, and its equation is $x=${h}$.`]),
+        P("What is the equation of the normal at $P$?",2,opts,[`The tangent at $P$ is horizontal. The perpendicular line through $P$ is vertical, and its equation is $x=${h}$.`]),
         P("Find the exact gradient of the normal at $Q$.",2,ans.frac(-1,slope,{misconceptions:[{value:slope,text:"That is the gradient of the tangent at Q. Take its negative reciprocal."}]}),[
           `At $Q$, the tangent gradient is $${2*a}(${x})$ evaluated at $x=${qx}$, which gives $${slope}$. The normal gradient is $${normal}$.`]),
-        P("Find the exact $y$-coordinate where the two normals meet.",2,ans.frac(numerator,2*a,{misconceptions:[{value:qy,text:"That is Q's y-coordinate. Move along the normal at Q until x equals the stationary point's x-coordinate."}]}),[
+        P("Find the exact $y$-coordinate of the point where the normals at $P$ and $Q$ meet.",2,ans.frac(numerator,2*a,{misconceptions:[{value:qy,text:"That is Q's y-coordinate. Move along the normal at Q until x equals the stationary point's x-coordinate."}]}),[
           `The normal at $Q$ passes through $(${qx},${qy})$ and has gradient $${normal}$. It meets the vertical normal at $x=${h}$.`,
           `Substituting gives $y=${fmt.expr([[qy,""],[[-1,slope],`(${h}-${fmt.paren(qx)})`]])}=${y}$.`])
       ]};

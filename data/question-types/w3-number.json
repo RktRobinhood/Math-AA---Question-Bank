@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "w3-number-product-certificate",
-      "name": "Prove and apply a product ceiling",
+      "name": "Proof of an algebraic identity and the greatest product",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -56,7 +56,7 @@
     },
     {
       "id": "w3-number-geometric-recovery-leg",
-      "name": "Recover the absolute starting height from just the fall",
+      "name": "Geometric sequence from the difference of two terms, bouncing marker",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -83,7 +83,7 @@
     },
     {
       "id": "w3-number-depreciation-discrete-loss",
-      "name": "Separate first-year loss from next-year loss",
+      "name": "Value and yearly loss from depreciation in one year",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -109,7 +109,7 @@
     },
     {
       "id": "w3-number-change-base-reciprocal",
-      "name": "Recognise the reciprocal when a logarithm swaps its base",
+      "name": "Logarithm with the base and argument interchanged",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -135,7 +135,7 @@
     },
     {
       "id": "w3-number-infinite-tail-fraction-test",
-      "name": "Select an alternating series that has a finite sum",
+      "name": "Condition for an infinite geometric series to converge",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -161,7 +161,7 @@
     },
     {
       "id": "w3-number-log-two-measurements-repair",
-      "name": "Repair an inconsistent logarithmic measurement without undoing both logs",
+      "name": "Adding two logarithmic readings, correcting a total",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -188,7 +188,7 @@
     },
     {
       "id": "w3-number-weighted-pole-reconstruction",
-      "name": "Recover both partial fractions from two weighted observations",
+      "name": "Partial fractions from two known function values",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -215,7 +215,7 @@
     },
     {
       "id": "w3-number-argand-perpendicular-bisector",
-      "name": "Locate the real point equidistant from two complex numbers",
+      "name": "Point equidistant from two complex numbers",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -242,7 +242,7 @@
     },
     {
       "id": "w3-number-subtracted-rounding-error",
-      "name": "Find the largest relative error after subtracting rounded readings",
+      "name": "Bounds and greatest percentage error of a difference",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -269,7 +269,7 @@
     },
     {
       "id": "w3-number-annuity-shifted-stream",
-      "name": "Compare deposit streams shifted by one period",
+      "name": "Comparing savings plans that start at different times",
       "source": "extension",
       "kind": "skill",
       "topic": 1,
@@ -296,7 +296,7 @@
     },
     {
       "id": "w3-number-eigenline-reconstruct-column",
-      "name": "Recover an unknown matrix from two eigenline responses",
+      "name": "Matrix from its eigenvectors and their images",
       "source": "extension",
       "kind": "skill",
       "topic": 1,

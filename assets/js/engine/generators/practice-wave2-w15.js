@@ -19,27 +19,27 @@
         sq="\\dfrac{\\pi^{2}}{"+(2*k*m*m)+"}", ii="\\ln "+n;
       const options=[
         O("product",M("x"+atan),"Differentiate the product, including both factors’ derivatives."),
-        O("scaled",M(k+"x"+atan),"This multiplies both derivative terms by the extra factor."),
-        O("atan",M(atan),"The derivative of inverse tangent alone does not include the inverse-tangent term itself."),
+        O("scaled",M(k+"x"+atan),"This has an extra factor that multiplies both terms of the derivative."),
+        O("atan",M(atan),"The derivative of this function does not contain "+M(atan)+"."),
       ];
       return {
         params:{k,m,n},
-        stem:"Let "+M("L="+endpoint)+". Consider the definite integral "+M("I(\\lambda)=\\int_{0}^{L}\\left("+atan+"+\\dfrac{"+atan+"+\\lambda x}{"+D+"}\\right)\\,\\mathrm{d}x")+". You want "+M("I(\\lambda)="+base+"+"+sq)+".",
+        stem:"Let "+M("L="+endpoint)+". Let "+M("I(\\lambda)=\\int_{0}^{L}\\left("+atan+"+\\dfrac{"+atan+"+\\lambda x}{"+D+"}\\right)\\,\\mathrm{d}x")+". The value of "+M("\\lambda")+" is chosen so that "+M("I(\\lambda)="+base+"+"+sq)+".",
         parts:[
-          P("By integrating by parts, write the integral of the first inverse-tangent term from zero to "+M("L")+" in the form "+M(base+"-c"+ii)+". Find "+M("c")+".",3,ans.frac(1,2*k),[
-            "Integrate by parts using inverse tangent and the antiderivative "+M("x")+" of one.",
-            "The endpoint term is "+M("L"+theta)+" and the remaining integral is "+M("\\int_{0}^{L}\\dfrac{"+k+"x}{"+D+"}\\,\\mathrm{d}x")+".",
+          P("It is given that "+M("\\int_{0}^{L}"+atan+"\\,\\mathrm{d}x="+base+"-c"+ii)+". Use integration by parts to find the value of "+M("c")+".",3,ans.frac(1,2*k),[
+            "Differentiate "+M(atan)+" and integrate "+M("1")+" to get "+M("x")+".",
+            "The term "+M("x"+atan)+" gives "+M("L"+theta)+" and the remaining integral is "+M("\\int_{0}^{L}\\dfrac{"+k+"x}{"+D+"}\\,\\mathrm{d}x")+".",
             "The remaining integral is "+M(frac(1,2*k)+ii)+", so "+M("c="+frac(1,2*k))+"."]),
-          P("Write the definite integral of "+M("\\dfrac{"+atan+"}{"+D+"}")+" on the same interval as "+M("d\\pi^{2}")+". Find "+M("d")+".",3,ans.frac(1,2*k*m*m),[
+          P("It is given that "+M("\\int_{0}^{L}\\dfrac{"+atan+"}{"+D+"}\\,\\mathrm{d}x=d\\pi^{2}")+". Find the value of "+M("d")+".",3,ans.frac(1,2*k*m*m),[
             "If "+M("u="+atan)+", then "+M("\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=\\dfrac{"+k+"}{"+D+"}")+".",
             "Integrate "+M(frac(1,k)+"u")+" from zero to "+M(theta)+". The result is "+M(sq)+"."]),
-          P("Find the value of "+M("\\lambda")+" that gives the required total.",2,ans.int(k),[
-            "The last term integrates to "+M("\\dfrac{\\lambda}{"+(2*k*k)+"}"+ii)+".",
-            "It must cancel the logarithm subtracted in the first part. Since "+M(ii+"\\ne0")+", equate its coefficients to obtain "+M("\\lambda="+k)+"."]),
-          P("For that value of "+M("\\lambda")+", the first inverse-tangent term plus the term containing "+M("\\lambda x")+" is a single derivative. What can be differentiated to get it?",2,
+          P("Hence find the value of "+M("\\lambda")+".",2,ans.int(k),[
+            "The integral of the term with "+M("\\lambda")+" is "+M("\\dfrac{\\lambda}{"+(2*k*k)+"}"+ii)+".",
+            "It must cancel the logarithm term from part (a), because the given value of "+M("I(\\lambda)")+" has no logarithm. Equate the coefficients of "+M(ii)+" to obtain "+M("\\lambda="+k)+"."]),
+          P("For this value of "+M("\\lambda")+", which function has derivative "+M(atan+"+\\dfrac{\\lambda x}{"+D+"}")+"?",2,
             ans.choice(rng,options[0],options.slice(1),3),[
               "By the product rule, differentiating "+M("x"+atan)+" gives "+M(atan+"+\\dfrac{"+k+"x}{"+D+"}")+".",
-              "So that pair integrates straight to its endpoint value. The other inverse-tangent term supplies the squared-angle contribution."]),
+              "This agrees with the value of "+M("\\lambda")+" found in part (c)."]),
         ],
       };
     },

@@ -8,7 +8,7 @@
     skills:["SL4.4.describe-correlation","SL4.4.pearson-r","SL4.4.regression-y-on-x"],
     representation:"graph",format:"value",situationKey:"spectator-point",calculator:true};
   const axes=[-2,-1,0,1,2], noise=[0,-1,2,-1,0];
-  const stem="An arcade game records rounds completed, "+M("x")+", and points scored, "+M("y")+", for different players. Each dot represents one player's result.";
+  const stem="The scatter diagram shows the number of rounds completed, "+M("x")+", and the number of points scored, "+M("y")+", by some players of an arcade game. Each dot represents one player.";
   const classText=["Negative","No linear correlation","Positive"];
   function fit(data){
     const len=data.length,x=data.reduce((s,p)=>s+p[0],0)/len,y=data.reduce((s,p)=>s+p[1],0)/len;
@@ -39,38 +39,38 @@
   register({...core,niceOk:true,unknown:"read-a-marked-game-result",title:"Spectator point: read a player's result",levels:[1],
     build({rng}){const s=setup(rng),slope=5*rng.int(1,3),data=s.pairs(slope,5),[x,y]=data[s.mark];
       return {stem,graph:plot(data,s.mark),params:{data,mark:s.mark},parts:[
-        P("Read the number of rounds for the player marked P.",1,ans.int(x),"Read P's horizontal coordinate."),
-        P("Read the number of points for that player.",1,ans.int(y),"Read P's vertical coordinate.")
+        P("Write down the number of rounds completed by player P.",1,ans.int(x),"Read the horizontal coordinate of P."),
+        P("Write down the number of points scored by player P.",1,ans.int(y),"Read the vertical coordinate of P.")
       ]};}});
   register({...core,niceOk:true,unknown:"measure-and-interpret-pearson",title:"Spectator point: compare different score patterns",levels:[2],
     build({rng}){const s=setup(rng),data=s.pairs(s.direction*s.slope,s.amp),m=fit(data);
       return {stem,graph:plot(data),table:table(data),params:params(s,data),parts:[
         P("Find Pearson's correlation coefficient, "+M("r")+".",2,ans.sf(m.r),"Enter both columns and calculate the linear correlation coefficient."),
-        P("What kind of linear correlation does this data show?",1,opt(rng,s.direction+1),s.direction===0?"Here the linear correlation coefficient is zero.":"The sign of "+M("r")+" gives the direction of the linear association.")
+        P("What type of linear correlation do these data show?",1,opt(rng,s.direction+1),s.direction===0?"Here the linear correlation coefficient is zero.":"The sign of "+M("r")+" gives the direction of the linear association.")
       ]};}});
   register({...core,niceOk:true,unknown:"fit-and-interpret-score-per-round",title:"Spectator point: rebuild and use the fitted score line",levels:[3],calculator:false,
     build({rng}){const s=setup(rng),m=s.original,u=s.center-2,v=s.center+2;
-      return {stem:stem+" The fitted line of "+M("y")+" on "+M("x")+" passes through "+pt([u,Math.round(m.at(u))])+" and "+pt([v,Math.round(m.at(v))])+".",graph:plot(s.data),params:params(s,s.data),parts:[
-        P("Find the gradient of the fitted line.",2,ans.int(Math.round(m.a)),"Divide the change in fitted points by the change in rounds."),
-        P("Estimate the points scored by a player who completes "+N(s.target)+" rounds.",2,ans.int(Math.round(m.at(s.target))),"Starting from either given point on the fitted line, use the gradient to find the required change in fitted points."),
-        P("Which statement interprets the fitted gradient?",1,ans.pick({text:"The predicted increase in points for each extra round",value:"per-round"},[{text:"The predicted number of points after no rounds",value:"intercept",why:"That is the intercept."},{text:"The predicted increase in rounds for each extra point",value:"reversed",why:"The gradient is the change in $y$ for each unit of $x$."},{text:"The mean number of points per player",value:"mean",why:"A gradient is a rate of change, not a mean."}]),"For each extra round, the fitted model estimates an increase of "+S(m.a)+" points. This is a prediction, not a guarantee.")
+      return {stem:stem+" The regression line of "+M("y")+" on "+M("x")+" passes through "+pt([u,Math.round(m.at(u))])+" and "+pt([v,Math.round(m.at(v))])+".",graph:plot(s.data),params:params(s,s.data),parts:[
+        P("Find the gradient of the regression line.",2,ans.int(Math.round(m.a)),"Divide the change in points by the change in rounds."),
+        P("Estimate the number of points scored by a player who completes "+N(s.target)+" rounds.",2,ans.int(Math.round(m.at(s.target))),"Start from either given point on the regression line and use the gradient to find the change in points."),
+        P("What does the gradient of the regression line represent?",1,ans.pick({text:"The predicted increase in points for each extra round",value:"per-round"},[{text:"The predicted number of points after no rounds",value:"intercept",why:"That is the intercept."},{text:"The predicted increase in rounds for each extra point",value:"reversed",why:"The gradient is the change in $y$ for each unit of $x$."},{text:"The mean number of points per player",value:"mean",why:"A gradient is a rate of change, not a mean."}]),"For each extra round, the regression line predicts an increase of "+S(m.a)+" points. This is a prediction, not a guarantee.")
       ]};}});
   register({...core,unknown:"separate-correlation-from-prediction",title:"Spectator point: audit one new game result",levels:[4],
     build({rng}){const s=setup(rng),p=s.alternatives[s.report],m=s.models[s.report],delta=m.at(s.target)-s.original.at(s.target);
-      return {stem:stem+" The scorekeeper adds one result, "+pt(p)+".",graph:plot(s.data),table:table(s.data),params:params(s,s.data),parts:[
-        P("Find Pearson's "+M("r")+" after including that result.",2,ans.sf(m.r),"Keep the original observations and add this pair to the two lists. Recalculate "+M("r")+"."),
-        P("Estimate the points at "+N(s.target)+" rounds using the updated regression line of "+M("y")+" on "+M("x")+".",2,ans.sf(m.at(s.target)),"Use the updated line rather than the old line or the value of "+M("r")+"."),
-        P("Find the updated estimate minus the original estimate. Use unrounded values to calculate this change.",2,ans.sf(Math.abs(delta)<1e-10?0:delta),"Fit the original data separately, then subtract its estimate "+S(s.original.at(s.target))+" from the updated estimate. A change in the correlation coefficient does not tell you this difference.")
+      return {stem:stem+" The table shows the same data. The result of one more player, "+pt(p)+", is then added.",graph:plot(s.data),table:table(s.data),params:params(s,s.data),parts:[
+        P("Find Pearson's correlation coefficient, "+M("r")+", for all the data including the new result.",2,ans.sf(m.r),"Keep the original observations and add this pair to the two lists. Recalculate "+M("r")+"."),
+        P("Use the new regression line of "+M("y")+" on "+M("x")+" to estimate the number of points for "+N(s.target)+" rounds.",2,ans.sf(m.at(s.target)),"Use the new line rather than the original line or the value of "+M("r")+"."),
+        P("The original regression line, without the new result, also gives an estimate for "+N(s.target)+" rounds. Find the value of the new estimate minus the original estimate.",2,ans.sf(Math.abs(delta)<1e-10?0:delta),"Find the regression line for the original data, then subtract its estimate "+S(s.original.at(s.target))+" from the new estimate. Use unrounded values. A change in the correlation coefficient does not tell you this difference.")
       ]};}});
   register({...core,unknown:"choose-the-verifiable-cutoff-decision",title:"Spectator point: does the disputed result change the decision?",levels:[5],
     build({rng}){const s=setup(rng),[a,b]=s.models,p=s.alternatives,vals=[a.at(s.target),b.at(s.target)],winner=vals[0]>=s.cutoff?"A":"B";
-      return {stem:stem+" One more observation belongs in the data. The score sheet shows two possible readings for it: report A "+pt(p[0])+" or report B "+pt(p[1])+". Fit each alternative separately; do not add both. The organiser displays a ‘target reached’ badge if the fitted estimate at "+N(s.target)+" rounds is at least "+N(s.cutoff)+" points.",
+      return {stem:stem+" The table shows the same data. The result of one more player must be added, but the score sheet is not clear. The result is either A"+pt(p[0])+" or B"+pt(p[1])+", but not both. The players win a prize if the regression line of "+M("y")+" on "+M("x")+" for all the data gives an estimate of at least "+N(s.cutoff)+" points for "+N(s.target)+" rounds.",
         graph:plot(s.data),table:table(s.data),params:params(s,s.data),parts:[
-          P("Estimate the points at "+N(s.target)+" rounds if report A is the correct reading.",3,ans.sf(vals[0]),"Add A to the original data, fit "+M("y")+" on "+M("x")+", and use the given round count."),
-          P("Estimate the points at "+N(s.target)+" rounds if report B is the correct reading.",3,ans.sf(vals[1]),"Remove A and add B instead; recalculate and substitute into the second fit."),
-          P("Which report would cause the badge to appear?",2,ans.choice(rng,{text:"Report "+winner,value:winner},[{text:"Report "+(winner==="A"?"B":"A"),value:winner==="A"?"B":"A"},{text:"Both reports",value:"both"},{text:"Neither report",value:"neither"}]),
-            "Compare the two unrounded estimates with "+N(s.cutoff)+". Only report "+winner+" reaches the target."),
-          P("Explain why the higher fitted estimate does not show that playing an extra round causes a higher score.",2,ans.self("The two fitted lines compare observed results from different players. The data do not isolate the effect of an extra round; other factors, such as skill, could matter."),
-            "A fitted association is about the results in the data. It does not isolate a cause.")
+          P("Estimate the number of points for "+N(s.target)+" rounds if the new result is A.",3,ans.sf(vals[0]),"Add A to the original data, find the regression line of "+M("y")+" on "+M("x")+", and substitute the number of rounds."),
+          P("Estimate the number of points for "+N(s.target)+" rounds if the new result is B.",3,ans.sf(vals[1]),"Remove A and add B instead. Find the new regression line and substitute the number of rounds."),
+          P("For which possible new result do the players win the prize?",2,ans.choice(rng,{text:"Only "+winner,value:winner},[{text:"Only "+(winner==="A"?"B":"A"),value:winner==="A"?"B":"A"},{text:"Both A and B",value:"both"},{text:"Neither A nor B",value:"neither"}]),
+            "Compare the two unrounded estimates with "+N(s.cutoff)+". Only result "+winner+" gives an estimate that is high enough."),
+          P("Explain why these data do not show that playing an extra round causes a player to score more points.",2,ans.self("The data compare results from different players and show only an association between rounds and points. Other factors, such as skill, could affect both the number of rounds and the score."),
+            "Correlation does not show that one variable causes a change in the other.")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);

@@ -159,9 +159,9 @@
 
   // A Poisson goodness of fit table in which some categories must be combined.
   const CHI_CTX = [
-    { thing: "goals scored in a match", per: "matches", who: "A football analyst" }, { thing: "calls received in a minute", per: "minutes", who: "A call centre manager" },
-    { thing: "flaws in a sheet of glass", per: "sheets", who: "A quality inspector" }, { thing: "customers arriving in a minute", per: "minutes", who: "A shop owner" },
-    { thing: "accidents in a week", per: "weeks", who: "A safety officer" }];
+    { thing: "goals scored", per: "matches", who: "A football analyst" }, { thing: "calls received", per: "minutes", who: "A call centre manager" },
+    { thing: "flaws", per: "sheets of glass", who: "A quality inspector" }, { thing: "customers who arrive", per: "minutes", who: "A shop owner" },
+    { thing: "accidents", per: "weeks", who: "A safety officer" }];
   function chiCombine(obs, exp) {
     const o = obs.slice(), e = exp.slice();
     while (e.length > 2 && e[e.length - 1] <= 5) { const a = e.pop(), b = o.pop(); e[e.length - 1] += a; o[o.length - 1] += b; }
@@ -203,8 +203,8 @@
   }
   const chiTable = (s) => ({ head: ["Number of " + s.ctx.thing.split(" ")[0]].concat(s.exp.map((e, k) => (k === s.K ? `$${k}$ or more` : `$${k}$`))),
     rows: [["Observed frequency"].concat(s.obs.map((o) => m(num(o)))), ["Expected frequency"].concat(s.exp.map((e) => m(num(e))))] });
-  const chiStem = (s, guided = false) => `${s.ctx.who} records the number of ${s.ctx.thing} across $${s.n}$ ${s.ctx.per}. ` +
-    (s.est ? `The mean of the ungrouped data is $${num(s.lam)}$, and this estimate is used to fit a Poisson distribution to the data. ` : `It is claimed in advance that this number follows a Poisson distribution with mean $${num(s.lam)}$. `) +
+  const chiStem = (s, guided = false) => `${s.ctx.who} records the number of ${s.ctx.thing} in each of $${s.n}$ ${s.ctx.per}. ` +
+    (s.est ? `The mean of the ungrouped data is $${num(s.lam)}$, and this estimate is used to fit a Poisson distribution to the data. ` : `Before the data are collected, it is claimed that this number follows a Poisson distribution with mean $${num(s.lam)}$. `) +
     "Use the expected frequencies shown. Combine as few neighbouring categories as possible so that every expected frequency is greater than $5$." +
     (guided ? " Start at each end: if the end category has expected frequency $5$ or less, combine it with its neighbour." : "");
   const chiWork = (s) => [
@@ -224,7 +224,7 @@
     title: "Goodness of fit after combining categories", situationKey: "chi-group", situation: sitChi,
     build({ rng, sit: s }) {
       const w = chiWork(s);
-      return { params: {}, stem: chiStem(s) + " Carry out a $\\chi^{2}$ goodness of fit test at the $5\\%$ significance level. Give numerical approximations to three significant figures.", table: chiTable(s), parts: [
+      return { params: {}, stem: chiStem(s) + " Carry out a $\\chi^{2}$ goodness of fit test at the $5\\%$ significance level. Give decimal answers to three significant figures.", table: chiTable(s), parts: [
         P("Find the number of degrees of freedom for the test.", 2, ans.int(s.df), w),
         P("Find the value of the $\\chi^{2}$ test statistic.", 3, ans.sf(s.stat), [
           `After combining, the observed frequencies are $${listTex(s.co)}$ and the expected frequencies are $${listTex(s.ce)}$.`,
@@ -282,7 +282,7 @@
 
   reg({ type: "t4-ai-regression-residuals", unknown: "prediction-boundary", representation: "table", format: "value", levels: [4], syllabus: ["4.13"],
     skills: ["AI-AHL4.13.compare-models", "AI-AHL4.13.r-squared", "AI-AHL4.13.ssres"],
-    title: "Find where the better prediction switches",
+    title: "Compare the predictions of two models for a new data point",
     build({ rng }) {
       const b=rng.int(13,27), c=rng.int(40,80), k=rng.int(1,4), x=rng.pick([1,3]);
       const L=t=>b*t+c, Q=t=>L(t)+3*k*(t-2)**2-8*k;
@@ -292,14 +292,14 @@
       const r2=b*b/(b*b+12*k*k);
       const eqL=expr([[b,"x"],[c,""]]), eqQ=expr([[3*k,"x^{2}"],[b-12*k,"x"],[c+4*k,""]]);
       return { params:{xs,ys,x,y}, table:{head:["$x$",...xs.map(t=>m(num(t)))],rows:[["$y$",...ys.map(t=>m(num(t)))]]},
-        stem:"An optical counter is calibrated at three settings. The table shows the original observations. Model $L(x)="+eqL+"$ has training $R^2\\approx "+sf(r2)+"$; model $Q(x)="+eqQ+"$ has training $R^2=1$. A separate reading at $x="+x+"$ gave $y="+num(y)+"$. Neither model was fitted using this separate reading.",
+        stem:"The table shows three data points. Two models are fitted to these data. The linear model is $L(x)="+eqL+"$, with $R^2\\approx "+sf(r2)+"$. The quadratic model is $Q(x)="+eqQ+"$, with $R^2=1$. A fourth data point is then found, with $x="+x+"$ and $y="+num(y)+"$. This point was not used to fit the models.",
         parts:[
-          P("Which model fits the three original readings better, judged by $R^2$?",1,ans.choice(rng,{text:"Model Q",value:"Q"},[{text:"Model L",value:"L",why:"Compare the two training values of $R^2$."},{text:"They fit equally well",value:"tie",why:"The two training values of $R^2$ are not equal."}]),["On the original data $R^2=1$ for Q, higher than the value for L."]),
-          P("Find the residual (observed minus predicted) of model L for the separate reading.",1,ans.dec(eL),["Model L predicts $"+num(p)+"$, so the residual is $"+num(y)+"-"+br(p)+"="+num(eL)+"$."]),
-          P("Find the residual of model Q for the same reading.",1,ans.dec(eQ),["Model Q predicts $"+num(q)+"$, so the residual is $"+num(y)+"-"+br(q)+"="+num(eQ)+"$."]),
-          P("Which prediction is closer to the separate reading?",1,ans.choice(rng,{text:"Model "+best,value:best},[{text:"Model "+other,value:other,why:"Smaller absolute residual means closer prediction."},{text:"The predictions are equally close",value:"tie",why:"The two absolute residuals differ."}]),["Compare $|"+num(eL)+"|="+num(Math.abs(eL))+"$ with $|"+num(eQ)+"|="+num(Math.abs(eQ))+"$. This observation favours model "+best+"."]),
-          P("Keep the same setting. At what observed value $y$ would the predictions be equally close?",2,ans.dec(midpoint),["Equal distances occur halfway between the two predictions: $\\dfrac{"+num(p)+"+"+num(q)+"}{2}="+num(midpoint)+"$."]),
-          P("On which side of that boundary is model L closer?",1,ans.choice(rng,{text:"Above the boundary",value:"above"},[{text:"Below the boundary",value:"below",why:"Model L gives the higher prediction at this setting."},{text:"Neither side",value:"neither",why:"The predictions have different values."}]),["Model L predicts the larger value, so it is closer above the midpoint. Below that midpoint, Q is closer."])
+          P("Which model is a better fit for the three points in the table, according to $R^2$?",1,ans.choice(rng,{text:"Model Q",value:"Q"},[{text:"Model L",value:"L",why:"Compare the two values of $R^2$."},{text:"They fit equally well",value:"tie",why:"The two values of $R^2$ are not equal."}]),["For Q, $R^2=1$, which is greater than the value for L."]),
+          P("A residual is the observed value of $y$ minus the predicted value of $y$. Find the residual of model L for the fourth data point.",1,ans.dec(eL),["Model L predicts $"+num(p)+"$, so the residual is $"+num(y)+"-"+br(p)+"="+num(eL)+"$."]),
+          P("Find the residual of model Q for the fourth data point.",1,ans.dec(eQ),["Model Q predicts $"+num(q)+"$, so the residual is $"+num(y)+"-"+br(q)+"="+num(eQ)+"$."]),
+          P("Which prediction is closer to the value of $y$ at the fourth data point?",1,ans.choice(rng,{text:"Model "+best,value:best},[{text:"Model "+other,value:other,why:"The closer prediction has the smaller residual, ignoring the sign."},{text:"The predictions are equally close",value:"tie",why:"The sizes of the two residuals are different."}]),["Compare $|"+num(eL)+"|="+num(Math.abs(eL))+"$ with $|"+num(eQ)+"|="+num(Math.abs(eQ))+"$. Model "+best+" is closer."]),
+          P("For the same value of $x$, the two predictions would be equally close to the observed value if it were $k$. Find the value of $k$.",2,ans.dec(midpoint),["The value of $k$ is halfway between the two predictions: $\\dfrac{"+num(p)+"+"+num(q)+"}{2}="+num(midpoint)+"$."]),
+          P("For this value of $x$, which observed values are closer to the prediction of model L?",1,ans.choice(rng,{text:"Values greater than $k$",value:"above"},[{text:"Values less than $k$",value:"below",why:"Model L gives the greater prediction at this value of $x$."},{text:"No values",value:"neither",why:"The two predictions are different."}]),["Model L gives the greater prediction, so it is closer for values greater than $k$. Model Q is closer for values less than $k$."])
         ] };
     } });
 
@@ -395,7 +395,7 @@
   reg({ type: "t4-ai-unbiased-estimates", unknown: "from-summary", representation: "words", format: "value", levels: [2], syllabus: ["4.14"], skills: ["AI-AHL4.14.unbiased-mean", "AI-AHL4.14.unbiased-variance"],
     title: "Unbiased estimates from summary statistics",
     build({ rng }) {
-      const c = rng.pick([["the lengths, in centimetres, of", "leaves from a tree", 9, 2], ["the times, in minutes, taken by", "runners in a race", 48, 7], ["the masses, in grams, of", "bread rolls from a bakery", 62, 5], ["the numbers of pages in", "books from a library", 280, 60]]);
+      const c = rng.pick([["the lengths, in centimetres, of", "leaves from a tree", 9, 2], ["the times, in minutes, taken by", "runners in a race", 48, 7], ["the masses, in grams, of", "rolls from a bakery", 62, 5], ["the numbers of pages in", "books from a library", 280, 60]]);
       let n, data, sx, sxx, vn;
       do { n = rng.int(8, 20); data = sample(rng, n, c[2], c[3], 0); sx = sum(data); sxx = sum(data.map((x) => x * x)); vn = sxx / n - (sx / n) * (sx / n); } while (vn < 1 || data.some((x) => x <= 0));
       const vu = (n / (n - 1)) * vn;
@@ -438,8 +438,8 @@
           `$${s.n}${br(s.s1)}^{2} + ${s.k}${br(s.s2)}^{2} = ${num(v)}$`]),
         P(`Find the probability that the total ${s.c.q} is more than $${unit(lim, s.c.unit)}$.`, 2, ans.sf(pT), [
           `A sum of independent normal variables is normal: $T \\sim \\mathrm{N}(${num(mu)},\\, ${num(v)})$.`, `$\\mathrm{P}(T > ${num(lim)}) = ${sf(pT)}$`]),
-        P(`Find the probability that one randomly chosen ${s.c.a} has a ${s.c.q} more than $${unit(d, s.c.unit)}$ greater than that of one randomly chosen ${s.c.b}.`, 2, ans.sf(pD), [
-          `Let $D$ be the difference. $\\mathrm{E}(D) = ${s.m1} - ${s.m2} = ${md}$ and $\\mathrm{Var}(D) = ${s.s1}^{2} + ${s.s2}^{2} = ${vd}$.`, `$D \\sim \\mathrm{N}(${md},\\, ${vd})$, so $\\mathrm{P}(D > ${d}) = ${sf(pD)}$.`])] };
+        P(`One ${s.c.a} and one ${s.c.b} are chosen at random. Let $D$ be the ${s.c.q} of the ${s.c.a} minus the ${s.c.q} of the ${s.c.b}. Find the probability that $D$ is more than $${unit(d, s.c.unit)}$.`, 2, ans.sf(pD), [
+          `$\\mathrm{E}(D) = ${s.m1} - ${s.m2} = ${md}$ and $\\mathrm{Var}(D) = ${s.s1}^{2} + ${s.s2}^{2} = ${vd}$.`, `$D \\sim \\mathrm{N}(${md},\\, ${vd})$, so $\\mathrm{P}(D > ${d}) = ${sf(pD)}$.`])] };
     } });
   // R16-B: conditional independence does not make the unconditional total normal.
   const modeCases = { below: [], above: [] };
@@ -462,7 +462,7 @@
 
   reg({ type: "t4-ai-normal-combination", unknown: "mode-weighted-tail-decision", representation: "words", format: "value",
     levels: [5], syllabus: ["4.15", "4.6"], skills: ["AI-AHL4.15.normal-combination", "SL4.6.conditional-diagram"],
-    title: "Calculate a total's exceedance risk across two operating modes",
+    title: "Find a probability for a total when there are two cases",
     build({ rng }) {
       const c = rng.pick(modeCases[rng.bool() ? "below" : "above"]);
       const tailTex = (p) => {
@@ -475,34 +475,34 @@
       const boostA = rng.int(Math.floor(c.vB / 4), Math.floor(3 * c.vB / 4)), boostB = c.vB - boostA;
       const properMeets = c.proper < capPct / 100;
       const labels = {
-        actual: "Only the calculation that uses the two separate modes gives a result below the limit.",
-        shortcut: "Only the single-normal shortcut gives a result below the limit.",
-        both: "Both calculations give a result below the limit.",
-        neither: "Neither calculation gives a result below the limit.",
+        actual: "Only the probability from part (d) meets the requirement.",
+        shortcut: "Only the probability from part (e) meets the requirement.",
+        both: "Both probabilities meet the requirement.",
+        neither: "Neither probability meets the requirement.",
       };
       const correct = properMeets ? "actual" : "shortcut";
       const capTex = pct(capPct);
       return {
         params: { mu, cut, quietPct: c.quietPct, quietA, quietB, boostA, boostB, capPct },
-        stem: `A test rig is set to quiet mode for $${pct(c.quietPct)}$ of sessions and boost mode for the rest. In a session it records two normal measurements, $X$ and $Y$, which are independent once the mode is fixed. Each has mean $${mu}$ in either mode. In quiet mode their variances are $${quietA}$ and $${quietB}$, respectively. In boost mode their variances are $${boostA}$ and $${boostB}$. Let $T=X+Y$. The rig meets its operating limit if the chance that $T>${cut}$ is strictly below $${capTex}$.`,
+        stem: `A machine makes metal parts in two sizes of batch. It makes a small batch on $${pct(c.quietPct)}$ of days and a large batch on the other days. Each day two parts, one of type A and one of type B, are chosen at random. Their lengths, in millimetres, are $X$ and $Y$. For each size of batch, $X$ and $Y$ are independent and normally distributed, each with mean $${mu}$. For a small batch the variances of $X$ and $Y$ are $${quietA}$ and $${quietB}$, respectively. For a large batch they are $${boostA}$ and $${boostB}$, respectively. Let $T=X+Y$. The factory requires $\\mathrm{P}(T>${cut})$ to be less than $${capTex}$.`,
         parts: [
-          P("Find the mean of $T$ in either mode.", 1, ans.int(2 * mu), [`The means add: $\\mathrm{E}(T)=${mu}+${mu}=${2 * mu}$.`]),
-          P("Find the variance of $T$ in quiet mode.", 2, ans.int(c.vQ), [`In quiet mode the two measurements are independent. Add the variances, not the standard deviations: $${quietA}+${quietB}=${c.vQ}$.`]),
-          P("Find the variance of $T$ in boost mode.", 2, ans.int(c.vB), [`The sum is normal in boost mode too, with variance $${boostA}+${boostB}=${c.vB}$.`]),
-          P(`Find the probability that $T>${cut}$ for a randomly chosen session.`, 3, ans.sf(c.proper), [
-            `Find one upper tail per mode. In quiet mode, enter mean $${2 * mu}$ and standard deviation $\\sqrt{${c.vQ}}$ into the GDC's normal cumulative calculation. The tail above $${cut}$ is about $${tailTex(c.pQ)}$.`,
-            `In boost mode the mean is unchanged and the standard deviation is $\\sqrt{${c.vB}}$. The upper tail is about $${tailTex(c.pB)}$.`,
-            `Weight the two branches by how often the modes occur. The sum is approximately $${num(c.quietPct / 100)}\\times ${tailTex(c.pQ)}+${num((100 - c.quietPct) / 100)}\\times ${tailTex(c.pB)}=${sf(c.proper)}$.`,
+          P("Write down the mean of $T$.", 1, ans.int(2 * mu), [`The means add: $\\mathrm{E}(T)=${mu}+${mu}=${2 * mu}$.`]),
+          P("Find the variance of $T$ for a small batch.", 2, ans.int(c.vQ), [`For a small batch $X$ and $Y$ are independent. Add the variances, not the standard deviations: $${quietA}+${quietB}=${c.vQ}$.`]),
+          P("Find the variance of $T$ for a large batch.", 2, ans.int(c.vB), [`For a large batch the variance is $${boostA}+${boostB}=${c.vB}$.`]),
+          P(`Find the probability that $T>${cut}$ on a randomly chosen day.`, 3, ans.sf(c.proper), [
+            `For a small batch, use the normal distribution on the GDC with mean $${2 * mu}$ and standard deviation $\\sqrt{${c.vQ}}$. The probability that $T>${cut}$ is about $${tailTex(c.pQ)}$.`,
+            `For a large batch the mean is the same and the standard deviation is $\\sqrt{${c.vB}}$. The probability is about $${tailTex(c.pB)}$.`,
+            `Multiply each probability by the probability of that size of batch, then add. The sum is approximately $${num(c.quietPct / 100)}\\times ${tailTex(c.pQ)}+${num((100 - c.quietPct) / 100)}\\times ${tailTex(c.pB)}=${sf(c.proper)}$.`,
           ]),
-          P(`A shortcut treats $T$ as one normal variable with the same mean and a variance equal to the weighted average of the two mode variances. Find the probability that $T>${cut}$ using this shortcut.`, 3, ans.sf(c.shortcut), [
-            `The shortcut uses variance $${num(c.quietPct / 100)}\\times ${c.vQ}+${num((100 - c.quietPct) / 100)}\\times ${c.vB}=${num(c.vMix)}$.`,
-            `With mean $${2 * mu}$ and standard deviation $\\sqrt{${num(c.vMix)}}$, the upper tail is about $${sf(c.shortcut)}$.`,
+          P(`A student models $T$ by a single normal distribution with the same mean and with variance $${num(c.quietPct / 100)}V_{1}+${num((100 - c.quietPct) / 100)}V_{2}$, where $V_{1}$ and $V_{2}$ are the answers to parts (b) and (c). Use this model to find the probability that $T>${cut}$.`, 3, ans.sf(c.shortcut), [
+            `The variance is $${num(c.quietPct / 100)}\\times ${c.vQ}+${num((100 - c.quietPct) / 100)}\\times ${c.vB}=${num(c.vMix)}$.`,
+            `With mean $${2 * mu}$ and standard deviation $\\sqrt{${num(c.vMix)}}$, the probability is about $${sf(c.shortcut)}$.`,
           ]),
-          P("Compare the decisions from the two calculations. Which statement is correct?", 1, ans.choice(rng, { text: labels[correct], value: correct },
-            Object.keys(labels).filter((k) => k !== correct).map((k) => ({ text: labels[k], value: k, why: "Compare each probability separately with the strict percentage limit. Use the probability from the two weighted tails for the real decision." })), 4), [
-            `The correct probability is about $${pct(sf(100 * c.proper))}$; the shortcut gives about $${pct(sf(100 * c.shortcut))}$. Compare each with $${capTex}$.`,
-            properMeets ? "The rig meets its limit using the real calculation." : "The rig does not meet its limit. The shortcut wrongly suggests it does.",
-            "Matching the mean and variance does not preserve the tail probabilities. Add the two conditional tails with their weights, not the variances inside a single normal model.",
+          P("Compare the answers to parts (d) and (e) with the requirement of the factory. Which statement is correct?", 1, ans.choice(rng, { text: labels[correct], value: correct },
+            Object.keys(labels).filter((k) => k !== correct).map((k) => ({ text: labels[k], value: k, why: "Compare each probability separately with the percentage in the requirement." })), 4), [
+            `The answer to part (d) is about $${pct(sf(100 * c.proper))}$ and the answer to part (e) is about $${pct(sf(100 * c.shortcut))}$. Compare each with $${capTex}$.`,
+            properMeets ? "The correct probability, in part (d), meets the requirement." : "The correct probability, in part (d), does not meet the requirement. The model of the student wrongly suggests that it does.",
+            "Over all days, $T$ is not normally distributed, so a single normal distribution with the same mean and variance does not give the correct probability.",
           ]),
         ],
       };
@@ -555,43 +555,43 @@
   // R16-A: repeating the same reading is not another independent observation.
   reg({ type: "t4-ai-sample-mean", unknown: "independent-average-versus-copied-reading", representation: "words", format: "value",
     levels: [4], syllabus: ["4.15"], skills: ["AI-AHL4.15.sample-mean","AI-AHL4.15.normal-combination"],
-    title: "Compare averaging independent readings with copying one reading",
+    title: "Compare the mean of several measurements with one measurement copied",
     build({ rng }) {
       const mu=rng.int(30,75), se=rng.int(2,7), rootN=rng.int(2,4), n=rootN**2, sd=se*rootN;
       const d=se*rng.pick([1,1.5,2,2.5])*(rng.bool()?1:-1), cut=mu+d;
       const pA=1-phi(d/se), pB=1-phi(d/sd);
       const opts={
-        a:"Report A is more likely to exceed the threshold.",
-        b:"Report B is more likely to exceed the threshold.",
-        equal:"Both reports have the same exceedance probability.",
-        unknowable:"There is not enough information to compare the reports.",
+        a:`Student A is more likely to have a mean above $${num(cut)}$.`,
+        b:`Student B is more likely to have a mean above $${num(cut)}$.`,
+        equal:"The two probabilities are equal.",
+        unknowable:"There is not enough information to compare the two students.",
       };
       const correct=d>0?"b":"a";
       return {
         params:{mu,sd,n,cut},
-        stem:`Individual readings from an instrument are normally distributed with mean $${mu}$ and standard deviation $${sd}$. Report $\\mathrm A$ averages $${n}$ independent readings. Report $\\mathrm B$ takes one reading, enters its exact value $${n}$ times, and then averages those entries. Compare the two reports for a threshold of $${num(cut)}$.`,
+        stem:`Two students measure the same object. Each measurement is normally distributed with mean $${mu}$ and standard deviation $${sd}$. Student $\\mathrm A$ takes $${n}$ independent measurements and finds their mean. Student $\\mathrm B$ takes only one measurement, writes it down $${n}$ times, and finds the mean of these $${n}$ numbers.`,
         parts:[
-          P("Find the standard deviation of report $\\mathrm A$.",1,ans.int(se),[
-            `For the sum of $${n}$ independent readings, the variances add. Dividing the sum by $${n}$ divides its variance by $${n}^{2}$.`,
-            `The standard deviation of the average is $\\dfrac{${sd}}{\\sqrt{${n}}}=${se}$.`,
+          P("Find the standard deviation of the mean found by student $\\mathrm A$.",1,ans.int(se),[
+            `For the sum of $${n}$ independent measurements, the variances add. Dividing the sum by $${n}$ divides its variance by $${n}^{2}$.`,
+            `The standard deviation of the mean is $\\dfrac{${sd}}{\\sqrt{${n}}}=${se}$.`,
           ]),
-          P("Find the standard deviation of report $\\mathrm B$.",1,ans.int(sd),[
-            `Every entry is the same random reading, say $X$. Averaging the copies gives $\\dfrac{${n}X}{${n}}=X$, so the standard deviation stays at $${sd}$.`,
+          P("Write down the standard deviation of the mean found by student $\\mathrm B$.",1,ans.int(sd),[
+            `All the numbers equal the same measurement, $X$. Their mean is $\\dfrac{${n}X}{${n}}=X$, so the standard deviation is $${sd}$.`,
           ]),
-          P(`Find the probability that report $\\mathrm A$ is above $${num(cut)}$.`,2,ans.sf(pA),[
-            `The average of independent normal readings is exactly normal, with mean $${mu}$ and standard deviation $${se}$.`,
-            `Use the GDC's normal cumulative calculation for the upper tail from $${num(cut)}$. The probability is $${sf(pA)}$.`,
+          P(`Find the probability that the mean found by student $\\mathrm A$ is greater than $${num(cut)}$.`,2,ans.sf(pA),[
+            `The mean of independent normal measurements is normally distributed, with mean $${mu}$ and standard deviation $${se}$.`,
+            `Use the normal distribution on the GDC. The probability of a value greater than $${num(cut)}$ is $${sf(pA)}$.`,
           ]),
-          P(`Find the probability that report $\\mathrm B$ is above $${num(cut)}$.`,2,ans.sf(pB),[
-            `The copied average is just one normal reading, with mean $${mu}$ and standard deviation $${sd}$.`,
-            `The upper-tail probability is $${sf(pB)}$.`,
+          P(`Find the probability that the mean found by student $\\mathrm B$ is greater than $${num(cut)}$.`,2,ans.sf(pB),[
+            `This mean is a single normal measurement, with mean $${mu}$ and standard deviation $${sd}$.`,
+            `The probability is $${sf(pB)}$.`,
           ]),
           P("Which statement is supported by your results?",1,ans.choice(rng,{text:opts[correct],value:correct},Object.keys(opts).filter(k=>k!==correct).map(k=>({
-            text:opts[k],value:k,why:"The means match but the spreads differ. Think about which side of the common mean the cutoff is on."
+            text:opts[k],value:k,why:"Compare the answers to parts (c) and (d)."
           })),4),[
-            `The cutoff is ${d>0?"above":"below"} the common mean.`,
-            d>0?"A single reading has the wider spread, so the copied average in report B puts more probability above this high cutoff.":"The independent average is concentrated closer to the mean, so report A is more likely to beat a cutoff below that mean.",
-            "Averaging several independent measurements reduces the spread. Copying one measurement does not.",
+            `The value $${num(cut)}$ is ${d>0?"above":"below"} the mean $${mu}$.`,
+            d>0?"The result of student B has the greater standard deviation, so it is more likely to be far above the mean.":"The result of student A has the smaller standard deviation, so it is less likely to be far below the mean.",
+            "Taking the mean of several independent measurements reduces the standard deviation. Copying one measurement does not.",
           ]),
         ],
       };
@@ -726,7 +726,7 @@
       return { params: { p0, k }, stem: `${c.intro} at a constant average rate. The number of ${c.ev} in one ${c.per}, $X$, follows a Poisson distribution with mean $\\lambda$. The probability that there are no ${c.ev} in a given ${c.per} is $${num(p0)}$.`, parts: [
         P("Find the value of $\\lambda$.", 2, ans.sf(lam), [`$\\mathrm{P}(X = 0) = \\mathrm{e}^{-\\lambda} = ${num(p0)}$`, `$\\lambda = -\\ln ${num(p0)} = ${sf(lam)}$`]),
         P(`Find $\\mathrm{P}(X > ${k})$.`, 2, ans.sf(pb), [`$\\mathrm{P}(X > ${k}) = 1 - \\mathrm{P}(X \\le ${k})$ with $\\lambda = ${sf(lam, 4)}$`, `$= ${sf(pb)}$`]),
-        P(`Find the probability that there is at least one of these ${c.ev} in half ${/^[aeiou]/.test(c.per) || c.per === "hour" ? "an" : "a"} ${c.per}.`, 2, ans.sf(pc), [
+        P(`Find the probability that the number of ${c.ev} is at least one in half ${/^[aeiou]/.test(c.per) || c.per === "hour" ? "an" : "a"} ${c.per}.`, 2, ans.sf(pc), [
           `For half the time the mean is $\\dfrac{\\lambda}{2} = ${sf(lam / 2, 4)}$.`, `$1 - \\mathrm{e}^{-${sf(lam / 2, 4)}} = ${sf(pc)}$`])] };
     } });
   const MODELS = [
@@ -756,7 +756,7 @@
     title: "Choose between a Poisson, a binomial and a normal model",
     build({ rng }) {
       const c = rng.pick(MODELS), others = Object.keys(MODEL_NAME).filter((k) => k !== c.kind);
-      return { params: { id: c.id }, stem: `A random variable is described as follows. ${c.text}`, parts: [
+      return { params: { id: c.id }, stem: `Consider this random variable: ${c.text.charAt(0).toLowerCase() + c.text.slice(1)}`, parts: [
         P("Which distribution is the most suitable model?", 1, ans.choice(rng, { text: MODEL_NAME[c.kind], value: c.kind }, others.map((k) => ({ text: MODEL_NAME[k], value: k, why: `That model needs this: ${MODEL_WHY[k].charAt(0).toLowerCase() + MODEL_WHY[k].slice(1)}` }))), [MODEL_WHY[c.kind]]),
         P("Which statement justifies this choice?", 1, ans.choice(rng, { text: MODEL_WHY[c.kind], value: c.kind }, others.map((k) => ({ text: MODEL_WHY[k], value: k, why: "This does not describe the situation." }))), [MODEL_WHY[c.kind]])] };
     } });
@@ -901,7 +901,7 @@
       } while (l0 < 3 || l0 > 18 || crit < 0 || r1v === r0 || t2 < 0.02 || t2 > 0.95 || size < 0.0005 || alpha - size < 0.03 * alpha);
       const near = up ? 1 - poisCdf(l0, crit - 2) : poisCdf(l0, crit + 1);
       return { params: { r0, d, up, alpha, r1: r1v }, stem: `${c.intro} at an average rate of $${num(r0)}$ per ${c.per}, following a Poisson distribution. A manager believes that the rate has ${up ? "increased" : "decreased"}. To test this, the number of ${c.ev}, $X$, in a period of $${d}$ ${c.per}s is recorded. ` +
-        `With $\\lambda$ the mean number in $${d}$ ${c.per}s, the hypotheses are $${H0}: \\lambda = ${num(l0)}$ and $${H1}: \\lambda ${tail(!up)} ${num(l0)}$, and the significance level is $${pct(alpha * 100)}$.`, parts: [
+        `Let $\\lambda$ be the mean number of ${c.ev} in $${d}$ ${c.per}s. The hypotheses are $${H0}: \\lambda = ${num(l0)}$ and $${H1}: \\lambda ${tail(!up)} ${num(l0)}$, and the significance level is $${pct(alpha * 100)}$.`, parts: [
         P(`The critical region is $X ${up ? "\\ge" : "\\le"} c$, and it is as large as possible. Find the value of $c$.`, 3, ans.int(crit, { misconceptions: [{ value: up ? crit - 1 : crit + 1, text: "The probability of the critical region must be below the significance level." }] }), [
           `Under $${H0}$, $X \\sim ${Po(l0)}$.`, up ? `$\\mathrm{P}(X \\ge ${crit - 1}) = ${sf(near)}$, which is not below $${num(alpha)}$, and $\\mathrm{P}(X \\ge ${crit}) = ${sf(size)}$, which is.` : `$\\mathrm{P}(X \\le ${crit + 1}) = ${sf(near)}$, which is not below $${num(alpha)}$, and $\\mathrm{P}(X \\le ${crit}) = ${sf(size)}$, which is.`, `$c = ${crit}$`]),
         P("Find the probability of a Type I error.", 2, ans.sf(size, 3, { misconceptions: [{ value: alpha, text: "For a discrete test the probability of a Type I error is the actual probability of the critical region, which is below the significance level." }] }), [
@@ -925,7 +925,7 @@
   const TE = [
     { id: 0, h0: "a new medicine is no better than the existing one", h1: "the new medicine is better" }, { id: 1, h0: "a coin is fair", h1: "the coin is biased towards heads" },
     { id: 2, h0: "the mean mass of the bags filled by a machine is as stated on the label", h1: "the mean mass is less than stated" }, { id: 3, h0: "the pollution in a river is within the legal limit", h1: "the pollution is above the legal limit" },
-    { id: 4, h0: "a new fertiliser does not change the mean yield of a crop", h1: "the fertiliser increases the mean yield" },
+    { id: 4, h0: "a new fertiliser does not change the mean yield of a crop", h1: "the new fertiliser increases the mean yield" },
     { id: 5, h0: "the mean waiting time at a clinic has not changed", h1: "the mean waiting time has increased" },
     { id: 6, h0: "the choice of music and the age group of a listener are independent", h1: "the choice of music and the age group are not independent" },
     { id: 7, h0: "there is no correlation between the hours of sleep and the test scores of students", h1: "there is a positive correlation between the hours of sleep and the test scores" },
@@ -935,12 +935,13 @@
     { id: 11, h0: "the proportion of faulty parts from a machine is the same as usual", h1: "the proportion of faulty parts is greater than usual" },
     { id: 12, h0: "the mean number of calls to a help line per hour is the same as last year", h1: "the mean number of calls per hour is greater than last year" },
     { id: 13, h0: "the noise from a factory is within the permitted level", h1: "the noise is above the permitted level" },
-    { id: 14, h0: "a training programme does not change the mean race time of a group of runners", h1: "the programme reduces the mean race time" }];
+    { id: 14, h0: "a training programme does not change the mean race time of a group of runners", h1: "the training programme reduces the mean race time" }];
   reg({ type: "t4-ai-type-errors", unknown: "identify", representation: "words", format: "mcq", levels: [1], fixedPool: true, syllabus: ["4.18"], skills: ["AI-AHL4.18.errors-in-context"],
     title: "Type I and Type II errors in context",
     build({ rng }) {
       const c = rng.pick(TE);
-      const o = { I: `Concluding that ${c.h1} when in fact ${c.h0}.`, II: `Not rejecting the claim that ${c.h0} when in fact ${c.h1}.`, ok1: `Concluding that ${c.h1} when in fact ${c.h1}.`, ok0: `Not rejecting the claim that ${c.h0} when in fact ${c.h0}.` };
+      const fact0 = c.h0.replace(/^a /, "the ");
+      const o = { I: `Concluding that ${c.h1} when in fact ${fact0}.`, II: `Not rejecting the claim that ${c.h0} when in fact ${c.h1}.`, ok1: `Concluding that ${c.h1} when in fact ${c.h1}.`, ok0: `Not rejecting the claim that ${c.h0} when in fact ${fact0}.` };
       const why = { I: "This is a Type I error: a true hypothesis is rejected.", II: "This is a Type II error: a false hypothesis is not rejected.", ok1: "This is a correct decision.", ok0: "This is a correct decision." };
       const ch = (k) => ans.choice(rng, { text: o[k], value: k }, Object.keys(o).filter((x) => x !== k).map((x) => ({ text: o[x], value: x, why: why[x] })));
       return { params: { id: c.id }, stem: `A hypothesis test is carried out with $${H0}$: ${c.h0}, and $${H1}$: ${c.h1}.`, parts: [

@@ -11,7 +11,7 @@
   const result=(xs,start)=>{if(!xs.length)return {xs:[],dist:-1};const dist=Math.min(...xs.map(x=>Math.abs(x-start)));return {dist,xs:xs.filter(x=>Math.abs(x-start)===dist)};};
   register({type:"t2-cw4-local-stretch-discrimination",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],syllabus:["2.11"],
     skills:["SL2.11.image-point","SL2.11.composite-transform"],unknown:"distinguish-horizontal-and-vertical-stretch",representation:"words",format:"value",levels:[5],calculator:false,
-    title:"Which stretch made the display?",
+    title:"Vertical or horizontal stretch?",
     build({rng}){
       const k=rng.int(2,4),a=rng.int(2,4),cap=k*a,h=rng.int(-4,4),v=rng.int(-4,4),
         side=rng.pick([-1,1]), mode=rng.pick(["nearer-left","nearer-right","tie","plateau","out-of-range"]),
@@ -23,28 +23,28 @@
       const xs=Array.from({length:high-low+1},(_,i)=>low+i);
       const gap=x=>k*Math.min(Math.abs(x-h),cap)-Math.min(k*Math.abs(x-h),cap);
       const strict=result(xs.filter(x=>gap(x)>threshold),start),inclusive=result(xs.filter(x=>gap(x)>=threshold),start);
-      const explanation=(row,what)=>row.xs.length?"For the "+what+" rule, the closest eligible "+(row.xs.length===1?"test is ":"tests are ")+
-        row.xs.map(F).join(" and ")+", a move of "+F(row.dist)+".":"No permitted integer input meets this rule.";
-      const input=arg(h), Y=shift(v);
-      return {params:{k,a,cap,h,v,mode,side,threshold,start,low,high},stem:"The reference graph $y=f(x)$ equals the distance from $x$ to $0$ until that distance exceeds "+F(cap)+". Its height then stays at "+F(cap)+". Model V stretches vertically by factor $s>1$. Model H compresses horizontally by factor $\\dfrac{1}{s}$. Both transformations are then translated by vector $("+h+","+v+")$. The reading at $x="+(h+side)+"$ is "+F(v+k)+".",
+      const explanation=(row,what)=>row.xs.length?"The closest "+(row.xs.length===1?"integer":"integers")+" to "+F(start)+" with $"+what+"$ "+(row.xs.length===1?"is ":"are ")+
+        row.xs.map(F).join(" and ")+", at a distance of "+F(row.dist)+".":"No integer in the given range satisfies $"+what+"$.";
+      const input=arg(h), Y=shift(v), move="$|"+arg(start)+"|$";
+      return {params:{k,a,cap,h,v,mode,side,threshold,start,low,high},stem:"The function $f$ is defined by $f(x)=|x|$ for $|x|\\le "+cap+"$ and $f(x)="+cap+"$ for $|x|>"+cap+"$. Graph V is obtained from the graph of $y=f(x)$ by a vertical stretch with scale factor $s$, where $s>1$. Graph H is obtained from the graph of $y=f(x)$ by a horizontal stretch with scale factor $\\dfrac{1}{s}$. Each of the two graphs is then translated by the vector $\\begin{pmatrix}"+h+"\\\\"+v+"\\end{pmatrix}$. After the translation, both graphs pass through the point $("+(h+side)+",\\,"+(v+k)+")$.",
         parts:[
-          P("Which pair of rules describes the two displays?",2,pick(rng,"exact",[
+          P("Which are the equations of the two graphs after the translation?",2,pick(rng,"exact",[
             O("exact","V: $y=sf("+input+")"+Y+"$; H: $y=f(s("+input+"))"+Y+"$."),
             O("swapped","V: $y=f(s("+input+"))"+Y+"$; H: $y=sf("+input+")"+Y+"$."),
             O("both","Both: $y=sf(s("+input+"))"+Y+"$.")]),
             "A vertical stretch multiplies the output. A horizontal compression multiplies the input by $s$. Apply the translation last."),
-          P("Find $s$. Both models must fit the given reading.",2,ans.int(k),
-            "The point is one unit from the translated vertex. V gives a rise of $s$. H gives a rise of $\\min(s,"+cap+")$. The observed rise "+F(k)+" is below the reference cap, so both give $s="+k+"$."),
-          P("Find the right endpoint of the interval of $x$ where the displays are equal.",2,ans.int(h+a),
-            "Both displays initially rise at rate "+F(k)+" with the distance from the vertex. H reaches its plateau first, after "+F(a)+" units. Thus equality runs from "+F(h-a)+" to "+F(h+a)+", including the endpoints."),
-          P("Find the largest possible value of V minus H.",2,ans.int(maximum),
-            "When the distance reaches "+F(cap)+", both graphs are on their plateaus. The vertical difference is $(" + k + "-1)\\times "+cap+"="+maximum+"$. Before that, the difference either stays at zero or increases."),
-          P("Start at $x="+start+"$. You may test any integer $x$ from "+F(low)+" to "+F(high)+". What is the smallest change in $x$ (as a distance) that gives a difference strictly greater than "+F(threshold)+"? Enter $-1$ if no test works.",2,ans.int(strict.dist),
-            "Beyond the common segment, the gap grows by "+F(k)+" per unit of distance until it reaches "+F(maximum)+". "+explanation(strict,"strict")),
-          P("Now allow the difference to be equal to "+F(threshold)+" as well. What is the smallest move? Enter $-1$ if no test works.",2,ans.int(inclusive.dist),
-            "With equality allowed, a boundary input is eligible if it lies in the permitted range. "+explanation(inclusive,"inclusive")),
-          P("Under the inclusive rule, how many permitted inputs give that smallest move? Enter $0$ if none work.",1,ans.int(inclusive.xs.length),
-            explanation(inclusive,"inclusive"))
+          P("Find the value of $s$.",2,ans.int(k),
+            "The given point is one unit horizontally from the vertex of each graph. V rises by $s$ over this unit, and H rises by $s$ or by "+F(cap)+", whichever is smaller. The rise is "+F(k)+", which is less than "+F(cap)+", so both graphs give $s="+k+"$."),
+          P("Find the greatest value of $x$ for which the two graphs have the same $y$-coordinate.",2,ans.int(h+a),
+            "On each side of the vertex, both graphs first rise by "+F(k)+" for each unit of $x$. H becomes horizontal first, after "+F(a)+" units. So the graphs coincide for $"+(h-a)+"\\le x\\le "+(h+a)+"$."),
+          P("Let $D(x)$ be the $y$-coordinate on graph V minus the $y$-coordinate on graph H. Find the maximum value of $D(x)$.",2,ans.int(maximum),
+            "When the horizontal distance from the vertex reaches "+F(cap)+", both graphs are horizontal. The difference is $(" + k + "-1)\\times "+cap+"="+maximum+"$. Before that, the difference either stays at zero or increases."),
+          P("Consider the integers $x$ from "+F(low)+" to "+F(high)+", inclusive. Find the smallest value of "+move+" for which $D(x)>"+threshold+"$. Enter $-1$ if there is no such integer.",2,ans.int(strict.dist),
+            "Beyond the part where the graphs coincide, $D(x)$ increases by "+F(k)+" for each unit until it reaches "+F(maximum)+". "+explanation(strict,"D(x)>"+threshold)),
+          P("For the same integers, find the smallest value of "+move+" for which $D(x)\\ge "+threshold+"$. Enter $-1$ if there is no such integer.",2,ans.int(inclusive.dist),
+            "An integer with $D(x)="+threshold+"$ now counts, if there is one in the given range. "+explanation(inclusive,"D(x)\\ge "+threshold)),
+          P("How many of these integers give the smallest value in part (f)? Enter $0$ if there are none.",1,ans.int(inclusive.xs.length),
+            explanation(inclusive,"D(x)\\ge "+threshold))
         ]};
     }
   });

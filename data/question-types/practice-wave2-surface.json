@@ -7,7 +7,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Cuboid surface routes",
+      "name": "Shortest route over the surface of a cuboid",
       "syllabus": [
         "3.1"
       ],

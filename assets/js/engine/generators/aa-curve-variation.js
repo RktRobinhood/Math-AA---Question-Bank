@@ -41,9 +41,9 @@
   reg({type:"t5-ext-curve-sign-evidence",unknown:"classify-sign-table",representation:"table",format:"mcq",levels:[1],syllabus:["5.8"],skills:[s.classify,s.inflect],title:"Classify a point from a derivative sign table",build({rng}){
     const p=rng.pick(cases), a=rng.int(-6,6);
     const table={head:[m("x"),m(`x < ${a}`),m(`x = ${a}`),m(`x > ${a}`)],rows:[[m("f'(x)"),signText(p.l),signText(p.z),signText(p.r)],[m("f''(x)"),signText(p.cl),"Not given",signText(p.cr)]]};
-    return q(`The table gives signs at and immediately to either side of $x = ${a}$ for a smooth curve.`,{...p,a},[
+    return q(`The table shows the signs of $f'(x)$ and $f''(x)$ for a smooth curve $y = f(x)$ at $x = ${a}$ and close to $x = ${a}$ on each side.`,{...p,a},[
       P(`Classify the point on the curve at $x = ${a}$.`,2,classify(rng,p.id),
-        p.z===0?"The central gradient is zero, so the point is stationary.":"The central gradient is non-zero, so the point is not stationary.",
+        p.z===0?`The gradient at $x = ${a}$ is zero, so the point is stationary.`:`The gradient at $x = ${a}$ is not zero, so the point is not stationary.`,
         p.cl!==p.cr?"The second derivative changes sign, so the concavity changes.":p.l>p.r?"The first derivative changes from positive to negative, so the point is a local maximum.":"The first derivative changes from negative to positive, so the point is a local minimum.")
     ],{table});
   }});
@@ -75,13 +75,13 @@
       {text:"There is a stationary point of inflexion.",value:"stationary",why:changes?"The gradient at the point is non-zero.":"There is no change in concavity."},
       {text:"There is a non-stationary point of inflexion.",value:"nonstationary",why:changes?"The gradient at the point is zero.":"There is no change in concavity."}
     ];
-    return q(`A smooth curve has $f'(${a}) ${cmp} 0$ and $f''(${a}) = 0$. Immediately to the left of $x=${a}$, $f''$ is ${dir(sign)}; immediately to the right it is ${dir(changes?-sign:sign)}.`,{a,sign,changes,gradient},[
+    return q(`A smooth curve $y = f(x)$ has $f'(${a}) ${cmp} 0$ and $f''(${a}) = 0$. Close to $x=${a}$, $f''(x)$ is ${changes?`${dir(sign)} on the left and ${dir(-sign)} on the right`:`${dir(sign)} on both sides`}.`,{a,sign,changes,gradient},[
       P(`Does the curve have a stationary point at $x = ${a}$?`,1,ans.choice(rng,{text:stationary?"Yes":"No",value:stationary},[
         {text:stationary?"No":"Yes",value:!stationary,why:"A point is stationary exactly when its first derivative is zero."},
         {text:"Cannot be determined",value:"unknown",why:"The first derivative at this point is given."}
       ]),`Here $f'(${a}) ${stationary?"=":"\\ne"} 0$, so the point is ${stationary?"":"not "}stationary.`),
-      P(`Which conclusion about inflexion follows at $x = ${a}$?`,2,ans.choice(rng,conclusions.find(o=>o.value===category),conclusions.filter(o=>o.value!==category)),
-        changes?`The second derivative changes sign, so there is a point of inflexion. It is ${stationary?"stationary":"non-stationary"} because the first derivative is ${stationary?"zero":"non-zero"}.`:"The second derivative has the same sign on both sides. Its zero alone does not imply a point of inflexion.")
+      P(`Which statement about the curve at $x = ${a}$ is correct?`,2,ans.choice(rng,conclusions.find(o=>o.value===category),conclusions.filter(o=>o.value!==category)),
+        changes?`The second derivative changes sign, so there is a point of inflexion. It is ${stationary?"stationary":"non-stationary"} because the first derivative is ${stationary?"zero":"non-zero"}.`:"The second derivative has the same sign on both sides. A zero value of $f''$ is not enough to show that there is a point of inflexion.")
     ]);
   }});
 
@@ -89,8 +89,8 @@
     const a=rng.int(-4,4), sign=rng.sign(), k=rng.pick([-2,0,0,2]), y=k===0?0:-sign*k;
     const graph={x:[a-3,a+3],y:[-12,12],xStep:1,yStep:2,functions:[{fn:{type:"poly",coeffs:[sign*(a*a-k),-2*a*sign,sign]}}],points:[{x:a,y}],alt:"The graph of the first derivative is a parabola with one marked vertex."};
     return q("The diagram shows the graph of $f'$, not the graph of $f$.",{a,sign,k},[
-      P("Write down the $x$-coordinate of the marked vertex on this diagram.",1,ans.int(a),`Read the horizontal coordinate $x = ${a}$.`),
-      P("At that same input, what happens on the graph of $f$?",2,classify(rng,y===0?"si":"ni"),"The graph of $f'$ changes from rising to falling or from falling to rising, so $f''$ changes sign.",y===0?`The vertex is on the horizontal axis: $f'(${a}) = 0$. Thus the inflexion is stationary.`:`The vertex is off the horizontal axis: $f'(${a}) = ${y} \\ne 0$. Thus the inflexion is non-stationary.`)
+      P("Write down the $x$-coordinate of the marked vertex.",1,ans.int(a),`Read the horizontal coordinate $x = ${a}$.`),
+      P("What type of point does the graph of $f$ have at this value of $x$?",2,classify(rng,y===0?"si":"ni"),"The graph of $f'$ changes from rising to falling or from falling to rising, so $f''$ changes sign.",y===0?`The vertex is on the horizontal axis: $f'(${a}) = 0$. So this is a stationary point of inflexion.`:`The vertex is off the horizontal axis: $f'(${a}) = ${y} \\ne 0$. So this is a non-stationary point of inflexion.`)
     ],{graph});
   }});
 
@@ -116,7 +116,7 @@
     return q(`Consider $f(x) = ${mul(n,fPow(a,4))}${offset(c)}$.`,{a,c,n},[
       P("Find the $x$-coordinate of the stationary point.",2,ans.int(a),`$f'(x) = ${mul(4*n,fPow(a,3))}$.`,`Setting this equal to zero gives $x = ${a}$.`),
       P("Find the value of the second derivative at the stationary point.",1,ans.int(0),`$f''(x) = ${mul(12*n,fPow(a,2))}$, which is zero at $x = ${a}$.`),
-      P("Classify the stationary point.",2,classify(rng,n>0?"min":"max"),n>0?"The first derivative changes from negative to positive, so there is a local minimum.":"The first derivative changes from positive to negative, so there is a local maximum.","The second derivative does not change sign, so this is not an inflexion.")
+      P("Classify the stationary point.",2,classify(rng,n>0?"min":"max"),n>0?"The first derivative changes from negative to positive, so there is a local minimum.":"The first derivative changes from positive to negative, so there is a local maximum.","The second derivative does not change sign, so this is not a point of inflexion.")
     ]);
   }});
 
@@ -124,25 +124,25 @@
     const a=rng.nonzero(-4,4), u=rng.int(1,3), k=-3*u*a, stationary=rng.bool(), d=3*u*a*a+(stationary?0:rng.nonzero(-6,6));
     const linear=d===0?"":d===1?" + x":d===-1?" - x":`${offset(d)}x`;
     return q(`Let $f(x) = ${mul(u,"x^{3}")} + kx^{2}${linear}$. Its point of inflexion has $x$-coordinate $${a}$.`,{a,u,k,d,stationary},[
-      P("Find $k$.",2,ans.int(k),`$f''(x) = ${6*u}x + 2k$.`,`At the inflexion, $${6*u}${br(a)} + 2k = 0$, so $k = ${k}$.`),
-      P("Find the gradient at the inflexion.",2,ans.int(d-3*u*a*a),`$f'(x) = ${3*u}x^{2} + 2kx${offset(d)}$.`,`At $x = ${a}$ this gives $f'(${a}) = ${d-3*u*a*a}$.`),
-      P("Identify the type of inflexion.",1,classify(rng,stationary?"si":"ni"),"The second derivative is linear and crosses zero, so the concavity changes.",stationary?"The gradient there is zero.":"The gradient there is not zero.")
+      P("Find $k$.",2,ans.int(k),`$f''(x) = ${6*u}x + 2k$.`,`At the point of inflexion, $${6*u}${br(a)} + 2k = 0$, so $k = ${k}$.`),
+      P("Find the gradient of the curve at the point of inflexion.",2,ans.int(d-3*u*a*a),`$f'(x) = ${3*u}x^{2} + 2kx${offset(d)}$.`,`At $x = ${a}$ this gives $f'(${a}) = ${d-3*u*a*a}$.`),
+      P("State the type of this point.",1,classify(rng,stationary?"si":"ni"),"The second derivative is linear and crosses zero, so the concavity changes.",stationary?"The gradient there is zero.":"The gradient there is not zero.")
     ]);
   }});
 
   reg({type:"t5-ext-context-constraint",unknown:"minimum-with-capacity-limit",representation:"words",format:"value",levels:[3],syllabus:["5.8"],skills:[s.given,s.closed],title:"Check whether a resource limit rules out an optimum",build({rng}){
     const lo=rng.int(1,4), hi=lo+rng.int(2,5), r=hi+rng.int(1,3), c=rng.int(2,12), h=rng.int(30,65), f=x=>c*(x-r)**2+h;
-    return q(`A pump’s energy use is modelled by $U(x) = ${c}${fPow(r,2)} + ${h}$, where $x$ is its flow setting. Safety limits the setting to $${lo} \\le x \\le ${hi}$.`,{lo,hi,r,c,h},[
-      P("Find the unconstrained setting that would minimise energy use.",2,ans.int(r),`$U'(x) = ${2*c}${sep(r)}$, which is zero at $x = ${r}$.`,`The second derivative is positive, so $x = ${r}$ gives the unconstrained minimum.`),
-      P("Find the allowed setting with the least energy use.",2,ans.int(hi),`The unrestricted optimum $${r}$ is outside the allowed interval.`,`Energy decreases over the entire allowed interval, so choose $x = ${hi}$.`),
-      P("Find the least possible energy use under the safety constraint.",1,ans.int(f(hi)),`$U(${hi}) = ${f(hi)}$.`)
+    return q(`The energy used by a pump is modelled by $U(x) = ${c}${fPow(r,2)} + ${h}$, where $x$ is the flow setting. For safety, the setting must satisfy $${lo} \\le x \\le ${hi}$.`,{lo,hi,r,c,h},[
+      P("Ignoring the safety condition, find the value of $x$ for which $U(x)$ is least.",2,ans.int(r),`$U'(x) = ${2*c}${sep(r)}$, which is zero at $x = ${r}$.`,`The second derivative is positive, so $x = ${r}$ gives the minimum.`),
+      P("Find the value of $x$ that satisfies the safety condition and for which $U(x)$ is least.",2,ans.int(hi),`The value $x = ${r}$ is not in the allowed interval.`,`$U(x)$ decreases on the whole allowed interval, so $x = ${hi}$.`),
+      P("Find the least value of $U(x)$ when the safety condition is satisfied.",1,ans.int(f(hi)),`$U(${hi}) = ${f(hi)}$.`)
     ]);
   }});
 
   reg({type:"t5-ext-context-constraint",unknown:"least-enclosure-cost",representation:"words",format:"value",levels:[4],calculator:true,syllabus:["5.8"],skills:[s.model,s.given],title:"Build and minimise a cost model with two fence prices",build({rng}){
     const a=rng.int(4,11), b=rng.int(3,10), area=rng.int(31,94);
     const x=Math.sqrt(b*area/a), y=area/x, cost=2*a*x+2*b*y;
-    return q(`A rectangular animal enclosure has area $${area}\\text{ m}^{2}$. Its two sides of length $x$ use fencing at $${a}$ euros per metre. The other pair use fencing at $${b}$ euros per metre.`,{a,b,area},[
+    return q(`A rectangular animal enclosure has area $${area}\\text{ m}^{2}$. Its two sides of length $x$ use fencing at $${a}$ euros per metre. The other two sides use fencing at $${b}$ euros per metre.`,{a,b,area},[
       P("Write the total cost in terms of $x$.",2,ans.expr(`C(x) = ${2*a}x + \\dfrac{${2*b*area}}{x}`,["x"]),`The other side is $\\dfrac{${area}}{x}$ metres.`,`The total cost is $C(x) = ${2*a}x + \\dfrac{${2*b*area}}{x}$ for $x > 0$.`),
       P("Find the value of $x$ that gives the minimum cost, to three significant figures.",3,ans.sf(x,3),`Graph $C$ over positive $x$, or solve $C'(x) = ${2*a} - \\dfrac{${2*b*area}}{x^{2}} = 0$.`,"The derivative changes from negative to positive at the unique positive solution.",`$x \\approx ${sf(x,3)}\\text{ m}$.`),
       P("Find the minimum cost in euros, to three significant figures.",1,ans.sf(cost,3),`Evaluate $C$ using the unrounded value of $x$ to obtain $${sf(cost,3)}$ euros.`)
@@ -152,11 +152,11 @@
   reg({type:"t5-ext-context-rate",unknown:"largest-reading-on-time-interval",representation:"words",format:"value",levels:[4],calculator:true,syllabus:["5.8","5.6"],skills:[s.given,s.closed,"SL5.6.chain-rule"],title:"Compare an interior maximum with both endpoints",build({rng}){
     const a=rng.int(10,17), b=rng.int(5,8), d=rng.pick([3,4,5]), h=rng.int(20,31), end=3*d;
     const t=d*Math.log(a*d/b), f=x=>h+a*x-b*Math.exp(x/d);
-    return q(`A sensor response is modelled by $S(t) = ${h} + ${a}t - ${b}\\mathrm{e}^{t/${d}}$ over $0 \\le t \\le ${end}$ minutes.`.replace(`t/${d}`,`\\frac{t}{${d}}`),{a,b,d,h,end},[
+    return q(`The response of a sensor is modelled by $S(t) = ${h} + ${a}t - ${b}\\mathrm{e}^{t/${d}}$ for $0 \\le t \\le ${end}$, where $t$ is in minutes.`.replace(`t/${d}`,`\\frac{t}{${d}}`),{a,b,d,h,end},[
       P("Find $S'(t)$.",2,ans.expr(`S'(t) = ${a} - ${frac(b,d)}\\mathrm{e}^{\\frac{t}{${d}}}`,["t"]),`Differentiate the exponential using the chain rule. $S'(t) = ${a} - ${frac(b,d)}\\mathrm{e}^{\\frac{t}{${d}}}$.`),
       // The build bounds below guarantee a unique stationary point inside the given interval.
-      P("Find the time when the largest response occurs, to three significant figures.",2,ans.sf(t,3),`Solve $S'(t) = 0$ on the allowed interval; this gives $t \\approx ${sf(t,3)}$.`,`The derivative decreases through zero, so the response rises then falls.`),
-      P("Find the largest response, to three significant figures.",2,ans.sf(f(t),3),`Check the endpoints $S(0) \\approx ${sf(f(0),3)}$ and $S(${end}) \\approx ${sf(f(end),3)}$.`,`At the unrounded stationary time the response is greater: $S(t) \\approx ${sf(f(t),3)}$.`)
+      P("Find the time, in minutes, at which the response is greatest. Give your answer to three significant figures.",2,ans.sf(t,3),`Solve $S'(t) = 0$ on the given interval; this gives $t \\approx ${sf(t,3)}$.`,`The derivative decreases through zero, so the response rises then falls.`),
+      P("Find the greatest response, to three significant figures.",2,ans.sf(f(t),3),`Check the endpoints $S(0) \\approx ${sf(f(0),3)}$ and $S(${end}) \\approx ${sf(f(end),3)}$.`,`At the unrounded stationary time the response is greater: $S(t) \\approx ${sf(f(t),3)}$.`)
     ]);
   }});
 
@@ -167,9 +167,9 @@
     for(let i=0;i<62;i++){const x=(l+r)/2;if(gap(x)>0)l=x;else r=x;}
     const t=(l+r)/2;
     let first=0;while(gap(first)>=0) first++;
-    return q(`A workshop starts with a reserve of supplies. After $t$ weeks its reserve is $R(t) = ${a}(${p/100})^{t}$ units. It needs a reserve of at least $M(t) = ${b} + ${c}t$ units.`,{a,p,b,c},[
-      P("Find the time at which the reserve equals the required amount, to three significant figures.",3,ans.sf(t,3),`Graph $y = R(t)$ and $y = M(t)$ for $t \\ge 0$.`,"The reserve decreases while the required amount increases, so the crossing is unique.",`The intersection has $t \\approx ${sf(t,3)}$.`),
-      P("Find the first whole number of weeks when the reserve is below the required amount.",2,ans.int(first),`At $t = ${first-1}$ the reserve is not below the target. At $t = ${first}$ it is below.`,`The first whole number of weeks is $${first}$.`)
+    return q(`A workshop starts with a reserve of supplies. After $t$ weeks the reserve is $R(t) = ${a}(${p/100})^{t}$ units. It needs a reserve of at least $M(t) = ${b} + ${c}t$ units.`,{a,p,b,c},[
+      P("Find the time, in weeks, at which the reserve is equal to the required amount. Give your answer to three significant figures.",3,ans.sf(t,3),`Graph $y = R(t)$ and $y = M(t)$ for $t \\ge 0$.`,"The reserve decreases while the required amount increases, so the crossing is unique.",`The intersection has $t \\approx ${sf(t,3)}$.`),
+      P("Find the smallest whole number of weeks after which the reserve is below the required amount.",2,ans.int(first),`At $t = ${first-1}$ the reserve is not below the required amount. At $t = ${first}$ it is below.`,`The smallest whole number of weeks is $${first}$.`)
     ]);
   }});
 })(typeof window === "undefined" ? globalThis : window);

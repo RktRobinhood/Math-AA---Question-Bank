@@ -30,9 +30,9 @@
   const graphModes=[
     ["read-one-value",1,"Read a value from the correct graph"],
     ["chain-two-graphs",2,"Read a composite value and undo one graph"],
-    ["reverse-the-two-stage-converter",3,"Follow a composite in both directions"],
-    ["check-a-recorded-pair",4,"Reconstruct two readings from plotted data"],
-    ["choose-inputs-for-an-output-band",5,"Choose every input that meets a two-stage output limit"]
+    ["reverse-the-two-stage-converter",3,"Evaluate a composite function and solve for its input"],
+    ["check-a-recorded-pair",4,"Use two graphs to work forwards and backwards"],
+    ["choose-inputs-for-an-output-band",5,"Find the inputs that keep a composite function in a given range"]
   ];
   for(const [unknown,level,title] of graphModes)register({
     type:"fn-midterm-graph-converter",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus:["2.5","2.3"],
@@ -47,9 +47,9 @@
       const get=P("Write down "+M("f("+a+")")+".",1,ans.int(f[a]),graphRead("f",a,f[a]));
       const chain=P("Find "+M("(g\\circ f)("+a+")")+".",2,ans.int(forward),...composition(a,f[a],forward));
       const undo=P("Find "+M("g^{-1}("+w+")")+".",2,ans.int(b),inverse("g",b,w));
-      const back=P("Find "+M("x")+" when "+M("(g\\circ f)(x)="+v)+".",3,ans.int(c),...rev(c,u,v),
-        "The original input is "+F(c)+".");
-      const stem="The graph shows two converters. The solid line is "+M("y=f(x)")+" and the dashed line is "+M("y=g(x)")+". All marked points have integer coordinates. The converters are connected: the output of the first becomes the input of the second.";
+      const back=P("Find the value of "+M("x")+" for which "+M("(g\\circ f)(x)="+v)+".",3,ans.int(c),...rev(c,u,v),
+        "The value of "+M("x")+" is "+F(c)+".");
+      const stem="The diagram shows the graphs of "+M("y=f(x)")+" (solid line) and "+M("y=g(x)")+" (dashed line), each for "+M("0\\le x\\le 6")+". All marked points have integer coordinates.";
       const bandLow=g[f[upper]],bandHigh=g[f[bound]];
       let parts;
       if(level===1)parts=[get,P("Write down "+M("g^{-1}("+w+")")+".",1,ans.int(b),inverse("g",b,w))];
@@ -57,12 +57,11 @@
       if(level===3)parts=[get,chain,back];
       if(level===4)parts=[chain,undo,back];
       if(level===5)parts=[chain,back,
-        P("Only whole-number inputs are allowed. The final output of "+M("g\\circ f")+" must be at least "+F(bandLow)+" and at most "+F(bandHigh)+". Find the smallest allowed input.",2,ans.int(bound),
-          "Work backwards from the upper output limit.",...rev(bound,f[bound],bandHigh),
-          "The composite decreases on its domain: the solid graph rises, then the dashed graph reverses the order."),
-        P("Find the greatest allowed input.",2,ans.int(upper),"Work backwards from the lower output limit.",...rev(upper,f[upper],bandLow),"Both boundary inputs are included.")];
+        P("Find the smallest integer value of "+M("x")+" for which "+M("(g\\circ f)(x)")+" is at least "+F(bandLow)+" and at most "+F(bandHigh)+".",2,ans.int(bound),
+          "Work backwards from the greatest allowed value of "+M("(g\\circ f)(x)")+".",...rev(bound,f[bound],bandHigh),
+          "The composite function decreases, because "+M("f")+" is increasing and "+M("g")+" is decreasing."),
+        P("Find the greatest integer value of "+M("x")+" for which "+M("(g\\circ f)(x)")+" is in this range.",2,ans.int(upper),"Work backwards from the least allowed value of "+M("(g\\circ f)(x)")+".",...rev(upper,f[upper],bandLow),"The values of "+M("x")+" at both ends of the range are included.")];
       const out={params:{f,g,a,b,c,bound},graph,stem,parts};
-      if(level===5)out.stem+=" Use the converters in the order "+M("f")+" then "+M("g")+".";
       return out;
     }
   });
@@ -90,41 +89,41 @@
       const {m,s,n,lo,hi,A,B,k,c0}=discCase(rng,level);
       const C=fmt.lin(2*m,c0,"k"), bc=fmt.lin(-2,B,"k"), cc=fmt.lin(2*m,c0+A,"k");
       const numeralC=2*m*k+c0, D=4*((k-m)**2-s*s);
-      const stem="For a real setting "+M("k")+", consider the equation "+M("x^2-2kx+"+("(" + C + ")")+"=0")+".";
+      const stem="Consider the equation "+M("x^2-2kx+"+(C[0]==="-"?"(" + C + ")":C)+"=0")+", where "+M("k")+" is a real constant.";
       const expanded=fmt.poly([1,-2*m,-c0],"k");
       const identity=M("\\frac{\\Delta}{4}=k^2-"+("(" + C + ")")+"="+expanded);
       const factor=M("\\frac{\\Delta}{4}="+fmt.factor(lo,"k")+fmt.factor(hi,"k"));
-      const low=P("Find the smaller setting that gives exactly one distinct real root.",3,ans.int(lo),
+      const low=P("Find the smaller value of "+M("k")+" for which the equation has exactly one distinct real root.",3,ans.int(lo),
         "Exactly one distinct real root means a repeated root, so "+M("\\Delta=0")+".",identity,factor);
-      const high=P("Find the larger setting that gives exactly one distinct real root.",2,ans.int(hi),factor,
+      const high=P("Find the larger value of "+M("k")+" for which the equation has exactly one distinct real root.",2,ans.int(hi),factor,
         "Set both factors to zero. The larger value is "+F(hi)+".");
       let parts, stem2=stem;
       if(level===1)parts=[P("For "+M("k="+k)+", write down the coefficient of "+M("x")+".",1,ans.int(-2*k),
         "The coefficient is the number multiplying "+M("x")+". It is "+M("-2k")+" before substitution.")];
       if(level===2)parts=[
         P("For "+M("k="+k)+", find the constant term (the term with no "+M("x")+").",1,ans.int(numeralC),
-          M(C)+" gives "+F(numeralC)+" at that setting."),
-        P("For the same setting, find the discriminant.",2,ans.int(D),M("b^2-4ac="+fmt.paren(-2*k)+"^2-4(1)"+fmt.paren(numeralC)+"="+D)+".")];
+          M(C)+" is equal to "+F(numeralC)+" for this value of "+M("k")+"."),
+        P("For the same value of "+M("k")+", find the discriminant.",2,ans.int(D),M("b^2-4ac="+fmt.paren(-2*k)+"^2-4(1)"+fmt.paren(numeralC)+"="+D)+".")];
       if(level===3)parts=[low,high];
       if(level===4)parts=[low,high,
-        P("How many integer settings give fewer than two distinct real roots?",2,ans.int(2*s+1),
+        P("Find the number of integer values of "+M("k")+" for which the equation has fewer than two distinct real roots.",2,ans.int(2*s+1),
           "The discriminant must be zero or negative, so "+M(lo+"\\le k\\le "+hi)+".",
-          "Counting both ends gives "+F(hi-lo+1)+" settings.")];
+          "Counting both ends gives "+F(hi-lo+1)+" values.")];
       if(level===5){
         const zeroAt=-c0/(2*m),lower=Math.floor(zeroAt)+1,positive=[];
         for(let i=-n;i<=n+hi;i++)if(i<lo||i>hi)if(i>0&&i>=lower)positive.push(i);
         const count=positive.length;
-        const intersection=P("The parabola "+M("y=x^2+"+("(" + bc + ")")+"x+"+("(" + cc + ")"))+" is compared with the line "+M("y="+fmt.lin(B,A))+". Set their outputs equal. What is the coefficient of "+M("x")+" when the line's terms have been moved to the left-hand side and "+M("k="+k)+"?",1,ans.int(-2*k),
-          "The line's "+M(fmt.lin(B,0))+" term cancels the matching part of the parabola's coefficient; the remainder is "+M("-2kx")+".",
-          "At this setting the coefficient is "+F(-2*k)+".");
-        stem2+=" Only integer settings between "+F(-n)+" and "+F(n+hi)+", inclusive, can be selected.";
+        const intersection=P("When "+M("k="+k)+", the "+M("x")+"-coordinates of the points where the parabola "+M("y=x^2+"+("(" + bc + ")")+"x+"+(cc[0]==="-"?"(" + cc + ")":cc))+" meets the line "+M("y="+fmt.lin(B,A))+" satisfy an equation of the form "+M("x^2+px+q=0")+". Find the value of "+M("p")+".",1,ans.int(-2*k),
+          "Set the two expressions for "+M("y")+" equal and subtract "+M(fmt.lin(B,A))+" from both sides. The term in "+M("x")+" is then "+M("-2kx")+".",
+          "For this value of "+M("k")+", the coefficient is "+F(-2*k)+".");
+        stem2+=" Only integer values of "+M("k")+" from "+F(-n)+" to "+F(n+hi)+", inclusive, are considered.";
         parts=[intersection,low,high,
-          P("How many allowed settings give two distinct positive real roots? A root at zero does not count.",3,ans.int(count),
+          P("Find the number of these values of "+M("k")+" for which the equation has two distinct positive real roots. A root equal to zero is not positive.",3,ans.int(count),
             factor,"Two distinct real roots require "+M("k<"+lo+"\\quad\\text{or}\\quad k>"+hi)+".",
             "For an upward-opening parabola with two roots, both roots are positive exactly when its vertex is to the right of zero and its value at zero is positive. The vertex is at "+M("x=k")+" and its value at zero is "+M(C)+".",
-            "The vertex and intercept tests both hold when "+M("k\\ge "+Math.max(1,lower))+" for these integer settings.",
-            ...(Number.isInteger(zeroAt)&&zeroAt>0&&(zeroAt<lo||zeroAt>hi)?["At "+M("k="+zeroAt)+", the constant term is zero. One root is zero, so that setting is excluded."]:[]),
-            "Count the integers satisfying both tests and the stated bounds: "+F(count)+".")];
+            "For integer values of "+M("k")+", both of these conditions hold when "+M("k\\ge "+Math.max(1,lower))+".",
+            ...(Number.isInteger(zeroAt)&&zeroAt>0&&(zeroAt<lo||zeroAt>hi)?["At "+M("k="+zeroAt)+", the constant term is zero. One root is zero, so this value is excluded."]:[]),
+            "Count the integers in the given range that satisfy both conditions: "+F(count)+".")];
       }
       return {params:{m,s,n,A,B,k,c0},stem:stem2,parts};
     }

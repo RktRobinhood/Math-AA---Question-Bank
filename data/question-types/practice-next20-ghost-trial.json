@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t4-next20-ghost-trial",
-      "name": "Ghost Time Trial: set the timer",
+      "name": "Normal probabilities for two independent lap times",
       "home": "ai-sl",
       "courses": [
         "ai-sl",

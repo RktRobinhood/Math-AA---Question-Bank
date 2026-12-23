@@ -4,7 +4,7 @@
     {
       "id": "w6-fn-negative-distance-intercept",
       "home": "aa-sl",
-      "name": "Read a signed rate using two line intercepts",
+      "name": "Gradient from the two intercepts",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -31,7 +31,7 @@
     {
       "id": "w6-fn-rate-gap-reconstruct-plans",
       "home": "aa-sl",
-      "name": "Recover two competing linear tariffs from two price gaps",
+      "name": "Linear cost model from price differences",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -59,7 +59,7 @@
     {
       "id": "w6-fn-blocked-input-range-gaps",
       "home": "aa-sl",
-      "name": "Recover a discrete function’s range after removing unavailable inputs",
+      "name": "Range of a table function on a restricted domain",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -86,7 +86,7 @@
     {
       "id": "w6-fn-key-features-different-baseline",
       "home": "aa-sl",
-      "name": "Distinguish the zero of a graph from the zero of a shifted graph",
+      "name": "Zeros and maximum of a graph after a vertical shift",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -113,7 +113,7 @@
     {
       "id": "w6-fn-two-branches-clearance",
       "home": "aa-sl",
-      "name": "Use a quadratic inequality to check clearance beyond a buffer zone",
+      "name": "Quadratic inequality in context, clearance above a track",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -140,7 +140,7 @@
     {
       "id": "w6-fn-reciprocal-centre-meeting",
       "home": "aa-sl",
-      "name": "Find where two shifted reciprocal branches share a height",
+      "name": "Intersection of two shifted reciprocal graphs",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -167,7 +167,7 @@
     {
       "id": "w6-fn-reflection-translation-order",
       "home": "aa-sl",
-      "name": "Compare graph images when reflection and translation swap order",
+      "name": "Order of a reflection and a translation",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -194,7 +194,7 @@
     {
       "id": "w6-fn-mean-error-can-hide-offsets",
       "home": "ai-sl",
-      "name": "Check a model's predictions against recorded values",
+      "name": "Comparing predictions with measured temperatures",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -221,7 +221,7 @@
     {
       "id": "w6-fn-logistic-gap-to-capacity",
       "home": "ai-hl",
-      "name": "Infer the hidden logistic parameter from a gap to capacity",
+      "name": "Unknown constant in a logistic model",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -248,7 +248,7 @@
     {
       "id": "w6-fn-log-difference-slope-two-axis",
       "home": "ai-hl",
-      "name": "Recover the original-unit multiplier from change on a log–log plot",
+      "name": "Gradient of a log-log graph and scaling",
       "topic": 2,
       "kind": "skill",
       "source": "extension",

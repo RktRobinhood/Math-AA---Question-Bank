@@ -4,7 +4,7 @@
     {
       "id": "w5-fn-sinusoid-return-same-phase",
       "home": "ai-sl",
-      "name": "Find when a sinusoidal reading repeats in the same direction",
+      "name": "Period of a sinusoidal model and repeated heights",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -30,7 +30,7 @@
     {
       "id": "w5-fn-inverse-square-distance-control",
       "home": "ai-sl",
-      "name": "Change distance to achieve an intensity multiplier",
+      "name": "Inverse square variation, brightness and distance",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -56,7 +56,7 @@
     {
       "id": "w5-fn-floor-from-exponential-differences",
       "home": "ai-sl",
-      "name": "Find the unobserved floor of an exponential model",
+      "name": "Exponential model and its asymptote from three readings",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -85,7 +85,7 @@
     {
       "id": "w5-fn-two-decays-with-reversing-order",
       "home": "ai-sl",
-      "name": "Locate when a smaller initial reading becomes larger",
+      "name": "Comparing two exponential decay models",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -112,7 +112,7 @@
     {
       "id": "w5-fn-cubic-limited-run-window",
       "home": "ai-sl",
-      "name": "Compare the lengths of two distinct time windows above a threshold",
+      "name": "Time intervals when a cubic model is above a level",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -138,7 +138,7 @@
     {
       "id": "w5-fn-in-range-unphysical-model",
       "home": "ai-sl",
-      "name": "Reject a physically impossible prediction within the observed range",
+      "name": "Whether a prediction is possible in context",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -165,7 +165,7 @@
     {
       "id": "w5-fn-bias-shift-held-out-check",
       "home": "ai-sl",
-      "name": "Correct a signed model bias and test it on a separate observation",
+      "name": "Correcting a model by a constant and testing it",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -192,7 +192,7 @@
     {
       "id": "w5-fn-difference-from-two-segment-tables",
       "home": "aa-sl",
-      "name": "Recover two zeros by interpolating a difference graph",
+      "name": "Zeros of the difference of two piecewise linear functions",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -218,7 +218,7 @@
     {
       "id": "w5-fn-flat-maximum-threshold-window",
       "home": "aa-sl",
-      "name": "Distinguish a flat maximum from a wider qualifying interval",
+      "name": "Maximum and time above a level for a piecewise linear graph",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -245,7 +245,7 @@
     {
       "id": "w5-fn-composite-domain-reject-branch",
       "home": "ai-hl",
-      "name": "Undo a two-stage calibration and reject its impossible branch",
+      "name": "Solving a composite function equation with a restricted domain",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -272,7 +272,7 @@
     {
       "id": "w5-fn-log-axis-next-grid-label",
       "home": "ai-hl",
-      "name": "Continue consecutive major labels on a logarithmic scale",
+      "name": "Labels on a logarithmic axis",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -298,7 +298,7 @@
     {
       "id": "w5-fn-decrease-to-multiplier",
       "home": "ai-sl",
-      "name": "Convert a fixed percentage decrease to its repeated multiplier",
+      "name": "Multiplier for a percentage decrease",
       "topic": 2,
       "kind": "prior-learning",
       "source": "extension",

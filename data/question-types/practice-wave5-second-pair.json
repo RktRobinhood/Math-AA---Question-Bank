@@ -8,7 +8,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Check a peak report and find the best allowed setting",
+      "name": "Maximum of a rational function with an unknown constant",
       "syllabus": ["5.6", "5.8"],
       "skills": ["SL5.6.quotient-rule", "SL5.8.stationary-point-conditions", "SL5.8.closed-interval-extremes"],
       "unknowns": [{
@@ -26,7 +26,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Recover a path from sensor readings",
+      "name": "Coupled differential equations and eigenvalues, moving point",
       "syllabus": ["1.15", "5.17"],
       "skills": ["AI-AHL1.15.eigenvalues", "AI-AHL1.15.eigenvectors", "AI-AHL5.17.particular-solution", "AI-AHL5.17.long-term"],
       "unknowns": [{

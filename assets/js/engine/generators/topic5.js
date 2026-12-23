@@ -863,24 +863,24 @@
         params: { a, u, b, gap },
         stem: `Two robots $\\mathrm A$ and $\\mathrm B$ travel along the same straight track in the same direction. At $t=0$, robot $\\mathrm A$ is $${gap}$ metres behind robot $\\mathrm B$. For $t\\ge0$, their velocities in metres per second are $${ma}(t)=${lin(a,u,"t")}$ and $${mb}(t)=${b}$, where $t$ is in seconds.`,
         parts: [
-          P("At what time, in seconds, do their velocities first become equal?", 1, ans.int(k), [
+          P("Find the time, in seconds, at which their velocities are equal.", 1, ans.int(k), [
             `Set $${ma}(t)=${mb}(t)$. Then $${lin(a,u,"t")}=${b}$, so $t=${k}$.`,
           ]),
           P("Find the greatest distance between the robots before their first meeting, in metres.", 3, ans.frac(widest.n, widest.d), [
-            `Let $s=x_{\\mathrm A}-x_{\\mathrm B}$ be the signed position difference. The relative velocity is $s'(t)=${ma}(t)-${mb}(t)=${relative}$.`,
+            `Let $s=x_{\\mathrm A}-x_{\\mathrm B}$ be the difference between their positions. The relative velocity is $s'(t)=${ma}(t)-${mb}(t)=${relative}$.`,
             `Integrate and use $s(0)=-${gap}$: $s(t)=${separation}$.`,
             `Before the first meeting, $s$ is negative. It decreases for $t<${k}$ and then increases, making the distance $-s(t)$ greatest at $t=${k}$. Its value is $${rat.tex(widest)}$ metres.`,
           ]),
           P("Find the first time, in seconds, when the robots meet.", 2, ans.int(meet), [
-            `Now set the signed position difference equal to zero: $${separation}=${factored}=0$.`,
+            `Now set the difference between their positions equal to zero: $${separation}=${factored}=0$.`,
             `The roots are $${-2 * r}$ and $${meet}$. Only the positive time is in the given domain.`,
           ]),
           P("Which statement is true at the instant when the robots' velocities are equal?", 1, ans.choice(rng, {
-            text: "The signed position difference is momentarily stationary, but the robots are still apart.", value: "gap-stationary",
+            text: "The distance between the robots is momentarily not changing, and they are at different positions.", value: "gap-stationary",
           }, [
-            { text: "They must be at the same position.", value: "meet", why: "Equal velocities make the derivative of the signed position difference zero. Their positions need not be equal." },
+            { text: "They must be at the same position.", value: "meet", why: "Equal velocities make the derivative of $x_{\\mathrm A}-x_{\\mathrm B}$ zero. Their positions need not be equal." },
             { text: "They are both momentarily at rest.", value: "rest", why: "Their shared velocity is not zero." },
-            { text: "The signed position difference is changing as fast as possible.", value: "fast", why: "The difference of their velocities, which is the rate of change of the gap here, is zero." },
+            { text: "The distance between the robots is changing as fast as possible.", value: "fast", why: "The difference of their velocities, which gives the rate of change of the distance between them, is zero." },
           ], 4), [
             `Relative velocity is zero at $t=${k}$, but their separation is $${rat.tex(widest)}$ metres then.`,
             `Their positions become equal at $t=${meet}$, not when their velocities match.`,
@@ -925,10 +925,10 @@
               "Speed is the distance of the velocity from zero, so look for sections of the graph moving farther from the time axis.",
               `That happens on ${opts[correct]}. A graph below the axis can show increasing speed if the velocity becomes more negative.`,
             ]),
-          P("Find the total distance travelled during just those intervals of increasing speed, in metres.", 3, ans.frac(dist,2), [
-            ...absAreas, `Add the selected areas as positive quantities. The distance is $${frac(dist,2)}$ metres.`,
+          P("Find the total distance, in metres, travelled while the speed is increasing.", 3, ans.frac(dist,2), [
+            ...absAreas, `Add these areas. The distance is $${frac(dist,2)}$ metres.`,
           ]),
-          P("Find the signed displacement over those same intervals combined, in metres.", 2, ans.frac(delta,2), [
+          P("Find the total displacement, in metres, while the speed is increasing.", 2, ans.frac(delta,2), [
             ...signs, `Add the signed areas. The displacement is $${frac(delta,2)}$ metres.`,
           ]),
         ],

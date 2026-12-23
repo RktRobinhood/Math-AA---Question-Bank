@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t3-next20-campus-refill",
-      "name": "Campus Refill Survey: who should be sampled?",
+      "name": "Voronoi cells and sampling, refill stations",
       "home": "ai-sl",
       "courses": [
         "ai-sl",

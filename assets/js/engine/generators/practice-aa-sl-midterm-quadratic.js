@@ -8,7 +8,7 @@
   const modes=[
     ["read-the-floor-crossings",1,"Read the roots and vertex of a parabolic profile"],
     ["connect-the-two-quadratic-forms",2,"Use roots and vertex to connect two forms"],
-    ["check-two-records-of-the-profile",3,"Read a measured height, then identify the correct quadratic"],
+    ["check-two-records-of-the-profile",3,"Read a height, then identify the correct quadratic"],
     ["check-the-width-at-a-marked-height",4,"Reconstruct the profile and find a usable opening"],
     ["find-the-shared-access-width",5,"Choose forms to compare two parabolic profiles"]
   ];
@@ -27,16 +27,16 @@
         functions:[{fn:{type:"poly",coeffs:[k-mag*v*v,2*mag*v,-mag]},domain:[lo,hi]}],
         points:[{x:lo,y:0},{x:hi,y:0},{x:v,y:k}],alt:"A parabolic arch from ("+lo+", 0) to ("+hi+", 0), with vertex ("+v+", "+k+")."};
       const d=targetHalfWidth??rng.int(1,r-1),need=k-mag*d*d;
-      const crossL=P("Write down the coordinate "+M("x")+" where the arch meets the floor on the left.",1,ans.int(lo),"The left marked point is "+M(fmt.point(lo,0))+".");
-      const crossR=P("Write down the coordinate "+M("x")+" where the arch meets the floor on the right.",1,ans.int(hi),"The right marked point is "+M(fmt.point(hi,0))+".");
-      const vertex=P("Write down the maximum height shown on the graph.",1,ans.int(k),"The vertex is "+M(fmt.point(v,k))+".");
-      const axis=P("Find the axis of symmetry, giving the value of "+M("c")+" in "+M("x=c")+".",1,ans.int(v),"The vertex lies above the midpoint of the two floor crossings.");
-      const A=P("The formula is "+M("f(x)=a(x-p)(x-q)")+". Find "+M("a")+".",2,ans.int(-mag),
+      const crossL=P("Write down the "+M("x")+"-coordinate of the point where the arch meets the floor on the left.",1,ans.int(lo),"The left marked point is "+M(fmt.point(lo,0))+".");
+      const crossR=P("Write down the "+M("x")+"-coordinate of the point where the arch meets the floor on the right.",1,ans.int(hi),"The right marked point is "+M(fmt.point(hi,0))+".");
+      const vertex=P("Write down the maximum height of the arch, in metres.",1,ans.int(k),"The vertex is "+M(fmt.point(v,k))+".");
+      const axis=P("The axis of symmetry of the first arch is "+M("x=c")+". Find the value of "+M("c")+".",1,ans.int(v),"The vertex lies above the midpoint of the two floor crossings.");
+      const A=P("The height can be written as "+M("f(x)=a(x-p)(x-q)")+". Find the value of "+M("a")+".",2,ans.int(-mag),
         "Use the two floor crossings for "+M("p")+" and "+M("q")+" and substitute the vertex.",
         M(k+"=a\\times "+fmt.paren(v-lo)+"\\times "+fmt.paren(v-hi))+".",
         M(k+"="+((v-lo)*(v-hi)===-1?"-":(v-lo)*(v-hi))+"a")+".",
         M("a="+"\\dfrac{"+k+"}{"+(v-lo)*(v-hi)+"}"+"="+(-mag))+".");
-      const stem0="The graph shows a stage archway. The horizontal coordinate "+M("x")+" is measured in metres from a fixed mark on the floor, and "+M("f(x)")+" is the height above the floor in metres. The three marked points have integer coordinates.";
+      const stem0="The graph shows the shape of an arch on a stage. The horizontal distance from a fixed mark on the floor is "+M("x")+" metres, and the height of the arch above the floor is "+M("f(x)")+" metres. The three marked points have integer coordinates.";
       let stem=stem0,parts;
       if(level===1)parts=[crossL,vertex];
       if(level===2)parts=[crossL,crossR,A];
@@ -52,17 +52,17 @@
         ];
         graph.points.push({x:v+t,y:mid,label:"P"});
         graph.alt+=" Point P is ("+(v+t)+", "+mid+").";
-        parts=[vertex,P("Read the height at the marked point P.",1,ans.int(mid),"Read the vertical coordinate of P: "+V(mid)+"."),
-          P("Which expression gives the height everywhere across the arch?",3,ans.choice(rng,variants[0],variants.slice(1)),
+        parts=[vertex,P("Write down the height of the arch at P, in metres.",1,ans.int(mid),"Read the vertical coordinate of P: "+V(mid)+"."),
+          P("Which expression is equal to "+M("f(x)")+"?",3,ans.choice(rng,variants[0],variants.slice(1)),
             "The floor crossings give the factors "+M(fmt.factor(lo))+" and "+M(fmt.factor(hi))+". Two options have those factors.",
             "At "+M("x="+(v+t))+", the two options give heights "+V(mid)+" and "+V(otherMag*(r*r-1))+". Only "+V(mid)+" matches P.",
             M("f(x)="+fact(lo,hi,mag)+"="+form(v,k,mag))+".")];
       }
       if(level===4){
-        stem+=" A piece of equipment can pass wherever the height is at least "+V(need)+" metres.";
+        stem+=" Equipment can pass through the arch only where its height is at least "+V(need)+" metres.";
         parts=[crossL,crossR,A,
-          P("Find the total width of the passable stretch, in metres.",3,ans.int(2*d),
-            "Use vertex form and set the height equal to the clearance: "+M(need+"=-"+mag+"(x-"+v+")^2+"+k)+".",
+          P("Find the width of the part of the arch where equipment can pass, in metres.",3,ans.int(2*d),
+            "Use vertex form and set the height equal to the required height: "+M(need+"=-"+mag+"(x-"+v+")^2+"+k)+".",
             M(mag+"(x-"+v+")^2="+(k-need))+", so "+M("(x-"+v+")^2="+d*d)+".",
             M("x="+v+"\\pm "+d)+", giving endpoints "+V(v-d)+" and "+V(v+d)+".",
             "Width: "+M((v+d)+"-"+(v-d)+"="+2*d)+" metres.")];
@@ -70,14 +70,14 @@
       const e=rng.int(2,3),shift=rng.pick([-2,-1,1,2]),c=v+shift,c2=need+e*e;
       if(level===5){
         const a=Math.max(v-d,c-e),b=Math.min(v+d,c+e);
-        stem+=" A second arch stands directly behind the first, measured from the same floor mark. Its height is modelled by "+M("g(x)="+form(c,c2))+" between its own floor crossings. A position on the floor is usable only if both arches have a height of at least "+V(need)+" metres.";
+        stem+=" A second arch stands directly behind the first. Its height is "+M("g(x)")+" metres, where "+M("g(x)="+form(c,c2))+" between the points where it meets the floor.";
         parts=[axis,A,
-          P("Find the width that would be usable if there were only the first arch, in metres.",2,ans.int(2*d),
+          P("Find the width of the part of the first arch where its height is at least "+V(need)+" metres. Give your answer in metres.",2,ans.int(2*d),
             M("f(x)="+form(v,k,mag))+". Solve "+M("f(x)\\ge "+need)+" to get "+M((v-d)+"\\le x\\le "+(v+d))+"."),
-          P("Find the distance from the floor mark to the leftmost point where both arches are usable, in metres.",2,ans.int(a),
-            "The second condition gives "+M((c-e)+"\\le x\\le "+(c+e))+". Keep only positions that satisfy both intervals."),
-          P("Find the width where both arches are usable, in metres.",2,ans.int(b-a),
-            "Keep only their overlap: "+M(a+"\\le x\\le "+b)+".",
+          P("Find the smallest value of "+M("x")+" for which both arches have a height of at least "+V(need)+" metres.",2,ans.int(a),
+            "For the second arch, "+M("g(x)\\ge "+need)+" gives "+M((c-e)+"\\le x\\le "+(c+e))+". Take the smallest value of "+M("x")+" that is in both intervals."),
+          P("Find the width of the part where both arches have a height of at least "+V(need)+" metres. Give your answer in metres.",2,ans.int(b-a),
+            "Use only the values in both intervals: "+M(a+"\\le x\\le "+b)+".",
             "Width: "+M(b+"-"+a+"="+(b-a))+" metres.")];
       }
       return {params:{v,r,mag,k,lo,hi,d,need,e,c,c2,t,mid},graph,stem,parts};

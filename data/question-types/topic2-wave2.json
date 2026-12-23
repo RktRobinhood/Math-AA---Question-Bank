@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "fn-wave2-range-with-overlap",
-      "name": "Recover a disconnected range and locate a collision",
+      "name": "Range of a function made of separate line segments",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -29,7 +29,7 @@
     },
     {
       "id": "fn-wave2-touch-beats-sign-scan",
-      "name": "Use a graph to recover a root missed by a sign scan",
+      "name": "Zeros from a graph and changes of sign",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -55,7 +55,7 @@
     },
     {
       "id": "fn-wave2-ai-cubic-interval-rate",
-      "name": "Compare total and per-unit changes in a cubic model",
+      "name": "Average rate of change of a cubic model",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -81,7 +81,7 @@
     },
     {
       "id": "fn-wave2-ai-order-equivalence",
-      "name": "Find when two orders of a calibration agree",
+      "name": "Input for which f(g(x)) = g(f(x))",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -107,7 +107,7 @@
     },
     {
       "id": "fn-wave2-ai-log-ruler-interpolation",
-      "name": "Interpolate between labels on a logarithmic axis",
+      "name": "Value between two marks on a logarithmic axis",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -133,7 +133,7 @@
     },
     {
       "id": "fn-wave2-ahl-inverse-by-odd-symmetry",
-      "name": "Use odd symmetry to recover inverse values numerically",
+      "name": "Inverse values of an odd function and its translation",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -159,7 +159,7 @@
     },
     {
       "id": "fn-wave2-ahl-comparison-at-discrete-inputs",
-      "name": "Read a weak function inequality at given inputs",
+      "name": "Inequality between two functions given in a table",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -185,7 +185,7 @@
     },
     {
       "id": "fn-wave2-line-translation-crossing",
-      "name": "Recover an intersection after moving one line",
+      "name": "Intersection of two lines after a translation",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -211,7 +211,7 @@
     },
     {
       "id": "fn-wave2-reciprocal-mid-output",
-      "name": "Find where a rational graph reaches a mean output",
+      "name": "Input giving the mean of two outputs, reciprocal function",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -237,7 +237,7 @@
     },
     {
       "id": "fn-wave2-reflect-coordinate-prerequisite",
-      "name": "Repair which coordinate a reflection changes",
+      "name": "Reflection of a point in an axis",
       "source": "extension",
       "kind": "prior-learning",
       "topic": 2,
@@ -267,7 +267,7 @@
     },
     {
       "id": "fn-wave2-ai-regime-crossing-gap",
-      "name": "Reject a threshold solution from the wrong regime",
+      "name": "Times when a piecewise model reaches a given value",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -293,7 +293,7 @@
     },
     {
       "id": "fn-wave2-aa-rectangular-constraint-design",
-      "name": "Optimise a fenced rectangle with a minimum frontage",
+      "name": "Maximum area of a fenced rectangle with a minimum length",
       "source": "extension",
       "kind": "skill",
       "topic": 2,

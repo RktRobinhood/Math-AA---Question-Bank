@@ -323,7 +323,7 @@
    "topic": 1,
    "source": "extension",
    "kind": "skill",
-   "name": "Modulus-argument and Euler forms",
+   "name": "Complex numbers in modulus-argument and Euler form",
    "summary": "Convert between a + bi, r cis(theta) and r e^(i theta), multiply and divide in polar form with principal arguments, and read multiplication as a rotation and an enlargement.",
    "syllabus": [
     "1.13"
@@ -1309,7 +1309,7 @@
    "topic": 2,
    "source": "extension",
    "kind": "skill",
-   "name": "Solving inequalities g(x) >= f(x)",
+   "name": "Cubic and rational inequalities",
    "summary": "Polynomial inequalities by factorising and a sign diagram, a cubic against a line, and a rational function against a line with technology.",
    "syllabus": [
     "2.15"

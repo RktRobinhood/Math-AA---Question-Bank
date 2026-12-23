@@ -10,7 +10,7 @@
       "topic": 1,
       "source": "extension",
       "kind": "skill",
-      "name": "Sensor log: diagnose a copied exponent",
+      "name": "Finding an error in a power of ten, sensor readings",
       "syllabus": [
         "1.1",
         "1.7",

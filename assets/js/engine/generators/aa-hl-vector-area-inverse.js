@@ -38,7 +38,7 @@
             "The vector product is $"+col([x,y,c])+"$, so its squared magnitude is $"+(d*d)+"("+diff+")^2+"+fmt.num(c*c)+"$.",
             "The vector product has magnitude $"+(d*m)+"$, twice the triangle's area. Hence $("+diff+")^2=\\dfrac{"+fmt.num((d*m)**2)+"-"+fmt.num(c*c)+"}{"+(d*d)+"}="+(k*k)+"$.",
             "The possibilities are $"+smaller+"$ and $"+bigger+"$, so the larger value is $"+bigger+"$."),
-          P("Given that the $x$-component of $\\overrightarrow{AB}\\times\\overrightarrow{AC}$ is positive, find $h$.",2,ans.int(selected,{misconceptions:[{value:alternate,text:"This value gives the same area, but makes the x-component negative."}]}),
+          P("Given that the $x$-component of $\\overrightarrow{AB}\\times\\overrightarrow{AC}$ is positive, find the value of $h$.",2,ans.int(selected,{misconceptions:[{value:alternate,text:"This value gives the same area, but makes the x-component negative."}]}),
             "The $x$-component is $("+b+")("+diff+")$. For it to be positive, $h$ must be "+(b>0?"greater":"less")+" than $"+az+"$.",
             "Only $h="+selected+"$ meets that condition.")
         ]};

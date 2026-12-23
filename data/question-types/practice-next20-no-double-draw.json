@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t4-next20-no-double-draw",
-      "name": "No Double Draw: bank or draw?",
+      "name": "Expected score and the decision to stop, card game",
       "home": "aa-hl",
       "courses": [
         "aa-hl"

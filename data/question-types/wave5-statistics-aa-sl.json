@@ -5,7 +5,7 @@
     {
       "id": "w5-statistics-systematic-periodic-start",
       "topic": 4,
-      "name": "Diagnose how a periodic list affects a systematic sample",
+      "name": "Systematic sampling from a list with a repeating pattern",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -35,7 +35,7 @@
     {
       "id": "w5-statistics-sample-frame-duplicate-entries",
       "topic": 4,
-      "name": "Compare a random record draw with a random person draw",
+      "name": "Random sampling from lists with repeated names",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -65,7 +65,7 @@
     {
       "id": "w5-statistics-stratified-capacity-exact",
       "topic": 4,
-      "name": "Maximise an exactly proportional sample subject to staffing and cost",
+      "name": "Largest stratified sample within limits on size and cost",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -95,7 +95,7 @@
     {
       "id": "w5-statistics-overlapping-quota-feasibility",
       "topic": 4,
-      "name": "Use overlapping quota margins to plan recruitment time",
+      "name": "Quota sampling with overlapping groups",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

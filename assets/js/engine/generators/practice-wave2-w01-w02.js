@@ -30,32 +30,32 @@
       };
       return {
         params: { m,n,p,q,a,b },
-        stem: "A function is already split into partial fractions: " + M("F(u)=" + expression) + ". Define " + M("G(x)=F\\left(" + lin(m,n) + "\\right)") +
-          ". Write " + M("G(x)") + " in the form " + M(F("\\alpha","x-r") + " + " + F("\\beta","x-s")) + ", where " + M("r<s") + ".",
+        stem: "The function " + M("F") + " is given in partial fractions by " + M("F(u)=" + expression) + ". The function " + M("G") + " is given by " + M("G(x)=F\\left(" + lin(m,n) + "\\right)") +
+          ". It can be written in the form " + M("G(x)=" + F("\\alpha","x-r") + " + " + F("\\beta","x-s")) + ", where " + M("r<s") + ".",
         parts: [
-          P("Find the smaller excluded input " + M("r") + ".", 1, ans.frac(low-n,m), [
-            "The excluded inputs come from " + M(lin(m,n) + "=" + p) + " and " + M(lin(m,n) + "=" + q) + ".",
+          P("Find the value of " + M("r") + ".", 1, ans.frac(low-n,m), [
+            M("G(x)") + " does not exist when a denominator is zero, so solve " + M(lin(m,n) + "=" + p) + " and " + M(lin(m,n) + "=" + q) + ".",
             "The respective solutions are " + M(frac(p-n,m)) + " and " + M(frac(q-n,m)) + ". The smaller is " + M(r) + ".",
           ]),
-          P("Find the greater excluded input " + M("s") + ".", 1, ans.frac(high-n,m), [
-            "Compare the two solved inputs. The greater is " + M(s) + ".",
+          P("Find the value of " + M("s") + ".", 1, ans.frac(high-n,m), [
+            "Compare the two solutions. The greater is " + M(s) + ".",
           ]),
-          P("Find the numerator " + M("\\alpha") + " over " + denom("r") + ".", 2, ans.frac(smallA,m), [
+          P("Find the value of " + M("\\alpha") + ".", 2, ans.frac(smallA,m), [
             rewrite(low,smallA),
-            "This is the factor that is zero at the smaller excluded input, so it supplies " + M("\\alpha=" + frac(smallA,m)) + ".",
+            "This factor is zero at " + M("x=r") + ", so " + M("\\alpha=" + frac(smallA,m)) + ".",
           ]),
-          P("Find the numerator " + M("\\beta") + " over " + denom("s") + ".", 2, ans.frac(bigA,m), [
+          P("Find the value of " + M("\\beta") + ".", 2, ans.frac(bigA,m), [
             rewrite(high,bigA),
-            "This is the factor that is zero at the greater excluded input, so it supplies " + M("\\beta=" + frac(bigA,m)) + ".",
+            "This factor is zero at " + M("x=s") + ", so " + M("\\beta=" + frac(bigA,m)) + ".",
           ]),
-          P("A student moves both excluded inputs but keeps the original numerators. Why is that incorrect?", 1, ans.choice(rng,
-            { value:"scale", text:"Making each denominator have leading coefficient one requires dividing its numerator by the same factor." },
+          P("A student finds " + M("r") + " and " + M("s") + " correctly but uses the numerators of " + M("F(u)") + " as the values of " + M("\\alpha") + " and " + M("\\beta") + ". Which statement about this method is correct?", 1, ans.choice(rng,
+            { value:"scale", text:"It is not correct: when the coefficient of $x$ in each denominator is made equal to one, each numerator must be divided by the same number." },
             [
-              { value:"none", text:"It is not incorrect: an input change only moves excluded values." },
-              { value:"multiply", text:"The numerators must instead be multiplied by the denominator scale." },
-              { value:"sum", text:"The two original numerators must be replaced with their sum." },
+              { value:"none", text:"It is correct: replacing $u$ changes only the values at which the denominators are zero." },
+              { value:"multiply", text:"It is not correct: each numerator must be multiplied by the coefficient of $x$ in its denominator." },
+              { value:"sum", text:"It is not correct: each numerator must be replaced by the sum of the two numerators." },
             ],4), [
-              "After the input change, the leading coefficient of both denominators is " + M(num(m)) + ". Factoring that out divides each numerator by " + M(num(m)) + ".",
+              "In " + M("G(x)") + ", the coefficient of " + M("x") + " in both denominators is " + M(num(m)) + ". Taking out this factor divides each numerator by " + M(num(m)) + ".",
             ]),
         ],
       };
@@ -74,17 +74,17 @@
         params: { r,s,lo,hi },
         stem: "Let " + M("I=" + Int(lo,hi,form,"x")) + ". Use the substitution " + M("u=x^{2}") + ".",
         parts: [
-          P("Find the new lower limit.", 1, ans.int(L), ["Substitute the starting value of " + M("x") + " in " + M("u=x^{2}") + ": " + M("u=" + L) + "."]),
-          P("Find the new upper limit.", 1, ans.int(H), ["Do the same at the upper limit to obtain " + M("u=" + H) + "."]),
-          P("After substitution, the integrand in " + M("u") + " is " + M(F("1","(u+a)(u+b)")) + " with " + M("a<b") + ". Find " + M("a") + ".", 1, ans.int(r), [
+          P("Find the lower limit of the integral in terms of " + M("u") + ".", 1, ans.int(L), ["Substitute the starting value of " + M("x") + " in " + M("u=x^{2}") + ": " + M("u=" + L) + "."]),
+          P("Find the upper limit of the integral in terms of " + M("u") + ".", 1, ans.int(H), ["Do the same at the upper limit to obtain " + M("u=" + H) + "."]),
+          P("After the substitution, the integrand is " + M(F("1","(u+a)(u+b)")) + ", where " + M("a<b") + ". Find the value of " + M("a") + ".", 1, ans.int(r), [
             M("2x\\,\\mathrm{d}x=\\mathrm{d}u") + " and the denominator becomes " + M("u^{2}+" + (r+s) + "u+" + r*s) + ".",
             "The pair for the sum and product is " + M(r + "," + s) + ". Thus " + M("a=" + r) + ".",
           ]),
-          P("Find " + M("b") + ".", 1, ans.int(s), ["The larger factor constant is " + M("b=" + s) + "."]),
-          P("Write the integrand as " + M(F("c","u+a") + "-" + F("c","u+b")) + ". Find " + M("c") + ".", 1, ans.frac(1,delta), [
+          P("Find the value of " + M("b") + ".", 1, ans.int(s), ["The larger factor constant is " + M("b=" + s) + "."]),
+          P("The integrand can be written as " + M(F("c","u+a") + "-" + F("c","u+b")) + ". Find the value of " + M("c") + ".", 1, ans.frac(1,delta), [
             "Combining the two terms gives a numerator of " + M("c(b-a)") + ". Set this equal to one, giving " + M("c=" + frac(1,delta)) + ".",
           ]),
-          P("Evaluate " + M("I") + " in the form " + M("c\\ln K") + ", using the same " + M("c") + ". Enter the exact value of " + M("K") + ".", 2, ans.frac((H+r)*(L+s),(H+s)*(L+r)), [
+          P("Hence " + M("I=c\\ln K") + ", where " + M("c") + " is the value found in part (e). Find the exact value of " + M("K") + ".", 2, ans.frac((H+r)*(L+s),(H+s)*(L+r)), [
             "The linear factors are positive on the whole interval. Integrating the difference of reciprocals gives " + w + ".",
             "Subtract the lower logarithm by dividing its argument into the upper argument. The exact integral is " +
               M((delta === 1 ? "" : F(1,delta)) + "\\ln\\left(" + exactK + "\\right)") + ", so " + M("K=" + exactK) + ".",

@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Dice strategy: two rolls or a bonus",
+      "name": "Comparing probabilities of two dice strategies",
       "syllabus": [
         "4.6",
         "1.8"

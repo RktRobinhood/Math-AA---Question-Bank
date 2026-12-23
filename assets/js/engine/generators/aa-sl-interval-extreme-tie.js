@@ -18,14 +18,14 @@
         P("Find the $x$-coordinate of the stationary point strictly inside the interval.",2,ans.int(p),[
           `The chain rule gives $f'(x)=${4*a}x(x^2-${p*p})$.`,
           `The only root of $f'(x)=0$ strictly between $0$ and $b$ is $x=${p}$. The root at $0$ is an endpoint.`]),
-        P("Find the value of the function at that stationary point.",1,ans.int(c),[
+        P("Find the value of $f$ at this stationary point.",1,ans.int(c),[
           `At $x=${p}$ the bracket is zero, so $f(${p})=${c}$. It is the ${middleKind} value because the squared term is non-negative.`]),
-        P(`Find the exact value of $b$ for which the ${kind} value is attained at two different inputs.`,3,ans.exact(p*Math.sqrt(2),`${p}\\sqrt{2}`),[
-          `The only possible candidates for the ${kind} value are the two endpoints because the sole interior stationary point gives the ${middleKind} value.`,
-          `For the two endpoints to tie, set $f(b)=f(0)$. After cancelling the constant and dividing by the nonzero factor, $(b^2-${p*p})^2=${p**4}$.`,
+        P(`Find the exact value of $b$ for which the ${kind} value of $f$ occurs at two different values of $x$.`,3,ans.exact(p*Math.sqrt(2),`${p}\\sqrt{2}`),[
+          `The ${kind} value can occur only at the endpoints, because the only stationary point inside the interval gives the ${middleKind} value.`,
+          `The values at the two endpoints must be equal, so set $f(b)=f(0)$. This simplifies to $(b^2-${p*p})^2=${p**4}$.`,
           `Since $b>${p}$, take the positive square root: $b^2-${p*p}=${p*p}$, so $b=${p}\\sqrt2$.`]),
         P(`For this value of $b$, write down the ${kind} value of $f$.`,1,ans.int(extreme),[
-          `The endpoints tie at $f(0)=f(b)=${signed(a)}\\cdot${p**4}${constant}=${extreme}$.`])
+          `The value at both endpoints is $f(0)=f(b)=${signed(a)}\\cdot${p**4}${constant}=${extreme}$.`])
       ]};
     }
   }]);

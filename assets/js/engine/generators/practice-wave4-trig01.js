@@ -19,47 +19,47 @@
     build({rng}){
       const a=rng.int(1,5),mode=rng.pick(["right-flat","left-flat","positive-collision","negative-collision","increasing","decreasing"]);
       const setup={
-        "right-flat":{n:a,d:1,targetN:a,targetD:1,correct:band(MID,PI),detail:"The second branch is constant at the requested value. The first branch reaches it only at the join."},
-        "left-flat":{n:-a,d:1,targetN:0,targetD:1,correct:band("0",MID),detail:"The first branch is zero throughout. The second branch decreases from zero and never returns."},
-        "positive-collision":{n:a,d:3,targetN:a,targetD:2,correct:pair(3,8,3,4),detail:"Solve each linear equation on its own branch. Both candidates lie in their assigned half of the interval."},
-        "negative-collision":{n:-a,d:3,targetN:a,targetD:4,correct:pair(3,8,9,16),detail:"Even though the weight is negative, one branch increases and the other decreases. Both roots belong to their assigned branches."},
-        "increasing":{n:2*a,d:1,targetN:7*a,targetD:4,correct:single(3,4),detail:"Both branches increase. The first branch ends below this value; only the second branch contains its solution."},
-        "decreasing":{n:-2*a,d:1,targetN:-a,targetD:4,correct:single(1,4),detail:"Both branches decrease. The second branch begins below this value; only the first branch contains its solution."}
+        "right-flat":{n:a,d:1,targetN:a,targetD:1,correct:band(MID,PI),detail:"In the second half of the interval $S$ is constant and equal to this value. In the first half $S$ has this value only at the right end."},
+        "left-flat":{n:-a,d:1,targetN:0,targetD:1,correct:band("0",MID),detail:"In the first half of the interval $S$ is always zero. In the second half $S$ decreases from zero."},
+        "positive-collision":{n:a,d:3,targetN:a,targetD:2,correct:pair(3,8,3,4),detail:"Solve one linear equation for each half of the interval. Each solution is in the correct half."},
+        "negative-collision":{n:-a,d:3,targetN:a,targetD:4,correct:pair(3,8,9,16),detail:"Although $\\lambda$ is negative, $S$ increases in the first half of the interval and decreases in the second half. Each half contains one solution."},
+        "increasing":{n:2*a,d:1,targetN:7*a,targetD:4,correct:single(3,4),detail:"$S$ increases in both halves of the interval. It is less than this value in all of the first half, so the only solution is in the second half."},
+        "decreasing":{n:-2*a,d:1,targetN:-a,targetD:4,correct:single(1,4),detail:"$S$ decreases in both halves of the interval. It is less than this value in all of the second half, so the only solution is in the first half."}
       }[mode];
       const {n,d,targetN,targetD,correct,detail}=setup;
       const reading=t=>aTimes(a,t);
       const target=targetN===0?"$0$":"$"+coord(targetN,targetD)+"$";
       const p1="$A=\\theta$ up to $"+MID+"$, then $A=\\pi-\\theta$; $B=\\theta$ throughout.";
       const wrongValues=[
-        O("wrong-left",band("0",MID),"Check whether the first branch is actually constant."),
-        O("wrong-right",band(MID,PI),"Check whether the second branch is actually constant."),
-        O("wrong-pair",pair(1,4,3,4),"Substitute both values into the correct branches."),
-        O("wrong-mid",single(1,2),"Test the join of the two branches."),
-        O("wrong-zero",single(0,1),"Do not ignore the second branch or the rest of the first one.")
+        O("wrong-left",band("0",MID),"Check whether $S$ is constant in the first half of the interval."),
+        O("wrong-right",band(MID,PI),"Check whether $S$ is constant in the second half of the interval."),
+        O("wrong-pair",pair(1,4,3,4),"Substitute both values into the correct expressions for $S$."),
+        O("wrong-mid",single(1,2),"Substitute this value into the expression for $S$."),
+        O("wrong-zero",single(0,1),"Check the whole of the interval, not only its left end.")
       ].filter(o=>o.text!==correct);
-      return {params:{a,mode,n,d,targetN,targetD},stem:"An angle sensor stores only $S="+aTimes(a,"A")+"+\\lambda B$, where $A=\\arcsin(\\sin\\theta)$ and $B=\\arccos(\\cos\\theta)$ are principal values in radians. A reading recovers the angle uniquely when two different angles in the given interval cannot give the same reading.",
+      return {params:{a,mode,n,d,targetN,targetD},stem:"Let $A=\\arcsin(\\sin\\theta)$ and $B=\\arccos(\\cos\\theta)$, where $\\theta$ is an angle in radians. Let $S="+aTimes(a,"A")+"+\\lambda B$, where $\\lambda$ is a real constant.",
         parts:[
-          P("On $0\\le\\theta\\le\\pi$, which expressions describe the two principal readings?",3,
-            C(rng,[O("ranges",p1,"Use the principal range of each inverse."),
-              O("identity","Both $A$ and $B$ equal $\\theta$ throughout.","The principal arcsine cannot exceed $"+MID+"$."),
-              O("swap","$A=\\theta$ throughout; $B=\\theta$ up to $"+MID+"$, then $B=\\pi-\\theta$.","The reflection belongs to the arcsine, not arccosine.")],"ranges"),
-            "The range of arcsine is from $-"+MID+"$ through $"+MID+"$. For angles above $"+MID+"$, use $\\sin\\theta=\\sin(\\pi-\\theta)$. The whole half-turn is in the principal range of arccosine."),
-          P("Take $\\lambda="+fmt.frac(n,d)+"$. Find all angles on this half-turn that give $S=$ "+target+".",2,
-            C(rng,[O("exact",correct,"Check both linear branches and their allowed angles."),...rng.shuffle(wrongValues).slice(0,3)],"exact"),
-            "The first formula for $S$ is $("+a+"+\\lambda)\\theta$; the second is $"+reading("\\pi")+"+(\\lambda-"+a+")\\theta$.",
+          P("For $0\\le\\theta\\le\\pi$, which expressions for $A$ and $B$ are correct?",3,
+            C(rng,[O("ranges",p1,"Use the range of each inverse function."),
+              O("identity","Both $A$ and $B$ equal $\\theta$ throughout.","The value of arcsine cannot be greater than $"+MID+"$."),
+              O("swap","$A=\\theta$ throughout; $B=\\theta$ up to $"+MID+"$, then $B=\\pi-\\theta$.","The expression changes at $"+MID+"$ for arcsine, not for arccosine.")],"ranges"),
+            "The range of arcsine is from $-"+MID+"$ to $"+MID+"$. For angles greater than $"+MID+"$, use $\\sin\\theta=\\sin(\\pi-\\theta)$. The range of arccosine is from $0$ to $\\pi$, so $B=\\theta$ for all these angles."),
+          P("In this part, $\\lambda="+fmt.frac(n,d)+"$. Which option gives all the values of $\\theta$, with $0\\le\\theta\\le\\pi$, for which $S="+target.slice(1)+"?",2,
+            C(rng,[O("exact",correct,"Solve an equation for each half of the interval and check that the solutions are in that half."),...rng.shuffle(wrongValues).slice(0,3)],"exact"),
+            "For $0\\le\\theta\\le "+MID+"$, $S=("+a+"+\\lambda)\\theta$; for $"+MID+"\\le\\theta\\le\\pi$, $S="+reading("\\pi")+"+(\\lambda-"+a+")\\theta$.",
             detail+" The solution is "+correct+"."),
-          P("Which set of weights gives unique recovery for every angle on the half-turn?",4,
-            C(rng,[O("strict","$|\\lambda|>"+a+"$","Both slopes have the same strict sign."),
-              O("weak","$|\\lambda|\\ge "+a+"$","Equality makes one branch constant."),
-              O("inside","$|\\lambda|<"+a+"$","The opposite signs give a peak with repeated readings."),
-              O("positive","$\\lambda>"+a+"$ only","Two strictly decreasing branches work too.")],"strict"),
-            "The two slopes are $"+a+"+\\lambda$ and $\\lambda-"+a+"$. Same strict sign gives a strictly monotone graph. Opposite signs give two preimages near the interior peak.",
-            "At $\\lambda="+a+"$ or $\\lambda=-"+a+"$, one branch is flat, so both endpoints of the allowed-weight test are excluded."),
-          P("On the full turn $0\\le\\theta<2\\pi$, can any fixed weight give unique recovery for every angle?",3,
-            C(rng,[O("never","No. When $\\lambda\\ne 0$, a reading halfway between $0$ and $\\lambda\\pi$ occurs inside both halves of the turn.","Continuity gives a repeated reading without using the excluded endpoint."),
-              O("yes","Yes. The same strict slope condition as for the half-turn is sufficient.","Check the second half-turn, not just the first."),
-              O("endpoint","Yes. Only the two endpoints can share a reading, and $2\\pi$ is excluded.","A repeated value can be found strictly inside both halves.")],"never"),
-            "The continuous extension gives readings $0$, $\\lambda\\pi$, $0$ at $0$, $\\pi$, $2\\pi$. If $\\lambda\\ne0$, its halfway value occurs inside each half. If $\\lambda=0$, angles $0$ and $\\pi$ both give $0$.")
+          P("For which values of $\\lambda$ do any two different values of $\\theta$, with $0\\le\\theta\\le\\pi$, always give different values of $S$?",4,
+            C(rng,[O("strict","$|\\lambda|>"+a+"$","The two gradients must both be positive or both be negative."),
+              O("weak","$|\\lambda|\\ge "+a+"$","If the two sides are equal, $S$ is constant on half of the interval."),
+              O("inside","$|\\lambda|<"+a+"$","Then $S$ increases and then decreases, so some values of $S$ are repeated."),
+              O("positive","$\\lambda>"+a+"$ only","$S$ can also decrease on the whole interval.")],"strict"),
+            "The two gradients are $"+a+"+\\lambda$ and $\\lambda-"+a+"$. If they are both positive or both negative, $S$ always increases or always decreases. If they have opposite signs, some values of $S$ are given by two values of $\\theta$.",
+            "At $\\lambda="+a+"$ or $\\lambda=-"+a+"$, $S$ is constant on half of the interval, so these two values are not included."),
+          P("Now consider $0\\le\\theta<2\\pi$. Is there a value of $\\lambda$ for which any two different values of $\\theta$ always give different values of $S$?",3,
+            C(rng,[O("never","No. If $\\lambda\\ne 0$, the value $\\dfrac{\\lambda\\pi}{2}$ is given by one angle between $0$ and $\\pi$ and by another between $\\pi$ and $2\\pi$.","Consider the values of $S$ at $0$, at $\\pi$ and close to $2\\pi$."),
+              O("yes","Yes. The condition found in part (c) is enough.","Check the angles between $\\pi$ and $2\\pi$ as well."),
+              O("endpoint","Yes. Only $\\theta=0$ and $\\theta=2\\pi$ can give the same value, and $2\\pi$ is not included.","A repeated value can be found inside both halves of the interval.")],"never"),
+            "$S$ is continuous and has the values $0$, $\\lambda\\pi$ and $0$ at $\\theta=0$, $\\pi$ and $2\\pi$. If $\\lambda\\ne0$, the value $\\dfrac{\\lambda\\pi}{2}$ is reached inside each half of the interval. If $\\lambda=0$, angles $0$ and $\\pi$ both give $0$.")
         ]};
     }
   });

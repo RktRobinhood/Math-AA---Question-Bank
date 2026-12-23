@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Ferry Board: position, speed and lead",
+      "name": "Average and instantaneous speed from a distance-time graph",
       "syllabus": [
         "5.1",
         "5.2",

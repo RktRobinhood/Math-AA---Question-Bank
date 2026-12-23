@@ -11,7 +11,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Choose a batch size for two competing payout rules",
+      "name": "Expected gain under two payout rules, choice of batch size",
       "syllabus": [
         "4.7",
         "4.6"
@@ -46,7 +46,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Choose a circular panel that fits its frame",
+      "name": "Height, area and arc length of circular segments, sign panel",
       "syllabus": [
         "3.4",
         "3.2"

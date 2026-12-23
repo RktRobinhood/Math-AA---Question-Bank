@@ -24,21 +24,21 @@
       const [end]=simulate(M,n),[ever,earlier]=simulate(H,n),first=ever-earlier;
       return {
         params:{cols,n},
-        stem:"A library book moves between branches A, B and C. At the end of each day its branch is recorded. The next branch depends only on the current branch. "+
-          "The transition matrix is $M="+matrix(M)+"$. The columns give the current branch and the rows the next branch, both in the order A, B, C. The book starts at A before day one.",
+        stem:"A library book moves between branches A, B and C. Its branch is recorded at the end of each day. The branch at the end of the next day depends only on the current branch. "+
+          "The transition matrix is $M="+matrix(M)+"$. The columns give the current branch and the rows give the next branch, both in the order A, B, C. The book is at A at the start of day $1$.",
         parts:[
           P("Find the probability that the book is at C at the end of day $"+n+"$.",2,ans.sf(end),
             "Use the third entry of $M^{"+n+"}"+e+"$, giving $"+sf(end)+"$. This says where the book ends, not where it has been."),
-          P("A second model records whether the book has ever reached C by the end of a day. Which change correctly makes C mean ‘has reached C’?",1,
-            ans.choice(rng,O("lock-C","Replace the C column so that once the record reaches C, it stays there."),
-              [O("unchanged","Keep all columns unchanged.","The original chain can leave C after a visit, losing that visit history."),
-               O("zero-row","Set the C row to zero.","That would stop the record from reaching C at all."),
-               O("lock-A","Replace the A column so the record stays at A.","The record must follow real transfers before a first visit to C.")]),
-            "Transitions before the first visit do not change. After that visit the record stays in C, even if the book moves again."),
-          P("Find the probability that the book has reached C at least once by the end of day $"+n+"$.",2,ans.sf(ever,3,{
+          P("In a second model, state C means that the book has been at C at the end of at least one day. How should $M$ be changed for this model?",1,
+            ans.choice(rng,O("lock-C","Change the C column so that the book stays in state C once it gets there."),
+              [O("unchanged","Keep all columns unchanged.","In the original model the book can leave C, so the earlier visit is forgotten."),
+               O("zero-row","Change every entry in the C row to zero.","Then state C could never be reached."),
+               O("lock-A","Change the A column so that the book stays in state A.","Before the first visit to C, the book must move as in the original model.")]),
+            "Transitions before the first visit do not change. After that visit the second model stays in state C, even if the book moves again."),
+          P("Find the probability that the book has been at C at the end of at least one of the first $"+n+"$ days.",2,ans.sf(ever,3,{
             misconceptions:[{value:end,text:"This tracks the branch at the end of the last day, not the earlier visits."}]}),
             "The modified matrix is $H="+matrix(H)+"$. Take the third entry of $H^{"+n+"}"+e+"$: $"+sf(ever)+"$."),
-          P("Find the probability that the book reaches C for the first time on day $"+n+"$.",2,ans.sf(first,3,{
+          P("Find the probability that the book is at C for the first time at the end of day $"+n+"$.",2,ans.sf(first,3,{
             misconceptions:[{value:ever,text:"Subtract the probability that the book had already visited C by the end of the previous day."}]}),
             "A first visit on that day is included in ‘by day $"+n+"$’ but not in ‘by day $"+(n-1)+"$’.",
             "Subtract the third entry of $H^{"+(n-1)+"}"+e+"$ from the third entry of $H^{"+n+"}"+e+"$. Keeping unrounded values gives $"+sf(first)+"$.")

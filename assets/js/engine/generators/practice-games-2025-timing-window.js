@@ -6,7 +6,7 @@
  const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
  const MC=(rng,values,correct)=>{const a=values.map(([value,text])=>({value,text}));return ans.choice(rng,a.find(i=>i.value===correct),a.filter(i=>i.value!==correct));};
 
- const modes=[["timing-window",3,"Solve for an unshifted trigger window"],["wrapped-window",5,"Use phase and window overlap to predict a timed action"]];
+ const modes=[["timing-window",3,"Solve a sine inequality for a timing meter"],["wrapped-window",5,"Use a shifted sine model to find a probability"]];
  function reg(unknown,level,title,build){register({type:"t3-games-2025-timing-window",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus:["3.7","3.8"],skills:["SL3.7.model-context","SL3.7.transformations","SL3.8.solve-basic"],unknown,title,representation:"words",levels:[level],calculator:false,format:"value",situationKey:"game-year-2025",build});}
 
  const ranges=(T,h,z)=>{
@@ -21,18 +21,18 @@
    const h=level===3?0:r.pick(candidates), R=ranges(T,h,z), threshold=m+z*amp/2, L=R.reduce((a,[x,y])=>a+y-x,0);
    const W=R.reduce((a,[x,y])=>a+Math.max(0,y-Math.max(x,T/2)),0);
    const eq=M("y="+m+"+"+amp+"\\sin\\left(\\frac{\\pi "+(h?"(t-"+h+")":"t")+"}{"+T/2+"}\\right)");
-   const stem="A turn-based game's timing meter is "+eq+" for "+M("0\\le t\\le "+T)+". Time is measured in frame intervals, but a press can happen between frame ticks. A press succeeds if the meter is at least "+N(threshold)+"."+(level===5?" The display runs once; the end does not join back to the start.":"");
+   const stem="The value "+M("y")+" of a timing meter in a game is "+eq+" for "+M("0\\le t\\le "+T)+", where "+M("t")+" is the time in frames and can take any real value in this interval. A player presses a button once. The press succeeds if "+M("y\\ge "+fmt.num(threshold))+" at that time.";
    const phase="Subtract "+N(m)+" and divide by "+N(amp)+" so the sine must be at least "+F(z,2)+".";
    let parts;
    if(level===3)parts=[
-     P("Find the period in frame intervals.",1,ans.int(T),"The angle changes by "+M("2\\pi")+" over "+N(T)+" frame intervals."),
-     P("When does the first successful window of positive length begin?",2,ans.int(R[0][0]),phase+" The opening time is "+N(R[0][0])+" frame intervals."),
-     P("When does that first window end?",2,ans.int(R[0][1]),"Use the second angle within the cycle. The main window ends at "+N(R[0][1])+" frame intervals.")
+     P("Find the period of the meter, in frames.",1,ans.int(T),"The angle changes by "+M("2\\pi")+" over "+N(T)+" frames."),
+     P("Find the time, in frames, at which the first interval of successful times starts.",2,ans.int(R[0][0]),phase+" The first interval starts at "+M("t="+R[0][0])+"."),
+     P("Find the time, in frames, at which this first interval ends.",2,ans.int(R[0][1]),"Use the second angle within the cycle. The first interval ends at "+M("t="+R[0][1])+".")
    ];else parts=[
-     P("How many separate time intervals of positive length give success?",2,ans.int(R.length),phase+" Shift the sine windows by "+N(h)+" frame intervals. Retain the parts within the stated time range."),
-     P("Find the total duration, in frame intervals, of all successful windows.",3,ans.int(L),"Use the intervals "+M(R.map(([a,b])=>"["+a+","+b+"]").join("\\cup"))+". Add their lengths: "+N(L)+" frame intervals."),
-     P("A player presses at a uniformly random time in the second half of the displayed time interval. Find the exact probability of success.",3,ans.frac(W,T/2),
-       "Intersect each successful interval with "+M("["+T/2+","+T+"]")+". The successful duration in that half is "+N(W)+" frame intervals; divide it by "+N(T/2)+".")
+     P("Find the number of separate time intervals in which a press succeeds.",2,ans.int(R.length),phase+" Shift the solution intervals by "+N(h)+" frames. Keep the parts within the given time interval."),
+     P("Find the total length of these intervals, in frames.",3,ans.int(L),"Use the intervals "+M(R.map(([a,b])=>"["+a+","+b+"]").join("\\cup"))+". Add their lengths: "+N(L)+" frames."),
+     P("The player presses the button at a random time in the interval "+M(T/2+"\\le t\\le "+T)+". All times in this interval are equally likely. Find the exact probability that the press succeeds.",3,ans.frac(W,T/2),
+       "Intersect each successful interval with "+M("["+T/2+","+T+"]")+". The total length of these parts is "+N(W)+" frames. Divide it by "+N(T/2)+".")
    ];
    return {stem,parts,params:{T,m,amp,z,h,threshold}};
  });

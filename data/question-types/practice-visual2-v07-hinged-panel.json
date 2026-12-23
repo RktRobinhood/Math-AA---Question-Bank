@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Hinged Panel: calculate the area of folded plates",
+      "name": "Area of triangles in space with the vector product, folded panel",
       "syllabus": [
         "3.16"
       ],

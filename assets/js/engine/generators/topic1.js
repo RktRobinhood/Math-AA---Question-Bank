@@ -179,7 +179,7 @@
         { stem: "Let $n$ be an integer. Consider three consecutive integers.", ask: "Prove that the sum of three consecutive integers is divisible by $3$.",
           model: "$n + (n + 1) + (n + 2) = 3(n + 1)$, a multiple of $3$.",
           work: ["Three consecutive integers can be written as $n$, $n + 1$ and $n + 2$.", "$n + (n + 1) + (n + 2) = 3n + 3$", "$3n + 3 = 3(n + 1)$, and $n + 1$ is an integer, so the sum is divisible by $3$."] },
-        { stem: "Let $n$ be an integer. Consider an odd integer.", ask: "Prove that the square of an odd integer is one more than a multiple of $4$.",
+        { stem: "Let $n$ be an integer.", ask: "Prove that the square of an odd integer is one more than a multiple of $4$.",
           model: "$(2n + 1)^{2} = 4(n^{2} + n) + 1$.",
           work: ["An odd integer can be written as $2n + 1$.", "$(2n + 1)^{2} = 4n^{2} + 4n + 1$", "$4n^{2} + 4n + 1 = 4\\left(n^{2} + n\\right) + 1$, which is one more than a multiple of $4$."] },
         { stem: "Let $n$ be an integer. Consider four consecutive integers.", ask: "Prove that the sum of four consecutive integers is two more than a multiple of $4$.",
@@ -206,7 +206,7 @@
         { stem: "Let $n$ be an integer. Consider the integers $n - 1$, $n$ and $n + 1$.", ask: "Prove that the sum of the squares of three consecutive integers is two more than a multiple of $3$.",
           model: "$(n - 1)^{2} + n^{2} + (n + 1)^{2} = 3n^{2} + 2$.",
           work: ["$(n - 1)^{2} + n^{2} + (n + 1)^{2} = n^{2} - 2n + 1 + n^{2} + n^{2} + 2n + 1$", "$(n - 1)^{2} + n^{2} + (n + 1)^{2} = 3n^{2} + 2$", "$n^{2}$ is an integer, so $3n^{2}$ is a multiple of $3$ and the sum is two more than a multiple of $3$."] },
-        { stem: "Let $n$ be an integer. Consider an odd integer.", ask: "Prove that one less than the square of any odd integer is divisible by $8$.",
+        { stem: "Let $n$ be an integer.", ask: "Prove that one less than the square of any odd integer is divisible by $8$.",
           model: "$(2n + 1)^{2} - 1 = 4n(n + 1)$, and $n(n + 1)$ is even, so this is a multiple of $8$.",
           work: ["An odd integer can be written as $2n + 1$.", "$(2n + 1)^{2} - 1 = 4n^{2} + 4n = 4n(n + 1)$", "One of the consecutive integers $n$ and $n + 1$ is even, so $n(n + 1)$ is even.", "So $4n(n + 1)$ is a multiple of $8$."] },
         { stem: "Let $n$ be an integer. Consider two consecutive odd integers.", ask: "Prove that one more than the product of two consecutive odd integers is a square number.",
@@ -523,7 +523,7 @@
       do { b = rng.pick([2, 3, 4, 5, 6, 7, 10]); n = rng.int(2, 5); } while (b === n || Math.pow(b, n) > 2500 || Math.pow(b, n) === Math.pow(n, b));
       const N = Math.pow(b, n), o = (base, arg, res, why) => ({ text: `$\\log_{${base}} ${arg} = ${res}$`, value: [base, arg, res], why });
       return { params: { b, n, N }, stem: `It is given that $${b}^{${n}} = ${N}$.`, parts: [
-        P("Which statement says the same thing?", 2, ans.choice(rng, o(b, N, n), [
+        P("Which of the following statements is equivalent to this?", 2, ans.choice(rng, o(b, N, n), [
           o(n, N, b, "The base of the logarithm is the base of the power, not the index."), o(b, n, N, "The logarithm is the index, so the index stands alone on the right."),
           o(N, b, n, "The base of the logarithm is the number that is raised to a power.")]), [
           `$a^{x} = b$ says the same as $\\log_{a} b = x$.`, `Here the base is $${b}$ and the index is $${n}$, so $\\log_{${b}} ${N} = ${n}$.`])] };

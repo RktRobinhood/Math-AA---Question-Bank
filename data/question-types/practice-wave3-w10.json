@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Calibrate a density to meet two competing targets",
+      "name": "Density function with conditions on variance and probability",
       "syllabus": [
         "4.14"
       ],

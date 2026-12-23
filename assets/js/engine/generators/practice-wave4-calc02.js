@@ -16,7 +16,7 @@
     alt: "Example setup. P lies on the curve. The tangent at P meets the dashed vertical line, x equals b, at M. The y-coordinate of M is h.",
     shapes: [
       ...Array.from({length:24},(_,i)=>({type:"line",from:[i/8,(i/8)**2],to:[(i+1)/8,((i+1)/8)**2]})),
-      {type:"line",from:[0.5,-3],to:[0.5,6.5],dashed:true,label:"Marker line"},
+      {type:"line",from:[0.5,-3],to:[0.5,6.5],dashed:true,label:"x = b"},
       {type:"line",from:[0.5,-2],to:[3,8],label:"Tangent"},
       {type:"point",at:[2,4],label:"P",dir:[-1,1]},
       {type:"point",at:[0.5,-2],label:"M",dir:[1,-1]},
@@ -54,32 +54,32 @@
       const reverse = sum(a * b, "u") + (b === 0 ? "" : "+") + c(k) + T`u^{2}`;
       const wrong = sum(a * b, "u^{2}") + "-" + c(k) + "u";
       const classify = outside
-        ? T`The value of $h$ changes in one direction on the stated interval, from ${F(0)} to ${F(end)}. There is one tangent for $h\in[\,${v(low)},\,${v(peak)}\,]$ and none elsewhere.`
-        : T`The height rises to ${F(peak)} at $u=${v(b)}$ and then falls. Two distinct contacts occur exactly for $${v(highEnd)}\le h<${v(peak)}$; the right-hand inequality is strict because at the peak the contacts coincide.`;
-      const one = low === highEnd ? T`When $h=${v(peak)}$ exactly one contact is possible. Outside $[${v(low)},\,${v(peak)}]$ there is no contact.`
+        ? T`As $u$ increases, $h$ only increases or only decreases, from ${F(0)} to ${F(end)}. There is one tangent for $h\in[\,${v(low)},\,${v(peak)}\,]$ and none elsewhere.`
+        : T`The value of $h$ increases to ${F(peak)} at $u=${v(b)}$ and then decreases. There are two different positions of $P$ only for $${v(highEnd)}\le h<${v(peak)}$. At the maximum there is only one.`;
+      const one = low === highEnd ? T`When $h=${v(peak)}$ there is exactly one position of $P$. Outside $[${v(low)},\,${v(peak)}]$ there is none.`
         : T`There is one tangent for $${v(low)}\le h<${v(highEnd)}$ or $h=${v(peak)}$, and none outside $[${v(low)},\,${v(peak)}]$.`;
       return {
         params:{L,b,a,position,end,low,highEnd,peak,points,tested,window,window2,decision},
         graph:example,
-        stem:T`A cross-section has equation $y=${c(k)}x^{2}$. Choose a point $P$ on the curve with $x$-coordinate $u$, where $0\le u\le${v(L)}$. Draw the tangent at $P$ and extend it to meet the vertical line $x=${v(b)}$ at $M$. Let $h$ be the $y$-coordinate of $M$; it can be negative. The sketch uses one example to show how the points are related.`,
+        stem:T`A curve has equation $y=${c(k)}x^{2}$. The point $P$ on the curve has $x$-coordinate $u$, where $0\le u\le${v(L)}$. The tangent to the curve at $P$ meets the vertical line $x=${v(b)}$ at the point $M$. Let $h$ be the $y$-coordinate of $M$. The diagram shows an example of the points $P$ and $M$ for a different curve. It is not drawn for the values in this question.`,
         parts:[
-          P("Write the derivative as $Ax$. Find $A$.",1,ans.int(a),T`Differentiation gives $\dfrac{\mathrm{d}y}{\mathrm{d}x}=${v(a)}x$.`),
-          P("Write the equation of the tangent at $P$. Which expression gives the $y$-coordinate $h$ at $M$?",3,choice(rng,[
-            O("height",T`$h=${expression}$`,"Use the curve value and the derivative at the contact."),
-            O("reverse",T`$h=${reverse}$`,"The tangent is shifted to pass through the curve point, not through the vertical axis."),
-            O("wrong",T`$h=${wrong}$`,"The gradient is linear in the contact coordinate, not quadratic.")
+          P(T`The derivative is $\dfrac{\mathrm{d}y}{\mathrm{d}x}=Ax$. Find the value of $A$.`,1,ans.int(a),T`Differentiation gives $\dfrac{\mathrm{d}y}{\mathrm{d}x}=${v(a)}x$.`),
+          P("By finding the equation of the tangent at $P$, decide which expression gives $h$ in terms of $u$.",3,choice(rng,[
+            O("height",T`$h=${expression}$`,"Use the $y$-coordinate and the gradient at $P$."),
+            O("reverse",T`$h=${reverse}$`,"The tangent passes through $P$. Check the sign of the last term."),
+            O("wrong",T`$h=${wrong}$`,"The gradient at $P$ is a multiple of $u$, not of $u^2$.")
           ],"height"),T`Differentiation gives $\dfrac{\mathrm{d}y}{\mathrm{d}x}=${v(a)}x$, so at $x=u$ the tangent is $y=${v(a)}u(x-u)+${c(k)}u^{2}$.`,
           T`Substituting $x=${v(b)}$ and simplifying gives $h=${expression}$.`),
-          P(T`Sketch $h$ against $u$ on the stated interval. How many different values of $u$ give $h=${v(tested)}$?`,5,ans.int(count(tested)),
-            T`Write the height as $h=${v(h(b))}-${c(k)}(u${b > 0 ? '-' + v(b) : b < 0 ? '+' + v(-b) : ''})^{2}$. Only contact coordinates on $0\le u\le${v(L)}$ count.`,
-            classify,...(outside?[]:[one]),T`At the stated height there are ${F(count(tested))} distinct tangents.`),
-          P(T`The value of $h$ lies in the closed interval $[${v(window2[0],2)},\,${v(window2[1],2)}]$. For every, some but not all, or none of the values of $h$ in this interval, are there exactly two possible positions for $P$?`,4,choice(rng,[
-            O("all","Every value.","Every height in the interval would need to admit two distinct contacts."),
-            O("some","Some values, but not all.","Some, but not all, heights in the interval would need to admit two distinct contacts."),
-            O("none","No values.","No allowed height in the interval would admit two distinct contacts.")
-          ],decision),classify,decision === "all" ? "The whole measured interval is in the two-contact range."
-            : decision === "some" ? "The measured interval overlaps the two-contact range but also includes a height outside it."
-            : "No height in the measured interval gives two distinct contacts.")
+          P(T`Sketch the graph of $h$ against $u$ for $0\le u\le${v(L)}$. Hence find the number of different values of $u$ for which $h=${v(tested)}$.`,5,ans.int(count(tested)),
+            T`Write $h$ as $h=${v(h(b))}-${c(k)}(u${b > 0 ? '-' + v(b) : b < 0 ? '+' + v(-b) : ''})^{2}$. Only values with $0\le u\le${v(L)}$ are counted.`,
+            classify,...(outside?[]:[one]),T`The number of values of $u$ for this value of $h$ is ${F(count(tested))}.`),
+          P(T`Consider the values of $h$ with $${v(window2[0],2)}\le h\le${v(window2[1],2)}$. For which of these values are there exactly two possible positions of $P$?`,4,choice(rng,[
+            O("all","All of these values","This is correct only if every value in the interval gives two positions of $P$."),
+            O("some","Some of these values, but not all","This is correct only if some values in the interval give two positions of $P$ and others do not."),
+            O("none","None of these values","This is correct only if no value in the interval gives two positions of $P$.")
+          ],decision),classify,decision === "all" ? "The whole interval is in the range where there are two positions of $P$."
+            : decision === "some" ? "Part of the interval is in the range where there are two positions of $P$ and part of it is not."
+            : "No value in the interval gives two positions of $P$.")
         ]
       };
     }

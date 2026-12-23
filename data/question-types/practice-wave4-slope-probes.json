@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Which slope-field reading would settle it?",
+      "name": "Comparing the slope fields of two models",
       "syllabus": [
         "5.15"
       ],

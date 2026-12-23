@@ -27,12 +27,12 @@
     shapes.push(rect((f.x[0]+f.x[2])/2,0,(f.x[2]-f.x[0])/2+0.65,.035));
     stations.forEach((s,i)=>{const x=f.x[i];shapes.push(rect(x,0,.23*unit,.23*unit));label(x,.95*unit,s+" ("+x+", 0)");});
     groups.forEach((g,i)=>{const [x,y]=f.positions[i];point(x,y,.20*unit);label(x,y+(y>0?.72:-.72)*unit,g+" ("+x+", "+y+")");});
-    const alt="Campus map. Stations: "+stations.map((s,i)=>s+" ("+f.x[i]+", 0)").join("; ")+". Groups: "+groups.map((g,i)=>g+" ("+f.positions[i].join(", ")+")").join("; ")+".";
+    const alt="Campus map. Water refill stations: "+stations.map((s,i)=>s+" ("+f.x[i]+", 0)").join("; ")+". Groups: "+groups.map((g,i)=>g+" ("+f.positions[i].join(", ")+")").join("; ")+".";
     return {shapes,compact:true,alt};
   }
   for(const [unknown,level,syllabus,skills] of modes) register({
     type:"t3-next20-campus-refill",home:"ai-sl",notFor:["aa-sl","aa-hl"],syllabus,skills,unknown,
-    title:["","","Choose a group's nearest refill station","Use station groups to plan a survey","Update the survey after a station closes","Compare quotas based on people and water"][level],
+    title:["","","Choose a group's nearest refill station","Use station groups to plan a survey","Change the survey after a station closes","Compare samples based on students and on water used"][level],
     representation:"graph",levels:[level],calculator:level===5,format:"value",situationKey:"campus-refill-map",
     build({rng:r}){
       const scale=r.int(1,2),shift=r.int(0,7),headcounts=groups.map(()=>10*r.int(1,5));
@@ -43,20 +43,20 @@
       const graph=diagram(f);
       const headQuota=f.closedQuotas[z];
       const sideVolume=z?f.volumeTotal-f.leftVolume:f.leftVolume;
-      const stem0="The map shows three refill stations, A to C, and four student groups, P to S. Each group uses the station nearest to its marked point, measured in a straight line.";
-      const stem=stem0+(level<3?"":" The survey samples one fifth of all students, with each station represented in proportion to the number of students using it.")+(level<4?"":" Station B closes, so its groups switch to the nearest open station.")+(level===5?" The organiser proposes using each station’s share of water volume instead of its share of students. The table shows each group’s size and the litres it uses. Group sizes and water use do not change when the station closes.":"");
+      const stem0="The map shows three water refill stations, A to C, and four student groups, P to S. Each group uses the station nearest to its marked point, measured in a straight line.";
+      const stem=stem0+(level<3?"":" A survey selects one fifth of all students. The number selected from each station is proportional to the number of students who use it.")+(level<4?"":" Station B closes, so the groups that used it now use the nearest open station.")+(level===5?" The total sample size stays the same. The organiser proposes that the number selected from each station should instead be proportional to the volume of water used there. The table shows the number of students in each group and the volume of water the group uses, in litres. These do not change when station B closes.":"");
       const table=level<3?undefined:{head:level===5?["Group","Students","Litres"]:["Group","Students"],rows:groups.map((g,i)=>level===5?[g,F(f.headcounts[i]),F(f.volumes[i])]:[g,F(f.headcounts[i])])};
-      const boundary=P("Give the "+M("x")+"-coordinate of the new boundary between the two stations' areas.",2,ans.int(f.newBoundary),"A and C lie on the same horizontal line. The line equidistant from them is vertical through their midpoint.");
-      const quota=P("How many students should the survey select from station "+side+" after B closes?",3,ans.int(headQuota),"Find the groups nearer "+side+" after B closes, add their student counts and take one fifth.");
+      const boundary=P("Find the "+M("x")+"-coordinate of the boundary between the regions nearest to A and nearest to C after B closes.",2,ans.int(f.newBoundary),"A and C lie on the same horizontal line. The line equidistant from them is vertical through their midpoint.");
+      const quota=P("Find the number of students the survey should select from station "+side+" after B closes"+(level===5?", using the number of students":"")+".",3,ans.int(headQuota),"Find the groups nearer "+side+" after B closes, add their student counts and take one fifth.");
       let parts;
       if(level===2){
         const choices=stations.map(value=>({text:"Station "+value,value}));
         parts=[P("Which station does group "+groups[which]+" use?",2,ans.choice(r,choices[key],choices.filter((_,i)=>i!==key)),"All stations are on the same horizontal line, so the vertical distance is the same. Compare the horizontal distances from the group."),
-          P("How far vertically is group "+groups[which]+" from the straight path through the stations, in map units?",1,ans.int(Math.abs(f.positions[which][1])),"The path is at "+M("y=0")+". Take the absolute value of the group’s vertical coordinate.")];
+          P("The three stations lie on a straight path. Find the shortest distance from group "+groups[which]+" to this path, in map units.",1,ans.int(Math.abs(f.positions[which][1])),"The path is at "+M("y=0")+". Take the absolute value of the group’s vertical coordinate.")];
       }else if(level===3){
         const openSide=r.int(0,2);
-        parts=[P("How many students are in the full survey sample?",2,ans.int(f.sample),"Add the four group sizes and divide by five."),
-          P("How many of the sampled students should come from station "+stations[openSide]+"?",3,ans.int(f.openQuotas[openSide]),"Find the groups nearest to this station on the map, add their sizes, then take one fifth.")];
+        parts=[P("Find the total number of students in the sample.",2,ans.int(f.sample),"Add the four group sizes and divide by five."),
+          P("Find the number of students that should be selected from station "+stations[openSide]+".",3,ans.int(f.openQuotas[openSide]),"Find the groups nearest to this station on the map, add their sizes, then take one fifth.")];
         return {stem,table,graph,parts,params:{...f,which,key,z,openSide}};
       }else if(level===4){
         parts=[boundary,quota];
@@ -65,8 +65,8 @@
         underOptions.push({text:"Neither station",value:"neither"});
         const gap=(sideVolume*f.total-headQuota*5*f.volumeTotal);
         parts=[boundary,quota,
-          P("What fraction of the full sample would station "+side+" receive under the water-based proposal? Give the exact fraction.",2,ans.frac(sideVolume,f.volumeTotal),"Add the litres used by the groups assigned to "+side+" and divide by all litres used."),
-          P("Which open station would get a smaller share than its share of students?",2,ans.choice(r,underOptions.find(c=>c.value===f.under),underOptions.filter(c=>c.value!==f.under)),
+          P("Find the fraction of the sample that would be selected from station "+side+" under the organiser's proposal. Give an exact answer.",2,ans.frac(sideVolume,f.volumeTotal),"Add the litres used by the groups assigned to "+side+" and divide by all litres used."),
+          P("Under the organiser's proposal, which open station would have a share of the sample that is smaller than its share of the students?",2,ans.choice(r,underOptions.find(c=>c.value===f.under),underOptions.filter(c=>c.value!==f.under)),
             "For "+side+", compare its water share with "+M("\\frac{"+(headQuota*5)+"}{"+f.total+"}")+", its share of students. Its water share is "+(gap<0?"smaller":"larger")+"; the other station's share moves in the opposite direction.")];
       }
       return {stem,table,graph,parts,params:{...f,which,key,z}};

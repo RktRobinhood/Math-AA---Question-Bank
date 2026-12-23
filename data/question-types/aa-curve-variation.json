@@ -4,7 +4,7 @@
   "types": [
     {
       "id": "t5-ext-curve-sign-evidence",
-      "name": "Diagnose a point from derivative signs",
+      "name": "Classifying a point from the signs of the derivatives",
       "source": "extension",
       "kind": "skill",
       "topic": 5,
@@ -74,7 +74,7 @@
     },
     {
       "id": "t5-ext-derivative-trends",
-      "name": "Translate between a function and its derivatives",
+      "name": "Links between a function and its derivatives",
       "source": "extension",
       "kind": "skill",
       "topic": 5,
@@ -155,7 +155,7 @@
     },
     {
       "id": "t5-ext-context-constraint",
-      "name": "Optimisation with a constraint",
+      "name": "Optimisation with limits on the variable",
       "source": "extension",
       "kind": "skill",
       "topic": 5,
@@ -187,7 +187,7 @@
     },
     {
       "id": "fn-ext-graph-threshold",
-      "name": "Graphical comparison with a moving threshold",
+      "name": "Intersection of exponential and linear models, supply reserve",
       "source": "extension",
       "kind": "skill",
       "topic": 2,

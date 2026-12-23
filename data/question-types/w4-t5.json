@@ -8,7 +8,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Separate the effects on two opposite chord gradients",
+      "name": "Gradient at a point from the gradients of two chords",
       "syllabus": [
         "5.1"
       ],
@@ -38,7 +38,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Use a local tangent prediction at a specified instantaneous rate",
+      "name": "Tangent used to estimate a later value, reservoir level",
       "syllabus": [
         "5.1"
       ],
@@ -68,7 +68,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Distinguish a missing input from a stationary input in a sign chart",
+      "name": "Sign of the derivative for a function undefined at a point",
       "syllabus": [
         "5.2"
       ],
@@ -98,7 +98,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Combine two increasing intervals within a nonaligned observation window",
+      "name": "Increasing intervals of an oscillating signal",
       "syllabus": [
         "5.2"
       ],
@@ -128,7 +128,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Accumulate delivery across a switch of rate model",
+      "name": "Total volume from a rate given in two parts",
       "syllabus": [
         "5.5"
       ],
@@ -158,7 +158,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Infer a constant leak from equal reservoir readings",
+      "name": "Unknown constant loss rate from an integral, water tank",
       "syllabus": [
         "5.5"
       ],
@@ -189,7 +189,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Find the width of an input band selected by tangent gradients",
+      "name": "Range of x-values where the gradient lies between two values",
       "syllabus": [
         "5.3"
       ],
@@ -220,7 +220,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Find where the concavity changes without a stationary point",
+      "name": "Point of inflexion of a power and logarithm function",
       "syllabus": [
         "5.7",
         "5.6"
@@ -252,7 +252,7 @@
       "topic": 5,
       "kind": "prior-learning",
       "source": "extension",
-      "name": "Read the sign of the change as the input increases",
+      "name": "Change in y between two points in a table",
       "syllabus": [
         "5.2"
       ],
@@ -285,7 +285,7 @@
       "topic": 5,
       "kind": "link",
       "source": "extension",
-      "name": "Use a level chord to reconstruct a quartic and its increasing intervals",
+      "name": "Quartic with a horizontal chord and its increasing intervals",
       "syllabus": [
         "5.1",
         "5.2"

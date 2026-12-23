@@ -7,7 +7,7 @@
     "topic": 4,
     "source": "extension",
     "kind": "skill",
-    "name": "Same mean, different confidence interval",
+    "name": "Confidence interval from two samples combined",
     "syllabus": ["4.14", "4.16"],
     "skills": ["AI-AHL4.14.unbiased-variance", "AI-AHL4.16.find-interval", "AI-AHL4.16.interpret-interval", "AI-AHL4.16.interval-conditions"],
     "unknowns": [{

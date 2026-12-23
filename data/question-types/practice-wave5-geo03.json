@@ -7,7 +7,7 @@
     "topic": 3,
     "source": "extension",
     "kind": "skill",
-    "name": "Can the original viewing angle be restored?",
+    "name": "Viewing angles with inverse tangent, gallery wall",
     "syllabus": ["3.9", "5.15"],
     "skills": ["AHL3.9.inverse-trig-values", "AHL3.9.inverse-trig-graphs", "AHL5.15.standard-integrals"],
     "unknowns": [{

@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Which measurement file fits the summary?",
+      "name": "Missing data values from a given mean and standard deviation",
       "syllabus": [
         "4.3"
       ],
@@ -45,7 +45,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "One fixed diagonal, two possible footprints",
+      "name": "Triangles from three sides, two quadrilaterals with a shared diagonal",
       "syllabus": [
         "3.2"
       ],

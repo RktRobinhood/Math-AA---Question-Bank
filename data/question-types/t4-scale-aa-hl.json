@@ -5,7 +5,7 @@
     {
       "id": "t4-scale-bayes-reverse-mixture",
       "topic": 4,
-      "name": "Recover a new prior from a known mixture rate",
+      "name": "Unknown prior probability from a total probability, then Bayes' theorem",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -34,7 +34,7 @@
     {
       "id": "t4-scale-pdf-triangular-median",
       "topic": 4,
-      "name": "Find the median and report a scaled continuous variable",
+      "name": "Median of a continuous variable and of a linear transformation",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

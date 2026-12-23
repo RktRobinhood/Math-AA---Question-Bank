@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t1-ext-rung-signed-change",
-      "name": "Find a signed change",
+      "name": "Change between two negative numbers",
       "topic": 1,
       "source": "extension",
       "kind": "prior-learning",
@@ -37,7 +37,7 @@
     },
     {
       "id": "t1-ext-rung-two-running-totals",
-      "name": "When daily and cumulative outputs overtake",
+      "name": "Arithmetic and geometric growth compared, daily and total output",
       "topic": 1,
       "source": "extension",
       "kind": "link",
@@ -107,7 +107,7 @@
     },
     {
       "id": "fn-ext-rung-tariff-lower-envelope",
-      "name": "Compare two tariffs and maximise affordable use",
+      "name": "Comparing two linear cost models, venue hire",
       "topic": 2,
       "source": "extension",
       "kind": "link",
@@ -143,7 +143,7 @@
     },
     {
       "id": "t3-ext-rung-right-triangle-length",
-      "name": "Recognise and find the hypotenuse",
+      "name": "Hypotenuse of a right-angled triangle",
       "topic": 3,
       "source": "extension",
       "kind": "prior-learning",
@@ -178,7 +178,7 @@
     },
     {
       "id": "t3-ext-rung-drone-lines-of-sight",
-      "name": "A drone: bearing, elevation and sight-line angle",
+      "name": "Bearing, elevation and angles in three dimensions, drone",
       "topic": 3,
       "source": "extension",
       "kind": "link",
@@ -215,7 +215,7 @@
     },
     {
       "id": "t4-ext-rung-whole-from-groups",
-      "name": "Express a group as a fraction of the whole",
+      "name": "One group as a fraction of the whole",
       "topic": 4,
       "source": "extension",
       "kind": "prior-learning",
@@ -249,7 +249,7 @@
     },
     {
       "id": "t4-ext-rung-hidden-machine",
-      "name": "Update the hidden source and predict a batch",
+      "name": "Conditional probability and later trials, two machines",
       "topic": 4,
       "source": "extension",
       "kind": "link",
@@ -285,7 +285,7 @@
     },
     {
       "id": "t5-ext-rung-line-rise-over-run",
-      "name": "Find a line gradient from two coordinates",
+      "name": "Gradient of a line from two points",
       "topic": 5,
       "source": "extension",
       "kind": "prior-learning",
@@ -319,7 +319,7 @@
     },
     {
       "id": "t5-ext-rung-signed-transfer",
-      "name": "A tank: turning point, original level and total transfer",
+      "name": "Volume in a tank from its rate of flow",
       "topic": 5,
       "source": "extension",
       "kind": "link",

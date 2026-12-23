@@ -11,7 +11,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Recover feasible frequency tables",
+      "name": "Missing frequencies from the mean and median",
       "syllabus": [
         "4.3"
       ],
@@ -45,7 +45,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Signed accumulation between two extrema",
+      "name": "Comparing two maxima by integrating the derivative",
       "syllabus": [
         "5.8",
         "5.11"

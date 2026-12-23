@@ -21,12 +21,12 @@
           `Substituting the given $y$ and $z$ gives $x=${x}$.`),
         P("Find the perpendicular distance from $P$ to the plane halfway between the original planes.",2,ans.frac(delta,3,{misconceptions:[{value:delta,text:"This is the distance from P to Q along a line parallel to the x-axis, not the perpendicular distance."}]}),
           `At $P$, the left-hand side is $${middle+dx}$. Take its absolute difference from $${middle}$ and divide by the normal length to obtain $${fmt.frac(delta,3)}$.`),
-        P("Why is the distance from $P$ to $Q$ larger than the perpendicular distance?",1,ans.choice(rng,
-          O("normal","The segment from P to Q is not parallel to the normal of the middle plane."),
+        P("Why is the distance from $P$ to $Q$ greater than the distance found in part (c)?",1,ans.choice(rng,
+          O("normal","The line segment from P to Q is not parallel to the normal of the middle plane."),
           [O("same","The distances are equal because P and Q have the same y- and z-coordinates.","Keeping two coordinates fixed gives motion along the x-axis, not the plane's normal."),
            O("zero","Every point between the planes is already on the middle plane.","Only points where the left-hand side equals the middle constant lie on the middle plane."),
            O("different","The middle plane has a different normal from the two original planes.","The three plane equations have the same coefficients on their left-hand sides.")]),
-          "The shortest route to a plane is along its normal. The direction from P to Q only changes the x-coordinate.")
+          "The shortest distance from a point to a plane is along the normal. From P to Q, only the x-coordinate changes.")
       ]};
     }
   });

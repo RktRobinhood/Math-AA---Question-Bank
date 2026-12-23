@@ -7,7 +7,7 @@
     "topic": 4,
     "source": "extension",
     "kind": "skill",
-    "name": "How does the wording of a report change the odds?",
+    "name": "Conditional probability from binomial results, two boxes",
     "syllabus": ["4.8", "4.11"],
     "skills": ["SL4.8.exact-probability", "SL4.8.cumulative-probability", "SL4.11.conditional-formula", "SL4.11.reverse-conditional"],
     "unknowns": [{

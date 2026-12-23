@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Scoreboard: regression after converting axes",
+      "name": "Regression line after a change of units, game scores",
       "syllabus": [
         "4.4",
         "2.1"

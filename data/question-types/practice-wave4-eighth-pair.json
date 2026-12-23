@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Which method is credited with the first success?",
+      "name": "Probability of the first success, two card decks",
       "syllabus": [
         "4.6",
         "1.3",
@@ -49,7 +49,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "When a stationary point leaves before or after the maximum switches",
+      "name": "Greatest value of a quartic with a parameter",
       "syllabus": [
         "5.6"
       ],

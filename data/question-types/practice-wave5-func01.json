@@ -10,7 +10,7 @@
       "topic": 2,
       "source": "extension",
       "kind": "skill",
-      "name": "What do two recorded peaks tell you?",
+      "name": "Possible periods of a sinusoidal model from two maxima",
       "syllabus": [
         "2.4",
         "2.5"

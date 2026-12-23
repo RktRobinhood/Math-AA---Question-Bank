@@ -29,7 +29,7 @@ function verify(q,test){
  else {
    const [A,B]=m, fA=finish(A),fB=finish(B);
    test.require(Math.abs(fA-fB)<1e-12,"Both fixed plans clear equally often");
-   const fraction=q.stem.split("the fraction who visited C is ")[1];
+   const fraction=q.stem.split("the probability that the player visited C is ")[1];
    test.require(!!fraction,"Conditional probability is supplied to the learner");
    const p=(read(fraction)*fA-checkpoint(B))/(checkpoint(A)-checkpoint(B));
    const mixed=A.map((row,i)=>row.map((x,j)=>p*x+(1-p)*B[i][j]));

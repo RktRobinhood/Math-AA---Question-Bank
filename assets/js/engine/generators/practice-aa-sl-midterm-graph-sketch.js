@@ -7,7 +7,7 @@
   const pts=(x,y)=>M(fmt.point(x,y));
   const frac=(a,b)=>fmt.frac(a,b);
   const formR=(a,h,k)=>fmt.num(k)+(a<0?"-":"+")+"\\dfrac{"+Math.abs(a)+"}{"+right(h)+"}";
-  const formE=(c,d,b,k)=>fmt.num(k)+(c<0?"-":"+")+(Math.abs(c)===d?"":frac(Math.abs(c),d))+(b<1?"\\left(\\dfrac{1}{"+Math.round(1/b)+"}\\right)":b)+"^x";
+  const formE=(c,d,b,k)=>fmt.num(k)+(c<0?"-":"+")+(Math.abs(c)===d?"":frac(Math.abs(c),d))+(b<1?"\\left(\\dfrac{1}{"+Math.round(1/b)+"}\\right)":(Math.abs(c)===d?"":"\\times ")+b)+"^x";
   const RX=[["read-reciprocal-asymptotes",1,"graph"],["sketch-a-shifted-reciprocal",2,"equation"],["read-a-signed-reciprocal",3,"graph"],["sketch-from-a-rational-quotient",4,"equation"],["translate-and-sketch-a-reciprocal",5,"graph"]];
   const EX=[["read-an-exponential-asymptote",1,"graph"],["sketch-an-exponential-from-two-points",2,"equation"],["find-the-exponential-base",3,"graph"],["sketch-a-reflected-or-decaying-exponential",4,"equation"],["recover-a-hidden-exponential-asymptote",5,"graph"]];
   for(const [unknown,level,representation] of RX)register({
@@ -21,42 +21,42 @@
       const model={type:"rational",num:[a-k*h,k],den:[-h,1]};
       const graph={x:[h-5,h+5],y:[k-Math.abs(a)/2-2,k+Math.abs(a)/2+2],xLabel:"x",yLabel:"y",xStep:1,yStep:1,compact:true,functions:[{fn:model}],asymptotes:[{x:h},{y:k}],points:[{x,y,label:"P"}],
         alt:"Reciprocal curve with vertical asymptote x = "+h+", horizontal asymptote y = "+k+", and a marked point P at ("+x+", "+y+")."};
-      const guided="The graph shows a reciprocal curve. The dashed lines are its asymptotes. The marked point can be read exactly.";
-      const V=P("Find the value of "+M("h")+" in the vertical asymptote "+M("x=h")+".",1,ans.int(h),"Read the dashed vertical line at "+M("x="+h)+".");
-      const W=P("Find the value of "+M("k")+" in the horizontal asymptote "+M("y=k")+".",1,ans.int(k),"Read the dashed horizontal line at "+M("y="+k)+".");
-      const A=P("Find "+M("a")+".",2,ans.int(a),"Read point P and use "+M("a=(x-h)(y-k)")+".",M("a="+fmt.paren(x-h)+fmt.paren(y-k)+"="+a)+".");
-      const sketch=(q,j,PX,PY,marks)=>P("Sketch both branches on paper. Label both asymptotes and mark a point on each branch.",marks,
+      const guided="The graph of a reciprocal function $f$ is shown. The dashed lines are its asymptotes. The coordinates of the marked point $P$ are integers.";
+      const V=P("The equation of the vertical asymptote is "+M("x=h")+". Write down the value of "+M("h")+".",1,ans.int(h),"Read the dashed vertical line at "+M("x="+h)+".");
+      const W=P("The equation of the horizontal asymptote is "+M("y=k")+". Write down the value of "+M("k")+".",1,ans.int(k),"Read the dashed horizontal line at "+M("y="+k)+".");
+      const A=P("Find the value of "+M("a")+".",2,ans.int(a),"Read point P and use "+M("a=(x-h)(y-k)")+".",M("a="+fmt.paren(x-h)+fmt.paren(y-k)+"="+a)+".");
+      const sketch=(q,j,PX,PY,marks)=>P("On paper, sketch the graph of "+M(level===5?"y=g(x)":"y=f(x)")+". Label both asymptotes and mark one point on each branch.",marks,
         ans.self("Asymptotes "+M("x="+q)+" and "+M("y="+j)+". Mark "+pts(PX,PY)+" and "+pts(2*q-PX,2*j-PY)+". On the right of the vertical asymptote the curve is "+(a>0?"above":"below")+" the horizontal asymptote; on the left it is "+(a>0?"below":"above")+"."),
         "Draw each branch approaching both its asymptotes. Do not join the branches across the vertical asymptote.");
       let stem=guided,parts;
       if(level===1)parts=[V,W];
       if(level===2){
-        stem="The function is "+M("f(x)="+formR(a,h,k))+".";
+        stem="Consider the function "+M("f(x)="+formR(a,h,k))+".";
         parts=[P("Find "+M("f("+fmt.num(x)+")")+".",1,ans.int(y),"Substitute into the formula."),
           sketch(h,k,x,y,2)];
       }
       if(level===3){
-        stem+=" Its equation has form "+M("f(x)=k+\\dfrac{a}{x-h}")+".";
-        parts=[V,W,A,P("Find the exact "+M("x")+"-intercept.",2,ans.frac(h*k-a,k),
+        stem+=" The function has the form "+M("f(x)=k+\\dfrac{a}{x-h}")+".";
+        parts=[V,W,A,P("Find the exact "+M("x")+"-intercept of the graph.",2,ans.frac(h*k-a,k),
           "Using the coefficients you found, set the function equal to zero and solve for "+M("x")+".",M("x="+frac(h*k-a,k))+".")];
       }
       if(level===4){
-        stem="The function is "+M("f(x)=\\dfrac{"+fmt.lin(k,a-k*h)+"}{"+right(h)+"}")+".";
+        stem="Consider the function "+M("f(x)=\\dfrac{"+fmt.lin(k,a-k*h)+"}{"+right(h)+"}")+".";
         parts=[
-          P("Give the "+M("x")+" value of its vertical asymptote.",1,ans.int(h),"Set the denominator to zero; the numerator is nonzero there."),
-          P("Give the "+M("y")+" value of its horizontal asymptote.",2,ans.int(k),
+          P("The equation of the vertical asymptote is "+M("x=p")+". Find the value of "+M("p")+".",1,ans.int(h),"Set the denominator to zero; the numerator is nonzero there."),
+          P("The equation of the horizontal asymptote is "+M("y=q")+". Find the value of "+M("q")+".",2,ans.int(k),
             "Rewrite the quotient as "+M(formR(a,h,k))+". The fraction tends to zero as the magnitude of "+M("x")+" grows."),
           sketch(h,k,x,y,3)];
       }
       if(level===5){
-        stem+=" Define a new function by "+M("g(x)=f("+fmt.lin(1,s)+")"+(d<0?"-":"+")+Math.abs(d))+".";
+        stem+=" The function "+M("g")+" is defined by "+M("g(x)=f("+fmt.lin(1,s)+")"+(d<0?"-":"+")+Math.abs(d))+".";
         parts=[
-          P("Find the "+M("x")+" value of the vertical asymptote of "+M("g")+".",2,ans.int(H),
+          P("The equation of the vertical asymptote of the graph of "+M("g")+" is "+M("x=p")+". Find the value of "+M("p")+".",2,ans.int(H),
             "Read the original vertical asymptote. Shift it by the negative of the amount added inside the function."),
-          P("Find the "+M("y")+" value of the horizontal asymptote of "+M("g")+".",2,ans.int(K),
+          P("The equation of the horizontal asymptote of the graph of "+M("g")+" is "+M("y=q")+". Find the value of "+M("q")+".",2,ans.int(K),
             "Read the original horizontal asymptote, then apply the shift outside the function."),
-          P("Find the exact "+M("x")+"-intercept of "+M("g")+".",2,ans.frac(H*K-a,K),
-            "Recover the numerator from the original point; the two translations do not change it.",
+          P("Find the exact "+M("x")+"-intercept of the graph of "+M("g")+".",2,ans.frac(H*K-a,K),
+            "Use point $P$ to find the numerator $a$. The two translations do not change it.",
             "Set "+M(formR(a,H,K))+" equal to zero and solve."),
           sketch(H,K,x-s,y+d,2)];
       }
@@ -77,40 +77,40 @@
         functions:[{fn:{type:"exp",a:A,b,h:0,k},domain:[-0.55,2.55]}],asymptotes:show?[{y:k}]:[],points:p,
         alt:"Exponential curve with marked points "+p.map(({x,y,label})=>label+" ("+x+", "+y+")").join(", ")+(show?". Horizontal asymptote y = "+k:". The horizontal asymptote is not labelled")+"."};
       const mode=dec=== (A>0)?"decreasing":"increasing";
-      const paper=(marks)=>P("Sketch the curve on paper. Label its horizontal asymptote and mark two exact points.",marks,
+      const paper=(marks)=>P("On paper, sketch the graph of "+M("y=f(x)")+". Label the horizontal asymptote and mark two points with their exact coordinates.",marks,
         ans.self("The horizontal asymptote is "+M("y="+k)+". The curve is "+mode+" and lies "+(A>0?"above":"below")+" the asymptote. It passes through "+pts(0,y0)+" and "+pts(1,y1)+"."),
         "The curve gets closer to the asymptote toward the "+(dec?"right":"left")+". Do not cross it.");
-      const asymptote=P("Find the value of "+M("k")+" in the asymptote "+M("y=k")+".",1,ans.int(k),"The horizontal asymptote is the dashed line.");
-      const factor=P("Find the exact base "+M("b")+".",2,ans.frac(dec?1:g,dec?g:1),
-        "After subtracting the asymptote height, divide the reading at "+M("x=1")+" by the reading at "+M("x=0")+".",
+      const asymptote=P("The equation of the horizontal asymptote is "+M("y=k")+". Write down the value of "+M("k")+".",1,ans.int(k),"The horizontal asymptote is the dashed line.");
+      const factor=P("Find the exact value of "+M("b")+".",2,ans.frac(dec?1:g,dec?g:1),
+        "Subtract "+M("k")+" from the "+M("y")+"-values at "+M("x=0")+" and "+M("x=1")+". Then divide the second result by the first.",
         M("b="+frac(y1-k,y0-k))+".");
-      let parts,stem="The curve is exponential. The marked points have exact coordinates.";
-      if(level===1)parts=[asymptote,P("Read the "+M("y")+"-intercept.",1,ans.int(y0),"Read where the curve meets the vertical axis.")];
+      let parts,stem="The graph of an exponential function $f$ is shown. The coordinates of the marked points are integers.";
+      if(level===1)parts=[asymptote,P("Write down the "+M("y")+"-intercept.",1,ans.int(y0),"Read where the curve meets the vertical axis.")];
       if(level===2){
-        stem="The function is "+M("f(x)="+formE(A,1,b,k))+".";
-        parts=[P("Give the "+M("y")+" value of the horizontal asymptote.",1,ans.int(k),"The exponential term tends to zero at one end of the graph."),paper(2)];
+        stem="Consider the function "+M("f(x)="+formE(A,1,b,k))+".";
+        parts=[P("The equation of the horizontal asymptote is "+M("y=q")+". Write down the value of "+M("q")+".",1,ans.int(k),"The exponential term tends to zero at one end of the graph."),paper(2)];
       }
       if(level===3){
-        stem+=" Its equation has the form "+M("f(x)=k+Ab^x")+" with "+M("b>0")+".";
-        parts=[asymptote,P("Find "+M("A")+".",2,ans.int(A),"At "+M("x=0")+", the power is one. Subtract the horizontal asymptote height from the plotted intercept."),factor];
+        stem+=" The function has the form "+M("f(x)=k+Ab^x")+" with "+M("b>0")+".";
+        parts=[asymptote,P("Find the value of "+M("A")+".",2,ans.int(A),"At "+M("x=0")+", the power is one. Subtract $k$ from the $y$-intercept."),factor];
       }
       if(level===4){
         const e=r.int(1,2),j=dec?g**e:1/g**e,num=j>=1?A*j:A,den=j>=1?1:g**e;
-        stem="The function is "+M("f(x)="+formE(A,1,b,k))+".";
+        stem="Consider the function "+M("f(x)="+formE(A,1,b,k))+".";
         parts=[P("Find the exact value of "+M("f("+fmt.num(-e)+")")+".",2,ans.frac(k*den+num,den),"Substitute the input. A negative power is the reciprocal of the positive power."),
-          P("Give the "+M("y")+" value of the horizontal asymptote.",1,ans.int(k),"Use the constant offset from the exponential term."),
+          P("The equation of the horizontal asymptote is "+M("y=q")+". Write down the value of "+M("q")+".",1,ans.int(k),"The exponential term tends to zero at one end of the graph, so only the constant term is left."),
           paper(3)];
         return {stem,parts,params:{g,dec,b,k,c,A,y0,y1,y2,e}};
       }
       if(level===5){
-        stem+=" The horizontal asymptote is not given. The equation has the form "+M("f(x)=k+Ab^x")+" with "+M("b>0")+" and "+M("b\\ne 1")+".";
+        stem+=" The horizontal asymptote is not shown. The function has the form "+M("f(x)=k+Ab^x")+" with "+M("b>0")+" and "+M("b\\ne 1")+".";
         parts=[
           P("Find the exact value of "+M("b")+".",3,ans.frac(dec?1:g,dec?g:1),
-            "Subtract successive readings. The constant offset cancels, and the increment from the second reading to the third is the first increment multiplied by the base.",
+            "Subtract consecutive $y$-values. The constant $k$ cancels, and the difference between the last two values is $b$ times the difference between the first two.",
             M("b="+frac(y2-y1,y1-y0))+"."),
-          P("Find "+M("A")+".",2,ans.int(A),"Subtract the first two equations to get "+M("f(1)-f(0)=A(b-1)")+"."),
-          P("Find the "+M("y")+" value of the horizontal asymptote.",1,ans.int(k),"Since "+M("f(0)=k+A")+", subtract the coefficient from the first reading."),
-          P("Find the exact value of "+M("f(-1)")+".",2,ans.frac(dec?k+A*g:k*g+A,dec?1:g),"Use your fitted equation with a reciprocal of the base.")];
+          P("Find the value of "+M("A")+".",2,ans.int(A),"Subtract the first two equations to get "+M("f(1)-f(0)=A(b-1)")+"."),
+          P("The equation of the horizontal asymptote is "+M("y=k")+". Find the value of "+M("k")+".",1,ans.int(k),"Since "+M("f(0)=k+A")+", subtract "+M("A")+" from "+M("f(0)")+"."),
+          P("Find the exact value of "+M("f(-1)")+".",2,ans.frac(dec?k+A*g:k*g+A,dec?1:g),"Substitute $x=-1$ into your equation. The power is the reciprocal of $b$.")];
       }
       return {stem,parts,graph:representation==="graph"?graph:undefined,params:{g,dec,b,k,c,A,y0,y1,y2}};
     }

@@ -350,13 +350,13 @@
           P(`Find the exact entry in row $${i + 1}$ and column $2$ of $${x}$.`, 1, ans.frac(Xn[i][1], D), [
             `Keeping the same order gives $${x}=${ratioMat(Xn)}$. The requested entry is $${frac(Xn[i][1], D)}$.`,
           ]),
-          P(`Verify your result there: find the entry in ${pos} of $${x}${a}$.`, 1, ans.int(C[i][j]), [
+          P(`To check your answers, use your row of $${x}$ to find the entry in ${pos} of $${x}${a}$.`, 1, ans.int(C[i][j]), [
             `Multiply the row of your result by the column of $${a}$: ${rowTimesCol(Xn)}.`,
             `This gives $${C[i][j]}$, which matches the corresponding entry of $${b}$.`,
           ]),
-          P(`A student instead uses $${y}=${left}$. Find the exact entry in ${pos} of $${y}${a}$.`, 2, ans.frac(YnA[i][j], D), [
-            `The reverse order gives $${y}=${ratioMat(Yn)}$. Multiply back in the order of the original equation: ${rowTimesCol(Yn)}.`,
-            `This gives $${frac(YnA[i][j], D)}$, not $${C[i][j]}$. This single mismatch rules out $${y}$ as a solution.`,
+          P(`A student calculates $${y}=${left}$ instead of $${x}$. Find the exact entry in ${pos} of $${y}${a}$.`, 2, ans.frac(YnA[i][j], D), [
+            `The reverse order gives $${y}=${ratioMat(Yn)}$. Then multiply by $${a}$ on the right: ${rowTimesCol(Yn)}.`,
+            `This gives $${frac(YnA[i][j], D)}$, not $${C[i][j]}$. Therefore $${y}$ is not a solution of the original equation.`,
           ]),
         ],
       };
@@ -374,35 +374,35 @@
       const standard=[next,current], reversed=[current,next], mistaken=[bad,previous];
       const shown=(u,v)=>`$${col(...u)}$ and $${col(...v)}$, respectively`;
       const pairOptions=[
-        {text:shown(standard,standard),value:[standard,standard],why:"The state orders differ, so the two outputs cannot use the same order."},
-        {text:shown(reversed,reversed),value:[reversed,reversed],why:"The original register stores the new current value first."},
-        {text:shown(standard,mistaken),value:[standard,mistaken],why:"The reversed register requires a different update matrix."},
+        {text:shown(standard,standard),value:[standard,standard],why:"The two vectors have their entries in different orders."},
+        {text:shown(reversed,reversed),value:[reversed,reversed],why:"In the first vector, the new value of C is the first entry."},
+        {text:shown(standard,mistaken),value:[standard,mistaken],why:"The second vector must be multiplied by N, not by M."},
       ];
       const audit=(v,why)=>({text:`$${col(...v)}$`,value:v,why});
       return{
         params:{a,b,previous,current},
-        stem:`A device stores a current value $C$ and a previous value $P$. The rule gives the next value $${expr([[a,"C"],[b,"P"]])}$, and the old current value then becomes the previous value. The original register stores the column ${m(col("C","P"))}; a second register stores ${m(col("P","C"))}. The rule itself does not change.`,
+        stem:`In a sequence of numbers, $C$ is the current term and $P$ is the previous term. The next term is $${expr([[a,"C"],[b,"P"]])}$. In each step, the next term becomes the new value of $C$, and the old value of $C$ becomes the new value of $P$. The two values can be written as the vector ${m(col("C","P"))} or as the vector ${m(col("P","C"))}.`,
         parts:[
-          P("Write the update matrix $M$ which acts on the original register. Which matrix is it?",2,ans.pick({text:`$${mat(M)}$`,value:"M"},[{text:`$${mat([[a,1],[b,0]])}$`,value:"transposed",why:"The rows, not the columns, produce the new entries."},{text:`$${mat([[a,b],[0,1]])}$`,value:"keeps-previous",why:"The new previous value is the old current value."},{text:`$${mat([[1,0],[a,b]])}$`,value:"rows-swapped",why:"The new current value belongs in the first position."}]),[
-            `The top row $(${a},${b})$ gives the new current value. The bottom row $(1,0)$ copies the old current value into the new previous position.`,
+          P(`In each step, the vector ${m(col("C","P"))} is multiplied by a matrix $M$ to give the new vector. Which matrix is $M$?`,2,ans.pick({text:`$${mat(M)}$`,value:"M"},[{text:`$${mat([[a,1],[b,0]])}$`,value:"transposed",why:"The rows, not the columns, produce the new entries."},{text:`$${mat([[a,b],[0,1]])}$`,value:"keeps-previous",why:"The new value of P is the old value of C."},{text:`$${mat([[1,0],[a,b]])}$`,value:"rows-swapped",why:"The new value of C must be the first entry."}]),[
+            `The top row $(${a},${b})$ gives the new value of $C$. The bottom row $(1,0)$ makes the new value of $P$ equal to the old value of $C$.`,
             `Therefore $M=${mat(M)}$.`,
           ]),
-          P("Write the update matrix $N$ which acts on the reversed register. Which matrix is it?",2,ans.pick({text:`$${mat(N)}$`,value:"N"},[{text:`$${mat([[0,1],[a,b]])}$`,value:"rule-order",why:"The first entry of this register is the previous value."},{text:`$${mat([[b,a],[0,1]])}$`,value:"rows-swapped",why:"The new previous value belongs in the first position."},{text:`$${mat([[1,0],[b,a]])}$`,value:"keeps-previous",why:"The new previous value is the old current value."}]),[
-            `The first output of the reversed register is the old current value, so the top row is $(0,1)$.`,
-            `With $P$ entered first and $C$ second, the new current value is $${expr([[b,"P"],[a,"C"]])}$. The bottom row is $(${b},${a})$, giving $N=${mat(N)}$.`,
+          P(`In each step, the vector ${m(col("P","C"))} is multiplied by a matrix $N$ to give the new vector. Which matrix is $N$?`,2,ans.pick({text:`$${mat(N)}$`,value:"N"},[{text:`$${mat([[0,1],[a,b]])}$`,value:"rule-order",why:"The first entry of this vector is P."},{text:`$${mat([[b,a],[0,1]])}$`,value:"rows-swapped",why:"The new value of P must be the first entry."},{text:`$${mat([[1,0],[b,a]])}$`,value:"keeps-previous",why:"The new value of P is the old value of C."}]),[
+            `The first entry of the new vector is the old value of $C$, so the top row is $(0,1)$.`,
+            `The new value of $C$ is $${expr([[b,"P"],[a,"C"]])}$, with $P$ first. The bottom row is $(${b},${a})$, giving $N=${mat(N)}$.`,
           ]),
-          P(`Initially $C=${current}$ and $P=${previous}$. What are the updated original and reversed registers, in that order?`,1,ans.choice(rng,{text:shown(standard,reversed),value:[standard,reversed]},pairOptions,4),[
-            `Apply each matrix to its own input ordering: $M${X}=${col(...standard)}$, and $N${Y}=${col(...reversed)}$.`,
+          P(`Initially $C=${current}$ and $P=${previous}$. After one step, what are the vectors ${m(col("C","P"))} and ${m(col("P","C"))}, respectively?`,1,ans.choice(rng,{text:shown(standard,reversed),value:[standard,reversed]},pairOptions,4),[
+            `Multiply each vector by its own matrix: $M${X}=${col(...standard)}$, and $N${Y}=${col(...reversed)}$.`,
             "The results contain the same two numbers in opposite positions.",
           ]),
-          P("A report used the original matrix on the reversed input without changing the order. Which column would the faulty calculation print?",2,
+          P(`By mistake, a student multiplies the initial vector ${m(col("P","C"))} by $M$. Which vector does the student obtain?`,2,
             ans.choice(rng,audit(mistaken),[
-              audit(reversed,"This is the correct update for the reversed register, not the result of the error."),
-              audit(standard,"This is the correct result for the original input order."),
-              audit([previous,bad],"This swaps the entries after multiplying. The report printed the matrix output without reordering it."),
+              audit(reversed,"This is the correct new vector, not the result of the mistake."),
+              audit(standard,"This is the result of multiplying the other vector by M."),
+              audit([previous,bad],"The entries are in the wrong order. Multiply the first row of M by the vector to find the first entry."),
             ],4),[
-              `The faulty multiplication is $M${Y}=${col(...mistaken)}$.`,
-              `Its second entry copies the old previous value $${previous}$ instead of recording the correct new current value $${next}$ in the second position. The update matrix depends on how the state is ordered.`,
+              `The student's calculation is $M${Y}=${col(...mistaken)}$.`,
+              `The correct new vector is $${col(...reversed)}$. The matrix must match the order of the entries in the vector.`,
             ]),
         ],
       };
@@ -1198,23 +1198,23 @@
       const cycleRight=y===d?[d,e,f]:y===f?[f,e,d]:[e,d,f];
       const cycle=[c,notX,x,...cycleRight,c].map(v=>VN[v]).join("-");
       const initial=[
-        {text:"Eulerian circuit, but no Hamiltonian cycle",value:"euler-only",why:"Check whether any stations have odd degree."},
-        {text:"Open Eulerian trail, but no Hamiltonian cycle",value:"trail-only",why:"An open Eulerian trail needs exactly two odd-degree vertices."},
-        {text:"Both an Eulerian circuit and a Hamiltonian cycle",value:"both",why:"A cycle visiting every vertex cannot pass through the shared station twice."},
-        {text:"Hamiltonian cycle, but no Eulerian trail or circuit",value:"ham-only",why:"Check the number of odd-degree stations and what happens if the shared station is removed."}
+        {text:"It has an Eulerian circuit but no Hamiltonian cycle.",value:"euler-only",why:"Check whether any stations have odd degree."},
+        {text:"It has an Eulerian trail but no Eulerian circuit and no Hamiltonian cycle.",value:"trail-only",why:"An Eulerian trail that is not a circuit needs exactly two vertices of odd degree."},
+        {text:"It has an Eulerian circuit and a Hamiltonian cycle.",value:"both",why:"Look at the station that joins the two parts of the network. A Hamiltonian cycle cannot pass through it twice."},
+        {text:"It has a Hamiltonian cycle but no Eulerian trail or circuit.",value:"ham-only",why:"Check the number of stations of odd degree, and what happens if the station that joins the two parts is removed."}
       ], key=circuit?"euler-only":"trail-only";
-      return { params:{chosen,edges,shape}, graph:netFig({pos},edges), stem:`The diagram shows six stations in a connected network. A planner proposes adding a single direct edge from ${vx(x)} to ${vx(y)}.`, parts:[
+      return { params:{chosen,edges,shape}, graph:netFig({pos},edges), stem:`The diagram shows a connected network of six stations. It is planned to add one edge that joins ${vx(x)} and ${vx(y)}.`, parts:[
         P("Which statement is true of the network before the new edge is added?",2,ans.choice(rng,initial.find(o=>o.value===key),initial.filter(o=>o.value!==key),4),[
-          circuit?"All degrees are even, so there is an Eulerian circuit.":`Only ${fmt.list(oldOdd.map(vx))} have odd degree, so there is an open Eulerian trail but no Eulerian circuit.`,
+          circuit?"All degrees are even, so there is an Eulerian circuit.":`Only ${fmt.list(oldOdd.map(vx))} have odd degree, so there is an Eulerian trail but no Eulerian circuit.`,
           `Removing ${vx(c)} leaves two disconnected groups, so a cycle through all stations would have to revisit that station before returning to its start.`]),
-        P("After the proposed edge is added, how many vertices have odd degree?",1,ans.int(newOdd.length),[
+        P("Find the number of vertices of odd degree after the new edge is added.",1,ans.int(newOdd.length),[
           `Only the endpoints change degree: ${vx(x)} goes from $${before[x]}$ to $${after[x]}$, and ${vx(y)} goes from $${before[y]}$ to $${after[y]}$.`,
           `The odd-degree stations are ${fmt.list(newOdd.map(vx))}, giving $${newOdd.length}$ in total.`]),
-        P("Does adding that edge give a Hamiltonian cycle?",2,ans.choice(rng,{text:good?"Yes: a cycle can use the new edge to visit both groups":"No: a station would still have to be skipped or repeated",value:good?"yes":"no"},[
-          {text:good?"No: the route must still repeat the common station":"Yes: any edge joining the two groups is enough",value:good?"no":"yes",why:good?"Try tracing a cycle using the new edge.":"The right-hand group is a path. Entering it in the middle prevents the route from visiting both ends."},
-          {text:"It depends on which station the cycle starts at",value:"start",why:"Changing where you start a cycle does not make one exist."}
+        P("Does the network have a Hamiltonian cycle after the new edge is added?",2,ans.choice(rng,{text:good?"Yes, a cycle can use the new edge to go between the two parts of the network.":"No, a station would still have to be left out or visited twice.",value:good?"yes":"no"},[
+          {text:good?"No, the station that joins the two parts must still be visited twice.":"Yes, any edge that joins the two parts of the network is enough.",value:good?"no":"yes",why:good?"Try tracing a cycle using the new edge.":"The new edge goes to the middle of a path. From there, the route cannot visit both ends of the path."},
+          {text:"It depends on the station at which the cycle starts.",value:"start",why:"Changing where you start a cycle does not make one exist."}
         ]),[good?`For example, the cycle ${cycle} visits every station once before returning to its start.`:`With ${vx(c)} removed, the right-hand path has ends ${vx(d)} and ${vx(f)}. Entering at ${vx(e)} leaves no way to visit both ends without repeating a station.`]),
-        P("Starting from the original network, how many different single edges could be added to create a Hamiltonian cycle?",2,ans.int(2*right.length),[
+        P("Consider the original network again. Find the number of different edges that could be added, one at a time, to give a network with a Hamiltonian cycle.",2,ans.int(2*right.length),[
           `An edge must connect the two different groups left when ${vx(c)} is removed. Either ${vx(a)} or ${vx(b)} works on the left.`,
           shape==="outer-chord"?`The right-hand triangle has a path from any of its three stations through the other two to an exit at ${vx(d)} or ${vx(f)}.`:`The right-hand group is a path, so only its ends ${vx(d)} and ${vx(f)} work.`,
           `There are $2 \\times ${right.length}=${2*right.length}$ possible edges.`])

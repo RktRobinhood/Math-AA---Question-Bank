@@ -36,7 +36,7 @@
      alt:"Six-station weighted network. "+edges.map(e=>edgeName(e)+": "+e[2]+" minutes").join("; "),
      shapes:[...edges.map(([a,b,w])=>({type:"line",from:pos[a],to:pos[b],label:String(w)})),...pos.map((at,i)=>({type:"point",at,label:names[i]}))]
     },
-    stem:"A crew checks every road of the network at least once, starting and finishing at station A. The diagram shows travel times in minutes. A proposal adds a compulsory two-way road from A to C taking $"+length+"$ minutes. All other roads and times stay the same.",
+    stem:"A crew must check every road in a network at least once, starting and finishing at station A. The diagram shows the travel times in minutes. A new two-way road from A to C, with a travel time of $"+length+"$ minutes, is planned. The crew must also check this road when it opens. All other roads and times stay the same.",
     parts:[
      P("Before the new road opens, find the least possible time, in minutes, for the crew to complete the route.",3,ans.int(oldTotal),
       "The sum of all the original edge weights is $"+sum(edges)+"$.",
@@ -45,7 +45,7 @@
      P("Which stations have odd degree after the new road opens?",1,ans.choice(rng,{text:newOdd,value:"CD"},[
       {text:oldOdd,value:"AD",why:"The new road changes parity at A and C."},{text:"A and C",value:"AC",why:"A becomes even; D stays odd."},{text:"B and D",value:"BD",why:"B is unchanged and remains even."}]),
       "Adding the road changes parity at its endpoints, A and C, but not at D. A becomes even, C becomes odd, and D stays odd."),
-     P("After the road opens, find the new least possible time, in minutes, for the complete route.",3,ans.int(newTotal),
+     P("After the new road opens, find the least possible time, in minutes, for the crew to complete the route.",3,ans.int(newTotal),
       "The crew must cover the new road at least once. The sum of the updated edge weights is $"+sum(edges)+"+"+length+"="+sum(afterEdges)+"$.",
       "Now repeat a shortest path between C and D: "+after.path+", taking $"+after.len+"$ minutes.",
       "The new minimum is $"+sum(afterEdges)+"+"+after.len+"="+newTotal+"$. It is "+(shorter?"lower":"higher")+" than the original minimum of $"+oldTotal+"$.")

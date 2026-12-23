@@ -4,7 +4,7 @@
   "types": [
     {
       "id": "t3-scale-endpoint-cable",
-      "name": "Recover a cable endpoint from its midpoint",
+      "name": "Endpoint and length of a segment from its midpoint",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -35,7 +35,7 @@
     },
     {
       "id": "t3-scale-hollow-basin",
-      "name": "Infer the thickness of a hemispherical basin",
+      "name": "Volume and thickness of a hollow hemisphere",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -65,7 +65,7 @@
     },
     {
       "id": "t3-scale-slant-floor",
-      "name": "Separate a sloping strut from its floor projection",
+      "name": "Angle and horizontal length of a sloping strut",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -94,7 +94,7 @@
     },
     {
       "id": "t3-scale-ssa-perimeter",
-      "name": "Choose the shorter of two possible SSA routes",
+      "name": "Ambiguous case of the sine rule, shorter perimeter",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -126,7 +126,7 @@
     },
     {
       "id": "t3-scale-reverse-bearing",
-      "name": "Compute the return bearing after two compass legs",
+      "name": "Distance and bearing back to the starting point",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -158,7 +158,7 @@
     },
     {
       "id": "t3-scale-opposite-observers",
-      "name": "Locate a mast between two observers",
+      "name": "Height of a mast from two angles of elevation",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -190,7 +190,7 @@
     },
     {
       "id": "t3-scale-sector-reverse",
-      "name": "Recover a sector radius and angle from area and arc",
+      "name": "Radius and angle of a sector from its arc and area",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -221,7 +221,7 @@
     },
     {
       "id": "t3-scale-wheel-signed-travel",
-      "name": "Separate net wheel rotation from total rim travel",
+      "name": "Net rotation and total distance of a turning wheel",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -252,7 +252,7 @@
     },
     {
       "id": "t3-scale-double-angle-sign",
-      "name": "Fix quadrant signs before doubling an angle",
+      "name": "Double-angle values for an angle in a given quadrant",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -283,7 +283,7 @@
     },
     {
       "id": "t3-scale-retained-zero",
-      "name": "Keep endpoints and the zero branch when solving",
+      "name": "Double-angle equation in an interval with endpoints",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -315,7 +315,7 @@
     },
     {
       "id": "t3-scale-opposed-temperature",
-      "name": "Use half-period offsets to combine models",
+      "name": "Mean of two trigonometric models, room temperatures",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -347,7 +347,7 @@
     },
     {
       "id": "t3-scale-inverse-principal-branch",
-      "name": "Reduce an angle to each principal inverse-trig branch",
+      "name": "Principal values of arcsin(sin θ) and arccos(cos θ)",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -378,7 +378,7 @@
     },
     {
       "id": "t3-scale-compound-rotation",
-      "name": "Resolve the difference between unequal angle rotations",
+      "name": "Sine and cosine of a difference of angles in different quadrants",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -409,7 +409,7 @@
     },
     {
       "id": "t3-scale-external-vector-division",
-      "name": "Divide a directed segment externally",
+      "name": "Point dividing a line segment externally",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -440,7 +440,7 @@
     },
     {
       "id": "t3-scale-dot-from-resultant",
-      "name": "Infer a dot product from resultant length",
+      "name": "Scalar product from the magnitude of a sum of vectors",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -471,7 +471,7 @@
     },
     {
       "id": "t3-scale-nearest-space-line",
-      "name": "Project a point onto a line then compute separation",
+      "name": "Shortest distance from a point to a line in space",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -503,7 +503,7 @@
     },
     {
       "id": "t3-scale-skew-separation",
-      "name": "Prove the shortest distance between two skew lines",
+      "name": "Shortest distance between two skew lines",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -536,7 +536,7 @@
     },
     {
       "id": "t3-scale-slant-projection-area",
-      "name": "Compare a slanted triangle with its projected area",
+      "name": "Area of a triangle in space and its projection",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -566,7 +566,7 @@
     },
     {
       "id": "t3-scale-line-plane-coefficient",
-      "name": "Find a missing line coefficient from a known plane crossing",
+      "name": "Unknown direction component of a line meeting a plane",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -598,7 +598,7 @@
     },
     {
       "id": "t3-scale-sector-cone-liner",
-      "name": "Find the opening and volume of a folded sector",
+      "name": "Radius and volume of a cone made from a sector",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -640,7 +640,7 @@
     },
     {
       "id": "t3-scale-reflect-voronoi",
-      "name": "Reflect a missing Voronoi site across a sloping boundary",
+      "name": "Missing site from a Voronoi edge",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -672,7 +672,7 @@
     },
     {
       "id": "t3-scale-voronoi-boundary-tie",
-      "name": "Identify a tie from a Voronoi vertex",
+      "name": "Voronoi vertex of three sites and nearest sites",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -703,7 +703,7 @@
     },
     {
       "id": "t3-scale-composite-matrix-area",
-      "name": "Recover an unknown stretch from a composite map's area",
+      "name": "Unknown matrix entry from an area scale factor",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -734,7 +734,7 @@
     },
     {
       "id": "t3-scale-staggered-crossing",
-      "name": "Distinguish path intersection from collision with staggered starts",
+      "name": "Paths that cross and different arrival times",
       "topic": 3,
       "source": "extension",
       "kind": "skill",

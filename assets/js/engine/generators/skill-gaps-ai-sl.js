@@ -71,7 +71,7 @@
           P(`The model is $${Y} = ${model("k")}$. Find the value of $k$.`, 2, ans.sf(k), `Substitute the given pair of values: $${num(y0)} = ${p > 0 ? `k(${num(x0)})^{${p}}` : `\\dfrac{k}{${p === -1 ? num(x0) : `${num(x0)}^{2}`}}`}$.`, `$k = ${sf(k)}$`),
           P(`Find the value of $${Y}$ when $${X} = ${num(x1)}$.`, 1, ans.sf(y1), `Use the unrounded value of $k$: $${Y} = ${sf(y1)}$.`),
           P(`Find the value of $${X}$, in ${un}, when $${Y} = ${num(y2)}$.`, 2, ans.sf(x2), `Solve $${num(y2)} = ${model(sf(k))}$ for the positive value of $${X}$.`, `$${X} = ${sf(x2)}$`),
-          P(`$${X}$ increases by $${up}\\%$. Find the percentage ${change > 0 ? "increase" : "decrease"} in the ${noun}.`, 2, ans.sf(Math.abs(change)), `$${X}$ is multiplied by $${num(1 + up / 100)}$, so $${Y}$ is multiplied by $${num(1 + up / 100)}^{${p}} = ${sf(1 + change / 100, 4)}$.`, `This is ${change > 0 ? "an increase" : "a decrease"} of $${sf(Math.abs(change))}\\%$.`),
+          P(`The value of $${X}$ increases by $${up}\\%$. Find the percentage ${change > 0 ? "increase" : "decrease"} in the ${noun}.`, 2, ans.sf(Math.abs(change)), `$${X}$ is multiplied by $${num(1 + up / 100)}$, so $${Y}$ is multiplied by $${num(1 + up / 100)}^{${p}} = ${sf(1 + change / 100, 4)}$.`, `This is ${change > 0 ? "an increase" : "a decrease"} of $${sf(Math.abs(change))}\\%$.`),
         ] };
     } });
 

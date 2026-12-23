@@ -28,21 +28,21 @@
         ]};
       // The same request in every case, so its wording does not answer part (d).
       const target=(mode==="reverse"?3:rng.pick([2,3]))*s, bound=right+wb-target;
-      const final=P("Sign B can be moved parallel to the walkway, keeping its height and perpendicular offset the same. Find the greatest along-walkway coordinate of its base for which both signs qualify over a stretch at least "+F(target)+" metres long.",3,ans.int(bound),
-        "At the greatest suitable coordinate the shared stretch ends at "+F(right)+" and begins at "+F(right-target)+". The start of B's qualifying interval is "+F(wb)+" metres before the coordinate of its base. Add that distance to obtain "+F(bound)+". Any move further along makes the overlap too short.");
-      return {params:{a,b,end,da,db,h,angle,mode,target},graph,stem:"A camera can be placed anywhere on a straight walkway. The coordinate $x$ measures metres from the start to the end at "+F(end)+". From $x="+a+"$ on the walkway, go "+F(da)+" metres at right angles to reach the base of sign A. From $x="+b+"$, go "+F(db)+" metres at right angles on the opposite side to reach the base of sign B. Both sign tops are "+theta+" metres vertically above the camera's level. A sign qualifies for the photo if the angle of elevation from the camera to its top, measured above the horizontal, is at least $"+angle+"^\\circ$. A separate shot of each sign may be taken from the same camera position.",
+      const final=P("Sign B is moved parallel to the walkway to the point opposite $x=c$. Its height and its distance from the walkway do not change. Find the greatest value of $c$ for which both signs can be photographed from every point on a section of the walkway at least "+F(target)+" metres long.",3,ans.int(bound),
+        "For the greatest value of $c$, this section goes from $x="+(right-target)+"$ to $x="+right+"$. Sign B can be photographed from $x=c-"+wb+"$ onwards, so $c="+(right-target)+"+"+wb+"="+bound+"$. For any greater value of $c$, the section is too short.");
+      return {params:{a,b,end,da,db,h,angle,mode,target},graph,stem:"A camera can be placed at any point on a straight walkway of length "+F(end)+" metres. The distance from the start of the walkway to the camera is $x$ metres. The base of sign A is "+F(da)+" metres from the walkway, measured at right angles from the point where $x="+a+"$. The base of sign B is on the other side of the walkway, "+F(db)+" metres from it, measured at right angles from the point where $x="+b+"$. The top of each sign is "+theta+" metres above the level of the camera. A sign can be photographed if the angle of elevation of its top from the camera is at least $"+angle+"^\\circ$. The two signs do not have to be in the same photograph.",
         parts:[
-          P("Find the greatest horizontal distance in metres from the camera to a sign base for the sign to qualify.",2,ans.int(h),
+          P("Find the greatest horizontal distance, in metres, from the camera to the base of a sign for which the sign can be photographed.",2,ans.int(h),
             "At the minimum allowed angle, tangent is height divided by horizontal distance. Use the given height and angle to obtain "+F(h)+"."),
-          P("Find the smallest value of $x$ for which sign A qualifies.",3,ans.int(left),
-            "Use the right triangle in the top-down plan with perpendicular leg "+F(da)+" and horizontal distance to the base at most "+F(h)+". The along-walkway displacement from "+F(a)+" is at most "+F(wa)+". The left endpoint is "+F(left)+"."),
-          P("Find the largest value of $x$ for which sign B qualifies.",2,ans.int(bright),
-            "Apply the same ground-distance limit with perpendicular leg "+F(db)+". The along-walkway displacement from "+F(b)+" is at most "+F(wb)+", giving right endpoint "+F(bright)+"."),
-          P("What can you say about the camera positions where both signs qualify?",3,pick(rng,mark,[
-            O("point","There is exactly one camera position."),
-            O("none","There are no camera positions."),
-            O("stretch","There is a stretch of walkway with positive length.")
-          ]),"Sign A qualifies from "+F(left)+" to "+F(right)+" inclusive. Sign B qualifies from "+F(bleft)+" to "+F(bright)+" inclusive. Compare these two intervals within the walkway."),
+          P("Find the smallest value of $x$ for which sign A can be photographed.",3,ans.int(left),
+            "On the plan, use the right-angled triangle with one side "+F(da)+" and hypotenuse "+F(h)+". The distance along the walkway from $x="+a+"$ is at most "+F(wa)+". The smallest value of $x$ is "+F(left)+"."),
+          P("Find the largest value of $x$ for which sign B can be photographed.",2,ans.int(bright),
+            "Use the right-angled triangle with one side "+F(db)+" and hypotenuse "+F(h)+". The distance along the walkway from $x="+b+"$ is at most "+F(wb)+". The largest value of $x$ is "+F(bright)+"."),
+          P("Which statement describes the camera positions from which both signs can be photographed?",3,pick(rng,mark,[
+            O("point","There is exactly one such position."),
+            O("none","There are no such positions."),
+            O("stretch","There are infinitely many such positions.")
+          ]),"Sign A can be photographed from $x="+left+"$ to "+F(right)+" inclusive. Sign B can be photographed from $x="+bleft+"$ to "+F(bright)+" inclusive. Compare these two intervals."),
           final
         ]};
     }

@@ -31,7 +31,7 @@ export const more = {
   "t3-v15-spatial-rail-junction/audit-a-top-view-crossing/graph": () => ({ c: v("zero") }),
   "t1-w2-third-report-check/third-report-check/equation": (q) => {
     // solve the first two for x and z at two values of y, and see what the third equation says
-    const { A, B, off } = q.params, m = /third line reports \$(\d*)x\+(\d*)y\+(\d*)z=(\d+)\$/.exec(q.stem), [p, r, s, d] = m.slice(1).map((x) => (x === "" ? 1 : Number(x)));
+    const { A, B, off } = q.params, m = /and \$(\d*)x\+(\d*)y\+(\d*)z=c\$/.exec(q.stem), [p, r, s, d] = [...m.slice(1), /when \$c=(\d+)\$/.exec(q.parts[1].prompt)[1]].map((x) => (x === "" ? 1 : Number(x)));
     const ok = [0, 1, 5].map((y) => p * (A - y) + r * y + s * (B - y) === d);
     if (ok.every(Boolean) === Boolean(off)) throw new Error("the offset does not match the third equation");
     return { b: v(ok.every(Boolean) ? "many" : ok.some(Boolean) ? "one" : "none") };

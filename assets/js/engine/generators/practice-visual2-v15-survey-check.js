@@ -6,8 +6,8 @@
  const K="t5-v2-survey-check",S=["AI-SL5.8.from-table","AI-SL5.8.interval-width"];
  const C={type:K,home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],syllabus:["5.8"],skills:S,representation:"graph",format:"value",situationKey:"survey-split-cross-check",calculator:false};
  const flags=[..."ABCDE"];
- const intro="The plot shows the width of a planted strip at evenly spaced stakes. The survey estimates area by drawing a straight line between each pair of neighbouring readings.";
- const example=" For example, two widths of three and seven metres measured two metres apart give an area estimate of ten square metres for that section.";
+ const intro="The graph shows the width of a planted strip of land, measured at five equally spaced stakes, A to E. The area of the strip is estimated using the trapezoidal rule.";
+ const example=" For example, widths of "+F(3)+" metres and "+F(7)+" metres measured "+F(2)+" metres apart give an estimated area of "+F(10)+" square metres for that section.";
  const area=(h,w,a=0,b=4)=>h.slice(a,b).reduce((s,z,i)=>s+w*(z+h[a+i+1])/2,0);
  function setup(r){
    const w=r.int(2,12),h=Array.from({length:5},()=>r.int(2,8)*2),delta=r.int(2,4)*2;
@@ -30,55 +30,55 @@
  register({...C,unknown:"read-the-stake-spacing",levels:[1],title:"Survey check: read the spacing between stakes",build({rng:r}){
   const s=setup(r), i=r.int(0,3);
   return {...part(s,{...s,i}),stem:intro+example,parts:[
-    P("Use the plot to find the distance in metres from stake "+flags[i]+" to stake "+flags[i+1]+".",1,ans.int(s.w),"Subtract the positions, not the widths.")
+    P("Find the distance, in metres, from stake "+flags[i]+" to stake "+flags[i+1]+".",1,ans.int(s.w),"Subtract the positions, not the widths.")
   ]};
  }});
  register({...C,unknown:"estimate-one-survey-strip",levels:[2],title:"Survey check: find one trapezoid's area",build({rng:r}){
   const s=setup(r),i=r.int(0,3);
   return {...part(s,{...s,i}),stem:intro+example,parts:[
-    P("Estimate the area in square metres between "+flags[i]+" and "+flags[i+1]+".",3,ans.int(area(s.h,s.w,i,i+1)),
+    P("Estimate the area, in square metres, of the section between stakes "+flags[i]+" and "+flags[i+1]+".",3,ans.int(area(s.h,s.w,i,i+1)),
       "Read the two widths at the marked stakes. Multiply their mean by the distance between the stakes.")
   ]};
  }});
  register({...C,unknown:"compare-half-survey-estimates",levels:[3],title:"Survey check: estimate and compare two halves",build({rng:r}){
   const s=setup(r), left=half(s), right=total(s)-left;
-  return {...part(s),stem:intro+" The first team covers A to C and the second covers C to E.",parts:[
-    P("Find the total area in square metres from A to E.",3,ans.int(total(s)),"Add the four trapezoid areas. The three interior widths appear twice, each endpoint width once."),
-    P("Find the absolute difference in square metres between the two teams' estimates.",2,ans.int(Math.abs(left-right)),"Apply the rule separately to A–C and C–E, then take the nonnegative difference.")
+  return {...part(s),stem:intro+" One team measures the section from A to C and a second team measures the section from C to E.",parts:[
+    P("Estimate the total area, in square metres, from A to E.",3,ans.int(total(s)),"Add the four trapezoid areas. The three interior widths appear twice, each endpoint width once."),
+    P("Find the positive difference, in square metres, between the estimated areas of the two teams' sections.",2,ans.int(Math.abs(left-right)),"Use the trapezoidal rule separately from A to C and from C to E, then subtract the smaller estimate from the larger.")
   ]};
  }});
- register({...C,calculator:true,unknown:"audit-a-corrected-reading",levels:[4],title:"Survey check: reconstruct a corrected endpoint or interior reading",build({rng:r}){
+ register({...C,calculator:true,unknown:"audit-a-corrected-reading",levels:[4],title:"Survey check: find a corrected reading",build({rng:r}){
   const s=setup(r),i=r.int(0,4),fixed=area(upd(s,i),s.w),ratio=fixed/total(s);
-  return {...part(s,{...s,i,fixed}),stem:intro+" All plotted readings are original. After correcting only the width at stake "+flags[i]+", the new estimated area is "+F(fixed)+" square metres.",parts:[
-    P("Find the corrected width at this stake, in metres.",4,ans.int(s.h[i]+s.delta),"Subtract the original area from the new total. Divide this area change by the stake spacing if the reading is interior, or by half the spacing at an endpoint."),
-    P("Find the corrected area as a percentage of the original estimate. Give three significant figures.",2,ans.sf(100*ratio,3),"Divide the corrected estimate by the original estimate, and multiply by one hundred.")
+  return {...part(s,{...s,i,fixed}),stem:intro+" The width at stake "+flags[i]+" was recorded incorrectly. When only this width is corrected, the estimated area from A to E becomes "+F(fixed)+" square metres.",parts:[
+    P("Find the correct width at this stake, in metres.",4,ans.int(s.h[i]+s.delta),"Subtract the original area from the new total. Divide this area change by the stake spacing if the reading is interior, or by half the spacing at an endpoint."),
+    P("Find the new estimated area as a percentage of the original estimate. Give your answer to three significant figures.",2,ans.sf(100*ratio,3),"Divide the new estimate by the original estimate, and multiply by one hundred.")
   ]};
  }});
- register({...C,calculator:true,unknown:"identify-the-unlabelled-correction",levels:[5],title:"Survey check: identify the corrected stake from two reports",build({rng:r}){
+ register({...C,calculator:true,unknown:"identify-the-unlabelled-correction",levels:[5],title:"Survey check: identify the stake with the corrected reading",build({rng:r}){
    const s=setup(r);
    if(r.pick([true,false])){
      const forward=r.pick([true,false]), a=forward?1:0, b=forward?4:3;
      const win=flags[a]+" to "+flags[b];
      const whole=total(s)+s.w*s.delta;
      const choices=["A to E","B to D",win].map((text,value)=>({text,value}));
-     const work="From the plot, first estimate "+win+" with the uncorrected widths. An endpoint change affects one trapezoid; an interior change affects two.";
-     return {...part(s,{...s,mode:"choose-report",a,b,whole}),stem:intro+example+" Exactly one of the recorded widths at B and D must be increased by "+F(s.delta)+" metres. The corrected A to E area estimate is "+F(whole)+" square metres. You may request one corrected area estimate over one of the stretches listed in part (a).",
+     const work="First estimate the area from "+win+" with the uncorrected widths. An endpoint change affects one trapezoid; an interior change affects two.";
+     return {...part(s,{...s,mode:"choose-report",a,b,whole}),stem:intro+example+" One of the widths at stakes B and D is wrong and must be increased by "+F(s.delta)+" metres. The other widths are correct. The corrected estimate of the area from A to E is "+F(whole)+" square metres. The surveyor can ask for one of the corrected area estimates listed in part (a).",
        parts:[
-        P("Which report would identify the stake that needs correcting, regardless of which one it is?",3,ans.choice(r,choices[2],choices.slice(0,2)),
-          "Both suspected stakes are interior in A to E and both are endpoints in B to D. Neither report distinguishes them.",
-          "In "+win+", one suspected stake is interior and the other is an endpoint, so the two corrections have different effects."),
-        P("For the report you identified in part (a), find the corrected estimate if B is the stake that needs correcting. Give your answer in square metres.",3,ans.int(area(upd(s,1),s.w,a,b)),work),
-        P("For the report you identified in part (a), find the corrected estimate if D is the stake that needs correcting. Give your answer in square metres.",3,ans.int(area(upd(s,3),s.w,a,b)),work)
+        P("Which corrected area estimate would show whether B or D is the stake with the wrong width?",3,ans.choice(r,choices[2],choices.slice(0,2)),
+          "Both stakes are interior in the section A to E and both are endpoints of the section B to D. Neither of these estimates shows which stake is wrong.",
+          "In "+win+", one of the two stakes is interior and the other is an endpoint, so the two corrections have different effects."),
+        P("For the section you chose in part (a), find the corrected area estimate, in square metres, if B is the stake with the wrong width.",3,ans.int(area(upd(s,1),s.w,a,b)),work),
+        P("For the section you chose in part (a), find the corrected area estimate, in square metres, if D is the stake with the wrong width.",3,ans.int(area(upd(s,3),s.w,a,b)),work)
        ]};
    }
    const i=r.int(0,4),areaAll=area(upd(s,i),s.w),
      right=r.pick([true,false]), a=right?2:0,b=right?4:2, areaPart=area(upd(s,i),s.w,a,b), old=area(s.h,s.w,a,b);
    const opts=flags.map((text,value)=>({text,value}));
-   return {...part(s,{...s,i,a,b,areaAll,areaPart}),stem:intro+example+" The plot shows the original readings. A technician then increases exactly one width by "+F(s.delta)+" metres, but the corrected stake label is missing. The revised A–E estimate is "+F(areaAll)+" square metres, and the revised "+flags[a]+"–"+flags[b]+" estimate is "+F(areaPart)+" square metres.",parts:[
-    P("Find the increase in the A–E estimate, in square metres.",3,ans.int(areaAll-total(s)),"Find the estimate from the plotted widths and subtract it from the revised total."),
-    P("Find the increase in the "+flags[a]+"–"+flags[b]+" estimate, in square metres.",3,ans.int(areaPart-old),"Use only the two strips in the named section. The middle width appears twice; its two end widths appear once."),
-    P("Which stake's reading was corrected?",3,ans.choice(r,opts[i],opts.filter(x=>x.value!==i)),"The full report distinguishes an endpoint from an interior stake.",
-     "For the shorter report, a change at an outside stake has no effect; one at a section endpoint counts once, and one at its interior stake counts twice. Only stake "+flags[i]+" satisfies both reports.")
+   return {...part(s,{...s,i,a,b,areaAll,areaPart}),stem:intro+example+" The graph shows the original readings. One of these widths is then corrected by increasing it by "+F(s.delta)+" metres. The new estimate of the area from A to E is "+F(areaAll)+" square metres, and the new estimate of the area from "+flags[a]+" to "+flags[b]+" is "+F(areaPart)+" square metres.",parts:[
+    P("Find the increase in the estimated area from A to E, in square metres.",3,ans.int(areaAll-total(s)),"Find the estimate from the widths on the graph and subtract it from the new estimate."),
+    P("Find the increase in the estimated area from "+flags[a]+" to "+flags[b]+", in square metres.",3,ans.int(areaPart-old),"Use only the two strips in the named section. The middle width appears twice; its two end widths appear once."),
+    P("At which stake was the width corrected?",3,ans.choice(r,opts[i],opts.filter(x=>x.value!==i)),"The increase in the estimate from A to E shows whether the stake is an endpoint or an interior stake.",
+     "For the shorter section, a change at a stake outside it has no effect, a change at an endpoint counts once and a change at the interior stake counts twice. Only stake "+flags[i]+" agrees with both increases.")
    ]};
  }});
 })(typeof window==="undefined"?globalThis:window);

@@ -7,7 +7,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Find the share of a positive area in a marked strip",
+      "name": "Percentage of an area within a strip",
       "syllabus": [
         "5.5"
       ],
@@ -43,7 +43,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Separate one nozzle’s contribution to a combined meter reading",
+      "name": "Volume from an integral and a combined total, two nozzles",
       "syllabus": [
         "5.5"
       ],
@@ -78,7 +78,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Split an area using a proportion, then find the height at the cut",
+      "name": "Dividing the area under a parabola in a given ratio",
       "syllabus": [
         "5.5"
       ],
@@ -112,7 +112,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Find the area under two panels with a reversed height profile",
+      "name": "Area under a reflected, stretched and shifted curve",
       "syllabus": [
         "5.5"
       ],
@@ -146,7 +146,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Choose the minimum-cost setting among admissible candidates",
+      "name": "Minimum cost from a table with limits",
       "syllabus": [
         "5.7"
       ],
@@ -179,7 +179,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Use monotonicity to locate a constrained minimum without solving a derivative equation",
+      "name": "Minimum of an increasing function on an interval",
       "syllabus": [
         "5.7"
       ],
@@ -212,7 +212,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Minimise an average cost rather than total cost",
+      "name": "Minimum average cost",
       "syllabus": [
         "5.7"
       ],
@@ -251,7 +251,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Compare the best points in two permitted operating bands",
+      "name": "Maximum of a quadratic on two separate intervals",
       "syllabus": [
         "5.7"
       ],
@@ -290,7 +290,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Recover a calibrated accumulation model and invert it",
+      "name": "Integration by reverse chain rule, sensor reading over time",
       "syllabus": [
         "5.10"
       ],
@@ -326,7 +326,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Use relative rather than absolute gradient to calibrate a model",
+      "name": "Relative rate of change with the product rule",
       "syllabus": [
         "5.6"
       ],

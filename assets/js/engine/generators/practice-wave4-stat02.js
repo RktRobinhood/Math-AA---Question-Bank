@@ -45,31 +45,31 @@
       const fits=deviations.map(x=>sig(x,3)===reported);
       const expected=mode==="rounded-tie"?"both":mode==="neither"?"neither":mode==="only-a"?"a":"b";
       const choice=[
-        O("a","Only file A fits. The mean by itself fits both files.","Compare each rounded standard deviation with the archive."),
-        O("b","Only file B fits. The mean by itself fits both files.","Compare each rounded standard deviation with the archive."),
-        O("both","Both files fit at the archived precision. One extra significant figure for the standard deviation would distinguish them.","The two rounded readings agree even though the unrounded values differ."),
-        O("neither","Neither file fits. The mean by itself still fits both files.","Both rounded standard deviations differ from the archive.")
+        O("a","Only file A, although both files agree with the mean.","Compare each rounded standard deviation with the given value."),
+        O("b","Only file B, although both files agree with the mean.","Compare each rounded standard deviation with the given value."),
+        O("both","Both files. A fourth significant figure would be needed to choose between them.","The two rounded standard deviations are equal, although the unrounded values differ."),
+        O("neither","Neither file, although both files agree with the mean.","Both rounded standard deviations differ from the given value.")
       ];
       return {params:{mode,shift,center,logs,missing,deviations,reported,fits},
-        stem:"Two files are possible records of the same six sensor readings. Each file has one unreadable entry. A calibration shift of "+F(shift)+" was added to every raw reading before archiving the summary. The archived mean is "+F(center+shift)+" and the archived population standard deviation is $"+fmt.sf(reported,3)+"$ to three significant figures.",
+        stem:"The table shows two files, A and B. Each may be the record of the same six sensor readings, and one reading is missing from each file. A constant of "+F(shift)+" was added to each of the six original readings. The new values have mean "+F(center+shift)+" and population standard deviation $"+fmt.sf(reported,3)+"$, correct to three significant figures.",
         table:{head:["Reading","File A","File B"],rows:Array.from({length:6},(_,i)=>[F(i+1),...logs.map((x,j)=>missing[j]===i?"?":F(x[i]))])},
         parts:[
-          P("Find the original mean.",1,ans.int(center),"Subtract the calibration shift from the archived mean. The original mean is "+F(center)+"."),
-          P("Find the total of the six raw readings.",1,ans.int(center*6),"Multiply the original mean by "+F(6)+"."),
-          ...logs.map((x,i)=>P("Find the missing raw reading in file "+(i?"B":"A")+".",1,ans.int(x[missing[i]]),
-            "Subtract the total of the five readable entries from the full total. The missing entry is "+F(x[missing[i]])+".")),
-          ...logs.map((x,i)=>P("Find the population standard deviation of file "+(i?"B":"A")+" to three significant figures.",1,ans.sf(deviations[i]),
-            "Enter all six original readings into a list, then run one-variable statistics. Use the population result, not the sample result. It is $"+fmt.sf(deviations[i],3)+"$.")),
-          P("Why can the standard deviations from the raw lists be compared directly with the archived one?",2,
-            C(rng,[O("unchanged","When one constant is added, each reading and the mean move together. None of the deviations from the mean changes.","The population sum of squared deviations and the number of readings are unchanged."),
+          P("Find the mean of the original readings.",1,ans.int(center),"Subtract the constant from the mean of the new values. The original mean is "+F(center)+"."),
+          P("Find the sum of the six original readings.",1,ans.int(center*6),"Multiply the original mean by "+F(6)+"."),
+          ...logs.map((x,i)=>P("Find the missing reading in file "+(i?"B":"A")+" that gives the mean in part (a).",1,ans.int(x[missing[i]]),
+            "Subtract the sum of the five known readings from the sum in part (b). The missing reading is "+F(x[missing[i]])+".")),
+          ...logs.map((x,i)=>P("Find the population standard deviation of the six readings in file "+(i?"B":"A")+". Give your answer to three significant figures.",1,ans.sf(deviations[i]),
+            "Enter all six readings in a list and use one-variable statistics. Use the population value, not the sample value. It is $"+fmt.sf(deviations[i],3)+"$.")),
+          P("Why can the standard deviations of the readings in the files be compared directly with $"+fmt.sf(reported,3)+"$?",2,
+            C(rng,[O("unchanged","Adding the constant changes each reading and the mean by the same amount, so the deviations from the mean do not change.","The population sum of squared deviations and the number of readings are unchanged."),
               O("same-shift","The standard deviation increases by the same amount as the mean.","Shifting every reading leaves the distances from the new mean unchanged."),
-              O("rescales","The standard deviation is multiplied by the calibration shift.","The change in the question is an addition, not a rescaling.")],"unchanged"),
+              O("rescales","The standard deviation is multiplied by the constant.","The constant is added to the readings, not multiplied by them.")],"unchanged"),
             "A reading and its mean both shift by "+F(shift)+", so their difference is unchanged. The population standard deviation stays the same."),
-          P("Which conclusion is supported by the archived precision?",3,C(rng,choice,expected),
-            "Both reconstructed files have mean "+F(center)+". Compare the population standard deviations after rounding to three significant figures: A is $"+fmt.sf(deviations[0],3)+"$, B is $"+fmt.sf(deviations[1],3)+"$.",
-            mode==="rounded-tie"?"At four significant figures, A is $"+fmt.sf(deviations[0],4)+"$ and B is $"+fmt.sf(deviations[1],4)+"$. The archive does not give that extra digit.":
-            mode==="neither"?"Neither rounded value equals the archive. This is evidence against both candidate files, even though each fits the mean.":
-            "Only the rounded value from file "+(mode==="only-a"?"A":"B")+" matches the archive.")
+          P("Which files agree with the standard deviation of $"+fmt.sf(reported,3)+"$ given to three significant figures?",3,C(rng,choice,expected),
+            "Both completed files have mean "+F(center)+". Compare the population standard deviations after rounding to three significant figures: A is $"+fmt.sf(deviations[0],3)+"$, B is $"+fmt.sf(deviations[1],3)+"$.",
+            mode==="rounded-tie"?"At four significant figures, A is $"+fmt.sf(deviations[0],4)+"$ and B is $"+fmt.sf(deviations[1],4)+"$. The question does not give this extra figure.":
+            mode==="neither"?"Neither rounded value equals the given standard deviation, so neither file can be the correct record.":
+            "Only the rounded value from file "+(mode==="only-a"?"A":"B")+" matches the given standard deviation.")
         ]};
     }
   });

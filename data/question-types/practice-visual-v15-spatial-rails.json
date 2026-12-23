@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "3D rail junction: projection and intersection",
+      "name": "Intersection of lines in space from top and side views",
       "syllabus": [
         "3.15"
       ],

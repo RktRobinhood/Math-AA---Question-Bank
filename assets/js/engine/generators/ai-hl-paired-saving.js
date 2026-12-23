@@ -21,10 +21,10 @@
       const no="The interval contains zero, so it does not give clear evidence of a positive population mean saving.";
       return {params:{before,after},
         stem:"A random sample of employees completes the same checklist with an old tool and a new tool. The table gives each employee's completion times in seconds. "+
-          "Let the saving be old time minus new time. Assume the population of individual savings is normally distributed, with unknown standard deviation.",
+          "Let the saving be old time minus new time. Assume that the savings are normally distributed, with unknown standard deviation.",
         table:{head:["Employee","Old tool (s)","New tool (s)"],rows:before.map((b,i)=>[m(String(i+1)),m(String(b)),m(String(after[i]))])},
         parts:[
-          P("What should be entered as the sample for a confidence interval for the mean saving?",1,
+          P("Which data should be used as the sample to find a confidence interval for the mean saving?",1,
             ans.choice(rng,O("same-person","One difference per employee: old time minus new time."),
               [O("pool","All the old and new times in one list.","Pooling the times mixes the two conditions and estimates a different mean."),
                O("new-only","Only the new times.","The aim is the saving relative to the old tool, not the new completion time alone."),
@@ -35,9 +35,9 @@
           P("Find the lower bound of a $95\\%$ confidence interval for the population mean saving.",2,ans.sf(lo),
             "Use a one-sample $t$-interval on the list of differences, with $"+(n-1)+"$ degrees of freedom.",
             "The sample standard deviation is $"+sf(s,5)+"$. Using full precision gives a lower bound of $"+sf(lo)+"$."),
-          P("Find the upper bound of that interval.",1,ans.sf(hi),
+          P("Find the upper bound of this interval.",1,ans.sf(hi),
             "Add the margin of error to the sample mean instead of subtracting it. The upper bound is $"+sf(hi)+"$."),
-          P("What does the interval tell you about the population mean saving?",2,
+          P("What does the interval show about the population mean saving?",2,
             ans.choice(rng,O(high?"positive":"unclear",high?yes:no),
               [O(high?"unclear":"positive",high?no:yes,"Check whether zero lies between the two bounds."),
                O("all","Every employee saves time with the new tool.","This interval is for the mean, not for individual employees."),

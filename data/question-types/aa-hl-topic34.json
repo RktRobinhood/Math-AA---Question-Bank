@@ -103,7 +103,7 @@
         { "id": "three-points", "asked": "the Cartesian equation of the plane through three points and an axis intercept", "level": 3 } ],
       "representations": [ { "rep": "equation" } ],
       "misconceptions": [ { "text": "Using a vector in the plane as its normal" }, { "text": "A sign error in the constant" } ] },
-    { "id": "t3-ahl-line-plane", "topic": 3, "source": "extension", "kind": "skill", "name": "Intersections and angles of lines and planes", "syllabus": ["3.18"],
+    { "id": "t3-ahl-line-plane", "topic": 3, "source": "extension", "kind": "skill", "name": "Intersections, angles and distances with lines and planes", "syllabus": ["3.18"],
       "skills": ["AHL3.18.line-meets-plane", "AHL3.18.two-planes", "AHL3.18.three-planes", "AHL3.18.angle-line-plane", "AHL3.18.angle-two-planes", "AHL3.18.distance-point-plane"],
       "unknowns": [
         { "id": "meet-point", "asked": "the parameter and the coordinates of the point where a line meets a plane", "level": 2 },

@@ -5,7 +5,7 @@
     {
       "id": "w3-statistics-compare-vertical-retunes",
       "topic": 4,
-      "name": "Compare two models using squared residuals",
+      "name": "Comparing two plant height models with square residuals",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -35,7 +35,7 @@
     {
       "id": "w3-statistics-clt-average-or-total",
       "topic": 4,
-      "name": "Translate a threshold on an average and justify a normal model",
+      "name": "Central limit theorem for a mean and a total",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -65,7 +65,7 @@
     {
       "id": "w3-statistics-trade-false-alarm-and-miss",
       "topic": 4,
-      "name": "Compare false-alarm and miss probabilities when a cutoff changes",
+      "name": "Type I and Type II errors when the critical value changes",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -95,7 +95,7 @@
     {
       "id": "w3-statistics-markov-invert-mixed-start",
       "topic": 4,
-      "name": "Infer the starting distribution from a one-step outcome",
+      "name": "Initial state from the state one step later",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

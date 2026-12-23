@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Find the one walk count that reveals a hidden link",
+      "name": "Counting walks with an unknown edge",
       "syllabus": [
         "3.15"
       ],

@@ -7,7 +7,7 @@
     "topic": 2,
     "source": "extension",
     "kind": "skill",
-    "name": "Make a decision before choosing a model",
+    "name": "Comparing exponential and quadratic models, reservations",
     "syllabus": ["2.5", "2.6"],
     "skills": ["AI-SL2.5.quadratic-model", "AI-SL2.5.exponential-model", "AI-SL2.6.find-parameters", "AI-SL2.6.test-model"],
     "unknowns": [{

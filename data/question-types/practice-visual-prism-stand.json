@@ -7,7 +7,7 @@
     "topic": 3,
     "source": "extension",
     "kind": "skill",
-    "name": "Display stand: volume and exposed area",
+    "name": "Volume and surface area of a combined solid, display stand",
     "syllabus": ["3.1"],
     "skills": ["SL3.1.volume-solids", "SL3.1.surface-area"],
     "unknowns": [{

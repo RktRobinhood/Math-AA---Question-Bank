@@ -4,7 +4,7 @@
     {
       "id": "w5-geometry-bisector-gradient-sign",
       "home": "ai-sl",
-      "name": "Find the gradient of a sloping perpendicular bisector",
+      "name": "Gradient of a perpendicular bisector",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -30,7 +30,7 @@
     {
       "id": "w5-geometry-two-depot-coverage",
       "home": "ai-sl",
-      "name": "Place a standby point to minimise the longer of two distances",
+      "name": "Best position on a road between two depots, distances",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -56,7 +56,7 @@
     {
       "id": "w5-geometry-named-angle-ratio",
       "home": "ai-sl",
-      "name": "Read a trigonometric ratio for a named corner",
+      "name": "Trigonometric ratio in a right-angled triangle",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -82,7 +82,7 @@
     {
       "id": "w5-geometry-shared-altitude-area-split",
       "home": "ai-sl",
-      "name": "Locate a divider using two triangle areas on the same baseline",
+      "name": "Dividing a triangle in a given area ratio",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -108,7 +108,7 @@
     {
       "id": "w5-geometry-reverse-compass-reading",
       "home": "ai-sl",
-      "name": "Reverse a bearing and report it with three digits",
+      "name": "Reverse bearings",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -134,7 +134,7 @@
     {
       "id": "w5-geometry-signal-rays-component-cancel",
       "home": "ai-sl",
-      "name": "Use opposite east–west movements to locate a landing point",
+      "name": "Journey with two bearings ending due north or south",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -162,7 +162,7 @@
     {
       "id": "w5-geometry-repeated-shear-register",
       "home": "ai-hl",
-      "name": "Recover the count of equal shears and determine which points never move",
+      "name": "Repeated shear and its fixed points",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -189,7 +189,7 @@
     {
       "id": "w5-geometry-composition-order-audit",
       "home": "ai-hl",
-      "name": "Recover the order of a stretch and quarter-turn from an image",
+      "name": "Order of a stretch and a rotation from an image point",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -216,7 +216,7 @@
     {
       "id": "w5-geometry-opposite-parameter-range",
       "home": "ai-hl",
-      "name": "Reconcile two vector-line parameters describing one physical segment",
+      "name": "Two vector equations for the same line segment",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -243,7 +243,7 @@
     {
       "id": "w5-geometry-signed-vector-dot-calibration",
       "home": "ai-hl",
-      "name": "Infer one vector component from a scalar product, then classify the angle",
+      "name": "Unknown component from a scalar product",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -270,7 +270,7 @@
     {
       "id": "w5-geometry-walk-counter-missing-arrow",
       "home": "ai-hl",
-      "name": "Use an observed two-step walk count to repair one unknown arrow",
+      "name": "Missing entry in an adjacency matrix from a number of walks",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -298,7 +298,7 @@
     {
       "id": "w5-geometry-postman-budget-road-limit",
       "home": "ai-hl",
-      "name": "Find the greatest unknown road length allowed by a closed inspection budget",
+      "name": "Chinese postman problem with an unknown road length",
       "topic": 3,
       "kind": "skill",
       "source": "extension",

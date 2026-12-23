@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Room-fit Fan: fit and trim a circular sector",
+      "name": "Sector of a circle inside a room, lamp beam",
       "syllabus": [
         "3.4",
         "3.2"

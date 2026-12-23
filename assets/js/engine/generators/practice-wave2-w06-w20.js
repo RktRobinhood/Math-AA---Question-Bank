@@ -25,31 +25,31 @@
       const atPeriod = { [f]: base, [g]: base - 8 * a };
       const labels = ["A", "B"].map(key => "Model " + key + ": " + M((key === f ? expressionF : expressionG)) + ".");
       const times = [0, h, 2 * h], observations = [base, base + a, base];
-      const mechanism = rng.pick(["A theatre light is running a repeating programme.", "A kinetic display runs a repeating lighting sequence.", "A gallery installation cycles through its lighting pattern."]);
+      const mechanism = rng.pick(["The brightness of a theatre light follows a repeating pattern.", "The brightness of a lamp in a display follows a repeating pattern.", "The brightness of a light in an art gallery follows a repeating pattern."]);
       return {
         params: { h, a, base, periodicFirst, times, observations },
-        stem: mechanism + " The table shows its brightness readings at three times. Time " + M("t") + " is measured in minutes. " +
-          "The controller repeats the brightness pattern exactly every " + N(period) + " minutes. Both proposed models fit all the readings in the table. " + labels.join(" "),
+        stem: mechanism + " The pattern repeats exactly every " + N(period) + " minutes. The table shows the brightness at three times " + M("t") + ", in minutes. " +
+          "Two models for the brightness at time " + M("t") + " are given below. Both models fit all the values in the table. " + labels.join(" "),
         table: { head: ["Time in minutes", "Brightness"], rows: times.map((t, i) => [N(t), N(observations[i])]) },
         parts: [
-          P("What must the actual brightness be at " + M("t=" + period) + " if the controller runs as specified?", 1, ans.int(base), [
-            "One cycle later the brightness returns to the reading at " + M("t=0") + ", which is " + N(base) + ".",
+          P("Write down the actual brightness of the light at " + M("t=" + period) + ".", 1, ans.int(base), [
+            "One full pattern later the brightness returns to its value at " + M("t=0") + ", which is " + N(base) + ".",
           ]),
-          ...["A", "B"].map(key => P("Find the brightness Model " + key + " predicts at " + M("t=" + period) + ".", 1, ans.int(atPeriod[key]), key === f ? [
+          ...["A", "B"].map(key => P("Find the brightness predicted by Model " + key + " at " + M("t=" + period) + ".", 1, ans.int(atPeriod[key]), key === f ? [
             "The angle at that time is " + M("360^{\\circ}") + ", whose sine is zero. The predicted brightness is " + N(base) + ".",
           ] : [
-            "At that time the normalized time difference from the vertex is " + N(3) + ".",
+            "At that time the expression in the bracket is equal to " + N(3) + ".",
             "The prediction is " + M(num(base + a) + " " + signed(-a) + "(3)^{2}=" + num(atPeriod[key])) + ".",
           ])),
-          P("Which conclusion is supported by the readings and the known cycle?", 2, reasons(rng,
-            opt("periodic", "Use Model " + f + ": the brightness must repeat after one full cycle."),
+          P("Which conclusion is supported by the table and the repeating pattern?", 2, reasons(rng,
+            opt("periodic", "Use Model " + f + ": its predicted brightness repeats every " + N(period) + " minutes."),
             [
-              opt("quadratic", "Use Model " + g + ": matching the observed peak or trough guarantees a repeat.", "A turning point is not evidence that the whole pattern repeats."),
-              opt("tie", "Both models are equally suitable because they fit all three readings.", "A match at sampled times does not settle what happens one cycle later."),
-              opt("positive", "Neither model can be rejected because both predictions are positive.", "The known cycle specifies a particular brightness, not merely a positive one."),
+              opt("quadratic", "Use Model " + g + ": a model with the correct maximum or minimum point must repeat.", "A turning point is not evidence that the whole pattern repeats."),
+              opt("tie", "Both models are equally suitable because they fit all three values in the table.", "Fitting the values in the table does not show what happens at later times."),
+              opt("positive", "Neither model can be rejected because both predictions are positive.", "The repeating pattern gives one exact value for the brightness, not just a positive value."),
             ]), [
-              "Both formulas fit the measured readings. They make different predictions at " + M("t=" + period) + ", and both predictions are positive.",
-              "The sine model is periodic with the specified period. Only Model " + f + " returns to the starting brightness after a full cycle.",
+              "Both models fit the values in the table. They make different predictions at " + M("t=" + period) + ", and both predictions are positive.",
+              "The sine model is periodic with the correct period. Only Model " + f + " returns to the starting brightness after " + N(period) + " minutes.",
             ]),
         ],
       };
@@ -89,16 +89,16 @@
       const exactBound = (v) => v === 1 / 4096 ? frac(1, 4096) : num(v);
       const qualified = (limit) => plans.filter(plan => compare(mass(plan, m), floor) >= 0 && compare(mass(plan, 2 * m), limit) <= 0);
       const best = (limit) => qualified(limit).sort((a, b) => a.cost - b.cost)[0]?.id || "none";
-      const good = (v) => v === "none" ? "No plan qualifies." : "Plan " + v;
+      const good = (v) => v === "none" ? "No plan is suitable." : "Plan " + v;
       const select = (limit) => {
         const right = best(limit);
         return reasons(rng, opt(right, good(right)),
           ["A", "B", "C", "none"].filter(id => id !== right).map(id => {
             const plan = plans.find(p => p.id === id);
-            const why = !plan ? "At least one plan passes both limits." :
-              compare(mass(plan, m), floor) < 0 ? "This plan misses the minimum probability of enough successful trials." :
-              compare(mass(plan, 2 * m), limit) > 0 ? "This plan exceeds the maximum permitted probability of overload." :
-              "This plan qualifies, but another qualifying plan costs less.";
+            const why = !plan ? "At least one plan meets both conditions." :
+              compare(mass(plan, m), floor) < 0 ? "For this plan, the probability of having enough material is too small." :
+              compare(mass(plan, 2 * m), limit) > 0 ? "For this plan, the probability of having too much material is too large." :
+              "This plan is suitable, but another suitable plan costs less.";
             return opt(id, good(id), why);
           }));
       };
@@ -106,8 +106,8 @@
         const shown = qualified(limit).map(p => p.id).join(", ");
         const selection = best(limit);
         return selection === "none" ?
-          "No plan satisfies both limits at once." :
-          "Qualifying plans: " + shown + ". Plan " + selection + " has the lowest cost among them.";
+          "No plan meets both conditions." :
+          "Suitable plans: " + shown + ". Plan " + selection + " has the lowest cost among them.";
       };
       const first = plans[0], lowerFirst = prob(mass(first, m)), upperFirst = prob(mass(first, 2 * m));
       const allTails = plans.map(plan => "Plan " + plan.id + ": " +
@@ -115,33 +115,33 @@
         M("\\mathrm{P}(X\\ge " + 2 * m + ")\\approx " + sf(prob(mass(plan, 2 * m)), 4)) + ".");
       return {
         params: { m, plans, floor, cap, tight },
-        stem: "A workshop can choose one of the batch plans in the table. Each plan uses independent trials with the same probability of success within that plan. " +
-          "Let " + M("X") + " be the number of successes. Enough material is produced if at least " + N(m) + " trials succeed. " +
-          "The bench is overloaded if at least " + N(2 * m) + " trials succeed. " +
-          "A plan must give a probability of at least " + M(exactBound(floor)) + " of producing enough material and a probability of at most " + M(exactBound(cap)) + " of overload. Compare using unrounded probabilities.",
-        table: { head: ["Plan", "Trials", "Success probability", "Cost in credits"], rows: plans.map(p => [p.id, N(p.n), N(p.p[0] / p.p[1]), N(p.cost)]) },
+        stem: "A workshop makes a material in batches and must choose one of the plans in the table. In each plan, the batches succeed independently of each other, all with the same probability. " +
+          "Let " + M("X") + " be the number of batches that succeed. The workshop has enough material if at least " + N(m) + " batches succeed. " +
+          "It has too much material to store if at least " + N(2 * m) + " batches succeed. " +
+          "A plan is suitable if the probability of having enough material is at least " + M(exactBound(floor)) + " and the probability of having too much material is at most " + M(exactBound(cap)) + ". Use unrounded probabilities to compare the plans.",
+        table: { head: ["Plan", "Number of batches", "Probability that a batch succeeds", "Cost (euros)"], rows: plans.map(p => [p.id, N(p.n), N(p.p[0] / p.p[1]), N(p.cost)]) },
         parts: [
-          P("Find the expected number of successes. Give one value for all three plans.", 1, ans.int(m), [
-            "Multiply the number of independent trials by the success probability. This gives " + M("\\mathrm{E}(X)=" + m) + " for every row.",
+          P("The expected number of batches that succeed is the same for all three plans. Find this number.", 1, ans.int(m), [
+            "Multiply the number of batches by the probability that a batch succeeds. This gives " + M("\\mathrm{E}(X)=" + m) + " for every plan.",
           ]),
-          P("For Plan A, find the probability of producing enough material.", 1, ans.sf(lowerFirst), [
-            "Use " + M("1-\\mathrm{P}(X\\le " + (m - 1) + ")") + ". The endpoint " + N(m) + " counts as enough.",
+          P("For Plan A, find the probability that the workshop has enough material.", 1, ans.sf(lowerFirst), [
+            "Use " + M("1-\\mathrm{P}(X\\le " + (m - 1) + ")") + ", because exactly " + N(m) + " batches is enough.",
           ]),
-          P("For Plan A, find the probability of overload.", 1, ans.sf(upperFirst), [
-            "Use " + M("1-\\mathrm{P}(X\\le " + (2 * m - 1) + ")") + ". The endpoint " + N(2 * m) + " counts as overload.",
+          P("For Plan A, find the probability that the workshop has too much material to store.", 1, ans.sf(upperFirst), [
+            "Use " + M("1-\\mathrm{P}(X\\le " + (2 * m - 1) + ")") + ", because exactly " + N(2 * m) + " batches is already too much.",
           ]),
-          P("Which qualifying plan has the lowest cost under the original limits?", 3, select(cap), [...allTails, choiceWorking(cap)]),
-          P("The overload allowance drops to " + M(exactBound(tight)) + ", with the output floor unchanged. Which is now the cheapest qualifying plan?", 2, select(tight), [
-            "Keep the original output floor and test each overload probability against the lower cap. An exact tie with the cap still qualifies.",
+          P("Which suitable plan has the lowest cost?", 3, select(cap), [...allTails, choiceWorking(cap)]),
+          P("The workshop now needs the probability of having too much material to be at most " + M(exactBound(tight)) + ". The other condition does not change. Which suitable plan now has the lowest cost?", 2, select(tight), [
+            "Keep the first condition and compare each probability of having too much material with the new limit. A probability equal to the limit is allowed.",
             choiceWorking(tight),
           ]),
-          P("Why is the expected count alone insufficient for this decision?", 1, reasons(rng,
-            opt("different-tails", "Plans with the same mean can have different probabilities of meeting both limits."),
+          P("Why is the expected number of successful batches not enough to choose a plan?", 1, reasons(rng,
+            opt("different-tails", "Plans with the same mean can have different probabilities of having enough material and of having too much."),
             [
-              opt("same-tails", "Equal means force both tail probabilities to match.", "The mean does not fix a binomial distribution if the number of trials and success probability differ."),
-              opt("mean-limit", "The mean can be directly compared with either probability limit.", "An expected count is not a probability."),
-              opt("cost-only", "Equal means guarantee that the lowest-cost plan qualifies.", "A cheap plan can still fail one or both probability conditions."),
-            ]), ["The two limits are probabilities about different parts of the distribution. A common mean does not make those probabilities equal."]),
+              opt("same-tails", "Plans with the same mean always have the same two probabilities.", "Binomial distributions with the same mean are different if the number of batches and the probability of success are different."),
+              opt("mean-limit", "The mean must be compared with the two limits for the probabilities.", "An expected number is not a probability."),
+              opt("cost-only", "Because the means are equal, the plan with the lowest cost is always suitable.", "The cheapest plan may not meet one or both of the conditions."),
+            ]), ["The two conditions are about probabilities at different ends of the distribution. Plans with the same mean can have different values of these probabilities."]),
         ],
       };
     },

@@ -10,7 +10,7 @@
   const interval=(l,u)=>"$\\left["+l+","+u+"\\right]$";
   register({type:"t2-cw5-hidden-modulus-branch",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],
     syllabus:["2.14","2.16"],skills,unknown:"identify-input-after-taking-output-modulus",representation:"words",format:"value",
-    levels:[5],calculator:false,title:"Recover an input when the reading hides its sign",
+    levels:[5],calculator:false,title:"Find x from the modulus of a quadratic function",
     build({rng}){
       const c=rng.int(1,5),h=rng.int(1,2),side=rng.pick([-1,1]),offsetSmall=h+1,
         offsetLarge=h+rng.int(2,4),l=c-(side<0?offsetLarge:offsetSmall),u=c+(side>0?offsetLarge:offsetSmall);
@@ -20,34 +20,34 @@
       const formula=(sign,inside)=>"$x="+c+sign+"\\sqrt{"+inside+"}$";
       let final;
       if(mode==="both-flags"){
-        final=P("Without restricting the setting, the operator records whether $f(x)<0$ and whether $x\\geq "+c+"$. Do those two facts, together with the reading, always determine $x$?",3,pick(rng,"yes",[
-          O("yes","Yes. The first fact recovers the sign of the output, and the second selects the square-root branch."),
-          O("zero","No. At a reading of zero there is still no way to choose the branch."),
-          O("center","No. The central setting counts as two different inputs."),
-          O("one","Yes, but only when the reading is greater than "+F(H)+".")
-        ]),"The first fact chooses the sign, unless the output is zero, where no sign choice is needed.",
-          "Then solve the square equation on the indicated side. At the centre the two formulas meet at the same setting, not at two settings.");
+        final=P("The restriction in part (c) is removed. The engineer also knows whether $f(x)<0$ and whether $x\\geq "+c+"$. Do these two facts, together with the value of $r$, always determine $x$?",3,pick(rng,"yes",[
+          O("yes","Yes. The first fact gives the sign of $f(x)$, and the second gives the sign of the square root."),
+          O("zero","No. When $r=0$, there is no way to choose the sign of the square root."),
+          O("center","No. The setting $x="+c+"$ counts as two different settings."),
+          O("one","Yes, but only when $r>"+H+"$.")
+        ]),"The first fact gives the sign of $f(x)$. If $f(x)=0$, no sign is needed.",
+          "The second fact then shows which square root to use. When $x="+c+"$, both square roots give the same setting.");
       }else if(mode==="right-only"){
-        final=P("The operator knows that $x\\geq "+c+"$, but not the sign of $f(x)$. For reading $r=\\dfrac{1}{2}$, how many settings are still possible?",3,ans.int(2),
-          "Both $f(x)=\\dfrac{1}{2}$ and $f(x)=-\\dfrac{1}{2}$ have a solution to the right of, or at, the centre. Both are within the allowed settings and are distinct.");
+        final=P("The restriction in part (c) is removed. The engineer knows that $x\\geq "+c+"$ but does not know the sign of $f(x)$. Find the number of possible settings when $r=\\dfrac{1}{2}$.",3,ans.int(2),
+          "Both $f(x)=\\dfrac{1}{2}$ and $f(x)=-\\dfrac{1}{2}$ have one solution with $x\\geq "+c+"$. The two solutions are different, and both are in the interval.");
       }else{
-        final=P("The two outer intervals are "+outerLeft+" and "+outerRight+". Find the largest reading possible on both of these intervals.",3,ans.int(common),
-          "Each outer interval starts at a zero and reaches its maximum at an endpoint of the original domain. The smaller of those two maxima is "+F(common)+".");
+        final=P("Find the greatest value of $r$ that is possible both on "+outerLeft+" and on "+outerRight+".",3,ans.int(common),
+          "On each interval, $r$ is zero at one endpoint and greatest at the other. The smaller of the two greatest values is "+F(common)+".");
       }
-      return {params:{c,h,l,u,target,mode},stem:"A device has a setting $x$ in "+interval(l,u)+". The underlying output is $f(x)=\\left(x-"+c+"\\right)^2-"+H+"$, but the saved reading is $r=\\left|f(x)\\right|$. The operator wants to reconstruct the setting from the reading. A reading identifies its setting if exactly one allowed setting produces it.",
+      return {params:{c,h,l,u,target,mode},stem:"Let $f(x)=\\left(x-"+c+"\\right)^2-"+H+"$, where $x$ is a setting on a machine in the interval "+interval(l,u)+". The machine shows only the value $r=\\left|f(x)\\right|$. An engineer wants to find the setting $x$ from the value of $r$.",
         parts:[
-          P("How many settings give a reading of zero?",2,ans.int(2),
-            "The original output must be zero. The roots are "+F(left)+" and "+F(right)+", both allowed."),
-          P("How many settings give the reading $r="+H+"$?",3,ans.int(3),
-            "Test both possible signs of the original output. The positive case gives two outer settings. The negative case gives the central setting "+F(c)+". The centre counts only once."),
-          P("The operator wants one continuous setting interval on which the reading identifies its setting, and every reading from zero to "+F(target)+" must remain possible. Choose the widest such interval.",3,pick(rng,which,[
+          P("Find the number of settings for which $r=0$.",2,ans.int(2),
+            "The value of $f(x)$ must be zero. The roots are "+F(left)+" and "+F(right)+", and both are in the interval."),
+          P("Find the number of settings for which $r="+H+"$.",3,ans.int(3),
+            "Consider both $f(x)="+H+"$ and $f(x)=-"+H+"$. The first equation gives two settings. The second gives only the setting $x="+c+"$."),
+          P("The settings are now restricted to a single interval. Each value of $r$ must come from at most one setting in this interval, and every value of $r$ from "+F(0)+" to "+F(target)+" must be possible. Which is the widest such interval?",3,pick(rng,which,[
             O("left",outerLeft),O("right",outerRight),O("inleft",innerLeft),O("inright",innerRight)
-          ]),"The inner intervals only reach "+F(H)+". The smaller outer interval reaches "+F(common)+", while the larger reaches "+F(max)+". Thus only the larger outer interval can cover the requested readings without repeating any of them."),
-          P("Choose the inverse formula for the interval in the preceding part. Its input $r$ ranges from zero to "+F(max)+" inclusive.",2,
+          ]),"On "+innerLeft+" and "+innerRight+", the greatest value of $r$ is "+F(H)+". On the other two intervals, the greatest values are "+F(common)+" and "+F(max)+". Only the interval with the greatest value "+F(max)+" gives every required value of $r$, and it gives each value only once."),
+          P("Which formula gives $x$ in terms of $r$ on the interval in part (c), for $0\\le r\\le "+max+"$?",2,
             pick(rng,which,[
               O("left",formula("-","r+"+H)),O("right",formula("+","r+"+H)),
               O("innerleft",formula("-",H+"-r")),O("innerright",formula("+",H+"-r"))
-            ]),"On the chosen interval the original output is nonnegative. Solve for $x$, keeping the square-root branch on the chosen side of the centre."),
+            ]),"On this interval $f(x)\\ge0$, so $r=f(x)$. Solve for $x$ and choose the sign of the square root that gives values of $x$ in the interval."),
           final
         ]};
     }

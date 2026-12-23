@@ -4,7 +4,7 @@
     {
       "id": "w5-number-signed-bin-model",
       "home": "ai-sl",
-      "name": "Set up a system from a total and a signed difference",
+      "name": "Writing two equations from a total and a difference",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -30,7 +30,7 @@
     {
       "id": "w5-number-cubic-missing-column",
       "home": "ai-sl",
-      "name": "Keep the zero coefficient when entering a cubic",
+      "name": "Entering the coefficients of a cubic equation in a solver",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -56,7 +56,7 @@
     {
       "id": "w5-number-weighed-swap",
       "home": "ai-sl",
-      "name": "Recover individual masses from a total and the effect of a swap",
+      "name": "Simultaneous equations from the masses of blocks",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -83,7 +83,7 @@
     {
       "id": "w5-number-recover-polynomial-record",
       "home": "ai-sl",
-      "name": "Recover a missing cubic coefficient from one verified zero",
+      "name": "Unknown coefficient of a cubic from a known zero",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -110,7 +110,7 @@
     {
       "id": "w5-number-upper-tolerance-budget",
       "home": "ai-sl",
-      "name": "Translate a stated percentage tolerance into the greatest acceptable reading",
+      "name": "Greatest value allowed by a percentage error",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -137,7 +137,7 @@
     {
       "id": "w5-number-fin-loan-input-sign",
       "home": "ai-sl",
-      "name": "Choose loan-solver signs from the borrower's cash flow",
+      "name": "Entering a loan in a finance solver",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -164,7 +164,7 @@
     {
       "id": "w5-number-fund-balancing-gift",
       "home": "ai-sl",
-      "name": "Compare a starting gift with equal deposits at the end of each year",
+      "name": "Comparing a starting deposit with larger yearly deposits",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -191,7 +191,7 @@
     {
       "id": "w5-number-matrix-order-dimensions",
       "home": "ai-hl",
-      "name": "Determine which order of rectangular matrix multiplication is defined",
+      "name": "Dimensions of a matrix product",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -217,7 +217,7 @@
     {
       "id": "w5-number-matrix-det-sign-control",
       "home": "ai-hl",
-      "name": "Recover an adjustable matrix entry from a signed determinant target",
+      "name": "Determinant and inverse of a matrix with an unknown entry",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -245,7 +245,7 @@
     {
       "id": "w5-number-power-scale-cancellation",
       "home": "ai-hl",
-      "name": "Compare the effects of two simultaneous fractional-power changes",
+      "name": "Effect of changing two variables in a formula with rational exponents",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -272,7 +272,7 @@
     {
       "id": "w5-number-eigenmode-tolerance",
       "home": "ai-hl",
-      "name": "Use signed eigenmodes to locate an error threshold",
+      "name": "Repeated matrix multiplication using eigenvectors, signal",
       "topic": 1,
       "kind": "skill",
       "source": "extension",

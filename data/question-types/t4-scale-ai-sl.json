@@ -5,7 +5,7 @@
     {
       "id": "t4-scale-rank-correct-swapped-orders",
       "topic": 4,
-      "name": "Repair paired ranks and compare their agreement",
+      "name": "Spearman's coefficient before and after two ranks are swapped",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -35,7 +35,7 @@
     {
       "id": "t4-scale-chi-decision-changed-level",
       "topic": 4,
-      "name": "A fixed p-value and two significance decisions",
+      "name": "One p-value at two significance levels",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

@@ -6,7 +6,7 @@
       "home": "ai-sl",
       "topic": 1,
       "kind": "skill",
-      "name": "Bound the ratio of two rounded measurements",
+      "name": "Bounds of a quotient of two rounded measurements",
       "source": "extension",
       "syllabus": [
         "1.6"
@@ -36,7 +36,7 @@
       "home": "ai-sl",
       "topic": 1,
       "kind": "skill",
-      "name": "Read the interest, principal reduction and balance from a loan statement",
+      "name": "Interest and balance for one loan payment",
       "source": "extension",
       "syllabus": [
         "1.7"
@@ -66,7 +66,7 @@
       "home": "ai-sl",
       "topic": 1,
       "kind": "skill",
-      "name": "Check exact candidate solutions against model restrictions",
+      "name": "Solutions of a quadratic that fit the context",
       "source": "extension",
       "syllabus": [
         "1.8"
@@ -96,7 +96,7 @@
       "home": "ai-hl",
       "topic": 1,
       "kind": "skill",
-      "name": "Track a complex quotient to a coordinate axis exactly",
+      "name": "Quotient of complex numbers in exponential form",
       "source": "extension",
       "syllabus": [
         "1.13"
@@ -127,7 +127,7 @@
       "home": "aa-hl",
       "topic": 1,
       "kind": "skill",
-      "name": "Recognise a zero coefficient and retain the excluded input",
+      "name": "Partial fractions and values excluded from the domain",
       "source": "extension",
       "syllabus": [
         "1.11"
@@ -157,7 +157,7 @@
       "home": "ai-hl",
       "topic": 1,
       "kind": "skill",
-      "name": "Identify which displayed vector stays on its own line",
+      "name": "Identifying an eigenvector and its eigenvalue",
       "source": "extension",
       "syllabus": [
         "1.15"
@@ -187,7 +187,7 @@
       "home": "aa-hl",
       "topic": 1,
       "kind": "skill",
-      "name": "Check whether a third linear report is compatible",
+      "name": "Consistency of a system of three equations",
       "source": "extension",
       "syllabus": [
         "1.16"
@@ -217,7 +217,7 @@
       "home": "ai-hl",
       "topic": 1,
       "kind": "skill",
-      "name": "Recover an unreadable entry in an inverse matrix",
+      "name": "Missing entry in an inverse matrix",
       "source": "extension",
       "syllabus": [
         "1.14"
@@ -248,7 +248,7 @@
       "home": "aa-sl",
       "topic": 1,
       "kind": "skill",
-      "name": "Repair an integer divisibility claim with an explicit condition",
+      "name": "Condition for an expression to be divisible, with proof",
       "source": "extension",
       "syllabus": [
         "1.6"
@@ -278,7 +278,7 @@
       "home": "aa-sl",
       "topic": 1,
       "kind": "skill",
-      "name": "Keep every third term of an infinite geometric progression",
+      "name": "Sum of every third term of an infinite geometric series",
       "source": "extension",
       "syllabus": [
         "1.8",
@@ -312,7 +312,7 @@
       "home": "aa-hl",
       "topic": 1,
       "kind": "skill",
-      "name": "Find and prove a preserved divisibility relation",
+      "name": "Proof by induction of divisibility for a recursive sequence",
       "source": "extension",
       "syllabus": [
         "1.15",
@@ -345,7 +345,7 @@
       "home": "aa-hl",
       "topic": 1,
       "kind": "prior-learning",
-      "name": "Find the input that makes a linear denominator zero",
+      "name": "Value of x that makes a denominator zero",
       "source": "extension",
       "syllabus": [
         "1.11"
@@ -378,7 +378,7 @@
       "home": "ai-hl",
       "topic": 1,
       "kind": "skill",
-      "name": "Convert one logarithmic difference into a simple ratio",
+      "name": "Difference of two logarithms with the same base",
       "source": "extension",
       "syllabus": [
         "1.9"

@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t2-next20-rail-map-bonus",
-      "name": "Rail Map Bonus: when is an extra piece worth it?",
+      "name": "Comparing linear scores with a variable bonus, rail game",
       "home": "aa-sl",
       "courses": [
         "aa-sl",

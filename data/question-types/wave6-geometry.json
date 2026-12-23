@@ -7,7 +7,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Recover one matrix entry from the image of a centre",
+      "name": "Unknown matrix entry from the image of a midpoint",
       "syllabus": [
         "3.9"
       ],
@@ -43,7 +43,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Read the length after reversing and scaling a vector",
+      "name": "Magnitude of a scalar multiple of a vector",
       "syllabus": [
         "3.10"
       ],
@@ -79,7 +79,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Recover the missing displacement from a total and two known legs",
+      "name": "Missing displacement in a vector sum",
       "syllabus": [
         "3.10"
       ],
@@ -115,7 +115,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Check every coordinate before declaring that a point lies on a line",
+      "name": "Checking whether a point lies on a vector line",
       "syllabus": [
         "3.11"
       ],
@@ -150,7 +150,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Recover the base point from a known nonzero parameter",
+      "name": "Position vector of a line from a known point",
       "syllabus": [
         "3.11"
       ],
@@ -185,7 +185,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Tell what happens to the speed when velocity is reversed",
+      "name": "Speed when the velocity vector is reversed",
       "syllabus": [
         "3.12"
       ],
@@ -218,7 +218,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Split elapsed time between two constant velocity vectors",
+      "name": "Position after a change of velocity",
       "syllabus": [
         "3.12"
       ],
@@ -254,7 +254,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Use two timed positions to recover a constant velocity and earlier position",
+      "name": "Constant velocity from two timed positions",
       "syllabus": [
         "3.12"
       ],
@@ -290,7 +290,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Distinguish the degree of a vertex from the sum of its edge weights",
+      "name": "Degree of a vertex in a weighted graph",
       "syllabus": [
         "3.14"
       ],
@@ -326,7 +326,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Recover a missing edge from two understated endpoint degrees",
+      "name": "Missing edge from the degrees of the vertices",
       "syllabus": [
         "3.14"
       ],
@@ -362,7 +362,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Read a reversed directed network when the matrix order changes",
+      "name": "Adjacency matrix after reversing edges and reordering vertices",
       "syllabus": [
         "3.15"
       ],
@@ -398,7 +398,7 @@
       "topic": 3,
       "kind": "skill",
       "source": "extension",
-      "name": "Use local outdegrees instead of raw walk counts",
+      "name": "Random walk probabilities on a directed graph",
       "syllabus": [
         "3.15"
       ],

@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Count tangents that can be fitted on a finite rail",
+      "name": "Tangents to a parabola and their y-intercepts",
       "syllabus": [
         "5.4",
         "2.2"

@@ -4,7 +4,7 @@
     {
       "id": "w3-graph-repair-after-closure",
       "home": "ai-hl",
-      "name": "Repair a minimum spanning tree after a link closes",
+      "name": "Minimum spanning tree before and after removing an edge",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -30,7 +30,7 @@
     {
       "id": "w3-graph-cycle-chord-route",
       "home": "ai-hl",
-      "name": "Compare Eulerian and Hamiltonian routes before and after removing a chord",
+      "name": "Eulerian trails and Hamiltonian cycles",
       "topic": 3,
       "kind": "skill",
       "source": "extension",

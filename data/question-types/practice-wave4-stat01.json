@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Bound the median estimate when one cumulative count is missing",
+      "name": "Estimated median with an unknown cumulative frequency",
       "syllabus": [
         "4.2"
       ],

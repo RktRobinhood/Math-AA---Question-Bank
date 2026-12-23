@@ -56,39 +56,39 @@
       const aEdge=up?min:n-min, bEdge=up?max:n-max;
       const lo=up?aEdge:bEdge, hi=up?bEdge:aEdge;
       const reject=up?ge:le, keep=up?le:ge, near=up?-1:1;
-      const inf=lo>hi?"There is no overlap. Moving the cutoff to fix one error makes the other too likely."
-        :lo===hi?"Only $c="+lo+"$ meets both limits."
-        :"Every integer from $"+lo+"$ to $"+hi+"$, inclusive, meets both limits.";
-      const labels={none:"No integer cutoff meets both limits.",one:"Exactly one integer cutoff meets both limits.",
-        several:"More than one integer cutoff meets both limits."};
+      const inf=lo>hi?"There is no overlap. Changing $c$ to make one error less likely makes the other too likely."
+        :lo===hi?"Only $c="+lo+"$ meets both requirements."
+        :"Every integer from $"+lo+"$ to $"+hi+"$, inclusive, meets both requirements.";
+      const labels={none:"No value of $c$ meets both requirements.",one:"Exactly one value of $c$ meets both requirements.",
+        several:"More than one value of $c$ meets both requirements."};
       const judgement=ans.choice(rng,O(shape,labels[shape]),
         Object.keys(labels).filter(key=>key!==shape).map(key=>O(key,labels[key],
-          "Compare the ranges of cutoffs that each limit permits; a workable cutoff has to be in both.")));
+          "Compare the values of c found in parts (a) and (b). A suitable value must meet both requirements.")));
       return {
         params:{n,p,alternative,a,b,up},
         stem:"A factory checks whether a new machine "+(up?"increases":"reduces")+" the proportion of parts with a defect. "+
-          "Let $p$ be the true proportion produced by the new machine. The team tests $"+H0+":p="+num(p)+"$ against $"+H1+":p"+(up?">":"<")+num(p)+"$. "+
-          "It inspects $"+n+"$ randomly selected parts. Assume the outcomes are independent and each part has the same defect probability. "+
-          "Let $X$ count the defective parts. The team will reject $"+H0+"$ when $X "+reject+" c$, where $c$ is an integer from $0$ to $"+n+"$. "+
+          "Let $p$ be the proportion of all parts made by the new machine that have a defect. The factory tests $"+H0+":p="+num(p)+"$ against $"+H1+":p"+(up?">":"<")+num(p)+"$. "+
+          "A random sample of $"+n+"$ parts is inspected. Assume that parts are defective independently of each other, each with probability $p$. "+
+          "Let $X$ be the number of defective parts in the sample. The factory will reject $"+H0+"$ when $X "+reject+" c$, where $c$ is an integer from $0$ to $"+n+"$. "+
           "The test must meet both requirements in the table.",
         table:{head:["Error","Requirement"],rows:[
           ["Type I","Probability less than $"+pct(a)+"$."],
           ["Type II","Probability less than $"+pct(b)+"$ when $p="+num(alternative)+"$."]
         ]},
         parts:[
-          P("Considering only the Type I error limit, find the "+(up?"smallest":"largest")+" permitted value of $c$.",2,
+          P("Find the "+(up?"smallest":"largest")+" value of $c$ that meets the requirement for the Type I error.",2,
             ans.int(aEdge,{misconceptions:[{value:aEdge+near,text:"This extra outcome makes the probability of a false alarm too large."}]}),
             "Under $"+H0+"$, use $X\\sim\\mathrm{B}("+n+",\\,"+num(p)+")$. A Type I error is rejecting in this model.",
             prob(reject,aEdge,p,alphaAt)+" This is below $"+pct(a)+"$.",
-            prob(reject,aEdge+near,p,alphaNext)+" This is above $"+pct(a)+"$, so the Type I limit requires $c "+reject+" "+aEdge+"$."),
-          P("Considering only the Type II error limit, find the "+(up?"largest":"smallest")+" permitted value of $c$.",2,
-            ans.int(bEdge,{misconceptions:[{value:bEdge-near,text:"This cutoff misses a real change too often. Include the boundary in the rejection region, not in its complement."}]}),
+            prob(reject,aEdge+near,p,alphaNext)+" This is above $"+pct(a)+"$, so the Type I requirement gives $c "+reject+" "+aEdge+"$."),
+          P("Find the "+(up?"largest":"smallest")+" value of $c$ that meets the requirement for the Type II error.",2,
+            ans.int(bEdge,{misconceptions:[{value:bEdge-near,text:"This value of c misses a real change too often. Include the boundary in the rejection region, not in its complement."}]}),
             "Use $X\\sim\\mathrm{B}("+n+",\\,"+num(alternative)+")$. A Type II error is not rejecting in this model: $X "+keep+" c"+(up?"-1":"+1")+"$.",
             prob(keep,bEdge+near,alternative,betaAt)+" This is below $"+pct(b)+"$.",
-            prob(keep,bEdge,alternative,betaNext)+" This is above $"+pct(b)+"$, so the Type II limit requires $c "+keep+" "+bEdge+"$."),
-          P("Can the machine's test use an integer cutoff that meets both limits?",1,judgement,
+            prob(keep,bEdge,alternative,betaNext)+" This is above $"+pct(b)+"$, so the Type II requirement gives $c "+keep+" "+bEdge+"$."),
+          P("Which statement about the values of $c$ is correct?",1,judgement,
             "The two ranges require $c "+ge+" "+lo+"$ and $c "+le+" "+hi+"$ at the same time.",inf),
-          P("Suppose the team uses the cutoff from part (b). Find the probability that it concludes the defect rate has changed when in fact it has not.",2,
+          P("The factory uses the value of $c$ from part (b). Find the probability that it concludes that the proportion of defective parts has "+(up?"increased":"decreased")+" when it has not changed.",2,
             ans.sf(alphaAtBetaEdge),
             "There has been no change, so use the model under $"+H0+"$. The incorrect conclusion is a rejection of $"+H0+"$.",
             prob(reject,bEdge,p,alphaAtBetaEdge)+" To three significant figures this is $"+sf(alphaAtBetaEdge)+"$.")

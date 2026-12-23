@@ -5,7 +5,7 @@
     {
       "id": "w3-statistics-spearman-reverse-scale",
       "topic": 4,
-      "name": "Reverse one rank column without breaking its ties",
+      "name": "Spearman's coefficient when one scale is reversed",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -36,7 +36,7 @@
     {
       "id": "w3-statistics-goodness-of-fit-critical-contribution",
       "topic": 4,
-      "name": "Find which categories drive a goodness-of-fit decision",
+      "name": "Contributions of categories to a goodness of fit statistic",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

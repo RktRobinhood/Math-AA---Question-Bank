@@ -26,18 +26,18 @@ function figure({a,h,l,g,H,L}){
   for(const x of [0,W])line(e(x,-11.8),e(x,-14.2));
   for(const x of [g,W-g])line(e(x,-1.8),e(x,-4.2));
   label(e(W/2,rise+ext*.55+3),'End view');
-  return {shapes:sh,compact:true,alt:'Oblique and end views of a centered triangular prism on a rectangular plinth. The common depth is '+L+' cm. The plinth is '+W+' cm wide and '+H+' cm high. The triangular end is '+(2*a)+' cm wide, with equal sloping sides of '+l+' cm. The underside is not coated.'};
+  return {shapes:sh,compact:true,alt:'Oblique and end views of a centred triangular prism on a rectangular block. The common depth is '+L+' cm. The block is '+W+' cm wide and '+H+' cm high. The triangular end is '+(2*a)+' cm wide, with equal sloping sides of '+l+' cm. The underside is not coated.'};
 }
   register({type:"t3-ai-prism-display-stand",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],syllabus:["3.1"],
     skills:["SL3.1.volume-solids","SL3.1.surface-area"],unknown:"coat-exposed-composite-faces",representation:"diagram",
-    format:"value",title:"Display stand: work out what gets coated",levels:[4],calculator:true,niceOk:true,
+    format:"value",title:"Display stand: volume and coated surface area",levels:[4],calculator:true,niceOk:true,
     situationKey:"two-view-display-stand",
     build({rng:r}){
       const [a,h,l]=r.pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
       const g=r.int(1,4),H=r.int(3,8),L=r.int(12,24),W=2*(a+g),z={a,h,l,g,H,L};
       const volume=L*(W*H+a*h), fronts=2*(W*H+a*h), leftRight=2*H*L, sloping=2*l*L, ledges=(W-2*a)*L;
       return {graph:figure(z),params:z,
-        stem:"A display stand consists of a triangular prism fixed to the middle of a rectangular block. Both solids have the same depth. The two sloping sides of the triangular end are equal in length. The diagram shows two views of the same stand. Only the outside faces are coated; the underside of the block is not coated.",
+        stem:"A display stand consists of a triangular prism fixed to the middle of a rectangular block. Both solids have the same depth. The two sloping sides of the triangular end are equal in length. The diagram shows two views of the same stand. All the outside faces are coated except the underside of the block.",
         parts:[
           P("Find the vertical height of the triangular end, in cm.",2,ans.int(h),
             "The vertical line from the highest corner of the triangle to its base divides the base into two equal lengths of "+F(a)+" cm.",

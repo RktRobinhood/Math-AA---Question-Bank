@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t4-next20-server-queue",
-      "name": "Server-Queue Beacons: reserved or shared slots?",
+      "name": "Poisson arrivals in two queues, game server",
       "home": "ai-hl",
       "courses": [
         "ai-hl"

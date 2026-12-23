@@ -10,7 +10,7 @@
     type:"t3-ahl-line-plane",unknown:"use-line-angle-to-check-a-forward-ray-and-bounded-panel",
     representation:"equation",format:"value",levels:[5],syllabus:["3.18"],
     skills:["AHL3.18.line-meets-plane","AHL3.18.angle-line-plane"],
-    title:"Choose the forward direction and check a bounded panel",
+    title:"Find where a ray meets a plane and a rectangular panel",
     build({rng}){
       const [a,b,H]=rng.pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[6,8,10]]);
       const [p,q,hyp]=rng.pick([[3,4,5],[5,12,13],[8,15,17],[12,5,13]]);
@@ -23,33 +23,33 @@
       const xlow=xN-2*den,ylow=yN-2*den,xhigh=xN+xt,yhigh=yN+yt;
       const accept=xt>=0&&yt>=0;
       const options=[
-        O("interior","It reaches the interior of the panel.","Check both coordinate intervals; equality means the point is on an edge, not in the interior."),
-        O("boundary","It reaches the boundary of the panel.","Both coordinate intervals are inclusive. At least one coordinate must equal a boundary value."),
-        O("miss","It meets the plane, but misses the panel.","Compare both coordinates of the intersection with the actual panel bounds."),
+        O("interior","It meets the panel at a point that is not on an edge.","Check both coordinate intervals. If a coordinate is equal to an end value, the point is on an edge."),
+        O("boundary","It meets the panel at a point on an edge.","Both coordinates must be in their intervals, and at least one must be equal to an end value."),
+        O("miss","It meets the plane, but not the panel.","Compare both coordinates of the point of intersection with the intervals for the panel."),
       ];
       const which=accept?xt===0||yt===0?"boundary":"interior":"miss";
       const part=(name,n)=>frac(n,den)+"\\le "+name+"\\le "+frac(name==="x"?xhigh:yhigh,den);
       return {
         params:{a,b,H,p,q,hyp,px,py,pz,z,xlow,xhigh,ylow,yhigh,den},
-        stem:"A ray is described by "+M("\\mathbf r=("+px+","+py+","+pz+")+\\lambda("+a+","+b+",k),\\quad\\lambda\\ge0")+". Its angle "+M("\\theta")+" with the plane "+M("z="+num(z))+" satisfies "+M("\\sin\\theta="+frac(p,hyp))+". A rectangular panel occupies the part of this plane with "+M(part("x",xlow))+" and "+M(part("y",ylow))+". The boundaries belong to the panel.",
+        stem:"A ray has equation "+M("\\mathbf r=("+px+","+py+","+pz+")+\\lambda("+a+","+b+",k),\\quad\\lambda\\ge0")+", where "+M("k")+" is a constant. Its angle "+M("\\theta")+" with the plane "+M("z="+num(z))+" satisfies "+M("\\sin\\theta="+frac(p,hyp))+". A rectangular panel is the part of this plane with "+M(part("x",xlow))+" and "+M(part("y",ylow))+". The edges are part of the panel.",
         parts:[
-          P("Find the magnitude "+M("|k|")+" of the vertical component.",3,ans.frac(den,q),[
-            "A normal to the plane points vertically. The sine of the line–plane angle is the magnitude of the vertical component divided by the direction’s length.",
+          P("Find the exact value of "+M("|k|")+".",3,ans.frac(den,q),[
+            "A normal to the plane points vertically. The sine of the angle between the line and the plane is $|k|$ divided by the length of the direction vector.",
             "The horizontal components have length "+M(String(H))+". The sine ratio "+F(p,hyp)+" gives the vertical-to-horizontal ratio "+F(p,q)+", so "+M("|k|="+frac(den,q))+"."]),
-          P("Find the signed value of "+M("k")+" that makes the forward ray meet the plane.",2,ans.frac(direction*den,q),[
-            "The ray starts at height "+M(num(pz))+" and meets the plane at height "+M(num(z))+". Since the ray only follows non-negative values of the parameter, its vertical direction must point "+(direction>0?"up.":"down."),
+          P("The ray meets the plane. Find the value of "+M("k")+".",2,ans.frac(direction*den,q),[
+            "The ray starts at "+M("z="+num(pz))+" and must reach "+M("z="+num(z))+". Since "+M("\\lambda\\ge0")+", the value of "+M("k")+" must be "+(direction>0?"positive.":"negative."),
             "So "+M("k="+frac(direction*den,q))+"."]),
-          P("Find the parameter "+M("\\lambda")+" where the ray meets the plane.",2,ans.frac(tN,den),[
-            "Equate the vertical coordinate to the plane’s height. The change in height in magnitude is "+M(String(gap))+", so the parameter is "+F(tN,den)+"."]),
-          P("Find the exact "+M("x")+"-coordinate of the intersection.",1,ans.frac(xN,den),[
-            "Substitute the parameter in "+M("x="+num(px)+"+"+a+"\\lambda")+", giving "+F(xN,den)+"."]),
-          P("Find the exact "+M("y")+"-coordinate of the intersection.",1,ans.frac(yN,den),[
+          P("Find the value of "+M("\\lambda")+" at the point where the ray meets the plane.",2,ans.frac(tN,den),[
+            "Set the "+M("z")+"-coordinate of the ray equal to "+M(num(z))+". The size of the change in "+M("z")+" is "+M(String(gap))+", so "+M("\\lambda="+frac(tN,den))+"."]),
+          P("Find the exact "+M("x")+"-coordinate of the point of intersection.",1,ans.frac(xN,den),[
+            "Substitute this value of "+M("\\lambda")+" in "+M("x="+num(px)+"+"+a+"\\lambda")+", giving "+F(xN,den)+"."]),
+          P("Find the exact "+M("y")+"-coordinate of the point of intersection.",1,ans.frac(yN,den),[
             "Substitute in "+M("y="+num(py)+"+"+b+"\\lambda")+", giving "+F(yN,den)+"."]),
-          P("Where, if anywhere, does the ray hit the panel?",2,ans.choice(rng,options.find(c=>c.value===which),options.filter(c=>c.value!==which),3),[
+          P("Which statement about the ray is correct?",2,ans.choice(rng,options.find(c=>c.value===which),options.filter(c=>c.value!==which),3),[
             "The intersection with the plane is "+M("\\left("+frac(xN,den)+","+frac(yN,den)+","+num(z)+"\\right)")+".",
-            which==="miss"?"At least one coordinate exceeds the corresponding upper bound, so the ray misses the panel.":
-             which==="boundary"?"Both coordinate bounds are satisfied, with at least one equality. The boundary counts as part of the panel.":
-             "Both coordinates lie strictly between their bounds, so the ray reaches the interior."]),
+            which==="miss"?"At least one coordinate is greater than the upper end of its interval, so the ray does not meet the panel.":
+             which==="boundary"?"Both coordinates are in their intervals, and at least one is equal to an end value, so the point is on an edge.":
+             "Both coordinates lie strictly inside their intervals, so the point is not on an edge."]),
         ],
       };
     },

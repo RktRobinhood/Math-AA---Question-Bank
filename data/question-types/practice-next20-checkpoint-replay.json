@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t4-next20-checkpoint-replay",
-      "name": "Checkpoint Replay: keep or redraw the plan?",
+      "name": "Transition probabilities and choosing a plan, checkpoint game",
       "home": "ai-hl",
       "courses": [
         "ai-hl"

@@ -42,28 +42,28 @@
         ]};
       const fracArg="\\dfrac{x}{"+d+"}";
       let reason;
-      if(mode==="unbounded")reason="A finite point on the right has signed ray angle less than "+textAngle(6)+". It cannot supply the required angle "+textAngle(wanted)+".";
-      else if(mode==="at-cap")reason="The required signed ray angle equals the one at the boundary, so the boundary itself works.";
-      else if(mode==="inside")reason="The required angle is strictly less than the one at the boundary, so the restoring point lies before it.";
-      else reason="The needed signed angle is below "+textAngle(6)+" but above the boundary angle. A finite position exists on an extended wall, not on this wall.";
-      return {params:{left,right,nextLeft,cap,d,mode},graph,stem:"A gallery visitor V stands "+F(d)+" metres directly in front of point O on a flat wall. Coordinates $x$ along the wall are measured from O, with left negative. The original left and right barriers are at "+position(left,d)+" and "+position(right,d)+" metres. For endpoints $x=L$ and $x=R$, the angle between the two lines of sight is $\\displaystyle\\int_{L}^{R}\\dfrac{"+d+"}{"+(d*d)+"+x^2}\\,\\mathrm{d}x$ radians. The left barrier moves to "+position(nextLeft,d)+" metres. A right barrier can be placed at or before the right boundary of the wall, which is at "+position(cap,d)+" metres.",
+      if(mode==="unbounded")reason="For any point to the right of O, the angle is less than "+textAngle(6)+". It can never be the required angle "+textAngle(wanted)+".";
+      else if(mode==="at-cap")reason="The required angle is equal to this angle, so the barrier must be at the right end of the wall.";
+      else if(mode==="inside")reason="The required angle is less than this angle, so the barrier is to the left of the right end of the wall.";
+      else reason="The required angle is less than "+textAngle(6)+" but greater than the angle for the right end of the wall. A point exists on a longer wall, but not on this wall.";
+      return {params:{left,right,nextLeft,cap,d,mode},graph,stem:"A gallery visitor V stands "+F(d)+" metres directly in front of point O on a flat wall. Positions along the wall are given by the coordinate $x$, measured in metres from O, where $x$ is negative to the left of O. The original left and right barriers are at "+position(left,d)+" and "+position(right,d)+" metres. The angle at V between the lines to the points $x=L$ and $x=R$ is $\\displaystyle\\int_{L}^{R}\\dfrac{"+d+"}{"+(d*d)+"+x^2}\\,\\mathrm{d}x$ radians. The left barrier moves to "+position(nextLeft,d)+" metres. The right barrier can be moved to any point up to the right end of the wall, which is at "+position(cap,d)+" metres.",
         parts:[
-          P("Which is an antiderivative of the integrand?",2,pick(rng,"atan",[
+          P("Which expression is an antiderivative of $\\dfrac{"+d+"}{"+(d*d)+"+x^2}$?",2,pick(rng,"atan",[
             O("atan","$\\arctan\\left("+fracArg+"\\right)$"),O("scaled","$"+(d+1)+"\\arctan\\left("+fracArg+"\\right)$"),
             O("asin","$\\arcsin\\left("+fracArg+"\\right)$"),O("log","$\\ln\\left("+d*d+"+x^2\\right)$")
           ]),"Differentiate the inverse-tangent expression using the chain rule to recover the integrand."),
-          P("The original angle is $k\\pi$ radians. Find $k$.",2,angle(old),
+          P("The angle at V between the lines to the original barriers is $k\\pi$ radians. Find the value of $k$.",2,angle(old),
             "Evaluate the antiderivative at the two original barriers. Subtract "+textAngle(left)+" from "+textAngle(right)+" to get "+textAngle(old)+"."),
-          P("To restore the original angle, the right line of sight would need signed angle $k\\pi$ from the perpendicular VO, positive to the right. Find $k$.",3,angle(wanted),
-            "The new left line of sight has signed angle "+textAngle(nextLeft)+". Add the original opening of "+textAngle(old)+" to obtain "+textAngle(wanted)+"."),
+          P("The right barrier is now moved so that the angle at V between the barriers is again the original angle. For this, the line from V to the right barrier must make an angle of $c\\pi$ radians with VO, measured to the right of VO. Find the value of $c$.",3,angle(wanted),
+            "The line from V to the new left barrier has angle "+textAngle(nextLeft)+", where angles to the left of VO are negative. Add the original angle of "+textAngle(old)+" to obtain "+textAngle(wanted)+"."),
           P("Which conclusion is correct?",3,pick(rng,mode,[
-            O("inside","It can be restored at a point strictly before the right boundary."),
-            O("at-cap","It can be restored exactly at the right boundary."),
-            O("beyond","It cannot be restored on this wall, but a finite point further right would work."),
-            O("unbounded","No finite point to the right can restore it, even on an indefinitely extended wall.")
-          ]),"The signed angle at the right boundary is "+textAngle(cap)+".",reason),
-          P("With the new left barrier in place, the greatest opening on this wall is $k\\pi$ radians. Find $k$.",3,angle(latest),
-            "Use the full permitted width. Subtract the new left signed angle "+textAngle(nextLeft)+" from the right boundary angle "+textAngle(cap)+" to obtain "+textAngle(latest)+". Enter the coefficient only.")
+            O("inside","The original angle can be obtained with the right barrier to the left of the right end of the wall."),
+            O("at-cap","The original angle can be obtained only with the right barrier at the right end of the wall."),
+            O("beyond","The original angle cannot be obtained on this wall, but it could be obtained if the wall were longer."),
+            O("unbounded","The original angle cannot be obtained, even if the wall were extended to the right without end.")
+          ]),"The angle for the right end of the wall is "+textAngle(cap)+".",reason),
+          P("The left barrier stays in its new position. The greatest possible angle at V between the barriers on this wall is $m\\pi$ radians. Find the value of $m$.",3,angle(latest),
+            "Put the right barrier at the right end of the wall. Subtract the angle for the new left barrier, "+textAngle(nextLeft)+", from the angle for the right end of the wall, "+textAngle(cap)+" to obtain "+textAngle(latest)+". Enter the coefficient only.")
         ]};
     }
   });

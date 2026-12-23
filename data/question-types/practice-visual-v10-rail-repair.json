@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Rail repair: degree and connectedness",
+      "name": "Connected graphs and vertex degrees, joining a rail network",
       "syllabus": [
         "3.14"
       ],

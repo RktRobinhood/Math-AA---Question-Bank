@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Cooling chamber: Euler estimates and release limits",
+      "name": "Euler's method for a cooling model",
       "syllabus": [
         "5.16"
       ],

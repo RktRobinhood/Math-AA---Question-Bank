@@ -5,7 +5,7 @@
     {
       "id": "w6-number-power-identity-backsolve",
       "topic": 1,
-      "name": "Recover a missing exponent from equality at every positive input",
+      "name": "Unknown exponent in an identity with roots",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -32,7 +32,7 @@
     {
       "id": "w6-number-power-fourth-root-filter",
       "topic": 1,
-      "name": "Solve a hidden quadratic and reject an invalid fourth-root branch",
+      "name": "Equation in a fourth root that is a disguised quadratic",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -58,7 +58,7 @@
     {
       "id": "w6-number-power-competing-crossover",
       "topic": 1,
-      "name": "Find a whole-number switch between two opposite fractional-power responses",
+      "name": "Comparing two power functions with rational exponents",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -84,7 +84,7 @@
     {
       "id": "w6-number-power-geometric-cancellation",
       "topic": 1,
-      "name": "Cancel setting drift by multiplying two power responses",
+      "name": "Product of two power functions and percentage change",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -111,7 +111,7 @@
     {
       "id": "w6-number-log-identity-weight",
       "topic": 1,
-      "name": "Determine a log weight from an identity, then quantify the residual",
+      "name": "Unknown constant in a logarithmic identity",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -140,7 +140,7 @@
     {
       "id": "w6-number-log-average-missing-input",
       "topic": 1,
-      "name": "Recover a missing reading from the mean of three logs",
+      "name": "Mean of three logarithms and a missing value",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -170,7 +170,7 @@
     {
       "id": "w6-number-conjugate-reflection-components",
       "topic": 1,
-      "name": "Read the component and distance effects of conjugate reflection",
+      "name": "Complex conjugate as a reflection in the real axis",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -201,7 +201,7 @@
     {
       "id": "w6-number-conjugate-mix-reverse",
       "topic": 1,
-      "name": "Undo an unequal mix of a complex number and its conjugate",
+      "name": "Equation with a complex number and its conjugate",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -232,7 +232,7 @@
     {
       "id": "w6-number-complex-circle-row",
       "topic": 1,
-      "name": "Recover a complex point from a distance and an imaginary component",
+      "name": "Complex number at a given distance from another",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -263,7 +263,7 @@
     {
       "id": "w6-number-polar-cancel-vertical",
       "topic": 1,
-      "name": "Choose a polar magnitude so two phasors have a real sum",
+      "name": "Unknown modulus for a real sum of complex numbers",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -293,7 +293,7 @@
     {
       "id": "w6-number-polar-ordered-map-inverse",
       "topic": 1,
-      "name": "Undo a rotation and translation, then quantify an order error",
+      "name": "Rotation and translation of a complex number",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -323,7 +323,7 @@
     {
       "id": "w6-number-polar-inverse-wave-compensation",
       "topic": 1,
-      "name": "Design the missing sinusoid to obtain a specified resultant",
+      "name": "Adding sine waves with complex numbers",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

@@ -7,7 +7,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Use a local reference displacement to locate a tangent’s axis intercept",
+      "name": "X-intercept of a tangent",
       "syllabus": [
         "5.4"
       ],
@@ -43,7 +43,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Find the separation of stationary points from a slope measurement",
+      "name": "Distance between two stationary points",
       "syllabus": [
         "5.6"
       ],
@@ -77,7 +77,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Infer a pricing parameter from the revenue-maximising choice",
+      "name": "Unknown parameter from the price that maximises revenue",
       "syllabus": [
         "5.7"
       ],
@@ -112,7 +112,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Choose a local factor slope that flattens the product",
+      "name": "Product rule with values from a table",
       "syllabus": [
         "5.6"
       ],
@@ -147,7 +147,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Recover the scale and offset of a reverse-chain antiderivative",
+      "name": "Reverse chain rule and the constant of integration",
       "syllabus": [
         "5.10"
       ],
@@ -182,7 +182,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Separate the condition for stationarity from the sign of curvature",
+      "name": "Unknown coefficient and the second derivative test",
       "syllabus": [
         "5.10"
       ],
@@ -218,7 +218,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Distinguish a double zero of curvature from a genuine change of concavity",
+      "name": "Points of inflexion and repeated roots of the second derivative",
       "syllabus": [
         "5.10"
       ],
@@ -254,7 +254,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Locate the slowest instant, then measure how long the rate stays near it",
+      "name": "Slowest rate of increase of a model",
       "syllabus": [
         "5.10"
       ],
@@ -290,7 +290,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Track monotonic intervals under reversed input and negated output",
+      "name": "Increasing and decreasing intervals after a transformation",
       "syllabus": [
         "5.2"
       ],
@@ -324,7 +324,7 @@
       "topic": 5,
       "kind": "skill",
       "source": "extension",
-      "name": "Recover inverse-power model coefficients from two gradient readings",
+      "name": "Unknown coefficients from two gradients",
       "syllabus": [
         "5.3"
       ],

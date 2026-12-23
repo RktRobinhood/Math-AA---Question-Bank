@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Deduction cards: Bayes and reversing evidence",
+      "name": "Bayes' theorem with successive clues, card game",
       "syllabus": [
         "4.13"
       ],

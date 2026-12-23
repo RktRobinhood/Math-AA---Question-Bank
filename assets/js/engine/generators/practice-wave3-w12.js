@@ -14,7 +14,7 @@
     type:"t3-wave3-hidden-walk-measurement",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],syllabus:["3.15"],
     skills:["AI-AHL3.15.write-adjacency-matrix","AI-AHL3.15.count-walks"],
     unknown:"choose-a-diagnostic-walk-measurement",representation:"words",format:"value",levels:[5],calculator:true,
-    title:"Find the one walk count that reveals a hidden link",
+    title:"Which passage is missing from the plan?",
     build({rng}){
       const base=rng.pick(cases), n=base.length;
       const order=[0,...rng.shuffle(Array.from({length:n-1},(_,i)=>i+1))];
@@ -31,23 +31,23 @@
       const s2=result(mb,2), t2=result(mc,2);
       const actual=rng.pick(["b","c"]);
       const read=diagnostic?result(actual==="b"?mb:mc,diagnostic)[b]:null;
-      const proof=T`Swap the labels ${name(b)} and ${name(c)} on every room along a walk. This pairs the walks of the two models one-to-one, preserves length and every other endpoint, and exchanges the two pooled endpoints.`;
-      const options=[O("yes","Yes. A sufficiently large matrix power will always distinguish the models.","A later power can help only if the output keeps the distinguishing endpoints separate."),
-        O("no","No. At every length the two models differ, if at all, by exchanging the two pooled endpoint counts.","Pair walks by exchanging the two ambiguous endpoint labels."),
-        O("sum","Yes. Adding all the endpoint counts removes the ambiguity.","Adding pooled counts discards information and cannot distinguish these models.")];
-      const bounds=hi===low?T`exactly $${low}$ steps`:hi===6?T`between $${low}$ and $6$ steps inclusive`:T`between $${low}$ and $${hi}$ steps inclusive`;
-      const method=T`Compute the A-start row using the chosen power of each matrix, comparing the entry for ${name(b)}. ${diagnostic?`The first permitted unequal pair is at $${diagnostic}$ steps: $${result(mb,diagnostic)[b]}$ with A→${name(b)}, and $${result(mc,diagnostic)[b]}$ with A→${name(c)}.`:"The two counts are equal at every permitted length."}`;
-      const ends=mode==="pooled"?P("The operator can instead report just the total number of walks over all endpoints at each length. Can this reveal the added passage?",3,choose(rng,options,"no"),proof):
-        mode==="decode"?P(T`The borrowed counter can isolate walks ending at ${name(b)}. Its first permitted diagnostic uses $${diagnostic}$ steps and reports $${read}$. Which passage was added?`,3,choose(rng,[
-          O("b",T`A→${name(b)}`,"Compare the count in this model with the observed count."),
-          O("c",T`A→${name(c)}`,"Compare the count in this model with the observed count."),
-          O("none","The reading remains ambiguous.","The two entries for the isolated endpoint differ.")],actual),method):
-        P(T`A borrowed counter can report the count ending at ${name(b)} for a walk of ${bounds}. What is the smallest eligible length that distinguishes the models? Enter $0$ if no such length is permitted.`,3,ans.int(diagnostic??0),method);
-      return {params:{rows,b,c,mode,low,hi,read},stem:T`A museum route counter tracks one-way walks starting in room A. The known outgoing passages are ${rows.map((ends,i)=>T`${name(i)}→${ends.map(name).join(", ")}`).join("; ")}. Exactly one further passage leaves A: either A→${name(b)} or A→${name(c)}. Walks may revisit rooms. In an adjacency matrix, rows give the starting rooms and columns the destinations, both in alphabetical order.`,
+      const proof=T`Rooms ${name(b)} and ${name(c)} have the same connections apart from the extra passage. So exchanging the labels ${name(b)} and ${name(c)} along a walk pairs the walks of the two cases one-to-one. The length does not change, and only the counts for ${name(b)} and ${name(c)} are exchanged.`;
+      const options=[O("yes","Yes. Any sufficiently large length shows which passage it is.","A greater length can help only if the report keeps the two rooms separate."),
+        O("no",T`No. For every length, changing the extra passage can only exchange the counts for ${name(b)} and ${name(c)}.`,"Pair the walks by exchanging the labels of these two rooms."),
+        O("sum","Yes. The total over all the rooms shows which passage it is.","Adding the counts loses information, and the total is the same in both cases.")];
+      const bounds=hi===low?T`length $${low}$`:T`length from $${low}$ to $${hi}$, inclusive`;
+      const method=T`Find the first row of the powers of each adjacency matrix, and compare the entries for ${name(b)}. ${diagnostic?`The first allowed length with different entries is $${diagnostic}$: $${result(mb,diagnostic)[b]}$ with A→${name(b)}, and $${result(mc,diagnostic)[b]}$ with A→${name(c)}.`:"The two entries are equal for every allowed length."}`;
+      const ends=mode==="pooled"?P("A second report gives only the total number of walks of the chosen length from A to all the rooms. Is there a length for which this report shows which passage is the extra one?",3,choose(rng,options,"no"),proof):
+        mode==="decode"?P(T`The number of walks of length $${diagnostic}$ from A to ${name(b)} is found to be $${read}$. Which passage is the extra one?`,3,choose(rng,[
+          O("b",T`A→${name(b)}`,"Compare the number of walks in this case with the number found."),
+          O("c",T`A→${name(c)}`,"Compare the number of walks in this case with the number found."),
+          O("none","It is not possible to tell.",T`The two numbers of walks ending at ${name(b)} are different.`)],actual),method):
+        P(T`Another counter gives the number of walks from A to ${name(b)}, but only for walks of ${bounds}. Find the smallest such length that shows which passage is the extra one. Enter $0$ if there is none.`,3,ans.int(diagnostic??0),method);
+      return {params:{rows,b,c,mode,low,hi,read},stem:T`The rooms of a museum are joined by one-way passages. The known passages are ${rows.map((ends,i)=>T`${name(i)}→${ends.map(name).join(", ")}`).join("; ")}. There is exactly one more passage: either A→${name(b)} or A→${name(c)}. A walk may visit a room more than once. In the adjacency matrix, rows represent the starting rooms and columns the destinations, both in alphabetical order.`,
         parts:[
-          P(T`If the added passage ends at ${name(b)}, which is the first row of the adjacency matrix?`,3,choose(rng,[O("b",vector(mb[0]),"Use the outgoing edges of room A."),O("c",vector(mc[0]),"This uses the other candidate link."),O("none",vector(rows.map((_,i)=>+rows[0].includes(i))),"Include the added passage, not only the known ones.")],"b"),T`Record $1$ in columns with an arrow leaving A and $0$ elsewhere. Include the new arrow to ${name(b)}.`),
-          P(T`If the same passage was added, how many exactly two-step walks from A end at ${name(b)}?`,3,ans.int(s2[b]),T`The A-start rows of the two squared matrices are ${vector(s2)} and ${vector(t2)}. Read the column for the requested endpoint in the first row.`),
-          P(T`The standard report gives separate counts for all other endpoints, but adds the counts for ${name(b)} and ${name(c)} together. Can any choice of length make this report distinguish the two models?`,3,choose(rng,options,"no"),proof),
+          P(T`If the extra passage is A→${name(b)}, which is the first row of the adjacency matrix?`,3,choose(rng,[O("b",vector(mb[0]),"Use the outgoing edges of room A."),O("c",vector(mc[0]),"This uses the other possible passage."),O("none",vector(rows.map((_,i)=>+rows[0].includes(i))),"Include the extra passage, not only the known ones.")],"b"),T`Write $1$ in each column whose room can be reached directly from A, and $0$ elsewhere. Include the extra passage to ${name(b)}.`),
+          P(T`If the extra passage is A→${name(b)}, find the number of walks of length $2$ from A to ${name(b)}.`,3,ans.int(s2[b]),T`The first row of the square of the adjacency matrix is ${vector(s2)}. The entry in the column for ${name(b)} is the number of walks.`),
+          P(T`A report gives the number of walks of a chosen length from A to each room, but it gives only one total for ${name(b)} and ${name(c)} together. Is there a length for which this report shows which passage is the extra one?`,3,choose(rng,options,"no"),proof),
           ends]};
     }
   });

@@ -4,7 +4,7 @@
   "types": [
     {
       "id": "t4-empirical-forecast",
-      "name": "Forecasts from observed frequencies",
+      "name": "Expected numbers from observed frequencies",
       "topic": 4,
       "source": "extension",
       "kind": "skill",
@@ -19,7 +19,7 @@
     },
     {
       "id": "t4-binomial-reading-cdf",
-      "name": "Read and rearrange binomial cumulative probabilities",
+      "name": "Binomial probabilities from a cumulative table",
       "topic": 4,
       "source": "extension",
       "kind": "skill",
@@ -35,7 +35,7 @@
     },
     {
       "id": "t4-binomial-with-condition",
-      "name": "Binomial probabilities with information or uncertainty",
+      "name": "Conditional probability with a binomial distribution",
       "topic": 4,
       "source": "extension",
       "kind": "skill",

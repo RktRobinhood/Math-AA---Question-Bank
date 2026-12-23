@@ -7,7 +7,7 @@
     "topic": 3,
     "source": "extension",
     "kind": "skill",
-    "name": "Where can both signs be photographed?",
+    "name": "Pythagoras and elevation, positions for photographing two signs",
     "syllabus": ["3.2", "3.3"],
     "skills": ["SL3.2.right-angle", "SL3.2.right-side", "SL3.3.elevation-depression", "SL3.3.multi-triangle"],
     "unknowns": [{

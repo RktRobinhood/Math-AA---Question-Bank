@@ -10,7 +10,7 @@
       "topic": 1,
       "source": "extension",
       "kind": "skill",
-      "name": "Can two tests prove a divisibility claim?",
+      "name": "Counterexample and proof of divisibility using remainders",
       "syllabus": [
         "1.6"
       ],
@@ -43,7 +43,7 @@
       "topic": 2,
       "source": "extension",
       "kind": "skill",
-      "name": "When a meter hides the difference",
+      "name": "Two quadratic models with a maximum meter reading",
       "syllabus": [
         "2.4"
       ],

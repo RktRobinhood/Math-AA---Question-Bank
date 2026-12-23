@@ -14,7 +14,7 @@
     type: "fn-ai-test-model", unknown: "shared-exponential-ceiling-from-two-measurement-bands", representation: "table",
     format: "value", levels: [5], syllabus: ["2.6", "2.5", "1.6"],
     skills: ["AI-SL2.6.test-model", "AI-SL2.5.exponential-model", "AI-SL1.6.bounds-of-calculation"],
-    title: "Test a shared exponential model using two uncertain readings",
+    title: "Test an exponential model using two temperature ranges",
     build({ rng }) {
       const start = rng.int(14, 24), low = start + 4 * rng.int(6, 13), high = low + 4 * rng.int(1, 3);
       const first = [(start + low) / 2, (start + high) / 2];
@@ -29,38 +29,38 @@
       const closest = Math.max(next[0], Math.min(next[1], center)), tolerance = Math.abs(center - closest);
       const range = ([l, u]) => M("[" + num(l) + "," + num(u) + "]");
       const answerIndex = {
-        none: opt("none", "No single limiting temperature fits both readings.", "The output intervals overlap or touch, so at least one common limit works."),
-        one: opt("one", "Exactly one limiting temperature fits both readings.", "Both closed intervals must meet at just one endpoint for there to be exactly one common limit."),
-        many: opt("many", "More than one limiting temperature fits both readings.", "An empty intersection gives no common limit, and a single point gives only one."),
+        none: opt("none", "No value of $C$ fits both ranges.", "The ranges at two minutes overlap or touch, so at least one value of $C$ fits both."),
+        one: opt("one", "Exactly one value of $C$ fits both ranges.", "The two ranges must meet at just one endpoint for there to be exactly one value of $C$."),
+        many: opt("many", "More than one value of $C$ fits both ranges.", "If the ranges do not meet there is no value of $C$, and if they meet at a single point there is only one."),
       };
       return {
         params: { start, first, center, half, second },
-        stem: "A container starts at " + M(start + "^{\\circ}\\mathrm{C}") + " and warms over time. Its proposed temperature model, in degrees Celsius at time " + M("t") +
-          " minutes, is " + M("T(t)=C-(C-" + start + ")\\left(\\frac{1}{2}\\right)^{t}") + ", with " + M("t\\ge 0") + " and one fixed limiting temperature " +
-          M("C>" + start) + ". The table gives inclusive ranges for the actual temperatures at two times.",
+        stem: "A container at a temperature of " + M(start + "^{\\circ}\\mathrm{C}") + " starts to warm up. Its temperature, in degrees Celsius, after " + M("t") +
+          " minutes is modelled by " + M("T(t)=C-(C-" + start + ")\\left(\\frac{1}{2}\\right)^{t}") + ", where " + M("t\\ge 0") + " and " + M("C") + " is a constant with " +
+          M("C>" + start) + ". The table gives the range of possible temperatures, including the endpoints, at two times.",
         table: { head: ["Time in minutes", "Temperature range in degrees Celsius"], rows: [[N(1), range(first)], [N(2), range(second)]] },
         parts: [
-          P("Using the first reading alone, find the smallest possible value of " + M("C") + ".", 1, ans.int(low), [
-            "The first reading is " + M("T(1)=\\dfrac{C+" + start + "}{2}") + ", so " + M("C=2T(1)-" + start) + ".",
-            "The smallest fitted limit comes from the lower endpoint " + N(first[0]) + ", giving " + N(low) + ".",
+          P("Using only the range at one minute, find the smallest possible value of " + M("C") + ".", 1, ans.int(low), [
+            "At one minute, " + M("T(1)=\\dfrac{C+" + start + "}{2}") + ", so " + M("C=2T(1)-" + start) + ".",
+            "The smallest value of " + M("C") + " comes from the lower endpoint " + N(first[0]) + ", which gives " + N(low) + ".",
           ]),
-          P("Using the first reading alone, find the greatest possible value of " + M("C") + ".", 1, ans.int(high), [
-            "The largest comes from the upper endpoint " + N(first[1]) + ", which gives " + N(high) + ".",
+          P("Using only the range at one minute, find the greatest possible value of " + M("C") + ".", 1, ans.int(high), [
+            "The greatest value comes from the upper endpoint " + N(first[1]) + ", which gives " + N(high) + ".",
           ]),
-          P("What can be said about a single model fitting both readings?", 3, ans.choice(rng, answerIndex[verdict],
+          P("Which statement is correct when both ranges are used?", 3, ans.choice(rng, answerIndex[verdict],
             Object.entries(answerIndex).filter(([id]) => id !== verdict).map(([, item]) => item), 3), [
-            "At two minutes, " + M("T(2)=\\dfrac{3C+" + start + "}{4}") + ". The limits from the first reading give a predicted temperature band " + range(next) + ".",
-            "The second reading allows the band " + range(second) + ".",
-            verdict === "none" ? "The bands do not meet. Each reading alone allows a limit, but none works for both." :
-              verdict === "one" ? "The closed bands meet at one endpoint. That temperature comes from exactly one value of the limit." :
-              "The overlapping band has positive length. Every temperature in the overlap comes from a distinct feasible limit.",
+            "At two minutes, " + M("T(2)=\\dfrac{3C+" + start + "}{4}") + ". The values of " + M("C") + " from the first range give predicted temperatures " + range(next) + ".",
+            "The second range in the table is " + range(second) + ".",
+            verdict === "none" ? "These ranges do not meet, so no value of $C$ works for both." :
+              verdict === "one" ? "These ranges meet at one endpoint. That temperature comes from exactly one value of $C$." :
+              "These ranges overlap in an interval. Each temperature in the overlap comes from a different value of $C$.",
           ]),
-          P("Keep the first reading. Centre a new second band at " + N(center) + " degrees Celsius. Find the smallest non-negative number of degrees above and below the centre that the new band must allow so a common model exists.", 2, ans.int(tolerance), [
-            "The predicted band " + range(next) + " is unchanged. The closest permitted temperature to " + N(center) + " is " + N(closest) + ".",
-            "Use the distance " + absolute(center, closest) + ", which is " + N(tolerance) + ". An exact endpoint touch is allowed.",
+          P("The range at two minutes is replaced by " + M(num(center) + "\\pm d") + " degrees Celsius, where " + M("d\\ge 0") + ". The range at one minute does not change. Find the smallest value of " + M("d") + " for which at least one value of " + M("C") + " fits both ranges.", 2, ans.int(tolerance), [
+            "The predicted range " + range(next) + " does not change. The closest temperature in it to " + N(center) + " is " + N(closest) + ".",
+            "Use the distance " + absolute(center, closest) + ", which is " + N(tolerance) + ". The endpoints are included, so it is enough for the ranges to meet at one endpoint.",
           ]),
-          P("At this smallest allowance, find the limiting temperature, in degrees Celsius.", 1, ans.frac(4 * closest - start, 3), [
-            "The new range first admits the predicted temperature " + N(closest) + ".",
+          P("For this value of $d$, find the exact value of $C$.", 1, ans.frac(4 * closest - start, 3), [
+            "The two ranges meet at the temperature " + N(closest) + ".",
             "Solve " + M("\\dfrac{3C+" + start + "}{4}=" + num(closest)) + " to give " + M("C=" + frac(4 * closest - start, 3)) + ".",
           ]),
         ],
@@ -72,7 +72,7 @@
     home: "aa-hl", calculator: false, type: "t4-ahl-bayes", unknown: "normal-tails-reverse-the-more-likely-source", representation: "table",
     format: "value", levels: [5], syllabus: ["4.13","4.9"],
     skills: ["AHL4.13.bayes-formula","AHL4.13.total-probability","SL4.9.symmetry-probability"],
-    title: "Use normal tails to find when a reading reverses the likely source",
+    title: "Use normal distributions and Bayes’ theorem to compare two sources",
     build({ rng }) {
       const a = rng.int(8, 18), b = rng.int(23, 36), k = rng.int(18, 46);
       const i = rng.int(3, 6), j = rng.int(1, i - 1);
@@ -82,46 +82,46 @@
       const pA = M(frac(a, 100)), pB = M(frac(b, 100)), p = M("p"), kx = M("X>" + k), notKx = M("X\\le " + k);
       return {
         params: { k, i, j, a, b, u, v },
-        stem: "An instrument reading " + M("X") + " comes from source A or source B. Within each source, readings are normally distributed. The table shows each mean and the probability of falling in a symmetric interval ending at " + N(k) +
-          ". Initially, the probability of selecting source A is " + M(frac(u, v)) + ".",
+        stem: "A reading " + M("X") + " comes from source A or source B. The readings from each source are normally distributed. For each source, the table shows the mean, an interval that is symmetric about the mean, and the probability that a reading from that source is in the interval." +
+          " The probability that a reading comes from source A is " + M(frac(u, v)) + ".",
         table: {
-          head: ["Source", "Mean", "Central interval", "Probability in the interval"],
+          head: ["Source", "Mean", "Interval", "Probability in the interval"],
           rows: [
             ["A", N(k - i), M("[" + (k - 2 * i) + "," + k + "]"), M(frac(100 - 2 * a, 100))],
             ["B", N(k - j), M("[" + (k - 2 * j) + "," + k + "]"), M(frac(100 - 2 * b, 100))],
           ],
         },
         parts: [
-          P("Find the probability of " + kx + " for a reading known to come from source A.", 1, ans.frac(a, 100), [
-            "There are two equal tails outside A's central interval. The upper one has probability " + pA + ".",
+          P("Given that a reading comes from source A, find the probability that " + kx + ".", 1, ans.frac(a, 100), [
+            "There are two equal tails outside the interval for A. The upper one has probability " + pA + ".",
           ]),
-          P("Find the probability of " + kx + " for a reading known to come from source B.", 1, ans.frac(b, 100), [
-            "Repeat the symmetry argument using B's central probability, giving " + pB + ".",
+          P("Given that a reading comes from source B, find the probability that " + kx + ".", 1, ans.frac(b, 100), [
+            "Use symmetry in the same way with the probability for B, giving " + pB + ".",
           ]),
-          P("A reading satisfies " + kx + ". Find the probability that it came from source A.", 2, ans.frac(upperA, upperA + upperB), [
-            "Multiply each source's prior probability by its own upper-tail probability.",
-            "The two joint weights, scaled by a common positive constant, are " + N(upperA) + " and " + N(upperB) + ". Source A's share is " + M(frac(upperA, upperA + upperB)) + ".",
+          P("Given that " + kx + ", find the probability that the reading comes from source A.", 2, ans.frac(upperA, upperA + upperB), [
+            "Multiply the probability of each source by its own upper-tail probability.",
+            "The two products are in the ratio " + M(num(upperA) + ":" + num(upperB)) + ". The probability of source A is " + M(frac(upperA, upperA + upperB)) + ".",
           ]),
-          P("A reading instead satisfies " + notKx + ". Find the probability that it came from source A.", 2, ans.frac(lowerA, lowerA + lowerB), [
-            "Within each source use the complement of the upper-tail probability. The resulting scaled joint weights are " + N(lowerA) + " and " + N(lowerB) + ".",
-            "Source A's share of these two weights is " + M(frac(lowerA, lowerA + lowerB)) + ".",
+          P("Given that " + notKx + ", find the probability that the reading comes from source A.", 2, ans.frac(lowerA, lowerA + lowerB), [
+            "For each source, use the complement of the upper-tail probability. The two products are in the ratio " + M(num(lowerA) + ":" + num(lowerB)) + ".",
+            "The probability of source A is " + M(frac(lowerA, lowerA + lowerB)) + ".",
           ]),
-          P("Now let " + p + " be the prior probability of source A. Find the value at which the two sources are equally likely after a reading satisfying " + notKx + ".", 2, ans.frac(...lo), [
-            "Equate the two joint weights: " + M(num(100-a) + "p=" + num(100-b) + "(1-p)") + ". The common factor of one hundred cancels.",
-            "This gives " + M("p=" + frac(...lo)) + ". Larger priors make A more likely for this group.",
+          P("The probability that a reading comes from source A is now changed to " + p + ". Find the value of " + p + " for which the two sources are equally likely, given that " + notKx + ".", 2, ans.frac(...lo), [
+            "Equate the two products: " + M(num(100-a) + "p=" + num(100-b) + "(1-p)") + ". The common factor of one hundred cancels.",
+            "This gives " + M("p=" + frac(...lo)) + ". For larger values of $p$, source A is more likely.",
           ]),
-          P("Find the value of " + p + " at which the two sources are tied after a reading satisfying " + kx + ".", 2, ans.frac(...hi), [
-            "Equate the upper-tail joint weights: " + M(num(a) + "p=" + num(b) + "(1-p)") + ".",
-            "This gives " + M("p=" + frac(...hi)) + ". Smaller priors make B more likely for this group.",
+          P("Find the value of " + p + " for which the two sources are equally likely, given that " + kx + ".", 2, ans.frac(...hi), [
+            "Equate the two products for the upper tails: " + M(num(a) + "p=" + num(b) + "(1-p)") + ".",
+            "This gives " + M("p=" + frac(...hi)) + ". For smaller values of $p$, source B is more likely.",
           ]),
-          P("When is B strictly more likely above the cutoff and A strictly more likely at or below it?", 1, ans.choice(rng,
+          P("Find the set of values of " + p + " for which source B is more likely than source A given that " + kx + ", and source A is more likely than source B given that " + notKx + ".", 1, ans.choice(rng,
             opt("strict-middle", M(frac(...lo) + "<p<" + frac(...hi))),
             [
-              opt("inclusive", M(frac(...lo) + "\\le p\\le " + frac(...hi)), "At either endpoint one of the two decisions is a tie, not a strict preference."),
+              opt("inclusive", M(frac(...lo) + "\\le p\\le " + frac(...hi)), "At each endpoint the two sources are equally likely in one of the two cases."),
               opt("outside", M("p<" + frac(...lo)) + " or " + M("p>" + frac(...hi)), "Both comparisons have to hold, not just one."),
-              opt("all", "For every prior between zero and one.", "The cutoff changes the more likely source only for certain prior mixes."),
+              opt("all", "$0<p<1$", "The more likely source changes only for some values of $p$."),
             ],4), [
-              "Both strict comparisons must hold. The lower tie point is excluded because A must win at or below the cutoff; the upper is excluded because B must win above it.",
+              "Both conditions must hold. The endpoints are not included, because at each endpoint the two sources are equally likely in one of the cases.",
             ]),
         ],
       };

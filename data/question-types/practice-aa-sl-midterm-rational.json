@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "fn-midterm-reciprocal-calibration",
-      "name": "Rational calibration: read, reconstruct and compare",
+      "name": "Rational model from its asymptotes and a point",
       "home": "aa-sl",
       "courses": [
         "aa-sl"

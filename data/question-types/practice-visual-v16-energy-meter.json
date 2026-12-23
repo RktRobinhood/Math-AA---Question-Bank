@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Course energy meter: integrate and calibrate",
+      "name": "Integrating a rate with an initial condition, energy meter",
       "syllabus": [
         "5.10"
       ],

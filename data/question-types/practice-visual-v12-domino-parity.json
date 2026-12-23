@@ -10,7 +10,7 @@
       "topic": 1,
       "source": "extension",
       "kind": "skill",
-      "name": "Domino board: parity and forced moves",
+      "name": "Proof about tiling a board with dominoes",
       "syllabus": [
         "1.6"
       ],

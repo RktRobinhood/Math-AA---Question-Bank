@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "w4-fn-perpendicular-drop",
-      "name": "Find the closest point on a straight route",
+      "name": "Shortest distance from a point to a line",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -29,7 +29,7 @@
     },
     {
       "id": "w4-fn-cable-safe-segment",
-      "name": "Find the portion of a straight cable that satisfies two limits",
+      "name": "Length of part of a sloping line, cable with limits",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -55,7 +55,7 @@
     },
     {
       "id": "w4-fn-calibration-reject-time",
-      "name": "Distinguish a physical inverse reading from extrapolation",
+      "name": "Inverse values within a restricted domain, instrument reading",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -81,7 +81,7 @@
     },
     {
       "id": "w4-fn-inverse-duplicate-witness",
-      "name": "Find numerical witnesses that a function is not one-to-one",
+      "name": "Restricting the domain so that an inverse exists",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -107,7 +107,7 @@
     },
     {
       "id": "w4-fn-arch-width-transfer",
-      "name": "Transfer a measured width to a different height on a parabola",
+      "name": "Width of a parabolic arch at different heights",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -133,7 +133,7 @@
     },
     {
       "id": "w4-fn-mirror-quadratic-repair",
-      "name": "Reconstruct a quadratic from repeated outputs and its axis",
+      "name": "Quadratic function from its axis of symmetry and a table",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -159,7 +159,7 @@
     },
     {
       "id": "w4-fn-affine-restore-feature",
-      "name": "Recover an original graph feature by undoing mixed transformations",
+      "name": "Original maximum point before a combined transformation",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -185,7 +185,7 @@
     },
     {
       "id": "w4-fn-decay-gap-matching",
-      "name": "Match two exponentially decaying gaps above different baselines",
+      "name": "Exponential decay towards two different asymptotes",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -211,7 +211,7 @@
     },
     {
       "id": "w4-fn-reciprocal-asymptote-absent-output",
-      "name": "Write down the horizontal asymptote",
+      "name": "Horizontal asymptote of a shifted reciprocal function",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -237,7 +237,7 @@
     },
     {
       "id": "w4-fn-refine-bracket",
-      "name": "Locate an intersection between two values",
+      "name": "Locating an intersection from a table of values",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -263,7 +263,7 @@
     },
     {
       "id": "w4-fn-unit-chain-ready",
-      "name": "Choose the quantity needed for the next calculation",
+      "name": "Order of steps in a two-stage calculation",
       "source": "extension",
       "kind": "prior-learning",
       "topic": 2,
@@ -293,7 +293,7 @@
     },
     {
       "id": "w4-fn-reciprocal-linear-tradeoff",
-      "name": "Balance a reciprocal penalty against a rising linear cost",
+      "name": "Minimum of a reciprocal plus linear cost function",
       "source": "extension",
       "kind": "skill",
       "topic": 2,

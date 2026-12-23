@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Depth Probe: identify a triangular plane",
+      "name": "Plane through three points, heights on a triangular face",
       "syllabus": [
         "3.17"
       ],

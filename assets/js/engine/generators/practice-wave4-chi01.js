@@ -27,13 +27,13 @@
     return 1-Math.exp(-z)*z**1.5*sum/(.75*Math.sqrt(Math.PI));
   }
   const decision=(p)=>p<alpha?"Reject":"Do not reject";
-  const assessment=(bname,p)=>bname+": "+SF(p)+". "+decision(p)+" the fitted model.";
-  const pWork=(s,p,df)=>"On the calculator use the chi-square right-tail probability above the unrounded statistic (about "+SF(s)+") with "+F(df)+" degrees of freedom. This gives $p="+fmt.sf(p,3)+"$.";
+  const assessment=(bname,p)=>bname+": "+SF(p)+". "+decision(p)+" the model.";
+  const pWork=(s,p,df)=>"On the calculator, find the upper-tail chi-squared probability above the unrounded statistic (about "+SF(s)+") with "+F(df)+" degrees of freedom. This gives $p="+fmt.sf(p,3)+"$.";
   register({
     type:"t4-cw4-chi-two-legal-groupings",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],
     syllabus:["4.12"],skills:["AI-AHL4.12.combine-categories","AI-AHL4.12.reduce-df"],
     unknown:"audit-goodness-of-fit-across-legal-category-pools",representation:"table",format:"value",
-    levels:[5],calculator:true,title:"When a chi-square decision depends on grouping",
+    levels:[5],calculator:true,title:"Combine categories in a chi-squared goodness-of-fit test",
     build({rng}){
       const mode=rng.pick(Object.keys(bank)), fixture=rng.pick(bank[mode]), reversed=rng.pick([true,false]);
       const firstExpected=fixture.slice(0,3),firstObserved=fixture.slice(3);
@@ -46,42 +46,42 @@
       const reject=ps.map(p=>p<alpha),fixedReject=fixedPs.map(p=>p<alpha), flips=reject.map((x,i)=>x!==fixedReject[i]);
       const match=(a,b)=>a?(b?"both":"p"):(b?"q":"neither");
       return {params:{mode,fixture,reversed,o,e,n,pooledObserved,pooledExpected,df,fixedDf,stats,ps,fixedPs,reject,fixedReject,flips},
-        stem:"An independent random sample of "+F(n)+" service response times is sorted into bands A to E, from shortest to longest. A model assigns fixed probabilities to bands A, B and C. It splits the remaining probability between D and E using one parameter fitted from the observed ratio of D to E. The expected counts in the table come from this fit. Test the model at the "+F(alpha)+" significance level. Only adjacent bands may be combined, and every expected count used in the test must be greater than "+F(5)+".",
+        stem:"A random sample of "+F(n)+" service response times is sorted into five bands, A to E, from shortest to longest. In a model for these times, the probabilities of bands A, B and C are fixed. The remaining probability is divided between D and E using one parameter, which is estimated from the observed data. The table shows the observed frequencies and the expected frequencies for this model. A $\\chi^2$ goodness-of-fit test is carried out at the "+F(alpha)+" significance level. Only adjacent bands can be combined, and every expected frequency used in the test must be greater than "+F(5)+".",
         table:{head:["Band","Observed","Expected"],rows:bands.map((b,i)=>[b,F(o[i]),F(e[i])])},
         parts:[
-          P("Why is pooling needed, and which two alternatives combine as few bands as possible?",3,
+          P("Why must some bands be combined, and in which ways can this be done by combining only two bands?",3,
             choice(rng,[
-              O("pools","B has a low expected count. Merge A with B, or merge B with C.","Either single merge removes the only expected count at or below the permitted minimum."),
-              O("one-pool","B has a low expected count. Merge B with C only.","A and B are also adjacent and have a sufficiently large combined expected count."),
-              O("tails","D and E must be merged because their counts were fitted.","The fitting changes the degrees of freedom; it does not make these expected counts too small."),
-              O("none","No pooling is needed because the total sample is large.","The minimum applies to each expected count, not the sample size.")],"pools"),
-            "Band B has expected count "+F(e[1])+". Keeping it alone breaks the rule. The alternatives are P: merge A and B, or Q: merge B and C. Either leaves four bands, each with expected count greater than "+F(5)+"."),
-          P("Both procedures combine one pair: P combines A and B, and Q combines B and C. Find the degrees of freedom used in each test.",2,
-            ans.int(df),"Both groupings retain four categories. Subtract one for the fixed total and one for the fitted D–E split: $4-1-1=2$."),
+              O("pools","The expected frequency of B is too small. Combine A and B, or combine B and C.","Each of these removes the only expected frequency that is too small."),
+              O("one-pool","The expected frequency of B is too small. The only way is to combine B and C.","A and B are also adjacent, and their combined expected frequency is large enough."),
+              O("tails","D and E must be combined because a parameter was estimated for them.","Estimating a parameter changes the degrees of freedom. The expected frequencies of D and E are large enough."),
+              O("none","No bands need to be combined, because the total sample is large.","The condition is about each expected frequency, not the sample size.")],"pools"),
+            "Band B has expected frequency "+F(e[1])+", which is not greater than "+F(5)+". Combining A and B, or combining B and C, leaves four bands, each with expected frequency greater than "+F(5)+"."),
+          P("In test P, bands A and B are combined. In test Q, bands B and C are combined instead. The number of degrees of freedom is the same for both tests. Find this number.",2,
+            ans.int(df),"Both tests have four categories. Subtract one for the fixed total and one for the estimated parameter: $4-1-1=2$."),
           ...["P","Q"].map((name,i)=>{
             const report=p=>"$\\chi^2="+fmt.sf(stats[i],3)+",\\quad p="+fmt.sf(p,3)+"$";
-            return P("Find the test statistic and p-value for "+name+" to three significant figures. Select the matching pair.",2,
-              choice(rng,[O("exact",report(ps[i]),"This uses the pooled counts and the fitted-model degrees of freedom."),
-                O("fixed",report(fixedPs[i]),"This p-value treats the fitted parameter as fixed."),
-                O("left",report(1-ps[i]),"This p-value uses the lower tail instead of the upper tail.")],"exact"),
-              "For "+name+", the pooled observed counts are "+list(pooledObserved[i])+" and expected counts are "+list(pooledExpected[i])+".",
+            return P("Find the test statistic and the $p$-value for test "+name+". Which values are correct to three significant figures?",2,
+              choice(rng,[O("exact",report(ps[i]),"This uses the combined frequencies and the correct degrees of freedom."),
+                O("fixed",report(fixedPs[i]),"This $p$-value uses too many degrees of freedom. One parameter was estimated from the data."),
+                O("left",report(1-ps[i]),"This $p$-value uses the lower tail instead of the upper tail.")],"exact"),
+              "For test "+name+", the observed frequencies are "+list(pooledObserved[i])+" and the expected frequencies are "+list(pooledExpected[i])+".",
               "Use those two lists. The sum of $\\dfrac{(O-E)^2}{E}$ is "+SF(stats[i])+".",pWork(stats[i],ps[i],df));
           }),
-          P("Which procedures reject the fitted model at this significance level?",2,
+          P("In which tests is the model rejected at this significance level?",2,
             choice(rng,[O("both","Both P and Q."),O("p","P only."),O("q","Q only."),O("neither","Neither P nor Q.")],match(...reject)),
-            assessment("P",ps[0])+" "+assessment("Q",ps[1])+" Not rejecting is not proof that the model is true."),
-          P("Which rule would avoid picking a grouping for its result?",1,
+            assessment("P",ps[0])+" "+assessment("Q",ps[1])+" Not rejecting the model does not prove that it is true."),
+          P("Which rule avoids choosing which bands to combine because of the result it gives?",1,
             choice(rng,[
-              O("before","Choose a context-based pooling rule before inspecting the data.","This prevents choosing a grouping because of the resulting decision."),
-              O("smallest","Use whichever permitted grouping gives the smaller p-value.","This selects evidence after seeing the results."),
-              O("largest","Use whichever permitted grouping gives the larger p-value.","This also selects evidence after seeing the results.")
+              O("before","Decide which bands to combine, using the context, before looking at the data.","The choice cannot then depend on the result."),
+              O("smallest","Use the test that gives the smaller $p$-value.","This makes the choice after seeing the results."),
+              O("largest","Use the test that gives the larger $p$-value.","This also makes the choice after seeing the results.")
             ],"before"),
-            "For example, the analyst could decide in advance which neighbouring times receive the same service rating. If no rule was set and the decisions disagree, report the sensitivity."),
-          P("What degrees of freedom would someone use if they incorrectly treated every model parameter as fixed?",1,ans.int(fixedDf),
-            "The incorrect calculation would be $4-1=3$. The observed and expected lists, and the test statistics, would not change."),
-          P("Which decisions would change under this incorrect assumption?",1,
+            "For example, bands that are given the same service rating could be combined. If no rule was chosen in advance and the two tests give different conclusions, both results should be reported."),
+          P("A student forgets that one parameter was estimated from the data. Find the number of degrees of freedom that the student would use.",1,ans.int(fixedDf),
+            "The incorrect calculation would be $4-1=3$. The frequencies and the test statistics would not change."),
+          P("For which tests would the student reach a different conclusion from the correct one?",1,
             choice(rng,[O("both","Both P and Q."),O("p","P only."),O("q","Q only."),O("neither","Neither P nor Q.")],match(...flips)),
-            "Recalculate the right-tail probabilities with "+F(fixedDf)+" degrees of freedom, holding the statistics fixed. "+
+            "Find the upper-tail probabilities with "+F(fixedDf)+" degrees of freedom, using the same test statistics. "+
             assessment("P",fixedPs[0])+" "+assessment("Q",fixedPs[1]))
         ]};
     }

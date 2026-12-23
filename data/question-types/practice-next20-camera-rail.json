@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t3-next20-camera-rail",
-      "name": "Camera Rail: distance and inverse branches",
+      "name": "Cosine rule for a variable distance, camera on a rail",
       "home": "aa-sl",
       "courses": [
         "aa-sl"

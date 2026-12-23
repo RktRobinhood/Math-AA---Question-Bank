@@ -7,7 +7,7 @@
     "topic": 4,
     "source": "extension",
     "kind": "skill",
-    "name": "Can two-week records reveal the weekly model?",
+    "name": "Transition matrix from its square",
     "syllabus": ["4.19", "1.15"],
     "skills": ["AI-AHL4.19.transition-matrix", "AI-AHL4.19.steady-state", "AI-AHL4.19.interpret-model", "AI-AHL1.15.eigenvalues", "AI-AHL1.15.eigenvectors"],
     "unknowns": [{

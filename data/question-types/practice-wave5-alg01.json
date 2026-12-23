@@ -7,7 +7,7 @@
     "topic": 1,
     "source": "extension",
     "kind": "skill",
-    "name": "When are all four roots on one circle?",
+    "name": "Quartic equations with all roots on a circle",
     "syllabus": ["1.14", "2.12"],
     "skills": ["AHL1.14.conjugate-root", "AHL1.14.roots-geometry", "AHL2.12.factorise-solve", "AHL2.12.root-property"],
     "unknowns": [{

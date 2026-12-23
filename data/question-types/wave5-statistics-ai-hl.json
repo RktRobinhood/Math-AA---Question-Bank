@@ -5,7 +5,7 @@
     {
       "id": "w5-statistics-poisson-two-interval-composition",
       "topic": 4,
-      "name": "Use Poisson totals without assuming two intervals contribute equally",
+      "name": "Conditional probability with Poisson counts in two intervals",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

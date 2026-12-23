@@ -6,9 +6,9 @@
  const K="t3-v2-bead-delivery", V=["AI-AHL3.10.displacement-vector","AI-AHL3.10.magnitude","AI-AHL3.10.vector-arithmetic"];
  const D="SL3.1.distance-3d";
  const C={type:K,home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],syllabus:["3.10"],skills:V,representation:"graph",format:"value",situationKey:"paired-bead-route-projections",calculator:false};
- const intro="The left drawing shows each bead’s horizontal coordinate and height as "+M("(x,z)")+". The right drawing shows "+M("(y,z)")+". Match the same letter in the two drawings to recover its three coordinates. Read the labels rather than measuring the drawing.";
- const example=" For example, on another board, left "+M("(2,7)")+" and right "+M("(4,7)")+" give "+M("(x,y,z)=(2,4,7)")+".";
- const introPath=" Each route follows straight segments and visits its beads in the order listed. All distances are in centimetres.";
+ const intro="The diagram shows two views of a set of beads. Each bead has coordinates "+M("(x,y,z)")+", where "+M("z")+" is its height. The left view gives "+M("(x,z)")+" for each bead and the right view gives "+M("(y,z)")+". The diagram is not to scale.";
+ const example=" For example, a bead labelled "+M("(2,7)")+" in the left view and "+M("(4,7)")+" in the right view has coordinates "+M("(2,4,7)")+".";
+ const introPath=" A thread passes through the beads of a route in the order listed, in straight lines. All distances are in centimetres.";
  const names=["A","B"];
  const vec=a=>M("\\begin{pmatrix}"+a.join("\\\\")+"\\end{pmatrix}");
  const sub=(a,b)=>a.map((v,i)=>v-b[i]),mag=a=>Math.hypot(...a),sq=a=>a.reduce((s,x)=>s+x*x,0);
@@ -49,29 +49,29 @@ function projections(points){
  register({...C,unknown:"read-a-projected-coordinate",title:"Bead Delivery: read a coordinate from two views",levels:[1],build({rng:r}){
   const s=setup(r),j=r.int(0,2),k=r.pick(["P","Q","T"]), sym=["x","y","z"][j];
   return {...get({...s,j,k},["O","P","Q","T"]),stem:intro+example,parts:[
-    P("Read the "+M(sym)+"-coordinate of "+k+".",1,ans.int(s.pts[k][j]),j===2?"Height is the second coordinate in both drawings.":"Locate "+k+" in the "+(j===0?"left":"right")+" drawing and read the first coordinate in its label.")
+    P("Write down the "+M(sym)+"-coordinate of bead "+k+".",1,ans.int(s.pts[k][j]),j===2?"Height is the second coordinate in both views.":"Locate "+k+" in the "+(j===0?"left":"right")+" view and read the first coordinate in its label.")
   ]};
  }});
- register({...C,unknown:"recover-directed-component",title:"Bead Delivery: find the signed components of a move",levels:[2],build({rng:r}){
+ register({...C,unknown:"recover-directed-component",title:"Bead Delivery: find components of a displacement",levels:[2],build({rng:r}){
   const s=setup(r), k=r.pick(["P","Q","T"]), l=r.pick(["O","P","Q","T"].filter(x=>x!==k)),j=r.int(0,2),z=(j+1)%3,syms=["x","y","z"],v=sub(s.pts[l],s.pts[k]);
   return {...get({...s,k,l,j,z},["O","P","Q","T"]),stem:intro,parts:[
-    P("Find the signed "+M(syms[j])+"-component of the displacement from "+k+" to "+l+".",2,ans.int(v[j]),"Subtract the start coordinate from the finish coordinate."),
-    P("Find the signed "+M(syms[z])+"-component of the same displacement.",2,ans.int(v[z]),"Subtract in the same order. A negative component is possible.")
+    P("Find the "+M(syms[j])+"-component of the displacement from "+k+" to "+l+".",2,ans.int(v[j]),"Subtract the start coordinate from the finish coordinate."),
+    P("Find the "+M(syms[z])+"-component of the same displacement.",2,ans.int(v[z]),"Subtract in the same order. A negative component is possible.")
   ]};
  }});
  register({...C,syllabus:["3.10","3.1"],skills:[...V,D],unknown:"compare-move-length-and-component",title:"Bead Delivery: compare displacements",levels:[3],build({rng:r}){
   const s=setup(r),k=r.pick(["P","Q","R","S"]),l=r.pick(["P","Q","R","S"].filter(x=>x!==k)), j=r.int(0,2), v=sub(s.pts[l],s.pts[k]),sym=["x","y","z"][j];
   return {...get({...s,k,l,j},[k,l,"T"]),stem:intro,parts:[
-   P("Find the signed "+M(sym)+"-component of the displacement from "+k+" to "+l+".",2,ans.int(v[j]),"Match the labels, then subtract the start coordinate from the end coordinate."),
-   P("Find the square of the length of this displacement.",3,ans.int(sq(v)),"The full displacement is "+vec(v)+". Add the squares of its three components; do not take a square root here.")
+   P("Find the "+M(sym)+"-component of the displacement from "+k+" to "+l+".",2,ans.int(v[j]),"Match the labels, then subtract the start coordinate from the end coordinate."),
+   P("Find the square of the magnitude of this displacement.",3,ans.int(sq(v)),"The full displacement is "+vec(v)+". Add the squares of its three components; do not take a square root here.")
   ]};
  }});
  register({...C,syllabus:["3.10","3.1"],skills:[...V,D],calculator:true,unknown:"separate-spool-from-displacement",title:"Bead Delivery: compare route length and displacement",levels:[4],build({rng:r}){
   const s=setup(r), i=s.routes.findIndex(x=>x.includes("P")),len=routeLength(s.pts,s.routes[i]),short=mag(sub(s.pts.T,s.pts.O));
   return {...get({...s,i},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s),parts:[
-    P("Find the length of Route "+names[i]+". Give three significant figures.",4,ans.sf(len,3),
-      "Reconstruct each bead’s position from the two views. Add the lengths of the three individual segments."),
-    P("Find how much longer Route "+names[i]+" is than the straight distance from O to T. Give three significant figures.",3,ans.sf(len-short,3),
+    P("Find the length of Route "+names[i]+". Give your answer to three significant figures.",4,ans.sf(len,3),
+      "Find the coordinates of each bead from the two views. Add the lengths of the three individual segments."),
+    P("Find how much longer Route "+names[i]+" is than the straight-line distance from O to T. Give your answer to three significant figures.",3,ans.sf(len-short,3),
       "The direct displacement is "+vec(sub(s.pts.T,s.pts.O))+". Subtract its magnitude from the route length before rounding.")
   ]};
  }});
@@ -80,18 +80,18 @@ function projections(points){
   const c=[{text:"Route A",value:0},{text:"Route B",value:1},{text:"Neither route",value:2}];
   if(r.pick([true,false])){
    const cap=Math.floor((lens[0]+lens[1])/2);
-   return {...get({...s,mode:"budget",cap,j},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s)+" A route must use no more than "+F(cap)+" centimetres of thread.",parts:[
-    P("Find the "+M(sym)+"-component of the end-to-end displacement, which is the same for both routes.",2,ans.int(dis[j]),"Subtract the coordinate of O from the corresponding coordinate of T."),
-    P("Find the difference in length between the two routes. Give three significant figures.",4,ans.sf(Math.abs(lens[0]-lens[1]),3),"Add the three segment lengths for each route, then subtract the shorter total from the longer one."),
-    P("Which route meets the thread limit?",2,ans.choice(r,c[winner],c.filter(x=>x.value!==winner)),"Compare each full route length with the limit. The equal end-to-end displacements do not imply equal route lengths.")
+   return {...get({...s,mode:"budget",cap,j},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s)+" A route can use no more than "+F(cap)+" centimetres of thread.",parts:[
+    P("Find the "+M(sym)+"-component of the displacement from O to T.",2,ans.int(dis[j]),"Subtract the coordinate of O from the corresponding coordinate of T."),
+    P("Find the positive difference between the lengths of the two routes. Give your answer to three significant figures.",4,ans.sf(Math.abs(lens[0]-lens[1]),3),"Add the three segment lengths for each route, then subtract the shorter total from the longer one."),
+    P("Which route meets the thread limit?",2,ans.choice(r,c[winner],c.filter(x=>x.value!==winner)),"Compare each full route length with the limit. The two routes have the same displacement from O to T, but their lengths are different.")
    ]};
   }
   const cap=Math.ceil(lens[winner]),limit=(s.pts.Q[0]+s.pts.T[0])/2, bottom=s.pts.Q[2];
-  return {...get({...s,mode:"restricted",cap,limit,bottom,j},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s)+" A new rule forbids any intermediate bead at height "+F(bottom)+" with horizontal coordinates satisfying both "+M("0<x<"+fmt.num(limit))+" and "+M("y="+s.pts.Q[1])+". The thread stock is "+F(cap)+" centimetres.",parts:[
-    P("Which bead is forbidden?",2,ans.choice(r,{text:"Q",value:0},[{text:"P",value:1},{text:"R",value:2},{text:"S",value:3}]),
-      "Q is the only intermediate bead at the stated height that matches both horizontal conditions."),
-    P("Find the length of the route that avoids that bead. Give three significant figures.",4,ans.sf(lens[1-winner],3),"Discard the route through Q. Add the lengths of the three segments on the other route."),
-    P("What is the least whole number of additional centimetres of thread needed to use that route?",2,ans.int(Math.ceil(lens[1-winner]-cap)),"Subtract the current stock from the length of the permitted route, then round up if needed.")
+  return {...get({...s,mode:"restricted",cap,limit,bottom,j},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s)+" A route cannot use any bead with "+M("z="+bottom)+", "+M("y="+s.pts.Q[1])+" and "+M("0<x<"+fmt.num(limit))+". There are "+F(cap)+" centimetres of thread available.",parts:[
+    P("Which bead cannot be used?",2,ans.choice(r,{text:"Q",value:0},[{text:"P",value:1},{text:"R",value:2},{text:"S",value:3}]),
+      "Q is the only bead whose coordinates satisfy all three conditions."),
+    P("Find the length of the route that does not use this bead. Give your answer to three significant figures.",4,ans.sf(lens[1-winner],3),"Do not use the route through Q. Add the lengths of the three segments on the other route."),
+    P("Find the smallest whole number of extra centimetres of thread needed for this route.",2,ans.int(Math.ceil(lens[1-winner]-cap)),"Subtract the length of thread available from the length of this route, then round up if needed.")
   ]};
  }});
 })(typeof window==="undefined"?globalThis:window);
