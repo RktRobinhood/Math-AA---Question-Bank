@@ -48,7 +48,7 @@ QB_PRACTICE_PARTS.push([73, function () { // practice-games-2026-shot-plan-comeb
  const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
  const MC=(rng,values,correct)=>{const a=values.map(([value,text])=>({value,text}));return ans.choice(rng,a.find(i=>i.value===correct),a.filter(i=>i.value!==correct));};
 
- const modes=[["score-target",4,"Convert a score target to a binomial event"],["change-target",5,"Compare shooting strategies as the comeback target changes"]];
+ const modes=[["score-target",4,"Find a binomial probability from a number of points"],["change-target",5,"Compare two shooting plans for different numbers of points"]];
  function reg(unknown,level,title,build){register({type:"t4-games-2026-shot-plan-comeback",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],syllabus:level===5?["4.8","4.7"]:["4.8"],skills:level===5?["SL4.8.cumulative-probability","SL4.8.binomial-in-context","SL4.7.expected-value"]:["SL4.8.cumulative-probability","SL4.8.binomial-in-context"],unknown,title,representation:"words",levels:[level],calculator:true,format:"value",situationKey:"game-year-2026",build});}
 
  const mass=(p,k)=>{const choose=[1,3,3,1][k];return choose*p**k*(100-p)**(3-k);};
@@ -67,19 +67,19 @@ QB_PRACTICE_PARTS.push([73, function () { // practice-games-2026-shot-plan-comeb
          one=r.pick([2,3]), target=r.pick([2,3,4,5,6]), prob=one===2?p:q, k=Math.ceil(target/one);
    const row=one===2?"two":"three";
    const stem=level===4
-     ?"In a basketball game drill, a player takes three independent "+row+"-point shots. Each shot goes in with probability "+F(prob,100)+"."
-     :"In a basketball game drill, the player chooses three two-point shots or three three-point shots. Individual success chances are "+F(p,100)+" for twos and "+F(q,100)+" for threes. Shots are independent within either plan.";
+     ?"In a basketball drill, a player takes three "+row+"-point shots. The probability that each shot is successful is "+F(prob,100)+". The shots are independent."
+     :"In a basketball drill, a player takes three shots. In the two-point plan, all three are two-point shots. In the three-point plan, all three are three-point shots. The probability of success is "+F(p,100)+" for each two-point shot and "+F(q,100)+" for each three-point shot. The shots are independent.";
    let parts;
    if(level===4)parts=[
-     P("What is the smallest number of successful shots needed to score at least "+N(target)+" points?",2,ans.int(k),"Divide the required total by "+N(one)+" and round up to a whole number of makes."),
-     P("Find the probability of scoring at least "+N(target)+" points. Give three significant figures.",3,ans.sf(atLeast(prob,k)/1e6,3),"Sum the binomial probabilities for "+N(k)+" through three makes, then round the total.")
+     P("Find the smallest number of successful shots needed to score at least "+N(target)+" points.",2,ans.int(k),"Divide the required total by "+N(one)+" and round up to a whole number of shots."),
+     P("Find the probability that the player scores at least "+N(target)+" points, to three significant figures.",3,ans.sf(atLeast(prob,k)/1e6,3),"Use the binomial distribution to find the probability of at least "+N(k)+" successful shots out of three, then round.")
    ];else parts=[
-     P("Find the expected points from the two-point plan.",2,ans.frac(6*p,100),"Expected successes are "+M("3\\times"+fmt.frac(p,100))+"; multiply by two points per make."),
-     P("Find the expected points from the three-point plan.",2,ans.frac(9*q,100),"Expected successes are "+M("3\\times"+fmt.frac(q,100))+"; multiply by three points per make."),
+     P("Find the expected number of points in the two-point plan.",2,ans.frac(6*p,100),"The expected number of successful shots is "+M("3\\times"+fmt.frac(p,100))+". Multiply by two points for each one."),
+     P("Find the expected number of points in the three-point plan.",2,ans.frac(9*q,100),"The expected number of successful shots is "+M("3\\times"+fmt.frac(q,100))+". Multiply by three points for each one."),
      P("Which plan is more likely to score at least four points?",2,MC(r,opts,cmp(A4,B4)),
-       "Each plan needs at least two successes. The binomial tails for the two plans are "+N(A4/1e6)+" and "+N(B4/1e6)+"."),
+       "Each plan needs at least two successful shots. The probabilities for the two-point plan and the three-point plan are "+N(A4/1e6)+" and "+N(B4/1e6)+"."),
      P("Which plan is more likely to score at least five points?",2,MC(r,opts,cmp(A5,B5)),
-       "The two-point plan now needs all three makes, so its probability is "+N(A5/1e6)+". The three-point plan still needs two or more, with probability "+N(B5/1e6)+".")
+       "The two-point plan now needs three successful shots, so its probability is "+N(A5/1e6)+". The three-point plan still needs two or more, with probability "+N(B5/1e6)+".")
    ];
    return {stem,parts,params:{p,q,one,target}};
  });
@@ -114,18 +114,18 @@ function figure({a,h,l,g,H,L}){
   for(const x of [0,W])line(e(x,-11.8),e(x,-14.2));
   for(const x of [g,W-g])line(e(x,-1.8),e(x,-4.2));
   label(e(W/2,rise+ext*.55+3),'End view');
-  return {shapes:sh,compact:true,alt:'Oblique and end views of a centered triangular prism on a rectangular plinth. The common depth is '+L+' cm. The plinth is '+W+' cm wide and '+H+' cm high. The triangular end is '+(2*a)+' cm wide, with equal sloping sides of '+l+' cm. The underside is not coated.'};
+  return {shapes:sh,compact:true,alt:'Oblique and end views of a centred triangular prism on a rectangular block. The common depth is '+L+' cm. The block is '+W+' cm wide and '+H+' cm high. The triangular end is '+(2*a)+' cm wide, with equal sloping sides of '+l+' cm. The underside is not coated.'};
 }
   register({type:"t3-ai-prism-display-stand",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],syllabus:["3.1"],
     skills:["SL3.1.volume-solids","SL3.1.surface-area"],unknown:"coat-exposed-composite-faces",representation:"diagram",
-    format:"value",title:"Display stand: work out what gets coated",levels:[4],calculator:true,niceOk:true,
+    format:"value",title:"Display stand: volume and coated surface area",levels:[4],calculator:true,niceOk:true,
     situationKey:"two-view-display-stand",
     build({rng:r}){
       const [a,h,l]=r.pick([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,16,20]]);
       const g=r.int(1,4),H=r.int(3,8),L=r.int(12,24),W=2*(a+g),z={a,h,l,g,H,L};
       const volume=L*(W*H+a*h), fronts=2*(W*H+a*h), leftRight=2*H*L, sloping=2*l*L, ledges=(W-2*a)*L;
       return {graph:figure(z),params:z,
-        stem:"A display stand consists of a triangular prism fixed to the middle of a rectangular block. Both solids have the same depth. The two sloping sides of the triangular end are equal in length. The diagram shows two views of the same stand. Only the outside faces are coated; the underside of the block is not coated.",
+        stem:"A display stand consists of a triangular prism fixed to the middle of a rectangular block. Both solids have the same depth. The two sloping sides of the triangular end are equal in length. The diagram shows two views of the same stand. All the outside faces are coated except the underside of the block.",
         parts:[
           P("Find the vertical height of the triangular end, in cm.",2,ans.int(h),
             "The vertical line from the highest corner of the triangle to its base divides the base into two equal lengths of "+F(a)+" cm.",
@@ -315,53 +315,53 @@ QB_PRACTICE_PARTS.push([94, function () { // practice-visual-v06-exchange.js
     const road=h+m*d, cross=m-h*d, start=cross-g,end=cross+g+1;
     const sites=[["A",0,0],["B",2*m,2*h]];
     const fixed="Two exchange kiosks on a map are A at "+XY(0,0)+" and B at "+XY(2*m,2*h)+". A point is fair if its straight-line distances to the two kiosks are equal.";
-    const moving="Kiosk A is at "+XY(0,0)+". Kiosk B must be on the street "+M("x="+(2*m))+", above the horizontal axis. A fair point has equal straight-line distances to the two kiosks.";
+    const moving="Kiosk A is at "+XY(0,0)+". Kiosk B must be on the street "+M("x="+(2*m))+", above the "+M("x")+"-axis. A point is fair if its straight-line distances to the two kiosks are equal.";
     return {m,h,d,g,k,y,limit,road,cross,start,end,sites,fixed,moving,params:{m,h,d,g,k,y,limit,road,cross,start,end}};
   }
   register({...core,unknown:"read-midpoint-of-fixed-kiosks",title:"Exchange street: locate the midpoint",levels:[1],calculator:false,
     build({rng}){const s=setup(rng);return {graph:map({sites:s.sites}),params:s.params,stem:s.fixed,parts:[
-      P("Find the midpoint's horizontal coordinate.",1,ans.int(s.m),"Average the two horizontal coordinates."),
-      P("Find the midpoint's vertical coordinate.",1,ans.int(s.h),"Average the two vertical coordinates.")
+      P("Find the "+M("x")+"-coordinate of the midpoint of AB.",1,ans.int(s.m),"Find the mean of the two "+M("x")+"-coordinates."),
+      P("Find the "+M("y")+"-coordinate of the midpoint of AB.",1,ans.int(s.h),"Find the mean of the two "+M("y")+"-coordinates.")
     ]};}});
-  register({...core,unknown:"find-slope-and-edge-crossing",title:"Exchange street: slope and axis crossing",levels:[2],calculator:false,
+  register({...core,unknown:"find-slope-and-edge-crossing",title:"Exchange street: gradient and intercept",levels:[2],calculator:false,
     build({rng}){const s=setup(rng),c=s.m*s.m+s.h*s.h;return {graph:map({sites:s.sites}),params:s.params,stem:s.fixed,parts:[
-      P("Find the gradient of the line of all fair points.",2,ans.frac(-s.m,s.h),
+      P("The fair points form a straight line. Find the gradient of this line.",2,ans.frac(-s.m,s.h),
         "The gradient joining A and B is "+M(fmt.frac(s.h,s.m))+". Take its negative reciprocal."),
-      P("Find the vertical intercept of the line of all fair points.",2,ans.frac(c,s.h),
-        "The line goes through the midpoint "+XY(s.m,s.h)+". Substitute this point to find its vertical intercept.")
+      P("Find the "+M("y")+"-intercept of this line.",2,ans.frac(c,s.h),
+        "The line goes through the midpoint "+XY(s.m,s.h)+". Substitute this point to find the "+M("y")+"-intercept.")
     ]};}});
-  register({...core,unknown:"reach-the-fair-point-on-a-street",title:"Exchange street: find a fair stop on a finite street",levels:[3],calculator:false,
+  register({...core,unknown:"reach-the-fair-point-on-a-street",title:"Exchange street: find a fair point on a street",levels:[3],calculator:false,
     build({rng}){const s=setup(rng),c=s.m*s.m+s.h*s.h;return {
       graph:map({sites:[...s.sites,["S",s.start,s.road]],segments:[[[s.start,s.road],[s.end,s.road]]]}),
-      params:s.params,stem:s.fixed+" The walk starts at S, "+XY(s.start,s.road)+". It stays on the straight street ending at "+XY(s.end,s.road)+".",parts:[
-        P("Find the horizontal coordinate of the fair point on the street.",3,ans.int(s.cross),
-          "Using the midpoint and perpendicular gradient, the fair line satisfies "+M(s.m+"x+"+s.h+"y="+c)+".",
-          "Substitute the street height and check that the resulting point lies between the two endpoints."),
+      params:s.params,stem:s.fixed+" A straight street runs from S, "+XY(s.start,s.road)+", to "+XY(s.end,s.road)+".",parts:[
+        P("Find the "+M("x")+"-coordinate of the fair point on the street.",3,ans.int(s.cross),
+          "Using the midpoint and perpendicular gradient, the equation of the line of fair points is "+M(s.m+"x+"+s.h+"y="+c)+".",
+          "Substitute "+M("y="+s.road)+" and check that the point is on the street."),
         P("Find the distance along the street from S to the fair point.",2,ans.int(s.g),
-          "The street is horizontal. Subtract the starting horizontal coordinate from the fair point's coordinate.")
+          "The street is horizontal. Subtract the "+M("x")+"-coordinate of S from the "+M("x")+"-coordinate of the fair point.")
       ]};}});
-  register({...core,unknown:"recover-the-single-possible-kiosk",title:"Exchange street: recover the kiosk position",levels:[4],calculator:true,
+  register({...core,unknown:"recover-the-single-possible-kiosk",title:"Exchange street: find the kiosk position",levels:[4],calculator:true,
     syllabus:["3.5","1.8"],skills:[...core.skills,"AI-SL1.8.polynomial-equation","AI-SL1.8.select-roots"],
     build({rng}){const s=setup(rng),rad=s.k*s.k+4*s.m,b=s.k+Math.sqrt(rad);
       return {graph:map({sites:[["A",0,0],["P",s.m+1,s.k]],segments:[[[2*s.m,0],[2*s.m,Math.ceil(b)+1]]]}),
-        params:s.params,stem:s.moving+" The kiosk must make checkpoint P at "+XY(s.m+1,s.k)+" fair.",parts:[
-          P("Find the vertical coordinate of B to three significant figures.",3,ans.sf(b,3),
-            "Set the squared distances from P equal. If B's height is "+M("b")+", cancellation gives "+M("(b-"+s.k+")^{2}="+rad)+".",
-            "The minus root is below the horizontal axis. Use the positive root."),
-          P("Find the gradient of the line of fair points to three significant figures.",3,ans.sf(-2*s.m/b,3),
-            "The line joining A and B has gradient "+M("\\dfrac{b}{"+(2*s.m)+"}")+". The fair line is perpendicular. Use the unrounded value of "+M("b")+".")
+        params:s.params,stem:s.moving+" The point P at "+XY(s.m+1,s.k)+" must be fair.",parts:[
+          P("Find the "+M("y")+"-coordinate of B, to three significant figures.",3,ans.sf(b,3),
+            "Set the squared distances from P equal. If the "+M("y")+"-coordinate of B is "+M("b")+", this simplifies to "+M("(b-"+s.k+")^{2}="+rad)+".",
+            "The negative root is below the "+M("x")+"-axis. Use the positive root."),
+          P("The fair points form a straight line. Find the gradient of this line, to three significant figures.",3,ans.sf(-2*s.m/b,3),
+            "The line joining A and B has gradient "+M("\\dfrac{b}{"+(2*s.m)+"}")+". The line of fair points is perpendicular to AB. Use the unrounded value of "+M("b")+".")
         ]};}});
   register({...core,unknown:"compare-two-fair-kiosk-positions",title:"Exchange street: choose between two fair kiosk sites",levels:[5],calculator:true,
     syllabus:["3.5","1.8"],skills:[...core.skills,"AI-SL1.8.polynomial-equation","AI-SL1.8.select-roots"],
     build({rng}){const s=setup(rng),rad=s.y*s.y-4*s.m,r=Math.sqrt(rad),up=s.y+r,down=s.y-r,used=Math.abs(r-2),spare=s.limit-used;
-      const explanation="Equality of squared distances gives "+M("(b-"+s.y+")^{2}="+rad)+", where "+M("b")+" is the height of B. Both roots are positive.";
+      const explanation="Setting the squared distances from P equal gives "+M("(b-"+s.y+")^{2}="+rad)+", where "+M("b")+" is the "+M("y")+"-coordinate of B. Both roots are positive.";
       return {graph:map({sites:[["A",0,0],["P",s.m-1,s.y],["S",2*s.m,s.y+2]],segments:[[[2*s.m,0],[2*s.m,Math.ceil(up)+1]]]}),
-        params:s.params,stem:s.moving+" Checkpoint P is at "+XY(s.m-1,s.y)+". The installer starts at S, "+XY(2*s.m,s.y+2)+", and will walk at most "+N(s.limit)+" units along B's street.",parts:[
-          P("Ignoring the walking limit, find the lower possible height of B to three significant figures.",3,ans.sf(down,3),explanation,"Take the smaller root."),
-          P("Ignoring the walking limit, find the higher possible height of B to three significant figures.",3,ans.sf(up,3),explanation,"Take the larger root."),
-          P("For the kiosk location the installer can reach, how much of the walking limit remains? Give the answer to three significant figures.",2,ans.sf(spare,3),
-            "Check both distances along the vertical street: the lower candidate is too far, and the higher one is within the limit.",
-            "Subtract the actual distance to the higher site from the limit, without rounding first.")
+        params:s.params,stem:s.moving+" The point P at "+XY(s.m-1,s.y)+" must be fair. The person who places kiosk B starts at S, "+XY(2*s.m,s.y+2)+", and can walk at most "+N(s.limit)+" units along the street.",parts:[
+          P("There are two possible positions of B for which P is fair. Ignoring the walking limit, find the smaller "+M("y")+"-coordinate, to three significant figures.",3,ans.sf(down,3),explanation,"Take the smaller root."),
+          P("Ignoring the walking limit, find the larger "+M("y")+"-coordinate, to three significant figures.",3,ans.sf(up,3),explanation,"Take the larger root."),
+          P("Only one of these positions can be reached. Find how many more units the person could walk after reaching it, to three significant figures.",2,ans.sf(spare,3),
+            "Find the distance from S to each position. The lower position is too far, and the higher one is within the limit.",
+            "Subtract the distance to the higher position from the limit, without rounding first.")
         ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -1080,7 +1080,7 @@ QB_PRACTICE_PARTS.push([137, function () { // practice-wave2-w09.js
     type:"t1-ai-annuity",unknown:"earliest-withdrawal-with-a-fixed-top-up",
     representation:"words",format:"value",levels:[5],syllabus:["1.7"],
     skills:["AI-SL1.7.future-value-deposits","AI-SL1.7.outstanding-balance","AI-SL1.7.number-of-payments"],
-    title:"Find the earliest withdrawal a fixed monthly top-up can support",
+    title:"Find the earliest withdrawal that extra monthly deposits allow",
     build({rng}){
       const n=rng.int(6,10), first=2, start=rng.int(2,4);
       const month=rng.int(first+1,n-1), basis=rng.pick([50,75,100,125,150,200]);
@@ -1091,21 +1091,21 @@ QB_PRACTICE_PARTS.push([137, function () { // practice-wave2-w09.js
       const top=cents/100, deposits=top*factor, excess=deposits-loss(month);
       return {
         params:{n,first,start,basis,withdraw,cents,month},
-        stem:"A savings plan would just reach its target at the end of month "+N(n)+". The account earns "+M(num(basis/100)+"\\%")+" interest each month. The existing opening balance and regular payments will stay the same. The saver needs one extra withdrawal of "+N(withdraw)+" euros at the end of a month from "+N(first)+" to "+N(n-1)+", inclusive. To offset this, they can make an extra deposit of "+money(top)+" euros at the end of every month from month "+N(start)+" to month "+N(n)+", inclusive, regardless of when they withdraw. Monthly interest is added before any end-of-month transactions. There are sufficient funds to make the withdrawal. Ignore fees and do not round intermediate values.",
+        stem:"With its present regular payments, a savings plan will contain exactly the target amount at the end of month "+N(n)+". The account pays "+M(num(basis/100)+"\\%")+" interest each month. The saver now needs to withdraw "+N(withdraw)+" euros once, at the end of one of the months from month "+N(first)+" to month "+N(n-1)+", inclusive. To make up for this, the saver will make an extra deposit of "+money(top)+" euros at the end of every month from month "+N(start)+" to month "+N(n)+", inclusive. The regular payments do not change. Each month, interest is added before any payment or withdrawal is made, and there is always enough money in the account for the withdrawal.",
         parts:[
-          P("By the end of the final month, how much do the extra deposits add to the balance, in euros, to two decimal places?",3,ans.dp(deposits,2),[
-            "The final deposit earns no interest before the target date. The first earns "+N(n-start)+" months of compound interest.",
-            "The deposit effect is the sum of those future values: "+M(dp(top,2)+"\\left(1+"+num(r)+"+\\cdots+"+num(r)+"^{"+(n-start)+"}\\right)")+".",
+          P("Find the amount that the extra deposits add to the balance at the end of month "+N(n)+". Give your answer in euros, to two decimal places.",3,ans.dp(deposits,2),[
+            "The final deposit earns no interest. The first earns compound interest for "+N(n-start)+(n-start===1?" month.":" months."),
+            "The amount added is the sum of the future values: "+M(dp(top,2)+"\\left(1+"+num(r)+"+\\cdots+"+num(r)+"^{"+(n-start)+"}\\right)")+".",
             "This gives "+money(deposits)+" euros."]),
-          P("If the withdrawal is made at the end of month "+N(first)+", by how much does it reduce the final balance compared with no withdrawal, in euros, to two decimal places?",2,ans.dp(loss(first),2),[
+          P("Suppose that the withdrawal is made at the end of month "+N(first)+". Find the amount by which it reduces the balance at the end of month "+N(n)+". Give your answer in euros, to two decimal places.",2,ans.dp(loss(first),2),[
             "The withdrawal removes both the withdrawn amount and the interest it would have earned for the remaining months.",
             "The reduction is "+M(num(withdraw)+"\\times"+num(r)+"^{"+(n-first)+"}")+", giving "+money(loss(first))+" euros."]),
-          P("Find the earliest month at whose end the withdrawal can be made while still reaching the savings target.",2,ans.int(month),[
+          P("The withdrawal is made at the end of month "+M("m")+". Find the smallest value of "+M("m")+" for which the plan still reaches its target.",2,ans.int(month),[
             "The original plan just reaches the target, so compare only the effects of the new deposits and withdrawal.",
-            "The loss from withholding this money decreases as withdrawal is delayed. Month "+N(month-1)+" would cost "+money(loss(month-1))+" euros at the end, more than the extra deposits. Month "+N(month)+" would cost "+money(loss(month))+" euros, which is covered."]),
-          P("At the earliest feasible withdrawal date, how far above the target is the final balance, in euros, to two decimal places?",2,ans.dp(excess,2),[
+            "The later the withdrawal is made, the less it reduces the final balance. A withdrawal in month "+N(month-1)+" reduces it by "+money(loss(month-1))+" euros, which is more than the extra deposits add. A withdrawal in month "+N(month)+" reduces it by "+money(loss(month))+" euros, which is less than they add."]),
+          P("For this value of "+M("m")+", find the amount by which the final balance is greater than the target. Give your answer in euros, to two decimal places.",2,ans.dp(excess,2),[
             "Subtract the final value of the withdrawal from the final value of all the extra deposits.",
-            "Use unrounded intermediate values and report "+money(excess)+" euros above the target."]),
+            "Using unrounded values, the final balance is "+money(excess)+" euros above the target."]),
         ],
       };
     },

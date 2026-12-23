@@ -33,37 +33,37 @@ E.register({
   const good=reversed.reverse(), early=good.slice(0,-2).concat(start), replay=[good[0],good[1],good[0],...good.slice(3)];
   const wrongStart=good.slice(1,-1).concat(start,good[1]);
   const setString=ids=>ids.map(i=>optional[i]).sort().join(", ");
-  const optionsStr=(x,y)=>"Links "+setString(x)+" or links "+setString(y);
+  const optionsStr=(x,y)=>"Paths "+setString(x)+" or paths "+setString(y);
   const order=r.shuffle([0,1,2,3,4,5]), odd=[a,c,d,f].sort().join(", "), even=[b,e].sort().join(", ");
   const pos=[[0,2],[2,1],[2,-1],[0,-2],[-2,-1],[-2,1]];
-  const graph={alt:"Open links: "+base.join(", ")+". Optional links are listed separately.",
+  const graph={alt:"Open paths: "+base.join(", ")+". Extra paths are listed separately.",
     shapes:[...base.map(x=>({type:"line",from:pos[nodes.indexOf(x[0])],to:pos[nodes.indexOf(x[1])]})),...pos.map((at,i)=>({type:"point",at,label:nodes[i]}))]};
   const rv=routeCost;
   return {params:{nodes,base,optional,short,long,variable,weights,start,routeCost,boundary},graph,
-   stem:"The diagram shows all currently open undirected links in a park. An inspection must start and finish at "+start+" and use each open link exactly once. Existing links cannot close. The table shows optional links and their one-time opening costs in credits. The unknown cost $x$ is positive. Traversal has no charge.",
-   table:{head:["Optional link","Opening cost"],rows:order.map(i=>[optional[i],i===variable?"$x$":F(weights[i])])},
+   stem:"The diagram shows the paths that are open in a park. An inspector must start and finish at "+start+" and walk along every open path exactly once. None of these paths can be closed. The table shows extra paths that could be opened and the cost, in euros, of opening each one, where $x>0$.",
+   table:{head:["Extra path","Opening cost"],rows:order.map(i=>[optional[i],i===variable?"$x$":F(weights[i])])},
    parts:[
-    P("Which vertices have odd degree, making the inspection impossible at present?",2,pick(r,[
-      O("odd",odd,"Each listed vertex meets three open links."),
-      O("even",even,"These vertices meet two open links, so their degrees are even."),
-      O("all",nodes.slice().sort().join(", "),"The outer loop contributes two links per vertex; the extra links do not touch every vertex.")
+    P("Which vertices of the graph of open paths have odd degree?",2,pick(r,[
+      O("odd",odd,"Each listed vertex meets three open paths."),
+      O("even",even,"These vertices meet two open paths, so their degrees are even."),
+      O("all",nodes.slice().sort().join(", "),"The outer loop contributes two paths per vertex; the extra paths do not touch every vertex.")
     ],"odd"),odd+" have degree three. A closed inspection would have to enter and leave each visited vertex, so every degree would be even."),
-    P("Find every set of optional links that would make the inspection possible.",5,pick(r,[
-      O("both",optionsStr(short,long),"Check that each originally odd vertex gains one link."),
+    P("Opening certain sets of extra paths would make the inspection possible. Which option lists all of these sets?",5,pick(r,[
+      O("both",optionsStr(short,long),"Check that each originally odd vertex gains one path."),
       O("mixed",optionsStr([0,1],[2,3,4,5]),"This leaves the degrees of some vertices odd."),
-      O("wrong-pair",optionsStr([0,4],[1,2,3,5]),"Check the number of new links at each originally odd vertex.")
-    ],"both"),"The optional links form the cycle "+route([a,d,b,f,c,e,a])+". Each originally odd vertex needs exactly one of its two optional links; the other two vertices need both or neither.",
-    "If "+optional[0]+" opens, the degree conditions force exactly these links: "+setString(short)+". If it does not, they force exactly these links: "+setString(long)+". The original loop keeps both resulting graphs connected."),
-    P("For which positive value of $x$ do the plans cost the same?",3,A.int(boundary),
-     "The plan with links "+setString(variablePlan)+" costs $x+"+running+"$ credits. The plan with links "+setString(fixedPlan)+" costs "+F(fixedCost)+" credits.",
+      O("wrong-pair",optionsStr([0,4],[1,2,3,5]),"Check the number of new paths at each originally odd vertex.")
+    ],"both"),"The extra paths form the cycle "+route([a,d,b,f,c,e,a])+". Each originally odd vertex needs exactly one of its two extra paths; the other two vertices need both or neither.",
+    "If "+optional[0]+" opens, the degree conditions force exactly these paths: "+setString(short)+". If it does not, they force exactly these paths: "+setString(long)+". The original loop keeps both resulting graphs connected."),
+    P("Find the value of $x$ for which the two sets of paths in part (b) cost the same.",3,A.int(boundary),
+     "The set of paths "+setString(variablePlan)+" costs $x+"+running+"$ euros. The set of paths "+setString(fixedPlan)+" costs "+F(fixedCost)+" euros.",
      "The costs agree at $x="+boundary+"$; the set with the unknown cost is cheaper below this value and the other set is cheaper above it."),
-    P("Now let $x="+rv+"$. Give a closed inspection route for a cheapest plan and check that every open link is used once.",3,pick(r,[
-      O("valid",route(good),"Each consecutive pair is an open link and each open link is used once."),
-      O("short",route(early),"This route is too short to inspect every open link exactly once."),
-      O("replay",route(replay),"The first link is used in both directions. An undirected link still counts only once."),
+    P("Now let $x="+rv+"$. The cheaper of these two sets of paths is opened. Which is a possible route for the inspection?",3,pick(r,[
+      O("valid",route(good),"Each consecutive pair is an open path and each open path is used once."),
+      O("short",route(early),"This route is too short to inspect every open path exactly once."),
+      O("replay",route(replay),"The first path is used in both directions. An undirected path still counts only once."),
       O("wrong-start",route(wrongStart),"This route starts at a different vertex from the one specified.")
-    ],"valid"),"The cheaper plan opens "+setString(routePlan)+". One valid route is "+route(good)+".",
-    "The traversed links are "+good.slice(1).map((v,i)=>edge(good[i],v)).join(", ")+". This lists every open link once.")
+    ],"valid"),"The cheaper set is "+setString(routePlan)+". One valid route is "+route(good)+".",
+    "The paths used, in order, are "+good.slice(1).map((v,i)=>edge(good[i],v)).join(", ")+". This lists every open path once.")
    ]};
  }
 });

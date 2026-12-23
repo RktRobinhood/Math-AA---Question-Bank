@@ -91,17 +91,17 @@ QB_PRACTICE_PARTS.push([10, function () { // aa-probability-reselect.js
     type:"t4-independence",unknown:"keep-or-reselect-tray",representation:"table",format:"value",
     home:"aa-sl",notFor:["ai-sl","ai-hl"],levels:[3],calculator:false,syllabus:["4.11","4.6"],
     skills:["SL4.6.tree","SL4.6.independent","SL4.11.conditional-formula","SL4.11.test-independence"],
-    title:"Replace the token or reselect the tray?",
+    title:"Replace the token or choose the tray again?",
     build({rng}){
       const m=rng.int(5,9),a=rng.int(1,m-3),b=rng.int(a+2,m-1),w=rng.int(1,3);
       const n=w*a+(4-w)*b,s=w*a*a+(4-w)*b*b,D=4*m;
-      const comparison=ans.choice(rng,{value:"only-reselect",text:"Only procedure B. Selecting the tray afresh removes the dependence on the first tray choice."},[
+      const comparison=ans.choice(rng,{value:"only-reselect",text:"Only procedure B. The second choice of tray does not depend on the first draw."},[
         {value:"both",text:"Both procedures. Returning the token makes the two draws independent.",why:"Returning the token restores its tray, but in A the same hidden tray is used for both draws."},
-        {value:"only-keep",text:"Only procedure A. Keeping the same tray keeps the draw probabilities fixed.",why:"The probabilities are fixed if the tray is known. Without that information, the first draw changes the chance that the higher-gold tray is in use."},
-        {value:"neither",text:"Neither procedure. Different gold proportions make the draws dependent even with a fresh tray choice.",why:"In B the tray and token for the second draw are selected afresh, so the first draw cannot change the probability."}
+        {value:"only-keep",text:"Only procedure A. Keeping the same tray keeps the draw probabilities fixed.",why:"The probabilities are fixed only if the tray is known. If it is not known, the first draw changes the chance that the tray with more gold tokens is in use."},
+        {value:"neither",text:"Neither procedure. Different gold proportions make the draws dependent even if the tray is chosen again.",why:"In B the tray is chosen again and then a token is drawn from it, so the first draw cannot change the probability."}
       ]);
-      return {params:{m,a,b,w},stem:"A game uses two trays of gold and silver tokens and a random selector with four equally likely results. Draws within a tray are random, and every token is returned after its colour is recorded. In procedure A the selector is used once, and both draws use that tray. In procedure B the selector is used independently before each draw. Give exact probabilities.",
-        table:{head:["Tray","Gold tokens","All tokens","Selector results"],rows:[["Left",N(a),N(m),N(w)],["Right",N(b),N(m),N(4-w)]]},
+      return {params:{m,a,b,w},stem:"A game has two trays of gold and silver tokens. A spinner with four equally likely results decides which tray is used, as shown in the table. A token is drawn at random from that tray, its colour is noted, and it is put back. In procedure A the spinner is used once, and both tokens are drawn from the same tray. In procedure B the spinner is used again before the second draw. Give exact probabilities.",
+        table:{head:["Tray","Gold tokens","All tokens","Number of spinner results"],rows:[["Left",N(a),N(m),N(w)],["Right",N(b),N(m),N(4-w)]]},
         parts:[
           P("In procedure A, find the probability that the first token is gold.",1,ans.frac(n,D),
             "Weight each tray's gold probability by its chance of being selected: "+M(w,4)+" times "+M(a,m)+" plus "+M(4-w,4)+" times "+M(b,m)+" gives "+M(n,D)+"."),
@@ -111,10 +111,10 @@ QB_PRACTICE_PARTS.push([10, function () { // aa-probability-reselect.js
           P("In procedure A, given that the first token is gold, find the probability that the second is gold.",2,ans.frac(s,m*n),
             "Divide the probability of both gold tokens by the probability of a gold token on the first draw: "+M(s,4*m*m)+" divided by "+M(n,D)+" gives "+M(s,m*n)+"."),
           P("In procedure B, find the probability that both tokens are gold.",1,ans.frac(n*n,D*D),
-            "The two tray choices and token draws are fresh, so multiply "+M(n,D)+" by itself to get "+M(n*n,D*D)+"."),
-          P("In which procedure are the two gold events independent?",1,comparison,
+            "The tray is chosen again for the second draw, so the two draws are independent. Multiply "+M(n,D)+" by itself to get "+M(n*n,D*D)+"."),
+          P("In which procedure are the events 'the first token is gold' and 'the second token is gold' independent?",1,comparison,
             "In A the probability of the second gold token rises from "+M(n,D)+" to "+M(s,m*n)+" once the first is known to be gold. A first gold is evidence for the tray with more gold tokens.",
-            "In B the second draw starts with a fresh tray choice, so knowing the outcome of the first draw does not change it.")
+            "In B the tray is chosen again before the second draw, so knowing the outcome of the first draw does not change it.")
         ]};
     }
   });
@@ -195,11 +195,11 @@ QB_PRACTICE_PARTS.push([15, function () { // aa-sl-quotient-stationarity.js
     type:"t5-ext-stationary-conditions",notFor:["ai-sl","ai-hl"],unknown:"two-from-stationary-point",
     representation:"equation",format:"value",levels:[3],syllabus:["5.8","5.6"],
     skills:["SL5.8.stationary-point-conditions","SL5.6.quotient-rule","SL5.8.find-stationary-points","SL5.8.classify-stationary-points"],
-    title:"Recover a quotient from a stationary point",
+    title:"Find the constants in a quotient from a stationary point",
     build({rng}){
       const p=rng.int(2,5),t=p+rng.int(2,8),c=p*t,k=rng.sign()*rng.int(1,5),a=2*p*k,b=k*(c-p*p);
       const isMin=k>0,signs=isMin?["-","+"]:["+","-"];
-      const min={text:"A local minimum: negative to positive",value:"min"},max={text:"A local maximum: positive to negative",value:"max"};
+      const min={text:"A local minimum; $f'(x)$ changes from negative to positive",value:"min"},max={text:"A local maximum; $f'(x)$ changes from positive to negative",value:"max"};
       return {params:{p,c,k},stem:`Let $f(x)=\\dfrac{ax+b}{x^2+${c}}$, where $a$ and $b$ are constants. The graph of $f$ has a stationary point at $(${p},${k})$.`,parts:[
         P("Find the value of $a$.",2,ans.int(a),[
           `The point gives $${p}a+b=${signed(k)}(${p*p}+${c})$. The stationary point gives $f'(${p})=0$.`,
@@ -207,11 +207,11 @@ QB_PRACTICE_PARTS.push([15, function () { // aa-sl-quotient-stationarity.js
           `Substitute $x=${p}$ and use the point condition: $a(${p*p}+${c})-2(${p})${signed(k)}(${p*p}+${c})=0$, so $a=${a}$.`]),
         P("Find the value of $b$.",1,ans.int(b),[
           `Use the point condition: $b=${signed(k)}(${p*p}+${c})-${p}\\cdot${signed(a)}=${b}$.`]),
-        P("Find the $x$-coordinate of the other stationary point.",2,ans.int(-t,{misconceptions:[{value:p,text:"That is the stationary point given. Factor the derivative numerator to find the other root."}]}),[
+        P("Find the $x$-coordinate of the other stationary point.",2,ans.int(-t,{misconceptions:[{value:p,text:"That is the stationary point given. Factorize the numerator of the derivative to find the other root."}]}),[
           `With these constants, $f'(x)=\\dfrac{${-a}(x-${p})(x+${t})}{(x^2+${c})^2}$.`,
-          `The denominator is positive for all real $x$. The numerator vanishes at $x=${p}$ and $x=${-t}$; the second value is the one requested.`]),
-        P("Choose the classification and the sign change of $f'(x)$ at the other stationary point.",2,
-          ans.choice(rng,isMin?min:max,[{...(isMin?max:min),why:"Use the order of the signs. Negative to positive is a minimum; positive to negative is a maximum."},{text:"A stationary point of inflexion",value:"inflection",why:"The sign of the derivative changes here; the curve reverses its direction."},{text:"There is no other stationary point",value:"none",why:"Both distinct roots of the derivative numerator are in the domain."}]),[
+          `The denominator is positive for all real $x$. The numerator is zero when $x=${p}$ and when $x=${-t}$. The second value is the other stationary point.`]),
+        P("Which describes the other stationary point and the change in the sign of $f'(x)$ there?",2,
+          ans.choice(rng,isMin?min:max,[{...(isMin?max:min),why:"Use the order of the signs. Negative to positive is a minimum; positive to negative is a maximum."},{text:"A stationary point of inflexion",value:"inflection",why:"The sign of the derivative changes here, so this is a turning point."},{text:"There is no other stationary point",value:"none",why:"The numerator of the derivative has two different roots, and both are in the domain."}]),[
           `Just to the left of $${-t}$, $f'(x)$ is $${signs[0]}$; just to the right it is $${signs[1]}$.`,
           `Therefore the other stationary point is a local ${isMin?"minimum":"maximum"}.`])
       ]};
@@ -332,15 +332,15 @@ QB_PRACTICE_PARTS.push([57, function () { // practice-games-2010-quadratic-clear
   "use strict";
   const {register,fmt,ans}=root.QBEngine, M=fmt.m, F=x=>M(fmt.num(x));
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
-  const O=[{text:"The path is above the barrier.",value:"above"},{text:"The path just touches the barrier.",value:"touch"},
+  const O=[{text:"The path is above the top of the barrier.",value:"above"},{text:"The path just touches the top of the barrier.",value:"touch"},
     {text:"The path is below the top of the barrier.",value:"below"}];
   const control=[
     {text:"The left end.",value:"left"},{text:"The right end.",value:"right"},{text:"Both ends equally.",value:"both"}
   ];
   const modes=[
-    [2,"read-cartoon-height","Substitute into a path model and check clearance",["SL2.6.factorised-form","SL2.6.model"]],
-    [4,"rebuild-cartoon-arc","Reconstruct the path and locate its highest point",["SL2.6.find-equation","SL2.6.axis-symmetry","SL2.6.vertex"]],
-    [5,"wide-barrier-boost","Find the minimum height multiplier over a wide barrier",["SL2.6.factorised-form","SL2.6.find-equation","SL2.6.vertex","SL2.7.inequality"]]
+    [2,"read-cartoon-height","Find the height of a path and compare it with a barrier",["SL2.6.factorised-form","SL2.6.model"]],
+    [4,"rebuild-cartoon-arc","Find the equation of a path and its highest point",["SL2.6.find-equation","SL2.6.axis-symmetry","SL2.6.vertex"]],
+    [5,"wide-barrier-boost","Find the smallest vertical stretch that clears a platform",["SL2.6.factorised-form","SL2.6.find-equation","SL2.6.vertex","SL2.7.inequality"]]
   ];
   for(const [level,unknown,title,skills] of modes)register({
     type:"t2-games-2010-quadratic-clearance",home:"aa-sl",syllabus:level===5?["2.6","2.7"]:["2.6"],skills,unknown,title,
@@ -361,30 +361,30 @@ QB_PRACTICE_PARTS.push([57, function () { // practice-games-2010-quadratic-clear
         "Substitute the point "+M(fmt.point(px,py))+": "+M(fmt.num(py)+"=a("+px+"-"+lo+")("+px+"-"+hi+")")+".",
         "Simplify the factors and multiply: "+M(fmt.num(py)+"=a\\cdot "+(px-lo)+"\\cdot "+fmt.paren(px-hi)+"="+fmt.num((px-lo)*(px-hi))+"a")+".",
         "Divide by "+F((px-lo)*(px-hi))+": "+M("a=\\dfrac{"+fmt.num(py)+"}{"+fmt.num((px-lo)*(px-hi))+"}="+fmt.frac(-c4,4))+".");
-      const check=(hValue,needed)=>P("What happens at the barrier?",1,ans.choice(r,O.find(t=>t.value===(hValue>needed?"above":hValue===needed?"touch":"below")),O.filter(t=>t.value!==(hValue>needed?"above":hValue===needed?"touch":"below"))),
+      const check=(hValue,needed)=>P("Which statement about the path at the barrier is correct?",1,ans.choice(r,O.find(t=>t.value===(hValue>needed?"above":hValue===needed?"touch":"below")),O.filter(t=>t.value!==(hValue>needed?"above":hValue===needed?"touch":"below"))),
         "Compare the path height "+F(hValue)+" with the barrier height "+F(needed)+". Equal heights mean the path just touches.");
-      let stem="A cartoon game uses a quadratic path. The horizontal position is "+M("x")+" and the height above the ground is "+M("f(x)")+". All distances are in game units.";
+      let stem="In a cartoon game, a bird flies along a path that is the graph of a quadratic function. Its horizontal position is "+M("x")+" and its height above the ground is "+M("f(x)")+". All distances are in game units.";
       let parts,params={lo,hi};
       if(level===2){
-        stem+=" From takeoff to landing the path is "+M("f(x)="+fact)+". A barrier of height "+F(height)+" stands at "+M("x="+x)+".";
+        stem+=" From take-off to landing, "+M("f(x)="+fact)+". A barrier of height "+F(height)+" stands at "+M("x="+x)+".";
         graph.functions.push({fn:{type:"poly",coeffs:[height]},domain:[x-.27,x+.27],dashed:true});
         graph.points.push({x,y:height,label:"Top"});
-        parts=[P("Find the exact path height at the barrier.",2,ans.dec(H),
+        parts=[P("Find the exact height of the path at the barrier.",2,ans.dec(H),
           "Substitute "+M("x="+x)+" into the two factors.",
           M("f("+x+")="+fmt.frac(-c4,4)+fmt.paren(x-lo)+fmt.paren(x-hi)+"="+fmt.num(H))+"."),check(H,height)];
         params={lo,hi,coefficient:-c,x,height};
       }else{
-        stem+=" The path meets the ground at "+M("x="+lo)+" and "+M("x="+hi)+" and passes through "+M(fmt.point(px,py))+". Write it as "+M("f(x)=a"+fmt.factor(lo)+fmt.factor(hi))+".";
+        stem+=" The path meets the ground at "+M("x="+lo)+" and "+M("x="+hi)+" and passes through "+M(fmt.point(px,py))+". It can be written as "+M("f(x)=a"+fmt.factor(lo)+fmt.factor(hi))+".";
         graph.points.push({x:px,y:py,label:"P"});
-        const axis=P("Find the horizontal position of the highest point.",1,ans.int(v),
+        const axis=P("Find the "+M("x")+"-coordinate of the highest point of the path.",1,ans.int(v),
           "The highest point is above the midpoint of the roots: "+M("x=\\dfrac{"+lo+"+"+hi+"}{2}="+v)+".");
         if(level===4){
           stem+=" A barrier of height "+F(height)+" stands at "+M("x="+x)+".";
           graph.points.push({x,y:height,label:"Top"});
-          parts=[risePart,axis,P("Find the exact maximum height.",1,ans.dec(at(v)),
-            "Substitute the midpoint into the reconstructed quadratic: "+M("f("+v+")="+fmt.num(at(v)))+"."),
-          P("Find the exact path height at the barrier.",2,ans.dec(H),
-            "Use the reconstructed model "+M("f(x)="+fact)+". Substituting "+M("x="+x)+" gives "+F(H)+"."),
+          parts=[risePart,axis,P("Find the exact maximum height of the path.",1,ans.dec(at(v)),
+            "Substitute this value of "+M("x")+" into "+M("f(x)")+": "+M("f("+v+")="+fmt.num(at(v)))+"."),
+          P("Find the exact height of the path at the barrier.",2,ans.dec(H),
+            "From part (a), "+M("f(x)="+fact)+". Substituting "+M("x="+x)+" gives "+F(H)+"."),
           check(H,height)];
           params={lo,hi,px,py,x,height};
         }else{
@@ -395,17 +395,17 @@ QB_PRACTICE_PARTS.push([57, function () { // practice-games-2010-quadratic-clear
           graph.y[1]=Math.ceil(Math.max(at(v),height))+2;
           graph.functions.push({fn:{type:"poly",coeffs:[height]},domain:[L,R],dashed:true});
           graph.points.push({x:L,y:height},{x:R,y:height});
-          stem+=" A platform has a flat top of height "+F(height)+" between "+M("x="+L)+" and "+M("x="+R)+", inclusive. A height setting multiplies the path height everywhere by the same positive factor "+M("k")+" without moving the takeoff or landing points. The adjusted path fits if it stays at or above the top across the entire platform.";
+          stem+=" A platform has a flat top of height "+F(height)+" between "+M("x="+L)+" and "+M("x="+R)+". The height of the path at every point is multiplied by a positive number "+M("k")+", so the take-off and landing points do not move. The new path must not be below the top of the platform at any point.";
           parts=[risePart,axis,
-            P("Find the exact original path height above the left end of the platform.",2,ans.dec(yL),
+            P("Find the exact height of the original path above the ground at the left end of the platform.",2,ans.dec(yL),
               "Substitute "+M("x="+L)+" into "+M("f(x)="+fact)+". This gives "+F(yL)+"."),
-            P("Find the exact original path height above the right end of the platform.",2,ans.dec(yR),
+            P("Find the exact height of the original path above the ground at the right end of the platform.",2,ans.dec(yR),
               "Substitute "+M("x="+R)+" into "+M("f(x)="+fact)+". This gives "+F(yR)+"."),
-            P("Which end of the platform sets the minimum multiplier?",1,ans.choice(r,control.find(t=>t.value===side),control.filter(t=>t.value!==side)),
-              "The parabola opens down, so its minimum over the platform occurs at an end. The lower of the two original heights needs the greater multiplier. Equal heights require the same multiplier."),
-            P("Find the smallest positive value of "+M("k")+" that fits. Give an exact value.",2,ans.frac(...boost),
+            P("Which end of the platform determines the smallest possible value of "+M("k")+"?",1,ans.choice(r,control.find(t=>t.value===side),control.filter(t=>t.value!==side)),
+              "The parabola opens down, so its minimum over the platform occurs at an end. The end where the original path is lower needs the greater value of "+M("k")+". If the heights are equal, both ends need the same value."),
+            P("Find the exact smallest possible value of "+M("k")+".",2,ans.frac(...boost),
               "The lowest original height on the platform is "+F(min)+". Solve "+M("k\\times "+fmt.num(min)+"\\ge "+fmt.num(height))+".",
-              "The smallest allowed value is "+M(fmt.frac(boost[0],boost[1]))+".")];
+              "The smallest possible value is "+M(fmt.frac(boost[0],boost[1]))+".")];
           params={lo,hi,px,py,L,R,height};
         }
       }
@@ -511,7 +511,7 @@ QB_PRACTICE_PARTS.push([61, function () { // practice-games-2014.js
       if(level===2){
         const n=rng.int(2,7),e=rng.int(1,6),tiles=2**n,start=2**e,V=tiles*start;
         const table={head:["State","Tiles","Value each"],rows:[["Start",I(tiles),I(start)],["After the first round",I(tiles/2),I(start*2)]]};
-        return {stem:rules+" The first tray starts as shown. All its starting tiles have the same value.",table,parts:[
+        return {stem:rules+" The table shows the start of a game. All the starting tiles have the same value.",table,parts:[
           P("What is the value of the last tile?",2,ans.int(V),
             "The number of tiles halves each round, so "+M(tiles+"=2^{"+n+"}")+" tiles take "+I(n)+" rounds to merge.",
             "The value doubles each round: "+M(N(start)+"\\times 2^{"+n+"}="+N(V))+". The total value is unchanged by a merge."),
@@ -527,7 +527,7 @@ QB_PRACTICE_PARTS.push([61, function () { // practice-games-2014.js
       const table={head:["Tray","Starting tiles","Value each"],rows:[
         [A1,...t1(v,a)],[A2,...t1(u,b)],[B1,...t1(v,c)],[B2,"?","Not shown"]
       ]};
-      const stem=rules+" Plan A uses trays "+A1+" and "+A2+"; Plan B uses "+B1+" and "+B2+". Each tray plays separately and has equal starting tiles. A plan's score is the sum of its two tray scores. Plan B's total score is "+M(String(scoreB))+" and the final tile in "+B2+" has value "+M(String(u))+".";
+      const stem=rules+" Plan A uses trays "+A1+" and "+A2+"; Plan B uses "+B1+" and "+B2+". Each tray is played separately, and all the starting tiles in a tray have the same value. A plan's score is the sum of its two tray scores. Plan B's total score is "+M(String(scoreB))+" and the final tile in "+B2+" has value "+M(String(u))+".";
       return {stem,table,parts:[
         P("Find the score of tray "+B1+".",2,ans.int(c*v),
           "Tray "+B1+" has "+M(c===1?"2":"2^{"+c+"}")+" tiles and takes "+rounds(c)+". Its tile values sum to "+I(v)+", so it adds "+M(c+"\\times "+v+"="+c*v)+" points."),
@@ -537,7 +537,7 @@ QB_PRACTICE_PARTS.push([61, function () { // practice-games-2014.js
         P("Find Plan A's total score.",3,ans.int(scoreA),
           "Tray "+A1+" takes "+rounds(a)+" and scores "+I(v)+" each round. Tray "+A2+" takes "+rounds(b)+" and scores "+I(u)+" each round.",
           "Add the two scores: "+M(a+"\\times "+v+"+"+b+"\\times "+u+"="+scoreA)+"."),
-        P("How many more points does the higher-scoring plan earn? Enter zero for a tie.",1,ans.int(Math.abs(scoreA-scoreB)),
+        P("How many more points does the higher-scoring plan earn? Enter $0$ if the scores are equal.",1,ans.int(Math.abs(scoreA-scoreB)),
           "Subtract the smaller score from the greater one: "+M(Math.max(scoreA,scoreB)+"-"+Math.min(scoreA,scoreB)+"="+Math.abs(scoreA-scoreB))+"."),
         P("Which plan scores more?",1,ans.choice(rng,cmp.find(o=>o.value===target),cmp.filter(o=>o.value!==target)),
           "Compare Plan A's total of "+I(scoreA)+" points with Plan B's "+I(scoreB)+".")
@@ -561,7 +561,7 @@ QB_PRACTICE_PARTS.push([63, function () { // practice-games-2016-creature-survey
   const specs=[
     ["encounter-joint",2,"Creature survey: find both conditions",["SL4.11.multiplication-rule"]],
     ["recover-location",4,"Creature survey: reverse the condition",["SL4.11.conditional-formula","SL4.11.reverse-conditional","SL4.11.multiplication-rule"]],
-    ["rebalance-survey",5,"Creature survey: set the route mix",["SL4.11.conditional-formula","SL4.11.reverse-conditional","SL4.11.multiplication-rule"]]
+    ["rebalance-survey",5,"Creature survey: plan a new survey",["SL4.11.conditional-formula","SL4.11.reverse-conditional","SL4.11.multiplication-rule"]]
   ];
   for(const [unknown,level,title,skills] of specs)register({
     type:"t4-games-2016-creature-survey",home:"aa-sl",syllabus:["4.11"],skills,unknown,title,representation:"table",
@@ -569,47 +569,47 @@ QB_PRACTICE_PARTS.push([63, function () { // practice-games-2016-creature-survey
     levels:[level],calculator:level>=4,niceOk:level===4,format:"value",
     build({rng}){
       const {s,a,b}=rng.pick(fixtures[rng.int(0,2)]),pa=s*a,pb=(20-s)*b,rare=pa+pb;
-      let stem="A location game records each encounter in one of two places: a park or a plaza. The rare-encounter rate tells you the probability of finding a rare creature if you already know the place. “Share” is the fraction of all encounters at that place. An encounter is selected at random from the survey.";
-      const table={head:["Place","Share","Rare rate"],rows:[
+      let stem="In a location-based game, players meet creatures in parks and in plazas. Each meeting is called an encounter, and some of the creatures are rare. The table shows the results of a survey of encounters. One encounter is selected at random from the survey.";
+      const table={head:["Place","Percentage of all encounters","Percentage of encounters here that are rare"],rows:[
         ["Park",M(fmt.pct(5*s)),M(fmt.pct(5*a))],
         ["Plaza",M(fmt.pct(5*(20-s))),M(fmt.pct(5*b))]
       ]};
       const mult=(p,r,n)=>M(fmt.frac(p,20)+"\\times"+fmt.frac(r,20)+"="+fmt.frac(n,400));
-      const total=P("In the original survey, find the probability that the selected encounter is rare.",2,ans.frac(rare,400),
-        "The park contributes "+mult(s,a,pa)+" and the plaza contributes "+mult(20-s,b,pb)+".",
-        "Add these alternatives: "+M(fmt.frac(pa,400)+"+"+fmt.frac(pb,400)+"="+fmt.frac(rare,400))+".");
+      const total=P("Find the probability that the selected encounter is rare.",2,ans.frac(rare,400),
+        "For a park: "+mult(s,a,pa)+". For a plaza: "+mult(20-s,b,pb)+".",
+        "Add these probabilities: "+M(fmt.frac(pa,400)+"+"+fmt.frac(pb,400)+"="+fmt.frac(rare,400))+".");
       let parts, target, N;
       if(level===2)parts=[
-        P("Find the probability that the selected encounter is both in a park and rare.",2,ans.frac(pa,400),"Multiply the share at the park and the rare rate within that share: "+mult(s,a,pa)+"."),
-        P("Find the probability that the selected encounter is both in a plaza and not rare.",2,ans.frac((20-s)*(20-b),400),
-          "At the plaza the chance of a non-rare encounter is "+F(20-b,20)+".",
-          "Multiply by the plaza’s share of all encounters: "+mult(20-s,20-b,(20-s)*(20-b))+".")];
+        P("Find the probability that the selected encounter was in a park and was rare.",2,ans.frac(pa,400),"Multiply the probability of a park by the probability that an encounter in a park is rare: "+mult(s,a,pa)+"."),
+        P("Find the probability that the selected encounter was in a plaza and was not rare.",2,ans.frac((20-s)*(20-b),400),
+          "In a plaza, the probability that an encounter is not rare is "+F(20-b,20)+".",
+          "Multiply by the probability of a plaza: "+mult(20-s,20-b,(20-s)*(20-b))+".")];
       if(level===4){
         const outcome=pa>pb?0:pa<pb?1:2;
-        const opts=["Park","Plaza","Both places are equally likely."].map((text,value)=>({text,value}));
+        const opts=["In a park.","In a plaza.","Both places are equally likely."].map((text,value)=>({text,value}));
         parts=[total,
-          P("You are told the selected encounter is rare. Find the probability it came from a park.",3,ans.frac(pa,rare),
-            "Only rare encounters are now in the denominator.",
-            "Divide the park’s rare contribution by the overall rare probability: "+M(fmt.frac(pa,400)+"\\div"+fmt.frac(rare,400)+"="+fmt.frac(pa,rare))+"."),
-          P("Which is the likelier place of origin for a rare encounter?",1,ans.choice(rng,opts[outcome],opts.filter((_,i)=>i!==outcome)),
-            "Compare the contributions "+F(pa,400)+" and "+F(pb,400)+", not the two local rates alone.")];
+          P("Given that the selected encounter is rare, find the probability that it was in a park.",3,ans.frac(pa,rare),
+            "Only the rare encounters are now possible.",
+            "Divide the probability of a rare encounter in a park by the probability of a rare encounter: "+M(fmt.frac(pa,400)+"\\div"+fmt.frac(rare,400)+"="+fmt.frac(pa,rare))+"."),
+          P("Where is a rare encounter more likely to have been?",1,ans.choice(rng,opts[outcome],opts.filter((_,i)=>i!==outcome)),
+            "Compare the probabilities "+F(pa,400)+" for a rare encounter in a park and "+F(pb,400)+" for a rare encounter in a plaza. Do not compare only the last column of the table.")];
       }
       if(level===5){
         N=rng.int(8,24);
         target=rng.pick([[1,2],[2,3],[3,5],[3,4],[4,5]]);
         const [p,q]=target, den=(q-p)*a+p*b, cut=N*p*b, min=Math.ceil(cut/den);
-        stem+=" In a new survey, exactly "+M(N)+" encounters will be recorded. The organiser can choose how many to record at each place. The rare rates stay the same as in the table.";
+        stem+=" The organiser then plans a new survey of exactly "+M(N)+" encounters and can choose how many of them are in a park. The percentages of encounters that are rare stay the same as in the table.";
         parts=[total,
-          P("Among rare encounters in the new survey, the organiser wants at least "+F(p,q)+" to come from a park (as a conditional probability). What is the smallest whole number of the "+M(N)+" encounters that must be recorded at a park?",4,ans.int(min),
+          P("The organiser wants the probability that a rare encounter in the new survey is in a park to be at least "+F(p,q)+". Find the smallest number of the "+M(N)+" encounters that must be in a park.",4,ans.int(min),
             "With "+M("x")+" park encounters, there are "+M(N+"-x")+" plaza encounters.",
             "The conditional probability is "+M("\\dfrac{"+fmt.coef(a,"x")+"}{"+fmt.coef(a,"x")+"+"+fmt.coef(b,"("+N+"-x)")+"}")+". Compare it with "+F(p,q)+".",
-            "The denominator is positive. Multiplying and collecting terms gives "+M(fmt.coef(den,"x")+"\\geq "+fmt.num(cut))+", so round the bound "+F(cut,den)+" up to the nearest whole number: "+M(min)+"."),
-          P("With that smallest whole-number park count, find the actual conditional probability (park given rare).",2,ans.frac(a*min,a*min+b*(N-min)),
+            "The denominator is positive. Multiplying and collecting terms gives "+M(fmt.coef(den,"x")+"\\geq "+fmt.num(cut))+", so round "+F(cut,den)+" up to a whole number, if needed: "+M(min)+"."),
+          P("With this number of encounters in a park, find the exact probability that a rare encounter in the new survey is in a park.",2,ans.frac(a*min,a*min+b*(N-min)),
             "Substitute "+M("x="+min)+" into the conditional probability: "+F(a*min,a*min+b*(N-min))+"."),
-          P("Does this conditional probability hit the target exactly?",1,ans.choice(rng,
-            {value:cut%den===0?0:1,text:cut%den===0?"Yes, it equals the target.":"No, it is above the target."},
-            [{value:cut%den===0?1:0,text:cut%den===0?"No, it is above the target.":"Yes, it equals the target."},{value:2,text:"No, it is below the target."}]),
-            "At the smallest count, either the threshold "+F(cut,den)+" was a whole number or the count had to be rounded up. The actual probability is "+F(a*min,a*min+b*(N-min))+".")];
+          P("Is this probability exactly equal to the "+F(p,q)+" that the organiser wants?",1,ans.choice(rng,
+            {value:cut%den===0?0:1,text:cut%den===0?"Yes, it is equal.":"No, it is greater."},
+            [{value:cut%den===0?1:0,text:cut%den===0?"No, it is greater.":"Yes, it is equal."},{value:2,text:"No, it is less."}]),
+            "It is equal only if "+F(cut,den)+", found in part (b), is a whole number and was not rounded up. The probability is "+F(a*min,a*min+b*(N-min))+".")];
       }
       return {stem,table,parts,params:{s,a,b,N,target}};
     }
@@ -641,7 +641,7 @@ QB_PRACTICE_PARTS.push([85, function () { // practice-next20-rail-map-bonus.js
     text(-.9,0,"Start");text(11.9,0,"Finish");
     return {shapes,compact:true,alt:"Rail routes from Start to Finish. "+order.map(i=>names[i]+": "+f.pieces[i]+" pieces, "+f.base[i]+" base points, "+f.slopes[i]+" bonuses").join("; ")+". Each bonus is worth the same number of points."};
   }
-  const modes=[["score-from-route-map",3,"Build and evaluate a route score",["SL2.1.line-model","SL2.2.evaluate-notation"]],["route-break-even",4,"Find when two feasible routes tie",["SL2.1.line-model","SL2.1.intersection-lines","SL2.2.evaluate-notation"]],["value-of-an-extra-piece",5,"Find when one extra piece improves the best score",["SL2.1.line-model","SL2.1.intersection-lines","SL2.2.evaluate-notation","SL2.2.domain"]]];
+  const modes=[["score-from-route-map",3,"Find the score for a route",["SL2.1.line-model","SL2.2.evaluate-notation"]],["route-break-even",4,"Find when two routes have the same score",["SL2.1.line-model","SL2.1.intersection-lines","SL2.2.evaluate-notation"]],["value-of-an-extra-piece",5,"Find when one extra piece improves the best score",["SL2.1.line-model","SL2.1.intersection-lines","SL2.2.evaluate-notation","SL2.2.domain"]]];
   for(const [unknown,level,title,skills] of modes)register({
     type:"t2-next20-rail-map-bonus",home:"aa-sl",notFor:["ai-sl","ai-hl"],syllabus:["2.1","2.2"],skills,unknown,title,representation:"graph",
     levels:[level],calculator:false,format:"value",situationKey:"rail-map-piece-budget",
@@ -649,8 +649,8 @@ QB_PRACTICE_PARTS.push([85, function () { // practice-next20-rail-map-bonus.js
       const f=railFixture({k:r.int(2,7),d:r.int(2,5),a:r.int(1,3),p:r.int(1,2),q:r.int(1,2),b:r.int(30,42),K:r.int(5,8)});
       const a=r.int(0,2),t=r.int(0,1),order=[a,(a+1+t)%3,(a+2-t)%3],route=names[a], x=r.int(0,f.k+f.d+2);
       const graph=diagram(f,order);
-      const stem0="In a rail game you build exactly one route from Start to Finish. The map shows how many track pieces each route needs, its base score, and the number of bonuses it earns. Each bonus adds "+M("x")+" points, where "+M("x")+" is a non-negative whole number.";
-      const stem=stem0+(level<4?"":" You have "+F(f.K)+" track pieces and may leave pieces unused.");
+      const stem0="In a railway game, a player builds one route from Start to Finish. The map shows the number of track pieces each route needs, its base score and the number of bonuses it earns. Each bonus adds "+M("x")+" points to the base score, where "+M("x")+" is a non-negative whole number.";
+      const stem=stem0+(level<4?"":" The player has "+F(f.K)+" track pieces and does not have to use all of them.");
       const score=f.base[a]+f.slopes[a]*x;
       const rule=i=>M(f.base[i]+"+"+(f.slopes[i]===1?"":f.slopes[i])+"x");
       const best=(bonus,budget)=>[0,1,2].filter(i=>f.pieces[i]<=budget).sort((j,k)=>f.score(bonus)[k]-f.score(bonus)[j])[0];
@@ -658,22 +658,22 @@ QB_PRACTICE_PARTS.push([85, function () { // practice-next20-rail-map-bonus.js
       const winner=(when,budget,prompt,marks)=>{
         const i=best(when,budget);
         return P(prompt,marks,ans.choice(r,choices[i],choices.filter((_,k)=>k!==i)),
-          "Keep only routes needing at most "+F(budget)+" pieces. Substitute "+M("x="+when)+" into their score rules and compare.");
+          "Keep only routes needing at most "+F(budget)+" pieces. Substitute "+M("x="+when)+" into the expressions for their scores and compare.");
       };
       let parts,probe=null;
       if(level===3){
-        parts=[P("How much does route "+route+"'s score increase when "+M("x")+" increases by one?",2,ans.int(f.slopes[a]),"The number of bonuses is the gradient of the score rule."),
-          P("Find route "+route+"'s total score when "+M("x="+x)+".",3,ans.int(score),"Add the base score to the number of bonuses times "+F(x)+". The score rule is "+rule(a)+".")];
+        parts=[P("Find how much the score for route "+route+" increases when "+M("x")+" increases by one.",2,ans.int(f.slopes[a]),"The score is a linear function of "+M("x")+". The number of bonuses is its gradient."),
+          P("Find the total score for route "+route+" when "+M("x="+x)+".",3,ans.int(score),"Add the base score to the number of bonuses times "+F(x)+". The score is "+rule(a)+".")];
       }else if(level===4){
         probe=r.int(0,1)?r.int(0,f.k-1):r.int(f.k+1,f.k+f.d+2);
-        parts=[P("At what value of "+M("x")+" do the two affordable routes have the same score?",3,ans.int(f.k),"Only A and B fit. Set "+rule(0)+" equal to "+rule(1)+" and solve."),
-          winner(probe,f.K,"Which affordable route gives the higher score when "+M("x="+probe)+"?",2)];
+        parts=[P("Only two of the routes can be built. Find the value of "+M("x")+" for which these two routes have the same score.",3,ans.int(f.k),"Only A and B can be built. Set "+rule(0)+" equal to "+rule(1)+" and solve."),
+          winner(probe,f.K,"Which route should the player build to get the higher score when "+M("x="+probe)+"?",2)];
       }else{
         probe=r.int(0,1)?r.int(f.k+1,f.k+f.d-1):r.int(f.k+f.d+1,f.k+f.d+3);
-        parts=[P("After you get one extra track piece, at what value of "+M("x")+" do routes B and C have equal scores?",3,ans.int(f.k+f.d),"Set "+rule(1)+" equal to "+rule(2)+" and solve."),
-          winner(probe,f.K+1,"With the extra piece, which route gives the highest score when "+M("x="+probe)+"?",2),
-          P("Find the smallest whole-number value of "+M("x")+" for which the extra piece strictly increases the best score you can get.",3,ans.int(f.minBonus),
-            "C is the only newly affordable route. At "+M("x="+(f.k+f.d))+" it ties B, which already beats A there. C has the steepest score line, so it first beats both at "+M("x="+f.minBonus)+". Below the B–C tie, B beats C.")];
+        parts=[P("The player is given one extra track piece. Find the value of "+M("x")+" for which routes B and C have the same score.",3,ans.int(f.k+f.d),"Set "+rule(1)+" equal to "+rule(2)+" and solve."),
+          winner(probe,f.K+1,"With the extra piece, which route should the player build to get the highest score when "+M("x="+probe)+"?",2),
+          P("Find the smallest value of "+M("x")+" for which the extra piece increases the highest score the player can get.",3,ans.int(f.minBonus),
+            "C is the only extra route that can now be built. At "+M("x="+(f.k+f.d))+" it has the same score as B, and A has a lower score. The score for C has the greatest gradient, so C first has the highest score at "+M("x="+f.minBonus)+". For smaller values of "+M("x")+", B has a higher score than C.")];
       }
       const {score:discard,...params}=f;
       return {stem,graph,parts,params:{...params,order,route:a,x,probe}};
@@ -860,7 +860,7 @@ QB_PRACTICE_PARTS.push([140, function () { // practice-wave2-w12.js
     home:"aa-sl",notFor:["ai-sl","ai-hl"],calculator:false,
     type:"t1-log-laws",unknown:"reject-an-invalid-unknown-logarithm-base",
     representation:"equation",format:"value",levels:[3],syllabus:["1.7"],
-    skills:["SL1.7.log-laws"],title:"Reject an invalid unknown logarithm base",
+    skills:["SL1.7.log-laws"],title:"Find an unknown logarithm base",
     build({rng}){
       const [u,v]=rng.pick([[-4,1],[-3,1],[-2,1],[-1,2],[0,1],[1,1],[1,2],[1,3],[2,3],[3,2],[2,1],[3,1],[4,1],[5,1],[-5,1],[-1,3],[-3,2],[1,4],[3,4],[2,5],[4,3],[5,2],[6,1],[-2,3]]);
       const c=u+v;
@@ -869,30 +869,30 @@ QB_PRACTICE_PARTS.push([140, function () { // practice-wave2-w12.js
       const bf=u<0?"b+"+fr(-u,v):u===0?"b":"b-"+fr(u,v);
       const valid=u>0&&u!==v;
       const baseChoices=[
-        O("domain",M("b>0,\\ b\\ne1"),"A real-logarithm base is positive and cannot be one."),
-        O("large",M("b>1"),"Bases between zero and one are valid; their exponential functions are decreasing."),
-        O("nonnegative",M("b\\ge 0"),"A base of zero or one does not define a real logarithm."),
+        O("domain",M("b>0,\\ b\\ne1"),"The base of a logarithm is positive and cannot be one."),
+        O("large",M("b>1"),"Bases between zero and one are also possible."),
+        O("nonnegative",M("b\\ge 0"),"The base cannot be zero or one."),
       ];
       const rangeChoices=[
-        O("positive-not-one",M("r>0,\\ r\\ne1"),"The only candidate other than one is r. Its argument is positive whenever that candidate is a valid base."),
-        O("bigger-one",M("r>1"),"A positive base below one is allowed."),
-        O("not-zero",M("r\\ne0"),"The candidate must also be positive and cannot be one."),
+        O("positive-not-one",M("r>0,\\ r\\ne1"),"The only possible base is "+M("r")+". The argument is then positive."),
+        O("bigger-one",M("r>1"),"A positive base less than one is allowed."),
+        O("not-zero",M("r\\ne0"),"The value of "+M("r")+" must also be positive and cannot be one."),
       ];
       return {
         params:{u,v},
-        stem:"Consider the real logarithm equation "+M("\\log_{b}\\!\\left("+arg+"\\right)=2")+". The base "+M("b")+" is unknown.",
+        stem:"Consider the equation "+M("\\log_{b}\\!\\left("+arg+"\\right)=2")+", where "+M("b")+" is a real number.",
         parts:[
-          P("What restrictions must the base satisfy, independently of the argument?",1,ans.choice(rng,baseChoices[0],baseChoices.slice(1),3),[
-            "A real exponential function with positive base other than one is invertible. This covers bases between zero and one as well as bases larger than one."]),
-          P("Converting to an exponential equation gives a quadratic with one root equal to "+M("1")+". Find the other root, writing "+M("1")+" again if it is repeated.",2,ans.frac(u,v),[
+          P("Which condition must be satisfied by the base "+M("b")+" of any logarithm?",1,ans.choice(rng,baseChoices[0],baseChoices.slice(1),3),[
+            "The function "+M("b^{x}")+" has an inverse for every positive "+M("b")+" except one. This includes values between zero and one as well as values greater than one."]),
+          P("The equation can be written as a quadratic equation in "+M("b")+" with one root equal to "+M("1")+". Find the other root. If "+M("1")+" is a repeated root, write "+M("1")+".",2,ans.frac(u,v),[
             "The exponential equation is "+M("b^{2}="+arg)+".",
-            "Rearrange and factor: "+M("(b-1)\\left("+bf+"\\right)=0")+". The other algebraic candidate is "+F(u,v)+"."]),
-          P("How many distinct real values of "+M("b")+" satisfy the original logarithm equation?",2,ans.int(valid?1:0),[
-            "At "+M("b=1")+", the argument is positive, but the base itself is invalid.",
-            valid?"The candidate "+F(u,v)+" is positive and different from one. The argument at that candidate is its square, so the original equation has exactly one solution.":"The other candidate also fails the base restrictions. There is no real solution."]),
-          P("For which values of "+M("r")+" does "+M("\\log_{b}\\!\\left((1+r)b-r\\right)=2")+" have exactly one real base "+M("b")+"?",2,ans.choice(rng,rangeChoices[0],rangeChoices.slice(1),3),[
-            "For any real parameter "+M("r")+", rewriting gives "+M("(b-1)(b-r)=0")+".",
-            "The candidate one is never valid. The other candidate works exactly when "+M("r>0")+" and "+M("r\\ne1")+", since the argument is then "+M("r^{2}>0")+"."]),
+            "Rearrange and factor: "+M("(b-1)\\left("+bf+"\\right)=0")+". The other root is "+F(u,v)+"."]),
+          P("Hence find the number of real values of "+M("b")+" that satisfy the original equation.",2,ans.int(valid?1:0),[
+            "At "+M("b=1")+", the argument is positive, but one cannot be the base of a logarithm.",
+            valid?"The root "+F(u,v)+" is positive and not equal to one. For this value of "+M("b")+", the argument is equal to "+M("b^{2}")+", which is positive, so the original equation has exactly one solution.":"The other root also cannot be the base of a logarithm. There is no real solution."]),
+          P("For which values of "+M("r")+" does "+M("\\log_{b}\\!\\left((1+r)b-r\\right)=2")+" have exactly one real solution for "+M("b")+"?",2,ans.choice(rng,rangeChoices[0],rangeChoices.slice(1),3),[
+            "The equation can be written as "+M("(b-1)(b-r)=0")+".",
+            "The root one is never possible. The root "+M("r")+" is possible only when "+M("r>0")+" and "+M("r\\ne1")+", since the argument is then "+M("r^{2}>0")+"."]),
         ],
       };
     },
@@ -913,7 +913,7 @@ QB_PRACTICE_PARTS.push([142, function () { // practice-wave2-w14.js
     type:"t4-regression-x-on-y",unknown:"audit-two-reports-with-plausible-outputs",
     representation:"table",format:"mcq",levels:[4],syllabus:["4.10","4.4"],
     skills:["SL4.10.x-on-y-line","SL4.10.choose-line","SL4.10.predict-x","SL4.4.predict"],
-    title:"Audit two regression reports that both give plausible speeds",
+    title:"Check two estimates made with regression lines",
     build({rng}){
       const offsetX=rng.int(300,660),scaleX=rng.pick([-5,-4,-3,3,4,5]);
       const offsetY=rng.int(0,7),scaleY=rng.int(1,3);
@@ -924,29 +924,29 @@ QB_PRACTICE_PARTS.push([142, function () { // practice-wave2-w14.js
       const farEstimate=X(130+9*(far-3)), inverseNear=X(130+(220/9)*(near-3)), corrected=X(130+9*(near-3));
       const ordered=rng.pick([true,false]);
       const L=ordered?"A":"B", R=ordered?"B":"A";
-      const first=O("outside","The regression direction is appropriate, but the input is outside the measured current range.","Check the observed currents rather than the observed speeds.");
-      const second=O("wrong-fit","The current is in range, but rearranging y on x does not produce the x-on-y fit.","Each regression minimizes residuals for a different predicted variable.");
-      const output=O("output-range","The reported estimate is justified because the speed is in the range of measured speeds.","A plausible output does not establish that the input and regression method are suitable.");
-      const swap=O("swap","The calculation would be justified if both regression lines were fitted through the mean point.","The two lines pass through the same mean point, but are generally different lines.");
-      const a="Report "+L+" used the regression line of "+M("x")+" on "+M("y")+" at "+M("y="+Number(farY.toFixed(2)))+" and estimated "+M(dec(farEstimate))+" rpm.";
-      const b="Report "+R+" fitted "+M("y")+" on "+M("x")+", rearranged that equation to make "+M("x")+" the subject, and at "+M("y="+Number(nearY.toFixed(2)))+" estimated "+M(dec(inverseNear))+" rpm.";
-      const reviewA=P("Which evaluation of Report "+L+" is correct?",2,ans.choice(rng,first,[second,output,swap],4),[
+      const first=O("outside","The correct regression line is used, but the current is outside the range of the data.","Compare the current with the currents in the table, and check which regression line is used.");
+      const second=O("wrong-fit","The current is within the range of the data, but the wrong regression line is used.","The line of "+M("x")+" on "+M("y")+" is used to estimate "+M("x")+". Check which line this report uses, and whether the current is within the range of the data.");
+      const output=O("output-range","The estimate is reliable because the speed is within the range of the measured speeds.","A sensible speed does not show that the current and the regression line are suitable.");
+      const swap=O("swap","The estimate is reliable because both regression lines pass through the mean point.","Both lines pass through the mean point, but they are different lines.");
+      const a="Report "+L+" uses the regression line of "+M("x")+" on "+M("y")+" to estimate that the speed is "+M(dec(farEstimate))+" rpm when "+M("y="+Number(farY.toFixed(2)))+".";
+      const b="Report "+R+" rearranges the equation of the regression line of "+M("y")+" on "+M("x")+" to make "+M("x")+" the subject. It estimates that the speed is "+M(dec(inverseNear))+" rpm when "+M("y="+Number(nearY.toFixed(2)))+".";
+      const reviewA=P("Which statement about the estimate in Report "+L+" is correct?",2,ans.choice(rng,first,[second,output,swap],4),[
         "The given current is "+M(String(Number(farY.toFixed(2))))+" A, above the largest measured current of "+M(String(ys[4]))+" A.",
-        "The regression direction is correct, but this is extrapolation. An estimated speed within the observed speed range does not make the prediction reliable."
+        "The correct regression line is used, but this is extrapolation. The estimate is not reliable, even if the speed is within the range of the measured speeds."
       ]);
-      const reviewB=P("Which evaluation of Report "+R+" is correct?",2,ans.choice(rng,second,[first,output,swap],4),[
+      const reviewB=P("Which statement about the estimate in Report "+R+" is correct?",2,ans.choice(rng,second,[first,output,swap],4),[
         "The given current lies between "+M(String(ys[0]))+" A and "+M(String(ys[4]))+" A.",
-        "To predict speed from current, regress speed on current. Rearranging the opposite regression changes its algebraic form, not which variable was fitted."
+        "To estimate speed from current, use the regression line of speed on current. Rearranging the equation of the other line does not give this line."
       ]);
       return {
         params:{xs,ys,nearY,farY,farEstimate,inverseNear,corrected,ordered},
         table:{head:[M("x")+" (rpm)",...xs.map(M)],rows:[[M("y")+" (A)",...ys.map(M)]]},
-        stem:"A technician records a motor’s rotational speed "+M("x")+" in revolutions per minute and current "+M("y")+" in amperes. Two reports use these same paired measurements. "+(ordered?a+" "+b:b+" "+a),
+        stem:"A technician records the speed of a motor, "+M("x")+" revolutions per minute (rpm), and the current, "+M("y")+" amperes (A). The table shows the results. Two reports, A and B, use these data. "+(ordered?a+" "+b:b+" "+a),
         parts:[...(ordered?[reviewA,reviewB]:[reviewB,reviewA]),
-          P("Use the appropriate regression line to estimate the speed for the reported current that is within the observed range. Give your answer to one decimal place.",3,ans.dec(Number(dec(corrected))),[
-            "Enter current as the explanatory list and speed as the response list.",
-            "Evaluate the fitted speed at "+M("y="+Number(nearY.toFixed(2)))+" A, keeping full precision until the end.",
-            "The estimated speed is "+M(dec(corrected))+" rpm. It is an estimate, not a guarantee of the actual speed."
+          P("One of the two currents used in the reports is within the range of the data. Use the appropriate regression line to estimate the speed for this current, in rpm. Give your answer to one decimal place.",3,ans.dec(Number(dec(corrected))),[
+            "On the calculator, use current as the independent variable and speed as the dependent variable.",
+            "Use the equation of the regression line with "+M("y="+Number(nearY.toFixed(2)))+" A, keeping full precision until the end.",
+            "The estimated speed is "+M(dec(corrected))+" rpm."
           ])]
       };
     }

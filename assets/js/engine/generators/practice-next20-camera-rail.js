@@ -22,7 +22,7 @@
   ];
   for(const [unknown,level,syllabus,skills] of modes)register({
     type:"t3-next20-camera-rail",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus,skills,unknown,
-    title:["","","","Find a camera-to-marker distance","Find the closest camera position","Choose an inverse branch from the physical rail"][level],
+    title:["","","","Find a camera-to-marker distance","Find the closest camera position","Choose the possible camera position on a rail"][level],
     representation:"graph",levels:[level],calculator:false,format:"value",situationKey:"camera-rail-marker",
     build({rng:r}){
       const m=r.int(4,15),k=r.int(2,m-1),t=r.int(1,k-1),length=m+t,d=2*m;
@@ -30,34 +30,34 @@
       const graph=diagram(d,length,pos,level===3), square=x=>x*x-d*x+d*d;
       const model=M("CP^2=s^2-"+d+"s+"+d*d);
       const rule="Use the cosine rule at O. Since "+M("\\cos60^\\circ=\\frac12")+", "+model+".";
-      let stem="A film crew moves a camera C along a straight rail from O to E. A fixed marker P is off the rail. The plan shows the measurements, in metres.";
+      let stem="A film crew moves a camera C along a straight rail from O to E. A fixed marker P is off the rail. The diagram shows the measurements, in metres.";
       let parts;
       if(level===3){
-        parts=[P("Read the angle between the rail and OP, in degrees.",1,ans.int(60),"The marked angle is at O, between the rail and the line to P."),
-          P("Calculate the square of the distance from the camera to the marker, in square metres.",2,ans.int(square(pos)),
+        parts=[P("Write down the angle between the rail and OP, in degrees.",1,ans.int(60),"The marked angle is at O, between the rail and the line to P."),
+          P("Find the value of "+M("CP^2")+", in square metres.",2,ans.int(square(pos)),
           "Use the two labelled lengths from O and the included angle in the cosine rule."),
-          P("Find the exact camera-to-marker distance in metres.",2,ans.exact(Math.sqrt(square(pos)),"\\sqrt{"+square(pos)+"}"),
-          "Take the positive square root of the squared distance.")];
+          P("Find the exact distance from the camera to the marker, in metres.",2,ans.exact(Math.sqrt(square(pos)),"\\sqrt{"+square(pos)+"}"),
+          "Take the positive square root of "+M("CP^2")+".")];
       }else{
         stem+=" Let "+M("s")+" be the distance from O to the camera, in metres.";
         if(level===4)parts=[
-          P("The squared camera-to-marker distance can be written as "+M("s^2+bs+c")+". Find "+M("b")+".",2,ans.int(-d),rule),
-          P("How far from O should the camera be to get as close to P as possible?",2,ans.int(m),
-            "Complete the square: "+M("CP^2=(s-"+m+")^2+"+3*m*m)+". The squared distance is smallest when "+M("s="+m)+", which is on the rail."),
-          P("Find the minimum squared distance, in square metres.",2,ans.int(3*m*m),
-            "At the closest position the squared term is zero.")];
+          P(M("CP^2")+" can be written as "+M("s^2+bs+c")+". Find the value of "+M("b")+".",2,ans.int(-d),rule),
+          P("Find the distance of the camera from O when it is as close as possible to P, in metres.",2,ans.int(m),
+            "Complete the square: "+M("CP^2=(s-"+m+")^2+"+3*m*m)+". This is smallest when "+M("s="+m)+", which is on the rail."),
+          P("Find the minimum value of "+M("CP^2")+", in square metres.",2,ans.int(3*m*m),
+            "At the closest position the squared bracket is zero.")];
         else{
           const target=3*m*m+k*k;
-          stem+=" The crew wants the squared camera-to-marker distance to be "+F(target)+" square metres.";
-          parts=[P("Use the cosine rule to write the equation for the requested squared distance. What is the coefficient of "+M("s")+"?",2,ans.int(-d),rule),
-            P("Solve the distance equation before applying the rail limits. Give the smaller solution for "+M("s")+".",2,ans.int(m-k),
+          stem+=" The crew wants to place the camera so that "+M("CP^2="+target)+" square metres.";
+          parts=[P(M("CP^2")+" can be written as "+M("s^2+bs+c")+". Find the value of "+M("b")+".",2,ans.int(-d),rule),
+            P("Two values of "+M("s")+" satisfy "+M("CP^2="+target)+". Ignoring the length of the rail, find the smaller value.",2,ans.int(m-k),
               "Completing the square gives "+M("(s-"+m+")^2="+k*k)+". The smaller solution uses the negative square root."),
-            P("Give the larger solution for "+M("s")+".",1,ans.int(m+k),"Use the positive square root."),
-            P("Which statement explains why only one of these positions is possible on the original rail?",2,
-              ans.pick({text:"The larger value of "+M("s")+" is past E.",value:"past-end"},[{text:"The smaller value of "+M("s")+" is behind O.",value:"behind-start",why:"Compare both values with "+M("0")+" and with the length of the rail."},{text:"A squared distance can come from only one position.",value:"one-position",why:"Two points on a straight line can be the same distance from a marker."},{text:"The two values of "+M("s")+" give different distances to the marker.",value:"different",why:"Both values satisfy the same distance equation."}]),
-              "Check each algebraic solution against the rail length shown in the plan."),
-            P("The crew extends the rail straight past E. Find the smallest length of extension, in metres, that makes the other position reachable.",
-              2,ans.int(k-t),"Subtract the original length from the farther solution: "+M((m+k)+"-"+length+"="+(k-t))+".")];
+            P("Find the larger value of "+M("s")+".",1,ans.int(m+k),"Use the positive square root."),
+            P("Why can the camera be placed at only one of these positions?",2,
+              ans.pick({text:"The larger value of "+M("s")+" gives a position past E.",value:"past-end"},[{text:"The smaller value of "+M("s")+" gives a position behind O.",value:"behind-start",why:"Compare both values with "+M("0")+" and with the length of the rail."},{text:"Only one position can be at a given distance from the marker.",value:"one-position",why:"Two points on a straight line can be the same distance from a marker."},{text:"The two values of "+M("s")+" give different distances to the marker.",value:"different",why:"Both values satisfy the same distance equation."}]),
+              "Compare each value of "+M("s")+" with the length of the rail in the diagram."),
+            P("The rail is made longer by extending it in a straight line past E. Find the shortest extension, in metres, that allows the camera to reach the other position.",
+              2,ans.int(k-t),"Subtract the length of the rail from the larger value of "+M("s")+": "+M((m+k)+"-"+length+"="+(k-t))+".")];
         }
       }
       return {stem,graph,parts,params:{m,k,t,pos,length,d}};

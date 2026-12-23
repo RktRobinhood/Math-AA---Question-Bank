@@ -20,7 +20,7 @@
     type:"n1-wave3-log-product-bounds", unknown:"classify-bounded-quadratic-settings", representation:"equation",
     format:"value", home:"aa-sl", notFor:["ai-sl","ai-hl"], syllabus:["1.7","2.7"],
     skills:["SL1.7.log-laws","SL2.7.solve-equation","SL2.7.discriminant","SL2.7.inequality"],
-    levels:[5], calculator:false, title:"Two logarithms fix a product: count the settings that can actually work",
+    levels:[5], calculator:false, title:"Use logarithms to find a product, then study the possible sums",
     build({rng}) {
       const mode=rng.pick(["none","one","two","boundary","tied","reverse"]);
       const profile=rng.pick(mode==="one"?["left","right"]:["left","right","same"]);
@@ -33,29 +33,29 @@
       const policy=rng.pick(["range","point","impossible","maximum"]);
       const delta=policy==="range"?twoRootGap-rng.int(1,Math.min(4,twoRootGap-1)):policy==="point"?twoRootGap:twoRootGap+rng.int(1,3);
       const cap=delta**2+4*p, bound=fmt.surd(cap), gapOps=[
-        O("range",policy==="range"?T`The interval $${bound}\le s\le ${min}$.`:"An interval with more than one total.","Both endpoints count if the separation bound lies below the hardware bound."),
-        O("point",T`Only $s=${min}$.`,"An equality at the hardware limit still counts."),
-        O("impossible","No possible value of the sum.","The separation demand and the requirement for two feasible roots must both hold."),
+        O("range",policy==="range"?T`The interval $${bound}\le s\le ${min}$.`:"An interval with more than one value.","Compare the smallest value of $s$ allowed by the difference with the greatest value of $s$ for which there are two values of $a$."),
+        O("point",T`Only $s=${min}$.`,"A value of $a$ at an end of its interval is allowed."),
+        O("impossible","No value of $s$.","Check whether one value of $s$ can satisfy both conditions."),
       ];
       const twoWorking=[
-        T`For two different settings, $s>${2*d}$ and $s\le\min(${tL},${tU})=${min}$. The first inequality excludes the repeated root; the second keeps both roots inside the hardware interval.`,
-        T`For the two roots, the squared separation is $s^{2}-4ab=s^{2}-${4*p}$. Thus the separation is at least $${delta}$ exactly when $s\ge ${bound}$.`,
+        T`For two different values of $a$, $s>${2*d}$ and $s\le ${min}$. The first inequality excludes the repeated root. The second keeps both roots in the interval $${l}\le a\le ${u}$.`,
+        T`The square of the difference between the two roots is $s^{2}-4ab=s^{2}-${4*p}$. So the difference is at least $${delta}$ exactly when $s\ge ${bound}$.`,
       ];
-      const last=policy==="maximum"?P("Find the greatest possible difference between two admissible values of the first setting that give the same total.",4,ans.int(twoRootGap),
-        T`Two different admissible values require $${2*d}<s\le ${min}$. The squared difference $s^{2}-${4*p}$ increases as the positive sum increases.`,
-        T`At $s=${min}$, one root is the limiting endpoint $a=${edge}$ and the other is $${p/edge}$. Their difference is $${twoRootGap}$.`)
-        : P(T`A safety check requires two different admissible values of $a$ whose difference is at least $${delta}$. Which set gives all permitted totals $s$?`,4,C(rng,gapOps,policy),...twoWorking,
-          policy==="range"?T`The separation lower bound is below $${min}$, so every total in the closed interval is possible.`:
-          policy==="point"?T`The two bounds coincide at $s=${min}$, so that single total works.`:
-          T`The lower bound exceeds $${min}$, so no sum can meet both requirements.`);
-      const rationale=s===2*d?T`At $s=${2*d}$ the equation has the repeated root $a=${d}$. A single setting is counted once.`:
-        T`As $s$ increases above $${2*d}$, the smaller root decreases from $${d}$ and the larger increases from $${d}$. Each is admissible through its own endpoint sum, including equality. Comparing $${fmt.num(s)}$ to $${tL}$ and $${tU}$ gives $${count}$ admissible settings.`;
-      return { params:{mode,policy,d,l,u,s,delta}, stem:T`Two positive settings $a$ and $b$ satisfy $\log_{${base}}a+\log_{${base}}b=\log_{${base}}${p}$. The hardware allows $${l}\le a\le ${u}$, inclusive. There is no separate restriction on $b$ other than positivity. Write $s=a+b$.`,
+      const last=policy==="maximum"?P("Two different values of $a$ give the same value of $s$. Find the greatest possible difference between these two values of $a$.",4,ans.int(twoRootGap),
+        T`For two different values of $a$, $${2*d}<s\le ${min}$. The square of their difference is $s^{2}-${4*p}$, which increases as $s$ increases.`,
+        T`When $s=${min}$, one root is $a=${edge}$, at an end of the interval, and the other is $${p/edge}$. Their difference is $${twoRootGap}$.`)
+        : P(T`For which values of $s$ are there two different possible values of $a$ that differ by at least $${delta}$?`,4,C(rng,gapOps,policy),...twoWorking,
+          policy==="range"?T`Since $${bound}<${min}$, every value of $s$ from $${bound}$ to $${min}$ is possible.`:
+          policy==="point"?T`Since $${bound}=${min}$, the only possible value is $s=${min}$.`:
+          T`Since $${bound}>${min}$, no value of $s$ satisfies both conditions.`);
+      const rationale=s===2*d?T`At $s=${2*d}$ the equation has the repeated root $a=${d}$, so there is one value of $a$.`:
+        T`As $s$ increases above $${2*d}$, the smaller root decreases from $${d}$ and the larger root increases from $${d}$. The smaller root is at least $${l}$ when $s\le ${tL}$, and the larger root is at most $${u}$ when $s\le ${tU}$. For $s=${fmt.num(s)}$, the number of possible values of $a$ is $${count}$.`;
+      return { params:{mode,policy,d,l,u,s,delta}, stem:T`The positive real numbers $a$ and $b$ satisfy $\log_{${base}}a+\log_{${base}}b=\log_{${base}}${p}$, where $${l}\le a\le ${u}$. Let $s=a+b$.`,
         parts:[
-          P("Find the exact value of $ab$.",2,ans.int(p),T`Combine the logarithms as $\log_{${base}}(ab)$. The logarithm is one-to-one on positive inputs, so $ab=${p}$.`),
-          P(T`Find the total when $a=${l}$.`,2,ans.int(tL),T`The companion setting is $b=${p/l}$, so the total is $${l}+${p/l}=${tL}$.`),
-          P(T`Find the total when $a=${u}$.`,2,ans.int(tU),T`Here $b=${p/u}$, so the total is $${u}+${p/u}=${tU}$.`),
-          P(T`When $s=${fmt.num(s)}$, how many distinct admissible values of $a$ are there?`,3,ans.int(count),
+          P("Find the value of $ab$.",2,ans.int(p),T`Combine the logarithms as $\log_{${base}}(ab)$. The two logarithms have the same base, so $ab=${p}$.`),
+          P(T`Find the value of $s$ when $a=${l}$.`,2,ans.int(tL),T`Here $b=${p/l}$, so $s=${l}+${p/l}=${tL}$.`),
+          P(T`Find the value of $s$ when $a=${u}$.`,2,ans.int(tU),T`Here $b=${p/u}$, so $s=${u}+${p/u}=${tU}$.`),
+          P(T`Find the number of possible values of $a$ when $s=${fmt.num(s)}$.`,3,ans.int(count),
             T`Eliminate $b$ using $b=s-a$: $a^{2}-sa+${p}=0$. The roots meet at $a=${d}$ when the discriminant is zero.`,rationale),
           last,
         ]};
@@ -95,7 +95,7 @@
     type:"t4-wave3-paired-correlation-audit", unknown:"audit-pearson-and-spearman-across-corrections", representation:"table",
     format:"value", home:"ai-sl", notFor:["aa-sl","aa-hl"], syllabus:["4.10","4.4"],
     skills:["AI-SL4.10.rank-data","AI-SL4.10.calculate-rs","AI-SL4.10.compare-with-r","SL4.4.pearson-r"],
-    levels:[5], calculator:true, title:"Check whether Pearson and Spearman agree after a data correction",
+    levels:[5], calculator:true, title:"Compare Pearson and Spearman coefficients after removing a data row",
     build({rng}) {
       const mode=rng.pick(["both","one","neither","positive","direction","reverse"]);
       const [core,p,q,cut]=rng.pick(profiles[mode]), sx=rng.int(1,4),sy=rng.int(1,4),bx=rng.int(1,20),by=rng.int(1,15);
@@ -104,23 +104,23 @@
       const full=evaluate(rows), delP=evaluate(rows.filter(r=>r[0]!=="P")), delQ=evaluate(rows.filter(r=>r[0]!=="Q"));
       const fmtR=v=>fmt.sf(v,3);
       const first=(pearson,obj,i)=>{
-        const which=i===0?"the original file":i===1?"the correction that removes row $\\mathrm{P}$":"the correction that removes row $\\mathrm{Q}$";
-        const symbol=pearson?"r":"r_s", name=pearson?"Pearson":"Spearman", value=pearson?obj.r:obj.rs;
-        return P(T`Find ${name}'s $${symbol}$ for ${which}, to three significant figures.`,pearson?1:2,ans.sf(value,3),
-          pearson?T`Take Pearson correlation of the retained raw paired lists, giving $r\approx ${fmtR(value)}$.`:
-            T`Rank the retained values in each column again, from smallest to largest, using average positions for ties. Pearson correlation of those paired ranks gives $r_s\approx ${fmtR(value)}$.`);
+        const which=i===0?"all the data":i===1?"the data without row $\\mathrm{P}$":"the data without row $\\mathrm{Q}$";
+        const symbol=pearson?"r":"r_s", name=pearson?"Pearson's product-moment correlation coefficient":"Spearman's rank correlation coefficient", value=pearson?obj.r:obj.rs;
+        return P(T`Find ${name}, $${symbol}$, for ${which}. Give your answer to three significant figures.`,pearson?1:2,ans.sf(value,3),
+          pearson?T`Enter the two lists of scores in your calculator. This gives $r\approx ${fmtR(value)}$.`:
+            T`Rank the scores in each column from smallest to largest, giving equal scores the mean of their ranks. The value of $r$ for the ranks is $r_s\approx ${fmtR(value)}$.`);
       };
       const measureOptions=[
-        O("pearson","Pearson only.","Recheck the rank correlation in both corrected files."),
-        O("spearman","Spearman only.","Recheck the raw correlation in both corrected files."),
-        O("both","Both measures.","Each measure must support the statement in every file."),
-        O("neither","Neither measure.","One counterexample is enough to overturn an individual measure's claim."),
+        O("pearson","$r$ only.","Check the three values of $r_s$ again."),
+        O("spearman","$r_s$ only.","Check the three values of $r$ again."),
+        O("both","Both $r$ and $r_s$.","Each coefficient must be positive for all three sets of data."),
+        O("neither","Neither $r$ nor $r_s$.","At least one coefficient is positive for all three sets of data."),
       ];
       const fileOptions=[
-        O("p",T`Only the correction that removes row $\mathrm{P}$.`,"Both measures, not just one, must meet the threshold in that file."),
-        O("q",T`Only the correction that removes row $\mathrm{Q}$.`,"Check which row was removed, not which was retained."),
-        O("both","Both corrected files.","Check the smaller of the two coefficients in each file."),
-        O("neither","Neither corrected file.","A file fails if either coefficient falls below the threshold."),
+        O("p",T`Only the data without row $\mathrm{P}$.`,"Check both coefficients for each set of data."),
+        O("q",T`Only the data without row $\mathrm{Q}$.`,"Check both coefficients for each set of data, and check which row was removed."),
+        O("both","Both sets of data.","Check the smaller of the two coefficients for each set of data."),
+        O("neither","Neither set of data.","Check the smaller of the two coefficients for each set of data."),
       ];
       const minP=Math.min(delP.r,delP.rs),minQ=Math.min(delQ.r,delQ.rs), statusP=minP>=cut,statusQ=minQ>=cut;
       const type=(a,b)=>a?(b?"both":"p"):(b?"q":"neither");
@@ -129,19 +129,19 @@
       let final;
       if(mode==="positive" || mode==="direction") {
         const key=stable.length===2?"both":stable[0]??"neither";
-        final=P("Which measure supports a strictly positive association in every file, including the original?",3,C(rng,measureOptions,key),
+        final=P("Which of the coefficients are positive for all three sets of data: all the rows, without row $\\mathrm{P}$, and without row $\\mathrm{Q}$?",3,C(rng,measureOptions,key),
           T`The three $r$ values are about $${[full,delP,delQ].map(x=>fmtR(x.r)).join(",\ ")}$, and the three $r_s$ values are about $${[full,delP,delQ].map(x=>fmtR(x.rs)).join(",\ ")}$.`,
-          key==="neither"?"For each measure, at least one of the files has a nonpositive value.":key==="both"?"Every coefficient is positive.":"Only the selected measure stays positive across every possible file.");
+          key==="neither"?"For each coefficient, at least one of the three values is not positive.":key==="both"?"All six values are positive.":"Only one of the coefficients is positive for all three sets of data.");
       } else if(mode==="reverse") {
         const greatest=Math.floor(100*Math.min(minP,minQ));
-        final=P("A report will claim both coefficients are at least the same cutoff in both corrected files. Find the greatest cutoff with at most two decimal places. Use unrounded coefficients for the decision.",3,ans.frac(greatest,100),
-          show,T`The cutoff must not exceed the smallest of the four unrounded coefficients. Round that lower bound down, not to the nearest hundredth, giving $${(greatest/100).toFixed(2)}$.`);
+        final=P("The values of $r$ and $r_s$ without row $\\mathrm{P}$, and the values of $r$ and $r_s$ without row $\\mathrm{Q}$, are all at least $c$, where $c$ has two decimal places. Use unrounded coefficients to find the greatest possible value of $c$.",3,ans.frac(greatest,100),
+          show,T`The value of $c$ cannot be greater than the smallest of the four unrounded coefficients. Round this coefficient down to two decimal places, giving $${(greatest/100).toFixed(2)}$.`);
       } else {
         const key=type(statusP,statusQ);
-        final=P(T`A corrected file qualifies only when both of its coefficients are at least $${cut.toFixed(2)}$. Which corrected files qualify? Use unrounded coefficients for the decision.`,3,C(rng,fileOptions,key),
-          show, T`A corrected file passes only if its smaller coefficient is at least $${cut.toFixed(2)}$.`,fileOptions.find(o=>o.value===key).text);
+        final=P(T`One of the rows $\mathrm{P}$ and $\mathrm{Q}$ is removed. For which of the two sets of data that can remain are both $r$ and $r_s$ at least $${cut.toFixed(2)}$? Use unrounded coefficients.`,3,C(rng,fileOptions,key),
+          show, T`Both coefficients are at least $${cut.toFixed(2)}$ only if the smaller one is.`,fileOptions.find(o=>o.value===key).text);
       }
-      return {params:{mode,rows,cut},stem:T`An archive relates two scores from each experiment. Exactly one of the flagged rows, $\mathrm{P}$ or $\mathrm{Q}$, is invalid, but the archive does not yet know which. Compare the original with both possible corrected files. A correction removes the entire paired row and reranks the data; it does not remove both flagged rows.`,
+      return {params:{mode,rows,cut},stem:T`The table shows two scores, $x$ and $y$, from each of nine experiments. One of the rows $\mathrm{P}$ and $\mathrm{Q}$ contains an error and must be removed, but it is not known which one.`,
         table:{head:["Row","Score $x$","Score $y$"],rows:rows.map(([id,x,y])=>[id,N(x),N(y)])},
         parts:[first(true,full,0),first(false,full,0),first(true,delP,1),first(false,delP,1),
           first(true,delQ,2),first(false,delQ,2),final]};

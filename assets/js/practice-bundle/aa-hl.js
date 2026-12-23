@@ -10,23 +10,23 @@ QB_PRACTICE_PARTS.push([2, function () { // aa-hl-density-calibration.js
     type:"t4-ahl-continuous-rv",unknown:"fit-linear-density-to-reported-mean",representation:"equation",format:"value",
     home:"aa-hl",levels:[3],calculator:false,syllabus:["4.14"],
     skills:["AHL4.14.pdf-normalise","AHL4.14.continuous-mean","AHL4.14.pdf-probability"],
-    title:"Recover a probability density from a reported mean",
+    title:"Find a probability density function from its mean",
     build({rng}){
       const n=rng.int(4,12);
       const k=[-3,-2,-1,1,2,3][rng.int(0,5)];
       const mean=fmt.frac(n*(12+k),24), a=fmt.frac(4-k,4*n), b=fmt.frac(k,2*n*n), prob=fmt.frac(8+k,16);
       const pdf=`f(x)=\\begin{cases}a+bx,&0\\le x\\le ${n},\\\\0,&\\text{otherwise.}\\end{cases}`;
-      return {params:{n,k},stem:`The time $X$ in minutes taken to finish a puzzle is modelled by the probability density $${pdf}$. The model has mean $${mean}$ minutes. Give exact answers.`,parts:[
+      return {params:{n,k},stem:`The time $X$ in minutes taken to finish a puzzle has probability density function $${pdf}$ The mean time is $${mean}$ minutes. Give exact answers.`,parts:[
         P("Find the value of $b$.",4,ans.frac(k,2*n*n),
-          `Total probability is $1$, so $${n}a+\\dfrac{${n*n}}{2}b=1$.`,
-          `Using $\\mathrm{E}(X)=\\int_{0}^{${n}}x(a+bx)\\,\\mathrm{d}x$, the mean condition is $\\dfrac{${n*n}}{2}a+\\dfrac{${n*n*n}}{3}b=${mean}$.`,
+          `The total probability is $1$, so $${n}a+\\dfrac{${n*n}}{2}b=1$.`,
+          `Using $\\mathrm{E}(X)=\\int_{0}^{${n}}x(a+bx)\\,\\mathrm{d}x$, the mean gives $\\dfrac{${n*n}}{2}a+\\dfrac{${n*n*n}}{3}b=${mean}$.`,
           `Subtract $\\dfrac{${n}}2$ times the first equation from the second. This gives $\\dfrac{${n*n*n}}{12}b=\\dfrac{${n*k}}{24}$, so $b=${b}$.`),
         P("Find the value of $a$.",1,ans.frac(4-k,4*n),
           `Substitute $b$ into the total probability equation: $a=\\dfrac1{${n}}-\\dfrac{${n}}2 b=${a}$.`),
         P(`Find the probability that a puzzle takes more than $${fmt.frac(n,2)}$ minutes to finish.`,2,ans.frac(8+k,16,{
           misconceptions:[{value:(8-k)/16,text:"This is the area below the halfway time. Integrate from the halfway time to the upper endpoint."}]
         }),
-          `Let $h=${fmt.frac(n,2)}$. Use the right-hand half of the support. $\\displaystyle \\mathrm{P}(X>h)=\\int_{h}^{${n}}(a+bx)\\,\\mathrm{d}x=${prob}$.`)
+          `Let $h=${fmt.frac(n,2)}$. $X$ takes values up to $${n}$. $\\displaystyle \\mathrm{P}(X>h)=\\int_{h}^{${n}}(a+bx)\\,\\mathrm{d}x=${prob}$.`)
       ]};
     }
   });
@@ -3238,7 +3238,7 @@ QB_PRACTICE_PARTS.push([7, function () { // aa-hl-topic5.js
       const opt = (v, why) => ({ text: m(`${D} = -\\dfrac{${top(v[0], v[1])}}{${bot(v[2], v[3])}}`), value: v, why });
       const ic = fmt.rat.sub(q, fmt.rat.mul(fmt.Q(mn, md), p));
       return { params: { a, p, q }, stem: `The curve $C$ has equation $y^{3} ${fmt.signed(a)}xy + x^{2} = ${c}$. The point $\\mathrm{A}${point(p, q)}$ lies on $C$.`.replace(/(\+|-) 1xy/, "$1 xy"), parts: [
-        P(`Which expression is $${D}$?`, 3, ans.choice(rng, opt([2, a, 3, a]), [
+        P(`Which of these is $${D}$?`, 3, ans.choice(rng, opt([2, a, 3, a]), [
           opt([2, 0, 3, a], "The product rule on $xy$ gives two terms; the term in $y$ is missing."),
           opt([2, a, 3, 0], `The product rule on $xy$ gives two terms; the term containing $${D}$ is missing.`),
           opt([2, a, 1, a], "The derivative of $y^{3}$ with respect to $x$ is $3y^{2}$ times the derivative of $y$."),
@@ -3365,7 +3365,7 @@ QB_PRACTICE_PARTS.push([7, function () { // aa-hl-topic5.js
       const simple = kind === "exp" || kind === "log";
       const opt = ([c, f], why) => ({ text: m(`f'(x) = ${sdTex(c, f, k)}`), value: [c, f, k], why });
       return { params: { kind, k }, stem: `Let $f(x) = ${t[0]}$.`, parts: [
-        P("Which expression is $f'(x)$?", simple ? 1 : 2, ans.choice(rng, opt(t[1]), [
+        P("Which of these is $f'(x)$?", simple ? 1 : 2, ans.choice(rng, opt(t[1]), [
           opt(t[2][0], simple ? "This treats the function as a power of $x$." : `By the chain rule the derivative is also multiplied by $${k}$, the derivative of $${kx}$.`),
           opt(t[2][1], `The derivative of $${t[3]}$ is $${t[4]}$.`), opt(t[2][2], `The derivative of $${t[3]}$ is $${t[4]}$.`)]), simple ? [
           `The derivative of $${t[3]}$ is $${t[4]}$.`, `With $a = ${k}$: $f'(x) = ${sdTex(t[1][0], t[1][1], k)}$`] : [
@@ -3553,7 +3553,7 @@ QB_PRACTICE_PARTS.push([7, function () { // aa-hl-topic5.js
       const fix = (s) => s.replace(/([=\[ ])1\\left/g, "$1\\left").replace(/= 1 \\times /g, "= ").replace(/\}1\\left/g, "}\\left");
       const upTex = piFrac(d.up[0], d.up[1]), xUp = kind === "sin2" ? a / 2 : a;
       return { params: { kind, a }, stem: `The substitution $x = ${d.sub}$ is used to find the exact value of $${d.I}$.`, parts: [
-        P(`The lower limit $x = 0$ becomes $${th} = 0$. Find the value of $${th}$, with $0 < ${th} \\le \\dfrac{\\pi}{2}$, that the upper limit becomes.`, 2, ans.exact(Math.PI * d.up[0] / d.up[1], upTex), [
+        P(`When $x = 0$, $${th} = 0$. Find the value of $${th}$ at the upper limit $x = ${xUp}$, where $0 < ${th} \\le \\dfrac{\\pi}{2}$.`, 2, ans.exact(Math.PI * d.up[0] / d.up[1], upTex), [
           `At the upper limit $${d.sub} = ${xUp}$, so $${kind === "tan" ? "\\tan" : "\\sin"} ${th} = ${frac(xUp, a)}$.`, `$${th} = ${upTex}$`]),
         P("Find the exact value of the integral.", 4, ans.exact(d.v, d.tex), d.w.map(fix))] };
     } });
@@ -3844,7 +3844,7 @@ QB_PRACTICE_PARTS.push([7, function () { // aa-hl-topic5.js
       return { params: { kind, k, c, h, n }, stem: `Consider the differential equation $${D} = ${tex}$, where $y = ${c}$ when $x = 0$.`, parts: [
         P(`Use Euler's method with step length $h = ${num(h)}$ to find an approximate value of $y$ when $x = ${num(xe)}$.`, 3, ans.sf(y), [
           `Use $x_{n+1} = x_{n} + h$ and $y_{n+1} = y_{n} + h \\times f(x_{n},\\, y_{n})$ with $f(x,\\, y) = ${tex}$, $x_{0} = 0$ and $y_{0} = ${c}$.`].concat(rows, [`$y \\approx ${sf(y)}$`])),
-        P(`Solve the differential equation and hence find the exact value of $y$ when $x = ${num(xe)}$, correct to three significant figures.`, 3, ans.sf(exact), kind === "kxy" ? [
+        P(`Solve the differential equation. Hence find the value of $y$ when $x = ${num(xe)}$, correct to three significant figures.`, 3, ans.sf(exact), kind === "kxy" ? [
           `Separate the variables: $\\displaystyle\\int \\dfrac{1}{y}\\,\\mathrm{d}y = \\displaystyle\\int ${coef(k, "x")}${dx}$, so $\\ln y = ${coef(half, "x^{2}")} + C$.`,
           `$y = ${c}$ when $x = 0$ gives $y = ${exTex}$.`,
           `When $x = ${num(xe)}$, $y = ${sf(exact)}$.`] : [
@@ -4019,7 +4019,7 @@ QB_PRACTICE_PARTS.push([7, function () { // aa-hl-topic5.js
           `$${dd("Q", "t")} + ${num(b)}Q = ${a}$ has integrating factor $${E_}^{${num(b)}t}$, so $Q${E_}^{${num(b)}t} = ${num(lim)}${E_}^{${num(b)}t} + C$.`,
           `$Q = ${Q0}$ when $t = 0$ gives $C = ${num(Q0 - lim)}$, so $Q = ${num(lim)} ${fmt.signed(Q0 - lim)}${E_}^{-${num(b)}t}$.`.replace(/(\d)\\mathrm/, "$1\\,\\mathrm"),
           `When $t = ${t1}$: $Q = ${sf(Q1)}$ grams`]),
-        P("Find the mass of salt that the tank approaches in the long run.", 1, ans.int(lim), [`As $t \\to \\infty$, $${E_}^{-${num(b)}t} \\to 0$, so $Q \\to ${num(lim)}$ grams.`])] };
+        P("Find the value that the mass of salt in the tank approaches as $t$ increases, in grams.", 1, ans.int(lim), [`As $t \\to \\infty$, $${E_}^{-${num(b)}t} \\to 0$, so $Q \\to ${num(lim)}$ grams.`])] };
     } });
 
   // =====================================================================================
@@ -4877,7 +4877,7 @@ QB_PRACTICE_PARTS.push([65, function () { // practice-games-2018-bracket.js
   const specs=[
     ["open-bracket-slots",2,"Knockout bracket: place two qualifiers",["AHL1.10.permutations","AHL1.10.restricted-arrangements"]],
     ["three-qualifier-placement",4,"Knockout bracket: combine two placement rules",["AHL1.10.multiplication-addition","AHL1.10.restricted-arrangements","AHL1.10.probability-by-counting"]],
-    ["compare-bracket-policies",5,"Knockout bracket: compare seeding policies",["AHL1.10.multiplication-addition","AHL1.10.restricted-arrangements","AHL1.10.probability-by-counting","SL4.11.conditional-formula"]]
+    ["compare-bracket-policies",5,"Knockout bracket: compare two policies",["AHL1.10.multiplication-addition","AHL1.10.restricted-arrangements","AHL1.10.probability-by-counting","SL4.11.conditional-formula"]]
   ];
   for(const [unknown,level,title,skills] of specs)register({
     type:"t1-games-2018-bracket",home:"aa-hl",syllabus:level===5?["1.10","4.11"]:["1.10"],skills,unknown,title,representation:"table",
@@ -4886,21 +4886,21 @@ QB_PRACTICE_PARTS.push([65, function () { // practice-games-2018-bracket.js
       // The comparison level needs two free slots with A, and D in the same half as C, or a policy probability is trivial.
       const n=rng.int(level===5?4:3,8),relB=rng.int(0,1),relC=rng.int(0,1),relD=level===5?0:rng.int(0,1),cap=rng.int(1,n-1),flip=rng.bool();
       const f=2*n, A=flip?"upper":"lower";
-      const table={head:["Half","Open slots (labels)"],rows:[
+      const table={head:["Half","Open slots"],rows:[
         ["Upper",M("\\mathrm{U}_1")+" to "+M("\\mathrm{U}_{"+n+"}")],
         ["Lower",M("\\mathrm{L}_1")+" to "+M("\\mathrm{L}_{"+n+"}")]
       ]};
       const tail=m=>M(m+"!");
-      let stem="A knockout tournament has the labelled open first-round slots shown in the table. There is one qualifier per open slot and each qualifier is assigned once. All possible assignments are equally likely before rules are applied.";
-      stem+=level===5 ? " A, B, C, D and E are five distinct qualifiers in both policies." : " A, B, C and D are four different qualifiers.";
+      let stem="The table shows the open first-round slots in a knockout tournament. Each open slot is filled by one qualifier, and the number of qualifiers is equal to the number of open slots.";
+      stem+=level===5 ? " A, B, C, D and E are five of the qualifiers." : level===2 ? " A and B are two of the qualifiers." : " A, B and C are three of the qualifiers.";
       let parts;
       if(level===2){
-        stem+=" A has already been placed in the "+A+" half. B must go in "+relation(relB)+" A, with a slot number at most "+M(cap)+". A’s slot number is "+M(relC===0?cap:cap+1)+".";
+        stem+=" A has already been placed in slot number "+M(relC===0?cap:cap+1)+" of the "+A+" half. B must go in "+relation(relB)+" A, in a slot with number at most "+M(cap)+".";
         const r=cap-Number(relB===0&&relC===0), spare=f-2;
         parts=[
-          P("How many slots satisfy B’s rule?",1,ans.int(r),
+          P("Find the number of slots in which B can be placed.",1,ans.int(r),
             "There are "+M(cap)+" slots in the required half numbered at most "+M(cap)+". "+(r<cap?"Remove A’s already occupied slot.":"A has not used any of those slots.")),
-          P("How many whole-bracket assignments satisfy this rule, keeping A fixed?",3,ans.int(r*fact(spare)),
+          P("Find the number of ways to place B and all the remaining qualifiers so that this rule is satisfied.",3,ans.int(r*fact(spare)),
             "For each allowed slot for B, the other "+M(spare)+" qualifiers can be permuted in "+tail(spare)+" ways.",
             "Multiply: "+M(r+"\\times"+spare+"! = "+fmt.num(r*fact(spare)))+".")];
       }
@@ -4910,16 +4910,16 @@ QB_PRACTICE_PARTS.push([65, function () { // practice-games-2018-bracket.js
         const allowedA=flip?n:f;
         const b=n-Number(relB===0), c=n-Number(relC===0)-Number(relB===relC), ways=allowedA*b*c*fact(f-3);
         parts=[
-          P("Once A has been assigned, how many slots are available to B under the rule?",1,ans.int(b),
-            "Pick B’s required half, and remove A’s slot only if it is in that half. This leaves "+M(b)+" slots."),
-          P("How many whole-bracket assignments satisfy both rules?",3,ans.int(ways),
+          P("After A has been placed, find the number of slots in which B can be placed.",1,ans.int(b),
+            "Count the slots in the half where B must go, and remove A’s slot only if it is in that half. This leaves "+M(b)+" slots."),
+          P("Find the number of ways to place all the qualifiers so that all the rules are satisfied.",3,ans.int(ways),
             "There are "+M(allowedA)+" choices for A and "+M(b)+" for B. C’s required half has "+M(c)+" free slots after removing any already used there.",
             "The other "+M(f-3)+" qualifiers can fill the unused slots in any order: "+M(allowedA+"\\times"+b+"\\times"+c+"\\times"+(f-3)+"! = "+fmt.num(ways))+"."),
-          P("What is the probability an unrestricted random assignment satisfies both rules?",2,ans.frac(ways,fact(f)),
-            "The total number of assignments without rules is "+tail(f)+", so the probability is "+F(ways,fact(f))+".")];
+          P("All the qualifiers are placed at random, without using the rules. Find the probability that all the rules are satisfied.",2,ans.frac(ways,fact(f)),
+            "The total number of ways to place the qualifiers without rules is "+tail(f)+", so the probability is "+F(ways,fact(f))+".")];
       }
       if(level===5){
-        stem+=" Both policies require D to be in "+relation(relD)+" C. Policy One places A and B in the same half. Policy Two places them in opposite halves and puts E in "+relation(relB)+" A. Within each policy, choose uniformly from assignments that meet its rules.";
+        stem+=" The organisers can use one of two policies. In both policies, D must be in "+relation(relD)+" C. In Policy One, A and B must be in the same half. In Policy Two, A and B must be in opposite halves, and E must be in "+relation(relB)+" A. In each policy, all the ways to place the qualifiers that satisfy its rules are equally likely.";
         const calc=rb=>{
           const available=rb===0?[n-2,n]:relB===0?[n-2,n-1]:[n-1,n-2];
           const aCount=available.map((k,i)=>k*(available[i^relD]-Number(relD===0)));
@@ -4933,17 +4933,17 @@ QB_PRACTICE_PARTS.push([65, function () { // practice-games-2018-bracket.js
         const want="C is in "+relation(relC)+" A";
         const explain=(z,nm)=>[
           "Name the halves ‘with A’ and ‘without A’. Under "+nm+" they have "+M(z.available[0])+" and "+M(z.available[1])+" slots left after placing "+(nm==="Policy Two"?"A, B and E.":"A and B."),
-          "Place C first. If C is with A, the C–D rule allows "+M(z.aCount[0])+" ordered placements of C and D; if C is without A, it allows "+M(z.aCount[1])+".",
-          "The other qualifiers’ placements cancel, giving "+F(z.num,z.den)+"."
+          "Place C, then D. If C is in the half with A, there are "+M(z.aCount[0])+" ways to place C and D. If C is in the half without A, there are "+M(z.aCount[1])+" ways.",
+          "The number of ways to place the other qualifiers cancels, giving "+F(z.num,z.den)+"."
         ];
         parts=[
-          P("How many whole-bracket assignments are allowed by Policy One?",3,ans.int(choices),
+          P("Find the number of ways to place all the qualifiers in Policy One.",3,ans.int(choices),
             "Place A and B first: "+M(f)+" slots for A, then "+M(n-1)+" in the same half for B.",
-            "The available halves have "+M(p.available[0])+" and "+M(p.available[1])+" slots. Placing C and D in their required relationship gives "+M(p.aCount[0]+"+"+p.aCount[1]+"="+p.den)+" possibilities.",
+            "The available halves have "+M(p.available[0])+" and "+M(p.available[1])+" slots. Placing C and D so that their rule is satisfied gives "+M(p.aCount[0]+"+"+p.aCount[1]+"="+p.den)+" possibilities.",
             "Multiply by "+tail(f-4)+" for the other qualifiers: "+M(f+"\\times"+(n-1)+"\\times"+p.den+"\\times"+(f-4)+"! = "+fmt.num(choices))+"."),
-          P("Under Policy One, what is the probability that "+want+"?",3,ans.frac(p.num,p.den),...explain(p,"Policy One")),
-          P("Under Policy Two, what is the probability that "+want+"?",3,ans.frac(q.num,q.den),...explain(q,"Policy Two")),
-          P("Which policy makes it more likely that "+want+"?",1,ans.choice(rng,allChoice[which],allChoice.filter((_,i)=>i!==which)),
+          P("In Policy One, find the probability that "+want+".",3,ans.frac(p.num,p.den),...explain(p,"Policy One")),
+          P("In Policy Two, find the probability that "+want+".",3,ans.frac(q.num,q.den),...explain(q,"Policy Two")),
+          P("In which policy is it more likely that "+want+"?",1,ans.choice(rng,allChoice[which],allChoice.filter((_,i)=>i!==which)),
             "Compare "+F(p.num,p.den)+" under Policy One with "+F(q.num,q.den)+" under Policy Two.")];
       }
       return {stem,table,parts,params:{n,relB,relC,relD,cap,flip}};
@@ -5253,51 +5253,51 @@ QB_PRACTICE_PARTS.push([97, function () { // practice-visual-v09-clues.js
   }
   function setup(rng){
     const s=rng.pick(combos),{p,a,b,c,d,alt}=s,ma=p*a,mb=(GRID-p)*b;
-    const table={head:["Quantity","Value"],rows:[
-      ["Pack A prior",pc(p)],["Pack B prior",pc(GRID-p)],
-      ["First clue if A",pc(a)],["First clue if B",pc(b)]
+    const table={head:["Event","Probability"],rows:[
+      ["Card is from pack A",pc(p)],["Card is from pack B",pc(GRID-p)],
+      ["First clue, given pack A",pc(a)],["First clue, given pack B",pc(b)]
     ]};
-    const stem="In a deduction game, a hidden card comes from one of two packs, A or B. The table gives the chance of each pack before any clue, and the chance of seeing the first clue when the pack is known.";
-    const second=" The card also shows a second clue. Within either pack, seeing the second clue is independent of seeing the first. The second clue appears on "+pc(c)+" of cards in pack A and "+pc(d)+" in pack B.";
+    const stem="In a deduction game, a hidden card is from one of two packs, A or B. Some cards show a first clue. The table gives the probability that the card is from each pack, and the probability that a card from each pack shows the first clue.";
+    const second=" Some cards also show a second clue. This clue appears on "+pc(c)+" of the cards in pack A and "+pc(d)+" of the cards in pack B. Within each pack, showing the second clue is independent of showing the first.";
     return {...s,ma,mb,table,stem,second,params:s};
   }
   const both=(s,u)=>s.ma*s.c+s.mb*u;
-  const firstWork=s=>"The joint paths for A with the first clue and B with the first clue are "+F(s.ma,400)+" and "+F(s.mb,400)+".";
-  register({...core,unknown:"find-one-first-clue-path",title:"Deduction cards: find one clue path",levels:[1],calculator:false,
+  const firstWork=s=>"The probability of pack A and the first clue is "+F(s.ma,400)+". The probability of pack B and the first clue is "+F(s.mb,400)+".";
+  register({...core,unknown:"find-one-first-clue-path",title:"Deduction cards: find one joint probability",levels:[1],calculator:false,
     build({rng}){const s=setup(rng);return {table:s.table,params:s.params,stem:s.stem,parts:[
-      P("Find the probability that a card comes from A and shows the first clue.",2,ans.frac(s.ma,400),"Multiply the prior for A by the probability of the first clue given A.")
+      P("Find the probability that the card is from pack A and shows the first clue.",2,ans.frac(s.ma,400),"Multiply the probability of pack A by the probability of the first clue given pack A.")
     ]};}});
   register({...core,unknown:"combine-both-first-clue-paths",title:"Deduction cards: account for both packs",levels:[2],calculator:false,
     build({rng}){const s=setup(rng);return {table:s.table,params:s.params,stem:s.stem,parts:[
-      P("Find the probability that a card comes from B and shows the first clue.",1,ans.frac(s.mb,400),"Multiply the prior for B by its own first-clue probability."),
-      P("Find the probability that a card shows the first clue.",3,ans.frac(s.ma+s.mb,400),firstWork(s),"Add both routes. A card cannot be from both packs.")
+      P("Find the probability that the card is from pack B and shows the first clue.",1,ans.frac(s.mb,400),"Multiply the probability of pack B by the probability of the first clue given pack B."),
+      P("Find the probability that the card shows the first clue.",3,ans.frac(s.ma+s.mb,400),firstWork(s),"Add the two probabilities. A card cannot be from both packs.")
     ]};}});
   register({...core,unknown:"compare-knowing-the-clue-is-present-or-absent",title:"Deduction cards: update for a present or absent clue",levels:[3],calculator:false,
     build({rng}){const s=setup(rng),na=s.p*(20-s.a),nb=(20-s.p)*(20-s.b);
       return {table:s.table,params:s.params,stem:s.stem,parts:[
-        P("The first clue is present. Find the conditional probability the card came from A. Give an exact fraction.",3,ans.frac(s.ma,s.ma+s.mb),
-          firstWork(s),"Divide A's joint path by the total chance of the clue."),
-        P("On a different card the first clue is absent. Find the conditional probability it came from A. Give an exact fraction.",3,ans.frac(na,na+nb),
-          "Use the complementary clue probability within each pack. Divide A's no-clue path by the total no-clue probability.")
+        P("Given that the card shows the first clue, find the probability that it is from pack A. Give your answer as an exact fraction.",3,ans.frac(s.ma,s.ma+s.mb),
+          firstWork(s),"Divide the probability for pack A by the total probability of the first clue."),
+        P("Given that the card does not show the first clue, find the probability that it is from pack A. Give your answer as an exact fraction.",3,ans.frac(na,na+nb),
+          "Within each pack, use one minus the probability of the first clue. Divide the probability of pack A and no first clue by the total probability of no first clue.")
       ]};}});
   register({...core,unknown:"measure-the-reversal-after-two-clues",title:"Deduction cards: find when a second clue reverses a guess",levels:[4],calculator:true,
     build({rng}){const s=setup(rng);return {table:s.table,params:s.params,stem:s.stem+s.second,parts:[
-      P("Given only the first clue, find the probability the card came from A to three significant figures.",2,ans.sf(s.ma/(s.ma+s.mb),3),
-        firstWork(s),"Divide the A-and-clue path by the sum of the two clue paths."),
-      P("Given both clues are present, find the probability the card came from A to three significant figures.",4,ans.sf(s.ma*s.c/both(s,s.d),3),
-        "Within each pack multiply both clue probabilities and the prior. Combine these two routes to find the total chance of both clues.",
-        "Divide the A route by the total. The new clue makes B more likely, although A was more likely with only the first clue.")
+      P("Given that the card shows the first clue, find the probability that it is from pack A. Give your answer to three significant figures.",2,ans.sf(s.ma/(s.ma+s.mb),3),
+        firstWork(s),"Divide the first of these probabilities by their sum."),
+      P("Given that the card shows both clues, find the probability that it is from pack A. Give your answer to three significant figures.",4,ans.sf(s.ma*s.c/both(s,s.d),3),
+        "For each pack, multiply the probability of the pack by the probabilities of the two clues. Add the two results to find the total probability of both clues.",
+        "Divide the result for pack A by the total. With both clues pack B is more likely, although pack A was more likely with only the first clue.")
     ]};}});
   register({...core,unknown:"set-a-threshold-for-an-alternative-clue",title:"Deduction cards: what makes a second clue strong enough?",levels:[5],calculator:true,
     build({rng}){const s=setup(rng),cap=s.ma*s.c*(1-target)/(s.mb*target*GRID);
-      return {table:s.table,params:s.params,stem:s.stem+" Both the first clue and a proposed second clue are present. Within either pack, the two clues are independent. The second clue appears on "+pc(s.c)+" of cards in pack A. A teacher wants at least a "+M("60\\%")+" chance of pack A after both clues.",parts:[
-        P("If the second clue appears on "+pc(s.d)+" of pack B cards, find the chance of pack A given both clues. Give three significant figures.",3,ans.sf(s.ma*s.c/both(s,s.d),3),
-          "Multiply the prior and both likelihoods separately for each pack. Divide the A route by the sum."),
-        P("Find the greatest probability with which the second clue could appear on a pack B card while still meeting the teacher's target. Give three significant figures.",3,ans.sf(cap,3),
-          "Keep the A joint route fixed. Increasing the second-clue chance in B increases the total chance of both clues and lowers the posterior for A.",
-          "Set the A posterior equal to the target, solve for B's clue probability and check that all smaller values meet the target."),
-        P("If an alternative second clue appears on the same fraction of A cards but on "+pc(s.alt)+" of B cards, find the resulting chance of pack A given both clues. Give three significant figures.",2,ans.sf(s.ma*s.c/both(s,s.alt),3),
-          "Keep the A joint route unchanged and substitute the alternative probability only in B's route. This posterior exceeds the target.")
+      return {table:s.table,params:s.params,stem:s.stem+" The designer of the game wants to add a second clue, which will appear on "+pc(s.c)+" of the cards in pack A. Within each pack, showing the second clue is independent of showing the first. If a card shows both clues, the probability that it is from pack A must be at least "+M("60\\%")+".",parts:[
+        P("Suppose that the second clue appears on "+pc(s.d)+" of the cards in pack B. Given that a card shows both clues, find the probability that it is from pack A. Give your answer to three significant figures.",3,ans.sf(s.ma*s.c/both(s,s.d),3),
+          "For each pack, multiply the probability of the pack by the probabilities of the two clues. Divide the result for pack A by the sum."),
+        P("Find the greatest possible probability that a card from pack B shows the second clue, if the designer's condition is met. Give your answer to three significant figures.",3,ans.sf(cap,3),
+          "The result for pack A does not change. Increasing the probability of the second clue in pack B increases the total probability of both clues, so it decreases the probability of pack A given both clues.",
+          "Set the probability of pack A given both clues equal to "+M("0.6")+" and solve for the probability of the second clue in pack B."),
+        P("Suppose instead that the second clue appears on "+pc(s.alt)+" of the cards in pack B. Given that a card shows both clues, find the probability that it is from pack A. Give your answer to three significant figures.",2,ans.sf(s.ma*s.c/both(s,s.alt),3),
+          "The result for pack A does not change. Use the new probability of the second clue for pack B. The answer is greater than "+M("0.6")+", so the condition is met.")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -5312,7 +5312,7 @@ QB_PRACTICE_PARTS.push([99, function () { // practice-visual-v11-crafting-audit.
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
   const M=x=>"$"+x+"$", N=x=>M(fmt.num(x));
   const symbol=["circle","square","diamond"];
-  const stem="In a crafting game, circle, square and diamond pieces have fixed point values. Each panel row shows its recipe and the total points. The values of one circle, square and diamond piece are $a$, $b$ and $c$ respectively.";
+  const stem="In a crafting game, each circle is worth $a$ points, each square is worth $b$ points and each diamond is worth $c$ points. Each row of the diagram shows the pieces used to make one item and the total number of points.";
   function figure(rows,totals){
     const shapes=[], alt=[];
     const squares=(x,y,n)=>({type:"polygon",points:[[x-n,y-n],[x+n,y-n],[x+n,y+n],[x-n,y+n]],fill:true});
@@ -5334,47 +5334,47 @@ QB_PRACTICE_PARTS.push([99, function () { // practice-visual-v11-crafting-audit.
     const a=rng.int(2,9), b=rng.int(4,9), c=rng.int(2,7), f=rng.int(2,4), k=rng.int(4,6), d=k-2;
     const rows=[[1,1,1],[f,1,1],[1,2,k]];
     const totals=[a+b+c,f*a+b+c,a+2*b+k*c], short=totals[0]-a;
-    return {a,b,c,f,k,d,rows,totals,short,params:{rows,totals},eliminate:"Row two minus row one gives "+M((f-1===1?"":f-1)+"a="+(totals[1]-totals[0]))+", so "+M("a="+a)+". Row one now gives "+M("b+c="+short)+".",
-      reduced:r=>"Using row three, subtract $a$ and then subtract $2(b+c)$ to give "+M(d+"c="+(r-a-2*short))+"."};
+    return {a,b,c,f,k,d,rows,totals,short,params:{rows,totals},eliminate:"Row $2$ minus row $1$ gives "+M((f-1===1?"":f-1)+"a="+(totals[1]-totals[0]))+", so "+M("a="+a)+". Row $1$ now gives "+M("b+c="+short)+".",
+      reduced:r=>"In row $3$, subtract $a$ and then subtract $2(b+c)$ to give "+M(d+"c="+(r-a-2*short))+"."};
   }
-  register({...core,unknown:"read-a-scoring-equation",title:"Crafting audit: read the third recipe",levels:[1],calculator:false,format:"mcq",
+  register({...core,unknown:"read-a-scoring-equation",title:"Crafting game: read an equation from the diagram",levels:[1],calculator:false,format:"mcq",
     build({rng}){const s=setup(rng),k=s.k,r=s.totals[2];
       const options=[M("a+2b+"+k+"c="+r),M("a+"+k+"b+2c="+r),M("2a+b+"+k+"c="+r),M("a+2b+"+(k+1)+"c="+r)];
       return {stem,graph:figure(s.rows,s.totals),params:s.params,parts:[
-        P("Which equation matches row three?",2,ans.choice(rng,{text:options[0],value:options[0]},options.slice(1).map(text=>({text,value:text}))),
-          "Row three has one circle, two squares and "+N(k)+" diamonds. Their points add to "+N(r)+".")
+        P("Which equation represents row $3$?",2,ans.choice(rng,{text:options[0],value:options[0]},options.slice(1).map(text=>({text,value:text}))),
+          "Row $3$ has one circle, two squares and "+N(k)+" diamonds. Their points add to "+N(r)+".")
       ]};}});
-  register({...core,unknown:"eliminate-from-two-score-reports",title:"Crafting audit: cancel the shared pieces",levels:[2],calculator:false,
+  register({...core,unknown:"eliminate-from-two-score-reports",title:"Crafting game: use two rows",levels:[2],calculator:false,
     build({rng}){const s=setup(rng);return {stem,graph:figure(s.rows.slice(0,2),s.totals.slice(0,2)),params:s.params,parts:[
-      P("Find the point value of one circle.",2,ans.int(s.a),"The square and diamond counts match. Subtract the totals to isolate the extra circles.",s.eliminate),
-      P("Find the combined point value of one square and one diamond.",2,ans.int(s.short),"Remove the circle's points from the total for row one.")
+      P("Find the value of $a$.",2,ans.int(s.a),"Rows $1$ and $2$ have the same numbers of squares and diamonds. Subtract the totals to find the value of the extra circles.",s.eliminate),
+      P("Find the value of $b+c$.",2,ans.int(s.short),"Subtract the value of $a$ from the total for row $1$.")
     ]};}});
-  register({...core,unknown:"solve-the-three-score-reports",title:"Crafting audit: recover all three point values",levels:[3],calculator:false,
+  register({...core,unknown:"solve-the-three-score-reports",title:"Crafting game: find all three values",levels:[3],calculator:false,
     build({rng}){const s=setup(rng);return {stem,graph:figure(s.rows,s.totals),params:s.params,parts:[
-      P("Find the point value of one circle.",2,ans.int(s.a),s.eliminate),
-      P("Find the point value of one diamond.",2,ans.int(s.c),s.reduced(s.totals[2]),"Divide by "+N(s.d)+"."),
-      P("Find the point value of one square.",2,ans.int(s.b),"Subtract "+N(s.c)+" from "+N(s.short)+".")
+      P("Find the value of $a$.",2,ans.int(s.a),s.eliminate),
+      P("Find the value of $c$.",2,ans.int(s.c),s.reduced(s.totals[2]),"Divide by "+N(s.d)+"."),
+      P("Find the value of $b$.",2,ans.int(s.b),"Subtract "+N(s.c)+" from "+N(s.short)+".")
     ]};}});
-  register({...core,niceOk:true,unknown:"audit-a-reported-total",title:"Crafting audit: test a reported total",levels:[4],calculator:true,
+  register({...core,niceOk:true,unknown:"audit-a-reported-total",title:"Crafting game: check a total",levels:[4],calculator:true,
     build({rng}){const s=setup(rng),mode=rng.int(0,2),r=s.totals[2]+[0,1,-s.d*(s.c+1)][mode];
-      const reasons=["All three values are non-negative whole numbers.","The diamond value is not a whole number.","The diamond value is negative."];
-      return {stem:stem+" Each piece must be worth a non-negative whole number of points. Check the displayed reports as written.",graph:figure(s.rows,[...s.totals.slice(0,2),r]),params:{...s.params,r},parts:[
-        P("Solve the equations over the real numbers to find the value of $c$ implied by the three reports. Give an exact value.",4,ans.frac(r-s.a-2*s.short,s.d),s.eliminate,s.reduced(r),"Solve for $c$ before applying the game's rule."),
-        P("Which conclusion follows?",2,ans.choice(rng,{text:reasons[mode],value:mode},reasons.flatMap((text,i)=>i===mode?[]:[{text,value:i}])),
-          reasons[mode]+" A simultaneous solution over the real numbers does not necessarily fit the game's rule.")
+      const reasons=["All three values are non-negative whole numbers.","The value of $c$ is not a whole number.","The value of $c$ is negative."];
+      return {stem:stem+" By the rules of the game, each piece is worth a non-negative whole number of points. The total for row $3$ may not be correct.",graph:figure(s.rows,[...s.totals.slice(0,2),r]),params:{...s.params,r},parts:[
+        P("Use the three totals shown to find the value of $c$. Give an exact answer.",4,ans.frac(r-s.a-2*s.short,s.d),s.eliminate,s.reduced(r),"Solve for $c$."),
+        P("Which statement is true for the values of $a$, $b$ and $c$ given by the three totals?",2,ans.choice(rng,{text:reasons[mode],value:mode},reasons.flatMap((text,i)=>i===mode?[]:[{text,value:i}])),
+          reasons[mode]+" A solution of the three equations does not always satisfy the rules of the game.")
       ]};}});
-  register({...core,unknown:"compare-possible-scoreboard-corrections",title:"Crafting audit: compare possible repairs",levels:[5],calculator:true,
+  register({...core,unknown:"compare-possible-scoreboard-corrections",title:"Crafting game: which totals are possible?",levels:[5],calculator:true,
     build({rng}){const s=setup(rng),mode=rng.int(0,3),[lo,hi]=[[s.c-1,s.c+1],[s.c,s.c+1],[s.c+2,s.c+3],[s.c+1,s.c+1]][mode];
       const r=s.totals[2], options=[r-s.d,r,r+1,r+s.d], valid=options.filter(t=>{
         const c=(t-s.a-2*s.short)/s.d;
         return Number.isInteger(c)&&c>=lo&&c<=hi&&c<=s.short;
       });
       const range=lo===hi?"exactly "+N(lo)+" points":"between "+N(lo)+" and "+N(hi)+" points, inclusive";
-      return {stem:stem+" Rows one and two are correct. Every piece has a non-negative whole-number value. The diamond is worth "+range+". The only possible totals for row three are "+options.map(N).join(", ")+".",graph:figure(s.rows,[...s.totals.slice(0,2),null]),params:{...s.params,lo,hi,options},parts:[
-        P("Find how many of the proposed totals for row three can be correct.",6,ans.int(valid.length),s.eliminate,
-          "For each candidate subtract "+N(s.a+2*s.short)+" and divide by "+N(s.d)+". Keep only whole-number diamond values that meet the limit and leave the square value non-negative.",
-          valid.length?"Valid totals: "+valid.map(N).join(", ")+".":"None of the proposed totals meets all the rules."),
-        P("Find the highest possible value of one square. Give $0$ if no proposed total can be correct.",2,ans.int(valid.length?s.short-(Math.min(...valid)-s.a-2*s.short)/s.d:0),valid.length?"The square and diamond values add to "+N(s.short)+". The highest square value comes from the smallest allowed diamond value.":"No proposed total can be correct, so the requested entry is "+N(0)+".")
+      return {stem:stem+" The totals for rows $1$ and $2$ are correct. Each piece is worth a non-negative whole number of points, and each diamond is worth "+range+". The total for row $3$ is missing. The totals suggested for it are "+options.map(N).join(", ")+".",graph:figure(s.rows,[...s.totals.slice(0,2),null]),params:{...s.params,lo,hi,options},parts:[
+        P("Find the number of suggested totals for row $3$ that can be correct.",6,ans.int(valid.length),s.eliminate,
+          "For each suggested total, subtract "+N(s.a+2*s.short)+" and divide by "+N(s.d)+". Keep only whole-number values of $c$ that are in the given range and make $b$ non-negative.",
+          valid.length?"Possible totals: "+valid.map(N).join(", ")+".":"None of the suggested totals satisfies all the conditions."),
+        P("Find the greatest possible value of $b$. Enter $0$ if no suggested total can be correct.",2,ans.int(valid.length?s.short-(Math.min(...valid)-s.a-2*s.short)/s.d:0),valid.length?"Since "+M("b+c="+s.short)+", the greatest value of $b$ comes from the smallest possible value of $c$.":"No suggested total can be correct, so enter "+N(0)+".")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -5481,8 +5481,8 @@ QB_PRACTICE_PARTS.push([114, function () { // practice-visual2-v06-code.js
   const key=(a)=>a.join("/"), M=x=>"$"+x+"$";
   const row=(g,a)=>[g,...a.map(M)];
   const table=(rows)=>({head:["Test","Right slot","Other slot"],rows});
-  const rule="A code uses three different letters chosen from A, B, C, D and E. Every test uses three different letters. A letter in the right slot counts only in that column. The other column counts letters in the code but in a different slot.";
-  const demo=" Example: with code DBC and test ABC, B and C are in the right slots and A is absent. The report is two in Right slot and zero in Other slot.";
+  const rule="A secret code has three different letters, in order, chosen from A, B, C, D and E. A test is a guess of three different letters. In the table, Right slot is the number of letters in the test that are in the correct position. Other slot is the number of letters in the test that are in the code but in a different position.";
+  const demo=" For example, if the code is DBC and the test is ABC, then B and C are in the correct positions and A is not in the code. The result is "+M(2)+" for Right slot and "+M(0)+" for Other slot.";
   const option=(x)=>({value:x,text:x});
   function pickPerm(r){
     const l=alphabet.slice(),ord=[];
@@ -5521,10 +5521,10 @@ QB_PRACTICE_PARTS.push([114, function () { // practice-visual2-v06-code.js
     return {rows,tries,pool,counts,valid,diagnostic,winner};
   }
   function scoreWork(g,pool){return pool.map(s=>s+": "+M("("+score(s,g).join(", ")+")")).join("; ")+".";}
-  register({...core,unknown:"read-score",levels:[1],title:"Code board: read a test report",
+  register({...core,unknown:"read-score",levels:[1],title:"Code board: read a test result",
     build({rng:r}){const secret=r.pick(codes),guess=r.pick(codes.filter(q=>q!==secret)),a=score(secret,guess);
-      return {table:table([row(guess,a)]),params:{secret,guess,a},stem:rule+demo+" This completed board shows the test result for a different code.",parts:[
-        P("Read the number of letters in a different slot.",1,ans.int(a[1]),"Read the Other slot column; the same number is not necessarily in Right slot.")
+      return {table:table([row(guess,a)]),params:{secret,guess,a},stem:rule+demo+" The table shows the result of a test for a different code.",parts:[
+        P("Write down the number of letters in the test that are in the code but in a different position.",1,ans.int(a[1]),"Read the number in the Other slot column.")
       ]};}});
   register({...core,unknown:"count-restricted-codes",levels:[2],title:"Code board: count codes with a restricted letter",
     build({rng:r}){
@@ -5532,38 +5532,38 @@ QB_PRACTICE_PARTS.push([114, function () { // practice-visual2-v06-code.js
       const letter=r.pick(letters), first=r.int(1,3), extra=r.int(0,1);
       const forbidden=extra?[first,r.pick([1,2,3].filter(slot=>slot!==first))].sort((a,b)=>a-b):[first];
       const shown=forbidden.map(M).join(" and ");
-      return {table:{head:["Required letter","Forbidden slots"],rows:[[letter,shown]]},
+      return {table:{head:["Letter","Slots where it is not allowed"],rows:[[letter,shown]]},
         params:{letter,slot:first,letters,forbidden},
-        stem:"A code has three slots. Use three different letters from "+letters.join(", ")+". The restriction is shown on the board.",
+        stem:"A code has three slots, numbered "+M(1)+", "+M(2)+" and "+M(3)+". Each slot contains one of the letters "+letters.join(", ")+", and the three letters are different. The table shows "+(extra?"the slots":"the slot")+" where "+letter+" is not allowed.",
         parts:[
-          P("How many codes contain "+letter+" without using it in the forbidden slot"+(extra?"s":"")+"?",2,ans.int((3-forbidden.length)*(size-1)*(size-2)),
-            "Place "+letter+" in any allowed slot. Fill the other slots in order using the remaining alphabet, without reusing a letter."),
-          P("How many codes do not contain "+letter+" at all?",1,ans.int((size-1)*(size-2)*(size-3)),
-            "Remove "+letter+" from the alphabet and fill the three ordered slots without reusing a letter.")
+          P("Find the number of codes that contain "+letter+" in an allowed slot.",2,ans.int((3-forbidden.length)*(size-1)*(size-2)),
+            "Place "+letter+" in any allowed slot. Fill the other two slots in order with different letters from the rest of the list."),
+          P("Find the number of codes that do not contain "+letter+".",1,ans.int((size-1)*(size-2)*(size-3)),
+            "Remove "+letter+" from the list. Fill the three slots in order with different letters.")
         ]};}});
-  register({...core,unknown:"count-after-one-clue",levels:[3],title:"Code board: count remaining possibilities after one test",
+  register({...core,unknown:"count-after-one-clue",levels:[3],title:"Code board: count the possible codes after one test",
     build({rng:r}){const g=r.pick(codes),a=r.pick([[1,1],[2,0],[0,2],[0,3]]);
       const pool=codes.filter(s=>key(score(s,g))===key(a));
-      const detail=a[0]===1?"Choose the fixed letter in three ways, the displaced letter in two ways and a new letter in two ways. The displaced letter has one remaining legal position.":a[0]===2?"Choose which one of the three positions changes, then choose one of the two letters outside the test.":a[1]===2?"Choose two of the three tested letters and one of the two untested letters. For each such trio, there are three arrangements putting neither tested letter into its original slot.":"All three tested letters are present but no letter is in its original slot. Choose either of the two circular shifts.";
-      return {table:table([row(g,a)]),params:{g,a},stem:rule+demo,parts:[P("How many codes could produce this report?",5,ans.int(pool.length),detail,"These choices are disjoint and cover all permissible codes.")]};}});
+      const detail=a[0]===1?"Choose the letter in the correct position in three ways, the displaced letter in two ways and a new letter in two ways. The displaced letter has one possible position.":a[0]===2?"Choose which one of the three positions changes, then choose one of the two letters outside the test.":a[1]===2?"Choose two of the three tested letters and one of the two untested letters. For each such set of three letters, there are three arrangements in which neither tested letter is in its original slot.":"All three tested letters are present but no letter is in its original slot. There are two such arrangements.";
+      return {table:table([row(g,a)]),params:{g,a},stem:rule+demo,parts:[P("Find the number of codes that give this result.",5,ans.int(pool.length),detail,"This counts every possible code exactly once.")]};}});
   register({...core,unknown:"combine-two-code-clues",levels:[4],title:"Code board: combine two clues",
     build({rng:r}){const l=pickPerm(r), tr=q=>transform(q,l), [t,a]=r.pick([["BCA",[1,1]],["ACB",[2,0]],["ACB",[0,2]],["ABD",[2,0]]]);
       const rows=[[tr("ABC"),[1,1]],[tr(t),a]],pool=codes.filter(w=>rows.every(([g,z])=>key(score(w,g))===key(z)));const s={rows,pool};
       return {table:table(s.rows.map(([g,a])=>row(g,a))),params:s,stem:rule+demo,parts:[
-      P("Find how many codes satisfy both reports.",5,ans.int(s.pool.length),
-        "Keep only codes giving both counts in both rows. An efficient check is to group by which letters from the first test remain, and then check the remaining positions.",
-        "The surviving codes are "+s.pool.join(", ")+".")
+      P("Find the number of codes that give both of these results.",5,ans.int(s.pool.length),
+        "Keep only the codes that agree with both rows of the table. Consider which letters from the first test are in the code, then check the positions.",
+        "The possible codes are "+s.pool.join(", ")+".")
     ]};}});
   register({...core,unknown:"choose-a-diagnostic-code-test",levels:[5],title:"Code board: choose the final test",
-    build({rng:r}){const s=clues(r),order=r.pick([[0,1],[1,0]]),first=s.tries[order[0]],other=s.tries[order[1]],win=s.winner??2,options=[...s.tries,"Neither test"];
-      return {table:table(s.rows.map(([g,a])=>row(g,a))),params:{...s,order},stem:rule+demo+" You may run one more test, "+first+" or "+other+". A test always identifies the code if no two remaining codes report the same pair. If both tests do that, choose the test that could itself be the code.",parts:[
-        P("How many codes remain after the two reports?",3,ans.int(s.pool.length),"Keep only codes giving both reports: "+s.pool.join(", ")+"."),
-        P("How many different reports could test "+first+" give among those codes?",3,ans.int(s.counts[order[0]]),scoreWork(first,s.pool),"Count each different pair once."),
-        P("Which final test should you choose?",3,ans.choice(r,option(options[win]),options.filter((_,i)=>i!==win).map(option)),
+    build({rng:r}){const s=clues(r),order=r.pick([[0,1],[1,0]]),first=s.tries[order[0]],other=s.tries[order[1]],win=s.winner??2,options=[...s.tries,"Neither test is certain to identify the code."];
+      return {table:table(s.rows.map(([g,a])=>row(g,a))),params:{...s,order},stem:rule+demo+" After the two tests in the table, one more test is allowed: "+first+" or "+other+". A test is certain to identify the code if every remaining possible code gives a different result. If both tests are certain to identify the code, the better test is the one that could itself be the code.",parts:[
+        P("Find the number of codes that are still possible after the two results in the table.",3,ans.int(s.pool.length),"Keep only the codes that agree with both results: "+s.pool.join(", ")+"."),
+        P("Find the number of different results that test "+first+" could give for these codes.",3,ans.int(s.counts[order[0]]),scoreWork(first,s.pool),"Count each different result once."),
+        P("Which is the better test to use next?",3,ans.choice(r,option(options[win]),options.filter((_,i)=>i!==win).map(option)),
           scoreWork(other,s.pool),
-          s.diagnostic.length===1?"Only "+options[win]+" gives a different report for each code."+(s.valid[win]?" It could also itself be the code.":" It need not itself be a possible code."):
-            s.diagnostic.length===2?"Both tests give a different report for each code. Only "+options[win]+" is one of the remaining possible codes, so it wins the tie-break.":
-            "Both tests repeat at least one report, so neither always identifies the code.")
+          s.diagnostic.length===1?"Only "+options[win]+" gives a different result for each code."+(s.valid[win]?"":" It does not have to be a possible code itself."):
+            s.diagnostic.length===2?"Both tests give a different result for each code. Only "+options[win]+" is one of the remaining possible codes, so it is the better test.":
+            "For both tests, at least two codes give the same result, so neither is certain to identify the code.")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -5727,7 +5727,7 @@ const X=(p,m,v,tex,...w)=>P(p,m,ans.exact(v,tex),...w);
 const C={type:"t3-v2-optical-dial",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],syllabus:["3.11"],skills:["AHL3.11.symmetry-relations","AHL3.11.related-values"],representation:"graph",format:"value",situationKey:"optical-two-sensor-dial"};
 const B={...C,syllabus:["3.11","3.10"],skills:[...C.skills,"AHL3.10.compound-angle"]};
 const Calc={...B,calculator:true};
-const intro="Two sensors are fixed the same number of degrees from the centre pointer, one on each side. Each reads the sine of its own angle. The display adds the two signed readings.";
+const intro="A dial has a central pointer and two sensors, A and B. The angle between the pointer and each sensor is the same, with one sensor on each side of the pointer. All angles on the dial are measured anticlockwise from "+M("0^\\circ")+". Each sensor gives the sine of its own angle, and the display shows the sum of these two values.";
 const mark=(a,r)=>[r*cos(a),r*sin(a)];
 const line=(from,to,dashed=false)=>({type:"line",from,to,dashed});
 const label=(at,text)=>({type:"text",at,text});
@@ -5738,49 +5738,49 @@ function dial(z,ticks,legend=[]){
  return {params:z,graph:{shapes,alt:"Dial with angles measured anticlockwise from the right-hand reference. "+ticks.map(x=>x[1]).join("; ")+". "+legend.join("; ")}};
 }
 function receipt(z,a,b){
- return {params:z,graph:{shapes:[line([0,0],[5.3,0]),line([5.3,0],[5.3,2.2]),line([5.3,2.2],[0,2.2]),line([0,2.2],[0,0]),line([0,1.1],[5.3,1.1],true),label([2.65,1.65],"Start: "+a),label([2.65,.55],"After a quarter-turn: "+b)],alt:"Start reading "+a+". After a quarter-turn the reading is "+b+"."}};
+ return {params:z,graph:{shapes:[line([0,0],[5.3,0]),line([5.3,0],[5.3,2.2]),line([5.3,2.2],[0,2.2]),line([0,2.2],[0,0]),line([0,1.1],[5.3,1.1],true),label([2.65,1.65],"Start: "+a),label([2.65,.55],"After a quarter-turn: "+b)],alt:"Value before the turn: "+a+". Value after a quarter-turn: "+b+"."}};
 }
 const exact=(a)=>({30:[.5,"\\dfrac{1}{2}"],45:[Math.SQRT1_2,"\\dfrac{\\sqrt{2}}{2}"],60:[Math.sqrt(3)/2,"\\dfrac{\\sqrt{3}}{2}"],90:[1,"1"],0:[0,"0"]}[a]);
-register({...C,unknown:"dial-reflected-angle",title:"Optical Dial: identify the reflected sensor angle",levels:[1],build({rng:r}){
- const a=r.int(20,69);return {...dial({a},[[a,"Sensor A: "+a+"°"],[-a,"Sensor B"]]),stem:intro+" The centre pointer is on the reference line.",parts:[
-  Q("Give the signed angle of sensor B in degrees. Use a negative value for a clockwise angle.",2,-a,"The two sensor angles are reflections across the centre line.")]};
+register({...C,unknown:"dial-reflected-angle",title:"Dial with two sensors: find an angle",levels:[1],build({rng:r}){
+ const a=r.int(20,69);return {...dial({a},[[a,"Sensor A: "+a+"°"],[-a,"Sensor B"]]),stem:intro+" The pointer is at "+M("0^\\circ")+".",parts:[
+  Q("Find the angle of sensor B, in degrees. Give a negative value for a clockwise angle.",2,-a,"The two sensors are reflections of each other in the line of the pointer.")]};
 }});
-register({...C,unknown:"dial-cancel-readings",title:"Optical Dial: add signed reflected readings",levels:[2],build({rng:r}){
+register({...C,unknown:"dial-cancel-readings",title:"Dial with two sensors: add two sines",levels:[2],build({rng:r}){
  const a=r.pick([30,45,60,120,135,150]),e=exact(a>90?180-a:a),start=r.int(0,1)*180,side=r.pick([1,-1]),k=(start===0?1:-1)*side,at=(start+side*a+360)%360;
- return {...dial({a,start,side},[[at,"Sensor A: "+at+"°"],[start-side*a,"Sensor B"]]),stem:intro+" The centre pointer is at "+d(start)+".",parts:[
-  X("Find the exact reading at A.",1,k*e[0],(k<0?"-":"")+e[1],"Read A’s angle from the dial and use its sine."),
-  X("Find the exact reading at B.",2,-k*e[0],(k>0?"-":"")+e[1],"The other angle is the reflection of A across the horizontal centre line. The sine changes sign."),
-  Q("Give the value on the display.",1,0,"The two equal and opposite readings add to zero.")]};
+ return {...dial({a,start,side},[[at,"Sensor A: "+at+"°"],[start-side*a,"Sensor B"]]),stem:intro+" The pointer is at "+d(start)+".",parts:[
+  X("Find the exact value given by sensor A.",1,k*e[0],(k<0?"-":"")+e[1],"Read A’s angle from the dial and use its sine."),
+  X("Find the exact value given by sensor B.",2,-k*e[0],(k>0?"-":"")+e[1],"Sensor B is the reflection of sensor A in the horizontal line. The sine changes sign."),
+  Q("Write down the value on the display.",1,0,"The two values are equal and opposite, so their sum is zero.")]};
 }});
-register({...C,unknown:"dial-nonzero-centre",title:"Optical Dial: compare two settings exactly",levels:[3],build({rng:r}){
+register({...C,unknown:"dial-nonzero-centre",title:"Dial with two sensors: compare exact values before and after a turn",levels:[3],build({rng:r}){
  const t=r.pick([15,30,45,60,75]),a=t,offset=r.pick([90,180,270,-90,-270]),s=t+a,e=exact(s>90?180-s:s),up=offset===90||offset===-270;
  const alt=offset===180?-e[0]:(up?1:-1)*(cos(s)+1),altTex=offset===180?"-"+e[1]:(up?"":"-")+({30:"\\dfrac{2+\\sqrt{3}}{2}",60:"\\dfrac{3}{2}",90:"1",120:"\\dfrac{1}{2}",150:"\\dfrac{2-\\sqrt{3}}{2}"})[s];
- return {...dial({t,a,offset},[[s,"Sensor A: "+s+"°"],[0,"Sensor B"]]),stem:intro+" Sensor B starts on the reference line. The whole dial is then turned "+(offset<0?"clockwise":"anticlockwise")+" through "+d(Math.abs(offset))+".",parts:[
-  X("Find the exact starting display.",2,e[0],e[1],"At the starting position the second sine is zero. Use the marked angle and relate an obtuse angle to its acute reference angle if useful."),
-  X("Find the exact display after the turn.",3,alt,altTex,(offset<0?"Subtract the turn from":"Add the turn to")+" each sensor angle, then use the related-angle values before adding the signed readings.")]};
+ return {...dial({t,a,offset},[[s,"Sensor A: "+s+"°"],[0,"Sensor B"]]),stem:intro+" At first, sensor B is at "+M("0^\\circ")+". The pointer and both sensors are then turned together "+(offset<0?"clockwise":"anticlockwise")+" through "+d(Math.abs(offset))+".",parts:[
+  X("Find the exact value on the display before the turn.",2,e[0],e[1],"Before the turn the sine for sensor B is zero. Use the marked angle of sensor A."),
+  X("Find the exact value on the display after the turn.",3,alt,altTex,(offset<0?"Subtract the turn from":"Add the turn to")+" each sensor angle, then find the two sines and add them.")]};
 }});
-register({...B,unknown:"dial-zero-retest",title:"Optical Dial: choose a test that can distinguish two alignments",levels:[4],build({rng:r}){
+register({...B,unknown:"dial-zero-retest",title:"Dial with two sensors: choose a test",levels:[4],build({rng:r}){
  const a=r.pick([30,45,60,120,135,150]),start=r.int(0,1)*180,ref=a>90?180-a:a,e=exact(90-ref),sign=(start===0)===(a<90)?1:-1;
  const turns=r.shuffle([90,180]),j=turns.indexOf(90),test="AB"[j],symbol=({30:"\\sqrt{3}",45:"\\sqrt{2}",60:"1"})[ref];
- return {...dial({a,start,turns},turns.map((t,i)=>[start+t,"Test "+"AB"[i]+": "+t+"° turn"])),stem:intro+" The centre pointer starts at "+d(start)+". The sensors may each be "+d(a)+" or "+d(90)+" from the centre. Either setting gives a zero display at the start. The test marks are turns anticlockwise from that starting point.",parts:[
-  X("If the offset is "+d(a)+", find the exact display at test "+test+".",3,sign*2*e[0],(sign<0?"-":"")+symbol,"At the new centre the two readings are both the cosine of the offset with the same sign."),
-  Q("If the offset is "+d(90)+", find the display at that same test mark.",2,0,"The readings remain opposite when the offset is a quarter-turn."),
-  Q("Which test can tell the offsets apart? Enter one for A or two for B.",1,j+1,"The quarter-turn gives different readings. A half-turn puts the centre on the reference axis again, producing zero for both offsets.")]};
+ return {...dial({a,start,turns},turns.map((t,i)=>[start+t,"Test "+"AB"[i]+": "+t+"° turn"])),stem:intro+" The angle between the pointer and each sensor is either "+d(a)+" or "+d(90)+". At first, the pointer is at "+d(start)+", and the display shows zero in both cases. In a test, the pointer and both sensors are turned together anticlockwise. The diagram shows the position of the pointer after test A and after test B.",parts:[
+  X("The angle between the pointer and each sensor is "+d(a)+". Find the exact value on the display after test "+test+".",3,sign*2*e[0],(sign<0?"-":"")+symbol,"After a quarter-turn, the two sines are equal. Their size is the size of the cosine of the angle between the pointer and each sensor."),
+  Q("The angle between the pointer and each sensor is "+d(90)+". Find the value on the display after test "+test+".",2,0,"The two sines are still equal and opposite when this angle is a quarter-turn."),
+  Q("Which test shows which of the two angles is correct? Enter $1$ for test A or $2$ for test B.",1,j+1,"The quarter-turn gives different values on the display. A half-turn puts the pointer on the horizontal line again, so the display shows zero for both angles.")]};
 }});
-register({...Calc,unknown:"dial-detection-threshold",title:"Optical Dial: select a test under a sensitivity threshold",levels:[5],build({rng:r}){
+register({...Calc,unknown:"dial-detection-threshold",title:"Dial with two sensors: choose the best of three positions",levels:[5],build({rng:r}){
  const [a,b]=r.pick([[15,45],[25,65],[35,75],[15,55]]),sorted=r.pick([[15,30,60],[15,45,75],[20,35,70]]);
  const gap=t=>Math.abs(read(t,a)-read(t,b)),limit=Math.round(50*(gap(sorted[1])+gap(sorted[2])))/100;
  const q=r.shuffle(sorted),i=q.findIndex(t=>gap(t)>=limit);
- return {...dial({a,b,q,limit},q.map((t,j)=>[t,"Mark "+"ABC"[j]+": "+t+"°"])),stem:intro+" The two possible offsets are "+d(a)+" and "+d(b)+". A test works only if the two possible display readings differ by at least "+F(limit)+". Use the marked centre angles as the three test positions.",parts:[
-  ...q.map((t,j)=>T("Find the absolute difference between the two possible displays at mark "+"ABC"[j]+". Give your answer to three significant figures.",2,gap(t),"Compute the display for each candidate offset at this centre angle. Take the absolute difference.")),
-  Q("Which mark passes the threshold? Enter one for A, two for B or three for C.",2,i+1,"Compare the unrounded differences to the required minimum.")]};
+ return {...dial({a,b,q,limit},q.map((t,j)=>[t,"Mark "+"ABC"[j]+": "+t+"°"])),stem:intro+" The angle between the pointer and each sensor is either "+d(a)+" or "+d(b)+". To find out which, the pointer is turned to one of the marks A, B and C shown in the diagram. The two possible values on the display must differ by at least "+F(limit)+".",parts:[
+  ...q.map((t,j)=>T("Find the positive difference between the two possible values on the display when the pointer is at mark "+"ABC"[j]+". Give your answer to three significant figures.",2,gap(t),"Find the value on the display for each of the two possible angles. Subtract the smaller value from the larger one.")),
+  Q("Which mark should be used? Enter $1$ for A, $2$ for B or $3$ for C.",2,i+1,"Compare the unrounded differences to the required minimum.")]};
 }});
-register({...Calc,unknown:"dial-infer-two-settings",title:"Optical Dial: recover two hidden settings",levels:[5],build({rng:r}){
+register({...Calc,unknown:"dial-infer-two-settings",title:"Dial with two sensors: find two unknown angles",levels:[5],build({rng:r}){
  const t=r.pick([15,25,30,40,50,60,65,75]),a=r.pick([15,25,35,45,55,65,75]);
  const x=read(t,a),y=read(t+90,a);
- return {...receipt({t,a,x,y},x.toFixed(5),y.toFixed(5)),stem:intro+" The starting centre angle and the sensor offset are each between zero and a quarter-turn. The centre is then turned anticlockwise by a quarter-turn without changing the offset. The two displays are shown.",parts:[
-  T("Find the starting centre angle in degrees, to three significant figures.",4,t,"Use the compound-angle identities to write the first display as twice sine of the centre times cosine of the offset. After a quarter-turn use cosine of the starting centre instead. Dividing gives the tangent of the starting centre."),
-  T("Find the sensor offset in degrees, to three significant figures.",4,a,"The square root of the sum of the squared displays is twice the cosine of the offset. Use the acute inverse cosine.")]};
+ return {...receipt({t,a,x,y},x.toFixed(5),y.toFixed(5)),stem:intro+" At first, the angle of the pointer is between "+M("0^\\circ")+" and "+M("90^\\circ")+". The angle between the pointer and each sensor is also between "+M("0^\\circ")+" and "+M("90^\\circ")+". The pointer and both sensors are then turned together anticlockwise through "+M("90^\\circ")+". The diagram shows the value on the display before and after this turn.",parts:[
+  T("Find the angle of the pointer before the turn, in degrees. Give your answer to three significant figures.",4,t,"Let the pointer be at angle "+M("p")+" before the turn, and let "+M("q")+" be the angle between the pointer and each sensor. The compound-angle identities give "+M("2\\sin p\\cos q")+" for the first value and "+M("2\\cos p\\cos q")+" for the second. Dividing gives "+M("\\tan p")+"."),
+  T("Find the angle between the pointer and each sensor, in degrees. Give your answer to three significant figures.",4,a,"The square root of the sum of the squares of the two values is "+M("2\\cos q")+". Use the inverse cosine to find "+M("q")+".")]};
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -5799,11 +5799,11 @@ QB_PRACTICE_PARTS.push([118, function () { // practice-visual2-v10-depth-probe.j
  const setup=r=>{const b=r.pick([6,8,10,12,14]),c=r.pick([4,8,12,16,20]),h=4*r.int(1,5),d=r.int(1,5), i=r.int(1,2);
   const pts=[[i,0],[1,c/4],[1,3*c/4],[b-1,c/2]];
   return {b,c,h,d,pts};};
- const top=z=>"Top view of the triangular face. A is "+pt(0,0,0)+", B is "+pt(z.b,0,0)+" and C is "+pt(0,z.c,"h")+". Height means the "+M("z")+"-coordinate.";
- const measure=" A probe at "+pt("x","y")+" measures the height directly above that point. A probe outside the triangular outline cannot measure the face.";
+ const top=z=>"The diagram shows a triangular face viewed from above. Its vertices are A"+pt(0,0,0)+", B"+pt(z.b,0,0)+" and C"+pt(0,z.c,"h")+". The height of a point is its "+M("z")+"-coordinate.";
+ const measure=" A probe at "+pt("x","y")+" measures the height of the face directly above that point. It cannot measure the face from a position outside the triangle in the diagram.";
  const eq=z=>M(String(z.c)+"z=hy");
- const known=z=>" This face has "+M("h="+z.h)+".";
- const pointText=(z,j)=>labels[j]+" is at "+pt(...z.pts[j])+" in the top view.";
+ const known=z=>" For this face, "+M("h="+z.h)+".";
+ const pointText=(z,j)=>labels[j]+" is the position "+pt(...z.pts[j])+" in the diagram.";
  const height=(z,j)=>z.h*z.pts[j][1]/z.c;
  const value=z=>M("h="+z.h);
  const specs=(z,inds)=>({params:z,graph:{
@@ -5813,54 +5813,54 @@ QB_PRACTICE_PARTS.push([118, function () { // practice-visual2-v10-depth-probe.j
   alt:"Top view. A is where the x and y coordinates are both zero. B is on the x-axis; C is on the y-axis. "+inds.map(i=>pointText(z,i)).join(" ")
  }});
  register({...C,unknown:"depth-substitute-height",title:"Depth Probe: find a height from the plane equation",levels:[1],build({rng:r}){
-  const z=setup(r),j=r.pick([0,1,2]);return {...specs({...z,j},[j]),stem:top(z)+known(z)+" Its plane satisfies "+eq(z)+". "+pointText(z,j),parts:[
+  const z=setup(r),j=r.pick([0,1,2]);return {...specs({...z,j},[j]),stem:top(z)+known(z)+" The face lies in the plane "+eq(z)+". "+pointText(z,j),parts:[
    Q("Find the height of the face at "+labels[j]+".",1,height(z,j),"Substitute the given "+M("y")+" and "+M("h")+" values into "+eq(z)+".")
   ]};
  }});
  register({...C,unknown:"depth-plane-normal-ratio",title:"Depth Probe: find a coefficient of the plane equation",levels:[2],build({rng:r}){
-  const z=setup(r);return {...specs(z,[]),stem:top(z)+known(z)+" The plane equation has the form "+M(z.c+"z=ky")+".",parts:[
-   Q("Find "+M("k")+".",3,z.h,"Substitute the coordinates of C, so "+M(z.c+"\\cdot "+z.h+"=k\\cdot "+z.c)+".")
+  const z=setup(r);return {...specs(z,[]),stem:top(z)+known(z)+" The face lies in the plane with equation "+M(z.c+"z=ky")+".",parts:[
+   Q("Find the value of "+M("k")+".",3,z.h,"Substitute the coordinates of C, so "+M(z.c+"\\cdot "+z.h+"=k\\cdot "+z.c)+".")
   ]};
  }});
- register({...C,unknown:"depth-infer-corner",title:"Depth Probe: recover a corner height",levels:[3],build({rng:r}){
-  const z=setup(r),j=r.pick([1,2]),other=3-j;return {...specs({...z,j,other},[j,other]),stem:top(z)+measure+" "+pointText(z,j)+" "+pointText(z,other)+" There is no measurement offset. The probe at "+labels[j]+" reads "+F(height(z,j))+".",parts:[
-   Q("Find "+M("h")+".",3,z.h,"The plane contains the x-axis, so the height only depends on "+M("y")+". It satisfies "+eq(z)+"."),
-   Q("Find the height at "+labels[other]+".",2,height(z,other),"Substitute the same corner height and the second position into the plane equation.")
+ register({...C,unknown:"depth-infer-corner",title:"Depth Probe: find the height of a vertex",levels:[3],build({rng:r}){
+  const z=setup(r),j=r.pick([1,2]),other=3-j;return {...specs({...z,j,other},[j,other]),stem:top(z)+measure+" "+pointText(z,j)+" "+pointText(z,other)+" The probe at "+labels[j]+" correctly measures a height of "+F(height(z,j))+".",parts:[
+   Q("Find the value of "+M("h")+".",3,z.h,"The plane contains the x-axis, so the height only depends on "+M("y")+". It satisfies "+eq(z)+"."),
+   Q("Find the height of the face at "+labels[other]+".",2,height(z,other),"Substitute "+M("h")+" and the "+M("y")+"-coordinate of "+labels[other]+" into the plane equation.")
   ]};
  }});
  register({...C,unknown:"depth-face-versus-plane",title:"Depth Probe: test the limits of the face",levels:[4],build({rng:r}){
   const z=setup(r),j=r.pick([1,2,3]),valid=j!==3;
-  const h3=z.h*z.pts[j][1]/z.c, options=[{text:"On the triangular face",value:1},{text:"On the plane but outside the triangular face",value:0},{text:"Not on the plane",value:2}];
-  return {...specs({...z,j,valid},[j]),stem:top(z)+known(z)+" "+pointText(z,j)+" A point above this position has height "+F(h3)+".",parts:[
-   P("Where is this point?",2,ans.choice(r,options.find(x=>x.value===Number(valid)),options.filter(x=>x.value!==Number(valid))),
-     "Substitution in "+eq(z)+" puts it on the extending plane.",
-     "The face also requires "+M("\\frac{x}{"+z.b+"}+\\frac{y}{"+z.c+"}\\leq1")+" with non-negative coordinates."),
-   Q("Keeping the same "+M("y")+"-coordinate, find the largest "+M("x")+"-coordinate on the face.",3,z.b*(1-z.pts[j][1]/z.c),"Set the sum of the two coordinate ratios to one to find the opposite edge.")
+  const h3=z.h*z.pts[j][1]/z.c, options=[{text:"It is on the triangular face.",value:1},{text:"It is on the plane of the face but outside the triangular face.",value:0},{text:"It is not on the plane of the face.",value:2}];
+  return {...specs({...z,j,valid},[j]),stem:top(z)+known(z)+" "+pointText(z,j)+" A point directly above this position has height "+F(h3)+".",parts:[
+   P("Which statement about this point is correct?",2,ans.choice(r,options.find(x=>x.value===Number(valid)),options.filter(x=>x.value!==Number(valid))),
+     "Its coordinates satisfy "+eq(z)+", so it is on the plane of the face.",
+     "For a point on the face, "+M("\\frac{x}{"+z.b+"}+\\frac{y}{"+z.c+"}\\leq1")+" and the "+M("x")+"- and "+M("y")+"-coordinates are not negative."),
+   Q("Find the largest "+M("x")+"-coordinate of a point on the face that has the same "+M("y")+"-coordinate as "+labels[j]+".",3,z.b*(1-z.pts[j][1]/z.c),"On the edge BC, "+M("\\frac{x}{"+z.b+"}+\\frac{y}{"+z.c+"}=1")+".")
   ]};
  }});
- register({...C,unknown:"depth-calibration",title:"Depth Probe: recover tilt despite calibration error",levels:[5],build({rng:r}){
+ register({...C,unknown:"depth-calibration",title:"Depth Probe: find a height when the readings are too large",levels:[5],build({rng:r}){
   const z=setup(r),j=r.pick([1,2]),k=3-j;
   return {...specs({...z,j,k},[j,k]),stem:top(z)+measure+" "+pointText(z,j)+" "+pointText(z,k)+
-   " The two readings are "+F(height(z,j)+z.d)+" and "+F(height(z,k)+z.d)+", in that order. Each reading is the true height plus the same unknown offset "+M("d")+".",parts:[
-   Q("Find the true corner height "+M("h")+".",4,z.h,
-    "The plane through A, B and C is "+eq(z)+".","Subtract the two readings. The equal offsets cancel, leaving "+M("\\Delta z=\\dfrac{(\\Delta y)h}{"+z.c+"}")+"."),
-   Q("Find the offset "+M("d")+".",2,z.d,"Use either measured reading and subtract the corresponding true height."),
-   Q("Predict the probe reading directly above the midpoint of AB.",2,z.d,"The true height on AB is zero, but the probe still adds its offset.")
+   " The readings of the probe at "+labels[j]+" and "+labels[k]+" are "+F(height(z,j)+z.d)+" and "+F(height(z,k)+z.d)+" respectively. Every reading of this probe is greater than the true height by the same amount "+M("d")+".",parts:[
+   Q("Find the value of "+M("h")+".",4,z.h,
+    "The plane through A, B and C is "+eq(z)+".","Subtract the two readings. The value of "+M("d")+" cancels, leaving "+M("\\Delta z=\\dfrac{(\\Delta y)h}{"+z.c+"}")+"."),
+   Q("Find the value of "+M("d")+".",2,z.d,"Subtract the true height from the reading at either position."),
+   Q("Find the reading of the probe at the midpoint of AB.",2,z.d,"The true height on AB is zero, but the reading is still too large by "+M("d")+".")
   ]};
  }});
- register({...C,unknown:"depth-which-reading",title:"Depth Probe: decide which readings actually identify the surface",levels:[5],build({rng:r}){
+ register({...C,unknown:"depth-which-reading",title:"Depth Probe: decide which reading gives the height",levels:[5],build({rng:r}){
   const z=setup(r),j=r.pick([1,2]),r0=height(z,j),r1=height(z,3),p=z.pts[3];
-  const options=["The report at P","The report at S","The report at "+labels[j],"No report gives enough information"];
+  const options=["The reading at P","The reading at S","The reading at "+labels[j],"None of the readings"];
   const choices=options.map((text,value)=>({text,value}));
   return {...specs({...z,j},[0,j,3]),stem:top(z)+measure+" "+pointText(z,0)+" "+pointText(z,j)+" "+pointText(z,3)+
-   " The three reports give heights "+F(0)+", "+F(r0)+" and "+F(r1)+" at "+labels[0]+", "+labels[j]+" and "+labels[3]+", respectively. Assume correct calibration.",parts:[
-   P("Which report alone is valid and fixes a unique corner height?",3,ans.choice(r,choices[2],choices.filter(x=>x.value!==2)),
-    "Every possible plane contains AB, so the edge height always equals zero.",
-    "At "+labels[3]+", "+M("\\frac{"+p[0]+"}{"+z.b+"}+\\frac{"+p[1]+"}{"+z.c+"}>1")+", so the report is outside the actual face.",
-    "A valid reading with nonzero "+M("y")+" determines exactly one "+M("h")+" from "+eq(z)+"."),
-   Q("Use the reports to find the corner height "+M("h")+".",3,z.h,
-    "Using the valid report that determines a unique height, rearrange "+eq(z)+" and obtain "+value(z)+"."),
-   Q("Keeping the "+M("y")+"-coordinate of S fixed, find how far S must move towards the "+M("y")+"-axis just to reach the triangular outline.",2,p[0]-z.b/2,"The opposite edge has "+M("x="+z.b/2)+" at this fixed "+M("y")+"-coordinate.")
+   " A student writes down the readings "+F(0)+", "+F(r0)+" and "+F(r1)+" for "+labels[0]+", "+labels[j]+" and "+labels[3]+" respectively. One of these readings is not possible. The probe measures correctly.",parts:[
+   P("Which reading is possible and is enough by itself to find "+M("h")+"?",3,ans.choice(r,choices[2],choices.filter(x=>x.value!==2)),
+    "The height at every point of AB is zero for any value of "+M("h")+", so the reading at P does not give "+M("h")+".",
+    "At "+labels[3]+", "+M("\\frac{"+p[0]+"}{"+z.b+"}+\\frac{"+p[1]+"}{"+z.c+"}>1")+", so S is outside the triangle and the probe cannot measure the face there.",
+    "A possible reading at a position with nonzero "+M("y")+" gives exactly one value of "+M("h")+" from "+eq(z)+"."),
+   Q("Hence find the value of "+M("h")+".",3,z.h,
+    "Substitute the reading and the "+M("y")+"-coordinate into "+eq(z)+" to obtain "+value(z)+"."),
+   Q("The probe moves from S towards the "+M("y")+"-axis, keeping the same "+M("y")+"-coordinate. Find the distance it moves to reach the edge of the triangle.",2,p[0]-z.b/2,"At this "+M("y")+"-coordinate, the edge BC has "+M("x="+z.b/2)+".")
   ]};
  }});
 })(typeof window==="undefined"?globalThis:window);
@@ -5976,7 +5976,7 @@ QB_PRACTICE_PARTS.push([141, function () { // practice-wave2-w13.js
     type:"t3-ahl-line-plane",unknown:"use-line-angle-to-check-a-forward-ray-and-bounded-panel",
     representation:"equation",format:"value",levels:[5],syllabus:["3.18"],
     skills:["AHL3.18.line-meets-plane","AHL3.18.angle-line-plane"],
-    title:"Choose the forward direction and check a bounded panel",
+    title:"Find where a ray meets a plane and a rectangular panel",
     build({rng}){
       const [a,b,H]=rng.pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[6,8,10]]);
       const [p,q,hyp]=rng.pick([[3,4,5],[5,12,13],[8,15,17],[12,5,13]]);
@@ -5989,33 +5989,33 @@ QB_PRACTICE_PARTS.push([141, function () { // practice-wave2-w13.js
       const xlow=xN-2*den,ylow=yN-2*den,xhigh=xN+xt,yhigh=yN+yt;
       const accept=xt>=0&&yt>=0;
       const options=[
-        O("interior","It reaches the interior of the panel.","Check both coordinate intervals; equality means the point is on an edge, not in the interior."),
-        O("boundary","It reaches the boundary of the panel.","Both coordinate intervals are inclusive. At least one coordinate must equal a boundary value."),
-        O("miss","It meets the plane, but misses the panel.","Compare both coordinates of the intersection with the actual panel bounds."),
+        O("interior","It meets the panel at a point that is not on an edge.","Check both coordinate intervals. If a coordinate is equal to an end value, the point is on an edge."),
+        O("boundary","It meets the panel at a point on an edge.","Both coordinates must be in their intervals, and at least one must be equal to an end value."),
+        O("miss","It meets the plane, but not the panel.","Compare both coordinates of the point of intersection with the intervals for the panel."),
       ];
       const which=accept?xt===0||yt===0?"boundary":"interior":"miss";
       const part=(name,n)=>frac(n,den)+"\\le "+name+"\\le "+frac(name==="x"?xhigh:yhigh,den);
       return {
         params:{a,b,H,p,q,hyp,px,py,pz,z,xlow,xhigh,ylow,yhigh,den},
-        stem:"A ray is described by "+M("\\mathbf r=("+px+","+py+","+pz+")+\\lambda("+a+","+b+",k),\\quad\\lambda\\ge0")+". Its angle "+M("\\theta")+" with the plane "+M("z="+num(z))+" satisfies "+M("\\sin\\theta="+frac(p,hyp))+". A rectangular panel occupies the part of this plane with "+M(part("x",xlow))+" and "+M(part("y",ylow))+". The boundaries belong to the panel.",
+        stem:"A ray has equation "+M("\\mathbf r=("+px+","+py+","+pz+")+\\lambda("+a+","+b+",k),\\quad\\lambda\\ge0")+", where "+M("k")+" is a constant. Its angle "+M("\\theta")+" with the plane "+M("z="+num(z))+" satisfies "+M("\\sin\\theta="+frac(p,hyp))+". A rectangular panel is the part of this plane with "+M(part("x",xlow))+" and "+M(part("y",ylow))+". The edges are part of the panel.",
         parts:[
-          P("Find the magnitude "+M("|k|")+" of the vertical component.",3,ans.frac(den,q),[
-            "A normal to the plane points vertically. The sine of the line–plane angle is the magnitude of the vertical component divided by the direction’s length.",
+          P("Find the exact value of "+M("|k|")+".",3,ans.frac(den,q),[
+            "A normal to the plane points vertically. The sine of the angle between the line and the plane is $|k|$ divided by the length of the direction vector.",
             "The horizontal components have length "+M(String(H))+". The sine ratio "+F(p,hyp)+" gives the vertical-to-horizontal ratio "+F(p,q)+", so "+M("|k|="+frac(den,q))+"."]),
-          P("Find the signed value of "+M("k")+" that makes the forward ray meet the plane.",2,ans.frac(direction*den,q),[
-            "The ray starts at height "+M(num(pz))+" and meets the plane at height "+M(num(z))+". Since the ray only follows non-negative values of the parameter, its vertical direction must point "+(direction>0?"up.":"down."),
+          P("The ray meets the plane. Find the value of "+M("k")+".",2,ans.frac(direction*den,q),[
+            "The ray starts at "+M("z="+num(pz))+" and must reach "+M("z="+num(z))+". Since "+M("\\lambda\\ge0")+", the value of "+M("k")+" must be "+(direction>0?"positive.":"negative."),
             "So "+M("k="+frac(direction*den,q))+"."]),
-          P("Find the parameter "+M("\\lambda")+" where the ray meets the plane.",2,ans.frac(tN,den),[
-            "Equate the vertical coordinate to the plane’s height. The change in height in magnitude is "+M(String(gap))+", so the parameter is "+F(tN,den)+"."]),
-          P("Find the exact "+M("x")+"-coordinate of the intersection.",1,ans.frac(xN,den),[
-            "Substitute the parameter in "+M("x="+num(px)+"+"+a+"\\lambda")+", giving "+F(xN,den)+"."]),
-          P("Find the exact "+M("y")+"-coordinate of the intersection.",1,ans.frac(yN,den),[
+          P("Find the value of "+M("\\lambda")+" at the point where the ray meets the plane.",2,ans.frac(tN,den),[
+            "Set the "+M("z")+"-coordinate of the ray equal to "+M(num(z))+". The size of the change in "+M("z")+" is "+M(String(gap))+", so "+M("\\lambda="+frac(tN,den))+"."]),
+          P("Find the exact "+M("x")+"-coordinate of the point of intersection.",1,ans.frac(xN,den),[
+            "Substitute this value of "+M("\\lambda")+" in "+M("x="+num(px)+"+"+a+"\\lambda")+", giving "+F(xN,den)+"."]),
+          P("Find the exact "+M("y")+"-coordinate of the point of intersection.",1,ans.frac(yN,den),[
             "Substitute in "+M("y="+num(py)+"+"+b+"\\lambda")+", giving "+F(yN,den)+"."]),
-          P("Where, if anywhere, does the ray hit the panel?",2,ans.choice(rng,options.find(c=>c.value===which),options.filter(c=>c.value!==which),3),[
+          P("Which statement about the ray is correct?",2,ans.choice(rng,options.find(c=>c.value===which),options.filter(c=>c.value!==which),3),[
             "The intersection with the plane is "+M("\\left("+frac(xN,den)+","+frac(yN,den)+","+num(z)+"\\right)")+".",
-            which==="miss"?"At least one coordinate exceeds the corresponding upper bound, so the ray misses the panel.":
-             which==="boundary"?"Both coordinate bounds are satisfied, with at least one equality. The boundary counts as part of the panel.":
-             "Both coordinates lie strictly between their bounds, so the ray reaches the interior."]),
+            which==="miss"?"At least one coordinate is greater than the upper end of its interval, so the ray does not meet the panel.":
+             which==="boundary"?"Both coordinates are in their intervals, and at least one is equal to an end value, so the point is on an edge.":
+             "Both coordinates lie strictly inside their intervals, so the point is not on an edge."]),
         ],
       };
     },
@@ -6044,27 +6044,27 @@ QB_PRACTICE_PARTS.push([143, function () { // practice-wave2-w15.js
         sq="\\dfrac{\\pi^{2}}{"+(2*k*m*m)+"}", ii="\\ln "+n;
       const options=[
         O("product",M("x"+atan),"Differentiate the product, including both factors’ derivatives."),
-        O("scaled",M(k+"x"+atan),"This multiplies both derivative terms by the extra factor."),
-        O("atan",M(atan),"The derivative of inverse tangent alone does not include the inverse-tangent term itself."),
+        O("scaled",M(k+"x"+atan),"This has an extra factor that multiplies both terms of the derivative."),
+        O("atan",M(atan),"The derivative of this function does not contain "+M(atan)+"."),
       ];
       return {
         params:{k,m,n},
-        stem:"Let "+M("L="+endpoint)+". Consider the definite integral "+M("I(\\lambda)=\\int_{0}^{L}\\left("+atan+"+\\dfrac{"+atan+"+\\lambda x}{"+D+"}\\right)\\,\\mathrm{d}x")+". You want "+M("I(\\lambda)="+base+"+"+sq)+".",
+        stem:"Let "+M("L="+endpoint)+". Let "+M("I(\\lambda)=\\int_{0}^{L}\\left("+atan+"+\\dfrac{"+atan+"+\\lambda x}{"+D+"}\\right)\\,\\mathrm{d}x")+". The value of "+M("\\lambda")+" is chosen so that "+M("I(\\lambda)="+base+"+"+sq)+".",
         parts:[
-          P("By integrating by parts, write the integral of the first inverse-tangent term from zero to "+M("L")+" in the form "+M(base+"-c"+ii)+". Find "+M("c")+".",3,ans.frac(1,2*k),[
-            "Integrate by parts using inverse tangent and the antiderivative "+M("x")+" of one.",
-            "The endpoint term is "+M("L"+theta)+" and the remaining integral is "+M("\\int_{0}^{L}\\dfrac{"+k+"x}{"+D+"}\\,\\mathrm{d}x")+".",
+          P("It is given that "+M("\\int_{0}^{L}"+atan+"\\,\\mathrm{d}x="+base+"-c"+ii)+". Use integration by parts to find the value of "+M("c")+".",3,ans.frac(1,2*k),[
+            "Differentiate "+M(atan)+" and integrate "+M("1")+" to get "+M("x")+".",
+            "The term "+M("x"+atan)+" gives "+M("L"+theta)+" and the remaining integral is "+M("\\int_{0}^{L}\\dfrac{"+k+"x}{"+D+"}\\,\\mathrm{d}x")+".",
             "The remaining integral is "+M(frac(1,2*k)+ii)+", so "+M("c="+frac(1,2*k))+"."]),
-          P("Write the definite integral of "+M("\\dfrac{"+atan+"}{"+D+"}")+" on the same interval as "+M("d\\pi^{2}")+". Find "+M("d")+".",3,ans.frac(1,2*k*m*m),[
+          P("It is given that "+M("\\int_{0}^{L}\\dfrac{"+atan+"}{"+D+"}\\,\\mathrm{d}x=d\\pi^{2}")+". Find the value of "+M("d")+".",3,ans.frac(1,2*k*m*m),[
             "If "+M("u="+atan)+", then "+M("\\dfrac{\\mathrm{d}u}{\\mathrm{d}x}=\\dfrac{"+k+"}{"+D+"}")+".",
             "Integrate "+M(frac(1,k)+"u")+" from zero to "+M(theta)+". The result is "+M(sq)+"."]),
-          P("Find the value of "+M("\\lambda")+" that gives the required total.",2,ans.int(k),[
-            "The last term integrates to "+M("\\dfrac{\\lambda}{"+(2*k*k)+"}"+ii)+".",
-            "It must cancel the logarithm subtracted in the first part. Since "+M(ii+"\\ne0")+", equate its coefficients to obtain "+M("\\lambda="+k)+"."]),
-          P("For that value of "+M("\\lambda")+", the first inverse-tangent term plus the term containing "+M("\\lambda x")+" is a single derivative. What can be differentiated to get it?",2,
+          P("Hence find the value of "+M("\\lambda")+".",2,ans.int(k),[
+            "The integral of the term with "+M("\\lambda")+" is "+M("\\dfrac{\\lambda}{"+(2*k*k)+"}"+ii)+".",
+            "It must cancel the logarithm term from part (a), because the given value of "+M("I(\\lambda)")+" has no logarithm. Equate the coefficients of "+M(ii)+" to obtain "+M("\\lambda="+k)+"."]),
+          P("For this value of "+M("\\lambda")+", which function has derivative "+M(atan+"+\\dfrac{\\lambda x}{"+D+"}")+"?",2,
             ans.choice(rng,options[0],options.slice(1),3),[
               "By the product rule, differentiating "+M("x"+atan)+" gives "+M(atan+"+\\dfrac{"+k+"x}{"+D+"}")+".",
-              "So that pair integrates straight to its endpoint value. The other inverse-tangent term supplies the squared-angle contribution."]),
+              "This agrees with the value of "+M("\\lambda")+" found in part (c)."]),
         ],
       };
     },
@@ -6086,7 +6086,7 @@ QB_PRACTICE_PARTS.push([145, function () { // practice-wave2-w17.js
     type:"fn-ahl-rational-quadratic",unknown:"classify-range-through-a-reciprocal-coefficient",
     representation:"equation",format:"mcq",levels:[5],syllabus:["2.13"],
     skills:["AHL2.13.range-rational"],
-    title:"Follow a rational function’s range as the coefficient changes",
+    title:"Find how the range of a rational function depends on a coefficient",
     build({rng}){
       const h=rng.pick([-5,-4,-3,-2,-1,1,2,3,4,5]),c=rng.int(-8,8),r=rng.int(1,5),k=r*r;
       const lo=c-2*r,hi=c+2*r;
@@ -6094,36 +6094,36 @@ QB_PRACTICE_PARTS.push([145, function () { // practice-wave2-w17.js
       const outers=M("y\\le "+lo+"\\quad\\text{or}\\quad y\\ge "+hi);
       return {
         params:{h,c,r,k,lo,hi},
-        stem:"For each real value of "+M("k")+", define "+M("f_k(x)="+translated(c,x)+"+"+F("k",x))+" with the same domain "+M("x\\in\\mathbb R,\\ x\\ne "+h)+". For one positive value of "+M("k")+", the set of outputs that do not occur is exactly "+M("("+lo+","+hi+")")+".",
+        stem:"For each real value of "+M("k")+", define "+M("f_k(x)="+translated(c,x)+"+"+F("k",x))+" with the same domain "+M("x\\in\\mathbb R,\\ x\\ne "+h)+". For one positive value of "+M("k")+", the real numbers that are not in the range of "+M("f_k")+" are exactly those in the interval "+M("("+lo+","+hi+")")+".",
         parts:[
           P("Find this positive value of "+M("k")+".",3,ans.int(k),[
             "Put "+M("t="+x)+" so "+M("t\\ne 0")+" and "+M(y+"=t+"+F("k","t"))+".",
-            "A possible output gives the quadratic "+M("t^2-("+y+")t+k=0")+". This has a real root if "+M("("+y+")^2-4k\\ge 0")+". For nonzero "+M("k")+", neither root can be zero.",
+            "This gives the quadratic "+M("t^2-("+y+")t+k=0")+", which has a real root if "+M("("+y+")^2-4k\\ge 0")+". For nonzero "+M("k")+", neither root can be zero.",
             "The distance from "+M(String(c))+" to each endpoint of the missing interval is "+M(String(2*r))+". This equals "+M("2\\sqrt{k}")+", so "+M("k="+k)+"."]),
-          P("Which is the range at that positive value of "+M("k")+"?",2,ans.choice(rng,O("closed",outers,""),[
-            O("open",M("y<"+lo+"\\quad\\text{or}\\quad y>"+hi),"At a zero discriminant the quadratic has one repeated nonzero root, so the endpoint occurs."),
-            O("middle",M(lo+"\\le y\\le "+hi),"The open interval between the endpoints is the missing region, not the range."),
-            O("all",M("y\\in\\mathbb R"),"Outputs strictly between the endpoints give a negative discriminant.")
+          P("Which is the range of "+M("f_k")+" for this value of "+M("k")+"?",2,ans.choice(rng,O("closed",outers,""),[
+            O("open",M("y<"+lo+"\\quad\\text{or}\\quad y>"+hi),"When the discriminant is zero the quadratic has a repeated nonzero root, so each endpoint is in the range."),
+            O("middle",M(lo+"\\le y\\le "+hi),"The values between the endpoints are the ones that are not in the range."),
+            O("all",M("y\\in\\mathbb R"),"Values strictly between the endpoints give a negative discriminant, so they are not in the range.")
           ],4),[
-            "The boundary condition is "+M("("+y+")^2=4k")+". At equality, the corresponding values "+M("t=\\pm"+r)+" are allowed.",
+            "At the endpoints, "+M("("+y+")^2=4k")+". This gives "+M("t=\\pm"+r)+", which are not zero, so both endpoints are in the range.",
             "The range is "+outers+"."]),
-          P("For the lower endpoint, give an input that actually attains it.",2,ans.int(h-r),[
-            "At the lower endpoint, the repeated root is "+M("t=-"+r)+".",
-            "Since "+M("x=t"+(h<0?String(h):"+"+h))+", the input is "+M("x="+(h-r))+"."]),
-          P("What is the range if "+M("k=0")+" and the original domain is retained?",2,ans.choice(rng,O("hole",M("y\\in\\mathbb R,\\ y\\ne "+c),""),[
-            O("all",M("y\\in\\mathbb R"),"The omitted input cannot be restored by simplifying the formula."),
-            O("closed",outers,"The split range depended on a positive reciprocal coefficient."),
-            O("one",M("y="+c),"That is precisely the output that would require the excluded input.")
+          P("For this value of "+M("k")+", find the value of "+M("x")+" for which "+M("f_k(x)="+lo)+".",2,ans.int(h-r),[
+            "When "+M("y="+lo)+", the repeated root is "+M("t=-"+r)+".",
+            "Since "+M("x=t"+(h<0?String(h):"+"+h))+", this gives "+M("x="+(h-r))+"."]),
+          P("The domain does not change. Which is the range of "+M("f_k")+" when "+M("k=0")+"?",2,ans.choice(rng,O("hole",M("y\\in\\mathbb R,\\ y\\ne "+c),""),[
+            O("all",M("y\\in\\mathbb R"),"The value "+M("x="+h)+" is still not in the domain, so one value of "+M("y")+" is not possible."),
+            O("closed",outers,"This is the range for the positive value of "+M("k")+" in part (a)."),
+            O("one",M("y="+c),"This is the only value of "+M("y")+" that is not possible, because it would need "+M("x="+h)+".")
           ],4),[
-            "When "+M("k=0")+", the rule reduces to "+M("y="+translated(c,x))+" on the punctured domain.",
-            "Only "+M("y="+c)+" would need "+M("x="+h)+", which remains excluded."]),
-          P("Which justification gives the range for every "+M("k<0")+"?",2,ans.choice(rng,O("all-negative","Every real output occurs: the discriminant is positive for every y and the product of the roots is nonzero.",""),[
-            O("hole-negative","One output is missing because the omitted input can never be used.","An excluded input does not imply an excluded output; each candidate output may have other preimages."),
-            O("split-negative","The range is split because the formula still has two graph branches.","Two branches in the domain do not require a gap in the range."),
-            O("zero-root","Only positive outputs can occur because one root of the quadratic is always zero.","The product of the two roots is k, which is not zero.")
+            "When "+M("k=0")+", the equation becomes "+M("y="+translated(c,x))+" for "+M("x\\ne "+h)+".",
+            "Only "+M("y="+c)+" would need "+M("x="+h)+", which is not in the domain."]),
+          P("Which statement gives the correct range of "+M("f_k")+" for every "+M("k<0")+", with a correct reason?",2,ans.choice(rng,O("all-negative","The range is all real numbers, because the discriminant is positive for every real $y$ and the product of the roots is not zero.",""),[
+            O("hole-negative","One real number is not in the range, because one value of $x$ is not in the domain.","A value of $x$ that is not in the domain does not always remove a value of $y$ from the range."),
+            O("split-negative","The range has a gap, because the graph has two branches.","A graph with two branches does not always have a gap in its range."),
+            O("zero-root","The range contains only positive numbers, because one root of the quadratic is always zero.","The product of the two roots is $k$, which is not zero.")
           ],4),[
             "For "+M("k<0")+", the discriminant "+M("("+y+")^2-4k")+" is strictly positive for every real "+M("y")+".",
-            "The product of the roots is "+M("k\\ne 0")+", so the roots obey "+M("t\\ne 0")+". Every real output occurs."]),
+            "The product of the roots is "+M("k\\ne 0")+", so "+M("t\\ne 0")+". The range is all real numbers."]),
         ],
       };
     },
@@ -6354,31 +6354,31 @@ QB_PRACTICE_PARTS.push([167, function () { // practice-wave4-cplx01.js
       const r=make(A*M,0), z=make(M/2,0), zOther=z.map(x=>-x), above=[make(M/2,j),make(M/2,-j)];
       const min=A*(M/2)**2, mode=rng.pick(["below","above"]), displayed=mode==="below"?min-1:min+A*j*j;
       const count=mode==="below"?0:2;
-      const summary=mode==="below"?"There is no possible input.":"The possible inputs are "+C(above[0])+" and "+C(above[1])+".";
+      const summary=mode==="below"?"There is no possible value of $z$.":"The possible values of $z$ are "+C(above[0])+" and "+C(above[1])+".";
       const rname=s===1?"u":"v", vname=s===1?"v":"u", den=s===1?"1+t":"1-t";
       const accessible="At $t="+s+"$, the component $"+rname+"$ is fixed at "+F(M/2)+" and $"+vname+"$ is free.";
-      return {params:{p,q,A,B,D,M,s,j,r,min,mode,displayed},stem:"For real $t$, an instrument records $H_t(z)="+A+"z+t("+Z(B,D)+")\\overline z$. The recorded output is "+C(r)+". Write $z=x+y\\mathrm{i}$ with real $x,y$.",
+      return {params:{p,q,A,B,D,M,s,j,r,min,mode,displayed},stem:"For $t\\in\\mathbb{R}$, let $H_t(z)="+A+"z+t("+Z(B,D)+")\\overline z$. Consider the equation $H_t(z)="+Z(...r)+"$, where $z=x+y\\mathrm{i}$ and $x,y\\in\\mathbb{R}$.",
         parts:[
-          P("On expanding the real part of $H_t(z)$, find the coefficient of $ty$.",1,
+          P("Find the coefficient of $ty$ in the expansion of the real part of $H_t(z)$.",1,
             ans.int(D),"The product term is $("+Z(B,D)+")(x-y\\mathrm{i})$. Its real part is "+F(B)+" times $x$ plus "+F(D)+" times $y$."),
-          P("At $t=0$, find the real part of the only possible $z$.",1,ans.int(make(M,0)[0]),
+          P("Find the real part of the solution when $t=0$.",1,ans.int(make(M,0)[0]),
             "$H_0(z)="+A+"z$, so divide "+C(r)+" by "+F(A)+"."),
-          P("Consider the systems at $t=1$ and $t=-1$. Which setting has infinitely many possible inputs?",3,
+          P("Now consider $t=1$ and $t=-1$. For which of these values does the equation have infinitely many solutions?",3,
             pick(rng,s===1?"plus":"minus",[
-              O("plus","Only $t=1$; the other setting has no solution."),
-              O("minus","Only $t=-1$; the other setting has no solution."),
-              O("both","Both; both systems become dependent."),
-              O("neither","Neither; both systems are inconsistent.")]),
+              O("plus","Only $t=1$; there is no solution when $t=-1$."),
+              O("minus","Only $t=-1$; there is no solution when $t=1$."),
+              O("both","Both values of $t$."),
+              O("neither","Neither value; there is no solution in either case.")]),
             "Since $("+Z(p,q)+")^2="+Z(B,D)+"$, it helps to write $z=("+Z(p,q)+")(u+v\\mathrm{i})$, with $u,v$ real. Then $H_t(z)="+A+"("+Z(p,q)+")((1+t)u+(1-t)v\\mathrm{i})$.",
-            "With this output, the equations are $("+den+")"+rname+"="+M+"$ and $("+(s===1?"1-t":"1+t")+")"+vname+"=0$. "+accessible+" At $t="+(-s)+"$ the required nonzero component cannot be obtained."),
-          P("At $t="+s+"$, the instrument also reports $|z|="+fmt.surd(displayed)+"$. How many inputs now fit both readings? State them on paper.",3,ans.int(count),
+            "The equations are therefore $("+den+")"+rname+"="+M+"$ and $("+(s===1?"1-t":"1+t")+")"+vname+"=0$. "+accessible+" At $t="+(-s)+"$ the first equation has $0$ on the left but not on the right, so there is no solution."),
+          P("It is now given that $t="+s+"$ and $|z|="+fmt.surd(displayed)+"$. How many values of $z$ satisfy the equation and both of these conditions? Write down any such values in your working.",3,ans.int(count),
             accessible+" The squared modulus is $"+min+"+"+A+vname+"^2$. "+summary),
-          P("Give the square of the positive modulus that would make recovery unique if $t="+s+"$ is known.",2,ans.int(min),
+          P("When $t="+s+"$, there is one value of $R$, where $R>0$, for which exactly one solution of the equation satisfies $|z|=R$. Find $R^2$.",2,ans.int(min),
             "Only the minimum possible modulus gives one answer, because then $"+vname+"=0$. Its modulus is "+S(min)+"."),
-          P("Now $t$ is unknown. The output is as before and the modulus equals the unique-recovery modulus from part (e). Besides $t="+s+"$, which setting is possible?",2,ans.int(-3*s),
-            "In the nonsingular case, $"+rname+"=\\dfrac{"+M+"}{"+den+"}$ and $"+vname+"=0$. The observed modulus gives $|"+den+"|=2$. One root is the already handled $t="+s+"$; the other is $t="+(-3*s)+"$."),
-          P("At the other setting you found, give the imaginary part of $z$.",2,ans.int(zOther[1]),
-            "The denominator "+(s===1?"$1+t$":"$1-t$")+" is now $-2$, rather than $2$. So $z$ is the negative of the unique input from the singular setting: "+C(zOther)+".")
+          P("Now suppose that $t$ is not known, and that a solution of the equation satisfies $|z|=R$, where $R$ is the value in part (e). One possible value of $t$ is $"+s+"$. Find the other possible value of $t$.",2,ans.int(-3*s),
+            "For $t\\ne\\pm1$, $"+rname+"=\\dfrac{"+M+"}{"+den+"}$ and $"+vname+"=0$. The condition $|z|=R$ gives $|"+den+"|=2$. One solution is $t="+s+"$; the other is $t="+(-3*s)+"$."),
+          P("For this other value of $t$, find the imaginary part of $z$.",2,ans.int(zOther[1]),
+            "The denominator "+(s===1?"$1+t$":"$1-t$")+" is now $-2$ instead of $2$. So $z$ is the negative of the solution with $|z|=R$ when $t="+s+"$: "+C(zOther)+".")
         ]};
     }
   });
@@ -6398,7 +6398,7 @@ QB_PRACTICE_PARTS.push([169, function () { // practice-wave4-func02.js
   const result=(xs,start)=>{if(!xs.length)return {xs:[],dist:-1};const dist=Math.min(...xs.map(x=>Math.abs(x-start)));return {dist,xs:xs.filter(x=>Math.abs(x-start)===dist)};};
   register({type:"t2-cw4-local-stretch-discrimination",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],syllabus:["2.11"],
     skills:["SL2.11.image-point","SL2.11.composite-transform"],unknown:"distinguish-horizontal-and-vertical-stretch",representation:"words",format:"value",levels:[5],calculator:false,
-    title:"Which stretch made the display?",
+    title:"Vertical or horizontal stretch?",
     build({rng}){
       const k=rng.int(2,4),a=rng.int(2,4),cap=k*a,h=rng.int(-4,4),v=rng.int(-4,4),
         side=rng.pick([-1,1]), mode=rng.pick(["nearer-left","nearer-right","tie","plateau","out-of-range"]),
@@ -6410,28 +6410,28 @@ QB_PRACTICE_PARTS.push([169, function () { // practice-wave4-func02.js
       const xs=Array.from({length:high-low+1},(_,i)=>low+i);
       const gap=x=>k*Math.min(Math.abs(x-h),cap)-Math.min(k*Math.abs(x-h),cap);
       const strict=result(xs.filter(x=>gap(x)>threshold),start),inclusive=result(xs.filter(x=>gap(x)>=threshold),start);
-      const explanation=(row,what)=>row.xs.length?"For the "+what+" rule, the closest eligible "+(row.xs.length===1?"test is ":"tests are ")+
-        row.xs.map(F).join(" and ")+", a move of "+F(row.dist)+".":"No permitted integer input meets this rule.";
-      const input=arg(h), Y=shift(v);
-      return {params:{k,a,cap,h,v,mode,side,threshold,start,low,high},stem:"The reference graph $y=f(x)$ equals the distance from $x$ to $0$ until that distance exceeds "+F(cap)+". Its height then stays at "+F(cap)+". Model V stretches vertically by factor $s>1$. Model H compresses horizontally by factor $\\dfrac{1}{s}$. Both transformations are then translated by vector $("+h+","+v+")$. The reading at $x="+(h+side)+"$ is "+F(v+k)+".",
+      const explanation=(row,what)=>row.xs.length?"The closest "+(row.xs.length===1?"integer":"integers")+" to "+F(start)+" with $"+what+"$ "+(row.xs.length===1?"is ":"are ")+
+        row.xs.map(F).join(" and ")+", at a distance of "+F(row.dist)+".":"No integer in the given range satisfies $"+what+"$.";
+      const input=arg(h), Y=shift(v), move="$|"+arg(start)+"|$";
+      return {params:{k,a,cap,h,v,mode,side,threshold,start,low,high},stem:"The function $f$ is defined by $f(x)=|x|$ for $|x|\\le "+cap+"$ and $f(x)="+cap+"$ for $|x|>"+cap+"$. Graph V is obtained from the graph of $y=f(x)$ by a vertical stretch with scale factor $s$, where $s>1$. Graph H is obtained from the graph of $y=f(x)$ by a horizontal stretch with scale factor $\\dfrac{1}{s}$. Each of the two graphs is then translated by the vector $\\begin{pmatrix}"+h+"\\\\"+v+"\\end{pmatrix}$. After the translation, both graphs pass through the point $("+(h+side)+",\\,"+(v+k)+")$.",
         parts:[
-          P("Which pair of rules describes the two displays?",2,pick(rng,"exact",[
+          P("Which are the equations of the two graphs after the translation?",2,pick(rng,"exact",[
             O("exact","V: $y=sf("+input+")"+Y+"$; H: $y=f(s("+input+"))"+Y+"$."),
             O("swapped","V: $y=f(s("+input+"))"+Y+"$; H: $y=sf("+input+")"+Y+"$."),
             O("both","Both: $y=sf(s("+input+"))"+Y+"$.")]),
             "A vertical stretch multiplies the output. A horizontal compression multiplies the input by $s$. Apply the translation last."),
-          P("Find $s$. Both models must fit the given reading.",2,ans.int(k),
-            "The point is one unit from the translated vertex. V gives a rise of $s$. H gives a rise of $\\min(s,"+cap+")$. The observed rise "+F(k)+" is below the reference cap, so both give $s="+k+"$."),
-          P("Find the right endpoint of the interval of $x$ where the displays are equal.",2,ans.int(h+a),
-            "Both displays initially rise at rate "+F(k)+" with the distance from the vertex. H reaches its plateau first, after "+F(a)+" units. Thus equality runs from "+F(h-a)+" to "+F(h+a)+", including the endpoints."),
-          P("Find the largest possible value of V minus H.",2,ans.int(maximum),
-            "When the distance reaches "+F(cap)+", both graphs are on their plateaus. The vertical difference is $(" + k + "-1)\\times "+cap+"="+maximum+"$. Before that, the difference either stays at zero or increases."),
-          P("Start at $x="+start+"$. You may test any integer $x$ from "+F(low)+" to "+F(high)+". What is the smallest change in $x$ (as a distance) that gives a difference strictly greater than "+F(threshold)+"? Enter $-1$ if no test works.",2,ans.int(strict.dist),
-            "Beyond the common segment, the gap grows by "+F(k)+" per unit of distance until it reaches "+F(maximum)+". "+explanation(strict,"strict")),
-          P("Now allow the difference to be equal to "+F(threshold)+" as well. What is the smallest move? Enter $-1$ if no test works.",2,ans.int(inclusive.dist),
-            "With equality allowed, a boundary input is eligible if it lies in the permitted range. "+explanation(inclusive,"inclusive")),
-          P("Under the inclusive rule, how many permitted inputs give that smallest move? Enter $0$ if none work.",1,ans.int(inclusive.xs.length),
-            explanation(inclusive,"inclusive"))
+          P("Find the value of $s$.",2,ans.int(k),
+            "The given point is one unit horizontally from the vertex of each graph. V rises by $s$ over this unit, and H rises by $s$ or by "+F(cap)+", whichever is smaller. The rise is "+F(k)+", which is less than "+F(cap)+", so both graphs give $s="+k+"$."),
+          P("Find the greatest value of $x$ for which the two graphs have the same $y$-coordinate.",2,ans.int(h+a),
+            "On each side of the vertex, both graphs first rise by "+F(k)+" for each unit of $x$. H becomes horizontal first, after "+F(a)+" units. So the graphs coincide for $"+(h-a)+"\\le x\\le "+(h+a)+"$."),
+          P("Let $D(x)$ be the $y$-coordinate on graph V minus the $y$-coordinate on graph H. Find the maximum value of $D(x)$.",2,ans.int(maximum),
+            "When the horizontal distance from the vertex reaches "+F(cap)+", both graphs are horizontal. The difference is $(" + k + "-1)\\times "+cap+"="+maximum+"$. Before that, the difference either stays at zero or increases."),
+          P("Consider the integers $x$ from "+F(low)+" to "+F(high)+", inclusive. Find the smallest value of "+move+" for which $D(x)>"+threshold+"$. Enter $-1$ if there is no such integer.",2,ans.int(strict.dist),
+            "Beyond the part where the graphs coincide, $D(x)$ increases by "+F(k)+" for each unit until it reaches "+F(maximum)+". "+explanation(strict,"D(x)>"+threshold)),
+          P("For the same integers, find the smallest value of "+move+" for which $D(x)\\ge "+threshold+"$. Enter $-1$ if there is no such integer.",2,ans.int(inclusive.dist),
+            "An integer with $D(x)="+threshold+"$ now counts, if there is one in the given range. "+explanation(inclusive,"D(x)\\ge "+threshold)),
+          P("How many of these integers give the smallest value in part (f)? Enter $0$ if there are none.",1,ans.int(inclusive.xs.length),
+            explanation(inclusive,"D(x)\\ge "+threshold))
         ]};
     }
   });
@@ -6538,17 +6538,17 @@ E.register({
   const general=lin(n), wrong1=lin([n[0],-n[1],n[2]]), wrong2=lin([n[0],n[1],-n[2]]);
   const eq=s=>M(s+"=0");
   const middle=M(vec(m)), normal=M(vec(n));
-  const explanation="One vector satisfying both given readings is "+middle+". The difference between any two solutions is perpendicular to both "+M(vec(u))+" and "+M(vec(v))+". Solving those two homogeneous linear equations gives a multiple of "+normal+". So every possible vector is "+M("\\mathbf m+t\\mathbf n")+".";
-  const normProof="As "+M("\\mathbf m\\cdot\\mathbf n=0")+" and "+M("|\\mathbf n|^2=3")+", the squared magnitude is "+M(dot(m,m)+"+3t^2")+"; therefore "+M("t=\\pm"+k)+". This proves completeness.";
-  const range=M("0\\le e<"+gap), edgeChoice=[O("strict",range,"At equality the midpoint reading is possible for both."),O("inclusive",M("0\\le e\\le "+gap),"Closed error intervals share their common endpoint at equality."),O("full-gap",M("0\\le e<"+(2*gap)),"Both intervals grow out from their respective readings, so use half the gap."),O("reverse",M("e>"+gap),"A larger error tolerance can only make separation harder.")];
+  const explanation="One vector that gives both scalar products is "+middle+". The difference between any two solutions is perpendicular to both "+M(vec(u))+" and "+M(vec(v))+". Solving those two homogeneous linear equations gives a multiple of "+normal+". So every possible vector is "+M("\\mathbf m+t\\mathbf n")+", where "+M("\\mathbf m="+vec(m))+" and "+M("\\mathbf n="+vec(n))+".";
+  const normProof="As "+M("\\mathbf m\\cdot\\mathbf n=0")+" and "+M("|\\mathbf n|^2=3")+", the squared magnitude is "+M(dot(m,m)+"+3t^2")+"; therefore "+M("t=\\pm"+k)+". So there are no other vectors.";
+  const range=M("0\\le e<"+gap), edgeChoice=[O("strict",range,"At equality, the mean of the two values is possible for both vectors."),O("inclusive",M("0\\le e\\le "+gap),"Closed error intervals share their common endpoint at equality."),O("full-gap",M("0\\le e<"+(2*gap)),"Both intervals extend from their own true values, so use half the difference."),O("reverse",M("e>"+gap),"A larger error can only make it harder to identify the vector.")];
   return {params:{m,n,u,v,d0,d1,dirs,A0,B0,norm2,k,w0,w1,ctr,gap,steady,reverse},
-   stem:"A displacement vector "+M("\\mathbf w=(x,y,z)")+" has exact scalar-product readings "+M("\\mathbf w\\cdot"+vec(u)+"="+A0)+" and "+M("\\mathbf w\\cdot"+vec(v)+"="+B0)+". Its exact magnitude is "+M("\\sqrt{"+norm2+"}")+". A third reading would be "+M("\\mathbf w\\cdot\\mathbf d")+".",
+   stem:"The vector "+M("\\mathbf w=(x,y,z)")+" satisfies "+M("\\mathbf w\\cdot"+vec(u)+"="+A0)+", "+M("\\mathbf w\\cdot"+vec(v)+"="+B0)+" and "+M("|\\mathbf w|=\\sqrt{"+norm2+"}")+".",
    parts:[
-    P("Find every possible vector "+M("\\mathbf w")+". Justify why there are no others.",5,pick(r,[O("exact",pair(w0,w1),"Compare your reasoning to the exact solution."),O("half",pair(m,w1),"The midpoint meets the linear readings but does not have the required magnitude."),O("shift",pair(plus(m,scale(n,-k-1)),plus(m,scale(n,k+1))),"These satisfy the readings but their squared lengths are too large."),O("component",pair(plus(m,[-k,0,0]),plus(m,[k,0,0])),"These changes do not preserve both scalar products.")],"exact"),explanation,normProof,"The two distinct solutions are "+pair(w0,w1)+"."),
-    P("Take the first trial direction as "+M(vec(dirs[0]))+" and the second as "+M(vec(dirs[1]))+". Calculate each direction's set of possible readings, in that order. Which direction distinguishes the vectors?",3,pick(r,[O("yes",both(blindSet,usefulSet)+"; the "+useful+" distinguishes.","Only the separating direction produces two distinct readings."),O("swap",both(usefulSet,blindSet)+"; the "+blind+" distinguishes.","Check which direction is perpendicular to the difference."),O("centre",both(blindSet,set(ctr,ctr))+"; neither distinguishes.","The midpoint is not one of the two displacement vectors."),O("error",both(blindSet,set(ctr-2*gap,ctr+2*gap))+"; the "+useful+" distinguishes.","The whole gap is twice the distance from the midpoint to a reading.")],"yes"),"Compute the dot product against both possible vectors. The "+blind+" probe gives "+blindSet+"; the "+useful+" gives "+usefulSet+". Only the latter separates the possibilities."),
-    P("Using the distinguishing direction, a measured reading may differ from its true reading by at most "+M("e")+". For which "+M("e\\ge0")+" does it always identify the correct vector?",2,pick(r,edgeChoice,"strict"),"The closed measurement intervals must be disjoint, so "+M("2e<"+(2*gap))+" and hence "+range+"."),
-    P("Give the ambiguous reading when "+M("e")+" reaches the boundary.",1,A.int(ctr),"At equality the intervals touch at the mean of the two exact readings, "+M(ctr)+"."),
-    P("For arbitrary "+M("\\mathbf d=(p,q,r)")+", when can an exact third reading not distinguish the vectors?",3,pick(r,[O("exact",eq(general),"A blind probe is perpendicular to the difference of the possible vectors."),O("middle",eq(wrong1),"Check the sign of the coefficient of q."),O("last",eq(wrong2),"Check the sign of the coefficient of r."),O("never","Every nonzero direction distinguishes the vectors.","Nonzero perpendicular vectors give identical readings.")],"exact"),"The difference of the two possible vectors is "+M(2*k+"\\mathbf n")+" with "+M("\\mathbf n="+vec(n))+". Equal readings mean their difference has scalar product zero with the probe, which reduces to "+eq(general)+".")
+    P("Find all the possible vectors "+M("\\mathbf w")+", and justify that there are no others.",5,pick(r,[O("exact",pair(w0,w1),"Compare your reasoning to the exact solution."),O("half",pair(m,w1),"The first vector gives the correct scalar products but does not have the required magnitude."),O("shift",pair(plus(m,scale(n,-k-1)),plus(m,scale(n,k+1))),"These give the correct scalar products but their magnitudes are too large."),O("component",pair(plus(m,[-k,0,0]),plus(m,[k,0,0])),"These changes do not preserve both scalar products.")],"exact"),explanation,normProof,"The two distinct solutions are "+pair(w0,w1)+"."),
+    P("The value of "+M("\\mathbf w\\cdot\\mathbf d")+" is also measured, for one more vector "+M("\\mathbf d")+". The first choice is "+M("\\mathbf d="+vec(dirs[0]))+" and the second choice is "+M("\\mathbf d="+vec(dirs[1]))+". Find the set of possible values of "+M("\\mathbf w\\cdot\\mathbf d")+" for each choice, in that order. Which choice distinguishes between the possible vectors "+M("\\mathbf w")+"?",3,pick(r,[O("yes",both(blindSet,usefulSet)+"; the "+useful+" distinguishes.","Only this choice gives two different values."),O("swap",both(usefulSet,blindSet)+"; the "+blind+" distinguishes.","Check which choice is perpendicular to the difference of the two vectors."),O("centre",both(blindSet,set(ctr,ctr))+"; neither distinguishes.","The midpoint is not one of the two possible vectors."),O("error",both(blindSet,set(ctr-2*gap,ctr+2*gap))+"; the "+useful+" distinguishes.","The difference between the two values is twice the distance from their mean to either value.")],"yes"),"Calculate the scalar product with both possible vectors. The "+blind+" choice gives "+blindSet+" and the "+useful+" choice gives "+usefulSet+". Only the "+useful+" choice gives different values for the two vectors."),
+    P("The vector "+M("\\mathbf d")+" that distinguishes between the possible vectors is used. The measured value of "+M("\\mathbf w\\cdot\\mathbf d")+" may differ from the true value by at most "+M("e")+", where "+M("e\\ge0")+". For which values of "+M("e")+" does the measurement always identify the correct vector?",2,pick(r,edgeChoice,"strict"),"The intervals of possible measured values must not meet, so "+M("2e<"+(2*gap))+" and hence "+range+"."),
+    P("Now let "+M("e")+" be the smallest value for which the measurement may not identify the correct vector. Find the measured value that is then possible for both vectors.",1,A.int(ctr),"For this value of "+M("e")+", the two intervals meet at the mean of the two true values, "+M(ctr)+"."),
+    P("Let "+M("\\mathbf d=(p,q,r)")+". Under which condition does the exact value of "+M("\\mathbf w\\cdot\\mathbf d")+" not distinguish between the possible vectors?",3,pick(r,[O("exact",eq(general),"The vector d must be perpendicular to the difference of the possible vectors."),O("middle",eq(wrong1),"Check the sign of the coefficient of q."),O("last",eq(wrong2),"Check the sign of the coefficient of r."),O("never","There is no such condition: every nonzero "+M("\\mathbf d")+" distinguishes between them.","A nonzero vector perpendicular to the difference gives equal values.")],"exact"),"The difference of the two possible vectors is "+M(2*k+"\\mathbf n")+" with "+M("\\mathbf n="+vec(n))+". The values are equal when the scalar product of this difference with "+M("\\mathbf d")+" is zero, which gives "+eq(general)+".")
   ]};
  }
 });
@@ -6898,7 +6898,7 @@ QB_PRACTICE_PARTS.push([198, function () { // skill-gaps-aa-hl.js
       return { params: { a, b, c }, stem: `Consider the inequality $${a}^{n} > ${rhs}$, for $n \\in \\mathbb{Z}^{+}$.`,
         parts: [
           P("Find the smallest positive integer $N$ for which the inequality is true.", 2, ans.int(N), "Compare the two sides for successive values of $n$.", `At $n = ${N - 1}$: $${num(a ** (N - 1))}$ and $${num(b * (N - 1) + c)}$, so it is false. At $n = ${N}$: $${num(a ** N)}$ and $${num(b * N + c)}$, so it is true.`),
-          P(`Prove by induction that the inequality is true for all integers $n \\ge N$, for the value of $N$ found in the previous part.`, 5, ans.self(`Base case $n = ${N}$. Assume $${a}^{k} > ${lin(b, c, "k")}$ for some $k \\ge ${N}$. Then $${a}^{k+1} > ${a}(${lin(b, c, "k")})$, and this is greater than $${lin(b, b + c, "k")}$. State the conclusion.`),
+          P(`Prove by induction that the inequality is true for all integers $n \\ge N$, where $N$ is the value found in part (a).`, 5, ans.self(`Base case $n = ${N}$. Assume $${a}^{k} > ${lin(b, c, "k")}$ for some $k \\ge ${N}$. Then $${a}^{k+1} > ${a}(${lin(b, c, "k")})$, and this is greater than $${lin(b, b + c, "k")}$. State the conclusion.`),
             `The case $n = ${N}$ was checked above.`, `Assume $${a}^{k} > ${lin(b, c, "k")}$ for some $k \\ge ${N}$. Multiply by $${a}$: $${a}^{k+1} > ${lin(a * b, a * c, "k")}$.`, `$${lin(a * b, a * c, "k")} - \\left(${lin(b, b + c, "k")}\\right) = ${lin((a - 1) * b, a * c - b - c, "k")}$, which is positive for $k \\ge ${N}$.`, `So $${a}^{k+1} > ${b}(k + 1) + ${c}$: the result for $n = k$ gives the result for $n = k + 1$.`, `Since it is true for $n = ${N}$, it is true for all integers $n \\ge ${N}$.`),
         ] };
     } });

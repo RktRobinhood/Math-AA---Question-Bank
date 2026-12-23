@@ -13,7 +13,7 @@ function verify(q,test){
   if(q.level===3){
     const {z0,z1}=q.params,rounded=z=>Number(cdf(z).toFixed(3));
     test.require(z0!==z1 && [z0,z1].every(z=>[.5,1].includes(Math.abs(z))),"distinct reference scores supported by the supplied values");
-    test.require((z1<z0)===q.parts[2].prompt.includes("stricter"),"requested timer direction matches the qualifying chance");
+    test.require((z1<z0)===q.parts[2].prompt.includes("is made shorter"),"requested timer direction matches the qualifying chance");
     const solve=(p)=>test.bisect(z=>cdf(z)-p,-2,2);
     return {a:z0,b:rounded(z0),c:ma+sa*solve(cdf(z1))};
   }

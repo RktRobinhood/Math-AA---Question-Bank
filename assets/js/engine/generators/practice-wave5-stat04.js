@@ -19,36 +19,36 @@
       const k=rng.int(1,4);
       const cap=Math.round(100*(mode==="reverse-gap"?(half(k)+half(k+1))/2:mode==="too-narrow"?half(0)*.8:(half(0)+half(d))/2))/100;
       const limit="$"+cap.toFixed(2)+"$";
-      const table={head:["Summary","Batch A","Batch B"],rows:[
-        ["Number of readings",F(n),F(n)],["Mean (s)",F(M-d),F(M+d)],["Sample SD (s)",F(a),F(b)]
+      const table={head:["Statistic","Batch A","Batch B"],rows:[
+        ["Number of times",F(n),F(n)],["Mean (seconds)",F(M-d),F(M+d)],["$s_{n-1}$ (seconds)",F(a),F(b)]
       ]};
-      const identity="Each batch contributes its sum of squared deviations from its own mean plus its size times the square of the shift to the overall mean. The combined sum of squares is $"+W+"+"+(2*n)+"d^2$ for a shift of $d$ on each side.";
+      const identity="Add $(n-1)s_{n-1}^2+n(\\bar{x}-m)^2$ for the two batches. If each batch mean is $d$ from $m$, the sum of the squared differences is $"+W+"+"+(2*n)+"d^2$.";
       let final;
       if(mode==="reverse-gap"){
-        final=P("For a sensitivity check, keep both sample sizes and standard deviations fixed. Replace the means with $"+M+"-j$ and $"+M+"+j$, for a nonnegative integer $j$. Find the largest $j$ for which the new interval's half-width is at most "+limit+" seconds.",4,ans.int(k),
-          "Using the same method, the contribution from differences between the batch means is $"+(2*n)+"j^2$. The half-width increases with $j$.",
+        final=P("Now suppose the means of batches A and B are $"+M+"-j$ and $"+M+"+j$, where $j$ is an integer and $j\\ge0$. The values of $n$ and $s_{n-1}$ do not change. Find the largest value of $j$ for which the half-width of the $95\\%$ confidence interval is at most "+limit+" seconds.",4,ans.int(k),
+          "The sum of the squared differences is now $"+W+"+"+(2*n)+"j^2$, so the half-width increases with $j$.",
           "At "+F(k)+" it is "+S(half(k))+" seconds, within the limit. At "+F(k+1)+" it is "+S(half(k+1))+" seconds, above the limit.");
       }else if(mode==="too-narrow"){
-        final=P("For a sensitivity check, keep both sample sizes and standard deviations fixed. Replace the means with $"+M+"-j$ and $"+M+"+j$, for any nonnegative integer $j$. Can any $j$ give a half-width of at most "+limit+" seconds?",4,
-          pick(rng,"no",[O("no","No. Even setting the two means equal gives an interval that is too wide."),O("zero","Yes. Equal batch means make the half-width zero."),O("all","Yes. The overall mean stays fixed, so the half-width never changes.")]),
-          "The half-width is smallest when the batch means are equal. Even then it is "+S(half(0))+" seconds, above the requested limit.");
+        final=P("Now suppose the means of batches A and B are $"+M+"-j$ and $"+M+"+j$, where $j$ is an integer and $j\\ge0$. The values of $n$ and $s_{n-1}$ do not change. Is there a value of $j$ for which the half-width of the $95\\%$ confidence interval is at most "+limit+" seconds?",4,
+          pick(rng,"no",[O("no","No. The interval is too wide even when the two means are equal."),O("zero","Yes. The half-width is zero when the two means are equal."),O("all","Yes. The mean of the combined sample does not change, so the half-width does not change.")]),
+          "The half-width is smallest when the batch means are equal. Even then it is "+S(half(0))+" seconds, which is greater than "+limit+" seconds.");
       }else{
-        final=P("The report requires a half-width of at most "+limit+" seconds. Which data set appears to meet that requirement?",4,
-          pick(rng,"shifted",[O("shifted","Only the data after shifting the batches."),O("original","Only the original data."),O("both","Both data sets."),O("neither","Neither data set.")]),
-          "The shifted interval has half-width "+S(half(0))+" seconds; the original has half-width "+S(half(d))+" seconds. Only the shifted result meets the cutoff.",
-          "Shifting the observations is not a valid way of improving the precision of the original report.");
+        final=P("For which data is the half-width of the $95\\%$ confidence interval at most "+limit+" seconds?",4,
+          pick(rng,"shifted",[O("shifted","Only the changed data."),O("original","Only the original data."),O("both","Both the original data and the changed data."),O("neither","Neither the original data nor the changed data.")]),
+          "The half-width is "+S(half(0))+" seconds for the changed data and "+S(half(d))+" seconds for the original data. Only the first is at most "+limit+" seconds.",
+          "Changing the data is not a valid way to obtain a narrower interval.");
       }
       return {params:{n,M,d,a,b,tcrit,mode,cap},table,
-        stem:"A lab takes two independent batches of measurements of processing time. For this question, assume all the original observations are independent and come from one normal population with unknown variance. The sample standard deviations in the table use the sample-size-minus-one denominator. The lab combines the batches to compute a single "+F(95)+" percent one-sample $t$ confidence interval. Use critical value $"+tcrit.toFixed(3)+"$ and keep unrounded intermediate values. To combine two batches, add for each batch $(n-1)s^2+n(\\bar{x}-m)^2$, where $n$, $s$ and $\\bar{x}$ are its size, sample standard deviation and mean, and $m$ is the overall mean. The total is the sum of squared deviations of all the readings from $m$. Give noninteger numerical answers to three significant figures.",
+        stem:"A laboratory measures processing times in two batches, A and B. The table shows the number of times in each batch, their mean and $s_{n-1}$, the square root of the unbiased estimate of the variance. Assume that all the times are independent and come from one normal population with unknown variance. The two batches are combined into one sample, and a $95\\%$ confidence interval for the population mean is found using the $t$-distribution. The critical value of $t$ is $"+tcrit.toFixed(3)+"$. Let $m$ be the mean of the combined sample. The sum of the squared differences of all the times from $m$ is found by adding $(n-1)s_{n-1}^2+n(\\bar{x}-m)^2$ for the two batches, where $n$ and $\\bar{x}$ are the number of times and the mean for each batch. The half-width of a confidence interval is half the difference between its upper and lower limits. Give answers that are not integers to three significant figures.",
         parts:[
-          P("Find the mean of the combined observations in seconds.",2,ans.int(M),
+          P("Find the mean of the combined sample, in seconds.",2,ans.int(M),
             "The batches have the same size, so the combined mean is the average of their means."),
-          P("Find the sample variance of all the original observations about their combined mean.",3,ans.sf(variance(d),3),
-            identity,"Here $d="+d+"$. Divide the combined sum of squares by "+F(2*n-1)+" to estimate the variance."),
-          P("Find the half-width of the confidence interval for the original observations, in seconds.",2,ans.sf(half(d),3),
-            "Take the square root of the combined variance, divide by the square root of the total sample size, and multiply by the critical value."),
-          P("A colleague shifts all readings in each batch by a constant so that both batch means equal the original combined mean. Using the same interval method on those altered observations, find the half-width in seconds.",2,ans.sf(half(0),3),
-            "Shifting does not change the spread within either batch, but it removes the contribution from the difference between their means. Use the same sample size and a combined sum of squares of "+F(W)+"."),
+          P("Find the unbiased estimate of the population variance from the combined sample, in seconds squared.",3,ans.sf(variance(d),3),
+            identity,"Here $d="+d+"$. Divide this sum by "+F(2*n-1)+", one less than the total sample size."),
+          P("Find the half-width of the $95\\%$ confidence interval, in seconds.",2,ans.sf(half(d),3),
+            "Take the square root of the variance from part (b), divide by the square root of the total sample size, and multiply by the critical value."),
+          P("A student changes the data. The student adds a constant to every time in batch A and subtracts the same constant from every time in batch B, so that both batches have mean $m$. Find the half-width of the $95\\%$ confidence interval for the changed data, in seconds.",2,ans.sf(half(0),3),
+            "This does not change $s_{n-1}$ for either batch, but both terms $n(\\bar{x}-m)^2$ are now zero. Use the same sample size, with a sum of squared differences of "+F(W)+"."),
           final
         ]};
     }

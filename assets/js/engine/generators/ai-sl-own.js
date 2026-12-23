@@ -83,37 +83,37 @@
         impossible: "Impossible",
       };
       const cases = [
-        { t: least, key: "guaranteed", why: [`The smallest possible area is exactly ${area(least)}, so no valid measurements can give a smaller area.`] },
+        { t: least, key: "guaranteed", why: [`The smallest possible area is exactly ${area(least)}, so the area cannot be smaller than this.`] },
         { t: interior, key: "possible", why: [`The exact lengths $${l}$ and $${w}$ give ${area(interior)}, so the claim can hold. The least area ${area(least)} is smaller, so the claim is not guaranteed.`] },
-        { t: upper, key: "impossible", why: [`The area is strictly less than ${area(upper)}. The upper length and width endpoints are excluded; their product is an upper bound, not an attainable area.`] },
+        { t: upper, key: "impossible", why: [`The area is strictly less than ${area(upper)}. The length and width cannot reach their upper bounds, so the area cannot reach this value.`] },
       ];
       const statements = rng.shuffle(cases);
       const verify = (test) => ans.choice(rng, {text:classes[test.key],value:test.key}, Object.entries(classes).filter(([v])=>v!==test.key).map(([v,text])=>({
-        text,value:v,why:"A guaranteed claim holds for every admissible area. A merely possible claim holds for some and fails for others. Check which bounds can be reached."
+        text,value:v,why:"A guaranteed claim is true for every possible area. A claim that is possible but not guaranteed is true for some of these areas and false for others. Compare the claim with the least area and the upper bound."
       })),3);
       const low = [l - 0.5, w - 0.5], mid = [l,w], tooHigh = [l + 0.5, w + 0.5], tooLow = [l - 1,w];
       const makePair = (pair, why) => ({text:`$${num(pair[0])}\\text{ m}$ and $${num(pair[1])}\\text{ m}$`,value:pair,why});
-      const inadmissibleHigh = "A length at an upper endpoint would round up to the next whole metre.";
-      const inadmissibleLow = "This length is below the lower endpoint, so it would not give the stated rounded reading.";
+      const inadmissibleHigh = "One of these lengths would round up to the next whole metre.";
+      const inadmissibleLow = "One of these lengths is too small to round to the reported value.";
       return {
         params: { l, w, claims: statements.map(test=>test.t) },
-        stem: `The length and width of a rectangular panel are reported as $${l}\\text{ m}$ and $${w}\\text{ m}$, respectively, after rounding each to the nearest metre. Half metres round up.`,
+        stem: `The length and width of a rectangular panel are given as $${l}\\text{ m}$ and $${w}\\text{ m}$, each rounded to the nearest metre. Lengths that end in exactly half a metre are rounded up.`,
         parts: [
           P("Find the least possible area of the panel, in square metres.",1,ans.dec(least),[
-            `The smallest exact lengths are $${num(low[0])}$ and $${num(low[1])}$ metres; both values would round up to the stated readings.`,
+            `The smallest exact lengths are $${num(low[0])}$ and $${num(low[1])}$ metres. Both of these round up to the given values.`,
             `Their product is $${num(low[0])}\\times ${num(low[1])}=${num(least)}$.`
           ]),
           P("Find the upper bound of the area, in square metres.",1,ans.dec(upper),[
             `The exact lengths are strictly less than $${num(tooHigh[0])}$ and $${num(tooHigh[1])}$ metres.`,
-            `Since the lengths are positive, the product approaches but cannot reach $${num(tooHigh[0])}\\times ${num(tooHigh[1])}=${num(upper)}$.`
+            `Since the lengths are positive, the product can be close to but cannot reach $${num(tooHigh[0])}\\times ${num(tooHigh[1])}=${num(upper)}$.`
           ]),
-          ...statements.map((test) => P(`Classify this claim: the panel's area is at least ${area(test.t)}.`,1,verify(test),test.why)),
-          P(`Which exact length and width could give an area of at least ${area(interior)} and still produce the stated rounded readings?`,1,
-            ans.choice(rng,makePair(mid),[makePair(low,"These lengths round correctly but their product is smaller than the claimed threshold."),makePair(tooHigh,inadmissibleHigh),makePair(tooLow,inadmissibleLow)],4),[
-              `The exact lengths $${l}$ and $${w}$ metres round to themselves and give ${area(interior)}, satisfying the claim at equality.`
+          ...statements.map((test) => P(`A claim is made that the area of the panel is at least ${area(test.t)}. Which word or words describe this claim?`,1,verify(test),test.why)),
+          P(`Which exact length and width give an area of at least ${area(interior)} and still round to the given values?`,1,
+            ans.choice(rng,makePair(mid),[makePair(low,"These lengths round correctly, but the area is smaller than the area in the question."),makePair(tooHigh,inadmissibleHigh),makePair(tooLow,inadmissibleLow)],4),[
+              `The exact lengths $${l}$ and $${w}$ metres round to themselves and give an area of exactly ${area(interior)}.`
             ]),
-          P(`Which exact length and width give a counterexample to the claim that the area is at least ${area(interior)}?`,1,
-            ans.choice(rng,makePair(low),[makePair(mid,"These lengths satisfy the area claim; a counterexample must make it false."),makePair(tooHigh,inadmissibleHigh),makePair(tooLow,inadmissibleLow)],4),[
+          P(`Which exact length and width round to the given values and show that the area is not always at least ${area(interior)}?`,1,
+            ans.choice(rng,makePair(low),[makePair(mid,"The area for these lengths is at least the area in the question."),makePair(tooHigh,inadmissibleHigh),makePair(tooLow,inadmissibleLow)],4),[
               `The exact lengths $${num(low[0])}$ and $${num(low[1])}$ metres both round correctly but their product, ${area(least)}, is less than ${area(interior)}.`
             ]),
         ],
@@ -446,7 +446,7 @@
   }
   reg({ type: "fn-ai-sinusoidal-model", unknown: "compare-threshold-time-across-observation-windows", representation: "graph", format: "value",
     levels: [4], syllabus: ["2.5","2.6"], skills: ["AI-SL2.5.sinusoidal-model","AI-SL2.6.limitations"],
-    title: "Compare how long two sinusoidal readings meet a threshold as the window changes",
+    title: "Compare how long two sinusoidal models are above a given value",
     build({ rng }) {
       const {slow,fast,early,late} = rng.pick(windowReversals), h1 = rng.pick(early), h2 = rng.pick(late);
       const H = rng.int(9,16), amps = [rng.pick([2,4,6]),rng.pick([2,4,6])];
@@ -457,17 +457,17 @@
       const models = names.map((lab,i) => `${lab}(t)=${baselines[i]}+${amps[i]}\\cos((${degree(periods[i])}t)^\\circ)`);
       const periodLess = periods[0] > periods[1], winner = periodLess ? "a-b" : "b-a";
       const compares = {
-        "a-b": "A spends longer meeting the threshold in the shorter window, but B spends longer in the longer observation period.",
-        "b-a": "B spends longer meeting the threshold in the shorter window, but A spends longer in the longer observation period.",
-        equal: "They spend the same amount of time meeting the threshold in both windows.",
-        same: "Whichever setting has the longer duration in the shorter window must also have the longer duration in the longer observation period.",
+        "a-b": `The time is longer for A from $t=0$ to $t=${t(h1)}$, but longer for B from $t=0$ to $t=${t(h2)}$.`,
+        "b-a": `The time is longer for B from $t=0$ to $t=${t(h1)}$, but longer for A from $t=0$ to $t=${t(h2)}$.`,
+        equal: "In each time interval, the times for A and B are equal.",
+        same: "The same setting has the longer time in both time intervals.",
       };
       const duration = (i,h) => {
         const d = aboveDuration(periods[i],h);
         const ranges = waveIntervals(periods[i],h).map(([lo,hi])=>`$${t(lo)}\\le t\\le ${t(hi)}$`);
-        return P(`From $t=0$ to $t=${t(h)}$, for how many seconds does setting $\\mathrm{${names[i]}}$ meet the threshold?`,1,ans.frac(d,waveUnit),[
-          `Compare the curve with the horizontal line $y=${H}$, in degree mode if you use the GDC. Keep only the crossings and the portions on or above the line inside this observation period.`,
-          `Inside this window, use ${fmt.list(ranges)}. The combined duration is $${t(d)}$ seconds.`,
+        return P(`From $t=0$ to $t=${t(h)}$, find the total time, in seconds, for which the reading for setting $\\mathrm{${names[i]}}$ is at least $${H}$.`,1,ans.frac(d,waveUnit),[
+          `Find where the curve crosses the line $y=${H}$. Use degree mode on the GDC. Then find when the curve is on or above the line in this time interval.`,
+          `The reading is at least $${H}$ for ${fmt.list(ranges)}. The total time is $${t(d)}$ seconds.`,
         ]);
       };
       const lo = Math.min(...baselines.map((d,i)=>d-amps[i]))-1, hi = Math.max(...baselines.map((d,i)=>d+amps[i]))+1;
@@ -476,19 +476,19 @@
         graph: { x:[0,Math.max(...periods)/waveUnit],y:[lo,hi],xStep:Math.max(...periods)>60?2:1,yStep:2,xLabel:"t",yLabel:"y",
           functions: periods.map((p,i)=>({fn:{type:"trig",name:"cos",a:amps[i],b:2*Math.PI*waveUnit/p,d:baselines[i]},dashed:i===1})),
           asymptotes: [{y:H}],
-          alt:"Two periodic sensor readings with a horizontal threshold. Setting A is the solid curve and setting B is the dashed curve. Their equations and the threshold are in the question." },
-        stem: `Two settings for a sensor have readings $${models[0]}$ and $${models[1]}$, with $t$ in seconds and angles in degrees. A reading meets the threshold when it is at least $${H}$. The solid curve is setting $\\mathrm A$, the dashed curve is setting $\\mathrm B$, and the horizontal line is the threshold.`,
+          alt:"Two periodic curves and a horizontal line. Setting A is the solid curve and setting B is the dashed curve. Their equations are in the question." },
+        stem: `A sensor has two settings, $\\mathrm A$ and $\\mathrm B$. After $t$ seconds, the reading is $${models[0]}$ for setting $\\mathrm A$ and $${models[1]}$ for setting $\\mathrm B$. The solid curve shows setting $\\mathrm A$, the dashed curve shows setting $\\mathrm B$, and the horizontal line is $y=${H}$.`,
         parts: [
-          P("What fraction of its own complete cycle does either setting spend at or above the threshold?",1,ans.frac(1,3),[
-            "For either reading, the inequality reduces to a cosine value of at least $0.5$.",
-            "A complete cycle is $360^\\circ$. The accepted angles extend $60^\\circ$ on either side of a maximum, a total of $120^\\circ$.",
-            "The fraction is $\\dfrac{120}{360}=\\dfrac{1}{3}$ for each setting. A different period changes the number of seconds in a full cycle, not this fraction."
+          P(`In one complete period, the reading is at least $${H}$ for the same fraction of the period for both settings. Find this fraction.`,1,ans.frac(1,3),[
+            "For both settings, the reading is high enough when the value of the cosine is at least $0.5$.",
+            "One period is $360^\\circ$. The cosine is at least $0.5$ for $60^\\circ$ on each side of a maximum, a total of $120^\\circ$.",
+            "The fraction is $\\dfrac{120}{360}=\\dfrac{1}{3}$ for each setting. It does not depend on the period."
           ]),
           duration(0,h1),duration(1,h1),duration(0,h2),duration(1,h2),
-          P("What do the two observation windows show?",2,ans.choice(rng,{text:compares[winner],value:winner},
-            Object.keys(compares).filter(k=>k!==winner).map(k=>({text:compares[k],value:k,why:"Compare the time spent inside each actual observation observation period. The same full-cycle fraction does not fix a truncated observation period."})),4),[
+          P("Which statement about the times in parts (b) to (e) is correct?",2,ans.choice(rng,{text:compares[winner],value:winner},
+            Object.keys(compares).filter(k=>k!==winner).map(k=>({text:compares[k],value:k,why:"Compare the answers for A and B in each time interval."})),4),[
             compares[winner],
-            "A window can end partway through a cycle, so it may capture different parts of the two waves. Equal fractions for complete cycles do not guarantee equal fractions or the same ranking in a shared observation period.",
+            "A time interval can end part of the way through a period. So the times can be different, even though the fraction of a complete period is the same for both settings.",
           ]),
         ],
       };
@@ -498,7 +498,7 @@
   // R17-B: intersect each sensor's acceptable set, not the graphs of the readings.
   reg({ type:"fn-ai-sinusoidal-model", unknown:"overlap-of-two-sensor-threshold-intervals", representation:"graph", format:"value", levels:[4], niceOk:true,
     syllabus:["2.6","2.5"], skills:["AI-SL2.6.test-model","AI-SL2.5.sinusoidal-model"],
-    title:"Find when two sinusoidal readings both reach a threshold",
+    title:"Find when two sinusoidal models are both above a given value",
     build({rng}) {
       const period=rng.pick([6,9,12,15,18,24]), H=rng.int(9,16), unit=12;
       const sinLevel=rng.pick([-1,1]), cosLevel=rng.pick([-1,0,1]);
@@ -521,15 +521,15 @@
       };
       const part=i=>{
         const m=models[i], other=models[1-i], name="AB"[i];
-        return P(`For which times does sensor $\\mathrm ${name}$ meet the threshold?`,2,ans.choice(rng,{
+        return P(`For which values of $t$ is the reading of sensor $\\mathrm ${name}$ at least $${H}$?`,2,ans.choice(rng,{
           text:accepted(m.ranges),value:m.ranges,
         },[
-          {text:accepted(other.ranges),value:"other",why:"Read only this sensor's curve against the threshold line."},
-          {text:`$0\\le t\\le ${period}$`,value:"whole",why:"Part of this sensor's curve is below the horizontal threshold line."},
-          {text:uncovered(m),value:"below",why:"These are the times when the curve is below the threshold, not at or above it."},
+          {text:accepted(other.ranges),value:"other",why:"These are the values of $t$ for the other sensor."},
+          {text:`$0\\le t\\le ${period}$`,value:"whole",why:"Part of the curve for this sensor is below the horizontal line."},
+          {text:uncovered(m),value:"below",why:"The curve is below the horizontal line for these values of $t$."},
         ],4),[
-          `Find where sensor $\\mathrm ${name}$ meets the horizontal threshold $y=${H}$, in degree mode if you use the GDC.`,
-          `Within the given time interval, keep the parts of its curve at or above the line: ${accepted(m.ranges)}.`,
+          `Find where the curve for sensor $\\mathrm ${name}$ crosses the line $y=${H}$. Use degree mode on the GDC.`,
+          `The curve is on or above the line for ${accepted(m.ranges)}.`,
         ]);
       };
       return{
@@ -537,23 +537,23 @@
         graph:{x:[0,period],y:[Math.min(...models.map(m=>m.base-m.amp))-1,Math.max(...models.map(m=>m.base+m.amp))+1],
           xStep:period>15?2:1,yStep:2,xLabel:"t",yLabel:"y",
           functions:models.map((m,i)=>({fn:{type:"trig",name:m.kind,a:m.amp,b:2*Math.PI/period,d:m.base},dashed:i===1})),
-          asymptotes:[{y:H}],alt:"Two sensor curves over one full cycle with a horizontal threshold. Sensor A is solid and sensor B is dashed."},
-        stem:`Two sensors report $A(t)=${models[0].base}+${models[0].amp}\\${models[0].kind}((${360/period}t)^\\circ)$ and $B(t)=${models[1].base}+${models[1].amp}\\${models[1].kind}((${360/period}t)^\\circ)$, with $t$ in seconds. Observe them for $0\\le t\\le ${period}$. The controller is active only when both readings are at least $${H}$. Sensor $\\mathrm A$ is solid, sensor $\\mathrm B$ is dashed, and the horizontal line marks the threshold.`,
+          asymptotes:[{y:H}],alt:"Two curves over one full period and a horizontal line. Sensor A is solid and sensor B is dashed."},
+        stem:`The readings of two sensors after $t$ seconds are $A(t)=${models[0].base}+${models[0].amp}\\${models[0].kind}((${360/period}t)^\\circ)$ and $B(t)=${models[1].base}+${models[1].amp}\\${models[1].kind}((${360/period}t)^\\circ)$, for $0\\le t\\le ${period}$. A machine is on only when both readings are at least $${H}$. The solid curve shows sensor $\\mathrm A$, the dashed curve shows sensor $\\mathrm B$, and the horizontal line is $y=${H}$.`,
         parts:[
           part(0),part(1),
-          P("Find the total time, in seconds, for which the controller is active.",2,ans.frac(total,unit),[
-            `Use the intersection, not the union, of the two sets of acceptable times. The common interval${joint.length===1?" is":"s are"} ${accepted(joint)}.`,
-            `Adding the lengths of those intervals gives $${frac(total,unit)}$ seconds.`,
+          P("Find the total time, in seconds, for which the machine is on.",2,ans.frac(total,unit),[
+            `Both readings must be high enough at the same time. This is true for ${accepted(joint)}.`,
+            `The total time is $${frac(total,unit)}$ seconds.`,
           ]),
-          P("What determines where the controller changes between active and inactive?",1,ans.choice(rng,{
-            text:"An individual reading crosses the horizontal threshold while the other reading is high enough.",value:"threshold",
+          P("At what times can the machine change from on to off, or from off to on?",1,ans.choice(rng,{
+            text:`When one reading crosses $${H}$ while the other reading is at least $${H}$.`,value:"threshold",
           },[
-            {text:"The two sensors give equal readings, no matter what the common reading is.",value:"equal",why:"Two readings can agree while both are above the threshold, or while both are below it."},
-            {text:"Either reading crosses the threshold, even if the other is below it.",value:"either",why:"Both conditions must be true. One acceptable sensor cannot turn the controller on by itself."},
-            {text:"Only the first moment when either reading reaches its maximum.",value:"peak",why:"Above-threshold intervals are bounded by comparisons with the threshold, not by a maximum."},
+            {text:"Whenever the two readings are equal.",value:"equal",why:"The two readings can be equal when both are too low, or when both are already high enough."},
+            {text:`When one reading crosses $${H}$, even if the other reading is less than $${H}$.`,value:"either",why:"Both readings must be high enough for the machine to be on."},
+            {text:"Only when one of the readings first reaches its maximum.",value:"peak",why:"A reading can be high enough before and after its maximum."},
           ],4),[
-            "The controller uses two comparisons with a fixed threshold. A crossing of the sensor curves only says that their readings agree.",
-            "A change can occur inside the observation interval when one sensor crosses the threshold and the other meets it.",
+            `The machine is on when both curves are on or above the line $y=${H}$. The point where the curves cross each other shows only that the readings are equal.`,
+            "The machine changes when one curve crosses the line and the other curve is already on or above it.",
           ]),
         ],
       };
@@ -1117,7 +1117,7 @@
   reg({ type: "w3-functions-geometry-voronoi-added-edge", unknown: "trim-old-edge-after-site-insertion", representation: "graph", format: "value",
     levels: [4], niceOk: true, // Keep exact, attainable tie coordinates for geometric interpretation.
     syllabus: ["3.6"], skills: ["AI-SL3.6.draw-or-update","AI-SL3.6.vertex"],
-    title: "Trim an old Voronoi boundary when a new site opens",
+    title: "Change a Voronoi boundary when a new site opens",
     build({ rng }) {
       const {m,n,a,b}=rng.pick(clippedEdgeCases);
       const A=[0,0], B=[2*m,0], C=[0,2*n], D=[a,b], numer=a*a+b*b-2*a*m, end=frac(numer,2*b);
@@ -1134,32 +1134,32 @@
           {type:"line",from:[m,0],to:[m,n],dashed:true},
           ...[A,B,C,D].map((at,i)=>({type:"point",at,label:"ABCD"[i]})),
         ],alt:"Map of sites A, B and C, and the new site D. The vertical dashed segment shows only the original boundary between A and B." },
-        stem:`The map is restricted to the first quadrant, including its axes. Sites $\\mathrm A${point(...A)}$, $\\mathrm B${point(...B)}$ and $\\mathrm C${point(...C)}$ originally serve whichever locations are nearest to them. The dashed segment is the old Voronoi boundary between $\\mathrm A$ and $\\mathrm B$. A fourth site opens at $\\mathrm D${point(...D)}$.`,
+        stem:`The map shows the region $x\\ge0$, $y\\ge0$. There are three sites, $\\mathrm A${point(...A)}$, $\\mathrm B${point(...B)}$ and $\\mathrm C${point(...C)}$. The dashed line segment is the boundary between the Voronoi cells of $\\mathrm A$ and $\\mathrm B$. A fourth site then opens at $\\mathrm D${point(...D)}$.`,
         parts:[
-          P("Give the constant $x$-coordinate of the old boundary between $\\mathrm A$ and $\\mathrm B$.",1,ans.int(m),[
-            `The perpendicular bisector of $\\mathrm{AB}$ is $x=${m}$, halfway between their $x$-coordinates. On this line, site $\\mathrm C$ is at least as far away as the other two only when $y\\le ${n}$, so the old segment has $0\\le y\\le ${n}$.`,
+          P("The boundary between the cells of $\\mathrm A$ and $\\mathrm B$ is part of a vertical line. Write down the $x$-coordinate of the points on this line.",1,ans.int(m),[
+            `The perpendicular bisector of $\\mathrm{AB}$ is $x=${m}$, halfway between their $x$-coordinates. On this line, site $\\mathrm C$ is at least as far away as the other two only when $y\\le ${n}$, so the dashed segment has $0\\le y\\le ${n}$.`,
           ]),
-          P("On the old boundary, find the exact $y$-coordinate where $\\mathrm A$, $\\mathrm B$ and $\\mathrm D$ are tied for nearest.",2,ans.frac(numer,2*b),[
+          P("One point on the dashed line segment is the same distance from $\\mathrm A$, $\\mathrm B$ and $\\mathrm D$. Find the exact $y$-coordinate of this point.",2,ans.frac(numer,2*b),[
             `Along $x=${m}$, the squared distance to $\\mathrm A$ is $${br(m)}^2+y^2$, and the squared distance to $\\mathrm D$ is $${br(m-a)}^2+(y-${b})^2$.`,
             `Subtracting gives $d_{\\mathrm D}^{2}-d_{\\mathrm A}^{2}=${numer}-${2*b}y$. This is zero at $y=${end}$.`,
             `At $${point(m,y)}$, all three sites are equally near, while $\\mathrm C$ is farther away. This is the new Voronoi vertex.`,
           ]),
-          P(`Which part of the old line $x=${m}$ still forms the boundary between the cells of $\\mathrm A$ and $\\mathrm B$?`,2,
+          P(`After $\\mathrm D$ opens, which part of the line $x=${m}$ is the boundary between the cells of $\\mathrm A$ and $\\mathrm B$?`,2,
             ans.choice(rng,{text:labelOpts.lower,value:"lower"},Object.keys(labelOpts).filter(k=>k!=="lower").map(k=>({
-              text:labelOpts[k],value:k,why:"A and B remain equidistant on the line. Check which side of the new triple tie makes D nearer than both of them."
+              text:labelOpts[k],value:k,why:"All points on this line are the same distance from A and B. Check on which side of the point in part (b) site D is nearer than both of them."
             })),4),[
-              `For $0\\le y\\le ${end}$, the squared distance to $\\mathrm D$ is at least the squared distance to $\\mathrm A$. Site $\\mathrm C$ is no closer on this part of the old edge.`,
-              `So the surviving part is $0\\le y\\le ${end}$, ending at the triple tie.`,
+              `For $0\\le y\\le ${end}$, the squared distance to $\\mathrm D$ is at least the squared distance to $\\mathrm A$. Site $\\mathrm C$ is not closer on this part of the line.`,
+              `So the boundary is now $0\\le y\\le ${end}$, ending at the point in part (b).`,
             ]),
-          P("Why does the rest of the old segment no longer separate the two cells?",2,ans.choice(rng,{
-            text:"A and B stay equally far away, but the new site D is closer to those points.",value:"d-closer",
+          P("Why is the rest of the dashed line segment no longer a boundary between these two cells?",2,ans.choice(rng,{
+            text:"The points are still the same distance from A and B, but D is closer to them.",value:"d-closer",
           },[
-            {text:"A and B are no longer equally far away from points on the old segment.",value:"bisector-moves",why:"Adding a site does not affect distances to the original sites."},
-            {text:"The new site D is farther away, so the old segment automatically disappears.",value:"d-farther",why:"A farther new site cannot take over an old nearest-site boundary."},
-            {text:"A perpendicular bisector can never contain points in a Voronoi boundary.",value:"no-bisector",why:"An edge lies on the relevant bisector, but only where neither site is beaten by a closer site."},
+            {text:"The points are no longer the same distance from A and B.",value:"bisector-moves",why:"Adding a site does not affect distances to the original sites."},
+            {text:"D is farther from the points than A and B are.",value:"d-farther",why:"A site that is farther away would not change the boundary."},
+            {text:"A Voronoi boundary cannot be part of a perpendicular bisector.",value:"no-bisector",why:"Every Voronoi boundary is part of a perpendicular bisector."},
           ],4),[
-            `Above $y=${end}$ on the old segment, $d_{\\mathrm D}^{2}-d_{\\mathrm A}^{2}<0$, so $\\mathrm D$ is strictly closer than both $\\mathrm A$ and $\\mathrm B$.`,
-            "The perpendicular bisector is an equal-distance line. It is a Voronoi boundary only where those equal distances are the smallest.",
+            `Above $y=${end}$ on the dashed segment, $d_{\\mathrm D}^{2}-d_{\\mathrm A}^{2}<0$, so $\\mathrm D$ is strictly closer than both $\\mathrm A$ and $\\mathrm B$.`,
+            "All points on the perpendicular bisector are the same distance from A and B. It is a Voronoi boundary only where no other site is closer.",
           ]),
         ],
       };
@@ -1191,7 +1191,7 @@
   reg({ ...V36, unknown: "nearest-and-in-range-after-a-site-closes", representation: "words", format: "value",
     levels: [4], niceOk: true, // Exact distances preserve ties and support a precise range decision.
     skills: ["AI-SL3.6.nearest-site", "AI-SL3.6.interpret-model"],
-    title: "Reassign Voronoi points after a site closes, then check the service radius",
+    title: "Find the nearest sites after one site closes",
     build({ rng }) {
       const raw = rng.pick(closureMaps), scale = rng.int(1, 4), dx = rng.int(-6, 6), dy = rng.int(-6, 6);
       const transform = ([x, y]) => [dx + scale * x, dy + scale * y];
@@ -1215,23 +1215,23 @@
       const both = { text: name(tie[0]) + " and " + name(tie[1]) + ", equally near", value: tie.join(",") };
       return {
         params: { sites, points, radius },
-        stem: `Four service stations are at ${siteList(sites)}, where one coordinate unit is one kilometre. Each Voronoi cell assigns locations to their nearest station. Locations ${fmt.list(points.map((p, i) => pt("PQTU"[i], p)))} were all served by $\\mathrm{A}$. Station $\\mathrm{A}$ now closes. First work out the nearest open station for each location.`,
+        stem: `Four service stations are at ${siteList(sites)}, where one unit represents one kilometre. In the Voronoi diagram for these stations, the locations ${fmt.list(points.map((p, i) => pt("PQTU"[i], p)))} are all in the cell of $\\mathrm{A}$. Station $\\mathrm{A}$ then closes.`,
         parts: [
           reassign(0), reassign(1), reassign(2),
-          P("Which open station or stations are nearest to $\\mathrm{U}$, before applying the distance limit?", 2, ans.choice(rng, both, tie.concat(other).map(opt), 4), [
+          P("Which open station or stations are now nearest to $\\mathrm{U}$?", 2, ans.choice(rng, both, tie.concat(other).map(opt), 4), [
             `Compare the squared distances to all open stations. ${compare(points[3])}`,
-            `${name(tie[0])} and ${name(tie[1])} tie for the smallest distance. Equal, smallest distances put $\\mathrm{U}$ on their common Voronoi boundary.`,
+            `${name(tie[0])} and ${name(tie[1])} have the same smallest distance, so $\\mathrm{U}$ is on the boundary between their new Voronoi cells.`,
           ]),
-          P("Find the exact squared distance from $\\mathrm{U}$ to the nearest open station, in square kilometres.", 1, ans.dec(dU), [
+          P("Let $d$ km be the distance from $\\mathrm{U}$ to the nearest open station. Find the exact value of $d^{2}$.", 1, ans.dec(dU), [
             `Use ${name(tie[0])}: $${br(points[3][0] - sites[tie[0]][0])}^{2}+${br(points[3][1] - sites[tie[0]][1])}^{2}=${num(dU)}$.`,
           ]),
-          P(`Each open station can serve locations at most ${m(unit(radius, "km"))} from it. Can any of them serve $\\mathrm{U}$?`, 1, ans.choice(rng, { text: "No: neither nearest station is in range.", value: "none" }, [
-            { text: "Yes: both nearest stations are in range.", value: "both", why: "Compare the squared distance with the square of the maximum radius." },
-            { text: "Yes: exactly one of the tied stations is in range.", value: "one", why: "Equal distances must give the same result under a shared distance limit." },
-            { text: "Yes: the other open station is in range.", value: "other", why: "A station farther away cannot be in range when the nearest two are already out of range." },
+          P(`A station can serve only locations that are at most ${m(unit(radius, "km"))} from it. Can any open station serve $\\mathrm{U}$?`, 1, ans.choice(rng, { text: "No, because both nearest stations are too far away.", value: "none" }, [
+            { text: "Yes, both nearest stations can serve it.", value: "both", why: "Compare the squared distance with the square of the maximum distance." },
+            { text: "Yes, exactly one of the nearest stations can serve it.", value: "one", why: "The two nearest stations are the same distance from U." },
+            { text: "Yes, only the third open station can serve it.", value: "other", why: "The third station is farther away than the two nearest stations." },
           ], 4), [
-            `The squared radius is $${br(radius)}^2=${num(radius ** 2)}$. The nearest squared distance is $${num(dU)}$, which is greater.`,
-            "A station can be nearest without being close enough to serve the location.",
+            `The square of the maximum distance is $${br(radius)}^2=${num(radius ** 2)}$. The nearest squared distance is $${num(dU)}$, which is greater.`,
+            "So the nearest stations are too far away, and the third open station is even farther away.",
           ]),
         ],
       };
@@ -1291,10 +1291,10 @@
       do { const weak = rng.bool(0.25); d = weak ? (() => { const xs = distinctInts(rng, n, c.xs[0], c.xs[1]), ys = distinctInts(rng, n, c.ys[0], c.ys[1]); return { xs, ys }; })() : monotoneData(rng, n, rng.int(1, 2), Boolean(c.neg), c.xs, c.ys);
         rs = spearman(d.xs, d.ys); kind = assoc(rs); who = rng.int(0, n - 1); } while (!kind || Math.abs(rs) > 0.999 || Math.abs(rs) < 0.01);
       const rx = ranksOf(d.xs), ry = ranksOf(d.ys);
-      const texts = { "strong-positive": `There is a strong positive association: as the ${c.sx} increases, the ${c.sy} tends to increase.`, "strong-negative": `There is a strong negative association: as the ${c.sx} increases, the ${c.sy} tends to decrease.`,
+      const texts = { "strong-positive": `There is a strong positive association: as the ${c.sx} increases, the ${c.sy} ${c.sy === "daily takings" ? "tend" : "tends"} to increase.`, "strong-negative": `There is a strong negative association: as the ${c.sx} increases, the ${c.sy} ${c.sy === "daily takings" ? "tend" : "tends"} to decrease.`,
         weak: `There is little or no association between the ${c.sx} and the ${c.sy}.`, perfect: `Every increase in the ${c.sx} goes with an increase in the ${c.sy}.` };
       return { params: { xs: d.xs, ys: d.ys, who }, stem: `The table shows data for six ${c.who}. Each variable is ranked, with rank $1$ for the largest value.`, table: dataTable(c, d.xs, d.ys), parts: [
-        P(`Write down the rank of ${c.who.replace(/s$/, "")} $\\mathrm{${LET[who]}}$ for the variable in the last row of the table.`, 1, ans.int(ry[who]), [rankLine(c.sy, ry), `The value $${num(d.ys[who])}$ has rank $${ry[who]}$.`]),
+        P(`Write down the rank of ${c.who.replace(/s$/, "")} $\\mathrm{${LET[who]}}$ for the ${c.sy}.`, 1, ans.int(ry[who]), [rankLine(c.sy, ry), `The value $${num(d.ys[who])}$ has rank $${ry[who]}$.`]),
         P("Find Spearman's rank correlation coefficient, $r_{s}$.", 2, ans.sf(rs), [rankLine(c.sx, rx), `Enter the two lists of ranks in the GDC and find the correlation coefficient: $r_{s} = ${sf(rs)}$`]),
         P("Which statement interprets this value?", 1, ans.choice(rng, { text: texts[kind], value: kind }, ["strong-positive", "strong-negative", "weak", "perfect"].filter((k) => k !== kind).map((k) => ({ text: texts[k], value: k,
           why: k === "perfect" ? "That would need a coefficient of exactly one." : "Look at the sign of the coefficient and at how close it is to one or minus one." }))), [
@@ -1319,8 +1319,8 @@
       return { params: { xs: d.xs, ys: d.ys, ti, top, bigger }, stem: `The table shows data for $${n}$ ${c.who}. Each variable is ranked, with rank $1$ for the largest value.`, table: dataTable(c, d.xs, d.ys), parts: [
         P(`Two ${c.who} have the same ${c.sy}. Write down the rank given to each of them for this variable.`, 1, ans.dec(ry[ti]), [`The value $${num(d.ys[ti])}$ appears twice, in positions $${ry[ti] - 0.5}$ and $${ry[ti] + 0.5}$ from the largest.`, `Each gets the mean of these positions: $${num(ry[ti])}$`]),
         P("Find Spearman's rank correlation coefficient, $r_{s}$.", 2, ans.sf(rs), [rankLine(c.sx, rx), rankLine(c.sy, ry), `Enter the two lists of ranks in the GDC and find the correlation coefficient: $r_{s} = ${sf(rs)}$`]),
-        P("Use technology to find Pearson's correlation coefficient, $r$, for the original paired measurements. Give your answer to three significant figures.", 2, ans.sf(r), [
-          `Use the two original measurement lists rather than their ranks: $r = ${sf(r)}$.`]),
+        P("Use technology to find Pearson's product-moment correlation coefficient, $r$, for the data in the table. Give your answer to three significant figures.", 2, ans.sf(r), [
+          `Use the original data, not the ranks: $r = ${sf(r)}$.`]),
         P(`The ${c.sx} for ${one} $\\mathrm{${LET[top]}}$ was recorded wrongly: it should be $${num(bigger)}$, not $${num(d.xs[top])}$. What happens to $r_{s}$ when this is corrected?`, 1, ans.choice(rng, { text: "It does not change.", value: "same" }, [
           { text: "It increases.", value: "up", why: "Only the ranks matter. The largest value is still the largest." }, { text: "It decreases.", value: "down", why: "Only the ranks matter. The largest value is still the largest." },
           { text: "It becomes $1$.", value: "one", why: "The ranks do not change, so the coefficient does not change." }]), [`$${num(d.xs[top])}$ was already the largest value, and $${num(bigger)}$ is still the largest, so every rank stays the same and $r_{s}$ does not change.`, `Pearson uses the measurements themselves. For these data its value changes from $${sf(r)}$ to $${sf(corrected)}$.`])] };
@@ -1639,16 +1639,16 @@
           P(`Use the trapezoidal rule with all the values in the table to estimate ${c.q}.`, 3, ans.sf(est), [`There are $${n}$ intervals of width $h = ${h}$.`, `Area $\\approx \\dfrac{h}{2}\\left(y_{0} + y_{n} + 2(y_{1} + \\dots + y_{n-1})\\right) = ${trapLine(ys, h).slice(1, -1)}$`, `Area $\\approx ${sf(est)}$`])] };
     } });
   reg({ ...TR, unknown: "missing-interior-reading", representation: "table", format: "value", levels: [2],
-    skills: ["AI-SL5.8.from-table", "AI-SL5.8.interval-width"], title: "Find a missing reading using the trapezoidal rule",
+    skills: ["AI-SL5.8.from-table", "AI-SL5.8.interval-width"], title: "Find a missing width using the trapezoidal rule",
     build({rng}) {
       const h=rng.pick([2,4,6]), a=rng.int(3,9), b=rng.int(10,17), c=rng.int(18,25);
       const estimated=h*(a+2*b+c)/2;
       return { params:{h,a,b,c,estimated},
-        stem:`The table shows the widths of a pond measured across it at three positions. The trapezoidal rule gives an estimate of ${m(estimated)} square metres for the area of the pond over this section.`,
+        stem:`The width of a pond is measured at three positions along its length, as shown in the table. The trapezoidal rule with these values gives an estimate of ${m(estimated)} square metres for the area of this part of the pond.`,
         table:{head:["Distance along the pond (m)",m(0),m(h),m(2*h)],rows:[["Width across the pond (m)",m(a),m("w"),m(c)]]},
         parts:[
-          P("State the distance between consecutive measuring positions, in metres.",1,ans.int(h),[`Consecutive positions are ${m(h)} metres apart.`]),
-          P("Find the missing width $w$, in metres.",2,ans.int(b),[
+          P("Write down the distance between consecutive positions, in metres.",1,ans.int(h),[`Consecutive positions are ${m(h)} metres apart.`]),
+          P("Find the value of $w$.",2,ans.int(b),[
             `The middle width is used in both trapezoids, so it is counted twice: $${h===2?"":h/2}(${a}+2w+${c})=${estimated}$.`,
             `After subtracting the two outside widths from the sum inside the brackets, $2w=${2*b}$, so $w=${b}$.`
           ])
@@ -1692,7 +1692,7 @@
   reg({ ...TR, unknown: "flow-limit-from-one-sided-estimate", representation: "words", format: "value",
     levels: [4], niceOk: true, // This form judges guarantees; all answers are conceptual choices.
     skills: ["AI-SL5.8.over-or-under", "AI-SL5.8.accumulated-quantity"],
-    title: "Use a trapezoidal estimate to decide whether a flow target is guaranteed",
+    title: "Use a trapezoidal estimate to decide which claims must be true",
     build({ rng }) {
       const makeRun = () => {
         const estimate = rng.int(36, 180) / 2, n = rng.int(3, 7), h = rng.int(1, 4), lower = rng.bool();
@@ -1702,39 +1702,39 @@
       const a = makeRun(), b = makeRun();
       const litre = (v) => '$' + num(v) + '\\text{ L}$';
       const opts = (labels, right) => ans.choice(rng, { text: labels[right], value: right }, Object.keys(labels).filter((k) => k !== right).map((k) => ({
-        text: labels[k], value: k, why: "Decide which side of the estimate the true volume must be on. A one-sided bound can certify some targets, but it does not give the true volume."
+        text: labels[k], value: k, why: "Decide whether the estimate is less than or greater than the true volume. Then compare each value with the estimate."
       })), 4);
       const claims = {
-        first: "Only the first claim is guaranteed.",
-        second: "Only the second claim is guaranteed.",
-        both: "Both claims are guaranteed.",
-        neither: "Neither claim is guaranteed.",
+        first: "Only claim $1$ must be true.",
+        second: "Only claim $2$ must be true.",
+        both: "Both claims must be true.",
+        neither: "Neither claim must be true.",
       };
       const side = run => run.lower ? "below" : "above";
       const sym = run => run.lower ? "\\ge" : "\\le";
       const rel = run => run.lower ? "at least" : "at most";
-      const runText = run => "The estimate is " + litre(run.estimate) + ". Between successive readings, each straight chord stays at or " + side(run) + " the flow-rate curve.";
+      const runText = run => "The trapezoidal rule gives an estimate of " + litre(run.estimate) + " for the volume of water. In each interval, the straight line used for the trapezoid is on or " + side(run) + " the graph of the flow rate.";
       const bound = run => "The true volume is " + rel(run) + " " + litre(run.estimate) + ".";
       const ask = (run, intro) => {
         const [p, q] = run.cut, [x, y] = run.cut.map(v => run.lower ? v <= run.estimate : v >= run.estimate);
         const key = x ? (y ? "both" : "first") : (y ? "second" : "neither");
-        const decision = {first:"The bound guarantees the first claim but not the second.",second:"The bound guarantees the second claim but not the first.",both:"Both targets are guaranteed by that bound.",neither:"Neither target follows from that bound."};
-        return P(intro + "The first claim is that the tank received " + rel(run) + " " + litre(p) + ". The second is that it received " + rel(run) + " " + litre(q) + ". Which claims are guaranteed?", 2, opts(claims, key), [bound(run), decision[key]]);
+        const decision = {first:"This shows that claim $1$ is true, but not claim $2$.",second:"This shows that claim $2$ is true, but not claim $1$.",both:"This shows that both claims are true.",neither:"This does not show that either claim is true."};
+        return P(intro + "Claim $1$: the volume of water is " + rel(run) + " " + litre(p) + ". Claim $2$: the volume of water is " + rel(run) + " " + litre(q) + ". Which claims must be true?", 2, opts(claims, key), [bound(run), decision[key]]);
       };
       return {
         params: { a, b },
-        stem: "A positive flow rate into a tank is recorded over $" + a.n + "$ equal intervals of $" + a.h + (a.h === 1 ? "$ minute. " : "$ minutes. ") + runText(a),
+        stem: "Water flows into a tank. The flow rate is recorded at the ends of $" + a.n + "$ equal time intervals of $" + a.h + (a.h === 1 ? "$ minute. " : "$ minutes. ") + runText(a),
         parts: [
-          P("Which statement about the true volume $V$, in litres, must be true?", 2, opts({
+          P("The true volume of water that flows into the tank is $V$ litres. Which statement must be true?", 2, opts({
             lower: '$V\\ge ' + num(a.estimate) + '$',
             upper: '$V\\le ' + num(a.estimate) + '$',
             exact: '$V=' + num(a.estimate) + '$',
-            none: "There is no bound on $V$ from the estimate.",
+            none: "None of these can be known from the estimate.",
           }, a.lower ? "lower" : "upper"), [
             "The area of each trapezoid is " + (a.lower ? "no larger" : "no smaller") + " than the corresponding area under the curve. Adding the areas gives $V" + sym(a) + " " + num(a.estimate) + "$.",
           ]),
           ask(a, ""),
-          ask(b, "A second run uses $" + b.n + "$ equal intervals of $" + b.h + (b.h === 1 ? "$ minute. " : "$ minutes. ") + runText(b) + " "),
+          ask(b, "The experiment is repeated with $" + b.n + "$ equal time intervals of $" + b.h + (b.h === 1 ? "$ minute. " : "$ minutes. ") + runText(b) + " "),
         ],
       };
 
@@ -1761,37 +1761,37 @@
       const strip=(l,r)=>`The width is $1$. The trapezoid area is $\\dfrac{${g(l)}+${g(r)}}2=${num(trap(l,r))}$.`;
       const choice=(opts,key)=>ans.choice(rng,{text:opts[key],value:key},Object.keys(opts).filter(i=>i!==key).map(i=>({text:opts[i],value:i})),4);
       const symmetric={
-        exact:"The combined estimate is exact because the two signed errors have equal magnitude and opposite signs.",
-        both:"Each estimate is individually exact, so their sum is exact.",
-        different:"The combined estimate is closer, but it is not exact because the two signed errors have different magnitudes.",
-        double:"The signed errors have the same sign, so adding the strips makes the absolute error larger.",
+        exact:"It is exact, because one estimate is too large and the other is too small by the same amount.",
+        both:"It is exact, because the estimate for each strip is exact.",
+        different:"It is not exact, because one estimate is too large and the other is too small by different amounts.",
+        double:"It is not exact, because both estimates are too large or both are too small.",
       };
       const extended={
-        extra:"The original pair of errors cancels, but the extra strip has a nonzero signed error left over.",
-        always:"Any two errors with opposite signs necessarily cancel, so the longer estimate must also be exact.",
-        length:"A longer interval can never give an exact trapezoidal estimate, regardless of the function.",
-        positive:"All strips have positive areas, so their errors must also all be positive.",
+        extra:"The errors in the first two strips cancel, but there is also an error in the extra strip.",
+        always:"The errors in the first two strips no longer cancel when a third strip is added.",
+        length:"The trapezoidal rule is never exact when three strips are used.",
+        positive:"All the areas are positive, so the errors in all three strips are positive.",
       };
       return {
         params:{center,b,k,L,R},
-        stem:`Consider $f(x)=${f}$. The curve is above the $x$-axis on the intervals used here. Take two adjacent unit-width strips, from $x=${p}$ to $x=${center}$ and from $x=${center}$ to $x=${q}$.`,
+        stem:`Consider $f(x)=${f}$. The curve is above the $x$-axis for all values of $x$ used in this question. The area under the curve is divided into two strips of width $1$, from $x=${p}$ to $x=${center}$ and from $x=${center}$ to $x=${q}$.`,
         parts:[
-          P("Find the trapezoidal estimate for the left-hand strip.",1,ans.dec(left),[strip(p,center)]),
-          P("Find the trapezoidal estimate for the right-hand strip.",1,ans.dec(rght),[strip(center,q)]),
-          P("Find the exact area under the curve for the left-hand strip.",2,ans.dec(exL),[exact(p,center)]),
-          P("Find the exact area under the curve for the right-hand strip.",2,ans.dec(exR),[exact(center,q)]),
-          P("How does the combined trapezoidal estimate compare with the exact total for these two strips?",2,choice(symmetric,"exact"),[
-            `The left error (estimate minus exact) is $${num(left-exL)}$, and the right error is $${num(rght-exR)}$. They are opposites.`,
-            `Therefore their sum is zero. The two-strip trapezoidal estimate equals the exact area, $${num(exL+exR)}$, even though neither strip is exact on its own.`,
+          P("Use one trapezoid to estimate the area of the left-hand strip.",1,ans.dec(left),[strip(p,center)]),
+          P("Use one trapezoid to estimate the area of the right-hand strip.",1,ans.dec(rght),[strip(center,q)]),
+          P("Find the exact area of the left-hand strip.",2,ans.dec(exL),[exact(p,center)]),
+          P("Find the exact area of the right-hand strip.",2,ans.dec(exR),[exact(center,q)]),
+          P("The two estimates are added to estimate the total area of the two strips. Which statement about this total estimate is correct?",2,choice(symmetric,"exact"),[
+            `The left error (estimate minus exact) is $${num(left-exL)}$, and the right error is $${num(rght-exR)}$. These have the same size and opposite signs.`,
+            `Therefore their sum is zero. The total estimate is equal to the exact area, $${num(exL+exR)}$, even though the estimate for each strip is not exact.`,
           ]),
-          P(`Extend the interval to $${L}\\le x\\le ${R}$. Find the trapezoidal estimate using the three unit-width strips.`,2,ans.dec(longT),[
+          P(`The interval is now extended to $${L}\\le x\\le ${R}$. Use the trapezoidal rule with three strips of width $1$ to estimate the area under the curve.`,2,ans.dec(longT),[
             strip(right?q:L,right?R:p),
-            `Add the extra strip to the original estimate of $${num(left+rght)}$. The longer estimate is $${num(longT)}$.`,
+            `Add the extra strip to the original estimate of $${num(left+rght)}$. The new estimate is $${num(longT)}$.`,
           ]),
-          P("Find the exact area under the curve over this longer interval.",2,ans.dec(longI),[exact(L,R)]),
-          P("Why do errors of opposite signs no longer make the longer estimate exact?",2,choice(extended,"extra"),[
+          P("Find the exact area under the curve for this longer interval.",2,ans.dec(longI),[exact(L,R)]),
+          P("Why is the estimate for the longer interval not exact?",2,choice(extended,"extra"),[
             `The original two errors still cancel. The total estimate minus the exact total is $${num(longT)}-${num(longI)}=${num(net)}$, entirely due to the extra strip.`,
-            "Opposite signs are necessary for two nonzero errors to cancel, but their magnitudes must match too.",
+            "Two errors cancel only when they have the same size and opposite signs.",
           ]),
         ],
       };

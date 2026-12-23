@@ -11,7 +11,7 @@ QB_PRACTICE_PARTS.push([11, function () { // aa-sl-arithmetic-corrected-term.js
   register({
     type:"t1-arithmetic-sequence",unknown:"repair-one-recorded-term",representation:"table",format:"value",
     home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],levels:[2],calculator:false,syllabus:["1.2"],
-    skills:["SL1.2.find-u1-d","SL1.2.nth-term"],title:"Correct one entry in an arithmetic sequence",
+    skills:["SL1.2.find-u1-d","SL1.2.nth-term"],title:"Correct one wrong term in an arithmetic sequence",
     build({rng}){
       const first=rng.int(-12,23),d=rng.nonzero(-6,7),wrongAt=rng.int(2,4);
       const values=Array.from({length:5},(_,i)=>first+i*d);
@@ -22,16 +22,16 @@ QB_PRACTICE_PARTS.push([11, function () { // aa-sl-arithmetic-corrected-term.js
       // There is always an unaffected adjacent pair. Use the first pair whose two entries are intact.
       const good=[1,2,3,4].find(j=>j!==wrongAt&&j+1!==wrongAt);
       return {
-        params:{recorded},stem:"The table shows five recorded terms of an arithmetic sequence. Exactly one recorded value is wrong.",
-        table:{head:["Term number","Recorded value"],rows:recorded.map((v,i)=>[m(i+1),m(v)])},
+        params:{recorded},stem:"The table shows the first five terms of an arithmetic sequence. Exactly one of the values is wrong.",
+        table:{head:["Term number","Value"],rows:recorded.map((v,i)=>[m(i+1),m(v)])},
         parts:[
-          P("Which term number has the wrong recorded value?",1,ans.int(wrongAt),
+          P("Write down the term number of the wrong value.",1,ans.int(wrongAt),
             "An arithmetic sequence has the same difference between consecutive terms.",
-            `The difference from term ${m(good)} to term ${m(good+1)} is ${m(subtract(values[good],values[good-1])+"="+d)}. Adding this difference at each step reproduces every entry except term ${m(wrongAt)}.`),
-          P("Find the common difference of the corrected sequence.",1,ans.int(d),
-            `Compare the two unchanged consecutive values, ${m(values[good-1])} and ${m(values[good])}. Later minus earlier gives ${m(subtract(values[good],values[good-1])+"="+d)}.`),
-          P("Find the correct value of the term that was recorded incorrectly.",1,ans.int(correct,{misconceptions:[{value:recorded[wrongAt-1],text:"That is the recorded value. Use the unchanged neighbouring terms."}]}),
-            `The corrected term is one step after ${m(prev)} and one step before ${m(next)}. Add the common difference: ${m(prev+"+"+fmt.paren(d)+"="+correct)}.`)
+            `The difference from term ${m(good)} to term ${m(good+1)} is ${m(subtract(values[good],values[good-1])+"="+d)}. Adding this difference each time gives every value in the table except term ${m(wrongAt)}.`),
+          P("Find the common difference of the sequence.",1,ans.int(d),
+            `Use two consecutive terms that are correct, ${m(values[good-1])} and ${m(values[good])}. Subtract the first from the second: ${m(subtract(values[good],values[good-1])+"="+d)}.`),
+          P("Find the correct value of this term.",1,ans.int(correct,{misconceptions:[{value:recorded[wrongAt-1],text:"That is the wrong value from the table. Use the terms on either side of it."}]}),
+            `The correct term comes after ${m(prev)} and before ${m(next)}. Add the common difference: ${m(prev+"+"+fmt.paren(d)+"="+correct)}.`)
         ]
       };
     }
@@ -110,9 +110,9 @@ QB_PRACTICE_PARTS.push([45, function () { // practice-aa-sl-midterm-disc-plot.js
   const modes=[
     ["read-the-discriminant-plot",1,"Read a zero and a negative discriminant"],
     ["infer-the-number-of-intersections",2,"Use the sign of a plotted discriminant to count intersections"],
-    ["count-settings-by-root-count",3,"Count permitted settings in different discriminant regions"],
+    ["count-settings-by-root-count",3,"Count values of k by the sign of the discriminant"],
     ["recover-a-discriminant-model",4,"Reconstruct the discriminant from the plot"],
-    ["enforce-a-minimum-intersection-gap",5,"Choose settings by the separation between the two roots"]
+    ["enforce-a-minimum-intersection-gap",5,"Use the discriminant to find when two roots are far enough apart"]
   ];
   for(const [unknown,level,title] of modes)register({
     type:"fn-midterm-discriminant-plot",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],
@@ -128,21 +128,21 @@ QB_PRACTICE_PARTS.push([45, function () { // practice-aa-sl-midterm-disc-plot.js
         functions:[{fn:{type:"poly",coeffs:[m*m-s*s,-2*m,1]},domain:[lo-1.25,hi+1.25]}],
         points:[{x:lo,y:0},{x:m,y:-s*s},{x:hi,y:0}],
         alt:"Graph of D against k. The upward-opening curve has marked zeros at ("+lo+", 0) and ("+hi+", 0), and a marked minimum at ("+m+", "+(-s*s)+"). It lies below the horizontal axis between the zeros and above it on the visible portions outside them."};
-      let stem="A light beam and a curved track may meet at different positions. For each beam setting "+M("k")+", their meeting positions "+M("x")+" are the real solutions of a quadratic equation in "+M("x")+". The graph shows the discriminant "+M("D")+" of that equation against "+M("k")+".";
-      const read=P("Write down "+M("D")+" when "+M("k="+m)+".",1,ans.int(-s*s),
+      let stem="The equation of a straight line depends on a real constant "+M("k")+". The "+M("x")+"-coordinates of the points where the line meets a given curve are the real solutions of a quadratic equation in "+M("x")+". The graph shows the discriminant "+M("D")+" of this equation against "+M("k")+".";
+      const read=P("Write down the value of "+M("D")+" when "+M("k="+m)+".",1,ans.int(-s*s),
         "The marked minimum is at "+M(fmt.point(m,-s*s))+". Its vertical coordinate gives "+M("D")+".");
       const zero=P("Write down the "+(side===-1?"smaller":"larger")+" value of "+M("k")+" for which "+M("D=0")+".",1,ans.int(edge),
         "Read the "+(side===-1?"left":"right")+" crossing of the horizontal axis.");
-      const at=(k,n,reason)=>P("How many distinct meeting positions are there when "+M("k="+k)+"?",1,ans.int(n),reason);
+      const at=(k,n,reason)=>P("Write down the number of points where the line meets the curve when "+M("k="+k)+".",1,ans.int(n),reason);
       const atSetting=k=>{
         const sign=Math.sign(D(k));
         if(sign<0)return at(k,0,"The plotted point is below the horizontal axis, so "+M("D<0")+" and there are no real solutions.");
-        if(sign===0)return at(k,1,"The graph is on the horizontal axis, so "+M("D=0")+" and the repeated root gives one position.");
+        if(sign===0)return at(k,1,"The graph is on the horizontal axis, so "+M("D=0")+" and the repeated root gives one point.");
         return at(k,2,"The graph is above the horizontal axis, so "+M("D>0")+" and there are two distinct real roots.");
       };
-      const window=" The beam can use only whole-number settings from "+F(L)+" to "+F(U)+", inclusive.";
+      const window=" The value of "+M("k")+" can be any whole number from "+F(L)+" to "+F(U)+", inclusive.";
       const form=M("D(k)="+fmt.factor(lo,"k")+fmt.factor(hi,"k"));
-      const model=" The plotted discriminant is a quadratic function of "+M("k")+" with leading coefficient "+F(1)+".";
+      const model=" The discriminant is a quadratic function of "+M("k")+" with leading coefficient "+F(1)+".";
       let parts,settings;
       if(level===1)parts=[zero,read];
       if(level===2){
@@ -152,32 +152,32 @@ QB_PRACTICE_PARTS.push([45, function () { // practice-aa-sl-midterm-disc-plot.js
       }
       if(level===3){
         stem+=window;
-        parts=[zero,P("How many allowed settings give no meeting positions?",2,ans.int(2*s-1),
-          "The graph is below the horizontal axis strictly between its two zeros.",M(lo+"<k<"+hi)+" contains "+F(2*s-1)+" whole-number settings."),
-          P("How many allowed settings give two distinct meeting positions?",2,ans.int(a+b),
-            "Count the allowed whole numbers smaller than "+F(lo)+" or larger than "+F(hi)+".",
-            "The two zeros do not count: they give one distinct position each.")];
+        parts=[zero,P("For how many of these values of "+M("k")+" does the line not meet the curve?",2,ans.int(2*s-1),
+          "The graph is below the horizontal axis strictly between its two zeros.",M(lo+"<k<"+hi)+" contains "+F(2*s-1)+" whole numbers."),
+          P("For how many of these values of "+M("k")+" does the line meet the curve at two distinct points?",2,ans.int(a+b),
+            "Count the given whole numbers smaller than "+F(lo)+" or larger than "+F(hi)+".",
+            "The two zeros do not count: they give one point each.")];
       }
       const kCheck=side===-1?lo-a-2:hi+b+2;
       if(level===4){
         stem+=model;
-        parts=[zero,P("Find the coefficient of "+M("k")+" when "+M("D(k)")+" is written as "+M("k^2+bk+c")+".",2,ans.int(-2*m),
+        parts=[zero,P("The discriminant can be written as "+M("D(k)=k^2+bk+c")+". Find the value of "+M("b")+".",2,ans.int(-2*m),
           "Read both zeros and use the leading coefficient to obtain "+form+".",M("b=-("+lo+"+"+hi+")="+(-2*m))+"."),
-          P("Hence find the exact value of "+M("D("+kCheck+")")+". This setting is outside the graph shown.",2,ans.int(D(kCheck)),
+          P("Hence find the value of "+M("D("+kCheck+")")+".",2,ans.int(D(kCheck)),
             "Substitute in "+form+".",M("D("+kCheck+")="+fmt.num(D(kCheck)))+".")];
       }
       const t=Math.ceil(Math.sqrt(s*s+g*g)-1e-10);
       if(level===5){
-        stem+=model+window+" For each setting, the quadratic equation in "+M("x")+" also has leading coefficient "+F(1)+".";
-        parts=[zero,P("Find the coefficient of "+M("k")+" when "+M("D(k)")+" is written as "+M("k^2+bk+c")+".",2,ans.int(-2*m),
+        stem+=model+window+" For each value of "+M("k")+", the quadratic equation in "+M("x")+" also has leading coefficient "+F(1)+".";
+        parts=[zero,P("The discriminant can be written as "+M("D(k)=k^2+bk+c")+". Find the value of "+M("b")+".",2,ans.int(-2*m),
           "Read the two zeros on the graph. Then "+form+" gives "+M("b="+(-2*m))+"."),
-          P("Find the minimum discriminant needed for two meeting positions that are at least "+F(g)+" units apart.",2,ans.int(g*g),
-            "For a monic quadratic the two solutions have the same midpoint. The quadratic formula gives a difference of "+M("\\sqrt D")+".",
+          P("The line meets the curve at two points whose "+M("x")+"-coordinates differ by at least "+F(g)+". Find the least possible value of "+M("D")+".",2,ans.int(g*g),
+            "The leading coefficient is "+F(1)+", so the quadratic formula gives a difference between the two solutions of "+M("\\sqrt D")+".",
             M("\\sqrt D\\ge "+g+"\\iff D\\ge "+g*g)+"."),
-          P("How many permitted settings give meeting positions at least "+F(g)+" units apart?",3,
+          P("For how many of the given values of "+M("k")+" do the "+M("x")+"-coordinates of the two points differ by at least "+F(g)+"?",3,
             ans.int(Math.max(0,m-t-L+1)+Math.max(0,U-(m+t)+1)),
             "Using the graph's two zeros and its midpoint, "+M("D(k)=(k-"+m+")^2-"+s*s)+".",
-            M("(k-"+m+")^2\\ge "+(s*s+g*g))+" gives integer settings "+M("k\\le "+(m-t))+" or "+M("k\\ge "+(m+t))+".",
+            M("(k-"+m+")^2\\ge "+(s*s+g*g))+" gives the whole numbers "+M("k\\le "+(m-t))+" or "+M("k\\ge "+(m+t))+".",
             "Keep only values from "+F(L)+" through "+F(U)+", including both limits.")];
       }
       return {params:{m,s,g,a,b,L,U,lo,hi,side,kCheck,settings},graph,stem,parts};
@@ -535,7 +535,7 @@ QB_PRACTICE_PARTS.push([49, function () { // practice-aa-sl-midterm-quadratic.js
   const modes=[
     ["read-the-floor-crossings",1,"Read the roots and vertex of a parabolic profile"],
     ["connect-the-two-quadratic-forms",2,"Use roots and vertex to connect two forms"],
-    ["check-two-records-of-the-profile",3,"Read a measured height, then identify the correct quadratic"],
+    ["check-two-records-of-the-profile",3,"Read a height, then identify the correct quadratic"],
     ["check-the-width-at-a-marked-height",4,"Reconstruct the profile and find a usable opening"],
     ["find-the-shared-access-width",5,"Choose forms to compare two parabolic profiles"]
   ];
@@ -554,16 +554,16 @@ QB_PRACTICE_PARTS.push([49, function () { // practice-aa-sl-midterm-quadratic.js
         functions:[{fn:{type:"poly",coeffs:[k-mag*v*v,2*mag*v,-mag]},domain:[lo,hi]}],
         points:[{x:lo,y:0},{x:hi,y:0},{x:v,y:k}],alt:"A parabolic arch from ("+lo+", 0) to ("+hi+", 0), with vertex ("+v+", "+k+")."};
       const d=targetHalfWidth??rng.int(1,r-1),need=k-mag*d*d;
-      const crossL=P("Write down the coordinate "+M("x")+" where the arch meets the floor on the left.",1,ans.int(lo),"The left marked point is "+M(fmt.point(lo,0))+".");
-      const crossR=P("Write down the coordinate "+M("x")+" where the arch meets the floor on the right.",1,ans.int(hi),"The right marked point is "+M(fmt.point(hi,0))+".");
-      const vertex=P("Write down the maximum height shown on the graph.",1,ans.int(k),"The vertex is "+M(fmt.point(v,k))+".");
-      const axis=P("Find the axis of symmetry, giving the value of "+M("c")+" in "+M("x=c")+".",1,ans.int(v),"The vertex lies above the midpoint of the two floor crossings.");
-      const A=P("The formula is "+M("f(x)=a(x-p)(x-q)")+". Find "+M("a")+".",2,ans.int(-mag),
+      const crossL=P("Write down the "+M("x")+"-coordinate of the point where the arch meets the floor on the left.",1,ans.int(lo),"The left marked point is "+M(fmt.point(lo,0))+".");
+      const crossR=P("Write down the "+M("x")+"-coordinate of the point where the arch meets the floor on the right.",1,ans.int(hi),"The right marked point is "+M(fmt.point(hi,0))+".");
+      const vertex=P("Write down the maximum height of the arch, in metres.",1,ans.int(k),"The vertex is "+M(fmt.point(v,k))+".");
+      const axis=P("The axis of symmetry of the first arch is "+M("x=c")+". Find the value of "+M("c")+".",1,ans.int(v),"The vertex lies above the midpoint of the two floor crossings.");
+      const A=P("The height can be written as "+M("f(x)=a(x-p)(x-q)")+". Find the value of "+M("a")+".",2,ans.int(-mag),
         "Use the two floor crossings for "+M("p")+" and "+M("q")+" and substitute the vertex.",
         M(k+"=a\\times "+fmt.paren(v-lo)+"\\times "+fmt.paren(v-hi))+".",
         M(k+"="+((v-lo)*(v-hi)===-1?"-":(v-lo)*(v-hi))+"a")+".",
         M("a="+"\\dfrac{"+k+"}{"+(v-lo)*(v-hi)+"}"+"="+(-mag))+".");
-      const stem0="The graph shows a stage archway. The horizontal coordinate "+M("x")+" is measured in metres from a fixed mark on the floor, and "+M("f(x)")+" is the height above the floor in metres. The three marked points have integer coordinates.";
+      const stem0="The graph shows the shape of an arch on a stage. The horizontal distance from a fixed mark on the floor is "+M("x")+" metres, and the height of the arch above the floor is "+M("f(x)")+" metres. The three marked points have integer coordinates.";
       let stem=stem0,parts;
       if(level===1)parts=[crossL,vertex];
       if(level===2)parts=[crossL,crossR,A];
@@ -579,17 +579,17 @@ QB_PRACTICE_PARTS.push([49, function () { // practice-aa-sl-midterm-quadratic.js
         ];
         graph.points.push({x:v+t,y:mid,label:"P"});
         graph.alt+=" Point P is ("+(v+t)+", "+mid+").";
-        parts=[vertex,P("Read the height at the marked point P.",1,ans.int(mid),"Read the vertical coordinate of P: "+V(mid)+"."),
-          P("Which expression gives the height everywhere across the arch?",3,ans.choice(rng,variants[0],variants.slice(1)),
+        parts=[vertex,P("Write down the height of the arch at P, in metres.",1,ans.int(mid),"Read the vertical coordinate of P: "+V(mid)+"."),
+          P("Which expression is equal to "+M("f(x)")+"?",3,ans.choice(rng,variants[0],variants.slice(1)),
             "The floor crossings give the factors "+M(fmt.factor(lo))+" and "+M(fmt.factor(hi))+". Two options have those factors.",
             "At "+M("x="+(v+t))+", the two options give heights "+V(mid)+" and "+V(otherMag*(r*r-1))+". Only "+V(mid)+" matches P.",
             M("f(x)="+fact(lo,hi,mag)+"="+form(v,k,mag))+".")];
       }
       if(level===4){
-        stem+=" A piece of equipment can pass wherever the height is at least "+V(need)+" metres.";
+        stem+=" Equipment can pass through the arch only where its height is at least "+V(need)+" metres.";
         parts=[crossL,crossR,A,
-          P("Find the total width of the passable stretch, in metres.",3,ans.int(2*d),
-            "Use vertex form and set the height equal to the clearance: "+M(need+"=-"+mag+"(x-"+v+")^2+"+k)+".",
+          P("Find the width of the part of the arch where equipment can pass, in metres.",3,ans.int(2*d),
+            "Use vertex form and set the height equal to the required height: "+M(need+"=-"+mag+"(x-"+v+")^2+"+k)+".",
             M(mag+"(x-"+v+")^2="+(k-need))+", so "+M("(x-"+v+")^2="+d*d)+".",
             M("x="+v+"\\pm "+d)+", giving endpoints "+V(v-d)+" and "+V(v+d)+".",
             "Width: "+M((v+d)+"-"+(v-d)+"="+2*d)+" metres.")];
@@ -597,14 +597,14 @@ QB_PRACTICE_PARTS.push([49, function () { // practice-aa-sl-midterm-quadratic.js
       const e=rng.int(2,3),shift=rng.pick([-2,-1,1,2]),c=v+shift,c2=need+e*e;
       if(level===5){
         const a=Math.max(v-d,c-e),b=Math.min(v+d,c+e);
-        stem+=" A second arch stands directly behind the first, measured from the same floor mark. Its height is modelled by "+M("g(x)="+form(c,c2))+" between its own floor crossings. A position on the floor is usable only if both arches have a height of at least "+V(need)+" metres.";
+        stem+=" A second arch stands directly behind the first. Its height is "+M("g(x)")+" metres, where "+M("g(x)="+form(c,c2))+" between the points where it meets the floor.";
         parts=[axis,A,
-          P("Find the width that would be usable if there were only the first arch, in metres.",2,ans.int(2*d),
+          P("Find the width of the part of the first arch where its height is at least "+V(need)+" metres. Give your answer in metres.",2,ans.int(2*d),
             M("f(x)="+form(v,k,mag))+". Solve "+M("f(x)\\ge "+need)+" to get "+M((v-d)+"\\le x\\le "+(v+d))+"."),
-          P("Find the distance from the floor mark to the leftmost point where both arches are usable, in metres.",2,ans.int(a),
-            "The second condition gives "+M((c-e)+"\\le x\\le "+(c+e))+". Keep only positions that satisfy both intervals."),
-          P("Find the width where both arches are usable, in metres.",2,ans.int(b-a),
-            "Keep only their overlap: "+M(a+"\\le x\\le "+b)+".",
+          P("Find the smallest value of "+M("x")+" for which both arches have a height of at least "+V(need)+" metres.",2,ans.int(a),
+            "For the second arch, "+M("g(x)\\ge "+need)+" gives "+M((c-e)+"\\le x\\le "+(c+e))+". Take the smallest value of "+M("x")+" that is in both intervals."),
+          P("Find the width of the part where both arches have a height of at least "+V(need)+" metres. Give your answer in metres.",2,ans.int(b-a),
+            "Use only the values in both intervals: "+M(a+"\\le x\\le "+b)+".",
             "Width: "+M(b+"-"+a+"="+(b-a))+" metres.")];
       }
       return {params:{v,r,mag,k,lo,hi,d,need,e,c,c2,t,mid},graph,stem,parts};
@@ -700,13 +700,13 @@ QB_PRACTICE_PARTS.push([51, function () { // practice-aa-sl-midterm-sound.js
   const I=(c,e)=>M(sci(c,e));
   const std=(c,e)=>({kind:"number",value:Number((c*10**e).toPrecision(10)),tolerance:5*10**(e-4),exact:true,display:I(c,e)});
   const W=M("\\mathrm{W/m^2}");
-  const ratiocol="Ratio to reference";
+  const ratiocol=M("\\dfrac{I}{I_0}");
   const modes=[
     ["read-a-sound-meter",1,"Use exact powers of ten to read a sound meter",["1.5"],["SL1.5.exp-log-form","SL1.5.log-context"]],
     ["recover-a-test-intensity-ratio",2,"Convert a meter reading back to an intensity ratio",["1.5"],["SL1.5.exp-log-form","SL1.5.log-context"]],
     ["compare-two-intensities",3,"Use the quotient law to compare two test sounds",["1.7"],["SL1.7.log-laws"]],
     ["combine-two-intensities",4,"Add intensities before taking the logarithm",["1.7","1.1"],["SL1.7.log-laws","SL1.1.add-subtract"]],
-    ["choose-how-many-speakers",5,"Use a logarithmic ceiling and an exact intensity budget",["1.7","1.1"],["SL1.7.log-equations","SL1.1.add-subtract"]]
+    ["choose-how-many-speakers",5,"Use a limit in decibels to find a number of speakers",["1.7","1.1"],["SL1.7.log-equations","SL1.1.add-subtract"]]
   ];
   for(const [unknown,level,title,syllabus,skills] of modes)register({
     type:"t1-midterm-sound-meter",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus,skills,unknown,title,
@@ -714,56 +714,56 @@ QB_PRACTICE_PARTS.push([51, function () { // practice-aa-sl-midterm-sound.js
     build({rng:r}){
       const p=r.int(1,3),q=p+r.int(1,3),swap=r.pick([true,false]);
       const n=r.int(4,10),u=12-n,a=r.int(2,6),b=r.int(2,4),m=r.int(1,3);
-      const intro="A student crew is testing the sound for a school show. The meter displays "+M("S=10\\log_{10}\\left(\\dfrac{I}{I_0}\\right)")+" decibels (dB), where "+M("I")+" is the intensity and "+M("I_0")+" is a fixed reference intensity.";
-      const add=" In this model, add the sound intensities before converting the total to decibels.";
+      const intro="Students are testing the sound for a school show. The reading on a sound meter is "+M("S=10\\log_{10}\\left(\\dfrac{I}{I_0}\\right)")+" decibels (dB), where "+M("I")+" is the intensity of the sound and "+M("I_0")+" is a fixed reference intensity.";
+      const add=" When there is more than one sound, the total intensity is the sum of the intensities.";
       const reference=" Here "+M("I_0="+ten(-12))+" "+W+".";
       let stem=intro,table,parts;
       const pair=swap?[q,p]:[p,q], louder=swap?"A":"B";
       if(level===1){
         table={head:["Test",ratiocol],rows:[["A",M(ten(pair[0]))],["B",M(ten(pair[1]))]]};
         parts=[P("Find the meter reading for test A, in dB.",1,ans.int(10*pair[0]),M("10\\log_{10}("+ten(pair[0])+")="+10*pair[0])+"."),
-          P("By how many dB is the louder test above the quieter test?",1,ans.int(10*(q-p)),"Find both meter readings, then subtract the smaller from the larger.")];
+          P("Find how much greater the meter reading is for the louder test than for the quieter test, in dB.",1,ans.int(10*(q-p)),"Find both meter readings, then subtract the smaller from the larger.")];
       }
       if(level===2){
         table={head:["Test","Meter reading (dB)"],rows:[["A",F(10*pair[0])],["B",F(10*pair[1])]]};
-        parts=[P("How many times the reference intensity is test A?",1,ans.int(10**pair[0]),
+        parts=[P("Find the value of "+M("\\dfrac{I}{I_0}")+" for test A.",1,ans.int(10**pair[0]),
           "Divide the reading by "+F(10)+", then raise "+F(10)+" to that power."),
-          P("How many times as intense is the louder test compared with the quieter test?",2,ans.int(10**(q-p)),
+          P("Find how many times as great the intensity is in the louder test as in the quieter test.",2,ans.int(10**(q-p)),
             "Test "+louder+" has the higher meter reading. Convert each reading to an intensity ratio and divide.",M("\\dfrac{"+ten(q)+"}{"+ten(p)+"}="+ten(q-p))+".")];
       }
       if(level===3){
-        table={head:["Setup","Test intensity"],rows:[["A",I(a,-n+(swap?m:0))],["B",I(a,-n+(swap?0:m))]]};
+        table={head:["Setup","Intensity"],rows:[["A",I(a,-n+(swap?m:0))],["B",I(a,-n+(swap?0:m))]]};
         stem+=" Both intensities in the table are in "+W+".";
-        parts=[P("How many times as intense is the louder setup compared with the quieter setup?",2,ans.int(10**m),
-          "Divide the larger intensity by the smaller. The leading multipliers cancel."),
-          P("Find how many dB the louder setup is above the quieter setup.",2,ans.int(10*m),
-            "Subtract the two logarithms using the quotient law. The common reference cancels, leaving "+M("10\\log_{10}("+ten(m)+")")+".") ,
-          P("The crew multiplies the louder setup’s intensity by a factor of "+M(ten(p))+". By how many additional dB does its meter reading rise?",1,ans.int(10*p),
+        parts=[P("Find how many times as great the intensity is for the louder setup as for the quieter setup.",2,ans.int(10**m),
+          "Divide the larger intensity by the smaller. The numbers in front of the powers of ten cancel."),
+          P("Find how much greater the meter reading is for the louder setup than for the quieter setup, in dB.",2,ans.int(10*m),
+            "Subtract the two logarithms using the quotient law. The value of "+M("I_0")+" cancels, leaving "+M("10\\log_{10}("+ten(m)+")")+".") ,
+          P("The intensity for the louder setup is now multiplied by "+M(ten(p))+". Find the increase in its meter reading, in dB.",1,ans.int(10*p),
             "The logarithm of the intensity ratio is "+M("\\log_{10}("+ten(p)+")="+p)+". Multiply by "+F(10)+".")];
       }
       if(level===4){
         const h=10-a+r.int(0,5),sum=a+h;
         table={head:["Source","Intensity"],rows:[["Background",I(a,-n)],["Speaker",I(h,-n)]]};
-        stem+=reference+add+" Both table entries are in "+W+".";
-        parts=[P("Find the combined intensity in "+W+". Give your answer in standard form.",2,std(sum,-n),
-          "Both sources are given to the same power of ten. Add their leading multipliers and renormalise."),
-          P("Find the combined meter reading, in dB, to three significant figures.",2,ans.sf(10*Math.log10(sum*10**u),3),
-            "Divide the combined intensity by the reference, then use the logarithmic formula."),
-          P("Find the increase in the meter reading from the background alone to both sources together, in dB, to three significant figures.",2,ans.sf(10*Math.log10(sum/a),3),
-            "The logarithm of the combined-to-background intensity ratio gives the change, after multiplying by "+F(10)+".")];
+        stem+=reference+add+" Both intensities in the table are in "+W+".";
+        parts=[P("Find the total intensity, in "+W+". Give your answer in standard form.",2,std(sum,-n),
+          "Both sources are given to the same power of ten. Add the numbers in front, then write the result in standard form."),
+          P("Find the meter reading when both sounds are present, in dB, to three significant figures.",2,ans.sf(10*Math.log10(sum*10**u),3),
+            "Divide the total intensity by "+M("I_0")+", then use the formula for "+M("S")+"."),
+          P("Find how much greater this reading is than the reading for the background sound alone, in dB, to three significant figures.",2,ans.sf(10*Math.log10(sum/a),3),
+            "Divide the total intensity by the background intensity. The increase is "+F(10)+" times the logarithm of this ratio.")];
         return {stem,table,parts,params:{p,q,swap,n,a,b,m,h}};
       }
       if(level===5){
         const limit=10*(u+1),count=Math.floor((10-a)/b),remainder=10-a-count*b;
         table={head:["Source","Intensity"],rows:[["Background",I(a,-n)],["Each speaker",I(b,-n)]]};
-        stem+=reference+add+" Both table entries are in "+W+". The crew chooses a limit of "+F(limit)+" dB. The meter must display at most that value.";
-        parts=[P("Find the greatest total intensity allowed by the meter limit. Give your answer in standard form.",2,std(10,-n),
-          "Set the meter formula equal to the limit, convert the logarithm to a power of ten and multiply by the reference."),
-          P("Find the intensity available for the speakers after accounting for the background. Give your answer in standard form.",2,std(10-a,-n),
+        stem+=reference+add+" Both intensities in the table are in "+W+". The meter reading must be at most "+F(limit)+" dB.";
+        parts=[P("Find the greatest total intensity allowed, in "+W+". Give your answer in standard form.",2,std(10,-n),
+          "Set the meter formula equal to the limit, write it as a power of ten and multiply by "+M("I_0")+"."),
+          P("Hence find the greatest total intensity allowed for the speakers, in "+W+". Give your answer in standard form.",2,std(10-a,-n),
             "Subtract the background from the greatest allowed intensity using a common power of ten."),
-          P("Find the maximum number of these speakers that can run together.",2,ans.int(count),
+          P("Find the maximum number of speakers that can be used at the same time.",2,ans.int(count),
             "Divide the available intensity by the intensity per speaker. Use the greatest whole number at or below the result."),
-          P("The crew adds one more speaker beyond that maximum. Find by how much the combined intensity exceeds the limit. Give your answer in standard form.",2,std(b-remainder,-n),
+          P("One more speaker than this maximum is used. Find how much greater the total intensity is than the greatest total intensity allowed, in "+W+". Give your answer in standard form.",2,std(b-remainder,-n),
             "Add the background to the total speaker intensity, then subtract the greatest allowed intensity.")];
       }
       return {stem,table,parts,params:{p,q,swap,n,a,b,m}};
@@ -867,8 +867,8 @@ QB_PRACTICE_PARTS.push([53, function () { // practice-aa-sl-midterm-zoom.js
     ["read-the-linear-zoom-factor",1,"Compare the grids before and after a zoom"],
     ["extend-the-tile-count",2,"Use integer powers to count tiles after several zooms"],
     ["work-back-from-a-tile-count",3,"Recover the zoom level from an exact tile count"],
-    ["limit-the-zoom-by-available-memory",4,"Use a logarithm to enforce a memory limit"],
-    ["count-two-sources-of-memory",5,"Solve a hidden quadratic for the maximum zoom"]
+    ["limit-the-zoom-by-available-memory",4,"Use a logarithm to find the greatest zoom level"],
+    ["count-two-sources-of-memory",5,"Solve a hidden quadratic for the greatest zoom level"]
   ];
   for(const [unknown,level,title] of modes)register({
     type:"t1-midterm-map-zoom",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],
@@ -878,25 +878,25 @@ QB_PRACTICE_PARTS.push([53, function () { // practice-aa-sl-midterm-zoom.js
     build({rng}){
       const n=rng.int(2,4),b=rng.pick([2,3]),j=rng.int(2,6),q=level===5?rng.int(1,3):rng.int(2,5);
       const n2=n*n,th=b*b,unit=rng.pick([1,2,4,8]),coef=n2*unit;
-      const base="A map viewer divides each map into square tiles. The diagram shows the original map and what happens after one zoom step. Each further zoom step multiplies the number of tiles along each side by the same factor. The original map is at zoom level zero.";
+      const base="A digital map is divided into square tiles. The diagram shows the original map, at zoom level zero, and the map after one zoom step. Every zoom step multiplies the number of tiles along each side by the same factor.";
       let stem=base,parts;
-      const along=P("Find the factor by which the number of tiles along one side increases after one step.",1,ans.int(b),
+      const along=P("Find the number by which the number of tiles along one side is multiplied in one zoom step.",1,ans.int(b),
         "There are "+F(n)+" tiles along one side initially and "+F(n*b)+" after one step.",M("\\dfrac{"+n*b+"}{"+n+"}="+b)+".");
-      const size=P("Find the total number of tiles after one step.",1,ans.int(n2*th),"There are "+F(n*b)+" tiles along each side, so square that count.");
-      const increase=P("Find the factor by which the total number of tiles increases after one step.",1,ans.int(th),
+      const size=P("Find the total number of tiles after one zoom step.",1,ans.int(n2*th),"There are "+F(n*b)+" tiles along each side, so square that count.");
+      const increase=P("Find the number by which the total number of tiles is multiplied in one zoom step.",1,ans.int(th),
         "Both dimensions are multiplied by "+F(b)+", so multiply the two scale factors.");
       const count=P("Find the total number of tiles after "+F(j)+" zoom steps.",2,ans.int(n2*th**j),
         "After "+F(j)+" steps the number along each side is "+M(n+"\\times "+b+"^{"+j+"}")+". Square the side count.");
       if(level===1){
         const z=rng.int(0,3);
-        parts=[along,[size,P("How many tiles are in the original map?",1,ans.int(n2),"Count the tiles across and down. Multiply those whole numbers."),P("How many tiles are in one row after the zoom?",1,ans.int(n*b),"Count across one row of the right-hand panel."),P("How many more tiles are there in one row after the zoom than before?",1,ans.int(n*b-n),"Subtract the row count in the left panel from the one in the right panel.")][z]];
+        parts=[along,[size,P("Write down the number of tiles in the original map.",1,ans.int(n2),"Count the tiles across and down. Multiply those whole numbers."),P("How many tiles are in one row after the zoom?",1,ans.int(n*b),"Count across one row of the right-hand panel."),P("How many more tiles are there in one row after the zoom than before?",1,ans.int(n*b-n),"Subtract the row count in the left panel from the one in the right panel.")][z]];
       }
       if(level===2)parts=[along,count];
       if(level===3){
-        stem+=" A saved map from the same viewer has exactly "+F(n2*th**q)+" tiles.";
+        stem+=" At one zoom level, the map has exactly "+F(n2*th**q)+" tiles.";
         parts=[along,increase,
-          P("Find the zoom level of the saved map.",3,ans.int(q),
-            "There are "+F(n2)+" tiles at zoom level zero. Divide the saved count by "+F(n2)+" to get "+F(th**q)+".",
+          P("Find this zoom level.",3,ans.int(q),
+            "There are "+F(n2)+" tiles at zoom level zero. Divide the number of tiles by "+F(n2)+" to get "+F(th**q)+".",
             M(th+"^z="+fmt.num(th**q))+" has solution "+M("z="+q)+".")];
       }
       let bound=0,baseUnits=0,gap=0,U=0;
@@ -904,23 +904,23 @@ QB_PRACTICE_PARTS.push([53, function () { // practice-aa-sl-midterm-zoom.js
         bound=coef*th**q*rng.pick([1.25,1.5,1.75]);
         stem+=" Each tile needs "+F(unit)+(unit===1?" memory unit.":" memory units.")+" The viewer can use at most "+F(bound)+" memory units.";
         parts=[along,P("Find the memory used at zoom level zero.",1,ans.int(coef),"Multiply the original number of tiles by the memory per tile."),
-          P("Find the real zoom level at which memory used equals the limit, to three significant figures.",2,ans.sf(Math.log(bound/coef)/Math.log(th)),
+          P("Treat the zoom level as a real number. Find the zoom level at which the memory used is equal to the limit, to three significant figures.",2,ans.sf(Math.log(bound/coef)/Math.log(th)),
             M(coef+"\\times "+th+"^z="+fmt.num(bound))+".",
             M("z=\\frac{\\ln("+fmt.num(bound/coef)+")}{\\ln("+th+")}")+"."),
-          P("Find the greatest allowed whole-number zoom level.",1,ans.int(q),"Use the greatest integer at or below the unrounded equality point.")];
+          P("Find the greatest zoom level that can be used. Give your answer as a whole number.",1,ans.int(q),"Use the greatest integer less than or equal to the unrounded answer to part (c).")];
       }
       if(level===5){
         U=b**q+rng.int(1,b**(q+1)-b**q-1);gap=rng.pick([2,3,4,5]);baseUnits=coef*gap;bound=coef*U*(U+gap);
-        stem+=" Each tile needs "+F(unit)+(unit===1?" memory unit.":" memory units.")+" The viewer also stores a list of tile rows. The list uses "+F(baseUnits)+" memory units at zoom zero and is multiplied by the side scale factor at each zoom step. Tiles and list together can use at most "+F(bound)+" memory units.";
+        stem+=" Each tile needs "+F(unit)+(unit===1?" memory unit.":" memory units.")+" The map also needs a list of its rows. The list uses "+F(baseUnits)+" memory units at zoom level zero. In each zoom step, the memory used by the list is multiplied by the same number as the number of tiles along one side. The tiles and the list together can use at most "+F(bound)+" memory units.";
         parts=[along,increase,
-          P("Write down the total memory used at zoom zero.",1,ans.int(coef+baseUnits),"Add "+F(coef)+" for the original tiles to "+F(baseUnits)+" for the original list."),
-          P("Let "+M("u="+b+"^z")+" where "+M("z")+" is the zoom level. Find the positive value of "+M("u")+" when the memory limit is reached exactly.",3,ans.int(U),
+          P("Write down the total memory used at zoom level zero.",1,ans.int(coef+baseUnits),"Add "+F(coef)+" for the original tiles to "+F(baseUnits)+" for the original list."),
+          P("Let "+M("u="+b+"^z")+" where "+M("z")+" is the zoom level. Find the value of "+M("u")+" for which the memory used is equal to the limit.",3,ans.int(U),
             "The tiles use "+M(coef+"u^2")+" memory units, and the list uses "+M(baseUnits+"u")+".",
             M("u^2+"+gap+"u-"+fmt.num(U*(U+gap))+"="+fmt.factor(U,"u")+fmt.factor(-U-gap,"u")+"=0")+".",
             "The negative root is not possible since "+M("u="+b+"^z>0")+"."),
-          P("Find the greatest allowed whole-number zoom level.",2,ans.int(q),
+          P("Find the greatest zoom level that can be used. Give your answer as a whole number.",2,ans.int(q),
             "For positive "+M("u")+", both memory terms increase with "+M("u")+".",
-            M(fmt.num(b**q)+"<"+fmt.num(U)+"<"+fmt.num(b**(q+1)))+". The bounds are the values of "+M("u")+" at levels "+F(q)+" and "+F(q+1)+", so the largest permitted whole level is "+F(q)+".")];
+            M(fmt.num(b**q)+"<"+fmt.num(U)+"<"+fmt.num(b**(q+1)))+". The bounds are the values of "+M("u")+" at levels "+F(q)+" and "+F(q+1)+", so the greatest zoom level that can be used is "+F(q)+".")];
       }
       return {params:{n,b,j,q,unit,coef,bound,baseUnits,gap,U,variant:parts[1].prompt},graph:diagram(n,b),stem,parts};
     }
@@ -993,7 +993,7 @@ QB_PRACTICE_PARTS.push([76, function () { // practice-next20-camera-rail.js
   ];
   for(const [unknown,level,syllabus,skills] of modes)register({
     type:"t3-next20-camera-rail",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus,skills,unknown,
-    title:["","","","Find a camera-to-marker distance","Find the closest camera position","Choose an inverse branch from the physical rail"][level],
+    title:["","","","Find a camera-to-marker distance","Find the closest camera position","Choose the possible camera position on a rail"][level],
     representation:"graph",levels:[level],calculator:false,format:"value",situationKey:"camera-rail-marker",
     build({rng:r}){
       const m=r.int(4,15),k=r.int(2,m-1),t=r.int(1,k-1),length=m+t,d=2*m;
@@ -1001,34 +1001,34 @@ QB_PRACTICE_PARTS.push([76, function () { // practice-next20-camera-rail.js
       const graph=diagram(d,length,pos,level===3), square=x=>x*x-d*x+d*d;
       const model=M("CP^2=s^2-"+d+"s+"+d*d);
       const rule="Use the cosine rule at O. Since "+M("\\cos60^\\circ=\\frac12")+", "+model+".";
-      let stem="A film crew moves a camera C along a straight rail from O to E. A fixed marker P is off the rail. The plan shows the measurements, in metres.";
+      let stem="A film crew moves a camera C along a straight rail from O to E. A fixed marker P is off the rail. The diagram shows the measurements, in metres.";
       let parts;
       if(level===3){
-        parts=[P("Read the angle between the rail and OP, in degrees.",1,ans.int(60),"The marked angle is at O, between the rail and the line to P."),
-          P("Calculate the square of the distance from the camera to the marker, in square metres.",2,ans.int(square(pos)),
+        parts=[P("Write down the angle between the rail and OP, in degrees.",1,ans.int(60),"The marked angle is at O, between the rail and the line to P."),
+          P("Find the value of "+M("CP^2")+", in square metres.",2,ans.int(square(pos)),
           "Use the two labelled lengths from O and the included angle in the cosine rule."),
-          P("Find the exact camera-to-marker distance in metres.",2,ans.exact(Math.sqrt(square(pos)),"\\sqrt{"+square(pos)+"}"),
-          "Take the positive square root of the squared distance.")];
+          P("Find the exact distance from the camera to the marker, in metres.",2,ans.exact(Math.sqrt(square(pos)),"\\sqrt{"+square(pos)+"}"),
+          "Take the positive square root of "+M("CP^2")+".")];
       }else{
         stem+=" Let "+M("s")+" be the distance from O to the camera, in metres.";
         if(level===4)parts=[
-          P("The squared camera-to-marker distance can be written as "+M("s^2+bs+c")+". Find "+M("b")+".",2,ans.int(-d),rule),
-          P("How far from O should the camera be to get as close to P as possible?",2,ans.int(m),
-            "Complete the square: "+M("CP^2=(s-"+m+")^2+"+3*m*m)+". The squared distance is smallest when "+M("s="+m)+", which is on the rail."),
-          P("Find the minimum squared distance, in square metres.",2,ans.int(3*m*m),
-            "At the closest position the squared term is zero.")];
+          P(M("CP^2")+" can be written as "+M("s^2+bs+c")+". Find the value of "+M("b")+".",2,ans.int(-d),rule),
+          P("Find the distance of the camera from O when it is as close as possible to P, in metres.",2,ans.int(m),
+            "Complete the square: "+M("CP^2=(s-"+m+")^2+"+3*m*m)+". This is smallest when "+M("s="+m)+", which is on the rail."),
+          P("Find the minimum value of "+M("CP^2")+", in square metres.",2,ans.int(3*m*m),
+            "At the closest position the squared bracket is zero.")];
         else{
           const target=3*m*m+k*k;
-          stem+=" The crew wants the squared camera-to-marker distance to be "+F(target)+" square metres.";
-          parts=[P("Use the cosine rule to write the equation for the requested squared distance. What is the coefficient of "+M("s")+"?",2,ans.int(-d),rule),
-            P("Solve the distance equation before applying the rail limits. Give the smaller solution for "+M("s")+".",2,ans.int(m-k),
+          stem+=" The crew wants to place the camera so that "+M("CP^2="+target)+" square metres.";
+          parts=[P(M("CP^2")+" can be written as "+M("s^2+bs+c")+". Find the value of "+M("b")+".",2,ans.int(-d),rule),
+            P("Two values of "+M("s")+" satisfy "+M("CP^2="+target)+". Ignoring the length of the rail, find the smaller value.",2,ans.int(m-k),
               "Completing the square gives "+M("(s-"+m+")^2="+k*k)+". The smaller solution uses the negative square root."),
-            P("Give the larger solution for "+M("s")+".",1,ans.int(m+k),"Use the positive square root."),
-            P("Which statement explains why only one of these positions is possible on the original rail?",2,
-              ans.pick({text:"The larger value of "+M("s")+" is past E.",value:"past-end"},[{text:"The smaller value of "+M("s")+" is behind O.",value:"behind-start",why:"Compare both values with "+M("0")+" and with the length of the rail."},{text:"A squared distance can come from only one position.",value:"one-position",why:"Two points on a straight line can be the same distance from a marker."},{text:"The two values of "+M("s")+" give different distances to the marker.",value:"different",why:"Both values satisfy the same distance equation."}]),
-              "Check each algebraic solution against the rail length shown in the plan."),
-            P("The crew extends the rail straight past E. Find the smallest length of extension, in metres, that makes the other position reachable.",
-              2,ans.int(k-t),"Subtract the original length from the farther solution: "+M((m+k)+"-"+length+"="+(k-t))+".")];
+            P("Find the larger value of "+M("s")+".",1,ans.int(m+k),"Use the positive square root."),
+            P("Why can the camera be placed at only one of these positions?",2,
+              ans.pick({text:"The larger value of "+M("s")+" gives a position past E.",value:"past-end"},[{text:"The smaller value of "+M("s")+" gives a position behind O.",value:"behind-start",why:"Compare both values with "+M("0")+" and with the length of the rail."},{text:"Only one position can be at a given distance from the marker.",value:"one-position",why:"Two points on a straight line can be the same distance from a marker."},{text:"The two values of "+M("s")+" give different distances to the marker.",value:"different",why:"Both values satisfy the same distance equation."}]),
+              "Compare each value of "+M("s")+" with the length of the rail in the diagram."),
+            P("The rail is made longer by extending it in a straight line past E. Find the shortest extension, in metres, that allows the camera to reach the other position.",
+              2,ans.int(k-t),"Subtract the length of the rail from the larger value of "+M("s")+": "+M((m+k)+"-"+length+"="+(k-t))+".")];
         }
       }
       return {stem,graph,parts,params:{m,k,t,pos,length,d}};
@@ -1071,18 +1071,18 @@ QB_PRACTICE_PARTS.push([88, function () { // practice-visual-sequences.js
            "The second stage adds "+M(ring(s,2))+" dots and the third adds "+M(ring(s,3))+" dots. The difference is "+M(8)+"."),
         P("Find the first stage with at least "+M(target)+" dots.",4,ans.int(n),
           "The side length at stage "+M("n")+" is "+M(s+"+2(n-1)")+". Square this to get the total.",
-          "Stage "+M(n-1)+" has "+M(prev)+" dots; stage "+M(n)+" has "+M(curr)+". The totals increase, so the first qualifying stage is "+M(n)+".")
+          "Stage "+M(n-1)+" has "+M(prev)+" dots; stage "+M(n)+" has "+M(curr)+". The totals increase, so the first stage with enough dots is "+M(n)+".")
       ]};
     }
   });
-  register({...dotBase,unknown:"recover-stage-from-outer-ring",title:"Growing dot grids: recover a stage from its outer ring",
+  register({...dotBase,unknown:"recover-stage-from-outer-ring",title:"Growing dot grids: find a stage from its outer ring",
     build({rng}){
       const s=rng.pick([3,5]),n=rng.int(5,14),r=ring(s,n);
       return {params:{s,n,r},graph:dots(s),stem:intro+" At one stage exactly "+M(r)+" dots are added.",parts:[
-        P("Find the stage at which those dots are added.",3,ans.int(n),
+        P("Find the stage at which these dots are added.",3,ans.int(n),
           "The first two rings have "+M(ring(s,2))+" and "+M(ring(s,3))+" dots. Each ring has four sides. Count the corners only once. The next ring has two more dots per side, so the ring sizes increase by "+M(8)+".",
           "Solve "+M(ring(s,2)+"+8(n-2)="+r)+" to get "+M("n="+n)+"."),
-        P("Find the total number of dots at the end of that stage.",3,ans.int(total(s,n)),
+        P("Find the total number of dots at this stage.",3,ans.int(total(s,n)),
           "The side grows by two dots at each stage. The square at stage "+M(n)+" has "+M(side(s,n))+" dots on each side.",
           "The total is "+M(side(s,n)+"^2="+total(s,n))+" dots.")
       ]};
@@ -1104,17 +1104,17 @@ QB_PRACTICE_PARTS.push([88, function () { // practice-visual-sequences.js
   const geoBase={...aa,type:"t1-visual-tile-allocation",syllabus:["1.3"],skills:tileSkills};
   const tileIntro="A display is built in stages. The diagram shows the number of tiles added at each of the first three stages. The numbers added form a geometric sequence.";
   const formula=a=>M(a+"\\left(\\dfrac{1}{2}\\right)^{n-1}");
-  register({...geoBase,unknown:"tile-stage-and-first-target",title:"Tiles for a display: stage amount and first qualifying total",
+  register({...geoBase,unknown:"tile-stage-and-first-target",title:"Tiles for a display: the first stage to reach a total",
     build({rng}){
       const a=32*rng.int(2,7),n=rng.int(4,6),prev=geoSum(a,n-1),curr=geoSum(a,n);
       const target=rng.pick([prev+1,curr]);
       return {params:{a,n,target},graph:columns(a),stem:tileIntro,parts:[
-        P("Find the common ratio.",2,ans.frac(1,2),"Divide the second displayed amount "+M(a/2)+" by the first "+M(a)+"."),
+        P("Find the common ratio.",2,ans.frac(1,2),"Divide the second term "+M(a/2)+" by the first term "+M(a)+"."),
         P("Find the number of tiles added at the sixth stage.",2,ans.int(a/32),
-          "The stage "+M("n")+" amount is "+formula(a)+". Substitute "+M("n=6")+"."),
+          "The number of tiles added at stage "+M("n")+" is "+formula(a)+". Substitute "+M("n=6")+"."),
         P("Find the first stage at which the display contains at least "+M(target)+" tiles.",3,ans.int(n),
-          "Add the stage amounts, not just the tiles added on the last stage.",
-          "After stage "+M(n-1)+" the total is "+M(prev)+". After stage "+M(n)+" it is "+M(curr)+". Since each stage adds tiles, the first qualifying stage is "+M(n)+".")
+          "Add the numbers of tiles for all the stages, not only the last one.",
+          "After stage "+M(n-1)+" the total is "+M(prev)+". After stage "+M(n)+" it is "+M(curr)+". Since each stage adds tiles, the first stage with enough tiles is "+M(n)+".")
       ]};
     }
   });
@@ -1133,10 +1133,10 @@ QB_PRACTICE_PARTS.push([88, function () { // practice-visual-sequences.js
       const [a,x,delta]=rng.pick(options);
       const sum=geoSum(a,n),coeff=n*(n-1)/2;
       return {params:{a,n,x},graph:columns(a),
-        stem:tileIntro+" A second design adds "+M(x)+" tiles at the first stage. Its stage amounts form an arithmetic sequence. Both designs have used the same total number of tiles after "+M(n)+" stages.",parts:[
-          P("Find the number of tiles used by the first design after those stages.",3,ans.int(sum),
-            "Use the sum of the first "+M(n)+" terms of the geometric sequence with stage amounts "+formula(a)+". The total is "+M(sum)+"."),
-          P("Find the common difference for the second design.",4,ans.int(delta),
+        stem:tileIntro+" A second design adds "+M(x)+" tiles at the first stage. For this design, the numbers of tiles added at each stage form an arithmetic sequence. After "+M(n)+" stages, the two designs have the same total number of tiles.",parts:[
+          P("Find the total number of tiles in the first design after "+M(n)+" stages.",3,ans.int(sum),
+            "Use the sum of the first "+M(n)+" terms of the geometric sequence "+formula(a)+". The total is "+M(sum)+"."),
+          P("Find the common difference of the arithmetic sequence.",4,ans.int(delta),
             "If the common difference is "+M("d")+", the arithmetic total is "+M((n*x)+"+"+coeff+"d")+".",
             "Set this equal to "+M(sum)+" and solve for "+M("d")+", giving "+M(delta)+".")
         ]};
@@ -1235,52 +1235,52 @@ QB_PRACTICE_PARTS.push([95, function () { // practice-visual-v07-replay.js
     const coords=pairs.map(([u,v])=>({x:u,y:v}));
     const ys=coords.map(v=>v.y);
     const graph={x:[x-4,x+4],y:[Math.min(...ys)-3,Math.max(...ys)+3],xStep:2,yStep:5,points:coords,functions:[],
-      alt:"Scatter plot of route length and score. Horizontal axis is route length x, vertical axis is score y. Recorded pairs: "+pairs.map(p=>p.join(", ")).join("; ")+"."};
+      alt:"Scatter plot of route length and score. Horizontal axis is route length x, vertical axis is score y. Points: "+pairs.map(p=>p.join(", ")).join("; ")+"."};
     const table={head:[M("x"),M("y")],rows:pairs.map(p=>p.map(N))};
-    const stem="An arcade game records route length "+M("x")+" and score "+M("y")+". The scatter plot shows one point for each replay. To estimate route length from score, the game fits "+M("x")+" on "+M("y")+".";
+    const stem="An arcade game records route length "+M("x")+" and score "+M("y")+". The scatter plot shows the data for six games. The regression line of "+M("x")+" on "+M("y")+" is used to estimate route length from score.";
     return {x,y,k,j,delta,i,pairs,a,b,fit,wrong,cap,graph,table,stem,params:{x,y,k,j,delta,i,pairs,cap}};
   }
   const fitted=s=>M("x="+s.x+"+"+fmt.frac(s.a,s.b)+"(y-"+s.y+")");
   const point=s=>M("\\left("+s.x+","+s.y+"\\right)");
   register({...core,unknown:"read-the-mean-score-estimate",title:"Replay calibration: estimate length at the mean score",levels:[1],calculator:false,
-    build({rng}){const s=setup(rng);return {graph:s.graph,params:s.params,stem:s.stem+" The fitted line is "+fitted(s)+".",parts:[
-      P("Find the estimated route length at score "+N(s.y)+".",2,ans.int(s.x),
-        "Use the given score as "+M("y")+". At the mean score, the difference in brackets is zero.")
+    build({rng}){const s=setup(rng);return {graph:s.graph,params:s.params,stem:s.stem+" Its equation is "+fitted(s)+".",parts:[
+      P("Estimate the route length for a score of "+N(s.y)+".",2,ans.int(s.x),
+        "Substitute "+M("y="+s.y)+". The value in the brackets is zero.")
     ]};}});
-  register({...core,unknown:"find-an-x-direction-residual",title:"Replay calibration: measure the prediction error in length",levels:[2],calculator:false,
+  register({...core,unknown:"find-an-x-direction-residual",title:"Replay calibration: compare an estimate with the actual length",levels:[2],calculator:false,
     build({rng}){const s=setup(rng),[ox,oy]=s.pairs[s.i],pred=s.x*s.b+s.a*(oy-s.y);
-      return {graph:s.graph,params:s.params,stem:s.stem+" The fitted line is "+fitted(s)+". One replay had length "+N(ox)+" and score "+N(oy)+".",parts:[
-        P("Find the fitted route length for this replay's score. Give an exact value.",2,ans.frac(pred,s.b),
+      return {graph:s.graph,params:s.params,stem:s.stem+" Its equation is "+fitted(s)+". One game had route length "+N(ox)+" and score "+N(oy)+".",parts:[
+        P("Use the regression line to find the exact estimated route length for this score.",2,ans.frac(pred,s.b),
           "Substitute the score into the line that predicts length."),
-        P("Find the observed route length minus its fitted route length. Give an exact value.",2,ans.frac(ox*s.b-pred,s.b),
-          "Subtract the fitted length from the observed length. This residual is measured in the horizontal direction.")
+        P("Find the exact value of the actual route length minus the estimated route length.",2,ans.frac(ox*s.b-pred,s.b),
+          "Subtract the estimated length from the actual length.")
       ]};}});
-  register({...core,unknown:"rebuild-a-centered-calibration",title:"Replay calibration: rebuild a fit from its mean point",levels:[3],calculator:false,
+  register({...core,unknown:"rebuild-a-centered-calibration",title:"Replay calibration: use the mean point",levels:[3],calculator:false,
     skills:[...core.skills,"SL4.10.mean-point-intersection"],
     build({rng}){const s=setup(rng),intercept=s.x*s.b-s.a*s.y;
-      return {graph:s.graph,params:s.params,stem:s.stem+" The mean point is "+point(s)+" and the fitted gradient in the equation for "+M("x")+" is "+F(s.a,s.b)+".",parts:[
-        P("In the equation "+M("x=ay+b")+", find the exact value of "+M("b")+".",3,ans.frac(intercept,s.b),
-          "The regression line passes through the mean point. Substitute its two coordinates and the given gradient."),
-        P("Find the estimated route length for score "+N(s.y+s.delta)+". Give an exact value.",3,ans.frac(s.x*s.b+s.a*s.delta,s.b),
-          "The estimated length is the mean length plus the fitted gradient multiplied by the difference from the mean score.")
+      return {graph:s.graph,params:s.params,stem:s.stem+" Its equation is "+M("x=ay+b")+", where "+M("a="+fmt.frac(s.a,s.b))+". The mean point of the data is "+point(s)+".",parts:[
+        P("Find the exact value of "+M("b")+".",3,ans.frac(intercept,s.b),
+          "The regression line passes through the mean point. Substitute its coordinates and the value of "+M("a")+"."),
+        P("Find the exact estimated route length for a score of "+N(s.y+s.delta)+".",3,ans.frac(s.x*s.b+s.a*s.delta,s.b),
+          "Substitute "+M("y="+(s.y+s.delta))+" into the equation.")
       ]};}});
-  register({...core,unknown:"fit-and-predict-length-from-data",title:"Replay calibration: fit length as a response",levels:[4],calculator:true,
-    build({rng}){const s=setup(rng);return {graph:s.graph,table:s.table,params:s.params,stem:s.stem+" The table gives the same values.",parts:[
-      P("Fit the regression of route length on score. Find the gradient in "+M("x=ay+b")+" to three significant figures.",3,ans.sf(s.a/s.b,3),
-        "Set score as the explanatory variable and route length as the response. Read the fitted gradient from the technology output."),
-      P("Estimate the route length for score "+N(s.y+s.delta)+" to three significant figures.",3,ans.sf(s.fit,3),
-        "Substitute the given score into the regression that predicts length. Keep the unrounded coefficients until the end.")
+  register({...core,unknown:"fit-and-predict-length-from-data",title:"Replay calibration: find a line of x on y",levels:[4],calculator:true,
+    build({rng}){const s=setup(rng);return {graph:s.graph,table:s.table,params:s.params,stem:s.stem+" The table gives the same data.",parts:[
+      P("The equation of this line is "+M("x=ay+b")+". Find the value of "+M("a")+", to three significant figures.",3,ans.sf(s.a/s.b,3),
+        "On the calculator, use score as the independent variable and route length as the dependent variable. The gradient is "+M("a")+"."),
+      P("Estimate the route length for a score of "+N(s.y+s.delta)+", to three significant figures.",3,ans.sf(s.fit,3),
+        "Substitute the score into the equation from part (a). Keep the unrounded coefficients until the end.")
     ]};}});
-  register({...core,unknown:"diagnose-the-wrong-fit-decision",title:"Replay calibration: diagnose a decision that flips",levels:[5],calculator:true,
+  register({...core,unknown:"diagnose-the-wrong-fit-decision",title:"Replay calibration: compare two regression lines",levels:[5],calculator:true,
     syllabus:["4.10","4.4"],skills:[...core.skills,"SL4.4.regression-y-on-x"],
-    build({rng}){const s=setup(rng);return {graph:s.graph,table:s.table,params:s.params,stem:s.stem+" The table gives the recorded pairs. A route is recommended if its estimated length is at most "+N(s.cap)+" at a score of "+N(s.y+s.delta)+".",parts:[
-      P("Fit length on score and find the estimated length to three significant figures.",3,ans.sf(s.fit,3),
-        "Fit "+M("x")+" as the response to "+M("y")+". Substitute the specified score into that regression."),
-      P("A tester instead fits score on length, then solves that equation for length. Find the tester's estimate to three significant figures.",3,ans.sf(s.wrong,3),
-        "Fit "+M("y")+" as the response to "+M("x")+". Set the fitted score equal to the specified score and solve for length."),
-      P("Using the correct fit, find how far the estimated length is below the recommendation limit. Give the answer to three significant figures.",2,ans.sf(s.cap-s.fit,3),
-        "Do not invert the other regression line: it was fitted to predict score, not length.",
-        "The correct prediction is under the limit; the tester's prediction is over it. Subtract the unrounded correct prediction from the limit.")
+    build({rng}){const s=setup(rng);return {graph:s.graph,table:s.table,params:s.params,stem:s.stem+" The table gives the same data. For a score of "+N(s.y+s.delta)+", a route is recommended if its estimated length is at most "+N(s.cap)+".",parts:[
+      P("Use the regression line of "+M("x")+" on "+M("y")+" to estimate the route length for this score, to three significant figures.",3,ans.sf(s.fit,3),
+        "Find the regression line of "+M("x")+" on "+M("y")+". Substitute the score into its equation."),
+      P("A student uses the regression line of "+M("y")+" on "+M("x")+" instead, and solves its equation to find "+M("x")+" for this score. Find the student's estimate, to three significant figures.",3,ans.sf(s.wrong,3),
+        "Find the regression line of "+M("y")+" on "+M("x")+". Substitute the score for "+M("y")+" and solve for "+M("x")+"."),
+      P("Find how much less the estimate in part (a) is than "+N(s.cap)+", to three significant figures.",2,ans.sf(s.cap-s.fit,3),
+        "The line of "+M("y")+" on "+M("x")+" is for estimating score, not length, so do not use the student's estimate.",
+        "The correct estimate is below the limit, but the student's estimate is above it. Subtract the unrounded correct estimate from the limit.")
     ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -1359,7 +1359,7 @@ QB_PRACTICE_PARTS.push([100, function () { // practice-visual-v12-domino-parity.
     representation:"graph",format:"value",situationKey:"domino-parity",calculator:false};
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
   const N=n=>"$"+fmt.num(n)+"$";
-  const stem="A domino covers exactly two squares that share an edge. A covering must use each playable square exactly once, with no gaps or overlaps. The dots alternate between filled and open.";
+  const stem="A domino covers exactly two squares that share an edge. In a complete covering of a board, every square is covered by exactly one domino. The dots on the squares of the board shown alternate between filled and open.";
   const grid=(w,h)=>Array.from({length:w*h},(_,i)=>[i%w,Math.floor(i/w)]);
   const parity=([x,y],flip)=>(x+y+flip+40)%2===0;
   const coord=([x,y])=>String.fromCharCode(65+x)+(y+1);
@@ -1383,10 +1383,10 @@ QB_PRACTICE_PARTS.push([100, function () { // practice-visual-v12-domino-parity.
       for(let y=0;y<=top;y++)shapes.push({type:"text",at:[-.93,y],text:String(y+1)});
     }
     const labelText=Object.entries(labels).map(([xy,label])=>label+" at "+coord(xy.split(",").map(Number)));
-    const alt="Playable filled dots: "+cells.filter(p=>parity(p,flip)).map(coord).join(", ")+". Playable open dots: "+cells.filter(p=>!parity(p,flip)).map(coord).join(", ")+"."
+    const alt="Squares with filled dots: "+cells.filter(p=>parity(p,flip)).map(coord).join(", ")+". Squares with open dots: "+cells.filter(p=>!parity(p,flip)).map(coord).join(", ")+"."
       +(holes.length?" Missing squares: "+holes.map(coord).join(", ")+".":"")
       +(labelText.length?" Labels: "+labelText.join("; ")+".":"")
-      +(ghosts.length?" Unavailable candidate squares: "+ghosts.map(p=>p[2]+" at "+coord(p)).join("; ")+".":"");
+      +(ghosts.length?" Squares not on the original board: "+ghosts.map(p=>p[2]+" at "+coord(p)).join("; ")+".":"");
     return {shapes,alt};
   }
   function board(rng){
@@ -1398,26 +1398,26 @@ QB_PRACTICE_PARTS.push([100, function () { // practice-visual-v12-domino-parity.
   }
   register({...core,unknown:"count-the-two-dot-classes",title:"Domino board: count both dot types",levels:[1],
     build({rng}){const s=board(rng);return {stem,graph:figure(s.cells,s.flip,{holes:s.holes,axes:true}),params:s.params,parts:[
-      P("Count the playable squares with filled dots.",1,ans.int(s.filled),"Count the filled dots only. A missing square does not count."),
-      P("Count the playable squares with open dots.",1,ans.int(s.cells.length-s.filled),"Count the open dots only.")
+      P("Write down the number of squares with filled dots.",1,ans.int(s.filled),"Count the filled dots only. A missing square does not count."),
+      P("Write down the number of squares with open dots.",1,ans.int(s.cells.length-s.filled),"Count the open dots only.")
     ]};}});
-  register({...core,unknown:"track-the-domino-invariant",title:"Domino board: what does one domino remove?",levels:[2],
-    build({rng}){const s=board(rng),n=rng.int(1,Math.floor(s.w/2)),open=s.cells.length-s.filled;return {stem:stem+" Each time you place a domino, its two squares are no longer available.",graph:figure(s.cells,s.flip,{holes:s.holes,axes:true}),params:{...s.params,n},parts:[
-      P("How many filled dots does a single domino cover?",1,ans.int(1),"Sharing an edge always changes the dot type, across a row or down a column."),
-      P("Suppose "+N(n)+" dominoes are placed without overlaps. How many open dots remain playable?",2,ans.int(open-n),"Every domino covers one open dot, so the open-dot count decreases by "+N(n)+".")
+  register({...core,unknown:"track-the-domino-invariant",title:"Domino board: what does one domino cover?",levels:[2],
+    build({rng}){const s=board(rng),n=rng.int(1,Math.floor(s.w/2)),open=s.cells.length-s.filled;return {stem:stem+"",graph:figure(s.cells,s.flip,{holes:s.holes,axes:true}),params:{...s.params,n},parts:[
+      P("Write down the number of filled dots that one domino covers.",1,ans.int(1),"Two squares that share an edge always have different types of dot."),
+      P((n===1?"One domino is":N(n)+" dominoes are")+" placed on the board"+(n===1?"":" without overlapping")+". Find the number of open dots that are not covered.",2,ans.int(open-n),"Each domino covers one open dot, so subtract "+N(n)+" from the number of open dots.")
     ]};}});
   register({...core,unknown:"prove-the-unequal-board-impossible",title:"Domino board: prove an impossible covering",levels:[3],
     build({rng}){const s=board(rng);return {stem,graph:figure(s.cells,s.flip,{holes:s.holes,axes:true}),params:s.params,parts:[
-      P("What is the smallest upper bound on the number of dominoes you can place, using only the two dot counts?",2,ans.int(Math.min(s.filled,s.cells.length-s.filled)),"Each domino uses one square of each kind. There cannot be more dominoes than squares of the less common dot type."),
-      P("Explain why no complete domino covering is possible.",3,ans.self("Every domino covers one filled and one open dot; a complete covering requires equal counts; the board has unequal counts."),
-        "Every domino would remove one filled and one open dot. The difference between the two counts would stay "+N(2)+", but a completely covered board would have difference "+N(0)+".")
+      P("The numbers of filled and open dots give an upper limit for the number of dominoes that can be placed without overlapping. Find this limit.",2,ans.int(Math.min(s.filled,s.cells.length-s.filled)),"Each domino uses one square of each kind. There cannot be more dominoes than squares of the less common dot type."),
+      P("Explain why a complete covering of this board is not possible.",3,ans.self("Every domino covers one filled and one open dot; a complete covering requires equal counts; the board has unequal counts."),
+        "Each domino covers one filled and one open dot, so a complete covering needs equal numbers of filled and open dots. On this board the two numbers differ by "+N(2)+".")
     ]};}});
   const ways=[1,1,2,3,5,8,13,21,34];
   register({...core,unknown:"compare-the-corner-decisions",title:"Domino board: compare two ways to start",levels:[4],
-    build({rng}){const w=rng.int(4,8),flip=rng.int(0,1),cells=grid(w,2),up=rng.bool(),left=rng.bool(),at=[left?0:w-1,up?1:0];return {stem:stem+" The marked square A is in the "+(up?"top":"bottom")+"-"+(left?"left":"right")+" corner. Coverings count as different only if at least one pair of squares is different.",graph:figure(cells,flip,{labels:{[at.join()]:"A"}}),params:{w,flip,cells,at},parts:[
-      P("How many complete coverings use a vertical domino at A?",3,ans.int(ways[w-1]),"This leaves "+N(w-1)+" complete columns. At one end of any such strip, use one vertical domino or two stacked horizontal dominoes. These cases remove one or two columns, respectively. A strip of zero or one columns has one covering."),
-      P("How many complete coverings use a horizontal domino at A?",3,ans.int(ways[w-2]),"The square "+(up?"below":"above")+" A now also needs a horizontal domino, since a vertical one would overlap. The two dominoes leave "+N(w-2)+" complete columns. Count their coverings by the same two cases."),
-      P("Find the total number of complete coverings.",1,ans.int(ways[w]),"The two starting orientations are disjoint and exhaustive. Add "+N(ways[w-1])+" and "+N(ways[w-2])+".")
+    build({rng}){const w=rng.int(4,8),flip=rng.int(0,1),cells=grid(w,2),up=rng.bool(),left=rng.bool(),at=[left?0:w-1,up?1:0];return {stem:stem+" Square A is in the "+(up?"top":"bottom")+"-"+(left?"left":"right")+" corner. Two coverings are different if they do not have all their dominoes in the same positions.",graph:figure(cells,flip,{labels:{[at.join()]:"A"}}),params:{w,flip,cells,at},parts:[
+      P("Find the number of complete coverings in which a vertical domino covers A.",3,ans.int(ways[w-1]),"This leaves "+N(w-1)+" complete columns. At one end of a strip there is either one vertical domino or two horizontal dominoes, one above the other. These use one column or two columns, respectively. A strip of no columns or one column has one covering."),
+      P("Find the number of complete coverings in which a horizontal domino covers A.",3,ans.int(ways[w-2]),"The square "+(up?"below":"above")+" A now also needs a horizontal domino, since a vertical one would overlap. The two dominoes leave "+N(w-2)+" complete columns. Count their coverings by the same two cases."),
+      P("Find the total number of complete coverings.",1,ans.int(ways[w]),"The domino that covers A is either vertical or horizontal, so add "+N(ways[w-1])+" and "+N(ways[w-2])+".")
     ]};}});
   // A and C are ordered around their shared neighbour; the two repairs differ structurally.
   const challengeBoards=[
@@ -1455,17 +1455,17 @@ QB_PRACTICE_PARTS.push([100, function () { // practice-visual-v12-domino-parity.
         const completions=covers([...other,candidates[i]]);
         const pairLabel=p=>p===candidates[i]?target:active[p.join(",")];
         const list=completions.map(cover=>cover.map(([u,v])=>pairLabel(u)+"–"+pairLabel(v)).join(", "));
-        return P(i===0?"Remove A and make X playable, while Y stays unavailable. Find the number of complete coverings.":"Instead, remove A and make Y playable, while X stays unavailable. Find the number of complete coverings.",3,ans.int(completions.length),
-          "C still has only "+partner+" as a playable edge-neighbour, so pair them first.",
-          "For the remaining squares, pick an uncovered square and try each available edge-neighbour. Continue until all squares are paired.",
-          "Complete pairings of the remaining squares: "+list.join("; ")+".");
+        return P(i===0?"Square A is removed from the original board and square X is added. Find the number of complete coverings of the new board.":"Instead, square A is removed from the original board and square Y is added. Find the number of complete coverings of the new board.",3,ans.int(completions.length),
+          "C still shares an edge only with "+partner+", so one domino must cover these two squares.",
+          "For the other squares, choose an uncovered square and try each uncovered square that shares an edge with it. Continue until all the squares are covered.",
+          "Complete coverings of the other squares: "+list.join("; ")+".");
       }
-      return {stem:stem+" The squares marked X and Y are not initially playable. Two different coverings pair at least one square with a different neighbour.",
+      return {stem:stem+" The dashed squares X and Y are not part of the original board. Two coverings are different if they do not have all their dominoes in the same positions.",
         graph:figure(cells,flip,{labels:active,ghosts}),params:{cells,candidates,flip,active,shape},
         parts:[
-          P("A player claims that equal filled and open dot counts guarantee a covering. Which square is the only possible partner for both A and C on the original board?",3,
+          P("A player claims that every board with equal numbers of filled and open dots has a complete covering. The original board shows that this is false. Which square is the only one that shares an edge with A and also the only one that shares an edge with C?",3,
             ans.choice(rng,{text:"Square "+partner,value:partner},alternatives.map(label=>({text:"Square "+label,value:label}))),
-            "The original board has equal dot counts, but A and C each have only "+partner+" as a playable edge-neighbour. That square cannot belong to two dominoes, so the board disproves the claim."),
+            "The original board has equal numbers of filled and open dots, but A and C each share an edge only with "+partner+". One square cannot be covered by two dominoes, so there is no complete covering."),
           repair(0),repair(1)
         ]};
     }});
@@ -2007,9 +2007,9 @@ QB_PRACTICE_PARTS.push([170, function () { // practice-wave4-geo01.js
   const O=(value,text)=>({value,text});
   const pick=(rng,key,os)=>ans.choice(rng,os.find(o=>o.value===key),os.filter(o=>o.value!==key),os.length);
   const closed=(l,r)=>"$["+l+","+r+"]$";
-  const options=()=>[O("both","One mirror works for every possible target."),O("after","Every target has a route, but no single mirror works for all of them."),O("none","At least one possible target has no route.")];
+  const options=()=>[O("both","One of the mirrors works for every possible value of $d$."),O("after","For every possible value of $d$ at least one mirror works, but neither mirror works for all of them."),O("none","For at least one possible value of $d$, neither mirror works.")];
   register({type:"t2-cw4-reflected-path-choice",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus:["2.1","2.2"],skills:["SL2.1.line-model","SL2.1.intersection-lines","SL2.2.domain","SL2.2.function-model"],
-    unknown:"guarantee-a-reflected-path-before-or-after-measuring",representation:"diagram",format:"value",levels:[5],calculator:false,title:"Which reflected route can you promise?",
+    unknown:"guarantee-a-reflected-path-before-or-after-measuring",representation:"diagram",format:"value",levels:[5],calculator:false,title:"Reflecting a light ray in one of two mirrors",
     build({rng}){
       const h=rng.int(0,3),e=rng.int(1,3),w=rng.int(2*e+3,2*e+7),L=h+rng.int(7,11),U=L+w;
       const mode=rng.pick(["disjoint","touch","narrow","wide"]),overlap=mode==="disjoint"?-rng.int(1,2):mode==="touch"?0:mode==="narrow"?e:2*e+1,
@@ -2032,27 +2032,27 @@ QB_PRACTICE_PARTS.push([170, function () { // practice-wave4-geo01.js
           {type:"point",at:P0,label:"P",dir:[-1,1]},
           {type:"point",at:image,label:"B′",dir:[1,0]}]};
       return {params:{h,e,L,U,R,V,X,mode,centre,promised,sample},graph,
-        stem:"Send a light ray from $A=("+h+",2)$ to a target $B=(d,1)$, where $d>"+h+"$. The ray must bounce off one mirror. The upper mirror is on $y=4$ from $x="+fmt.frac(3*h+2*L,5)+"$ to $x="+fmt.frac(3*h+2*U,5)+"$; the lower mirror is on $y=0$ from $x="+fmt.frac(h+2*R,3)+"$ to $x="+fmt.frac(h+2*V,3)+"$. Endpoints count.\n\nIn the example, the solid arrows show the route $A\\to P\\to B$. Reflect $B$ to $B'$: draw a perpendicular through $B$ and go the same distance on the other side of the mirror line. The straight line $AB'$ meets the mirror line at $P$. The route works only if $P$ lies on the mirror segment. No angles are needed.",
+        stem:"A light ray travels from $A("+h+",\\,2)$ to a target $B(d,\\,1)$, where $d>"+h+"$, by reflection in one of two mirrors. The upper mirror is on the line $y=4$ from $x="+fmt.frac(3*h+2*L,5)+"$ to $x="+fmt.frac(3*h+2*U,5)+"$. The lower mirror is on the line $y=0$ from $x="+fmt.frac(h+2*R,3)+"$ to $x="+fmt.frac(h+2*V,3)+"$. The endpoints are part of each mirror.\n\nThe diagram shows an example with reflection in the upper mirror. The solid arrows show the path $A\\to P\\to B$. The point $B'$ is the reflection of $B$ in the mirror line, and the straight line $AB'$ meets the mirror line at $P$. The ray can reach $B$ in this way only if $P$ lies on the mirror.",
         parts:[
-          P("For a new target with $d="+X+"$, find the $x$-coordinate where $AB'$ meets the full upper line $y=4$.",2,ans.frac(3*h+2*X,5),
-            "The reflected B is at height "+F(7)+". The upper line is "+F(2)+" of the "+F(5)+" vertical units from A to that image. So the bounce $x$ is $\\dfrac{3\\times "+h+"+2d}{5}$, which gives "+F(3*h+2*X,5)+"."),
-          P("For the same target, find the $x$-coordinate of the hit on the full line $y=0$.",2,ans.frac(h+2*X,3),
-            "The reflected B is at height "+F(-1)+". The lower line is "+F(2)+" of the "+F(3)+" vertical units from A to the reflected point. The bounce $x$ is $\\dfrac{"+h+"+2d}{3}$."),
-          P("As the target moves, what is the smallest $d$ for which the ray can hit the upper mirror segment?",1,ans.int(L),
-            "Solving the two endpoint inequalities for the upper bounce coordinate gives the allowed interval "+closed(L,U)+"."),
-          P("What is the largest $d$ for which the ray can hit the lower mirror segment?",1,ans.int(V),
-            "Solving the two endpoint inequalities for the lower bounce coordinate gives the allowed interval "+closed(R,V)+"."),
-          P("If both mirrors are available for the same target, which route is shorter?",2,pick(rng,"lower",[
-            O("upper","Upper, because the upper segment is further left."),
-            O("lower","Lower, because the straight reflected path has smaller vertical separation."),
-            O("equal","They have equal length because the horizontal displacement is the same.")]),
-            "Reflecting the second leg preserves its length. The two straight reflected paths share the horizontal displacement from A to B, but their vertical lengths are "+F(5)+" and "+F(3)+". The lower route is shorter by Pythagoras."),
-          P("A measurement gives $d_0="+fmt.frac(centre,2)+"$. The true $d$ can be anywhere from $d_0-"+e+"$ to $d_0+"+e+"$, inclusive. Can you pick one mirror now that works for every possible $d$? If not, would waiting to find out the true $d$ always let you pick a mirror that works?",3,
+          P("Consider the target with $d="+X+"$. For reflection in the line $y=4$, find the $x$-coordinate of $P$.",2,ans.frac(3*h+2*X,5),
+            "The reflected B is at height "+F(7)+". The upper line is "+F(2)+" of the "+F(5)+" vertical units from A to that image. So the $x$-coordinate of $P$ is $\\dfrac{3\\times "+h+"+2d}{5}$, which gives "+F(3*h+2*X,5)+"."),
+          P("For the same target and reflection in the line $y=0$, find the $x$-coordinate of $P$.",2,ans.frac(h+2*X,3),
+            "The reflected B is at height "+F(-1)+". The lower line is "+F(2)+" of the "+F(3)+" vertical units from A to the reflected point. So the $x$-coordinate of $P$ is $\\dfrac{"+h+"+2d}{3}$."),
+          P("Find the smallest value of $d$ for which the ray can reach $B$ by reflection in the upper mirror.",1,ans.int(L),
+            "The $x$-coordinate of $P$ must lie between the endpoints of the upper mirror. Solving for $d$ gives the interval "+closed(L,U)+"."),
+          P("Find the largest value of $d$ for which the ray can reach $B$ by reflection in the lower mirror.",1,ans.int(V),
+            "The $x$-coordinate of $P$ must lie between the endpoints of the lower mirror. Solving for $d$ gives the interval "+closed(R,V)+"."),
+          P("Suppose that the ray can reach the same target $B$ by reflection in either mirror. Which path is shorter?",2,pick(rng,"lower",[
+            O("upper","The path using the upper mirror, because this mirror is further to the left."),
+            O("lower","The path using the lower mirror, because the vertical distance from $A$ to $B'$ is smaller."),
+            O("equal","The paths have equal length, because the horizontal distance from $A$ to $B$ is the same.")]),
+            "Reflecting the second leg preserves its length. Each path has the same length as $AB'$. The horizontal distance is the same for both mirrors, but the vertical distances are "+F(5)+" and "+F(3)+". So the path using the lower mirror is shorter, by Pythagoras' theorem."),
+          P("The value of $d$ is measured as $"+fmt.frac(centre,2)+"$. The true value of $d$ differs from this by at most "+F(e)+". Which statement is true?",3,
             pick(rng,current,options()),
-            "The full possible interval is $\\left["+fmt.frac(centre-2*e,2)+","+fmt.frac(centre+2*e,2)+"\\right]$. A fixed mirror needs that whole interval inside one allowed range. A later choice needs only their union to cover it.",
-            mode==="disjoint"?"The possible interval contains a point in the gap between mirrors.":mode==="wide"?"The possible interval fits inside the overlap, so a fixed mirror works.":"The possible interval crosses the join. The two ranges together cover it, but neither range contains the whole interval."),
-          P("Now the measurement gives $d_0="+promised+"$, with the same error bound. Is there one mirror that works for every possible $d$, or can you only guarantee a route by waiting, or neither?",2,
-            pick(rng,"both",options()),"The largest possible $d$ is exactly "+F(V)+", which counts as an endpoint. The lower mirror covers the whole interval, so it can be chosen in advance.")
+            "The full possible interval is $\\left["+fmt.frac(centre-2*e,2)+","+fmt.frac(centre+2*e,2)+"\\right]$. One mirror works for every value only if this whole interval lies inside the interval for that mirror. Compare it with the intervals "+closed(L,U)+" and "+closed(R,V)+".",
+            mode==="disjoint"?"The possible interval contains a value of $d$ between these two intervals, where neither mirror works.":mode==="wide"?"The possible interval lies inside both intervals, so either mirror works for every value.":"The two intervals together cover the possible interval, but neither of them contains all of it."),
+          P("For another target, $d$ is measured as "+F(promised)+". The true value of $d$ again differs from this by at most "+F(e)+". Which statement is true?",2,
+            pick(rng,"both",options()),"The largest possible $d$ is exactly "+F(V)+", which counts as an endpoint. The lower mirror therefore works for the whole interval.")
         ]};
     }
   });
@@ -2157,44 +2157,44 @@ QB_PRACTICE_PARTS.push([175, function () { // practice-wave4-prob02.js
       const mode=r.pick(["strict","weak","unique","inconsistent"]);
       const z=F(b,n),qb=F(p2+b,n),p0f=F(p0,n);
       const common=[
-        P("Calculate the expectation using B's full table.",2,ans.frac(m,n),
+        P("Calculate $\\mathrm{E}(X)$ for Team B.",2,ans.frac(m,n),
           "Multiply each score by its probability and add: $0+"+fmt.frac(p1,n)+"+"+fmt.frac(2*p2,n)+"+"+fmt.frac(k*b,n)+"="+fmt.frac(m,n)+"$."),
-        P("For A, put $z=\\mathrm{P}(X="+k+")$. Which pair gives $\\mathrm{P}(X=1)$ and $\\mathrm{P}(X=2)$ in that order?",3,
+        P("For Team A, let $z=\\mathrm{P}(X="+k+")$. Which expressions give $\\mathrm{P}(X=1)$ and $\\mathrm{P}(X=2)$, in that order?",3,
           choice(r,[O("exact",formula(2*s-m,n,k-2)+" and "+formula(m-s,n,1-k),"These satisfy both equations."),
             O("swap",formula(m-s,n,1-k)+" and "+formula(2*s-m,n,k-2),"The two probabilities are reversed."),
             O("sign",formula(2*s-m,n,2-k)+" and "+formula(m-s,n,k-1),"Check the signs when eliminating the two unknown probabilities.")],"exact"),
-          "The missing probabilities sum to "+F(s,n)+". Their weighted contributions and "+F(k)+" times $z$ sum to "+F(m,n)+". Eliminate one probability."),
-        P("Find the least feasible value of $z$.",1,ans.frac(loN,loD),
-          "Nonnegative $\\mathrm{P}(X=1)$ and $z$ give the lower bound "+F(loN,loD)+"."),
-        P("Find the greatest feasible value of $z$.",1,ans.frac(hiN,hiD),
-          "Nonnegative $\\mathrm{P}(X=2)$ gives the upper bound "+F(hiN,hiD)+". The remaining constraints allow it."),
-        P("Find the minimum possible qualifying probability for A. On paper, give a compatible table that attains it.",2,ans.frac(...lowQ),
-          "Qualifying probability is "+formula(m-s,n,2-k)+", decreasing as $z$ increases.",
+          "The missing probabilities sum to "+F(s,n)+". Also, $\\mathrm{P}(X=1)+2\\,\\mathrm{P}(X=2)+"+k+"z="+fmt.frac(m,n)+"$. Solve these two equations for $\\mathrm{P}(X=1)$ and $\\mathrm{P}(X=2)$ in terms of $z$."),
+        P("Find the least possible value of $z$.",1,ans.frac(loN,loD),
+          "Both $\\mathrm{P}(X=1)$ and $z$ must be at least $0$. This gives the least value "+F(loN,loD)+"."),
+        P("Find the greatest possible value of $z$.",1,ans.frac(hiN,hiD),
+          "$\\mathrm{P}(X=2)$ must be at least $0$. This gives the greatest value "+F(hiN,hiD)+", and the other probabilities are then also at least $0$."),
+        P("Find the minimum possible probability that Team A qualifies. In your working, give a probability distribution for which this occurs.",2,ans.frac(...lowQ),
+          "The probability of qualifying is "+formula(m-s,n,2-k)+", which decreases as $z$ increases.",
           "At the greatest value of $z$, the four probabilities are "+witness(hiN,hiD)+"."),
-        P("Find the maximum possible qualifying probability for A. On paper, give a compatible table that attains it.",1,ans.frac(...highQ),
+        P("Find the maximum possible probability that Team A qualifies. In your working, give a probability distribution for which this occurs.",1,ans.frac(...highQ),
           "At the least value of $z$, the four probabilities are "+witness(loN,loD)+".")
       ];
       const end={
-        strict:()=>P("Can A strictly beat B on both qualifying and scoring "+F(k)+"?",2,
-          choice(r,[O("never","No. One probability increases only as the other decreases.","B's value of z is the crossover for both."),
-            O("always","Yes. Increasing the top-score probability improves both probabilities.","The mean constraint forces the middle probability to fall faster."),
-            O("ties","Yes. Matching B on both qualifies as strictly beating B.","A tie is not a strict improvement.")],"never"),
-          "Beating B on qualifying needs $z<"+fmt.frac(b,n)+"$, while beating B on the top score needs $z>"+fmt.frac(b,n)+"$."),
-        weak:()=>P("If A must be at least as good as B on both measures, what value of $z$ can A use?",2,ans.frac(b,n),
-          "The two conditions are now $z\\le "+fmt.frac(b,n)+"$ and $z\\ge "+fmt.frac(b,n)+"$. Only equality works; both teams tie."),
-        unique:()=>P("A says its table is uniquely determined by the two reported summaries. Which conclusion is correct?",2,
-          choice(r,[O("not-unique","No. The two endpoint tables both work and are different.","A continuous interval of values is feasible."),
-            O("unique","Yes. B supplies the only compatible table.","B is a witness, not a uniqueness proof."),
-            O("none","No. There are no compatible tables.","The endpoint tables already show feasibility.")],"not-unique"),
-          "Both endpoint tables preserve the same expectation and zero-score probability, but their probabilities of qualifying differ."),
-        inconsistent:()=>P("Keep A's zero-score probability unchanged. Could A change its reported expectation to "+F(k*s+1,n)+"?",2,
-          choice(r,[O("impossible","No. Even moving all the probability for nonzero scores to the top score would not reach it.","The proposed expectation exceeds the largest possible."),
-            O("possible","Yes. Increase the probability of the top score enough.","The top-score probability cannot exceed the total for nonzero scores."),
+        strict:()=>P("Can Team A have both a greater probability of qualifying than Team B and a greater probability of scoring "+F(k)+" than Team B?",2,
+          choice(r,[O("never","No. One probability increases only as the other decreases.","Compare each probability at the value of $z$ for Team B."),
+            O("always","Yes. Increasing the probability of scoring "+F(k)+" increases both probabilities.","The mean constraint forces the middle probability to fall faster."),
+            O("ties","Yes. The two probabilities can both be equal to those of Team B.","Equal probabilities are not greater.")],"never"),
+          "A greater probability of qualifying needs $z<"+fmt.frac(b,n)+"$, but a greater probability of scoring "+F(k)+" needs $z>"+fmt.frac(b,n)+"$."),
+        weak:()=>P("The probability of qualifying and the probability of scoring "+F(k)+" are both at least as great for Team A as for Team B. Find the value of $z$.",2,ans.frac(b,n),
+          "The two conditions are now $z\\le "+fmt.frac(b,n)+"$ and $z\\ge "+fmt.frac(b,n)+"$. So $z="+fmt.frac(b,n)+"$, and the two teams have equal probabilities."),
+        unique:()=>P("Do the given values of $\\mathrm{P}(X=0)$ and $\\mathrm{E}(X)$ determine a unique probability distribution for Team A?",2,
+          choice(r,[O("not-unique","No. The least and greatest values of $z$ give two different distributions.","Every value of $z$ between them is also possible."),
+            O("unique","Yes. The only possible distribution is that of Team B.","The distribution of Team B is one possibility, but there may be others."),
+            O("none","No. There is no distribution with these values.","The least and greatest values of $z$ both give a distribution.")],"not-unique"),
+          "The distributions for the least and greatest values of $z$ have the same $\\mathrm{P}(X=0)$ and $\\mathrm{E}(X)$, but different probabilities of qualifying."),
+        inconsistent:()=>P("With the same value of $\\mathrm{P}(X=0)$, could $\\mathrm{E}(X)$ for Team A be "+F(k*s+1,n)+"?",2,
+          choice(r,[O("impossible","No. The expected score would be smaller even if every nonzero score were "+F(k)+".","This value is greater than the largest possible expected score."),
+            O("possible","Yes. This is possible if the probability of scoring "+F(k)+" is large enough.","This probability cannot exceed the total probability of the nonzero scores."),
             O("unknown","The answer cannot be determined without knowing every probability.","The highest score gives a sharp upper bound regardless of the other probabilities.")],"impossible"),
           "At most "+F(s,n)+" of the probability is at nonzero scores, each at most "+F(k)+", so the expectation cannot exceed "+F(k*s,n)+".")
       };
-      return {params:{n,k,p0,p1,p2,b,m,mode},stem:"Two teams use one scoring station. Score $X$ is "+F(0)+", "+F(1)+", "+F(2)+" or "+F(k)+". At least two points qualifies. Team A only reports $\\mathrm{P}(X=0)="+fmt.frac(p0,n)+"$ and $\\mathrm{E}(X)="+fmt.frac(m,n)+"$. Team B reports the table.",
-        table:{head:["Score","B probability"],rows:[[F(0),p0f],[F(1),F(p1,n)],[F(2),F(p2,n)],[F(k),z]]},
+      return {params:{n,k,p0,p1,p2,b,m,mode},stem:"In a game, the score $X$ of a team is "+F(0)+", "+F(1)+", "+F(2)+" or "+F(k)+". A team qualifies if it scores at least "+F(2)+". For Team A, it is known only that $\\mathrm{P}(X=0)="+fmt.frac(p0,n)+"$ and $\\mathrm{E}(X)="+fmt.frac(m,n)+"$. The table shows the probability distribution of $X$ for Team B.",
+        table:{head:["Score","Probability for Team B"],rows:[[F(0),p0f],[F(1),F(p1,n)],[F(2),F(p2,n)],[F(k),z]]},
         parts:[...common,end[mode]()]};
     }
   });
@@ -2320,31 +2320,31 @@ QB_PRACTICE_PARTS.push([177, function () { // practice-wave4-stat02.js
       const fits=deviations.map(x=>sig(x,3)===reported);
       const expected=mode==="rounded-tie"?"both":mode==="neither"?"neither":mode==="only-a"?"a":"b";
       const choice=[
-        O("a","Only file A fits. The mean by itself fits both files.","Compare each rounded standard deviation with the archive."),
-        O("b","Only file B fits. The mean by itself fits both files.","Compare each rounded standard deviation with the archive."),
-        O("both","Both files fit at the archived precision. One extra significant figure for the standard deviation would distinguish them.","The two rounded readings agree even though the unrounded values differ."),
-        O("neither","Neither file fits. The mean by itself still fits both files.","Both rounded standard deviations differ from the archive.")
+        O("a","Only file A, although both files agree with the mean.","Compare each rounded standard deviation with the given value."),
+        O("b","Only file B, although both files agree with the mean.","Compare each rounded standard deviation with the given value."),
+        O("both","Both files. A fourth significant figure would be needed to choose between them.","The two rounded standard deviations are equal, although the unrounded values differ."),
+        O("neither","Neither file, although both files agree with the mean.","Both rounded standard deviations differ from the given value.")
       ];
       return {params:{mode,shift,center,logs,missing,deviations,reported,fits},
-        stem:"Two files are possible records of the same six sensor readings. Each file has one unreadable entry. A calibration shift of "+F(shift)+" was added to every raw reading before archiving the summary. The archived mean is "+F(center+shift)+" and the archived population standard deviation is $"+fmt.sf(reported,3)+"$ to three significant figures.",
+        stem:"The table shows two files, A and B. Each may be the record of the same six sensor readings, and one reading is missing from each file. A constant of "+F(shift)+" was added to each of the six original readings. The new values have mean "+F(center+shift)+" and population standard deviation $"+fmt.sf(reported,3)+"$, correct to three significant figures.",
         table:{head:["Reading","File A","File B"],rows:Array.from({length:6},(_,i)=>[F(i+1),...logs.map((x,j)=>missing[j]===i?"?":F(x[i]))])},
         parts:[
-          P("Find the original mean.",1,ans.int(center),"Subtract the calibration shift from the archived mean. The original mean is "+F(center)+"."),
-          P("Find the total of the six raw readings.",1,ans.int(center*6),"Multiply the original mean by "+F(6)+"."),
-          ...logs.map((x,i)=>P("Find the missing raw reading in file "+(i?"B":"A")+".",1,ans.int(x[missing[i]]),
-            "Subtract the total of the five readable entries from the full total. The missing entry is "+F(x[missing[i]])+".")),
-          ...logs.map((x,i)=>P("Find the population standard deviation of file "+(i?"B":"A")+" to three significant figures.",1,ans.sf(deviations[i]),
-            "Enter all six original readings into a list, then run one-variable statistics. Use the population result, not the sample result. It is $"+fmt.sf(deviations[i],3)+"$.")),
-          P("Why can the standard deviations from the raw lists be compared directly with the archived one?",2,
-            C(rng,[O("unchanged","When one constant is added, each reading and the mean move together. None of the deviations from the mean changes.","The population sum of squared deviations and the number of readings are unchanged."),
+          P("Find the mean of the original readings.",1,ans.int(center),"Subtract the constant from the mean of the new values. The original mean is "+F(center)+"."),
+          P("Find the sum of the six original readings.",1,ans.int(center*6),"Multiply the original mean by "+F(6)+"."),
+          ...logs.map((x,i)=>P("Find the missing reading in file "+(i?"B":"A")+" that gives the mean in part (a).",1,ans.int(x[missing[i]]),
+            "Subtract the sum of the five known readings from the sum in part (b). The missing reading is "+F(x[missing[i]])+".")),
+          ...logs.map((x,i)=>P("Find the population standard deviation of the six readings in file "+(i?"B":"A")+". Give your answer to three significant figures.",1,ans.sf(deviations[i]),
+            "Enter all six readings in a list and use one-variable statistics. Use the population value, not the sample value. It is $"+fmt.sf(deviations[i],3)+"$.")),
+          P("Why can the standard deviations of the readings in the files be compared directly with $"+fmt.sf(reported,3)+"$?",2,
+            C(rng,[O("unchanged","Adding the constant changes each reading and the mean by the same amount, so the deviations from the mean do not change.","The population sum of squared deviations and the number of readings are unchanged."),
               O("same-shift","The standard deviation increases by the same amount as the mean.","Shifting every reading leaves the distances from the new mean unchanged."),
-              O("rescales","The standard deviation is multiplied by the calibration shift.","The change in the question is an addition, not a rescaling.")],"unchanged"),
+              O("rescales","The standard deviation is multiplied by the constant.","The constant is added to the readings, not multiplied by them.")],"unchanged"),
             "A reading and its mean both shift by "+F(shift)+", so their difference is unchanged. The population standard deviation stays the same."),
-          P("Which conclusion is supported by the archived precision?",3,C(rng,choice,expected),
-            "Both reconstructed files have mean "+F(center)+". Compare the population standard deviations after rounding to three significant figures: A is $"+fmt.sf(deviations[0],3)+"$, B is $"+fmt.sf(deviations[1],3)+"$.",
-            mode==="rounded-tie"?"At four significant figures, A is $"+fmt.sf(deviations[0],4)+"$ and B is $"+fmt.sf(deviations[1],4)+"$. The archive does not give that extra digit.":
-            mode==="neither"?"Neither rounded value equals the archive. This is evidence against both candidate files, even though each fits the mean.":
-            "Only the rounded value from file "+(mode==="only-a"?"A":"B")+" matches the archive.")
+          P("Which files agree with the standard deviation of $"+fmt.sf(reported,3)+"$ given to three significant figures?",3,C(rng,choice,expected),
+            "Both completed files have mean "+F(center)+". Compare the population standard deviations after rounding to three significant figures: A is $"+fmt.sf(deviations[0],3)+"$, B is $"+fmt.sf(deviations[1],3)+"$.",
+            mode==="rounded-tie"?"At four significant figures, A is $"+fmt.sf(deviations[0],4)+"$ and B is $"+fmt.sf(deviations[1],4)+"$. The question does not give this extra figure.":
+            mode==="neither"?"Neither rounded value equals the given standard deviation, so neither file can be the correct record.":
+            "Only the rounded value from file "+(mode==="only-a"?"A":"B")+" matches the given standard deviation.")
         ]};
     }
   });

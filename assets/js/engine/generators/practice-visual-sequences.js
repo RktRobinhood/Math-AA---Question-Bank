@@ -32,18 +32,18 @@
            "The second stage adds "+M(ring(s,2))+" dots and the third adds "+M(ring(s,3))+" dots. The difference is "+M(8)+"."),
         P("Find the first stage with at least "+M(target)+" dots.",4,ans.int(n),
           "The side length at stage "+M("n")+" is "+M(s+"+2(n-1)")+". Square this to get the total.",
-          "Stage "+M(n-1)+" has "+M(prev)+" dots; stage "+M(n)+" has "+M(curr)+". The totals increase, so the first qualifying stage is "+M(n)+".")
+          "Stage "+M(n-1)+" has "+M(prev)+" dots; stage "+M(n)+" has "+M(curr)+". The totals increase, so the first stage with enough dots is "+M(n)+".")
       ]};
     }
   });
-  register({...dotBase,unknown:"recover-stage-from-outer-ring",title:"Growing dot grids: recover a stage from its outer ring",
+  register({...dotBase,unknown:"recover-stage-from-outer-ring",title:"Growing dot grids: find a stage from its outer ring",
     build({rng}){
       const s=rng.pick([3,5]),n=rng.int(5,14),r=ring(s,n);
       return {params:{s,n,r},graph:dots(s),stem:intro+" At one stage exactly "+M(r)+" dots are added.",parts:[
-        P("Find the stage at which those dots are added.",3,ans.int(n),
+        P("Find the stage at which these dots are added.",3,ans.int(n),
           "The first two rings have "+M(ring(s,2))+" and "+M(ring(s,3))+" dots. Each ring has four sides. Count the corners only once. The next ring has two more dots per side, so the ring sizes increase by "+M(8)+".",
           "Solve "+M(ring(s,2)+"+8(n-2)="+r)+" to get "+M("n="+n)+"."),
-        P("Find the total number of dots at the end of that stage.",3,ans.int(total(s,n)),
+        P("Find the total number of dots at this stage.",3,ans.int(total(s,n)),
           "The side grows by two dots at each stage. The square at stage "+M(n)+" has "+M(side(s,n))+" dots on each side.",
           "The total is "+M(side(s,n)+"^2="+total(s,n))+" dots.")
       ]};
@@ -65,17 +65,17 @@
   const geoBase={...aa,type:"t1-visual-tile-allocation",syllabus:["1.3"],skills:tileSkills};
   const tileIntro="A display is built in stages. The diagram shows the number of tiles added at each of the first three stages. The numbers added form a geometric sequence.";
   const formula=a=>M(a+"\\left(\\dfrac{1}{2}\\right)^{n-1}");
-  register({...geoBase,unknown:"tile-stage-and-first-target",title:"Tiles for a display: stage amount and first qualifying total",
+  register({...geoBase,unknown:"tile-stage-and-first-target",title:"Tiles for a display: the first stage to reach a total",
     build({rng}){
       const a=32*rng.int(2,7),n=rng.int(4,6),prev=geoSum(a,n-1),curr=geoSum(a,n);
       const target=rng.pick([prev+1,curr]);
       return {params:{a,n,target},graph:columns(a),stem:tileIntro,parts:[
-        P("Find the common ratio.",2,ans.frac(1,2),"Divide the second displayed amount "+M(a/2)+" by the first "+M(a)+"."),
+        P("Find the common ratio.",2,ans.frac(1,2),"Divide the second term "+M(a/2)+" by the first term "+M(a)+"."),
         P("Find the number of tiles added at the sixth stage.",2,ans.int(a/32),
-          "The stage "+M("n")+" amount is "+formula(a)+". Substitute "+M("n=6")+"."),
+          "The number of tiles added at stage "+M("n")+" is "+formula(a)+". Substitute "+M("n=6")+"."),
         P("Find the first stage at which the display contains at least "+M(target)+" tiles.",3,ans.int(n),
-          "Add the stage amounts, not just the tiles added on the last stage.",
-          "After stage "+M(n-1)+" the total is "+M(prev)+". After stage "+M(n)+" it is "+M(curr)+". Since each stage adds tiles, the first qualifying stage is "+M(n)+".")
+          "Add the numbers of tiles for all the stages, not only the last one.",
+          "After stage "+M(n-1)+" the total is "+M(prev)+". After stage "+M(n)+" it is "+M(curr)+". Since each stage adds tiles, the first stage with enough tiles is "+M(n)+".")
       ]};
     }
   });
@@ -94,10 +94,10 @@
       const [a,x,delta]=rng.pick(options);
       const sum=geoSum(a,n),coeff=n*(n-1)/2;
       return {params:{a,n,x},graph:columns(a),
-        stem:tileIntro+" A second design adds "+M(x)+" tiles at the first stage. Its stage amounts form an arithmetic sequence. Both designs have used the same total number of tiles after "+M(n)+" stages.",parts:[
-          P("Find the number of tiles used by the first design after those stages.",3,ans.int(sum),
-            "Use the sum of the first "+M(n)+" terms of the geometric sequence with stage amounts "+formula(a)+". The total is "+M(sum)+"."),
-          P("Find the common difference for the second design.",4,ans.int(delta),
+        stem:tileIntro+" A second design adds "+M(x)+" tiles at the first stage. For this design, the numbers of tiles added at each stage form an arithmetic sequence. After "+M(n)+" stages, the two designs have the same total number of tiles.",parts:[
+          P("Find the total number of tiles in the first design after "+M(n)+" stages.",3,ans.int(sum),
+            "Use the sum of the first "+M(n)+" terms of the geometric sequence "+formula(a)+". The total is "+M(sum)+"."),
+          P("Find the common difference of the arithmetic sequence.",4,ans.int(delta),
             "If the common difference is "+M("d")+", the arithmetic total is "+M((n*x)+"+"+coeff+"d")+".",
             "Set this equal to "+M(sum)+" and solve for "+M("d")+", giving "+M(delta)+".")
         ]};

@@ -7,7 +7,7 @@
     representation:"graph",format:"value",situationKey:"domino-parity",calculator:false};
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
   const N=n=>"$"+fmt.num(n)+"$";
-  const stem="A domino covers exactly two squares that share an edge. A covering must use each playable square exactly once, with no gaps or overlaps. The dots alternate between filled and open.";
+  const stem="A domino covers exactly two squares that share an edge. In a complete covering of a board, every square is covered by exactly one domino. The dots on the squares of the board shown alternate between filled and open.";
   const grid=(w,h)=>Array.from({length:w*h},(_,i)=>[i%w,Math.floor(i/w)]);
   const parity=([x,y],flip)=>(x+y+flip+40)%2===0;
   const coord=([x,y])=>String.fromCharCode(65+x)+(y+1);
@@ -31,10 +31,10 @@
       for(let y=0;y<=top;y++)shapes.push({type:"text",at:[-.93,y],text:String(y+1)});
     }
     const labelText=Object.entries(labels).map(([xy,label])=>label+" at "+coord(xy.split(",").map(Number)));
-    const alt="Playable filled dots: "+cells.filter(p=>parity(p,flip)).map(coord).join(", ")+". Playable open dots: "+cells.filter(p=>!parity(p,flip)).map(coord).join(", ")+"."
+    const alt="Squares with filled dots: "+cells.filter(p=>parity(p,flip)).map(coord).join(", ")+". Squares with open dots: "+cells.filter(p=>!parity(p,flip)).map(coord).join(", ")+"."
       +(holes.length?" Missing squares: "+holes.map(coord).join(", ")+".":"")
       +(labelText.length?" Labels: "+labelText.join("; ")+".":"")
-      +(ghosts.length?" Unavailable candidate squares: "+ghosts.map(p=>p[2]+" at "+coord(p)).join("; ")+".":"");
+      +(ghosts.length?" Squares not on the original board: "+ghosts.map(p=>p[2]+" at "+coord(p)).join("; ")+".":"");
     return {shapes,alt};
   }
   function board(rng){
@@ -46,26 +46,26 @@
   }
   register({...core,unknown:"count-the-two-dot-classes",title:"Domino board: count both dot types",levels:[1],
     build({rng}){const s=board(rng);return {stem,graph:figure(s.cells,s.flip,{holes:s.holes,axes:true}),params:s.params,parts:[
-      P("Count the playable squares with filled dots.",1,ans.int(s.filled),"Count the filled dots only. A missing square does not count."),
-      P("Count the playable squares with open dots.",1,ans.int(s.cells.length-s.filled),"Count the open dots only.")
+      P("Write down the number of squares with filled dots.",1,ans.int(s.filled),"Count the filled dots only. A missing square does not count."),
+      P("Write down the number of squares with open dots.",1,ans.int(s.cells.length-s.filled),"Count the open dots only.")
     ]};}});
-  register({...core,unknown:"track-the-domino-invariant",title:"Domino board: what does one domino remove?",levels:[2],
-    build({rng}){const s=board(rng),n=rng.int(1,Math.floor(s.w/2)),open=s.cells.length-s.filled;return {stem:stem+" Each time you place a domino, its two squares are no longer available.",graph:figure(s.cells,s.flip,{holes:s.holes,axes:true}),params:{...s.params,n},parts:[
-      P("How many filled dots does a single domino cover?",1,ans.int(1),"Sharing an edge always changes the dot type, across a row or down a column."),
-      P("Suppose "+N(n)+" dominoes are placed without overlaps. How many open dots remain playable?",2,ans.int(open-n),"Every domino covers one open dot, so the open-dot count decreases by "+N(n)+".")
+  register({...core,unknown:"track-the-domino-invariant",title:"Domino board: what does one domino cover?",levels:[2],
+    build({rng}){const s=board(rng),n=rng.int(1,Math.floor(s.w/2)),open=s.cells.length-s.filled;return {stem:stem+"",graph:figure(s.cells,s.flip,{holes:s.holes,axes:true}),params:{...s.params,n},parts:[
+      P("Write down the number of filled dots that one domino covers.",1,ans.int(1),"Two squares that share an edge always have different types of dot."),
+      P((n===1?"One domino is":N(n)+" dominoes are")+" placed on the board"+(n===1?"":" without overlapping")+". Find the number of open dots that are not covered.",2,ans.int(open-n),"Each domino covers one open dot, so subtract "+N(n)+" from the number of open dots.")
     ]};}});
   register({...core,unknown:"prove-the-unequal-board-impossible",title:"Domino board: prove an impossible covering",levels:[3],
     build({rng}){const s=board(rng);return {stem,graph:figure(s.cells,s.flip,{holes:s.holes,axes:true}),params:s.params,parts:[
-      P("What is the smallest upper bound on the number of dominoes you can place, using only the two dot counts?",2,ans.int(Math.min(s.filled,s.cells.length-s.filled)),"Each domino uses one square of each kind. There cannot be more dominoes than squares of the less common dot type."),
-      P("Explain why no complete domino covering is possible.",3,ans.self("Every domino covers one filled and one open dot; a complete covering requires equal counts; the board has unequal counts."),
-        "Every domino would remove one filled and one open dot. The difference between the two counts would stay "+N(2)+", but a completely covered board would have difference "+N(0)+".")
+      P("The numbers of filled and open dots give an upper limit for the number of dominoes that can be placed without overlapping. Find this limit.",2,ans.int(Math.min(s.filled,s.cells.length-s.filled)),"Each domino uses one square of each kind. There cannot be more dominoes than squares of the less common dot type."),
+      P("Explain why a complete covering of this board is not possible.",3,ans.self("Every domino covers one filled and one open dot; a complete covering requires equal counts; the board has unequal counts."),
+        "Each domino covers one filled and one open dot, so a complete covering needs equal numbers of filled and open dots. On this board the two numbers differ by "+N(2)+".")
     ]};}});
   const ways=[1,1,2,3,5,8,13,21,34];
   register({...core,unknown:"compare-the-corner-decisions",title:"Domino board: compare two ways to start",levels:[4],
-    build({rng}){const w=rng.int(4,8),flip=rng.int(0,1),cells=grid(w,2),up=rng.bool(),left=rng.bool(),at=[left?0:w-1,up?1:0];return {stem:stem+" The marked square A is in the "+(up?"top":"bottom")+"-"+(left?"left":"right")+" corner. Coverings count as different only if at least one pair of squares is different.",graph:figure(cells,flip,{labels:{[at.join()]:"A"}}),params:{w,flip,cells,at},parts:[
-      P("How many complete coverings use a vertical domino at A?",3,ans.int(ways[w-1]),"This leaves "+N(w-1)+" complete columns. At one end of any such strip, use one vertical domino or two stacked horizontal dominoes. These cases remove one or two columns, respectively. A strip of zero or one columns has one covering."),
-      P("How many complete coverings use a horizontal domino at A?",3,ans.int(ways[w-2]),"The square "+(up?"below":"above")+" A now also needs a horizontal domino, since a vertical one would overlap. The two dominoes leave "+N(w-2)+" complete columns. Count their coverings by the same two cases."),
-      P("Find the total number of complete coverings.",1,ans.int(ways[w]),"The two starting orientations are disjoint and exhaustive. Add "+N(ways[w-1])+" and "+N(ways[w-2])+".")
+    build({rng}){const w=rng.int(4,8),flip=rng.int(0,1),cells=grid(w,2),up=rng.bool(),left=rng.bool(),at=[left?0:w-1,up?1:0];return {stem:stem+" Square A is in the "+(up?"top":"bottom")+"-"+(left?"left":"right")+" corner. Two coverings are different if they do not have all their dominoes in the same positions.",graph:figure(cells,flip,{labels:{[at.join()]:"A"}}),params:{w,flip,cells,at},parts:[
+      P("Find the number of complete coverings in which a vertical domino covers A.",3,ans.int(ways[w-1]),"This leaves "+N(w-1)+" complete columns. At one end of a strip there is either one vertical domino or two horizontal dominoes, one above the other. These use one column or two columns, respectively. A strip of no columns or one column has one covering."),
+      P("Find the number of complete coverings in which a horizontal domino covers A.",3,ans.int(ways[w-2]),"The square "+(up?"below":"above")+" A now also needs a horizontal domino, since a vertical one would overlap. The two dominoes leave "+N(w-2)+" complete columns. Count their coverings by the same two cases."),
+      P("Find the total number of complete coverings.",1,ans.int(ways[w]),"The domino that covers A is either vertical or horizontal, so add "+N(ways[w-1])+" and "+N(ways[w-2])+".")
     ]};}});
   // A and C are ordered around their shared neighbour; the two repairs differ structurally.
   const challengeBoards=[
@@ -103,17 +103,17 @@
         const completions=covers([...other,candidates[i]]);
         const pairLabel=p=>p===candidates[i]?target:active[p.join(",")];
         const list=completions.map(cover=>cover.map(([u,v])=>pairLabel(u)+"–"+pairLabel(v)).join(", "));
-        return P(i===0?"Remove A and make X playable, while Y stays unavailable. Find the number of complete coverings.":"Instead, remove A and make Y playable, while X stays unavailable. Find the number of complete coverings.",3,ans.int(completions.length),
-          "C still has only "+partner+" as a playable edge-neighbour, so pair them first.",
-          "For the remaining squares, pick an uncovered square and try each available edge-neighbour. Continue until all squares are paired.",
-          "Complete pairings of the remaining squares: "+list.join("; ")+".");
+        return P(i===0?"Square A is removed from the original board and square X is added. Find the number of complete coverings of the new board.":"Instead, square A is removed from the original board and square Y is added. Find the number of complete coverings of the new board.",3,ans.int(completions.length),
+          "C still shares an edge only with "+partner+", so one domino must cover these two squares.",
+          "For the other squares, choose an uncovered square and try each uncovered square that shares an edge with it. Continue until all the squares are covered.",
+          "Complete coverings of the other squares: "+list.join("; ")+".");
       }
-      return {stem:stem+" The squares marked X and Y are not initially playable. Two different coverings pair at least one square with a different neighbour.",
+      return {stem:stem+" The dashed squares X and Y are not part of the original board. Two coverings are different if they do not have all their dominoes in the same positions.",
         graph:figure(cells,flip,{labels:active,ghosts}),params:{cells,candidates,flip,active,shape},
         parts:[
-          P("A player claims that equal filled and open dot counts guarantee a covering. Which square is the only possible partner for both A and C on the original board?",3,
+          P("A player claims that every board with equal numbers of filled and open dots has a complete covering. The original board shows that this is false. Which square is the only one that shares an edge with A and also the only one that shares an edge with C?",3,
             ans.choice(rng,{text:"Square "+partner,value:partner},alternatives.map(label=>({text:"Square "+label,value:label}))),
-            "The original board has equal dot counts, but A and C each have only "+partner+" as a playable edge-neighbour. That square cannot belong to two dominoes, so the board disproves the claim."),
+            "The original board has equal numbers of filled and open dots, but A and C each share an edge only with "+partner+". One square cannot be covered by two dominoes, so there is no complete covering."),
           repair(0),repair(1)
         ]};
     }});

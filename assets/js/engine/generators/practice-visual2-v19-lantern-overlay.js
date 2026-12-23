@@ -12,8 +12,8 @@
  const angle=(a)=>M(rad(a));
  const num=x=>Number.isInteger(x)?ans.int(x):ans.frac(Math.round(360*x),360);
  const Q=(caption,marks,answer,...working)=>P(caption,marks,num(answer),...working);
- const areaAsk="Write the area in the form "+M("k\\pi")+". Enter the exact value of "+M("k")+".";
- const angleAsk="Write the angle in the form "+M("k\\pi")+". Enter the exact value of "+M("k")+".";
+ const areaAsk="Give your answer as the exact value of "+M("k")+", where the area is "+M("k\\pi")+" square metres.";
+ const angleAsk="Give your answer as the exact value of "+M("k")+", where the angle is "+M("k\\pi")+" radians.";
  const setup=r=>{const a=r.pick([-40,-35,-30,-25,-20,-15]),w=r.pick([75,80,85]),b=r.pick([50,55,60]),e=a+w,
   lo=r.pick([20,25,30]),hi=lo+r.pick([5,10]),R=r.int(5,8),rB=r.int(3,4),s=e-r.pick([15,20,25,30,35]);
   return {a,e,b,lo,hi,R,rB,s};};
@@ -30,66 +30,66 @@
   if(exit!=null)shapes.push({type:"point",at:pt(z.e+5,exit),label:"Exit"});
   shapes.push({type:"point",at:[0,0],label:"O"});
   return {shapes,alt:"View from above. Sectors share centre O. A is the outer arc."+
-   (fixed?" B is the inner arc.":" B can turn and is not shown.")+(exit==null?"":" The exit is just beyond A’s upper ray.")+" Exact angles are stated in the question."};
+   (fixed?" B is the inner arc.":" B can turn and is not shown.")+(exit==null?"":" The exit is just outside the sector lit by A.")+" Exact angles are stated in the question."};
  }
- const note="Both lanterns project circular sectors from the same point. Angles start from the same reference ray and increase anticlockwise. Read the given angles, not the drawing.";
- const aText=z=>" A has radius "+F(z.R)+" m and covers angles "+interval(z.a,z.e)+".";
- const bText=z=>" B has radius "+F(z.rB)+" m and covers angles "+interval(z.s,z.s+z.b)+".";
- const either=" An area lit by both counts only once in the area lit by either.";
+ const note="Two lanterns, A and B, are at the same point O. Each lantern lights a sector of a circle with centre O. Angles are in radians and are measured anticlockwise from the horizontal line marked "+M("0")+" in the diagram. Use the values given, not measurements from the diagram.";
+ const aText=z=>" Lantern A lights the sector with radius "+F(z.R)+" m from angle "+angle(z.a)+" to angle "+angle(z.e)+".";
+ const bText=z=>" Lantern B lights the sector with radius "+F(z.rB)+" m from angle "+angle(z.s)+" to angle "+angle(z.s+z.b)+".";
+ const either=" An area lit by both lanterns is counted only once in the total area lit.";
  const zone=(z,fixed,exit)=>({params:z,graph:draw(z,fixed,exit)});
  register({...C,unknown:"lantern-sector-area",title:"Lantern Overlay: find one sector area",levels:[1],build({rng:r}){
-  const z=setup(r);return {...zone(z,false),stem:note+aText(z),parts:[
-   Q("Find the area lit by A. "+areaAsk,2,z.R*z.R*(z.e-z.a)/360,"Subtract the two angles, then use "+M("\\frac12 r^2\\theta")+" with the angle in radians.")
+  const z=setup(r);return {...zone(z,false),stem:note.replace("Two lanterns, A and B, are at the same point O. Each lantern lights a sector of a circle with centre O.","Lantern A is at the point O. It lights a sector of a circle with centre O.")+aText(z),parts:[
+   Q("Find the area lit by A. "+areaAsk,2,z.R*z.R*(z.e-z.a)/360,"Subtract the two angles, then use the formula "+M("\\frac12 r^2\\theta")+" with the angle in radians.")
   ]};
  }});
  register({...C,unknown:"lantern-overlap-angle",title:"Lantern Overlay: find the shared angle",levels:[2],build({rng:r}){
   const z=setup(r);return {...zone(z,true),stem:note+aText(z)+bText(z),parts:[
-   Q("Find the angular width common to both sectors. "+angleAsk,2,(z.e-z.s)/180,"Start at the later lower angle and end at the earlier upper angle."),
-   Q("Find the width of B’s full sector. "+angleAsk,1,z.b/180,"Subtract the two angles given for B.")
+   Q("Find the angle of the sector that is lit by both lanterns. "+angleAsk,2,(z.e-z.s)/180,"Subtract the larger of the two starting angles from the smaller of the two end angles."),
+   Q("Find the angle of the whole sector lit by B. "+angleAsk,1,z.b/180,"Subtract the two angles given for B.")
   ]};
  }});
  register({...C,unknown:"lantern-union-area",title:"Lantern Overlay: find the area lit by either",levels:[3],build({rng:r}){
   const z=setup(r);return {...zone(z,true),stem:note+aText(z)+bText(z)+either,parts:[
-   Q("Find the total area lit by either lantern. "+areaAsk,5,(z.R*z.R*(z.e-z.a)+z.rB*z.rB*(z.b-z.e+z.s))/360,"Add both sector areas. Subtract the sector common to both, using the smaller radius "+F(z.rB)+".")
+   Q("Find the total area lit. "+areaAsk,5,(z.R*z.R*(z.e-z.a)+z.rB*z.rB*(z.b-z.e+z.s))/360,"Add both sector areas. Subtract the sector common to both, using the smaller radius "+F(z.rB)+".")
   ]};
  }});
- register({...C,unknown:"lantern-radius-limit",title:"Lantern Overlay: find the largest permitted radius",levels:[4],build({rng:r}){
+ register({...C,unknown:"lantern-radius-limit",title:"Lantern Overlay: find the largest possible radius",levels:[4],build({rng:r}){
   const z=setup(r),target=r.int(3,z.R-1),free=z.b-z.e+z.s, cap=(z.R*z.R*(z.e-z.a)+target*target*free)/360;
-  return {...zone({...z,target,cap},false),stem:note+aText(z)+" B covers angles "+interval(z.s,z.s+z.b)+" but its radius is adjustable, up to "+F(z.R)+" m."+either+
-   " The total area lit by either may not exceed "+piArea(z.R*z.R*(z.e-z.a)+target*target*free)+" square metres.",parts:[
-   Q("Find the largest possible radius of B, in metres.",5,target,"Only the non-overlapping part of B adds area beyond A.","Subtract A’s area from the cap and solve the remaining sector-area inequality for the radius.")
+  return {...zone({...z,target,cap},false),stem:note+aText(z)+" Lantern B lights a sector from angle "+angle(z.s)+" to angle "+angle(z.s+z.b)+". The radius of this sector can be changed, but it cannot be greater than "+F(z.R)+" m."+either+
+   " The total area lit must be at most "+piArea(z.R*z.R*(z.e-z.a)+target*target*free)+" square metres.",parts:[
+   Q("Find the largest possible radius of B’s sector, in metres.",5,target,"Only the part of B’s sector outside A’s sector adds to the total area.","Subtract the area lit by A from the greatest total area. Solve for the radius of the remaining sector.")
   ]};
  }});
  register({...C,unknown:"lantern-aiming-interval",title:"Lantern Overlay: find which angles can light the exit",levels:[5],build({rng:r}){
   const z=setup(r),theta=z.e+5,exit=z.rB, low=z.rB*z.rB*z.lo,high=z.rB*z.rB*z.hi;
   const left=[z.a-z.b+z.lo,z.a-z.b+z.hi],right=[z.e-z.hi,z.e-z.lo];
-  return {...zone({...z,theta,exit,left,right},false,exit),stem:note+aText(z)+" B has radius "+F(z.rB)+" m and covers angles from "+M("s")+" to "+M("s+"+rad(z.b))+
-   ". Its starting angle "+M("s")+" can vary in "+interval(z.a-z.b,z.e)+". The shared area must be between "+piArea(low)+" and "+piArea(high)+
-   " square metres, inclusive. The exit is "+F(exit)+" m from the centre at angle "+angle(theta)+". The boundaries count as lit. ",parts:[
-   Q("Find the smallest possible starting angle of B for which both the shared-area rule holds and the exit is lit. "+angleAsk,4,right[0]/180,
-    "The permitted angular width of the overlap is "+interval(z.lo,z.hi)+". When B enters A from below or leaves A above, the permitted starting ranges are "+interval(...left)+" and "+interval(...right)+".",
-    "The exit lies past A’s upper ray. In the first range, B ends before that ray. In the second range, B reaches the exit; take the lower endpoint."),
-   Q("Find the largest possible starting angle that meets both requirements. "+angleAsk,2,right[1]/180,"Take the upper endpoint of the remaining starting range."),
-   Q("Find the width of that range of starting angles. "+angleAsk,2,(right[1]-right[0])/180,"Subtract its two endpoints.")
+  return {...zone({...z,theta,exit,left,right},false,exit),stem:note+aText(z)+" Lantern B lights the sector with radius "+F(z.rB)+" m from angle "+M("s")+" to angle "+M("s+"+rad(z.b))+
+   ", where "+M(rad(z.a-z.b)+"\\le s\\le "+rad(z.e))+". The area lit by both lanterns must be between "+piArea(low)+" and "+piArea(high)+
+   " square metres, inclusive. The exit is "+F(exit)+" m from O at angle "+angle(theta)+", and it must also be lit. A point on the edge of a sector is lit.",parts:[
+   Q("Find the smallest value of "+M("s")+" that satisfies both conditions. "+angleAsk,4,right[0]/180,
+    "The area condition means that the angle lit by both lanterns must be in "+interval(z.lo,z.hi)+". This gives two possible intervals for "+M("s")+": "+interval(...left)+" and "+interval(...right)+".",
+    "The exit is outside A’s sector, so B must light it. For the first interval, B’s sector ends before the exit. For the second interval, the exit is lit, so take the smallest value."),
+   Q("Find the largest value of "+M("s")+" that satisfies both conditions. "+angleAsk,2,right[1]/180,"Take the largest value in the second interval."),
+   Q("Find the difference between these two values of "+M("s")+". "+angleAsk,2,(right[1]-right[0])/180,"Subtract the smallest value from the largest value.")
   ]};
  }});
 
- register({...C,unknown:"lantern-fixed-radius-two-presets",title:"Lantern Overlay: find whether one radius fits both presets",levels:[5],build({rng:r}){
+ register({...C,unknown:"lantern-fixed-radius-two-presets",title:"Lantern Overlay: find whether one radius works for two positions",levels:[5],build({rng:r}){
   const z=setup(r),R=r.int(8,10),b=z.b,q=[r.pick([10,15]),r.pick([25,30])],
    L=[r.int(2,3),r.int(4,5)],U=[r.int(4,7),r.int(6,7)],a0=R*R*(z.e-z.a);
   const overallLo=Math.max(...L),overallHi=Math.min(...U);
   const yes=overallLo<=overallHi, pp=piArea;
-  const preset=i=>"Preset "+["I","II"][i]+": B covers "+interval(z.e-q[i],z.e-q[i]+b)+
-   ". Shared area at least "+pp(q[i]*L[i]*L[i])+"; area lit by either at most "+pp(a0+(b-q[i])*U[i]*U[i])+" square metres.";
-  return {...zone({...z,R,q,L,U},false),stem:note+aText({...z,R})+either+" Use the same radius for B in both presets. It cannot exceed A’s radius. "+preset(0)+" "+preset(1),parts:[
-   Q("Using both presets’ shared-area rules, find the smallest possible radius of B, in metres.",3,overallLo,
-    "The overlap uses B’s radius. The two angular widths are "+angle(q[0])+" and "+angle(q[1])+".",
-    "Solve both lower bounds and take the larger."),
-   Q("Using both presets’ total-area rules, find the largest possible radius of B, in metres.",3,overallHi,
-    "Only B’s part outside A adds to the total area. Its angular width in each preset is B’s full width minus the overlap.",
-    "Solve both upper bounds and take the smaller."),
-   P("Does one radius meet all four area rules?",2,ans.choice(r,{text:yes?"Yes":"No",value:Number(yes)},[{text:yes?"No":"Yes",value:Number(!yes)},{text:"Not enough information",value:2}]),
-    "Compare the lower and upper bounds; equality is permitted.")
+  const preset=i=>"In position "+["I","II"][i]+", B lights a sector from angle "+angle(z.e-q[i])+" to angle "+angle(z.e-q[i]+b)+
+   ". The area lit by both lanterns must be at least "+pp(q[i]*L[i]*L[i])+" square metres, and the total area lit must be at most "+pp(a0+(b-q[i])*U[i]*U[i])+" square metres.";
+  return {...zone({...z,R,q,L,U},false),stem:note+aText({...z,R})+either+" Lantern B can be used in two positions, I and II. The radius of its sector is the same in both positions and cannot be greater than the radius of A’s sector. "+preset(0)+" "+preset(1),parts:[
+   Q("Use the conditions on the area lit by both lanterns to find the smallest possible radius of B’s sector, in metres.",3,overallLo,
+    "The area lit by both lanterns has the radius of B’s sector. Its angles in the two positions are "+angle(q[0])+" and "+angle(q[1])+".",
+    "Solve both inequalities and take the larger radius."),
+   Q("Use the conditions on the total area lit to find the largest possible radius of B’s sector, in metres.",3,overallHi,
+    "Only the part of B’s sector outside A’s sector adds to the total area. In each position, subtract the angle lit by both lanterns from the whole angle of B’s sector.",
+    "Solve both inequalities and take the smaller radius."),
+   P("Is there a radius that satisfies all four conditions on area?",2,ans.choice(r,{text:yes?"Yes":"No",value:Number(yes)},[{text:yes?"No":"Yes",value:Number(!yes)},{text:"Not enough information",value:2}]),
+    "Compare your answers to parts (a) and (b). There is a radius if the first is not greater than the second.")
   ]};
  }});
 })(typeof window==="undefined"?globalThis:window);

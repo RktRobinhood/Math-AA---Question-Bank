@@ -32,7 +32,7 @@ export default {
   const successful=s.tries.filter((_,i)=>counts[i]===n);
   T.require(n>=4, "genuine remaining pool");
   if(successful.length===2)T.require(successful.filter(t=>choices.includes(t)).length===1,"tie-break unique");
-  const winner=successful.length===0?"Neither test":successful.length===1?successful[0]:successful.find(t=>choices.includes(t));
+  const winner=successful.length===0?"Neither test is certain to identify the code.":successful.length===1?successful[0]:successful.find(t=>choices.includes(t));
   return {a:n,b:counts[s.order[0]],c:{optionValue:winner}};
  }
 };

@@ -9,7 +9,7 @@ function count(cells){
 }
 function base(q,T,l){
   T.require(q.course==="aa-sl"&&q.syllabus.join()==="1.6"&&q.level===l&&!q.calculator,"course and calculator scope");
-  T.require(q.graph.alt.includes("Playable filled dots")&&q.graph.alt.includes("Playable open dots"),"both dot classes described");
+  T.require(q.graph.alt.includes("Squares with filled dots")&&q.graph.alt.includes("Squares with open dots"),"both dot classes described");
 }
 function totals(cells,flip){const a=cells.filter(([x,y])=>(x+y+flip)%2===0).length;return [a,cells.length-a];}
 export default {

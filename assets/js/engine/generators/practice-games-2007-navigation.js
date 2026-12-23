@@ -45,20 +45,20 @@
       const table={head:["Waypoint","East (m)","North (m)"],rows:[A,Bp,C].map((p,i)=>["ABC"[i],...p.map(F)])};
       const bearingPart=(from,to,d,marks)=>P("Find the three-figure bearing of "+to+" from "+from+", to the nearest degree.",marks,ans.int(bearing(d),{display:B(bearing(d))}),
         "Subtract the starting coordinates from the destination coordinates. The east change is "+F(d[0])+" m and the north change is "+F(d[1])+" m.",
-        d[0]===0||d[1]===0?"This leg follows a cardinal direction. Measure it clockwise from north: "+B(bearing(d))+"."
+        d[0]===0||d[1]===0?"This direction is exactly north, east, south or west. Measured clockwise from north, the bearing is "+B(bearing(d))+"."
           :"Use the signs to locate the direction. The reference angle to the north–south line is "+M("\\tan^{-1}"+"\\left("+fmt.frac(Math.abs(d[0]),Math.abs(d[1]))+"\\right)")+". Measured clockwise from north, the bearing is "+B(bearing(d))+".");
-      let stem="A navigation game shows three waypoints on a map. The first coordinate measures east from a fixed point and the second measures north. Bearings are measured clockwise from north.";
+      let stem="A navigation game shows three waypoints, A, B and C, on a map. The table gives the distance of each waypoint east and north of a fixed point. A negative distance means west or south.";
       let parts;
       if(level===2)parts=[bearingPart("A","B",u,2),bearingPart("B","C",v,2)];
       else{
-        stem+=" A player can travel straight from A to C or follow the two-leg route through B. Either route is allowed only if its total distance is no more than "+F(limit)+" m.";
+        stem+=" A player can travel from A to C either directly or by the route through B. A route is allowed only if its total length is no more than "+F(limit)+" m.";
         parts=[bearingPart("A","C",direct,2),
-          P("Find the route length through B, in metres.",2,ans.int(Math.round(distances[0])),
+          P("Find the total length of the route through B, in metres.",2,ans.int(Math.round(distances[0])),
             "For each leg use "+M("\\sqrt{(\\Delta E)^2+(\\Delta N)^2}")+". The lengths are "+F(Math.round(Math.hypot(...u)))+" m and "+F(Math.round(Math.hypot(...v)))+" m.",
             "Add the lengths to give "+F(Math.round(distances[0]))+" m."),
-          P("Find the direct distance from A to C, in metres, to three significant figures.",2,ans.sf(distances[1],3),
+          P("Find the direct distance from A to C, in metres. Give your answer to three significant figures.",2,ans.sf(distances[1],3),
             "Use the total east and north changes: "+M("\\sqrt{"+fmt.paren(direct[0])+"^2+"+fmt.paren(direct[1])+"^2}")+" m."),
-          P("Which routes meet the distance limit?",1,ans.choice(r,options.find(x=>x.value===caseId),options.filter(x=>x.value!==caseId)),
+          P("Which routes are allowed?",1,ans.choice(r,options.find(x=>x.value===caseId),options.filter(x=>x.value!==caseId)),
             "Compare both unrounded distances with "+F(limit)+" m. A route exactly at the limit is allowed.")];
       }
       return {stem,table,graph,parts,params:level===2?{A,B:Bp,C}:{A,B:Bp,C,limit}};

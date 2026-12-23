@@ -14,51 +14,51 @@
     const coords=pairs.map(([u,v])=>({x:u,y:v}));
     const ys=coords.map(v=>v.y);
     const graph={x:[x-4,x+4],y:[Math.min(...ys)-3,Math.max(...ys)+3],xStep:2,yStep:5,points:coords,functions:[],
-      alt:"Scatter plot of route length and score. Horizontal axis is route length x, vertical axis is score y. Recorded pairs: "+pairs.map(p=>p.join(", ")).join("; ")+"."};
+      alt:"Scatter plot of route length and score. Horizontal axis is route length x, vertical axis is score y. Points: "+pairs.map(p=>p.join(", ")).join("; ")+"."};
     const table={head:[M("x"),M("y")],rows:pairs.map(p=>p.map(N))};
-    const stem="An arcade game records route length "+M("x")+" and score "+M("y")+". The scatter plot shows one point for each replay. To estimate route length from score, the game fits "+M("x")+" on "+M("y")+".";
+    const stem="An arcade game records route length "+M("x")+" and score "+M("y")+". The scatter plot shows the data for six games. The regression line of "+M("x")+" on "+M("y")+" is used to estimate route length from score.";
     return {x,y,k,j,delta,i,pairs,a,b,fit,wrong,cap,graph,table,stem,params:{x,y,k,j,delta,i,pairs,cap}};
   }
   const fitted=s=>M("x="+s.x+"+"+fmt.frac(s.a,s.b)+"(y-"+s.y+")");
   const point=s=>M("\\left("+s.x+","+s.y+"\\right)");
   register({...core,unknown:"read-the-mean-score-estimate",title:"Replay calibration: estimate length at the mean score",levels:[1],calculator:false,
-    build({rng}){const s=setup(rng);return {graph:s.graph,params:s.params,stem:s.stem+" The fitted line is "+fitted(s)+".",parts:[
-      P("Find the estimated route length at score "+N(s.y)+".",2,ans.int(s.x),
-        "Use the given score as "+M("y")+". At the mean score, the difference in brackets is zero.")
+    build({rng}){const s=setup(rng);return {graph:s.graph,params:s.params,stem:s.stem+" Its equation is "+fitted(s)+".",parts:[
+      P("Estimate the route length for a score of "+N(s.y)+".",2,ans.int(s.x),
+        "Substitute "+M("y="+s.y)+". The value in the brackets is zero.")
     ]};}});
-  register({...core,unknown:"find-an-x-direction-residual",title:"Replay calibration: measure the prediction error in length",levels:[2],calculator:false,
+  register({...core,unknown:"find-an-x-direction-residual",title:"Replay calibration: compare an estimate with the actual length",levels:[2],calculator:false,
     build({rng}){const s=setup(rng),[ox,oy]=s.pairs[s.i],pred=s.x*s.b+s.a*(oy-s.y);
-      return {graph:s.graph,params:s.params,stem:s.stem+" The fitted line is "+fitted(s)+". One replay had length "+N(ox)+" and score "+N(oy)+".",parts:[
-        P("Find the fitted route length for this replay's score. Give an exact value.",2,ans.frac(pred,s.b),
+      return {graph:s.graph,params:s.params,stem:s.stem+" Its equation is "+fitted(s)+". One game had route length "+N(ox)+" and score "+N(oy)+".",parts:[
+        P("Use the regression line to find the exact estimated route length for this score.",2,ans.frac(pred,s.b),
           "Substitute the score into the line that predicts length."),
-        P("Find the observed route length minus its fitted route length. Give an exact value.",2,ans.frac(ox*s.b-pred,s.b),
-          "Subtract the fitted length from the observed length. This residual is measured in the horizontal direction.")
+        P("Find the exact value of the actual route length minus the estimated route length.",2,ans.frac(ox*s.b-pred,s.b),
+          "Subtract the estimated length from the actual length.")
       ]};}});
-  register({...core,unknown:"rebuild-a-centered-calibration",title:"Replay calibration: rebuild a fit from its mean point",levels:[3],calculator:false,
+  register({...core,unknown:"rebuild-a-centered-calibration",title:"Replay calibration: use the mean point",levels:[3],calculator:false,
     skills:[...core.skills,"SL4.10.mean-point-intersection"],
     build({rng}){const s=setup(rng),intercept=s.x*s.b-s.a*s.y;
-      return {graph:s.graph,params:s.params,stem:s.stem+" The mean point is "+point(s)+" and the fitted gradient in the equation for "+M("x")+" is "+F(s.a,s.b)+".",parts:[
-        P("In the equation "+M("x=ay+b")+", find the exact value of "+M("b")+".",3,ans.frac(intercept,s.b),
-          "The regression line passes through the mean point. Substitute its two coordinates and the given gradient."),
-        P("Find the estimated route length for score "+N(s.y+s.delta)+". Give an exact value.",3,ans.frac(s.x*s.b+s.a*s.delta,s.b),
-          "The estimated length is the mean length plus the fitted gradient multiplied by the difference from the mean score.")
+      return {graph:s.graph,params:s.params,stem:s.stem+" Its equation is "+M("x=ay+b")+", where "+M("a="+fmt.frac(s.a,s.b))+". The mean point of the data is "+point(s)+".",parts:[
+        P("Find the exact value of "+M("b")+".",3,ans.frac(intercept,s.b),
+          "The regression line passes through the mean point. Substitute its coordinates and the value of "+M("a")+"."),
+        P("Find the exact estimated route length for a score of "+N(s.y+s.delta)+".",3,ans.frac(s.x*s.b+s.a*s.delta,s.b),
+          "Substitute "+M("y="+(s.y+s.delta))+" into the equation.")
       ]};}});
-  register({...core,unknown:"fit-and-predict-length-from-data",title:"Replay calibration: fit length as a response",levels:[4],calculator:true,
-    build({rng}){const s=setup(rng);return {graph:s.graph,table:s.table,params:s.params,stem:s.stem+" The table gives the same values.",parts:[
-      P("Fit the regression of route length on score. Find the gradient in "+M("x=ay+b")+" to three significant figures.",3,ans.sf(s.a/s.b,3),
-        "Set score as the explanatory variable and route length as the response. Read the fitted gradient from the technology output."),
-      P("Estimate the route length for score "+N(s.y+s.delta)+" to three significant figures.",3,ans.sf(s.fit,3),
-        "Substitute the given score into the regression that predicts length. Keep the unrounded coefficients until the end.")
+  register({...core,unknown:"fit-and-predict-length-from-data",title:"Replay calibration: find a line of x on y",levels:[4],calculator:true,
+    build({rng}){const s=setup(rng);return {graph:s.graph,table:s.table,params:s.params,stem:s.stem+" The table gives the same data.",parts:[
+      P("The equation of this line is "+M("x=ay+b")+". Find the value of "+M("a")+", to three significant figures.",3,ans.sf(s.a/s.b,3),
+        "On the calculator, use score as the independent variable and route length as the dependent variable. The gradient is "+M("a")+"."),
+      P("Estimate the route length for a score of "+N(s.y+s.delta)+", to three significant figures.",3,ans.sf(s.fit,3),
+        "Substitute the score into the equation from part (a). Keep the unrounded coefficients until the end.")
     ]};}});
-  register({...core,unknown:"diagnose-the-wrong-fit-decision",title:"Replay calibration: diagnose a decision that flips",levels:[5],calculator:true,
+  register({...core,unknown:"diagnose-the-wrong-fit-decision",title:"Replay calibration: compare two regression lines",levels:[5],calculator:true,
     syllabus:["4.10","4.4"],skills:[...core.skills,"SL4.4.regression-y-on-x"],
-    build({rng}){const s=setup(rng);return {graph:s.graph,table:s.table,params:s.params,stem:s.stem+" The table gives the recorded pairs. A route is recommended if its estimated length is at most "+N(s.cap)+" at a score of "+N(s.y+s.delta)+".",parts:[
-      P("Fit length on score and find the estimated length to three significant figures.",3,ans.sf(s.fit,3),
-        "Fit "+M("x")+" as the response to "+M("y")+". Substitute the specified score into that regression."),
-      P("A tester instead fits score on length, then solves that equation for length. Find the tester's estimate to three significant figures.",3,ans.sf(s.wrong,3),
-        "Fit "+M("y")+" as the response to "+M("x")+". Set the fitted score equal to the specified score and solve for length."),
-      P("Using the correct fit, find how far the estimated length is below the recommendation limit. Give the answer to three significant figures.",2,ans.sf(s.cap-s.fit,3),
-        "Do not invert the other regression line: it was fitted to predict score, not length.",
-        "The correct prediction is under the limit; the tester's prediction is over it. Subtract the unrounded correct prediction from the limit.")
+    build({rng}){const s=setup(rng);return {graph:s.graph,table:s.table,params:s.params,stem:s.stem+" The table gives the same data. For a score of "+N(s.y+s.delta)+", a route is recommended if its estimated length is at most "+N(s.cap)+".",parts:[
+      P("Use the regression line of "+M("x")+" on "+M("y")+" to estimate the route length for this score, to three significant figures.",3,ans.sf(s.fit,3),
+        "Find the regression line of "+M("x")+" on "+M("y")+". Substitute the score into its equation."),
+      P("A student uses the regression line of "+M("y")+" on "+M("x")+" instead, and solves its equation to find "+M("x")+" for this score. Find the student's estimate, to three significant figures.",3,ans.sf(s.wrong,3),
+        "Find the regression line of "+M("y")+" on "+M("x")+". Substitute the score for "+M("y")+" and solve for "+M("x")+"."),
+      P("Find how much less the estimate in part (a) is than "+N(s.cap)+", to three significant figures.",2,ans.sf(s.cap-s.fit,3),
+        "The line of "+M("y")+" on "+M("x")+" is for estimating score, not length, so do not use the student's estimate.",
+        "The correct estimate is below the limit, but the student's estimate is above it. Subtract the unrounded correct estimate from the limit.")
     ]};}});
 })(typeof window==="undefined"?globalThis:window);

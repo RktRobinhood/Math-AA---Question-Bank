@@ -9,43 +9,43 @@ QB_PRACTICE_PARTS.push([28, function () { // ai-sl-sector-ladder.js
   const settings={type:"t3-ai-sector-degrees",representation:"words",format:"value",syllabus:["3.4"],notFor:["aa-sl","aa-hl"]};
   E.registerAll({home:"ai-sl",calculator:true},[
     {...settings,unknown:"fraction-from-angle-and-circumference",levels:[1],skills:["AI-SL3.4.arc-length"],
-      title:"Use a sector's share of the full circumference",
+      title:"Find an arc length as a fraction of the circumference",
       build({rng}){
         const n=rng.pick([3,4,5,6,8,9,10,12]), angle=360/n, C=n*rng.int(8,19);
         return {params:{angle,C},stem:R`A circular track has circumference $${C}\,\mathrm{m}$. A runner follows the shorter arc of the track between two markers that are $${angle}^{\circ}$ apart, measured at the centre.`,parts:[
-          P("What fraction of a full turn is the marked angle? Enter an exact fraction.",1,ans.frac(1,n),
-            R`A full turn is $360^{\circ}$. The marked angle is therefore $\dfrac{${angle}}{360}=\dfrac{1}{${n}}$ of a full turn.`),
-          P("Find the length of the marked arc, in metres.",1,ans.int(C/n),
-            R`The marked arc takes up the same fraction of the full circumference: $\dfrac{1}{${n}}\times ${C}=${C/n}$.`)
+          P("Write the angle between the markers as a fraction of a full turn.",1,ans.frac(1,n),
+            R`A full turn is $360^{\circ}$. The angle is therefore $\dfrac{${angle}}{360}=\dfrac{1}{${n}}$ of a full turn.`),
+          P("Find the length of this arc, in metres.",1,ans.int(C/n),
+            R`The arc is the same fraction of the full circumference: $\dfrac{1}{${n}}\times ${C}=${C/n}$.`)
         ]};
       }},
     {...settings,unknown:"turn-from-area-then-curved-edge",levels:[2],skills:["AI-SL3.4.angle-of-turn","AI-SL3.4.sector-area","AI-SL3.4.arc-length"],
-      title:"Recover a sector's turn from its area",
+      title:"Find the angle of a sector from its area",
       build({rng}){
         const r=6*rng.int(1,5), angle=10*rng.int(4,17), K=r*r*angle/360, s=2*Math.PI*K/r;
-        return {params:{r,K},stem:R`A circular-sector panel has radius $${r}\,\mathrm{cm}$ and area $${K}\pi\,\mathrm{cm}^{2}$.`,parts:[
-          P("Find its central angle, in degrees.",2,ans.int(angle),
+        return {params:{r,K},stem:R`A panel is in the shape of a sector of a circle with radius $${r}\,\mathrm{cm}$. Its area is $${K}\pi\,\mathrm{cm}^{2}$.`,parts:[
+          P("Find the central angle of the sector, in degrees.",2,ans.int(angle),
             R`The whole circle has area $${r*r}\pi\,\mathrm{cm}^{2}$. The panel occupies $\dfrac{${K}}{${r*r}}$ of the circle.`,
             R`Use the same fraction of a full turn: $\dfrac{${K}}{${r*r}}\times360^{\circ}=${angle}^{\circ}$.`),
-          P("Find the length of the curved edge, in centimetres, to three significant figures.",2,ans.sf(s,3),
+          P("Find the length of the curved edge, in centimetres. Give your answer to three significant figures.",2,ans.sf(s,3),
             R`Multiply the full circumference by the same fraction: $\dfrac{${angle}}{360}(2\pi\cdot${r})=${fmt.piFrac(angle*r,180)}\approx${fmt.sf(s,3)}$.`)
         ]};
       }},
     {...settings,unknown:"equal-area-sector-boundary-choice",levels:[4],skills:["AI-SL3.4.angle-of-turn","AI-SL3.4.sector-area","AI-SL3.4.arc-length"],
-      title:"Compare the edging for two equal-area sectors",
+      title:"Compare the perimeters of two sectors with equal areas",
       build({rng}){
         const k=rng.int(4,18), r=2*k, Rb=3*k, angle=rng.pick([90,108,126,207,225,243]), b=angle*4/9;
         const arc=(radius,deg)=>2*Math.PI*radius*deg/360;
         const pa=2*r+arc(r,angle), pb=2*Rb+arc(Rb,b), winner=pa<pb?"A":"B", gap=Math.abs(pa-pb);
-        const opt=L=>({text:"Panel "+L,value:L,why:"Compare the full boundaries, not just the curved edges."});
-        return {params:{r,Rb,angle},stem:R`Two circular-sector panels, A and B, have equal area. Panel A has radius $${r}\,\mathrm{cm}$ and angle $${angle}^{\circ}$. Panel B has radius $${Rb}\,\mathrm{cm}$. Edging is needed for the entire boundary of each panel, including both straight sides.`,parts:[
+        const opt=L=>({text:"Panel "+L,value:L,why:"Compare the whole perimeters, not only the curved edges."});
+        return {params:{r,Rb,angle},stem:R`Two panels, A and B, are in the shape of sectors of circles and have equal areas. Panel A has radius $${r}\,\mathrm{cm}$ and angle $${angle}^{\circ}$. Panel B has radius $${Rb}\,\mathrm{cm}$. An edging strip is fixed along the whole perimeter of each panel, including the two straight sides.`,parts:[
           P("Find the central angle of panel B, in degrees.",2,ans.int(b),
             R`Equate the two sector areas: $\dfrac{${angle}}{360}\pi(${r})^2=\dfrac{\theta}{360}\pi(${Rb})^2$.`,
             R`So $\theta=${angle}\left(\dfrac{${r}}{${Rb}}\right)^2=${b}^{\circ}$.`),
-          P("Find the difference in the lengths of edging required, in centimetres, to three significant figures.",3,ans.sf(gap,3),
+          P("Find the difference between the lengths of edging strip needed for the two panels, in centimetres. Give your answer to three significant figures.",3,ans.sf(gap,3),
             R`For each panel use $P=2r+\dfrac{\theta}{360}(2\pi r)$. Panel A needs $${2*r}+\dfrac{${angle}}{360}(2\pi\cdot${r})$ centimetres. Panel B needs $${2*Rb}+\dfrac{${b}}{360}(2\pi\cdot${Rb})$ centimetres.`,
-            R`Subtract the two full-precision values and take the positive difference: $${fmt.sf(gap,3)}\,\mathrm{cm}$.`),
-          P("Which statement correctly compares the amounts of edging?",1,ans.choice(rng,{...opt(winner),text:"Panel "+winner+" needs less."},[{...opt(winner==="A"?"B":"A"),text:"Panel "+(winner==="A"?"B":"A")+" needs less."},{text:"Both panels need the same length.",value:"tie",why:"Equal areas do not imply equal boundary lengths."}]),
+            R`Subtract the two unrounded values and give the positive difference: $${fmt.sf(gap,3)}\,\mathrm{cm}$.`),
+          P("Which statement about the lengths of edging strip is correct?",1,ans.choice(rng,{...opt(winner),text:"Panel "+winner+" needs less."},[{...opt(winner==="A"?"B":"A"),text:"Panel "+(winner==="A"?"B":"A")+" needs less."},{text:"Both panels need the same length.",value:"tie",why:"Two sectors with equal areas can have different perimeters."}]),
             R`Panel A needs approximately $${fmt.sf(pa,5)}\,\mathrm{cm}$ and panel B $${fmt.sf(pb,5)}\,\mathrm{cm}$, so panel ${winner} needs less.`)
         ]};
       }}
@@ -58,10 +58,10 @@ QB_PRACTICE_PARTS.push([55, function () { // practice-games-2008-arc-routes.js
   "use strict";
   const {register,fmt,ans}=root.QBEngine, M=fmt.m, F=x=>M(fmt.num(x));
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
-  const O=[{text:"The kart on Track A finishes in less time.",value:"A"},{text:"The kart on Track B finishes in less time.",value:"B"},{text:"Both karts take the same time.",value:"tie"}];
+  const O=[{text:"The kart on Track A takes less time.",value:"A"},{text:"The kart on Track B takes less time.",value:"B"},{text:"Both karts take the same time.",value:"tie"}];
   const angle=value=>M(value+"^{\\circ}");
   const modes=[[2,"arc-length-and-angle","Find an arc length and recover an angle"],
-    [4,"race-and-tie-speed","Compare route times and find a tie speed"]];
+    [4,"race-and-tie-speed","Compare times and find the speed for equal times"]];
   for(const [level,unknown,title] of modes)register({
     type:"t3-games-2008-arc-routes",home:"ai-sl",syllabus:["3.4"],skills:level===2?["AI-SL3.4.arc-length","AI-SL3.4.angle-of-turn"]:["AI-SL3.4.arc-length"],
     unknown,title,levels:[level],calculator:true,format:"value",representation:"diagram",
@@ -85,26 +85,26 @@ QB_PRACTICE_PARTS.push([55, function () { // practice-games-2008-arc-routes.js
         graph.shapes.push({type:"line",from:c,to:pt(from),dashed:true},{type:"line",from:c,to:pt(to),dashed:true},
           {type:"arc",centre:c,radius:rad,from,to},{type:"text",at:[c[0],-1.6],text:"Track "+"AB"[i]});
       }
-      const stem0="A racing game has two separately timed tracks. Each track consists of a single circular arc.";
+      const stem0="A racing game has two separate tracks. Each track is an arc of a circle.";
       let stem,table,parts,params;
-      const arcA=P("Find the length of Track A in metres. Give three significant figures.",2,ans.sf(lA,3),
+      const arcA=P("Find the length of Track A, in metres, to three significant figures.",2,ans.sf(lA,3),
         M("s_A=\\dfrac{"+theta+"}{360}\\times 2\\pi\\times "+rA+"="+fmt.piFrac(rA*theta,180))+" m.");
       if(level===2){
-        stem=stem0+" The table gives the radius $r$, central angle and arc length $s$. Use the exact values, not the diagram.";
+        stem=stem0+" The table gives the radius $r$, central angle and arc length $s$. The diagram is not to scale.";
         table={head:["Track","$r$ (m)","Angle","$s$ (m)"],rows:[["A",F(rA),angle(theta),"?"],["B",F(rB),"?",M(fmt.piFrac(rB*beta,180))]]};
         parts=[arcA,P("Find the central angle of Track B in degrees.",2,ans.int(beta),
           "Divide the arc length by the circumference to find the fraction of a full turn.",
           M("\\theta_B=360^{\\circ}\\times \\left("+fmt.piFrac(rB*beta,180)+"\\right)\\div (2\\pi\\times "+rB+")="+beta+"^{\\circ}")+".")];
         params={rA,theta,rB,beta};
       }else{
-        stem=stem0+" Both bends have the same central angle. The table gives the radius $r$ and the constant speed $v$ for each kart.";
+        stem=stem0+" The table gives the radius $r$ and the central angle of each track, and the constant speed $v$ of the kart on it. The diagram is not to scale.";
         table={head:["Track","$r$ (m)","Angle","$v$ (m/s)"],rows:[["A",F(rA),angle(theta),F(speedA)],["B",F(rB),angle(theta),F(speedB)]]};
-        parts=[arcA,P("Find the time to finish Track B in seconds. Give three significant figures.",2,ans.sf(tB,3),
+        parts=[arcA,P("Find the time taken by the kart on Track B, in seconds, to three significant figures.",2,ans.sf(tB,3),
           "Use the arc formula to get "+M(fmt.piFrac(rB*theta,180))+" m. Divide by "+F(speedB)+" m/s."),
-          P("Which kart finishes in less time, if either? Compare the times before rounding.",1,ans.choice(r,O.find(x=>x.value===target),O.filter(x=>x.value!==target)),
-            "Compare "+M("t_A=\\left("+fmt.piFrac(rA*theta,180)+"\\right)\\div "+fmt.num(speedA)+"")+" and "+M("t_B=\\left("+fmt.piFrac(rB*theta,180)+"\\right)\\div "+speedB+"")+". A tie means the exact times agree."),
-          P("What constant speed in m/s would the kart on Track A need for both karts to take the same time? Give three significant figures.",2,ans.sf(tieSpeed,3),
-            "The turn angles are equal, so the arc lengths are in the same ratio as the radii.",
+          P("Which kart takes less time? Compare the times before rounding.",1,ans.choice(r,O.find(x=>x.value===target),O.filter(x=>x.value!==target)),
+            "Compare "+M("t_A=\\left("+fmt.piFrac(rA*theta,180)+"\\right)\\div "+fmt.num(speedA)+"")+" and "+M("t_B=\\left("+fmt.piFrac(rB*theta,180)+"\\right)\\div "+speedB+"")+". The times are the same only if the exact values are equal."),
+          P("Find the constant speed at which the kart on Track A would take the same time as the kart on Track B, in m/s, to three significant figures.",2,ans.sf(tieSpeed,3),
+            "The central angles are equal, so the arc lengths are in the same ratio as the radii.",
             M("v_A="+fmt.frac(rA,rB)+"\\times "+speedB+"="+fmt.frac(speedB,ratio))+" m/s.")];
         params={rA,theta,rB,speedA,speedB};
       }
@@ -351,18 +351,18 @@ QB_PRACTICE_PARTS.push([81, function () { // practice-next20-ghost-trial.js
   ];
   for(const [unknown,level,syllabus,skills] of modes)register({
     type:"t4-next20-ghost-trial",home:"ai-sl",notFor:["aa-sl","aa-hl"],syllabus,skills,unknown,
-    title:["","","Find a ghost-trial qualifying chance","Find a single-track timer setting","Compare either track with both tracks","Choose a shared timer under two probability limits"][level],
+    title:["","","Find the probability that a lap qualifies","Find a time limit for one track","Find the probability that at least one lap qualifies","Choose a time limit under two probability conditions"][level],
     representation:"table",levels:[level],calculator:level!==3,format:"value",situationKey:"ghost-time-trial-timer",
     build({rng:r}){
       const ma=r.int(50,72),mb=ma+r.int(2,7),sa=r.int(3,8),sb=r.int(3,8),time=ma+r.int(1,5),pct=r.int(67,89);
       const pa=h=>cdf((h-ma)/sa),pb=h=>cdf((h-mb)/sb),
         either=h=>1-(1-pa(h))*(1-pb(h)),both=h=>pa(h)*pb(h);
       const table={head:["Track","Mean (s)","SD (s)"],rows:[["A",F(ma),F(sa)],["B",F(mb),F(sb)]]};
-      const stem="In a racing game, a ghost is the replay of an earlier lap. Two ghost laps, one on track A and one on track B, are generated independently. Lap times are normally distributed with the values in the table. A lap qualifies if it finishes at or below the timer setting. SD means standard deviation.";
-      const chance=(h,p,track)=>P("Find the probability that the lap on track "+track+" qualifies with a timer setting of "+F(h)+" seconds. Give your answer to three significant figures.",
-        2,ans.sf(p,3),"Use the normal distribution for that track. A smaller time qualifies, so take the area to the left of the setting.");
+      const stem="In a racing game, a player completes one lap on track A and one lap on track B. The two lap times are independent and normally distributed. The table shows the mean and the standard deviation (SD) of the lap times on each track. A lap qualifies if its time is less than or equal to the time limit.";
+      const chance=(h,p,track)=>P("The time limit is "+F(h)+" seconds. Find the probability that the lap on track "+track+" qualifies. Give your answer to three significant figures.",
+        2,ans.sf(p,3),"Use the normal distribution for that track. A smaller time qualifies, so take the area to the left of the time limit.");
       let parts, summary=stem,min=ma-sa,cap=0;
-      if(level===2)parts=[chance(time,pa(time),"A"),P("Find the probability that a lap on track A fails to qualify. Give your answer to three significant figures.",1,ans.sf(1-pa(time),3),"Subtract the qualifying probability from one.")];
+      if(level===2)parts=[chance(time,pa(time),"A"),P("For the same time limit, find the probability that the lap on track A does not qualify. Give your answer to three significant figures.",1,ans.sf(1-pa(time),3),"Subtract the probability of qualifying from one.")];
       let z0=null,z1=null;
       if(level===3){
         const given=[[-1,.159],[-.5,.309],[.5,.691],[1,.841]];
@@ -372,25 +372,25 @@ QB_PRACTICE_PARTS.push([81, function () { // practice-next20-ghost-trial.js
         summary+=" Use these approximate left-tail probabilities for the standard normal variable "+M("Z")+": "+
           given.map(([z,p])=>M("\\mathrm{P}(Z\\le "+z+")\\approx "+p)).join(", ")+".";
         const setting=ma+sa*start;
-        parts=[P("For track A, the timer is set to "+F(setting)+" seconds. Find the corresponding standard normal score.",2,ans.frac(2*start,2),
-          "Subtract the mean time from the timer setting and divide by the standard deviation."),
-          P("Use the approximate normal probabilities supplied above to find the qualifying probability for track A at that setting.",1,ans.exact(p0,fmt.num(p0)),"Use the probability to the left of the standard score."),
-          P("Find a "+(target<start?"stricter":"more generous")+" timer setting for track A so that approximately "+M(fmt.num(100*p1)+"\\%")+" of laps qualify. Give your answer in seconds.",2,ans.frac(2*ma+2*sa*target,2),
-            "Use the supplied standard score of "+F(target)+". Multiply it by the standard deviation, then add the mean.")];
+        parts=[P("The time limit on track A is "+F(setting)+" seconds. Find the corresponding standardized value ($z$-value).",2,ans.frac(2*start,2),
+          "Subtract the mean time from the time limit and divide by the standard deviation."),
+          P("Use the approximate probabilities given above to write down the probability that the lap on track A qualifies with this time limit.",1,ans.exact(p0,fmt.num(p0)),"Use the probability to the left of the $z$-value."),
+          P("The time limit on track A is made "+(target<start?"shorter":"longer")+", so that approximately "+M(fmt.num(100*p1)+"\\%")+" of laps qualify. Find the new time limit, in seconds.",2,ans.frac(2*ma+2*sa*target,2),
+            "Use the given $z$-value of "+F(target)+". Multiply it by the standard deviation, then add the mean.")];
       }
       if(level===4)parts=[chance(time,pa(time),"A"),chance(time,pb(time),"B"),
-        P("With that same setting, find the probability that at least one of the two tracks qualifies. Give your answer to three significant figures.",
-          3,ans.sf(either(time),3),"Multiply the two chances of failing to qualify, then subtract that result from one.")];
+        P("For the same time limit on both tracks, find the probability that at least one of the two laps qualifies. Give your answer to three significant figures.",
+          3,ans.sf(either(time),3),"Multiply the two probabilities of not qualifying, then subtract the result from one.")];
       if(level===5){
         while(either(min)<pct/100)min++;
         cap=Math.max(1,Math.min(99,Math.round(100*both(min))+r.pick([-1,1])*r.int(2,5)));
-        parts=[P("The timer can use only whole seconds. Find the smallest shared setting for which the probability of at least one qualifying lap is at least "+M(pct+"\\%")+".",
-          3,ans.int(min),"Evaluate one minus the probability of two failures. This increases with the timer setting. Check the first valid whole second and the second immediately before it."),
-          P("At that setting, find the probability that both laps qualify. Give your answer to three significant figures.",
-            2,ans.sf(both(min),3),"Multiply the individual qualifying probabilities; the two laps are independent."),
-          P("The organizer also wants the probability that both qualify to be at most "+M(cap+"\\%")+". Is any whole-second setting able to meet both requirements?",
-            3,((o,ok)=>ans.pick(o[ok?0:1],[o[ok?1:0],o[2],o[3]]))([{text:"Yes, the smallest setting that meets the first requirement also meets the second.",value:"yes"},{text:"No, the smallest setting that meets the first requirement is already above the cap, and a later timer only raises the probability.",value:"no"},{text:"Yes, a later timer lowers the probability that both laps qualify.",value:"later",why:"A later timer makes it more likely that each lap qualifies."},{text:"No, an earlier timer always breaks the cap.",value:"earlier",why:"An earlier timer lowers the probability that both laps qualify."}],both(min)<=cap/100),
-            "A larger timer increases each track's qualifying probability and therefore also increases the chance that both qualify.")];
+        parts=[P("The same time limit, a whole number of seconds, is used on both tracks. Find the smallest time limit for which the probability that at least one lap qualifies is at least "+M(pct+"\\%")+".",
+          3,ans.int(min),"Find one minus the probability that neither lap qualifies. This increases with the time limit. Check the first whole number that works and the whole number just below it."),
+          P("For this time limit, find the probability that both laps qualify. Give your answer to three significant figures.",
+            2,ans.sf(both(min),3),"The two lap times are independent, so multiply the two probabilities of qualifying."),
+          P("The organiser also wants the probability that both laps qualify to be at most "+M(cap+"\\%")+". Is there a whole-number time limit that meets both requirements?",
+            3,((o,ok)=>ans.pick(o[ok?0:1],[o[ok?1:0],o[2],o[3]]))([{text:"Yes, the smallest time limit that meets the first requirement also meets the second.",value:"yes"},{text:"No, the smallest time limit that meets the first requirement does not meet the second, and a longer limit only increases the probability.",value:"no"},{text:"Yes, a longer time limit decreases the probability that both laps qualify.",value:"later",why:"A longer time limit makes it more likely that each lap qualifies."},{text:"No, a shorter time limit increases the probability that both laps qualify.",value:"earlier",why:"A shorter time limit decreases the probability that both laps qualify."}],both(min)<=cap/100),
+            "A longer time limit increases the probability of qualifying on each track, so it also increases the probability that both laps qualify.")];
       }
       return {stem:summary,table,parts,params:{ma,mb,sa,sb,time,pct,min,cap,...(level===3?{z0,z1}:{})}};
     }
@@ -412,7 +412,7 @@ QB_PRACTICE_PARTS.push([135, function () { // practice-wave2-w07.js
     type:"t3-scale-sector-cone-liner",unknown:"compare-card-and-capacity-across-two-sector-patterns",
     representation:"table",format:"value",levels:[5],syllabus:["3.4","3.1"],
     skills:["AI-SL3.4.sector-cone","SL3.1.volume-solids"],
-    title:"Compare card cost and capacity for two folded cones",
+    title:"Compare the area of card and the volume for two cones",
     build({rng}){
       const [sl,ar,ah,br,bh]=rng.pick(alt), s=rng.int(1,3);
       const l=sl*s, r=[ar*s,br*s], h=[ah*s,bh*s];
@@ -428,39 +428,39 @@ QB_PRACTICE_PARTS.push([135, function () { // practice-wave2-w07.js
       const can=area.map((a,i)=>a<=budget && vol[i]>=need);
       const which=can[0]?(can[1]?"both":"a"):(can[1]?"b":"neither");
       const choices=[
-        O("a","Only pattern A works.","Both the card and the capacity limits must be tested for each pattern."),
-        O("b","Only pattern B works.","A larger opening does not guarantee a greater capacity."),
-        O("both","Both patterns work.","Check that each cone passes both limits, not just one."),
-        O("neither","Neither pattern works.","A pattern meeting a limit exactly is allowed."),
+        O("a","Only pattern A.","Check both the area of card and the volume for each pattern."),
+        O("b","Only pattern B.","A wider base does not always give a greater volume."),
+        O("both","Both patterns.","Check that each cone satisfies both conditions, not only one."),
+        O("neither","Neither pattern.","A value exactly equal to a limit is allowed."),
       ];
       const winner=vol[0]>vol[1]?"A":"B";
       const comparisons=[
-        O("a","Pattern A has the greater capacity.","Recheck the perpendicular heights as well as both radii."),
-        O("b","Pattern B has the greater capacity.","The sector radius becomes the slant height, not the height."),
-        O("same","The cones have the same capacity because the slant heights match.","A shared slant height does not fix a cone’s base area or perpendicular height."),
+        O("a","Cone A has the greater volume.","Check the perpendicular heights as well as both radii."),
+        O("b","Cone B has the greater volume.","The sector radius becomes the slant height, not the height."),
+        O("same","The cones have the same volume because their slant heights are equal.","Cones with the same slant height can have different base areas and heights."),
       ];
       const choose=(ops,key)=>ans.choice(rng,ops.find(x=>x.value===key),ops.filter(x=>x.value!==key),ops.length);
       return {
         params:{l,r,h,budget,need},
-        stem:"Two patterns are cut as sectors of circles of radius "+N(l)+" cm. Each is curved into a right circular cone by joining its straight edges without overlap. Each cone gets a separate base. When comparing card use, count only the curved sides.",
+        stem:"Patterns A and B are sectors of circles of radius "+N(l)+" cm, cut from card. The straight edges of each sector are joined, without overlap, to make the curved surface of a right cone. The base of each cone is not made from this card, so do not include it in any area of card.",
         table:{head:["Pattern","Sector angle"],rows:[["A",M(frac(360*r[0],l)+"^{\\circ}")],["B",M(frac(360*r[1],l)+"^{\\circ}")]]},
         parts:[
-          P("Find the base radius of cone A in centimetres.",2,ans.int(r[0]),[
-            "After joining the edges, the sector arc becomes the base circumference.",
+          P("Find the base radius of cone A, in centimetres.",2,ans.int(r[0]),[
+            "The arc of the sector becomes the circumference of the base.",
             "Equate "+M("\\dfrac{\\theta}{360}\\cdot 2\\pi l")+" and "+M("2\\pi r")+", giving "+N(r[0])+" cm."]),
-          P("Find the base radius of cone B in centimetres.",1,ans.int(r[1]),[
-            "The same arc-to-circumference rule gives "+N(r[1])+" cm."]),
-          P("The volume of cone A is "+M("v_{A}\\pi")+" cubic centimetres. Find "+M("v_{A}")+".",2,ans.int(vol[0]),[
+          P("Find the base radius of cone B, in centimetres.",1,ans.int(r[1]),[
+            "In the same way, the base radius is "+N(r[1])+" cm."]),
+          P("The volume of cone A is "+M("v_{A}\\pi")+" cubic centimetres. Find the value of "+M("v_{A}")+".",2,ans.int(vol[0]),[
             "The sector radius is the slant height. The perpendicular height is "+M("\\sqrt{"+l+"^2-"+r[0]+"^2}="+h[0])+" cm.",
             "Use "+M("V=\\dfrac{1}{3}\\pi r^{2}h")+" to obtain "+A(vol[0])+" cubic centimetres."]),
-          P("The volume of cone B is "+M("v_{B}\\pi")+" cubic centimetres. Find "+M("v_{B}")+".",2,ans.int(vol[1]),[
-            "Its perpendicular height is "+M("\\sqrt{"+l+"^2-"+r[1]+"^2}="+h[1])+" cm. Its capacity is "+A(vol[1])+" cubic centimetres."]),
-          P("Pattern B has the larger sector and uses more card. Which cone holds more?",1,choose(comparisons,winner.toLowerCase()),[
-            "Cone "+winner+" holds more. At fixed slant height, a wider base comes with a lower vertical height. The volume depends on both."]),
-          P("There are at most "+A(budget)+" square centimetres of card available for one cone. Its capacity must be at least "+A(need)+" cubic centimetres. Which patterns could be used?",2,choose(choices,which),[
+          P("The volume of cone B is "+M("v_{B}\\pi")+" cubic centimetres. Find the value of "+M("v_{B}")+".",2,ans.int(vol[1]),[
+            "Its perpendicular height is "+M("\\sqrt{"+l+"^2-"+r[1]+"^2}="+h[1])+" cm. Its volume is "+A(vol[1])+" cubic centimetres."]),
+          P("Pattern B uses more card than pattern A. Which cone has the greater volume?",1,choose(comparisons,winner.toLowerCase()),[
+            "Cone "+winner+" has the greater volume. The slant heights are equal, so the cone with the wider base has the smaller height. The volume depends on both."]),
+          P("At most "+A(budget)+" square centimetres of card can be used for one cone, and the volume of the cone must be at least "+A(need)+" cubic centimetres. Which of the patterns can be used?",2,choose(choices,which),[
             "The curved areas are "+A(area[0])+" for A and "+A(area[1])+" for B, from "+M("\\pi r l")+".",
-            "Their capacities are "+A(vol[0])+" and "+A(vol[1])+". Compare both values for each pattern, allowing equality with either limit.",
-            choices.find(x=>x.value===which).text]),
+            "Their volumes are "+A(vol[0])+" and "+A(vol[1])+". Compare the area and the volume of each pattern with the limits.",
+            "The answer is: "+choices.find(x=>x.value===which).text.charAt(0).toLowerCase()+choices.find(x=>x.value===which).text.slice(1)]),
         ],
       };
     },

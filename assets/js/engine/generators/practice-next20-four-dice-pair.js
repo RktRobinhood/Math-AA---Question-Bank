@@ -23,7 +23,7 @@
     });
     if(!vals)splits.forEach((s,i)=>shapes.push({type:"text",at:[1.305,-.68-i*.34],text:"Split "+(i+1)+": "+s}));
     const alt=vals?"Four dice: "+names.map((n,i)=>n+" shows "+vals[i]).join(", ")+"."
-      :"Four labelled dice slots A, B, C and D. The allowed splits are "+splits.join("; ")+".";
+      :"Four dice labelled A, B, C and D. The possible splits are "+splits.join("; ")+".";
     return {shapes,compact:true,alt};
   }
   function matches(v,s){return partners.reduce((count,[b,c,d])=>count+Number(v[0]+v[b]===s&&v[c]+v[d]===s),0);}
@@ -36,46 +36,46 @@
     }
     rolls.set(s,buckets.filter(x=>x.length));
   }
-  const modes=[["read-the-four-dice",2,["4.5"],["SL4.5.equally-likely"],"Read a pictured roll"],["lock-a-pairing",3,["4.5","4.6"],["SL4.5.equally-likely","SL4.6.independent"],"Count outcomes for one split"],["choose-after-rolling",4,["4.5","4.6"],["SL4.5.equally-likely","SL4.6.union"],"Count overlaps between splits"],["audit-success-flags",5,["4.5","4.6"],["SL4.5.expected-occurrences","SL4.6.conditional-diagram","SL4.6.union"],"Audit duplicate flags and conditional probability"]];
+  const modes=[["read-the-four-dice",2,["4.5"],["SL4.5.equally-likely"],"Read the dice in a diagram"],["lock-a-pairing",3,["4.5","4.6"],["SL4.5.equally-likely","SL4.6.independent"],"Count outcomes for one split"],["choose-after-rolling",4,["4.5","4.6"],["SL4.5.equally-likely","SL4.6.union"],"Count overlaps between splits"],["audit-success-flags",5,["4.5","4.6"],["SL4.5.expected-occurrences","SL4.6.conditional-diagram","SL4.6.union"],"Find expected values and a conditional probability"]];
   for(const [unknown,level,syllabus,skills,title] of modes)register({
     type:"t4-next20-four-dice-pair",home:"aa-sl",syllabus,skills,unknown,title,representation:"graph",
     levels:[level],calculator:level===5,format:"value",situationKey:"four-dice-two-pairs",
     build({rng:r}){
       const s=r.int(4,10),m=6-Math.abs(7-s),fixed=m*m,triple=Number(s%2===0),all=3*fixed-3*m+triple;
       const pair=r.int(0,2),n=648*r.int(1,12),D=1296;
-      const stem="Four fair six-sided dice are rolled independently into slots A, B, C and D. A split uses all four slots in two pairs. "+(level===2?"The allowed splits are AB and CD, AC and BD, or AD and BC.":"The diagram shows the three allowed splits.")+" A split works if both of its pairs add to "+F(s)+".";
+      const stem="Four fair six-sided dice, A, B, C and D, are rolled. The dice are then split into two pairs. "+(level===2?"The three possible splits are AB and CD, AC and BD, and AD and BC.":"The diagram shows the three possible splits.")+" A split works if the sum of each pair is "+F(s)+".";
       const graph=board();
-      const p1=P("How many ordered four-die rolls make the split "+splits[pair]+" work?",2,ans.int(fixed),
-        "There are "+F(m)+" ordered ways for the first pair to reach "+F(s)+". The other pair has the same number of choices. Multiply the two counts.");
+      const p1=P("The outcomes of the four dice are written in the order A, B, C, D. Find the number of outcomes for which the split "+splits[pair]+" works.",2,ans.int(fixed),
+        "There are "+F(m)+" outcomes for which the first pair has sum "+F(s)+". The other pair has the same number of outcomes. Multiply the two counts.");
       if(level===2){
         const groups=rolls.get(s),group=groups[r.int(0,groups.length-1)],vals=group[r.int(0,group.length-1)];
         const count=matches(vals,s);
         return {stem,graph:board(vals),parts:[
-          P("Find the sum of the dice in slots B and C.",1,ans.int(vals[1]+vals[2]),"Read the two labelled dice and add their faces."),
-          P("Read the four dice in the diagram. How many of the three allowed splits work for this roll?",2,ans.int(count),
-           "Check both pair totals for each split. The pairs are determined by the slot labels, even if some dice show the same number.")],params:{s,vals}};
+          P("Find the sum of dice B and C.",1,ans.int(vals[1]+vals[2]),"Read the two dice and add the numbers."),
+          P("Find how many of the three splits work for the roll shown in the diagram.",2,ans.int(count),
+           "Check both pair totals for each split. The pairs depend on the letters, even if some dice show the same number.")],params:{s,vals}};
       }
       if(level===3)return {stem,graph,parts:[
-        P("For the first pair in "+splits[pair]+", how many ordered face pairs reach the target?",2,ans.int(m),"Choose the first face and subtract it from the target. Keep the choices for which the second face is from one to six."),p1,
-        P("The player picks this split before rolling. Find the probability that it works. Give an exact answer.",1,ans.frac(fixed,D),
-          "Divide the successful rolls by the "+M("6^4")+" equally likely ordered rolls.")],params:{s,pair}};
-      const p2=P("How many ordered rolls make both the AB and CD split and the AC and BD split work?",2,ans.int(m),
-        "For both splits to work, slots B and C must agree, and A and D must agree. Each choice for the ordered pair in A and B therefore gives exactly one such roll.");
+        P("Find the number of outcomes for dice "+splits[pair].slice(0,1)+" and "+splits[pair].slice(1,2)+" for which their sum is "+F(s)+".",2,ans.int(m),"Choose the number on the first die and subtract it from "+F(s)+". Keep the choices for which the second number is from one to six."),p1,
+        P("A player chooses the split "+splits[pair]+" before the dice are rolled. Find the exact probability that it works.",1,ans.frac(fixed,D),
+          "Divide the number of successful outcomes by the "+M("6^4")+" equally likely outcomes.")],params:{s,pair}};
+      const p2=P("Find the number of outcomes for which the split AB and CD and the split AC and BD both work.",2,ans.int(m),
+        "For both splits to work, B and C must show the same number, and A and D must show the same number. Each successful outcome for A and B therefore gives exactly one such roll.");
       if(level===4)return {stem,graph,parts:[p1,p2,
-        P("The player can choose the split after seeing the dice. Find the probability that at least one of the three splits works. Give an exact answer.",3,ans.frac(all,D),
-          "Start with the three individual counts and subtract the overlap for each pair of splits.",
-          triple?"The roll with all four dice showing "+F(s/2)+" was subtracted too often; add it back once.":"No roll works for all three: that would require each die to show half the odd target.",
+        P("A player chooses the split after seeing the dice. Find the exact probability that at least one of the three splits works.",3,ans.frac(all,D),
+          "Add the number of outcomes for each of the three splits. Subtract the number for which each pair of splits both work.",
+          triple?"The roll with all four dice showing "+F(s/2)+" was subtracted once too often, so add it back once.":"The three splits cannot all work, because each die would have to show half of an odd number.",
           "Divide by "+F(D)+".")],params:{s,pair}};
-      return {stem:stem+" For each round a program records one flag per working split, but the organiser counts a round only once if at least one split works. The game is played for "+F(n)+" rounds.",graph,parts:[
-        P("Find the expected number of flags. Give an exact answer.",2,ans.frac(n/648*3*fixed,2),
-         "Each of the three splits works on "+F(fixed)+" of "+F(D)+" ordered rolls. Count all flags, including multiple flags from one roll."),
-        P("Find the expected number of successful rounds. Give an exact answer.",4,ans.frac(n/648*all,2),
-         "Count each working split, then subtract the overlap of each pair of splits. Each such pair overlaps on "+F(m)+" rolls.",
-         triple?"Add back the one roll where all three splits work.":"All three cannot work on the same roll for an odd target.",
+      return {stem:stem+" In each round of a game, the dice are rolled once and one point is scored for each split that works. A round is successful if at least one split works. The game has "+F(n)+" rounds.",graph,parts:[
+        P("Find the exact expected value of the total number of points.",2,ans.frac(n/648*3*fixed,2),
+         "Each of the three splits works on "+F(fixed)+" of "+F(D)+" outcomes. Count all the points, including more than one point from the same roll."),
+        P("Find the exact expected number of successful rounds.",4,ans.frac(n/648*all,2),
+         "Add the number of outcomes for each split, then subtract the outcomes for which two splits both work. There are "+F(m)+" of these for each pair of splits.",
+         triple?"Add back the one outcome for which all three splits work.":"All three splits cannot work on the same roll when the sum is odd.",
          "Multiply the resulting probability by the number of rounds."),
-        P("Given that a round is successful, find the probability that it produces exactly two flags. Give an exact answer.",3,ans.frac(3*(m-triple),all),
-         "For each pair of splits, leave out any roll where the third split also works. The three resulting groups are disjoint.",
-         "Use only the successful rolls in the denominator.")],params:{s,n}};
+        P("Given that a round is successful, find the exact probability that exactly two points are scored in it.",3,ans.frac(3*(m-triple),all),
+         "For each pair of splits, count the outcomes for which the third split does not work. No outcome is counted twice.",
+         "Divide by the number of successful outcomes.")],params:{s,n}};
     }
   });
 })(typeof window==="undefined"?globalThis:window);

@@ -329,7 +329,7 @@
       const opt = (v, why) => ({ text: m(`${D} = -\\dfrac{${top(v[0], v[1])}}{${bot(v[2], v[3])}}`), value: v, why });
       const ic = fmt.rat.sub(q, fmt.rat.mul(fmt.Q(mn, md), p));
       return { params: { a, p, q }, stem: `The curve $C$ has equation $y^{3} ${fmt.signed(a)}xy + x^{2} = ${c}$. The point $\\mathrm{A}${point(p, q)}$ lies on $C$.`.replace(/(\+|-) 1xy/, "$1 xy"), parts: [
-        P(`Which expression is $${D}$?`, 3, ans.choice(rng, opt([2, a, 3, a]), [
+        P(`Which of these is $${D}$?`, 3, ans.choice(rng, opt([2, a, 3, a]), [
           opt([2, 0, 3, a], "The product rule on $xy$ gives two terms; the term in $y$ is missing."),
           opt([2, a, 3, 0], `The product rule on $xy$ gives two terms; the term containing $${D}$ is missing.`),
           opt([2, a, 1, a], "The derivative of $y^{3}$ with respect to $x$ is $3y^{2}$ times the derivative of $y$."),
@@ -456,7 +456,7 @@
       const simple = kind === "exp" || kind === "log";
       const opt = ([c, f], why) => ({ text: m(`f'(x) = ${sdTex(c, f, k)}`), value: [c, f, k], why });
       return { params: { kind, k }, stem: `Let $f(x) = ${t[0]}$.`, parts: [
-        P("Which expression is $f'(x)$?", simple ? 1 : 2, ans.choice(rng, opt(t[1]), [
+        P("Which of these is $f'(x)$?", simple ? 1 : 2, ans.choice(rng, opt(t[1]), [
           opt(t[2][0], simple ? "This treats the function as a power of $x$." : `By the chain rule the derivative is also multiplied by $${k}$, the derivative of $${kx}$.`),
           opt(t[2][1], `The derivative of $${t[3]}$ is $${t[4]}$.`), opt(t[2][2], `The derivative of $${t[3]}$ is $${t[4]}$.`)]), simple ? [
           `The derivative of $${t[3]}$ is $${t[4]}$.`, `With $a = ${k}$: $f'(x) = ${sdTex(t[1][0], t[1][1], k)}$`] : [
@@ -644,7 +644,7 @@
       const fix = (s) => s.replace(/([=\[ ])1\\left/g, "$1\\left").replace(/= 1 \\times /g, "= ").replace(/\}1\\left/g, "}\\left");
       const upTex = piFrac(d.up[0], d.up[1]), xUp = kind === "sin2" ? a / 2 : a;
       return { params: { kind, a }, stem: `The substitution $x = ${d.sub}$ is used to find the exact value of $${d.I}$.`, parts: [
-        P(`The lower limit $x = 0$ becomes $${th} = 0$. Find the value of $${th}$, with $0 < ${th} \\le \\dfrac{\\pi}{2}$, that the upper limit becomes.`, 2, ans.exact(Math.PI * d.up[0] / d.up[1], upTex), [
+        P(`When $x = 0$, $${th} = 0$. Find the value of $${th}$ at the upper limit $x = ${xUp}$, where $0 < ${th} \\le \\dfrac{\\pi}{2}$.`, 2, ans.exact(Math.PI * d.up[0] / d.up[1], upTex), [
           `At the upper limit $${d.sub} = ${xUp}$, so $${kind === "tan" ? "\\tan" : "\\sin"} ${th} = ${frac(xUp, a)}$.`, `$${th} = ${upTex}$`]),
         P("Find the exact value of the integral.", 4, ans.exact(d.v, d.tex), d.w.map(fix))] };
     } });
@@ -935,7 +935,7 @@
       return { params: { kind, k, c, h, n }, stem: `Consider the differential equation $${D} = ${tex}$, where $y = ${c}$ when $x = 0$.`, parts: [
         P(`Use Euler's method with step length $h = ${num(h)}$ to find an approximate value of $y$ when $x = ${num(xe)}$.`, 3, ans.sf(y), [
           `Use $x_{n+1} = x_{n} + h$ and $y_{n+1} = y_{n} + h \\times f(x_{n},\\, y_{n})$ with $f(x,\\, y) = ${tex}$, $x_{0} = 0$ and $y_{0} = ${c}$.`].concat(rows, [`$y \\approx ${sf(y)}$`])),
-        P(`Solve the differential equation and hence find the exact value of $y$ when $x = ${num(xe)}$, correct to three significant figures.`, 3, ans.sf(exact), kind === "kxy" ? [
+        P(`Solve the differential equation. Hence find the value of $y$ when $x = ${num(xe)}$, correct to three significant figures.`, 3, ans.sf(exact), kind === "kxy" ? [
           `Separate the variables: $\\displaystyle\\int \\dfrac{1}{y}\\,\\mathrm{d}y = \\displaystyle\\int ${coef(k, "x")}${dx}$, so $\\ln y = ${coef(half, "x^{2}")} + C$.`,
           `$y = ${c}$ when $x = 0$ gives $y = ${exTex}$.`,
           `When $x = ${num(xe)}$, $y = ${sf(exact)}$.`] : [
@@ -1110,7 +1110,7 @@
           `$${dd("Q", "t")} + ${num(b)}Q = ${a}$ has integrating factor $${E_}^{${num(b)}t}$, so $Q${E_}^{${num(b)}t} = ${num(lim)}${E_}^{${num(b)}t} + C$.`,
           `$Q = ${Q0}$ when $t = 0$ gives $C = ${num(Q0 - lim)}$, so $Q = ${num(lim)} ${fmt.signed(Q0 - lim)}${E_}^{-${num(b)}t}$.`.replace(/(\d)\\mathrm/, "$1\\,\\mathrm"),
           `When $t = ${t1}$: $Q = ${sf(Q1)}$ grams`]),
-        P("Find the mass of salt that the tank approaches in the long run.", 1, ans.int(lim), [`As $t \\to \\infty$, $${E_}^{-${num(b)}t} \\to 0$, so $Q \\to ${num(lim)}$ grams.`])] };
+        P("Find the value that the mass of salt in the tank approaches as $t$ increases, in grams.", 1, ans.int(lim), [`As $t \\to \\infty$, $${E_}^{-${num(b)}t} \\to 0$, so $Q \\to ${num(lim)}$ grams.`])] };
     } });
 
   // =====================================================================================

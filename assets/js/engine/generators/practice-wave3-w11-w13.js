@@ -42,37 +42,37 @@
       const mode=rng.pick(Object.keys(rails)),{A,B,d,x,y,budget}=rng.pick(rails[mode]);
       const [a,h,u]=A,[b,k,v]=B,ideal=d*u/(u+v),minimum=Math.hypot(d,u+v);
       const X=length(x,d,u,v),Y=length(y,d,u,v);
-      const anchor=T`A cable must run from terminal $A=(0,${a},${h})$ via one point on a straight floor rail to terminal $B=(${d},-${b},${mode==="reverse"?"h":k})$. The rail consists of points $(x,0,0)$ with $0\le x\le ${d}$. Coordinates are in metres. The cable runs straight between each terminal and the point on the rail.`;
-      const flat=T`Replace the two terminals by $(0,${u})$ and $(${d},-${v})$ in a flat drawing. Pythagoras shows that this preserves the distance from each terminal to every rail point, not just to its nearest point.`;
-      const slope=T`The line through the two new points has gradient $-\dfrac{${u}+${v}}{${d}}$. Its horizontal intercept is $x=\dfrac{${u}\times${d}}{${u}+${v}}\approx ${fmt.sf(ideal,3)}$.`;
+      const anchor=T`A straight rail on a floor consists of the points $(x,0,0)$ with $0\le x\le ${d}$. A cable goes in a straight line from the point $A(0,${a},${h})$ to a point on the rail, and then in a straight line to the point $B(${d},-${b},${mode==="reverse"?"h":k})$. All coordinates are in metres.`;
+      const flat=T`In the flat drawing, A is at $(0,${u})$ and B is at $(${d},-${v})$. By Pythagoras, the distance from A or B to any point on the rail is the same as in three dimensions.`;
+      const slope=T`The straight line from A to B in the drawing has gradient $-\dfrac{${u}+${v}}{${d}}$. It crosses the rail at $x=\dfrac{${u}\times${d}}{${u}+${v}}\approx ${fmt.sf(ideal,3)}$.`;
       let parts;
       if(mode==="reverse"){
         parts=[
-          P("Find the perpendicular distance from A to the rail.",2,ans.int(u),T`Use $\sqrt{${a}^2+${h}^2}=${u}$.`),
-          P(T`In a flat drawing, put A at $(0,${u})$ and B at $(${d},-v)$, where $v$ is its perpendicular distance from the rail. The shortest route meets the rail at $x=${ideal}$. Find the gradient of this straight route to three significant figures.`,3,ans.sf(-u/ideal,3),T`Use the two points $(0,${u})$ and $(${ideal},0)$, so the gradient is $-\dfrac{${u}}{${ideal}}$.`),
-          P("Find the perpendicular distance from B to the rail.",3,ans.int(v),T`Using the exact gradient, the drop from the level of the rail by the time the line reaches $x=${d}$ is $\dfrac{${u}(${d}-${ideal})}{${ideal}}=${v}$.`),
-          P(T`Find the positive height $h$ of terminal B.`,2,ans.int(k),T`Pythagoras gives $h=\sqrt{${v}^2-${b}^2}=${k}$.`),
-          P("Find the shortest cable length, to three significant figures.",3,ans.sf(minimum,3),flat,T`The straight segment has length $\sqrt{${d}^2+(${u}+${v})^2}$, or ${S(minimum)} m.`),
+          P("Find the perpendicular distance from A to the rail, in metres.",2,ans.int(u),T`Use $\sqrt{${a}^2+${h}^2}=${u}$.`),
+          P(T`In a flat drawing, the rail is on the $x$-axis, A is at $(0,${u})$ and B is at $(${d},-v)$, where $v$ is the perpendicular distance from B to the rail. The shortest cable is a straight line from A to B in this drawing, and it meets the rail at $x=${ideal}$. Find the gradient of this line, to three significant figures.`,3,ans.sf(-u/ideal,3),T`Use the two points $(0,${u})$ and $(${ideal},0)$, so the gradient is $-\dfrac{${u}}{${ideal}}$.`),
+          P("Find the perpendicular distance from B to the rail, in metres.",3,ans.int(v),T`Use the exact gradient. From $x=${ideal}$ to $x=${d}$ the line goes down by $\dfrac{${u}(${d}-${ideal})}{${ideal}}=${v}$.`),
+          P(T`Find the value of $h$.`,2,ans.int(k),T`Pythagoras gives $h=\sqrt{${v}^2-${b}^2}=${k}$.`),
+          P("Find the length of the shortest cable, in metres, to three significant figures.",3,ans.sf(minimum,3),flat,T`The straight segment has length $\sqrt{${d}^2+(${u}+${v})^2}$, or ${S(minimum)} m.`),
         ];
       }else{
-        const opts=[O("left","Socket L only","Compare both totals with the budget."),O("right","Socket R only","Compare both totals with the budget."),O("both","Both sockets","A socket qualifies if its total is at most the budget."),O("none","Neither socket","A socket qualifies if its total is at most the budget.")];
+        const opts=[O("left","Socket L only","Compare both lengths with the length available."),O("right","Socket R only","Compare both lengths with the length available."),O("both","Both sockets","A socket can be used if the length needed is at most the length available."),O("none","Neither socket","A socket can be used if the length needed is at most the length available.")];
         const key=X<=budget?(Y<=budget?"both":"left"):(Y<=budget?"right":"none");
-        const estimates=T`At each coordinate $s$, the total is $\sqrt{s^2+${u}^2}+\sqrt{(${d}-s)^2+${v}^2}$. The totals are ${S(X)} m at L and ${S(Y)} m at R.`;
+        const estimates=T`For a socket at $x=s$, the length in metres is $\sqrt{s^2+${u}^2}+\sqrt{(${d}-s)^2+${v}^2}$. The lengths are ${S(X)} m at L and ${S(Y)} m at R.`;
         const last=mode==="audit"
-          ?P("An installer claims the socket closer to the ideal point always uses less cable. Do these sockets contradict that claim?",3,
-            pick(rng,[O("yes","Yes. The closer socket uses more cable here.","Compare both distances from the ideal point and the two cable lengths."),O("no","No. The closer socket uses less cable here.","Compare both distances from the ideal point and the two cable lengths."),O("unknown","The information does not determine the comparison.","Use the given terminal coordinates to compute both cable lengths.")],(Math.abs(x-ideal)<Math.abs(y-ideal))!==(X<Y)?"yes":"no"),
-            T`Compare $|${x}-x_{\mathrm{ideal}}|$ and $|${y}-x_{\mathrm{ideal}}|$ using the unrounded intercept.`,estimates,"The cable lengths depend on both terminal offsets, not just on distance along the rail.")
-          :P(T`With exactly ${N(budget)} m of cable available, which sockets can be used?`,3,pick(rng,opts,key),estimates,T`Compare the unrounded totals with the ${N(budget)} m allowance.`);
+          ?P("A student says that the socket closer to the point in part (d) always needs less cable. Do sockets L and R show that this is wrong?",3,
+            pick(rng,[O("yes","Yes. The closer socket needs more cable.","Compare the distances of L and R from the point in part (d), and the two cable lengths."),O("no","No. The closer socket needs less cable.","Compare the distances of L and R from the point in part (d), and the two cable lengths."),O("unknown","There is not enough information to decide.","Use the coordinates of A and B to find both cable lengths.")],(Math.abs(x-ideal)<Math.abs(y-ideal))!==(X<Y)?"yes":"no"),
+            T`Find the distances of L and R from the unrounded point in part (d).`,estimates,"The cable length also depends on the distances of A and B from the rail.")
+          :P(T`There are ${N(budget)} m of cable available. Which of the sockets can be used?`,3,pick(rng,opts,key),estimates,T`Compare the unrounded lengths with ${N(budget)} m.`);
         parts=[
-          P("Find the perpendicular distance from A to the rail.",2,ans.int(u),T`Its closest point is the origin. Use $\sqrt{${a}^2+${h}^2}=${u}$.`),
-          P("Find the perpendicular distance from B to the rail.",2,ans.int(v),T`Its closest rail point is $(${d},0,0)$. Use $\sqrt{${b}^2+${k}^2}=${v}$.`),
-          P(T`In a flat drawing the rail is the horizontal axis. A and B keep their x-coordinates and their perpendicular distances from the rail, with A drawn above it and B below it. Find the gradient of the straight line joining A and B in this drawing. Give three significant figures.`,2,ans.sf(-(u+v)/d,3),flat,T`The vertical change is $-${u}-${v}$ and horizontal change is $${d}$.`),
-          P("If a socket could be installed anywhere on the rail, where would the shortest cable meet it? Give the x-coordinate to three significant figures.",2,ans.sf(ideal,3),"In the flat drawing the straight segment is shorter than any broken route. It crosses the rail inside the allowed segment.",slope),
-          P("Find the total cable length using socket L, to three significant figures.",2,ans.sf(X,3),T`Add $\sqrt{${x}^2+${u}^2}+\sqrt{(${d}-${x})^2+${v}^2}$.`),
+          P("Find the perpendicular distance from A to the rail, in metres.",2,ans.int(u),T`Its closest point is the origin. Use $\sqrt{${a}^2+${h}^2}=${u}$.`),
+          P("Find the perpendicular distance from B to the rail, in metres.",2,ans.int(v),T`Its closest rail point is $(${d},0,0)$. Use $\sqrt{${b}^2+${k}^2}=${v}$.`),
+          P(T`In a flat drawing, the rail is on the $x$-axis. A and B have the same $x$-coordinates and the same perpendicular distances from the rail as before, with A above the rail and B below it. Find the gradient of the straight line from A to B in this drawing, to three significant figures.`,2,ans.sf(-(u+v)/d,3),flat,T`The vertical change is $-${u}-${v}$ and horizontal change is $${d}$.`),
+          P("Find the $x$-coordinate of the point on the rail that gives the shortest possible cable, to three significant figures.",2,ans.sf(ideal,3),"In the flat drawing, the shortest path from A to B is the straight line. It crosses the rail between its two ends.",slope),
+          P("Find the total length of cable needed for socket L, in metres, to three significant figures.",2,ans.sf(X,3),T`Add $\sqrt{${x}^2+${u}^2}+\sqrt{(${d}-${x})^2+${v}^2}$.`),
           last,
         ];
       }
-      return {params:{mode,A,B,d,x,y,budget},stem:anchor+(mode==="reverse"?" The height of B is positive and unknown.":T` The existing sockets L and R have x-coordinates ${N(x)} and ${N(y)} respectively.`),parts};
+      return {params:{mode,A,B,d,x,y,budget},stem:anchor+(mode==="reverse"?" The value of $h$ is positive.":T` There are sockets on the rail at L, where $x=${x}$, and at R, where $x=${y}$.`),parts};
     }
   });
   function caps(p,r,s,n,R,target){
@@ -115,32 +115,32 @@
   E.register({
     type:"t1-wave3-withdrawal-two-reserves",home:"aa-sl",notFor:["ai-sl","ai-hl"],syllabus:["1.4","2.10"],
     skills:["SL1.4.future-value","SL1.4.find-time","SL2.10.solve-gdc"],unknown:"compare-maximal-withdrawals",representation:"words",
-    format:"value",levels:[5],calculator:true,title:"Compare timed withdrawals from two savings plans",
+    format:"value",levels:[5],calculator:true,title:"Compare the greatest withdrawals from two savings plans",
     build({rng}){
       savings??=savingCases();const mode=rng.pick(Object.keys(savings)),{p,q,m,s,n,R,target}=rng.pick(savings[mode]);
       const [a,b]=m.map(x=>1+x/100),cross=Math.log(p/q)/Math.log(b/a);
       const C=[caps(p,a,s,n,R,target),caps(q,b,s,n,R,target)];
-      const opt=[O("A","Plan A gives the larger maximum; both plans qualify.","Check both reserves for both plans."),
-        O("B","Plan B gives the larger maximum; both plans qualify.","Check both reserves for both plans."),
-        O("both","Both plans allow the same maximum.","Compare the largest allowed whole number, not just the unrounded limits."),
-        O("onlyA","Only plan A qualifies.","Even withdrawing zero must meet both reserves."),
-        O("onlyB","Only plan B qualifies.","Even withdrawing zero must meet both reserves."),
-        O("neither","Neither plan qualifies.","Check whether each plan meets both reserves even before withdrawing anything.")];
+      const opt=[O("A","Both plans can be used, and plan A allows the greater withdrawal.","Check both conditions for both plans."),
+        O("B","Both plans can be used, and plan B allows the greater withdrawal.","Check both conditions for both plans."),
+        O("both","Both plans can be used, and they allow the same greatest withdrawal.","Compare the greatest whole numbers of kroner, not only the unrounded values."),
+        O("onlyA","Only plan A can be used.","Check whether each plan satisfies both conditions for a withdrawal of zero."),
+        O("onlyB","Only plan B can be used.","Check whether each plan satisfies both conditions for a withdrawal of zero."),
+        O("neither","Neither plan can be used.","Check whether each plan satisfies both conditions for a withdrawal of zero.")];
       const explain=(j)=>{const {pre,growth,w}=C[j],tag=j?"B":"A",r=j?b:a;
-        return [T`For plan ${tag}, the balance at year ${N(s)} is ${S(pre)} kroner to three significant figures. Keep full precision in the calculations.`,
-          T`The immediate cap is $P_s-${fmt.num(R)}$; the final cap comes from $(P_s-W)(${r})^{${n-s}}\ge ${fmt.num(target)}$, so $W\le P_s-\dfrac{${fmt.num(target)}}{(${r})^{${n-s}}}$.`,
-          w<0?"At least one cap is negative, so even zero withdrawal does not qualify.":T`Take the smaller unrounded cap and round down to a whole krone: ${N(w)} kroner.`];};
+        return [T`For plan ${tag}, the balance $P$ at the end of year ${N(s)} is ${S(pre)} kroner, to three significant figures. Use the unrounded value.`,
+          T`For a withdrawal of $W$ kroner, the first condition gives $W\le P-${fmt.num(R)}$. The second gives $(P-W)(${r})^{${n-s}}\ge ${fmt.num(target)}$, so $W\le P-\dfrac{${fmt.num(target)}}{(${r})^{${n-s}}}$.`,
+          w<0?"At least one of these values is negative, so no withdrawal is possible, not even zero.":T`Take the smaller value and round down to a whole number: ${N(w)} kroner.`];};
       const j=mode==="onlyB"?1:0;
       const sub=C[j].w<0
-        ?P("For plan A with no withdrawal, find the final balance to three significant figures.",2,ans.sf(p*a**n,3),T`With no withdrawal, the final balance is $${fmt.num(p)}(${a})^{${n}}$.`)
-        :P(T`For plan ${j?"B":"A"}, find the greatest allowable whole-krone withdrawal.`,2,ans.int(C[j].w),...explain(j));
-      return {params:{mode,p,q,m,s,n,R,target,j},stem:T`Two savings plans pay interest once a year. Plan A starts with ${N(p)} kroner and pays $${m[0]}\%$ per year. Plan B starts with ${N(q)} kroner and pays $${m[1]}\%$ per year. There are no deposits or fees. For comparing the plans before any withdrawal, use the usual exponential balance models for real time $t$ in years. For the actual withdrawal, interest for year ${N(s)} has already been paid when the withdrawal is taken. Withdraw a nonnegative whole number of kroner, leave at least ${N(R)} kroner immediately afterwards, and have at least ${N(target)} kroner at the end of year ${N(n)}.`,
+        ?P(T`Find the balance of plan A at the end of year ${N(n)} if no withdrawal is made, to three significant figures.`,2,ans.sf(p*a**n,3),T`With no withdrawal, the final balance is $${fmt.num(p)}(${a})^{${n}}$.`)
+        :P(T`Find the greatest withdrawal, in kroner, that satisfies both conditions for plan ${j?"B":"A"}.`,2,ans.int(C[j].w),...explain(j));
+      return {params:{mode,p,q,m,s,n,R,target,j},stem:T`Two savings plans pay interest once a year. Plan A starts with ${N(p)} kroner and pays $${m[0]}\%$ per year. Plan B starts with ${N(q)} kroner and pays $${m[1]}\%$ per year. A customer chooses one plan and makes one withdrawal of a whole number of kroner, immediately after the interest for year ${N(s)} is paid. Two conditions must be satisfied: there must be at least ${N(R)} kroner in the plan immediately after the withdrawal, and at least ${N(target)} kroner at the end of year ${N(n)}. The withdrawal can be zero.`,
         parts:[
-          P(T`With no withdrawal, give the balance of plan A after ${N(s)} years to three significant figures.`,2,ans.sf(C[0].pre,3),T`Use $A(t)=${fmt.num(p)}(${a})^t$ and substitute $t=${s}$.`),
-          P("At what time do the two no-withdrawal model curves cross? Give three significant figures.",3,ans.sf(cross,3),T`Intersect $A(t)=${fmt.num(p)}(${a})^t$ and $B(t)=${fmt.num(q)}(${b})^t$ on a calculator. Equivalently, solve $\left(\dfrac{${b}}{${a}}\right)^t=\dfrac{${fmt.num(p)}}{${fmt.num(q)}}$.`),
-          P(T`If ${N(100)} kroner is withdrawn from plan B at year ${N(s)}, by how much does its final balance fall, compared with making no withdrawal? Give three significant figures.`,2,ans.sf(100*C[1].growth,3),T`The missing ${N(100)} kroner would have earned interest for ${N(n-s)} more years. Multiply by $(${b})^{${n-s}}$.`),
+          P(T`Find the balance of plan A at the end of year ${N(s)}, before any withdrawal, in kroner, to three significant figures.`,2,ans.sf(C[0].pre,3),T`Use $A(t)=${fmt.num(p)}(${a})^t$ and substitute $t=${s}$.`),
+          P("Suppose no withdrawal is made, and the balance of each plan is modelled by an exponential function of the time $t$ years. Find the value of $t$ for which the two balances are equal, to three significant figures.",3,ans.sf(cross,3),T`Find the intersection of the graphs of $A(t)=${fmt.num(p)}(${a})^t$ and $B(t)=${fmt.num(q)}(${b})^t$ on a calculator. Equivalently, solve $\left(\dfrac{${b}}{${a}}\right)^t=\dfrac{${fmt.num(p)}}{${fmt.num(q)}}$.`),
+          P(T`A withdrawal of ${N(100)} kroner is made from plan B. Find how much less the balance is at the end of year ${N(n)} than if no withdrawal is made, in kroner, to three significant figures.`,2,ans.sf(100*C[1].growth,3),T`The ${N(100)} kroner would have earned interest from the end of year ${N(s)} to the end of year ${N(n)}. Multiply by $(${b})^{${n-s}}$.`),
           sub,
-          P("Which statement is true when both reserve requirements are applied?",4,pick(rng,opt,mode),...explain(0),...explain(1),opt.find(o=>o.value===mode).text),
+          P("Which statement is correct when both conditions must be satisfied?",4,pick(rng,opt,mode),...explain(0),...explain(1),opt.find(o=>o.value===mode).text),
         ]};
     }
   });

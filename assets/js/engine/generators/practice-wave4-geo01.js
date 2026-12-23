@@ -7,9 +7,9 @@
   const O=(value,text)=>({value,text});
   const pick=(rng,key,os)=>ans.choice(rng,os.find(o=>o.value===key),os.filter(o=>o.value!==key),os.length);
   const closed=(l,r)=>"$["+l+","+r+"]$";
-  const options=()=>[O("both","One mirror works for every possible target."),O("after","Every target has a route, but no single mirror works for all of them."),O("none","At least one possible target has no route.")];
+  const options=()=>[O("both","One of the mirrors works for every possible value of $d$."),O("after","For every possible value of $d$ at least one mirror works, but neither mirror works for all of them."),O("none","For at least one possible value of $d$, neither mirror works.")];
   register({type:"t2-cw4-reflected-path-choice",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus:["2.1","2.2"],skills:["SL2.1.line-model","SL2.1.intersection-lines","SL2.2.domain","SL2.2.function-model"],
-    unknown:"guarantee-a-reflected-path-before-or-after-measuring",representation:"diagram",format:"value",levels:[5],calculator:false,title:"Which reflected route can you promise?",
+    unknown:"guarantee-a-reflected-path-before-or-after-measuring",representation:"diagram",format:"value",levels:[5],calculator:false,title:"Reflecting a light ray in one of two mirrors",
     build({rng}){
       const h=rng.int(0,3),e=rng.int(1,3),w=rng.int(2*e+3,2*e+7),L=h+rng.int(7,11),U=L+w;
       const mode=rng.pick(["disjoint","touch","narrow","wide"]),overlap=mode==="disjoint"?-rng.int(1,2):mode==="touch"?0:mode==="narrow"?e:2*e+1,
@@ -32,27 +32,27 @@
           {type:"point",at:P0,label:"P",dir:[-1,1]},
           {type:"point",at:image,label:"B′",dir:[1,0]}]};
       return {params:{h,e,L,U,R,V,X,mode,centre,promised,sample},graph,
-        stem:"Send a light ray from $A=("+h+",2)$ to a target $B=(d,1)$, where $d>"+h+"$. The ray must bounce off one mirror. The upper mirror is on $y=4$ from $x="+fmt.frac(3*h+2*L,5)+"$ to $x="+fmt.frac(3*h+2*U,5)+"$; the lower mirror is on $y=0$ from $x="+fmt.frac(h+2*R,3)+"$ to $x="+fmt.frac(h+2*V,3)+"$. Endpoints count.\n\nIn the example, the solid arrows show the route $A\\to P\\to B$. Reflect $B$ to $B'$: draw a perpendicular through $B$ and go the same distance on the other side of the mirror line. The straight line $AB'$ meets the mirror line at $P$. The route works only if $P$ lies on the mirror segment. No angles are needed.",
+        stem:"A light ray travels from $A("+h+",\\,2)$ to a target $B(d,\\,1)$, where $d>"+h+"$, by reflection in one of two mirrors. The upper mirror is on the line $y=4$ from $x="+fmt.frac(3*h+2*L,5)+"$ to $x="+fmt.frac(3*h+2*U,5)+"$. The lower mirror is on the line $y=0$ from $x="+fmt.frac(h+2*R,3)+"$ to $x="+fmt.frac(h+2*V,3)+"$. The endpoints are part of each mirror.\n\nThe diagram shows an example with reflection in the upper mirror. The solid arrows show the path $A\\to P\\to B$. The point $B'$ is the reflection of $B$ in the mirror line, and the straight line $AB'$ meets the mirror line at $P$. The ray can reach $B$ in this way only if $P$ lies on the mirror.",
         parts:[
-          P("For a new target with $d="+X+"$, find the $x$-coordinate where $AB'$ meets the full upper line $y=4$.",2,ans.frac(3*h+2*X,5),
-            "The reflected B is at height "+F(7)+". The upper line is "+F(2)+" of the "+F(5)+" vertical units from A to that image. So the bounce $x$ is $\\dfrac{3\\times "+h+"+2d}{5}$, which gives "+F(3*h+2*X,5)+"."),
-          P("For the same target, find the $x$-coordinate of the hit on the full line $y=0$.",2,ans.frac(h+2*X,3),
-            "The reflected B is at height "+F(-1)+". The lower line is "+F(2)+" of the "+F(3)+" vertical units from A to the reflected point. The bounce $x$ is $\\dfrac{"+h+"+2d}{3}$."),
-          P("As the target moves, what is the smallest $d$ for which the ray can hit the upper mirror segment?",1,ans.int(L),
-            "Solving the two endpoint inequalities for the upper bounce coordinate gives the allowed interval "+closed(L,U)+"."),
-          P("What is the largest $d$ for which the ray can hit the lower mirror segment?",1,ans.int(V),
-            "Solving the two endpoint inequalities for the lower bounce coordinate gives the allowed interval "+closed(R,V)+"."),
-          P("If both mirrors are available for the same target, which route is shorter?",2,pick(rng,"lower",[
-            O("upper","Upper, because the upper segment is further left."),
-            O("lower","Lower, because the straight reflected path has smaller vertical separation."),
-            O("equal","They have equal length because the horizontal displacement is the same.")]),
-            "Reflecting the second leg preserves its length. The two straight reflected paths share the horizontal displacement from A to B, but their vertical lengths are "+F(5)+" and "+F(3)+". The lower route is shorter by Pythagoras."),
-          P("A measurement gives $d_0="+fmt.frac(centre,2)+"$. The true $d$ can be anywhere from $d_0-"+e+"$ to $d_0+"+e+"$, inclusive. Can you pick one mirror now that works for every possible $d$? If not, would waiting to find out the true $d$ always let you pick a mirror that works?",3,
+          P("Consider the target with $d="+X+"$. For reflection in the line $y=4$, find the $x$-coordinate of $P$.",2,ans.frac(3*h+2*X,5),
+            "The reflected B is at height "+F(7)+". The upper line is "+F(2)+" of the "+F(5)+" vertical units from A to that image. So the $x$-coordinate of $P$ is $\\dfrac{3\\times "+h+"+2d}{5}$, which gives "+F(3*h+2*X,5)+"."),
+          P("For the same target and reflection in the line $y=0$, find the $x$-coordinate of $P$.",2,ans.frac(h+2*X,3),
+            "The reflected B is at height "+F(-1)+". The lower line is "+F(2)+" of the "+F(3)+" vertical units from A to the reflected point. So the $x$-coordinate of $P$ is $\\dfrac{"+h+"+2d}{3}$."),
+          P("Find the smallest value of $d$ for which the ray can reach $B$ by reflection in the upper mirror.",1,ans.int(L),
+            "The $x$-coordinate of $P$ must lie between the endpoints of the upper mirror. Solving for $d$ gives the interval "+closed(L,U)+"."),
+          P("Find the largest value of $d$ for which the ray can reach $B$ by reflection in the lower mirror.",1,ans.int(V),
+            "The $x$-coordinate of $P$ must lie between the endpoints of the lower mirror. Solving for $d$ gives the interval "+closed(R,V)+"."),
+          P("Suppose that the ray can reach the same target $B$ by reflection in either mirror. Which path is shorter?",2,pick(rng,"lower",[
+            O("upper","The path using the upper mirror, because this mirror is further to the left."),
+            O("lower","The path using the lower mirror, because the vertical distance from $A$ to $B'$ is smaller."),
+            O("equal","The paths have equal length, because the horizontal distance from $A$ to $B$ is the same.")]),
+            "Reflecting the second leg preserves its length. Each path has the same length as $AB'$. The horizontal distance is the same for both mirrors, but the vertical distances are "+F(5)+" and "+F(3)+". So the path using the lower mirror is shorter, by Pythagoras' theorem."),
+          P("The value of $d$ is measured as $"+fmt.frac(centre,2)+"$. The true value of $d$ differs from this by at most "+F(e)+". Which statement is true?",3,
             pick(rng,current,options()),
-            "The full possible interval is $\\left["+fmt.frac(centre-2*e,2)+","+fmt.frac(centre+2*e,2)+"\\right]$. A fixed mirror needs that whole interval inside one allowed range. A later choice needs only their union to cover it.",
-            mode==="disjoint"?"The possible interval contains a point in the gap between mirrors.":mode==="wide"?"The possible interval fits inside the overlap, so a fixed mirror works.":"The possible interval crosses the join. The two ranges together cover it, but neither range contains the whole interval."),
-          P("Now the measurement gives $d_0="+promised+"$, with the same error bound. Is there one mirror that works for every possible $d$, or can you only guarantee a route by waiting, or neither?",2,
-            pick(rng,"both",options()),"The largest possible $d$ is exactly "+F(V)+", which counts as an endpoint. The lower mirror covers the whole interval, so it can be chosen in advance.")
+            "The full possible interval is $\\left["+fmt.frac(centre-2*e,2)+","+fmt.frac(centre+2*e,2)+"\\right]$. One mirror works for every value only if this whole interval lies inside the interval for that mirror. Compare it with the intervals "+closed(L,U)+" and "+closed(R,V)+".",
+            mode==="disjoint"?"The possible interval contains a value of $d$ between these two intervals, where neither mirror works.":mode==="wide"?"The possible interval lies inside both intervals, so either mirror works for every value.":"The two intervals together cover the possible interval, but neither of them contains all of it."),
+          P("For another target, $d$ is measured as "+F(promised)+". The true value of $d$ again differs from this by at most "+F(e)+". Which statement is true?",2,
+            pick(rng,"both",options()),"The largest possible $d$ is exactly "+F(V)+", which counts as an endpoint. The lower mirror therefore works for the whole interval.")
         ]};
     }
   });
