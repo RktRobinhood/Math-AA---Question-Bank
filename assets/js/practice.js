@@ -776,7 +776,7 @@
     }
     if (done) {
       out.push(h('div', { class: 'working' }, h('span', { class: 'cap', text: 'Worked solution' }),
-        h('ol', {}, ...p.working.map(w => h('li', {}, mx(w)))),
+        h('ol', {}, ...p.working.map(w => h('li', {}, h('div', { class: 'wline' }, mx(w))))),
         a.kind === 'self' && a.display ? h('p', {}, h('b', { text: 'Answer: ' }), mx(a.display)) : null,
         a.kind === 'self' && a.solutionGraph ? svg(a.solutionGraph, { width: 320, height: 240 }) : null));
       if (a.kind === 'self') {
