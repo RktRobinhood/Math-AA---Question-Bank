@@ -14,7 +14,7 @@
     type:"t2-cw4-capped-brightness-agreement",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["2.4"],skills:["SL2.4.intersection","SL2.4.interval-from-graph"],
     unknown:"distinguish-display-agreement-from-true-intersection",representation:"equation",format:"value",
-    levels:[5],calculator:true,title:"When a meter hides the difference",
+    levels:[5],calculator:true,title:"Compare two light intensities shown on a meter",
     build({rng}){
       const mode=rng.pick(["overlap","touch","true-only"]),reverse=rng.pick(["longest-window","infer-ceiling"]);
       const d=rng.int(1,3),width=d+rng.int(2,3),x=width+rng.int(1,5),a=rng.pick([1,2,3]);
@@ -29,53 +29,53 @@
       const full="From "+D(window[0])+" to "+D(window[1])+", inclusive.";
       const otherRadius=Math.max(.5,r/2),wide="From "+D(x-d-otherRadius)+" to "+D(x+d+otherRadius)+", inclusive.";
       const intervalOpts=mode==="overlap"?[
-        O("window",full,"Both actual intensities reach or exceed the ceiling throughout this interval."),
-        O("only",only,"That is the true crossing, but there are other equal displayed readings."),
-        O("wide",wide,"The meter matches at the ceiling only where the two above-ceiling intervals overlap.")
+        O("window",full,"Both intensities are greater than or equal to the maximum reading in this interval."),
+        O("only",only,"The intensities are equal at this time, but the displayed values are also equal at other times."),
+        O("wide",wide,"The displayed values are both at the maximum reading only when both intensities are at least this value.")
       ]:[
-        O("only",only,mode==="touch"?"Both hit the ceiling at their one true crossing.":"Their one true crossing is below the ceiling."),
-        O("wide",wide,"This spans times for which at least one model is below the ceiling, with different actual readings."),
-        O("none","There are no matching times.","The actual readings agree at the true crossing, so the displayed readings must also agree there.")
+        O("only",only,mode==="touch"?"Both intensities equal the maximum reading at their point of intersection.":"The point of intersection is below the maximum reading."),
+        O("wide",wide,"At some of these times, at least one intensity is below the maximum reading and the two intensities are different."),
+        O("none","There are no such times.","The intensities are equal at the point of intersection, so the displayed values are also equal there.")
       ];
       const intervalWorking=mode==="overlap"?[
-        "Plot the two intensities and the horizontal line $y="+fmt.frac(c4,4)+"$. To get equal readings away from the actual crossing, both graphs must be at or above that ceiling.",
-        "On the chosen time interval, the common portion starts at "+D(window[0])+", where the right-hand curve reaches the ceiling, and ends at "+D(window[1])+", where the left-hand curve drops below it. Only at "+F(x)+" are the actual intensities equal."
+        "Plot the two intensities and the horizontal line $y="+fmt.frac(c4,4)+"$. For equal displayed values away from the point of intersection, both graphs must be on or above this line.",
+        "Both graphs are on or above the line from "+D(window[0])+", where the graph of $g$ meets the line, to "+D(window[1])+", where the graph of $f$ meets the line. The actual intensities are equal only at $t="+x+"$."
       ]:[
-        "With ceiling "+F(c4,4)+", the horizontal line "+(mode==="touch"?"goes through":"is above")+" the graphs' true intersection at "+pair(x,star)+".",
-        (mode==="touch"?"The times for which both intensities meet the ceiling have exactly one common point.":"There is no time for which both graphs reach the ceiling.")+" The equal display readings occur only at the genuine crossing, at "+F(x)+"."
+        "The horizontal line $y="+fmt.frac(c4,4)+"$ "+(mode==="touch"?"goes through":"is above")+" the point of intersection of the graphs, "+pair(x,star)+".",
+        (mode==="touch"?"There is only one time at which both intensities reach the maximum reading.":"There is no time at which both intensities reach the maximum reading.")+" The displayed values are equal only at the point of intersection, when $t="+x+"$."
       ];
       const inference=reverse==="infer-ceiling";
       // One list for every case, so neither the prompt nor the options answer part (b).
       const comparison=[
-        O("overlap","The displays also match at times when the actual intensities differ.","Matching readings away from the crossing need both intensities to reach the ceiling."),
-        O("touch","The displays match only when both actual intensities equal the ceiling.","Compare the intensity at the crossing with the ceiling."),
-        O("true-only","The displays match only when both actual intensities are equal and below the ceiling.","Compare the intensity at the crossing with the ceiling."),
-        O("never","The displays do not match when the actual intensities are equal.","Equal intensities always give equal readings.")
+        O("overlap","The displayed values are also equal at some times when the actual intensities are different.","This needs both intensities to be at least the maximum reading at times when they are different."),
+        O("touch","The displayed values are equal only when both actual intensities are equal to the maximum reading.","Compare the intensity at the point of intersection with the maximum reading."),
+        O("true-only","The displayed values are equal only when both actual intensities are equal and below the maximum reading.","Compare the intensity at the point of intersection with the maximum reading."),
+        O("never","The displayed values are different when the actual intensities are equal.","Equal intensities always give equal displayed values.")
       ];
       return {params:{mode,reverse,x,d,width,a,H,star,c4,length4,reverse64,window},
-        stem:"Two settings for a stage light are tested in separate runs. Their actual intensities are $f(t)="+f+"$ and $g(t)="+g+"$ for $"+(x-width)+"\\le t\\le "+(x+width)+"$, where $t$ is the time in seconds. The same meter is used in each test. It displays the actual intensity unless the intensity exceeds a ceiling, in which case it displays the ceiling. For the first trial the ceiling is "+F(c4,4)+".",
+        stem:"Two settings of a stage light are tested. The intensities of the light are $f(t)="+f+"$ and $g(t)="+g+"$ for $"+(x-width)+"\\le t\\le "+(x+width)+"$, where $t$ is the time in seconds. A meter displays the intensity, but it cannot display a value greater than its maximum reading. When the intensity is greater than the maximum reading, the meter displays the maximum reading. At first, the maximum reading is "+F(c4,4)+".",
         parts:[
-          P("Use technology to find the point of intersection of the actual intensity graphs.",2,
+          P("Find the coordinates of the point of intersection of the graphs of $f$ and $g$.",2,
             choice(rng,[O("true",pair(x,star),"This point is on both actual graphs."),
                O("fpeak",pair(x-d,H),"This is the maximum of the first graph, not their intersection."),
                O("gpeak",pair(x+d,H),"This is the maximum of the second graph, not their intersection."),
-               O("ceiling",pair(x,fmt.frac(c4===4*star?c4+4:c4,4)),"Check the original equations at that time, without applying the meter ceiling.")],"true"),
-            "Graph $f$ and $g$ on the given domain and use the intersection tool. The actual intensities agree at "+pair(x,star)+"."),
-          P("Find the full set of times for which the displayed values are equal in the first trial. Give any non-integer endpoints to three decimal places.",4,
+               O("ceiling",pair(x,fmt.frac(c4===4*star?c4+4:c4,4)),"Use the equations of $f$ and $g$, not the values displayed by the meter.")],"true"),
+            "Graph $f$ and $g$ on the given domain and use the intersection tool. The graphs intersect at "+pair(x,star)+"."),
+          P("Find all the values of $t$ for which the displayed values for the two settings are equal. Give any non-integer endpoints to three decimal places.",4,
             choice(rng,intervalOpts,mode==="overlap"?"window":"only"),...intervalWorking),
           P(inference?
-            "In a new trial, the equal-display interval runs from "+F(low8,8)+" to "+F(high8,8)+", inclusive. Find the new ceiling. Give an exact value.":
-            "Find the largest ceiling for which the equal-display interval lasts at least "+F(length4,4)+" seconds. Give an exact value.",4,
+            "The maximum reading of the meter is now changed. The displayed values are equal from $t="+fmt.frac(low8,8)+"$ to $t="+fmt.frac(high8,8)+"$, inclusive, and at no other times. Find the new maximum reading. Give an exact answer.":
+            "The maximum reading of the meter can be changed. Find the greatest maximum reading for which the displayed values are equal for at least "+F(length4,4)+" seconds. Give an exact answer.",4,
             ans.frac(reverse64,64,{display:FExact(reverse64/64)}),
-            inference?"At the left endpoint "+F(low8,8)+", the rising graph $g$ is just reaching the ceiling. Its distance in time from its peak is "+F(8*d+half8,8)+".":
+            inference?"At the left endpoint "+F(low8,8)+", the graph of $g$ is increasing and reaches the maximum reading. This is "+F(8*d+half8,8)+" seconds before the maximum point of $g$.":
             "The graphs are mirror images about $t="+x+"$. An interval of length "+F(length4,4)+" has endpoints "+F(low8,8)+" and "+F(high8,8)+".",
             "At the left endpoint the lower intensity is $g$. Substitution gives $g\\left("+fmt.frac(low8,8)+"\\right)="+fmt.num(reverse64/64)+"$."+
-            (inference?" This is the ceiling.":" Any higher ceiling shrinks the overlap, so this is the largest possible value.")),
-          P("Which statement about the first trial is correct?",2,
+            (inference?" This is the new maximum reading.":" A higher maximum reading gives a shorter interval, so this is the greatest possible value.")),
+          P("Which statement is correct when the maximum reading is "+F(c4,4)+"?",2,
             choice(rng,comparison,mode),
-            mode==="overlap"?"All matching times except "+F(x)+" hide a difference in the two true intensities.":
-            mode==="touch"?"At "+F(x)+", both actual intensities equal the ceiling "+F(star)+". If the ceiling were lowered, a whole interval of apparent agreement would appear.":
-            "At "+F(x)+", the actual intensities agree at "+F(star)+", which the meter displays unchanged. Raising the ceiling leaves this true crossing visible.")
+            mode==="overlap"?"At all the times found in part (b) except $t="+x+"$, the two actual intensities are different.":
+            mode==="touch"?"At $t="+x+"$, both actual intensities are equal to the maximum reading, "+F(star)+".":
+            "At $t="+x+"$, both actual intensities are "+F(star)+", which is below the maximum reading.")
         ]};
     }
   });

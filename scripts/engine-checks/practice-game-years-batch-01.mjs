@@ -77,7 +77,7 @@ function tabulated(q){
     }
     assert(svg.includes('stroke-dasharray'));
     assert.equal(data.length,3); assert(data.every(([x,y],i)=>x===i*2*d&&E.graph.evaluate(q.graph.functions[0].fn,x)===y));
-    const R=Number(q.stem.match(/a constant \$([0-9]+)\$ m\/s/)[1]);
+    const R=Number(q.stem.match(/a constant speed of \$([0-9]+)\$ m\/s/)[1]);
     const v=R*T,a=total(area(data)),b=total(area(points)), x=a-v,y=b-v;
     assert([x,y].every(k=>Math.abs(k)===0||Math.abs(k)===T));
     return {answers:[a,b,x,y,Math.sign(x)+1,Math.sign(y)+1],scenario:`${Math.sign(x)},${Math.sign(y)}`,key:JSON.stringify([points,R])};

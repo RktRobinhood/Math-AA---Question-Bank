@@ -10,7 +10,7 @@ const f=Math.PI/180, cos=x=>Math.cos(x*f),sin=x=>Math.sin(x*f), w=p=>p[1]-p[0], 
 const cap=(z,p)=>Math.min(z.W/cos(p[0]),z.H/sin(p[1]));
 const aims=[[10,40],[20,50],[30,65],[15,60],[25,70],[35,65]];
 const setup=r=>({W:r.int(5,10),H:r.int(4,10),p:r.pick(aims),r:r.int(2,4)});
-const intro="A lamp in one corner lights a circular sector. Angles are measured anticlockwise from the bottom wall. Its boundary is included.";
+const intro="A lamp in one corner of a rectangular room lights part of the floor in the shape of a sector of a circle. Angles are measured anticlockwise from the bottom wall.";
 const ray=p=>deg(p[0])+" to "+deg(p[1]);
 const room=z=>" The room is "+F(z.W)+" m wide (left to right) and "+F(z.H)+" m deep (bottom to top).";
 function draw(z,actual=true){
@@ -19,25 +19,25 @@ function draw(z,actual=true){
  ln([0,0],pt(z.p[0])),ln([0,0],pt(z.p[1])),{type:"point",at:[0,0],label:"Lamp"}];
  for(let i=0;i<16;i++)sh.push(ln(pt(z.p[0]+w(z.p)*i/16),pt(z.p[0]+w(z.p)*(i+1)/16)));
  if(!z.noLabels)sh.push({type:"point",at:pt(z.p[0]),label:z.p[0]+"°"},{type:"point",at:pt(z.p[1]),label:z.p[1]+"°"});
- return {params:z,graph:{shapes:sh,alt:"Top view of the rectangular room. The lamp sits at its bottom-left corner. The fan is shown between its two boundary rays."}};
+ return {params:z,graph:{shapes:sh,alt:"Top view of the rectangular room. The lamp sits at its bottom-left corner. The lit sector is shown between its two boundary radii."}};
 }
-const standard=z=>intro+" The fan runs from "+ray(z.p)+". Its radius is "+F(z.r)+" m.";
-const why="Check the horizontal reach on the smaller ray and the depth on the larger ray.";
-register({...C,calculator:false,unknown:"fan-angle-between-rays",title:"Room-fit Fan: find the opening angle",levels:[1],build({rng:r}){
- const z=setup(r);return {...draw(z),stem:intro+" The fan runs from "+ray(z.p)+".",parts:[P("Find the opening angle of the sector in degrees.",1,ans.int(w(z.p)),"Subtract the two boundary angles.")]};
+const standard=z=>intro+" The sector goes from "+ray(z.p)+". Its radius is "+F(z.r)+" m.";
+const why="The smaller angle decides when the sector reaches the right-hand wall. The larger angle decides when it reaches the top wall.";
+register({...C,calculator:false,unknown:"fan-angle-between-rays",title:"Lamp in a room: find the angle of the sector",levels:[1],build({rng:r}){
+ const z=setup(r);return {...draw(z),stem:intro+" The sector goes from "+ray(z.p)+".",parts:[P("Find the angle of the sector, in degrees.",1,ans.int(w(z.p)),"Subtract the smaller angle from the larger angle.")]};
 }});
-register({...C,unknown:"fan-curved-edge-length",title:"Room-fit Fan: calculate the curved edge",levels:[2],build({rng:r}){
- const z=setup(r);return {...draw(z),stem:standard(z),parts:[Q("Find the length of the curved edge of the lit sector, in metres.",3,L(z.r,z.p),"Use the opening angle as a fraction of a full turn. Multiply by the full circumference.")]};
+register({...C,unknown:"fan-curved-edge-length",title:"Lamp in a room: calculate the length of the arc",levels:[2],build({rng:r}){
+ const z=setup(r);return {...draw(z),stem:standard(z),parts:[Q("Find the length of the curved edge of the lit sector, in metres.",3,L(z.r,z.p),"Use the angle of the sector as a fraction of a full turn. Multiply by the full circumference.")]};
 }});
-register({...C,calculator:false,unknown:"fan-area-versus-edge",title:"Room-fit Fan: compare floor coverage and edging",levels:[3],build({rng:r}){
- const z=setup(r);return {...draw(z),stem:standard(z)+" Tape will mark the entire boundary of the lit sector.",parts:[
- P("The area is "+M("k\\pi")+" square metres. Find the exact coefficient "+M("k")+".",2,ans.frac(z.r*z.r*w(z.p),360),"Use the opening angle as a fraction of a full turn, then multiply by the full circle area."),
- P("The entire boundary has length "+M("2r+c\\pi")+" metres, where "+M("r")+" is the radius. Find the exact coefficient "+M("c")+".",3,ans.frac(z.r*w(z.p),180),"The curved edge contributes the coefficient of "+M("\\pi")+". The two radii are already included in the other term.")]};
+register({...C,calculator:false,unknown:"fan-area-versus-edge",title:"Lamp in a room: find the area and the perimeter",levels:[3],build({rng:r}){
+ const z=setup(r);return {...draw(z),stem:standard(z)+" Tape is placed along the whole boundary of the sector.",parts:[
+ P("The area of the sector is "+M("k\\pi")+" square metres. Find the exact value of "+M("k")+".",2,ans.frac(z.r*z.r*w(z.p),360),"Use the angle of the sector as a fraction of a full turn, then multiply by the full circle area."),
+ P("The length of the tape is "+M("2r+c\\pi")+" metres, where "+M("r")+" is the radius. Find the exact value of "+M("c")+".",3,ans.frac(z.r*w(z.p),180),"The curved edge contributes the coefficient of "+M("\\pi")+". The two radii are already included in the other term.")]};
 }});
-register({...H,unknown:"fan-largest-radius",title:"Room-fit Fan: find the radius that clears both walls",levels:[4],build({rng:r}){
- const z=setup(r);return {...draw(z,false),stem:intro+room(z)+" The fan runs from "+ray(z.p)+". The whole sector must fit inside the rectangle.",parts:[
- Q("Find the greatest possible radius, in metres.",5,cap(z,z.p),why,"Calculate the two wall limits using right-triangle trigonometry and take the smaller one."),
- Q("Find the greatest area that can be lit using this preset, in square metres.",2,A(cap(z,z.p),z.p),"Use the radius limit and the opening angle in the sector-area formula.")]};
+register({...H,unknown:"fan-largest-radius",title:"Lamp in a room: find the greatest radius",levels:[4],build({rng:r}){
+ const z=setup(r);return {...draw(z,false),stem:intro+room(z)+" The sector goes from "+ray(z.p)+". The whole sector must fit inside the room and may touch the walls.",parts:[
+ Q("Find the greatest possible radius, in metres.",5,cap(z,z.p),why,"Calculate the greatest radius for each wall using right-triangle trigonometry and take the smaller one."),
+ Q("Find the greatest possible area of the sector, in square metres.",2,A(cap(z,z.p),z.p),"Use the greatest radius and the angle of the sector in the formula for the area of a sector.")]};
 }});
 const compare=[],trim=[];
 for(let W=5;W<=10;W++)for(let H=4;H<=10;H++)for(const p of aims){
@@ -51,18 +51,18 @@ for(let W=5;W<=10;W++)for(let H=4;H<=10;H++)for(const p of aims){
   if(t>p[0]+5&&t<p[1]-5)trim.push({W,H,p,r,t});
  }
 }
-register({...H,unknown:"fan-choose-preset",title:"Room-fit Fan: choose a preset under two constraints",levels:[5],build({rng:r}){
+register({...H,unknown:"fan-choose-preset",title:"Lamp in a room: choose a setting that meets two conditions",levels:[5],build({rng:r}){
  const z={...r.pick(compare),noLabels:true}, rev=r.pick([true,false]), ordered=rev?[z.q,z.p]:[z.p,z.q], win=Number(rev);
- const choices=["Preset A","Preset B","Neither preset","Both presets"].map((text,value)=>({text,value}));
- return {...draw({...z,p:ordered[0],ordered,win},false),stem:intro+room(z)+" The sketch illustrates preset A. Preset A runs from "+ray(ordered[0])+". Preset B runs from "+ray(ordered[1])+
- ". The whole fan must fit. Each acceptable preset needs a radius of at least "+F(z.reach)+" m and a lit area of at least "+F(z.minArea)+" square metres.",parts:[
- Q("Find the maximum permitted radius of preset A, in metres.",3,cap(z,ordered[0]),why),
- Q("Find the maximum permitted radius of preset B, in metres.",3,cap(z,ordered[1]),"Apply the same checks to the second angle pair."),
- P("Which preset can meet both requirements?",2,ans.choice(r,choices[win],choices.filter(o=>o.value!==win)),"Use each maximum radius to compute the maximum area, then test both requirements.")]};
+ const choices=["Setting A only","Setting B only","Neither setting","Both settings"].map((text,value)=>({text,value}));
+ return {...draw({...z,p:ordered[0],ordered,win},false),stem:intro+room(z)+" The lamp has two settings. The sector goes from "+ray(ordered[0])+" in setting A and from "+ray(ordered[1])+" in setting B. The diagram shows setting A"+
+ ". The radius can be changed, but the whole sector must fit inside the room and may touch the walls. The sector must have a radius of at least "+F(z.reach)+" m and an area of at least "+F(z.minArea)+" square metres.",parts:[
+ Q("Find the greatest possible radius in setting A, in metres.",3,cap(z,ordered[0]),why),
+ Q("Find the greatest possible radius in setting B, in metres.",3,cap(z,ordered[1]),"Use the same method with the angles for setting B."),
+ P("Which setting can meet both the radius and the area requirements?",2,ans.choice(r,choices[win],choices.filter(o=>o.value!==win)),"Use each greatest radius to calculate the greatest area, then test both requirements.")]};
 }});
-register({...H,unknown:"fan-trim-one-boundary",title:"Room-fit Fan: trim the sector without shortening its reach",levels:[5],build({rng:r}){
- const z={...r.pick(trim),noLabels:true};return {...draw(z,false),stem:intro+room(z)+" Before trimming, the angles run from "+ray(z.p)+". Its radius must stay at "+F(z.r)+" m. Keep the smaller angle fixed; reduce the larger angle until the whole sector fits. The sketch shows the original angle at a shorter radius.",parts:[
- Q("Find the largest possible new upper boundary angle in degrees.",4,z.t,"The fixed smaller ray already clears the right-hand wall. Set the depth of the limiting upper ray equal to the room depth and use inverse sine."),
- Q("Find the area removed from the original fan, in square metres.",4,A(z.r,[z.t,z.p[1]]),"The removed opening angle is the old upper angle minus the new one. Keep the original radius in the area formula.")]};
+register({...H,unknown:"fan-trim-one-boundary",title:"Lamp in a room: reduce the angle of the sector",levels:[5],build({rng:r}){
+ const z={...r.pick(trim),noLabels:true};return {...draw(z,false),stem:intro+room(z)+" The original sector goes from "+ray(z.p)+" and has radius "+F(z.r)+" m, so it does not fit inside the room. The larger angle is reduced until the whole sector fits. The smaller angle and the radius do not change. The diagram shows the original angles with a shorter radius.",parts:[
+ Q("Find the greatest possible value of the new larger angle, in degrees.",4,z.t,"The sector does not reach the right-hand wall. For the greatest angle, the end of the upper radius touches the top wall, so "+M(z.r+"\\sin\\theta="+z.H)+"."),
+ Q("Find the decrease in the area of the sector, in square metres.",4,A(z.r,[z.t,z.p[1]]),"The part removed is a sector with the same radius. Its angle is the original larger angle minus the new one.")]};
 }});
 })(typeof window==="undefined"?globalThis:window);

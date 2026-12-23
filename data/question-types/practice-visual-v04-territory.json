@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Map territory: allocate the board",
+      "name": "Voronoi boundaries and areas on a game board",
       "syllabus": [
         "3.6"
       ],

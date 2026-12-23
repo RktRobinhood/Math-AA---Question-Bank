@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t4-next20-hex-harvest",
-      "name": "Hex Harvest: dice, tokens and goals",
+      "name": "Probability with the total of two dice, board game",
       "home": "aa-sl",
       "courses": [
         "aa-sl",

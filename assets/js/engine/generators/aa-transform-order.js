@@ -24,19 +24,19 @@
       const direction = shift > 0 ? "right" : "left";
       return {
         params: { scaleDenominator, x, y, shift },
-        stem: `The point $\\mathrm{A}${point(x, y)}$ is on the graph of $y=f(x)$. A horizontal stretch has scale factor $${frac(1, scaleDenominator)}$. A translation moves points $${Math.abs(shift)}$ units to the ${direction}.`,
+        stem: `The point $\\mathrm{A}${point(x, y)}$ is on the graph of $y=f(x)$. Two transformations are considered: a horizontal stretch with scale factor $${frac(1, scaleDenominator)}$, and a translation of $${Math.abs(shift)}$ units to the ${direction}.`,
         parts: [
-          P("Find the $x$-coordinate of the image of $\\mathrm{A}$ after the stretch alone.", 1, ans.int(anchorUnits), [
+          P("Find the $x$-coordinate of the image of $\\mathrm{A}$ after the stretch only.", 1, ans.int(anchorUnits), [
             `The stretch divides the $x$-coordinate by $${scaleDenominator}$, so it becomes $\\dfrac{${x}}{${scaleDenominator}} = ${anchorUnits}$.`
           ]),
-          P("Find the $x$-coordinate after doing the stretch first, then the translation.", 1, ans.int(stretchThenShift), [
+          P("Find the $x$-coordinate of the image of $\\mathrm{A}$ after the stretch followed by the translation.", 1, ans.int(stretchThenShift), [
             `After the stretch the coordinate is $${anchorUnits}$. Apply the translation to that coordinate.`,
             `$x = ${anchorUnits} ${signed(shift)} = ${stretchThenShift}$.`
           ]),
-          P("Find the $x$-coordinate if the translation is done first, then the stretch.", 2, ans.int(shiftThenStretch), [
+          P("Find the $x$-coordinate of the image of $\\mathrm{A}$ after the translation followed by the stretch.", 2, ans.int(shiftThenStretch), [
             `First translate: $x = ${x} ${signed(shift)} = ${x + shift}$.`,
             `Now stretch: $x = \\dfrac{${x + shift}}{${scaleDenominator}} = ${shiftThenStretch}$.`,
-            "The orders give different $x$-coordinates. Neither move changes the $y$-coordinate."
+            "The orders give different $x$-coordinates. Neither transformation changes the $y$-coordinate."
           ])
         ]
       };

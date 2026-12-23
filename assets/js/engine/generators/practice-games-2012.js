@@ -24,7 +24,7 @@
       const colN=cols-length+1,rowN=rows-length+1;
       const removedH=level===3?countThrough(col,cols,length):0,removedV=level===3?countThrough(row,rows,length):0;
       const h=rows*colN-removedH,v=cols*rowN-removedV,open=rows*cols-length-(level===3?1:0);
-      let stem="The grid is a game's inventory. Place one bar occupying "+I(length)+" adjacent cells in a straight horizontal or vertical line, and one token in any other usable cell. The bar cannot bend or wrap. Row numbers run down the left; column numbers run across the top. Only the occupied cells matter, so turning a bar end to end does not create a new arrangement.";
+      let stem="The grid is a game's inventory. One bar occupying "+I(length)+" adjacent cells in a straight horizontal or vertical line is placed in the grid, and one token is placed in any other usable cell. Two arrangements are different only if the bar or the token covers different cells, so turning the bar end to end does not give a new arrangement.";
       stem+=level===2?" All cells are usable.":" The cell marked X is blocked: neither item may cover it.";
       const table={head:["↓",...Array.from({length:cols},(_,i)=>I(i+1))],
         rows:Array.from({length:rows},(_,j)=>[I(j+1),...Array.from({length:cols},(_,i)=>i+1===col&&j+1===row?"X":"·")])};
@@ -38,13 +38,13 @@
       }
       let parts;
       if(level===2)parts=[
-        P("How many arrangements have a vertical bar?",2,v*open,...stepsV,"There are "+M(String(open))+" choices for the token after choosing the bar: "+M(v+"\\times "+open+"="+v*open)+"."),
-        P("How many arrangements are there in total?",2,(h+v)*open,...stepsH,"Either orientation leaves "+M(String(open))+" token cells. Therefore the total is "+M("("+h+"+"+v+")\\times "+open+"="+(h+v)*open)+".")
+        P("Find the number of arrangements in which the bar is vertical.",2,v*open,...stepsV,"There are "+M(String(open))+" choices for the token after choosing the bar: "+M(v+"\\times "+open+"="+v*open)+"."),
+        P("Find the total number of arrangements.",2,(h+v)*open,...stepsH,"Either orientation leaves "+M(String(open))+" token cells. Therefore the total is "+M("("+h+"+"+v+")\\times "+open+"="+(h+v)*open)+".")
       ];
       else parts=[
-        P("How many usable positions are there for a horizontal bar, ignoring the token?",2,h,...stepsH),
-        P("How many usable positions are there for a vertical bar, ignoring the token?",2,v,...stepsV),
-        P("How many arrangements contain both the bar and the token?",2,(h+v)*open,
+        P("Find the number of possible positions for a horizontal bar, ignoring the token.",2,h,...stepsH),
+        P("Find the number of possible positions for a vertical bar, ignoring the token.",2,v,...stepsV),
+        P("Find the total number of arrangements of the bar and the token.",2,(h+v)*open,
           "The blocked cell and the "+I(length)+" cells under the bar are unavailable, leaving "+M(rows+"\\times "+cols+"-1-"+length+"="+open)+" token choices.",
           "Horizontal and vertical placements are disjoint, so add them before multiplying: "+M("("+h+"+"+v+")\\times "+open+"="+(h+v)*open)+".")
       ];

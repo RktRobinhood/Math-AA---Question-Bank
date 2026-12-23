@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Scale Card: read a graph with unequal axis scales",
+      "name": "Rate of change from a graph with unequal scales",
       "syllabus": [
         "5.1",
         "3.2"

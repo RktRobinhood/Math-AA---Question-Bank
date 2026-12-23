@@ -4,7 +4,7 @@
     {
       "id": "t1-games-2012-inventory-grid",
       "home": "aa-hl",
-      "name": "Inventory Grid (Diablo III inspired)",
+      "name": "Counting arrangements on a grid (Diablo III inspired)",
       "topic": 1,
       "source": "extension",
       "kind": "skill",
@@ -37,7 +37,7 @@
     {
       "id": "t2-games-2013-satnav-nearest",
       "home": "aa-sl",
-      "name": "Satnav: Nearest Road Point (Grand Theft Auto V inspired)",
+      "name": "Closest point on a line (Grand Theft Auto V inspired)",
       "topic": 2,
       "source": "extension",
       "kind": "skill",
@@ -71,7 +71,7 @@
     {
       "id": "t1-games-2014-merge-scoring",
       "home": "aa-sl",
-      "name": "Merge Tiles: Count the Score (2048 inspired)",
+      "name": "Powers of two and total scores, merging tiles (2048 inspired)",
       "topic": 1,
       "source": "extension",
       "kind": "skill",
@@ -105,7 +105,7 @@
     {
       "id": "t3-games-2015-intercept",
       "home": "ai-hl",
-      "name": "Car football: replay interception (Rocket League inspired)",
+      "name": "Vector motion and meeting points (Rocket League inspired)",
       "topic": 3,
       "source": "extension",
       "kind": "skill",

@@ -5,7 +5,7 @@
     {
       "id": "t4-scale-partition-right-tail",
       "topic": 4,
-      "name": "Complement inside a deliberately chosen sample space",
+      "name": "Probability of a complementary event",
       "kind": "prior-learning",
       "source": "extension",
       "syllabus": [
@@ -37,7 +37,7 @@
     {
       "id": "t4-scale-stratum-reverse",
       "topic": 4,
-      "name": "Recover a population count from a proportional allocation",
+      "name": "Population sizes from a proportional stratified sample",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -65,7 +65,7 @@
     {
       "id": "t4-scale-histogram-missing-width",
       "topic": 4,
-      "name": "Recover a histogram interval from density and area",
+      "name": "Class width from frequency density",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -93,7 +93,7 @@
     {
       "id": "t4-scale-remove-duplicate-mean",
       "topic": 4,
-      "name": "Correct a reported mean after a duplicate entry",
+      "name": "Correcting a mean after a recording error",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -121,7 +121,7 @@
     {
       "id": "t4-scale-regression-residual-swap",
       "topic": 4,
-      "name": "Use residuals to audit a regression prediction",
+      "name": "Predicted values and residuals from a regression line",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -150,7 +150,7 @@
     {
       "id": "t4-scale-unequal-experiment-comparison",
       "topic": 4,
-      "name": "Compare relative frequencies rather than raw counts",
+      "name": "Comparing relative frequencies from samples of different sizes",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -178,7 +178,7 @@
     {
       "id": "t4-scale-venn-exactly-one-reverse",
       "topic": 4,
-      "name": "Reconstruct event counts from exactly-one information",
+      "name": "Venn diagram from the number in exactly one set",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -207,7 +207,7 @@
     {
       "id": "t4-scale-discrete-fair-stake",
       "topic": 4,
-      "name": "Recover the fair price and break-even chance",
+      "name": "Fair ticket price and the probability of a profit",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -236,7 +236,7 @@
     {
       "id": "t4-scale-binomial-majority-vs-tie",
       "topic": 4,
-      "name": "Translate a voting rule into win and tie probabilities",
+      "name": "Binomial probabilities of a tie and a majority vote",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -265,7 +265,7 @@
     {
       "id": "t4-scale-normal-probability-complement-map",
       "topic": 4,
-      "name": "Rebuild equal tails from a central normal probability",
+      "name": "Normal tail probabilities from a central probability",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -294,7 +294,7 @@
     {
       "id": "t4-scale-inverse-regression-disagreement",
       "topic": 4,
-      "name": "Compare x-on-y with algebraically reversing y-on-x",
+      "name": "Regression of x on y compared with rearranging y on x",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -323,7 +323,7 @@
     {
       "id": "t4-scale-independence-cell-repair",
       "topic": 4,
-      "name": "Repair a contingency table to make events independent",
+      "name": "Two-way table completed for independent events",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -352,7 +352,7 @@
     {
       "id": "t4-scale-standardise-opposite-scales",
       "topic": 4,
-      "name": "Judge outcomes measured on opposite scales",
+      "name": "Z-scores when a lower or a higher result is better",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -381,7 +381,7 @@
     {
       "id": "t4-scale-median-append-extreme",
       "topic": 4,
-      "name": "Predict which median changes after appending one extreme observation",
+      "name": "Effect of an extra extreme value on the median",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -409,7 +409,7 @@
     {
       "id": "t4-scale-normal-conditional-visual",
       "topic": 4,
-      "name": "Select a shaded component of a central normal region",
+      "name": "Shaded area under a normal curve",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

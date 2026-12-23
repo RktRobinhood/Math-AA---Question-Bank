@@ -7,7 +7,7 @@
     "topic": 5,
     "source": "extension",
     "kind": "skill",
-    "name": "Which tangent produced the area reading?",
+    "name": "Tangent to a parabola from the area between them",
     "syllabus": ["5.4", "5.11"],
     "skills": ["SL5.4.read-from-tangent", "SL5.11.area-between-curves"],
     "unknowns": [{

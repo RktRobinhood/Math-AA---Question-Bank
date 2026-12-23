@@ -55,7 +55,7 @@
       const endReason=endCase==="either"?`The two friends can take opposite ends in $2$ ways.`:
         endCase==="fixed"?`Both end positions are fixed.`:`With ${A} at the left end, ${B} has $${n-2}$ interior places to choose from.`;
       return { params: { n, orderedBlock, endCase },
-        stem: `$${n}$ friends, including ${A} and ${B}, stand in a row for a photograph. Treat each part as a separate question about the original group.`,
+        stem: `$${n}$ friends, including ${A} and ${B}, stand in a row for a photograph. The conditions given in one part do not apply to the other parts.`,
         parts: [
           P("Find the number of different orders in which they can stand.", 1, ans.int(all), [`$${n}! = ${num(all)}$`]),
           P(`Find the number of orders in which ${A} and ${B} stand next to each other${orderedBlock?", with "+A+" immediately to the left of "+B:""}.`, 2, ans.int(selectedBlock), [
@@ -414,7 +414,7 @@
       const step = rat.Q(2, n), sn = sinDeg(360 / n), sinT = surdQ(1, sn), area = surdQ(n * R * R, [sn[0], 2 * sn[1], sn[2]]);
       const base = rat.Q(al, n), shape = { 3: "an equilateral triangle", 4: "a square", 6: "a regular hexagon" }[n];
       return { params: { n, W, al: rat.num(al) }, stem: `Consider the equation $z^{${n}} = ${wT}$, where $z \\in \\mathbb{C}$.`, parts: [
-        P("All the roots have the same modulus. Find it.", 1, ans.int(R), [`$|z|^{${n}} = ${W}$, so $|z| = ${R}$.`]),
+        P("All the roots have the same modulus. Find this modulus.", 1, ans.int(R), [`$|z|^{${n}} = ${W}$, so $|z| = ${R}$.`]),
         P("Each root is written as $r\\left(\\cos\\theta + \\mathrm{i}\\sin\\theta\\right)$ with $-\\pi < \\theta \\le \\pi$. Find the smallest positive value of $\\theta$.", 2, ansArg(best), [
           `$${wT} = ${cisT(W, al)}$`,
           `By De Moivre's theorem the arguments of the roots are $${base.n === 0 ? "" : piT(base) + " + "}\\dfrac{${step.n === 1 ? "" : step.n}k\\pi}{${step.d}}$, for integer values of $k$.`,
@@ -975,10 +975,10 @@
       return { params: { fc, mm, n, rg, rel },
         stem: `Let $f(x) = ${poly(fc)}$ and $g(x) = ${lin(mm, n)}$. The graphs of $f$ and $g$ intersect at three points. One of these points has $x$-coordinate $${rg}$.`,
         parts: [
-          P("Find the $x$-coordinates of the other two points of intersection. Give the smaller one.", 3, ans.int(o1), [
+          P("Find the smaller of the $x$-coordinates of the other two points of intersection.", 3, ans.int(o1), [
             `$f(x) = g(x)$ gives $${poly(hc)} = 0$.`, `$x = ${rg}$ is a root, so $${factor(rg)}$ is a factor: $${poly(hc)} = ${factor(rg)}(${poly(pmul([1, -o1], [1, -o2]))})$`,
             `$${poly(pmul([1, -o1], [1, -o2]))} = ${factor(o1)}${factor(o2)}$, so the other $x$-coordinates are $${o1}$ and $${o2}$. The smaller is $${o1}$.`]),
-          P("Give the larger one.", 1, ans.int(o2), [`The larger of the two is $${o2}$.`]),
+          P("Write down the larger of these two $x$-coordinates.", 1, ans.int(o2), [`The larger of the two is $${o2}$.`]),
           P(`Solve the inequality $f(x) ${RELS[rel]} g(x)$.`, 2, ans.choice(rng, ivOpt(right, strict), [
             ivOpt(wantPos ? negS : posS, strict, "These are the values for which the inequality is the other way round."), ivOpt([[r1, r3]], strict, "The sign of $f(x) - g(x)$ changes at each of the three intersections."),
             ivOpt([[-INF, r1], [r3, INF]], strict, "The sign of $f(x) - g(x)$ changes at each of the three intersections."), ivOpt(wantPos ? [[r3, INF]] : [[-INF, r1]], strict, "There is a second interval.")]), [

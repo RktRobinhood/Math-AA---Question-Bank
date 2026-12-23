@@ -11,7 +11,7 @@
       "topic": 2,
       "source": "extension",
       "kind": "skill",
-      "name": "Distinguish reflected affine calibrations",
+      "name": "Linear function inside a quadratic composite, unknown coefficients",
       "syllabus": [
         "2.5",
         "2.6"
@@ -47,7 +47,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Two equal-volume hinged prism covers",
+      "name": "Triangular prisms with equal volume, hinged cover",
       "syllabus": [
         "3.1",
         "3.2"

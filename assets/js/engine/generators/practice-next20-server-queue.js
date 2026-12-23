@@ -20,7 +20,7 @@
       shapes.push({type:"text",at:[x,y+.39],text:n+" queue"},{type:"text",at:[x,y-.30],text:"Mean "+p});
     };
     row(0,1.05,"North",f.means[0]);row(0,-1.05,"South",f.means[1]);
-    return {shapes,compact:true,alt:"Queue beacons. North mean "+f.means[0]+" arrivals per minute. South mean "+f.means[1]+" arrivals per minute."};
+    return {shapes,compact:true,alt:"Two queues. North mean "+f.means[0]+" arrivals per minute. South mean "+f.means[1]+" arrivals per minute."};
   }
   for(const [unknown,level,title,skills] of modes)register({
     type:"t4-next20-server-queue",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],syllabus:level===5?["4.17","4.6"]:["4.17"],skills,unknown,title,representation:"table",
@@ -35,41 +35,41 @@
       const above=Math.ceil((f.shared+.012)*100)/100;
       if(level===5&&r.int(0,3)===0&&above<1)f={...f,target:above};
       const n=f.splits[1][0], S=fmt.num((Math.round((f.means[0]+f.means[1])*10))/10);
-      let stem="A game server groups new players into two queues, North and South. In one minute the numbers of arrivals have independent Poisson distributions with the means shown. With a reserved plan, each queue can admit only up to the number of slots assigned to it in that minute. A minute succeeds if every arrival can enter.";
+      let stem="A game server puts new players into two queues, North and South. The numbers of players who arrive at the two queues in one minute have independent Poisson distributions with the means shown. Each queue has a number of reserved slots. This is the greatest number of players that it can admit in one minute.";
       const layout=f.splits.map((_,i)=>i);
       const rotate=r.int(0,2);
       const order=layout.map(i=>(i+rotate)%3);
       const label=j=>plans[order.indexOf(j)];
       const table=level===3?{head:["Queue","Slots"],rows:[["North",F(n)],["South",F(f.k-n)]]}:{head:["Plan","North","South"],rows:order.map((j,i)=>[plans[i],...f.splits[j].map(F)])};
       const graph=diagram(f);
-      if(level>3)stem+=" The table shows reserved slots for each plan.";
-      const product=(j,marks)=>P("Find the success probability for "+(level===3?"the reserved plan":"plan "+label(j))+". Give three significant figures.",marks,ans.sf(f.probs[j],3),
+      if(level>3)stem+=" The table shows the number of reserved slots in three plans. A plan succeeds in a given minute if every player who arrives can enter.";
+      const product=(j,marks)=>P("Find the probability that plan "+label(j)+" succeeds in a given minute. Give your answer to three significant figures.",marks,ans.sf(f.probs[j],3),
         "Use a Poisson cumulative probability for each queue, at most "+F(f.splits[j][0])+" and "+F(f.splits[j][1])+" respectively. Multiply because the counts are independent.");
       const choices=plans.map(value=>({text:"Plan "+value,value}));
-      const winner=P("Which reserved plan has the greatest success probability?",2,ans.choice(r,choices.find(o=>o.value===label(f.best)),choices.filter(o=>o.value!==label(f.best))),
-        "Compare the products of the two cumulative probabilities without rounding before the comparison.");
+      const winner=P("Which of plans A, B and C has the greatest probability of success?",2,ans.choice(r,choices.find(o=>o.value===label(f.best)),choices.filter(o=>o.value!==label(f.best))),
+        "For each plan, multiply the two cumulative probabilities. Compare the unrounded products.");
       let parts;
       if(level===3){
         const t=r.int(2,7), extra=r.int(1,4), diff=r.int(-2,3);
-        stem+=" Assume the average arrival rates stay constant.";
+        stem+=" The mean arrival rates are constant.";
         const N=n+extra, Q=f.k-n+diff;
-        parts=[P("Find the mean number of arrivals in North over "+F(t)+" minutes.",2,ans.dec(t*f.means[0]),"Multiply the mean per minute by the number of minutes."),
-          P("In a particular minute, North receives "+F(N)+" arrivals and South receives "+F(Q)+". Using the reserved plan, how many of these arrivals cannot enter?",3,
-            ans.int(extra+Math.max(0,diff)),"For each queue, subtract its own capacity from its arrivals if it exceeds capacity. Add the positive differences; spare slots do not transfer.")];
+        parts=[P("Find the mean number of players who arrive at the North queue in "+F(t)+" minutes.",2,ans.dec(t*f.means[0]),"Multiply the mean per minute by the number of minutes."),
+          P("In one minute, "+F(N)+" players arrive at the North queue and "+F(Q)+(Q===1?" player arrives":" players arrive")+" at the South queue. Find the number of these players who cannot enter.",3,
+            ans.int(extra+Math.max(0,diff)),"If the number of arrivals at a queue is greater than its number of slots, subtract the slots from the arrivals. Add the results for the two queues. Spare slots in one queue cannot be used by the other.")];
         return {stem,table,graph,parts,params:{...f,order,t,N,Q}};
       }else if(level===4){
         parts=[product(order[0],3),winner];
       }else{
         const t=Math.round(f.target*100),below=f.k-1;
-        stem+=" With a shared plan, either queue can use any slot. A shared plan succeeds when the total arrivals do not exceed the number of shared slots. The server requires at least "+M(t+"\\%")+" of minutes to succeed.";
-        const decision=[{text:"Use "+F(below)+" shared slots.",value:"fewer"},{text:"Use "+F(f.k)+" shared slots.",value:"full"},{text:"Neither shared plan meets the target.",value:"neither"}];
+        stem+=" In a shared plan, players from both queues can use any slot, so the plan succeeds if the total number of arrivals is not greater than the number of shared slots. The target is a probability of success of at least "+M(t+"\\%")+".";
+        const decision=[{text:F(below)+" slots.",value:"fewer"},{text:F(f.k)+" slots.",value:"full"},{text:"Neither shared plan meets the target.",value:"neither"}];
         const right=f.sharedBelow>=f.target?"fewer":f.shared>=f.target?"full":"neither";
         parts=[winner,
-          P("Give the greatest reserved-plan success probability, to three significant figures.",2,ans.sf(f.probs[f.best],3),"Multiply the two cumulative Poisson probabilities for the best reserved split."),
-          P("Find the success probability for "+F(below)+" shared slots. Give three significant figures.",3,ans.sf(f.sharedBelow,3),
-            "The sum of the independent Poisson counts has mean "+M(S)+". Find its cumulative probability through "+F(below)+"."),
-          P("Shared plans with "+F(below)+" and "+F(f.k)+" slots are available. Which is the smallest plan that meets the target?",2,ans.choice(r,decision.find(o=>o.value===right),decision.filter(o=>o.value!==right)),
-            "Compare the probability for "+F(below)+" slots with "+M(t+"\\%")+". If it is too small, evaluate the cumulative probability through "+F(f.k)+" for the larger plan.")];
+          P("Find the probability of success for the plan in part (a). Give your answer to three significant figures.",2,ans.sf(f.probs[f.best],3),"Multiply the two cumulative Poisson probabilities for this plan."),
+          P("Find the probability of success for a shared plan with "+F(below)+" slots. Give your answer to three significant figures.",3,ans.sf(f.sharedBelow,3),
+            "The sum of the independent Poisson counts has mean "+M(S)+". Find its cumulative probability up to "+F(below)+"."),
+          P("Shared plans with "+F(below)+" and "+F(f.k)+" slots are available. What is the least number of shared slots that meets the target?",2,ans.choice(r,decision.find(o=>o.value===right),decision.filter(o=>o.value!==right)),
+            "Compare the probability for "+F(below)+" slots with "+M(t+"\\%")+". If it is too small, evaluate the cumulative probability up to "+F(f.k)+" for the larger plan.")];
       }
       return {stem,table,graph,parts,params:{...f,order}};
     }

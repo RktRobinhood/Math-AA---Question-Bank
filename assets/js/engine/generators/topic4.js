@@ -121,10 +121,10 @@
     skills: ["SL4.5.expected-occurrences", "SL4.5.complement"], title: "Expected numbers from a probability", source: "expected-number-probability",
     build({ rng }) {
       const n = rng.pick([80, 120, 150, 200, 240, 300, 360]), p = rng.pick([0.15, 0.2, 0.35, 0.45, 0.6, 0.05, 0.3]), e = Number((n * p).toFixed(4));
-      const what = rng.pick([["student at a school", "walks to school", "students"], ["seed in a packet", "fails to grow", "seeds"], ["customer of a cafe", "orders tea", "customers"], ["bolt made by a machine", "is too long", "bolts"]]);
+      const what = rng.pick([["student at a school", "walks to school", "students", "walk to school", "do not walk to school"], ["seed in a packet", "fails to grow", "seeds", "fail to grow", "grow"], ["customer of a cafe", "orders tea", "customers", "order tea", "do not order tea"], ["bolt made by a machine", "is too long", "bolts", "are too long", "are not too long"]]);
       return { params: { n, p }, stem: `The probability that a randomly chosen ${what[0]} ${what[1]} is $${num(p)}$. There are $${n}$ ${what[2]}.`, parts: [
-        P(`Find the expected number of ${what[2]} for which this happens.`, 2, ans.dec(e), [`Expected number $= np = ${n} \\times ${num(p)}$`, `Expected number $= ${num(e)}$`]),
-        P(`Find the expected number of ${what[2]} for which this does not happen.`, 2, ans.dec(n - e), [`The probability of the complement is $1 - ${num(p)} = ${num(1 - p)}$.`, `Expected number $= ${n} \\times ${num(1 - p)} = ${num(n - e)}$`])] };
+        P(`Find the expected number of ${what[2]} ${/^(stu|cus)/.test(what[2]) ? "who" : "that"} ${what[3]}.`, 2, ans.dec(e), [`Expected number $= np = ${n} \\times ${num(p)}$`, `Expected number $= ${num(e)}$`]),
+        P(`Find the expected number of ${what[2]} ${/^(stu|cus)/.test(what[2]) ? "who" : "that"} ${what[4]}.`, 2, ans.dec(n - e), [`The probability of the complement is $1 - ${num(p)} = ${num(1 - p)}$.`, `Expected number $= ${n} \\times ${num(1 - p)} = ${num(n - e)}$`])] };
     } });
   reg({
     type:"t4-expected-occurrences",unknown:"interpret-a-decimal-expectation",representation:"words",
@@ -302,15 +302,15 @@
   }
   reg({...BIN,representation:"words",unknown:"least-trials-for-at-least-two-successes",levels:[4],
     notFor:["ai-sl","ai-hl"],skills:["SL4.8.cumulative-probability","SL4.8.find-n-or-p"],
-    title:"Find the least number of trials that makes two successes likely enough",
+    title:"Find the least number of trials for at least two successes",
     build({rng}) {
       const {p,limit,n}=rng.pick(twoThresholds), below=atLeastTwo(n-1,p), above=atLeastTwo(n,p);
       const pText=num(p), target=num(limit), six=v=>fmt.dp(v,6);
       return {
         params:{p,limit},
-        stem:`A device runs independent trials, each succeeding with probability $${pText}$. The count of successes in $n$ trials is $X$. The device is considered reliable only when the probability of at least two successes is strictly greater than $${target}$.`,
+        stem:`Each trial of a device is successful with probability $${pText}$, independently of the other trials. Let $X$ be the number of successes in $n$ trials. The value of $n$ is chosen so that the probability of at least two successes is greater than $${target}$.`,
         parts:[
-          P("Which expression gives the probability that needs to be compared with the limit?",1,ans.choice(rng,{
+          P("Which expression gives the probability of at least two successes?",1,ans.choice(rng,{
             text:"$1-\\mathrm{P}(X=0)-\\mathrm{P}(X=1)$",value:"zero-and-one",
           },[
             {text:"$1-\\mathrm{P}(X=0)$",value:"zero",why:"This leaves exactly one success in the event. At least two excludes one as well as zero."},
@@ -321,23 +321,23 @@
           ]),
           P("Find the least possible number of trials.",2,ans.int(n),[
             `For a binomial count use $\\mathrm{P}(X\\ge2)=1-(1-p)^n-np(1-p)^{n-1}$. On a GDC, try increasing $n$ in $1-\\mathrm{P}(X\\le1)$ until the result is greater than $${target}$.`,
-            `The smallest passing count is $n=${n}$. Compare before rounding: a displayed value equal to the limit is not evidence that the limit has been exceeded.`,
+            `The smallest possible value is $n=${n}$. Compare the unrounded probability with $${target}$, because a rounded value can look equal to $${target}$.`,
           ]),
-          P("Give the probability of at least two successes with one fewer trial than your answer, to six decimal places.",1,ans.dp(below,6),[
+          P("Find the probability of at least two successes when there is one fewer trial than your answer to part (b), correct to six decimal places.",1,ans.dp(below,6),[
             `At $n=${n-1}$, the probability is $${six(below)}$ to six decimal places, below $${target}$.`,
           ]),
-          P("Give the probability of at least two successes at your chosen count, to six decimal places.",1,ans.dp(above,6),[
+          P("Find the probability of at least two successes for your answer to part (b), correct to six decimal places.",1,ans.dp(above,6),[
             `At $n=${n}$, the probability is $${six(above)}$ to six decimal places, above $${target}$.`,
           ]),
-          P("Why do these two consecutive trial counts establish that your answer is the least?",2,ans.choice(rng,{
-            text:"Adding a trial cannot undo successes already counted, so all earlier counts also fail when the preceding count fails.",value:"monotone",
+          P("Why do the answers to parts (c) and (d) show that your answer to part (b) is the least possible number?",2,ans.choice(rng,{
+            text:"Adding a trial cannot reduce the number of successes. So if one fewer trial is not enough, any smaller number is not enough.",value:"monotone",
           },[
-            {text:"One fewer trial fails, but a smaller count might still pass because the probability can rise and fall.",value:"non-monotone",why:"Compare the same sequence of trials before and after adding one. A success that has already occurred cannot be undone."},
-            {text:"A count passes whenever its displayed probability rounds to the limit.",value:"rounded",why:"The true probability has to exceed the limit strictly."},
+            {text:"One fewer trial is not enough, but a smaller number might be enough because the probability can rise and fall.",value:"non-monotone",why:"Compare the same sequence of trials before and after adding one. A success that has already occurred cannot be undone."},
+            {text:"A number of trials is enough whenever the probability rounds to the required value.",value:"rounded",why:"The unrounded probability must be greater than the required value."},
             {text:"The probability must jump by the same amount every time one trial is added.",value:"constant",why:"Adding a trial increases the chance here, but the increments do not have to be equal."},
           ],4),[
-            "Appending one trial leaves the number of successes unchanged or increases it. Thus the chance of at least two cannot decrease as the trial count grows.",
-            `Since $${n-1}$ fails and $${n}$ passes, no smaller trial count can pass.`,
+            "Adding one trial leaves the number of successes the same or increases it. So the probability of at least two successes cannot decrease as $n$ increases.",
+            `Since $${n-1}$ trials are not enough and $${n}$ trials are enough, no smaller number of trials is enough.`,
           ]),
         ],
       };

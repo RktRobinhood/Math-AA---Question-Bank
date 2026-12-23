@@ -16,16 +16,16 @@
    const ds=([x,y],[u,v])=>(x-u)**2+(y-v)**2, old=ds(v,A), newer=ds(v,D);
    const sites=level===2?[["A",A],["B",B]]:[["A",A],["B",B],["C",C],["D",D]];
    const table={head:["Rest point","x","y"],rows:sites.map(([label,xy])=>[label,...xy.map(N)])};
-   const stem="On a role-playing map, each location belongs to its nearest rest point. If the nearest rest points are equally far away, they share that location. Measure straight-line distances; locations are not restricted to grid squares."+ (level===4?" The three original rest points are A, B and C; D is added later.":"");
+   const stem="The map of a role-playing game is divided into regions. Each region contains the locations that are closer to one rest point than to any other. Distances are measured in a straight line. The table gives the coordinates of the rest points."+ (level===4?" At first there are only three rest points, A, B and C. Rest point D is added later.":"");
    const parts=level===2?[
-     P("The boundary between A and B is vertical. Find its x-coordinate.",1,ans.int(a),"The boundary passes through the midpoint of the two x-coordinates: "+N(a)+"."),
+     P("The boundary between the regions of A and B is the vertical line "+M("x=c")+". Find the value of "+M("c")+".",1,ans.int(a),"The boundary passes through the midpoint of the line segment from A to B, so "+M("c")+" is the mean of the two "+M("x")+"-coordinates: "+N(a)+"."),
      P("A player stands at "+M("("+probe.join(",")+")")+". Find the square of the distance from the player to B.",2,ans.int(ds(probe,B)),"Square the horizontal and vertical differences and add them: "+N(ds(probe,B))+".")
    ]:[
-     P("Before D is added, find the x-coordinate of the point shared by all three territories.",1,ans.int(a),"A and B are equally far away on their perpendicular bisector, the vertical line "+M("x="+a)+"."),
-     P("Find the y-coordinate of that same point.",1,ans.int(b),"A and C are equally far away on their horizontal perpendicular bisector, "+M("y="+b)+"."),
-     P("Find the square of the distance from the old shared point to D.",2,ans.int(newer),"Use the old shared point and D, then square the differences and add: "+N(newer)+"."),
-     P("After D is added, which rest points are nearest to the old shared point?",2,MC(r,[[0,"D only"],[1,"All four points"],[2,"A, B and C only"]],state),
-       "The squared distance to each original site is "+N(old)+"; the squared distance to D is "+N(newer)+". Compare those values before choosing.")
+     P("Before D is added, the three regions meet at the vertex V. Find the "+M("x")+"-coordinate of V.",1,ans.int(a),"A and B are equally far away on their perpendicular bisector, the vertical line "+M("x="+a)+"."),
+     P("Find the "+M("y")+"-coordinate of V.",1,ans.int(b),"A and C are equally far away on their horizontal perpendicular bisector, "+M("y="+b)+"."),
+     P("Find the square of the distance from V to D.",2,ans.int(newer),"Square the differences between the coordinates of V and D, then add: "+N(newer)+"."),
+     P("After D is added, which rest points are nearest to V?",2,MC(r,[[0,"D only"],[1,"All four points"],[2,"A, B and C only"]],state),
+       "The squared distance from V to each of A, B and C is "+N(old)+". The squared distance from V to D is "+N(newer)+". Compare these two values.")
    ];
    const graph=level===4?{x:[Math.min(0,...sites.map(([,at])=>at[0]))-2,Math.max(0,...sites.map(([,at])=>at[0]))+2],
      y:[Math.min(0,...sites.map(([,at])=>at[1]))-2,Math.max(0,...sites.map(([,at])=>at[1]))+2],

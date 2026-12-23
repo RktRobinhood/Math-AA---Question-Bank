@@ -10,8 +10,8 @@
       const x=i*.95,points=[[x-.36,-.37],[x+.36,-.37],[x+.36,.37],[x-.36,.37]];
       shapes.push({type:"polygon",points},{type:"text",at:[x,0],text:track},{type:"text",at:[x,-.60],text:String(i+1)});
     });
-    shapes.push({type:"text",at:[2.38,.69],text:"First six uploads"});
-    return {shapes,compact:true,alt:"Uploads in order by track: "+shown.join(", ")+". The same track order repeats."};
+    shapes.push({type:"text",at:[2.38,.69],text:"First six laps"});
+    return {shapes,compact:true,alt:"Laps in the public list in order, by track: "+shown.join(", ")+". The same track order repeats."};
   }
   const modes=[
     ["identify-all-lap-population",2,["4.1"],["SL4.1.population-sample"]],
@@ -30,39 +30,39 @@
         best=means.map(x=>x-r.int(1,7)),tracks=["A","B","C"];
       const weighted=values=>weight.reduce((s,x,i)=>s+x*values[i],0);
       const full=weighted(means),sub=weighted(best);
-      let stem="A racing game stores every completed lap in its full archive. The public feed keeps only each player's fastest lap on each track. An analyst wants to describe all completed laps, not just personal bests.";
+      let stem="A racing game stores every completed lap in a full archive. A public list shows only each player's fastest lap on each track. An analyst wants to study the times of all completed laps, not only the fastest ones.";
       let table,parts,graph,firstTrack=null;
       if(level===2){
-        table={head:["Track","Laps","Uploads"],rows:tracks.map((x,i)=>[x,F(all[i]),F(uploads[i])])};
-        parts=[P("How many completed laps are in the population the analyst wants to describe?",1,ans.int(20*u),"Add the three counts in the full-lap column."),
-          P("On track A, what fraction of completed laps appear in the public feed?",2,ans.frac(uploads[0],all[0]),"Divide track A's uploads by all track A laps.")];
+        table={head:["Track","Completed laps","Laps in public list"],rows:tracks.map((x,i)=>[x,F(all[i]),F(uploads[i])])};
+        parts=[P("Find the number of completed laps in the population that the analyst wants to study.",1,ans.int(20*u),"Add the three numbers in the column for completed laps."),
+          P("Find the fraction of the completed laps on track A that appear in the public list.",2,ans.frac(uploads[0],all[0]),"Divide the number of track A laps in the public list by the number of completed laps on track A.")];
       }else if(level===3){
-        table={head:["Track","Laps"],rows:tracks.map((x,i)=>[x,F(all[i])])};
-        stem+=" The analyst takes a sample of "+F(20*d)+" laps from the full archive, with each track represented in proportion to its number of laps.";
-        parts=tracks.map((x,i)=>P("How many laps should the analyst sample from track "+x+"?",2,ans.int(weight[i]*d),
-          "Divide this track's count by the full population count, then multiply by the sample size."));
+        table={head:["Track","Completed laps"],rows:tracks.map((x,i)=>[x,F(all[i])])};
+        stem+=" The analyst takes a stratified sample of "+F(20*d)+" laps from the full archive. The number of laps chosen from each track is proportional to the number of completed laps on that track.";
+        parts=tracks.map((x,i)=>P("Find the number of laps in the sample from track "+x+".",2,ans.int(weight[i]*d),
+          "Divide the number of completed laps on this track by the total number of completed laps, then multiply by the sample size."));
       }else{
-        table={head:["Track","Laps","Mean","Best"],rows:tracks.map((x,i)=>[x,F(all[i]),F(means[i]),F(best[i])])};
-        stem+=" Mean is the all-lap mean time; Best is the mean of the public feed for that track. Both times are in seconds.";
-        const overall=P("Calculate the mean lap time across the full archive, in seconds.",2,ans.frac(full,20),
-          "Multiply each all-lap mean by its track's number of laps. Add the results and divide by the total number of laps.");
-        const fromBest=P("The analyst instead uses the public-feed means but weights each track by its share of laps in the full archive. Find that weighted mean, in seconds.",2,ans.frac(sub,20),
-          "Keep the same three track weights, but replace each all-lap mean with its public-feed mean.");
-        if(level===4)parts=[overall,fromBest,P("How much smaller is this weighted public-feed mean than the true mean, in seconds?",2,ans.frac(full-sub,20),
-          "Subtract the weighted public-feed result from the actual full-archive mean.")];
+        table={head:["Track","Completed laps","Mean, all laps (s)","Mean, public list (s)"],rows:tracks.map((x,i)=>[x,F(all[i]),F(means[i]),F(best[i])])};
+        stem+=" The table shows the mean time of all completed laps on each track, and the mean time of the laps in the public list.";
+        const overall=P("Calculate the mean time of all the laps in the full archive, in seconds.",2,ans.frac(full,20),
+          "Multiply the mean for all laps on each track by the number of laps on that track. Add the results and divide by the total number of laps.");
+        const fromBest=P("The analyst repeats this calculation with the public-list mean for each track, but still uses the numbers of completed laps from the full archive. Find the mean obtained, in seconds.",2,ans.frac(sub,20),
+          "Use the same numbers of laps, but replace the mean for all laps on each track with the public-list mean.");
+        if(level===4)parts=[overall,fromBest,P("Find how much smaller the mean in part (b) is than the mean in part (a), in seconds.",2,ans.frac(full-sub,20),
+          "Subtract the mean found from the public list from the mean of all the laps in the full archive.")];
         else{
           const start=r.int(0,2),order=[tracks[start],tracks[(start+1)%3],tracks[(start+2)%3]];
           graph=feedStrip(order);firstTrack=order[0];
-          stem+=" The diagram shows the first six uploads in an early part of the public feed. The same three-track order repeats throughout that part. The analyst proposes taking the first entry and then every third entry.";
+          stem+=" The diagram shows the tracks of the first six laps in the public list. The same order of three tracks repeats all through the list. The analyst first plans to take a sample from the public list by choosing the first lap and then every third lap.";
           const picked=ans.choice(r,{text:"Track "+order[0],value:order[0]},[...order.slice(1).map(x=>({text:"Track "+x,value:x})),{text:"All three tracks",value:"all"}]);
-          parts=[P("Which track or tracks would that first sampling rule select?",1,picked,
+          parts=[P("Which track or tracks would be in this sample?",1,picked,
             "The sampling interval is exactly the length of the repeating pattern, so all samples fall in the same position in the cycle."),
-            P("The analyst has access to the full archive. For a proportional stratified sample of "+F(20*d)+" completed laps, find the sample count for track B.",2,
-              ans.int(weight[1]*d),"Multiply the requested overall sample size by the full-archive share of track B."),
+            P("The analyst decides instead to take a stratified sample of "+F(20*d)+" laps from the full archive. The number of laps chosen from each track is proportional to the number of completed laps on that track. Find the number of laps in the sample from track B.",2,
+              ans.int(weight[1]*d),"Multiply the total sample size by the fraction of all completed laps that are on track B."),
             overall,fromBest,
-            P("Would correcting just the track proportions in the public feed be enough to estimate the full-archive mean fairly? Explain.",2,
-              ans.self("No. The public feed selects personal-best laps within each track, so even using the correct track weights does not remove that selection bias."),
-              "Distinguish bias between tracks from bias within a track. The proposed weighted mean still uses fastest-lap values.")];
+            P("The analyst takes a sample from the public list with the correct proportion of laps from each track. Explain whether this gives a fair estimate of the mean time of all the laps in the full archive.",2,
+              ans.self("It does not. The public list contains only each player's fastest lap on each track, so the sample is biased towards short times even when the proportions of the tracks are correct."),
+              "Correct proportions remove the bias between tracks, but not the bias within each track. The times used are still those of the fastest laps.")];
         }
       }
       return {stem,table,graph,parts,params:{weight,all,uploads,means,best,d,start:firstTrack}};

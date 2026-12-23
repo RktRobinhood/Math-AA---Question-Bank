@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "fn-midterm-discriminant-plot",
-      "name": "Beam and track: read a discriminant plot",
+      "name": "Number of intersections from a graph of the discriminant",
       "home": "aa-sl",
       "courses": [
         "aa-sl"

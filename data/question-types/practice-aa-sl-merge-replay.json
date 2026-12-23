@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t1-merge-replay",
-      "name": "Merge replay: powers and hidden tile counts",
+      "name": "Powers of two in a tile-merging puzzle",
       "home": "aa-sl",
       "courses": [
         "aa-sl"

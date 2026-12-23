@@ -8,7 +8,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Does combining two groups change independence?",
+      "name": "Independence in two separate groups and in the combined group",
       "syllabus": ["4.6", "4.11"],
       "skills": ["SL4.6.independent", "SL4.11.conditional-formula", "SL4.11.test-independence", "SL4.11.independence-unknown"],
       "unknowns": [{
@@ -26,7 +26,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Choose a folded tray that guarantees the most space",
+      "name": "Volume of an open box with an uncertain cut size",
       "syllabus": ["3.1", "5.7"],
       "skills": ["SL3.1.volume-solids", "AI-SL5.7.form-objective", "AI-SL5.7.test-optimality"],
       "unknowns": [{

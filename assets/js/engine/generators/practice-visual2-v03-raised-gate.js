@@ -5,8 +5,8 @@
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
   const type="t2-v2-raised-gate",sk=["SL2.10.number-of-solutions","SL2.10.solve-analytic","SL2.10.context-apply","SL2.6.vertex"];
   const core={type,home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus:["2.10","2.6"],skills:sk,representation:"graph",format:"value",situationKey:"finite-gate-rail",calculator:false};
-  const intro="The curved arch is fixed. The solid rail can be raised without changing its slope. A contact counts only on the part of the rail between the marked ends.";
-  const orient=" Worked example, on a different board: if a rail runs from "+M("x=3")+" to "+M("x=7")+", a meeting of the extended lines at "+M("x=8")+" does not count.";
+  const intro="The diagram shows a fixed curved arch and a straight rail. The ends of the rail are marked. The rail can be raised vertically without changing its gradient.";
+  const ends=s=>" The rail goes from "+M("x="+s.L)+" to "+M("x="+s.R)+", including both ends.";
   function setup(r){
     const c=r.int(4,8),K=r.pick([12,16,20,25,27]), left=r.int(1,2),right=left+1,leftOpen=r.pick([true,false]),m=r.int(1,2),b=r.int(2,5);
     const L=c-left,R=c+right,h0=K-right**2,hMin=K-left**2, which=r.pick(["left","right"]);
@@ -17,18 +17,18 @@
     const rail=x=>s.b+h+s.m*x;
     const points=mode==="label"?[{x:s.L,y:rail(s.L),label:"A"},{x:s.R,y:rail(s.R),label:"B"}]:[];
     const hi=rail(s.R)+s.K+4;
-    return {x:[s.L-1,s.R+1],y:[0,Math.ceil(hi/5)*5],xStep:1,yStep:5,xLabel:"Track x",yLabel:"Height",points,
+    return {x:[s.L-1,s.R+1],y:[0,Math.ceil(hi/5)*5],xStep:1,yStep:5,xLabel:"x",yLabel:"Height",points,
       functions:[{fn:fn(s.b+s.K-s.c*s.c,s.m+2*s.c,-1)},{fn:fn(s.b+h,s.m),domain:[s.L,s.R]}],
       alt:"A concave down arch and straight rail, from x="+s.L+" to x="+s.R+". The diagram shows a possible rail position, not all positions."};
   }
   const railText=(s,h=0)=>M("y="+(s.m===1?"":s.m)+"x+"+(s.b+h));
   const gap=(s)=>M("h="+s.K+"-(x-"+s.c+")^2");
   const pair=(s,d)=>[s.c-d,s.c+d];
-  const explain=s=>["At contact, the raised rail height equals the arch height. Cancelling the unraised rail equation gives "+gap(s)+".",
-      "That difference has a maximum of "+F(s.K)+" at "+M("x="+s.c)+". At the left end its value is "+F(s.hMin)+".",
-      "The right end lies farther from the maximum. Its smaller value does not restrict when two distinct contacts are possible."];
+  const explain=s=>["Where the rail meets the arch, their heights are equal. This gives "+gap(s)+".",
+      "This expression has a maximum of "+F(s.K)+" at "+M("x="+s.c)+". At the left end its value is "+F(s.hMin)+".",
+      "The right end lies farther from the maximum. The value there is smaller, so it does not change when there are two points of contact."];
   function model(s){
-    return " At a track coordinate "+M("x")+", the unraised rail height is "+railText(s)+". The arch is "+F(s.K)+" minus "+M("(x-"+s.c+")^2")+" units from that unraised height (positive means above it). A lift of "+M("h")+" adds "+M("h")+" to the rail height. The marked rail extends from "+F(s.L)+" to "+F(s.R)+".";
+    return ends(s)+" Before it is raised, the rail has equation "+railText(s)+". The height of the arch above this position of the rail is "+M(s.K+"-(x-"+s.c+")^2")+"; a negative value means that the arch is below the rail. The rail is then raised by "+M("h")+" units.";
   }
   const options=(r,lo,hi,open)=>{
     const ops=[
@@ -38,30 +38,30 @@
     const k=open?1:0;return ans.choice(r,ops[k],ops.filter(x=>x.value!==k));
   };
   register({...core,unknown:"read-marked-rail-end",levels:[1],title:"Raised gate: read the end of the rail",
-    build({rng:r}){const s=setup(r);return {graph:chart(s),params:s,stem:intro+orient+" Use the labels in the diagram.",parts:[
-      P("Read the track coordinate of the "+s.which+" end of the solid rail.",1,ans.int(s.which==="left"?s.L:s.R),"Read the horizontal coordinate of the named endpoint.")
+    build({rng:r}){const s=setup(r);return {graph:chart(s),params:s,stem:intro,parts:[
+      P("Write down the "+M("x")+"-coordinate of the "+s.which+" end of the rail.",1,ans.int(s.which==="left"?s.L:s.R),"Read the horizontal coordinate of the marked point at this end.")
     ]};}});
   register({...core,unknown:"check-a-contact-candidate",levels:[2],title:"Raised gate: check a candidate contact",
-    build({rng:r}){const s=setup(r),d=r.pick([s.left,s.right]),x=s.c+d,h=s.K-d*d;return {graph:chart(s,0),params:{...s,d,x,h},stem:intro+orient+model(s)+" The operator wants contact at "+M("x="+x)+".",parts:[
-      P("Find the lift needed to make contact at this coordinate.",3,ans.int(h),"Substitute the coordinate in the arch minus the unraised rail height. That difference is the required lift.")
+    build({rng:r}){const s=setup(r),d=r.pick([s.left,s.right]),x=s.c+d,h=s.K-d*d;return {graph:chart(s,0),params:{...s,d,x,h},stem:intro+model(s),parts:[
+      P("Find the value of "+M("h")+" for which the rail meets the arch at "+M("x="+x)+".",3,ans.int(h),"Substitute "+M("x="+x)+" into the expression for the height of the arch above the rail. The rail must be raised by this amount.")
     ]};}});
   register({...core,unknown:"filter-contacts-by-rail-ends",levels:[3],title:"Raised gate: filter contacts to the real rail",
-    build({rng:r}){const s=setup(r),[u,v]=pair(s,s.right);return {graph:chart(s,0),params:s,stem:intro+orient+model(s)+" The lift is "+F(s.h0)+". Both marked ends count.",parts:[
-      P("Find the smaller coordinate where the extended rail and the arch meet.",3,ans.int(u),...explain(s),"This lift gives two positions a distance of "+F(s.right)+" from the maximum."),
-      P("Find the coordinate where the contact actually counts.",3,ans.int(v),"The left mathematical solution lies outside the marked rail. The right solution is the included right endpoint.")
+    build({rng:r}){const s=setup(r),[u,v]=pair(s,s.right);return {graph:chart(s,0),params:s,stem:intro+model(s)+" In this question "+M("h="+s.h0)+".",parts:[
+      P("The raised rail is extended to a full straight line. This line meets the arch at two points. Find the smaller of their "+M("x")+"-coordinates.",3,ans.int(u),...explain(s),"For this value of "+M("h")+" there are two solutions, each at a distance of "+F(s.right)+" from "+M("x="+s.c)+"."),
+      P("Find the "+M("x")+"-coordinate of the point where the rail itself, without the extension, meets the arch.",3,ans.int(v),"The smaller solution is not between the ends of the rail. The larger solution is the right end of the rail.")
     ]};}});
   register({...core,unknown:"lift-to-an-edge-contact",levels:[4],title:"Raised gate: recover the lift from one contact",
-    build({rng:r}){const s=setup(r),x=s.c+s.left;return {graph:chart(s,0),params:s,stem:intro+orient+model(s)+" The left marked endpoint is allowed and must touch the arch.",parts:[
-      P("Find the necessary lift.",3,ans.int(s.hMin),...explain(s),"Evaluate the height difference at the left endpoint."),
-      P("Find the other track coordinate where the rail touches the arch at that lift.",3,ans.int(x),"The two contacts are symmetric about "+M("x="+s.c)+". The right contact remains between the marked ends.")
+    build({rng:r}){const s=setup(r),x=s.c+s.left;return {graph:chart(s,0),params:s,stem:intro+model(s)+" The left end of the raised rail is on the arch.",parts:[
+      P("Find the value of "+M("h")+".",3,ans.int(s.hMin),...explain(s),"Use the value at the left end."),
+      P("Find the "+M("x")+"-coordinate of the other point where the raised rail meets the arch.",3,ans.int(x),"The two points are symmetric about "+M("x="+s.c)+". The second point is also between the ends of the rail.")
     ]};}});
   register({...core,unknown:"classify-two-distinct-contacts",levels:[5],title:"Raised gate: classify all lifts giving two contacts",
-    build({rng:r}){const s=setup(r);return {graph:chart(s,0),params:s,stem:intro+orient+model(s)+(s.leftOpen?" A guard covers the left endpoint, so a contact right at that endpoint does not count. The right endpoint still counts.":" Contacts exactly at the marked ends count."),
+    build({rng:r}){const s=setup(r);return {graph:chart(s,0),params:s,stem:intro+model(s)+(s.leftOpen?" A cover on the left end of the rail stops this end from touching the arch, so a point of contact at the left end is not counted. A point of contact at the right end is counted.":" Points of contact at the ends of the rail are counted."),
       parts:[
-        P("Find the lift at which the two mathematical solutions merge.",3,ans.int(s.K),...explain(s),"There is just one tangency at the maximum."),
-        P("Find the lift at which the left mathematical solution reaches the marked left endpoint.",3,ans.int(s.hMin),"Substitute the left endpoint into "+gap(s)+"."),
-        P("Which range of lifts gives two distinct valid contacts?",3,options(r,s.hMin,s.K,s.leftOpen),...explain(s),
-          "The lower boundary is "+(s.leftOpen?"excluded because the guard covers that endpoint.":"included because the contact at that endpoint counts.")+" The maximum is excluded because the two solutions coincide.")
+        P("The raised rail is extended to a full straight line. Find the value of "+M("h")+" for which this line meets the arch at exactly one point.",3,ans.int(s.K),...explain(s),"There is only one solution at the maximum, where the line is a tangent to the arch."),
+        P("Find the value of "+M("h")+" for which this line meets the arch at the left end of the rail.",3,ans.int(s.hMin),"Substitute the "+M("x")+"-coordinate of the left end into "+gap(s)+"."),
+        P("For which values of "+M("h")+" are two different points of contact counted on the rail?",3,options(r,s.hMin,s.K,s.leftOpen),...explain(s),
+          "The lower boundary is "+(s.leftOpen?"not included because of the cover on the left end.":"included because a point of contact at the left end is counted.")+" The maximum is not included because there is then only one point of contact.")
       ]};}});
   // Strict 2.10 extension: count distinct crossings, then bound a span.
   register({...core,syllabus:["2.10"],skills:["SL2.10.number-of-solutions","SL2.10.solve-analytic"],
@@ -78,14 +78,14 @@
       xs.forEach((x,i)=>shapes.push({type:"point",at:[x,ys[i]],label:"("+x+", "+ys[i]+")",dir:i===0?[0,-1]:i===2?[0,-1]:[0,1]}));
       const alt="From left to right, the solid straight segments join "+xs.map((x,i)=>"("+x+", "+ys[i]+")").join(", ")+". The dashed rail is shown at height "+example+".";
       return {params:{xs,ys,k,p,q,a,b,c,d,example,n,den},graph:{shapes,alt},
-        stem:"The solid line shows the edge of a four-panel screen. The dashed rail can slide up and down but stays horizontal and spans the whole screen. A contact is a point where the rail meets the edge. A vertex shared by two panels counts as one point. All chosen rail heights must be whole numbers.",
+        stem:"The solid line in the diagram is made of four straight line segments. It shows the top edge of a screen. The dashed line is a rail, which stays horizontal and goes across the whole screen. The height of the rail can be changed, but it must be an integer. A point of contact is a point where the rail meets the edge of the screen.",
         parts:[
-          P("What is the smallest height giving four distinct contacts?",2,ans.int(k+1),"Four separate crossings occur above the inner low point and below the lower of the two peaks. At the inner low point the middle two crossings coincide."),
-          P("At the drawn height "+F(example)+", find the horizontal coordinate of the first contact from the left.",2,ans.frac(a*example,k+p),"The left panel rises "+F(k+p)+" units over "+F(a)+" horizontal units. Use this same ratio to reach the given height."),
-          P("At the same height, find the horizontal coordinate of the last contact.",2,ans.frac(j*(q+3)+d*(k+q-example),q+3),"The right panel falls "+F(q+3)+" units over "+F(d)+" horizontal units. Start from the second peak and find how far right the panel reaches the given height."),
-          P("What is the greatest height giving four distinct contacts when the first and last contacts must be at least "+M(fmt.frac(n,den))+" units apart?",3,ans.int(target),
-            "As the rail rises, the first contact moves right and the last moves left. Their separation decreases.",
-            "Set the difference of the outer crossing coordinates equal to the required separation, then check the whole-number height is strictly between the inner low point and the lower peak.")
+          P("Find the smallest height of the rail for which there are four different points of contact.",2,ans.int(k+1),"There are four points of contact when the rail is above the lowest point between the two peaks and below the lower peak. At the height of that lowest point, two of the four points become one."),
+          P("The rail is at the height "+F(example)+", as shown in the diagram. Find the "+M("x")+"-coordinate of the first point of contact from the left.",2,ans.frac(a*example,k+p),"The first line segment rises "+F(k+p)+" units over "+F(a)+" horizontal units. Use this same ratio to reach the given height."),
+          P("At the same height, find the "+M("x")+"-coordinate of the last point of contact.",2,ans.frac(j*(q+3)+d*(k+q-example),q+3),"The last line segment falls "+F(q+3)+" units over "+F(d)+" horizontal units. Start from the second peak and find how far to the right the segment reaches the given height."),
+          P("There must be four different points of contact, and the first and last points must be at least "+M(fmt.frac(n,den))+" units apart. Find the greatest possible height of the rail.",3,ans.int(target),
+            "As the rail rises, the first point of contact moves right and the last moves left. The distance between them decreases.",
+            "Set the difference between the "+M("x")+"-coordinates of these two points equal to the required distance. Then check that the height is between the lowest point in the middle and the lower peak.")
         ]};
     }
   });

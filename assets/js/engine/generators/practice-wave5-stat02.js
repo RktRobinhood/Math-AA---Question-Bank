@@ -22,18 +22,18 @@
       const prior=i=>likelihoods[i][1]/(likelihoods[i][0]+likelihoods[i][1]);
       let final;
       if(mode==="same-policy"){
-        final=P("Can one initial probability make the two boxes equally likely after either report, regardless of which report is sent?",3,
-          pick(rng,"no",[O("no","No. The two reports require different initial probabilities."),O("even","Yes. Start with equal chances for the two boxes."),O("same","Yes. Use the same initial probability found in part (d).")]),
-          T`Balancing the two branches gives initial probabilities ${N(prior(0))} and ${N(prior(1))} for the two reports. The probabilities differ, so no choice works for both.`);
+        final=P("Is there one probability of choosing box A for which the two boxes are equally likely after either of the two reports?",3,
+          pick(rng,"no",[O("no","No. The two reports need different probabilities of choosing box A."),O("even","Yes. The probability of choosing box A is $0.5$."),O("same","Yes. It is the probability found in part (d).")]),
+          T`The two boxes are equally likely when the probability of choosing box A is ${N(prior(0))} for the first report and ${N(prior(1))} for the second. These are different, so no value works for both reports.`);
       }else if(mode==="switch-report"){
         const post=posterior(prior(rule),likelihoods[1-rule]);
-        final=P(T`Use your unrounded probability from part (d). Now the tester reports “${phrase[1-rule]}” instead. Find the probability that box A was chosen.`,3,ans.sf(post,3),
+        final=P(T`The probability of choosing box A is the value found in part (d). The report says “${phrase[1-rule]}” instead. Find the probability that box A was chosen.`,3,ans.sf(post,3),
           T`Keep the same initial box-selection probabilities, but use the likelihoods for the other report. Divide the weighted probability for box A by the total for both boxes to get ${N(post)}.`);
       }else{
-        final=P(T`Find the initial probability of choosing box A that would instead make the boxes equally likely after the report “${phrase[1-rule]}”.`,3,ans.sf(prior(1-rule),3),
+        final=P(T`Find the probability of choosing box A for which boxes A and B are equally likely after the report “${phrase[1-rule]}”.`,3,ans.sf(prior(1-rule),3),
           T`Use the likelihoods for the other report. Set the two weighted probabilities equal and solve for the initial probability, giving ${N(prior(1-rule))}.`);
       }
-      return {params:{n,a,b,q,rule,mode},stem:T`A tester chooses one box, A or B, and presses each of ${F(n)} switches from that box once. Each switch can click twice on one press. The probabilities of a double click are $${a}$ in box A and $${b}$ in box B. Once the box is chosen, the switches click independently. At first the probability of choosing box A is $${q}$. The tester sends only the stated report. Give numerical probabilities to three significant figures.`,
+      return {params:{n,a,b,q,rule,mode},stem:T`A tester chooses one box, A or B, and presses each of ${F(n)} switches from that box once. Each switch can click twice on one press. The probabilities of a double click are $${a}$ in box A and $${b}$ in box B. Once the box is chosen, the switches click independently. The probability of choosing box A is $${q}$. The tester then writes a report about the double clicks, without saying which box was chosen. Give all probabilities to three significant figures.`,
         parts:[
           P("Given that box A was chosen, find the probability that exactly one switch clicked twice.",2,ans.sf(likelihoods[0][0],3),
             T`Use the binomial probability of one success in ${F(n)} trials at probability $${a}$. It is ${N(likelihoods[0][0])}.`),
@@ -41,7 +41,7 @@
             T`The likelihoods of the report given each box are ${N(likelihoods[0][0])} and ${N(likelihoods[0][1])}. Multiply by the initial box probabilities. Divide the weighted result for box A by the sum of the two weighted results to get ${N(posts[0])}.`),
           P("Instead, the report says “at least one switch clicked twice”. Find the probability that box A was chosen.",3,ans.sf(posts[1],3),
             T`For each box, subtract its binomial probability of zero double clicks from one. The resulting likelihoods are ${N(likelihoods[1][0])} and ${N(likelihoods[1][1])}. Combine them with the same initial box probabilities to get ${N(posts[1])}.`),
-          P(T`The tester can change the initial probability of choosing box A. Find the value that makes boxes A and B equally likely after the report “${phrase[rule]}”.`,3,ans.sf(prior(rule),3),
+          P(T`The probability of choosing box A is now changed. Find its new value if boxes A and B are equally likely after the report “${phrase[rule]}”.`,3,ans.sf(prior(rule),3),
             T`Write the initial probability as $r$. Multiply each report likelihood by its box-selection probability, $r$ or $1-r$. Equate the two products and solve for $r$. This gives ${N(prior(rule))}.`),
           final
         ]};

@@ -11,7 +11,7 @@
   const skills=["AI-SL1.7.find-payment","AI-SL1.7.outstanding-balance","AI-SL1.7.compare-interpret"];
   register({type:"t1-cw5-early-payoff-fee",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["1.7"],skills,unknown:"find-strict-early-settlement-fee-cap",representation:"words",format:"value",
-    levels:[5],calculator:true,title:"What early repayment fee is still worth paying?",
+    levels:[5],calculator:true,title:"Compare the costs of repaying a loan early",
     build({rng}){
       const mode=rng.pick(["later-binds","maturity-binds","exact-tie"]),q=rng.pick(mode==="exact-tie"?[60,75,80,100,120]:[100,120,150,200]);
       const r=1/q, term=mode==="exact-tie"?3:rng.pick([18,24,30]),
@@ -27,21 +27,21 @@
       const delayed=delayBase+laterFee, threshold=Math.min(delayed,finish)-B(now);
       const maxFee=mode==="exact-tie"?threshold-1:Math.ceil(threshold-1e-8)-1;
       const binding=mode==="exact-tie"?"both":mode==="later-binds"?"delay":"finish";
-      const comparisons="From today, delayed settlement costs €"+euro(delayed)+" and keeping the loan costs €"+euro(finish)+". Compare their unrounded totals.";
-      return {params:{q,term,now,later,principal,laterFee,mode},stem:"A group borrows €"+euro(principal)+" at "+F(1200/q)+" percent nominal interest per year, compounded monthly. It repays the loan with "+F(term)+" equal end-of-month payments, leaving no balance. Today, payment "+F(now)+" has just been made. The group can repay the remaining balance today plus a fee, make regular payments through payment "+F(later)+" and clear the remaining balance just after that payment for an extra fee of €"+euro(laterFee)+", or keep the loan to the end. Compare only euros paid from today onwards, without discounting. Use unrounded values in calculations and give currency answers to the nearest cent.",
+      const comparisons="From today, option B costs €"+euro(delayed)+" and option C costs €"+euro(finish)+". Compare the unrounded values.";
+      return {params:{q,term,now,later,principal,laterFee,mode},stem:"A group borrows €"+euro(principal)+" at "+F(1200/q).slice(0,-1)+"\\%$ nominal annual interest, compounded monthly. The loan is repaid in "+F(term)+" equal payments, one at the end of each month. Payment "+F(now)+" has just been made. The group now has three options. Option A: pay the remaining balance now, together with a fee. Option B: continue the monthly payments up to and including payment "+F(later)+", then immediately pay the remaining balance and a fee of €"+euro(laterFee)+". Option C: continue the monthly payments until the loan is repaid. The cost of an option is the total amount paid from now on. Give answers in euros correct to two decimal places.",
         parts:[
-          P("Find the regular monthly payment in euros.",2,answer(pay),
-            "Use the loan solver with present value €"+euro(principal)+", "+F(term)+" payments, monthly payments and compounding, end-of-period timing, and zero future value. Take the positive payment amount, €"+euro(pay)+"."),
-          P("Find the balance in euros immediately after today's payment.",2,answer(B(now)),
+          P("Find the monthly payment, in euros.",2,answer(pay),
+            "Use the finance solver on the calculator with present value €"+euro(principal)+", "+F(term)+" payments in total, "+F(12)+" payments and "+F(12)+" compounding periods per year, payments at the end of each period, and future value zero. The monthly payment is €"+euro(pay)+"."),
+          P("Find the remaining balance, in euros, immediately after payment "+F(now)+".",2,answer(B(now)),
             "The balance is the present value of the remaining "+F(term-now)+" payments. Keep the unrounded payment in the calculation. The balance is €"+euro(B(now))+"."),
-          P("Find the total future cost in euros if the group chooses delayed settlement.",3,answer(delayed),
-            "Add the next "+F(later-now)+" payments, the balance just after payment "+F(later)+" (€"+euro(B(later))+"), and the delayed fee."),
-          P("Which alternative sets the tighter limit on an immediate fee?",2,pick(rng,binding,[
-            O("delay","Delayed settlement"),O("finish","Keeping the loan until the end"),O("both","Neither is tighter; their future costs are exactly equal.")
-          ]),comparisons,"An immediate payment must beat the cheaper of these two alternatives."),
-          P("Find the greatest immediate fee, in euros and in whole cents, for which repaying today is strictly cheaper than both alternatives.",3,answer(maxFee),
-            "Subtract today's balance from the smaller future cost. The fee must be strictly below that difference. Check whole cents without rounding the difference first.",
-            "The last qualifying fee is €"+euro(maxFee)+". The next cent, €"+euro(maxFee+1)+", is not strictly cheaper.")
+          P("Find the cost of option B, in euros.",3,answer(delayed),
+            "Add the next "+F(later-now)+" payments, the balance just after payment "+F(later)+" (€"+euro(B(later))+"), and the fee."),
+          P("Which of options B and C has the lower cost?",2,pick(rng,binding,[
+            O("delay","Option B"),O("finish","Option C"),O("both","Neither, because their costs are exactly equal.")
+          ]),comparisons),
+          P("Find the greatest fee for option A, in euros and cents, for which option A costs less than both of the other options.",3,answer(maxFee),
+            "Subtract the remaining balance now from the lower cost of options B and C. The fee must be less than this difference. Do not round the difference before comparing.",
+            "The greatest fee is €"+euro(maxFee)+". With a fee of €"+euro(maxFee+1)+", option A does not cost less than both of the other options.")
         ]};
     }
   });

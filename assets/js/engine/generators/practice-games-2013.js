@@ -29,9 +29,8 @@
       const perpEq="y"+fmt.signed(-py)+"="+perpGrad+"(x"+fmt.signed(-px)+")";
       const footText="The gradients multiply to "+M("-1")+", so the perpendicular through P is "+M(perpEq)+".";
       const coordText="Solve simultaneously with "+M("y="+roadEq)+" to obtain "+point(fx,fy)+".";
-      let stem="A route planner puts a marker P at "+point(px,py)+". Each axis uses the same distance units. The straight road has equation "+M("y="+roadEq)+".";
+      let stem="A route planner puts a marker P at "+point(px,py)+". One unit on each axis represents the same distance. A straight road has equation "+M("y="+roadEq)+".";
       stem+=level===3?" The road continues in both directions.":" Only the segment from A"+point(...a)+" to B"+point(...b)+" is open, including its endpoints.";
-      stem+=" Give the distance exactly or to three significant figures.";
       const points=[{x:px,y:py,label:"P"},...(level===5?[{x:a[0],y:a[1],label:"A"},{x:b[0],y:b[1],label:"B"}]:[])];
       const xx=points.map(p=>p.x),yy=points.map(p=>p.y);
       if(level===3){xx.push(fx);yy.push(fy);}
@@ -40,7 +39,7 @@
       const graph={x:range(xx),y:range(yy),xStep:span>14?4:2,yStep:span>14?4:2,xLabel:"x",yLabel:"y",points,
         functions:[{fn:{type:"poly",coeffs:[fy-dy*fx/dx,dy/dx]},domain:level===5?[a[0],b[0]]:undefined}],
         alt:level===3?"A grid map shows the marker P and the straight road.":"A grid map shows the marker P and the available road from A to B."};
-      const len=P("Find the shortest distance from P to the "+(level===3?"road.":"road segment."),2,
+      const len=P("Find the shortest distance from P to the "+(level===3?"road.":"open segment of the road.")+" Give an exact answer or an answer correct to three significant figures.",2,
         ans.exact(Math.sqrt(dist),fmt.surd(dist)),
         "Apply the distance formula to P and "+point(nx,ny)+": "+M("\\sqrt{("+nx+"-("+px+"))^2+("+ny+"-("+py+"))^2}="+fmt.surd(dist))+".");
       let parts;
@@ -52,16 +51,16 @@
       ];
       else {
         const winner=t===left?"A":t===right?"B":"interior";
-        const why=caseId===2?"The perpendicular foot is strictly inside the road segment.":
-          caseId>=3?"The perpendicular foot lies exactly at endpoint "+winner+".":
-            "The perpendicular foot lies outside the segment. Moving along the line away from the foot increases the distance to P by Pythagoras, so choose the endpoint nearer to the foot.";
+        const why=caseId===2?"The foot of the perpendicular is between A and B.":
+          caseId>=3?"The foot of the perpendicular is exactly at endpoint "+winner+".":
+            "The foot of the perpendicular lies outside the segment. Moving along the line away from the foot increases the distance to P by Pythagoras, so choose the endpoint nearer to the foot.";
         parts=[
-          P("On the full line, what is the "+M("x")+"-coordinate of the perpendicular foot from P?",3,ans.int(fx),footText,coordText),
-          P("Which part of the road segment contains its closest point to P?",2,
+          P("The segment AB is extended to a full straight line. Find the "+M("x")+"-coordinate of the foot of the perpendicular from P to this line.",3,ans.int(fx),footText,coordText),
+          P("Where on the open segment is the point closest to P?",2,
             ans.choice(rng,options.find(o=>o.value===winner),options.filter(o=>o.value!==winner)),why),
-          P("Find the "+M("x")+"-coordinate of that closest point.",1,ans.int(nx),
-            "Use the "+M("x")+"-coordinate of "+(winner==="interior"?"the perpendicular foot.":"endpoint "+winner+".")),
-          P("Find the "+M("y")+"-coordinate of that closest point.",1,ans.int(ny),
+          P("Find the "+M("x")+"-coordinate of this closest point.",1,ans.int(nx),
+            "Use the "+M("x")+"-coordinate of "+(winner==="interior"?"the foot of the perpendicular.":"endpoint "+winner+".")),
+          P("Find the "+M("y")+"-coordinate of this closest point.",1,ans.int(ny),
             "Substitute "+M("x="+nx)+" into the road equation. This gives "+M("y="+ny)+"."),
           len
         ];

@@ -10,7 +10,7 @@
       "topic": 2,
       "source": "extension",
       "kind": "skill",
-      "name": "Raised gate: contact on a finite rail",
+      "name": "Intersections of a curve and a line segment, raised gate",
       "syllabus": [
         "2.10",
         "2.6"

@@ -5,7 +5,7 @@
     {
       "id": "w6-statistics-validation-across-operating-ranges",
       "topic": 4,
-      "name": "Choose a measurement design using repeatability and criterion agreement",
+      "name": "Choosing a reliable and valid method of measurement",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -38,7 +38,7 @@
     {
       "id": "w6-statistics-sample-size-before-merging",
       "topic": 4,
-      "name": "Plan the smallest goodness-of-fit sample before choosing adjacent merges",
+      "name": "Sample size needed for a chi-squared goodness of fit test",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -71,7 +71,7 @@
     {
       "id": "w6-statistics-normal-paired-difference",
       "topic": 4,
-      "name": "Combine distinct independent normal measurements into a difference",
+      "name": "Difference of two independent normal variables",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -100,7 +100,7 @@
     {
       "id": "w6-statistics-confidence-label-recovery",
       "topic": 4,
-      "name": "Recover confidence levels from two intervals from the same sample",
+      "name": "Comparing two confidence intervals from one sample",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -129,7 +129,7 @@
     {
       "id": "w6-statistics-poisson-zero-one-ratio",
       "topic": 4,
-      "name": "Recover a Poisson rate from adjacent masses, then change the exposure",
+      "name": "Poisson mean from a ratio of probabilities",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

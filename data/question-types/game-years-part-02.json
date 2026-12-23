@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t3-games-2007-navigation",
-      "name": "Waypoint Navigation (Halo 3 inspired)",
+      "name": "Bearings and distances between waypoints (Halo 3 inspired)",
       "topic": 3,
       "kind": "skill",
       "home": "aa-sl",
@@ -36,7 +36,7 @@
     },
     {
       "id": "t3-games-2008-arc-routes",
-      "name": "Corner Time Trial (Mario Kart Wii inspired)",
+      "name": "Arc lengths and angles of circular tracks (Mario Kart Wii inspired)",
       "topic": 3,
       "kind": "skill",
       "home": "ai-sl",
@@ -68,7 +68,7 @@
     },
     {
       "id": "t1-games-2009-deck-composition",
-      "name": "Coin-Card Upgrade (Dominion inspired)",
+      "name": "Counting hands and probabilities with combinations (Dominion inspired)",
       "topic": 1,
       "kind": "skill",
       "home": "aa-hl",
@@ -109,7 +109,7 @@
     },
     {
       "id": "t2-games-2010-quadratic-clearance",
-      "name": "Cartoon Path Clearance (Angry Birds inspired)",
+      "name": "Heights and distances on a quadratic path (Angry Birds inspired)",
       "topic": 2,
       "kind": "skill",
       "home": "aa-sl",

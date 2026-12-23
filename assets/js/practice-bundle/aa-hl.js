@@ -56,12 +56,12 @@ QB_PRACTICE_PARTS.push([3, function () { // aa-hl-parallel-midplane.js
           `Substituting the given $y$ and $z$ gives $x=${x}$.`),
         P("Find the perpendicular distance from $P$ to the plane halfway between the original planes.",2,ans.frac(delta,3,{misconceptions:[{value:delta,text:"This is the distance from P to Q along a line parallel to the x-axis, not the perpendicular distance."}]}),
           `At $P$, the left-hand side is $${middle+dx}$. Take its absolute difference from $${middle}$ and divide by the normal length to obtain $${fmt.frac(delta,3)}$.`),
-        P("Why is the distance from $P$ to $Q$ larger than the perpendicular distance?",1,ans.choice(rng,
-          O("normal","The segment from P to Q is not parallel to the normal of the middle plane."),
+        P("Why is the distance from $P$ to $Q$ greater than the distance found in part (c)?",1,ans.choice(rng,
+          O("normal","The line segment from P to Q is not parallel to the normal of the middle plane."),
           [O("same","The distances are equal because P and Q have the same y- and z-coordinates.","Keeping two coordinates fixed gives motion along the x-axis, not the plane's normal."),
            O("zero","Every point between the planes is already on the middle plane.","Only points where the left-hand side equals the middle constant lie on the middle plane."),
            O("different","The middle plane has a different normal from the two original planes.","The three plane equations have the same coefficients on their left-hand sides.")]),
-          "The shortest route to a plane is along its normal. The direction from P to Q only changes the x-coordinate.")
+          "The shortest distance from a point to a plane is along the normal. From P to Q, only the x-coordinate changes.")
       ]};
     }
   });
@@ -88,12 +88,12 @@ QB_PRACTICE_PARTS.push([4, function () { // aa-hl-screened-density.js
       const den=2*(firstHalf?w:v), num=firstHalf?den*cut+kept:den*split+kept-2*early;
       const pdf=`f(x)=\\begin{cases}${K(w)},&0\\le x<${split},\\\\${K(v)},&${split}\\le x\\le ${end},\\\\0,&\\text{otherwise.}\\end{cases}`;
       const a=fmt.frac(kept,all), b=fmt.frac(late,kept), med=fmt.frac(num,den);
-      return {params:{cut,split,end,w,v},stem:`The waiting time $X$ in minutes at a help desk has probability density $${pdf}$. A report includes only waits of at least $${cut}$ minutes. Give exact answers.`,parts:[
+      return {params:{cut,split,end,w,v},stem:`The waiting time $X$ in minutes at a help desk has probability density function $${pdf}$ A report includes only waits of at least $${cut}$ minutes. Give exact answers.`,parts:[
         P("Find the value of $k$.",2,ans.frac(1,all),
           `The full area is $${K(w)}\\times${split}+${K(v)}\\times${right}=${all}k$. Set it equal to $1$, so $k=${fmt.frac(1,all)}$.`),
         P("Find the probability that a wait is included in the report.",1,ans.frac(kept,all),
           `The two included ranges give area $${K(w)}\\times${left}+${K(v)}\\times${right}=${kept}k=${a}$.`),
-        P(`Among the waits included in the report, what proportion last at least $${split}$ minutes?`,2,ans.frac(late,kept,{misconceptions:[{value:late/all,text:"This uses all waits as the denominator, not only those in the report."}]}),
+        P(`Among the waits included in the report, find the proportion that last at least $${split}$ minutes.`,2,ans.frac(late,kept,{misconceptions:[{value:late/all,text:"This uses all waits as the denominator, not only those in the report."}]}),
           `The late waits have area $${late}k$. Divide by the area of all included waits, $${kept}k$, to obtain $${b}$.`),
         P("Find the median waiting time in the report, in minutes.",2,ans.frac(num,den),
           `The median splits the included area in half, at area $\\dfrac{${kept}k}{2}$ counted from $${cut}$, not from $0$.`,
@@ -162,7 +162,7 @@ QB_PRACTICE_PARTS.push([5, function () { // aa-hl-topic12.js
       const endReason=endCase==="either"?`The two friends can take opposite ends in $2$ ways.`:
         endCase==="fixed"?`Both end positions are fixed.`:`With ${A} at the left end, ${B} has $${n-2}$ interior places to choose from.`;
       return { params: { n, orderedBlock, endCase },
-        stem: `$${n}$ friends, including ${A} and ${B}, stand in a row for a photograph. Treat each part as a separate question about the original group.`,
+        stem: `$${n}$ friends, including ${A} and ${B}, stand in a row for a photograph. The conditions given in one part do not apply to the other parts.`,
         parts: [
           P("Find the number of different orders in which they can stand.", 1, ans.int(all), [`$${n}! = ${num(all)}$`]),
           P(`Find the number of orders in which ${A} and ${B} stand next to each other${orderedBlock?", with "+A+" immediately to the left of "+B:""}.`, 2, ans.int(selectedBlock), [
@@ -521,7 +521,7 @@ QB_PRACTICE_PARTS.push([5, function () { // aa-hl-topic12.js
       const step = rat.Q(2, n), sn = sinDeg(360 / n), sinT = surdQ(1, sn), area = surdQ(n * R * R, [sn[0], 2 * sn[1], sn[2]]);
       const base = rat.Q(al, n), shape = { 3: "an equilateral triangle", 4: "a square", 6: "a regular hexagon" }[n];
       return { params: { n, W, al: rat.num(al) }, stem: `Consider the equation $z^{${n}} = ${wT}$, where $z \\in \\mathbb{C}$.`, parts: [
-        P("All the roots have the same modulus. Find it.", 1, ans.int(R), [`$|z|^{${n}} = ${W}$, so $|z| = ${R}$.`]),
+        P("All the roots have the same modulus. Find this modulus.", 1, ans.int(R), [`$|z|^{${n}} = ${W}$, so $|z| = ${R}$.`]),
         P("Each root is written as $r\\left(\\cos\\theta + \\mathrm{i}\\sin\\theta\\right)$ with $-\\pi < \\theta \\le \\pi$. Find the smallest positive value of $\\theta$.", 2, ansArg(best), [
           `$${wT} = ${cisT(W, al)}$`,
           `By De Moivre's theorem the arguments of the roots are $${base.n === 0 ? "" : piT(base) + " + "}\\dfrac{${step.n === 1 ? "" : step.n}k\\pi}{${step.d}}$, for integer values of $k$.`,
@@ -1082,10 +1082,10 @@ QB_PRACTICE_PARTS.push([5, function () { // aa-hl-topic12.js
       return { params: { fc, mm, n, rg, rel },
         stem: `Let $f(x) = ${poly(fc)}$ and $g(x) = ${lin(mm, n)}$. The graphs of $f$ and $g$ intersect at three points. One of these points has $x$-coordinate $${rg}$.`,
         parts: [
-          P("Find the $x$-coordinates of the other two points of intersection. Give the smaller one.", 3, ans.int(o1), [
+          P("Find the smaller of the $x$-coordinates of the other two points of intersection.", 3, ans.int(o1), [
             `$f(x) = g(x)$ gives $${poly(hc)} = 0$.`, `$x = ${rg}$ is a root, so $${factor(rg)}$ is a factor: $${poly(hc)} = ${factor(rg)}(${poly(pmul([1, -o1], [1, -o2]))})$`,
             `$${poly(pmul([1, -o1], [1, -o2]))} = ${factor(o1)}${factor(o2)}$, so the other $x$-coordinates are $${o1}$ and $${o2}$. The smaller is $${o1}$.`]),
-          P("Give the larger one.", 1, ans.int(o2), [`The larger of the two is $${o2}$.`]),
+          P("Write down the larger of these two $x$-coordinates.", 1, ans.int(o2), [`The larger of the two is $${o2}$.`]),
           P(`Solve the inequality $f(x) ${RELS[rel]} g(x)$.`, 2, ans.choice(rng, ivOpt(right, strict), [
             ivOpt(wantPos ? negS : posS, strict, "These are the values for which the inequality is the other way round."), ivOpt([[r1, r3]], strict, "The sign of $f(x) - g(x)$ changes at each of the three intersections."),
             ivOpt([[-INF, r1], [r3, INF]], strict, "The sign of $f(x) - g(x)$ changes at each of the three intersections."), ivOpt(wantPos ? [[r3, INF]] : [[-INF, r1]], strict, "There is a second interval.")]), [
@@ -1743,30 +1743,30 @@ QB_PRACTICE_PARTS.push([6, function () { // aa-hl-topic34.js
       const right={text:`$${difference(2*q)}$`,value:"remaining"};
       const wrong=[
         {text:"$0$",value:"zero",why:"The sine term stays the same, but the cosine term changes sign under the reflection."},
-        {text:`$${difference(-2*q)}$`,value:"reversed",why:"Keep the displayed order of subtraction: subtract the value at the reflected input from the value at the original input."},
+        {text:`$${difference(-2*q)}$`,value:"reversed",why:"Keep the displayed order of subtraction: subtract $f(\\pi-x)$ from $f(x)$."},
         {text:`$\\dfrac{${2*p}}{${d}+\\sin x}$`,value:"sine",why:"This is the term that stays the same and cancels in the subtraction."},
       ];
       return {
         params:{p,d,q,angle},
-        stem:`Let $f(x)=${ex}$ for $0<x<\\pi$ wherever this expression is defined. Compare the heights of the graph at $x$ and its reflection $\\pi-x$.`,
+        stem:`Let $f(x)=${ex}$ for all values of $x$ in $0<x<\\pi$ for which this expression is defined.`,
         parts:[
-          P("When both values exist, which expression equals $f(x)-f(\\pi-x)$?",2,ans.choice(rng,right,wrong,4),[
+          P("Which expression is equal to $f(x)-f(\\pi-x)$?",2,ans.choice(rng,right,wrong,4),[
             "Use $\\sin(\\pi-x)=\\sin x$ and $\\cos(\\pi-x)=-\\cos x$.",
             `The two sine-based terms cancel. The reciprocal cosine terms have opposite signs, so the difference is $${difference(2*q)}$.`,
           ]),
-          P(`Find the exact difference in height $f(x)-f(\\pi-x)$ at $x=${t}$.`,2,ans.int(exact),[
+          P(`Find the exact value of $f(x)-f(\\pi-x)$ when $x=${t}$.`,2,ans.int(exact),[
             `Here $\\cos x=${cosAt}$, so $${difference(2*q)}=${exact}$.`,
-            exact>0 ? "The height at the original input is greater." : "The height at the reflected input is greater.",
+            exact>0 ? "So $f(x)>f(\\pi-x)$ for this value of $x$." : "So $f(x)<f(\\pi-x)$ for this value of $x$.",
           ]),
-          P("Can the two heights ever be equal for an admissible input?",2,ans.choice(rng,{
-            text:"No: the difference is never zero where it is defined, and the midpoint is outside the domain.", value:"no",
+          P("Is there a value of $x$ in the domain of $f$ for which $f(x)=f(\\pi-x)$?",2,ans.choice(rng,{
+            text:"No: the difference is never zero, and $x=\\dfrac{\\pi}{2}$ is not in the domain.", value:"no",
           },[
-            {text:"Yes: the reflection gives equal heights at its midpoint.",value:"midpoint",why:"The fixed point would be a candidate only if the function were defined there."},
-            {text:"Yes: every reflected input has the same height because sine is unchanged.",value:"sine",why:"The sine term is only one part of the function; cosine changes sign."},
-            {text:"Yes: the heights are equal whenever the cosine is negative.",value:"negative",why:"A non-zero denominator can change the sign of the difference, but cannot make it zero."},
+            {text:"Yes: the values are equal when $x=\\dfrac{\\pi}{2}$.",value:"midpoint",why:"The function is not defined at $x=\\dfrac{\\pi}{2}$."},
+            {text:"Yes: the values are always equal because $\\sin(\\pi-x)=\\sin x$.",value:"sine",why:"The sine term is only one part of the function; cosine changes sign."},
+            {text:"Yes: the values are equal whenever $\\cos x$ is negative.",value:"negative",why:"A non-zero denominator can change the sign of the difference, but cannot make it zero."},
           ],4),[
-            `The numerator in the difference is non-zero. At any admissible input a quotient with this numerator cannot equal zero.`,
-            "At the only fixed point $x=\\dfrac{\\pi}{2}$, $\\cos x=0$. The midpoint is outside the domain, so it does not supply an equal-height pair.",
+            `The numerator of $${difference(2*q)}$ is not zero, so the difference cannot be zero for any $x$ in the domain.`,
+            "The values $x$ and $\\pi-x$ are the same only when $x=\\dfrac{\\pi}{2}$, and this value is not in the domain because $\\cos\\dfrac{\\pi}{2}=0$.",
           ]),
         ],
       };
@@ -1785,38 +1785,38 @@ QB_PRACTICE_PARTS.push([6, function () { // aa-hl-topic34.js
       const F = expr([[a, `\\sin ${h ? `\\left(${shifted("x")}\\right)` : "x"}`],
         [b, `\\sin ${h ? `\\left(2\\left(${shifted("x")}\\right)\\right)` : "(2x)"}`], [k, ""]]);
       const proof = "$f(c+t)+f(c-t)=2f(c)$ for every real $t$.";
-      const fail = "For an opposite pair of inputs, the two heights do not sum to twice the centre height.";
+      const fail = "For some value of $t$, $f(c+t)+f(c-t)$ is not equal to $2f(c)$.";
       const wave = (s) => expr([[s * a, "\\sin t"], [b, "\\sin(2t)"]]);
       return {
         params: { h, k, a, b, third },
-        stem: `The graph of $f(x)=${F}$ is defined for all real $x$. A rotation through $180^\\circ$ about a centre of symmetry takes the graph onto itself. Find the centres whose $x$-coordinates lie in $${H}\\le x<${R}$.`,
+        stem: `The graph of $f(x)=${F}$ is defined for all real $x$. A point is a centre of symmetry of the graph if a rotation through $180^\\circ$ about the point maps the graph onto itself. The graph has two centres of symmetry with $${H}\\le x<${R}$.`,
         parts: [
-          P("Let $(c,f(c))$ be a candidate centre. Write a condition on $f$ that is necessary and sufficient for this point to be a centre.", 2, ans.self(proof), [
+          P("Write down a condition on $f$ that is necessary and sufficient for the point $(c,f(c))$ to be a centre of symmetry.", 2, ans.self(proof), [
             "After translating the origin to $(c,f(c))$, the graph is given by $g(t)=f(c+t)-f(c)$.",
             "The translated graph has rotational symmetry about the origin exactly when $g$ is odd: $g(-t)=-g(t)$ for every $t$.",
             `Rearrange this equation: ${proof}`,
           ]),
-          P("Find the smaller possible $x$-coordinate, and show how to limit the possible values of $c$.", 3, piAns(h * 30), [
+          P("Use your condition to find the smaller of the $x$-coordinates of the two centres of symmetry.", 3, piAns(h * 30), [
             `Write $z=${shifted("c")}$. Test the condition at $t=\\pi$. The first sine changes sign at $z\\pm\\pi$, but the second repeats at $2z\\pm2\\pi$.`,
-            `Subtracting twice the centre height gives $f(c+\\pi)+f(c-\\pi)-2f(c)=${coef(-4 * a, "\\sin z")}$.`,
+            `Subtracting $2f(c)$ gives $f(c+\\pi)+f(c-\\pi)-2f(c)=${coef(-4 * a, "\\sin z")}$.`,
             `Since $${a}\\ne0$, the result is zero only when $\\sin z=0$. On $0\\le z<2\\pi$, only $0$ and $\\pi$ are possible. The smaller $c$ is $${H}$.`,
           ]),
-          P("Find the larger possible $x$-coordinate.", 1, piAns((h + 6) * 30), [
+          P("Find the larger of the two $x$-coordinates.", 1, piAns((h + 6) * 30), [
             `At $z=\\pi$, the corresponding $x$-coordinate is $${L}$.`,
           ]),
-          P("Give the common height of the two centres, and verify that both satisfy your condition for every real $t$.", 2, ans.self(`Height $${k}$. Both translated functions are odd.`, { value: k }), [
-            `Both sine terms vanish at each candidate, so the common height is $${k}$.`,
-            `Subtract the centre height after translation. At the smaller candidate the result is $${wave(1)}$, and at the larger it is $${wave(-1)}$.`,
+          P("Find the $y$-coordinate of the two centres, and verify that both points satisfy your condition for every real $t$.", 2, ans.self(`The $y$-coordinate is $${k}$. Both translated functions are odd.`, { value: k }), [
+            `Both sine terms are zero at each point, so the $y$-coordinate of each point is $${k}$.`,
+            `Find $f(c+t)-f(c)$ for each point. For the smaller value of $c$ the result is $${wave(1)}$, and for the larger value it is $${wave(-1)}$.`,
             "Each expression is a sum of odd functions of $t$, so both points are centres for the whole graph.",
           ]),
-          P(`A student notices that the point with $x=${piFrac(third, 6)}$ has that same height and calls it another centre. Why does this argument fail?`, 2,
+          P(`A student notices that the point with $x=${piFrac(third, 6)}$ has the same $y$-coordinate and concludes that it is also a centre of symmetry. Why is this conclusion wrong?`, 2,
             ans.choice(rng, { text: fail, value: "odd-test" }, [
-              { text: "The point is actually outside the specified interval.", value: "domain" },
-              { text: "The point does not have the same height as the two centres.", value: "height" },
-              { text: "It is a centre: equal heights alone are sufficient.", value: "level-line", why: "Having the same height only places the point on a horizontal line. Rotational symmetry compares pairs of graph points about the candidate." },
+              { text: "The point is outside the given interval.", value: "domain" },
+              { text: "The point does not have the same $y$-coordinate as the two centres.", value: "height" },
+              { text: "The conclusion is correct: equal $y$-coordinates are sufficient.", value: "level-line", why: "Equal $y$-coordinates show only that the points are on the same horizontal line. Rotational symmetry compares pairs of points on the graph on either side of the centre." },
             ], 4), [
               `At this point $z=${piFrac(third - h, 6)}$. The two sine terms cancel in $f(c)$, but $\\sin z=\\dfrac{\\sqrt{3}}{2}$.`,
-              `For $t=\\pi$, $f(c+\\pi)+f(c-\\pi)-2f(c)=${surd(3, -2 * a)}\\ne0$. One failed pair is enough to rule it out.`,
+              `For $t=\\pi$, $f(c+\\pi)+f(c-\\pi)-2f(c)=${surd(3, -2 * a)}\\ne0$. One value of $t$ for which the condition fails is enough.`,
             ]),
         ],
       };
@@ -2074,7 +2074,7 @@ QB_PRACTICE_PARTS.push([6, function () { // aa-hl-topic34.js
       do { d = rvec(rng, -5, 5); e = rvec(rng, -5, 5); if (dot(d, e) > 0 && rng.bool(0.6)) e = vmul(-1, e); th = (Math.acos(Math.abs(dot(d, e)) / (norm(d) * norm(e))) * 180) / Math.PI; } while (zeros(d) + zeros(e) > 1 || isZeroV(d) || isZeroV(e) || !(th > 10 && th < 85) || Math.abs(th - Math.round(th)) < 0.02);
       const a = rvec(rng, -6, 6), b = rvec(rng, -6, 6), dd = dot(d, e);
       return { params: { d, e }, stem: `The line $L_{1}$ has equation $${lineT(a, d)}$ and the line $L_{2}$ has equation $${lineT(b, e, "\\mu")}$.`, parts: [
-        P("Find the scalar product of the direction vectors as written in the two equations.", 1, ans.int(dd), [`$${col(d)} \\cdot ${col(e)} = ${dotW(d, e)} = ${dd}$`]),
+        P("Find the scalar product of the direction vectors in the two equations.", 1, ans.int(dd), [`$${col(d)} \\cdot ${col(e)} = ${dotW(d, e)} = ${dd}$`]),
         P("Find the acute angle between $L_{1}$ and $L_{2}$, in degrees.", 3, ans.sf(th, 3, { unit: "$^\\circ$", misconceptions: dd < 0 ? [{ value: 180 - th, text: "This is the obtuse angle between the direction vectors. The acute angle between the lines is asked for." }] : [] }), [
           `$\\cos\\theta = \\dfrac{|${dd}|}{\\sqrt{${n2(d)}}\\sqrt{${n2(e)}}}$, using the absolute value of the scalar product to get the acute angle`,
           "Reversing either direction vector changes the sign of the scalar product, but it does not change the acute angle between the lines.",
@@ -2408,7 +2408,7 @@ QB_PRACTICE_PARTS.push([6, function () { // aa-hl-topic34.js
     build({ sit }) {
       const { d, n, phi } = sit, dn = dot(d, n);
       return { params: { d, n }, stem: lpStem(sit), parts: [
-        P("Find the scalar product of the direction vector of $L$ and the normal vector of $\\Pi$ that is read from its equation.", 1, ans.int(dn), [`$${col(d)} \\cdot ${col(n)} = ${dotW(d, n)} = ${dn}$`]),
+        P("Find the scalar product of the direction vector of $L$ and the normal vector of $\\Pi$ given by its equation.", 1, ans.int(dn), [`$${col(d)} \\cdot ${col(n)} = ${dotW(d, n)} = ${dn}$`]),
         P("Find the acute angle between $L$ and $\\Pi$, in degrees.", 3, ans.sf(phi, 3, { unit: "$^\\circ$", misconceptions: [{ value: 90 - phi, text: "This is the angle between the line and the normal. The angle with the plane is the difference between this and a right angle." }] }), [
           `The acute angle $\\alpha$ between the line and the normal has $\\cos\\alpha = \\dfrac{|${dn}|}{\\sqrt{${n2(d)}}\\sqrt{${n2(n)}}}$, so $\\alpha = ${sf(90 - phi)}^\\circ$.`,
           `The angle between the line and the plane is $90^\\circ - \\alpha = ${sf(phi)}^\\circ$.`])] };
@@ -2463,7 +2463,7 @@ QB_PRACTICE_PARTS.push([6, function () { // aa-hl-topic34.js
       while (zeros(n1) + zeros(n2v) > 1 || isZeroV(n1) || isZeroV(n2v) || !(th > 10 && th < 86) || Math.abs(th - Math.round(th)) < 0.02 || !sameV(prim(n1), n1) || !sameV(prim(n2v), n2v));
       const d1 = rng.int(-9, 9), d2 = rng.int(-9, 9), dd = dot(n1, n2v);
       return { params: { n1, n2: n2v }, stem: `The plane $\\Pi_{1}$ has equation $${planeT(n1, d1)}$ and the plane $\\Pi_{2}$ has equation $${planeT(n2v, d2)}$.`, parts: [
-        P("Find the scalar product of the normal vectors of $\\Pi_{1}$ and $\\Pi_{2}$ that are read from the equations.", 1, ans.int(dd), [`$${col(n1)} \\cdot ${col(n2v)} = ${dotW(n1, n2v)} = ${dd}$`]),
+        P("Find the scalar product of the normal vectors of $\\Pi_{1}$ and $\\Pi_{2}$ given by the equations.", 1, ans.int(dd), [`$${col(n1)} \\cdot ${col(n2v)} = ${dotW(n1, n2v)} = ${dd}$`]),
         P("Find the acute angle between $\\Pi_{1}$ and $\\Pi_{2}$, in degrees.", 3, ans.sf(th, 3, { unit: "$^\\circ$", misconceptions: dd < 0 ? [{ value: 180 - th, text: "This is the obtuse angle between the normals. The acute angle between the planes is asked for." }] : [] }), [
           "The acute angle between the planes is the smaller of the angle between the displayed normals and its supplement. Reversing a normal does not change the plane.",
           ...(dd < 0 ? [`The displayed normals make an obtuse angle of approximately $${sf(180 - th)}^\\circ$. Take the acute angle instead: use the absolute value of the scalar product.`] : []),
@@ -2586,13 +2586,13 @@ QB_PRACTICE_PARTS.push([6, function () { // aa-hl-topic34.js
       const tGoal = rat.Q(want - q[targetAxis], d[targetAxis]);
       const newK = rat.Q(rhs[2] * tGoal.d + step * tGoal.n, tGoal.d);
       return { params: { normals: [n1, n2v, n3], rhs, q, shift, observed, targetAxis, want },
-        stem: `The planes $\\Pi_1$: $${planeT(n1, rhs[0])}$, $\\Pi_2$: $${planeT(n2v, rhs[1])}$ and $\\Pi_3$: $${planeT(n3, rhs[2])}$ meet at $${pt("Q", q)}$. Only $\\Pi_3$ is moved. Its left-hand side stays the same and its right-hand side is replaced by $k$.`,
+        stem: `The planes $\\Pi_1$: $${planeT(n1, rhs[0])}$, $\\Pi_2$: $${planeT(n2v, rhs[1])}$ and $\\Pi_3$: $${planeT(n3, rhs[2])}$ meet at $${pt("Q", q)}$. The plane $\\Pi_3$ is then translated. The right-hand side of its equation becomes $k$ and the left-hand side does not change.`,
         parts: [
-          P(`Find the exact $${AX[observed]}$-coordinate of the new common point when $k = ${rhs[2] + shift}$.`, 3, ans.frac(moved.n, moved.d), [
+          P(`Find the exact $${AX[observed]}$-coordinate of the new point of intersection of the three planes when $k = ${rhs[2] + shift}$.`, 3, ans.frac(moved.n, moved.d), [
             `The first two planes do not change. Subtract the equations for $\\mathrm{Q}$ from those for the new point. If the change in $${AX[observed]}$ is $t$, the two fixed equations give changes $${expr([[u, "t"]])}$ in $${AX[axes[0]]}$ and $${expr([[v, "t"]])}$ in $${AX[axes[1]]}$.`,
             `The change vector is $t${col(d)}$. Substitution into the third equation gives $${expr([[step, "t"]])} = ${shift}$, so $t = ${frac(shift, step)}$.`,
             `The new $${AX[observed]}$-coordinate is $${q[observed]} ${shift * step < 0 ? "-" : "+"} ${frac(Math.abs(shift), Math.abs(step))} = ${rat.tex(moved)}$.`]),
-          P(`Instead, choose $k$ so the common point has $${AX[targetAxis]}$-coordinate $${want}$. Find the exact value of $k$.`, 2, ans.frac(newK.n, newK.d), [
+          P(`Find the exact value of $k$ for which the $${AX[targetAxis]}$-coordinate of the point of intersection is $${want}$.`, 2, ans.frac(newK.n, newK.d), [
             `On the intersection of the two fixed planes, the $${AX[targetAxis]}$-coordinate is $${expr([[q[targetAxis], ""], [d[targetAxis], "t"]])}$. Set this equal to $${want}$ to obtain $t = ${rat.tex(tGoal)}$.`,
             `The right-hand constant in the third equation is $${expr([[rhs[2], ""], [step, "t"]])}$. Substituting this value of $t$ gives $k = ${rat.tex(newK)}$.`])] };
     } });
@@ -4223,7 +4223,7 @@ QB_PRACTICE_PARTS.push([8, function () { // aa-hl-vector-area-inverse.js
             "The vector product is $"+col([x,y,c])+"$, so its squared magnitude is $"+(d*d)+"("+diff+")^2+"+fmt.num(c*c)+"$.",
             "The vector product has magnitude $"+(d*m)+"$, twice the triangle's area. Hence $("+diff+")^2=\\dfrac{"+fmt.num((d*m)**2)+"-"+fmt.num(c*c)+"}{"+(d*d)+"}="+(k*k)+"$.",
             "The possibilities are $"+smaller+"$ and $"+bigger+"$, so the larger value is $"+bigger+"$."),
-          P("Given that the $x$-component of $\\overrightarrow{AB}\\times\\overrightarrow{AC}$ is positive, find $h$.",2,ans.int(selected,{misconceptions:[{value:alternate,text:"This value gives the same area, but makes the x-component negative."}]}),
+          P("Given that the $x$-component of $\\overrightarrow{AB}\\times\\overrightarrow{AC}$ is positive, find the value of $h$.",2,ans.int(selected,{misconceptions:[{value:alternate,text:"This value gives the same area, but makes the x-component negative."}]}),
             "The $x$-component is $("+b+")("+diff+")$. For it to be positive, $h$ must be "+(b>0?"greater":"less")+" than $"+az+"$.",
             "Only $h="+selected+"$ meets that condition.")
         ]};
@@ -4685,8 +4685,8 @@ QB_PRACTICE_PARTS.push([56, function () { // practice-games-2009-deck-compositio
   const {register,fmt,ans}=root.QBEngine, M=fmt.m, F=x=>M(fmt.num(x));
   const wide=(n,d)=>{const q=fmt.Q(n,d);return q.d===1?fmt.num(q.n):"\\dfrac{"+fmt.num(q.n)+"}{"+fmt.num(q.d)+"}";};
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
-  const O=[{text:"Keep the original deck.",value:"original"},
-    {text:"Swap one plain card for a coin card.",value:"swap"},
+  const O=[{text:"The original deck meets the target, so the player keeps it.",value:"original"},
+    {text:"Only the deck after the swap meets the target, so the player swaps.",value:"swap"},
     {text:"Neither deck meets the target.",value:"neither"}];
   const choose=(n,k)=>{
     if(k<0||k>n)return 0;
@@ -4704,7 +4704,7 @@ QB_PRACTICE_PARTS.push([56, function () { // practice-games-2009-deck-compositio
   const modes=[
     [2,"exact-hand-count","Count hands with an exact number of coin cards",["AHL1.10.combinations","AHL1.10.multiplication-addition"]],
     [4,"buy-upgrade-chance","Find the probability of drawing enough coin cards",["AHL1.10.probability-by-counting","SL4.6.mutually-exclusive","SL4.6.independent"]],
-    [5,"upgrade-deck-threshold","Choose a deck under an exact probability target",["AHL1.10.probability-by-counting","SL4.6.mutually-exclusive"]]
+    [5,"upgrade-deck-threshold","Choose a deck to meet a probability target",["AHL1.10.probability-by-counting","SL4.6.mutually-exclusive"]]
   ];
   for(const [level,unknown,title,skills] of modes)register({
     type:"t1-games-2009-deck-composition",home:"aa-hl",syllabus:level===2?["1.10"]:["1.10","4.6"],skills,unknown,title,
@@ -4716,27 +4716,27 @@ QB_PRACTICE_PARTS.push([56, function () { // practice-games-2009-deck-compositio
       const w=total(old), v=total(newer);
       const p=arr=>arr.map(t=>F(t.coin)+" coins: "+M(C(arr===old?a:a+1,t.coin)+C(arr===old?b:b-1,t.plain)+"="+fmt.num(t.count))+".");
       const table={head:["Card type","Count in deck"],rows:[["Coin cards",F(a)],["Plain cards",F(b)]]};
-      const P0="In a deck-building game, coin cards pay for an upgrade and plain cards do not. Each card is distinct. A player draws a hand of "+F(n)+" cards uniformly at random without replacement. The order of the cards in the hand does not matter.";
+      const P0="In a deck-building game, coin cards pay for an upgrade and plain cards do not. Each card is distinct. A player draws a hand of "+F(n)+" cards at random without replacement. The order of the cards in the hand does not matter.";
       const chance=(num,caption,combos,marks)=>P(caption,marks,ans.frac(num,d,{display:M(wide(num,d))}),
-        "Count each qualifying case by its number of coin cards:",...p(combos),
+        "Count the hands for each possible number of coin cards:",...p(combos),
         "Add the cases and divide by the "+M(C(a+b,n))+" possible hands: "+M(wide(num,d))+".");
       let stem=P0,parts,params={a,b,n,k};
       if(level===2){
         parts=[
-          P("How many ways are there to choose "+F(k)+" coin cards from the deck?",2,ans.int(choose(a,k)),
+          P("Find the number of ways to choose "+F(k)+" coin cards from the coin cards in the deck.",2,ans.int(choose(a,k)),
             "A different selection counts once, regardless of order: "+M(C(a,k)+"="+choose(a,k))+"."),
-          P("How many hands contain exactly "+F(k)+" coin cards?",2,ans.int(exact),
+          P("Find the number of different hands that contain exactly "+F(k)+" coin cards.",2,ans.int(exact),
             "For each coin selection, choose "+F(n-k)+" plain cards from the "+F(b)+" available.",
             "Multiply: "+M(C(a,k)+"\\times "+C(b,n-k)+"="+fmt.num(exact))+".")
         ];
       }else{
         stem+=" To buy an upgrade, the player needs at least "+F(k)+" coin cards in the hand.";
-        const oldPart=chance(w,"Find the probability the original deck gives enough coin cards. Give a fraction or a decimal to three significant figures.",old,3);
+        const oldPart=chance(w,"Find the probability that a hand from the original deck contains at least "+F(k)+" coin cards. Give a fraction or a decimal to three significant figures.",old,3);
         if(level===4){
-          parts=[P("How many different hands contain exactly "+F(k)+" coin cards?",2,ans.int(exact),
+          parts=[P("Find the number of different hands that contain exactly "+F(k)+" coin cards.",2,ans.int(exact),
             "Choose "+F(k)+" coin cards and "+F(n-k)+" plain cards: "+M(C(a,k)+"\\times "+C(b,n-k))+"."),oldPart];
           const firstCoin=r.int(0,1)===1;
-          parts.push(P("Suppose the first card drawn is a "+(firstCoin?"coin":"plain")+" card. Find the probability that the second card is a coin card. Give a fraction or a decimal to three significant figures.",2,ans.frac(a-Number(firstCoin),a+b-1),
+          parts.push(P("The first card drawn is a "+(firstCoin?"coin":"plain")+" card. Find the probability that the second card is a coin card. Give a fraction or a decimal to three significant figures.",2,ans.frac(a-Number(firstCoin),a+b-1),
             "After the first card, "+F(a+b-1)+" cards remain. Of those, "+F(a-Number(firstCoin))+" are coin cards.",
             "The probability is "+M(fmt.frac(a-Number(firstCoin),a+b-1))+". The first draw can change the probability on the second."));
           params={...params,firstCoin};
@@ -4746,13 +4746,13 @@ QB_PRACTICE_PARTS.push([56, function () { // practice-games-2009-deck-compositio
           const threshold=targetCase===0?w:targetCase===1?w-1:targetCase===2?r.pick([w+Math.floor((v-w)/2),v]):v+1;
           const result=threshold<=w?"original":threshold<=v?"swap":"neither";
           params={...params,thresholdNumerator:threshold,thresholdDenominator:d};
-          stem+=" Before drawing, the player may swap one plain card for an extra coin card. They prefer to keep the original deck if it meets the target. A deck meets the target if the probability of buying the upgrade is at least "+M(wide(threshold,d))+".";
+          stem+=" Before drawing, the player may swap one plain card for an extra coin card. A deck meets the target if the probability that the player can buy the upgrade is at least "+M(wide(threshold,d))+". The player will keep the original deck if it meets the target.";
           parts=[oldPart,
-            chance(v,"Find the corresponding probability after the swap. Give a fraction or a decimal to three significant figures.",newer,3),
-            P("By how much does the probability increase after the swap? Give a fraction or a decimal to three significant figures.",2,ans.frac(v-w,d,{display:M(wide(v-w,d))}),
+            chance(v,"Find the probability that a hand contains at least "+F(k)+" coin cards after the swap. Give a fraction or a decimal to three significant figures.",newer,3),
+            P("Find the increase in this probability due to the swap. Give a fraction or a decimal to three significant figures.",2,ans.frac(v-w,d,{display:M(wide(v-w,d))}),
               "Subtract the original probability from the new probability, before rounding.",
               "The size of the hand and deck did not change, so subtract the favourable counts and divide by "+F(d)+"."),
-            P("Which decision follows from the target and the player's preference?",1,ans.choice(r,O.find(x=>x.value===result),O.filter(x=>x.value!==result)),
+            P("Which statement is correct for this player?",1,ans.choice(r,O.find(x=>x.value===result),O.filter(x=>x.value!==result)),
               "Compare the exact probabilities "+M(wide(w,d))+" and "+M(wide(v,d))+" with "+M(wide(threshold,d))+". Equality counts as meeting the target.")];
         }
       }
@@ -4784,7 +4784,7 @@ QB_PRACTICE_PARTS.push([58, function () { // practice-games-2011.js
     build({rng}){
       const s=rng.int(1,5), n=rng.int(4,level===3?14:16), {formula,step}=notation(s), caseId=level===5?rng.int(0,2):null;
       const stock=level===5?total(n,s)+(caseId===0?0:caseId===1?1:s*s*(n+1)**2-rng.int(1,4)):null;
-      let stem="A block-building game makes a staircase from solid square layers. Counting down from the top, layer "+M("k")+" is "+M(s===1?"k\\times k":s+"k\\times "+s+"k")+" blocks. "+M("S_n")+" counts the blocks in the first "+M("n")+" layers.";
+      let stem="In a block-building game, a staircase is made from solid square layers. Layer "+M("k")+", counted from the top, has "+M(s===1?"k\\times k":s+"k\\times "+s+"k")+" blocks. The total number of blocks in the first "+M("n")+" layers is "+M("S_n")+".";
       if(level===5)stem+=" You have "+M(N(stock))+" blocks available.";
       const table={head:["Layer","Side (blocks)"],rows:[1,2,3].map(k=>[M(N(k)),M(N(s*k))])};
       const model=[
@@ -4793,16 +4793,16 @@ QB_PRACTICE_PARTS.push([58, function () { // practice-games-2011.js
         step,
         "This is the formula with "+M("n=k+1")+". Therefore the result holds for every positive integer by induction."
       ];
-      const parts=[P("Prove using mathematical induction that "+M("S_n="+formula("n"))+" for every positive integer "+M("n")+".",level===3?4:5,ans.self(model.join(" ")),...model)];
-      if(level===3)parts.push(P("Find how many blocks are needed for "+M(N(n))+" layers.",2,ans.int(total(n,s)),
+      const parts=[P("Use mathematical induction to prove that "+M("S_n="+formula("n"))+" for every positive integer "+M("n")+".",level===3?4:5,ans.self(model.join(" ")),...model)];
+      if(level===3)parts.push(P("Find the number of blocks needed for "+M(N(n))+" layers.",2,ans.int(total(n,s)),
         "Substitute "+M("n="+n)+" into the proved formula to find "+M("S_{"+n+"}="+N(total(n,s)))+" blocks."));
       else {
         parts.push(P("Find the greatest number of complete layers that can be built with the available blocks.",3,ans.int(n),
           "Each new layer uses a positive number of blocks, so the totals strictly increase.",
           "Compare the two consecutive totals: "+M("S_{"+n+"}="+N(total(n,s))+"\\le "+N(stock)+" < S_{"+(n+1)+"}="+N(total(n+1,s)))+"."));
-        parts.push(P("How many blocks are left after building that staircase?",1,ans.int(stock-total(n,s)),
-          "Subtract the blocks used from the stock: "+M(N(stock)+"-"+N(total(n,s))+"="+N(stock-total(n,s)))+"."));
-        parts.push(P("How many additional blocks would be needed for one more complete layer?",1,ans.int(total(n+1,s)-stock),
+        parts.push(P("Find the number of blocks left after this staircase is built.",1,ans.int(stock-total(n,s)),
+          "Subtract the blocks used from the blocks available: "+M(N(stock)+"-"+N(total(n,s))+"="+N(stock-total(n,s)))+"."));
+        parts.push(P("Find the number of additional blocks needed to build one more complete layer.",1,ans.int(total(n+1,s)-stock),
           "The next layer takes "+M((s*(n+1))**2)+" blocks. Subtract the "+M(stock-total(n,s))+" that are still unused."));
       }
       return {stem,table,parts,params:{s,n,stock,caseId}};
@@ -4837,7 +4837,7 @@ QB_PRACTICE_PARTS.push([59, function () { // practice-games-2012.js
       const colN=cols-length+1,rowN=rows-length+1;
       const removedH=level===3?countThrough(col,cols,length):0,removedV=level===3?countThrough(row,rows,length):0;
       const h=rows*colN-removedH,v=cols*rowN-removedV,open=rows*cols-length-(level===3?1:0);
-      let stem="The grid is a game's inventory. Place one bar occupying "+I(length)+" adjacent cells in a straight horizontal or vertical line, and one token in any other usable cell. The bar cannot bend or wrap. Row numbers run down the left; column numbers run across the top. Only the occupied cells matter, so turning a bar end to end does not create a new arrangement.";
+      let stem="The grid is a game's inventory. One bar occupying "+I(length)+" adjacent cells in a straight horizontal or vertical line is placed in the grid, and one token is placed in any other usable cell. Two arrangements are different only if the bar or the token covers different cells, so turning the bar end to end does not give a new arrangement.";
       stem+=level===2?" All cells are usable.":" The cell marked X is blocked: neither item may cover it.";
       const table={head:["↓",...Array.from({length:cols},(_,i)=>I(i+1))],
         rows:Array.from({length:rows},(_,j)=>[I(j+1),...Array.from({length:cols},(_,i)=>i+1===col&&j+1===row?"X":"·")])};
@@ -4851,13 +4851,13 @@ QB_PRACTICE_PARTS.push([59, function () { // practice-games-2012.js
       }
       let parts;
       if(level===2)parts=[
-        P("How many arrangements have a vertical bar?",2,v*open,...stepsV,"There are "+M(String(open))+" choices for the token after choosing the bar: "+M(v+"\\times "+open+"="+v*open)+"."),
-        P("How many arrangements are there in total?",2,(h+v)*open,...stepsH,"Either orientation leaves "+M(String(open))+" token cells. Therefore the total is "+M("("+h+"+"+v+")\\times "+open+"="+(h+v)*open)+".")
+        P("Find the number of arrangements in which the bar is vertical.",2,v*open,...stepsV,"There are "+M(String(open))+" choices for the token after choosing the bar: "+M(v+"\\times "+open+"="+v*open)+"."),
+        P("Find the total number of arrangements.",2,(h+v)*open,...stepsH,"Either orientation leaves "+M(String(open))+" token cells. Therefore the total is "+M("("+h+"+"+v+")\\times "+open+"="+(h+v)*open)+".")
       ];
       else parts=[
-        P("How many usable positions are there for a horizontal bar, ignoring the token?",2,h,...stepsH),
-        P("How many usable positions are there for a vertical bar, ignoring the token?",2,v,...stepsV),
-        P("How many arrangements contain both the bar and the token?",2,(h+v)*open,
+        P("Find the number of possible positions for a horizontal bar, ignoring the token.",2,h,...stepsH),
+        P("Find the number of possible positions for a vertical bar, ignoring the token.",2,v,...stepsV),
+        P("Find the total number of arrangements of the bar and the token.",2,(h+v)*open,
           "The blocked cell and the "+I(length)+" cells under the bar are unavailable, leaving "+M(rows+"\\times "+cols+"-1-"+length+"="+open)+" token choices.",
           "Horizontal and vertical placements are disjoint, so add them before multiplying: "+M("("+h+"+"+v+")\\times "+open+"="+(h+v)*open)+".")
       ];
@@ -4960,25 +4960,26 @@ QB_PRACTICE_PARTS.push([71, function () { // practice-games-2024-card-hand-ranks
  const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
  const MC=(rng,values,correct)=>{const a=values.map(([value,text])=>({value,text}));return ans.choice(rng,a.find(i=>i.value===correct),a.filter(i=>i.value!==correct));};
 
- const modes=[["choose-full-house",3,"Count two distinct card-hand patterns"],["balance-hand-tokens",5,"Choose a payout using exact hand counts"]];
+ const modes=[["choose-full-house",3,"Count two types of card hand"],["balance-hand-tokens",5,"Choose a payout using exact hand counts"]];
  function reg(unknown,level,title,build){register({type:"t1-games-2024-card-hand-ranks",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],syllabus:["1.10"],skills:["AHL1.10.combinations","AHL1.10.counting-principle"],unknown,title,representation:"words",levels:[level],calculator:false,format:"value",situationKey:"game-year-2024",build});}
 
+ const token=n=>n===1?"token":"tokens";
  const C=(n,k)=>{let x=1;for(let i=1;i<=k;i++)x=x*(n-i+1)/i;return Math.round(x);};
  for(const [unknown,level,title] of modes)reg(unknown,level,title,({rng:r})=>{
    const ranks=r.int(3,8),suits=r.int(3,6),two=C(ranks,2)*C(suits,2)**2*(ranks-2)*suits,full=ranks*(ranks-1)*C(suits,3)*C(suits,2);
    const g=(a,b)=>b?g(b,a%b):a, d=g(two,full), mode=r.int(0,2), base=full/d, bonus=two/d+(mode===0?-1:mode===2?1:0);
-   let stem="A card puzzle uses "+N(ranks)+" ranks, each with "+N(suits)+" cards in distinct suits. A hand is five cards drawn uniformly without replacement, with order ignored. Two pairs means the rank pattern $2,2,1$. A full house has the pattern $3,2$.";
-   if(level===5)stem+=" The two-pair plan earns "+N(base)+" tokens only on two pairs. The full-house plan earns "+N(bonus)+" tokens only on a full house.";
+   let stem="A card puzzle uses "+N(ranks)+" ranks, with one card of each rank in each of "+N(suits)+" suits. A hand is five cards drawn at random without replacement. The order of the cards does not matter. A two-pair hand has two cards of one rank, two cards of a second rank and one card of a third rank. A full house has three cards of one rank and two cards of another rank.";
+   if(level===5)stem+=" Before the hand is drawn, the player chooses a plan. The two-pair plan pays "+N(base)+" "+token(base)+" for a two-pair hand and nothing for any other hand. The full-house plan pays "+N(bonus)+" "+token(bonus)+" for a full house and nothing for any other hand.";
    const parts=[
      P("Find the number of two-pair hands.",level===5?3:2,ans.int(two),
        "Choose the two paired ranks without ordering them, choose two suits for each pair, then choose a different rank and any suit for the single card: "+M("\\binom{"+ranks+"}{2}\\binom{"+suits+"}{2}^{2}("+ranks+"-2)"+suits+"="+fmt.num(two))+"."),
      P("Find the number of full houses.",level===5?3:3,ans.int(full),
-       "Choose the triple rank and its three suits, then a different rank and its two suits. The rank roles differ, so use "+M(ranks+"("+ranks+"-1)\\binom{"+suits+"}{3}\\binom{"+suits+"}{2}="+fmt.num(full))+".")
+       "Choose the triple rank and its three suits, then a different rank and its two suits. The two ranks are not interchangeable, so the number is "+M(ranks+"("+ranks+"-1)\\binom{"+suits+"}{3}\\binom{"+suits+"}{2}="+fmt.num(full))+".")
    ];
    if(level===5)parts.push(
-     P("By what factor is a two-pair hand more likely than a full house?",2,ans.frac(two,full),"The total number of possible hands cancels, so the factor is "+F(two,full)+"."),
-     P("Which plan earns more tokens on average per draw?",2,MC(r,[[0,"The two-pair plan"],[1,"Both plans have the same mean"],[2,"The full-house plan"]],mode),
-       "Multiply each winning-hand count by the corresponding award and compare: "+N(two*base)+" versus "+N(full*bonus)+". Both products have the same denominator when converted to expected tokens.")
+     P("How many times as likely as a full house is a two-pair hand? Give an exact answer.",2,ans.frac(two,full),"The total number of possible hands cancels, so the factor is "+F(two,full)+"."),
+     P("Which plan has the greater expected number of tokens?",2,MC(r,[[0,"The two-pair plan"],[1,"Both plans have the same expected number"],[2,"The full-house plan"]],mode),
+       "Multiply the number of winning hands by the number of tokens for each plan and compare: "+N(two*base)+" versus "+N(full*bonus)+". To find each expected value, divide by the same total number of hands.")
    );
    return {stem,parts,params:{ranks,suits,base,bonus,mode}};
  });
@@ -4990,37 +4991,37 @@ QB_PRACTICE_PARTS.push([74, function () { // practice-next20-animation-dial.js
   "use strict";
   const {register,fmt,ans}=root.QBEngine, M=fmt.m, F=x=>M(fmt.num(x)), R=(a,b)=>ans.frac(a,b).display;
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
-  const base="The zoom multiplier after a replay cut is modelled by "+M("F(x)=(1+x)^n\\mathrm{e}^{-ax}(1+bx^2)")+", where "+M("x")+" is the time in seconds since the cut and "+M("n")+" is a positive integer. The editor requires the coefficient of "+M("x")+" in the Maclaurin expansion of "+M("F")+" to be zero.";
+  const base="After a cut in a video replay, the zoom multiplier is modelled by "+M("F(x)=(1+x)^n\\mathrm{e}^{-ax}(1+bx^2)")+", where "+M("x")+" is the time in seconds after the cut, "+M("n")+" is a positive integer, and "+M("a")+" and "+M("b")+" are constants. The coefficient of "+M("x")+" in the Maclaurin expansion of "+M("F")+" is zero.";
   const rule="Use the binomial theorem on "+M("(1+x)^n")+" and the Maclaurin series of the exponential. The constant term is one and the linear coefficient is "+M("n-a")+".";
   const coef="When "+M("a=n")+", multiplying the two expansions and then "+M("1+bx^2")+" gives quadratic coefficient "+M("b-\\frac n2")+" and cubic coefficient "+M("\\frac n3")+".";
   for(const [unknown,level] of [["make-the-cut-flat",4],["recover-allowed-zoom-dials",5]])register({
     type:"t5-next20-animation-dial",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],
     syllabus:["5.19","1.9"],skills:["AHL5.19.multiply-series","SL1.9.specific-term"],unknown,
-    title:level===4?"Tune out a first-order zoom change":"Recover replay dials from series data",
+    title:level===4?"Expand a zoom model as a series":"Find the constants in a zoom model from its series",
     representation:"table",levels:[level],calculator:false,format:"value",situationKey:"replay-zoom-dial",
     build({rng:r}){
       const n=r.int(4,12),B=r.int(1,3),b4=r.int(1,4*B),c24=b4-2*n;
       const revised4=r.pick([r.int(0,4*B),4*B+r.int(1,4)]),r24=revised4-2*n;
       let stem=base,table,parts;
       if(level===4){
-        table={head:["Dial","Setting"],rows:[[M("n"),F(n)],[M("b"),R(b4,4)]]};
+        table={head:["Constant","Value"],rows:[[M("n"),F(n)],[M("b"),R(b4,4)]]};
         parts=[P("Using the binomial theorem, find the coefficient of "+M("x^2")+" in "+M("(1+x)^n")+".",2,ans.int(n*(n-1)/2),
           "Choose the term for two factors of "+M("x")+" in the binomial theorem."),
-          P("Use the Maclaurin expansion of "+M("\\mathrm{e}^{-ax}")+" to find the required value of "+M("a")+" that cancels the linear term.",3,ans.int(n),rule,"Set the linear coefficient equal to zero."),
-          P("Find the coefficient of "+M("x^2")+" in the Maclaurin expansion of the adjusted "+M("F(x)")+".",2,ans.frac(c24,4),coef)];
+          P("Use the Maclaurin expansion of "+M("\\mathrm{e}^{-ax}")+" to find the value of "+M("a")+".",3,ans.int(n),rule,"Set the linear coefficient equal to zero."),
+          P("Find the coefficient of "+M("x^2")+" in the Maclaurin expansion of "+M("F(x)")+".",2,ans.frac(c24,4),coef)];
       }else{
-        stem+=" The table gives the quadratic and cubic coefficients. The device permits only "+M("0\\le b\\le "+B)+".";
+        stem+=" The table gives the coefficients of "+M("x^2")+" and "+M("x^3")+" in this expansion. The zoom control allows only values of "+M("b")+" with "+M("0\\le b\\le "+B)+".";
         table={head:["Term","Coefficient"],rows:[[M("x^2"),R(c24,4)],[M("x^3"),R(n,3)]]};
-        parts=[P("Use the binomial theorem and the exponential Maclaurin series to explain how the zero linear coefficient relates "+M("a")+" and "+M("n")+".",2,
+        parts=[P("Use the binomial theorem and the Maclaurin expansion of "+M("\\mathrm{e}^{-ax}")+" to express "+M("a")+" in terms of "+M("n")+".",2,
           ans.self("The coefficient of "+M("x")+" is "+M("n-a")+" and must be zero, so "+M("a=n")+"."),
           rule),
-          P("By comparing the cubic coefficient, find the value of "+M("n")+".",3,ans.int(n),coef),
-          P("Find the matching value of "+M("b")+".",2,ans.frac(b4,4),"Set the quadratic coefficient equal to "+M("b-\\frac n2")+" and solve."),
-          P("The editor now requests a quadratic coefficient of "+R(r24,4)+" without changing the cubic coefficient. What value of "+M("b")+" would this require?",2,
-            ans.frac(revised4,4),"The unchanged cubic coefficient fixes "+M("n")+". Work back from the new quadratic coefficient."),
-          P("Decide whether the revised request is possible on this device. Explain.",1,
-            ((o)=>ans.pick(o[revised4<=4*B?0:1],[o[revised4<=4*B?1:0],o[2]]))([{text:"It is possible, because the revised "+M("b")+" lies on the dial.",value:"possible"},{text:"It is not possible, because the revised "+M("b")+" is above the top of the dial.",value:"too-high"},{text:"It is not possible, because the revised "+M("b")+" is negative.",value:"negative"}]),
-            "Compare the required setting with the device's allowed interval.")];
+          P("Use the coefficient of "+M("x^3")+" to find the value of "+M("n")+".",3,ans.int(n),coef),
+          P("Find the value of "+M("b")+".",2,ans.frac(b4,4),"Set the quadratic coefficient equal to "+M("b-\\frac n2")+" and solve."),
+          P("The coefficient of "+M("x^2")+" must now be changed to "+R(r24,4)+" without changing the coefficients of "+M("x")+" and "+M("x^3")+". Find the value of "+M("b")+" that this requires.",2,
+            ans.frac(revised4,4),"The coefficient of "+M("x^3")+" is unchanged, so "+M("n")+" is unchanged. Solve for "+M("b")+" using the new coefficient of "+M("x^2")+"."),
+          P("Is this change possible with the zoom control? Choose the correct answer and reason.",1,
+            ((o)=>ans.pick(o[revised4<=4*B?0:1],[o[revised4<=4*B?1:0],o[2]]))([{text:"It is possible, because the new value of "+M("b")+" is in the allowed interval.",value:"possible"},{text:"It is not possible, because the new value of "+M("b")+" is greater than the maximum allowed value.",value:"too-high"},{text:"It is not possible, because the new value of "+M("b")+" is negative.",value:"negative"}]),
+            "Compare the required value of "+M("b")+" with the interval of allowed values.")];
       }
       return {stem,table,parts,params:{n,B,b4,revised4}};
     }
@@ -5040,8 +5041,8 @@ QB_PRACTICE_PARTS.push([84, function () { // practice-next20-no-double-draw.js
       if(n!==null)shapes.push({type:"text",at:[x,y],text:String(n)});
     };
     card(0,0,a);card(.80,0,b);card(2.30,.06,null);card(2.41,.03,null);card(2.52,0,null,true);
-    shapes.push({type:"text",at:[.40,.75],text:"Held cards"},{type:"text",at:[2.41,.75],text:"Draw pile"});
-    return {shapes,compact:true,alt:"Two cards are face up with ranks "+a+" and "+b+". The remaining shuffled pile is face down."};
+    shapes.push({type:"text",at:[.40,.75],text:"Your cards"},{type:"text",at:[2.41,.75],text:"Draw pile"});
+    return {shapes,compact:true,alt:"Two cards are face up with the numbers "+a+" and "+b+". The remaining shuffled pile is face down."};
   }
   const modes=[
     ["read-the-live-deck",2,["4.7"],["SL4.7.table-probabilities"]],
@@ -5058,39 +5059,39 @@ QB_PRACTICE_PARTS.push([84, function () { // practice-next20-no-double-draw.js
       const n=[0,...bag.map(()=>r.int(2,5))];n[a]--;n[b]--;
       const total=bag.reduce((s,x)=>s+n[x],0),safe=n[c]+n[d],bank=a+b;
       const one=n[c]*(bank+c)+n[d]*(bank+d),two=2*n[c]*n[d]*(bank+c+d);
-      const stem="In this card game, your score is the sum of the cards in front of you. If you draw a rank you already have, you score zero and the round ends. You already have ranks "+F(a)+" and "+F(b)+". The table shows the remaining deck. It is shuffled, and cards are not replaced.";
-      const table={head:["Card rank","Cards left"],rows:bag.map(x=>[F(x),F(n[x])])};
-      const fail=P("If you draw once, find the probability that your score becomes zero.",2,ans.frac(total-safe,total),
-        "The ranks already in front of you are the two that make your score zero. Add those card counts and divide by the number remaining.");
+      const stem="In a card game, your score is the sum of the cards in front of you. On your turn you can stop, or draw cards one at a time. If you draw a card with the same number as a card you already have, your score becomes zero and the game ends. You already have a "+F(a)+" and a "+F(b)+". The table shows the cards left in the deck. The deck is shuffled, and cards are not replaced.";
+      const table={head:["Number on card","Cards left"],rows:bag.map(x=>[F(x),F(n[x])])};
+      const fail=P("You draw one card. Find the probability that your score becomes zero.",2,ans.frac(total-safe,total),
+        "Your score becomes zero if you draw one of the two numbers you already have. Add the numbers of these cards and divide by the number of cards left.");
       let parts;
-      if(level===2)parts=[P("How many cards remain in the deck?",1,ans.int(total),"Add the counts in the table."),fail];
+      if(level===2)parts=[P("Find the number of cards left in the deck.",1,ans.int(total),"Add the numbers of cards in the table."),fail];
       if(level===3)parts=[fail,
-        P("If you draw once, find the probability of finishing with exactly "+F(bank+c)+" points.",2,ans.frac(n[c],total),
-          "Only a card of rank "+F(c)+" produces that nonzero score."),
-        P("Find the probability of finishing with exactly "+F(bank+d)+" points.",1,ans.frac(n[d],total),
-          "Only a card of rank "+F(d)+" produces that score.")];
-      const draw1=P("Find the expected final score if you commit to exactly one draw. Give your answer to three significant figures.",3,ans.sf(one/total,3),
-        "A repeated rank scores zero. Multiply each of the two other possible scores by its probability, then add.");
-      const bankPart=P("Find the final score if you bank now without drawing.",1,ans.int(bank),"Add the two ranks you already have.");
+        P("You draw one card and then stop. Find the probability that your final score is "+F(bank+c)+".",2,ans.frac(n[c],total),
+          "Only a card with the number "+F(c)+" gives this score."),
+        P("You draw one card and then stop. Find the probability that your final score is "+F(bank+d)+".",1,ans.frac(n[d],total),
+          "Only a card with the number "+F(d)+" gives this score.")];
+      const draw1=P("Find your expected final score if you draw exactly one card and then stop. Give your answer to three significant figures.",3,ans.sf(one/total,3),
+        "A repeated number scores zero. Multiply each of the two other possible scores by its probability, then add.");
+      const bankPart=P("Write down your final score if you stop now without drawing a card.",1,ans.int(bank),"Add the two cards you already have.");
       if(level===4){
         const wins=one>bank*total?"one draw":one<bank*total?"banking":"tie";
         parts=[draw1,fail,
-          P("Which option gives the greater expected score? ",2,
-            ((o)=>ans.pick(o.find(x=>x.value===wins),o.filter(x=>x.value!==wins)))([{text:"One draw",value:"one draw"},{text:"Banking now",value:"banking"},{text:"Neither: they tie",value:"tie"}]),
-            "The certain score from banking must be compared with the mean, not the best possible result of a draw.")];
+          P("Which choice gives the greater expected final score?",2,
+            ((o)=>ans.pick(o.find(x=>x.value===wins),o.filter(x=>x.value!==wins)))([{text:"Drawing exactly one card and then stopping",value:"one draw"},{text:"Stopping now without drawing a card",value:"banking"},{text:"Neither: the two expected scores are equal",value:"tie"}]),
+            "Compare the certain score from stopping now with the expected score from one draw, not with the best possible result of a draw.")];
       }
       if(level===5){
         const both=2*n[c]*n[d],den=total*(total-1),higher=Math.max(bank*den,one*(total-1));
         const minimum=Math.max(0,Math.floor((higher-two)/both)+1);
         parts=[bankPart,draw1,
-          P("Suppose you commit to two draws, unless the first ends the round. Find the probability of finishing without a repeated rank. Give your answer to three significant figures.",3,
+          P("You decide to draw two cards, unless the first card ends the game. Find the probability that you finish without a repeated number. Give your answer to three significant figures.",3,
             ans.sf(both/den,3),
-            "There are two successful orders: each remaining safe rank must occur once. For the second draw the deck has one fewer card."),
-          P("Find the expected final score under this two-draw commitment. Give your answer to three significant figures.",2,ans.sf(two/den,3),
-            "Both successful orders yield the same score. Multiply it by the chance of avoiding a repeated rank; all other paths score zero."),
-          P("The designer adds a whole-number bonus only for completing all four ranks without a repeated rank. Find the smallest nonnegative bonus for which committing to two draws gives a strictly higher expected score than both other options.",3,
-            ans.int(minimum),"A completion bonus increases the two-draw expectation by the bonus multiplied by the probability of completing.",
-            "Compare the exact expectations with the higher of the bank score and the one-draw expectation. The inequality is strict, so a bonus that only makes the scores equal is not enough.")];
+            "There are two successful orders: you must draw each of the two numbers you do not have once. For the second draw the deck has one fewer card."),
+          P("Find your expected final score if you decide to draw two cards in this way. Give your answer to three significant figures.",2,ans.sf(two/den,3),
+            "Both successful orders give the same score. Multiply it by the probability of having no repeated number; all other results score zero."),
+          P("The rules are changed so that a player who has all four different numbers gets extra points. The number of extra points is a non-negative integer. Find the smallest number of extra points for which deciding to draw two cards gives a higher expected final score than stopping now and a higher expected final score than drawing exactly one card.",3,
+            ans.int(minimum),"The extra points increase the expected score for two draws by the number of extra points multiplied by the probability of getting all four numbers.",
+            "Compare this with the higher of the score from stopping now and the expected score from one draw. The expected score must be higher, so a number of extra points that only makes the scores equal is not enough.")];
       }
       return {stem,table,graph:heldCards(a,b),parts,params:{a,b,n}};
     }
@@ -5112,11 +5113,11 @@ QB_PRACTICE_PARTS.push([91, function () { // practice-visual-v03-pegs.js
   ]};
   const type="t1-v03-peg-score-proof", core={type,home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],syllabus:["1.15"],
     skills:["AHL1.15.induction-structure"],representation:"graph",format:"value",situationKey:"three-peg-recursive-score"};
-  const intro="A game moves numbered stacks of disks between three pegs. To move a stack one disk taller, the game moves the smaller stack to the spare peg, moves the largest disk, then moves the smaller stack to the goal peg.";
+  const intro="In a game, a stack of disks is moved between three pegs. To move a stack of "+M("n+1")+" disks, the top "+M("n")+" disks are moved to the spare peg, then the largest disk is moved to the goal peg, and then the "+M("n")+" disks are moved to the goal peg.";
   const rec="T_{n+1}=2T_{n}+c";
   const score=(s,c,n)=>(s+c)*2**(n-1)-c;
   const formula=(s,c,v)=>"T_{"+v+"}="+(s+c)+"\\times2^{"+v+"-1}-"+c;
-  const answer=ans.self("Show the base case, assume the formula for a general stack size, use the rule to derive the next case, and conclude for all positive integers.");
+  const answer=ans.self("Show the base case, assume that the formula is true for "+M("n=k")+", use the rule to show that it is true for "+M("n=k+1")+", and write a conclusion for all positive integers.");
   function proof(s,c){return [
     "Base case: at "+M("n=1")+", the formula gives "+N(s)+", the stated starting score.",
     "Assume "+M(formula(s,c,"k"))+" for some positive integer "+M("k")+".",
@@ -5126,35 +5127,35 @@ QB_PRACTICE_PARTS.push([91, function () { // practice-visual-v03-pegs.js
   ];}
   function setup(rng){
     const s=rng.int(1,5),c=rng.int(2,9),n=rng.int(9,15);
-    const introScore="A stack of one disk scores "+N(s)+". Let "+M("T_{n}")+" be the points scored by a stack of "+M("n")+" disks.";
+    const introScore="Let "+M("T_{n}")+" be the number of points scored for moving a stack of "+M("n")+" disks. Moving a stack of one disk scores "+N(s)+(s===1?" point.":" points.");
     return {s,c,n,introScore};
   }
   register({...core,unknown:"identify-the-start-and-next-case",title:"Three pegs: the base case and the next case",levels:[1],calculator:false,
-    build({rng}){const {s,c,introScore}=setup(rng);return {graph,params:{s,c},stem:intro+" "+introScore+" Each largest-disk move adds "+N(c)+" points, so "+M(rec)+", where "+M("c="+c)+".",parts:[
-      P("Write down the base-case score "+M("T_{1}")+".",1,ans.int(s),"The base case is the score for one disk."),
-      P("Find the next score "+M("T_{2}")+".",1,ans.int(score(s,c,2)),"Double the base-case score and add the largest-disk bonus.")
+    build({rng}){const {s,c,introScore}=setup(rng);return {graph,params:{s,c},stem:intro+" "+introScore+" In a larger stack, moving the largest disk adds "+N(c)+" points, so "+M(rec)+", where "+M("c="+c)+".",parts:[
+      P("Write down the value of "+M("T_{1}")+".",1,ans.int(s),"This is the score for one disk. It is the base case of the rule."),
+      P("Find the value of "+M("T_{2}")+".",1,ans.int(score(s,c,2)),"Double the score for one disk and add the points for moving the largest disk.")
     ]};}});
   register({...core,unknown:"reverse-the-recursive-step",title:"Three pegs: reverse the rule between cases",levels:[2],calculator:false,
-    build({rng}){const {s,c}=setup(rng);return {graph,params:{s,c},stem:intro+" Moving the largest disk scores "+N(c)+" points. The stack of four disks scores "+N(score(s,c,4))+". Each move of the smaller stack uses the same scoring rule.",parts:[
-      P("Find the score for a stack of three disks.",2,ans.int(score(s,c,3)),"The score for four disks counts two stacks of three plus the largest disk. Subtract the bonus before dividing by two."),
-      P("Find the base-case score for a stack of one disk.",2,ans.int(s),"Reverse the same step twice more. This leaves the base case of "+N(s)+".")
+    build({rng}){const {s,c}=setup(rng);return {graph,params:{s,c},stem:intro+" Moving the largest disk scores "+N(c)+" points, and each move of the smaller stack is scored in the same way. Moving a stack of four disks scores "+N(score(s,c,4))+" points in total.",parts:[
+      P("Find the score for a stack of three disks.",2,ans.int(score(s,c,3)),"The score for four disks counts two stacks of three plus the largest disk. Subtract the points for the largest disk before dividing by two."),
+      P("Find the score for a stack of one disk.",2,ans.int(s),"Reverse the same step twice more. This gives a score of "+N(s)+" for one disk.")
     ]};}});
   register({...core,unknown:"prove-the-total-score",title:"Three pegs: prove the score by induction",levels:[3],calculator:false,
-    build({rng}){const {s,c,introScore}=setup(rng);return {graph,params:{s,c},stem:intro+" "+introScore+" Each largest-disk move adds "+N(c)+" points, so "+M(rec)+", where "+M("c="+c)+".",parts:[
-      P("A student copies the rule as "+M("W_{n}="+(s+c)+"\\times2^{n}-"+c)+". What score does this rule predict for a stack of one disk?",1,ans.int(2*s+c),
-        "At "+M("n=1")+", "+M("W_{1}="+(s+c)+"\\times2-"+c+"="+(2*s+c))+". The actual score for one disk is "+N(s)+", so the copied rule fails the base case.",
-        "The copied rule follows the same recurrence. Checking the step without the base case would not catch the mistake."),
-      P("Use induction to prove that the correct score is "+M(formula(s,c,"n"))+" for all positive integer stack sizes.",4,answer,...proof(s,c))
+    build({rng}){const {s,c,introScore}=setup(rng);return {graph,params:{s,c},stem:intro+" "+introScore+" In a larger stack, moving the largest disk adds "+N(c)+" points, so "+M(rec)+", where "+M("c="+c)+".",parts:[
+      P("A student writes the formula "+M("W_{n}="+(s+c)+"\\times2^{n}-"+c)+" for the score. Find the score that this formula gives for a stack of one disk.",1,ans.int(2*s+c),
+        "At "+M("n=1")+", "+M("W_{1}="+(s+c)+"\\times2-"+c+"="+(2*s+c))+". The actual score for one disk is "+N(s)+", so the student's formula fails the base case.",
+        "The student's formula still satisfies the rule for "+M("T_{n+1}")+". Checking only the inductive step would not show the mistake."),
+      P("Use mathematical induction to prove that "+M(formula(s,c,"n"))+" for all positive integers "+M("n")+".",4,answer,...proof(s,c))
     ]};}});
   // Scores and stack sizes are discrete, even when a calculator is allowed.
   register({...core,niceOk:true,unknown:"calibrate-prove-and-budget",title:"Three pegs: calibrate, prove and check the budget",levels:[4],calculator:true,
     build({rng}){const {s,c,n,introScore}=setup(rng),low=score(s,c,n),high=score(s,c,n+1);
       const budget=rng.pick([low,low+rng.int(1,Math.min(50,high-low-1)),high-1]);
-      return {graph,params:{s,c,n,budget},stem:intro+" "+introScore+" Each largest-disk move adds a fixed but unknown score "+M("c")+". Rule: "+M(rec)+". The score for two disks is "+N(score(s,c,2))+".",parts:[
-        P("Find the bonus "+M("c")+".",1,ans.int(c),"Subtract twice the score for one disk from the score for two disks."),
-        P("Use induction to prove that "+M("T_{n}=\\left("+s+"+c\\right)2^{n-1}-c")+" for every positive integer "+M("n")+".",4,answer,...proof(s,c)),
-        P("Find the largest stack whose score is no more than "+N(budget)+".",2,ans.int(n),
-          "The formula is increasing. You can compare the next stack sizes using the formula, or solve its inequality for "+M("n")+".",
+      return {graph,params:{s,c,n,budget},stem:intro+" "+introScore+" In a larger stack, moving the largest disk adds "+M("c")+" points, so "+M(rec)+", where "+M("c")+" is a constant. The score for two disks is "+N(score(s,c,2))+".",parts:[
+        P("Find the value of "+M("c")+".",1,ans.int(c),"Subtract twice the score for one disk from the score for two disks."),
+        P("Use mathematical induction to prove that "+M("T_{n}=\\left("+s+"+c\\right)2^{n-1}-c")+" for all positive integers "+M("n")+".",4,answer,...proof(s,c)),
+        P("Find the largest number of disks for which the score is at most "+N(budget)+".",2,ans.int(n),
+          "The formula is increasing. You can use the formula to compare the scores for different values of "+M("n")+", or solve an inequality for "+M("n")+".",
           "A stack of "+N(n)+" scores "+N(low)+", while the next larger stack scores "+N(high)+".")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
@@ -5187,7 +5188,7 @@ QB_PRACTICE_PARTS.push([93, function () { // practice-visual-v05-dial.js
     const x=a*s,y=b*s,R=r*s, q=rng.pick([1,2]),u=rng.pick([1,2]),g=rng.int(2,4),f=rng.int(2,3);
     const tx=c*s,ty=-d*s,S=v*s;
     const k=x+s/2;
-    const intro="A game dial marks points on an Argand diagram. Its pointer starts at "+M(ztex(x,y))+". Positive turns are anticlockwise and all angles are measured in radians.";
+    const intro="A game dial marks points on an Argand diagram. The pointer starts at "+M(ztex(x,y))+". All angles are in radians.";
     return {x,y,R,q,u,g,f,tx,ty,S,k,intro,params:{x,y,R,q,u,g,f,tx,ty,S,k}};
   }
   register({...core,unknown:"read-the-radius",title:"Complex-number dial: read its radius",levels:[1],calculator:false,
@@ -5197,7 +5198,7 @@ QB_PRACTICE_PARTS.push([93, function () { // practice-visual-v05-dial.js
   register({...core,unknown:"make-a-clockwise-quarter-turn",title:"Complex-number dial: make a clockwise quarter-turn",levels:[2],calculator:false,
     skills:[...core.skills,"AHL1.13.polar-to-cartesian"],
     build({rng}){const s=setup(rng),[x,y]=rot(s.x,s.y,-1);
-      return {graph:dial(s),params:s.params,stem:s.intro+" Turn the pointer clockwise through "+M(pi(1,2))+" without changing its modulus.",parts:[
+      return {graph:dial(s),params:s.params,stem:s.intro+" The pointer is turned clockwise through an angle of "+M(pi(1,2))+" about the origin. The modulus does not change.",parts:[
         P("Find the real part of the new point.",2,ans.int(x),"A clockwise quarter-turn maps "+M("(x,y)")+" to "+M("(y,-x)")+"."),
         P("Find the imaginary part of the new point.",2,ans.int(y),"The new imaginary part is the negative of the old real part.")
       ]};}});
@@ -5205,17 +5206,17 @@ QB_PRACTICE_PARTS.push([93, function () { // practice-visual-v05-dial.js
     skills:[...core.skills,"AHL1.13.multiply-divide-polar"],
     build({rng}){const s=setup(rng),[x,y]=rot(s.x*s.g*s.f,s.y*s.g*s.f,s.q+s.u);
       const turn=(m,v)=>M(m+"\\mathrm{e}^{\\mathrm{i}"+(v===1?"\\left("+pi(1,2)+"\\right)":"\\pi")+"}");
-      return {graph:dial(s),params:s.params,stem:s.intro+" First multiply the point by "+turn(s.g,s.q)+", then by "+turn(s.f,s.u)+".",parts:[
-        P("Find the modulus after both moves.",2,ans.int(s.R*s.g*s.f),"Each multiplication scales the modulus by its own factor."),
-        P("Find the final real part.",2,ans.int(x),"The two rotations add to "+M(pi(s.q+s.u,2))+". Rotate first, then scale both coordinates."),
-        P("Find the final imaginary part.",2,ans.int(y),"Apply the same net turn and scaling to the imaginary coordinate.")
+      return {graph:dial(s),params:s.params,stem:s.intro+" The complex number at the starting point is multiplied by "+turn(s.g,s.q)+" and the result is then multiplied by "+turn(s.f,s.u)+".",parts:[
+        P("Find the modulus of the final complex number.",2,ans.int(s.R*s.g*s.f),"Each multiplication scales the modulus by its own factor."),
+        P("Find the real part of the final complex number.",2,ans.int(x),"The two rotations add to "+M(pi(s.q+s.u,2))+". Rotate first, then scale both coordinates."),
+        P("Find the imaginary part of the final complex number.",2,ans.int(y),"Apply the same net turn and scaling to the imaginary coordinate.")
       ]};}});
   register({...core,unknown:"recover-the-control-move",title:"Complex-number dial: recover a turn and scale",levels:[4],calculator:true,
     skills:[...core.skills,"AHL1.13.multiply-divide-polar"],
     build({rng}){const s=setup(rng),a=Math.atan2(s.y,s.x),b=Math.atan2(s.ty,s.tx),delta=norm(b-a);
-      return {graph:dial(s),params:s.params,stem:s.intro+" One move turns and scales the pointer to "+M(ztex(s.tx,s.ty))+". The turn is at least zero but less than one full revolution.",parts:[
-        P("Find the scale factor. Give an exact fraction or integer.",2,ans.frac(s.S,s.R),"Divide the final modulus by the original modulus."),
-        P("Find the anticlockwise turn to three significant figures.",4,ans.sf(delta,3),
+      return {graph:dial(s),params:s.params,stem:s.intro+" The pointer is turned anticlockwise about the origin through an angle "+M("\\theta")+", where "+M("0\\le\\theta<2\\pi")+", and its length is multiplied by a scale factor. The pointer is then at "+M(ztex(s.tx,s.ty))+".",parts:[
+        P("Find the exact value of the scale factor.",2,ans.frac(s.S,s.R),"Divide the final modulus by the original modulus."),
+        P("Find the value of "+M("\\theta")+", correct to three significant figures.",4,ans.sf(delta,3),
           "Find the arguments of the two points in their correct quadrants.",
           "Subtract the original argument from the final argument. Add "+M("2\\pi")+" if the difference is negative.")
       ]};}});
@@ -5223,15 +5224,15 @@ QB_PRACTICE_PARTS.push([93, function () { // practice-visual-v05-dial.js
     syllabus:["1.13","3.8"],skills:[...core.skills,"SL3.8.solve-basic"],
     build({rng}){const s=setup(rng),a=Math.atan2(s.y,s.x),t=Math.acos(s.k/s.R),turns=[norm(t-a),norm(-t-a)].sort((x,y)=>x-y),imag=-Math.sqrt(s.R*s.R-s.k*s.k);
       const reasoning=[
-        "If the final argument is "+M("\\theta")+", the real part is "+M(s.R+"\\cos\\theta")+". Set this equal to the gate coordinate.",
+        "If the final argument is "+M("\\varphi")+", the real part is "+M(s.R+"\\cos\\varphi")+". Set this equal to "+N(s.k)+".",
         "The two arguments have opposite signs: "+M("\\pm\\arccos\\left("+fmt.frac(2*s.k,2*s.R)+"\\right)")+".",
-        "Subtract the starting argument from each, then put each turn in the interval from zero up to but not including "+M("2\\pi")+"."
+        "Subtract the starting argument from each, then add "+M("2\\pi")+" where this is needed to give an angle with "+M("0\\le\\theta<2\\pi")+"."
       ];
-      return {graph:dial(s,s.k),params:s.params,stem:s.intro+" Keep the modulus unchanged. A gate accepts any endpoint with real part "+N(s.k)+". Consider turns from zero up to but not including one full revolution.",parts:[
-        P("Find the smaller allowed turn, to three significant figures.",3,ans.sf(turns[0],3),...reasoning),
-        P("Find the larger allowed turn, to three significant figures.",3,ans.sf(turns[1],3),...reasoning),
-        P("A second rule requires the endpoint below the real axis. Find its imaginary part to three significant figures.",2,ans.sf(imag,3),
-          "The endpoint is on the lower half of the same circle. Use its known real part and the original modulus to find the magnitude of the imaginary coordinate, then choose the negative sign.")
+      return {graph:dial(s,s.k),params:s.params,stem:s.intro+" The pointer is turned anticlockwise about the origin through an angle "+M("\\theta")+", where "+M("0\\le\\theta<2\\pi")+", without changing its modulus. It stops at a point on the gate, which is the line where the real part is "+N(s.k)+".",parts:[
+        P("There are two possible values of "+M("\\theta")+". Find the smaller value, correct to three significant figures.",3,ans.sf(turns[0],3),...reasoning),
+        P("Find the larger value of "+M("\\theta")+", correct to three significant figures.",3,ans.sf(turns[1],3),...reasoning),
+        P("One of the two possible final points is below the real axis. Find its imaginary part, correct to three significant figures.",2,ans.sf(imag,3),
+          "The point is on the lower half of the circle. Use its real part and the modulus to find the size of the imaginary part, then choose the negative sign.")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -5411,7 +5412,7 @@ QB_PRACTICE_PARTS.push([103, function () { // practice-visual-v15-spatial-rails.
   }
   const table=pts=>({head:["Point",M("x"),M("y"),M("z")],rows:pts.map((p,i)=>[names[i],...p.map(N)])});
   const draw=pts=>({graph:figure(pts),table:table(pts)});
-  const stem="The solid rail joins A to B. The dashed rail joins C to D. The top and side views show different projections. Use the table for exact coordinates.";
+  const stem="The solid rail joins A to B. The dashed rail joins C to D. The diagram shows a top view, with $x$ and $y$, and a side view, with $x$ and $z$. The table gives the exact coordinates.";
   function setup(rng){
     const A=[rng.int(-5,5),rng.int(-3,4),rng.int(4,8)],a=rng.int(2,5),b=rng.int(2,5),r=rng.int(1,5),q=rng.int(1,4),shift=rng.int(1,7);
     const crossed=rng.int(0,1)===1,classId=rng.int(0,3), component=rng.int(0,2);
@@ -5422,47 +5423,47 @@ QB_PRACTICE_PARTS.push([103, function () { // practice-visual-v15-spatial-rails.
   register({...core,unknown:"read-a-spatial-rail-direction",title:"Rail junction: read a direction component",levels:[1],
     build({rng}){const s=setup(rng),pts=[s.A,s.B,s.C,s.D],rail=rng.int(0,1),k=s.component,chr=["x","y","z"][k],name=rail===0?"A to B":"C to D";
       return {stem,...draw(pts),params:{pts,rail,k},parts:[
-        P("Find the change in "+M(chr)+" as you move from "+name+".",2,ans.int((rail===0?s.u:s.v)[k]),"Subtract the starting coordinate from the ending coordinate in that component.")
+        P("Find the change in "+M(chr)+" from "+name+".",2,ans.int((rail===0?s.u:s.v)[k]),"Subtract the starting coordinate from the ending coordinate in that component.")
       ]};}});
   register({...core,unknown:"test-two-spatial-directions",title:"Rail junction: test whether two directions are parallel",levels:[2],
     build({rng}){const s=setup(rng),k=rng.int(2,4),parallel=rng.int(0,1)===1,C=add(s.A,[2,-2,3]),D=add(C,[s.u[0]*k,parallel?0:s.b,s.u[2]*k]),pts=[s.A,s.B,C,D];
       return {stem,...draw(pts),params:{pts},parts:[
         P("Divide the change in "+M("x")+" from C to D by the change in "+M("x")+" from A to B.",2,ans.int(k),"Calculate both horizontal changes from the table, then take their ratio."),
-        P("Do the two rails have parallel directions?",2,ans.choice(rng,{text:parallel?"Yes: the direction vectors are proportional.":"No: the directions are not proportional.",value:parallel},
+        P("Are the two rails parallel?",2,ans.choice(rng,{text:parallel?"Yes: the direction vectors are proportional.":"No: the directions are not proportional.",value:parallel},
           [{text:parallel?"No: the directions are not proportional.":"Yes: the direction vectors are proportional.",value:!parallel},{text:"They must be perpendicular.",value:"perpendicular"}]),
           "Check the same scale factor in every component. In the first rail the change in "+M("y")+" is zero.")
       ]};}});
-  register({...core,unknown:"audit-a-top-view-crossing",title:"Rail junction: check a top-view crossing in space",levels:[3],
+  register({...core,unknown:"audit-a-top-view-crossing",title:"Rail junction: check whether two rails meet",levels:[3],
     build({rng}){const s=setup(rng),pts=[s.A,s.B,s.C,s.D],x=s.A[0]+s.a,gap=s.C[2]+s.q-(s.A[2]+s.r);
       return {stem:stem+" In the top view the rails appear to cross.",...draw(pts),params:{pts},parts:[
         P("Find the "+M("x")+"-coordinate of the crossing in the top view.",1,ans.int(x),"The entire dashed rail has this fixed "+M("x")+"-coordinate."),
-        P("At the top-view crossing, calculate the height on CD minus the height on AB.",3,ans.int(gap),"The common horizontal point is halfway along each rail. Average the endpoint heights on each rail and subtract in the stated order."),
-        P("How does this difference tell you whether the rails meet?",2,ans.pick({text:"They meet only if the difference is zero.",value:"zero"},[{text:"They meet whenever the top view shows a crossing.",value:"top-view",why:"The top view does not show heights."},{text:"They meet only if the difference is positive.",value:"positive",why:"A nonzero difference means that one rail passes above the other."},{text:"They meet if the rails are not parallel.",value:"not-parallel",why:"In three dimensions, lines that are not parallel can be skew."}]),
-          gap===0?"Both rails reach the same height at the same horizontal point. They meet.":"Their heights differ at the only candidate crossing, so the rails do not meet.")
+        P("At this crossing, find the height of rail CD minus the height of rail AB.",3,ans.int(gap),"The common horizontal point is halfway along each rail. Average the endpoint heights on each rail and subtract in the stated order."),
+        P("How does this difference show whether the rails meet?",2,ans.pick({text:"They meet only if the difference is zero.",value:"zero"},[{text:"They meet whenever the top view shows a crossing.",value:"top-view",why:"The top view does not show heights."},{text:"They meet only if the difference is positive.",value:"positive",why:"A nonzero difference means that one rail passes above the other."},{text:"They meet if the rails are not parallel.",value:"not-parallel",why:"In three dimensions, lines that are not parallel can be skew."}]),
+          gap===0?"Both rails reach the same height at the same horizontal point. They meet.":"Their heights differ at the only point where they could cross, so the rails do not meet.")
       ]};}});
-  register({...core,niceOk:true,unknown:"classify-two-extended-rails",title:"Rail junction: classify the extended supporting lines",levels:[4],calculator:true,
+  register({...core,niceOk:true,unknown:"classify-two-extended-rails",title:"Rail junction: classify the extended lines",levels:[4],calculator:true,
     build({rng}){const s=setup(rng),i=s.classId, C=i===0?add(s.A,mul(s.u,1.5)):i===1?add(s.A,[s.a,0,s.r+s.shift]):[s.C[0],s.C[1],s.A[2]+s.r-s.q+(i===3?s.shift:0)];
       const D=add(C,i<2?mul(s.u,2):s.v), pts=[s.A,s.B,C,D],dy=D[1]-C[1];
       const why=["The direction vectors are proportional and C lies on the first extended line, so the lines coincide.",
         "The direction vectors are proportional but C fails the height condition for the first line at the same horizontal position.",
         "The directions are not proportional. At the horizontal crossing, the two heights coincide.",
         "The directions are not proportional, and the heights at the only horizontal crossing differ."];
-      return {stem:stem+" Extend both rails indefinitely as straight lines.",...draw(pts),params:{pts},parts:[
+      return {stem:stem+" Both rails are extended to form infinite straight lines.",...draw(pts),params:{pts},parts:[
         P("Find the "+M("y")+"-component of the direction vector from C to D.",2,ans.int(dy),"Subtract the starting "+M("y")+"-coordinate from the ending coordinate."),
         P("Classify the two extended lines.",4,choice(rng,i),why[i])
       ]};}});
-  register({...core,unknown:"shift-a-rail-and-check-its-endpoints",title:"Rail junction: fix the height and check the finite rails",levels:[5],calculator:true,
+  register({...core,unknown:"shift-a-rail-and-check-its-endpoints",title:"Rail junction: change a height and check the endpoints",levels:[5],calculator:true,
     build({rng}){const s=setup(rng),tNum=[3,5,9][rng.int(0,2)],sNum=rng.int(1,5),run=7+rng.int(0,3)*7,rise=rng.int(2,6),tilt=rng.int(2,8),liftZ=rng.int(3,10);
       const A=s.A,B=add(A,[run,0,rise]),C=[A[0]+tNum*run/7,A[1]-sNum,A[2]+liftZ],D=add(C,[0,4,tilt]),pts=[A,B,C,D];
       const dZ=rise*tNum/7-liftZ-tilt*sNum/4, inside=tNum<=7&&sNum<=4;
-      return {stem:stem+" In each rail's parameterization the start is at parameter "+N(0)+" and the end at "+N(1)+". Raise or lower CD by adding the same amount "+M("k")+" to the heights of C and D. The horizontal positions do not change.",...draw(pts),
+      return {stem:stem+" The line through A and B has equation "+M("\\boldsymbol{r}=\\overrightarrow{OA}+\\lambda\\overrightarrow{AB}")+", and the line through C and D has equation "+M("\\boldsymbol{r}=\\overrightarrow{OC}+\\mu\\overrightarrow{CD}")+", where O is the origin. The rail CD is then moved vertically, so that "+M("k")+" is added to the "+M("z")+"-coordinates of C and D.",...draw(pts),
         params:{pts},
         parts:[
-          P("On the extended rail AB, find the parameter at the horizontal crossing with the extended rail CD.",2,ans.sf(tNum/7),"Equate the "+M("x")+"-coordinate on AB to the fixed "+M("x")+"-coordinate on CD."),
+          P("In the top view, the two extended rails cross. Find the value of "+M("\\lambda")+" at this crossing.",2,ans.sf(tNum/7),"Equate the "+M("x")+"-coordinate on AB to the fixed "+M("x")+"-coordinate on CD."),
           P("Find the value of "+M("k")+" for which the two extended lines meet.",4,ans.sf(dZ),
-            "Use the common "+M("y")+"-coordinate to find the parameter on CD: "+F(sNum,4)+". Then subtract the original CD height from the AB height at those two parameters."),
-          P("After this shift, does the meeting point belong to both finite rails?",2,status(rng,inside),
-            "Both unrounded parameters must lie between "+N(0)+" and "+N(1)+", inclusive. The AB parameter is "+F(tNum,7)+" and the CD parameter is "+F(sNum,4)+".")
+            "Use the common "+M("y")+"-coordinate to find "+M("\\mu="+fmt.frac(sNum,4))+". Then subtract the original height on CD from the height on AB at these values of "+M("\\lambda")+" and "+M("\\mu")+"."),
+          P("When the two extended lines meet, is the meeting point on both rails AB and CD?",2,status(rng,inside),
+            "Both "+M("\\lambda")+" and "+M("\\mu")+" must be between "+N(0)+" and "+N(1)+", inclusive. Here "+M("\\lambda="+fmt.frac(tNum,7))+" and "+M("\\mu="+fmt.frac(sNum,4))+".")
         ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -5590,46 +5591,46 @@ function fig(s,side=false){
   const u=s.p+5, z=s.q/2-1, sign=s.h>0?1:-1, y=z+sign*2;
   shapes.push(text([u+2,z+4.5],"Side view"),line([u-.7,z],[u+4.4,z],undefined,true),line([u,z],[u+3,y]),
    point([u,z],"A",[-1,-1]),point([u+3,y],"C",[.2,sign]));
-  alt+=" Side view: C is "+(sign>0?"above":"below")+" the dashed reference level through A.";
+  alt+=" Side view: C is "+(sign>0?"above":"below")+" the dashed horizontal line through A.";
  }
  return {params:s,graph:{shapes,alt}};
 }
-const desc="A panel is made from two triangular plates, ABC and ACD, joined along AC. A, B and D are at height zero. The top view shows the horizontal distances. All coordinates and lengths are in centimetres.";
-const coord=s=>" Point C is at "+M("("+s.p+","+s.q+","+s.h+")")+". Point A is the origin; B lies on the positive x-axis and D lies on the positive y-axis.";
+const desc="A panel is made from two triangular plates, ABC and ACD, joined along AC. A, B and D are at height zero. The diagram shows the panel seen from above, with horizontal distances. All coordinates and lengths are in centimetres.";
+const coord=s=>" Point A is the origin, B is on the positive "+M("x")+"-axis and D is on the positive "+M("y")+"-axis. Point C has coordinates "+M("("+s.p+","+s.q+","+s.h+")")+".";
 register({...C,skills:["AHL3.16.area-triangle-parallelogram"],unknown:"hinge-plan-triangle",title:"Hinged Panel: read the top-view area",levels:[1],build({rng:r}){
  const s=setup(r);return {...fig(s),stem:desc,parts:[Q("Find the area of triangle ABC in the top view, in $\\mathrm{cm}^{2}$.",1,s.p*s.q/2,"In the top view, AB and BC are perpendicular. Multiply their lengths and divide by two.")]};
 }});
 register({...C,skills:["AHL3.16.vector-product"],unknown:"hinge-normal-component",title:"Hinged Panel: find a cross-product component",levels:[2],build({rng:r}){
  const s=setup(r),j=r.int(0,1);return {...fig({...s,j}),stem:desc+coord(s),parts:[
-  Q("Find the "+(j?"third":"second")+" component of "+M("\\overrightarrow{AB}\\times\\overrightarrow{AC}")+".",3,j?s.p*s.q:-s.p*s.h,"Read the side vectors from the diagram and coordinates, then expand the required component of the cross product.")]};
+  Q("Find the "+(j?"third":"second")+" component of "+M("\\overrightarrow{AB}\\times\\overrightarrow{AC}")+".",3,j?s.p*s.q:-s.p*s.h,"Use the diagram and the coordinates to write down the two vectors, then calculate the required component of the cross product.")]};
 }});
 register({...C,unknown:"hinge-one-plate",title:"Hinged Panel: distinguish plate and top-view areas",levels:[3],build({rng:r}){
  const s=setup(r),j=r.int(0,1),base=j?s.q:s.p,other=j?s.p:s.q,radicand=other*other+s.h*s.h;
  return {...fig({...s,j}),stem:desc+coord(s),parts:[
-  Q("For plate "+(j?"ACD":"ABC")+", find the square of the magnitude of the cross product of its two sides from A.",3,base*base*radicand,"Write the two side vectors from A. Square and add the components of their cross product."),
-  P("Hence find the exact area of the plate, in $\\mathrm{cm}^{2}$.",2,ans.exact(base*Math.sqrt(radicand)/2,fmt.surd(radicand,base/2)),"Take the square root to recover the magnitude, then divide by two. Leave a square root in the answer if needed.")]};
+  Q("Find the exact value of "+M("\\left|\\overrightarrow{"+(j?"AC":"AB")+"}\\times\\overrightarrow{"+(j?"AD":"AC")+"}\\right|^{2}")+".",3,base*base*radicand,"Write the two vectors and find their cross product. Square and add the components of their cross product."),
+  P("Hence find the exact area of plate "+(j?"ACD":"ABC")+", in $\\mathrm{cm}^{2}$.",2,ans.exact(base*Math.sqrt(radicand)/2,fmt.surd(radicand,base/2)),"Take the square root to find the magnitude, then divide by two. Leave a square root in the answer if needed.")]};
 }});
 register({...C,unknown:"hinge-lost-area",title:"Hinged Panel: compare total material and plan areas",calculator:true,levels:[4],build({rng:r}){
  const s=setup(r);return {...fig(s),stem:desc+coord(s),parts:[
-  T("Find the total actual area of both plates, in $\\mathrm{cm}^{2}$. Give your answer to three significant figures.",4,total(s.p,s.q,s.h),"Find half the magnitude of each plate’s cross product, then add. Do not combine the vectors before taking magnitudes."),
-  T("Find the percentage of that actual area that is visible in the top view. Give your answer to three significant figures.",2,100*s.p*s.q/total(s.p,s.q,s.h),"Divide the rectangular top-view area by the unrounded total actual area and multiply by one hundred.")]};
+  T("Find the total actual area of the two plates, in $\\mathrm{cm}^{2}$. Give your answer to three significant figures.",4,total(s.p,s.q,s.h),"Find half the magnitude of each plate’s cross product, then add. Do not combine the vectors before taking magnitudes."),
+  T("Find the area of the panel in the top view as a percentage of this actual area. Give your answer to three significant figures.",2,100*s.p*s.q/total(s.p,s.q,s.h),"Divide the rectangular top-view area by the unrounded total actual area and multiply by one hundred.")]};
 }});
 register({...C,unknown:"hinge-recover-signed-height",title:"Hinged Panel: recover a signed height from two views",calculator:true,levels:[5],build({rng:r}){
  // Pythagorean pairs give a genuinely exact area measurement.
  const s=setup(r),k=r.int(1,2),pair=r.pick([[4,3,5],[5,12,13],[12,5,13]]);
  s.p=r.pick([8,10,12]);s.q=k*pair[0];s.h=k*pair[1]*Math.sign(s.h);
  s.measured=s.p*k*pair[2]/2;
- return {...fig(s,true),stem:desc+" The actual area of plate ABC is "+F(s.measured)+" $\\mathrm{cm}^{2}$. The side view shows whether C is above or below the height-zero line.",parts:[
-  Q("Find the signed height of C, in centimetres. Use a negative value below height zero.",4,s.h,"From the measured area, find the magnitude of the cross product of AB and AC. Its square is the square of AB times the sum of BC's horizontal length squared and C's height squared. The side view supplies the sign."),
-  T("Find the actual area of the other plate, in $\\mathrm{cm}^{2}$. Give your answer to three significant figures.",4,face(s.q,s.p,s.h),"Rebuild AC using the signed height. Take half the magnitude of the cross product of AC and AD.")]};
+ return {...fig(s,true),stem:desc+" The actual area of plate ABC is "+F(s.measured)+" $\\mathrm{cm}^{2}$. The side view shows whether C is above or below the horizontal plane through A.",parts:[
+  Q("Find the height of C, in centimetres. Give a negative answer if C is below height zero.",4,s.h,"Use the given area to find the magnitude of the cross product of the vectors AB and AC. The square of this magnitude is the square of AB multiplied by the sum of the square of BC in the top view and the square of the height of C. The side view shows whether the height is positive or negative."),
+  T("Find the actual area of plate ACD, in $\\mathrm{cm}^{2}$. Give your answer to three significant figures.",4,face(s.q,s.p,s.h),"Write the vector AC using the height from part (a). Take half the magnitude of the cross product of AC and AD.")]};
 }});
 register({...C,unknown:"hinge-material-budget",title:"Hinged Panel: maximize height under a material cap",calculator:true,levels:[5],build({rng:r}){
  const s=setup(r),target=r.int(3,8),budget=Math.floor((total(s.p,s.q,target)+total(s.p,s.q,target+1))/2);
  s.budget=budget;
- return {...fig(s),stem:desc+" The workshop has "+F(budget)+" $\\mathrm{cm}^{2}$ of sheet. The height of C can be set to any whole number from one to twelve centimetres. Assume no cutting waste.",parts:[
-  Q("Find the greatest allowed height of C, in centimetres.",4,target,"Build the sum of the two cross-product magnitudes divided by two. This total increases with positive height. Find consecutive whole heights that bracket the available area."),
-  T("At that height, how much sheet remains? Give your answer to three significant figures, in $\\mathrm{cm}^{2}$.",2,budget-total(s.p,s.q,target),"Subtract the unrounded total area at the allowed height from the available area."),
-  T("How much extra sheet would be needed to raise C by another centimetre? Give your answer to three significant figures, in $\\mathrm{cm}^{2}$.",2,total(s.p,s.q,target+1)-budget,"Calculate the total at the next height and subtract the original amount available, not the amount used.")]};
+ return {...fig(s),stem:desc+" The two plates are cut from "+F(budget)+" $\\mathrm{cm}^{2}$ of metal sheet, and no metal is wasted in cutting. The height of C, in centimetres, must be an integer from "+F(1)+" to "+F(12)+".",parts:[
+  Q("Find the greatest possible height of C, in centimetres.",4,target,"The total area is half the sum of the magnitudes of the two cross products. It increases as the height increases. Find the last integer height for which the total area is not more than the area of the sheet."),
+  T("Find the area of sheet that is left when C is at this height, in $\\mathrm{cm}^{2}$. Give your answer to three significant figures.",2,budget-total(s.p,s.q,target),"Subtract the unrounded total area at this height from the area of the sheet."),
+  T("Find the extra area of sheet that would be needed to make C one centimetre higher, in $\\mathrm{cm}^{2}$. Give your answer to three significant figures.",2,total(s.p,s.q,target+1)-budget,"Calculate the total at the next height and subtract the original amount available, not the amount used.")]};
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -5642,8 +5643,7 @@ QB_PRACTICE_PARTS.push([116, function () { // practice-visual2-v08-lift-handoff.
  const K="t3-v2-lift-handoff", V=["AHL3.12.position-displacement","AHL3.12.vector-algebra"], I=["AHL3.15.classify-lines","AHL3.15.intersection-point"];
  const C={type:K,home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],syllabus:["3.12","3.15"],skills:[...V,...I],representation:"graph",format:"value",situationKey:"simultaneous-rail-handoff",calculator:false};
  const flags=[..."ABCD"];
- const intro="Two service carts travel along straight rails, one from A to B and the other from C to D. The map is a view from above, so it shows position but not height. The table gives the full coordinates of each endpoint: east, north, then height.";
- const worked=" In a separate example, a cart taking six minutes to travel along a rail reaches the one-third point after two minutes.";
+ const intro="Two carts move along straight rails, the first from A to B and the second from C to D. The map shows the rails seen from above, so it does not show height. The table gives the coordinates of the ends of the rails, in metres, in the order east, north, height.";
  const vec=v=>M("("+v.join(",")+")");
  const step=(m,d,t)=>m.map((v,i)=>v+t*d[i]);
  const sub=(v,u)=>v.map((q,i)=>q-u[i]);
@@ -5664,8 +5664,8 @@ QB_PRACTICE_PARTS.push([116, function () { // practice-visual2-v08-lift-handoff.
   return {graph:{shapes,alt:"Overhead map. A to B runs from lower left to upper right. C to D runs from lower right to upper left. Both lines cross on the map. Endpoint coordinates are in the table."},
     table:{head:["Endpoint","Coordinates"],rows:s.end.map((e,i)=>[flags[i],vec(e)])},params:s};
  }
- const time=s=>" Both carts move at a constant rate and do not pause. A to B takes "+F(s.p*s.ca)+" minutes, and C to D takes "+F(s.q*s.cb)+" minutes. Clock times are measured in minutes from the same reference signal.";
- const solve=s=>["The projected rails are not parallel, so there is just one possible common position on the map.",
+ const time=s=>" Each cart moves at a constant speed. The first cart takes "+F(s.p*s.ca)+" minutes to go from A to B, and the second cart takes "+F(s.q*s.cb)+" minutes to go from C to D. The time "+M("t")+" is measured in minutes on the same clock for both carts.";
+ const solve=s=>["On the map the rails are not parallel, so they cross at only one point.",
    "Equate the east and north coordinates. The two fractions of the way along the rails are "+frac(s.u,s.p)+" and "+frac(s.v,s.q)+".",
    "Compare heights at these fractions: "+F(s.m[2])+" and "+F(s.n[2])+"."];
  const modeAnswer=(r,k)=>{const a=[
@@ -5677,39 +5677,39 @@ QB_PRACTICE_PARTS.push([116, function () { // practice-visual2-v08-lift-handoff.
   const s=setup(r,"meet"),rail=r.pick([0,1]),side=r.pick(["left","right"]);
   const indices=rail?[2,3]:[0,1],i=side==="left"?(rail?3:0):(rail?2:1);
   return {...board({...s,i}),stem:intro,parts:[
-    P("Use the map to identify the "+side+" endpoint of rail "+flags[indices[0]]+" to "+flags[indices[1]]+". What is its height?",1,ans.int(s.end[i][2]),"Read the endpoint label from the map, then the third coordinate from its row.")
+    P("On the map, one end of the rail from "+flags[indices[0]]+" to "+flags[indices[1]]+" is further to the "+side+". Write down the height of this end, in metres.",1,ans.int(s.end[i][2]),"Read the letter from the map, then read the third coordinate in its row of the table.")
   ]};
  }});
  register({...C,syllabus:["3.12"],skills:V,unknown:"calculate-a-route-displacement",levels:[2],title:"Lift handoff: calculate signed components of a displacement",build({rng:r}){
   const s=setup(r,"meet"),rail=r.pick([0,1]),i=2*rail, v=sub(s.end[i+1],s.end[i]);
   return {...board({...s,rail}),stem:intro,parts:[
-    P("Find the first component of the displacement from "+flags[i]+" to "+flags[i+1]+".",2,ans.int(v[0]),"Subtract the start coordinate from the end coordinate."),
-    P("Find the vertical component of this displacement.",2,ans.int(v[2]),"Subtract the third coordinate at the start from the third coordinate at the end.")
+    P("Find the first component of "+M("\\overrightarrow{"+flags[i]+flags[i+1]+"}")+".",2,ans.int(v[0]),"Subtract the first coordinate at the start from the first coordinate at the end."),
+    P("Find the third component of "+M("\\overrightarrow{"+flags[i]+flags[i+1]+"}")+".",2,ans.int(v[2]),"Subtract the third coordinate at the start from the third coordinate at the end.")
   ]};
  }});
  register({...C,unknown:"check-a-map-crossing-in-space",levels:[3],title:"Lift handoff: check a map crossing in space",build({rng:r}){
   const s=setup(r,r.pick(["height","meet"]));
   const options=[{value:1,text:"They intersect in space."},{value:0,text:"They are skew."},{value:2,text:"They are parallel."}],idx=s.gap===0?0:1;
-  return {...board(s),stem:intro+" At the crossing on the map, the cart from A has travelled "+frac(s.u,s.p)+" of its rail and the cart from C has travelled "+frac(s.v,s.q)+" of its rail.",parts:[
-    P("Find the first cart's height at the crossing on the map.",2,ans.int(s.m[2]),"Add the stated fraction of the vertical displacement to the initial height."),
-    P("Find the second cart's height at that same crossing on the map.",2,ans.int(s.n[2]),"Use the C to D endpoints for this interpolation."),
-    P("Which statement is true of the two rails?",1,ans.choice(r,options[idx],options.filter((_,i)=>i!==idx)),"Equal heights make the projected crossing a true intersection. Different heights make the rails skew because they cannot share any other map position.")
+  return {...board(s),stem:intro+" At the point where the rails cross on the map, the first cart has travelled "+frac(s.u,s.p)+" of the distance from A to B and the second cart has travelled "+frac(s.v,s.q)+" of the distance from C to D.",parts:[
+    P("Find the height of the first cart at this point, in metres.",2,ans.int(s.m[2]),"Add the given fraction of the vertical displacement to the initial height."),
+    P("Find the height of the second cart at this point on the map, in metres.",2,ans.int(s.n[2]),"Use the heights of C and D in the same way."),
+    P("Which statement about the two rails is true?",1,ans.choice(r,options[idx],options.filter((_,i)=>i!==idx)),"If the heights are equal, the rails intersect at this point. If the heights are different, the rails are skew, because they do not cross at any other point on the map.")
   ]};
  }});
  register({...C,unknown:"schedule-a-handoff-on-crossing-rails",levels:[4],title:"Lift handoff: set two clocks for the same meeting",build({rng:r}){
   const s=setup(r,"meet");
-  return {...board(s),stem:intro+worked+time(s)+" The cart at A starts at clock time "+F(s.aStart)+". Find when the other should start so they meet.",parts:[
-    P("At what clock time does the A cart reach the rails' crossing?",4,ans.int(s.aStart+s.u*s.ca),...solve(s),"Multiply its fraction of the rail by its travel time, then add its start time."),
-    P("At what clock time should the C cart start?",2,ans.int(s.ready),"Subtract the time the C cart takes to reach the crossing from the required meeting time.")
+  return {...board(s),stem:intro+time(s)+" The rails intersect. The first cart leaves A at "+M("t="+s.aStart)+".",parts:[
+    P("Find the value of "+M("t")+" when the first cart reaches the point of intersection of the rails.",4,ans.int(s.aStart+s.u*s.ca),...solve(s),"Multiply its fraction of the rail by its travel time, then add its start time."),
+    P("The two carts must reach this point at the same time. Find the value of "+M("t")+" at which the second cart must leave C.",2,ans.int(s.ready),"Subtract the time the second cart takes to reach the point from the time found in part (a).")
   ]};
  }});
  register({...C,unknown:"distinguish-height-and-clock-faults",levels:[5],title:"Lift handoff: distinguish a height fault from a timing fault",build({rng:r}){
   const s=setup(r,r.pick(["height","clock","meet"]));
-  return {...board(s),stem:intro+worked+time(s)+" The carts start at A and C at clock times "+F(s.aStart)+" and "+F(s.bStart)+", respectively.",parts:[
-    P("How many minutes after its own start does the C cart reach the crossing on the map?",3,ans.int(s.v*s.cb),...solve(s),"Multiply its travel fraction by its full travel time."),
-    P("Which statement correctly describes the original run?",3,modeAnswer(r,s.mode),...solve(s),"For a real handoff, the heights and the two clock times at the crossing must both agree."),
-    P("The entire C to D rail can be shifted vertically, and its start time can change. Keeping the A cart fixed, what vertical shift would make the rails meet in space? Give a negative number to lower the rail and zero for no change.",3,ans.int(s.gap===0?0:-s.gap),
-      "Moving the rail up or down does not change the overhead crossing. Subtract the C cart's height there from the A cart's height.")
+  return {...board(s),stem:intro+time(s)+" The first cart leaves A at "+M("t="+s.aStart)+" and the second cart leaves C at "+M("t="+s.bStart)+".",parts:[
+    P("Find the time, in minutes, that the second cart takes to go from C to the point where the rails cross on the map.",3,ans.int(s.v*s.cb),...solve(s),"Multiply its fraction of the way along the rail by its total travel time."),
+    P("Which statement about the two carts is true?",3,modeAnswer(r,s.mode),...solve(s),"The carts meet only if the heights are equal and the two carts arrive at the same time."),
+    P("The whole rail from C to D can be moved vertically. Find the distance, in metres, that it must be moved up for the two rails to intersect. Give a negative answer if it must be moved down, and zero if it does not need to be moved.",3,ans.int(s.gap===0?0:-s.gap),
+      "Moving the rail up or down does not change the map. At the point where the rails cross on the map, subtract the height of the rail from C to D from the height of the rail from A to B.")
   ]};
  }});
 })(typeof window==="undefined"?globalThis:window);
@@ -5898,32 +5898,32 @@ QB_PRACTICE_PARTS.push([130, function () { // practice-wave2-w01-w02.js
       };
       return {
         params: { m,n,p,q,a,b },
-        stem: "A function is already split into partial fractions: " + M("F(u)=" + expression) + ". Define " + M("G(x)=F\\left(" + lin(m,n) + "\\right)") +
-          ". Write " + M("G(x)") + " in the form " + M(F("\\alpha","x-r") + " + " + F("\\beta","x-s")) + ", where " + M("r<s") + ".",
+        stem: "The function " + M("F") + " is given in partial fractions by " + M("F(u)=" + expression) + ". The function " + M("G") + " is given by " + M("G(x)=F\\left(" + lin(m,n) + "\\right)") +
+          ". It can be written in the form " + M("G(x)=" + F("\\alpha","x-r") + " + " + F("\\beta","x-s")) + ", where " + M("r<s") + ".",
         parts: [
-          P("Find the smaller excluded input " + M("r") + ".", 1, ans.frac(low-n,m), [
-            "The excluded inputs come from " + M(lin(m,n) + "=" + p) + " and " + M(lin(m,n) + "=" + q) + ".",
+          P("Find the value of " + M("r") + ".", 1, ans.frac(low-n,m), [
+            M("G(x)") + " does not exist when a denominator is zero, so solve " + M(lin(m,n) + "=" + p) + " and " + M(lin(m,n) + "=" + q) + ".",
             "The respective solutions are " + M(frac(p-n,m)) + " and " + M(frac(q-n,m)) + ". The smaller is " + M(r) + ".",
           ]),
-          P("Find the greater excluded input " + M("s") + ".", 1, ans.frac(high-n,m), [
-            "Compare the two solved inputs. The greater is " + M(s) + ".",
+          P("Find the value of " + M("s") + ".", 1, ans.frac(high-n,m), [
+            "Compare the two solutions. The greater is " + M(s) + ".",
           ]),
-          P("Find the numerator " + M("\\alpha") + " over " + denom("r") + ".", 2, ans.frac(smallA,m), [
+          P("Find the value of " + M("\\alpha") + ".", 2, ans.frac(smallA,m), [
             rewrite(low,smallA),
-            "This is the factor that is zero at the smaller excluded input, so it supplies " + M("\\alpha=" + frac(smallA,m)) + ".",
+            "This factor is zero at " + M("x=r") + ", so " + M("\\alpha=" + frac(smallA,m)) + ".",
           ]),
-          P("Find the numerator " + M("\\beta") + " over " + denom("s") + ".", 2, ans.frac(bigA,m), [
+          P("Find the value of " + M("\\beta") + ".", 2, ans.frac(bigA,m), [
             rewrite(high,bigA),
-            "This is the factor that is zero at the greater excluded input, so it supplies " + M("\\beta=" + frac(bigA,m)) + ".",
+            "This factor is zero at " + M("x=s") + ", so " + M("\\beta=" + frac(bigA,m)) + ".",
           ]),
-          P("A student moves both excluded inputs but keeps the original numerators. Why is that incorrect?", 1, ans.choice(rng,
-            { value:"scale", text:"Making each denominator have leading coefficient one requires dividing its numerator by the same factor." },
+          P("A student finds " + M("r") + " and " + M("s") + " correctly but uses the numerators of " + M("F(u)") + " as the values of " + M("\\alpha") + " and " + M("\\beta") + ". Which statement about this method is correct?", 1, ans.choice(rng,
+            { value:"scale", text:"It is not correct: when the coefficient of $x$ in each denominator is made equal to one, each numerator must be divided by the same number." },
             [
-              { value:"none", text:"It is not incorrect: an input change only moves excluded values." },
-              { value:"multiply", text:"The numerators must instead be multiplied by the denominator scale." },
-              { value:"sum", text:"The two original numerators must be replaced with their sum." },
+              { value:"none", text:"It is correct: replacing $u$ changes only the values at which the denominators are zero." },
+              { value:"multiply", text:"It is not correct: each numerator must be multiplied by the coefficient of $x$ in its denominator." },
+              { value:"sum", text:"It is not correct: each numerator must be replaced by the sum of the two numerators." },
             ],4), [
-              "After the input change, the leading coefficient of both denominators is " + M(num(m)) + ". Factoring that out divides each numerator by " + M(num(m)) + ".",
+              "In " + M("G(x)") + ", the coefficient of " + M("x") + " in both denominators is " + M(num(m)) + ". Taking out this factor divides each numerator by " + M(num(m)) + ".",
             ]),
         ],
       };
@@ -5942,17 +5942,17 @@ QB_PRACTICE_PARTS.push([130, function () { // practice-wave2-w01-w02.js
         params: { r,s,lo,hi },
         stem: "Let " + M("I=" + Int(lo,hi,form,"x")) + ". Use the substitution " + M("u=x^{2}") + ".",
         parts: [
-          P("Find the new lower limit.", 1, ans.int(L), ["Substitute the starting value of " + M("x") + " in " + M("u=x^{2}") + ": " + M("u=" + L) + "."]),
-          P("Find the new upper limit.", 1, ans.int(H), ["Do the same at the upper limit to obtain " + M("u=" + H) + "."]),
-          P("After substitution, the integrand in " + M("u") + " is " + M(F("1","(u+a)(u+b)")) + " with " + M("a<b") + ". Find " + M("a") + ".", 1, ans.int(r), [
+          P("Find the lower limit of the integral in terms of " + M("u") + ".", 1, ans.int(L), ["Substitute the starting value of " + M("x") + " in " + M("u=x^{2}") + ": " + M("u=" + L) + "."]),
+          P("Find the upper limit of the integral in terms of " + M("u") + ".", 1, ans.int(H), ["Do the same at the upper limit to obtain " + M("u=" + H) + "."]),
+          P("After the substitution, the integrand is " + M(F("1","(u+a)(u+b)")) + ", where " + M("a<b") + ". Find the value of " + M("a") + ".", 1, ans.int(r), [
             M("2x\\,\\mathrm{d}x=\\mathrm{d}u") + " and the denominator becomes " + M("u^{2}+" + (r+s) + "u+" + r*s) + ".",
             "The pair for the sum and product is " + M(r + "," + s) + ". Thus " + M("a=" + r) + ".",
           ]),
-          P("Find " + M("b") + ".", 1, ans.int(s), ["The larger factor constant is " + M("b=" + s) + "."]),
-          P("Write the integrand as " + M(F("c","u+a") + "-" + F("c","u+b")) + ". Find " + M("c") + ".", 1, ans.frac(1,delta), [
+          P("Find the value of " + M("b") + ".", 1, ans.int(s), ["The larger factor constant is " + M("b=" + s) + "."]),
+          P("The integrand can be written as " + M(F("c","u+a") + "-" + F("c","u+b")) + ". Find the value of " + M("c") + ".", 1, ans.frac(1,delta), [
             "Combining the two terms gives a numerator of " + M("c(b-a)") + ". Set this equal to one, giving " + M("c=" + frac(1,delta)) + ".",
           ]),
-          P("Evaluate " + M("I") + " in the form " + M("c\\ln K") + ", using the same " + M("c") + ". Enter the exact value of " + M("K") + ".", 2, ans.frac((H+r)*(L+s),(H+s)*(L+r)), [
+          P("Hence " + M("I=c\\ln K") + ", where " + M("c") + " is the value found in part (e). Find the exact value of " + M("K") + ".", 2, ans.frac((H+r)*(L+s),(H+s)*(L+r)), [
             "The linear factors are positive on the whole interval. Integrating the difference of reciprocals gives " + w + ".",
             "Subtract the lower logarithm by dividing its argument into the upper argument. The exact integral is " +
               M((delta === 1 ? "" : F(1,delta)) + "\\ln\\left(" + exactK + "\\right)") + ", so " + M("K=" + exactK) + ".",
@@ -6150,7 +6150,7 @@ QB_PRACTICE_PARTS.push([152, function () { // practice-wave3-w10.js
     type:"t4-wave3-density-two-targets",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],syllabus:["4.14"],
     skills:["AHL4.14.pdf-normalise","AHL4.14.pdf-probability","AHL4.14.continuous-mean","AHL4.14.continuous-variance","AHL4.14.median-mode"],
     unknown:"fit-variance-and-central-probability",representation:"words",format:"value",levels:[5],calculator:false,
-    title:"Calibrate a density to meet two competing targets",
+    title:"Find a density that satisfies two conditions",
     build({rng}){
       const mode=rng.pick(["interval","single","empty","max-probability","max-variance","strict"]);
       const [p,q]=rng.pick([[1,2],[1,3],[2,3]]);
@@ -6159,40 +6159,40 @@ QB_PRACTICE_PARTS.push([152, function () { // practice-wave3-w10.js
       const a=variance(L),b=probability(U,p,q);
       const Lo=Fmt(L,5),Hi=Fmt(U,5),w=Fmt(p,q);
       const ranges=[O("interval",interval(Math.min(L,U),Math.max(L,U)),"Both bounds must hold in their original directions; they cannot be swapped."),
-        O("lower",T`$k\ge ${Lo}$`,"A high variance alone does not ensure the central probability."),
-        O("upper",T`$-1\le k\le ${Hi}$`,"The central probability alone does not ensure enough variance."),
-        O("none","No allowed value of the parameter.","The two valid sets may meet at an endpoint.")];
-      const best=T`Because $k\ge -1$, the common denominator is positive. Multiplying out the variance requirement gives $k\ge ${Lo}$. The central probability requirement gives $k\le ${Hi}$.`;
+        O("lower",T`$k\ge ${Lo}$`,"This uses only the condition on the variance."),
+        O("upper",T`$-1\le k\le ${Hi}$`,"This uses only the condition on the probability."),
+        O("none","There are no such values of $k$.","The two sets of values may meet at an endpoint.")];
+      const best=T`Because $k\ge -1$, $3+k$ is positive. Multiplying both sides by the denominator, the condition on the variance gives $k\ge ${Lo}$. The condition on the probability gives $k\le ${Hi}$.`;
       const separate=T`The variance increases with $k$ because the quotient can be written as $\dfrac{3}{5}-\dfrac{4}{5(k+3)}$. The probability decreases with $k$ because $0<a<1$, so $\dfrac{3a+ka^3}{3+k}=a^3+\dfrac{3(a-a^3)}{3+k}$.`;
-      let end=P("If a single value of the parameter is to be chosen as small as possible while meeting both requirements, which conclusion is correct?",2,choose(rng,[
-        O("lo",T`$k=${Lo}$ is possible and is the smallest such value.`,"Check both bounds; the lower end need not be feasible."),
-        O("hi",T`$k=${Fmt(L+span+1,5)}$ is possible and is the smallest such value.`,"The variance bound determines the smallest possible parameter if the other requirement allows it."),
-        O("none","No such value is possible.","The common set is empty only when the lower bound is above the upper bound.")],L<=U?"lo":"none"),best);
-      if(mode==="interval")end=P("Selecting the upper feasible endpoint instead of the lower one increases variance. By how much does the central probability fall? Give an exact value.",2,ans.frac(...subtract(probability(L,p,q),probability(U,p,q))),separate,T`The probabilities at the lower and upper endpoints are ${fmtPair(probability(L,p,q))} and ${fmtPair(probability(U,p,q))}, respectively. Subtract the second from the first.`);
-      if(mode==="empty")end=P("The variance target is fixed. Find the smallest reduction in the central probability target that makes the calibration feasible. Give an exact value.",2,ans.frac(...subtract(b,probability(L,p,q))),separate,T`The greatest attainable central probability is ${fmtPair(probability(L,p,q))}, achieved at $k=${Lo}$. Subtract that from the original probability target.`);
-      if(mode==="max-probability")end=P("Keeping the variance target, find the greatest achievable central probability. Give an exact value.",2,ans.frac(...probability(L,p,q)),separate,T`Because larger parameter values reduce the central probability, use the lowest one allowed by variance: $k=${Lo}$.`);
-      if(mode==="max-variance")end=P("Keeping the central probability target, find the greatest achievable variance. Give an exact value.",2,ans.frac(...variance(U)),separate,T`The variance is largest at the highest parameter allowed by the probability condition: $k=${Hi}$.`);
-      if(mode==="strict")end=P("The calibration officer replaces “at least” by “greater than” for the central probability requirement only. What happens?",2,choose(rng,[
-        O("none","There are no feasible calibration settings.","The two bounds meet only at one point before the change."),
-        O("same","The same unique setting remains feasible.","It reaches the central target exactly."),
-        O("more","There is now an interval of feasible settings.","Making a constraint stricter cannot create new solutions.")],"none"),best,T`The stricter probability requirement changes the upper bound to $k<${Hi}$, but the variance still needs $k\ge ${Lo}$.`);
-      return {params:{mode,p,q,L,U},stem:T`A calibration simulator generates an offset $X$ with density $f(x)=c(1+kx^2)$ on $-1\le x\le 1$, and zero elsewhere. The parameter satisfies $k\ge -1$. The target variance is at least ${fmtPair(a)}, and the target probability of an offset within $${w}$ of zero is at least ${fmtPair(b)}.`,
+      let end=P("The smallest value of $k$ that satisfies both conditions is needed. Which statement is correct?",2,choose(rng,[
+        O("lo",T`$k=${Lo}$ is the smallest such value.`,"Check that this value also satisfies the other condition."),
+        O("hi",T`$k=${Fmt(L+span+1,5)}$ is the smallest such value.`,"The condition on the variance gives the smallest possible value of $k$, if the other condition allows it."),
+        O("none","There is no such value.","There is no common value only when the lower bound is above the upper bound.")],L<=U?"lo":"none"),best);
+      if(mode==="interval")end=P(T`The value of $k$ is changed from the smallest to the greatest of the values in part (d). Find the decrease in $\mathrm{P}\left(\lvert X\rvert\le ${w}\right)$. Give an exact value.`,2,ans.frac(...subtract(probability(L,p,q),probability(U,p,q))),separate,T`The probabilities at the lower and upper endpoints are ${fmtPair(probability(L,p,q))} and ${fmtPair(probability(U,p,q))}, respectively. Subtract the second from the first.`);
+      if(mode==="empty")end=P("The condition on the variance is not changed. The required value of the probability is reduced so that both conditions can be satisfied. Find the smallest reduction that is needed. Give an exact value.",2,ans.frac(...subtract(b,probability(L,p,q))),separate,T`The greatest possible value of the probability is ${fmtPair(probability(L,p,q))}, achieved at $k=${Lo}$. Subtract this from the original required probability.`);
+      if(mode==="max-probability")end=P(T`Now only the condition on the variance is required. Find the greatest possible value of $\mathrm{P}\left(\lvert X\rvert\le ${w}\right)$. Give an exact value.`,2,ans.frac(...probability(L,p,q)),separate,T`The probability decreases as $k$ increases, so use the smallest value of $k$ allowed by the variance: $k=${Lo}$.`);
+      if(mode==="max-variance")end=P("Now only the condition on the probability is required. Find the greatest possible value of $\\mathrm{Var}(X)$. Give an exact value.",2,ans.frac(...variance(U)),separate,T`The variance increases as $k$ increases, so use the greatest value of $k$ allowed by the condition on the probability: $k=${Hi}$.`);
+      if(mode==="strict")end=P("In the condition on the probability only, “at least” is replaced by “greater than”. Which statement is now correct?",2,choose(rng,[
+        O("none","No value of $k$ satisfies both conditions.","The two bounds meet only at one point before the change."),
+        O("same","The same single value of $k$ still satisfies both conditions.","At this value, the probability is equal to the required value, not greater than it."),
+        O("more","There is now an interval of values of $k$ that satisfy both conditions.","Making a condition stricter cannot create new solutions.")],"none"),best,T`The new condition on the probability gives $k<${Hi}$, but the condition on the variance still gives $k\ge ${Lo}$.`);
+      return {params:{mode,p,q,L,U},stem:T`The continuous random variable $X$ is the error in a measurement. Its probability density function is $f(x)=c(1+kx^2)$ for $-1\le x\le 1$ and $f(x)=0$ otherwise, where $c$ and $k$ are constants and $k\ge -1$. Two conditions are required: $\mathrm{Var}(X)$ must be at least ${fmtPair(a)}, and $\mathrm{P}\left(\lvert X\rvert\le ${w}\right)$ must be at least ${fmtPair(b)}.`,
         parts:[
-          P("Which expression gives the normalising constant?",2,choose(rng,[
-            O("c",T`$\dfrac{3}{2(3+k)}$`,"Integrate the density across both halves of the support."),
-            O("half",T`$\dfrac{3}{3+k}$`,"This would normalise only the positive half."),
+          P("Which expression is equal to $c$?",2,choose(rng,[
+            O("c",T`$\dfrac{3}{2(3+k)}$`,"Integrate the density from $-1$ to $1$."),
+            O("half",T`$\dfrac{3}{3+k}$`,"This makes the integral from $0$ to $1$ equal to one."),
             O("wrong",T`$\dfrac{1}{2(1+k)}$`,"The integral of the squared term has a factor of one third.")],"c"),T`The complete integral is $2c\left(1+\dfrac{k}{3}\right)=1$.`),
-          P("Which statement is true for every allowed value of the parameter?",2,choose(rng,[
-            O("both","The mean and median are both zero.","Symmetry controls both location measures."),
+          P("Which statement is true for every value of $k\\ge-1$?",2,choose(rng,[
+            O("both","The mean and median are both zero.","The graph of $f$ is symmetric about $x=0$."),
             O("mean","The mean is zero, but the median is positive.","Equal integrated areas on either side give a median of zero."),
             O("median","The median is zero, but the mean is positive.","The positive and negative contributions to the mean cancel."),
-            O("neither","Neither the mean nor the median is fixed.","Changing the shape can leave the centre fixed.")],"both"),T`The density is even, so the contributions to $\mathrm{E}(X)$ cancel. Its probability is divided equally above and below zero.`),
-          P(T`For a central band with half-width $a$, where $0<a<1$, which pair gives the variance and $\mathrm{P}(\lvert X\rvert\le a)$, respectively?`,4,choose(rng,[
-            O("right",T`$\dfrac{5+3k}{5(3+k)}$ and $\dfrac{3a+ka^3}{3+k}$`,"Integrate the squared offset for the variance and integrate density over the band."),
-            O("a",T`$\dfrac{5+3k}{5(3+k)}$ and $\dfrac{3a+ka^2}{3+k}$`,"The density term in the band integral contributes a cubed width."),
-            O("b",T`$\dfrac{5+k}{5(3+k)}$ and $\dfrac{3a+ka^3}{3+k}$`,"When you integrate the fourth power, preserve the normalising factor."),
-            O("c",T`$\dfrac{5+3k}{10(3+k)}$ and $\dfrac{3a+ka^3}{2(3+k)}$`,"These integrations each use both halves of a symmetric interval.")],"right"),T`The variance is the second moment since the mean vanishes: $2c\left(\dfrac{1}{3}+\dfrac{k}{5}\right)$. The central mass is $2c\left(a+\dfrac{ka^3}{3}\right)$. Substitute the normalising constant.`),
-          P("Which values of the parameter satisfy both original requirements?",3,choose(rng,ranges,L<=U?"interval":"none"),best,L<=U?"The intersection includes its endpoints.":"The upper bound is below the lower bound."),
+            O("neither","Both the mean and the median depend on $k$.","Changing $k$ changes the shape of the graph, but it is still symmetric about $x=0$.")],"both"),T`The density is even, so the contributions to $\mathrm{E}(X)$ cancel. Its probability is divided equally above and below zero.`),
+          P(T`Let $0<a<1$. Which pair gives $\mathrm{Var}(X)$ and $\mathrm{P}(\lvert X\rvert\le a)$, respectively?`,4,choose(rng,[
+            O("right",T`$\dfrac{5+3k}{5(3+k)}$ and $\dfrac{3a+ka^3}{3+k}$`,"Integrate $x^2\\,f(x)$ for the variance and $f(x)$ from $-a$ to $a$ for the probability."),
+            O("a",T`$\dfrac{5+3k}{5(3+k)}$ and $\dfrac{3a+ka^2}{3+k}$`,"The integral of $kx^2$ gives a term in $a^3$."),
+            O("b",T`$\dfrac{5+k}{5(3+k)}$ and $\dfrac{3a+ka^3}{3+k}$`,"Check the integral of $kx^4$. The factor $3$ from $c$ must be kept."),
+            O("c",T`$\dfrac{5+3k}{10(3+k)}$ and $\dfrac{3a+ka^3}{2(3+k)}$`,"These integrations each use both halves of a symmetric interval.")],"right"),T`The mean is zero, so the variance is $\mathrm{E}(X^2)$: $2c\left(\dfrac{1}{3}+\dfrac{k}{5}\right)$. The probability is $2c\left(a+\dfrac{ka^3}{3}\right)$. Substitute the expression for $c$.`),
+          P("For which values of $k$ are both conditions satisfied?",3,choose(rng,ranges,L<=U?"interval":"none"),best,L<=U?"The intersection includes its endpoints.":"The upper bound is below the lower bound."),
           end]};
     }
   });
@@ -6212,7 +6212,7 @@ QB_PRACTICE_PARTS.push([159, function () { // practice-wave3-w20.js
     type:"t2-wave3-certify-cubic-zeros",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],syllabus:["2.12","2.7"],
     skills:["AHL2.12.factor-theorem","AHL2.12.root-property","SL2.7.discriminant","SL2.7.inequality"],
     unknown:"certify-positive-zeros-from-unreliable-readings",representation:"words",format:"value",levels:[5],calculator:false,
-    title:"Certify a cubic’s roots from two equal readings",
+    title:"Find the number of real zeros of a cubic function",
     build({rng}){
       const [a,b]=rng.pick([[1,4],[1,9],[1,16],[2,8],[4,9],[3,12],[4,16],[2,18]]);
       const S=a+b,M=a*b,g=Math.sqrt(M),lo=(S-2*g)*M,hi=(S+2*g)*M;
@@ -6224,31 +6224,31 @@ QB_PRACTICE_PARTS.push([159, function () { // practice-wave3-w20.js
         mode==="both"?[lo-delta,hi+delta]:null;
       const reading=rng.pick([hi+delta,hi+2*delta]);
       const count=m=>m===lo||m===hi?2:m<lo||m>hi?3:1;
-      const standard=T`The discriminant is $(S+t)^2-4(M+St)=(t-S)^2-4M$. Its zeroes are $t=S\pm 2\sqrt{M}$, so the shared readings at those boundaries are ${F(lo)} and ${F(hi)}. When the discriminant is nonnegative, the sum $S+t$ and product $M+St$ of both nonzero roots are positive, so the roots are positive.`;
-      const regions=T`There are two distinct positive roots for $0<m<${v(lo)}$ or $m>${v(hi)}$, one positive double root at either boundary, and no positive roots between the boundaries. The root at $x=0$ is always simple.`;
-      const decisions=[O("always","Guaranteed.","The entire interval must lie in the region allowing a positive root."),
-        O("sometimes","Possible, but not guaranteed.","Exhibit one reading that gives a positive root and another that does not."),
-        O("never","Impossible.","At least one endpoint could meet the condition, so check both endpoints.")];
-      const last=input?P(T`A test report states $${v(input[0])}\le m\le ${v(input[1])}$. Is a positive real zero besides $x=0$ guaranteed, possible but not guaranteed, or impossible?`,4,choose(rng,decisions,mode==="none"?"never":mode==="guaranteed"?"always":"sometimes"),regions,
-        mode==="none"?"The entire reported interval is strictly between the two boundaries.":mode==="guaranteed"?T`The lower endpoint ${F(hi)} has a double positive root and all larger readings have two distinct positive roots.`:
-          T`For instance $m=${v(mode==="straddle"?hi:lo)}$ is allowed and gives a positive double root, whereas $m=${v(mode==="straddle"?input[0]:lo+delta)}$ is allowed and gives no positive root.`):
-        mode==="exact"?P(T`A second test returns the exact reading $m=${v(tested)}$. How many distinct real zeros, including $x=0$, can be certified?`,4,ans.int(count(tested)),regions,T`The number of distinct real zeros at this reading is ${F(count(tested))}, counting a double root only once.`):
-        P(T`The instrument reports the closed interval $|m-${v(reading)}|\le d$, with $d\ge 0$. What is the greatest possible tolerance $d$ for which every reading still has a positive zero besides $x=0$?`,4,ans.int(reading-hi),regions,T`The lower edge must be at least ${F(hi)}. Equality still permits a positive double root, so $d=\left(${v(reading)}-${v(hi)}\right)=${v(reading-hi)}$.`);
-      return {params:{a,b,mode,input,reading,tested},stem:T`A monic cubic $f(x)$ satisfies $f(0)=0$ and gives the same positive reading $m$ at $x=${a}$ and $x=${b}$. Let $S=${a}+${b}$, $M=${a}\times${b}$ and $t=\dfrac{m}{M}$.`,
+      const standard=T`The discriminant is $(S+t)^2-4(M+St)=(t-S)^2-4M$. It is zero when $t=S\pm 2\sqrt{M}$, which gives $m=${v(lo)}$ and $m=${v(hi)}$. When the discriminant is nonnegative, the sum $S+t$ and product $M+St$ of both nonzero roots are positive, so the roots are positive.`;
+      const regions=T`There are two distinct positive roots for $0<m<${v(lo)}$ or $m>${v(hi)}$, one positive double root when $m=${v(lo)}$ or $m=${v(hi)}$, and no positive roots when $${v(lo)}<m<${v(hi)}$. The root at $x=0$ is never repeated.`;
+      const decisions=[O("always","Yes, for every possible value of $m$.","Every value in the interval must give a positive zero."),
+        O("sometimes","For some possible values of $m$, but not for all.","Look for one value in the interval that gives a positive zero and one that does not."),
+        O("never","No, not for any possible value of $m$.","Check whether any value in the interval, including the endpoints, gives a positive zero.")];
+      const last=input?P(T`It is given that $${v(input[0])}\le m\le ${v(input[1])}$. Does $f$ have a positive real zero?`,4,choose(rng,decisions,mode==="none"?"never":mode==="guaranteed"?"always":"sometimes"),regions,
+        mode==="none"?"The whole interval is strictly between these two values of $m$.":mode==="guaranteed"?T`When $m=${v(hi)}$ there is a positive double root, and all larger values of $m$ give two distinct positive roots.`:
+          T`For instance $m=${v(mode==="straddle"?hi:lo)}$ is in the interval and gives a positive double root, but $m=${v(mode==="straddle"?input[0]:lo+delta)}$ is also in the interval and gives no positive root.`):
+        mode==="exact"?P(T`It is given that $m=${v(tested)}$. Find the number of distinct real zeros of $f$, including $x=0$.`,4,ans.int(count(tested)),regions,T`For this value of $m$ there are ${F(count(tested))} distinct real zeros. A double root is counted once.`):
+        P(T`It is given that $|m-${v(reading)}|\le d$, where $d\ge 0$. Find the greatest value of $d$ for which $f$ has a positive zero for every possible value of $m$.`,4,ans.int(reading-hi),regions,T`The smallest possible value of $m$ must be at least ${F(hi)}. When it is equal to ${F(hi)} there is a positive double root, so $d=\left(${v(reading)}-${v(hi)}\right)=${v(reading-hi)}$.`);
+      return {params:{a,b,mode,input,reading,tested},stem:T`The cubic function $f$ has leading coefficient $1$. It is given that $f(0)=0$ and $f(${a})=f(${b})=m$, where $m>0$. Let $S=${a}+${b}$, $M=${a}\times${b}$ and $t=\dfrac{m}{M}$.`,
         parts:[
-          P("Which expression gives the quadratic factor after taking out the factor $x$?",4,choose(rng,[
-            O("right",T`$x^2-(S+t)x+M+St$`,"The equal-reading condition affects both coefficients."),
-            O("sign",T`$x^2-(S-t)x+M+St$`,"Check the sign of the coefficient of the square in the original cubic."),
-            O("zero",T`$x^2-Sx+M$`,"This would give zero at both nonzero test points.")],"right"),
+          P("The function can be written in the form $f(x)=x\\,q(x)$, where $q(x)$ is a quadratic. Which expression is equal to $q(x)$?",4,choose(rng,[
+            O("right",T`$x^2-(S+t)x+M+St$`,T`The condition $f(${a})=f(${b})=m$ affects both coefficients.`),
+            O("sign",T`$x^2-(S-t)x+M+St$`,"Check the sign of the coefficient of $x^2$ in $f(x)$."),
+            O("zero",T`$x^2-Sx+M$`,T`This would give $f(${a})=f(${b})=0$, not $m$.`)],"right"),
             T`The monic polynomial $f(x)-m$ has factors $(x-${a})$ and $(x-${b})$. At $x=0$ its value is $-m$, so the remaining monic linear factor is $(x-t)$. Thus $f(x)=(x-${a})(x-${b})(x-t)+m$. Expand and use $Mt=m$.`),
-          P("For which shared readings does the cubic have exactly one distinct real zero?",3,choose(rng,[
+          P("For which values of $m$ does $f$ have exactly one distinct real zero?",3,choose(rng,[
             O("between",T`$${v(lo)}<m<${v(hi)}$`,"The quadratic factor must have negative discriminant."),
-            O("outside",T`$0<m<${v(lo)}$ or $m>${v(hi)}$`,"Outside the thresholds, the quadratic discriminant is positive."),
-            O("ends",T`$m=${v(lo)}$ or $m=${v(hi)}$`,"A positive double root still counts as a distinct real zero.")],"between"),standard,regions),
-          P(T`At the boundary reading $m=${v(rng.pick([lo,hi]))}$, what does the graph do at its positive zero?`,2,choose(rng,[
-            O("touch","It touches the axis without crossing.","The positive zero is a repeated root of even multiplicity."),
-            O("cross","It crosses the axis.","A double root has no sign change across it."),
-            O("none","There is no positive zero.","The boundary discriminant equals zero, not a negative number.")],"touch"),regions),
+            O("outside",T`$0<m<${v(lo)}$ or $m>${v(hi)}$`,"For these values the discriminant of $q(x)$ is positive."),
+            O("ends",T`$m=${v(lo)}$ or $m=${v(hi)}$`,"For these values there is also a positive double root.")],"between"),standard,regions),
+          P(T`When $m=${v(rng.pick([lo,hi]))}$, how does the graph of $f$ meet the $x$-axis at its positive zero?`,2,choose(rng,[
+            O("touch","It touches the $x$-axis but does not cross it.","The positive zero is a double root."),
+            O("cross","It crosses the $x$-axis.","The function does not change sign at a double root."),
+            O("none","There is no positive zero.","The discriminant is zero here, not negative.")],"touch"),regions),
           last]};
     }
   });
@@ -6287,48 +6287,48 @@ QB_PRACTICE_PARTS.push([164, function () { // practice-wave4-calc04.js
       const lower=mode==="nonmonotone"?2:1;
       let min=lower;
       while(factor(min).n>=factor(min).d)min++;
-      const bad=mode==="nonmonotone"?"A student says that when one step stays below the target, two steps must also do so. Which response is correct?":"A student says that getting a strictly increasing list below the target is enough to guarantee an accurate numerical answer. Which response is correct?";
+      const bad=mode==="nonmonotone"?"A student says that if the estimate with one step is less than $A$, then both estimates with two steps must also be less than $A$. Which response is correct?":"A student says that if the estimates increase at every step and are all less than $A$, then they must be close to the exact values. Which response is correct?";
       const verdict=mode==="nonmonotone"?[
-        O("no","False: two steps may sample a larger coefficient, enough to cross the target.","A smaller step changes where the slope is evaluated."),
-        O("yes","True: the smaller step always improves the qualitative behavior.","Check the second evaluation point before making this claim."),
-        O("exact","True: the exact solution and Euler agree after each transition.","Euler freezes each slope rather than following the continuously changing rate.")
+        O("no","False: the second of two steps uses a larger value of $x$, so the gradient can be large enough to take the estimate above $A$.","With a smaller step, the gradient is found at different values of $x$."),
+        O("yes","True: a smaller step always keeps the estimate on the correct side of $A$.","Check the second step before deciding."),
+        O("exact","True: the estimates are equal to the exact values after each step.","Euler's method uses a constant gradient in each step, but the gradient of the solution changes all the time.")
       ]:[
-        O("no","False: the condition controls shape, not how small the error is.","The condition only checks the signs of the numerical gaps."),
-        O("yes","True: any approximation that stays below the target must be close to the exact solution.","Two values can both lie below the same target and yet be far apart."),
-        O("exact","True: a sequence below the target is exactly the same as the solution curve.","Euler varies with step size; the exact solution does not.")
+        O("no","False: the estimates can increase and stay below $A$ but still have large errors.","The condition does not say how large the errors are."),
+        O("yes","True: any estimate that is less than $A$ must be close to the exact value.","Two values can both be less than $A$ and still be far apart."),
+        O("exact","True: estimates that are less than $A$ are always equal to the exact values.","The estimates depend on the step size; the exact values do not.")
       ];
-      return {params:{mode,A,y0,T,h,k,steps,lower},stem:"A display's signal intensity $y$ approaches a target. For $x\\ge0$, the model is $y'=k(x+1)(A-y)$, with $y(0)=y_0$. Here $A="+A+"$, $y_0="+y0+"$ and $k="+fmt.frac(k.n,k.d)+"$.",
+      return {params:{mode,A,y0,T,h,k,steps,lower},stem:"The variable $y$ satisfies the differential equation $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=k(x+1)(A-y)$ for $x\\ge0$, with $y(0)=y_0$. In this question $A="+A+"$, $y_0="+y0+"$ and $k="+fmt.frac(k.n,k.d)+"$.",
         parts:[
-          P("Solve the model by separation. Which expression is the exact solution?",4,choice(r,[
-            O("exp-minus","$A-(A-y_0)\\mathrm{e}^{-k\\left(x+\\dfrac{x^2}{2}\\right)}$","The gap stays positive for all finite x."),
-            O("exp-plus","$A-(A-y_0)\\mathrm{e}^{k\\left(x+\\dfrac{x^2}{2}\\right)}$","The gap must decrease, not grow."),
-            O("wrong-integral","$A-(A-y_0)\\mathrm{e}^{-k(x+x^2)}$","The integral of x is one half x squared."),
-            O("wrong-gap","$(A-y_0)\\mathrm{e}^{-k\\left(x+\\dfrac{x^2}{2}\\right)}$","This is the gap, not the signal intensity.")],"exp-minus"),
-            "Let $g=A-y$. Then $g'=-k(x+1)g$, so $\\ln g=-k\\left(x+\\dfrac{x^2}{2}\\right)+C$. The initial gap is $g(0)=A-y_0$.",
-            "Thus $y=A-(A-y_0)\\mathrm{e}^{-k\\left(x+\\dfrac{x^2}{2}\\right)}$. The gap is strictly positive at every finite $x$; the exact solution never reaches its target in finite time."),
-          P("Use Euler's method with step size "+V(h)+". Find the first new value of $y$.",1,
+          P("Solve the differential equation by separating the variables. Which expression is the exact solution for $y$?",4,choice(r,[
+            O("exp-minus","$A-(A-y_0)\\mathrm{e}^{-k\\left(x+\\dfrac{x^2}{2}\\right)}$","The difference between $A$ and $y$ stays positive for all values of $x$."),
+            O("exp-plus","$A-(A-y_0)\\mathrm{e}^{k\\left(x+\\dfrac{x^2}{2}\\right)}$","The difference between $A$ and $y$ must decrease, not increase."),
+            O("wrong-integral","$A-(A-y_0)\\mathrm{e}^{-k(x+x^2)}$","The integral of $x$ is one half of $x^2$."),
+            O("wrong-gap","$(A-y_0)\\mathrm{e}^{-k\\left(x+\\dfrac{x^2}{2}\\right)}$","This is $A-y$, not $y$.")],"exp-minus"),
+            "Let $g=A-y$. Then $g'=-k(x+1)g$, so $\\ln g=-k\\left(x+\\dfrac{x^2}{2}\\right)+C$. The initial value is $g(0)=A-y_0$.",
+            "Thus $y=A-(A-y_0)\\mathrm{e}^{-k\\left(x+\\dfrac{x^2}{2}\\right)}$. The value of $A-y$ is positive for all $x$, so the exact solution never reaches $A$."),
+          P("Use Euler's method with step size "+V(h)+". Find the estimate of $y$ after one step.",1,
             ans.frac(values[1].n,values[1].d),"At $x=0$, apply $y_1=y_0+hk(A-y_0)$ to get "+V(values[1])+"."),
-          P("Continue with the same step size. After "+F(steps)+" steps, how does the Euler estimate compare with the target?",2,
+          P("The same step size is used for more steps. How does the estimate of $y$ after "+F(steps)+" steps compare with $A$?",2,
             choice(r,[
-              O("below","It is still below the target.","Check the multiplier on the final gap."),
-              O("equal","It reaches the target exactly.","The final gap is zero if its multiplier is zero."),
-              O("above","It has gone above the target.","A negative gap means the estimate exceeds the target.")
+              O("below","It is less than $A$.","Calculate $A-y$ after the last step."),
+              O("equal","It is equal to $A$.","This is correct only if $A-y$ is zero after the last step."),
+              O("above","It is greater than $A$.","This is correct only if $A-y$ is negative after the last step.")
             ],mode==="hit"?"equal":"above"),
-            "The gaps stay positive until the last step. Its multiplier is "+V(R.sub(one,R.mul(R.mul(h,k),R.add(one,R.mul(steps-1,h)))))+".",
-            mode==="hit"?"Euler lands at $A$ although the exact solution cannot. If continued, its zero slope keeps the estimate there.":"Euler overshoots $A$, which is impossible for this exact solution."),
-          P("Now use $n$ equal steps on $[0,T]$. Which inequality is true exactly when all $n$ steps give a strictly larger estimate that is still below $A$?",3,choice(r,[
-            O("strict","$kT((1+T)n-T)<n^2$","The last evaluated slope has the largest multiplier."),
-            O("weak","$kT((1+T)n-T)\\le n^2$","Equality at the last step lands exactly on the target."),
-            O("left-only","$kT<n$","This checks only the first multiplier, not the last one."),
-            O("full-end","$kT(1+T)<n$","Euler's final evaluation uses the left endpoint of the last step, not T.")],"strict"),
-            "Write $g_i=A-y_i$ and $h=\\dfrac{T}{n}$. The next gap is $g_{i+1}=[1-hk(1+ih)]g_i$. Positivity and strict decrease require $0<hk(1+ih)<1$.",
-            "This multiplier is largest at $i=n-1$. Substitution gives $kT((1+T)n-T)<n^2$."),
+            "The value of $A-y$ is positive before the last step. In the last step it is multiplied by "+V(R.sub(one,R.mul(R.mul(h,k),R.add(one,R.mul(steps-1,h)))))+".",
+            mode==="hit"?"The estimate is equal to $A$, although the exact solution never reaches $A$. In any further steps the gradient is zero, so the estimate does not change.":"The estimate is greater than $A$, which is impossible for the exact solution."),
+          P("Euler's method is now used with $n$ equal steps from $x=0$ to $x=T$. Which inequality gives the condition for every step to increase the estimate and for every estimate to be less than $A$?",3,choice(r,[
+            O("strict","$kT((1+T)n-T)<n^2$","Consider the last step, where $x+1$ is greatest."),
+            O("weak","$kT((1+T)n-T)\\le n^2$","If the two sides are equal, the last estimate is equal to $A$."),
+            O("left-only","$kT<n$","This checks only the first step, not the last one."),
+            O("full-end","$kT(1+T)<n$","In the last step, Euler's method uses the value of $x$ at the start of the step, not $T$.")],"strict"),
+            "Write $g_i=A-y_i$ and $h=\\dfrac{T}{n}$. Then $g_{i+1}=[1-hk(1+ih)]g_i$. For $g_i$ to be positive and decreasing, $0<hk(1+ih)<1$.",
+            "The expression $hk(1+ih)$ is greatest at $i=n-1$. Substitution gives $kT((1+T)n-T)<n^2$."),
           P("Using $T="+T+"$, find the least integer $n"+(lower===2?"\\ge2":"\\ge1")+"$ that satisfies this condition.",2,ans.int(min),
-            "Check the strict bound for successive allowed integers. The least is "+F(min)+".",
-            min===lower?"This is the first allowed integer.":"All smaller allowed step counts have a largest multiplier at least one."),
+            "Check the inequality for each integer in turn. The least is "+F(min)+".",
+            min===lower?"This is the first integer allowed.":"The inequality is not true for any smaller integer allowed."),
           P(bad,2,choice(r,verdict,"no"),mode==="nonmonotone"?
-            "The maximum is "+V(factor(1))+" for one step and "+V(factor(2))+" for two. Only the first is below one. More steps do not universally preserve this property.":
-            "The strict factor condition preserves the direction and side of approach. It supplies no bound on how close the approximations are to the exact solution.")
+            "The greatest value of $hk(1+ih)$ is "+V(factor(1))+" for one step and "+V(factor(2))+" for two steps. Only the first is less than one, so using more steps does not always keep the estimates below $A$.":
+            "The condition in part (d) makes the estimates increase and stay below $A$. It does not say how close they are to the exact values.")
         ]};
     }
   });
@@ -6459,47 +6459,47 @@ QB_PRACTICE_PARTS.push([178, function () { // practice-wave4-trig01.js
     build({rng}){
       const a=rng.int(1,5),mode=rng.pick(["right-flat","left-flat","positive-collision","negative-collision","increasing","decreasing"]);
       const setup={
-        "right-flat":{n:a,d:1,targetN:a,targetD:1,correct:band(MID,PI),detail:"The second branch is constant at the requested value. The first branch reaches it only at the join."},
-        "left-flat":{n:-a,d:1,targetN:0,targetD:1,correct:band("0",MID),detail:"The first branch is zero throughout. The second branch decreases from zero and never returns."},
-        "positive-collision":{n:a,d:3,targetN:a,targetD:2,correct:pair(3,8,3,4),detail:"Solve each linear equation on its own branch. Both candidates lie in their assigned half of the interval."},
-        "negative-collision":{n:-a,d:3,targetN:a,targetD:4,correct:pair(3,8,9,16),detail:"Even though the weight is negative, one branch increases and the other decreases. Both roots belong to their assigned branches."},
-        "increasing":{n:2*a,d:1,targetN:7*a,targetD:4,correct:single(3,4),detail:"Both branches increase. The first branch ends below this value; only the second branch contains its solution."},
-        "decreasing":{n:-2*a,d:1,targetN:-a,targetD:4,correct:single(1,4),detail:"Both branches decrease. The second branch begins below this value; only the first branch contains its solution."}
+        "right-flat":{n:a,d:1,targetN:a,targetD:1,correct:band(MID,PI),detail:"In the second half of the interval $S$ is constant and equal to this value. In the first half $S$ has this value only at the right end."},
+        "left-flat":{n:-a,d:1,targetN:0,targetD:1,correct:band("0",MID),detail:"In the first half of the interval $S$ is always zero. In the second half $S$ decreases from zero."},
+        "positive-collision":{n:a,d:3,targetN:a,targetD:2,correct:pair(3,8,3,4),detail:"Solve one linear equation for each half of the interval. Each solution is in the correct half."},
+        "negative-collision":{n:-a,d:3,targetN:a,targetD:4,correct:pair(3,8,9,16),detail:"Although $\\lambda$ is negative, $S$ increases in the first half of the interval and decreases in the second half. Each half contains one solution."},
+        "increasing":{n:2*a,d:1,targetN:7*a,targetD:4,correct:single(3,4),detail:"$S$ increases in both halves of the interval. It is less than this value in all of the first half, so the only solution is in the second half."},
+        "decreasing":{n:-2*a,d:1,targetN:-a,targetD:4,correct:single(1,4),detail:"$S$ decreases in both halves of the interval. It is less than this value in all of the second half, so the only solution is in the first half."}
       }[mode];
       const {n,d,targetN,targetD,correct,detail}=setup;
       const reading=t=>aTimes(a,t);
       const target=targetN===0?"$0$":"$"+coord(targetN,targetD)+"$";
       const p1="$A=\\theta$ up to $"+MID+"$, then $A=\\pi-\\theta$; $B=\\theta$ throughout.";
       const wrongValues=[
-        O("wrong-left",band("0",MID),"Check whether the first branch is actually constant."),
-        O("wrong-right",band(MID,PI),"Check whether the second branch is actually constant."),
-        O("wrong-pair",pair(1,4,3,4),"Substitute both values into the correct branches."),
-        O("wrong-mid",single(1,2),"Test the join of the two branches."),
-        O("wrong-zero",single(0,1),"Do not ignore the second branch or the rest of the first one.")
+        O("wrong-left",band("0",MID),"Check whether $S$ is constant in the first half of the interval."),
+        O("wrong-right",band(MID,PI),"Check whether $S$ is constant in the second half of the interval."),
+        O("wrong-pair",pair(1,4,3,4),"Substitute both values into the correct expressions for $S$."),
+        O("wrong-mid",single(1,2),"Substitute this value into the expression for $S$."),
+        O("wrong-zero",single(0,1),"Check the whole of the interval, not only its left end.")
       ].filter(o=>o.text!==correct);
-      return {params:{a,mode,n,d,targetN,targetD},stem:"An angle sensor stores only $S="+aTimes(a,"A")+"+\\lambda B$, where $A=\\arcsin(\\sin\\theta)$ and $B=\\arccos(\\cos\\theta)$ are principal values in radians. A reading recovers the angle uniquely when two different angles in the given interval cannot give the same reading.",
+      return {params:{a,mode,n,d,targetN,targetD},stem:"Let $A=\\arcsin(\\sin\\theta)$ and $B=\\arccos(\\cos\\theta)$, where $\\theta$ is an angle in radians. Let $S="+aTimes(a,"A")+"+\\lambda B$, where $\\lambda$ is a real constant.",
         parts:[
-          P("On $0\\le\\theta\\le\\pi$, which expressions describe the two principal readings?",3,
-            C(rng,[O("ranges",p1,"Use the principal range of each inverse."),
-              O("identity","Both $A$ and $B$ equal $\\theta$ throughout.","The principal arcsine cannot exceed $"+MID+"$."),
-              O("swap","$A=\\theta$ throughout; $B=\\theta$ up to $"+MID+"$, then $B=\\pi-\\theta$.","The reflection belongs to the arcsine, not arccosine.")],"ranges"),
-            "The range of arcsine is from $-"+MID+"$ through $"+MID+"$. For angles above $"+MID+"$, use $\\sin\\theta=\\sin(\\pi-\\theta)$. The whole half-turn is in the principal range of arccosine."),
-          P("Take $\\lambda="+fmt.frac(n,d)+"$. Find all angles on this half-turn that give $S=$ "+target+".",2,
-            C(rng,[O("exact",correct,"Check both linear branches and their allowed angles."),...rng.shuffle(wrongValues).slice(0,3)],"exact"),
-            "The first formula for $S$ is $("+a+"+\\lambda)\\theta$; the second is $"+reading("\\pi")+"+(\\lambda-"+a+")\\theta$.",
+          P("For $0\\le\\theta\\le\\pi$, which expressions for $A$ and $B$ are correct?",3,
+            C(rng,[O("ranges",p1,"Use the range of each inverse function."),
+              O("identity","Both $A$ and $B$ equal $\\theta$ throughout.","The value of arcsine cannot be greater than $"+MID+"$."),
+              O("swap","$A=\\theta$ throughout; $B=\\theta$ up to $"+MID+"$, then $B=\\pi-\\theta$.","The expression changes at $"+MID+"$ for arcsine, not for arccosine.")],"ranges"),
+            "The range of arcsine is from $-"+MID+"$ to $"+MID+"$. For angles greater than $"+MID+"$, use $\\sin\\theta=\\sin(\\pi-\\theta)$. The range of arccosine is from $0$ to $\\pi$, so $B=\\theta$ for all these angles."),
+          P("In this part, $\\lambda="+fmt.frac(n,d)+"$. Which option gives all the values of $\\theta$, with $0\\le\\theta\\le\\pi$, for which $S="+target.slice(1)+"?",2,
+            C(rng,[O("exact",correct,"Solve an equation for each half of the interval and check that the solutions are in that half."),...rng.shuffle(wrongValues).slice(0,3)],"exact"),
+            "For $0\\le\\theta\\le "+MID+"$, $S=("+a+"+\\lambda)\\theta$; for $"+MID+"\\le\\theta\\le\\pi$, $S="+reading("\\pi")+"+(\\lambda-"+a+")\\theta$.",
             detail+" The solution is "+correct+"."),
-          P("Which set of weights gives unique recovery for every angle on the half-turn?",4,
-            C(rng,[O("strict","$|\\lambda|>"+a+"$","Both slopes have the same strict sign."),
-              O("weak","$|\\lambda|\\ge "+a+"$","Equality makes one branch constant."),
-              O("inside","$|\\lambda|<"+a+"$","The opposite signs give a peak with repeated readings."),
-              O("positive","$\\lambda>"+a+"$ only","Two strictly decreasing branches work too.")],"strict"),
-            "The two slopes are $"+a+"+\\lambda$ and $\\lambda-"+a+"$. Same strict sign gives a strictly monotone graph. Opposite signs give two preimages near the interior peak.",
-            "At $\\lambda="+a+"$ or $\\lambda=-"+a+"$, one branch is flat, so both endpoints of the allowed-weight test are excluded."),
-          P("On the full turn $0\\le\\theta<2\\pi$, can any fixed weight give unique recovery for every angle?",3,
-            C(rng,[O("never","No. When $\\lambda\\ne 0$, a reading halfway between $0$ and $\\lambda\\pi$ occurs inside both halves of the turn.","Continuity gives a repeated reading without using the excluded endpoint."),
-              O("yes","Yes. The same strict slope condition as for the half-turn is sufficient.","Check the second half-turn, not just the first."),
-              O("endpoint","Yes. Only the two endpoints can share a reading, and $2\\pi$ is excluded.","A repeated value can be found strictly inside both halves.")],"never"),
-            "The continuous extension gives readings $0$, $\\lambda\\pi$, $0$ at $0$, $\\pi$, $2\\pi$. If $\\lambda\\ne0$, its halfway value occurs inside each half. If $\\lambda=0$, angles $0$ and $\\pi$ both give $0$.")
+          P("For which values of $\\lambda$ do any two different values of $\\theta$, with $0\\le\\theta\\le\\pi$, always give different values of $S$?",4,
+            C(rng,[O("strict","$|\\lambda|>"+a+"$","The two gradients must both be positive or both be negative."),
+              O("weak","$|\\lambda|\\ge "+a+"$","If the two sides are equal, $S$ is constant on half of the interval."),
+              O("inside","$|\\lambda|<"+a+"$","Then $S$ increases and then decreases, so some values of $S$ are repeated."),
+              O("positive","$\\lambda>"+a+"$ only","$S$ can also decrease on the whole interval.")],"strict"),
+            "The two gradients are $"+a+"+\\lambda$ and $\\lambda-"+a+"$. If they are both positive or both negative, $S$ always increases or always decreases. If they have opposite signs, some values of $S$ are given by two values of $\\theta$.",
+            "At $\\lambda="+a+"$ or $\\lambda=-"+a+"$, $S$ is constant on half of the interval, so these two values are not included."),
+          P("Now consider $0\\le\\theta<2\\pi$. Is there a value of $\\lambda$ for which any two different values of $\\theta$ always give different values of $S$?",3,
+            C(rng,[O("never","No. If $\\lambda\\ne 0$, the value $\\dfrac{\\lambda\\pi}{2}$ is given by one angle between $0$ and $\\pi$ and by another between $\\pi$ and $2\\pi$.","Consider the values of $S$ at $0$, at $\\pi$ and close to $2\\pi$."),
+              O("yes","Yes. The condition found in part (c) is enough.","Check the angles between $\\pi$ and $2\\pi$ as well."),
+              O("endpoint","Yes. Only $\\theta=0$ and $\\theta=2\\pi$ can give the same value, and $2\\pi$ is not included.","A repeated value can be found inside both halves of the interval.")],"never"),
+            "$S$ is continuous and has the values $0$, $\\lambda\\pi$ and $0$ at $\\theta=0$, $\\pi$ and $2\\pi$. If $\\lambda\\ne0$, the value $\\dfrac{\\lambda\\pi}{2}$ is reached inside each half of the interval. If $\\lambda=0$, angles $0$ and $\\pi$ both give $0$.")
         ]};
     }
   });
@@ -6572,30 +6572,30 @@ QB_PRACTICE_PARTS.push([180, function () { // practice-wave5-alg01.js
       const mode=rng.pick(["lower-endpoint","upper-endpoint","counterexample"]);
       const given=H-(k+1)**2;
       const rel=(sign,coeff)=>T`$w^2${sign}${2*m}w+B-${coeff}=0$`;
-      const why=T`If $z$ is on the circle, then $\overline z=\dfrac{${R*R}}{z}$, so $w=z+\overline z$ lies between $${-2*R}$ and $${2*R}$. Conversely, for $w$ in that closed interval, the roots of $z^2-wz+${R*R}=0$ are a conjugate pair or a repeated real endpoint. Their product is $${R*R}$, giving modulus $${R}$.`;
+      const why=T`If $z$ is on the circle, then $\overline z=\dfrac{${R*R}}{z}$, so $w=z+\overline z$ lies between $${-2*R}$ and $${2*R}$. Conversely, for any $w$ in this closed interval, the roots of $z^2-wz+${R*R}=0$ are a conjugate pair or a repeated real root. Their product is $${R*R}$, giving modulus $${R}$.`;
       let final;
       if(mode==="lower-endpoint"){
-        final=P(T`At $B=L$, find the repeated real root.`,2,ans.int(R),
+        final=P("When $B=L$, find the repeated real root.",2,ans.int(R),
           T`At the lower endpoint, the larger $w$ is $${2*R}$. Its quadratic is $(z-${R})^2=0$, so the repeated real root is $${R}$.`);
       }else if(mode==="upper-endpoint"){
-        final=P("At $B=H$, which description of the roots is correct?",2,pick(rng,"pair",[
-          O("pair","There are two distinct nonreal conjugate roots, each repeated."), O("four","There are four distinct nonreal roots."),
-          O("real","There is one repeated real root and a distinct nonreal conjugate pair."), O("same","There is one real root of multiplicity four.")
+        final=P("When $B=H$, which statement about the roots is correct?",2,pick(rng,"pair",[
+          O("pair","There are two distinct non-real conjugate roots, each repeated."), O("four","There are four distinct non-real roots."),
+          O("real","There is one repeated real root and a non-real conjugate pair."), O("same","There is one real root of multiplicity four.")
         ]),T`The two $w$ values coincide at $${m}$. The one quadratic $z^2-${m===1?"":m}z+${R*R}=0$ is repeated and has negative discriminant.`);
       }else{
-        final=P(T`A student says the product of the roots guarantees that they all lie on the circle. For $B=${given}$, how many roots are on the circle, counting multiplicity?`,2,ans.int(2),
+        final=P(T`A student claims that all the roots must lie on the circle because their product is $${R**4}$. For $B=${given}$, find the number of roots that lie on the circle, counted with multiplicity.`,2,ans.int(2),
           T`The larger $w$ is $${2*R+1}$, outside the interval, but the other is $${2*m-2*R-1}$, strictly inside. Thus only one conjugate pair lies on the circle. The root product is still $${R**4}$.`);
       }
-      return {params:{R,m,H,L,mode,given},stem:T`The polynomial $P_B(z)=z^4-${2*m}z^3+Bz^2-${2*m*R*R}z+${R**4}$ has real parameter $B$. We want to know when all its roots lie on the circle $|z|=${R}$. Since zero is not a root, take $w=z+\dfrac{${R*R}}{z}$.`,
+      return {params:{R,m,H,L,mode,given},stem:T`The polynomial $P_B(z)=z^4-${2*m}z^3+Bz^2-${2*m*R*R}z+${R**4}$ is defined for each real constant $B$. This question is about the values of $B$ for which all the roots of $P_B(z)=0$ lie on the circle $|z|=${R}$. Since zero is not a root, let $w=z+\dfrac{${R*R}}{z}$.`,
         parts:[
-          P("Which equation in $w$ is equivalent to the original equation after this substitution?",2,pick(rng,"right",[
+          P("Which equation in $w$ is equivalent to $P_B(z)=0$?",2,pick(rng,"right",[
             O("right",rel("-",2*R*R)),O("plus",rel("+",2*R*R)),O("one",rel("-",R*R)),O("square",rel("-",R**4))
           ]),T`Divide the quartic equation by $z^2$. Expanding $w^2$ gives the first and last terms of that equation plus $${2*R*R}$. Collect terms to get ${rel("-",2*R*R)}.`),
-          P("What is the largest real value of $w$ that can come from a root on the circle?",2,ans.int(2*R),why),
-          P("Find the lower endpoint $L$ of the values of $B$ for which all four roots lie on the circle, counting multiplicity.",3,ans.int(L),
+          P(T`Find the greatest value of $w$ when $|z|=${R}$.`,2,ans.int(2*R),why),
+          P("All four roots, counted with multiplicity, lie on the circle when $L\\le B\\le H$. Find the value of $L$.",3,ans.int(L),
             T`The two values of $w$ are $${m}\pm\sqrt{${H}-B}$. Both must lie in the closed interval. Since $${m}>0$, the upper bound is the tighter one: $\sqrt{${H}-B}\leq${k}$. Thus the lower endpoint is ${F(L)}.`),
-          P("Find the upper endpoint $H$ of that same interval.",2,ans.int(H),T`The two values of $w$ must be real. The expression under the square root is nonnegative exactly when $B\leq${H}$. Equality is permitted.`),
-          P("For how many integer values of $B$ do four distinct nonreal roots lie on the circle?",2,ans.int(H-L-1),
+          P("Find the value of $H$.",2,ans.int(H),T`The two values of $w$ must be real. The expression under the square root is nonnegative exactly when $B\leq${H}$. The equality is included.`),
+          P("Find the number of integer values of $B$ for which there are four distinct non-real roots, all on the circle.",2,ans.int(H-L-1),
             "Exclude both endpoints: at one endpoint a quadratic has a repeated real root, and at the other the two quadratics coincide. The valid integers are strictly between the endpoints."),
           final
         ]};
@@ -6617,42 +6617,42 @@ QB_PRACTICE_PARTS.push([182, function () { // practice-wave5-alg03.js
   const lin=n=>n===0?"x":n>0?"\\left(x-"+n+"\\right)":"\\left(x+"+Math.abs(n)+"\\right)";
   register({type:"t1-cw5-asymptote-record",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],
     syllabus:["1.11","2.13"],skills,unknown:"infer-and-test-two-rational-candidates",representation:"words",format:"value",
-    levels:[5],calculator:false,title:"Which asymptote did the record leave out?",
+    levels:[5],calculator:false,title:"Find a vertical asymptote and an unknown numerator",
     build({rng}){
       const h=rng.int(2,7), q=rng.int(-3,3), d=rng.int(1,5), e=rng.int(1,5),
         r=q+d,s=q-e, x=r+rng.int(1,4),mode=rng.pick(["reading","impossible","choose-x"]);
       const A=h*(x-q),D1=x-r,D2=x-s, minB=-h*(q+r);
       const mtext="$x="+x+"$", pos="$x="+r+"$", neg="$x="+s+"$";
       const den=lin(r)+lin(s);
-      const explanation="If only "+pos+" is an asymptote, then $v=0$ and $u="+(h*d)+"$. If only "+neg+" is an asymptote, then $u=0$ and $v="+(-h*e)+"$.";
-      const predictions="With "+pos+" as the asymptote the check gives "+Q(A,D1)+". With "+neg+" as the asymptote it gives "+Q(A,D2)+".";
+      const explanation="If "+pos+" is the only vertical asymptote, then $v=0$ and $u="+(h*d)+"$. If "+neg+" is the only vertical asymptote, then $u=0$ and $v="+(-h*e)+"$.";
+      const predictions="If "+pos+" is the vertical asymptote, then $F("+x+")$ is "+Q(A,D1)+". If "+neg+" is the vertical asymptote, then $F("+x+")$ is "+Q(A,D2)+".";
       let final, observed=null;
       if(mode==="choose-x"){
-        final=P("Which single extra input could distinguish the two candidates?",3,pick(rng,"allowed",[
+        final=P("There are two possible functions $F$. The value of $F(x)$ at which of these values of $x$ would show which function is correct?",3,pick(rng,"allowed",[
           O("allowed",mtext),O("intercept","$x="+q+"$"),O("right",pos),O("left",neg)
-        ]),"The recorded zero gives the same answer in both models. Neither excluded input is in the domain of either candidate. At "+mtext+", the models give different values.",predictions);
+        ]),"At $x="+q+"$ both functions have the value zero. The values "+pos+" and "+neg+" are not in the domain of either function. At "+mtext+", the two functions have different values.",predictions);
       }else if(mode==="impossible"){
-        final=P("An extra record gives $F("+x+")="+h+"$. What does it tell you?",3,pick(rng,"neither",[
-          O("neither","It is inconsistent with both candidates."),O("both","It matches both candidates."),
-          O("right","Only "+pos+" is the vertical asymptote."),O("left","Only "+neg+" is the vertical asymptote.")
-        ]),predictions,"The recorded horizontal asymptote value is between those two predictions, so neither candidate matches this extra record.");
+        final=P("A student claims that $F("+x+")="+h+"$. Which statement about this claim is correct?",3,pick(rng,"neither",[
+          O("neither","It cannot be true for either position of the vertical asymptote."),O("both","It is true for both positions of the vertical asymptote."),
+          O("right","It is true only if the vertical asymptote is "+pos+"."),O("left","It is true only if the vertical asymptote is "+neg+".")
+        ]),predictions,"Neither of these values is equal to $"+h+"$, so the claim is false in both cases.");
       }else{
         const side=rng.int(0,1);
         observed=A/(side?D2:D1);
-        final=P("An extra record gives $F("+x+")$ equal to "+Q(A,side?D2:D1)+". Find the equation of the vertical asymptote.",3,
-          pick(rng,side?"left":"right",[O("right",pos),O("left",neg),O("both","Both excluded inputs give vertical asymptotes.")]),predictions,"Only the matching candidate is consistent.");
+        final=P("It is also given that $F("+x+")$ is equal to "+Q(A,side?D2:D1)+". Which is the vertical asymptote of the graph of $F$?",3,
+          pick(rng,side?"left":"right",[O("right",pos),O("left",neg),O("both","Both "+pos+" and "+neg+"")]),predictions,"Compare these values with the given value.");
       }
       const U=d===1?"u":"\\dfrac{u}{"+d+"}",V=e===1?"v":"\\dfrac{v}{"+e+"}";
-      return {params:{h,q,r,s,x,mode,observed},stem:"A record describes a rational function $F(x)=\\dfrac{Ax^2+Bx+C}{"+den+"}$. It can also be written as $F(x)=A+\\dfrac{u}{"+lin(r)+"}+\\dfrac{v}{"+lin(s)+"}$, where $u$ and $v$ are constants. The original domain excludes "+pos+" and "+neg+", even if a factor cancels. The record gives horizontal asymptote $y="+h+"$ and $F("+q+")=0$. It states that exactly one of the excluded inputs gives a vertical asymptote, but does not say which.",
+      return {params:{h,q,r,s,x,mode,observed},stem:"Consider the rational function $F(x)=\\dfrac{Ax^2+Bx+C}{"+den+"}$, where $x\\ne "+r+"$ and $x\\ne "+s+"$. It can also be written as $F(x)=A+\\dfrac{u}{"+lin(r)+"}+\\dfrac{v}{"+lin(s)+"}$, where $u$ and $v$ are constants. The graph of $F$ has a horizontal asymptote $y="+h+"$, and $F("+q+")=0$. The graph has exactly one vertical asymptote, which is either "+pos+" or "+neg+".",
         parts:[
-          P("Find $A$.",2,ans.int(h),"The numerator and denominator have equal degree. Their leading coefficient ratio equals the horizontal asymptote value."),
+          P("Find the value of $A$.",2,ans.int(h),"The numerator and denominator have equal degree. The ratio of their leading coefficients gives the horizontal asymptote."),
           P("Use the second form of $F(x)$. Which equation follows from $F("+q+")=0$?",2,
             pick(rng,"right",[O("right","$"+U+"-"+V+"="+h+"$"),O("sum","$"+U+"+"+V+"="+h+"$"),O("zero","$"+U+"-"+V+"=0$"),O("rev","$"+V+"-"+U+"="+h+"$")]),
-            "At the recorded zero the first denominator is "+F(-d)+" and the second is "+F(e)+". Substitute these and rearrange."),
-          P("Suppose "+pos+" is the only vertical asymptote. Find $u$.",2,ans.int(h*d),explanation),
-          P("The incomplete record allows two possible original numerators. Find the smaller possible value of $B$.",4,ans.int(minB),
-            explanation,"For asymptote "+pos+", the cancelled factor is "+("$"+lin(s)+"$")+" and the surviving numerator after cancellation is "+("$"+h+lin(q)+"$")+". Restoring that factor gives coefficient "+F(-h*(q+s))+".",
-            "For asymptote "+neg+", the cancelled factor is "+("$"+lin(r)+"$")+". Restoring it gives coefficient "+F(minB)+", the smaller value."),
+            "At $x="+q+"$ the first denominator is "+F(-d)+" and the second is "+F(e)+". Substitute these and rearrange."),
+          P("Find the value of $u$ if "+pos+" is the vertical asymptote.",2,ans.int(h*d),explanation),
+          P("There are two possible values of $B$, one for each possible vertical asymptote. Find the smaller of these values.",4,ans.int(minB),
+            explanation,"If "+pos+" is the vertical asymptote, the factor "+("$"+lin(s)+"$")+" cancels, so the numerator is $"+h+lin(q)+lin(s)+"$. This gives $B="+(-h*(q+s))+"$.",
+            "If "+neg+" is the vertical asymptote, the factor "+("$"+lin(r)+"$")+" cancels, so the numerator is $"+h+lin(q)+lin(r)+"$. This gives $B="+minB+"$, which is the smaller value."),
           final
         ]};
     }
@@ -6672,7 +6672,7 @@ QB_PRACTICE_PARTS.push([190, function () { // practice-wave5-func04.js
   const interval=(l,u)=>"$\\left["+l+","+u+"\\right]$";
   register({type:"t2-cw5-hidden-modulus-branch",home:"aa-hl",notFor:["aa-sl","ai-sl","ai-hl"],
     syllabus:["2.14","2.16"],skills,unknown:"identify-input-after-taking-output-modulus",representation:"words",format:"value",
-    levels:[5],calculator:false,title:"Recover an input when the reading hides its sign",
+    levels:[5],calculator:false,title:"Find x from the modulus of a quadratic function",
     build({rng}){
       const c=rng.int(1,5),h=rng.int(1,2),side=rng.pick([-1,1]),offsetSmall=h+1,
         offsetLarge=h+rng.int(2,4),l=c-(side<0?offsetLarge:offsetSmall),u=c+(side>0?offsetLarge:offsetSmall);
@@ -6682,34 +6682,34 @@ QB_PRACTICE_PARTS.push([190, function () { // practice-wave5-func04.js
       const formula=(sign,inside)=>"$x="+c+sign+"\\sqrt{"+inside+"}$";
       let final;
       if(mode==="both-flags"){
-        final=P("Without restricting the setting, the operator records whether $f(x)<0$ and whether $x\\geq "+c+"$. Do those two facts, together with the reading, always determine $x$?",3,pick(rng,"yes",[
-          O("yes","Yes. The first fact recovers the sign of the output, and the second selects the square-root branch."),
-          O("zero","No. At a reading of zero there is still no way to choose the branch."),
-          O("center","No. The central setting counts as two different inputs."),
-          O("one","Yes, but only when the reading is greater than "+F(H)+".")
-        ]),"The first fact chooses the sign, unless the output is zero, where no sign choice is needed.",
-          "Then solve the square equation on the indicated side. At the centre the two formulas meet at the same setting, not at two settings.");
+        final=P("The restriction in part (c) is removed. The engineer also knows whether $f(x)<0$ and whether $x\\geq "+c+"$. Do these two facts, together with the value of $r$, always determine $x$?",3,pick(rng,"yes",[
+          O("yes","Yes. The first fact gives the sign of $f(x)$, and the second gives the sign of the square root."),
+          O("zero","No. When $r=0$, there is no way to choose the sign of the square root."),
+          O("center","No. The setting $x="+c+"$ counts as two different settings."),
+          O("one","Yes, but only when $r>"+H+"$.")
+        ]),"The first fact gives the sign of $f(x)$. If $f(x)=0$, no sign is needed.",
+          "The second fact then shows which square root to use. When $x="+c+"$, both square roots give the same setting.");
       }else if(mode==="right-only"){
-        final=P("The operator knows that $x\\geq "+c+"$, but not the sign of $f(x)$. For reading $r=\\dfrac{1}{2}$, how many settings are still possible?",3,ans.int(2),
-          "Both $f(x)=\\dfrac{1}{2}$ and $f(x)=-\\dfrac{1}{2}$ have a solution to the right of, or at, the centre. Both are within the allowed settings and are distinct.");
+        final=P("The restriction in part (c) is removed. The engineer knows that $x\\geq "+c+"$ but does not know the sign of $f(x)$. Find the number of possible settings when $r=\\dfrac{1}{2}$.",3,ans.int(2),
+          "Both $f(x)=\\dfrac{1}{2}$ and $f(x)=-\\dfrac{1}{2}$ have one solution with $x\\geq "+c+"$. The two solutions are different, and both are in the interval.");
       }else{
-        final=P("The two outer intervals are "+outerLeft+" and "+outerRight+". Find the largest reading possible on both of these intervals.",3,ans.int(common),
-          "Each outer interval starts at a zero and reaches its maximum at an endpoint of the original domain. The smaller of those two maxima is "+F(common)+".");
+        final=P("Find the greatest value of $r$ that is possible both on "+outerLeft+" and on "+outerRight+".",3,ans.int(common),
+          "On each interval, $r$ is zero at one endpoint and greatest at the other. The smaller of the two greatest values is "+F(common)+".");
       }
-      return {params:{c,h,l,u,target,mode},stem:"A device has a setting $x$ in "+interval(l,u)+". The underlying output is $f(x)=\\left(x-"+c+"\\right)^2-"+H+"$, but the saved reading is $r=\\left|f(x)\\right|$. The operator wants to reconstruct the setting from the reading. A reading identifies its setting if exactly one allowed setting produces it.",
+      return {params:{c,h,l,u,target,mode},stem:"Let $f(x)=\\left(x-"+c+"\\right)^2-"+H+"$, where $x$ is a setting on a machine in the interval "+interval(l,u)+". The machine shows only the value $r=\\left|f(x)\\right|$. An engineer wants to find the setting $x$ from the value of $r$.",
         parts:[
-          P("How many settings give a reading of zero?",2,ans.int(2),
-            "The original output must be zero. The roots are "+F(left)+" and "+F(right)+", both allowed."),
-          P("How many settings give the reading $r="+H+"$?",3,ans.int(3),
-            "Test both possible signs of the original output. The positive case gives two outer settings. The negative case gives the central setting "+F(c)+". The centre counts only once."),
-          P("The operator wants one continuous setting interval on which the reading identifies its setting, and every reading from zero to "+F(target)+" must remain possible. Choose the widest such interval.",3,pick(rng,which,[
+          P("Find the number of settings for which $r=0$.",2,ans.int(2),
+            "The value of $f(x)$ must be zero. The roots are "+F(left)+" and "+F(right)+", and both are in the interval."),
+          P("Find the number of settings for which $r="+H+"$.",3,ans.int(3),
+            "Consider both $f(x)="+H+"$ and $f(x)=-"+H+"$. The first equation gives two settings. The second gives only the setting $x="+c+"$."),
+          P("The settings are now restricted to a single interval. Each value of $r$ must come from at most one setting in this interval, and every value of $r$ from "+F(0)+" to "+F(target)+" must be possible. Which is the widest such interval?",3,pick(rng,which,[
             O("left",outerLeft),O("right",outerRight),O("inleft",innerLeft),O("inright",innerRight)
-          ]),"The inner intervals only reach "+F(H)+". The smaller outer interval reaches "+F(common)+", while the larger reaches "+F(max)+". Thus only the larger outer interval can cover the requested readings without repeating any of them."),
-          P("Choose the inverse formula for the interval in the preceding part. Its input $r$ ranges from zero to "+F(max)+" inclusive.",2,
+          ]),"On "+innerLeft+" and "+innerRight+", the greatest value of $r$ is "+F(H)+". On the other two intervals, the greatest values are "+F(common)+" and "+F(max)+". Only the interval with the greatest value "+F(max)+" gives every required value of $r$, and it gives each value only once."),
+          P("Which formula gives $x$ in terms of $r$ on the interval in part (c), for $0\\le r\\le "+max+"$?",2,
             pick(rng,which,[
               O("left",formula("-","r+"+H)),O("right",formula("+","r+"+H)),
               O("innerleft",formula("-",H+"-r")),O("innerright",formula("+",H+"-r"))
-            ]),"On the chosen interval the original output is nonnegative. Solve for $x$, keeping the square-root branch on the chosen side of the centre."),
+            ]),"On this interval $f(x)\\ge0$, so $r=f(x)$. Solve for $x$ and choose the sign of the square root that gives values of $x$ in the interval."),
           final
         ]};
     }
@@ -6761,28 +6761,28 @@ QB_PRACTICE_PARTS.push([192, function () { // practice-wave5-geo03.js
         ]};
       const fracArg="\\dfrac{x}{"+d+"}";
       let reason;
-      if(mode==="unbounded")reason="A finite point on the right has signed ray angle less than "+textAngle(6)+". It cannot supply the required angle "+textAngle(wanted)+".";
-      else if(mode==="at-cap")reason="The required signed ray angle equals the one at the boundary, so the boundary itself works.";
-      else if(mode==="inside")reason="The required angle is strictly less than the one at the boundary, so the restoring point lies before it.";
-      else reason="The needed signed angle is below "+textAngle(6)+" but above the boundary angle. A finite position exists on an extended wall, not on this wall.";
-      return {params:{left,right,nextLeft,cap,d,mode},graph,stem:"A gallery visitor V stands "+F(d)+" metres directly in front of point O on a flat wall. Coordinates $x$ along the wall are measured from O, with left negative. The original left and right barriers are at "+position(left,d)+" and "+position(right,d)+" metres. For endpoints $x=L$ and $x=R$, the angle between the two lines of sight is $\\displaystyle\\int_{L}^{R}\\dfrac{"+d+"}{"+(d*d)+"+x^2}\\,\\mathrm{d}x$ radians. The left barrier moves to "+position(nextLeft,d)+" metres. A right barrier can be placed at or before the right boundary of the wall, which is at "+position(cap,d)+" metres.",
+      if(mode==="unbounded")reason="For any point to the right of O, the angle is less than "+textAngle(6)+". It can never be the required angle "+textAngle(wanted)+".";
+      else if(mode==="at-cap")reason="The required angle is equal to this angle, so the barrier must be at the right end of the wall.";
+      else if(mode==="inside")reason="The required angle is less than this angle, so the barrier is to the left of the right end of the wall.";
+      else reason="The required angle is less than "+textAngle(6)+" but greater than the angle for the right end of the wall. A point exists on a longer wall, but not on this wall.";
+      return {params:{left,right,nextLeft,cap,d,mode},graph,stem:"A gallery visitor V stands "+F(d)+" metres directly in front of point O on a flat wall. Positions along the wall are given by the coordinate $x$, measured in metres from O, where $x$ is negative to the left of O. The original left and right barriers are at "+position(left,d)+" and "+position(right,d)+" metres. The angle at V between the lines to the points $x=L$ and $x=R$ is $\\displaystyle\\int_{L}^{R}\\dfrac{"+d+"}{"+(d*d)+"+x^2}\\,\\mathrm{d}x$ radians. The left barrier moves to "+position(nextLeft,d)+" metres. The right barrier can be moved to any point up to the right end of the wall, which is at "+position(cap,d)+" metres.",
         parts:[
-          P("Which is an antiderivative of the integrand?",2,pick(rng,"atan",[
+          P("Which expression is an antiderivative of $\\dfrac{"+d+"}{"+(d*d)+"+x^2}$?",2,pick(rng,"atan",[
             O("atan","$\\arctan\\left("+fracArg+"\\right)$"),O("scaled","$"+(d+1)+"\\arctan\\left("+fracArg+"\\right)$"),
             O("asin","$\\arcsin\\left("+fracArg+"\\right)$"),O("log","$\\ln\\left("+d*d+"+x^2\\right)$")
           ]),"Differentiate the inverse-tangent expression using the chain rule to recover the integrand."),
-          P("The original angle is $k\\pi$ radians. Find $k$.",2,angle(old),
+          P("The angle at V between the lines to the original barriers is $k\\pi$ radians. Find the value of $k$.",2,angle(old),
             "Evaluate the antiderivative at the two original barriers. Subtract "+textAngle(left)+" from "+textAngle(right)+" to get "+textAngle(old)+"."),
-          P("To restore the original angle, the right line of sight would need signed angle $k\\pi$ from the perpendicular VO, positive to the right. Find $k$.",3,angle(wanted),
-            "The new left line of sight has signed angle "+textAngle(nextLeft)+". Add the original opening of "+textAngle(old)+" to obtain "+textAngle(wanted)+"."),
+          P("The right barrier is now moved so that the angle at V between the barriers is again the original angle. For this, the line from V to the right barrier must make an angle of $c\\pi$ radians with VO, measured to the right of VO. Find the value of $c$.",3,angle(wanted),
+            "The line from V to the new left barrier has angle "+textAngle(nextLeft)+", where angles to the left of VO are negative. Add the original angle of "+textAngle(old)+" to obtain "+textAngle(wanted)+"."),
           P("Which conclusion is correct?",3,pick(rng,mode,[
-            O("inside","It can be restored at a point strictly before the right boundary."),
-            O("at-cap","It can be restored exactly at the right boundary."),
-            O("beyond","It cannot be restored on this wall, but a finite point further right would work."),
-            O("unbounded","No finite point to the right can restore it, even on an indefinitely extended wall.")
-          ]),"The signed angle at the right boundary is "+textAngle(cap)+".",reason),
-          P("With the new left barrier in place, the greatest opening on this wall is $k\\pi$ radians. Find $k$.",3,angle(latest),
-            "Use the full permitted width. Subtract the new left signed angle "+textAngle(nextLeft)+" from the right boundary angle "+textAngle(cap)+" to obtain "+textAngle(latest)+". Enter the coefficient only.")
+            O("inside","The original angle can be obtained with the right barrier to the left of the right end of the wall."),
+            O("at-cap","The original angle can be obtained only with the right barrier at the right end of the wall."),
+            O("beyond","The original angle cannot be obtained on this wall, but it could be obtained if the wall were longer."),
+            O("unbounded","The original angle cannot be obtained, even if the wall were extended to the right without end.")
+          ]),"The angle for the right end of the wall is "+textAngle(cap)+".",reason),
+          P("The left barrier stays in its new position. The greatest possible angle at V between the barriers on this wall is $m\\pi$ radians. Find the value of $m$.",3,angle(latest),
+            "Put the right barrier at the right end of the wall. Subtract the angle for the new left barrier, "+textAngle(nextLeft)+", from the angle for the right end of the wall, "+textAngle(cap)+" to obtain "+textAngle(latest)+". Enter the coefficient only.")
         ]};
     }
   });

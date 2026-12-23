@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Spectator point: regression and influence",
+      "name": "Correlation, regression and the effect of an outlier, game scores",
       "syllabus": [
         "4.4"
       ],

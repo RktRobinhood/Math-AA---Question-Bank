@@ -25,7 +25,7 @@
     const x=a*s,y=b*s,R=r*s, q=rng.pick([1,2]),u=rng.pick([1,2]),g=rng.int(2,4),f=rng.int(2,3);
     const tx=c*s,ty=-d*s,S=v*s;
     const k=x+s/2;
-    const intro="A game dial marks points on an Argand diagram. Its pointer starts at "+M(ztex(x,y))+". Positive turns are anticlockwise and all angles are measured in radians.";
+    const intro="A game dial marks points on an Argand diagram. The pointer starts at "+M(ztex(x,y))+". All angles are in radians.";
     return {x,y,R,q,u,g,f,tx,ty,S,k,intro,params:{x,y,R,q,u,g,f,tx,ty,S,k}};
   }
   register({...core,unknown:"read-the-radius",title:"Complex-number dial: read its radius",levels:[1],calculator:false,
@@ -35,7 +35,7 @@
   register({...core,unknown:"make-a-clockwise-quarter-turn",title:"Complex-number dial: make a clockwise quarter-turn",levels:[2],calculator:false,
     skills:[...core.skills,"AHL1.13.polar-to-cartesian"],
     build({rng}){const s=setup(rng),[x,y]=rot(s.x,s.y,-1);
-      return {graph:dial(s),params:s.params,stem:s.intro+" Turn the pointer clockwise through "+M(pi(1,2))+" without changing its modulus.",parts:[
+      return {graph:dial(s),params:s.params,stem:s.intro+" The pointer is turned clockwise through an angle of "+M(pi(1,2))+" about the origin. The modulus does not change.",parts:[
         P("Find the real part of the new point.",2,ans.int(x),"A clockwise quarter-turn maps "+M("(x,y)")+" to "+M("(y,-x)")+"."),
         P("Find the imaginary part of the new point.",2,ans.int(y),"The new imaginary part is the negative of the old real part.")
       ]};}});
@@ -43,17 +43,17 @@
     skills:[...core.skills,"AHL1.13.multiply-divide-polar"],
     build({rng}){const s=setup(rng),[x,y]=rot(s.x*s.g*s.f,s.y*s.g*s.f,s.q+s.u);
       const turn=(m,v)=>M(m+"\\mathrm{e}^{\\mathrm{i}"+(v===1?"\\left("+pi(1,2)+"\\right)":"\\pi")+"}");
-      return {graph:dial(s),params:s.params,stem:s.intro+" First multiply the point by "+turn(s.g,s.q)+", then by "+turn(s.f,s.u)+".",parts:[
-        P("Find the modulus after both moves.",2,ans.int(s.R*s.g*s.f),"Each multiplication scales the modulus by its own factor."),
-        P("Find the final real part.",2,ans.int(x),"The two rotations add to "+M(pi(s.q+s.u,2))+". Rotate first, then scale both coordinates."),
-        P("Find the final imaginary part.",2,ans.int(y),"Apply the same net turn and scaling to the imaginary coordinate.")
+      return {graph:dial(s),params:s.params,stem:s.intro+" The complex number at the starting point is multiplied by "+turn(s.g,s.q)+" and the result is then multiplied by "+turn(s.f,s.u)+".",parts:[
+        P("Find the modulus of the final complex number.",2,ans.int(s.R*s.g*s.f),"Each multiplication scales the modulus by its own factor."),
+        P("Find the real part of the final complex number.",2,ans.int(x),"The two rotations add to "+M(pi(s.q+s.u,2))+". Rotate first, then scale both coordinates."),
+        P("Find the imaginary part of the final complex number.",2,ans.int(y),"Apply the same net turn and scaling to the imaginary coordinate.")
       ]};}});
   register({...core,unknown:"recover-the-control-move",title:"Complex-number dial: recover a turn and scale",levels:[4],calculator:true,
     skills:[...core.skills,"AHL1.13.multiply-divide-polar"],
     build({rng}){const s=setup(rng),a=Math.atan2(s.y,s.x),b=Math.atan2(s.ty,s.tx),delta=norm(b-a);
-      return {graph:dial(s),params:s.params,stem:s.intro+" One move turns and scales the pointer to "+M(ztex(s.tx,s.ty))+". The turn is at least zero but less than one full revolution.",parts:[
-        P("Find the scale factor. Give an exact fraction or integer.",2,ans.frac(s.S,s.R),"Divide the final modulus by the original modulus."),
-        P("Find the anticlockwise turn to three significant figures.",4,ans.sf(delta,3),
+      return {graph:dial(s),params:s.params,stem:s.intro+" The pointer is turned anticlockwise about the origin through an angle "+M("\\theta")+", where "+M("0\\le\\theta<2\\pi")+", and its length is multiplied by a scale factor. The pointer is then at "+M(ztex(s.tx,s.ty))+".",parts:[
+        P("Find the exact value of the scale factor.",2,ans.frac(s.S,s.R),"Divide the final modulus by the original modulus."),
+        P("Find the value of "+M("\\theta")+", correct to three significant figures.",4,ans.sf(delta,3),
           "Find the arguments of the two points in their correct quadrants.",
           "Subtract the original argument from the final argument. Add "+M("2\\pi")+" if the difference is negative.")
       ]};}});
@@ -61,14 +61,14 @@
     syllabus:["1.13","3.8"],skills:[...core.skills,"SL3.8.solve-basic"],
     build({rng}){const s=setup(rng),a=Math.atan2(s.y,s.x),t=Math.acos(s.k/s.R),turns=[norm(t-a),norm(-t-a)].sort((x,y)=>x-y),imag=-Math.sqrt(s.R*s.R-s.k*s.k);
       const reasoning=[
-        "If the final argument is "+M("\\theta")+", the real part is "+M(s.R+"\\cos\\theta")+". Set this equal to the gate coordinate.",
+        "If the final argument is "+M("\\varphi")+", the real part is "+M(s.R+"\\cos\\varphi")+". Set this equal to "+N(s.k)+".",
         "The two arguments have opposite signs: "+M("\\pm\\arccos\\left("+fmt.frac(2*s.k,2*s.R)+"\\right)")+".",
-        "Subtract the starting argument from each, then put each turn in the interval from zero up to but not including "+M("2\\pi")+"."
+        "Subtract the starting argument from each, then add "+M("2\\pi")+" where this is needed to give an angle with "+M("0\\le\\theta<2\\pi")+"."
       ];
-      return {graph:dial(s,s.k),params:s.params,stem:s.intro+" Keep the modulus unchanged. A gate accepts any endpoint with real part "+N(s.k)+". Consider turns from zero up to but not including one full revolution.",parts:[
-        P("Find the smaller allowed turn, to three significant figures.",3,ans.sf(turns[0],3),...reasoning),
-        P("Find the larger allowed turn, to three significant figures.",3,ans.sf(turns[1],3),...reasoning),
-        P("A second rule requires the endpoint below the real axis. Find its imaginary part to three significant figures.",2,ans.sf(imag,3),
-          "The endpoint is on the lower half of the same circle. Use its known real part and the original modulus to find the magnitude of the imaginary coordinate, then choose the negative sign.")
+      return {graph:dial(s,s.k),params:s.params,stem:s.intro+" The pointer is turned anticlockwise about the origin through an angle "+M("\\theta")+", where "+M("0\\le\\theta<2\\pi")+", without changing its modulus. It stops at a point on the gate, which is the line where the real part is "+N(s.k)+".",parts:[
+        P("There are two possible values of "+M("\\theta")+". Find the smaller value, correct to three significant figures.",3,ans.sf(turns[0],3),...reasoning),
+        P("Find the larger value of "+M("\\theta")+", correct to three significant figures.",3,ans.sf(turns[1],3),...reasoning),
+        P("One of the two possible final points is below the real axis. Find its imaginary part, correct to three significant figures.",2,ans.sf(imag,3),
+          "The point is on the lower half of the circle. Use its real part and the modulus to find the size of the imaginary part, then choose the negative sign.")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);

@@ -26,7 +26,7 @@
       graph:{x:[0,T+1],y:[0,4*Math.ceil((maxY+1)/4)],xStep:points[1][0],yStep:4,xLabel:"Time (s)",yLabel:"Speed (m/s)",
         functions:[...(recovered?[{fn:{type:"pwl",points:coarse},domain:[0,T],dashed:true}]:[]),{fn:{type:"pwl",points},domain:[0,T]}],
         points:points.map(([x,y],i)=>({x,y,open:recovered&&i%2===1})),
-        alt:"Replay speed, plotted against time. "+(recovered?"The dashed line joins the initial readings; the solid line includes the recovered readings. ":"")+
+        alt:"Speed plotted against time. "+(recovered?"The dashed line joins the initial readings; the solid line includes the recovered readings. ":"")+
           points.map(([x,y],i)=>(recovered&&i%2===1?"Recovered ":"")+x+" s, "+y+" m/s").join("; ")+"."
       },
       table:{head:["Time (s)","$v$ (m/s)",...(recovered?["Set"]:[])],rows:points.map(([x,v],i)=>[F(x),F(v),...(recovered?[i%2?"Recovered":"Initial"]:[])])}
@@ -50,13 +50,13 @@
     const diffWork=(distance,margin)=>"Subtract the rival's distance from the estimate: "+M(distance+"-"+rival+"="+fmt.num(margin))+" m.";
     const classify=margin=>margin===0?"A zero margin means both distances are equal.":F(margin)+(margin>0?" is positive, so the player is ahead.":" is negative, so the player is behind.");
     const estimateWork=(data,estimate)=>trapezia(data).map((_,i)=>localWork(data,i)).concat("Add the trapezia: "+M(trapezia(data).join("+")+"="+estimate)+" m.");
-    return {...present(points,true),params:{R},stem:"A racing replay first saved three equally spaced speed readings (Initial). The logger recovered two more readings (Recovered), making a second set of equally spaced readings when all five are used. The dashed line joins the initial readings; the solid line includes all five. Over the same "+F(T)+" s a rival drives at a constant "+F(R)+" m/s. A signed margin is the player's estimated distance minus the rival's distance.",parts:[
+    return {...present(points,true),params:{R},stem:"A racing replay first shows a player's speed at three equally spaced times (Initial). Two more readings are then recovered (Recovered), so there are five equally spaced readings in total. The dashed line joins the three initial readings and the solid line joins all five. During the same "+F(T)+" s, a rival drives at a constant speed of "+F(R)+" m/s. The margin is the player's estimated distance minus the rival's distance.",parts:[
       P("Using only the three initial readings, estimate the player's total distance, in metres.",2,ans.int(initial),...estimateWork(coarse,initial)),
       P("Using all five readings, estimate the player's total distance, in metres.",1,ans.int(recovered),...estimateWork(points,recovered)),
-      P("Find the signed margin from the initial estimate, in metres.",1,ans.int(A),"The rival travels "+M(R+"\\times"+T+"="+rival)+" m.",diffWork(initial,A)),
-      P("Find the signed margin from the estimate using all five readings, in metres.",1,ans.int(B),diffWork(recovered,B)),
-      P("According to the initial estimate, where does the player finish relative to the rival?",1,choice(r,A),classify(A)),
-      P("According to the estimate using all five readings, where does the player finish relative to the rival?",1,choice(r,B),classify(B))
+      P("Use the initial estimate to find the margin, in metres.",1,ans.int(A),"The rival travels "+M(R+"\\times"+T+"="+rival)+" m.",diffWork(initial,A)),
+      P("Use the estimate from all five readings to find the margin, in metres.",1,ans.int(B),diffWork(recovered,B)),
+      P("According to the initial estimate, where is the player at the end of this time?",1,choice(r,A),classify(A)),
+      P("According to the estimate from all five readings, where is the player at the end of this time?",1,choice(r,B),classify(B))
     ]};
   }});
 })(typeof window==="undefined"?globalThis:window);

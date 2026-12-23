@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Replay calibration: regression in the right direction",
+      "name": "Regression of x on y from a scatter plot, arcade scores",
       "syllabus": [
         "4.10",
         "4.4"

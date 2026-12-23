@@ -5,7 +5,7 @@
     {
       "id": "w5-statistics-rank-agreement-pattern",
       "topic": 4,
-      "name": "Recognise complete rank agreement and reversal",
+      "name": "Spearman's coefficient for complete agreement or reversal",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -35,7 +35,7 @@
     {
       "id": "w5-statistics-coefficient-target-selection",
       "topic": 4,
-      "name": "Match the association measure to the analytical goal",
+      "name": "Choosing between Pearson's and Spearman's coefficients",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -65,7 +65,7 @@
     {
       "id": "w5-statistics-rank-update-new-pair",
       "topic": 4,
-      "name": "Trace both columns' rank changes when an observation is added",
+      "name": "Changes in rank when a data pair is added",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -95,7 +95,7 @@
     {
       "id": "w5-statistics-rank-export-tie-check",
       "topic": 4,
-      "name": "Audit two spreadsheet rank exports that handle ties differently",
+      "name": "Average ranks for tied values",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -124,7 +124,7 @@
     {
       "id": "w5-statistics-rank-audit-missing-pair",
       "topic": 4,
-      "name": "Recover a missing observation from a reported rank coefficient",
+      "name": "Missing data value from Spearman's coefficient",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -154,7 +154,7 @@
     {
       "id": "w5-statistics-rounded-p-value-audit",
       "topic": 4,
-      "name": "Check whether a displayed p-value supports a test decision",
+      "name": "Test conclusions from a rounded p-value",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

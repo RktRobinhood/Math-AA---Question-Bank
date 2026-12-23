@@ -19,16 +19,16 @@ QB_PRACTICE_PARTS.push([70, function () { // practice-games-2023-camp-voronoi.js
    const ds=([x,y],[u,v])=>(x-u)**2+(y-v)**2, old=ds(v,A), newer=ds(v,D);
    const sites=level===2?[["A",A],["B",B]]:[["A",A],["B",B],["C",C],["D",D]];
    const table={head:["Rest point","x","y"],rows:sites.map(([label,xy])=>[label,...xy.map(N)])};
-   const stem="On a role-playing map, each location belongs to its nearest rest point. If the nearest rest points are equally far away, they share that location. Measure straight-line distances; locations are not restricted to grid squares."+ (level===4?" The three original rest points are A, B and C; D is added later.":"");
+   const stem="The map of a role-playing game is divided into regions. Each region contains the locations that are closer to one rest point than to any other. Distances are measured in a straight line. The table gives the coordinates of the rest points."+ (level===4?" At first there are only three rest points, A, B and C. Rest point D is added later.":"");
    const parts=level===2?[
-     P("The boundary between A and B is vertical. Find its x-coordinate.",1,ans.int(a),"The boundary passes through the midpoint of the two x-coordinates: "+N(a)+"."),
+     P("The boundary between the regions of A and B is the vertical line "+M("x=c")+". Find the value of "+M("c")+".",1,ans.int(a),"The boundary passes through the midpoint of the line segment from A to B, so "+M("c")+" is the mean of the two "+M("x")+"-coordinates: "+N(a)+"."),
      P("A player stands at "+M("("+probe.join(",")+")")+". Find the square of the distance from the player to B.",2,ans.int(ds(probe,B)),"Square the horizontal and vertical differences and add them: "+N(ds(probe,B))+".")
    ]:[
-     P("Before D is added, find the x-coordinate of the point shared by all three territories.",1,ans.int(a),"A and B are equally far away on their perpendicular bisector, the vertical line "+M("x="+a)+"."),
-     P("Find the y-coordinate of that same point.",1,ans.int(b),"A and C are equally far away on their horizontal perpendicular bisector, "+M("y="+b)+"."),
-     P("Find the square of the distance from the old shared point to D.",2,ans.int(newer),"Use the old shared point and D, then square the differences and add: "+N(newer)+"."),
-     P("After D is added, which rest points are nearest to the old shared point?",2,MC(r,[[0,"D only"],[1,"All four points"],[2,"A, B and C only"]],state),
-       "The squared distance to each original site is "+N(old)+"; the squared distance to D is "+N(newer)+". Compare those values before choosing.")
+     P("Before D is added, the three regions meet at the vertex V. Find the "+M("x")+"-coordinate of V.",1,ans.int(a),"A and B are equally far away on their perpendicular bisector, the vertical line "+M("x="+a)+"."),
+     P("Find the "+M("y")+"-coordinate of V.",1,ans.int(b),"A and C are equally far away on their horizontal perpendicular bisector, "+M("y="+b)+"."),
+     P("Find the square of the distance from V to D.",2,ans.int(newer),"Square the differences between the coordinates of V and D, then add: "+N(newer)+"."),
+     P("After D is added, which rest points are nearest to V?",2,MC(r,[[0,"D only"],[1,"All four points"],[2,"A, B and C only"]],state),
+       "The squared distance from V to each of A, B and C is "+N(old)+". The squared distance from V to D is "+N(newer)+". Compare these two values.")
    ];
    const graph=level===4?{x:[Math.min(0,...sites.map(([,at])=>at[0]))-2,Math.max(0,...sites.map(([,at])=>at[0]))+2],
      y:[Math.min(0,...sites.map(([,at])=>at[1]))-2,Math.max(0,...sites.map(([,at])=>at[1]))+2],
@@ -169,47 +169,47 @@ QB_PRACTICE_PARTS.push([89, function () { // practice-visual-v01-dice.js
     const [n,b]=rng.pick([[12,2],[16,2],[16,3],[20,2],[20,3],[20,4],[24,3],[24,4]]);
     const good=Array.from({length:n},(_,i)=>i+1).filter(t=>diff(n,b,t)>0);
     const mid=rng.pick(good.slice(1,-1)), high=rng.pick(Array.from({length:n-good.at(-1)},(_,i)=>good.at(-1)+i+1).filter(t=>diff(n,b,t)<0));
-    const stem="In a game you reach a target if your score is at least the target. Each die is fair and has faces numbered from "+M(1)+" to "+M(n)+". Rolls are independent. In Plan A, roll twice and use the higher result. In Plan B, roll once and add "+M(b)+".";
+    const stem="In a game, a player reaches the target if their score is greater than or equal to the target. Each die is fair and has faces numbered from "+M(1)+" to "+M(n)+". Rolls are independent. In Plan A, the player rolls two dice and the score is the higher result. In Plan B, the player rolls one die and the score is the result plus "+M(b)+".";
     return {n,b,mid,high,good,stem};
   }
   const target=t=>" The target is "+M(t)+".";
   // Parentheses make the squared fraction unambiguous in the worked solution.
-  const probA=(n,t)=>"Both rolls must miss. The probability of success is "+M("1-\\left("+fmt.frac(t-1,n)+"\\right)^{2}="+fmt.frac(aNum(n,t),n*n))+".";
+  const probA=(n,t)=>"Plan A fails only if both rolls are below the target. The probability of success is "+M("1-\\left("+fmt.frac(t-1,n)+"\\right)^{2}="+fmt.frac(aNum(n,t),n*n))+".";
   const probB=(n,b,t)=>"With the bonus, all rolls from "+M(t-b)+" through "+M(n)+" succeed. The probability is "+F(bNum(n,b,t),n)+".";
   register({...core,unknown:"count-one-roll",title:"Dice strategy: count the winning faces",levels:[1],calculator:false,
     build({rng}){const {n,b,mid:t,stem}=setup(rng);return {graph,params:{n,b,t},stem:stem+target(t),parts:[
-      P("For Plan B, what is the probability of reaching the target? Give an exact fraction.",2,ans.frac(bNum(n,b,t),n),probB(n,b,t))
+      P("Find the probability that Plan B reaches the target. Give an exact fraction.",2,ans.frac(bNum(n,b,t),n),probB(n,b,t))
     ]};}});
   register({...core,unknown:"use-the-complement",title:"Dice strategy: use the complement",levels:[2],calculator:false,
     skills:[...skills,"SL4.5.complement"],
     build({rng}){const {n,b,mid:t,stem}=setup(rng);return {graph,params:{n,b,t},stem:stem+target(t),parts:[
-      P("Find the probability that a single roll with no bonus falls short.",1,ans.frac(t-1,n),"Faces below "+M(t)+" are the first "+M(t-1)+" faces."),
-      P("Find the probability that Plan A reaches the target.",3,ans.frac(aNum(n,t),n*n),"The only way Plan A fails is if both rolls fall short.",probA(n,t))
+      P("Find the probability that the result of a single roll is below the target.",1,ans.frac(t-1,n),"Faces below "+M(t)+" are the first "+M(t-1)+" faces."),
+      P("Find the probability that Plan A reaches the target.",3,ans.frac(aNum(n,t),n*n),probA(n,t))
     ]};}});
-  register({...core,unknown:"rescue-a-missed-roll",title:"Dice strategy: rescue a missed roll",levels:[3],calculator:false,
+  register({...core,unknown:"rescue-a-missed-roll",title:"Dice strategy: use the second roll",levels:[3],calculator:false,
     skills:[...skills,"SL4.6.conditional-diagram"],
     build({rng}){const {n,b,mid:t,stem}=setup(rng);return {graph,params:{n,b,t},stem:stem+target(t),parts:[
-      P("Given that the first roll in Plan A is below the target, find the probability that Plan A succeeds.",2,ans.frac(n-t+1,n),"The known first roll cannot succeed. Independence leaves the second roll unchanged."),
-      P("Before rolling, find the probability that the first roll falls short but the second roll reaches the target.",2,ans.frac((t-1)*(n-t+1),n*n),"Multiply the chance of a miss on the first roll by the chance of success on the second roll."),
-      P("Before rolling, find the probability that Plan A succeeds.",2,ans.frac(aNum(n,t),n*n),"Either the first roll succeeds, or it misses and the second roll rescues it.",probA(n,t))
+      P("Given that the first roll in Plan A is below the target, find the probability that Plan A reaches the target.",2,ans.frac(n-t+1,n),"The known first roll cannot succeed. Independence leaves the second roll unchanged."),
+      P("Find the probability that, in Plan A, the first roll is below the target and the second roll reaches the target.",2,ans.frac((t-1)*(n-t+1),n*n),"Multiply the probability that the first roll is below the target by the probability that the second roll reaches it."),
+      P("Hence, or otherwise, find the probability that Plan A reaches the target.",2,ans.frac(aNum(n,t),n*n),"Either the first roll reaches the target, or the first roll is below it and the second roll reaches it.",probA(n,t))
     ]};}});
   register({...core,unknown:"compare-two-targets",title:"Dice strategy: when the better plan changes",levels:[4],calculator:true,
     skills:[...skills,"SL4.5.complement"],
     build({rng}){const {n,b,mid:t,high:u,stem}=setup(rng);
-      const question=(k)=>"For target "+M(k)+", calculate the probability of success for Plan A minus the probability of success for Plan B. Give an exact fraction.";
+      const question=(k)=>"The target is "+M(k)+". Find the probability that Plan A reaches the target minus the probability that Plan B reaches the target. Give an exact fraction.";
       return {graph,params:{n,b,t,u},stem,parts:[
-        P(question(t),3,ans.frac(diff(n,b,t),n*n),probA(n,t),probB(n,b,t),"Subtract. A positive result favours Plan A."),
-        P(question(u),3,ans.frac(diff(n,b,u),n*n),probA(n,u),probB(n,b,u),"Subtract. A negative result favours Plan B.")
+        P(question(t),3,ans.frac(diff(n,b,t),n*n),probA(n,t),probB(n,b,t),"Subtract. A positive result means that Plan A is more likely to reach the target."),
+        P(question(u),3,ans.frac(diff(n,b,u),n*n),probA(n,u),probB(n,b,u),"Subtract. A negative result means that Plan B is more likely to reach the target.")
       ]};}});
-  register({...core,unknown:"recover-the-winning-window",title:"Dice strategy: recover the winning target window",levels:[5],calculator:true,
+  register({...core,unknown:"recover-the-winning-window",title:"Dice strategy: find the targets that favour Plan A",levels:[5],calculator:true,
     syllabus:["4.6","1.8"],skills:[...skills,"SL4.5.complement","AI-SL1.8.polynomial-equation","AI-SL1.8.select-roots"],
     build({rng}){const {n,b,mid:t,good,stem}=setup(rng);const min=good[0],max=good.at(-1);
-      const notation="For variable target "+M("T")+", put "+M("x=T-1")+". Compare "+M("1-\\left(\\dfrac{x}{"+n+"}\\right)^{2}")+" with "+M("\\dfrac{"+(n+b)+"-x}{"+n+"}")+" on the stated range.";
-      const bounds="The boundary equation is "+M("x^{2}-"+n+"x+"+(n*b)+"=0")+". The scores favour Plan A strictly between its roots. Check the integer targets after converting back from "+M("x")+".";
-      return {graph,params:{n,b,t},stem:stem+" Only consider integer targets from "+M(b+2)+" to "+M(n)+", inclusive.",parts:[
-        P("Find the probability that Plan A succeeds when the target is "+M(t)+".",2,ans.frac(aNum(n,t),n*n),probA(n,t)),
-        P("Find the smallest target for which Plan A is strictly more likely to succeed.",3,ans.int(min),notation,bounds,"The first allowed target between the boundaries is "+M(min)+"."),
-        P("Find the largest target for which Plan A is strictly more likely to succeed.",3,ans.int(max),bounds,"The last allowed target between the boundaries is "+M(max)+".")
+      const notation="Let the target be "+M("T")+" and let "+M("x=T-1")+". Compare "+M("1-\\left(\\dfrac{x}{"+n+"}\\right)^{2}")+" with "+M("\\dfrac{"+(n+b)+"-x}{"+n+"}")+" for the given targets.";
+      const bounds="The boundary equation is "+M("x^{2}-"+n+"x+"+(n*b)+"=0")+". Plan A is more likely to reach the target strictly between its roots. Check the integer targets after converting back from "+M("x")+".";
+      return {graph,params:{n,b,t},stem:stem+" The target is an integer from "+M(b+2)+" to "+M(n)+", inclusive.",parts:[
+        P("Find the probability that Plan A reaches the target when the target is "+M(t)+".",2,ans.frac(aNum(n,t),n*n),probA(n,t)),
+        P("Find the smallest target that Plan A is more likely to reach than Plan B.",3,ans.int(min),notation,bounds,"The first allowed target between the boundaries is "+M(min)+"."),
+        P("Find the largest target that Plan A is more likely to reach than Plan B.",3,ans.int(max),bounds,"The last allowed target between the boundaries is "+M(max)+".")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -236,26 +236,26 @@ QB_PRACTICE_PARTS.push([92, function () { // practice-visual-v04-territory.js
     for(const [name,x] of sites){
       shapes.push({type:"circle",centre:[x,y],radius:.12,fill:true},txt(x,y+.75,name));
     }
-    return {shapes,alt:"Rectangular board of width "+w+" and height "+h+". The central horizontal rail runs from x zero to x "+w+". Marked positions: "+sites.map(([name,x])=>name+" at x "+x).join(", ")+". No boundaries are shown."};
+    return {shapes,alt:"Rectangular board of width "+w+" and height "+h+". The central horizontal line runs from x = 0 to x = "+w+". Marked positions: "+sites.map(([name,x])=>name+" at x = "+x).join(", ")+". No boundaries are shown."};
   }
   function setup(rng){
     const w=rng.pick([10,12,14,16,18]),h=2*rng.int(2,5),p=2*rng.int(1,w/2-1),d=w-2;
     const min=rng.int(2,d-3),max=rng.int(min+1,d-1);
-    const stem="On a rectangular game board, every point belongs to its nearest piece. Equal distances define a boundary. The board is "+N(w)+" units wide and "+N(h)+" units high. All the pieces lie on the same horizontal rail. Initially piece A is at "+eq(0)+" and C is at "+eq(w)+".";
+    const stem="A rectangular game board is "+N(w)+" units wide and "+N(h)+" units high. Every point on the board belongs to the nearest piece. The points that are equally close to two pieces form the boundary between their regions. All the pieces lie on the dashed horizontal line. At first there are two pieces: A at "+eq(0)+" and C at "+eq(w)+".";
     return {w,h,p,d,min,max,stem,params:{w,h,p,d,min,max}};
   }
-  const insert=p=>" Place B on the rail at "+eq(p)+".";
+  const insert=p=>" A third piece B is then placed on the line at "+eq(p)+".";
   register({...core,unknown:"read-the-nearest-piece",title:"Map territory: find the nearest piece",levels:[1],calculator:false,
-    build({rng}){const s=setup(rng),x=rng.pick([1,2,s.w-2,s.w-1]);return {graph:map(s,{test:x}),params:{...s.params,x},stem:s.stem+" The test point P is on the rail at "+eq(x)+".",parts:[
+    build({rng}){const s=setup(rng),x=rng.pick([1,2,s.w-2,s.w-1]);return {graph:map(s,{test:x}),params:{...s.params,x},stem:s.stem+" The point P is on the line at "+eq(x)+".",parts:[
       P("Find the distance from P to its nearest piece, in units.",2,ans.int(Math.min(x,s.w-x)),
-        "On the rail, compare the distance to the left end with the distance to the right end. Use the smaller of the two.")
+        "Compare the distance from P to A with the distance from P to C. Use the smaller of the two.")
     ]};}});
   register({...core,unknown:"find-the-two-new-boundaries",title:"Map territory: find the two new boundaries",levels:[2],calculator:false,
     build({rng}){const s=setup(rng);return {graph:map(s,{b:true}),params:s.params,stem:s.stem+insert(s.p),parts:[
-      P("Find the value of "+M("x")+" on the boundary between A and B.",2,ans.int(s.p/2),"Use the midpoint of the two rail positions. The boundary is perpendicular to the horizontal rail."),
+      P("Find the value of "+M("x")+" on the boundary between A and B.",2,ans.int(s.p/2),"Use the midpoint of the positions of A and B. The boundary is perpendicular to the horizontal line."),
       P("Find the value of "+M("x")+" on the boundary between B and C.",2,ans.int((s.p+s.w)/2),"Use the midpoint of the positions of B and C.")
     ]};}});
-  register({...core,unknown:"measure-which-player-lost-area",title:"Map territory: measure the territory transferred",levels:[3],calculator:false,
+  register({...core,unknown:"measure-which-player-lost-area",title:"Map territory: find the area gained by a new piece",levels:[3],calculator:false,
     build({rng}){const s=setup(rng);return {graph:map(s,{b:true}),params:s.params,stem:s.stem+insert(s.p),parts:[
       P("Find the area that belonged to A before B was placed and now belongs to B.",3,ans.int((s.w-s.p)*s.h/2),
         "The original boundary is "+eq(s.w/2)+". The new boundary nearest A is "+eq(s.p/2)+". Multiply the width between these lines by the board height."),
@@ -263,27 +263,27 @@ QB_PRACTICE_PARTS.push([92, function () { // practice-visual-v04-territory.js
         "Use the strip between the old boundary and the new boundary nearest C, which is "+eq((s.p+s.w)/2)+".")
     ]};}});
   // Whole map units and cell areas are intentionally exact.
-  register({...core,niceOk:true,unknown:"place-a-piece-from-a-territory-quota",title:"Map territory: place a piece from a territory quota",levels:[4],calculator:true,
+  register({...core,niceOk:true,unknown:"place-a-piece-from-a-territory-quota",title:"Map territory: find a position from an area",levels:[4],calculator:true,
     build({rng}){const s=setup(rng),lost=(s.w-s.p)*s.h/2;return {graph:map(s,{}),params:s.params,
-      stem:s.stem+" B is placed somewhere between A and C on the rail. The area transferred from A to B is "+N(lost)+" square units.",parts:[
-        P("Find the value of "+M("x")+" where B was placed.",3,ans.int(s.p),
-          "Divide the transferred area by the board height to get the width lost from A.",
-          "Subtract that width from the original midpoint. The result is the midpoint between A and B. Double it to find B."),
+      stem:s.stem+" A third piece B is then placed on the line between A and C. An area of "+N(lost)+" square units that belonged to A now belongs to B.",parts:[
+        P("Find the "+M("x")+"-coordinate of B.",3,ans.int(s.p),
+          "Divide the given area by the board height to get the width lost from A.",
+          "Subtract that width from the $x$-coordinate of the original boundary. The result is the midpoint of A and B. Double it to find the position of B."),
         P("Find the total area that belongs to B.",3,ans.int(s.w*s.h/2),
           "The two boundaries of B are "+eq(s.p/2)+" and "+eq((s.p+s.w)/2)+". The width of B's strip is half the width of the whole board.",
           "Multiply the strip width by the height.")
       ]};}});
-  register({...core,unknown:"choose-a-rail-position-with-two-quotas",title:"Map territory: fit two quotas at once",levels:[5],calculator:true,
+  register({...core,unknown:"choose-a-rail-position-with-two-quotas",title:"Map territory: meet two area conditions",levels:[5],calculator:true,
     build({rng}){const s=setup(rng);
       return {graph:map(s,{d:true}),params:s.params,
-        stem:s.stem+" Put a fixed piece D at "+eq(s.d)+". You can put B at any integer "+M("x")+" strictly between A and D. A must own at least "+N(s.min*s.h/2)+" square units, and D must own at least "+N((s.w-s.max)*s.h/2)+" square units.",parts:[
-          P("Find the smallest legal rail position for B that meets both quotas.",3,ans.int(s.min),
-            "The boundary between A and B lies halfway to B. Multiply A's strip width by the height and compare with its quota.",
+        stem:s.stem+" A third piece D is placed at "+eq(s.d)+". A fourth piece B is then placed on the line between A and D, and its "+M("x")+"-coordinate must be an integer. The region of A must have an area of at least "+N(s.min*s.h/2)+" square units, and the region of D must have an area of at least "+N((s.w-s.max)*s.h/2)+" square units.",parts:[
+          P("Find the smallest possible "+M("x")+"-coordinate of B.",3,ans.int(s.min),
+            "The boundary between A and B is halfway from A to B. Multiply the width of A's region by the height and compare with the smallest area allowed.",
             "D also has a minimum area, so check that D still has enough at the smallest position allowed by A."),
-          P("Find the largest legal rail position for B that meets both quotas.",3,ans.int(s.max),
-            "D's strip goes from the midpoint of B and D to the midpoint of D and C.",
-            "Moving B right shrinks D's strip. Apply both quotas and check the integer endpoints."),
-          P("Find the area that B owns at any legal position. It is the same at every legal position.",2,ans.int(s.d*s.h/2),
+          P("Find the largest possible "+M("x")+"-coordinate of B.",3,ans.int(s.max),
+            "D's region goes from the midpoint of B and D to the midpoint of D and C.",
+            "Moving B to the right makes D's region smaller. Use both area conditions and check the integer values."),
+          P("The area of the region of B is the same for every possible position of B. Find this area.",2,ans.int(s.d*s.h/2),
             "Moving B changes both of its boundaries by half the distance moved, so its strip width stays constant.",
             "The strip width is half the distance from A to D. Multiply by the board height.")
         ]};}});
@@ -376,7 +376,7 @@ QB_PRACTICE_PARTS.push([101, function () { // practice-visual-v13-spectator.js
     skills:["SL4.4.describe-correlation","SL4.4.pearson-r","SL4.4.regression-y-on-x"],
     representation:"graph",format:"value",situationKey:"spectator-point",calculator:true};
   const axes=[-2,-1,0,1,2], noise=[0,-1,2,-1,0];
-  const stem="An arcade game records rounds completed, "+M("x")+", and points scored, "+M("y")+", for different players. Each dot represents one player's result.";
+  const stem="The scatter diagram shows the number of rounds completed, "+M("x")+", and the number of points scored, "+M("y")+", by some players of an arcade game. Each dot represents one player.";
   const classText=["Negative","No linear correlation","Positive"];
   function fit(data){
     const len=data.length,x=data.reduce((s,p)=>s+p[0],0)/len,y=data.reduce((s,p)=>s+p[1],0)/len;
@@ -407,39 +407,39 @@ QB_PRACTICE_PARTS.push([101, function () { // practice-visual-v13-spectator.js
   register({...core,niceOk:true,unknown:"read-a-marked-game-result",title:"Spectator point: read a player's result",levels:[1],
     build({rng}){const s=setup(rng),slope=5*rng.int(1,3),data=s.pairs(slope,5),[x,y]=data[s.mark];
       return {stem,graph:plot(data,s.mark),params:{data,mark:s.mark},parts:[
-        P("Read the number of rounds for the player marked P.",1,ans.int(x),"Read P's horizontal coordinate."),
-        P("Read the number of points for that player.",1,ans.int(y),"Read P's vertical coordinate.")
+        P("Write down the number of rounds completed by player P.",1,ans.int(x),"Read the horizontal coordinate of P."),
+        P("Write down the number of points scored by player P.",1,ans.int(y),"Read the vertical coordinate of P.")
       ]};}});
   register({...core,niceOk:true,unknown:"measure-and-interpret-pearson",title:"Spectator point: compare different score patterns",levels:[2],
     build({rng}){const s=setup(rng),data=s.pairs(s.direction*s.slope,s.amp),m=fit(data);
       return {stem,graph:plot(data),table:table(data),params:params(s,data),parts:[
         P("Find Pearson's correlation coefficient, "+M("r")+".",2,ans.sf(m.r),"Enter both columns and calculate the linear correlation coefficient."),
-        P("What kind of linear correlation does this data show?",1,opt(rng,s.direction+1),s.direction===0?"Here the linear correlation coefficient is zero.":"The sign of "+M("r")+" gives the direction of the linear association.")
+        P("What type of linear correlation do these data show?",1,opt(rng,s.direction+1),s.direction===0?"Here the linear correlation coefficient is zero.":"The sign of "+M("r")+" gives the direction of the linear association.")
       ]};}});
   register({...core,niceOk:true,unknown:"fit-and-interpret-score-per-round",title:"Spectator point: rebuild and use the fitted score line",levels:[3],calculator:false,
     build({rng}){const s=setup(rng),m=s.original,u=s.center-2,v=s.center+2;
-      return {stem:stem+" The fitted line of "+M("y")+" on "+M("x")+" passes through "+pt([u,Math.round(m.at(u))])+" and "+pt([v,Math.round(m.at(v))])+".",graph:plot(s.data),params:params(s,s.data),parts:[
-        P("Find the gradient of the fitted line.",2,ans.int(Math.round(m.a)),"Divide the change in fitted points by the change in rounds."),
-        P("Estimate the points scored by a player who completes "+N(s.target)+" rounds.",2,ans.int(Math.round(m.at(s.target))),"Starting from either given point on the fitted line, use the gradient to find the required change in fitted points."),
-        P("Which statement interprets the fitted gradient?",1,ans.pick({text:"The predicted increase in points for each extra round",value:"per-round"},[{text:"The predicted number of points after no rounds",value:"intercept",why:"That is the intercept."},{text:"The predicted increase in rounds for each extra point",value:"reversed",why:"The gradient is the change in $y$ for each unit of $x$."},{text:"The mean number of points per player",value:"mean",why:"A gradient is a rate of change, not a mean."}]),"For each extra round, the fitted model estimates an increase of "+S(m.a)+" points. This is a prediction, not a guarantee.")
+      return {stem:stem+" The regression line of "+M("y")+" on "+M("x")+" passes through "+pt([u,Math.round(m.at(u))])+" and "+pt([v,Math.round(m.at(v))])+".",graph:plot(s.data),params:params(s,s.data),parts:[
+        P("Find the gradient of the regression line.",2,ans.int(Math.round(m.a)),"Divide the change in points by the change in rounds."),
+        P("Estimate the number of points scored by a player who completes "+N(s.target)+" rounds.",2,ans.int(Math.round(m.at(s.target))),"Start from either given point on the regression line and use the gradient to find the change in points."),
+        P("What does the gradient of the regression line represent?",1,ans.pick({text:"The predicted increase in points for each extra round",value:"per-round"},[{text:"The predicted number of points after no rounds",value:"intercept",why:"That is the intercept."},{text:"The predicted increase in rounds for each extra point",value:"reversed",why:"The gradient is the change in $y$ for each unit of $x$."},{text:"The mean number of points per player",value:"mean",why:"A gradient is a rate of change, not a mean."}]),"For each extra round, the regression line predicts an increase of "+S(m.a)+" points. This is a prediction, not a guarantee.")
       ]};}});
   register({...core,unknown:"separate-correlation-from-prediction",title:"Spectator point: audit one new game result",levels:[4],
     build({rng}){const s=setup(rng),p=s.alternatives[s.report],m=s.models[s.report],delta=m.at(s.target)-s.original.at(s.target);
-      return {stem:stem+" The scorekeeper adds one result, "+pt(p)+".",graph:plot(s.data),table:table(s.data),params:params(s,s.data),parts:[
-        P("Find Pearson's "+M("r")+" after including that result.",2,ans.sf(m.r),"Keep the original observations and add this pair to the two lists. Recalculate "+M("r")+"."),
-        P("Estimate the points at "+N(s.target)+" rounds using the updated regression line of "+M("y")+" on "+M("x")+".",2,ans.sf(m.at(s.target)),"Use the updated line rather than the old line or the value of "+M("r")+"."),
-        P("Find the updated estimate minus the original estimate. Use unrounded values to calculate this change.",2,ans.sf(Math.abs(delta)<1e-10?0:delta),"Fit the original data separately, then subtract its estimate "+S(s.original.at(s.target))+" from the updated estimate. A change in the correlation coefficient does not tell you this difference.")
+      return {stem:stem+" The table shows the same data. The result of one more player, "+pt(p)+", is then added.",graph:plot(s.data),table:table(s.data),params:params(s,s.data),parts:[
+        P("Find Pearson's correlation coefficient, "+M("r")+", for all the data including the new result.",2,ans.sf(m.r),"Keep the original observations and add this pair to the two lists. Recalculate "+M("r")+"."),
+        P("Use the new regression line of "+M("y")+" on "+M("x")+" to estimate the number of points for "+N(s.target)+" rounds.",2,ans.sf(m.at(s.target)),"Use the new line rather than the original line or the value of "+M("r")+"."),
+        P("The original regression line, without the new result, also gives an estimate for "+N(s.target)+" rounds. Find the value of the new estimate minus the original estimate.",2,ans.sf(Math.abs(delta)<1e-10?0:delta),"Find the regression line for the original data, then subtract its estimate "+S(s.original.at(s.target))+" from the new estimate. Use unrounded values. A change in the correlation coefficient does not tell you this difference.")
       ]};}});
   register({...core,unknown:"choose-the-verifiable-cutoff-decision",title:"Spectator point: does the disputed result change the decision?",levels:[5],
     build({rng}){const s=setup(rng),[a,b]=s.models,p=s.alternatives,vals=[a.at(s.target),b.at(s.target)],winner=vals[0]>=s.cutoff?"A":"B";
-      return {stem:stem+" One more observation belongs in the data. The score sheet shows two possible readings for it: report A "+pt(p[0])+" or report B "+pt(p[1])+". Fit each alternative separately; do not add both. The organiser displays a ‘target reached’ badge if the fitted estimate at "+N(s.target)+" rounds is at least "+N(s.cutoff)+" points.",
+      return {stem:stem+" The table shows the same data. The result of one more player must be added, but the score sheet is not clear. The result is either A"+pt(p[0])+" or B"+pt(p[1])+", but not both. The players win a prize if the regression line of "+M("y")+" on "+M("x")+" for all the data gives an estimate of at least "+N(s.cutoff)+" points for "+N(s.target)+" rounds.",
         graph:plot(s.data),table:table(s.data),params:params(s,s.data),parts:[
-          P("Estimate the points at "+N(s.target)+" rounds if report A is the correct reading.",3,ans.sf(vals[0]),"Add A to the original data, fit "+M("y")+" on "+M("x")+", and use the given round count."),
-          P("Estimate the points at "+N(s.target)+" rounds if report B is the correct reading.",3,ans.sf(vals[1]),"Remove A and add B instead; recalculate and substitute into the second fit."),
-          P("Which report would cause the badge to appear?",2,ans.choice(rng,{text:"Report "+winner,value:winner},[{text:"Report "+(winner==="A"?"B":"A"),value:winner==="A"?"B":"A"},{text:"Both reports",value:"both"},{text:"Neither report",value:"neither"}]),
-            "Compare the two unrounded estimates with "+N(s.cutoff)+". Only report "+winner+" reaches the target."),
-          P("Explain why the higher fitted estimate does not show that playing an extra round causes a higher score.",2,ans.self("The two fitted lines compare observed results from different players. The data do not isolate the effect of an extra round; other factors, such as skill, could matter."),
-            "A fitted association is about the results in the data. It does not isolate a cause.")
+          P("Estimate the number of points for "+N(s.target)+" rounds if the new result is A.",3,ans.sf(vals[0]),"Add A to the original data, find the regression line of "+M("y")+" on "+M("x")+", and substitute the number of rounds."),
+          P("Estimate the number of points for "+N(s.target)+" rounds if the new result is B.",3,ans.sf(vals[1]),"Remove A and add B instead. Find the new regression line and substitute the number of rounds."),
+          P("For which possible new result do the players win the prize?",2,ans.choice(rng,{text:"Only "+winner,value:winner},[{text:"Only "+(winner==="A"?"B":"A"),value:winner==="A"?"B":"A"},{text:"Both A and B",value:"both"},{text:"Neither A nor B",value:"neither"}]),
+            "Compare the two unrounded estimates with "+N(s.cutoff)+". Only result "+winner+" gives an estimate that is high enough."),
+          P("Explain why these data do not show that playing an extra round causes a player to score more points.",2,ans.self("The data compare results from different players and show only an association between rounds and points. Other factors, such as skill, could affect both the number of rounds and the score."),
+            "Correlation does not show that one variable causes a change in the other.")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -460,17 +460,17 @@ QB_PRACTICE_PARTS.push([102, function () { // practice-visual-v14-tangent-gates.
   }
   const sq=h=>h===0?"x^2":"(x"+(h<0?"+":"-")+Math.abs(h)+")^2";
   const coeff=m=>m===2?"":fmt.frac(m,2);
-  const formula=(h,c,m)=>"An arcade board has two tracks: "+M("f(x)="+coeff(m)+sq(h)+"+"+c)+" and "+M("g(x)=-"+coeff(m)+sq(h)+"+"+c)+". The upward-opening curve is "+M("f")+"; the downward-opening curve is "+M("g")+". A station sets the same "+M("x")+"-coordinate on both tracks.";
+  const formula=(h,c,m)=>"The diagram shows the graphs of "+M("f(x)="+coeff(m)+sq(h)+"+"+c)+" and "+M("g(x)=-"+coeff(m)+sq(h)+"+"+c)+".";
   function plot(h,c,m,variant,dir){
     const a=m/2,k=h+dir, y=c+a, xf=[h-2.25,h+2.25];
     const domain=variant==="pair"?[h-1.6,h+1.6]:[h-1.65,h+1.65];
     const curves=[{fn:poly(c+a*h*h,-m*h,a),domain,label:variant==="pair"?"f":undefined}];
     const points=[];
-    let alt="Two quadratic tracks. The solid one opens upward and the dashed one opens downward. Both have vertex at ("+h+", "+c+").";
+    let alt="Two quadratic curves. The solid curve f opens upward and the dashed curve g opens downward. Both have their vertex at ("+h+", "+c+").";
     if(variant==="read"||variant==="single"){
       if(variant==="read")curves.push({fn:poly(y-m*dir*k,m*dir),domain:[k-.7,k+.7],dashed:true});
       points.push({x:k,y,label:"P"});
-      alt="An upward-opening track. P is at ("+k+", "+y+")."+(variant==="read"?" Its dashed tangent "+(dir===1?"rises":"falls")+" from left to right.":"");
+      alt="A curve that opens upward. P is at ("+k+", "+y+")."+(variant==="read"?" Its dashed tangent "+(dir===1?"rises":"falls")+" from left to right.":"");
     }else curves.push({fn:poly(c-a*h*h,m*h,-a),domain,dashed:true,label:"g"});
     const range=Math.ceil(a*2.8+1);
     return {x:xf,y:[c-range,c+range],xStep:1,yStep:range<=5?1:2,xLabel:"x",yLabel:"y",functions:curves,points,alt};
@@ -478,39 +478,39 @@ QB_PRACTICE_PARTS.push([102, function () { // practice-visual-v14-tangent-gates.
   const dirAnswer=(rng,d)=>ans.choice(rng,{text:d===1?"Positive":"Negative",value:d},
     [{text:d===1?"Negative":"Positive",value:-d},{text:"Zero",value:0}]);
   register({...core,niceOk:true,unknown:"read-marked-tangent-direction",title:"Tangent gates: read the marked direction",levels:[1],
-    build({rng}){const s=setup(rng);return {stem:"The graph shows a track and its dashed tangent at P.",graph:plot(s.h,s.c,s.simple,"read",s.dir),params:s.params,parts:[
-      P("Is the gradient at P positive, negative or zero?",1,dirAnswer(rng,s.dir),"Follow the dashed line from left to right and check whether it rises or falls."),
-      P("Read the "+M("x")+"-coordinate of P.",1,ans.int(s.h+s.dir),"Project the point onto the horizontal axis.")
+    build({rng}){const s=setup(rng);return {stem:"The diagram shows a curve and its tangent at the point P. The tangent is the dashed line.",graph:plot(s.h,s.c,s.simple,"read",s.dir),params:s.params,parts:[
+      P("Is the gradient of the curve at P positive, negative or zero?",1,dirAnswer(rng,s.dir),"Follow the dashed line from left to right and check whether it rises or falls."),
+      P("Write down the "+M("x")+"-coordinate of P.",1,ans.int(s.h+s.dir),"Go vertically from P to the horizontal axis and read the value.")
     ]};}});
   register({...core,niceOk:true,unknown:"differentiate-two-mirrored-tracks",title:"Tangent gates: find the two gradients at a station",levels:[2],
-    build({rng}){const s=setup(rng),k=s.h+s.dir;return {stem:formula(s.h,s.c,s.m)+" Consider the station "+M("x="+k)+".",graph:plot(s.h,s.c,s.m,"pair",s.dir),params:s.params,parts:[
-      P("Find the tangent gradient on "+M("f")+" at that station.",2,ans.int(s.dir*s.m),"Differentiate the upward-opening track and substitute the station's coordinate."),
-      P("Find the tangent gradient on "+M("g")+" at the same station.",2,ans.int(-s.dir*s.m),"Reflection across the common vertex's horizontal line reverses the gradient.")
+    build({rng}){const s=setup(rng),k=s.h+s.dir;return {stem:formula(s.h,s.c,s.m),graph:plot(s.h,s.c,s.m,"pair",s.dir),params:s.params,parts:[
+      P("Find the gradient of the tangent to the graph of "+M("f")+" at "+M("x="+k)+".",2,ans.int(s.dir*s.m),"Differentiate "+M("f(x)")+" and substitute the value of "+M("x")+"."),
+      P("Find the gradient of the tangent to the graph of "+M("g")+" at "+M("x="+k)+".",2,ans.int(-s.dir*s.m),"Differentiate "+M("g(x)")+" and substitute the value of "+M("x")+". The graph of "+M("g")+" is a reflection of the graph of "+M("f")+" in a horizontal line, so the gradient has the opposite sign.")
     ]};}});
   register({...core,unknown:"follow-a-tangent-to-a-height",title:"Tangent gates: track a tangent to a marked height",levels:[3],calculator:false,
     build({rng}){const s=setup(rng),a=s.simple/2,k=s.h+s.dir,y=s.c+a,gradient=s.simple*s.dir;
-      return {stem:"The solid track is "+M("f(x)="+coeff(s.simple)+sq(s.h)+"+"+s.c)+". Point P is at "+M("("+k+","+y+")")+".",
+      return {stem:"The diagram shows the graph of "+M("f(x)="+coeff(s.simple)+sq(s.h)+"+"+s.c)+". The point P"+M("("+k+","+y+")")+" is on the graph.",
         graph:plot(s.h,s.c,s.simple,"single",s.dir),params:s.params,parts:[
-          P("Find the gradient of the tangent at P.",2,ans.int(gradient),"Differentiate the track and substitute P's horizontal coordinate."),
-          P("Write the tangent in the form "+M("y=ax+b")+". Find "+M("b")+".",2,ans.int(y-gradient*k),"Use P and the known gradient to find the constant in the tangent equation."),
-          P("Find the exact "+M("x")+"-coordinate where this tangent reaches "+M("y="+s.c)+".",2,ans.frac(2*s.h+s.dir,2),"Substitute the stated height into the tangent equation and solve for "+M("x")+".")
+          P("Find the gradient of the tangent at P.",2,ans.int(gradient),"Differentiate "+M("f(x)")+" and substitute the "+M("x")+"-coordinate of P."),
+          P("The equation of the tangent at P is "+M("y=ax+b")+". Find the value of "+M("b")+".",2,ans.int(y-gradient*k),"Use P and the known gradient to find the constant in the tangent equation."),
+          P("Find the exact "+M("x")+"-coordinate of the point where this tangent meets the line "+M("y="+s.c)+".",2,ans.frac(2*s.h+s.dir,2),"Substitute "+M("y="+s.c)+" into the equation of the tangent and solve for "+M("x")+".")
         ]};}});
   register({...core,unknown:"find-both-perpendicular-stations",title:"Tangent gates: locate both right-angle stations",levels:[4],
-    build({rng}){const s=setup(rng);return {stem:formula(s.h,s.c,s.m)+" At some stations, the tangent to one track is perpendicular to the tangent to the other track.",
+    build({rng}){const s=setup(rng);return {stem:formula(s.h,s.c,s.m)+" There are two values of "+M("x")+" at which the tangent to the graph of "+M("f")+" is perpendicular to the tangent to the graph of "+M("g")+".",
       graph:plot(s.h,s.c,s.m,"pair",s.dir),params:s.params,parts:[
-        P("Find the smaller station coordinate.",3,ans.sf(s.h-1/s.m),"The gradients are opposite; for a right angle their product is "+N(-1)+". Thus each gradient has magnitude "+N(1)+". Solve for the station to the left of the shared vertex."),
-        P("Find the larger station coordinate.",3,ans.sf(s.h+1/s.m),"Use the other sign when solving the tangent-gradient equation. Do not discard the branch on the other side of the vertex.")
+        P("Find the smaller of these two values of "+M("x")+".",3,ans.sf(s.h-1/s.m),"The gradients are opposite; for a right angle their product is "+N(-1)+". Thus each gradient has magnitude "+N(1)+". Solve for the value of "+M("x")+" to the left of the vertex."),
+        P("Find the larger of these two values of "+M("x")+".",3,ans.sf(s.h+1/s.m),"Use the other sign when solving the equation for the gradient. This gives the value of "+M("x")+" to the right of the vertex.")
       ]};}});
   register({...core,unknown:"test-where-the-tangents-actually-meet",title:"Tangent gates: a right-angle station is not the crossing",levels:[5],
     build({rng}){const s=setup(rng),station=(s.h*s.m+s.dir)/s.m, xCross=s.h+s.dir/(2*s.m), gateD=8*s.m;
       const edges=[s.h*gateD+s.dir*(s.permitted?3:5),s.h*gateD+s.dir*(s.permitted?5:7)].sort((a,b)=>a-b);
       const side=s.dir===1?"right":"left";
-      return {stem:formula(s.h,s.c,s.m)+" The pilot chooses a station strictly to the "+side+" of the shared vertex so the tangents are perpendicular. For a bonus, the two tangent lines must also intersect between "+F(edges[0],gateD)+" and "+F(edges[1],gateD)+" in "+M("x")+", inclusive.",
+      return {stem:formula(s.h,s.c,s.m)+" At "+M("x=p")+", where "+M("p"+(s.dir===1?">":"<")+s.h)+", the tangent to the graph of "+M("f")+" is perpendicular to the tangent to the graph of "+M("g")+".",
         graph:plot(s.h,s.c,s.m,"pair",s.dir),params:{...s.params,edges,gateD},parts:[
-          P("Find the chosen station's "+M("x")+"-coordinate.",3,ans.sf(station),"Set the product of the opposite tangent gradients equal to "+N(-1)+". Choose the root to the "+side+" of the vertex."),
-          P("Find the "+M("x")+"-coordinate where the two tangent lines intersect.",3,ans.sf(xCross),"The two tangent lines are reflections of one another in "+M("y="+s.c)+". Find where one tangent reaches this height. The station itself is not the point where they meet."),
-          P("Which decision and reason are correct?",2,ans.choice(rng,{text:s.permitted?"Bonus: the tangents meet inside the allowed interval.":"No bonus: the tangents meet outside the allowed interval.",value:s.permitted},[{text:s.permitted?"No bonus: the tangents meet outside the allowed interval.":"Bonus: the tangents meet inside the allowed interval.",value:!s.permitted},{text:"No bonus: the perpendicular tangents never meet.",value:"never"}]),
-            "Use the unrounded intersection coordinate, "+F(2*s.h*s.m+s.dir,2*s.m)+", rather than the station coordinate when checking the bonus bounds.")
+          P("Find the value of "+M("p")+".",3,ans.sf(station),"Set the product of the opposite tangent gradients equal to "+N(-1)+". Choose the root to the "+side+" of the vertex."),
+          P("Find the "+M("x")+"-coordinate of the point where these two tangents intersect.",3,ans.sf(xCross),"The two tangent lines are reflections of one another in "+M("y="+s.c)+". Find where one tangent meets this line. The tangents do not meet at "+M("x=p")+"."),
+          P("Is the "+M("x")+"-coordinate of this point of intersection between "+F(edges[0],gateD)+" and "+F(edges[1],gateD)+", inclusive?",2,ans.choice(rng,{text:s.permitted?"Yes: the tangents meet inside this interval.":"No: the tangents meet outside this interval.",value:s.permitted},[{text:s.permitted?"No: the tangents meet outside this interval.":"Yes: the tangents meet inside this interval.",value:!s.permitted},{text:"No: the two tangents never meet.",value:"never"}]),
+            "Compare the exact "+M("x")+"-coordinate of the point of intersection, "+F(2*s.h*s.m+s.dir,2*s.m)+", with the ends of the interval. Do not use the value of "+M("p")+".")
         ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -524,8 +524,9 @@ QB_PRACTICE_PARTS.push([119, function () { // practice-visual2-v11-scoring-ring.
  const S=["AI-SL5.6.solve-gradient-zero","AI-SL5.6.turning-point","AI-SL5.6.classify-from-derivative"], D="SL3.1.distance-3d";
  const C={type:K,home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],syllabus:["5.6","3.1"],skills:[...S,D],representation:"graph",format:"value",situationKey:"scoring-ring-clearance",calculator:true};
  const pyth=[[4,3,5],[8,15,17],[12,5,13]];
- const intro="A flat circular disc scores fifteen if it fits inside the ring without touching its boundary. It scores ten if it touches or crosses the boundary.";
- const worked=" In a separate example, a disc centre is four units from the ring centre. A disc of radius one reaches five units away, so it touches a ring of radius five.";
+ const intro="A flat circular disc lands on a board with a circular ring, centre O. The disc scores "+F(15)+" points if it is completely inside the ring without touching it. It scores "+F(10)+" points if it touches or crosses the ring.";
+ const worked=" For example, a disc of radius "+F(1)+" unit whose centre is "+F(4)+" units from O touches a ring of radius "+F(5)+" units.";
+ const units=n=>F(n)+(n===1?" unit":" units");
  function setup(r){
    const [a,d,h]=r.pick(pyth),k=r.int(1,4),p=r.int(1,3),t=r.int(1,8);
    return {A:k*a,d:k*d,H:k*h,p,t};
@@ -547,43 +548,43 @@ QB_PRACTICE_PARTS.push([119, function () { // practice-visual2-v11-scoring-ring.
  }
  const poly=(s,u)=>{const v=u-s.t;return s.A/4*(2*v**3-12*v*v+18*v-4);};
  const domain=(s,a=.5,b=3.5)=>M(fmt.num(s.t+a)+"\\le u\\le "+fmt.num(s.t+b));
- const model=s=>" The dial setting is "+M("u")+". The disc centre is "+F(s.d)+" units above the ring centre and has horizontal offset "+M("x(u)="+(s.A===4?"":s.A/4)+"(2v^3-12v^2+18v-4)")+
-   " units, where "+M("v=u-"+s.t)+". The disc radius is "+F(s.p)+" units.";
+ const model=s=>" The position of the disc depends on a dial setting "+M("u")+". The centre of the disc is always "+F(s.d)+" units above O. Its horizontal displacement from O is "+M("x(u)="+(s.A===4?"":s.A/4)+"(2v^3-12v^2+18v-4)")+
+   " units, where "+M("v=u-"+s.t)+". The radius of the disc is "+units(s.p)+".";
  const workedStationary=s=>["The derivative is "+M("x'(u)="+fmt.frac(3*s.A,2)+"(v-1)(v-3)")+". Its zeros occur at "+F(s.t+1)+" and "+F(s.t+3)+".",
-   "The derivative changes from positive to negative at the first zero and from negative to positive at the second. The offsets are "+F(s.A)+" and "+F(-s.A)+"."];
+   "The derivative changes from positive to negative at the first zero and from negative to positive at the second. The displacements are "+F(s.A)+" and "+F(-s.A)+"."];
  const score=(r,correct)=>ans.choice(r,{value:correct,text:F(correct)},[10,15,0].filter(x=>x!==correct).map(x=>({value:x,text:F(x)})));
  const border=(s,R)=>M("x(u)^2+"+(s.d**2)+"<"+((R-s.p)**2));
  const critical=(s,a,b)=>Math.max(...[a,b,s.t+1,s.t+3].filter(u=>u>=a&&u<=b).map(u=>Math.hypot(s.d,poly(s,u))+s.p));
- register({...C,syllabus:["3.1"],skills:[D],unknown:"read-score-from-disc",levels:[1],title:"Scoring ring: read which score the disc earns",build({rng:r}){
+ register({...C,syllabus:["3.1"],skills:[D],unknown:"read-score-from-disc",levels:[1],title:"Scoring ring: find the score of a disc",build({rng:r}){
   const s=setup(r),delta=r.pick([-1,0,1]),R=s.H+s.p+delta,x=r.pick([-s.A,s.A]),scoreValue=delta>0?15:10;
-  return {params:{...s,delta,R,x},graph:fig(s,R,x,true),stem:intro+worked+" The ring radius is "+F(R)+" units and the disc radius is "+F(s.p)+" units. Use the marked distances.",parts:[
-    P("What does the position shown score?",2,score(r,scoreValue),"Use the marked perpendicular distances. The centre is "+F(s.H)+" units from O, so the farthest edge is "+F(s.H+s.p)+" units away.",
+  return {params:{...s,delta,R,x},graph:fig(s,R,x,true),stem:intro+worked+" In the diagram, the radius of the ring is "+F(R)+" units and the radius of the disc is "+units(s.p)+".",parts:[
+    P("Find the score of the disc in the position shown.",2,score(r,scoreValue),"Use the marked perpendicular distances. The centre is "+F(s.H)+" units from O, so the farthest edge is "+F(s.H+s.p)+" units away.",
       delta>0?"The edge is strictly inside the ring.":delta===0?"The edge touches the ring, so it does not earn the larger score.":"The edge crosses the ring, so it does not earn the larger score.")
   ]};
  }});
  register({...C,syllabus:["3.1"],skills:[D],unknown:"compute-ring-clearance",levels:[2],title:"Scoring ring: calculate the disc clearance",build({rng:r}){
   const s=setup(r),x=r.pick([-s.A,s.A]),R=s.H+s.p+r.int(-2,3);
-  return {params:{...s,x,R},graph:fig(s,R,x,true),stem:intro+" The disc radius is "+F(s.p)+" units. Use the measured position in the diagram.",parts:[
-    P("Calculate the distance from O to the disc centre.",2,ans.int(s.H),"Use Pythagoras with the two marked perpendicular distances."),
-    P("Calculate the smallest whole-number ring radius that would earn the higher score.",2,ans.int(s.H+s.p+1),"Add the disc radius to the centre distance. The ring must be strictly larger than "+F(s.H+s.p)+".")
+  return {params:{...s,x,R},graph:fig(s,R,x,true),stem:intro+" The diagram shows the position of a disc of radius "+units(s.p)+".",parts:[
+    P("Find the distance from O to the centre of the disc.",2,ans.int(s.H),"Use Pythagoras with the two marked perpendicular distances."),
+    P("The radius of the ring is a whole number of units. Find the smallest radius for which the disc scores "+F(15)+" points.",2,ans.int(s.H+s.p+1),"Add the disc radius to the centre distance. The ring must be strictly larger than "+F(s.H+s.p)+".")
   ]};
  }});
- register({...C,syllabus:["5.6"],skills:S,calculator:false,unknown:"find-and-classify-local-offsets",levels:[3],title:"Scoring ring: find the stationary offsets",build({rng:r}){
+ register({...C,syllabus:["5.6"],skills:S,calculator:false,unknown:"find-and-classify-local-offsets",levels:[3],title:"Scoring ring: find the local maximum and minimum",build({rng:r}){
   const s=setup(r),R=s.H+s.p+1;
-  return {params:{...s,R},graph:fig(s,R),stem:intro+model(s)+" The full range is "+domain(s)+". The derivative is "+M("x'(u)="+fmt.frac(3*s.A,2)+"(v-1)(v-3)")+".",parts:[
-    P("Find the dial setting of the local maximum offset.",3,ans.int(s.t+1),...workedStationary(s)),
-    P("Find the value of the local minimum offset.",2,ans.int(-s.A),...workedStationary(s))
+  return {params:{...s,R},graph:fig(s,R),stem:intro+model(s)+" The dial setting can take any value in "+domain(s)+". The derivative of "+M("x")+" is "+M("x'(u)="+fmt.frac(3*s.A,2)+"(v-1)(v-3)")+".",parts:[
+    P("Find the value of $u$ at which $x(u)$ has a local maximum.",3,ans.int(s.t+1),...workedStationary(s)),
+    P("Find the local minimum value of $x(u)$.",2,ans.int(-s.A),...workedStationary(s))
   ]};
  }});
- register({...C,unknown:"compare-ring-with-farthest-edge",levels:[4],title:"Scoring ring: compare stationary settings and endpoints",build({rng:r}){
+ register({...C,unknown:"compare-ring-with-farthest-edge",levels:[4],title:"Scoring ring: compare stationary points and endpoints",build({rng:r}){
   const s=setup(r),restricted=r.pick([true,false]),a=restricted?1.25:.5,b=restricted?2.25:3.5,R=s.H+s.p+1;
   const max=critical(s,s.t+a,s.t+b);
-  return {params:{...s,a,b,R},graph:fig(s,R),stem:intro+model(s)+" This round uses only "+domain(s,a,b)+".",parts:[
-    P("At the lower end of the dial range, how far from O is the farthest edge? Give three significant figures.",2,ans.sf(Math.hypot(s.d,poly(s,s.t+a))+s.p,3),"Evaluate the horizontal offset at the lower end. Use Pythagoras to find the centre distance and add the disc radius."),
-    P("Over the entire allowed range, find the greatest distance from O to the farthest edge. Give three significant figures.",4,ans.sf(max,3),...workedStationary(s),
-      "Compare the absolute offset at the permitted stationary settings and the two ends of the interval. Use Pythagoras to find the corresponding centre distance, then add the disc radius.",
-      restricted?"Neither stationary setting is allowed. The left endpoint gives the larger absolute offset.":"Both stationary settings are allowed and have larger absolute offsets than the endpoints."),
-    P("Find the least whole-number ring radius that guarantees fifteen throughout this round.",1,ans.int(Math.floor(max)+1),"The ring radius must be strictly greater than the farthest edge distance.")
+  return {params:{...s,a,b,R},graph:fig(s,R),stem:intro+model(s)+" In this round, the dial setting satisfies "+domain(s,a,b)+".",parts:[
+    P("Find the greatest distance from O to a point on the disc when "+M("u="+fmt.num(s.t+a))+". Give your answer to three significant figures.",2,ans.sf(Math.hypot(s.d,poly(s,s.t+a))+s.p,3),"Find the horizontal displacement at this value of $u$. Use Pythagoras to find the centre distance and add the disc radius."),
+    P("Find the greatest distance from O to a point on the disc for all values of $u$ in this round. Give your answer to three significant figures.",4,ans.sf(max,3),...workedStationary(s),
+      "Compare the size of the horizontal displacement at any stationary points in the interval and at the two endpoints. Use Pythagoras to find the corresponding distance from O to the centre of the disc, then add the radius of the disc.",
+      restricted?"Neither stationary point is in the interval. The horizontal displacement is larger in size at the left endpoint.":"Both stationary points are in the interval, and the horizontal displacement there is larger in size than at the endpoints."),
+    P("The radius of the ring is a whole number of units. Find the smallest radius for which the disc scores "+F(15)+" points at every setting in this round.",1,ans.int(Math.floor(max)+1),"The ring radius must be strictly greater than the farthest edge distance.")
   ]};
  }});
  function bisect(s,target,a,b){
@@ -591,17 +592,17 @@ QB_PRACTICE_PARTS.push([119, function () { // practice-visual2-v11-scoring-ring.
    for(let i=0;i<55;i++){const m=(lo+hi)/2;if((poly(s,m)-target)*(poly(s,lo)-target)>0)lo=m;else hi=m;}
    return (lo+hi)/2;
  }
- register({...C,unknown:"expose-isolated-failing-settings",levels:[5],title:"Scoring ring: find settings that still touch",build({rng:r}){
+ register({...C,unknown:"expose-isolated-failing-settings",levels:[5],title:"Scoring ring: find settings at which the disc touches the ring",build({rng:r}){
   const s=setup(r),R=s.H+s.p,small=R-1,lim=Math.sqrt((small-s.p)**2-s.d**2),rev=r.pick([true,false]);
   const x=rev?bisect(s,-lim,3,3.5):bisect(s,lim,.5,1);
   const marker=rev?"largest":"smallest";
-  return {params:{...s,R,small,rev},graph:fig(s,R),stem:intro+worked+model(s)+" The full range is "+domain(s)+". Two ring radii are tested: "+F(small)+" and "+F(R)+" units.",parts:[
-    P("For the smaller ring, find the "+marker+" dial setting where the disc touches the ring. Give three significant figures.",4,ans.sf(x,3),
-      "The centre distance has square "+M("x(u)^2+"+(s.d**2))+". Contact occurs when the centre distance equals ring radius minus disc radius.",
-      "Solving the boundary equations on the full dial interval gives four crossings. Use the "+marker+" one; the fifteen-point rule is the strict inequality "+border(s,small)+"."),
-    P("For the larger ring, find how many dial settings still fail to score fifteen.",4,ans.int(2),...workedStationary(s),
-      "At each stationary setting the absolute offset is largest. The farthest edge is exactly "+F(R)+" units away, so both of those settings still touch the boundary. All other allowed settings score fifteen."),
-    P("Give the smaller of those failing dial settings.",1,ans.int(s.t+1),"Use the first stationary setting, which gives the positive maximum offset.")
+  return {params:{...s,R,small,rev},graph:fig(s,R),stem:intro+worked+model(s)+" The dial setting can take any value in "+domain(s)+". Two rings are tested, with radii "+F(small)+" units and "+F(R)+" units.",parts:[
+    P("For the smaller ring, find the "+marker+" value of "+M("u")+" for which the disc touches the ring from the inside. Give your answer to three significant figures.",4,ans.sf(x,3),
+      "The centre distance has square "+M("x(u)^2+"+(s.d**2))+". The disc touches the ring from the inside when this distance equals the radius of the ring minus the radius of the disc.",
+      "Solving this equation on the whole interval gives four values of "+M("u")+". Take the "+marker+" one. The disc scores "+F(15)+" points when "+border(s,small)+"."),
+    P("For the larger ring, find the number of values of "+M("u")+" for which the disc does not score "+F(15)+" points.",4,ans.int(2),...workedStationary(s),
+      "The horizontal displacement is largest in size at the two stationary points. There, the farthest point of the disc is exactly "+F(R)+" units from O, so the disc touches the ring. At all other settings the disc scores "+F(15)+" points."),
+    P("Write down the smaller of these values of $u$.",1,ans.int(s.t+1),"Use the first stationary point, where the horizontal displacement has its maximum value.")
   ]};
  }});
 })(typeof window==="undefined"?globalThis:window);
@@ -617,7 +618,7 @@ const R=(p,m,n,d,...w)=>P(p,m,ans.frac(n,d),...w);
 const T=(p,m,x,...w)=>P(p,m,ans.sf(x,3),...w);
 const C={type:"t5-v2-scale-card",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],syllabus:["5.1"],skills:["SL5.1.gradient-from-graph","SL5.1.interpret-derivative"],representation:"graph",format:"value",situationKey:"screen-scale-tangent-calibration"};
 const B={...C,syllabus:["5.1","3.2"],skills:[...C.skills,"SL3.2.right-ratio"],calculator:true};
-const intro="The figures show tangent lines taken from a height-against-time graph. Dashed legs show the change in time and the change in height. Local rate of change is measured in millimetres per second. Use the labels, not a ruler.";
+const intro="Each diagram shows a tangent to a graph of height, in millimetres, against time, in seconds. The dashed lines show the change in time and the change in height along part of the tangent. The diagrams are not drawn to scale.";
 const set=r=>({x:r.int(2,5),y:r.int(2,6),sx:r.int(2,4),sy:r.int(2,5)});
 const L=(from,to,dashed=false)=>({type:"line",from,to,dashed});
 const txt=(at,text)=>({type:"text",at,text});
@@ -630,49 +631,49 @@ function fig(s,rows,opts={}){
    txt([mid(A,D)[0],base+(sign<0?2.57:1.28)],xunit),txt([B[0]+1.14,mid(D,B)[1]],yunit));
   a.push(title+": horizontal "+xunit+"; vertical "+yunit+(sign<0?" down.":" up."));
  });
- return {params:s,graph:{shapes,alt:"Each panel shows a tangent and its two dashed measurement legs. "+a.join(" ")}};
+ return {params:s,graph:{shapes,alt:"Each panel shows a tangent and its two dashed lines. "+a.join(" ")}};
 }
 const row=(title,x,y,xunit,yunit,sign)=>({title,x,y,xunit,yunit,sign});
 const known=(s,title="Tangent at P",sign=1)=>row(title,s.x,s.y,s.x*s.sx+" s",s.y*s.sy+" mm",sign);
 register({...C,unknown:"scale-read-leg",title:"Scale Card: read a graph's change",levels:[1],build({rng:r}){
  const s=set(r),sign=r.pick([-1,1]),j=r.int(0,1);
  return {...fig({...s,j,sign},[known(s,"Tangent at P",sign)]),stem:intro,parts:[
-  Q(j?"Read the signed change in height along the tangent from left to right, in millimetres.":"Read the change in time along the tangent from left to right, in seconds.",2,j?sign*s.y*s.sy:s.x*s.sx,"Read the relevant leg. The sign of the height change depends on whether the tangent rises or falls.")]};
+  Q(j?"Write down the change in height along the tangent from left to right, in millimetres. Give a negative answer for a decrease.":"Write down the change in time along the tangent from left to right, in seconds.",2,j?sign*s.y*s.sy:s.x*s.sx,"Read the label on the dashed line. A change in height is positive if the tangent rises and negative if it falls.")]};
 }});
 register({...C,unknown:"scale-rate-from-legs",title:"Scale Card: calculate the actual gradient",levels:[2],build({rng:r}){
  const s=set(r),sign=r.pick([-1,1]);
  return {...fig({...s,sign},[known(s,"Tangent at P",sign)]),stem:intro,parts:[
-  Q("Read the signed change in height along the tangent, in millimetres.",1,sign*s.y*s.sy,"Use the rise label and whether the tangent goes up or down."),
-  R("Find the exact local rate of change at P.",2,sign*s.y*s.sy,s.x*s.sx,"Divide the signed vertical change by the change in time.")]};
+  Q("Write down the change in height along the tangent from left to right, in millimetres. Give a negative answer for a decrease.",1,sign*s.y*s.sy,"Read the label on the vertical dashed line and check whether the tangent goes up or down."),
+  R("Find the exact rate of change of height at P, in millimetres per second.",2,sign*s.y*s.sy,s.x*s.sx,"Divide the change in height by the change in time.")]};
 }});
 register({...C,unknown:"scale-compare-local-rates",title:"Scale Card: distinguish displayed steepness and actual rate",levels:[3],build({rng:r}){
  const s=set(r),y=s.y+1+Number(s.sy===s.y+1),rapid=s.y*s.sy,slow=y*(s.sy-1),order=r.shuffle([0,1]),uses=[known(s,"",1),row("",s.x,y,s.x*s.sx+" s",slow+" mm",1)];
- return {...fig({...s,otherCount:y,order},order.map((i,j)=>({...uses[i],title:"Tangent at "+"PQ"[j]}))),stem:intro+" The two figures use different vertical scales.",parts:[
-  ...order.map((i,j)=>R("Find the exact local rate at "+"PQ"[j]+".",2,i===0?rapid:slow,s.x*s.sx,"Use the labelled changes in height and time, not the angle on the page.")),
-  Q("Which local rate is greater? Enter one for P or two for Q.",1,order.indexOf(rapid>slow?0:1)+1,"Compare the calibrated rates with the same units.")]};
+ return {...fig({...s,otherCount:y,order},order.map((i,j)=>({...uses[i],title:"Tangent at "+"PQ"[j]}))),stem:intro+" The two diagrams have different vertical scales.",parts:[
+  ...order.map((i,j)=>R("Find the exact rate of change of height at "+"PQ"[j]+", in millimetres per second.",2,i===0?rapid:slow,s.x*s.sx,"Use the labelled changes in height and time, not the angle on the page.")),
+  Q("At which point is the rate of change greater? Enter "+M("1")+" for P or "+M("2")+" for Q.",1,order.indexOf(rapid>slow?0:1)+1,"Compare the two rates, which have the same units.")]};
 }});
 register({...C,unknown:"scale-restore-calibration",title:"Scale Card: recover the units of a second display",levels:[4],build({rng:r}){
  const s=set(r),oldX=s.x*s.sx,oldY=s.y*s.sy,n=r.int(2,5),k=r.int(1,3),yCount=n*s.y,xCount=n*s.x,xScale=s.sx*k;
- return {...fig({...s,n,k,yCount,xCount},[known(s,"Display A at P"),row("Display B at P",s.x,s.y,xCount*xScale+" s",yCount+" divisions",1)]),stem:intro+" Both displays show the same tangent at P, but the marked legs cover different distances. All vertical divisions in display B represent the same number of millimetres.",parts:[
-  R("Find the rate from display A.",2,oldY,oldX,"Divide the vertical change by the time change in display A."),
-  Q("Find how many millimetres one vertical division represents in display B.",4,s.sy*k,"The slope is unchanged. Multiply the slope by B's horizontal time span, then divide by its number of vertical divisions.")]};
+ return {...fig({...s,n,k,yCount,xCount},[known(s,"Display A at P"),row("Display B at P",s.x,s.y,xCount*xScale+" s",yCount+" divisions",1)]),stem:intro+" Displays A and B show the same tangent at P, but for different changes in time. Heights in display B are given in divisions, where every division is the same number of millimetres.",parts:[
+  R("Use display A to find the exact rate of change of height at P, in millimetres per second.",2,oldY,oldX,"Divide the change in height by the change in time in display A."),
+  Q("Find the number of millimetres represented by one division in display B.",4,s.sy*k,"The rate of change at P is the same in both displays. Multiply it by the change in time in display B, then divide by the number of divisions.")]};
 }});
 register({...C,unknown:"scale-calibrate-and-transfer",title:"Scale Card: use one calibrated tangent to assess another",levels:[5],build({rng:r}){
  const s=set(r),v=r.int(2,7),w=r.int(2,6),k=r.int(1,3),sign=r.pick([-1,1]),sx=s.sx*k,sy=s.sy*k;
  const ref=known(s,"A at P"),same=row("B at P",s.x,s.y,s.x*sx+" s",s.y+" divisions",1),other=row("B at Q",w,v,w*sx+" s",v+" divisions",sign);
- return {...fig({...s,v,w,k,sign},[ref,same,other]),stem:intro+" The first two panels show the same tangent at P on different displays. The tangent at Q is shown only in display B, with the same calibration as B at P.",parts:[
-  Q("Find the vertical calibration of display B, in millimetres per division.",3,sy,"Equate the two slopes at P and solve for B's unknown vertical scale."),
-  R("Find the exact signed local rate at Q.",3,sign*v*sy,w*sx,"Apply B's new calibration to Q's divisions. Preserve the direction of change."),
-  R("Find the local rate at Q minus the local rate at P.",2,sign*v*sy*(s.x*s.sx)-s.y*s.sy*w*sx,w*sx*s.x*s.sx,"Compare the signed rates after putting them over a common denominator.")]};
+ return {...fig({...s,v,w,k,sign},[ref,same,other]),stem:intro+" The first two diagrams show the same tangent at P on two displays, A and B. The third diagram shows the tangent at another point Q on display B. Heights in display B are given in divisions, where every division is the same number of millimetres.",parts:[
+  Q("Find the number of millimetres represented by one division in display B.",3,sy,"The rate of change at P is the same in both displays. Equate the two expressions for it and solve for the number of millimetres in one division."),
+  R("Find the exact rate of change of height at Q, in millimetres per second.",3,sign*v*sy,w*sx,"Change the divisions at Q to millimetres and divide by the change in time. The rate is negative if the tangent falls."),
+  R("Find the exact value of the rate of change at Q minus the rate of change at P, in millimetres per second.",2,sign*v*sy*(s.x*s.sx)-s.y*s.sy*w*sx,w*sx*s.x*s.sx,"Write the two rates with a common denominator and subtract. Keep the sign of each rate.")]};
 }});
 register({...B,unknown:"scale-angle-limits",title:"Scale Card: design a display that separates two slopes",levels:[5],build({rng:r}){
  const s=set(r),x=r.int(2,5),n=r.int(2,4),m=n+r.int(2,5),loAngle=r.pick([40,45,50]),hiAngle=r.pick([40,45]);
  const lo=Math.tan(loAngle*degree)*x/m,hi=Math.tan(hiAngle*degree)*x/n;
  const z=(lo+hi)/2,order=r.shuffle([0,1]),directions=[n,m];
- return {...fig({...s,x,n,m,loAngle,hiAngle},order.map((j,i)=>row("Tangent "+"PQ"[i],x,directions[j],x+" s",directions[j]+" mm",1))),stem:intro+" A designer sets a scale factor: pixels per millimetre divided by pixels per second. It changes the drawn angle, but not the physical rate. When drawn, the tangent with the greater rate must make an angle of at least "+M(fmt.deg(loAngle))+" above the horizontal; the other tangent must make an angle of at most "+M(fmt.deg(hiAngle))+".",parts:[
-  T("Find the smallest scale factor that meets both rules. Give your answer to three significant figures.",3,lo,"For the steeper tangent, equate drawn rise over drawn run to the tangent of the minimum angle."),
-  T("Find the largest such scale factor. Give your answer to three significant figures.",3,hi,"Use the maximum allowable angle of the less steep tangent."),
-  T("Find the drawn angle in degrees of the steeper tangent when the factor is halfway between those bounds. Give your answer to three significant figures.",2,Math.atan(z*m/x)/degree,"Use the unrounded bounds to find their midpoint, then apply inverse tangent to the new screen slope.")]};
+ return {...fig({...s,x,n,m,loAngle,hiAngle},order.map((j,i)=>row("Tangent "+"PQ"[i],x,directions[j],x+" s",directions[j]+" mm",1))),stem:intro+" On a screen, the vertical scale is "+M("a")+" pixels per millimetre and the horizontal scale is "+M("b")+" pixels per second. Let "+M("k=\\dfrac{a}{b}")+". On the screen, the tangent with the greater rate of change must make an angle of at least "+M(fmt.deg(loAngle))+" with the horizontal, and the other tangent must make an angle of at most "+M(fmt.deg(hiAngle))+" with the horizontal.",parts:[
+  T("Find the smallest value of "+M("k")+" that meets both conditions. Give your answer to three significant figures.",3,lo,"On the screen, the gradient of each tangent is "+M("k")+" multiplied by its rate of change. For the steeper tangent, set this equal to the tangent of its smallest allowed angle."),
+  T("Find the largest value of "+M("k")+" that meets both conditions. Give your answer to three significant figures.",3,hi,"Use the largest allowed angle of the less steep tangent."),
+  T("The value of "+M("k")+" is halfway between the values in parts (a) and (b). Find the angle that the steeper tangent makes with the horizontal on the screen, in degrees. Give your answer to three significant figures.",2,Math.atan(z*m/x)/degree,"Use the unrounded values to find the value halfway between them. Then use inverse tangent with the new gradient on the screen.")]};
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -684,8 +685,8 @@ QB_PRACTICE_PARTS.push([121, function () { // practice-visual2-v13-green-windows
  const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
  const K="t5-v2-green-windows", S=["SL5.3.power-rule","SL5.3.gradient-at-point","SL5.3.unknown-coefficients"];
  const C={type:K,home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],syllabus:["5.3"],skills:S,representation:"graph",format:"value",situationKey:"score-check-windows",calculator:true};
- const intro="The solid bars mark the two intervals on which the game checks its score. Both ends of each bar count. The rule is that the gradient of the score must be at least zero at every checked position.";
- const orientation=" For example, on a separate board with a bar from "+F(20)+" to "+F(24)+" and another from "+F(28)+" to "+F(30)+", position "+F(24)+" is checked but "+F(26)+" is not.";
+ const intro="In a game, the score depends on the position "+M("x")+". The solid bars mark the two intervals of positions that are checked, including the endpoints. The rule is that the gradient of the score must be greater than or equal to zero at every checked position.";
+ const orientation=" For example, if the bars went from "+F(20)+" to "+F(24)+" and from "+F(28)+" to "+F(30)+", then position "+F(24)+" would be checked but position "+F(26)+" would not.";
  const form=(a,b,c)=>M("G(x)="+(a===1?"":a)+"x^3-"+3*a*b+"x^2"+(c==="c"?"+cx":c===0?"":(c>=0?"+":"-")+fmt.num(Math.abs(c))+"x"));
  const deriv=(a,b,c)=>M("G'(x)="+3*a+"x^2-"+6*a*b+"x"+(c==="c"?"+c":c===0?"":(c>=0?"+":"-")+fmt.num(Math.abs(c))));
  const square=(a,b)=>M("G'(x)="+3*a+"(x-"+b+")^2+c-"+3*a*b*b);
@@ -704,9 +705,9 @@ QB_PRACTICE_PARTS.push([121, function () { // practice-visual2-v13-green-windows
  register({...C,calculator:false,unknown:"read-unchecked-gap",levels:[1],title:"Green Windows: read the gap",build({rng:r}){
   const s=setup(r), mode=r.int(0,3);
   const items=[
-   ["Find the length of the unchecked gap.",s.R-s.L,"Read the two inner endpoints of the bars and subtract the smaller from the larger."],
-   ["Find the length of the left checked interval.",s.L-s.start,"Subtract the left endpoint of the left bar from its right endpoint."],
-   ["Find the length of the right checked interval.",s.end-s.R,"Subtract the left endpoint of the right bar from its right endpoint."],
+   ["Find the length of the interval between the two bars that is not checked.",s.R-s.L,"Read the two inner endpoints of the bars and subtract the smaller from the larger."],
+   ["Find the length of the checked interval on the left.",s.L-s.start,"Subtract the left endpoint of the left bar from its right endpoint."],
+   ["Find the length of the checked interval on the right.",s.end-s.R,"Subtract the left endpoint of the right bar from its right endpoint."],
    ["Find the total length of the two checked intervals.",s.L-s.start+s.end-s.R,"Find each bar’s length and add them without including the gap."]
   ];
   const [ask,key,work]=items[mode];
@@ -715,47 +716,47 @@ QB_PRACTICE_PARTS.push([121, function () { // practice-visual2-v13-green-windows
  register({...C,calculator:false,unknown:"gradient-at-marked-boundary",levels:[2],title:"Green Windows: find a boundary gradient",build({rng:r}){
   const s=setup(r), c=r.int(8,40), left=r.pick([true,false]), x=left?s.L:s.R;
   return {...base({...s,c,left}),stem:intro+" The score is "+form(s.a,s.b,c)+".",parts:[
-   P("Find the gradient at the "+(left?"right end of the left":"left end of the right")+" bar.",3,ans.int(slope(s.a,s.b,c,x)),
+   P("Find the gradient of the score at the "+(left?"right end of the left":"left end of the right")+" bar.",3,ans.int(slope(s.a,s.b,c,x)),
      "Differentiate: "+deriv(s.a,s.b,c)+". Read "+F(x)+" from the bar and substitute it into the derivative.")
   ]};
  }});
- register({...C,calculator:false,unknown:"recover-control-from-gradient",levels:[3],title:"Green Windows: recover the score setting",build({rng:r}){
+ register({...C,calculator:false,unknown:"recover-control-from-gradient",levels:[3],title:"Green Windows: find an unknown coefficient",build({rng:r}){
   const s=setup(r), c=r.int(3,60),left=r.pick([true,false]),x=left?s.L:s.R, g=slope(s.a,s.b,c,x);
   return {...base({...s,c,left,g}),stem:intro+" The score is "+form(s.a,s.b,"c")+". Its gradient at the "+(left?"right end of the left":"left end of the right")+" bar is "+F(g)+".",parts:[
-    P("Find "+M("c")+".",3,ans.int(c),"Substitute "+F(x)+" into "+deriv(s.a,s.b,"c")+" and solve the resulting linear equation."),
-    P("Find the gradient at the other inner endpoint.",2,ans.int(slope(s.a,s.b,c,left?s.R:s.L)),"Use your value of "+M("c")+" and evaluate the derivative at the other inner endpoint.")
+    P("Find the value of "+M("c")+".",3,ans.int(c),"Substitute "+F(x)+" into "+deriv(s.a,s.b,"c")+" and solve the resulting linear equation."),
+    P("Find the gradient of the score at the "+(left?"left end of the right":"right end of the left")+" bar.",2,ans.int(slope(s.a,s.b,c,left?s.R:s.L)),"Use your value of "+M("c")+" and evaluate the derivative at this endpoint.")
   ]};
  }});
- register({...C,unknown:"audit-continuous-gradient-rule",levels:[4],title:"Green Windows: audit the gradient rule",build({rng:r}){
+ register({...C,unknown:"audit-continuous-gradient-rule",levels:[4],title:"Green Windows: check the gradient rule",build({rng:r}){
   const s=setup(r), {a,b,L,R}=s;
   const minAt=b-L<R-b?L:R, threshold=3*a*(b*b-(minAt-b)**2);
   const c=threshold+r.pick([1,-1])*r.int(1221,8997)/1000;
   const m=slope(a,b,c,minAt);
   return {...base({...s,c}),stem:intro+" The score is "+form(a,b,c)+".",parts:[
-   P("Find the smallest gradient on the checked intervals. Give three significant figures.",4,ans.sf(m,3),"Differentiate and write "+deriv(a,b,c)+" as a positive multiple of "+M("(x-"+b+")^2")+" plus a constant. The checked position closest to "+F(b)+" is "+F(minAt)+". A GDC graph of the derivative restricted to the two intervals also works."),
-   P("Give the least whole number that must be added to the coefficient of "+M("x")+" to satisfy the rule. Use your unrounded result and enter zero if the rule already holds.",2,ans.int(Math.max(0,Math.ceil(-m))),
-     "An increase of one in the coefficient raises every gradient by one. Round the amount needed up to the next whole number; zero is allowed at the minimum.")
+   P("Find the smallest gradient of the score at a checked position. Give your answer to three significant figures.",4,ans.sf(m,3),"Differentiate and write "+deriv(a,b,c)+" as a positive multiple of "+M("(x-"+b+")^2")+" plus a constant. The checked position closest to "+F(b)+" is "+F(minAt)+". A GDC graph of the derivative restricted to the two intervals also works."),
+   P("Find the smallest non-negative integer that can be added to the coefficient of "+M("x")+" so that the score meets the rule.",2,ans.int(Math.max(0,Math.ceil(-m))),
+     "An increase of one in the coefficient raises every gradient by one. Use the unrounded smallest gradient and round the amount needed up to the next integer. If the smallest gradient is not negative, the answer is zero.")
   ]};
  }});
- register({...C,unknown:"design-two-check-windows",levels:[5],title:"Green Windows: design a board that passes every check",build({rng:r}){
+ register({...C,unknown:"design-two-check-windows",levels:[5],title:"Green Windows: make a board meet the rule",build({rng:r}){
    const s=setup(r),{a,b,L,R}=s, at=b-L<R-b?L:R, threshold=3*a*(b*b-(at-b)**2);
    if(r.pick([true,false])){
      return {...base({...s,mode:"threshold"}),stem:intro+" The score is "+form(a,b,"c")+".",parts:[
-       P("Find the least value of "+M("c")+" for the board shown.",5,ans.int(threshold),
+       P("Find the least value of "+M("c")+" for which the score meets the rule.",5,ans.int(threshold),
         "Use "+square(a,b)+". Of the positions on both bars, "+F(at)+" is nearest "+F(b)+", so it gives the smallest gradient. Set that gradient to zero."),
-       P("Find how much greater this least value would be if every position from the start of the first bar to the end of the second bar were checked.",3,ans.int(3*a*b*b-threshold),
-        "Checking the whole span includes "+F(b)+". The minimum now occurs there, so the coefficient must be at least "+F(3*a*b*b)+". Subtract the original threshold.")
+       P("Every position from the start of the first bar to the end of the second bar is now checked. Find the increase in the least value of $c$.",3,ans.int(3*a*b*b-threshold),
+        "The checked positions now include "+F(b)+". The minimum now occurs there, so the coefficient must be at least "+F(3*a*b*b)+". Subtract the first least value.")
      ]};
    }
    const d=r.int(2,3), c=3*a*(b*b-d*d), left=r.pick([true,false]), boardNow={...s,L:left?b-d+1:b-d,R:left?b+d:b+d-1,mode:"move",c,d,left};
    const opts=[{text:"Move the "+(left?"left bar’s right end one unit left.":"right bar’s left end one unit right."),value:0},
     {text:"Move the "+(left?"right bar’s left end one unit right.":"left bar’s right end one unit left."),value:1},
     {text:"Move the "+(left?"left bar’s right end one unit right.":"right bar’s left end one unit left."),value:2}];
-   return {...base(boardNow),stem:intro+" The score is "+form(a,b,c)+". One move is allowed. All other endpoints stay fixed.",parts:[
-    P("Find the smaller of the two positions at which the gradient is zero.",3,ans.int(b-d),"Set "+deriv(a,b,c)+" equal to zero; rearranging gives "+M("(x-"+b+")^2="+d*d)+"."),
-    P("Find the larger of those two positions.",1,ans.int(b+d),"Use the positive square-root branch."),
-    P("Which move makes the board meet the rule?",4,ans.choice(r,opts[0],opts.slice(1)),
-     "Between the two zero-gradient positions the derivative is negative. The "+(left?"left":"right")+" bar reaches into that gap. Only moving its inner end away by one removes all checked positions with a negative gradient.")
+   return {...base(boardNow),stem:intro+" The score is "+form(a,b,c)+". At present the board does not meet the rule. One endpoint of a bar can be moved, and the other three endpoints stay fixed.",parts:[
+    P("Find the smaller of the two positions at which the gradient of the score is zero.",3,ans.int(b-d),"Set "+deriv(a,b,c)+" equal to zero; rearranging gives "+M("(x-"+b+")^2="+d*d)+"."),
+    P("Find the larger of those two positions.",1,ans.int(b+d),"Use the positive square root."),
+    P("Which move makes the score meet the rule?",4,ans.choice(r,opts[0],opts.slice(1)),
+     "Between the two zero-gradient positions the derivative is negative. The "+(left?"left":"right")+" bar includes some of these positions. Only moving its inner end away by one removes all checked positions with a negative gradient.")
    ]};
  }});
 })(typeof window==="undefined"?globalThis:window);
@@ -773,7 +774,7 @@ const f=Math.PI/180, cos=x=>Math.cos(x*f),sin=x=>Math.sin(x*f), w=p=>p[1]-p[0], 
 const cap=(z,p)=>Math.min(z.W/cos(p[0]),z.H/sin(p[1]));
 const aims=[[10,40],[20,50],[30,65],[15,60],[25,70],[35,65]];
 const setup=r=>({W:r.int(5,10),H:r.int(4,10),p:r.pick(aims),r:r.int(2,4)});
-const intro="A lamp in one corner lights a circular sector. Angles are measured anticlockwise from the bottom wall. Its boundary is included.";
+const intro="A lamp in one corner of a rectangular room lights part of the floor in the shape of a sector of a circle. Angles are measured anticlockwise from the bottom wall.";
 const ray=p=>deg(p[0])+" to "+deg(p[1]);
 const room=z=>" The room is "+F(z.W)+" m wide (left to right) and "+F(z.H)+" m deep (bottom to top).";
 function draw(z,actual=true){
@@ -782,25 +783,25 @@ function draw(z,actual=true){
  ln([0,0],pt(z.p[0])),ln([0,0],pt(z.p[1])),{type:"point",at:[0,0],label:"Lamp"}];
  for(let i=0;i<16;i++)sh.push(ln(pt(z.p[0]+w(z.p)*i/16),pt(z.p[0]+w(z.p)*(i+1)/16)));
  if(!z.noLabels)sh.push({type:"point",at:pt(z.p[0]),label:z.p[0]+"°"},{type:"point",at:pt(z.p[1]),label:z.p[1]+"°"});
- return {params:z,graph:{shapes:sh,alt:"Top view of the rectangular room. The lamp sits at its bottom-left corner. The fan is shown between its two boundary rays."}};
+ return {params:z,graph:{shapes:sh,alt:"Top view of the rectangular room. The lamp sits at its bottom-left corner. The lit sector is shown between its two boundary radii."}};
 }
-const standard=z=>intro+" The fan runs from "+ray(z.p)+". Its radius is "+F(z.r)+" m.";
-const why="Check the horizontal reach on the smaller ray and the depth on the larger ray.";
-register({...C,calculator:false,unknown:"fan-angle-between-rays",title:"Room-fit Fan: find the opening angle",levels:[1],build({rng:r}){
- const z=setup(r);return {...draw(z),stem:intro+" The fan runs from "+ray(z.p)+".",parts:[P("Find the opening angle of the sector in degrees.",1,ans.int(w(z.p)),"Subtract the two boundary angles.")]};
+const standard=z=>intro+" The sector goes from "+ray(z.p)+". Its radius is "+F(z.r)+" m.";
+const why="The smaller angle decides when the sector reaches the right-hand wall. The larger angle decides when it reaches the top wall.";
+register({...C,calculator:false,unknown:"fan-angle-between-rays",title:"Lamp in a room: find the angle of the sector",levels:[1],build({rng:r}){
+ const z=setup(r);return {...draw(z),stem:intro+" The sector goes from "+ray(z.p)+".",parts:[P("Find the angle of the sector, in degrees.",1,ans.int(w(z.p)),"Subtract the smaller angle from the larger angle.")]};
 }});
-register({...C,unknown:"fan-curved-edge-length",title:"Room-fit Fan: calculate the curved edge",levels:[2],build({rng:r}){
- const z=setup(r);return {...draw(z),stem:standard(z),parts:[Q("Find the length of the curved edge of the lit sector, in metres.",3,L(z.r,z.p),"Use the opening angle as a fraction of a full turn. Multiply by the full circumference.")]};
+register({...C,unknown:"fan-curved-edge-length",title:"Lamp in a room: calculate the length of the arc",levels:[2],build({rng:r}){
+ const z=setup(r);return {...draw(z),stem:standard(z),parts:[Q("Find the length of the curved edge of the lit sector, in metres.",3,L(z.r,z.p),"Use the angle of the sector as a fraction of a full turn. Multiply by the full circumference.")]};
 }});
-register({...C,calculator:false,unknown:"fan-area-versus-edge",title:"Room-fit Fan: compare floor coverage and edging",levels:[3],build({rng:r}){
- const z=setup(r);return {...draw(z),stem:standard(z)+" Tape will mark the entire boundary of the lit sector.",parts:[
- P("The area is "+M("k\\pi")+" square metres. Find the exact coefficient "+M("k")+".",2,ans.frac(z.r*z.r*w(z.p),360),"Use the opening angle as a fraction of a full turn, then multiply by the full circle area."),
- P("The entire boundary has length "+M("2r+c\\pi")+" metres, where "+M("r")+" is the radius. Find the exact coefficient "+M("c")+".",3,ans.frac(z.r*w(z.p),180),"The curved edge contributes the coefficient of "+M("\\pi")+". The two radii are already included in the other term.")]};
+register({...C,calculator:false,unknown:"fan-area-versus-edge",title:"Lamp in a room: find the area and the perimeter",levels:[3],build({rng:r}){
+ const z=setup(r);return {...draw(z),stem:standard(z)+" Tape is placed along the whole boundary of the sector.",parts:[
+ P("The area of the sector is "+M("k\\pi")+" square metres. Find the exact value of "+M("k")+".",2,ans.frac(z.r*z.r*w(z.p),360),"Use the angle of the sector as a fraction of a full turn, then multiply by the full circle area."),
+ P("The length of the tape is "+M("2r+c\\pi")+" metres, where "+M("r")+" is the radius. Find the exact value of "+M("c")+".",3,ans.frac(z.r*w(z.p),180),"The curved edge contributes the coefficient of "+M("\\pi")+". The two radii are already included in the other term.")]};
 }});
-register({...H,unknown:"fan-largest-radius",title:"Room-fit Fan: find the radius that clears both walls",levels:[4],build({rng:r}){
- const z=setup(r);return {...draw(z,false),stem:intro+room(z)+" The fan runs from "+ray(z.p)+". The whole sector must fit inside the rectangle.",parts:[
- Q("Find the greatest possible radius, in metres.",5,cap(z,z.p),why,"Calculate the two wall limits using right-triangle trigonometry and take the smaller one."),
- Q("Find the greatest area that can be lit using this preset, in square metres.",2,A(cap(z,z.p),z.p),"Use the radius limit and the opening angle in the sector-area formula.")]};
+register({...H,unknown:"fan-largest-radius",title:"Lamp in a room: find the greatest radius",levels:[4],build({rng:r}){
+ const z=setup(r);return {...draw(z,false),stem:intro+room(z)+" The sector goes from "+ray(z.p)+". The whole sector must fit inside the room and may touch the walls.",parts:[
+ Q("Find the greatest possible radius, in metres.",5,cap(z,z.p),why,"Calculate the greatest radius for each wall using right-triangle trigonometry and take the smaller one."),
+ Q("Find the greatest possible area of the sector, in square metres.",2,A(cap(z,z.p),z.p),"Use the greatest radius and the angle of the sector in the formula for the area of a sector.")]};
 }});
 const compare=[],trim=[];
 for(let W=5;W<=10;W++)for(let H=4;H<=10;H++)for(const p of aims){
@@ -814,19 +815,19 @@ for(let W=5;W<=10;W++)for(let H=4;H<=10;H++)for(const p of aims){
   if(t>p[0]+5&&t<p[1]-5)trim.push({W,H,p,r,t});
  }
 }
-register({...H,unknown:"fan-choose-preset",title:"Room-fit Fan: choose a preset under two constraints",levels:[5],build({rng:r}){
+register({...H,unknown:"fan-choose-preset",title:"Lamp in a room: choose a setting that meets two conditions",levels:[5],build({rng:r}){
  const z={...r.pick(compare),noLabels:true}, rev=r.pick([true,false]), ordered=rev?[z.q,z.p]:[z.p,z.q], win=Number(rev);
- const choices=["Preset A","Preset B","Neither preset","Both presets"].map((text,value)=>({text,value}));
- return {...draw({...z,p:ordered[0],ordered,win},false),stem:intro+room(z)+" The sketch illustrates preset A. Preset A runs from "+ray(ordered[0])+". Preset B runs from "+ray(ordered[1])+
- ". The whole fan must fit. Each acceptable preset needs a radius of at least "+F(z.reach)+" m and a lit area of at least "+F(z.minArea)+" square metres.",parts:[
- Q("Find the maximum permitted radius of preset A, in metres.",3,cap(z,ordered[0]),why),
- Q("Find the maximum permitted radius of preset B, in metres.",3,cap(z,ordered[1]),"Apply the same checks to the second angle pair."),
- P("Which preset can meet both requirements?",2,ans.choice(r,choices[win],choices.filter(o=>o.value!==win)),"Use each maximum radius to compute the maximum area, then test both requirements.")]};
+ const choices=["Setting A only","Setting B only","Neither setting","Both settings"].map((text,value)=>({text,value}));
+ return {...draw({...z,p:ordered[0],ordered,win},false),stem:intro+room(z)+" The lamp has two settings. The sector goes from "+ray(ordered[0])+" in setting A and from "+ray(ordered[1])+" in setting B. The diagram shows setting A"+
+ ". The radius can be changed, but the whole sector must fit inside the room and may touch the walls. The sector must have a radius of at least "+F(z.reach)+" m and an area of at least "+F(z.minArea)+" square metres.",parts:[
+ Q("Find the greatest possible radius in setting A, in metres.",3,cap(z,ordered[0]),why),
+ Q("Find the greatest possible radius in setting B, in metres.",3,cap(z,ordered[1]),"Use the same method with the angles for setting B."),
+ P("Which setting can meet both the radius and the area requirements?",2,ans.choice(r,choices[win],choices.filter(o=>o.value!==win)),"Use each greatest radius to calculate the greatest area, then test both requirements.")]};
 }});
-register({...H,unknown:"fan-trim-one-boundary",title:"Room-fit Fan: trim the sector without shortening its reach",levels:[5],build({rng:r}){
- const z={...r.pick(trim),noLabels:true};return {...draw(z,false),stem:intro+room(z)+" Before trimming, the angles run from "+ray(z.p)+". Its radius must stay at "+F(z.r)+" m. Keep the smaller angle fixed; reduce the larger angle until the whole sector fits. The sketch shows the original angle at a shorter radius.",parts:[
- Q("Find the largest possible new upper boundary angle in degrees.",4,z.t,"The fixed smaller ray already clears the right-hand wall. Set the depth of the limiting upper ray equal to the room depth and use inverse sine."),
- Q("Find the area removed from the original fan, in square metres.",4,A(z.r,[z.t,z.p[1]]),"The removed opening angle is the old upper angle minus the new one. Keep the original radius in the area formula.")]};
+register({...H,unknown:"fan-trim-one-boundary",title:"Lamp in a room: reduce the angle of the sector",levels:[5],build({rng:r}){
+ const z={...r.pick(trim),noLabels:true};return {...draw(z,false),stem:intro+room(z)+" The original sector goes from "+ray(z.p)+" and has radius "+F(z.r)+" m, so it does not fit inside the room. The larger angle is reduced until the whole sector fits. The smaller angle and the radius do not change. The diagram shows the original angles with a shorter radius.",parts:[
+ Q("Find the greatest possible value of the new larger angle, in degrees.",4,z.t,"The sector does not reach the right-hand wall. For the greatest angle, the end of the upper radius touches the top wall, so "+M(z.r+"\\sin\\theta="+z.H)+"."),
+ Q("Find the decrease in the area of the sector, in square metres.",4,A(z.r,[z.t,z.p[1]]),"The part removed is a sector with the same radius. Its angle is the original larger angle minus the new one.")]};
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -839,8 +840,8 @@ QB_PRACTICE_PARTS.push([123, function () { // practice-visual2-v15-survey-check.
  const K="t5-v2-survey-check",S=["AI-SL5.8.from-table","AI-SL5.8.interval-width"];
  const C={type:K,home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],syllabus:["5.8"],skills:S,representation:"graph",format:"value",situationKey:"survey-split-cross-check",calculator:false};
  const flags=[..."ABCDE"];
- const intro="The plot shows the width of a planted strip at evenly spaced stakes. The survey estimates area by drawing a straight line between each pair of neighbouring readings.";
- const example=" For example, two widths of three and seven metres measured two metres apart give an area estimate of ten square metres for that section.";
+ const intro="The graph shows the width of a planted strip of land, measured at five equally spaced stakes, A to E. The area of the strip is estimated using the trapezoidal rule.";
+ const example=" For example, widths of "+F(3)+" metres and "+F(7)+" metres measured "+F(2)+" metres apart give an estimated area of "+F(10)+" square metres for that section.";
  const area=(h,w,a=0,b=4)=>h.slice(a,b).reduce((s,z,i)=>s+w*(z+h[a+i+1])/2,0);
  function setup(r){
    const w=r.int(2,12),h=Array.from({length:5},()=>r.int(2,8)*2),delta=r.int(2,4)*2;
@@ -863,55 +864,55 @@ QB_PRACTICE_PARTS.push([123, function () { // practice-visual2-v15-survey-check.
  register({...C,unknown:"read-the-stake-spacing",levels:[1],title:"Survey check: read the spacing between stakes",build({rng:r}){
   const s=setup(r), i=r.int(0,3);
   return {...part(s,{...s,i}),stem:intro+example,parts:[
-    P("Use the plot to find the distance in metres from stake "+flags[i]+" to stake "+flags[i+1]+".",1,ans.int(s.w),"Subtract the positions, not the widths.")
+    P("Find the distance, in metres, from stake "+flags[i]+" to stake "+flags[i+1]+".",1,ans.int(s.w),"Subtract the positions, not the widths.")
   ]};
  }});
  register({...C,unknown:"estimate-one-survey-strip",levels:[2],title:"Survey check: find one trapezoid's area",build({rng:r}){
   const s=setup(r),i=r.int(0,3);
   return {...part(s,{...s,i}),stem:intro+example,parts:[
-    P("Estimate the area in square metres between "+flags[i]+" and "+flags[i+1]+".",3,ans.int(area(s.h,s.w,i,i+1)),
+    P("Estimate the area, in square metres, of the section between stakes "+flags[i]+" and "+flags[i+1]+".",3,ans.int(area(s.h,s.w,i,i+1)),
       "Read the two widths at the marked stakes. Multiply their mean by the distance between the stakes.")
   ]};
  }});
  register({...C,unknown:"compare-half-survey-estimates",levels:[3],title:"Survey check: estimate and compare two halves",build({rng:r}){
   const s=setup(r), left=half(s), right=total(s)-left;
-  return {...part(s),stem:intro+" The first team covers A to C and the second covers C to E.",parts:[
-    P("Find the total area in square metres from A to E.",3,ans.int(total(s)),"Add the four trapezoid areas. The three interior widths appear twice, each endpoint width once."),
-    P("Find the absolute difference in square metres between the two teams' estimates.",2,ans.int(Math.abs(left-right)),"Apply the rule separately to A–C and C–E, then take the nonnegative difference.")
+  return {...part(s),stem:intro+" One team measures the section from A to C and a second team measures the section from C to E.",parts:[
+    P("Estimate the total area, in square metres, from A to E.",3,ans.int(total(s)),"Add the four trapezoid areas. The three interior widths appear twice, each endpoint width once."),
+    P("Find the positive difference, in square metres, between the estimated areas of the two teams' sections.",2,ans.int(Math.abs(left-right)),"Use the trapezoidal rule separately from A to C and from C to E, then subtract the smaller estimate from the larger.")
   ]};
  }});
- register({...C,calculator:true,unknown:"audit-a-corrected-reading",levels:[4],title:"Survey check: reconstruct a corrected endpoint or interior reading",build({rng:r}){
+ register({...C,calculator:true,unknown:"audit-a-corrected-reading",levels:[4],title:"Survey check: find a corrected reading",build({rng:r}){
   const s=setup(r),i=r.int(0,4),fixed=area(upd(s,i),s.w),ratio=fixed/total(s);
-  return {...part(s,{...s,i,fixed}),stem:intro+" All plotted readings are original. After correcting only the width at stake "+flags[i]+", the new estimated area is "+F(fixed)+" square metres.",parts:[
-    P("Find the corrected width at this stake, in metres.",4,ans.int(s.h[i]+s.delta),"Subtract the original area from the new total. Divide this area change by the stake spacing if the reading is interior, or by half the spacing at an endpoint."),
-    P("Find the corrected area as a percentage of the original estimate. Give three significant figures.",2,ans.sf(100*ratio,3),"Divide the corrected estimate by the original estimate, and multiply by one hundred.")
+  return {...part(s,{...s,i,fixed}),stem:intro+" The width at stake "+flags[i]+" was recorded incorrectly. When only this width is corrected, the estimated area from A to E becomes "+F(fixed)+" square metres.",parts:[
+    P("Find the correct width at this stake, in metres.",4,ans.int(s.h[i]+s.delta),"Subtract the original area from the new total. Divide this area change by the stake spacing if the reading is interior, or by half the spacing at an endpoint."),
+    P("Find the new estimated area as a percentage of the original estimate. Give your answer to three significant figures.",2,ans.sf(100*ratio,3),"Divide the new estimate by the original estimate, and multiply by one hundred.")
   ]};
  }});
- register({...C,calculator:true,unknown:"identify-the-unlabelled-correction",levels:[5],title:"Survey check: identify the corrected stake from two reports",build({rng:r}){
+ register({...C,calculator:true,unknown:"identify-the-unlabelled-correction",levels:[5],title:"Survey check: identify the stake with the corrected reading",build({rng:r}){
    const s=setup(r);
    if(r.pick([true,false])){
      const forward=r.pick([true,false]), a=forward?1:0, b=forward?4:3;
      const win=flags[a]+" to "+flags[b];
      const whole=total(s)+s.w*s.delta;
      const choices=["A to E","B to D",win].map((text,value)=>({text,value}));
-     const work="From the plot, first estimate "+win+" with the uncorrected widths. An endpoint change affects one trapezoid; an interior change affects two.";
-     return {...part(s,{...s,mode:"choose-report",a,b,whole}),stem:intro+example+" Exactly one of the recorded widths at B and D must be increased by "+F(s.delta)+" metres. The corrected A to E area estimate is "+F(whole)+" square metres. You may request one corrected area estimate over one of the stretches listed in part (a).",
+     const work="First estimate the area from "+win+" with the uncorrected widths. An endpoint change affects one trapezoid; an interior change affects two.";
+     return {...part(s,{...s,mode:"choose-report",a,b,whole}),stem:intro+example+" One of the widths at stakes B and D is wrong and must be increased by "+F(s.delta)+" metres. The other widths are correct. The corrected estimate of the area from A to E is "+F(whole)+" square metres. The surveyor can ask for one of the corrected area estimates listed in part (a).",
        parts:[
-        P("Which report would identify the stake that needs correcting, regardless of which one it is?",3,ans.choice(r,choices[2],choices.slice(0,2)),
-          "Both suspected stakes are interior in A to E and both are endpoints in B to D. Neither report distinguishes them.",
-          "In "+win+", one suspected stake is interior and the other is an endpoint, so the two corrections have different effects."),
-        P("For the report you identified in part (a), find the corrected estimate if B is the stake that needs correcting. Give your answer in square metres.",3,ans.int(area(upd(s,1),s.w,a,b)),work),
-        P("For the report you identified in part (a), find the corrected estimate if D is the stake that needs correcting. Give your answer in square metres.",3,ans.int(area(upd(s,3),s.w,a,b)),work)
+        P("Which corrected area estimate would show whether B or D is the stake with the wrong width?",3,ans.choice(r,choices[2],choices.slice(0,2)),
+          "Both stakes are interior in the section A to E and both are endpoints of the section B to D. Neither of these estimates shows which stake is wrong.",
+          "In "+win+", one of the two stakes is interior and the other is an endpoint, so the two corrections have different effects."),
+        P("For the section you chose in part (a), find the corrected area estimate, in square metres, if B is the stake with the wrong width.",3,ans.int(area(upd(s,1),s.w,a,b)),work),
+        P("For the section you chose in part (a), find the corrected area estimate, in square metres, if D is the stake with the wrong width.",3,ans.int(area(upd(s,3),s.w,a,b)),work)
        ]};
    }
    const i=r.int(0,4),areaAll=area(upd(s,i),s.w),
      right=r.pick([true,false]), a=right?2:0,b=right?4:2, areaPart=area(upd(s,i),s.w,a,b), old=area(s.h,s.w,a,b);
    const opts=flags.map((text,value)=>({text,value}));
-   return {...part(s,{...s,i,a,b,areaAll,areaPart}),stem:intro+example+" The plot shows the original readings. A technician then increases exactly one width by "+F(s.delta)+" metres, but the corrected stake label is missing. The revised A–E estimate is "+F(areaAll)+" square metres, and the revised "+flags[a]+"–"+flags[b]+" estimate is "+F(areaPart)+" square metres.",parts:[
-    P("Find the increase in the A–E estimate, in square metres.",3,ans.int(areaAll-total(s)),"Find the estimate from the plotted widths and subtract it from the revised total."),
-    P("Find the increase in the "+flags[a]+"–"+flags[b]+" estimate, in square metres.",3,ans.int(areaPart-old),"Use only the two strips in the named section. The middle width appears twice; its two end widths appear once."),
-    P("Which stake's reading was corrected?",3,ans.choice(r,opts[i],opts.filter(x=>x.value!==i)),"The full report distinguishes an endpoint from an interior stake.",
-     "For the shorter report, a change at an outside stake has no effect; one at a section endpoint counts once, and one at its interior stake counts twice. Only stake "+flags[i]+" satisfies both reports.")
+   return {...part(s,{...s,i,a,b,areaAll,areaPart}),stem:intro+example+" The graph shows the original readings. One of these widths is then corrected by increasing it by "+F(s.delta)+" metres. The new estimate of the area from A to E is "+F(areaAll)+" square metres, and the new estimate of the area from "+flags[a]+" to "+flags[b]+" is "+F(areaPart)+" square metres.",parts:[
+    P("Find the increase in the estimated area from A to E, in square metres.",3,ans.int(areaAll-total(s)),"Find the estimate from the widths on the graph and subtract it from the new estimate."),
+    P("Find the increase in the estimated area from "+flags[a]+" to "+flags[b]+", in square metres.",3,ans.int(areaPart-old),"Use only the two strips in the named section. The middle width appears twice; its two end widths appear once."),
+    P("At which stake was the width corrected?",3,ans.choice(r,opts[i],opts.filter(x=>x.value!==i)),"The increase in the estimate from A to E shows whether the stake is an endpoint or an interior stake.",
+     "For the shorter section, a change at a stake outside it has no effect, a change at an endpoint counts once and a change at the interior stake counts twice. Only stake "+flags[i]+" agrees with both increases.")
    ]};
  }});
 })(typeof window==="undefined"?globalThis:window);
@@ -944,31 +945,31 @@ QB_PRACTICE_PARTS.push([134, function () { // practice-wave2-w06-w20.js
       const atPeriod = { [f]: base, [g]: base - 8 * a };
       const labels = ["A", "B"].map(key => "Model " + key + ": " + M((key === f ? expressionF : expressionG)) + ".");
       const times = [0, h, 2 * h], observations = [base, base + a, base];
-      const mechanism = rng.pick(["A theatre light is running a repeating programme.", "A kinetic display runs a repeating lighting sequence.", "A gallery installation cycles through its lighting pattern."]);
+      const mechanism = rng.pick(["The brightness of a theatre light follows a repeating pattern.", "The brightness of a lamp in a display follows a repeating pattern.", "The brightness of a light in an art gallery follows a repeating pattern."]);
       return {
         params: { h, a, base, periodicFirst, times, observations },
-        stem: mechanism + " The table shows its brightness readings at three times. Time " + M("t") + " is measured in minutes. " +
-          "The controller repeats the brightness pattern exactly every " + N(period) + " minutes. Both proposed models fit all the readings in the table. " + labels.join(" "),
+        stem: mechanism + " The pattern repeats exactly every " + N(period) + " minutes. The table shows the brightness at three times " + M("t") + ", in minutes. " +
+          "Two models for the brightness at time " + M("t") + " are given below. Both models fit all the values in the table. " + labels.join(" "),
         table: { head: ["Time in minutes", "Brightness"], rows: times.map((t, i) => [N(t), N(observations[i])]) },
         parts: [
-          P("What must the actual brightness be at " + M("t=" + period) + " if the controller runs as specified?", 1, ans.int(base), [
-            "One cycle later the brightness returns to the reading at " + M("t=0") + ", which is " + N(base) + ".",
+          P("Write down the actual brightness of the light at " + M("t=" + period) + ".", 1, ans.int(base), [
+            "One full pattern later the brightness returns to its value at " + M("t=0") + ", which is " + N(base) + ".",
           ]),
-          ...["A", "B"].map(key => P("Find the brightness Model " + key + " predicts at " + M("t=" + period) + ".", 1, ans.int(atPeriod[key]), key === f ? [
+          ...["A", "B"].map(key => P("Find the brightness predicted by Model " + key + " at " + M("t=" + period) + ".", 1, ans.int(atPeriod[key]), key === f ? [
             "The angle at that time is " + M("360^{\\circ}") + ", whose sine is zero. The predicted brightness is " + N(base) + ".",
           ] : [
-            "At that time the normalized time difference from the vertex is " + N(3) + ".",
+            "At that time the expression in the bracket is equal to " + N(3) + ".",
             "The prediction is " + M(num(base + a) + " " + signed(-a) + "(3)^{2}=" + num(atPeriod[key])) + ".",
           ])),
-          P("Which conclusion is supported by the readings and the known cycle?", 2, reasons(rng,
-            opt("periodic", "Use Model " + f + ": the brightness must repeat after one full cycle."),
+          P("Which conclusion is supported by the table and the repeating pattern?", 2, reasons(rng,
+            opt("periodic", "Use Model " + f + ": its predicted brightness repeats every " + N(period) + " minutes."),
             [
-              opt("quadratic", "Use Model " + g + ": matching the observed peak or trough guarantees a repeat.", "A turning point is not evidence that the whole pattern repeats."),
-              opt("tie", "Both models are equally suitable because they fit all three readings.", "A match at sampled times does not settle what happens one cycle later."),
-              opt("positive", "Neither model can be rejected because both predictions are positive.", "The known cycle specifies a particular brightness, not merely a positive one."),
+              opt("quadratic", "Use Model " + g + ": a model with the correct maximum or minimum point must repeat.", "A turning point is not evidence that the whole pattern repeats."),
+              opt("tie", "Both models are equally suitable because they fit all three values in the table.", "Fitting the values in the table does not show what happens at later times."),
+              opt("positive", "Neither model can be rejected because both predictions are positive.", "The repeating pattern gives one exact value for the brightness, not just a positive value."),
             ]), [
-              "Both formulas fit the measured readings. They make different predictions at " + M("t=" + period) + ", and both predictions are positive.",
-              "The sine model is periodic with the specified period. Only Model " + f + " returns to the starting brightness after a full cycle.",
+              "Both models fit the values in the table. They make different predictions at " + M("t=" + period) + ", and both predictions are positive.",
+              "The sine model is periodic with the correct period. Only Model " + f + " returns to the starting brightness after " + N(period) + " minutes.",
             ]),
         ],
       };
@@ -1008,16 +1009,16 @@ QB_PRACTICE_PARTS.push([134, function () { // practice-wave2-w06-w20.js
       const exactBound = (v) => v === 1 / 4096 ? frac(1, 4096) : num(v);
       const qualified = (limit) => plans.filter(plan => compare(mass(plan, m), floor) >= 0 && compare(mass(plan, 2 * m), limit) <= 0);
       const best = (limit) => qualified(limit).sort((a, b) => a.cost - b.cost)[0]?.id || "none";
-      const good = (v) => v === "none" ? "No plan qualifies." : "Plan " + v;
+      const good = (v) => v === "none" ? "No plan is suitable." : "Plan " + v;
       const select = (limit) => {
         const right = best(limit);
         return reasons(rng, opt(right, good(right)),
           ["A", "B", "C", "none"].filter(id => id !== right).map(id => {
             const plan = plans.find(p => p.id === id);
-            const why = !plan ? "At least one plan passes both limits." :
-              compare(mass(plan, m), floor) < 0 ? "This plan misses the minimum probability of enough successful trials." :
-              compare(mass(plan, 2 * m), limit) > 0 ? "This plan exceeds the maximum permitted probability of overload." :
-              "This plan qualifies, but another qualifying plan costs less.";
+            const why = !plan ? "At least one plan meets both conditions." :
+              compare(mass(plan, m), floor) < 0 ? "For this plan, the probability of having enough material is too small." :
+              compare(mass(plan, 2 * m), limit) > 0 ? "For this plan, the probability of having too much material is too large." :
+              "This plan is suitable, but another suitable plan costs less.";
             return opt(id, good(id), why);
           }));
       };
@@ -1025,8 +1026,8 @@ QB_PRACTICE_PARTS.push([134, function () { // practice-wave2-w06-w20.js
         const shown = qualified(limit).map(p => p.id).join(", ");
         const selection = best(limit);
         return selection === "none" ?
-          "No plan satisfies both limits at once." :
-          "Qualifying plans: " + shown + ". Plan " + selection + " has the lowest cost among them.";
+          "No plan meets both conditions." :
+          "Suitable plans: " + shown + ". Plan " + selection + " has the lowest cost among them.";
       };
       const first = plans[0], lowerFirst = prob(mass(first, m)), upperFirst = prob(mass(first, 2 * m));
       const allTails = plans.map(plan => "Plan " + plan.id + ": " +
@@ -1034,33 +1035,33 @@ QB_PRACTICE_PARTS.push([134, function () { // practice-wave2-w06-w20.js
         M("\\mathrm{P}(X\\ge " + 2 * m + ")\\approx " + sf(prob(mass(plan, 2 * m)), 4)) + ".");
       return {
         params: { m, plans, floor, cap, tight },
-        stem: "A workshop can choose one of the batch plans in the table. Each plan uses independent trials with the same probability of success within that plan. " +
-          "Let " + M("X") + " be the number of successes. Enough material is produced if at least " + N(m) + " trials succeed. " +
-          "The bench is overloaded if at least " + N(2 * m) + " trials succeed. " +
-          "A plan must give a probability of at least " + M(exactBound(floor)) + " of producing enough material and a probability of at most " + M(exactBound(cap)) + " of overload. Compare using unrounded probabilities.",
-        table: { head: ["Plan", "Trials", "Success probability", "Cost in credits"], rows: plans.map(p => [p.id, N(p.n), N(p.p[0] / p.p[1]), N(p.cost)]) },
+        stem: "A workshop makes a material in batches and must choose one of the plans in the table. In each plan, the batches succeed independently of each other, all with the same probability. " +
+          "Let " + M("X") + " be the number of batches that succeed. The workshop has enough material if at least " + N(m) + " batches succeed. " +
+          "It has too much material to store if at least " + N(2 * m) + " batches succeed. " +
+          "A plan is suitable if the probability of having enough material is at least " + M(exactBound(floor)) + " and the probability of having too much material is at most " + M(exactBound(cap)) + ". Use unrounded probabilities to compare the plans.",
+        table: { head: ["Plan", "Number of batches", "Probability that a batch succeeds", "Cost (euros)"], rows: plans.map(p => [p.id, N(p.n), N(p.p[0] / p.p[1]), N(p.cost)]) },
         parts: [
-          P("Find the expected number of successes. Give one value for all three plans.", 1, ans.int(m), [
-            "Multiply the number of independent trials by the success probability. This gives " + M("\\mathrm{E}(X)=" + m) + " for every row.",
+          P("The expected number of batches that succeed is the same for all three plans. Find this number.", 1, ans.int(m), [
+            "Multiply the number of batches by the probability that a batch succeeds. This gives " + M("\\mathrm{E}(X)=" + m) + " for every plan.",
           ]),
-          P("For Plan A, find the probability of producing enough material.", 1, ans.sf(lowerFirst), [
-            "Use " + M("1-\\mathrm{P}(X\\le " + (m - 1) + ")") + ". The endpoint " + N(m) + " counts as enough.",
+          P("For Plan A, find the probability that the workshop has enough material.", 1, ans.sf(lowerFirst), [
+            "Use " + M("1-\\mathrm{P}(X\\le " + (m - 1) + ")") + ", because exactly " + N(m) + " batches is enough.",
           ]),
-          P("For Plan A, find the probability of overload.", 1, ans.sf(upperFirst), [
-            "Use " + M("1-\\mathrm{P}(X\\le " + (2 * m - 1) + ")") + ". The endpoint " + N(2 * m) + " counts as overload.",
+          P("For Plan A, find the probability that the workshop has too much material to store.", 1, ans.sf(upperFirst), [
+            "Use " + M("1-\\mathrm{P}(X\\le " + (2 * m - 1) + ")") + ", because exactly " + N(2 * m) + " batches is already too much.",
           ]),
-          P("Which qualifying plan has the lowest cost under the original limits?", 3, select(cap), [...allTails, choiceWorking(cap)]),
-          P("The overload allowance drops to " + M(exactBound(tight)) + ", with the output floor unchanged. Which is now the cheapest qualifying plan?", 2, select(tight), [
-            "Keep the original output floor and test each overload probability against the lower cap. An exact tie with the cap still qualifies.",
+          P("Which suitable plan has the lowest cost?", 3, select(cap), [...allTails, choiceWorking(cap)]),
+          P("The workshop now needs the probability of having too much material to be at most " + M(exactBound(tight)) + ". The other condition does not change. Which suitable plan now has the lowest cost?", 2, select(tight), [
+            "Keep the first condition and compare each probability of having too much material with the new limit. A probability equal to the limit is allowed.",
             choiceWorking(tight),
           ]),
-          P("Why is the expected count alone insufficient for this decision?", 1, reasons(rng,
-            opt("different-tails", "Plans with the same mean can have different probabilities of meeting both limits."),
+          P("Why is the expected number of successful batches not enough to choose a plan?", 1, reasons(rng,
+            opt("different-tails", "Plans with the same mean can have different probabilities of having enough material and of having too much."),
             [
-              opt("same-tails", "Equal means force both tail probabilities to match.", "The mean does not fix a binomial distribution if the number of trials and success probability differ."),
-              opt("mean-limit", "The mean can be directly compared with either probability limit.", "An expected count is not a probability."),
-              opt("cost-only", "Equal means guarantee that the lowest-cost plan qualifies.", "A cheap plan can still fail one or both probability conditions."),
-            ]), ["The two limits are probabilities about different parts of the distribution. A common mean does not make those probabilities equal."]),
+              opt("same-tails", "Plans with the same mean always have the same two probabilities.", "Binomial distributions with the same mean are different if the number of batches and the probability of success are different."),
+              opt("mean-limit", "The mean must be compared with the two limits for the probabilities.", "An expected number is not a probability."),
+              opt("cost-only", "Because the means are equal, the plan with the lowest cost is always suitable.", "The cheapest plan may not meet one or both of the conditions."),
+            ]), ["The two conditions are about probabilities at different ends of the distribution. Plans with the same mean can have different values of these probabilities."]),
         ],
       };
     },
@@ -1141,44 +1142,44 @@ QB_PRACTICE_PARTS.push([161, function () { // practice-wave4-calc01.js
       const rising=mode==="clipped"?r.pick([true,false]):true,
         selected=obs===null?(fullA===null?"neither":"full"):(longRate>0)===rising&&(shortRate>0)===rising?"both":(longRate>0)===rising?"full":"short";
       const fullLabel="$[0,"+end+"]$",shortLabel="$[0,"+short+"]$";
-      const model="A simulation models a tank's level, in centimetres, by $L_a(t)="+fmt.group(H)+"+\\frac{t^3}{3}-"+c+"t^2+at$ for $0\\le t\\le "+end+"$ minutes and $0\\le a\\le "+aMax+"$. The level was strictly decreasing for a total of "+F(D)+" minutes in its reporting interval. The two possible intervals were "+shortLabel+" or "+fullLabel+".";
-      const observation=obs===null?"":" A separate measurement at $t="+obs+"$ minutes shows the level "+(rising?"rising":"falling")+".";
+      const model="The level of water in a tank at time $t$ minutes is modelled, in centimetres, by $L_a(t)="+fmt.group(H)+"+\\frac{t^3}{3}-"+c+"t^2+at$ for $0\\le t\\le "+end+"$, where $a$ is a constant and $0\\le a\\le "+aMax+"$. A report says that the level was strictly decreasing for a total of "+F(D)+" minutes, but it does not say which time interval was used. The interval was either the short interval "+shortLabel+" or the full interval "+fullLabel+".";
+      const observation=obs===null?"":" A separate measurement shows that the level was "+(rising?"rising":"falling")+" at $t="+obs+"$.";
       const eq="$L_a'(t)=(t-"+c+")^2+a-"+aMax+"$";
-      const reason="For a fixed $a$, set $s=\\sqrt{"+aMax+"-a}$. The level decreases exactly where the derivative is negative, between $"+c+"-s$ and $"+c+"+s$; then intersect with the reporting interval.";
-      const shortRule="The shorter window keeps length $2s$ if $s\\le "+d+"$ and length $"+d+"+s$ otherwise. Both branches increase strictly, so there is at most one solution. To check on a GDC, graph the derivative only over this interval and read where it is below zero.";
-      const fullRule="Both roots lie within the full reporting interval. The full duration is $2s$, increasing strictly with $s$.";
+      const reason="For a fixed $a$, set $s=\\sqrt{"+aMax+"-a}$. The level decreases exactly where the derivative is negative, between $"+c+"-s$ and $"+c+"+s$. Only the part of this that is inside the reported interval is counted.";
+      const shortRule="In the short interval, the level decreases for $2s$ minutes if $s\\le "+d+"$ and for $"+d+"+s$ minutes otherwise. Both expressions increase as $s$ increases, so there is at most one solution. To check on a calculator, graph the derivative on this interval only and read where it is below zero.";
+      const fullRule="Both roots are inside the full interval. The level decreases for $2s$ minutes, which increases as $s$ increases.";
       const comparison=[
-        O("full","Only the full interval.","Check the full window against the reported duration and any later evidence."),
-        O("short","Only the short interval.","Check the short window against the reported duration and any later evidence."),
-        O("both","Either interval.","If both candidates fit, the evidence cannot identify the reporting interval."),
-        O("neither","Neither interval.","Neither candidate can meet the evidence.")
+        O("full","Only the full interval.","Check the full interval against all the information given."),
+        O("short","Only the short interval.","Check the short interval against all the information given."),
+        O("both","Either interval.","This is correct only if both intervals fit all the information given."),
+        O("neither","Neither interval.","This is correct only if neither interval fits the information given.")
       ];
       const pairOptions=[
-        O("roots","$"+c+"-s$ and $"+c+"+s$; between the roots.","The squared difference must be less than the threshold."),
-        O("outside","$"+c+"-s$ and $"+c+"+s$; outside the roots.","Outside the roots the derivative is nonnegative."),
-        O("not-centered","$-s$ and $s$; between the roots.","The centre is shifted from zero by "+F(c)+".")
+        O("roots","$"+c+"-s$ and $"+c+"+s$; between these times.","The derivative is negative between the two times."),
+        O("outside","$"+c+"-s$ and $"+c+"+s$; outside these times.","Outside these times the derivative is positive."),
+        O("not-centered","$-s$ and $s$; between these times.","The two times are on each side of $t="+c+"$, not of $t=0$.")
       ];
       const candidate=(name,x,rule,steps,marks)=>x!==null?
-        P("Find the value of $a$ if the report used the "+name+" interval.",marks,ans.int(x),rule,steps):
-        P("Can the "+name+" window produce the reported duration?",marks,choice(r,[
-          O("no","No, even the longest decreasing interval is too short.","Check the maximum permitted radius."),
-          O("yes","Yes, changing $a$ can make the duration as long as needed.","The physical time domain puts a limit on the duration."),
-          O("unknown","There is not enough information to tell.","The possible radii and window length are both known.")],"no"),rule,steps);
-      const fullStep=fullA===null?"The longest possible duration is "+F(end)+" minutes.":"Here $s="+fullR+"$, so $a="+aMax+"-"+fullR+"^2="+fullA+"$.";
-      const shortStep=shortA===null?"The longest possible duration is "+F(short)+" minutes.":"Here $s="+shortR+"$, so $a="+aMax+"-"+shortR+"^2="+shortA+"$.";
-      const conclusion=obs===null?(fullA===null?"Both windows are shorter than the reported duration.":"The full window works; the shorter window is too short."):
-        "At the later observation the rates for the full and short candidates are "+F(longRate*16,16)+" and "+F(shortRate*16,16)+" centimetres per minute respectively. "+
-        (selected==="both"?"Both predict the reported direction, so the evidence does not distinguish them.":"Only the "+selected+" window's candidate predicts the reported direction.");
+        P("Find the value of $a$ if the "+name+" interval was used.",marks,ans.int(x),rule,steps):
+        P("Is it possible that the "+name+" interval was used?",marks,choice(r,[
+          O("no","No, even the longest decreasing interval is too short.","Check the greatest possible value of $s$."),
+          O("yes","Yes, a suitable value of $a$ can make the level decrease for as long as needed.","The length of the interval limits how long the level can decrease."),
+          O("unknown","There is not enough information to tell.","The possible values of $s$ and the length of the interval are both known.")],"no"),rule,steps);
+      const fullStep=fullA===null?"The longest possible time for which the level decreases is "+F(end)+" minutes.":"Here $s="+fullR+"$, so $a="+aMax+"-"+fullR+"^2="+fullA+"$.";
+      const shortStep=shortA===null?"The longest possible time for which the level decreases is "+F(short)+" minutes.":"Here $s="+shortR+"$, so $a="+aMax+"-"+shortR+"^2="+shortA+"$.";
+      const conclusion=obs===null?(fullA===null?"Both intervals are too short.":"The full interval fits the report; the short interval is too short."):
+        "At the time of the separate measurement, the rates of change for the values of $a$ in parts (c) and (d) are "+F(longRate*16,16)+" and "+F(shortRate*16,16)+" centimetres per minute respectively. "+
+        (selected==="both"?"Both rates have the correct sign, so either interval is possible.":"Only the value of $a$ for the "+selected+" interval gives a rate with the correct sign.");
       return {params:{mode,c,d,H,D,obs,rising},stem:model+observation,parts:[
         P("Find the derivative $L_a'(t)$.",2,choice(r,[
           O("correct","$t^2-"+(2*c)+"t+a$","Differentiate term by term."),
           O("unreduced","$t^2-"+c+"t+a$","Differentiating a squared term brings down a factor of two."),
           O("constant","$t^2-"+(2*c)+"t+at$","The derivative of the last term is constant in time.")],"correct"),"Differentiate term by term and complete the square: "+eq+"."),
-        P("Let $s=\\sqrt{"+aMax+"-a}$, with $s>0$. Where are the zero-gradient times and where does the level decrease?",3,
-          choice(r,pairOptions,"roots"),reason,"If $s=0$, a zero gradient at one instant gives no decreasing interval."),
+        P("Let $s=\\sqrt{"+aMax+"-a}$, with $s>0$. At which times is $L_a'(t)=0$, and when is the level decreasing?",3,
+          choice(r,pairOptions,"roots"),reason,"If $s=0$, the derivative is zero at one time only and the level never decreases."),
         candidate("full",fullA,fullRule,fullStep,2),
         candidate("short",shortA,shortRule,shortStep,3),
-        P(obs===null?"Which window is consistent with the report?":"Which window is consistent with both the report and the later observation?",3,
+        P(obs===null?"Which interval could have been used in the report?":"Which interval is consistent with both the report and the separate measurement?",3,
           choice(r,comparison,selected),conclusion)
       ]};
     }
@@ -1204,7 +1205,7 @@ QB_PRACTICE_PARTS.push([162, function () { // practice-wave4-calc02.js
     alt: "Example setup. P lies on the curve. The tangent at P meets the dashed vertical line, x equals b, at M. The y-coordinate of M is h.",
     shapes: [
       ...Array.from({length:24},(_,i)=>({type:"line",from:[i/8,(i/8)**2],to:[(i+1)/8,((i+1)/8)**2]})),
-      {type:"line",from:[0.5,-3],to:[0.5,6.5],dashed:true,label:"Marker line"},
+      {type:"line",from:[0.5,-3],to:[0.5,6.5],dashed:true,label:"x = b"},
       {type:"line",from:[0.5,-2],to:[3,8],label:"Tangent"},
       {type:"point",at:[2,4],label:"P",dir:[-1,1]},
       {type:"point",at:[0.5,-2],label:"M",dir:[1,-1]},
@@ -1242,32 +1243,32 @@ QB_PRACTICE_PARTS.push([162, function () { // practice-wave4-calc02.js
       const reverse = sum(a * b, "u") + (b === 0 ? "" : "+") + c(k) + T`u^{2}`;
       const wrong = sum(a * b, "u^{2}") + "-" + c(k) + "u";
       const classify = outside
-        ? T`The value of $h$ changes in one direction on the stated interval, from ${F(0)} to ${F(end)}. There is one tangent for $h\in[\,${v(low)},\,${v(peak)}\,]$ and none elsewhere.`
-        : T`The height rises to ${F(peak)} at $u=${v(b)}$ and then falls. Two distinct contacts occur exactly for $${v(highEnd)}\le h<${v(peak)}$; the right-hand inequality is strict because at the peak the contacts coincide.`;
-      const one = low === highEnd ? T`When $h=${v(peak)}$ exactly one contact is possible. Outside $[${v(low)},\,${v(peak)}]$ there is no contact.`
+        ? T`As $u$ increases, $h$ only increases or only decreases, from ${F(0)} to ${F(end)}. There is one tangent for $h\in[\,${v(low)},\,${v(peak)}\,]$ and none elsewhere.`
+        : T`The value of $h$ increases to ${F(peak)} at $u=${v(b)}$ and then decreases. There are two different positions of $P$ only for $${v(highEnd)}\le h<${v(peak)}$. At the maximum there is only one.`;
+      const one = low === highEnd ? T`When $h=${v(peak)}$ there is exactly one position of $P$. Outside $[${v(low)},\,${v(peak)}]$ there is none.`
         : T`There is one tangent for $${v(low)}\le h<${v(highEnd)}$ or $h=${v(peak)}$, and none outside $[${v(low)},\,${v(peak)}]$.`;
       return {
         params:{L,b,a,position,end,low,highEnd,peak,points,tested,window,window2,decision},
         graph:example,
-        stem:T`A cross-section has equation $y=${c(k)}x^{2}$. Choose a point $P$ on the curve with $x$-coordinate $u$, where $0\le u\le${v(L)}$. Draw the tangent at $P$ and extend it to meet the vertical line $x=${v(b)}$ at $M$. Let $h$ be the $y$-coordinate of $M$; it can be negative. The sketch uses one example to show how the points are related.`,
+        stem:T`A curve has equation $y=${c(k)}x^{2}$. The point $P$ on the curve has $x$-coordinate $u$, where $0\le u\le${v(L)}$. The tangent to the curve at $P$ meets the vertical line $x=${v(b)}$ at the point $M$. Let $h$ be the $y$-coordinate of $M$. The diagram shows an example of the points $P$ and $M$ for a different curve. It is not drawn for the values in this question.`,
         parts:[
-          P("Write the derivative as $Ax$. Find $A$.",1,ans.int(a),T`Differentiation gives $\dfrac{\mathrm{d}y}{\mathrm{d}x}=${v(a)}x$.`),
-          P("Write the equation of the tangent at $P$. Which expression gives the $y$-coordinate $h$ at $M$?",3,choice(rng,[
-            O("height",T`$h=${expression}$`,"Use the curve value and the derivative at the contact."),
-            O("reverse",T`$h=${reverse}$`,"The tangent is shifted to pass through the curve point, not through the vertical axis."),
-            O("wrong",T`$h=${wrong}$`,"The gradient is linear in the contact coordinate, not quadratic.")
+          P(T`The derivative is $\dfrac{\mathrm{d}y}{\mathrm{d}x}=Ax$. Find the value of $A$.`,1,ans.int(a),T`Differentiation gives $\dfrac{\mathrm{d}y}{\mathrm{d}x}=${v(a)}x$.`),
+          P("By finding the equation of the tangent at $P$, decide which expression gives $h$ in terms of $u$.",3,choice(rng,[
+            O("height",T`$h=${expression}$`,"Use the $y$-coordinate and the gradient at $P$."),
+            O("reverse",T`$h=${reverse}$`,"The tangent passes through $P$. Check the sign of the last term."),
+            O("wrong",T`$h=${wrong}$`,"The gradient at $P$ is a multiple of $u$, not of $u^2$.")
           ],"height"),T`Differentiation gives $\dfrac{\mathrm{d}y}{\mathrm{d}x}=${v(a)}x$, so at $x=u$ the tangent is $y=${v(a)}u(x-u)+${c(k)}u^{2}$.`,
           T`Substituting $x=${v(b)}$ and simplifying gives $h=${expression}$.`),
-          P(T`Sketch $h$ against $u$ on the stated interval. How many different values of $u$ give $h=${v(tested)}$?`,5,ans.int(count(tested)),
-            T`Write the height as $h=${v(h(b))}-${c(k)}(u${b > 0 ? '-' + v(b) : b < 0 ? '+' + v(-b) : ''})^{2}$. Only contact coordinates on $0\le u\le${v(L)}$ count.`,
-            classify,...(outside?[]:[one]),T`At the stated height there are ${F(count(tested))} distinct tangents.`),
-          P(T`The value of $h$ lies in the closed interval $[${v(window2[0],2)},\,${v(window2[1],2)}]$. For every, some but not all, or none of the values of $h$ in this interval, are there exactly two possible positions for $P$?`,4,choice(rng,[
-            O("all","Every value.","Every height in the interval would need to admit two distinct contacts."),
-            O("some","Some values, but not all.","Some, but not all, heights in the interval would need to admit two distinct contacts."),
-            O("none","No values.","No allowed height in the interval would admit two distinct contacts.")
-          ],decision),classify,decision === "all" ? "The whole measured interval is in the two-contact range."
-            : decision === "some" ? "The measured interval overlaps the two-contact range but also includes a height outside it."
-            : "No height in the measured interval gives two distinct contacts.")
+          P(T`Sketch the graph of $h$ against $u$ for $0\le u\le${v(L)}$. Hence find the number of different values of $u$ for which $h=${v(tested)}$.`,5,ans.int(count(tested)),
+            T`Write $h$ as $h=${v(h(b))}-${c(k)}(u${b > 0 ? '-' + v(b) : b < 0 ? '+' + v(-b) : ''})^{2}$. Only values with $0\le u\le${v(L)}$ are counted.`,
+            classify,...(outside?[]:[one]),T`The number of values of $u$ for this value of $h$ is ${F(count(tested))}.`),
+          P(T`Consider the values of $h$ with $${v(window2[0],2)}\le h\le${v(window2[1],2)}$. For which of these values are there exactly two possible positions of $P$?`,4,choice(rng,[
+            O("all","All of these values","This is correct only if every value in the interval gives two positions of $P$."),
+            O("some","Some of these values, but not all","This is correct only if some values in the interval give two positions of $P$ and others do not."),
+            O("none","None of these values","This is correct only if no value in the interval gives two positions of $P$.")
+          ],decision),classify,decision === "all" ? "The whole interval is in the range where there are two positions of $P$."
+            : decision === "some" ? "Part of the interval is in the range where there are two positions of $P$ and part of it is not."
+            : "No value in the interval gives two positions of $P$.")
         ]
       };
     }
@@ -1291,7 +1292,7 @@ QB_PRACTICE_PARTS.push([163, function () { // practice-wave4-calc03.js
     type:"t5-cw4-stationary-boundary-vs-global-max",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["5.6"],skills:["AI-SL5.6.solve-gradient-zero","AI-SL5.6.classify-from-derivative","AI-SL5.6.turning-point"],
     unknown:"separate-stationary-boundary-from-global-maximum-switch",representation:"equation",format:"value",
-    levels:[5],calculator:true,title:"When a stationary point leaves before or after the maximum switches",
+    levels:[5],calculator:true,title:"Stationary points and the greatest value on a closed interval",
     build({rng}){
       const order=rng.pick(["boundary-first","switch-first"]),mirrored=rng.pick([true,false]);
       const style=rng.pick(["two-far","three-centre"]);
@@ -1304,51 +1305,51 @@ QB_PRACTICE_PARTS.push([163, function () { // practice-wave4-calc03.js
       const two=style==="two-far",can=two?order==="boundary-first":order==="switch-first";
       const none="No values of $k$.";
       const rangeOpts=two?[
-        O("half",set("[",lower2,upper2,")"),"A short-side endpoint stationary point is not interior; a tie at the maximum is not unique."),
-        O("open",set("(",lower2,upper2,")"),"Check the stationary point lying exactly at the shorter endpoint."),
-        O("closed",set("[",lower2,upper2,"]"),"At one threshold the maximum is tied."),
+        O("half",set("[",lower2,upper2,")"),"A stationary point at an endpoint is not interior. The greatest value must occur at only one point."),
+        O("open",set("(",lower2,upper2,")"),"Check the case where a stationary point is exactly at "+xIs(near)+"."),
+        O("closed",set("[",lower2,upper2,"]"),"At one end of this interval, the greatest value occurs at two points."),
         O("none",none,"Check whether the two required inequalities can both hold.")
       ]:[
-        O("open",set("(",lower2,upper2,")"),"Neither equality meets both requirements."),
-        O("half",set("[",lower2,upper2,")"),"A maximum tie cannot count as a unique maximum."),
-        O("upper",set("(",lower2,upper2,"]"),"A stationary point at the shorter endpoint does not count as interior."),
+        O("open",set("(",lower2,upper2,")"),"At each end of this interval, one of the conditions is not satisfied."),
+        O("half",set("[",lower2,upper2,")"),"At the lower end of this interval, the greatest value occurs at two points."),
+        O("upper",set("(",lower2,upper2,"]"),"A stationary point at "+xIs(near)+" is not an interior stationary point."),
         O("none",none,"Check whether the two required inequalities can both hold.")
       ];
       return {params:{order,mirrored,style,a,b,boundary,switch2,low,high,far,near,left,right,lower2,upper2,can},
         stem:"Let $f(x)=x^4-2kx^2$ on the closed interval $"+left+"\\le x\\le "+right+"$, where $"+low+"\\le k\\le "+high+"$. An interior stationary point must lie strictly between the endpoints.",
         parts:[
-          P("On the unrestricted graph of $f$, identify and classify all the stationary points by their $x$-coordinates.",2,
+          P("Consider the graph of $f$ for all real values of $x$. Which statement describes all its stationary points?",2,
             choice(rng,[
               O("right","Local maximum"+loc+"; local minima at $x=\\pm\\sqrt{k}$.","The sign of the first derivative changes downwards at zero and upwards at the two outer roots."),
               O("reverse","Local minimum"+loc+"; local maxima at $x=\\pm\\sqrt{k}$.","Compare the sign of the first derivative just to either side of zero."),
               O("outer","Local maximum"+loc+"; local minima at $x=\\pm k$.","Solve $x^2=k$ carefully.")
             ],"right"),
             "The derivative is $f'(x)=4x(x^2-k)$. Its signs from left to right across the three roots are negative, positive, negative, positive."),
-          P("As $k$ increases, one stationary point reaches "+xIs(near)+". Find that exact value of $k$. On paper, state the number of interior stationary points below, at and above it.",2,
-            ans.int(boundary),"The stationary point on the shorter side reaches the endpoint when $\\sqrt{k}="+a+"$, so "+kIs(boundary)+". Below this value there are three interior stationary points; at or above it there are two. The stationary point on the longer side remains interior because $k<"+fmt.num(b*b)+"$."),
-          P("Why can "+xIs(near)+" never achieve the greatest value on the interval?",2,
+          P("As $k$ increases, one stationary point reaches the endpoint "+xIs(near)+". Find the exact value of $k$ when this happens. On paper, state the number of interior stationary points when $k$ is less than, equal to and greater than this value.",2,
+            ans.int(boundary),"The stationary point reaches "+xIs(near)+" when $\\sqrt{k}="+a+"$, so "+kIs(boundary)+". Below this value there are three interior stationary points; at or above it there are two. The stationary point on the other side of $x=0$ remains interior because $k<"+fmt.num(b*b)+"$."),
+          P("Why does the greatest value of $f$ on the interval never occur at "+xIs(near)+"?",2,
             choice(rng,[
-              O("reason","If the far endpoint is nonnegative it beats the near endpoint. Otherwise the value at zero beats the near endpoint.","Compare endpoint values first, then compare with zero."),
-              O("symmetry","The near and far endpoints always have the same height because the curve is even.","The endpoints have unequal absolute values, so evenness alone does not equate their heights."),
-              O("derivative","A closed-interval maximum cannot occur at a point with nonzero derivative.","On a closed interval an endpoint may be the greatest point even with nonzero derivative.")
+              O("reason","If $f("+far+")\\ge0$, then $f("+far+")>f("+near+")$. If $f("+far+")<0$, then $f(0)>f("+near+")$.","Compare endpoint values first, then compare with zero."),
+              O("symmetry","The function is even, so its values at the two endpoints are always equal.","The endpoints have different absolute values, so an even function can have different values there."),
+              O("derivative","The greatest value on a closed interval cannot occur at a point where the derivative is not zero.","The greatest value can occur at an endpoint, even if the derivative is not zero there.")
             ],"reason"),
-            "Put $a="+a+"$ and $b="+b+"$, the absolute values of the near and far endpoints. The difference far minus near is $(b^2-a^2)(b^2+a^2-2k)$.",
-            "If the far value is nonnegative, then $2k\\le b^2$, making this difference positive. If the far value is negative, then $2k>b^2>a^2$, so the near value $a^2(a^2-2k)$ is negative and $f(0)=0$ beats it."),
-          P("Find the exact value of $k$ at which the far endpoint, "+xIs(far)+", and the central stationary point have equal values.",2,
-            ans.frac(switch2,2),"The far-end value is $b^2(b^2-2k)$ with $b="+b+"$. Equate it to $f(0)=0$ to obtain "+kIs(switch2,2)+". For smaller $k$ the far endpoint wins; for larger $k$ the central point wins."),
-          P("At this value of $k$, which points achieve the greatest value?",1,
+            "Let $a="+a+"$ and $b="+b+"$, the absolute values of the two endpoints. Then $f("+far+")-f("+near+")=(b^2-a^2)(b^2+a^2-2k)$.",
+            "If $f("+far+")\\ge0$, then $2k\\le b^2$, so this difference is positive. If $f("+far+")<0$, then $2k>b^2>a^2$, so $f("+near+")=a^2(a^2-2k)$ is negative and is less than $f(0)=0$."),
+          P("Find the exact value of $k$ for which $f("+far+")=f(0)$.",2,
+            ans.frac(switch2,2),"$f("+far+")=b^2(b^2-2k)$ with $b="+b+"$. Set this equal to $f(0)=0$ to obtain "+kIs(switch2,2)+". For smaller $k$, $f("+far+")>f(0)$. For larger $k$, $f("+far+")<f(0)$."),
+          P("For this value of $k$, at which value or values of $x$ does $f$ have its greatest value on the interval?",1,
             choice(rng,[
-              O("both","Both "+xIs(far)+" and $x=0$.","They tie at zero, and no other point achieves that value on the domain."),
-              O("far","Only "+xIs(far)+".","The centre also has value zero."),
-              O("center","Only $x=0$.","The far endpoint also reaches zero at the switch.")
+              O("both","Both "+xIs(far)+" and $x=0$.","The value is zero at both points, and it is negative at all other points in the interval."),
+              O("far","Only "+xIs(far)+".","$f(0)$ is also equal to zero."),
+              O("center","Only $x=0$.","The value at "+xIs(far)+" is also equal to zero for this value of $k$.")
             ],"both"),
-            "Both points have value zero. Since $f(x)=x^2(x^2-b^2)$ at the switch, all other permitted $x$ give negative values; the other root with absolute value $b$ is outside the domain."),
+            "The value is zero at both points. For this value of $k$, $f(x)=x^2(x^2-b^2)$, so all other values of $x$ in the interval give negative values; the other root with absolute value $b$ is outside the interval."),
           P(two?
-            "Find all values of $k$ for which there are exactly two interior stationary points and "+xIs(far)+" is the unique greatest point.":
-            "Find all values of $k$ for which there are exactly three interior stationary points and $x=0$ is the unique greatest point.",3,
+            "Find all values of $k$ for which there are exactly two interior stationary points and the greatest value of $f$ on the interval occurs only at "+xIs(far)+".":
+            "Find all values of $k$ for which there are exactly three interior stationary points and the greatest value of $f$ on the interval occurs only at $x=0$.",3,
             choice(rng,rangeOpts,can?(two?"half":"open"):"none"),
-            two?"Exactly two interior stationary points requires $k\\ge "+boundary+"$. A unique greatest value at the far endpoint requires $k<"+fmt.frac(switch2,2)+"$.":
-              "Exactly three interior stationary points requires $k<"+boundary+"$. A unique greatest value at the central point requires $k>"+fmt.frac(switch2,2)+"$.",
+            two?"Exactly two interior stationary points requires $k\\ge "+boundary+"$. A greatest value only at "+xIs(far)+" requires $k<"+fmt.frac(switch2,2)+"$.":
+              "Exactly three interior stationary points requires $k<"+boundary+"$. A greatest value only at $x=0$ requires $k>"+fmt.frac(switch2,2)+"$.",
             can?"The intersection is "+set(two?"[":"(",lower2,upper2,")")+".":"These conditions do not overlap, so there is no such value of $k$.")
         ]};
     }
@@ -1372,7 +1373,7 @@ QB_PRACTICE_PARTS.push([168, function () { // practice-wave4-func01.js
     type:"t2-cw4-capped-brightness-agreement",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["2.4"],skills:["SL2.4.intersection","SL2.4.interval-from-graph"],
     unknown:"distinguish-display-agreement-from-true-intersection",representation:"equation",format:"value",
-    levels:[5],calculator:true,title:"When a meter hides the difference",
+    levels:[5],calculator:true,title:"Compare two light intensities shown on a meter",
     build({rng}){
       const mode=rng.pick(["overlap","touch","true-only"]),reverse=rng.pick(["longest-window","infer-ceiling"]);
       const d=rng.int(1,3),width=d+rng.int(2,3),x=width+rng.int(1,5),a=rng.pick([1,2,3]);
@@ -1387,53 +1388,53 @@ QB_PRACTICE_PARTS.push([168, function () { // practice-wave4-func01.js
       const full="From "+D(window[0])+" to "+D(window[1])+", inclusive.";
       const otherRadius=Math.max(.5,r/2),wide="From "+D(x-d-otherRadius)+" to "+D(x+d+otherRadius)+", inclusive.";
       const intervalOpts=mode==="overlap"?[
-        O("window",full,"Both actual intensities reach or exceed the ceiling throughout this interval."),
-        O("only",only,"That is the true crossing, but there are other equal displayed readings."),
-        O("wide",wide,"The meter matches at the ceiling only where the two above-ceiling intervals overlap.")
+        O("window",full,"Both intensities are greater than or equal to the maximum reading in this interval."),
+        O("only",only,"The intensities are equal at this time, but the displayed values are also equal at other times."),
+        O("wide",wide,"The displayed values are both at the maximum reading only when both intensities are at least this value.")
       ]:[
-        O("only",only,mode==="touch"?"Both hit the ceiling at their one true crossing.":"Their one true crossing is below the ceiling."),
-        O("wide",wide,"This spans times for which at least one model is below the ceiling, with different actual readings."),
-        O("none","There are no matching times.","The actual readings agree at the true crossing, so the displayed readings must also agree there.")
+        O("only",only,mode==="touch"?"Both intensities equal the maximum reading at their point of intersection.":"The point of intersection is below the maximum reading."),
+        O("wide",wide,"At some of these times, at least one intensity is below the maximum reading and the two intensities are different."),
+        O("none","There are no such times.","The intensities are equal at the point of intersection, so the displayed values are also equal there.")
       ];
       const intervalWorking=mode==="overlap"?[
-        "Plot the two intensities and the horizontal line $y="+fmt.frac(c4,4)+"$. To get equal readings away from the actual crossing, both graphs must be at or above that ceiling.",
-        "On the chosen time interval, the common portion starts at "+D(window[0])+", where the right-hand curve reaches the ceiling, and ends at "+D(window[1])+", where the left-hand curve drops below it. Only at "+F(x)+" are the actual intensities equal."
+        "Plot the two intensities and the horizontal line $y="+fmt.frac(c4,4)+"$. For equal displayed values away from the point of intersection, both graphs must be on or above this line.",
+        "Both graphs are on or above the line from "+D(window[0])+", where the graph of $g$ meets the line, to "+D(window[1])+", where the graph of $f$ meets the line. The actual intensities are equal only at $t="+x+"$."
       ]:[
-        "With ceiling "+F(c4,4)+", the horizontal line "+(mode==="touch"?"goes through":"is above")+" the graphs' true intersection at "+pair(x,star)+".",
-        (mode==="touch"?"The times for which both intensities meet the ceiling have exactly one common point.":"There is no time for which both graphs reach the ceiling.")+" The equal display readings occur only at the genuine crossing, at "+F(x)+"."
+        "The horizontal line $y="+fmt.frac(c4,4)+"$ "+(mode==="touch"?"goes through":"is above")+" the point of intersection of the graphs, "+pair(x,star)+".",
+        (mode==="touch"?"There is only one time at which both intensities reach the maximum reading.":"There is no time at which both intensities reach the maximum reading.")+" The displayed values are equal only at the point of intersection, when $t="+x+"$."
       ];
       const inference=reverse==="infer-ceiling";
       // One list for every case, so neither the prompt nor the options answer part (b).
       const comparison=[
-        O("overlap","The displays also match at times when the actual intensities differ.","Matching readings away from the crossing need both intensities to reach the ceiling."),
-        O("touch","The displays match only when both actual intensities equal the ceiling.","Compare the intensity at the crossing with the ceiling."),
-        O("true-only","The displays match only when both actual intensities are equal and below the ceiling.","Compare the intensity at the crossing with the ceiling."),
-        O("never","The displays do not match when the actual intensities are equal.","Equal intensities always give equal readings.")
+        O("overlap","The displayed values are also equal at some times when the actual intensities are different.","This needs both intensities to be at least the maximum reading at times when they are different."),
+        O("touch","The displayed values are equal only when both actual intensities are equal to the maximum reading.","Compare the intensity at the point of intersection with the maximum reading."),
+        O("true-only","The displayed values are equal only when both actual intensities are equal and below the maximum reading.","Compare the intensity at the point of intersection with the maximum reading."),
+        O("never","The displayed values are different when the actual intensities are equal.","Equal intensities always give equal displayed values.")
       ];
       return {params:{mode,reverse,x,d,width,a,H,star,c4,length4,reverse64,window},
-        stem:"Two settings for a stage light are tested in separate runs. Their actual intensities are $f(t)="+f+"$ and $g(t)="+g+"$ for $"+(x-width)+"\\le t\\le "+(x+width)+"$, where $t$ is the time in seconds. The same meter is used in each test. It displays the actual intensity unless the intensity exceeds a ceiling, in which case it displays the ceiling. For the first trial the ceiling is "+F(c4,4)+".",
+        stem:"Two settings of a stage light are tested. The intensities of the light are $f(t)="+f+"$ and $g(t)="+g+"$ for $"+(x-width)+"\\le t\\le "+(x+width)+"$, where $t$ is the time in seconds. A meter displays the intensity, but it cannot display a value greater than its maximum reading. When the intensity is greater than the maximum reading, the meter displays the maximum reading. At first, the maximum reading is "+F(c4,4)+".",
         parts:[
-          P("Use technology to find the point of intersection of the actual intensity graphs.",2,
+          P("Find the coordinates of the point of intersection of the graphs of $f$ and $g$.",2,
             choice(rng,[O("true",pair(x,star),"This point is on both actual graphs."),
                O("fpeak",pair(x-d,H),"This is the maximum of the first graph, not their intersection."),
                O("gpeak",pair(x+d,H),"This is the maximum of the second graph, not their intersection."),
-               O("ceiling",pair(x,fmt.frac(c4===4*star?c4+4:c4,4)),"Check the original equations at that time, without applying the meter ceiling.")],"true"),
-            "Graph $f$ and $g$ on the given domain and use the intersection tool. The actual intensities agree at "+pair(x,star)+"."),
-          P("Find the full set of times for which the displayed values are equal in the first trial. Give any non-integer endpoints to three decimal places.",4,
+               O("ceiling",pair(x,fmt.frac(c4===4*star?c4+4:c4,4)),"Use the equations of $f$ and $g$, not the values displayed by the meter.")],"true"),
+            "Graph $f$ and $g$ on the given domain and use the intersection tool. The graphs intersect at "+pair(x,star)+"."),
+          P("Find all the values of $t$ for which the displayed values for the two settings are equal. Give any non-integer endpoints to three decimal places.",4,
             choice(rng,intervalOpts,mode==="overlap"?"window":"only"),...intervalWorking),
           P(inference?
-            "In a new trial, the equal-display interval runs from "+F(low8,8)+" to "+F(high8,8)+", inclusive. Find the new ceiling. Give an exact value.":
-            "Find the largest ceiling for which the equal-display interval lasts at least "+F(length4,4)+" seconds. Give an exact value.",4,
+            "The maximum reading of the meter is now changed. The displayed values are equal from $t="+fmt.frac(low8,8)+"$ to $t="+fmt.frac(high8,8)+"$, inclusive, and at no other times. Find the new maximum reading. Give an exact answer.":
+            "The maximum reading of the meter can be changed. Find the greatest maximum reading for which the displayed values are equal for at least "+F(length4,4)+" seconds. Give an exact answer.",4,
             ans.frac(reverse64,64,{display:FExact(reverse64/64)}),
-            inference?"At the left endpoint "+F(low8,8)+", the rising graph $g$ is just reaching the ceiling. Its distance in time from its peak is "+F(8*d+half8,8)+".":
+            inference?"At the left endpoint "+F(low8,8)+", the graph of $g$ is increasing and reaches the maximum reading. This is "+F(8*d+half8,8)+" seconds before the maximum point of $g$.":
             "The graphs are mirror images about $t="+x+"$. An interval of length "+F(length4,4)+" has endpoints "+F(low8,8)+" and "+F(high8,8)+".",
             "At the left endpoint the lower intensity is $g$. Substitution gives $g\\left("+fmt.frac(low8,8)+"\\right)="+fmt.num(reverse64/64)+"$."+
-            (inference?" This is the ceiling.":" Any higher ceiling shrinks the overlap, so this is the largest possible value.")),
-          P("Which statement about the first trial is correct?",2,
+            (inference?" This is the new maximum reading.":" A higher maximum reading gives a shorter interval, so this is the greatest possible value.")),
+          P("Which statement is correct when the maximum reading is "+F(c4,4)+"?",2,
             choice(rng,comparison,mode),
-            mode==="overlap"?"All matching times except "+F(x)+" hide a difference in the two true intensities.":
-            mode==="touch"?"At "+F(x)+", both actual intensities equal the ceiling "+F(star)+". If the ceiling were lowered, a whole interval of apparent agreement would appear.":
-            "At "+F(x)+", the actual intensities agree at "+F(star)+", which the meter displays unchanged. Raising the ceiling leaves this true crossing visible.")
+            mode==="overlap"?"At all the times found in part (b) except $t="+x+"$, the two actual intensities are different.":
+            mode==="touch"?"At $t="+x+"$, both actual intensities are equal to the maximum reading, "+F(star)+".":
+            "At $t="+x+"$, both actual intensities are "+F(star)+", which is below the maximum reading.")
         ]};
     }
   });
@@ -1472,9 +1473,9 @@ QB_PRACTICE_PARTS.push([171, function () { // practice-wave4-geo02.js
   }
   const limits=([lo,hi])=>F(lo/10)+" to "+F(hi/10);
   const decisions=(same,opposite)=>[
-    O("same","Same side; the area is "+F(same)+" square metres.","The measured length must include the same-side value and rule out the opposite-side value."),
-    O("opposite","Opposite sides; the area is "+F(opposite)+" square metres.","The measured length must include the opposite-side value and rule out the same-side value."),
-    O("both","Both layouts fit; the area is not determined.","This is possible when the interval includes both candidate lengths.")
+    O("same","Same side; the area is "+F(same)+" square metres.","The interval must include the same-side length and not the opposite-side length."),
+    O("opposite","Opposite sides; the area is "+F(opposite)+" square metres.","The interval must include the opposite-side length and not the same-side length."),
+    O("both","Both cases are possible, so the area cannot be determined.","This is true only when the interval includes both possible lengths.")
   ];
   const diagram=(L,u,v,H,h,mirror)=>({
     alt:"Separate sketches of triangle ABC and triangle ADC, each drawn with AC as base. Their positions do not show how the triangles fit together.",
@@ -1485,7 +1486,7 @@ QB_PRACTICE_PARTS.push([171, function () { // practice-wave4-geo02.js
     ]
   });
   const interpretation=(b,ms,s,o,small,big)=>
-    "The closed interval is "+limits(b)+" metres. The same-side distance is about "+SF(small)+
+    "The interval is from "+limits(b)+" metres. The same-side distance is about "+SF(small)+
     " metres and the opposite-side distance is about "+SF(big)+" metres. "+
     (ms==="both"?"Both lengths fit, so both areas remain possible.":ms==="same"?
       "Only the shorter length fits, giving "+F(s)+" square metres.":"Only the longer length fits, giving "+F(o)+" square metres.");
@@ -1493,7 +1494,7 @@ QB_PRACTICE_PARTS.push([171, function () { // practice-wave4-geo02.js
     type:"t3-cw4-sss-ambiguous-footprint",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["3.2"],skills:["SL3.2.cosine-rule-angle","SL3.2.right-side","SL3.2.area-sine"],
     unknown:"use-an-unmeasured-diagonal-to-choose-a-footprint",representation:"diagram",format:"value",
-    levels:[5],calculator:true,title:"One fixed diagonal, two possible footprints",
+    levels:[5],calculator:true,title:"One diagonal, two possible quadrilaterals",
     build({rng}){
       const shape=buildShape(rng),{L,u,v,H,h,shortSq,longSq}=shape;
       const squares=[u*u+H*H,(L-u)**2+H*H,v*v+h*h,(L-v)**2+h*h];
@@ -1503,41 +1504,41 @@ QB_PRACTICE_PARTS.push([171, function () { // practice-wave4-geo02.js
       const secondBand=rescan?reportBand(rng,rescan,short,long):null,mirror=rng.pick([true,false]);
       const origin=(L-u===v&&L-v===u)?two(u-1,v):two(L-u,L-v);
       return {params:{...shape,squares,same,opposite,mode,finish,band,rescan,secondBand,mirror},
-        stem:"A floor display has four corners. To trace its outline, start at A and go to B, C, D, then back to A. The table gives the four side lengths and the distance $AC$. B and D could be on the same side of line $AC$ or on opposite sides. The sketches show triangles ABC and ADC separately, before they are lined up along $AC$.",
+        stem:"A floor display has the shape of a quadrilateral ABCD. The table gives the lengths of the four sides and the distance $AC$. The points B and D could be on the same side of the line $AC$ or on opposite sides. The diagram shows the triangles ABC and ADC separately. It does not show how they fit together.",
         graph:diagram(L,u,v,H,h,mirror),
         table:{head:["Segment","Length (m)"],rows:[["$AC$",F(L)],...["AB","BC","AD","DC"].map((name,i)=>["$"+name+"$",S(squares[i])])]},
         parts:[
-          P("Draw a line from B that meets $AC$ at $90^\\circ$. Do the same from D. For each meeting point, find its distance from A along $AC$, in metres?",2,
-            choice(rng,[O("exact",two(u,v),"These are the projections measured from A."),
-              O("swapped",two(v,u),"The two projections have been swapped."),O("origin",origin,"Measure each projection from A, using the side lengths of its own triangle.")],"exact"),
-            "By the cosine rule, $AB\\cos\\angle \\mathrm{BAC}=\\dfrac{AB^2+AC^2-BC^2}{2AC}="+u+"$. This is the projection for B.",
+          P("Perpendiculars are drawn from B and from D to the line $AC$. Find the distance from A to the point where each perpendicular meets $AC$, in metres.",2,
+            choice(rng,[O("exact",two(u,v),"These are the distances measured from A."),
+              O("swapped",two(v,u),"The two distances have been swapped."),O("origin",origin,"Measure each distance from A, using the side lengths of its own triangle.")],"exact"),
+            "By the cosine rule, $AB\\cos\\angle \\mathrm{BAC}=\\dfrac{AB^2+AC^2-BC^2}{2AC}="+u+"$. This is the distance for B.",
             "Similarly $AD\\cos\\angle \\mathrm{DAC}=\\dfrac{AD^2+AC^2-DC^2}{2AC}="+v+"$ for D."),
           P("Find the perpendicular distances from B and D to line $AC$, in metres.",2,
-            choice(rng,[O("exact",two(H,h),"Use each sloping length as the hypotenuse."),
-              O("swapped",two(h,H),"The two heights have been swapped."),O("tall",two(H+1,h+1),"Use the projections and the original side lengths in the right triangles.")],"exact"),
-            "By Pythagoras the heights are "+S(squares[0]-u*u)+" for B and "+S(squares[2]-v*v)+" for D."),
-          P("Sketch both layouts: B and D on the same side of $AC$, then on opposite sides. Find the area inside the outline in each layout, in square metres.",3,
+            choice(rng,[O("exact",two(H,h),"In each right-angled triangle, the side of the quadrilateral is the hypotenuse."),
+              O("swapped",two(h,H),"The two perpendicular distances have been swapped."),O("tall",two(H+1,h+1),"Use the distances from part (a) and the side lengths in the right-angled triangles.")],"exact"),
+            "By Pythagoras, the perpendicular distances are "+S(squares[0]-u*u)+" for B and "+S(squares[2]-v*v)+" for D."),
+          P("Sketch the quadrilateral ABCD with B and D on the same side of $AC$, and then with B and D on opposite sides. Find the area of ABCD in each case, in square metres.",3,
             choice(rng,[O("exact",areas(same,opposite),"Subtract the smaller triangle if both vertices are on the same side, and add if they are on opposite sides."),
-              O("swapped",areas(opposite,same),"Check which configuration leaves room for both triangle interiors."),
-              O("triangles",areas(L*H/2,L*h/2),"Those are individual triangle areas, not the footprint areas.")],"exact"),
+              O("swapped",areas(opposite,same),"Check in which case the two triangles do not overlap."),
+              O("triangles",areas(L*H/2,L*h/2),"These are the areas of the two triangles, not of the quadrilateral.")],"exact"),
             "Each triangle's area is half its base times its perpendicular height, or $\\dfrac{1}{2}ab\\sin C$. Their areas are "+F(L*H/2)+" and "+F(L*h/2)+".",
-            "On the same side, D is strictly inside triangle ABC: at the foot of D, the triangle's outer height is "+
-              "$\\min\\left("+fmt.frac(H*v,u)+","+fmt.frac(H*(L-v),L-u)+"\\right)$, which exceeds "+F(h)+". The smaller triangle is cut out of the larger one. On opposite sides, the two triangle interiors do not overlap."),
+            "When B and D are on the same side, D is inside triangle ABC. At the foot of the perpendicular from D, the height of triangle ABC is "+
+              "$\\min\\left("+fmt.frac(H*v,u)+","+fmt.frac(H*(L-v),L-u)+"\\right)$, which exceeds "+F(h)+". So the area of the smaller triangle is subtracted. When B and D are on opposite sides, the two triangles do not overlap, so the areas are added."),
           P("Find $BD$ in metres when B and D are on the same side of line $AC$. Give your answer to three significant figures.",1,ans.sf(short),
-            "Use the difference of the heights and the difference of the projections. Pythagoras gives $BD="+fmt.surd(shortSq)+"$ metres."),
+            "Use the difference between the perpendicular distances and the difference between the distances along $AC$. Pythagoras gives $BD="+fmt.surd(shortSq)+"$ metres."),
           P("Find $BD$ in metres when B and D are on opposite sides of line $AC$. Give your answer to three significant figures.",1,ans.sf(long),
-            "The perpendicular separation is the sum of the heights now. Pythagoras gives $BD="+fmt.surd(longSq)+"$ metres."),
-          P("A new measurement gives a range for $BD$: "+limits(band)+" metres, including the endpoints. Which layout or layouts fit this range? Can you determine the area?",2,
+            "Now use the sum of the perpendicular distances. Pythagoras gives $BD="+fmt.surd(longSq)+"$ metres."),
+          P("A measurement shows that the length of $BD$ is from "+limits(band)+" metres, including the endpoints. Which case or cases are possible, and can the area be determined?",2,
             choice(rng,decisions(same,opposite),mode),interpretation(band,mode,same,opposite,short,long)),
           finish==="tolerance"?
-            P("Let $d_S$ and $d_O$ be the exact same-side and opposite-side lengths of $BD$. A report can be at most $e$ metres from the true length, including equality. Which condition on the nonnegative tolerance $e$ guarantees that every feasible report identifies the layout?",2,
+            P("The exact length of $BD$ is $d_S$ metres when B and D are on the same side of $AC$, and $d_O$ metres when they are on opposite sides. A measurement of $BD$ differs from the exact length by at most $e$ metres, where $e\\ge0$. Which condition guarantees that every possible measurement shows which case is correct?",2,
               choice(rng,[
-                O("strict","$2e<d_O-d_S$","The two closed bands must be disjoint."),
-                O("weak","$2e\\le d_O-d_S$","At equality the midpoint is consistent with both lengths."),
-                O("single","$e<d_O-d_S$","Each possible true length has a whole error band, so both radii matter.")
+                O("strict","$2e<d_O-d_S$","The two intervals of possible measurements must not meet."),
+                O("weak","$2e\\le d_O-d_S$","If the two sides are equal, a measurement halfway between the lengths fits both cases."),
+                O("single","$e<d_O-d_S$","There can be an error of $e$ for each of the two lengths, so $2e$ is needed.")
               ],"strict"),
-              "Reporting ranges are closed intervals of radius $e$ around the two lengths. They do not meet exactly when $d_S+e<d_O-e$, so $2e<d_O-d_S$. At equality the common midpoint identifies neither layout uniquely."):
-            P((rescan==="both"?"A coarser measurement on its own":"A more precise measurement on its own")+" gives a range for $BD$: "+limits(secondBand)+" metres, including the endpoints. Using only this range, which layout or layouts fit? Can you determine the area?",2,
+              "The possible measurements are from $d_S-e$ to $d_S+e$ and from $d_O-e$ to $d_O+e$. These intervals do not meet when $d_S+e<d_O-e$, so $2e<d_O-d_S$. If $2e=d_O-d_S$, the measurement halfway between the lengths fits both cases."):
+            P((rescan==="both"?"A second, less precise measurement":"A second, more precise measurement")+" shows that the length of $BD$ is from "+limits(secondBand)+" metres, including the endpoints. Using only this measurement, which case or cases are possible, and can the area be determined?",2,
               choice(rng,decisions(same,opposite),rescan),interpretation(secondBand,rescan,same,opposite,short,long))
         ]};
     }
@@ -1558,7 +1559,7 @@ QB_PRACTICE_PARTS.push([183, function () { // practice-wave5-alg04.js
   const skills=["AI-SL1.7.find-payment","AI-SL1.7.outstanding-balance","AI-SL1.7.compare-interpret"];
   register({type:"t1-cw5-early-payoff-fee",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["1.7"],skills,unknown:"find-strict-early-settlement-fee-cap",representation:"words",format:"value",
-    levels:[5],calculator:true,title:"What early repayment fee is still worth paying?",
+    levels:[5],calculator:true,title:"Compare the costs of repaying a loan early",
     build({rng}){
       const mode=rng.pick(["later-binds","maturity-binds","exact-tie"]),q=rng.pick(mode==="exact-tie"?[60,75,80,100,120]:[100,120,150,200]);
       const r=1/q, term=mode==="exact-tie"?3:rng.pick([18,24,30]),
@@ -1574,21 +1575,21 @@ QB_PRACTICE_PARTS.push([183, function () { // practice-wave5-alg04.js
       const delayed=delayBase+laterFee, threshold=Math.min(delayed,finish)-B(now);
       const maxFee=mode==="exact-tie"?threshold-1:Math.ceil(threshold-1e-8)-1;
       const binding=mode==="exact-tie"?"both":mode==="later-binds"?"delay":"finish";
-      const comparisons="From today, delayed settlement costs €"+euro(delayed)+" and keeping the loan costs €"+euro(finish)+". Compare their unrounded totals.";
-      return {params:{q,term,now,later,principal,laterFee,mode},stem:"A group borrows €"+euro(principal)+" at "+F(1200/q)+" percent nominal interest per year, compounded monthly. It repays the loan with "+F(term)+" equal end-of-month payments, leaving no balance. Today, payment "+F(now)+" has just been made. The group can repay the remaining balance today plus a fee, make regular payments through payment "+F(later)+" and clear the remaining balance just after that payment for an extra fee of €"+euro(laterFee)+", or keep the loan to the end. Compare only euros paid from today onwards, without discounting. Use unrounded values in calculations and give currency answers to the nearest cent.",
+      const comparisons="From today, option B costs €"+euro(delayed)+" and option C costs €"+euro(finish)+". Compare the unrounded values.";
+      return {params:{q,term,now,later,principal,laterFee,mode},stem:"A group borrows €"+euro(principal)+" at "+F(1200/q).slice(0,-1)+"\\%$ nominal annual interest, compounded monthly. The loan is repaid in "+F(term)+" equal payments, one at the end of each month. Payment "+F(now)+" has just been made. The group now has three options. Option A: pay the remaining balance now, together with a fee. Option B: continue the monthly payments up to and including payment "+F(later)+", then immediately pay the remaining balance and a fee of €"+euro(laterFee)+". Option C: continue the monthly payments until the loan is repaid. The cost of an option is the total amount paid from now on. Give answers in euros correct to two decimal places.",
         parts:[
-          P("Find the regular monthly payment in euros.",2,answer(pay),
-            "Use the loan solver with present value €"+euro(principal)+", "+F(term)+" payments, monthly payments and compounding, end-of-period timing, and zero future value. Take the positive payment amount, €"+euro(pay)+"."),
-          P("Find the balance in euros immediately after today's payment.",2,answer(B(now)),
+          P("Find the monthly payment, in euros.",2,answer(pay),
+            "Use the finance solver on the calculator with present value €"+euro(principal)+", "+F(term)+" payments in total, "+F(12)+" payments and "+F(12)+" compounding periods per year, payments at the end of each period, and future value zero. The monthly payment is €"+euro(pay)+"."),
+          P("Find the remaining balance, in euros, immediately after payment "+F(now)+".",2,answer(B(now)),
             "The balance is the present value of the remaining "+F(term-now)+" payments. Keep the unrounded payment in the calculation. The balance is €"+euro(B(now))+"."),
-          P("Find the total future cost in euros if the group chooses delayed settlement.",3,answer(delayed),
-            "Add the next "+F(later-now)+" payments, the balance just after payment "+F(later)+" (€"+euro(B(later))+"), and the delayed fee."),
-          P("Which alternative sets the tighter limit on an immediate fee?",2,pick(rng,binding,[
-            O("delay","Delayed settlement"),O("finish","Keeping the loan until the end"),O("both","Neither is tighter; their future costs are exactly equal.")
-          ]),comparisons,"An immediate payment must beat the cheaper of these two alternatives."),
-          P("Find the greatest immediate fee, in euros and in whole cents, for which repaying today is strictly cheaper than both alternatives.",3,answer(maxFee),
-            "Subtract today's balance from the smaller future cost. The fee must be strictly below that difference. Check whole cents without rounding the difference first.",
-            "The last qualifying fee is €"+euro(maxFee)+". The next cent, €"+euro(maxFee+1)+", is not strictly cheaper.")
+          P("Find the cost of option B, in euros.",3,answer(delayed),
+            "Add the next "+F(later-now)+" payments, the balance just after payment "+F(later)+" (€"+euro(B(later))+"), and the fee."),
+          P("Which of options B and C has the lower cost?",2,pick(rng,binding,[
+            O("delay","Option B"),O("finish","Option C"),O("both","Neither, because their costs are exactly equal.")
+          ]),comparisons),
+          P("Find the greatest fee for option A, in euros and cents, for which option A costs less than both of the other options.",3,answer(maxFee),
+            "Subtract the remaining balance now from the lower cost of options B and C. The fee must be less than this difference. Do not round the difference before comparing.",
+            "The greatest fee is €"+euro(maxFee)+". With a fee of €"+euro(maxFee+1)+", option A does not cost less than both of the other options.")
         ]};
     }
   });
@@ -1606,7 +1607,7 @@ QB_PRACTICE_PARTS.push([187, function () { // practice-wave5-func01.js
   const fixtures=[[60,2,6,2,3],[60,2,6,4,3],[120,2,12,8,3],[60,3,10,4,3],[72,2,9,6,8]];
   register({type:"t2-cw5-period-audit",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["2.4","2.5"],skills,unknown:"audit-a-sparse-brightness-record",representation:"words",format:"value",
-    levels:[5],calculator:true,title:"What do two recorded peaks tell you?",
+    levels:[5],calculator:true,title:"Find the possible periods of a repeating light",
     build({rng}){
       const [base,lo,hi,d,e]=rng.pick(fixtures), W=base*rng.int(1,4), low=rng.int(8,17),
         A=rng.pick([10,14,18,22]), C=low+A, high=C+A, minimumAt=W/d, checkAt=W/e;
@@ -1621,25 +1622,25 @@ QB_PRACTICE_PARTS.push([187, function () { // practice-wave5-func01.js
       const comparison="At "+I(checkAt)+" seconds the models predict "+I(readings[0])+" and "+I(readings[1])+" units when rounded, starting with the longer period.";
       let final;
       if(mode==="after-cutoff"){
-        final=P("Assume the light keeps repeating in the same way. A camera starts recording at "+I(cutoff)+" seconds. Find the first time strictly after that when both models predict maximum brightness.",3,ans.int(2*common),
-          "List the multiples of "+I(long)+" and "+I(short)+". Their shared times repeat every "+I(common)+" seconds. The first one strictly after "+I(cutoff)+" is "+I(2*common)+".");
+        final=P("Find the first time after $t="+cutoff+"$, in seconds, at which both models predict maximum brightness.",3,ans.int(2*common),
+          "List the multiples of "+I(long)+" and "+I(short)+". The common multiples occur every "+I(common)+" seconds. The first one strictly after "+I(cutoff)+" is "+I(2*common)+".");
       }else if(mode==="reject"){
-        const os=[O("neither","Neither model matches this reading."),O("both","Both models match this reading."),O("short","Only the shorter period matches."),O("long","Only the longer period matches.")];
-        final=P("The record also gives "+I(measured)+" units at "+I(checkAt)+" seconds, rounded to the nearest whole unit. What does this tell you about the two models?",3,ans.choice(rng,os[0],os.slice(1),4),
-          comparison,"Neither rounded prediction matches the reported value.");
+        const os=[O("neither","Neither model agrees with this measurement."),O("both","Both models agree with this measurement."),O("short","Only the model with the shorter period agrees with it."),O("long","Only the model with the longer period agrees with it.")];
+        final=P("When $t="+checkAt+"$, the brightness is measured as "+I(measured)+" units, correct to the nearest whole unit. What does this show about the two models?",3,ans.choice(rng,os[0],os.slice(1),4),
+          comparison,"Neither prediction is equal to the measured value.");
       }else{
-        final=P("The record also gives "+I(measured)+" units at "+I(checkAt)+" seconds, rounded to the nearest whole unit. Find the period that matches this reading.",3,ans.int(periods[selected]),
-          comparison,"Only the model with period "+I(periods[selected])+" seconds has that rounded brightness.");
+        final=P("When $t="+checkAt+"$, the brightness is measured as "+I(measured)+" units, correct to the nearest whole unit. Find the value of $T$ that agrees with this measurement.",3,ans.int(periods[selected]),
+          comparison,"Only the model with period "+I(periods[selected])+" seconds gives the measured value.");
       }
       return {params:{W,lo,hi,low,high,mode,minimumAt,checkAt,measured,cutoff},
-        stem:"An exhibit light gets brighter and dimmer in a repeating pattern. Its minimum and maximum brightness are "+I(low)+" and "+I(high)+" units. It is at maximum brightness at "+I(0)+" and "+I(W)+" seconds. These two observations may not be consecutive peaks. Between these times it completes at least "+I(lo)+" whole cycles and at most "+I(hi)+". It is at minimum brightness at "+I(minimumAt)+" seconds. For time $t$ in seconds, use $L(t)=C+A\\cos\\left(360^\\circ\\dfrac{t}{T}\\right)$, with period $T$ in seconds. Use degree mode.",
+        stem:"The brightness of a light in an exhibition changes periodically between a minimum of "+I(low)+" units and a maximum of "+I(high)+" units. It is modelled by $L(t)=C+A\\cos\\left(360^\\circ\\dfrac{t}{T}\\right)$, where $t$ is the time in seconds, $T$ is the period in seconds and $A>0$. The brightness is at its maximum when $t=0$ and when $t="+W+"$. Between these times the light completes a whole number of cycles, from "+I(lo)+" to "+I(hi)+" inclusive. The brightness is at its minimum when $t="+minimumAt+"$.",
         parts:[
           P("Find the amplitude $A$.",2,ans.int(A),"The amplitude is half the difference between the maximum and minimum. Their average gives the centre value $C="+C+"$."),
-          P("Find the smaller period consistent with the observations given so far.",3,ans.int(short),
+          P("There are two possible values of $T$. Find the smaller value.",3,ans.int(short),
             "If there are $n$ complete cycles, then $T=\\dfrac{"+W+"}{n}$. Test the whole numbers from "+I(lo)+" to "+I(hi)+" in the model at "+I(minimumAt)+" seconds. Only "+I(n1)+" and "+I(n2)+" cycles give the minimum brightness.",
             "Their periods are "+I(long)+" and "+I(short)+" seconds, so the smaller is "+I(short)+"."),
-          P("What is the smallest possible number of times the light reached maximum brightness strictly between "+I(0)+" and "+I(W)+" seconds?",2,ans.int(n1-1),"With $n$ cycles there are $n-1$ peaks between the recorded ones. The smaller number of cycles is "+I(n1)+"."),
-          P("Find the first time after zero when both possible models predict maximum brightness.",3,ans.int(common),"List the positive multiples of "+I(long)+" and "+I(short)+". The first time on both lists is "+I(common)+" seconds."),
+          P("Find the smallest possible number of times that the brightness is at its maximum for $0<t<"+W+"$.",2,ans.int(n1-1),"With $n$ cycles there are $n-1$ maximum points for $0<t<"+W+"$. The smaller number of cycles is "+I(n1)+"."),
+          P("The two possible values of $T$ give two models. Find the first time after $t=0$, in seconds, at which both models predict maximum brightness.",3,ans.int(common),"List the positive multiples of "+I(long)+" and "+I(short)+". The first time on both lists is "+I(common)+" seconds."),
           final
         ]};
     }
@@ -1668,17 +1669,17 @@ QB_PRACTICE_PARTS.push([188, function () { // practice-wave5-func02.js
       const dayText=F(day);
       let final;
       if(mode==="first-guarantee"){
-        final=P("What is the greatest whole-number limit such that both models first recommend opening on day "+dayText+"?",3,ans.int(lo),
+        final=P("The limit is changed. Find the greatest integer limit for which both models recommend opening the room at the end of day "+dayText+".",3,ans.int(lo),
           "To guarantee opening, use the lower of the two predictions on each day. The lower prediction is "+F(lo)+" on day "+dayText+", and it was strictly smaller before then.");
       }else if(mode==="new-count"){
-        final=P("The actual total at the end of day "+dayText+" is "+F(winner?hi:lo)+". Keep only the model that predicts this total exactly. For the original limit of "+F(trigger)+", what is now the first day that the retained model recommends opening?",3,ans.int(winner?day:day+1),
+        final=P("The actual total at the end of day "+dayText+" is "+F(winner?hi:lo)+". Only the model that predicts this total exactly is now used. For the limit of "+F(trigger)+" reservations, find the first day on which this model recommends opening the room.",3,ans.int(winner?day:day+1),
           "Only the "+(winner?"exponential":"quadratic")+" model matches the new total. It first reaches the original limit on day "+F(winner?day:day+1)+".");
       }else{
-        final=P("How many positive whole-number limits make the models disagree about opening the room at the end of day "+dayText+"?",3,ans.int(hi-lo),
+        final=P("The limit is changed. Find the number of positive integer limits for which exactly one of the models has a predicted total of at least the limit at the end of day "+dayText+".",3,ans.int(hi-lo),
           "The limits run from "+F(lo+1)+" through "+F(hi)+", including both of these integers. There are "+F(hi-lo)+" such limits.");
       }
       return {params:{day,data:[E(0),E(1),E(2)],trigger,mode,winner},
-        stem:"An event team counts reservations at the end of each day. The totals on days "+F(0)+", "+F(1)+" and "+F(2)+" are "+F(E(0))+", "+F(E(1))+" and "+F(E(2))+" respectively. For days "+F(0)+" to "+F(5)+", compare an exponential model $M(t)=Ar^t$ and a quadratic model $Q(t)=at^2+bt+c$, each fitted to these three totals. The team checks only at the end of each day. A model recommends opening a second room if its predicted total is at least the stated limit.",
+        stem:"The organisers of an event count the total number of reservations at the end of each day. The totals at the end of days "+F(0)+", "+F(1)+" and "+F(2)+" are "+F(E(0))+", "+F(E(1))+" and "+F(E(2))+" respectively. An exponential model $M(t)=Ar^t$ and a quadratic model $Q(t)=at^2+bt+c$ both fit these three totals exactly. The models are used for days "+F(0)+" to "+F(5)+", where $t$ is the day number. A model recommends opening a second room at the end of the first day on which its predicted total is at least a given limit.",
         parts:[
           P("Use the exponential model to predict the total at the end of day "+dayText+".",2,ans.int(hi),
             "Take $A="+A+"$ from day zero. The ratio of the first two measured totals is $r=\\dfrac{"+p+"}{"+d+"}$. Evaluate the exponential at the specified day to get "+F(hi)+"."),
@@ -1725,21 +1726,21 @@ QB_PRACTICE_PARTS.push([193, function () { // practice-wave5-geo04.js
         ]};
       // The same request in every case, so its wording does not answer part (d).
       const target=(mode==="reverse"?3:rng.pick([2,3]))*s, bound=right+wb-target;
-      const final=P("Sign B can be moved parallel to the walkway, keeping its height and perpendicular offset the same. Find the greatest along-walkway coordinate of its base for which both signs qualify over a stretch at least "+F(target)+" metres long.",3,ans.int(bound),
-        "At the greatest suitable coordinate the shared stretch ends at "+F(right)+" and begins at "+F(right-target)+". The start of B's qualifying interval is "+F(wb)+" metres before the coordinate of its base. Add that distance to obtain "+F(bound)+". Any move further along makes the overlap too short.");
-      return {params:{a,b,end,da,db,h,angle,mode,target},graph,stem:"A camera can be placed anywhere on a straight walkway. The coordinate $x$ measures metres from the start to the end at "+F(end)+". From $x="+a+"$ on the walkway, go "+F(da)+" metres at right angles to reach the base of sign A. From $x="+b+"$, go "+F(db)+" metres at right angles on the opposite side to reach the base of sign B. Both sign tops are "+theta+" metres vertically above the camera's level. A sign qualifies for the photo if the angle of elevation from the camera to its top, measured above the horizontal, is at least $"+angle+"^\\circ$. A separate shot of each sign may be taken from the same camera position.",
+      const final=P("Sign B is moved parallel to the walkway to the point opposite $x=c$. Its height and its distance from the walkway do not change. Find the greatest value of $c$ for which both signs can be photographed from every point on a section of the walkway at least "+F(target)+" metres long.",3,ans.int(bound),
+        "For the greatest value of $c$, this section goes from $x="+(right-target)+"$ to $x="+right+"$. Sign B can be photographed from $x=c-"+wb+"$ onwards, so $c="+(right-target)+"+"+wb+"="+bound+"$. For any greater value of $c$, the section is too short.");
+      return {params:{a,b,end,da,db,h,angle,mode,target},graph,stem:"A camera can be placed at any point on a straight walkway of length "+F(end)+" metres. The distance from the start of the walkway to the camera is $x$ metres. The base of sign A is "+F(da)+" metres from the walkway, measured at right angles from the point where $x="+a+"$. The base of sign B is on the other side of the walkway, "+F(db)+" metres from it, measured at right angles from the point where $x="+b+"$. The top of each sign is "+theta+" metres above the level of the camera. A sign can be photographed if the angle of elevation of its top from the camera is at least $"+angle+"^\\circ$. The two signs do not have to be in the same photograph.",
         parts:[
-          P("Find the greatest horizontal distance in metres from the camera to a sign base for the sign to qualify.",2,ans.int(h),
+          P("Find the greatest horizontal distance, in metres, from the camera to the base of a sign for which the sign can be photographed.",2,ans.int(h),
             "At the minimum allowed angle, tangent is height divided by horizontal distance. Use the given height and angle to obtain "+F(h)+"."),
-          P("Find the smallest value of $x$ for which sign A qualifies.",3,ans.int(left),
-            "Use the right triangle in the top-down plan with perpendicular leg "+F(da)+" and horizontal distance to the base at most "+F(h)+". The along-walkway displacement from "+F(a)+" is at most "+F(wa)+". The left endpoint is "+F(left)+"."),
-          P("Find the largest value of $x$ for which sign B qualifies.",2,ans.int(bright),
-            "Apply the same ground-distance limit with perpendicular leg "+F(db)+". The along-walkway displacement from "+F(b)+" is at most "+F(wb)+", giving right endpoint "+F(bright)+"."),
-          P("What can you say about the camera positions where both signs qualify?",3,pick(rng,mark,[
-            O("point","There is exactly one camera position."),
-            O("none","There are no camera positions."),
-            O("stretch","There is a stretch of walkway with positive length.")
-          ]),"Sign A qualifies from "+F(left)+" to "+F(right)+" inclusive. Sign B qualifies from "+F(bleft)+" to "+F(bright)+" inclusive. Compare these two intervals within the walkway."),
+          P("Find the smallest value of $x$ for which sign A can be photographed.",3,ans.int(left),
+            "On the plan, use the right-angled triangle with one side "+F(da)+" and hypotenuse "+F(h)+". The distance along the walkway from $x="+a+"$ is at most "+F(wa)+". The smallest value of $x$ is "+F(left)+"."),
+          P("Find the largest value of $x$ for which sign B can be photographed.",2,ans.int(bright),
+            "Use the right-angled triangle with one side "+F(db)+" and hypotenuse "+F(h)+". The distance along the walkway from $x="+b+"$ is at most "+F(wb)+". The largest value of $x$ is "+F(bright)+"."),
+          P("Which statement describes the camera positions from which both signs can be photographed?",3,pick(rng,mark,[
+            O("point","There is exactly one such position."),
+            O("none","There are no such positions."),
+            O("stretch","There are infinitely many such positions.")
+          ]),"Sign A can be photographed from $x="+left+"$ to "+F(right)+" inclusive. Sign B can be photographed from $x="+bleft+"$ to "+F(bright)+" inclusive. Compare these two intervals."),
           final
         ]};
     }

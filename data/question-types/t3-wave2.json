@@ -5,7 +5,7 @@
     {
       "id": "t3-wave2-exact-included-angle",
       "home": "aa-sl",
-      "name": "Recover a side, an area and an altitude from one exact angle ratio",
+      "name": "Side, area and height of a triangle from an exact cosine",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -32,7 +32,7 @@
     {
       "id": "t3-wave2-balcony-two-objects",
       "home": "aa-sl",
-      "name": "Combine one elevation and one depression from the same balcony",
+      "name": "Heights and distance from elevation and depression",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -59,7 +59,7 @@
     {
       "id": "t3-wave2-double-angle-measurement",
       "home": "aa-sl",
-      "name": "Use an angle range to recover both readings from a doubled angle",
+      "name": "Angle from the sine of its double and a given range",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -86,7 +86,7 @@
     {
       "id": "t3-wave2-phase-threshold-two-times",
       "home": "aa-hl",
-      "name": "Solve a weighted sine and cosine model twice in one cycle",
+      "name": "Equations with a sine and cosine sum, signal model",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -113,7 +113,7 @@
     {
       "id": "t3-wave2-reflected-signal-difference",
       "home": "aa-hl",
-      "name": "Use reflection symmetry to compare a signal with its mirror",
+      "name": "Reflection symmetry and the difference of two trigonometric functions",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -140,7 +140,7 @@
     {
       "id": "t3-wave2-force-rail-direction",
       "home": "aa-hl",
-      "name": "Distinguish the signed force along a rail from the full force magnitude",
+      "name": "Component of a force in a given direction",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -168,7 +168,7 @@
     {
       "id": "t3-wave2-parallel-witness-coordinate",
       "home": "aa-hl",
-      "name": "Find the coordinate that rules out coincidence of parallel lines",
+      "name": "Showing that two parallel lines are different",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -194,7 +194,7 @@
     {
       "id": "t3-wave2-plane-height-interpolation",
       "home": "aa-hl",
-      "name": "Construct a plane from height readings, then interpolate in it",
+      "name": "Equation of a plane from three heights, with an estimate",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -221,7 +221,7 @@
     {
       "id": "t3-wave2-line-plane-parallel-gap",
       "home": "aa-hl",
-      "name": "Distinguish disjoint parallelism from a line lying in a plane",
+      "name": "Line parallel to a plane or lying in the plane",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -247,7 +247,7 @@
     {
       "id": "t3-wave2-ai-nearest-sensor-switch",
       "home": "ai-sl",
-      "name": "Locate where a moving rover switches between two nearest sensors",
+      "name": "Time when a moving object is equally near two points",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -274,7 +274,7 @@
     {
       "id": "t3-wave2-ai-exact-reciprocal-tangent",
       "home": "ai-hl",
-      "name": "Locate both exact tangent solutions, then recover a signed ratio",
+      "name": "Tangent equation with a shifted angle",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -302,7 +302,7 @@
     {
       "id": "t3-wave2-ai-bipartite-audit",
       "home": "ai-hl",
-      "name": "Audit a network whose links must cross between two groups",
+      "name": "Edges and degrees of a complete bipartite graph",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -330,7 +330,7 @@
     {
       "id": "t3-wave2-ai-closed-walks-wheel",
       "home": "ai-hl",
-      "name": "Subtract the effects of a spur when counting short closed walks",
+      "name": "Closed walks from powers of an adjacency matrix",
       "topic": 3,
       "kind": "skill",
       "source": "extension",

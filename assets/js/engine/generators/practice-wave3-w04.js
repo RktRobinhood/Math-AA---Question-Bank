@@ -32,31 +32,31 @@
     type:"t5-wave3-choose-euler-steps",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],syllabus:["5.16","5.14"],
     skills:["AI-AHL5.16.single-equation","AI-AHL5.16.accuracy","AI-AHL5.16.compare-values","AI-AHL5.14.separate-variables","AI-AHL5.14.particular-solution"],
     unknown:"choose-physical-step-count",representation:"words",format:"value",levels:[5],calculator:true,
-    title:"Choose an Euler step count for a decaying signal",
+    title:"Choose the number of Euler steps for a decaying signal",
     build({rng}){
       pool??=collect();const mode=rng.pick(Object.keys(pool)),{k,d,tol}=rng.pick(pool[mode]),ns=candidates(d),Tend=rng.pick([2,4,5,8,10]);
       const rate=Number((k/Tend).toFixed(5)), coeff=rate===1?"":String(rate);
       const A=rng.pick([40,65,90,120,150,180,210]), exact=A*Math.exp(-k),rows=ns.map(n=>calc(k,n));
       const q=rows[3], strict=mode==="tighten",activeTol=strict?tol/2:tol,best=rows.find(r=>pass(r,activeTol));
-      const chooseN=(n)=>choose(rng,[...ns.map(x=>O(String(x),N(x)+" steps","Choose the first count meeting both requirements.")),O("none","No allowed step count qualifies.","Compare all the permitted positive trajectories with the tolerance.")], n?String(n):"none");
+      const chooseN=(n)=>choose(rng,[...ns.map(x=>O(String(x),N(x)+" steps","Choose the smallest number of steps that meets both conditions.")),O("none","None of these numbers of steps meets both conditions.","Find the percentage error for every run whose values are all positive.")], n?String(n):"none");
       const factor=T`For a step length $h=\dfrac{${Tend}}{n}$, Euler's rule is $y_{i+1}=y_i+h\left(-${coeff}y_i\right)=\left(1-\dfrac{${k}}{n}\right)y_i$. Hence $y_n=${A}\left(1-\dfrac{${k}}{n}\right)^n$.`;
-      const physical=T`Since $y_0>0$, all Euler values stay positive exactly when $1-\dfrac{${k}}{n}>0$, or $n>${k}$. An even step count can return a positive endpoint after intermediate negative values.`;
-      const calcLine=T`The relative error in per cent is $100\dfrac{\left|y_n-y(${Tend})\right|}{y(${Tend})}$. Testing the permitted positive runs gives: `+rows.filter(r=>r.a>0).map(r=>N(r.n)+" steps: "+S(r.error)+" per cent").join("; ")+".";
-      let last=P(strict?T`The acceptance tolerance is halved to $${activeTol}\%$. Under the stricter tolerance, which permitted choice uses the fewest steps?`:"Which permitted choice uses the fewest steps and meets both requirements?",4,chooseN(best?.n),physical,calcLine,best?T`The first acceptable count is $${best.n}$.`:"Even the smallest error among the allowed positive runs exceeds the tolerance.");
+      const physical=T`Since $y_0>0$, all Euler values stay positive exactly when $1-\dfrac{${k}}{n}>0$, or $n>${k}$. With an even number of steps, the final value can be positive even when some earlier values are negative.`;
+      const calcLine=T`The relative error in per cent is $100\dfrac{\left|y_n-y(${Tend})\right|}{y(${Tend})}$. For the runs whose values are all positive: `+rows.filter(r=>r.a>0).map(r=>N(r.n)+" steps: "+S(r.error)+" per cent").join("; ")+".";
+      let last=P(strict?T`The greatest percentage error allowed is now changed to $${activeTol}\%$. Which is the smallest of the given numbers of steps that meets both conditions?`:"Which is the smallest of the given numbers of steps that meets both conditions?",4,chooseN(best?.n),physical,calcLine,best?T`The smallest number of steps that meets both conditions is $${best.n}$.`:"Even the smallest of these errors is greater than the percentage allowed.");
       if(mode==="audit"){
         const bad=rows[0];
-        last=P(T`A colleague recommends the $${bad.n}$-step run because its endpoint is positive and its percentage error meets tolerance. Which response is mathematically correct?`,4,choose(rng,[
-          O("reject","Reject it: the first intermediate value was negative.","Check the first Euler step."),
-          O("accept","Accept it: a positive endpoint guarantees positive intermediate values.","A negative multiplier can change the sign twice."),
-          O("exact","Reject it: Euler must give the exact endpoint, even within the stated tolerance.","The tolerance allows approximation, not an unphysical trajectory.")],"reject"),T`Its percentage error is ${S(bad.error)} per cent. Its first value is ${S(A*bad.a)}, so the numerical endpoint does not make the run acceptable.`,physical);
+        last=P(T`A colleague recommends the run with $${bad.n}$ steps because its final value is positive and its percentage error is small enough. Which response is correct?`,4,choose(rng,[
+          O("reject","Reject it, because the first computed value is negative.","Check the first Euler step."),
+          O("accept","Accept it, because a positive final value means that all the computed values are positive.","A negative multiplier can change the sign twice."),
+          O("exact","Reject it, because Euler's method must give the exact final value.","The percentage condition allows an approximate final value.")],"reject"),T`Its percentage error is ${S(bad.error)} per cent. Its first computed value is ${S(A*bad.a)}, which is negative, so the run is not accepted.`,physical);
       }else if(mode==="reverse"){
-        last=P("Ignore the permitted list and the error tolerance. What is the smallest positive whole-number step count for which all Euler values stay positive?",4,ans.int(Math.floor(k)+1),physical,T`The smallest integer strictly above $${k}$ is $${Math.floor(k)+1}$. A zero multiplier is not allowed.`);
+        last=P("The number of steps can now be any positive integer, and the percentage error is not considered. Find the smallest number of steps for which every computed value is positive.",4,ans.int(Math.floor(k)+1),physical,T`The smallest integer greater than $${k}$ is $${Math.floor(k)+1}$. A zero multiplier is not allowed.`);
       }
-      return {params:{mode,k,d,tol,Tend,A},stem:T`A sensor's positive excess signal $y$ decays according to $\dfrac{\mathrm{d}y}{\mathrm{d}t}=-${coeff}y$, with $y(0)=${A}$. The monitoring window is from $0$ to $${Tend}$ seconds. A simulator can use ${ns.map(N).join(", ")} equal Euler steps. A run is accepted only if every computed value is positive and the final percentage error relative to the exact value is at most $${tol}\%$.`,
+      return {params:{mode,k,d,tol,Tend,A},stem:T`The signal $y$ from a sensor after $t$ seconds satisfies $\dfrac{\mathrm{d}y}{\mathrm{d}t}=-${coeff}y$, with $y(0)=${A}$. Euler's method is used to estimate $y(${Tend})$ with $n$ equal steps, where $n$ can be ${ns.slice(0,-1).map(N).join(", ")} or ${N(ns.at(-1))}. A run of the method is accepted if it meets two conditions: every computed value of $y$ is positive, and the percentage error in the final value is at most $${tol}\%$.`,
         parts:[
-          P(T`Use separation of variables to find the exact model and give the signal at $t=${Tend}$ to three significant figures.`,3,ans.sf(exact,3),T`Integrating $\dfrac{1}{y}\,\mathrm{d}y=-${coeff}\,\mathrm{d}t$ gives $\ln y=-${coeff}t+C$. The positive initial signal gives $y(t)=${A}\mathrm{e}^{-${coeff}t}$, so the endpoint is ${S(exact)}.`),
-          P(T`For a run of $${q.n}$ steps, use the repeated Euler multiplier to find the endpoint to three significant figures.`,3,ans.sf(A*q.y,3),factor),
-          P(T`Find the percentage error for that $${q.n}$-step run to three significant figures. Enter the percentage as a number.`,2,ans.sf(q.error,3),T`Use $100\dfrac{\left|y_n-y(${Tend})\right|}{y(${Tend})}$ with unrounded values to obtain ${S(q.error)} per cent.`),
+          P(T`Solve the differential equation by separating the variables, and hence find $y(${Tend})$. Give your answer to three significant figures.`,3,ans.sf(exact,3),T`Integrating $\dfrac{1}{y}\,\mathrm{d}y=-${coeff}\,\mathrm{d}t$ gives $\ln y=-${coeff}t+C$. The positive initial signal gives $y(t)=${A}\mathrm{e}^{-${coeff}t}$, so $y(${Tend})$ is ${S(exact)}.`),
+          P(T`Use Euler's method with $${q.n}$ steps to estimate $y(${Tend})$. Give your answer to three significant figures.`,3,ans.sf(A*q.y,3),factor),
+          P(T`Find the percentage error in this estimate. Give your answer to three significant figures.`,2,ans.sf(q.error,3),T`Use $100\dfrac{\left|y_n-y(${Tend})\right|}{y(${Tend})}$ with unrounded values to obtain ${S(q.error)} per cent.`),
           last]};
     }
   });

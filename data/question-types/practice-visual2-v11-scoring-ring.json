@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Scoring ring: stationary offsets and strict boundaries",
+      "name": "Stationary points of a distance function, scoring ring",
       "syllabus": [
         "5.6",
         "3.1"

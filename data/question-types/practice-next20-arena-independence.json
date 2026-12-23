@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t4-next20-arena-independence",
-      "name": "Arena Independence Check: did the arena change the result?",
+      "name": "Chi-squared test for independence, game arenas",
       "home": "ai-sl",
       "courses": [
         "ai-sl",

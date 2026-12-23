@@ -10,7 +10,7 @@
       "topic": 1,
       "source": "extension",
       "kind": "skill",
-      "name": "Three pegs: recursive score and proof",
+      "name": "Proof by induction for a recursive sequence, three pegs puzzle",
       "syllabus": [
         "1.15"
       ],

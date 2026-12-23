@@ -5,7 +5,7 @@
     {
       "id": "w3-statistics-outlier-equality",
       "topic": 4,
-      "name": "Identify an outlier and decide whether to keep it",
+      "name": "Outlier test and what to do with an outlier",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -34,7 +34,7 @@
     {
       "id": "w3-statistics-box-summary-tradeoff",
       "topic": 4,
-      "name": "Compare two box summaries when IQR and total range disagree",
+      "name": "Comparing two box plots by interquartile range and range",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -64,7 +64,7 @@
     {
       "id": "w3-statistics-pooled-spread-as-offsets",
       "topic": 4,
-      "name": "Recover pooled spread from two internally summarised batches",
+      "name": "Mean and standard deviation of two groups combined",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -95,7 +95,7 @@
     {
       "id": "w3-statistics-regression-crossover-window",
       "topic": 4,
-      "name": "Recover a fitted line and check where two predictions can be compared",
+      "name": "Comparing predictions from two regression lines",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -126,7 +126,7 @@
     {
       "id": "w3-statistics-blend-payout-threshold",
       "topic": 4,
-      "name": "Match an expected payout, then assess the resulting chance of a large prize",
+      "name": "Expected value of a mixture of two distributions, prize machine",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -157,7 +157,7 @@
     {
       "id": "w3-statistics-normal-union-reflection",
       "topic": 4,
-      "name": "Reflect a shifted interval without counting the overlap twice",
+      "name": "Normal probabilities from two overlapping intervals",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

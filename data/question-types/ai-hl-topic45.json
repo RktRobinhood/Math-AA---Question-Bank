@@ -121,7 +121,7 @@
    "topic": 4,
    "source": "extension",
    "kind": "skill",
-   "name": "Non-linear regression with technology and the coefficient of determination",
+   "name": "Non-linear regression and the coefficient of determination",
    "syllabus": [
     "4.13"
    ],
@@ -819,7 +819,7 @@
    "topic": 5,
    "source": "extension",
    "kind": "skill",
-   "name": "Areas against an axis and volumes of revolution",
+   "name": "Areas and volumes of revolution",
    "syllabus": [
     "5.12"
    ],

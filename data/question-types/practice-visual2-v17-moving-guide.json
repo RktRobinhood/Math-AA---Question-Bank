@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Moving Guide: read slope fields and compare Euler paths",
+      "name": "Slope fields and Euler paths, moving line",
       "syllabus": [
         "5.15",
         "5.16"

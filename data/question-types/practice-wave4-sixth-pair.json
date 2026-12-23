@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Does a principal reading recover the angle?",
+      "name": "Principal values of arcsin and arccos, angle sensor",
       "syllabus": [
         "3.9"
       ],
@@ -43,7 +43,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "When a chi-square decision depends on grouping",
+      "name": "Effect of combining categories differently on a chi-squared test",
       "syllabus": [
         "4.12"
       ],

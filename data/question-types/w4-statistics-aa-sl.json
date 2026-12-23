@@ -5,7 +5,7 @@
     {
       "id": "w4-statistics-uniform-numbered-window",
       "topic": 4,
-      "name": "Adjust a uniform sample space when a series of tickets is withdrawn",
+      "name": "Probability of a multiple on numbered tickets, some removed",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -36,7 +36,7 @@
     {
       "id": "w4-statistics-empirical-reroute-cap",
       "topic": 4,
-      "name": "Plan a limited reroute using two empirical success rates",
+      "name": "Expected number of successes with two routes and a limit",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -66,7 +66,7 @@
     {
       "id": "w4-statistics-percent-improvement-before-forecast",
       "topic": 4,
-      "name": "Revise an expected count after a relative change, not a percentage-point change",
+      "name": "Expected number after a percentage change in a probability",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -97,7 +97,7 @@
     {
       "id": "w4-statistics-reference-plus-signed-steps",
       "topic": 4,
-      "name": "Move by signed steps from a reference in equal units",
+      "name": "Value a number of equal steps from a reference",
       "kind": "prior-learning",
       "source": "extension",
       "syllabus": [
@@ -134,7 +134,7 @@
     {
       "id": "w4-statistics-inverse-z-specification",
       "topic": 4,
-      "name": "Turn a lower z-score limit into a raw measurement specification",
+      "name": "Lowest accepted value from a z-score limit",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -164,7 +164,7 @@
     {
       "id": "w4-statistics-pair-of-z-stamps",
       "topic": 4,
-      "name": "Reconstruct the unlabelled scale from two signed z-scores",
+      "name": "Mean and standard deviation from two z-scores",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -195,7 +195,7 @@
     {
       "id": "w4-statistics-equal-percentile-window",
       "topic": 4,
-      "name": "Move a percentile window between normal distributions",
+      "name": "Matching intervals in two normal distributions",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -224,7 +224,7 @@
     {
       "id": "w4-statistics-same-mean-binomial-risk",
       "topic": 4,
-      "name": "Compare binomial zero-success risks at one common mean",
+      "name": "Probability of no successes in two binomial distributions",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -255,7 +255,7 @@
     {
       "id": "w4-statistics-reverse-fit-calibration-flag",
       "topic": 4,
-      "name": "Compare x-on-y predictions before and after a suspect point is excluded",
+      "name": "Regression of x on y with and without an outlier",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -286,7 +286,7 @@
     {
       "id": "w4-statistics-pooled-ogive-placement",
       "topic": 4,
-      "name": "Find a pooled percentile from two cumulative frequency profiles",
+      "name": "Percentiles of two groups combined from cumulative frequencies",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -317,7 +317,7 @@
     {
       "id": "w4-statistics-equal-cohort-quota-policy",
       "topic": 4,
-      "name": "Design normal-score cutoffs for equal expected recruitment then audit a common-cutoff policy",
+      "name": "Normal cutoff scores and expected numbers, two groups",
       "kind": "link",
       "source": "extension",
       "syllabus": [

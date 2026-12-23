@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "fn-midterm-graph-converter",
-      "name": "Two converter graphs: values, composition and inverses",
+      "name": "Composite and inverse values from two graphs",
       "syllabus": [
         "2.5",
         "2.3"
@@ -69,7 +69,7 @@
     },
     {
       "id": "fn-midterm-parameter-parabolas",
-      "name": "Parameter parabolas: discriminants and possible settings",
+      "name": "Discriminant of a quadratic with a parameter",
       "syllabus": [
         "2.7"
       ],

@@ -5,7 +5,7 @@
     {
       "id": "t4-scale-merge-tail-df-cost",
       "topic": 4,
-      "name": "Combine sparse categories and track the degrees of freedom",
+      "name": "Degrees of freedom after combining categories with an estimated parameter",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -34,7 +34,7 @@
     {
       "id": "t4-scale-residual-score-model-switch",
       "topic": 4,
-      "name": "Choose the better model by squared residuals",
+      "name": "Sum of square residuals for two models, three observations",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -63,7 +63,7 @@
     {
       "id": "t4-scale-unbias-and-rescale",
       "topic": 4,
-      "name": "Correct a variance divisor and then change units",
+      "name": "Unbiased estimate of variance after a change of units",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -92,7 +92,7 @@
     {
       "id": "t4-scale-sample-mean-backsolve-n",
       "topic": 4,
-      "name": "Recover sample size from the spread of a sample mean",
+      "name": "Sample size from the standard deviation of the sample mean",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -121,7 +121,7 @@
     {
       "id": "t4-scale-confidence-interval-deconstruct",
       "topic": 4,
-      "name": "Recover a sample mean and margin from the interval",
+      "name": "Sample mean and margin of error from a confidence interval",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -150,7 +150,7 @@
     {
       "id": "t4-scale-poisson-change-rate-and-mix",
       "topic": 4,
-      "name": "Combine independent Poisson counts with unequal exposure",
+      "name": "Sum of two Poisson variables over different times",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -180,7 +180,7 @@
     {
       "id": "t4-scale-critical-region-from-tail-table",
       "topic": 4,
-      "name": "Read the minimum rejection count from a discrete tail table",
+      "name": "Critical region from a table of probabilities",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -209,7 +209,7 @@
     {
       "id": "t4-scale-markov-two-step-bridge",
       "topic": 4,
-      "name": "Compare returning to a state with remaining there",
+      "name": "Two-step probabilities in a Markov chain",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

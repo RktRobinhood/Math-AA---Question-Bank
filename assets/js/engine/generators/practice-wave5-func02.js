@@ -19,17 +19,17 @@
       const dayText=F(day);
       let final;
       if(mode==="first-guarantee"){
-        final=P("What is the greatest whole-number limit such that both models first recommend opening on day "+dayText+"?",3,ans.int(lo),
+        final=P("The limit is changed. Find the greatest integer limit for which both models recommend opening the room at the end of day "+dayText+".",3,ans.int(lo),
           "To guarantee opening, use the lower of the two predictions on each day. The lower prediction is "+F(lo)+" on day "+dayText+", and it was strictly smaller before then.");
       }else if(mode==="new-count"){
-        final=P("The actual total at the end of day "+dayText+" is "+F(winner?hi:lo)+". Keep only the model that predicts this total exactly. For the original limit of "+F(trigger)+", what is now the first day that the retained model recommends opening?",3,ans.int(winner?day:day+1),
+        final=P("The actual total at the end of day "+dayText+" is "+F(winner?hi:lo)+". Only the model that predicts this total exactly is now used. For the limit of "+F(trigger)+" reservations, find the first day on which this model recommends opening the room.",3,ans.int(winner?day:day+1),
           "Only the "+(winner?"exponential":"quadratic")+" model matches the new total. It first reaches the original limit on day "+F(winner?day:day+1)+".");
       }else{
-        final=P("How many positive whole-number limits make the models disagree about opening the room at the end of day "+dayText+"?",3,ans.int(hi-lo),
+        final=P("The limit is changed. Find the number of positive integer limits for which exactly one of the models has a predicted total of at least the limit at the end of day "+dayText+".",3,ans.int(hi-lo),
           "The limits run from "+F(lo+1)+" through "+F(hi)+", including both of these integers. There are "+F(hi-lo)+" such limits.");
       }
       return {params:{day,data:[E(0),E(1),E(2)],trigger,mode,winner},
-        stem:"An event team counts reservations at the end of each day. The totals on days "+F(0)+", "+F(1)+" and "+F(2)+" are "+F(E(0))+", "+F(E(1))+" and "+F(E(2))+" respectively. For days "+F(0)+" to "+F(5)+", compare an exponential model $M(t)=Ar^t$ and a quadratic model $Q(t)=at^2+bt+c$, each fitted to these three totals. The team checks only at the end of each day. A model recommends opening a second room if its predicted total is at least the stated limit.",
+        stem:"The organisers of an event count the total number of reservations at the end of each day. The totals at the end of days "+F(0)+", "+F(1)+" and "+F(2)+" are "+F(E(0))+", "+F(E(1))+" and "+F(E(2))+" respectively. An exponential model $M(t)=Ar^t$ and a quadratic model $Q(t)=at^2+bt+c$ both fit these three totals exactly. The models are used for days "+F(0)+" to "+F(5)+", where $t$ is the day number. A model recommends opening a second room at the end of the first day on which its predicted total is at least a given limit.",
         parts:[
           P("Use the exponential model to predict the total at the end of day "+dayText+".",2,ans.int(hi),
             "Take $A="+A+"$ from day zero. The ratio of the first two measured totals is $r=\\dfrac{"+p+"}{"+d+"}$. Evaluate the exponential at the specified day to get "+F(hi)+"."),

@@ -4,7 +4,7 @@
     {
       "id": "w3-functions-geometry-radical-branch",
       "home": "aa-sl",
-      "name": "Reject an extraneous root after squaring",
+      "name": "Equation with a square root and an extraneous solution",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -31,7 +31,7 @@
     {
       "id": "w3-functions-geometry-cascade-range",
       "home": "aa-sl",
-      "name": "Check whether cascaded instruments can reach a requested output",
+      "name": "Range and solutions of a composite function, linked instruments",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -58,7 +58,7 @@
     {
       "id": "w3-functions-geometry-paired-reflection",
       "home": "ai-sl",
-      "name": "Audit reflected points and bound an inverse",
+      "name": "Points and domain of an inverse from a table",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -85,7 +85,7 @@
     {
       "id": "w3-functions-geometry-holdout-tolerance",
       "home": "ai-sl",
-      "name": "Audit a model against an error tolerance, not its fit points",
+      "name": "Checking a linear model against an error limit",
       "topic": 2,
       "kind": "skill",
       "source": "extension",
@@ -112,7 +112,7 @@
     {
       "id": "w3-functions-geometry-extension-pole",
       "home": "aa-sl",
-      "name": "Locate a relocated midpoint and compare cable lengths",
+      "name": "Midpoint and length of a cable in three dimensions",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -139,7 +139,7 @@
     {
       "id": "w3-functions-geometry-bisector-translation",
       "home": "ai-sl",
-      "name": "Update a boundary after both sites move together",
+      "name": "Perpendicular bisector after a translation",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -166,7 +166,7 @@
     {
       "id": "w3-functions-geometry-voronoi-added-edge",
       "home": "ai-sl",
-      "name": "Update Voronoi boundaries and cell areas after adding a site",
+      "name": "Adding a new site to a Voronoi diagram",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -210,7 +210,7 @@
     {
       "id": "w3-functions-geometry-orientation-ordered-maps",
       "home": "ai-hl",
-      "name": "Use one landmark image to identify transformation order",
+      "name": "Order of two matrix transformations and the area scale factor",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -238,7 +238,7 @@
     {
       "id": "w3-functions-geometry-release-delay",
       "home": "ai-hl",
-      "name": "Find the release delay that makes two vehicles meet",
+      "name": "Starting delay for two moving vehicles to meet",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -265,7 +265,7 @@
     {
       "id": "w3-functions-geometry-missing-intercept-plane",
       "home": "aa-hl",
-      "name": "Infer a missing axis intercept from a point on a plane",
+      "name": "Plane from its axis intercepts and a point",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -292,7 +292,7 @@
     {
       "id": "w3-functions-geometry-symmetry-unknown-phase",
       "home": "aa-hl",
-      "name": "Recover the original phase quadrant from two shifted readings",
+      "name": "Quadrant and exact ratios from shifted sine and cosine values",
       "topic": 3,
       "kind": "skill",
       "source": "extension",
@@ -319,7 +319,7 @@
     {
       "id": "w3-functions-geometry-window-log-inequality",
       "home": "aa-hl",
-      "name": "Find where a logarithm beats a line inside a domain window",
+      "name": "Inequality between a logarithm and a line on a restricted domain",
       "topic": 2,
       "kind": "skill",
       "source": "extension",

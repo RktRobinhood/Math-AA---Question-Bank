@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Lantern Overlay: overlap and union of sectors",
+      "name": "Overlapping sectors and their total area, two lanterns",
       "syllabus": [
         "3.7"
       ],

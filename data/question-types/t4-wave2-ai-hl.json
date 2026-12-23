@@ -5,7 +5,7 @@
     {
       "id": "t4-wave2-test-retest-versus-calibration",
       "topic": 4,
-      "name": "Diagnose a stable calibration error without mistaking reliability for validity",
+      "name": "Reliability and validity from repeated measurements, sensor",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -35,7 +35,7 @@
     {
       "id": "t4-wave2-held-out-residual-check",
       "topic": 4,
-      "name": "Select a model using separate held-out observations",
+      "name": "Comparing two models on new data",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -66,7 +66,7 @@
     {
       "id": "t4-wave2-paired-independent-contrasts",
       "topic": 4,
-      "name": "Distinguish systematic shifts from independent variation",
+      "name": "Expectation and variance of a combination of two variables",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -96,7 +96,7 @@
     {
       "id": "t4-wave2-two-normal-batches-disagree",
       "topic": 4,
-      "name": "Find the chance that one sample mean exceeds another",
+      "name": "Difference between two sample means",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -126,7 +126,7 @@
     {
       "id": "t4-wave2-confidence-precision-tradeoff",
       "topic": 4,
-      "name": "Trade measurement precision for a higher confidence level",
+      "name": "Margin of error at different confidence levels",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -156,7 +156,7 @@
     {
       "id": "t4-wave2-poisson-separate-windows",
       "topic": 4,
-      "name": "Account for an overlap before combining Poisson counts",
+      "name": "Poisson means for overlapping time intervals",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -187,7 +187,7 @@
     {
       "id": "t4-wave2-markov-recover-transition",
       "topic": 4,
-      "name": "Recover a missing transition by comparing two starting states",
+      "name": "Unknown transition probability from a two-step probability",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

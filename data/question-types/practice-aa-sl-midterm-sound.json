@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t1-midterm-sound-meter",
-      "name": "Sound meter: readings and intensity",
+      "name": "Decibel scale and logarithms, sound meter",
       "home": "aa-sl",
       "courses": [
         "aa-sl"

@@ -44,9 +44,9 @@ QB_PRACTICE_PARTS.push([1, function () { // aa-curve-variation.js
   reg({type:"t5-ext-curve-sign-evidence",unknown:"classify-sign-table",representation:"table",format:"mcq",levels:[1],syllabus:["5.8"],skills:[s.classify,s.inflect],title:"Classify a point from a derivative sign table",build({rng}){
     const p=rng.pick(cases), a=rng.int(-6,6);
     const table={head:[m("x"),m(`x < ${a}`),m(`x = ${a}`),m(`x > ${a}`)],rows:[[m("f'(x)"),signText(p.l),signText(p.z),signText(p.r)],[m("f''(x)"),signText(p.cl),"Not given",signText(p.cr)]]};
-    return q(`The table gives signs at and immediately to either side of $x = ${a}$ for a smooth curve.`,{...p,a},[
+    return q(`The table shows the signs of $f'(x)$ and $f''(x)$ for a smooth curve $y = f(x)$ at $x = ${a}$ and close to $x = ${a}$ on each side.`,{...p,a},[
       P(`Classify the point on the curve at $x = ${a}$.`,2,classify(rng,p.id),
-        p.z===0?"The central gradient is zero, so the point is stationary.":"The central gradient is non-zero, so the point is not stationary.",
+        p.z===0?`The gradient at $x = ${a}$ is zero, so the point is stationary.`:`The gradient at $x = ${a}$ is not zero, so the point is not stationary.`,
         p.cl!==p.cr?"The second derivative changes sign, so the concavity changes.":p.l>p.r?"The first derivative changes from positive to negative, so the point is a local maximum.":"The first derivative changes from negative to positive, so the point is a local minimum.")
     ],{table});
   }});
@@ -78,13 +78,13 @@ QB_PRACTICE_PARTS.push([1, function () { // aa-curve-variation.js
       {text:"There is a stationary point of inflexion.",value:"stationary",why:changes?"The gradient at the point is non-zero.":"There is no change in concavity."},
       {text:"There is a non-stationary point of inflexion.",value:"nonstationary",why:changes?"The gradient at the point is zero.":"There is no change in concavity."}
     ];
-    return q(`A smooth curve has $f'(${a}) ${cmp} 0$ and $f''(${a}) = 0$. Immediately to the left of $x=${a}$, $f''$ is ${dir(sign)}; immediately to the right it is ${dir(changes?-sign:sign)}.`,{a,sign,changes,gradient},[
+    return q(`A smooth curve $y = f(x)$ has $f'(${a}) ${cmp} 0$ and $f''(${a}) = 0$. Close to $x=${a}$, $f''(x)$ is ${changes?`${dir(sign)} on the left and ${dir(-sign)} on the right`:`${dir(sign)} on both sides`}.`,{a,sign,changes,gradient},[
       P(`Does the curve have a stationary point at $x = ${a}$?`,1,ans.choice(rng,{text:stationary?"Yes":"No",value:stationary},[
         {text:stationary?"No":"Yes",value:!stationary,why:"A point is stationary exactly when its first derivative is zero."},
         {text:"Cannot be determined",value:"unknown",why:"The first derivative at this point is given."}
       ]),`Here $f'(${a}) ${stationary?"=":"\\ne"} 0$, so the point is ${stationary?"":"not "}stationary.`),
-      P(`Which conclusion about inflexion follows at $x = ${a}$?`,2,ans.choice(rng,conclusions.find(o=>o.value===category),conclusions.filter(o=>o.value!==category)),
-        changes?`The second derivative changes sign, so there is a point of inflexion. It is ${stationary?"stationary":"non-stationary"} because the first derivative is ${stationary?"zero":"non-zero"}.`:"The second derivative has the same sign on both sides. Its zero alone does not imply a point of inflexion.")
+      P(`Which statement about the curve at $x = ${a}$ is correct?`,2,ans.choice(rng,conclusions.find(o=>o.value===category),conclusions.filter(o=>o.value!==category)),
+        changes?`The second derivative changes sign, so there is a point of inflexion. It is ${stationary?"stationary":"non-stationary"} because the first derivative is ${stationary?"zero":"non-zero"}.`:"The second derivative has the same sign on both sides. A zero value of $f''$ is not enough to show that there is a point of inflexion.")
     ]);
   }});
 
@@ -92,8 +92,8 @@ QB_PRACTICE_PARTS.push([1, function () { // aa-curve-variation.js
     const a=rng.int(-4,4), sign=rng.sign(), k=rng.pick([-2,0,0,2]), y=k===0?0:-sign*k;
     const graph={x:[a-3,a+3],y:[-12,12],xStep:1,yStep:2,functions:[{fn:{type:"poly",coeffs:[sign*(a*a-k),-2*a*sign,sign]}}],points:[{x:a,y}],alt:"The graph of the first derivative is a parabola with one marked vertex."};
     return q("The diagram shows the graph of $f'$, not the graph of $f$.",{a,sign,k},[
-      P("Write down the $x$-coordinate of the marked vertex on this diagram.",1,ans.int(a),`Read the horizontal coordinate $x = ${a}$.`),
-      P("At that same input, what happens on the graph of $f$?",2,classify(rng,y===0?"si":"ni"),"The graph of $f'$ changes from rising to falling or from falling to rising, so $f''$ changes sign.",y===0?`The vertex is on the horizontal axis: $f'(${a}) = 0$. Thus the inflexion is stationary.`:`The vertex is off the horizontal axis: $f'(${a}) = ${y} \\ne 0$. Thus the inflexion is non-stationary.`)
+      P("Write down the $x$-coordinate of the marked vertex.",1,ans.int(a),`Read the horizontal coordinate $x = ${a}$.`),
+      P("What type of point does the graph of $f$ have at this value of $x$?",2,classify(rng,y===0?"si":"ni"),"The graph of $f'$ changes from rising to falling or from falling to rising, so $f''$ changes sign.",y===0?`The vertex is on the horizontal axis: $f'(${a}) = 0$. So this is a stationary point of inflexion.`:`The vertex is off the horizontal axis: $f'(${a}) = ${y} \\ne 0$. So this is a non-stationary point of inflexion.`)
     ],{graph});
   }});
 
@@ -119,7 +119,7 @@ QB_PRACTICE_PARTS.push([1, function () { // aa-curve-variation.js
     return q(`Consider $f(x) = ${mul(n,fPow(a,4))}${offset(c)}$.`,{a,c,n},[
       P("Find the $x$-coordinate of the stationary point.",2,ans.int(a),`$f'(x) = ${mul(4*n,fPow(a,3))}$.`,`Setting this equal to zero gives $x = ${a}$.`),
       P("Find the value of the second derivative at the stationary point.",1,ans.int(0),`$f''(x) = ${mul(12*n,fPow(a,2))}$, which is zero at $x = ${a}$.`),
-      P("Classify the stationary point.",2,classify(rng,n>0?"min":"max"),n>0?"The first derivative changes from negative to positive, so there is a local minimum.":"The first derivative changes from positive to negative, so there is a local maximum.","The second derivative does not change sign, so this is not an inflexion.")
+      P("Classify the stationary point.",2,classify(rng,n>0?"min":"max"),n>0?"The first derivative changes from negative to positive, so there is a local minimum.":"The first derivative changes from positive to negative, so there is a local maximum.","The second derivative does not change sign, so this is not a point of inflexion.")
     ]);
   }});
 
@@ -127,25 +127,25 @@ QB_PRACTICE_PARTS.push([1, function () { // aa-curve-variation.js
     const a=rng.nonzero(-4,4), u=rng.int(1,3), k=-3*u*a, stationary=rng.bool(), d=3*u*a*a+(stationary?0:rng.nonzero(-6,6));
     const linear=d===0?"":d===1?" + x":d===-1?" - x":`${offset(d)}x`;
     return q(`Let $f(x) = ${mul(u,"x^{3}")} + kx^{2}${linear}$. Its point of inflexion has $x$-coordinate $${a}$.`,{a,u,k,d,stationary},[
-      P("Find $k$.",2,ans.int(k),`$f''(x) = ${6*u}x + 2k$.`,`At the inflexion, $${6*u}${br(a)} + 2k = 0$, so $k = ${k}$.`),
-      P("Find the gradient at the inflexion.",2,ans.int(d-3*u*a*a),`$f'(x) = ${3*u}x^{2} + 2kx${offset(d)}$.`,`At $x = ${a}$ this gives $f'(${a}) = ${d-3*u*a*a}$.`),
-      P("Identify the type of inflexion.",1,classify(rng,stationary?"si":"ni"),"The second derivative is linear and crosses zero, so the concavity changes.",stationary?"The gradient there is zero.":"The gradient there is not zero.")
+      P("Find $k$.",2,ans.int(k),`$f''(x) = ${6*u}x + 2k$.`,`At the point of inflexion, $${6*u}${br(a)} + 2k = 0$, so $k = ${k}$.`),
+      P("Find the gradient of the curve at the point of inflexion.",2,ans.int(d-3*u*a*a),`$f'(x) = ${3*u}x^{2} + 2kx${offset(d)}$.`,`At $x = ${a}$ this gives $f'(${a}) = ${d-3*u*a*a}$.`),
+      P("State the type of this point.",1,classify(rng,stationary?"si":"ni"),"The second derivative is linear and crosses zero, so the concavity changes.",stationary?"The gradient there is zero.":"The gradient there is not zero.")
     ]);
   }});
 
   reg({type:"t5-ext-context-constraint",unknown:"minimum-with-capacity-limit",representation:"words",format:"value",levels:[3],syllabus:["5.8"],skills:[s.given,s.closed],title:"Check whether a resource limit rules out an optimum",build({rng}){
     const lo=rng.int(1,4), hi=lo+rng.int(2,5), r=hi+rng.int(1,3), c=rng.int(2,12), h=rng.int(30,65), f=x=>c*(x-r)**2+h;
-    return q(`A pump’s energy use is modelled by $U(x) = ${c}${fPow(r,2)} + ${h}$, where $x$ is its flow setting. Safety limits the setting to $${lo} \\le x \\le ${hi}$.`,{lo,hi,r,c,h},[
-      P("Find the unconstrained setting that would minimise energy use.",2,ans.int(r),`$U'(x) = ${2*c}${sep(r)}$, which is zero at $x = ${r}$.`,`The second derivative is positive, so $x = ${r}$ gives the unconstrained minimum.`),
-      P("Find the allowed setting with the least energy use.",2,ans.int(hi),`The unrestricted optimum $${r}$ is outside the allowed interval.`,`Energy decreases over the entire allowed interval, so choose $x = ${hi}$.`),
-      P("Find the least possible energy use under the safety constraint.",1,ans.int(f(hi)),`$U(${hi}) = ${f(hi)}$.`)
+    return q(`The energy used by a pump is modelled by $U(x) = ${c}${fPow(r,2)} + ${h}$, where $x$ is the flow setting. For safety, the setting must satisfy $${lo} \\le x \\le ${hi}$.`,{lo,hi,r,c,h},[
+      P("Ignoring the safety condition, find the value of $x$ for which $U(x)$ is least.",2,ans.int(r),`$U'(x) = ${2*c}${sep(r)}$, which is zero at $x = ${r}$.`,`The second derivative is positive, so $x = ${r}$ gives the minimum.`),
+      P("Find the value of $x$ that satisfies the safety condition and for which $U(x)$ is least.",2,ans.int(hi),`The value $x = ${r}$ is not in the allowed interval.`,`$U(x)$ decreases on the whole allowed interval, so $x = ${hi}$.`),
+      P("Find the least value of $U(x)$ when the safety condition is satisfied.",1,ans.int(f(hi)),`$U(${hi}) = ${f(hi)}$.`)
     ]);
   }});
 
   reg({type:"t5-ext-context-constraint",unknown:"least-enclosure-cost",representation:"words",format:"value",levels:[4],calculator:true,syllabus:["5.8"],skills:[s.model,s.given],title:"Build and minimise a cost model with two fence prices",build({rng}){
     const a=rng.int(4,11), b=rng.int(3,10), area=rng.int(31,94);
     const x=Math.sqrt(b*area/a), y=area/x, cost=2*a*x+2*b*y;
-    return q(`A rectangular animal enclosure has area $${area}\\text{ m}^{2}$. Its two sides of length $x$ use fencing at $${a}$ euros per metre. The other pair use fencing at $${b}$ euros per metre.`,{a,b,area},[
+    return q(`A rectangular animal enclosure has area $${area}\\text{ m}^{2}$. Its two sides of length $x$ use fencing at $${a}$ euros per metre. The other two sides use fencing at $${b}$ euros per metre.`,{a,b,area},[
       P("Write the total cost in terms of $x$.",2,ans.expr(`C(x) = ${2*a}x + \\dfrac{${2*b*area}}{x}`,["x"]),`The other side is $\\dfrac{${area}}{x}$ metres.`,`The total cost is $C(x) = ${2*a}x + \\dfrac{${2*b*area}}{x}$ for $x > 0$.`),
       P("Find the value of $x$ that gives the minimum cost, to three significant figures.",3,ans.sf(x,3),`Graph $C$ over positive $x$, or solve $C'(x) = ${2*a} - \\dfrac{${2*b*area}}{x^{2}} = 0$.`,"The derivative changes from negative to positive at the unique positive solution.",`$x \\approx ${sf(x,3)}\\text{ m}$.`),
       P("Find the minimum cost in euros, to three significant figures.",1,ans.sf(cost,3),`Evaluate $C$ using the unrounded value of $x$ to obtain $${sf(cost,3)}$ euros.`)
@@ -155,11 +155,11 @@ QB_PRACTICE_PARTS.push([1, function () { // aa-curve-variation.js
   reg({type:"t5-ext-context-rate",unknown:"largest-reading-on-time-interval",representation:"words",format:"value",levels:[4],calculator:true,syllabus:["5.8","5.6"],skills:[s.given,s.closed,"SL5.6.chain-rule"],title:"Compare an interior maximum with both endpoints",build({rng}){
     const a=rng.int(10,17), b=rng.int(5,8), d=rng.pick([3,4,5]), h=rng.int(20,31), end=3*d;
     const t=d*Math.log(a*d/b), f=x=>h+a*x-b*Math.exp(x/d);
-    return q(`A sensor response is modelled by $S(t) = ${h} + ${a}t - ${b}\\mathrm{e}^{t/${d}}$ over $0 \\le t \\le ${end}$ minutes.`.replace(`t/${d}`,`\\frac{t}{${d}}`),{a,b,d,h,end},[
+    return q(`The response of a sensor is modelled by $S(t) = ${h} + ${a}t - ${b}\\mathrm{e}^{t/${d}}$ for $0 \\le t \\le ${end}$, where $t$ is in minutes.`.replace(`t/${d}`,`\\frac{t}{${d}}`),{a,b,d,h,end},[
       P("Find $S'(t)$.",2,ans.expr(`S'(t) = ${a} - ${frac(b,d)}\\mathrm{e}^{\\frac{t}{${d}}}`,["t"]),`Differentiate the exponential using the chain rule. $S'(t) = ${a} - ${frac(b,d)}\\mathrm{e}^{\\frac{t}{${d}}}$.`),
       // The build bounds below guarantee a unique stationary point inside the given interval.
-      P("Find the time when the largest response occurs, to three significant figures.",2,ans.sf(t,3),`Solve $S'(t) = 0$ on the allowed interval; this gives $t \\approx ${sf(t,3)}$.`,`The derivative decreases through zero, so the response rises then falls.`),
-      P("Find the largest response, to three significant figures.",2,ans.sf(f(t),3),`Check the endpoints $S(0) \\approx ${sf(f(0),3)}$ and $S(${end}) \\approx ${sf(f(end),3)}$.`,`At the unrounded stationary time the response is greater: $S(t) \\approx ${sf(f(t),3)}$.`)
+      P("Find the time, in minutes, at which the response is greatest. Give your answer to three significant figures.",2,ans.sf(t,3),`Solve $S'(t) = 0$ on the given interval; this gives $t \\approx ${sf(t,3)}$.`,`The derivative decreases through zero, so the response rises then falls.`),
+      P("Find the greatest response, to three significant figures.",2,ans.sf(f(t),3),`Check the endpoints $S(0) \\approx ${sf(f(0),3)}$ and $S(${end}) \\approx ${sf(f(end),3)}$.`,`At the unrounded stationary time the response is greater: $S(t) \\approx ${sf(f(t),3)}$.`)
     ]);
   }});
 
@@ -170,9 +170,9 @@ QB_PRACTICE_PARTS.push([1, function () { // aa-curve-variation.js
     for(let i=0;i<62;i++){const x=(l+r)/2;if(gap(x)>0)l=x;else r=x;}
     const t=(l+r)/2;
     let first=0;while(gap(first)>=0) first++;
-    return q(`A workshop starts with a reserve of supplies. After $t$ weeks its reserve is $R(t) = ${a}(${p/100})^{t}$ units. It needs a reserve of at least $M(t) = ${b} + ${c}t$ units.`,{a,p,b,c},[
-      P("Find the time at which the reserve equals the required amount, to three significant figures.",3,ans.sf(t,3),`Graph $y = R(t)$ and $y = M(t)$ for $t \\ge 0$.`,"The reserve decreases while the required amount increases, so the crossing is unique.",`The intersection has $t \\approx ${sf(t,3)}$.`),
-      P("Find the first whole number of weeks when the reserve is below the required amount.",2,ans.int(first),`At $t = ${first-1}$ the reserve is not below the target. At $t = ${first}$ it is below.`,`The first whole number of weeks is $${first}$.`)
+    return q(`A workshop starts with a reserve of supplies. After $t$ weeks the reserve is $R(t) = ${a}(${p/100})^{t}$ units. It needs a reserve of at least $M(t) = ${b} + ${c}t$ units.`,{a,p,b,c},[
+      P("Find the time, in weeks, at which the reserve is equal to the required amount. Give your answer to three significant figures.",3,ans.sf(t,3),`Graph $y = R(t)$ and $y = M(t)$ for $t \\ge 0$.`,"The reserve decreases while the required amount increases, so the crossing is unique.",`The intersection has $t \\approx ${sf(t,3)}$.`),
+      P("Find the smallest whole number of weeks after which the reserve is below the required amount.",2,ans.int(first),`At $t = ${first-1}$ the reserve is not below the required amount. At $t = ${first}$ it is below.`,`The smallest whole number of weeks is $${first}$.`)
     ]);
   }});
 })(typeof window === "undefined" ? globalThis : window);
@@ -199,12 +199,12 @@ QB_PRACTICE_PARTS.push([12, function () { // aa-sl-growing-gap.js
           P("Find $G'("+n+")$, in litres per minute.",2,ans.int(slope),
             "Subtract to find $G(t)="+gap+"$, then differentiate: $G'(t)="+rate+"$.",
             "At $t="+n+"$ the difference is increasing at $"+slope+"$ litres per minute."),
-          P("At what time is the difference $G$ greatest?",2,ans.int(h),
+          P("Find the value of $t$ for which $G(t)$ is greatest.",2,ans.int(h),
             "Solve $G'(t)=0$ to get $t="+h+"$.",
             "The derivative of the difference is positive before that time and negative after it, so this is the maximum."),
-          P("Find that greatest difference, in litres.",1,ans.int(max),
+          P("Find the greatest value of $G(t)$, in litres.",1,ans.int(max),
             "Substitute $t="+h+"$ into $G(t)="+gap+"$, giving $"+max+"$ litres."),
-          P("What is happening exactly at $t="+tLater+"$?",2,ans.choice(rng,
+          P("Which statement is true when $t="+tLater+"$?",2,ans.choice(rng,
             O("smaller-gap","Both amounts are rising, but the difference between them is shrinking."),
             [O("a-falling","Tank A is losing water because the difference is shrinking.","A falling difference does not mean A is falling. Compare the two positive rates of filling."),
              O("larger-gap","Both amounts are rising, so the difference between them is growing.","Whether the difference grows depends on which amount increases faster."),
@@ -4135,7 +4135,7 @@ QB_PRACTICE_PARTS.push([67, function () { // practice-games-2020-team-log-rates.
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
   const type="t4-games-2020-team-log-rates";
   const core={type,home:"ai-sl",syllabus:["4.1","4.6"],skills:["SL4.1.bias-reliability","SL4.6.conditional-diagram"],representation:"table",format:"value",situationKey:"games-2020-team-log-rates",calculator:true};
-  const options=["Voice","Text","Tie"], cmp=(a,b)=>a>b?0:a<b?1:2;
+  const options=["Voice","Text","The rates are equal"], cmp=(a,b)=>a>b?0:a<b?1:2;
   const choose=(r,items,right)=>ans.choice(r,{text:items[right],value:right},items.flatMap((text,i)=>i===right?[]:[{text,value:i}]));
   // Each char-room group has 10 q rounds and p q successes, where p is a rate in tenths.
   // Cache only allocations satisfying the requested within-map and pooled order.
@@ -4156,32 +4156,32 @@ QB_PRACTICE_PARTS.push([67, function () { // practice-games-2020-team-log-rates.
   const loc=["small maps","large maps"];
   function display(s){
     const {groups}=s;
-    return {stem:"A club logs rounds in a team game. A round is successful if the team finishes all its tasks before time runs out. The teams chose whether to use voice or text chat; no method was assigned. Each entry shows successful rounds out of total rounds.",
+    return {stem:"A club records the results of rounds in a team game. A round is successful if the team finishes all its tasks before time runs out. Each team chose whether to use voice chat or text chat. The table shows the number of successful rounds out of the total number of rounds played.",
       table:{head:["Map size","Voice","Text"],rows:loc.map((name,i)=>[i===0?"Small":"Large",...groups.map(g=>M(g[i][0])+" of "+M(g[i][1]))])},params:s};
   }
   const pair=(group)=>group.reduce(([p,n],[a,b])=>[p+a,n+b],[0,0]);
   const rate=(g)=>M(fmt.frac(g[0],g[1]));
   const rateWork=(name,g)=>name+": divide "+F(g[0])+" successful rounds by "+F(g[1])+" rounds: "+rate(g)+".";
-  register({...core,syllabus:["4.6"],skills:["SL4.6.conditional-diagram"],unknown:"rate-for-one-group-versus-all-maps",title:"Team log: find a map rate and a pooled rate",levels:[2],build({rng:r}){
+  register({...core,syllabus:["4.6"],skills:["SL4.6.conditional-diagram"],unknown:"rate-for-one-group-versus-all-maps",title:"Team game: find a success rate for one map size and overall",levels:[2],build({rng:r}){
     const s=sample(r),g=s.groups[s.method],one=g[s.map],pooled=pair(g),name=options[s.method];
     return {...display(s),parts:[
-      P("A recorded "+name.toLowerCase()+" round on "+loc[s.map]+" is picked at random. Find the probability it was successful.",2,ans.frac(...one),rateWork(name+" on "+loc[s.map],one)),
-      P("A recorded "+name.toLowerCase()+" round on a map of either size is picked at random. Find the probability it was successful.",2,ans.frac(...pooled),
+      P("One of the rounds played on "+loc[s.map]+" with "+name.toLowerCase()+" chat is chosen at random. Find the probability that it was successful.",2,ans.frac(...one),rateWork(name+" on "+loc[s.map],one)),
+      P("One round is chosen at random from all the rounds played with "+name.toLowerCase()+" chat. Find the probability that it was successful.",2,ans.frac(...pooled),
         "Across both map sizes, add the numbers of successful rounds and add the numbers of rounds separately.",rateWork(name+" across both sizes",pooled))
     ]};
   }});
-  register({...core,unknown:"audit-within-map-and-pooled-rates",title:"Team log: explain a change of ranking",levels:[5],build({rng:r}){
+  register({...core,unknown:"audit-within-map-and-pooled-rates",title:"Team game: compare separate and combined success rates",levels:[5],build({rng:r}){
     const s=sample(r),[v,t]=s.groups, vP=pair(v),tP=pair(t), compare=(a,b)=>cmp(a[0]*b[1],b[0]*a[1]);
     const within=compare(v[0],t[0]), overall=compare(vP,tP), target=s.method?s.groups[1]:s.groups[0], [a,b]=target;
     const equalNumer=a[0]*b[1]+b[0]*a[1],equalDenom=2*a[1]*b[1];
     return {...display(s),parts:[
-      P("Which chat method, if either, has the higher recorded success rate in both map sizes when compared separately?",2,choose(r,["Voice","Text","Neither"],within),
-        rateWork("Voice, small",v[0]),rateWork("Text, small",t[0]),rateWork("Voice, large",v[1]),rateWork("Text, large",t[1]),options[within]+" leads within each map size."),
-      P("Which has the higher success rate when all recorded rounds for each method are pooled?",3,choose(r,options,overall),
-        "Pool successes and totals separately for each chat method.",rateWork("Voice",vP),rateWork("Text",tP), overall===2?"The pooled rates tie.":options[overall]+" leads after pooling.",
-        "A method's pooled rate weights each map size by the number of its rounds on that size.","Other factors could differ between teams or rounds. Teams chose their own method, so the records do not establish a causal effect."),
-      P("For "+options[s.method].toLowerCase()+" chat, find the estimated success probability in a model that chooses each map size with probability one half and uses that size's recorded rate.",3,ans.frac(equalNumer,equalDenom),
-        "Weight the rates by the model probabilities, not by the number of rounds in the records.",M("\\tfrac12\\left("+fmt.frac(...a)+"+"+fmt.frac(...b)+"\\right)="+fmt.frac(equalNumer,equalDenom))+".")
+      P("Which chat method, if either, has the higher success rate on small maps and also on large maps?",2,choose(r,["Voice","Text","Neither"],within),
+        rateWork("Voice, small",v[0]),rateWork("Text, small",t[0]),rateWork("Voice, large",v[1]),rateWork("Text, large",t[1]),options[within]+" chat has the higher rate for each map size."),
+      P("Which chat method has the higher success rate when the results for small and large maps are combined?",3,choose(r,options,overall),
+        "For each chat method, add the numbers of successful rounds and add the total numbers of rounds.",rateWork("Voice",vP),rateWork("Text",tP), overall===2?"The combined rates are equal.":options[overall]+" chat has the higher combined rate.",
+        "The combined rate for a method weights each map size by the number of its rounds on that size.","Other factors could differ between teams or rounds. Teams chose their own method, so the records do not establish a causal effect."),
+      P("In a model, a round is played on a small map or a large map, each with probability "+M("\\dfrac{1}{2}")+". The probability of success is the success rate in the table for that map size. Find the probability that a round with "+options[s.method].toLowerCase()+" chat is successful in this model.",3,ans.frac(equalNumer,equalDenom),
+        "Weight the rates by the model probabilities, not by the numbers of rounds in the table.",M("\\tfrac12\\left("+fmt.frac(...a)+"+"+fmt.frac(...b)+"\\right)="+fmt.frac(equalNumer,equalDenom))+".")
     ]};
   }});
 })(typeof window==="undefined"?globalThis:window);
@@ -4329,8 +4329,8 @@ QB_PRACTICE_PARTS.push([82, function () { // practice-next20-ghost-upload.js
       const x=i*.95,points=[[x-.36,-.37],[x+.36,-.37],[x+.36,.37],[x-.36,.37]];
       shapes.push({type:"polygon",points},{type:"text",at:[x,0],text:track},{type:"text",at:[x,-.60],text:String(i+1)});
     });
-    shapes.push({type:"text",at:[2.38,.69],text:"First six uploads"});
-    return {shapes,compact:true,alt:"Uploads in order by track: "+shown.join(", ")+". The same track order repeats."};
+    shapes.push({type:"text",at:[2.38,.69],text:"First six laps"});
+    return {shapes,compact:true,alt:"Laps in the public list in order, by track: "+shown.join(", ")+". The same track order repeats."};
   }
   const modes=[
     ["identify-all-lap-population",2,["4.1"],["SL4.1.population-sample"]],
@@ -4349,39 +4349,39 @@ QB_PRACTICE_PARTS.push([82, function () { // practice-next20-ghost-upload.js
         best=means.map(x=>x-r.int(1,7)),tracks=["A","B","C"];
       const weighted=values=>weight.reduce((s,x,i)=>s+x*values[i],0);
       const full=weighted(means),sub=weighted(best);
-      let stem="A racing game stores every completed lap in its full archive. The public feed keeps only each player's fastest lap on each track. An analyst wants to describe all completed laps, not just personal bests.";
+      let stem="A racing game stores every completed lap in a full archive. A public list shows only each player's fastest lap on each track. An analyst wants to study the times of all completed laps, not only the fastest ones.";
       let table,parts,graph,firstTrack=null;
       if(level===2){
-        table={head:["Track","Laps","Uploads"],rows:tracks.map((x,i)=>[x,F(all[i]),F(uploads[i])])};
-        parts=[P("How many completed laps are in the population the analyst wants to describe?",1,ans.int(20*u),"Add the three counts in the full-lap column."),
-          P("On track A, what fraction of completed laps appear in the public feed?",2,ans.frac(uploads[0],all[0]),"Divide track A's uploads by all track A laps.")];
+        table={head:["Track","Completed laps","Laps in public list"],rows:tracks.map((x,i)=>[x,F(all[i]),F(uploads[i])])};
+        parts=[P("Find the number of completed laps in the population that the analyst wants to study.",1,ans.int(20*u),"Add the three numbers in the column for completed laps."),
+          P("Find the fraction of the completed laps on track A that appear in the public list.",2,ans.frac(uploads[0],all[0]),"Divide the number of track A laps in the public list by the number of completed laps on track A.")];
       }else if(level===3){
-        table={head:["Track","Laps"],rows:tracks.map((x,i)=>[x,F(all[i])])};
-        stem+=" The analyst takes a sample of "+F(20*d)+" laps from the full archive, with each track represented in proportion to its number of laps.";
-        parts=tracks.map((x,i)=>P("How many laps should the analyst sample from track "+x+"?",2,ans.int(weight[i]*d),
-          "Divide this track's count by the full population count, then multiply by the sample size."));
+        table={head:["Track","Completed laps"],rows:tracks.map((x,i)=>[x,F(all[i])])};
+        stem+=" The analyst takes a stratified sample of "+F(20*d)+" laps from the full archive. The number of laps chosen from each track is proportional to the number of completed laps on that track.";
+        parts=tracks.map((x,i)=>P("Find the number of laps in the sample from track "+x+".",2,ans.int(weight[i]*d),
+          "Divide the number of completed laps on this track by the total number of completed laps, then multiply by the sample size."));
       }else{
-        table={head:["Track","Laps","Mean","Best"],rows:tracks.map((x,i)=>[x,F(all[i]),F(means[i]),F(best[i])])};
-        stem+=" Mean is the all-lap mean time; Best is the mean of the public feed for that track. Both times are in seconds.";
-        const overall=P("Calculate the mean lap time across the full archive, in seconds.",2,ans.frac(full,20),
-          "Multiply each all-lap mean by its track's number of laps. Add the results and divide by the total number of laps.");
-        const fromBest=P("The analyst instead uses the public-feed means but weights each track by its share of laps in the full archive. Find that weighted mean, in seconds.",2,ans.frac(sub,20),
-          "Keep the same three track weights, but replace each all-lap mean with its public-feed mean.");
-        if(level===4)parts=[overall,fromBest,P("How much smaller is this weighted public-feed mean than the true mean, in seconds?",2,ans.frac(full-sub,20),
-          "Subtract the weighted public-feed result from the actual full-archive mean.")];
+        table={head:["Track","Completed laps","Mean, all laps (s)","Mean, public list (s)"],rows:tracks.map((x,i)=>[x,F(all[i]),F(means[i]),F(best[i])])};
+        stem+=" The table shows the mean time of all completed laps on each track, and the mean time of the laps in the public list.";
+        const overall=P("Calculate the mean time of all the laps in the full archive, in seconds.",2,ans.frac(full,20),
+          "Multiply the mean for all laps on each track by the number of laps on that track. Add the results and divide by the total number of laps.");
+        const fromBest=P("The analyst repeats this calculation with the public-list mean for each track, but still uses the numbers of completed laps from the full archive. Find the mean obtained, in seconds.",2,ans.frac(sub,20),
+          "Use the same numbers of laps, but replace the mean for all laps on each track with the public-list mean.");
+        if(level===4)parts=[overall,fromBest,P("Find how much smaller the mean in part (b) is than the mean in part (a), in seconds.",2,ans.frac(full-sub,20),
+          "Subtract the mean found from the public list from the mean of all the laps in the full archive.")];
         else{
           const start=r.int(0,2),order=[tracks[start],tracks[(start+1)%3],tracks[(start+2)%3]];
           graph=feedStrip(order);firstTrack=order[0];
-          stem+=" The diagram shows the first six uploads in an early part of the public feed. The same three-track order repeats throughout that part. The analyst proposes taking the first entry and then every third entry.";
+          stem+=" The diagram shows the tracks of the first six laps in the public list. The same order of three tracks repeats all through the list. The analyst first plans to take a sample from the public list by choosing the first lap and then every third lap.";
           const picked=ans.choice(r,{text:"Track "+order[0],value:order[0]},[...order.slice(1).map(x=>({text:"Track "+x,value:x})),{text:"All three tracks",value:"all"}]);
-          parts=[P("Which track or tracks would that first sampling rule select?",1,picked,
+          parts=[P("Which track or tracks would be in this sample?",1,picked,
             "The sampling interval is exactly the length of the repeating pattern, so all samples fall in the same position in the cycle."),
-            P("The analyst has access to the full archive. For a proportional stratified sample of "+F(20*d)+" completed laps, find the sample count for track B.",2,
-              ans.int(weight[1]*d),"Multiply the requested overall sample size by the full-archive share of track B."),
+            P("The analyst decides instead to take a stratified sample of "+F(20*d)+" laps from the full archive. The number of laps chosen from each track is proportional to the number of completed laps on that track. Find the number of laps in the sample from track B.",2,
+              ans.int(weight[1]*d),"Multiply the total sample size by the fraction of all completed laps that are on track B."),
             overall,fromBest,
-            P("Would correcting just the track proportions in the public feed be enough to estimate the full-archive mean fairly? Explain.",2,
-              ans.self("No. The public feed selects personal-best laps within each track, so even using the correct track weights does not remove that selection bias."),
-              "Distinguish bias between tracks from bias within a track. The proposed weighted mean still uses fastest-lap values.")];
+            P("The analyst takes a sample from the public list with the correct proportion of laps from each track. Explain whether this gives a fair estimate of the mean time of all the laps in the full archive.",2,
+              ans.self("It does not. The public list contains only each player's fastest lap on each track, so the sample is biased towards short times even when the proportions of the tracks are correct."),
+              "Correct proportions remove the bias between tracks, but not the bias within each track. The times used are still those of the fastest laps.")];
         }
       }
       return {stem,table,graph,parts,params:{weight,all,uploads,means,best,d,start:firstTrack}};
@@ -4410,54 +4410,54 @@ QB_PRACTICE_PARTS.push([83, function () { // practice-next20-hex-harvest.js
   ];
   for(const [unknown,level,syllabus,skills] of modes)register({
     type:"t4-next20-hex-harvest",home:"aa-sl",syllabus,skills,unknown,
-    title:["","Count rolls that earn tokens","Find the chance of an empty harvest","Compare expected productive rounds","Compare two harvest distributions","Choose a harvest layout for two different goals"][level],
+    title:["","Count rolls that earn tokens","Find the chance of an empty harvest","Compare expected numbers of rounds that earn tokens","Compare two harvest distributions","Choose a harvest layout for two different goals"][level],
     representation:"table",levels:[level],calculator:level>=4,format:"value",situationKey:"hex-harvest-layout",
     build({rng:r}){
       const {a,b,c,w}=r.pick(routes),p=2*w,q=w,D=36;
       const n=level===5?r.int(2,5):level===3?r.int(2,7)*D:2;
-      const stem="In this board-game variant, you choose one layout and keep it for every round. Each round you roll two fair six-sided dice and add their scores. The table shows how many tokens that layout earns. Any total not listed for your layout earns no tokens. Rounds are independent.";
+      const stem="In a board game, a player chooses layout A or layout B and keeps it for every round. In each round, the player rolls two fair six-sided dice and adds the scores. The table shows the totals that earn tokens for each layout. All other totals earn no tokens. The rounds are independent.";
       const table={head:["Layout","Dice total","Tokens"],rows:[["A",F(a),F(1)],["A",F(b),F(1)],["B",F(c),F(2)]]};
       const frac=(v,d=D)=>ans.frac(v,d);
       let parts;
       if(level===1)parts=[
-        P("Find the number of ordered dice outcomes that produce the first total listed for layout A.",1,ans.int(ways(a)),
+        P("An outcome is an ordered pair of scores on the two dice. Find the number of outcomes that give the first total listed for layout A.",1,ans.int(ways(a)),
           "Treat the two dice as distinguishable. List one pair for each possible score on the first die."),
         P("Find the probability that layout A earns a token in one round.",1,frac(p),
           "The two totals listed for A cannot occur on the same roll. Add their outcome counts and divide by "+F(D)+".")];
       if(level===2)parts=[
         P("Find the probability that layout B earns no tokens in one round.",2,frac(D-q),
           "Find the probability of layout B's listed total. Subtract it from "+F(1)+"."),
-        P("Find the probability that layout B earns at least one token over two rounds.",2,frac(D*D-(D-q)**2,D*D),
+        P("Find the probability that layout B earns at least one token in two rounds.",2,frac(D*D-(D-q)**2,D*D),
           "The complement is two rounds with no tokens. Multiply the two independent no-token probabilities, then subtract from "+F(1)+".")];
       if(level===3)parts=[
-        P("Over "+F(n)+" rounds with layout A, find the expected number of rounds that earn at least one token.",2,ans.int(n*p/D),
+        P("Find the expected number of rounds that earn at least one token when "+F(n)+" rounds are played with layout A.",2,ans.int(n*p/D),
           "Multiply the number of rounds by the probability of either of A's listed totals."),
-        P("Over the same number of rounds with layout B, find the expected number of rounds that earn at least one token.",2,ans.int(n*q/D),
-          "A round with two tokens still counts as one productive round. Multiply by the probability of B's listed total."),
-        P("Find the difference between the two expected numbers of productive rounds.",1,ans.int(n*(p-q)/D),
-          "Subtract B's expected number of productive rounds from A's.")];
+        P("Find the expected number of rounds that earn at least one token when "+F(n)+" rounds are played with layout B.",2,ans.int(n*q/D),
+          "A round with two tokens still counts as only one round. Multiply by the probability of B's listed total."),
+        P("Find the difference between these two expected numbers of rounds.",1,ans.int(n*(p-q)/D),
+          "Subtract the expected number for B from the expected number for A.")];
       if(level===4)parts=[
-        P("For layout B, find the probability that the one-round payout is zero.",1,frac(D-q),"The only nonzero outcome is the listed dice total."),
-        P("For layout B, find the probability that the one-round payout is two tokens.",1,frac(q),"Count ordered pairs for B's total and divide by "+F(D)+"."),
-        P("Find the expected token payout per round for layout A.",2,frac(p),
-          "Sum the probabilities for A's two paying totals. Each earns one token."),
-        P("Find the expected token payout per round for layout B.",2,frac(2*q),
-          "Multiply the probability of B's paying total by two tokens.")];
+        P("Find the probability that layout B earns no tokens in one round.",1,frac(D-q),"Layout B earns tokens only for its listed total. Subtract the probability of this total from "+F(1)+"."),
+        P("Find the probability that layout B earns two tokens in one round.",1,frac(q),"Count ordered pairs for B's total and divide by "+F(D)+"."),
+        P("Find the expected number of tokens per round for layout A.",2,frac(p),
+          "Add the probabilities of A's two listed totals. Each earns one token."),
+        P("Find the expected number of tokens per round for layout B.",2,frac(2*q),
+          "Multiply the probability of B's listed total by two tokens.")];
       if(level===5){
         const d=D**n,noneA=(D-p)**n,noneB=(D-q)**n,oneA=n*p*(D-p)**(n-1);
         parts=[
-          P("You play "+F(n)+" rounds. Calculate the expected total number of tokens with layout A.",2,frac(n*p),
-            "A's expectation per round is the probability of either paying total. Multiply by the number of rounds."),
-          P("Calculate the expected total number of tokens over those rounds with layout B.",2,frac(n*2*q),
-            "B pays two tokens when its listed total occurs. Its expected total matches A's."),
-          P("For the goal of at least one token, find the difference between the two layouts’ probabilities (larger minus smaller). Give your answer to three significant figures.",2,ans.sf((noneB-noneA)/d,3),
-            "For each layout, subtract the probability of no paying rounds from one. Compare the resulting chances."),
-          P("For the goal of at least two tokens, find the difference between the two layouts’ probabilities (larger minus smaller). Give your answer to three significant figures.",3,ans.sf((noneA+oneA-noneB)/d,3),
-            "Layout B needs at least one paying round.",
-            "Layout A needs at least two paying rounds. Subtract the probabilities of zero and exactly one paying round from one. Any one of the "+F(n)+" rounds could be the only paying round."),
-          P("Recommend a layout for each goal. Explain why the expected totals are not enough to decide.",2,
-            ans.self("Choose layout A for at least one token and layout B for at least two tokens. They have the same expected total but different payout distributions."),
-            "Compare the goal-specific chances: A pays on more dice totals, but a single paying B round already gives two tokens.")];
+          P("Calculate the expected total number of tokens earned in "+F(n)+" rounds with layout A.",2,frac(n*p),
+            "The expected number of tokens per round for A is the probability of either of its listed totals. Multiply by the number of rounds."),
+          P("Calculate the expected total number of tokens earned in "+F(n)+" rounds with layout B.",2,frac(n*2*q),
+            "B earns two tokens when its listed total occurs. Its expected total matches A's."),
+          P("For each layout, consider the probability of earning at least one token in "+F(n)+" rounds. Find the larger probability minus the smaller probability. Give your answer to three significant figures.",2,ans.sf((noneB-noneA)/d,3),
+            "For each layout, subtract the probability of earning no tokens in any round from one. Then compare the two probabilities."),
+          P("For each layout, consider the probability of earning at least two tokens in "+F(n)+" rounds. Find the larger probability minus the smaller probability. Give your answer to three significant figures.",3,ans.sf((noneA+oneA-noneB)/d,3),
+            "Layout B must earn tokens in at least one round.",
+            "Layout A must earn a token in at least two rounds. Subtract from one the probabilities that it earns a token in no rounds and in exactly one round. This one round could be any of the "+F(n)+" rounds."),
+          P("State which layout is better for earning at least one token and which is better for earning at least two tokens. Explain why the expected totals are not enough to decide.",2,
+            ans.self("Choose layout A for at least one token and layout B for at least two tokens. They have the same expected total but different probability distributions."),
+            "Compare the probabilities: A earns tokens for more outcomes, but B earns two tokens in a single successful round.")];
       }
       return {stem,table,parts,params:{a,b,c,n}};
     }
@@ -4621,7 +4621,7 @@ QB_PRACTICE_PARTS.push([146, function () { // practice-wave2-w18-w19.js
     type: "fn-ai-test-model", unknown: "shared-exponential-ceiling-from-two-measurement-bands", representation: "table",
     format: "value", levels: [5], syllabus: ["2.6", "2.5", "1.6"],
     skills: ["AI-SL2.6.test-model", "AI-SL2.5.exponential-model", "AI-SL1.6.bounds-of-calculation"],
-    title: "Test a shared exponential model using two uncertain readings",
+    title: "Test an exponential model using two temperature ranges",
     build({ rng }) {
       const start = rng.int(14, 24), low = start + 4 * rng.int(6, 13), high = low + 4 * rng.int(1, 3);
       const first = [(start + low) / 2, (start + high) / 2];
@@ -4636,38 +4636,38 @@ QB_PRACTICE_PARTS.push([146, function () { // practice-wave2-w18-w19.js
       const closest = Math.max(next[0], Math.min(next[1], center)), tolerance = Math.abs(center - closest);
       const range = ([l, u]) => M("[" + num(l) + "," + num(u) + "]");
       const answerIndex = {
-        none: opt("none", "No single limiting temperature fits both readings.", "The output intervals overlap or touch, so at least one common limit works."),
-        one: opt("one", "Exactly one limiting temperature fits both readings.", "Both closed intervals must meet at just one endpoint for there to be exactly one common limit."),
-        many: opt("many", "More than one limiting temperature fits both readings.", "An empty intersection gives no common limit, and a single point gives only one."),
+        none: opt("none", "No value of $C$ fits both ranges.", "The ranges at two minutes overlap or touch, so at least one value of $C$ fits both."),
+        one: opt("one", "Exactly one value of $C$ fits both ranges.", "The two ranges must meet at just one endpoint for there to be exactly one value of $C$."),
+        many: opt("many", "More than one value of $C$ fits both ranges.", "If the ranges do not meet there is no value of $C$, and if they meet at a single point there is only one."),
       };
       return {
         params: { start, first, center, half, second },
-        stem: "A container starts at " + M(start + "^{\\circ}\\mathrm{C}") + " and warms over time. Its proposed temperature model, in degrees Celsius at time " + M("t") +
-          " minutes, is " + M("T(t)=C-(C-" + start + ")\\left(\\frac{1}{2}\\right)^{t}") + ", with " + M("t\\ge 0") + " and one fixed limiting temperature " +
-          M("C>" + start) + ". The table gives inclusive ranges for the actual temperatures at two times.",
+        stem: "A container at a temperature of " + M(start + "^{\\circ}\\mathrm{C}") + " starts to warm up. Its temperature, in degrees Celsius, after " + M("t") +
+          " minutes is modelled by " + M("T(t)=C-(C-" + start + ")\\left(\\frac{1}{2}\\right)^{t}") + ", where " + M("t\\ge 0") + " and " + M("C") + " is a constant with " +
+          M("C>" + start) + ". The table gives the range of possible temperatures, including the endpoints, at two times.",
         table: { head: ["Time in minutes", "Temperature range in degrees Celsius"], rows: [[N(1), range(first)], [N(2), range(second)]] },
         parts: [
-          P("Using the first reading alone, find the smallest possible value of " + M("C") + ".", 1, ans.int(low), [
-            "The first reading is " + M("T(1)=\\dfrac{C+" + start + "}{2}") + ", so " + M("C=2T(1)-" + start) + ".",
-            "The smallest fitted limit comes from the lower endpoint " + N(first[0]) + ", giving " + N(low) + ".",
+          P("Using only the range at one minute, find the smallest possible value of " + M("C") + ".", 1, ans.int(low), [
+            "At one minute, " + M("T(1)=\\dfrac{C+" + start + "}{2}") + ", so " + M("C=2T(1)-" + start) + ".",
+            "The smallest value of " + M("C") + " comes from the lower endpoint " + N(first[0]) + ", which gives " + N(low) + ".",
           ]),
-          P("Using the first reading alone, find the greatest possible value of " + M("C") + ".", 1, ans.int(high), [
-            "The largest comes from the upper endpoint " + N(first[1]) + ", which gives " + N(high) + ".",
+          P("Using only the range at one minute, find the greatest possible value of " + M("C") + ".", 1, ans.int(high), [
+            "The greatest value comes from the upper endpoint " + N(first[1]) + ", which gives " + N(high) + ".",
           ]),
-          P("What can be said about a single model fitting both readings?", 3, ans.choice(rng, answerIndex[verdict],
+          P("Which statement is correct when both ranges are used?", 3, ans.choice(rng, answerIndex[verdict],
             Object.entries(answerIndex).filter(([id]) => id !== verdict).map(([, item]) => item), 3), [
-            "At two minutes, " + M("T(2)=\\dfrac{3C+" + start + "}{4}") + ". The limits from the first reading give a predicted temperature band " + range(next) + ".",
-            "The second reading allows the band " + range(second) + ".",
-            verdict === "none" ? "The bands do not meet. Each reading alone allows a limit, but none works for both." :
-              verdict === "one" ? "The closed bands meet at one endpoint. That temperature comes from exactly one value of the limit." :
-              "The overlapping band has positive length. Every temperature in the overlap comes from a distinct feasible limit.",
+            "At two minutes, " + M("T(2)=\\dfrac{3C+" + start + "}{4}") + ". The values of " + M("C") + " from the first range give predicted temperatures " + range(next) + ".",
+            "The second range in the table is " + range(second) + ".",
+            verdict === "none" ? "These ranges do not meet, so no value of $C$ works for both." :
+              verdict === "one" ? "These ranges meet at one endpoint. That temperature comes from exactly one value of $C$." :
+              "These ranges overlap in an interval. Each temperature in the overlap comes from a different value of $C$.",
           ]),
-          P("Keep the first reading. Centre a new second band at " + N(center) + " degrees Celsius. Find the smallest non-negative number of degrees above and below the centre that the new band must allow so a common model exists.", 2, ans.int(tolerance), [
-            "The predicted band " + range(next) + " is unchanged. The closest permitted temperature to " + N(center) + " is " + N(closest) + ".",
-            "Use the distance " + absolute(center, closest) + ", which is " + N(tolerance) + ". An exact endpoint touch is allowed.",
+          P("The range at two minutes is replaced by " + M(num(center) + "\\pm d") + " degrees Celsius, where " + M("d\\ge 0") + ". The range at one minute does not change. Find the smallest value of " + M("d") + " for which at least one value of " + M("C") + " fits both ranges.", 2, ans.int(tolerance), [
+            "The predicted range " + range(next) + " does not change. The closest temperature in it to " + N(center) + " is " + N(closest) + ".",
+            "Use the distance " + absolute(center, closest) + ", which is " + N(tolerance) + ". The endpoints are included, so it is enough for the ranges to meet at one endpoint.",
           ]),
-          P("At this smallest allowance, find the limiting temperature, in degrees Celsius.", 1, ans.frac(4 * closest - start, 3), [
-            "The new range first admits the predicted temperature " + N(closest) + ".",
+          P("For this value of $d$, find the exact value of $C$.", 1, ans.frac(4 * closest - start, 3), [
+            "The two ranges meet at the temperature " + N(closest) + ".",
             "Solve " + M("\\dfrac{3C+" + start + "}{4}=" + num(closest)) + " to give " + M("C=" + frac(4 * closest - start, 3)) + ".",
           ]),
         ],
@@ -4679,7 +4679,7 @@ QB_PRACTICE_PARTS.push([146, function () { // practice-wave2-w18-w19.js
     home: "aa-hl", calculator: false, type: "t4-ahl-bayes", unknown: "normal-tails-reverse-the-more-likely-source", representation: "table",
     format: "value", levels: [5], syllabus: ["4.13","4.9"],
     skills: ["AHL4.13.bayes-formula","AHL4.13.total-probability","SL4.9.symmetry-probability"],
-    title: "Use normal tails to find when a reading reverses the likely source",
+    title: "Use normal distributions and Bayes’ theorem to compare two sources",
     build({ rng }) {
       const a = rng.int(8, 18), b = rng.int(23, 36), k = rng.int(18, 46);
       const i = rng.int(3, 6), j = rng.int(1, i - 1);
@@ -4689,46 +4689,46 @@ QB_PRACTICE_PARTS.push([146, function () { // practice-wave2-w18-w19.js
       const pA = M(frac(a, 100)), pB = M(frac(b, 100)), p = M("p"), kx = M("X>" + k), notKx = M("X\\le " + k);
       return {
         params: { k, i, j, a, b, u, v },
-        stem: "An instrument reading " + M("X") + " comes from source A or source B. Within each source, readings are normally distributed. The table shows each mean and the probability of falling in a symmetric interval ending at " + N(k) +
-          ". Initially, the probability of selecting source A is " + M(frac(u, v)) + ".",
+        stem: "A reading " + M("X") + " comes from source A or source B. The readings from each source are normally distributed. For each source, the table shows the mean, an interval that is symmetric about the mean, and the probability that a reading from that source is in the interval." +
+          " The probability that a reading comes from source A is " + M(frac(u, v)) + ".",
         table: {
-          head: ["Source", "Mean", "Central interval", "Probability in the interval"],
+          head: ["Source", "Mean", "Interval", "Probability in the interval"],
           rows: [
             ["A", N(k - i), M("[" + (k - 2 * i) + "," + k + "]"), M(frac(100 - 2 * a, 100))],
             ["B", N(k - j), M("[" + (k - 2 * j) + "," + k + "]"), M(frac(100 - 2 * b, 100))],
           ],
         },
         parts: [
-          P("Find the probability of " + kx + " for a reading known to come from source A.", 1, ans.frac(a, 100), [
-            "There are two equal tails outside A's central interval. The upper one has probability " + pA + ".",
+          P("Given that a reading comes from source A, find the probability that " + kx + ".", 1, ans.frac(a, 100), [
+            "There are two equal tails outside the interval for A. The upper one has probability " + pA + ".",
           ]),
-          P("Find the probability of " + kx + " for a reading known to come from source B.", 1, ans.frac(b, 100), [
-            "Repeat the symmetry argument using B's central probability, giving " + pB + ".",
+          P("Given that a reading comes from source B, find the probability that " + kx + ".", 1, ans.frac(b, 100), [
+            "Use symmetry in the same way with the probability for B, giving " + pB + ".",
           ]),
-          P("A reading satisfies " + kx + ". Find the probability that it came from source A.", 2, ans.frac(upperA, upperA + upperB), [
-            "Multiply each source's prior probability by its own upper-tail probability.",
-            "The two joint weights, scaled by a common positive constant, are " + N(upperA) + " and " + N(upperB) + ". Source A's share is " + M(frac(upperA, upperA + upperB)) + ".",
+          P("Given that " + kx + ", find the probability that the reading comes from source A.", 2, ans.frac(upperA, upperA + upperB), [
+            "Multiply the probability of each source by its own upper-tail probability.",
+            "The two products are in the ratio " + M(num(upperA) + ":" + num(upperB)) + ". The probability of source A is " + M(frac(upperA, upperA + upperB)) + ".",
           ]),
-          P("A reading instead satisfies " + notKx + ". Find the probability that it came from source A.", 2, ans.frac(lowerA, lowerA + lowerB), [
-            "Within each source use the complement of the upper-tail probability. The resulting scaled joint weights are " + N(lowerA) + " and " + N(lowerB) + ".",
-            "Source A's share of these two weights is " + M(frac(lowerA, lowerA + lowerB)) + ".",
+          P("Given that " + notKx + ", find the probability that the reading comes from source A.", 2, ans.frac(lowerA, lowerA + lowerB), [
+            "For each source, use the complement of the upper-tail probability. The two products are in the ratio " + M(num(lowerA) + ":" + num(lowerB)) + ".",
+            "The probability of source A is " + M(frac(lowerA, lowerA + lowerB)) + ".",
           ]),
-          P("Now let " + p + " be the prior probability of source A. Find the value at which the two sources are equally likely after a reading satisfying " + notKx + ".", 2, ans.frac(...lo), [
-            "Equate the two joint weights: " + M(num(100-a) + "p=" + num(100-b) + "(1-p)") + ". The common factor of one hundred cancels.",
-            "This gives " + M("p=" + frac(...lo)) + ". Larger priors make A more likely for this group.",
+          P("The probability that a reading comes from source A is now changed to " + p + ". Find the value of " + p + " for which the two sources are equally likely, given that " + notKx + ".", 2, ans.frac(...lo), [
+            "Equate the two products: " + M(num(100-a) + "p=" + num(100-b) + "(1-p)") + ". The common factor of one hundred cancels.",
+            "This gives " + M("p=" + frac(...lo)) + ". For larger values of $p$, source A is more likely.",
           ]),
-          P("Find the value of " + p + " at which the two sources are tied after a reading satisfying " + kx + ".", 2, ans.frac(...hi), [
-            "Equate the upper-tail joint weights: " + M(num(a) + "p=" + num(b) + "(1-p)") + ".",
-            "This gives " + M("p=" + frac(...hi)) + ". Smaller priors make B more likely for this group.",
+          P("Find the value of " + p + " for which the two sources are equally likely, given that " + kx + ".", 2, ans.frac(...hi), [
+            "Equate the two products for the upper tails: " + M(num(a) + "p=" + num(b) + "(1-p)") + ".",
+            "This gives " + M("p=" + frac(...hi)) + ". For smaller values of $p$, source B is more likely.",
           ]),
-          P("When is B strictly more likely above the cutoff and A strictly more likely at or below it?", 1, ans.choice(rng,
+          P("Find the set of values of " + p + " for which source B is more likely than source A given that " + kx + ", and source A is more likely than source B given that " + notKx + ".", 1, ans.choice(rng,
             opt("strict-middle", M(frac(...lo) + "<p<" + frac(...hi))),
             [
-              opt("inclusive", M(frac(...lo) + "\\le p\\le " + frac(...hi)), "At either endpoint one of the two decisions is a tie, not a strict preference."),
+              opt("inclusive", M(frac(...lo) + "\\le p\\le " + frac(...hi)), "At each endpoint the two sources are equally likely in one of the two cases."),
               opt("outside", M("p<" + frac(...lo)) + " or " + M("p>" + frac(...hi)), "Both comparisons have to hold, not just one."),
-              opt("all", "For every prior between zero and one.", "The cutoff changes the more likely source only for certain prior mixes."),
+              opt("all", "$0<p<1$", "The more likely source changes only for some values of $p$."),
             ],4), [
-              "Both strict comparisons must hold. The lower tie point is excluded because A must win at or below the cutoff; the upper is excluded because B must win above it.",
+              "Both conditions must hold. The endpoints are not included, because at each endpoint the two sources are equally likely in one of the cases.",
             ]),
         ],
       };
@@ -4921,7 +4921,7 @@ QB_PRACTICE_PARTS.push([150, function () { // practice-wave3-w05-w06.js
     type: "t4-wave3-frequency-audit", unknown: "recover-sharp-count-bounds-from-mean-and-median",
     representation: "table", format: "value", home: "ai-sl", notFor: ["aa-sl", "aa-hl"], syllabus: ["4.3"],
     skills: ["SL4.3.mean-median-mode", "SL4.3.mean-totals"],
-    levels: [5], calculator: true, title: "Work out what a missing frequency table can prove",
+    levels: [5], calculator: true, title: "Find missing frequencies using a mean and a median",
     build({ rng }) {
       const mode = rng.pick(["guaranteed", "possible", "impossible", "largest-threshold", "exact-tally"]);
       const {h,f,d,lo,hi} = rng.pick(pools[rng.pick([-1,0,1])]), n=2*h, m=n-f;
@@ -4932,46 +4932,46 @@ QB_PRACTICE_PARTS.push([150, function () { // practice-wave3-w05-w06.js
       const [minX,maxX] = lower ? [lo,hi] : [hi,lo], min=count(minX), max=count(maxX);
       const witness = x => [f,x,m-2*x-d,x+d].join(",\ ");
       const rankWorking = [
-        T`Both central scores must be $${scores[2]}$. The two surrounding categories cannot be the central pair because $${scores[2]}$ occurs at least once and would lie between them.`,
-        T`There are $f+x$ scores below the median and $z$ above it, so each count is at most $${h-1}$. Positivity of $x,y,z$ and these bounds give $${lo}\le x\le ${hi}$, with $x$ an integer.`,
+        T`Both middle scores must be $${scores[2]}$. They cannot be the scores on either side of $${scores[2]}$, because $${scores[2]}$ occurs at least once and lies between them.`,
+        T`There are $f+x$ scores below the median and $z$ above it, so each count is at most $${h-1}$. Since $x$, $y$ and $z$ are also positive, $${lo}\le x\le ${hi}$, where $x$ is an integer.`,
       ];
       let claim, last;
       if (mode === "largest-threshold") {
-        last = P(T`The report must guarantee that at least $K$ sessions have scores ${cut}$${scores[2]}$. What is the greatest integer $K$ it can guarantee?`, 3, ans.int(min),
-          T`Every compatible table has at least $${min}$ such sessions, and a table with exactly $${min}$ is attainable. A higher threshold is not guaranteed.`);
+        last = P(T`It is certain that at least $K$ sessions have scores ${cut}$${scores[2]}$, where $K$ is an integer. Find the greatest possible value of $K$.`, 3, ans.int(min),
+          T`Every possible table has at least $${min}$ such sessions, and there is a table with exactly $${min}$. So a greater value of $K$ is not certain.`);
       } else if (mode === "exact-tally") {
         claim=rng.int(min+1,max-1);
         const x = lower ? claim-f : m-claim;
-        last = P(T`A new report gives exactly $${claim}$ sessions with scores ${cut}$${scores[2]}$. Find the frequency at score $${scores[3]}$.`, 3, ans.int(x+d),
+        last = P(T`It is now given that exactly $${claim}$ sessions have scores ${cut}$${scores[2]}$. Find the frequency of the score $${scores[3]}$.`, 3, ans.int(x+d),
           lower ? T`The new count is $f+x=${claim}$, so $x=${x}$.` : T`The new count is $y+z=${m}-x=${claim}$, so $x=${x}$.`,
-          T`Then the recovered frequencies in score order are $${witness(x)}$. They satisfy the total, exact mean and median.`);
+          T`The frequencies, in order of score, are $${witness(x)}$. They give the correct total, mean and median.`);
       } else {
         claim=mode==="guaranteed"? min : mode==="possible"? rng.int(min+1,max) : Math.min(n-1,max+rng.int(1,2));
         const options = [
-          O("guaranteed", "Guaranteed for every compatible table.", "Compare the claim to the smallest possible count, not the largest."),
-          O("possible", "Possible for some compatible tables, but not guaranteed.", "An attainable upper bound does not mean every table reaches that count."),
-          O("impossible", "Impossible for every compatible table.", "Use the upper bound and allow equality with the claimed threshold."),
+          O("guaranteed", "It must be true.", "Compare the claim with the smallest possible number of sessions, not the largest."),
+          O("possible", "It could be true, but it does not have to be true.", "Compare the claim with both the smallest and the largest possible number of sessions."),
+          O("impossible", "It cannot be true.", "Compare the claim with the largest possible number of sessions."),
         ];
-        last = P(T`A reviewer claims at least $${claim}$ sessions have scores ${cut}$${scores[2]}$. What can the known statistics establish about this claim?`, 3, choose(rng,options,mode),
-          T`The smallest possible count is $${min}$ and the largest is $${max}$. Both are attainable.`,
-          mode==="guaranteed" ? T`The threshold is $${claim}$, which even the smallest count meets.` :
-            mode==="possible" ? T`The largest table meets $${claim}$, but the smallest does not.` :
-            T`The threshold $${claim}$ exceeds the largest count, so no table can meet it.`);
+        last = P(T`A coach claims that at least $${claim}$ sessions have scores ${cut}$${scores[2]}$. Which statement about this claim is correct?`, 3, choose(rng,options,mode),
+          T`The smallest possible number of sessions is $${min}$ and the largest is $${max}$.`,
+          mode==="guaranteed" ? T`The claim is at least $${claim}$, which is true even for the smallest number.` :
+            mode==="possible" ? T`The largest number is at least $${claim}$, but the smallest is not.` :
+            T`The number $${claim}$ is greater than the largest possible number, so the claim is false.`);
       }
       return {
         params: { mode,n,f,scores,total,lower,claim:claim??null },
-        stem: T`An archive has $${n}$ training sessions. Every session has one of the four scores shown, and every score category occurs. The exact mean score is ${R(total,n)} and the median is $${scores[2]}$. The frequencies $x,y,z$ are missing from the archive.`,
+        stem: T`The table shows the scores for $${n}$ training sessions. The frequencies $x$, $y$ and $z$ are unknown positive integers. The mean score is exactly ${R(total,n)} and the median score is $${scores[2]}$.`,
         table: { head:["Score",...scores.map(N)], rows:[["Frequency",N(f),"$x$","$y$","$z$"]] },
         parts: [
           P("Find the sum of all the scores.", 2, ans.int(total),
             T`Multiply the exact mean by the number of sessions: $${fmt.frac(total,n)}\times ${n}=${fmt.num(total)}$.`),
-          P("Using that sum and the total frequency, find $z-x$.", 2, ans.int(d),
-            T`The missing frequencies sum to $x+y+z=${m}$. Subtract the baseline score from each score and divide by $${step}$ so that the four scores become $0,1,2,3$.`,
-            T`The adjusted total gives $x+2y+3z=${2*m+d}$. Subtract twice the missing-frequency total to get $z-x=${d}$, so $z=x${d<0?d:d>0?"+"+d:""}$ and $y=${m-d}-2x$.`),
+          P("Hence find the value of $z-x$.", 2, ans.int(d),
+            T`The missing frequencies sum to $x+y+z=${m}$. Subtract the lowest score from each score and divide by $${step}$ so that the four scores become $0,1,2,3$.`,
+            T`The adjusted total gives $x+2y+3z=${2*m+d}$. Subtract twice the sum of the missing frequencies to get $z-x=${d}$, so $z=x${d<0?d:d>0?"+"+d:""}$ and $y=${m-d}-2x$.`),
           P(T`Find the smallest possible number of sessions with scores ${cut}$${scores[2]}$.`, 3, ans.int(min),
-            ...rankWorking, T`The count is ${lower?T`$${f}+x$`:T`$${m}-x$`}. Its minimum is $${min}$ at $x=${minX}$. The table is attainable: in score order the frequencies are $${witness(minX)}$.`),
+            ...rankWorking, T`The count is ${lower?T`$${f}+x$`:T`$${m}-x$`}. Its minimum is $${min}$ at $x=${minX}$. The frequencies are then, in order of score, $${witness(minX)}$.`),
           P(T`Find the largest possible number of sessions with scores ${cut}$${scores[2]}$.`, 3, ans.int(max),
-            T`Use the other endpoint, $x=${maxX}$, to get $${max}$. Its attainable frequencies in score order are $${witness(maxX)}$.`),
+            T`Use the other endpoint, $x=${maxX}$, to get $${max}$. The frequencies are then, in order of score, $${witness(maxX)}$.`),
           last,
         ],
       };
@@ -4982,7 +4982,7 @@ QB_PRACTICE_PARTS.push([150, function () { // practice-wave3-w05-w06.js
     type: "t5-wave3-compare-two-peaks", unknown: "compare-peaks-with-signed-accumulation",
     representation: "equation", format: "value", home: "aa-sl", notFor: ["ai-sl","ai-hl"], syllabus: ["5.8","5.11"],
     skills: ["SL5.8.closed-interval-extremes","SL5.8.classify-stationary-points","SL5.11.evaluate-definite","SL5.11.unknown-limit-or-parameter"],
-    levels: [5], calculator: false, title: "Use a signed integral to compare competing temperature peaks",
+    levels: [5], calculator: false, title: "Use an integral to compare two temperature maxima",
     build({ rng }) {
       const mode=rng.pick(["left-only","right-only","touch-left","touch-right","straddle","tie","identify","incompatible"]);
       const a=rng.int(1,5), s=rng.int(1,3), c=a+s, b=c+s, k=rng.int(1,3);
@@ -4990,25 +4990,25 @@ QB_PRACTICE_PARTS.push([150, function () { // practice-wave3-w05-w06.js
       const diagnosis=mode==="identify" || mode==="incompatible";
       const i=rng.int(-3,3), centerPhrase=T`(${c}-m)`;
       const kf=diagnosis?"k":k===1?"":String(k);
-      const stem=T`A device is monitored from $t=${start}$ to $t=${end}$ minutes. The temperature $T(t)$ is in degrees Celsius. Its rate of change is $T'(t)=-${kf}(t-${a})(t-m)(t-${b})$, where $${a}<m<${b}$${diagnosis?" and $k>0$":""}.`;
+      const stem=T`The temperature of a device, in degrees Celsius, after $t$ minutes is $T(t)$, for $${start}\le t\le ${end}$. Its rate of change is $T'(t)=-${kf}(t-${a})(t-m)(t-${b})$, where $${a}<m<${b}$${diagnosis?" and $k>0$":""}.`;
       const candidate = [
-        O("peaks", T`At $t=${a}$, $t=${b}$, or both.`, "The two stationary points where the gradient changes from positive to negative are the only candidates."),
+        O("peaks", T`At $t=${a}$, $t=${b}$, or both.`, "The greatest value can only be at a stationary point where the derivative changes from positive to negative."),
         O("middle", T`Only at $t=m$.`, "A derivative changing from negative to positive makes a minimum, not a maximum."),
         O("end", T`At $t=${start}$, $t=${end}$, or both.`, "Check whether the temperature is increasing just after the start or decreasing before the end."),
       ];
-      const first = P("Use the signs of the derivative to identify the only times at which the greatest temperature could occur.", 3, choose(rng,candidate,"peaks"),
-        T`The successive signs are $+,-,+,-$. The middle stationary point is a minimum, and the endpoints are beaten by their neighbouring peaks.`,
-        T`Only $t=${a}$ and $t=${b}$ can be greatest on the full trial.`);
+      const first = P("By considering the sign of $T'(t)$, decide when the greatest temperature can occur.", 3, choose(rng,candidate,"peaks"),
+        T`The successive signs are $+,-,+,-$. The middle stationary point is a minimum, and the temperature at each endpoint is lower than at the nearest maximum.`,
+        T`Only $t=${a}$ and $t=${b}$ can give the greatest temperature.`);
       const Delta=T`T(${b})-T(${a})`, k1=diagnosis?1:k;
-      const second = P(T`By integrating, show that $${Delta}=K${diagnosis?"k":""}${centerPhrase}$. Enter the exact value of $K$.`, 4, ans.frac(4*k1*s**3,3),
-        T`The signed difference is $\displaystyle\int_{${a}}^{${b}}T'(t)\,\mathrm{d}t$.`,
-        T`Centre the variable at $u=t-${c}$. The rate becomes $-${kf}(u^{2}-${s*s})(u+${c}-m)$, and the bounds are $-${s}$ and $${s}$.`,
-        T`The odd part contributes zero on this symmetric interval. Integrate the remaining part, $${kf}${centerPhrase}(${s*s}-u^{2})$.`,
+      const second = P(T`By integrating, $${Delta}$ can be written in the form $K${diagnosis?"k":""}${centerPhrase}$, where $K$ is a constant. Find the exact value of $K$.`, 4, ans.frac(4*k1*s**3,3),
+        T`The difference is $\displaystyle\int_{${a}}^{${b}}T'(t)\,\mathrm{d}t$.`,
+        T`Substitute $u=t-${c}$. The integrand becomes $-${kf}(u^{2}-${s*s})(u+${c}-m)$, and the limits are $-${s}$ and $${s}$.`,
+        T`The integral of the odd part is zero on this symmetric interval. Integrate the remaining part, $${kf}${centerPhrase}(${s*s}-u^{2})$.`,
         T`The definite integral gives $${Delta}=${fmt.frac(4*k1*s**3,3)}${diagnosis?"k":""}${centerPhrase}$.`);
       const third = diagnosis
-        ? P(T`The measured difference between the two peak readings is $${Delta}=${fmt.frac(k*s**3*i,3)}$. Find the value of $H=k${centerPhrase}$.`,1,ans.frac(k*i,4),
-            T`The preceding integral equals $${fmt.frac(4*s**3,3)}H$. Divide the reported difference by this coefficient to get $H=${fmt.frac(k*i,4)}$.`)
-        : P(T`In one trial, $${Delta}=${fmt.frac(k*s**3*i,3)}$. Using $K=${fmt.frac(4*k*s**3,3)}$, find $m$ exactly.`,1,ans.frac(4*c-i,4),
+        ? P(T`It is given that $${Delta}=${fmt.frac(k*s**3*i,3)}$. Find the value of $H=k${centerPhrase}$.`,1,ans.frac(k*i,4),
+            T`From the previous part, the difference is $${fmt.frac(4*s**3,3)}H$. Divide the given difference by this coefficient to get $H=${fmt.frac(k*i,4)}$.`)
+        : P(T`It is given that $${Delta}=${fmt.frac(k*s**3*i,3)}$. Find the exact value of $m$.`,1,ans.frac(4*c-i,4),
             T`Divide the difference by $K$ to get $${c}-m=${fmt.frac(i,4)}$, so $m=${fmt.frac(4*c-i,4)}$.`);
 
       if (diagnosis) {
@@ -5016,22 +5016,22 @@ QB_PRACTICE_PARTS.push([150, function () { // practice-wave3-w05-w06.js
         const innerDiffN=11*k*i*s**3, innerShownN=innerDiffN+(mode==="incompatible"?8:0);
         const localRN=3*k*s*s*(i-2*s);
         const diff2=T`T\left(${inner2}\right)-T\left(${inner1}\right)`;
-        const desc = T`The same measurement record reports $${diff2}=${fmt.frac(innerShownN,48)}$. The inner measurement interval is centred at $t=${c}$.`;
+        const desc = T`A technician also reports that $${diff2}=${fmt.frac(innerShownN,48)}$.`;
         const compare = [
-          O("agree","The two differences agree but do not determine both parameters.","Both symmetric differences depend on the same product, not on two independent parameter combinations."),
-          O("bad","The measurements cannot both be correct under this model.","Compare the predicted inner difference with the measured one exactly."),
-          O("unique","The two differences agree and uniquely determine both parameters.","Check whether the second equation is just a multiple of the first."),
+          O("agree","The two differences are consistent, but they do not determine both $k$ and $m$.","Both differences depend only on the product $H$, so they do not give two separate equations."),
+          O("bad","The two differences cannot both be correct for this model.","Compare the reported difference with the exact value predicted by the model."),
+          O("unique","The two differences are consistent and they determine both $k$ and $m$.","Check whether the second equation is just a multiple of the first."),
         ];
-        const fourth = P(desc+" What does the second difference establish?", 2, choose(rng,compare,mode==="incompatible"?"bad":"agree"),
+        const fourth = P(desc+" Which statement is correct?", 2, choose(rng,compare,mode==="incompatible"?"bad":"agree"),
           T`The same integration over $-\dfrac{${s}}{2}\le u\le \dfrac{${s}}{2}$ predicts $${diff2}=${fmt.frac(11*s**3,12)}H=${fmt.frac(innerDiffN,48)}$.`,
-          mode==="incompatible" ? "This is not the measured value, so there is no pair of parameters fitting both differences."
-            : "This matches the measured value, but both measurements give the same condition on the product. They cannot identify both parameters.");
+          mode==="incompatible" ? "This is not the reported value, so no values of $k$ and $m$ fit both differences."
+            : "This is the reported value, but both differences give the same equation for $H$. They do not determine both $k$ and $m$.");
         const last = mode==="incompatible"
-          ? [P("If the outer difference is correct, what exact value must replace the inner difference?",3,ans.frac(innerDiffN,48),
-                T`The outer difference fixes $H=${fmt.frac(k*i,4)}$. The only compatible inner difference is $${fmt.frac(innerDiffN,48)}$.`)]
-          : [P(T`A separate measurement gives $T'\left(${inner1}\right)=${fmt.frac(localRN,16)}$. Find $k$.`,2,ans.int(k),
-                T`At this time, the shifted input is $u=-${fmt.frac(s,2)}$. The rate is $${fmt.frac(3*s*s,4)}\left(H-${s===2?"":fmt.frac(s,2)}k\right)$. Use the observed rate and known $H$ to obtain $k=${k}$.`),
-             P("Find $m$ exactly.",1,ans.frac(4*c-i,4),
+          ? [P(T`It is known that the value of $${Delta}$ is correct. Find the exact correct value of $${diff2}$.`,3,ans.frac(innerDiffN,48),
+                T`Since $H=${fmt.frac(k*i,4)}$, the correct difference is $${fmt.frac(11*s**3,12)}H=${fmt.frac(innerDiffN,48)}$.`)]
+          : [P(T`It is also given that $T'\left(${inner1}\right)=${fmt.frac(localRN,16)}$. Find the value of $k$.`,2,ans.int(k),
+                T`At this time $u=-${fmt.frac(s,2)}$, and the derivative is $${fmt.frac(3*s*s,4)}\left(H-${s===2?"":fmt.frac(s,2)}k\right)$. Substitute the given derivative and the value of $H$ to get $k=${k}$.`),
+             P("Find the exact value of $m$.",1,ans.frac(4*c-i,4),
                 T`Now $H=k(${c}-m)$ gives $m=${fmt.frac(4*c-i,4)}$.`)];
         return {params:{mode,a,s,b,start,end,outerNumerator:k*s**3*i,innerNumerator:innerShownN,localNumerator:localRN},stem,
           parts:[first,second,third,fourth,...last]};
@@ -5043,24 +5043,24 @@ QB_PRACTICE_PARTS.push([150, function () { // practice-wave3-w05-w06.js
         "touch-right":[0,edge], straddle:[-edge,rng.int(1,3)], tie:[0,0],
       }[mode];
       const options = [
-        O("left-only",T`The maximum always occurs only at $t=${a}$.`,"A strictly negative signed difference means the first peak is higher."),
-        O("right-only",T`The maximum always occurs only at $t=${b}$.`,"A strictly positive signed difference means the second peak is higher."),
-        O("touch-left",T`The first peak is always a maximum, but can tie with the second.`,"The zero boundary is allowed; it is an actual tie."),
-        O("touch-right",T`The second peak is always a maximum, but can tie with the first.`,"The zero boundary is allowed; it is an actual tie."),
-        O("straddle","Either peak could be higher. Neither time is guaranteed to be a maximum.","The signed difference can be positive or negative within the report."),
-        O("tie","Both peaks are maxima in every compatible trial.","This requires the reported difference to be exactly zero."),
+        O("left-only",T`The greatest temperature must occur at $t=${a}$ only.`,"If the difference is always negative, the first maximum is higher."),
+        O("right-only",T`The greatest temperature must occur at $t=${b}$ only.`,"If the difference is always positive, the second maximum is higher."),
+        O("touch-left",T`The greatest temperature must occur at $t=${a}$, and it may also occur at $t=${b}$.`,"The difference can be zero, and then the two temperatures are equal."),
+        O("touch-right",T`The greatest temperature must occur at $t=${b}$, and it may also occur at $t=${a}$.`,"The difference can be zero, and then the two temperatures are equal."),
+        O("straddle",T`The greatest temperature could occur at $t=${a}$ only or at $t=${b}$ only.`,"The difference can be positive or negative."),
+        O("tie",T`The greatest temperature must occur at both $t=${a}$ and $t=${b}$.`,"This is true only if the difference is exactly zero."),
       ];
       const lower = fmt.frac(k*s**3*lo,3), upper=fmt.frac(k*s**3*hi,3);
       const report=lo===hi?T`$${Delta}=${lower}$`:T`$${lower}\le ${Delta}\le ${upper}$`;
-      const bound=T`Because $K>0$, $m=${c}-\dfrac{${Delta}}{K}$ is smallest for the greatest reported difference and greatest for the smallest reported difference.`;
+      const bound=T`Because $K>0$, $m=${c}-\dfrac{${Delta}}{K}$ is smallest when the difference is greatest, and greatest when the difference is smallest.`;
       return {
         params:{mode,a,s,b,k,start,end,outerNumerator:k*s**3*i,lowerNumerator:k*s**3*lo,upperNumerator:k*s**3*hi},stem,
         parts:[first,second,third,
-          P(T`In a different trial with the same $K$, the report says ${report}. Find the smallest possible $m$.`,1,ans.frac(4*c-hi,4),bound),
-          P("Find the largest possible $m$ allowed by that report.",1,ans.frac(4*c-lo,4),bound),
-          P("Which statement is guaranteed by this report about the greatest temperature?",3,choose(rng,options,mode),
-            "A negative difference means the first is hotter, a positive difference means the second is hotter, and zero means the peaks tie.",
-            T`The report is ${report}. ${options.find(o=>o.value===mode).text}`),
+          P(T`The device is tested again. In this test $m$ may have a different value, but the rest of the formula for $T'(t)$ is the same, and ${report}. Find the smallest possible value of $m$.`,1,ans.frac(4*c-hi,4),bound),
+          P("Find the greatest possible value of $m$ in this test.",1,ans.frac(4*c-lo,4),bound),
+          P("Which statement about the greatest temperature in this test is correct?",3,choose(rng,options,mode),
+            "A negative difference means the first maximum is higher, a positive difference means the second is higher, and zero means they are equal.",
+            T`It is given that ${report}. ${options.find(o=>o.value===mode).text}`),
         ],
       };
     },
@@ -5553,26 +5553,26 @@ QB_PRACTICE_PARTS.push([158, function () { // practice-wave3-w18-w19.js
       pool??=collect();const mode=rng.pick(Object.keys(pool)),[a,b,p,q,v,target]=rng.pick(pool[mode]),[A,B]=scores(a,b,p,q);
       const x=(p-q+b*b-a*a)/(2*(b-a)), y=t=>Math.min(A(t),B(t)),lo=Math.floor(x),hi=Math.ceil(x),best=Math.max(y(lo),y(hi));
       const key=y(lo)===y(hi)?"tie":y(lo)>y(hi)?"lo":"hi";
-      const exact=T`The difference $A(x)-B(x)$ is linear and decreasing. To the left of the crossing the lower score is B, which has positive derivative $2(b-x)$ there; to the right it is A, which has negative derivative $2(a-x)$ there. Here a and b are the respective peak settings.`;
-      const integers=T`It is enough to compare the adjacent integers ${N(lo)} and ${N(hi)}. Their lower scores are ${N(y(lo))} and ${N(y(hi))}.`;
-      let e=P("Which whole-number setting or settings give the greatest lower score?",4,choose(rng,[
-        O("lo",N(lo)+" only","Compare the lower score at both neighbouring settings."),
-        O("hi",N(hi)+" only","Compare the lower score at both neighbouring settings."),
-        O("tie",N(lo)+" and "+N(hi),"If the lower scores agree, both are optimal.")],key),exact,integers);
+      const exact=T`The difference $A(x)-B(x)$ is linear and decreasing. To the left of the point where the scores are equal, the lower score is B, with derivative $2(${b}-x)>0$. To the right of this point the lower score is A, with derivative $2(${a}-x)<0$.`;
+      const integers=T`It is enough to compare the integers on each side, ${N(lo)} and ${N(hi)}. The ratings there are ${N(y(lo))} and ${N(y(hi))}.`;
+      let e=P("Which integer value or values of $x$ give the greatest rating in the factory?",4,choose(rng,[
+        O("lo",N(lo)+" only","Compare the ratings at both of these integers."),
+        O("hi",N(hi)+" only","Compare the ratings at both of these integers."),
+        O("tie",N(lo)+" and "+N(hi),"Both are correct only if the two ratings are equal.")],key),exact,integers);
       if(mode==="gap"){
-        const opts=[O("continuous","A real-valued setting exists, but no whole-number setting works.","Compare the continuous optimum and the best integer score."),O("neither","No setting meets the target even before the whole-number restriction.","Compare the continuous optimum with the target."),O("both","At least one whole-number setting meets the target.","Check both adjacent integers.")];
-        e=P(T`A client requires a score of at least ${N(target)} in each test. Which conclusion is correct?`,4,choose(rng,opts,"continuous"),exact,integers,T`The continuous best is ${S(y(x))}, but the best whole-number setting scores only ${N(best)}.`);
+        const opts=[O("continuous","This is possible in the laboratory but not in the factory.","Compare the greatest rating in the laboratory with the greatest rating for an integer value."),O("neither","This is not possible in the laboratory or in the factory.","Compare the greatest rating in the laboratory with the score that the client needs."),O("both","This is possible both in the laboratory and in the factory.","Check the integers on each side.")];
+        e=P(T`A client needs a machine with a score of at least ${N(target)} in both tests. Which statement is correct?`,4,choose(rng,opts,"continuous"),exact,integers,T`The greatest rating in the laboratory is ${S(y(x))}, but the greatest rating in the factory is only ${N(best)}.`);
       }else if(mode==="threshold"){
-        e=P("What is the greatest whole-number target score that can be guaranteed in both tests using a whole-number setting?",4,ans.int(best),exact,integers,T`Choose the larger of those two lower scores, ${N(best)}.`);
+        e=P("Find the greatest integer $k$ for which the factory can choose a setting that gives a score of at least $k$ in both tests.",4,ans.int(best),exact,integers,T`Choose the larger of these two ratings, ${N(best)}.`);
       }else if(mode==="rounding"){
         const near=Math.round(x);
-        e=P(T`A technician chooses ${N(near)} by rounding the best real-valued setting. By how many points could the lower score be improved by instead choosing the best whole-number setting?`,4,ans.int(best-y(near)),exact,integers,T`The rounded choice gives ${N(y(near))}; compare it with ${N(best)}.`);
+        e=P(T`In the factory, a worker chooses $x=${near}$ by rounding the answer to part (b) to the nearest integer. Find how much greater the rating would be with the best integer value of $x$.`,4,ans.int(best-y(near)),exact,integers,T`The rounded value gives a rating of ${N(y(near))}; compare it with ${N(best)}.`);
       }
-      return {params:{mode,a,b,p,q,v,target},stem:T`A single adjustable setting $x$ controls a device. You can set any value from $0$ to ${N(v)} in a laboratory, but the production dial accepts only whole numbers. At setting $x$, two tests give scores $A(x)=${p}-(x-${a})^2$ and $B(x)=${q}-(x-${b})^2$. The overall rating is the lower of the two test scores. Higher ratings are preferred.`,
+      return {params:{mode,a,b,p,q,v,target},stem:T`A machine has a setting $x$. In a laboratory, $x$ can be any real number from $0$ to ${N(v)}. In a factory, $x$ must be an integer from $0$ to ${N(v)}. Two tests, A and B, give the machine the scores $A(x)=${p}-(x-${a})^2$ and $B(x)=${q}-(x-${b})^2$. The rating of the machine is the lower of these two scores.`,
         parts:[
-          P("Find the setting at which test A on its own reaches a maximum.",2,ans.int(a),T`The squared term has its minimum of zero at $x=${a}$; subtracting it makes A largest there.`),
-          P("Find the setting at which the two tests have the same score. Give three significant figures.",3,ans.sf(x,3),T`Equate A and B. The $x^2$ terms cancel, so solve the remaining linear equation, or find the intersection on a calculator.`),
-          P("Use derivatives to justify where the overall rating is greatest if all real settings are allowed. Give that rating to three significant figures.",4,ans.sf(y(x),3),exact,T`The lower score is therefore largest at the crossing. Substituting its unrounded setting gives ${S(y(x))}.`),
+          P("Find the value of $x$ at which the score in test A is a maximum.",2,ans.int(a),T`The squared term has its minimum of zero at $x=${a}$; subtracting it makes A largest there.`),
+          P("Find the value of $x$ at which the two scores are equal. Give your answer to three significant figures.",3,ans.sf(x,3),T`Equate A and B. The $x^2$ terms cancel, so solve the remaining linear equation, or find the intersection on a calculator.`),
+          P("Use derivatives to find the greatest possible rating of the machine in the laboratory. Give your answer to three significant figures.",4,ans.sf(y(x),3),exact,T`The rating is therefore greatest where the two scores are equal. Substituting the unrounded value of $x$ gives ${S(y(x))}.`),
           e,
         ]};
     }
@@ -5589,40 +5589,40 @@ QB_PRACTICE_PARTS.push([158, function () { // practice-wave3-w18-w19.js
       const odd=rng.pick([1,3,5,7,9,11,13,15]),even=2*rng.pick([1,2,3,4,5,6,7,8]);
       const r=rng.pick([odd,even]),rho=rng.pick([2,3,4,5]),count=n/d;
       const U=x=>x===1?"$u$":"$"+x+"u$", u=T`\frac{\pi}{${4*n}}`;
-      const trace=T`A rotation by $ru$ shifts output for power $k$ by $k(r u)$. The difference of the two shifts is $${m-d} r u$. Divide by the common gap $${8*d}u$: the result is $\dfrac{${j===1?"r":j+"r"}}{2}$, a whole number exactly when $r$ is even. This is because $${j}$ is odd.`;
-      const offset="If the starting angles differ by a whole number of gaps, the sets are identical; if not, they have no points in common.";
-      const two=(x,y)=>[O("x",U(x),"Compare the difference of the two output shifts with a full gap."),O("y",U(y),"Compare the difference of the two output shifts with a full gap."),O("neither","Neither of the listed rotations.","Check both candidates before rejecting the two choices.")];
-      const byCount=()=>choose(rng,[0,1,count,n].map(x=>O(String(x),N(x),"Work with the entire set of plotted points.")),String(r%2?0:count));
+      const trace=T`If every solution is rotated by $ru$, the points for power $k$ are rotated by $k(ru)$. The difference between the two rotations is $${m-d} r u$. Divide this by the angle between neighbouring points, $${8*d}u$. The result is $\dfrac{${j===1?"r":j+"r"}}{2}$, a whole number exactly when $r$ is even. This is because $${j}$ is odd.`;
+      const offset="If the difference is a whole number of these angles, the two sets are the same. If not, they have no points in common.";
+      const two=(x,y)=>[O("x",U(x),"Compare the difference between the two rotations with the angle between neighbouring points."),O("y",U(y),"Compare the difference between the two rotations with the angle between neighbouring points."),O("neither","Neither of these rotations","Check both rotations.")];
+      const byCount=()=>choose(rng,[0,1,count,n].map(x=>O(String(x),N(x),"Consider the whole set of points for each power.")),String(r%2?0:count));
       let last;
       if(mode==="rotation"){
-        last=P(T`The operator can rotate the inputs by ${U(even)} or ${U(odd)}. Which test distinguishes the two exponents?`,4,choose(rng,two(even,odd),"y"),trace,offset);
+        last=P(T`Before the power is applied, every solution is rotated about the origin through an angle of ${U(even)} or ${U(odd)}. After which rotation do the two powers give different sets of points?`,4,choose(rng,two(even,odd),"y"),trace,offset);
       }else if(mode==="intersection"){
-        last=P(T`A test rotates every input by ${U(r)}. How many plotted points will the two possible outputs have in common?`,4,byCount(),trace,offset);
+        last=P(T`Before the power is applied, every solution is rotated about the origin through an angle of ${U(r)}. Find the number of points that are in both the set for power $${d}$ and the set for power $${m}$.`,4,byCount(),trace,offset);
       }else if(mode==="smallest"){
-        last=P(T`The controller only allows rotations by positive integer multiples of ${U(odd)}. The technician needs a rotation for which the sets are again identical. Find the smallest allowed positive rotation, as an integer multiple of $u$.`,4,ans.int(2*odd),trace,T`The first permitted multiplier makes $r$ odd; the second makes it even, so the first return is $${2*odd}u$.`);
+        last=P(T`Before the power is applied, every solution is rotated about the origin through an angle of $ku$, where $k$ is a positive ${odd===1?"integer":"integer multiple of "+N(odd)}. Find the smallest value of $k$ for which the two powers give the same set of points.`,4,ans.int(2*odd),trace,T`Here $r=k$. The smallest multiple of $${odd}$ is odd and the next one, $${2*odd}$, is even, so $k=${2*odd}$.`);
       }else if(mode==="missing"){
-        last=P(T`The controller applied one of ${U(even)} and ${U(odd)}. At least one output point is now shared by the two possible sets. Which rotation was applied?`,4,choose(rng,two(even,odd),"x"),trace,offset);
+        last=P(T`Before the power is applied, every solution is rotated about the origin through an angle of either ${U(even)} or ${U(odd)}. The set for power $${d}$ and the set for power $${m}$ then have at least one point in common. Which rotation was used?`,4,choose(rng,two(even,odd),"x"),trace,offset);
       }else if(mode==="radius"){
         const opts=[
-         O("m",T`The lower exponent $${d}$ gives the smaller output radius.`,"For a positive base larger than one, powers increase with the exponent."),
-         O("n",T`The higher exponent $${m}$ gives the smaller output radius.`,"Both powers use the same starting radius greater than one."),
-         O("tie","The radii agree because the angular gaps still agree.","The angular positions and the radii do not determine one another.")];
-        last=P(T`Instead of rotating the original inputs, multiply each one by $${rho}$. Which statement lets the technician identify the exponent from the new diagram?`,4,choose(rng,opts,"m"),T`Scaling gives input modulus $${rho}$. De Moivre's theorem gives the output moduli $${rho}^{${d}}$ and $${rho}^{${m}}$. Their ratio is $${rho}^{${m-d}}>1$.`);
+         O("m",T`The points for power $${d}$ are closer to the origin than the points for power $${m}$.`,"For a number greater than one, a higher power gives a larger value."),
+         O("n",T`The points for power $${m}$ are closer to the origin than the points for power $${d}$.`,"Both powers are applied to numbers with the same modulus, which is greater than one."),
+         O("tie","The points for the two powers are at the same distance from the origin, because the angles between them are the same.","The arguments of the points do not tell you their moduli.")];
+        last=P(T`Before the power is applied, every solution is multiplied by $${rho}$. Which statement about the two sets of points is correct?`,4,choose(rng,opts,"m"),T`Every number now has modulus $${rho}$ before the power is applied. De Moivre's theorem gives the moduli $${rho}^{${d}}$ and $${rho}^{${m}}$. Their ratio is $${rho}^{${m-d}}>1$.`);
       }else{
-        last=P(T`The controller is set to ${U(even)}. It can add either ${U(odd)} or ${U(2*odd)} to that rotation. Which adjustment will make the two possible outputs distinguishable?`,4,choose(rng,two(odd,2*odd),"x"),trace,"Adding an odd number of units to an even number gives an odd total.");
+        last=P(T`Before the power is applied, every solution is rotated about the origin through an angle of ${U(even)}. It is then rotated through a further angle of ${U(odd)} or ${U(2*odd)}. For which further angle do the two powers give different sets of points?`,4,choose(rng,two(odd,2*odd),"x"),trace,"The total rotation is $ru$. Adding an odd number to an even number gives an odd value of $r$.");
       }
       const root=T`The modulus of each root is one. The argument of the right-hand side is $${s<0?"-":""}\frac{\pi}{2}$, so the root arguments are $${2*s}u+8q u$ for integers $q$ from $0$ to $${n-1}$.`;
-      const spacing=T`The exponent $${d}$ gives arguments $${2*s*d}u+${8*d}qu$. Every $${count}$ steps make a complete turn, so only $${count}$ points are different.`;
-      const congruence=T`The higher power gives step $${8*m}u$. Subtract the complete turn $${8*n}u$ to get $-${8*d}u$, so the points are traversed in reverse. The two starting angles differ by $${2*s*(m-d)}u$, which is $${s*j}$ whole gaps.`;
-      return {params:{mode,d,j,n,m,s,odd,even,r,rho},stem:T`A recorder plots the complex solutions of $z^{${n}}=${s<0?"-":""}i$ after raising each solution to the same exponent. It uses either exponent $${d}$ or exponent $${m}$. It stores the set of output points without labels or duplicates. Let $u=${u}$. All rotations act on the input points before the power is applied.`,
+      const spacing=T`The power $${d}$ gives arguments $${2*s*d}u+${8*d}qu$. Every $${count}$ steps make a complete turn, so only $${count}$ points are different.`;
+      const congruence=T`For power $${m}$, each step is $${8*m}u$. Subtract a complete turn, $${8*n}u$, to get $-${8*d}u$, so the points have the same spacing but are reached in the opposite order. The two starting angles differ by $${2*s*(m-d)}u$, which is $${s*j}$ times the angle between neighbouring points.`;
+      return {params:{mode,d,j,n,m,s,odd,even,r,rho},stem:T`Consider all the complex solutions of $z^{${n}}=${s<0?"-":""}\mathrm{i}$. Each solution is raised to the power $${d}$ and the results are plotted as a set of points on an Argand diagram. The same is done with the power $${m}$ to give a second set of points. Let $u=${u}$.`,
         parts:[
-          P("Take the solution whose principal argument has the smallest absolute value. Write that argument as $au$ and give the integer $a$.",2,ans.int(2*s),root),
-          P(T`How many different points does the recorder plot when using exponent $${d}$?`,2,ans.int(count),root,spacing),
-          P("Which argument proves that the original set of plotted points is the same for the two exponents?",4,choose(rng,[
-            O("shift","Both sets have the same angular gaps and their starting positions are separated by a whole number of gaps.","Both gap and initial direction matter."),
-            O("step","Both sets have the same angular gaps; the starting positions do not matter.","Equal gaps can produce rotated polygons with no common points."),
-            O("radius","All plotted points have modulus one, so both sets must agree.","Modulus one places points on the same circle, not in the same positions."),
-            O("count","The two exponents produce the same number of points; this proves the sets are equal.","The same number of points does not fix a polygon's initial direction.")],"shift"),spacing,congruence),
+          P("The solution with the smallest absolute value of the principal argument has argument $au$, where $a$ is an integer. Find the value of $a$.",2,ans.int(2*s),root),
+          P(T`Find the number of different points in the set for power $${d}$.`,2,ans.int(count),root,spacing),
+          P("The two powers give the same set of points. Which statement proves this?",4,choose(rng,[
+            O("shift","All the points have modulus one, the angle between neighbouring points is the same in both sets, and the first points of the two sets differ by a whole number of these angles.","Both the angle between neighbouring points and the position of the first point matter."),
+            O("step","The angle between neighbouring points is the same in both sets, so the positions of the first points do not matter.","Two regular polygons with the same angles between their points can be rotated so that they have no points in common."),
+            O("radius","All the points in both sets have modulus one, so the two sets must be the same.","Modulus one places points on the same circle, not in the same positions."),
+            O("count","The two powers give the same number of points, so the two sets must be the same.","Sets with the same number of points can be in different positions.")],"shift"),spacing,congruence),
           last]};
     }
   });
@@ -5642,7 +5642,7 @@ QB_PRACTICE_PARTS.push([194, function () { // practice-wave5-stat01-geo01.js
   const geoSkills=["SL3.1.volume-solids","AI-SL5.7.form-objective","AI-SL5.7.test-optimality"];
   register({type:"t4-cw5-pooling-independence",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],
     syllabus:["4.6","4.11"],skills:statSkills,unknown:"audit-independence-when-groups-combine",representation:"table",
-    format:"value",levels:[5],calculator:false,title:"Does combining two groups change independence?",
+    format:"value",levels:[5],calculator:false,title:"Independence when two groups are combined",
     build({rng}){
       const mode=rng.pick(["interior","flipped","boundary","impossible"]);
       const n=4*rng.int(8,13),a=n/2-2*rng.int(2,4);
@@ -5659,28 +5659,28 @@ QB_PRACTICE_PARTS.push([194, function () { // practice-wave5-stat01-geo01.js
         O("below","Below "+where),O("equal","Equal to "+where),O("above","Above "+where)
       ];
       return {params:{mode,n,a,b,k,A,B,lo,hi,required,j},
-        stem:T`At a school club, each student chooses whether to bring a notebook (event $A$) and whether to bring a ruler (event $B$). The table gives counts for the morning (AM) and afternoon (PM) groups. No student is in both groups. When you combine the groups, add the morning and afternoon counts in each row. Choose a student at random from the group or groups named.`,
+        stem:T`The students in a school club are in a morning (AM) group or an afternoon (PM) group. No student is in both groups. The table shows how many students in each group brought a notebook, a ruler or both. A student is chosen at random. Event $A$ is that the student brought a notebook, and event $B$ is that the student brought a ruler.`,
         table:{head:["Count","AM","PM"],rows:[["All students",F(n),F(n)],["Notebook",F(a),F(A)],["Ruler",F(b),F(B)],["Both",F(k),"$m$"]]},
         parts:[
-          P(T`Find $\mathrm{P}(B\mid A)$ in the morning group.`,2,ans.frac(k,a),
+          P(T`The student is chosen from the morning group. Find $\mathrm{P}(B\mid A)$.`,2,ans.frac(k,a),
             T`Only students with a notebook are considered. Of the ${F(a)} who brought a notebook, ${F(k)} also brought a ruler. The probability is ${F(k,a)}.`),
-          P(T`Find the smallest possible value of $m$ in the afternoon group.`,2,ans.int(lo),
-            T`The count who brought neither is $${n}-${A}-${B}+m$. This must be non-negative, and $m$ cannot be negative. The lower bound is ${F(lo)}.`),
-          P(T`Combine the two groups. If $A$ and $B$ were independent in the combined group, what would $m$ have to be? Give the required value even if it is not possible.`,2,ans.int(required),
+          P(T`Find the smallest possible value of $m$.`,2,ans.int(lo),
+            T`The number of afternoon students who brought neither is $${n}-${A}-${B}+m$. This must be non-negative, and $m$ cannot be negative. The lower bound is ${F(lo)}.`),
+          P(T`The student is now chosen from the two groups combined. Find the value of $m$ for which $A$ and $B$ would be independent. Give this value even if it is not possible for the numbers in the table.`,2,ans.int(required),
             T`In the combined group, each event has probability $\dfrac{1}{2}$. Independence needs $\mathrm{P}(A\cap B)=\dfrac{1}{4}$. That is ${F(n/2)} students with both, so $m=${n/2}-${k}=${required}$.`),
           possible
-            ?P(T`Use $m=${j}$. Within each group, compare $\mathrm{P}(B\mid A)$ with $\mathrm{P}(B)$ for that same group. Which statement is true?`,2,choose(rng,tableSign,[
-              O("below","The conditional probability is lower in both groups."),O("above","It is higher in both groups."),
-              O("mixed","One group has a lower conditional probability, and the other has a higher one.")]),
-              T`Morning: compare ${F(k,a)} with ${F(b,n)}. Afternoon: compare ${F(j,A)} with ${F(B,n)}. The conditional probability is ${tableSign} the overall probability in each group, even though the events are independent when the two groups are combined.`)
-            :P(T`The required count is not possible. Instead, use the possible count closest to it. In the combined group, how does $\mathrm{P}(A\cap B)$ compare with $\mathrm{P}(A)\mathrm{P}(B)$?`,2,
+            ?P(T`Let $m=${j}$. For the morning group and for the afternoon group, compare $\mathrm{P}(B\mid A)$ with $\mathrm{P}(B)$. Which statement is true?`,2,choose(rng,tableSign,[
+              O("below",T`$\mathrm{P}(B\mid A)<\mathrm{P}(B)$ in both groups.`),O("above",T`$\mathrm{P}(B\mid A)>\mathrm{P}(B)$ in both groups.`),
+              O("mixed",T`$\mathrm{P}(B\mid A)<\mathrm{P}(B)$ in one group and $\mathrm{P}(B\mid A)>\mathrm{P}(B)$ in the other.`)]),
+              T`Morning: compare ${F(k,a)} with ${F(b,n)}. Afternoon: compare ${F(j,A)} with ${F(B,n)}. In each group, the conditional probability is ${tableSign} $\mathrm{P}(B)$, even though the events are independent when the two groups are combined.`)
+            :P(T`This value of $m$ is not possible. Let $m$ be the possible value closest to it. For the two groups combined, how does $\mathrm{P}(A\cap B)$ compare with $\mathrm{P}(A)\mathrm{P}(B)$?`,2,
               choose(rng,tableSign,compare(T`$\mathrm{P}(A)\mathrm{P}(B)$`)),
-              T`The minimum possible afternoon count is ${F(lo)}, so the closest count is ${F(j)}. The combined probability ${F(k+j,2*n)} is above $\dfrac{1}{4}$. In fact no valid afternoon count gives independence.`),
-          P(T`Keep the afternoon counts fixed at $m=${j}$. Add a second group with exactly the same counts as the morning group. What is $\mathrm{P}(A\cap B)$ across all three groups?`,2,ans.frac(2*k+j,3*n),
-            T`There are two morning-sized groups and one afternoon-sized group: ${F(2*k+j)} students with both out of ${F(3*n)} in total.`),
+              T`The smallest possible value of $m$ is ${F(lo)}, so the closest possible value is ${F(j)}. The combined probability ${F(k+j,2*n)} is above $\dfrac{1}{4}$. No possible value of $m$ gives independence.`),
+          P(T`A third group joins the club. Its numbers are exactly the same as those of the morning group, and $m=${j}$ for the afternoon group. The student is chosen from all three groups combined. Find $\mathrm{P}(A\cap B)$.`,2,ans.frac(2*k+j,3*n),
+            T`Two groups have the morning numbers and one has the afternoon numbers: ${F(2*k+j)} students with both out of ${F(3*n)} in total.`),
           P(T`For all three groups combined, how does this probability compare with $\mathrm{P}(A)\mathrm{P}(B)$?`,2,
             choose(rng,doubled<0?"below":doubled>0?"above":"equal",compare(T`$\mathrm{P}(A)\mathrm{P}(B)$`)),
-            T`Multiply ${F(2*a+A,3*n)} by ${F(2*b+B,3*n)} to get ${F((2*a+A)*(2*b+B),(3*n)**2)}. The joint probability is ${F(2*k+j,3*n)}. Changing the share of students in each group can change the independence result.`)
+            T`Multiply ${F(2*a+A,3*n)} by ${F(2*b+B,3*n)} to get ${F((2*a+A)*(2*b+B),(3*n)**2)}. Compare this with $\mathrm{P}(A\cap B)$, which is ${F(2*k+j,3*n)}.`)
         ]};
     }
   });
@@ -5690,7 +5690,7 @@ QB_PRACTICE_PARTS.push([194, function () { // practice-wave5-stat01-geo01.js
   const net=(L,W,h)=>{
     const line=(from,to,label,side)=>({type:"line",from,to,label,side});
     return {
-      alt:`A ${L} cm by ${W} cm rectangle with equal squares of side x removed from its four corners. Dashed lines bound the base. The four remaining strips fold up; each strip has width x and becomes a wall of height x.`,
+      alt:`A ${L} cm by ${W} cm rectangle with equal squares of side x removed from its four corners. Dashed lines bound the base. The four remaining strips, each of width x, fold up to make sides of height x.`,
       shapes:[
         {type:"polygon",points:[[h,0],[L-h,0],[L-h,h],[L,h],[L,W-h],[L-h,W-h],[L-h,W],[h,W],[h,W-h],[0,W-h],[0,h],[h,h]]},
         {type:"polygon",dashed:true,points:[[h,h],[L-h,h],[L-h,W-h],[h,W-h]]},
@@ -5718,7 +5718,7 @@ QB_PRACTICE_PARTS.push([194, function () { // practice-wave5-stat01-geo01.js
   })();
   register({type:"t3-cw5-tray-guarantee",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["3.1","5.7"],skills:geoSkills,unknown:"optimize-tray-for-cutting-tolerance",representation:"diagram",
-    format:"value",levels:[5],calculator:true,title:"Choose a folded tray that guarantees the most space",
+    format:"value",levels:[5],calculator:true,title:"Choose the setting that gives the greatest guaranteed volume",
     build({rng}){
       const mode=rng.pick(["same","different","tie"]),{L,W,e,rounded}=rng.pick(presets[mode]);
       const ds=[rounded-1,rounded,rounded+1],curve=x=>x*(L-2*x)*(W-2*x);
@@ -5735,28 +5735,28 @@ QB_PRACTICE_PARTS.push([194, function () { // practice-wave5-stat01-geo01.js
       const choices=(correct,other)=>choose(rng,correct.join(","),options(correct,other));
       const dist=(items,correct)=>items.filter(vals=>vals.join(",")!==correct.join(",")).slice(0,3);
       return {params:{mode,L,W,e,rounded,ds,examined:examined.d,testVol},graph:net(L,W,rounded),
-        stem:T`Cut out four squares of side $x$ cm, one from each corner of a rectangle of card measuring ${F(L)} cm by ${F(W)} cm. Fold up the four sides to make an open tray. The machine has three settings for the intended cut size: ${F(ds[0])}, ${F(ds[1])} or ${F(ds[2])} cm. At setting $d$ cm, the actual cut size $x$ can be any value from $d-${e/4}$ to $d+${e/4}$ cm, including the endpoints. All four cuts have the same actual size. A tray’s guaranteed volume is the smallest volume it could have at that setting.`,
+        stem:T`An open tray is made from a rectangle of card measuring ${F(L)} cm by ${F(W)} cm. A machine cuts a square of side $x$ cm from each corner, and the four sides are then folded up. The machine can be set to $d$ cm, where $d$ is ${F(ds[0])}, ${F(ds[1])} or ${F(ds[2])}. For each setting, the value of $x$ is the same for all four squares and can be any value from $d-${e/4}$ to $d+${e/4}$, inclusive. The guaranteed volume for a setting is the smallest volume that the tray can have at that setting.`,
         parts:[
-          P(T`The machine is set to ${F(rounded)} cm and cuts exactly that size. Find the volume in $\mathrm{cm}^3$.`,2,ans.int(curve(rounded)),
-            T`The height is $x$. Two cut widths are taken from each original side length, so the base is $(${L}-2x)$ cm by $(${W}-2x)$ cm. The volume is $V(x)=x(${L}-2x)(${W}-2x)$.`),
-          P(T`On the physical domain $0<x<${W/2}$, why is it enough to compare the volumes at the two endpoint cuts for any setting?`,3,
+          P(T`Find the volume of the tray, in $\mathrm{cm}^3$, when $x=${rounded}$.`,2,ans.int(curve(rounded)),
+            T`The height is $x$. A length of $2x$ is removed from each side of the rectangle, so the base is $(${L}-2x)$ cm by $(${W}-2x)$ cm. The volume is $V(x)=x(${L}-2x)(${W}-2x)$.`),
+          P(T`The value of $x$ must satisfy $0<x<${W/2}$. The smallest volume for any setting always occurs at the smallest or the greatest possible value of $x$ for that setting. Which statement explains this?`,3,
             choose(rng,"peak",[
               O("peak","The volume increases to a single maximum and then decreases."),
               O("line","The volume changes at a constant rate as the cut size changes."),
               O("trough","The volume decreases to a single minimum and then increases.")]),
-            T`Differentiate to get $V'(x)=12x^2-4(${L}+${W})x+${L}\times${W}$. A graph or the first derivative shows one turning point in the physical domain: a maximum.`,
+            T`Differentiate to get $V'(x)=12x^2-4(${L}+${W})x+${L}\times${W}$. A graph or the first derivative shows one turning point for $0<x<${W/2}$, which is a maximum.`,
             T`The derivative is positive at $0$ and negative at $${W/2}$. An upward-opening quadratic therefore crosses zero exactly once between them, going from positive to negative. On any allowed interval the minimum is at one of its endpoints.`),
-          P(T`At setting ${F(examined.d)} cm, which cut size gives the smallest volume?`,2,
+          P(T`The machine is set to ${F(examined.d)} cm. Which value of $x$ gives the smallest volume?`,2,
             choose(rng,side,[
-              O("low",D(examined.d-e/4)+" cm"),O("high",D(examined.d+e/4)+" cm"),O("both","Both endpoint cuts"),
+              O("low",D(examined.d-e/4)+" cm"),O("high",D(examined.d+e/4)+" cm"),O("both","Both the smallest and the greatest possible values"),
               O("centre",F(examined.d)+" cm")]),
-            T`At the smaller cut the volume is ${D(examined.low/64)} $\mathrm{cm}^3$; at the larger cut it is ${D(examined.high/64)} $\mathrm{cm}^3$. Take the smaller volume, or both cuts if they give the same volume.`),
-          P(T`Which setting gives the largest guaranteed volume? If two settings tie, choose the option listing both.`,3,choices(best,dist([...ds.map(d=>[d]),ds,[],[ds[0],ds[1]],[ds[1],ds[2]],[ds[0],ds[2]]],best)),
+            T`At the smallest value of $x$ the volume is ${D(examined.low/64)} $\mathrm{cm}^3$. At the greatest value of $x$ it is ${D(examined.high/64)} $\mathrm{cm}^3$. Compare these two volumes.`),
+          P(T`Which setting or settings give the greatest guaranteed volume?`,3,choices(best,dist([...ds.map(d=>[d]),ds,[],[ds[0],ds[1]],[ds[1],ds[2]],[ds[0],ds[2]]],best)),
             ...rows.map(r=>T`At ${F(r.d)} cm the guaranteed volume is ${D(r.worst/64)} $\mathrm{cm}^3$ (the smaller of the two endpoint volumes).`)),
-          P(T`The customer needs every tray to hold at least ${D(testVol/64)} $\mathrm{cm}^3$. Which settings meet this target? Compare without rounding.`,3,
+          P(T`Every tray must have a volume of at least ${D(testVol/64)} $\mathrm{cm}^3$. Which setting or settings can be used?`,3,
             choices(passes,dist(sets,passes)),
-            T`Compare each exact guaranteed volume with ${D(testVol/64)} $\mathrm{cm}^3$. A setting that exactly meets the target still qualifies.`,
-            passes.length===0?"No setting reaches the target.":T`Qualifying settings: ${word(passes)}.`)
+            T`Compare each exact guaranteed volume with ${D(testVol/64)} $\mathrm{cm}^3$. A setting can be used if its guaranteed volume is equal to this value.`,
+            passes.length===0?"No setting can be used.":T`The settings that can be used are: ${word(passes)}.`)
         ]};
     }
   });
@@ -6847,57 +6847,57 @@ const fmt=n=>sf(n,3);
 const value=x=>m(num(x));
 const sh=(slug,title,syllabus,skills,level,build,home="aa-sl",niceOk=false)=>E.register({type:"t3-scale-"+slug,unknown:"solve",representation:"words",format:"value",title,syllabus,skills,home,levels:[level],calculator:level===4,niceOk,source:"original-practice-scale",build});
 const AA="aa-hl", AI="ai-sl",H="ai-hl";
-sh("endpoint-cable","Recover a cable endpoint from its midpoint",["3.1"],["SL3.1.midpoint-3d","SL3.1.distance-3d"],2,({rng:r})=>{
+sh("endpoint-cable","Find an endpoint of a cable from its midpoint",["3.1"],["SL3.1.midpoint-3d","SL3.1.distance-3d"],2,({rng:r})=>{
  const a=r.int(2,7),b=r.int(2,8),c=r.int(2,9),h=r.int(2,6),j=r.int(2,6),k=r.int(2,6),d=4*(a*a+b*b+c*c),z=k-c;
  return Q({a,b,c,h,j,k},T`A straight cable has endpoint $\mathrm A${vect([h+a,j+b,k+c])}$ and midpoint $\mathrm M${vect([h,j,k])}$. Its other endpoint is $\mathrm B$.`,
-  P(T`Find the third coordinate of $\mathrm B$.`,2,int(z),T`Double the midpoint coordinate and subtract the given endpoint coordinate: $2(${k})-${k+c}=${z}$.`),
-  P("Find the exact total length.",2,sqr(d),T`The cable is twice as long as $[\mathrm{AM}]$, so its exact length is $${surd(d)}$.`));
+  P(T`Find the $z$-coordinate of $\mathrm B$.`,2,int(z),T`Double the $z$-coordinate of $\mathrm M$ and subtract the $z$-coordinate of $\mathrm A$: $2(${k})-${k+c}=${z}$.`),
+  P("Find the exact length of the cable.",2,sqr(d),T`The cable is twice as long as $[\mathrm{AM}]$, so its exact length is $${surd(d)}$.`));
 });
-sh("hollow-basin","Infer the thickness of a hemispherical basin",["3.1"],["SL3.1.volume-solids"],4,({rng:r})=>{
+sh("hollow-basin","Find the thickness of a hemispherical basin",["3.1"],["SL3.1.volume-solids"],4,({rng:r})=>{
  const R=r.int(13,24),k=R-r.int(2,6),v=2*Math.PI*(R**3-k**3)/3;
  const q=F.rat.Q(2*k**3,3),cap=q.d===1?num(q.n):T`\dfrac{${num(q.n)}}{3}`;
- return Q({R,k},T`A hemispherical basin has outside radius $${R}\,\mathrm{cm}$. Its capacity is exactly $${cap}\pi\,\mathrm{cm}^{3}$. Its cavity is hemispherical.`,
-  P("Find the wall thickness, in centimetres, measured radially.",2,calc(R-k),T`Set $\dfrac{2\pi r^{3}}{3}=${cap}\pi$. The inner radius is $${k}$, giving thickness $${R}-${k}=${R-k}$.`),
+ return Q({R,k},T`The outer surface of a basin is a hemisphere of radius $${R}\,\mathrm{cm}$. The inner surface is a smaller hemisphere with the same centre. The capacity of the basin is $${cap}\pi\,\mathrm{cm}^{3}$.`,
+  P("Find the thickness of the basin, in centimetres.",2,calc(R-k),T`Set $\dfrac{2\pi r^{3}}{3}=${cap}\pi$. The inner radius is $${k}$, giving thickness $${R}-${k}=${R-k}$.`),
   P("Find the volume of material in the basin, in cubic centimetres.",3,calc(v),T`Subtract the inner hemisphere's volume from the outer one: $\dfrac{2\pi}{3}\left(${R}^{3}-${k}^{3}\right)\approx${fmt(v)}$.`));
 });
-sh("slant-floor","Separate a sloping strut from its floor projection",["3.1"],["SL3.1.angle-line-plane"],2,({rng:r})=>{
+sh("slant-floor","Find the angle between a strut and the floor",["3.1"],["SL3.1.angle-line-plane"],2,({rng:r})=>{
  const k=r.int(2,12), j=r.int(1,3), theta=[30,45,60][j-1], length=2*k, heightSq=j*k*k, floorSq=length*length-heightSq;
  const ratio=j===1?frac(1,2):T`\dfrac{\sqrt{${j}}}{2}`;
- return Q({k,j,theta,length,heightSq,floorSq},T`A strut has length $${length}\,\mathrm m$. One end is on a horizontal floor and the other is $${surd(heightSq)}\,\mathrm m$ vertically above it.`,
+ return Q({k,j,theta,length,heightSq,floorSq},T`A strut has length $${length}\,\mathrm m$. One end is on a horizontal floor and the other end is $${surd(heightSq)}\,\mathrm m$ above the floor.`,
   P("Find the angle between the strut and the floor, in degrees.",2,int(theta),T`The angle $\theta$ is between the strut and its horizontal projection. Its sine is the vertical rise divided by the strut length: $\sin\theta=\dfrac{${surd(heightSq)}}{${length}}=${ratio}$. Thus $\theta=${theta}^{\circ}$.`),
-  P("Find the exact horizontal projection length, in metres.",2,sqr(floorSq),T`Use Pythagoras: the horizontal length is $\sqrt{${length}^{2}-${heightSq}}=${surd(floorSq)}\,\mathrm m$.`));
+  P("Find the exact length of the projection of the strut on the floor, in metres.",2,sqr(floorSq),T`Use Pythagoras: the horizontal length is $\sqrt{${length}^{2}-${heightSq}}=${surd(floorSq)}\,\mathrm m$.`));
 });
-sh("ssa-perimeter","Choose the shorter of two possible SSA routes",["3.5","3.2"],["SL3.5.ambiguous-case","SL3.2.sine-rule"],4,({rng:r})=>{
+sh("ssa-perimeter","Compare two possible triangles",["3.5","3.2"],["SL3.5.ambiguous-case","SL3.2.sine-rule"],4,({rng:r})=>{
  const b=r.int(14,22),a=b-r.int(2,4),g=r.pick([31,34,37,40,43]),s=b*Math.sin(g*D)/a,B=Math.asin(s)/D,c=a*Math.sin((B-g)*D)/Math.sin(g*D);
- return Q({a,b,g},T`In triangular route $\mathrm{ABC}$, $\mathrm{BC}=${a}\,\mathrm{km}$, $\mathrm{AC}=${b}\,\mathrm{km}$ and $\mathrm{B\hat AC}=${deg(g)}$.`,
-  P("Find the larger possible angle at the second vertex, in degrees.",3,calc(180-B),T`The sine rule gives $\sin B=\dfrac{${b}\sin(${deg(g)})}{${a}}$. Both candidates leave a positive third angle; the obtuse one is $${fmt(180-B)}^{\circ}$.`),
-  P("Find the shorter route perimeter, in kilometres.",3,calc(a+b+c),T`For each candidate, the angle sum fixes $C$ and the sine rule gives $\mathrm{AB}$. In the obtuse case, $C\approx${fmt(B-g)}^{\circ}$, producing the shorter side $\mathrm{AB}\approx${fmt(c)}$.`,T`Add the sides: the smaller perimeter is approximately $${fmt(a+b+c)}$ kilometres.`));
+ return Q({a,b,g},T`In triangle $\mathrm{ABC}$, $\mathrm{BC}=${a}\,\mathrm{km}$, $\mathrm{AC}=${b}\,\mathrm{km}$ and $\mathrm{B\hat AC}=${deg(g)}$.`,
+  P("There are two possible triangles. Find the larger possible size of $\\mathrm{A\\hat BC}$, in degrees.",3,calc(180-B),T`The sine rule gives $\sin B=\dfrac{${b}\sin(${deg(g)})}{${a}}$. Both possible values of $B$ leave a positive third angle. The obtuse value is $${fmt(180-B)}^{\circ}$.`),
+  P("Find the smaller possible perimeter of the triangle, in kilometres.",3,calc(a+b+c),T`For each value of $B$, the angle sum gives $C$ and the sine rule gives $\mathrm{AB}$. When $B$ is obtuse, $C\approx${fmt(B-g)}^{\circ}$, which gives the shorter side $\mathrm{AB}\approx${fmt(c)}$.`,T`Add the sides: the smaller perimeter is approximately $${fmt(a+b+c)}$ kilometres.`));
 });
-sh("reverse-bearing","Compute the return bearing after two compass legs",["3.3","3.2"],["SL3.3.bearings","SL3.2.cosine-rule-side"],4,({rng:r})=>{
+sh("reverse-bearing","Find a return bearing",["3.3","3.2"],["SL3.3.bearings","SL3.2.cosine-rule-side"],4,({rng:r})=>{
  const a=r.int(7,14),b=r.int(11,20),c=r.pick([125,132,140,148,156]),x=b*Math.sin(c*D),y=a+b*Math.cos(c*D),d=Math.hypot(x,y),g=(Math.atan2(-x,-y)/D+360)%360;
  return Q({a,b,c},T`A survey team walks $${a}\,\mathrm{km}$ due north from camp, then $${b}\,\mathrm{km}$ on a bearing of $${deg(c)}$.`,
-  P("Find the direct distance from the team to camp, in kilometres.",3,calc(d),T`The signed east and north components are $${fmt(x)}$ and $${fmt(y)}$ kilometres. Their resultant has length $${fmt(d)}$ kilometres.`),
+  P("Find the distance of the team from camp, in kilometres.",3,calc(d),T`The east and north components of the displacement from camp are $${fmt(x)}$ and $${fmt(y)}$ kilometres. Their resultant has length $${fmt(d)}$ kilometres.`),
   P("Find the bearing from the team back to camp, in degrees.",3,calc(g),T`Reverse both components to obtain the return direction. Measure clockwise from north in the resulting quadrant, obtaining $${fmt(g)}^{\circ}$.`));
 });
 sh("opposite-observers","Locate a mast between two observers",["3.3","3.2"],["SL3.3.two-observations","SL3.2.right-angle"],4,({rng:r})=>{
  const d=r.int(40,84),a=r.pick([25,28,32,34]),b=r.pick([47,51,56,61]),h=d/(1/Math.tan(a*D)+1/Math.tan(b*D)),x=h/Math.tan(a*D);
- return Q({d,a,b},T`Two observers stand $${d}\,\mathrm m$ apart on level ground. A vertical mast has its foot between them on their straight line. Their respective angles of elevation to its top are $${deg(a)}$ and $${deg(b)}$. Ignore eye height.`,
-  P("Find the height, in metres.",3,calc(h),T`If the height is $h$, the two ground distances are $\dfrac{h}{\tan(${deg(a)})}$ and $\dfrac{h}{\tan(${deg(b)})}$. They add to $${d}$, so $h\approx${fmt(h)}$.`),
-  P("Find the ground distance from the first observer to the mast, in metres.",2,calc(x),T`Evaluate the first ground distance using the unrounded height: $x\approx${fmt(x)}$.`));
+ return Q({d,a,b},T`Two observers stand $${d}\,\mathrm m$ apart on level ground. The foot of a vertical mast is on the straight line between them. The angle of elevation of the top of the mast is $${deg(a)}$ from the first observer and $${deg(b)}$ from the second observer. The heights of the observers can be ignored.`,
+  P("Find the height of the mast, in metres.",3,calc(h),T`If the height is $h$, the two ground distances are $\dfrac{h}{\tan(${deg(a)})}$ and $\dfrac{h}{\tan(${deg(b)})}$. They add to $${d}$, so $h\approx${fmt(h)}$.`),
+  P("Find the distance along the ground from the first observer to the foot of the mast, in metres.",2,calc(x),T`Evaluate the first ground distance using the unrounded height: $x\approx${fmt(x)}$.`));
 });
-sh("sector-reverse","Recover a sector radius and angle from area and arc",["3.4"],["SL3.4.sector-two-conditions","SL3.4.sector-area"],3,({rng:r})=>{
+sh("sector-reverse","Find the radius and angle of a sector",["3.4"],["SL3.4.sector-two-conditions","SL3.4.sector-area"],3,({rng:r})=>{
  const k=r.int(5,12),l=r.int(4,k+3),n=k*l;
  return Q({l,n},T`A circular sector has arc length $${l}\,\mathrm{cm}$ and area $${frac(n,2)}\,\mathrm{cm}^{2}$.`,
-  P("Find its radius, in centimetres.",3,int(k),T`Eliminate $\theta$ from $l=r\theta$ and $A=\dfrac{1}{2}r^{2}\theta$. Then $A=\dfrac{1}{2}rl$, giving $r=${k}$.`),
-  P("Find its exact angle, in radians.",2,rat(l,k),T`Use $\theta=\dfrac{l}{r}=${frac(l,k)}$.`));
+  P("Find the radius of the sector, in centimetres.",3,int(k),T`Eliminate $\theta$ from $l=r\theta$ and $A=\dfrac{1}{2}r^{2}\theta$. Then $A=\dfrac{1}{2}rl$, giving $r=${k}$.`),
+  P("Find the exact angle of the sector, in radians.",2,rat(l,k),T`Use $\theta=\dfrac{l}{r}=${frac(l,k)}$.`));
 });
-sh("wheel-signed-travel","Separate net wheel rotation from total rim travel",["3.4"],["SL3.4.angular-rate","SL3.4.arc-length"],3,({rng:r})=>{
+sh("wheel-signed-travel","Find the rotation of a wheel and the distance travelled by a point on the rim",["3.4"],["SL3.4.angular-rate","SL3.4.arc-length"],3,({rng:r})=>{
  const k=r.int(4,14),u=r.int(17,32),v=r.int(5,13);
- return Q({k,u,v},T`A wheel of radius $${k}\,\mathrm{cm}$ rotates $${frac(u,12)}$ turns anticlockwise, then $${frac(v,12)}$ turns clockwise. Its centre stays fixed.`,
-  P("Find the exact net anticlockwise angular displacement, in radians.",2,pi(u-v,6),T`Subtract the reversed turn and multiply by $2\pi$: $\theta=${piFrac(u-v,6)}$.`),
-  P("Find the exact total distance covered by a marked point on the rim, in centimetres.",3,pi(k*(u+v),6),T`For distance, add the magnitudes of both turns. Multiply the resulting angle in radians by the radius to obtain $${piFrac(k*(u+v),6)}$.`));
+ return Q({k,u,v},T`A wheel of radius $${k}\,\mathrm{cm}$ rotates $${frac(u,12)}$ turns anticlockwise, then $${frac(v,12)}$ ${v===12?"turn":"turns"} clockwise. Its centre does not move.`,
+  P("Find the exact angle, in radians, by which the wheel has turned anticlockwise from its starting position.",2,pi(u-v,6),T`Subtract the clockwise turn from the anticlockwise turn and multiply by $2\pi$: $\theta=${piFrac(u-v,6)}$.`),
+  P("Find the exact total distance travelled by a point on the rim, in centimetres.",3,pi(k*(u+v),6),T`For distance, add the magnitudes of both turns. Multiply the resulting angle in radians by the radius to obtain $${piFrac(k*(u+v),6)}$.`));
 });
-sh("double-angle-sign","Fix quadrant signs before doubling an angle",["3.6"],["SL3.6.double-angle-values","SL3.6.ratio-from-ratio"],3,({rng:r})=>{
+sh("double-angle-sign","Use double-angle identities in a given quadrant",["3.6"],["SL3.6.double-angle-values","SL3.6.ratio-from-ratio"],3,({rng:r})=>{
  const [u,v,c]=r.pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[12,35,37]]),swap=r.int(0,1),quadrant=r.int(1,4),given=r.pick(["sin","cos"]);
  const a=(quadrant<=2?1:-1)*(swap?v:u),b=(quadrant===1||quadrant===4?1:-1)*(swap?u:v),s=2*a*b,h=b*b-a*a;
  const label=["first","second","third","fourth"][quadrant-1],missing=given==="sin"?"cos":"sin";
@@ -6905,96 +6905,96 @@ sh("double-angle-sign","Fix quadrant signs before doubling an angle",["3.6"],["S
   P(T`Find the exact value of $\sin(2\theta)$.`,3,rat(s,c*c),T`Use $\sin^{2}\theta+\cos^{2}\theta=1$ for the magnitude of the missing ratio. The ${label} quadrant fixes its sign, so $${"\\"+missing}\theta=${frac(missing==="sin"?a:b,c)}$. Then $2\sin\theta\cos\theta=${frac(s,c*c)}$.`),
   P(T`Find the exact value of $\cos(2\theta)$.`,2,rat(h,c*c),T`Use $\cos^{2}\theta-\sin^{2}\theta=${frac(h,c*c)}$.`));
 });
-sh("retained-zero","Keep endpoints and the zero branch when solving",["3.8","3.6"],["SL3.8.factorise-not-divide","SL3.8.compound-angle"],3,({rng:r})=>{
+sh("retained-zero","Count the solutions of a trigonometric equation",["3.8","3.6"],["SL3.8.factorise-not-divide","SL3.8.compound-angle"],3,({rng:r})=>{
  const k=r.int(2,6),l=r.int(2,7),j=r.int(1,3);
- return Q({k,l,j},T`Consider $${l}\sin(${2*k}\theta)=${l}\sin(${k}\theta)$ for $0\le\theta\le${piFrac(2*j,k)}$.`,
-  P("Find the number of distinct solutions.",3,int(4*j+1),T`Divide only by the nonzero constant and factor: $\sin(${k}\theta)\left(2\cos(${k}\theta)-1\right)=0$. Over the given interval the transformed angle makes $${j}$ full turns. There are $${2*j+1}$ sine zeros, including both endpoints, and $${2*j}$ cosine-half values.`),
-  P("Find the exact smallest positive solution, in radians.",2,pi(1,3*k),T`The first positive cosine-half angle is $\dfrac{\pi}{3}$. It precedes the first positive sine zero. Divide by $${k}$ to obtain $${piFrac(1,3*k)}$.`));
+ return Q({k,l,j},T`Consider the equation $${l}\sin(${2*k}\theta)=${l}\sin(${k}\theta)$ for $0\le\theta\le${piFrac(2*j,k)}$.`,
+  P("Find the number of distinct solutions.",3,int(4*j+1),T`Divide by the nonzero constant and factorize: $\sin(${k}\theta)\left(2\cos(${k}\theta)-1\right)=0$. Over the given interval, $${k}\theta$ goes through $${j}$ full ${j===1?"turn":"turns"}. There are $${2*j+1}$ solutions of $\sin(${k}\theta)=0$, including both endpoints, and $${2*j}$ solutions of $\cos(${k}\theta)=\dfrac12$.`),
+  P("Find the exact smallest positive solution, in radians.",2,pi(1,3*k),T`The smallest positive solution of $\cos(${k}\theta)=\dfrac12$ has $${k}\theta=\dfrac{\pi}{3}$. This is smaller than the first positive solution of $\sin(${k}\theta)=0$. Divide by $${k}$ to obtain $${piFrac(1,3*k)}$.`));
 });
-sh("opposed-temperature","Use half-period offsets to combine models",["3.7"],["SL3.7.model-context","SL3.7.transformations","SL3.7.read-features"],3,({rng:r})=>{
+sh("opposed-temperature","Find the mean of two cosine models",["3.7"],["SL3.7.model-context","SL3.7.transformations","SL3.7.read-features"],3,({rng:r})=>{
  const a=r.int(3,8),b=r.int(9,15),u=r.int(18,25),v=r.int(19,30),d=r.int(2,5);
- return Q({a,b,u,v,d},T`Two rooms have temperatures $U(t)=${u}+${a}\cos\left(\dfrac{\pi t}{${d}}\right)$ and $V(t)=${v}+${b}\cos\left(\dfrac{\pi(t-${d})}{${d}}\right)$ in degrees Celsius, with time $t$ in hours.`,
-  P("Find the period of the mean temperature, in hours.",2,int(2*d),T`The second cosine is shifted by half a period and so is the negative of the first cosine. The mean's cosine coefficient is nonzero; its period remains $${2*d}$.`),
-  P("Find the exact maximum of the mean temperature.",3,rat(u+v+b-a,2),T`The mean is $\dfrac{${u+v}}{2}-\dfrac{${b-a}}{2}\cos\left(\dfrac{\pi t}{${d}}\right)$.`,T`Its negative cosine coefficient makes its maximum occur at cosine $-1$, giving $${frac(u+v+b-a,2)}$.`));
+ return Q({a,b,u,v,d},T`Two rooms have temperatures $U(t)=${u}+${a}\cos\left(\dfrac{\pi t}{${d}}\right)$ and $V(t)=${v}+${b}\cos\left(\dfrac{\pi(t-${d})}{${d}}\right)$ in degrees Celsius, where $t$ is the time in hours. The mean of the two temperatures at time $t$ is $M(t)$.`,
+  P("Find the period of $M$, in hours.",2,int(2*d),T`The second cosine is shifted by half a period and so is the negative of the first cosine. The coefficient of the cosine in $M(t)$ is not zero, so the period is $${2*d}$.`),
+  P("Find the exact maximum value of $M(t)$, in degrees Celsius.",3,rat(u+v+b-a,2),T`$M(t)=\dfrac{${u+v}}{2}-\dfrac{${b-a}}{2}\cos\left(\dfrac{\pi t}{${d}}\right)$.`,T`The coefficient of the cosine is negative, so the maximum occurs when the cosine is $-1$. This gives $${frac(u+v+b-a,2)}$.`));
 });
-sh("inverse-principal-branch","Reduce an angle to each principal inverse-trig branch",["3.9"],["AHL3.9.inverse-trig-values","AHL3.9.inverse-trig-graphs"],3,({rng:r})=>{
+sh("inverse-principal-branch","Find exact values of inverse trigonometric functions",["3.9"],["AHL3.9.inverse-trig-values","AHL3.9.inverse-trig-graphs"],3,({rng:r})=>{
  const n=r.int(1,5),j=r.int(1,4),l=Math.min(n,6-n);
  return Q({n,j},T`Let $\theta=${piFrac(12*j+6+n,6)}$. Give exact answers in radians.`,
-  P(T`Find $\arcsin(\sin\theta)$.`,3,pi(-l,6),T`After removing full turns the angle is $\pi+${piFrac(n,6)}$. Match its sine in the interval $-\dfrac{\pi}{2}\le y\le\dfrac{\pi}{2}$ to obtain $${piFrac(-l,6)}$.`),
-  P(T`Find $\arccos(\cos\theta)$.`,2,pi(6-n,6),T`Reflect the reduced angle around $\pi$ to enter the cosine principal range $0\le y\le\pi$. The result is $${piFrac(6-n,6)}$.`));
+  P(T`Find the value of $\arcsin(\sin\theta)$.`,3,pi(-l,6),T`After removing full turns the angle is $\pi+${piFrac(n,6)}$. Match its sine in the interval $-\dfrac{\pi}{2}\le y\le\dfrac{\pi}{2}$ to obtain $${piFrac(-l,6)}$.`),
+  P(T`Find the value of $\arccos(\cos\theta)$.`,2,pi(6-n,6),T`Find the angle with the same cosine in the interval $0\le y\le\pi$. The result is $${piFrac(6-n,6)}$.`));
 },AA);
-sh("compound-rotation","Resolve the difference between unequal angle rotations",["3.10"],["AHL3.10.compound-angle","AHL3.10.exact-value"],3,({rng:r})=>{
+sh("compound-rotation","Use compound-angle identities",["3.10"],["AHL3.10.compound-angle","AHL3.10.exact-value"],3,({rng:r})=>{
  const [a,b,c]=r.pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),[d,e,f]=r.pick([[5,12,13],[12,5,13],[15,8,17],[8,15,17]]),s=a*e+b*d,k=a*d-b*e;
  return Q({a,b,c,d,e,f},T`Angle $U$ is acute with $\sin U=${frac(a,c)}$. Angle $V$ is in the second quadrant with $\sin V=${frac(d,f)}$.`,
   P(T`Find the exact value of $\sin(V-U)$.`,3,rat(s,c*f),T`$\cos U=${frac(b,c)}$ and $\cos V=${frac(-e,f)}$. Use $\sin V\cos U-\cos V\sin U$ to obtain $${frac(s,c*f)}$.`),
   P(T`Find the exact value of $\cos(V-U)$.`,2,rat(k,c*f),T`Use $\cos V\cos U+\sin V\sin U=${frac(k,c*f)}$.`));
 },AA);
-sh("external-vector-division","Divide a directed segment externally",["3.12"],["AHL3.12.position-displacement","AHL3.12.parallel-vectors"],3,({rng:r})=>{
+sh("external-vector-division","Find a point on a line from a ratio of distances",["3.12"],["AHL3.12.position-displacement","AHL3.12.parallel-vectors"],3,({rng:r})=>{
  const x=r.int(-6,6),y=r.int(-6,6),z=r.int(-6,6),a=r.int(2,8),b=r.int(2,8),c=r.int(2,8),j=r.int(2,5),d=(j-1)**2*(a*a+b*b+c*c);
  return Q({x,y,z,a,b,c,j},T`$\mathrm A${vect([x,y,z])}$ and $\mathrm B${vect([x+a,y+b,z+c])}$ lie on a line. Point $\mathrm C$ is beyond $\mathrm B$ and $\mathrm{AC}:\mathrm{BC}=${j}:${j-1}$.`,
-  P(T`Find the third coordinate of $\mathrm C$.`,3,int(z+j*c),T`Let $\overrightarrow{\mathrm{AC}}=k\overrightarrow{\mathrm{AB}}$. The distance ratio gives $\dfrac{k}{k-1}=\dfrac{${j}}{${j-1}}$, so $k=${j}$.`,T`The third coordinate is $${z}+${j}(${c})=${z+j*c}$.`),
+  P(T`Find the $z$-coordinate of $\mathrm C$.`,3,int(z+j*c),T`Let $\overrightarrow{\mathrm{AC}}=k\overrightarrow{\mathrm{AB}}$. The distance ratio gives $\dfrac{k}{k-1}=\dfrac{${j}}{${j-1}}$, so $k=${j}$.`,T`The $z$-coordinate is $${z}+${j}(${c})=${z+j*c}$.`),
   P(T`Find the exact length of $[\mathrm{BC}]$.`,2,sqr(d),T`$\overrightarrow{\mathrm{BC}}$ is $${j-1}$ times $\overrightarrow{\mathrm{AB}}$. Its length is $${surd(d)}$.`));
 },AA);
-sh("dot-from-resultant","Infer a dot product from resultant length",["3.13"],["AHL3.13.scalar-product-algebra","AHL3.13.scalar-product"],3,({rng:r})=>{
+sh("dot-from-resultant","Find a scalar product from the magnitude of a sum",["3.13"],["AHL3.13.scalar-product-algebra","AHL3.13.scalar-product"],3,({rng:r})=>{
  const a=r.int(3,9),b=r.int(4,10),c=r.int(2,Math.min(a*b-1,18))*r.sign(),s=a*a+b*b+2*c,d=a*a+b*b-2*c;
- return Q({a,b,s},T`Vectors $\boldsymbol u,\boldsymbol v$ have magnitudes $${a}$ and $${b}$. Their sum has magnitude $${surd(s)}$.`,
-  P(T`Find $\boldsymbol u\cdot\boldsymbol v$.`,3,int(c),T`Expand $|\boldsymbol u+\boldsymbol v|^{2}=|\boldsymbol u|^{2}+2\boldsymbol u\cdot\boldsymbol v+|\boldsymbol v|^{2}$. Substitute to obtain $\boldsymbol u\cdot\boldsymbol v=${c}$.`),
-  P("Find the exact magnitude of their difference.",2,sqr(d),T`The squared difference has the opposite cross term. Its magnitude is $${surd(d)}$.`));
+ return Q({a,b,s},T`Vectors $\boldsymbol u$ and $\boldsymbol v$ have magnitudes $${a}$ and $${b}$ respectively. The magnitude of $\boldsymbol u+\boldsymbol v$ is $${surd(s)}$.`,
+  P(T`Find the value of $\boldsymbol u\cdot\boldsymbol v$.`,3,int(c),T`Expand $|\boldsymbol u+\boldsymbol v|^{2}=|\boldsymbol u|^{2}+2\boldsymbol u\cdot\boldsymbol v+|\boldsymbol v|^{2}$. Substitute to obtain $\boldsymbol u\cdot\boldsymbol v=${c}$.`),
+  P(T`Find the exact magnitude of $\boldsymbol u-\boldsymbol v$.`,2,sqr(d),T`Expand $|\boldsymbol u-\boldsymbol v|^{2}=|\boldsymbol u|^{2}-2\boldsymbol u\cdot\boldsymbol v+|\boldsymbol v|^{2}$. The magnitude is $${surd(d)}$.`));
 },AA);
-sh("nearest-space-line","Project a point onto a line then compute separation",["3.14","3.13"],["AHL3.14.foot-of-perpendicular","AHL3.13.perpendicular-test"],3,({rng:r})=>{
+sh("nearest-space-line","Find the shortest distance from a point to a line",["3.14","3.13"],["AHL3.14.foot-of-perpendicular","AHL3.13.perpendicular-test"],3,({rng:r})=>{
  const a=r.int(2,6),b=r.int(2,6),c=r.int(2,6),j=r.int(2,5),k=r.int(2,5),U=[r.int(-3,6),r.int(-3,6),r.int(-3,6)],d=[a,b,c],V=U.map((u,i)=>u+j*d[i]+k*[b,-a,0][i]),s=k*k*(a*a+b*b);
- return Q({U,d,V},T`A line has vector equation $\boldsymbol r=${vect(U)}+t${vect(d)}$. Point $\mathrm P${vect(V)}$ is outside the line.`,
-  P(T`Find the value of $t$ giving the closest point to $\mathrm P$.`,3,int(j),T`The vector from the line point to $\mathrm P$ is perpendicular to the direction vector. Set $\left(${vect(V)}-${vect(U)}-t${vect(d)}\right)\cdot${vect(d)}=0$, giving $t=${j}$.`),
-  P("Find the exact shortest distance.",3,sqr(s),T`Substitute $t=${j}$ and take the magnitude of the displacement from that point to $\mathrm P$. It is $${surd(s)}$.`));
+ return Q({U,d,V},T`A line has vector equation $\boldsymbol r=${vect(U)}+t${vect(d)}$. Point $\mathrm P${vect(V)}$ is not on the line.`,
+  P(T`Find the value of $t$ at the point on the line that is closest to $\mathrm P$.`,3,int(j),T`The vector from this point to $\mathrm P$ is perpendicular to the direction vector. Set $\left(${vect(V)}-${vect(U)}-t${vect(d)}\right)\cdot${vect(d)}=0$, giving $t=${j}$.`),
+  P(T`Find the exact shortest distance from $\mathrm P$ to the line.`,3,sqr(s),T`Substitute $t=${j}$ and find the distance from that point to $\mathrm P$. It is $${surd(s)}$.`));
 },AA);
-sh("skew-separation","Prove the shortest distance between two skew lines",["3.15","3.16"],["AHL3.15.skew-distance","AHL3.15.classify-lines","AHL3.16.perpendicular-vector"],3,({rng:r})=>{
+sh("skew-separation","Find the shortest distance between two skew lines",["3.15","3.16"],["AHL3.15.skew-distance","AHL3.15.classify-lines","AHL3.16.perpendicular-vector"],3,({rng:r})=>{
  const a=r.int(2,6),b=r.int(2,6),i=r.int(-5,5),j=r.int(-5,5),k=r.int(-5,5),h=r.int(2,8),v=r.int(1,4),w=r.int(1,4);
  const U=[i,j,k],V=[i+v*a+h,j+v*a+w*b-h,k+w*b+h],D=[a,a,0],G=[0,b,b];
- return Q({U,V,D,G},T`Two lines have equations $\boldsymbol r=${vect(U)}+\lambda${vect(D)}$ and $\boldsymbol r=${vect(V)}+\mu${vect(G)}$.`,
-  P(T`Find the absolute scalar product of the displacement between the two given base points with $\boldsymbol n=(1,-1,1)$.`,2,int(3*h),T`Subtract the first base point from the second, then take the scalar product with $\boldsymbol n$. The absolute value is $${3*h}$.`),
-  P("Find the exact shortest distance between the lines.",3,sqr(3*h*h),T`The vector $\boldsymbol n$ is perpendicular to both direction vectors. Project the base-point displacement onto its direction: the distance is $\dfrac{${3*h}}{\sqrt{3}}=${surd(3*h*h)}$.`,T`The nonzero projected distance confirms that the nonparallel lines are skew.`));
+ return Q({U,V,D,G},T`Two lines have equations $\boldsymbol r=${vect(U)}+\lambda${vect(D)}$ and $\boldsymbol r=${vect(V)}+\mu${vect(G)}$. Point $\mathrm A${vect(U)}$ is on the first line and point $\mathrm B${vect(V)}$ is on the second line. Let $\boldsymbol n=(1,\, -1,\, 1)$.`,
+  P(T`Find the value of $\left|\overrightarrow{\mathrm{AB}}\cdot\boldsymbol n\right|$.`,2,int(3*h),T`Subtract the coordinates of $\mathrm A$ from those of $\mathrm B$, then find the scalar product with $\boldsymbol n$. The absolute value is $${3*h}$.`),
+  P("Find the exact shortest distance between the lines.",3,sqr(3*h*h),T`The vector $\boldsymbol n$ is perpendicular to both direction vectors. The shortest distance is the length of the projection of $\overrightarrow{\mathrm{AB}}$ on $\boldsymbol n$, which is $\dfrac{${3*h}}{\sqrt{3}}=${surd(3*h*h)}$.`,T`This distance is not zero and the lines are not parallel, so the lines are skew.`));
 },AA);
-sh("slant-projection-area","Compare a slanted triangle with its projected area",["3.16"],["AHL3.16.area-triangle-parallelogram"],3,({rng:r})=>{
+sh("slant-projection-area","Find the area of a triangle and of its projection",["3.16"],["AHL3.16.area-triangle-parallelogram"],3,({rng:r})=>{
  const u=r.int(2,8),v=r.int(2,8),w=r.int(2,8),n=u*u*(v*v+w*w),f=n%4===0?surd(n/4):T`\dfrac{${surd(n)}}{2}`;
  return Q({u,v,w},T`Triangle $\mathrm{OAB}$ has vertices $\mathrm O=(0,0,0)$, $\mathrm A=(${u},0,0)$ and $\mathrm B=(0,${v},${w})$.`,
-  P("Find its exact area.",3,A.exact(Math.sqrt(n)/2,f),T`The cross product is $(0,-${u*w},${u*v})$. Half its magnitude is $${f}$.`),
-  P(T`Find the exact area of its orthogonal projection onto the $xy$ plane.`,2,rat(u*v,2),T`The projection replaces the third coordinate with zero. Its perpendicular base and height yield area $${frac(u*v,2)}$.`));
+  P(T`Find the exact area of triangle $\mathrm{OAB}$.`,3,A.exact(Math.sqrt(n)/2,f),T`The vector product $\overrightarrow{\mathrm{OA}}\times\overrightarrow{\mathrm{OB}}$ is $(0,-${u*w},${u*v})$. Half its magnitude is $${f}$.`),
+  P(T`The triangle is projected perpendicularly onto the $xy$-plane. Find the exact area of the projected triangle.`,2,rat(u*v,2),T`The $z$-coordinates become zero. The projected triangle is right-angled, with area $${frac(u*v,2)}$.`));
 },AA);
-sh("line-plane-coefficient","Find a missing line coefficient from a known plane crossing",["3.18","3.17"],["AHL3.18.line-meets-plane","AHL3.17.point-in-plane"],3,({rng:r})=>{
+sh("line-plane-coefficient","Find an unknown in the equation of a line that meets a plane",["3.18","3.17"],["AHL3.18.line-meets-plane","AHL3.17.point-in-plane"],3,({rng:r})=>{
  const a=r.int(2,6),b=r.int(2,6),c=r.int(3,8),h=r.int(1,6),i=r.int(1,6),j=r.int(2,5),t=r.int(2,4),u=r.int(1,4),v=r.int(1,4),k=r.int(1,4),s=a*(h+t*u)+b*(i+t*v)+c*(j+t*k);
- return Q({a,b,c,h,i,j,t,u,v,s},T`A plane is $${a}x+${b}y+${c}z=${s}$. A line is $\boldsymbol r=(${h},${i},${j})+\lambda(${u},${v},k)$. The line meets the plane when $\lambda=${t}$.`,
-  P(T`Find $k$.`,3,int(k),T`Substitute the three coordinates at $\lambda=${t}$ into the plane. The last term is $${c}(${j}+${t}k)$, giving $k=${k}$.`),
-  P("Find the third coordinate of the intersection point.",2,int(j+t*k),T`Substitute in the third coordinate of the line: $z=${j}+${t}(${k})=${j+t*k}$.`));
+ return Q({a,b,c,h,i,j,t,u,v,s},T`A plane has equation $${a}x+${b}y+${c}z=${s}$. A line has equation $\boldsymbol r=(${h},\, ${i},\, ${j})+\lambda(${u},\, ${v},\, k)$. The line meets the plane when $\lambda=${t}$.`,
+  P(T`Find the value of $k$.`,3,int(k),T`Substitute the three coordinates at $\lambda=${t}$ into the plane. The last term is $${c}(${j}+${t}k)$, giving $k=${k}$.`),
+  P("Find the $z$-coordinate of the point of intersection.",2,int(j+t*k),T`Substitute into the $z$-coordinate of the line: $z=${j}+${t}(${k})=${j+t*k}$.`));
 },AA);
-sh("sector-cone-liner","Find the opening and volume of a folded sector",["3.4","3.1"],["AI-SL3.4.sector-cone","SL3.1.volume-solids"],4,({rng:r})=>{
+sh("sector-cone-liner","Find the radius and volume of a cone made from a sector",["3.4","3.1"],["AI-SL3.4.sector-cone","SL3.1.volume-solids"],4,({rng:r})=>{
  const s=r.int(7,19),a=r.pick([126,144,162,180,198]),k=s*a/360,h=Math.sqrt(s*s-k*k),v=Math.PI*k*k*h/3;
- return Q({s,a},T`A sector of a circle with radius $${s}\,\mathrm{cm}$ and angle $${deg(a)}$ is bent until its straight sides meet without overlap to form a cone without a base.`,
-  P("Find the radius of the circular opening, in centimetres.",2,calc(k),T`The sector arc becomes the cone's base circumference. Thus $2\pi r=\dfrac{${a}}{360}(2\pi)(${s})$, giving $r\approx${fmt(k)}$.`),
-  P("Find the cone volume, in cubic centimetres.",4,calc(v),T`The sector radius is the slant height. Pythagoras gives the vertical height $h\approx${fmt(h)}$.`,T`Use unrounded values in $V=\dfrac{1}{3}\pi r^{2}h\approx${fmt(v)}$.`));
+ return Q({s,a},T`A sector of a circle with radius $${s}\,\mathrm{cm}$ and angle $${deg(a)}$ is made into a cone without a base by joining its two straight edges, with no overlap.`,
+  P("Find the radius of the circular opening of the cone, in centimetres.",2,calc(k),T`The sector arc becomes the cone's base circumference. Thus $2\pi r=\dfrac{${a}}{360}(2\pi)(${s})$, giving $r\approx${fmt(k)}$.`),
+  P("Find the volume of the cone, in cubic centimetres.",4,calc(v),T`The sector radius is the slant height. Pythagoras gives the vertical height $h\approx${fmt(h)}$.`,T`Use unrounded values in $V=\dfrac{1}{3}\pi r^{2}h\approx${fmt(v)}$.`));
 },AI);
-sh("reflect-voronoi","Reflect a missing Voronoi site across a sloping boundary",["3.6","3.5"],["AI-SL3.6.locate-site","AI-SL3.5.bisector-equation"],3,({rng:r})=>{
+sh("reflect-voronoi","Find a Voronoi site from an edge",["3.6","3.5"],["AI-SL3.6.locate-site","AI-SL3.5.bisector-equation"],3,({rng:r})=>{
  const k=r.int(2,5),x=r.int(2,8),y=r.int(7,15),u=r.int(1,4),v=r.int(2,5),a=x+u*k,b=y-v*k,l=u*x-v*y;
  return Q({a,b,u,v,l},T`The edge between Voronoi sites $\mathrm A(${a},${b})$ and $\mathrm B$ lies on the line $${F.lin(u,0,"x")}-${F.lin(v,0,"y")}=${l}$.`,
-  P(T`Find the $x$ coordinate of $\mathrm B$.`,3,int(x-u*k),T`Reflect $\mathrm A$ across the boundary, which is the perpendicular bisector. The perpendicular has direction $(${u},-${v})$ and reaches the line at $(${x},${y})$. Thus the reflected coordinate is $${x-u*k}$.`),
-  P(T`Find the $y$ coordinate of $\mathrm B$.`,2,int(y+v*k),T`Use the same midpoint: $2(${y})-${br(b)}=${y+v*k}$.`));
+  P(T`Find the $x$-coordinate of $\mathrm B$.`,3,int(x-u*k),T`Reflect $\mathrm A$ across the boundary, which is the perpendicular bisector. The perpendicular has direction $(${u},-${v})$ and reaches the line at $(${x},${y})$. Thus the reflected coordinate is $${x-u*k}$.`),
+  P(T`Find the $y$-coordinate of $\mathrm B$.`,2,int(y+v*k),T`Use the same midpoint: $2(${y})-${br(b)}=${y+v*k}$.`));
 },AI);
-sh("voronoi-boundary-tie","Identify a tie from a Voronoi vertex",["3.6"],["AI-SL3.6.vertex","AI-SL3.6.nearest-site"],3,({rng:r})=>{
+sh("voronoi-boundary-tie","Find the nearest sites to a point near a Voronoi vertex",["3.6"],["AI-SL3.6.vertex","AI-SL3.6.nearest-site"],3,({rng:r})=>{
  const s=r.int(2,7),t=r.int(2,8),x=r.int(-4,9),y=r.int(-4,9),j=r.int(1,2);
- return Q({s,t,x,y,j},T`Three sensors are sites in a Euclidean Voronoi diagram: $\mathrm A(${x},${y})$, $\mathrm B(${x+2*s},${y})$ and $\mathrm C(${x},${y+2*t})$. A reading is taken $${j}$ ${j===1?"unit":"units"} due south of their common vertex.`,
-  P(T`Find the $x$ coordinate of that vertex.`,2,int(x+s),T`The vertex is on the perpendicular bisector of $\mathrm A$ and $\mathrm B$, which is $x=${x+s}$.`),
-  P("Find the number of sensors tied for shortest distance to the reading.",3,int(2),T`Moving due south stays on the first bisector. It leaves the reading strictly south of the perpendicular bisector $y=${y+t}$ for $\mathrm A$ and $\mathrm C$, so only the first two sensors remain tied.`));
+ return Q({s,t,x,y,j},T`A Voronoi diagram is drawn for three sensors, $\mathrm A(${x},${y})$, $\mathrm B(${x+2*s},${y})$ and $\mathrm C(${x},${y+2*t})$. The positive $y$-axis points north. Point $\mathrm P$ is $${j}$ ${j===1?"unit":"units"} due south of the vertex of the diagram.`,
+  P(T`Find the $x$-coordinate of the vertex.`,2,int(x+s),T`The vertex is on the perpendicular bisector of $\mathrm A$ and $\mathrm B$, which is $x=${x+s}$.`),
+  P("The shortest distance from $\\mathrm P$ to a sensor is $d$. Find the number of sensors that are at distance $d$ from $\\mathrm P$.",3,int(2),T`Point $\mathrm P$ is still on the perpendicular bisector of $\mathrm A$ and $\mathrm B$. It is south of the perpendicular bisector of $\mathrm A$ and $\mathrm C$, which is $y=${y+t}$. So $\mathrm A$ and $\mathrm B$ are equally close and $\mathrm C$ is farther away.`));
 },AI);
-sh("composite-matrix-area","Recover an unknown stretch from a composite map's area",["3.9"],["AI-AHL3.9.area-scale-factor","AI-AHL3.9.compose-transformations"],3,({rng:r})=>{
+sh("composite-matrix-area","Find an unknown in a matrix from an area",["3.9"],["AI-AHL3.9.area-scale-factor","AI-AHL3.9.compose-transformations"],3,({rng:r})=>{
  const a=r.int(2,6),b=r.int(2,6),k=r.int(2,7),S=r.int(3,12),s=a*k*S,x=r.int(1,6),y=r.int(1,6);
- return Q({a,b,S,s,x,y},T`A transformation first multiplies position vectors by $\begin{pmatrix}${a}&${b}\\0&k\end{pmatrix}$ and then rotates through $90^{\circ}$ anticlockwise about the origin. The transformation maps a region of area $${S}$ to one of area $${s}$. Assume $k>0$.`,
-  P(T`Find $k$.`,3,int(k),T`The rotation preserves area and the matrix has positive determinant $${a}k$. Hence $${S}(${a}k)=${s}$, giving $k=${k}$.`),
-  P(T`Find the first coordinate of the final image of $(${x},${y})$.`,2,int(-k*y),T`The first map sends the point to $(${a*x+b*y},${k*y})$. A positive quarter-turn sends $(u,v)$ to $(-v,u)$, so the required coordinate is $${-k*y}$.`));
+ return Q({a,b,S,s,x,y},T`A transformation is represented by the matrix $\begin{pmatrix}${a}&${b}\\0&k\end{pmatrix}$, where $k>0$. It is followed by a rotation of $90^{\circ}$ anticlockwise about the origin. Together, these map a region of area $${S}$ to a region of area $${s}$.`,
+  P(T`Find the value of $k$.`,3,int(k),T`The rotation preserves area and the matrix has positive determinant $${a}k$. Hence $${S}(${a}k)=${s}$, giving $k=${k}$.`),
+  P(T`Find the $x$-coordinate of the final image of the point $(${x},${y})$.`,2,int(-k*y),T`The first map sends the point to $(${a*x+b*y},${k*y})$. The rotation maps $(u,v)$ to $(-v,u)$, so the required coordinate is $${-k*y}$.`));
 },H);
-sh("staggered-crossing","Distinguish path intersection from collision with staggered starts",["3.12"],["AI-AHL3.12.meet-or-collide","AI-AHL3.12.position-at-time"],3,({rng:r})=>{
+sh("staggered-crossing","Find when two rovers reach the crossing point of their paths",["3.12"],["AI-AHL3.12.meet-or-collide","AI-AHL3.12.position-at-time"],3,({rng:r})=>{
  const u=r.int(2,7),v=r.int(2,7),x=r.int(2,10),y=r.int(3,12),t=r.int(2,5),s=t+r.int(1,4),d=r.int(1,4);
- return Q({u,v,x,y,t,s,d},T`At clock time zero a rover leaves $(${x},${y})$ heading east at $${u}\,\mathrm m\,\mathrm s^{-1}$. At clock time $${d}$ seconds another rover leaves $(${x+u*t},${y-v*s})$ heading north at $${v}\,\mathrm m\,\mathrm s^{-1}$. The coordinates are measured in metres.`,
-  P("Find the first rover's clock arrival time at the crossing of the paths, in seconds.",2,int(t),T`The intersection is $(${x+u*t},${y})$. Divide its horizontal displacement by its speed to obtain $${t}$.`),
-  P("Find the difference between the rovers' clock arrival times there, in seconds.",3,int(d+s-t),T`The second rover takes $${s}$ seconds after its later start, so arrives at clock time $${d}+${s}=${d+s}$. The paths cross but the rovers arrive $${d+s-t}$ seconds apart.`));
+ return Q({u,v,x,y,t,s,d},T`At time $t=0$ seconds, a rover leaves the point $(${x},${y})$ and moves east at $${u}\,\mathrm m\,\mathrm s^{-1}$. At time $t=${d}$ seconds, a second rover leaves the point $(${x+u*t},${y-v*s})$ and moves north at $${v}\,\mathrm m\,\mathrm s^{-1}$. The coordinates are in metres.`,
+  P("Find the value of $t$ when the first rover reaches the point where the two paths cross.",2,int(t),T`The intersection is $(${x+u*t},${y})$. Divide its horizontal displacement by its speed to obtain $${t}$.`),
+  P("Find the difference between the times at which the two rovers reach this point, in seconds.",3,int(d+s-t),T`The second rover takes $${s}$ seconds after it starts, so it arrives at time $${d}+${s}=${d+s}$. The paths cross but the rovers arrive $${d+s-t}$ seconds apart.`));
 },H);
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -7013,104 +7013,104 @@ function add(id,title,home,c,skills,lv,rep,build,extra={}){
 }
 const AA="aa-sl", AH="aa-hl", AI="ai-sl", IH="ai-hl";
 
-add("exact-included-angle","Recover a side, an area and an altitude from one exact angle ratio",AA,"3.2","SL3.2.cosine-rule-side SL3.2.area-sine",3,"equation",({rng:r})=>{
+add("exact-included-angle","Find a side, an area and a height from the cosine of an angle",AA,"3.2","SL3.2.cosine-rule-side SL3.2.area-sine",3,"equation",({rng:r})=>{
  const a=5*r.int(1,4),b=r.int(6,18),m=r.pick([3,4]),n=7-m,d2=a*a+b*b-2*a*b*m/5, area=a*b*n/10,alt=b*n/5;
  return Q({a,b,m},T`Two sides of a triangle have lengths $${a}$ and $${b}$. The acute angle $\gamma$ between them satisfies $\cos\gamma=${frac(m,5)}$.`,
-  P(T`The third side has length $\sqrt{K}$. Find $K$.`,2,I(d2),T`Use the cosine rule. The square of the third side is $${a}^{2}+${b}^{2}-2(${a})(${b})\left(${frac(m,5)}\right)=${d2}$.`,T`The length is $${surd(d2)}$.`),
-  P("Find the exact area.",2,A.frac(a*b*n,10),T`Since the angle is acute, its sine is the positive square root of $1-\cos^{2}\gamma$, giving $${frac(n,5)}$.`,T`Use half the product of the two sides and the sine of their included angle: $${frac(a*b*n,10)}$.`),
+  P(T`The length of the third side is $\sqrt{K}$. Find the value of $K$.`,2,I(d2),T`Use the cosine rule. The square of the third side is $${a}^{2}+${b}^{2}-2(${a})(${b})\left(${frac(m,5)}\right)=${d2}$.`,T`The length is $${surd(d2)}$.`),
+  P("Find the exact area of the triangle.",2,A.frac(a*b*n,10),T`Since the angle is acute, its sine is the positive square root of $1-\cos^{2}\gamma$, giving $${frac(n,5)}$.`,T`Use half the product of the two sides and the sine of their included angle: $${frac(a*b*n,10)}$.`),
   P(T`Find the perpendicular height when the side of length $${a}$ is the base.`,1,A.frac(b*n,5),T`Double the area and divide by the base to get $${frac(b*n,5)}$.`));
 });
-add("balcony-two-objects","Combine one elevation and one depression from the same balcony",AA,"3.3","SL3.3.elevation-depression SL3.3.multi-triangle",3,"words",({rng:r})=>{
+add("balcony-two-objects","Use an angle of elevation and an angle of depression",AA,"3.3","SL3.3.elevation-depression SL3.3.multi-triangle",3,"words",({rng:r})=>{
  const h=r.int(16,25),a=3*r.int(3,8),b=4*r.int(2,6),p=r.pick([1,2]),q=r.pick([1,2]),e=a*p/3, f=b*q/4, length=(a+b)**2+(e+f)**2;
- return Q({h,a,b,p,q},T`A balcony is $${h}\,\mathrm m$ above a flat courtyard. From the balcony, a light to the east is seen at an angle of elevation whose tangent is $${frac(p,3)}$. A sensor to the west is seen at an angle of depression whose tangent is $${frac(q,4)}$. The two devices lie in the same vertical plane as the observer. Their horizontal distances from the balcony are respectively $${a}$ and $${b}$ metres.`,
-  P("Find the height of the light above the courtyard, in metres.",2,I(h+e),T`The light is above the balcony. Its height is $${h}+${a}\left(${frac(p,3)}\right)=${h+e}$.`),
-  P("Find the height of the sensor above the courtyard, in metres.",2,I(h-f),T`The sensor is below the balcony. Its height is $${h}-${b}\left(${frac(q,4)}\right)=${h-f}$.`),
-  P(T`The straight-line distance between the devices is $\sqrt{K}$ metres. Find $K$.`,2,I(length),T`The horizontal separation is $${a+b}$ and the vertical separation is $${e+f}$. Pythagoras gives $${surd(length)}$.`));
+ return Q({h,a,b,p,q},T`An observer is at a point $${h}\,\mathrm m$ above a flat courtyard. A light is due east of the observer, at a horizontal distance of $${a}\,\mathrm m$. The tangent of its angle of elevation from the observer is $${frac(p,3)}$. A sensor is due west of the observer, at a horizontal distance of $${b}\,\mathrm m$. The tangent of its angle of depression from the observer is $${frac(q,4)}$.`,
+  P("Find the height of the light above the courtyard, in metres.",2,I(h+e),T`The light is above the observer. Its height is $${h}+${a}\left(${frac(p,3)}\right)=${h+e}$.`),
+  P("Find the height of the sensor above the courtyard, in metres.",2,I(h-f),T`The sensor is below the observer. Its height is $${h}-${b}\left(${frac(q,4)}\right)=${h-f}$.`),
+  P(T`The distance between the light and the sensor is $\sqrt{K}$ metres. Find the value of $K$.`,2,I(length),T`The horizontal separation is $${a+b}$ and the vertical separation is $${e+f}$. Pythagoras gives $${surd(length)}$.`));
 });
-add("double-angle-measurement","Use an angle range to recover both readings from a doubled angle",AA,"3.6","SL3.6.double-angle-values SL3.6.ratio-from-ratio",4,"words",({rng:r})=>{
+add("double-angle-measurement","Use double-angle identities to find an angle",AA,"3.6","SL3.6.double-angle-values SL3.6.ratio-from-ratio",4,"words",({rng:r})=>{
  const n=r.int(27,83),q=n/100, a=(Math.PI-Math.asin(q))/2, c=-Math.sqrt(1-q*q),v=Math.sqrt((1-c)/2);
- return Q({n},T`An instrument has angular setting $\theta$ radians, with $\dfrac{\pi}{4}<\theta<\dfrac{\pi}{2}$. Its first channel reads $\sin(2\theta)=${q}$.`,
-  P(T`Find $\cos(2\theta)$ to three significant figures.`,2,C(c),T`The doubled angle is in quadrant two, so the cosine is negative: $-\sqrt{1-${q}^{2}}\approx${S(c)}$.`),
+ return Q({n},T`It is given that $\sin(2\theta)=${q}$, where $\theta$ is in radians and $\dfrac{\pi}{4}<\theta<\dfrac{\pi}{2}$.`,
+  P(T`Find the value of $\cos(2\theta)$ to three significant figures.`,2,C(c),T`The doubled angle is in quadrant two, so the cosine is negative: $-\sqrt{1-${q}^{2}}\approx${S(c)}$.`),
   P(T`Find the value of $\sin\theta$ to three significant figures.`,2,C(v),T`Rearrange $\cos(2\theta)=1-2\sin^{2}\theta$ and take the positive sine: $\sin\theta\approx${S(v)}$.`),
-  P(T`Find $\theta$ to three significant figures.`,1,C(a),T`Take the inverse sine of the unrounded value on the allowed acute interval. This gives $${S(a)}$ radians.`));
+  P(T`Find the value of $\theta$ to three significant figures.`,1,C(a),T`Take the inverse sine of the unrounded value of $\sin\theta$. This gives $${S(a)}$ radians.`));
 });
-add("phase-threshold-two-times","Solve a weighted sine and cosine model twice in one cycle",AH,"3.10","AHL3.10.compound-angle AHL3.10.solve-equation",4,"equation",({rng:r})=>{
+add("phase-threshold-two-times","Solve an equation with a sine and a cosine",AH,"3.10","AHL3.10.compound-angle AHL3.10.solve-equation",4,"equation",({rng:r})=>{
  const a=r.int(2,7),b=r.int(2,8),c=r.pick([.5,1.5,2.5]),R=Math.hypot(a,b), phi=Math.atan2(b,a), d=Math.acos(c/R), x=phi+d,y=phi-d<0?2*Math.PI+phi-d:phi-d;
  const lo=Math.min(x,y),hi=Math.max(x,y);
- return Q({a,b,c},T`A signal is $f(t)=${a}\cos t+${b}\sin t$ for $0\le t<2\pi$. The threshold is $${c}$.`,
-  P(T`Find $R>0$ such that $f(t)=R\cos(t-\phi)$ for some acute $\phi$. Give three significant figures.`,2,C(R),T`Expanding the difference gives $R\cos\phi=${a}$ and $R\sin\phi=${b}$. Squaring and adding gives $R\approx${S(R)}$.`),
-  P("Find the earlier threshold time, to three significant figures.",2,C(lo),T`The phase is $\phi\approx${S(phi)}$. Solve $\cos(t-\phi)=\dfrac{${c}}{R}$ and keep both angles in the specified cycle. The earlier is $${S(lo)}$.`),
-  P("Find the later threshold time, to three significant figures.",2,C(hi),T`Use the other inverse-cosine branch and add a period if needed. The later time is $${S(hi)}$.`));
+ return Q({a,b,c},T`Let $f(t)=${a}\cos t+${b}\sin t$ for $0\le t<2\pi$.`,
+  P(T`The function can be written as $f(t)=R\cos(t-\phi)$, where $R>0$ and $0<\phi<\dfrac{\pi}{2}$. Find the value of $R$ to three significant figures.`,2,C(R),T`Expanding the difference gives $R\cos\phi=${a}$ and $R\sin\phi=${b}$. Squaring and adding gives $R\approx${S(R)}$.`),
+  P(T`Find the smaller solution of $f(t)=${c}$, to three significant figures.`,2,C(lo),T`The value of $\phi$ is given by $\phi\approx${S(phi)}$. Solve $\cos(t-\phi)=\dfrac{${c}}{R}$ and give both solutions with $0\le t<2\pi$. The smaller is $${S(lo)}$.`),
+  P(T`Find the larger solution of $f(t)=${c}$, to three significant figures.`,2,C(hi),T`Use the other solution of the cosine equation and add $2\pi$ if needed. The larger solution is $${S(hi)}$.`));
 });
-add("reflected-signal-difference","Use reflection symmetry to compare a signal with its mirror",AH,"3.11","AHL3.11.symmetry-relations AHL3.11.simplify-expression",4,"equation",({rng:r})=>{
+add("reflected-signal-difference","Use symmetry to simplify a trigonometric function",AH,"3.11","AHL3.11.symmetry-relations AHL3.11.simplify-expression",4,"equation",({rng:r})=>{
  const a=r.int(2,9),b=r.int(3,9),c=r.int(1,9)/2, t=Math.acos(c/(2*b)),y=a*Math.sin(t)+b*Math.cos(t);
  return Q({a,b,c},T`Let $f(x)=${a}\sin x+${b}\cos x$ and $g(x)=f(x)-f(\pi-x)$ for $0\le x\le\pi$. Angles are measured in radians.`,
-  P("Simplify the expression for $g$.",2,A.expr(T`g(x)=${2*b}\cos x`,["x"]),T`In the reflected input, the sine is the same and the cosine changes sign. Subtraction gives $g(x)=${2*b}\cos x$.`),
-  P(T`Find the unique $x$ at which $g(x)=${c}$, to three significant figures.`,2,C(t),T`Solve $\cos x=${frac(Math.round(2*c),4*b)}$. Cosine is strictly decreasing on this interval, so $x\approx${S(t)}$ is unique.`),
-  P("Find the original value of $f$ at that input, to three significant figures.",1,C(y),T`Evaluate the original sine-plus-cosine expression at the unrounded input to get $${S(y)}$.`));
+  P("Simplify the expression for $g$.",2,A.expr(T`g(x)=${2*b}\cos x`,["x"]),T`Use $\sin(\pi-x)=\sin x$ and $\cos(\pi-x)=-\cos x$. Subtraction gives $g(x)=${2*b}\cos x$.`),
+  P(T`Solve $g(x)=${c}$. Give your answer to three significant figures.`,2,C(t),T`Solve $\cos x=${frac(Math.round(2*c),4*b)}$. Cosine is strictly decreasing on this interval, so $x\approx${S(t)}$ is unique.`),
+  P("Find the value of $f(x)$ at the solution in part (b), to three significant figures.",1,C(y),T`Substitute the unrounded value of $x$ into $f(x)$ to get $${S(y)}$.`));
 });
-add("force-rail-direction","Distinguish the signed force along a rail from the full force magnitude",AH,"3.13","AHL3.13.scalar-product AHL3.13.angle-between-vectors AHL3.13.scalar-product-algebra",4,"words",({rng:r})=>{
+add("force-rail-direction","Find the component of a force along a rail",AH,"3.13","AHL3.13.scalar-product AHL3.13.angle-between-vectors AHL3.13.scalar-product-algebra",4,"words",({rng:r})=>{
  const x=r.int(3,9),y=r.int(2,7),z=r.int(2,8), a=r.int(6,12),b=r.int(2,5),c=r.int(1,5), s=r.sign(), length=Math.hypot(x,y,z), dot=s*(a*x-b*y+c*z), f=Math.hypot(a,b,c), theta=Math.acos(dot/(length*f))/D;
- return Q({x,y,z,a,b,c,s},T`A straight rail's forward direction is represented by the vector $${V(x,y,z)}$. A force vector in newtons is $${V(s*a,-s*b,s*c)}$.`,
-  P("Find the signed component of the force along the rail, to three significant figures.",3,C(dot/length),T`Use the rail's unit direction. The dot product with the given direction is $${dot}$, so dividing by its length gives $${S(dot/length)}$ newtons.`),
-  P("Find the angle between the force and the forward direction, in degrees to three significant figures.",2,C(theta),T`Divide that signed component by the full force magnitude to get the cosine. Hence the angle is $${S(theta)}^{\circ}$.`));
+ return Q({x,y,z,a,b,c,s},T`The forward direction of a straight rail is given by the vector $${V(x,y,z)}$. A force of $${V(s*a,-s*b,s*c)}$ newtons acts on an object on the rail.`,
+  P("Find the component of the force in the forward direction, in newtons, to three significant figures.",3,C(dot/length),T`Use the rail's unit direction. The dot product with the given direction is $${dot}$, so dividing by its length gives $${S(dot/length)}$ newtons.`),
+  P("Find the angle between the force and the forward direction, in degrees to three significant figures.",2,C(theta),T`Divide this component by the magnitude of the force to get the cosine. Hence the angle is $${S(theta)}^{\circ}$.`));
 });
-add("parallel-witness-coordinate","Find the coordinate that rules out coincidence of parallel lines",AH,"3.15","AHL3.15.classify-lines",1,"equation",({rng:r})=>{
+add("parallel-witness-coordinate","Show that two parallel lines are not the same",AH,"3.15","AHL3.15.classify-lines",1,"equation",({rng:r})=>{
  const x=r.int(1,8),y=r.int(1,8),z=r.int(1,8), k=r.int(1,5),a=r.int(1,4),b=r.int(2,5),c=r.int(2,5),g=r.pick([1,2]),d=r.int(1,5);
  const Q0=[x+k*a,y+k*b+(g===1?d:0),z+k*c+(g===2?d:0)], v=[a,b,c];
  const labels=["First coordinate","Second coordinate","Third coordinate"];
- return Q({x,y,z,k,a,b,c,Q0},T`The line $L$ passes through $${V(x,y,z)}$ with direction $${V(...v)}$. A parallel line passes through $${V(...Q0)}$. Compare that point with the point of $L$ that has the same first coordinate.`,
-  P("Which coordinate rules out the two lines being the same?",2,A.choice(r,{text:labels[g],value:g},[0,1,2].filter(t=>t!==g).map(t=>({text:labels[t],value:t,why:"Use the first coordinate to fix the parameter before checking the other coordinates."}))),T`The matching first coordinate fixes $t=${k}$. The corresponding point of $L$ is $${V(x+k*a,y+k*b,z+k*c)}$, so only the ${g===1?"second":"third"} coordinate differs.`));
+ return Q({x,y,z,k,a,b,c,Q0},T`The line $L$ passes through $${V(x,y,z)}$ with direction $${V(...v)}$. A second line is parallel to $L$ and passes through the point $Q${V(...Q0)}$. Point $P$ is the point on $L$ that has the same first coordinate as $Q$.`,
+  P("Which coordinate of $P$ is different from the same coordinate of $Q$?",2,A.choice(r,{text:labels[g],value:g},[0,1,2].filter(t=>t!==g).map(t=>({text:labels[t],value:t,why:"Use the first coordinate to find the parameter, then compare the other coordinates."}))),T`The first coordinate gives $t=${k}$ on $L$, so $P$ is $${V(x+k*a,y+k*b,z+k*c)}$. Only the ${g===1?"second":"third"} coordinate is different, so the lines are not the same.`));
 },{format:"mcq"});
-add("plane-height-interpolation","Construct a plane from height readings, then interpolate in it",AH,"3.17","AHL3.17.plane-equation AHL3.17.point-in-plane",4,"words",({rng:r})=>{
+add("plane-height-interpolation","Find the equation of a plane from three points",AH,"3.17","AHL3.17.plane-equation AHL3.17.point-in-plane",4,"words",({rng:r})=>{
  const a=r.int(7,15),b=r.int(8,18),c=r.int(15,48)/10,u=r.nonzero(-12,12)/10,v=r.nonzero(-12,12)/10,p=r.int(1,3)/10,q=r.int(4,6)/10,x=Number((a*p).toFixed(4)),y=Number((b*q).toFixed(4)),z=c+u*p+v*q;
- return Q({a,b,c,u,v,p,q},T`A rigid planar test surface has height readings $${V(0,0,c)}$, $${V(a,0,Number((c+u).toFixed(2)))}$ and $${V(0,b,Number((c+v).toFixed(2)))}$. Each triple is $(x,y,z)$. Assume the surface can be written as $z=px+qy+r$.`,
-  P("Find the coefficient of $x$ to three significant figures.",2,C(u/a),T`The change in height across the first horizontal direction is $${u}$ over $${a}$ units. Its slope is $${S(u/a)}$.`),
-  P("Find the coefficient of $y$ to three significant figures.",2,C(v/b),T`The change in height across the other direction is $${v}$ over $${b}$ units. Its slope is $${S(v/b)}$.`),
-  P(T`Find the height at $(x,y)=${V(x,y)}$ to three significant figures.`,2,C(z),T`The intercept is $${c}$. Substitute into the unrounded plane equation to get $z\approx${S(z)}$.`));
+ return Q({a,b,c,u,v,p,q},T`A flat surface passes through the points $${V(0,0,c)}$, $${V(a,0,Number((c+u).toFixed(2)))}$ and $${V(0,b,Number((c+v).toFixed(2)))}$. The height $z$ of the surface at the point $(x,y)$ is given by $z=px+qy+r$, where $p$, $q$ and $r$ are constants.`,
+  P("Find the value of $p$ to three significant figures.",2,C(u/a),T`When $y=0$, the height changes by $${u}$ as $x$ increases by $${a}$. So $p\approx${S(u/a)}$.`),
+  P("Find the value of $q$ to three significant figures.",2,C(v/b),T`When $x=0$, the height changes by $${v}$ as $y$ increases by $${b}$. So $q\approx${S(v/b)}$.`),
+  P(T`Find the height of the surface at $(x,y)=${V(x,y)}$ to three significant figures.`,2,C(z),T`The value of $r$ is $${c}$. Substitute into the equation with unrounded values of $p$ and $q$ to get $z\approx${S(z)}$.`));
 });
-add("line-plane-parallel-gap","Distinguish disjoint parallelism from a line lying in a plane",AH,"3.18","AHL3.18.line-meets-plane",1,"equation",({rng:r})=>{
+add("line-plane-parallel-gap","Decide whether a line meets a plane",AH,"3.18","AHL3.18.line-meets-plane",1,"equation",({rng:r})=>{
  const a=r.int(1,5),b=r.int(1,6),x=r.int(1,5),y=r.int(1,5),s=r.bool(),d=a*x+b*y+(s?0:r.int(1,5));
- const labels=["No common point","Exactly one common point","Every point on the line"];
- return Q({a,b,x,y,d},T`A line passes through $${V(x,y,0)}$ and has direction $${V(b,-a,0)}$. The plane is $${a===1?"":a}x+${b===1?"":b}y=${d}$.`,
-  P("Which conclusion holds?",2,A.choice(r,{text:labels[s?2:0],value:s?2:0},[0,1,2].filter(i=>i!==(s?2:0)).map(i=>({text:labels[i],value:i,why:"The substitution cancels the parameter; check the remaining constant."}))),T`The left side stays constant at $${a*x+b*y}$ along the line. ${s?"It equals the plane's constant, so the entire line lies in the plane.":"It differs from the plane's constant, so they have no common point."}`));
+ const labels=["No points","Exactly one point","Every point on the line"];
+ return Q({a,b,x,y,d},T`A line passes through $${V(x,y,0)}$ and has direction $${V(b,-a,0)}$. A plane has equation $${a===1?"":a}x+${b===1?"":b}y=${d}$.`,
+  P("Which points on the line are also in the plane?",2,A.choice(r,{text:labels[s?2:0],value:s?2:0},[0,1,2].filter(i=>i!==(s?2:0)).map(i=>({text:labels[i],value:i,why:"The parameter cancels when you substitute. Compare the constants that remain."}))),T`The left side stays constant at $${a*x+b*y}$ along the line. ${s?"It equals the plane's constant, so the entire line lies in the plane.":"It differs from the plane's constant, so they have no common point."}`));
 },{format:"mcq"});
-add("ai-nearest-sensor-switch","Locate where a moving rover switches between two nearest sensors",AI,"3.5","AI-SL3.5.bisector-equation AI-SL3.5.bisector-gradient",4,"words",({rng:r})=>{
+add("ai-nearest-sensor-switch","Find when a rover is the same distance from two sensors",AI,"3.5","AI-SL3.5.bisector-equation AI-SL3.5.bisector-gradient",4,"words",({rng:r})=>{
  const a=r.int(4,9),b=r.int(4,10),x=r.int(1,3),y=r.int(1,3),u=r.int(4,9)/10,v=r.int(2,8)/10;
  const t=(a*a+b*b-a*x-b*y)/(a*u+b*v), px=x+u*t,py=y+v*t,dd=Math.hypot(px,py);
  const eq=T`$${a}x+${b}y=${a*a+b*b}$`;
- return Q({a,b,x,y,u,v},T`Sensors are at $${V(0,0)}$ and $${V(2*a,2*b)}$. A rover starts at $${V(x,y)}$ and travels on the straight path $x=${x}+${u}t$, $y=${y}+${v}t$, where $t\ge0$.`,
-  P("Write the equation of the boundary between the nearer-sensor regions.",2,A.expr(eq.replace(/\$/g,""),["x","y"],{equation:true}),T`Square both distances and equate them. The quadratic terms cancel, leaving ${eq}.`),
-  P("Find when the two sensors are equally near, to three significant figures.",2,C(t),T`Substitute the rover's coordinates into the boundary equation and solve for time: $t\approx${S(t)}$.`),
-  P("Find the distance to either sensor at that moment, to three significant figures.",2,C(dd),T`Use the unrounded time to find the position, then use the distance from the origin. This gives $${S(dd)}$.`));
+ return Q({a,b,x,y,u,v},T`Two sensors are at $${V(0,0)}$ and $${V(2*a,2*b)}$. At time $t$, where $t\ge0$, a rover is at the point with coordinates $x=${x}+${u}t$ and $y=${y}+${v}t$.`,
+  P("Find the equation of the line of points that are the same distance from both sensors.",2,A.expr(eq.replace(/\$/g,""),["x","y"],{equation:true}),T`Square both distances and equate them. The quadratic terms cancel, leaving ${eq}.`),
+  P("Find the value of $t$ when the rover is the same distance from both sensors, to three significant figures.",2,C(t),T`Substitute the rover's coordinates into the equation of this line and solve for $t$: $t\approx${S(t)}$.`),
+  P("Find the distance from the rover to each sensor at this time, to three significant figures.",2,C(dd),T`Use the unrounded time to find the position, then use the distance from the origin. This gives $${S(dd)}$.`));
 });
-add("ai-exact-reciprocal-tangent","Locate both exact tangent solutions, then recover a signed ratio",IH,"3.8","AI-AHL3.8.tan-quotient AI-AHL3.8.pythagorean-identity AI-AHL3.8.solve-trig-equation",3,"equation",({rng:r})=>{
+add("ai-exact-reciprocal-tangent","Solve an equation with tangent",IH,"3.8","AI-AHL3.8.tan-quotient AI-AHL3.8.pythagorean-identity AI-AHL3.8.solve-trig-equation",3,"equation",({rng:r})=>{
  const shift=r.int(-5,5)*15, acute=r.pick([30,45,60]), sign=r.sign(), anchor=sign>0?acute:-acute, lo=anchor-shift, hi=lo+180;
  const tex=acute===30?T`\dfrac{\sqrt{3}}{3}`:acute===45?"1":T`\sqrt{3}`;
  const t=shift>0?T`x+${shift}^{\circ}`:shift<0?T`x-${-shift}^{\circ}`:"x";
  const cosSign=-1, cosTex=(cosSign<0?"-":"")+(acute===30?T`\dfrac{\sqrt{3}}{2}`:acute===45?T`\dfrac{\sqrt{2}}{2}`:frac(1,2));
- return Q({shift,acute,sign,anchor},T`Solve $\tan(${t})=${sign<0?"-":""}${tex}$ on the interval $-${shift+90}^{\circ}\le x<${270-shift}^{\circ}$.`,
-  P("Find the larger solution, in degrees.",2,I(hi),T`The shifted angle lies from minus ninety degrees up to two hundred and seventy degrees. The relevant larger shifted angle is $${anchor+180}^{\circ}$.`,T`The larger solution for $x$ is $${hi}^{\circ}$.`),
+ return Q({shift,acute,sign,anchor},T`Consider the equation $\tan(${t})=${sign<0?"-":""}${tex}$ for $-${shift+90}^{\circ}\le x<${270-shift}^{\circ}$.`,
+  P("Find the larger solution, in degrees.",2,I(hi),T`For these values of $x$, the angle ${shift?T`$${t}$`:"$x$"} is from $-90^{\circ}$ to $270^{\circ}$. Its larger value is $${anchor+180}^{\circ}$.`,T`The larger solution for $x$ is $${hi}^{\circ}$.`),
   P("Find the smaller solution, in degrees.",2,I(lo),T`Tangent has period $180^{\circ}$. Subtract a period from the larger solution to get $${lo}^{\circ}$.`),
-  P(T`At the larger solution, select the exact value of $\cos(${t})$.`,1,
+  P(T`What is the exact value of $\cos(${t})$ when $x$ is the larger solution?`,1,
    A.choice(r,{text:M(cosTex),value:acute},
      [{text:M(cosTex.slice(1)),value:-acute,why:"Check the sign of cosine for the larger angle."},
       ...[30,45,60].filter(z=>z!==acute).map(z=>({text:M(z===30?T`-\dfrac{\sqrt{3}}{2}`:z===45?T`-\dfrac{\sqrt{2}}{2}`:T`-\dfrac{1}{2}`),value:z,why:"Check the reference angle."}))]),
-   T`Use the corresponding reference angle and cosine's sign, giving $${cosTex}$.`));
+   T`The cosine is negative because the angle $${anchor+180}^{\circ}$ is between $90^{\circ}$ and $270^{\circ}$. The exact value is $${cosTex}$.`));
 });
-add("ai-bipartite-audit","Audit a network whose links must cross between two groups",IH,"3.14","AI-AHL3.14.model-as-graph AI-AHL3.14.vertex-degree AI-AHL3.14.classify-graph",3,"words",({rng:r})=>{
+add("ai-bipartite-audit","Find the numbers of vertices and links in a bipartite graph",IH,"3.14","AI-AHL3.14.model-as-graph AI-AHL3.14.vertex-degree AI-AHL3.14.classify-graph",3,"words",({rng:r})=>{
  const a=r.int(3,7),b=r.int(4,10),d=r.int(1,3), n=a+b, full=a*b;
- return Q({a,b,d},T`A network has $${n}$ vertices in two groups. Each vertex in the first group has degree $${b}$, and every pair of vertices in different groups is connected. There are no links within either group. The links are undirected.`,
+ return Q({a,b,d},T`A network has $${n}$ vertices in two groups. Every vertex in the first group is joined to every vertex in the second group by one undirected link. There are no links between vertices in the same group. Each vertex in the first group has degree $${b}$.`,
   P("Find the number of vertices in the first group.",2,I(a),T`A first-group vertex is adjacent to every vertex of the other group. Hence there are $${b}$ in the second group and $${a}$ in the first.`),
   P("Find the number of links.",2,I(full),T`Each of the $${a}$ first-group vertices contributes $${b}$ different links to the other group, giving $${full}$.`),
-  P(T`A planner proposes removing $${d}$ links. Find the resulting sum of all vertex degrees.`,1,I(2*(full-d)),T`Each remaining link contributes two to the total degree. The sum is $2(${full-d})=${2*(full-d)}$.`));
+  P(T`$${d}$ ${d===1?"link is":"links are"} removed from the network. Find the new sum of the degrees of all the vertices.`,1,I(2*(full-d)),T`Each remaining link contributes two to the total degree. The sum is $2(${full-d})=${2*(full-d)}$.`));
 });
-add("ai-closed-walks-wheel","Subtract the effects of a spur when counting short closed walks",IH,"3.15","AI-AHL3.15.count-walks AI-AHL3.15.read-adjacency-matrix",3,"words",({rng:r})=>{
+add("ai-closed-walks-wheel","Count walks of length two and three",IH,"3.15","AI-AHL3.15.count-walks AI-AHL3.15.read-adjacency-matrix",3,"words",({rng:r})=>{
  const n=r.int(4,11),k=r.int(1,5);
- return Q({n,k},T`A simple undirected graph consists of $${n}$ outer vertices forming a single cycle. Each is joined to a hub $H$. An additional $${k}$ leaf vertices are each joined only to $H$. Let $A$ be the adjacency matrix.`,
-  P(T`Find the diagonal entry $(A^{2})_{HH}$.`,2,I(n+k),T`A two-step return goes out to a neighbour and straight back. There are $${n+k}$ neighbours.`),
-  P(T`Find the diagonal entry $(A^{3})_{HH}$.`,2,I(2*n),T`A three-step return from the hub traverses an outer-cycle edge between two outer vertices. Each of the $${n}$ outer edges permits both directions, giving $${2*n}$ walks.`),
-  P(T`If all the leaves are removed, by how much does $(A^{2})_{HH}$ decrease?`,1,I(k),T`Each removed leaf eliminates one out-and-back walk, so the entry decreases by $${k}$.`));
+ return Q({n,k},T`A simple undirected graph consists of $${n}$ outer vertices forming a single cycle. Each outer vertex is also joined to a central vertex $H$. The graph has $${k}$ more ${k===1?"vertex, which is joined only to $H$":"vertices, each joined only to $H$"}. Let $A$ be the adjacency matrix of the graph.`,
+  P(T`Find the entry of $A^{2}$ in the row and column for $H$.`,2,I(n+k),T`This entry is the number of walks of length two from $H$ to $H$. Each one goes to a neighbour and straight back. There are $${n+k}$ neighbours.`),
+  P(T`Find the entry of $A^{3}$ in the row and column for $H$.`,2,I(2*n),T`A walk of length three from $H$ to $H$ uses one edge between two outer vertices. Each of the $${n}$ outer edges can be used in both directions, giving $${2*n}$ walks.`),
+  P(T`${k===1?"The vertex joined only to $H$ is":T`The $${k}$ vertices joined only to $H$ are`} removed. Find the decrease in the entry in part (a).`,1,I(k),T`Each removed vertex removes one walk of length two from $H$ to $H$, so the entry decreases by $${k}$.`));
 });
 
 })(typeof window==="undefined"?globalThis:window);
@@ -7414,7 +7414,7 @@ QB_PRACTICE_PARTS.push([207, function () { // t4-variation-pack.js
       const counts=[rng.int(4,11),rng.int(4,11),rng.int(4,9),rng.int(4,9)], total=counts.reduce((a,b)=>a+b,0);
       const good=counts[0]+counts[1], multiple=rng.int(4,9), future=multiple*total, estimate=multiple*good;
       const table={head:["Request type","Number"],rows:["Renewal","Replacement","Account opening","Other"].map((name,i)=>[name,show(counts[i])])};
-      return {params:{counts,future}, stem:`A library counts service requests during a sample week. It will move renewals and replacements to an online desk. Assume the same proportions next month, when ${show(future)} requests are expected.`, table, parts:[
+      return {params:{counts,future}, stem:`The table shows the requests received by a library in one week. From next month, renewals and replacements will be handled by an online desk. The library expects ${show(future)} requests next month, in the same proportions.`, table, parts:[
         P("Estimate the probability that a request is handled by the online desk. Give an exact fraction.",2,ans.frac(good,total),[
           `Combine the renewal and replacement counts: $${counts[0]} + ${counts[1]} = ${good}$.`,
           `The table contains ${show(total)} requests, so the estimate is $${frac(good,total)}$.`
@@ -7436,7 +7436,7 @@ QB_PRACTICE_PARTS.push([207, function () { // t4-variation-pack.js
           `The pilot includes $${total} - ${pass} = ${total-pass}$ badges that did not print clearly.`,
           `Divide by the total to get $${frac(total-pass,total)}$.`
         ]),
-        P(`The later run is expected to have ${show(target)} unclear badges. How many badges are planned for that run?`,2,ans.int(total*scale),[
+        P(`The later run is expected to have ${show(target)} unclear badges. Find the number of badges planned for this run.`,2,ans.int(total*scale),[
           `The unclear count scales by $${target} \\div ${total-pass} = ${scale}$.`,
           `Scale the whole pilot by the same factor: $${total} \\times ${scale} = ${total*scale}$.`
         ])
@@ -7449,7 +7449,7 @@ QB_PRACTICE_PARTS.push([207, function () { // t4-variation-pack.js
   reg({ ...readCdf, unknown:"complement-boundary", levels:[1], title:"Read the correct complement from a cumulative table", source:"aa-sl-2026-may-tz1-p2-q09.b",
     build({rng}){
       const {n,p,k} = splitModel(rng), complement=cdf4(CDF(n,p,k-1)), result=(10000-complement)/10000;
-      return {params:{n,p,k}, stem:`The table gives rounded cumulative probabilities for a binomial count $X$. Use the displayed values as given.`,table:tabCDF(n,p,[k-1,k,k+1]),parts:[
+      return {params:{n,p,k}, stem:`The random variable $X$ has a binomial distribution. The table gives some cumulative probabilities, rounded to four decimal places. Use the values in the table.`,table:tabCDF(n,p,[k-1,k,k+1]),parts:[
         P(`Find $${prob(`X \\ge ${k}`)}$.`,2,ans.dec(result),[
           `The opposite event is $X \\le ${k-1}$, not $X \\le ${k}$.`,
           `$${prob(`X \\ge ${k}`)} = 1 - ${dp(complement/10000,4)} = ${dp(result,4)}$.`
@@ -7457,13 +7457,13 @@ QB_PRACTICE_PARTS.push([207, function () { // t4-variation-pack.js
       ]};
     }
   });
-  reg({ ...readCdf, unknown:"interval-and-point", levels:[3], title:"Recover interval and point probabilities from a cumulative table", source:"aa-sl-2025-may-tz3-p2-q08.c",
+  reg({ ...readCdf, unknown:"interval-and-point", levels:[3], title:"Find probabilities from a cumulative table", source:"aa-sl-2025-may-tz3-p2-q08.c",
     skills:[...readCdf.skills,"SL4.8.exact-probability"],
     build({rng}){
       const {n,p,k}=splitModel(rng), lower=k-2, upper=k+1;
       const lo=cdf4(CDF(n,p,lower)), cur=cdf4(CDF(n,p,k)), prev=cdf4(CDF(n,p,k-1)), hi=cdf4(CDF(n,p,upper));
       const windowProb=(hi-lo)/10000, exactly=(cur-prev)/10000, other=1-hi/10000;
-      return {params:{n,p,k,lower,upper},stem:`The table gives rounded cumulative probabilities for a binomial count $X$. Use the displayed values as given.`,table:tabCDF(n,p,[lower,k-1,k,upper]),parts:[
+      return {params:{n,p,k,lower,upper},stem:`The random variable $X$ has a binomial distribution. The table gives some cumulative probabilities, rounded to four decimal places. Use the values in the table.`,table:tabCDF(n,p,[lower,k-1,k,upper]),parts:[
         P(`Find $${prob(`${lower} < X \\le ${upper}`)}$.`,2,ans.dec(windowProb),[
           `Subtract all counts at or below ${show(lower)} from the total through ${show(upper)}.`,
           `$${prob(`${lower} < X \\le ${upper}`)} = ${dp(hi/10000,4)} - ${dp(lo/10000,4)} = ${dp(windowProb,4)}$.`
@@ -7481,7 +7481,7 @@ QB_PRACTICE_PARTS.push([207, function () { // t4-variation-pack.js
 
   const cond = {type:"t4-binomial-with-condition",syllabus:["4.8","4.11"],levels:[4],calculator:true,format:"value",
                 skills:["SL4.8.cumulative-probability","SL4.8.binomial-in-context","SL4.11.conditional-formula"]};
-  reg({ ...cond, representation:"words", unknown:"restricted-count", title:"Update a probability after part of the count is reported", source:"aa-sl-2026-may-tz3-p2-q08.b",
+  reg({ ...cond, representation:"words", unknown:"restricted-count", title:"Find a conditional binomial probability", source:"aa-sl-2026-may-tz3-p2-q08.b",
     build({rng}){
       const {n,p,k}=splitModel(rng), lo=k-2, a=1-CDF(n,p,lo-1), b=CDF(n,p,k)-CDF(n,p,lo-1), c=b/a;
       return {params:{n,p,k,lo},stem:`A survey drone visits ${show(n)} sites. At each site it takes a usable image with probability ${show(p)}, independently of the other sites. Let $X$ be the number of usable images.`,parts:[
@@ -7493,31 +7493,31 @@ QB_PRACTICE_PARTS.push([207, function () { // t4-variation-pack.js
           `Subtract $${prob(`X \\le ${lo-1}`)}$ from $${prob(`X \\le ${k}`)}$.`,
           `The required probability is $${sf(b)}$.`
         ]),
-        P(`It is reported that there were at least ${show(lo)} usable images. Find the probability there were no more than ${show(k)}.`,2,ans.sf(c),[
+        P(`It is given that there were at least ${show(lo)} usable images. Find the probability that there were at most ${show(k)}.`,2,ans.sf(c),[
           `Given that $X \\ge ${lo}$, the relevant part of the original outcomes has probability $${sf(a,5)}$.`,
           `Divide the inclusive-range probability by that total: $${prob(`X \\le ${k} \\mid X \\ge ${lo}`)} = ${sf(c)}$.`
         ])
       ]};
     }
   });
-  reg({ ...cond, representation:"table", unknown:"latent-source", title:"Infer a source from its binomial count", source:"aa-sl-2025-nov-tz1-p2-q06.a",
+  reg({ ...cond, representation:"table", unknown:"latent-source", title:"Find the probability of a mode from the number of signals", source:"aa-sl-2025-nov-tz1-p2-q06.a",
     skills:[...cond.skills,"SL4.11.reverse-conditional"],
     build({rng}){
       const n=rng.pick([8,10,12,14,16]), p0=rng.pick([.15,.2,.25,.3,.35]), p1=p0+.15, w=rng.pick([.3,.35,.4,.45,.55,.6,.65]), k=Math.max(3,Math.round(n*(p0+p1)/2));
       const a=1-CDF(n,p0,k-1),b=1-CDF(n,p1,k-1),mixed=w*a+(1-w)*b, posterior=w*a/mixed;
-      const table={head:["Mode","Chance of mode","Return chance per signal"],rows:[["Canyon",show(w),show(p0)],["Ridge",show(1-w),show(p1)]]};
-      return {params:{n,p0,p1,w,k},stem:`A beacon sends ${show(n)} signals using one of two modes. All signals use the same chosen mode; once the mode is fixed, the signal returns are independent. Some signals return to the beacon.`,table,parts:[
-        P(`Given Canyon mode, find the probability of at least ${show(k)} returns.`,2,ans.sf(a),[
+      const table={head:["Mode","Probability of mode","Probability that a signal returns"],rows:[["Canyon",show(w),show(p0)],["Ridge",show(1-w),show(p1)]]};
+      return {params:{n,p0,p1,w,k},stem:`A beacon sends ${show(n)} signals using one of two modes. All the signals use the same mode. Each signal returns to the beacon independently of the others, with a probability that depends on the mode. The table gives the probabilities.`,table,parts:[
+        P(`The beacon uses Canyon mode. Find the probability that at least ${show(k)} signals return.`,2,ans.sf(a),[
           `Use a binomial model with $n = ${n}$ and $p = ${num(p0)}$.`,
           `The cumulative probability from ${show(k)} to ${show(n)} is $${sf(a)}$.`
         ]),
-        P(`Before the mode is known, find the probability of at least ${show(k)} returns.`,2,ans.sf(mixed),[
+        P(`The mode is not known. Find the probability that at least ${show(k)} signals return.`,2,ans.sf(mixed),[
           `In Ridge mode, the same event has probability $${sf(b,5)}$.`,
-          `Take the weighted sum of both mode-specific probabilities. The result is $${sf(mixed)}$.`
+          `Multiply the probability for each mode by the probability of the mode, then add. The result is $${sf(mixed)}$.`
         ]),
-        P(`At least ${show(k)} signals returned. Find the probability that Canyon mode was used.`,2,ans.sf(posterior),[
-          `Find the joint probability by multiplying the conditional Canyon tail by the Canyon mode probability.`,
-          `Divide that by the total probability of the report to get $${sf(posterior)}$.`
+        P(`It is given that at least ${show(k)} signals returned. Find the probability that Canyon mode was used.`,2,ans.sf(posterior),[
+          `Multiply the answer to part (a) by the probability of Canyon mode.`,
+          `Divide this by the answer to part (b) to get $${sf(posterior)}$.`
         ])
       ]};
     }
@@ -7542,35 +7542,35 @@ function phi(z){
  for(let i=1;i<=40;i++){term*=-z*z*(2*i-1)/(2*i*(2*i+1));sum+=term;}
  return .5+sum/Math.sqrt(2*Math.PI);
 }
-rg("repair-disproportionate-sample","Correct an overall estimate when strata are over- and undersampled",S,"4.1",4,"table",["SL4.1.bias-reliability","SL4.1.stratified-numbers"],({rng:r})=>{
+rg("repair-disproportionate-sample","Estimate a total from two samples",S,"4.1",4,"table",["SL4.1.bias-reliability","SL4.1.stratified-numbers"],({rng:r})=>{
  const n1=r.int(12,21),n2=r.int(22,32),w1=r.int(6,10),w2=r.int(14,23),a=r.int(2,5),b=r.int(n2-7,n2-2),n=n1*w1+n2*w2,h=a*w1+b*w2;
- return Q({n1,n2,w1,w2,a,b}, "Two depots each took a simple random sample to estimate what fraction of their combined workforce cycles to work. The two depots sampled at different rates.",[
-  P("Use the depot sample proportions and workforce sizes to estimate the overall number of cyclists.",3,A.int(h),T`Each sampled worker represents $${w1}$ workers at A and $${w2}$ at B, respectively. Thus the estimated numbers of cyclists are $${a}\times${w1}$ and $${b}\times${w2}$. Their sum is $${h}$.`),
-  P("Find the estimated fraction of the combined workforce that cycles. Give an exact fraction.",2,A.frac(h,n),T`Divide the estimated total by the whole workforce, not by the sample size: $${frac(h,n)}$.`),
-  P("What happens if the raw sample cyclist proportion is used instead?",2,choice(r,val("It underestimates the weighted estimate.","under"),[val("It overestimates the weighted estimate.","over"),val("It gives the same estimate.","same")]),"The depot with more cyclists proportionally is underrepresented in the sample, so the raw sample proportion is too low.")
+ return Q({n1,n2,w1,w2,a,b}, "A company has two depots, A and B. A simple random sample of workers is taken at each depot to estimate the fraction of all the workers who cycle to work.",[
+  P("Use the sample from each depot to estimate the total number of workers who cycle to work.",3,A.int(h),T`Each sampled worker represents $${w1}$ workers at A and $${w2}$ at B. Thus the estimated numbers of cyclists are $${a}\times${w1}$ and $${b}\times${w2}$. Their sum is $${h}$.`),
+  P("Estimate the fraction of all the workers who cycle to work. Give an exact fraction.",2,A.frac(h,n),T`Divide the estimated total by the whole workforce, not by the sample size: $${frac(h,n)}$.`),
+  P("The two samples are combined, and the fraction of cyclists in the combined sample is found. How does this compare with the answer to part (b)?",2,choice(r,val("It is smaller.","under"),[val("It is larger.","over"),val("It is the same.","same")]),"Depot B has the larger proportion of cyclists, but a smaller fraction of its workers were sampled. So the fraction in the combined sample is too low.")
  ],table(["Depot","Workforce","Sample size","Cyclists in sample"],[row("A",n1*w1,n1,a),row("B",n2*w2,n2,b)]));
 },true,true);
-rg("histogram-split-bins","Read a cutoff inside a histogram bar before estimating a percentile",S,"4.2",4,"table",["SL4.2.frequency-histogram","SL4.2.cumfreq-quartiles"],({rng:r})=>{
+rg("histogram-split-bins","Use a histogram to estimate a percentage and a percentile",S,"4.2",4,"table",["SL4.2.frequency-histogram","SL4.2.cumfreq-quartiles"],({rng:r})=>{
  const a=r.int(3,8)*2,b=r.int(4,11)*2,c=r.pick([5,6,7,8,9,10,11,12,13].filter(u=>u*2!==a))*2,d=r.int(2,5),e=r.int(5,8),f=r.int(2,6),x=a+b/2,n=a*d+b*e+c*f,at=a*d+b*e/2,rank=Math.ceil((100*at/n+100*(a*d+b*e)/n)/2),target=rank*n/100,l=a+(target-a*d)/e;
- return Q({a,b,c,d,e,f,x,rank},"Use this frequency-density histogram summary. Within each class, estimate frequencies by assuming the observations are evenly spread.",[
+ return Q({a,b,c,d,e,f,x,rank},"The table gives the frequency density for each class of a histogram. Assume that the observations in each class are evenly spread.",[
   P(T`Estimate the percentage of observations below $${x}$.`,3,A.sf(100*at/n),T`The first bar contributes $${a*d}$ observations, and half the middle bar contributes $${b*e/2}$. Divide $${at}$ by the full area $${n}$ and multiply by $100$: approximately $${sf(100*at/n)}\%$.`),
-  P(T`Estimate the $${rank}\%$ quantile, the value below which about $${rank}\%$ of observations lie.`,3,A.sf(l),T`The target cumulative count is $${num(target)}$, inside the middle class. The first bar accounts for $${a*d}$; at density $${e}$ the additional width is $\dfrac{${num(target)}-${a*d}}{${e}}$. Add $${a}$ to obtain $${sf(l)}$.`)
+  P(T`Estimate the value below which $${rank}\%$ of the observations lie.`,3,A.sf(l),T`The target cumulative count is $${num(target)}$, inside the middle class. The first bar accounts for $${a*d}$; at density $${e}$ the additional width is $\dfrac{${num(target)}-${a*d}}{${e}}$. Add $${a}$ to obtain $${sf(l)}$.`)
  ],table(["Class interval","Frequency density"],[[T`$0\leq x<${a}$`,N(d)],[T`$${a}\leq x<${a+b}$`,N(e)],[T`$${a+b}\leq x<${a+b+c}$`,N(f)]]));
 },true);
-rg("conditional-removal-reversal","Use a random removal before observing a two-draw result",S,"4.6",4,"words",["SL4.6.tree","SL4.6.conditional-diagram"],({rng:r})=>{
+rg("conditional-removal-reversal","Find probabilities after a bead is removed",S,"4.6",4,"words",["SL4.6.tree","SL4.6.conditional-diagram"],({rng:r})=>{
  const a=r.int(4,10),b=r.int(3,10),d=a+b,w=(d-1)*(d-2),rr=(a-1)*(a-2),rb=a*(a-1),total=a*rr+b*rb,den=d*w;
- return Q({a,b},T`A pouch starts with $${a}$ amber beads and $${b}$ blue beads. One bead is removed at random and hidden. Two more beads are then drawn without replacement.`,[
-  P("Find the probability that both later beads are amber. Give an exact fraction.",4,A.frac(total,den),T`If amber was hidden, the conditional probability is $${frac(rr,w)}$; if blue was hidden, it is $${frac(rb,w)}$. Weight these by $${frac(a,d)}$ and $${frac(b,d)}$ to get $${frac(total,den)}$.`),
-  P("Given that both later beads are amber, find the probability that the hidden bead is blue. Give an exact fraction.",3,A.frac(b*rb,total),T`Among all outcomes with two later amber beads, keep only the branch that first hides blue. The ratio is $${frac(b*rb,total)}$.`)
+ return Q({a,b},T`A pouch starts with $${a}$ amber beads and $${b}$ blue beads. One bead is taken at random and hidden, so its colour is not seen. Two more beads are then taken at random from the pouch, without replacement.`,[
+  P("Find the probability that both of these two beads are amber. Give an exact fraction.",4,A.frac(total,den),T`If amber was hidden, the conditional probability is $${frac(rr,w)}$; if blue was hidden, it is $${frac(rb,w)}$. Weight these by $${frac(a,d)}$ and $${frac(b,d)}$ to get $${frac(total,den)}$.`),
+  P("Given that both of these two beads are amber, find the probability that the hidden bead is blue. Give an exact fraction.",3,A.frac(b*rb,total),T`Divide the probability that the hidden bead is blue and the next two are amber by the answer to part (a). This gives $${frac(b*rb,total)}$.`)
  ]);
 },true,true);
-rg("capped-payout-expectation","Compare a cap and an uncapped charge under the same distribution",S,"4.7",4,"table",["SL4.7.table-probabilities","SL4.7.expected-value","SL4.7.fair-game"],({rng:r})=>{
+rg("capped-payout-expectation","Compare expected costs with and without a waiver",S,"4.7",4,"table",["SL4.7.table-probabilities","SL4.7.expected-value","SL4.7.fair-game"],({rng:r})=>{
  const d=r.int(19,28),a=r.int(3,6),b=r.int(3,6),c=r.int(2,5),w=d-a-b-c,m=r.int(3,7),j=r.int(2,5),u=m+j+r.int(4,8),cap=m+r.int(1,j-1);
  const fee=r.int(1,2),free=a*m+b*(m+j)+c*u,limited=(a*m+(b+c)*cap)+d*fee;
- return Q({d,a,b,c,m,j,u,cap,fee},"The table shows the random cost of damage to a hire bicycle, in points. A waiver instead charges a fixed fee plus the damage cost capped at the stated amount.",[
-  P(T`Without the waiver, find the expected cost exactly.`,2,A.frac(free,d),T`Multiply each damage cost by its probability and add: $${frac(free,d)}$.`),
-  P(T`The waiver costs $${fee}$ points and caps the damage charge at $${cap}$ points. Find its expected total cost exactly.`,3,A.frac(limited,d),T`Use the original cost below the cap and $${cap}$ for both higher costs, then add the fee for every outcome: $${frac(limited,d)}$.`),
-  P("Find the probability that the waiver is strictly cheaper on an individual hire. Give an exact fraction.",2,A.frac((m+j>cap+fee?b:0)+c,d),T`Compare the uncapped cost with capped cost plus fee in each row. Keep only the outcomes with uncapped cost strictly greater, giving $${frac((m+j>cap+fee?b:0)+c,d)}$.`)
+ return Q({d,a,b,c,m,j,u,cap,fee},"A customer who hires a bicycle must pay for any damage to it. The table shows the probability distribution of the damage cost, in points. The customer can choose to buy a waiver. A customer with a waiver pays a fixed fee, plus the damage cost up to a maximum amount.",[
+  P(T`Find the exact expected cost, in points, without the waiver.`,2,A.frac(free,d),T`Multiply each damage cost by its probability and add: $${frac(free,d)}$.`),
+  P(T`The fee for the waiver is $${fee}$ ${fee===1?"point":"points"}, and the customer with a waiver pays at most $${cap}$ points for damage. Find the exact expected total cost, in points, with the waiver.`,3,A.frac(limited,d),T`Use the damage cost when it is less than $${cap}$, and use $${cap}$ for both higher costs, then add the fee for every outcome: $${frac(limited,d)}$.`),
+  P("Find the probability that, for one hire, the total cost is lower with the waiver than without it. Give an exact fraction.",2,A.frac((m+j>cap+fee?b:0)+c,d),T`For each row, compare the cost without the waiver and the total cost with the waiver. Add the probabilities of the rows where the cost with the waiver is lower. This gives $${frac((m+j>cap+fee?b:0)+c,d)}$.`)
  ],table(["Damage cost","Probability"],[[N(0),T`$${frac(w,d)}$`],[N(m),T`$${frac(a,d)}$`],[N(m+j),T`$${frac(b,d)}$`],[N(u),T`$${frac(c,d)}$`]]));
 },true,true);
 function ranks(xs){
@@ -7582,78 +7582,78 @@ function correlation(x,y){
  const u=avg(x),v=avg(y);
  return x.reduce((s,a,i)=>s+(a-u)*(y[i]-v),0)/Math.sqrt(x.reduce((s,a)=>s+(a-u)**2,0)*y.reduce((s,a)=>s+(a-v)**2,0));
 }
-rg("spearman-transform-one-score","Separate rank invariance from a genuine rank change",I,"4.10",3,"table",["AI-SL4.10.rank-data","AI-SL4.10.calculate-rs","AI-SL4.10.compare-with-r"],({rng:r})=>{
+rg("spearman-transform-one-score","Changes to readings and Spearman's rank correlation coefficient",I,"4.10",3,"table",["AI-SL4.10.rank-data","AI-SL4.10.calculate-rs","AI-SL4.10.compare-with-r"],({rng:r})=>{
  const o=r.int(7,35),d=r.int(2,7),p=r.int(8,29),e=r.int(2,6),ord=r.pick([[0,1,1,3,4,5],[0,2,2,1,4,5],[0,1,1,4,3,5],[1,2,2,0,4,5]]),x=ord.map((_,i)=>o+d*i),y=ord.map(v=>p+e*v),a=r.int(2,4),b=r.int(1,8),y2=y.slice(),i=r.pick([1,2]),h=r.int(1,3);
  y2[i]=p+(5+h)*e;
  const u=Number(correlation(ranks(x),ranks(y)).toFixed(3)),old=ranks(y),next=ranks(y2),other=i===1?2:1;
- return Q({x,y,a,b,i,newY:y2[i]},T`Two devices measured the same six samples. Rank the smallest value first; average ranks for ties. The original Spearman coefficient, reported to three decimal places, is $${num(u)}$.`,[
-  P(T`Device Y converts all its old readings to new display units by $y' = ${a}y+${b}$. Give the reported Spearman coefficient after conversion.`,2,A.dec(u),"The conversion is strictly increasing. The order of readings and all ties stay the same, so the displayed rank correlation is unchanged."),
-  P(T`Instead discard the unit conversion. Sample $${i+1}$'s original Y reading is corrected to $${y2[i]}$. By how many rank positions does that sample move up in Y? Give an exact value.`,2,A.frac(2*(next[i]-old[i]),2),T`The corrected reading becomes the largest, breaking the tie. Its rank moves from $${num(old[i])}$ to $${next[i]}$.`),
-  P(T`What is the new Y rank of sample $${other+1}$?`,1,A.int(next[other]),T`Only one of the original tied readings moved. Re-rank the unchanged reading among the new values to obtain rank $${next[other]}$.`)
+ return Q({x,y,a,b,i,newY:y2[i]},T`Two devices, X and Y, measured the same six samples. For each device, the readings are ranked from smallest (rank $1$) to largest, and equal readings are given the mean of their ranks. Spearman's rank correlation coefficient is $${num(u)}$, correct to three decimal places.`,[
+  P(T`All the readings $y$ from device Y are changed to new units using $y' = ${a}y+${b}$. Write down Spearman's rank correlation coefficient for the new readings, correct to three decimal places.`,2,A.dec(u),"The conversion is strictly increasing. The order of readings and all ties stay the same, so the coefficient does not change."),
+  P(T`The change of units is not used. Instead, the Y reading of sample $${i+1}$ in the table is corrected to $${y2[i]}$. Find the increase in the Y rank of this sample. Give an exact value.`,2,A.frac(2*(next[i]-old[i]),2),T`The corrected reading becomes the largest, breaking the tie. Its rank moves from $${num(old[i])}$ to $${next[i]}$.`),
+  P(T`Find the new Y rank of sample $${other+1}$.`,1,A.int(next[other]),T`Only one of the two equal readings has changed. Rank the readings again to obtain rank $${next[other]}$.`)
  ],table(["Sample","Device X","Device Y"],x.map((u,j)=>row(j+1,u,y[j]))));
 });
-rg("test-observed-direction","Choose the correct one-sided p-value from a two-sided output",I,"4.11",3,"words",["AI-SL4.11.hypotheses","AI-SL4.11.two-sample-t-test","AI-SL4.11.conclusion"],({rng:r})=>{
+rg("test-observed-direction","Find a one-tailed p-value from a two-tailed p-value",I,"4.11",3,"words",["AI-SL4.11.hypotheses","AI-SL4.11.two-sample-t-test","AI-SL4.11.conclusion"],({rng:r})=>{
  const a=r.int(28,76)/10,d=r.int(5,23)/10,s=r.pick([-1,1]),two=r.pick([r.int(32,99),r.int(101,179)])/1000,l=r.pick([1,5,10]),high=a+s*d,one=Number((s>0?two/2:1-two/2).toFixed(4)),reject=one<l/100;
- return Q({a,high,two,l},T`A team pre-registered a test of whether coating A gives a higher population mean output than coating B. The independent samples satisfy the conditions for a pooled two-sample $t$-test. Sample means are $${num(high)}$ for A and $${num(a)}$ for B. The software was accidentally set to “not equal” and reports $p=${num(two)}$ (use this value exactly).`,[
-  P("Recover the exact one-sided p-value for the pre-registered alternative.",3,A.dec(one),T`The two-sided p-value covers both tails equally. The sample difference points ${s>0?"towards":"away from"} the alternative. ${s>0?"Halve the p-value.":"Take one minus half the p-value."} This gives $${num(one)}$.`),
-  P(T`At the $${l}\%$ level, choose the correct conclusion.`,2,choice(r,reject?val("There is evidence that coating A gives a higher population mean output.","reject"):val("There is insufficient evidence that coating A gives a higher population mean output.","retain"),[reject?val("There is insufficient evidence that coating A gives a higher population mean output.","retain"):val("There is evidence that coating A gives a higher population mean output.","reject"),val("The two population means have been shown to be equal.","equal")]),T`Compare the one-sided p-value with $${num(l/100)}$. ${reject?"There is sufficient evidence for a higher population mean.":"The data do not support a higher population mean; this does not establish equality."}`)
+ return Q({a,high,two,l},T`Before collecting any data, a team decides to test whether coating A gives a higher population mean output than coating B. The independent samples satisfy the conditions for a pooled two-sample $t$-test. The sample means are $${num(high)}$ for A and $${num(a)}$ for B. By mistake, the team uses a two-tailed test, which gives a $p$-value of exactly $${num(two)}$.`,[
+  P("Find the exact $p$-value for the one-tailed test that the team planned.",3,A.dec(one),T`The two-tailed $p$-value includes both tails equally. The sample mean for A is ${s>0?"higher":"lower"} than the sample mean for B, which ${s>0?"agrees":"does not agree"} with the alternative hypothesis. ${s>0?"Halve the $p$-value.":"Subtract half the $p$-value from $1$."} This gives $${num(one)}$.`),
+  P(T`Which conclusion is correct at the $${l}\%$ significance level?`,2,choice(r,reject?val("There is evidence that coating A gives a higher population mean output.","reject"):val("There is insufficient evidence that coating A gives a higher population mean output.","retain"),[reject?val("There is insufficient evidence that coating A gives a higher population mean output.","retain"):val("There is evidence that coating A gives a higher population mean output.","reject"),val("The two population means have been shown to be equal.","equal")]),T`Compare the one-tailed $p$-value with $${num(l/100)}$. ${reject?"There is sufficient evidence for a higher population mean.":"There is not sufficient evidence for a higher population mean. This does not show that the means are equal."}`)
  ]);
 },false);
-rg("test-retest-versus-calibration","Diagnose a stable calibration error without mistaking reliability for validity",H,"4.12",3,"table",["AI-AHL4.12.reliability","AI-AHL4.12.validity"],({rng:r})=>{
+rg("test-retest-versus-calibration","Decide whether a sensor is reliable and valid",H,"4.12",3,"table",["AI-AHL4.12.reliability","AI-AHL4.12.validity"],({rng:r})=>{
  const a=r.int(21,45),d=r.int(4,8),e=r.int(7,12),b=r.int(3,9),k=r.pick([-1,1]),j=r.int(0,1);
  const ref=[a,a+d,a+d+e],one=ref.map(v=>v+k*b),two=one.map((v,i)=>v+(i===j?1:0));
- return Q({ref,one,two},"A new bench sensor is tested on three fixed masses. Over the two runs the masses and conditions did not change. Reference readings come from accepted calibration standards. The intended use needs absolute readings within one unit.",[
-  P("Find the mean signed error (first-run measurement minus reference).",2,A.int(k*b),T`First-run errors are identical: the sensor reads $${b}$ units ${k>0?"too high":"too low"} on all three standards, giving signed mean error $${k*b}$.`),
-  P("Which diagnosis is supported by these data for this use?",3,choice(r,val("Good test–retest reliability but poor agreement with the external criterion.","reliable-only"),[val("Poor test–retest reliability with good agreement with the criterion.","valid-only"),val("Good test–retest reliability and good agreement with the criterion.","both"),val("Poor test–retest reliability and poor agreement with the criterion.","neither")]),"The runs agree to within one unit, but are systematically far from the independent references.")
- ],table(["Standard","Reference","First run","Second run"],ref.map((x,i)=>row(i+1,x,one[i],two[i]))));
+ return Q({ref,one,two},"A new sensor is tested twice on the same three standard masses, under the same conditions. The table shows the known reference value for each mass and the two readings from the sensor. The sensor will be used where its readings must be within one unit of the true value.",[
+  P("For each mass, the error in the first run is the reading minus the reference value. Find the mean error in the first run.",2,A.int(k*b),T`The errors in the first run are all the same: the sensor reads $${b}$ units ${k>0?"too high":"too low"} for all three masses. The mean error is $${k*b}$.`),
+  P("Which conclusion do these data support for this use of the sensor?",3,choice(r,val("Good test–retest reliability but poor agreement with the reference values.","reliable-only"),[val("Poor test–retest reliability but good agreement with the reference values.","valid-only"),val("Good test–retest reliability and good agreement with the reference values.","both"),val("Poor test–retest reliability and poor agreement with the reference values.","neither")]),"The two runs agree to within one unit, but all the readings are more than one unit from the reference values.")
+ ],table(["Mass","Reference value","First run","Second run"],ref.map((x,i)=>row(i+1,x,one[i],two[i]))));
 });
-rg("held-out-residual-check","Select a model using separate held-out observations",H,"4.13",3,"table",["AI-AHL4.13.ssres","AI-AHL4.13.r-squared","AI-AHL4.13.compare-models"],({rng:r})=>{
+rg("held-out-residual-check","Compare two models using new data",H,"4.13",3,"table",["AI-AHL4.13.ssres","AI-AHL4.13.r-squared","AI-AHL4.13.compare-models"],({rng:r})=>{
  const scale=r.int(2,7),start=r.int(5,11),d=r.int(2,5),startY=r.int(25,45),rA=r.int(1,4),rB=r.int(5,8),side=r.pick([-1,1]),low=r.int(84,92),high=r.int(94,99),swap=r.bool(),[r1,r2]=swap?[high,low]:[low,high],X=swap?"B":"A",Y=swap?"A":"B";
  const observed=Array.from({length:3},(_,i)=>startY+scale*i*i),x=observed.map((_,i)=>start+d*i),better=observed.map((y,i)=>y+side*([1,rA,2][i])),worse=observed.map((y,i)=>y+side*([rB,4,5][i])),[pa,pb]=swap?[worse,better]:[better,worse];
  const ss=q=>observed.reduce((s,y,i)=>s+(y-q[i])**2,0);
- return Q({x,observed,pa,pb,r1,r2},T`${swap?"Cubic":"Quadratic"} model A and ${swap?"quadratic":"cubic"} model B were fitted to the same training data. Training $R^2$ was $${num(r1/100)}$ for A and $${num(r2/100)}$ for B. Predictive performance will be judged by sum of squared residuals on the separate held-out data shown.`,[
-  P("Find the held-out sum of squared residuals for model A.",2,A.int(ss(pa)),T`Subtract each prediction from its observed value, square each residual, then sum: $${ss(pa)}$.`),
-  P("Find the held-out sum of squared residuals for model B.",2,A.int(ss(pb)),T`The sum of squares from the other prediction column is $${ss(pb)}$.`),
-  P("Which model is better according to the stated predictive criterion?",1,choice(r,val(`Model ${X}, because its held-out error is smaller.`,X),[val(`Model ${Y}, because its training $R^2$ is larger.`,Y),val("Neither; the held-out errors are equal.","tie")]),"The higher training $R^2$ does not imply better prediction on separate observations.")
+ return Q({x,observed,pa,pb,r1,r2},T`${swap?"Cubic":"Quadratic"} model A and ${swap?"quadratic":"cubic"} model B were fitted to the same data. For these data, $R^2$ is $${num(r1/100)}$ for model A and $${num(r2/100)}$ for model B. The two models are then used to predict the values of three new observations, shown in the table. The better model for prediction is the one with the smaller sum of squared residuals for the new observations.`,[
+  P("Find the sum of squared residuals for model A, using the new observations.",2,A.int(ss(pa)),T`Subtract each prediction from its observed value, square each residual, then sum: $${ss(pa)}$.`),
+  P("Find the sum of squared residuals for model B, using the new observations.",2,A.int(ss(pb)),T`Use the predictions from model B in the same way. The sum is $${ss(pb)}$.`),
+  P("Which model is better for prediction?",1,choice(r,val(`Model ${X}, because its sum of squared residuals for the new observations is smaller.`,X),[val(`Model ${Y}, because its value of $R^2$ is larger.`,Y),val("Neither, because the sums of squared residuals for the new observations are equal.","tie")]),"A larger value of $R^2$ for the original data does not mean that the predictions for new observations are better.")
  ],table(["Input","Observed","Model A prediction","Model B prediction"],x.map((u,i)=>row(u,observed[i],pa[i],pb[i]))));
 });
-rg("paired-independent-contrasts","Distinguish systematic shifts from independent variation",H,"4.14",2,"words",["AI-AHL4.14.linear-combination","AI-AHL4.14.linear-transformation"],({rng:r})=>{
+rg("paired-independent-contrasts","Find the mean and variance of a linear combination",H,"4.14",2,"words",["AI-AHL4.14.linear-combination","AI-AHL4.14.linear-transformation"],({rng:r})=>{
  const a=r.int(10,18),b=r.int(3,9),sdA=r.int(2,6),sdB=r.int(1,5),k=r.int(2,4),c=r.int(3,8),m=a-k*b+c,v=sdA**2+(k*sdB)**2;
- return Q({a,b,sdA,sdB,k,c},T`Independent random measurements $X$ and $Y$ have means $${a}$ and $${b}$, with standard deviations $${sdA}$ and $${sdB}$ respectively. A contrast is defined as $D=X-${k}Y+${c}$.`,[
+ return Q({a,b,sdA,sdB,k,c},T`The independent random variables $X$ and $Y$ have means $${a}$ and $${b}$, and standard deviations $${sdA}$ and $${sdB}$ respectively. The random variable $D$ is defined by $D=X-${k}Y+${c}$.`,[
   P(T`Find the expected value of $D$.`,2,A.int(m),T`Use linearity: $${a}-${k}(${b})+${c}=${m}$.`),
-  P(T`Find the variance of $D$.`,2,A.int(v),T`The constant adds no variance. Independence removes covariance, so use $${sdA}^2+${k}^2(${sdB}^2)=${v}$, not a difference of variances.`)
+  P(T`Find the variance of $D$.`,2,A.int(v),T`Adding a constant does not change the variance. Since $X$ and $Y$ are independent, add the variances: $${sdA}^2+${k}^2(${sdB}^2)=${v}$.`)
  ]);
 });
 rg("two-normal-batches-disagree","Find the chance that one sample mean exceeds another",H,"4.15",4,"words",["AI-AHL4.15.normal-combination","AI-AHL4.15.sample-mean"],({rng:r})=>{
  const m=r.int(18,48),delta=r.int(2,7)/2,s=r.int(6,13),t=r.int(5,12),n=r.pick([4,9,16,25]),j=r.pick([9,16,25,36]),gap=r.int(1,4),v=s*s/n+t*t/j,z=(gap-delta)/Math.sqrt(v),p0=1-phi(z);
- return Q({m,delta,s,t,n,j,gap},T`Independent samples from normal processes A and B contain $${n}$ and $${j}$ measurements respectively. The population means are $${num(m+delta)}$ and $${m}$; population standard deviations are $${s}$ and $${t}$. Let $D$ be the mean of sample A minus the mean of sample B.`,[
-  P(T`Find the standard deviation of $D$.`,2,A.sf(Math.sqrt(v)),T`The sample means are independent. Their variances add in the difference, giving standard deviation $\sqrt{\dfrac{${s}^2}{${n}}+\dfrac{${t}^2}{${j}}}\approx${sf(Math.sqrt(v))}$.`),
-  P(T`Find $\mathrm{P}(D>${gap})$.`,3,A.sf(p0),T`The difference is exactly normal with mean $${num(delta)}$. Use the upper tail with standard deviation from (a), obtaining $${sf(p0)}$.`)
+ return Q({m,delta,s,t,n,j,gap},T`Measurements from process A are normally distributed with mean $${num(m+delta)}$ and standard deviation $${s}$. Measurements from process B are normally distributed with mean $${m}$ and standard deviation $${t}$. Independent random samples of $${n}$ measurements from A and $${j}$ measurements from B are taken. Let $D$ be the mean of sample A minus the mean of sample B.`,[
+  P(T`Find the standard deviation of $D$.`,2,A.sf(Math.sqrt(v)),T`The sample means are independent. The variance of their difference is the sum of their variances, giving standard deviation $\sqrt{\dfrac{${s}^2}{${n}}+\dfrac{${t}^2}{${j}}}\approx${sf(Math.sqrt(v))}$.`),
+  P(T`Find $\mathrm{P}(D>${gap})$.`,3,A.sf(p0),T`$D$ is normally distributed with mean $${num(delta)}$ and the standard deviation from part (a). Find the upper-tail probability to obtain $${sf(p0)}$.`)
  ]);
 },true);
-rg("confidence-precision-tradeoff","Trade measurement precision for a higher confidence level",H,"4.16",3,"words",["AI-AHL4.16.find-interval","AI-AHL4.16.interval-conditions"],({rng:r})=>{
+rg("confidence-precision-tradeoff","Compare the widths of two confidence intervals",H,"4.16",3,"words",["AI-AHL4.16.find-interval","AI-AHL4.16.interval-conditions"],({rng:r})=>{
  const sigma=r.int(11,32),m=r.int(23,51),n=r.pick([25,36,49,64,81]),root=Math.sqrt(n),ci=r.pick([[90,165,95,196],[90,165,99,258],[95,196,99,258]]),[l,z1,h,z2]=ci;
  const boundary=sigma*z1/z2, candidate=Math.floor(boundary)+r.int(0,2),ok=candidate<=boundary;
- return Q({sigma,m,n,l,z1,h,z2,candidate},T`For one normal-population study, the sample size is $${n}$, the sample mean is $${m}$ and the population standard deviation is known to be $${sigma}$. For this exercise take the critical values for $${l}\%$ and $${h}\%$ central intervals to be $${num(z1/100)}$ and $${num(z2/100)}$ exactly.`,[
-  P(T`Give the exact margin of error for the $${l}\%$ interval.`,2,A.frac(z1*sigma,100*root),T`The standard error is $${frac(sigma,root)}$. Multiplying by the stated critical value gives margin $${frac(z1*sigma,100*root)}$.`),
-  P(T`A new instrument leaves the population normal and sample size unchanged, but changes the known standard deviation. Find the largest standard deviation it can have so that the $${h}\%$ interval is no wider than the old interval. Give an exact fraction.`,3,A.frac(z1*sigma,z2),T`Match the two margins. Since the sample sizes cancel, the new standard deviation cannot exceed $${frac(z1*sigma,z2)}$.`),
-  P(T`Would an instrument with standard deviation $${candidate}$ satisfy the requirement?`,1,choice(r,ok?val("Yes.","yes"):val("No.","no"),[ok?val("No.","no"):val("Yes.","yes"),val("There is not enough information to decide.","unknown")]),T`Compare $${candidate}$ with the upper limit from (b). ${ok?"It meets":"It exceeds"} the limit.`)
+ return Q({sigma,m,n,l,z1,h,z2,candidate},T`A random sample of size $${n}$ is taken from a normal population with standard deviation $${sigma}$. The sample mean is $${m}$. In this question, use the critical values $${num(z1/100)}$ for a $${l}\%$ confidence interval and $${num(z2/100)}$ for a $${h}\%$ confidence interval.`,[
+  P(T`Find the exact margin of error for the $${l}\%$ confidence interval for the population mean.`,2,A.frac(z1*sigma,100*root),T`The standard error is $${frac(sigma,root)}$. Multiplying by the stated critical value gives margin $${frac(z1*sigma,100*root)}$.`),
+  P(T`A new instrument is used, and the measurements are still normally distributed but with a different known standard deviation. The sample size is the same. Find the greatest standard deviation for which the new $${h}\%$ confidence interval is not wider than the original $${l}\%$ confidence interval. Give an exact fraction.`,3,A.frac(z1*sigma,z2),T`Match the two margins. Since the sample sizes cancel, the new standard deviation cannot exceed $${frac(z1*sigma,z2)}$.`),
+  P(T`With another instrument, the standard deviation is $${candidate}$. Does this instrument satisfy the condition in part (b)?`,1,choice(r,ok?val("Yes.","yes"):val("No.","no"),[ok?val("No.","no"):val("Yes.","yes"),val("There is not enough information to decide.","unknown")]),T`Compare $${candidate}$ with the greatest value from part (b). ${ok?"It meets":"It exceeds"} the limit.`)
  ]);
 });
-rg("poisson-separate-windows","Account for an overlap before combining Poisson counts",H,"4.17",3,"words",["AI-AHL4.17.poisson-probability","AI-AHL4.17.rescale-mean","AI-AHL4.17.sum-of-poissons"],({rng:r})=>{
+rg("poisson-separate-windows","Find Poisson means for two recorders",H,"4.17",3,"words",["AI-AHL4.17.poisson-probability","AI-AHL4.17.rescale-mean","AI-AHL4.17.sum-of-poissons"],({rng:r})=>{
  const a=r.int(3,7),b=r.int(3,8),c=r.int(3,9),k=r.int(3,8),rate=k/4;
  const count=(label,total)=>val(T`$${num(total)}$: ${label}`,total);
- return Q({a,b,c,k},T`Events follow a homogeneous Poisson process at mean rate $${num(rate)}$ per minute, with independent counts in disjoint windows. Recorder A runs from minute $0$ to $${a+b}$, and B runs from minute $${a}$ to $${a+b+c}$. Both record all events during their active windows.`,[
-  P("Find the mean number of events that appear in both logs.",2,A.frac(b*k,4),T`Only the shared $${b}$-minute interval can contribute duplicates. Multiply that duration by the rate, giving $${frac(b*k,4)}$.`),
-  P("Find the mean number of distinct events logged, counting a duplicated event only once.",2,A.frac((a+b+c)*k,4),T`Use the full union of the windows, a duration of $${a+b+c}$ minutes. Multiplying by the rate gives $${frac((a+b+c)*k,4)}$.`),
-  P("Which mean parameter should be used to model the probability of no distinct events in either record?",2,choice(r,count("the mean over the union",(a+b+c)*rate),[count("the mean over the overlap",b*rate),count("the sum of both individual recorder means",(a+2*b+c)*rate)]),"Zero distinct detections means no events anywhere in the union. Do not count the shared window twice.")
+ return Q({a,b,c,k},T`The number of events in any time interval has a Poisson distribution, with a mean of $${num(rate)}$ ${rate===1?"event":"events"} per minute. The numbers of events in intervals that do not overlap are independent. Recorder A runs from minute $0$ to minute $${a+b}$, and recorder B runs from minute $${a}$ to minute $${a+b+c}$. Each recorder records every event that happens while it is running.`,[
+  P("Find the mean number of events that are recorded by both recorders.",2,A.frac(b*k,4),T`Both recorders are running for $${b}$ minutes. Multiply this time by the rate, giving $${frac(b*k,4)}$.`),
+  P("Find the mean number of events that are recorded by at least one recorder.",2,A.frac((a+b+c)*k,4),T`At least one recorder is running for the whole $${a+b+c}$ minutes. Multiplying by the rate gives $${frac((a+b+c)*k,4)}$.`),
+  P("Which Poisson mean should be used to find the probability that no events are recorded by either recorder?",2,choice(r,count("the mean for the time when at least one recorder is running",(a+b+c)*rate),[count("the mean for the time when both recorders are running",b*rate),count("the sum of the means for the two recorders",(a+2*b+c)*rate)]),"No events are recorded only if no events happen while at least one recorder is running. Do not count the time when both are running twice.")
  ]);
 });
-rg("markov-recover-transition","Recover a missing transition by comparing two starting states",H,"4.19",3,"words",["AI-AHL4.19.transition-matrix","AI-AHL4.19.n-step"],({rng:r})=>{
+rg("markov-recover-transition","Find an unknown transition probability",H,"4.19",3,"words",["AI-AHL4.19.transition-matrix","AI-AHL4.19.n-step"],({rng:r})=>{
  const x=r.int(2,8),y=r.pick([2,3,4,5,6,7,8].filter(v=>v!==x)),a=r.int(1,6),b=r.int(1,6),p=x/10,q=y/10,f=p*p+(1-p)*q;
- return Q({x,y,a,b},T`A two-state Markov chain has states A and B. Starting in A, the probability of being in A after one step is $${num(p)}$; the probability of being in A after two steps is $${num(Number(f.toFixed(2)))}$. Transitions are the same at every step.`,[
-  P("Find the one-step transition probability from B to A.",3,A.dec(q),T`The two paths A→A→A and A→B→A add to $${num(Number(f.toFixed(2)))}$. Set $${num(p)}^2+(1-${num(p)})q=${num(Number(f.toFixed(2)))}$, giving $q=${num(q)}$.`),
-  P(T`A different initial distribution has A and B in the ratio $${a}:${b}$. Find the exact probability of being at A after one step.`,2,A.frac(a*x+b*y,10*(a+b)),T`Weight the two one-step probabilities by their initial state probabilities, giving $${frac(a*x+b*y,10*(a+b))}$.`)
+ return Q({x,y,a,b},T`A Markov chain has two states, A and B. The transition probabilities are the same at every step. For a chain that starts in state A, the probability of being in state A is $${num(p)}$ after one step and $${num(Number(f.toFixed(2)))}$ after two steps.`,[
+  P("Find the probability of moving from state B to state A in one step.",3,A.dec(q),T`The two paths A→A→A and A→B→A add to $${num(Number(f.toFixed(2)))}$. Set $${num(p)}^2+(1-${num(p)})q=${num(Number(f.toFixed(2)))}$, giving $q=${num(q)}$.`),
+  P(T`For another chain with the same transition probabilities, the initial probabilities of states A and B are in the ratio $${a}:${b}$. Find the exact probability of being in state A after one step.`,2,A.frac(a*x+b*y,10*(a+b)),T`Weight the two one-step probabilities by their initial state probabilities, giving $${frac(a*x+b*y,10*(a+b))}$.`)
  ]);
 });
 })(typeof globalThis==="undefined"?this:globalThis);
@@ -7679,35 +7679,35 @@ const A="aa-sl", H="aa-hl", I="ai-sl", J="ai-hl";
 add("same-cubic-gradients","equation",2,A,"5.3","SL5.3.unknown-coefficients SL5.3.gradient-at-point","Calibrate a cubic so two slopes agree",({rng})=>{
  const a=2*rng.int(1,4), u=rng.int(1,3), v=u+rng.int(1,3), b=-3*a*(u+v)/2, c=rng.int(2,6), g=3*a*u*u+2*b*u;
  return Q(R`Let $f(x)=${a}x^{3}+kx^{2}+${c}$. The tangents at $x=${u}$ and $x=${v}$ have the same gradient.`,{a,u,v,c},[
-  P("Find $k$.",2,ans.int(b),R`The derivative is $f'(x)=${3*a}x^{2}+2kx$.`,R`Equating the two gradients and cancelling the common factor $${v-u}$ gives $2k=-${3*a*(u+v)}$.`),
-  P("Find the common gradient.",2,ans.int(g),R`Substitute $x=${u}$ and $k=${b}$ into the derivative. This gives $${g}$.`)
+  P("Find the value of $k$.",2,ans.int(b),R`The derivative is $f'(x)=${3*a}x^{2}+2kx$.`,R`Equating the two gradients and cancelling the common factor $${v-u}$ gives $2k=-${3*a*(u+v)}$.`),
+  P("Find the gradient of these two tangents.",2,ans.int(g),R`Substitute $x=${u}$ and $k=${b}$ into the derivative. This gives $${g}$.`)
  ]);
 });
 add("reciprocal-target-slope","words",4,A,"5.3","SL5.3.negative-powers SL5.3.point-with-given-gradient","Locate where a reciprocal model reaches a target gradient",({rng})=>{
  const a=rng.int(16,87), p=rng.int(2,4), h=rng.int(3,12), g=rng.int(3,14), x=(p*a/g)**(1/(p+1)), f=t=>h+a*t**(-p);
  const fprime=R`$f'(x)=-${p*a}x^{-${p+1}}$`;
- return Q(R`A calibration curve is modelled by $f(x)=${h}+${a}x^{-${p}}$ for $x>0$.`,{a,p,h,g},[
+ return Q(R`A curve has equation $y=f(x)$, where $f(x)=${h}+${a}x^{-${p}}$ for $x>0$.`,{a,p,h,g},[
   P("Find $f'(x)$.",2,ans.expr(fprime.replace(/\$/g,""),["x"]),`The power rule gives ${fprime}.`),
-  P(R`Find the input giving gradient $-${g}$, to three significant figures.`,2,ans.sf(x,3),R`Rearrange to $x^{${p+1}}=${frac(p*a,g)}$ and choose the positive solution.`,R`$x@approx${sf(x,3)}$.`),
-  P("Find the function value there, to three significant figures.",1,ans.sf(f(x),3),R`Substitute the unrounded input into $f$ to get $${sf(f(x),3)}$.`)
+  P(R`Find the value of $x$ at which the gradient of the curve is $-${g}$. Give your answer to three significant figures.`,2,ans.sf(x,3),R`Rearrange to $x^{${p+1}}=${frac(p*a,g)}$ and choose the positive solution.`,R`$x@approx${sf(x,3)}$.`),
+  P("Find the $y$-coordinate of the curve at this value of $x$. Give your answer to three significant figures.",1,ans.sf(f(x),3),R`Substitute the unrounded value of $x$ into $f(x)$ to get $${sf(f(x),3)}$.`)
  ]);
 });
 add("steepest-decline","words",4,A,"5.7","SL5.7.find-second-derivative SL5.7.interpret-second-derivative SL5.6.product-rule","Use a second derivative to locate the steepest decline",({rng})=>{
  const a=rng.int(7,26), d=rng.int(2,6), end=3*d, t=2*d, v=-a*Math.exp(-2);
  const fp=R`$S'(t)=${a}@mathrm{e}^{-@frac{t}{${d}}}@left(1-@dfrac{t}{${d}}@right)$`;
- return Q(R`A signal is modelled by $S(t)=${a}t@mathrm{e}^{-@frac{t}{${d}}}$ for $0@le t@le${end}$.`,{a,d,end},[
+ return Q(R`The strength of a signal at time $t$ seconds is modelled by $S(t)=${a}t@mathrm{e}^{-@frac{t}{${d}}}$ for $0@le t@le${end}$.`,{a,d,end},[
   P("Find $S'(t)$.",2,ans.expr(fp.replace(/\$/g,""),["t"]),`The product rule gives ${fp}.`),
-  P("Find when the instantaneous rate of change is least.",2,ans.int(t),R`$S''(t)=${frac(a,d)}@mathrm{e}^{-@frac{t}{${d}}}@left(@dfrac{t}{${d}}-2@right)$ changes from negative to positive at $t=${t}$.`,R`The gradient is least there.`),
-  P("Find the least rate of change, to three significant figures.",2,ans.sf(v,3),R`Evaluate $S'(${t})=-${a}@mathrm{e}^{-2}@approx${sf(v,3)}$.`)
+  P("Find the value of $t$ at which the rate of change of $S$ is least.",2,ans.int(t),R`$S''(t)=${frac(a,d)}@mathrm{e}^{-@frac{t}{${d}}}@left(@dfrac{t}{${d}}-2@right)$ changes from negative to positive at $t=${t}$.`,R`The gradient is least there.`),
+  P("Find this least rate of change. Give your answer to three significant figures.",2,ans.sf(v,3),R`Evaluate $S'(${t})=-${a}@mathrm{e}^{-2}@approx${sf(v,3)}$.`)
  ]);
 },{syllabus:["5.7","5.6"]});
 add("velocity-position-backwards","graph",3,A,"5.9","SL5.9.motion-graphs SL5.9.initial-displacement SL5.9.displacement-from-velocity","Use signed areas to recover an initial position",({rng})=>{
  const a=rng.int(2,4), b=rng.int(2,4), p=2*rng.int(1,3), n=2*rng.int(1,3), end=2*a+2*b, finish=rng.int(12,39), dp=a*p-b*n;
  const graph={x:[0,end+2],y:[-n-2,p+2],xStep:1,yStep:2,functions:[{fn:{type:"pwl",points:[[0,0],[a,p],[2*a,0],[2*a+b,-n],[end,0]]}}],alt:"Velocity against time, with one positive triangular region and one negative triangular region."};
- return Q(R`The graph gives velocity in metres per second against time in seconds. At $t=${end}$ the cart's position is $${finish}@text{ m}$.`,{a,b,p,n,end,finish},[
-  P("Find the distance travelled while the velocity is positive.",2,ans.int(a*p),R`The first triangle's base is $${2*a}$ and its height is $${p}$. Its area is $${a*p}$.`),
-  P(R`Find the displacement over $0@le t@le${end}$.`,2,ans.int(dp),R`The second triangle contributes $-${b*n}$. The net signed area is $${dp}$.`),
-  P("Find the initial position.",1,ans.int(finish-dp),R`Subtract the displacement from the final position to obtain $${finish-dp}@text{ m}$.`)
+ return Q(R`A cart moves in a straight line. The graph shows its velocity, in metres per second, against time $t$, in seconds. The position of the cart is its displacement from a fixed point O. At $t=${end}$ its position is $${finish}@text{ m}$.`,{a,b,p,n,end,finish},[
+  P("Find the distance, in metres, travelled while the velocity is positive.",2,ans.int(a*p),R`The first triangle's base is $${2*a}$ and its height is $${p}$. Its area is $${a*p}$.`),
+  P(R`Find the change in the position of the cart, in metres, from $t=0$ to $t=${end}$.`,2,ans.int(dp),R`The second triangle contributes $-${b*n}$. The net signed area is $${dp}$.`),
+  P("Find the initial position of the cart, in metres.",1,ans.int(finish-dp),R`Subtract the displacement from the final position to obtain $${finish-dp}@text{ m}$.`)
  ],{graph});
 });
 add("ai-stationary-bracket","table",1,I,"5.6","AI-SL5.6.solve-gradient-zero","Find a stationary point using a table",({rng})=>{
@@ -7734,41 +7734,41 @@ add("ai-zero-height-gradient","equation",1,I,"5.6","AI-SL5.6.solve-gradient-zero
 add("ai-whole-item-profit","words",4,I,"5.7","AI-SL5.7.optimal-input AI-SL5.7.optimum-value AI-SL5.7.test-optimality","Convert a continuous profit optimum to a whole-number decision",({rng})=>{
  const a=rng.int(3,8), j=rng.int(8,19), r=rng.pick([1,2*a-1]), b=2*a*j+r, end=j+5;
  const u=b/(2*a), k=r===1?j:j+1, f=x=>b*x-a*x*x;
- return Q(R`A workshop's profit is $G(q)=${b}q-${a}q^{2}$ euros, with $0@le q@le${end}$. Only whole items can be made.`,{a,b,j,end},[
-  P("For continuous output, find the maximising output to three significant figures.",2,ans.sf(u,3),R`$G'(q)=${b}-${2*a}q$ changes from positive to negative at $q=${frac(b,2*a)}@approx${sf(u,3)}$.`),
-  P("Find the maximising whole-number output.",2,ans.int(k),R`Compare the adjacent integers: $G(${j})=${f(j)}$ and $G(${j+1})=${f(j+1)}$. Choose $q=${k}$.`),
-  P("Give that greatest whole-output profit.",1,ans.int(f(k)),R`This gives $${f(k)}$ euros.`)
+ return Q(R`A workshop makes and sells $q$ items. Its profit is $G(q)=${b}q-${a}q^{2}$ euros, for $0@le q@le${end}$.`,{a,b,j,end},[
+  P("Assume first that $q$ can be any real number in this interval. Find the value of $q$ that gives the maximum profit. Give your answer to three significant figures.",2,ans.sf(u,3),R`$G'(q)=${b}-${2*a}q$ changes from positive to negative at $q=${frac(b,2*a)}@approx${sf(u,3)}$.`),
+  P("In fact, $q$ must be an integer. Find the number of items that gives the greatest profit.",2,ans.int(k),R`Compare the adjacent integers: $G(${j})=${f(j)}$ and $G(${j+1})=${f(j+1)}$. Choose $q=${k}$.`),
+  P("Find this greatest profit, in euros.",1,ans.int(f(k)),R`This gives $${f(k)}$ euros.`)
  ]);
 });
 add("ai-optimum-fixed-fee","words",2,I,"5.7","AI-SL5.7.parameter-from-optimum AI-SL5.7.optimum-value","Tell what a flat fee changes about a profit maximum",({rng})=>{
  const a=rng.int(2,9), r=rng.int(6,16), t=rng.int(12,24), max=a*r*r;
- return Q(R`A stall's profit is $G(q)=${2*a*r}q-${a}q^{2}$ euros. Its maximum occurs at $q=${r}$. A flat fee of $${t}$ euros is added regardless of output.`,{a,r,t},[
-  P("Find the output that now maximises profit.",1,ans.int(r),"A flat fee subtracts the same amount from every possible profit, so it does not change the preferred output."),
-  P("Find the new maximum profit.",2,ans.int(max-t),R`Evaluate $G(${r})=${max}$, then subtract $${t}$ to get $${max-t}$ euros.`)
+ return Q(R`The profit from selling $q$ items at a market stall is $G(q)=${2*a*r}q-${a}q^{2}$ euros. The maximum profit occurs at $q=${r}$. The seller must now also pay a fixed fee of $${t}$ euros, which does not depend on $q$.`,{a,r,t},[
+  P("Write down the value of $q$ that now gives the maximum profit.",1,ans.int(r),"The fee reduces the profit by the same amount for every value of $q$, so the maximum is at the same value of $q$."),
+  P("Find the new maximum profit, in euros.",2,ans.int(max-t),R`Evaluate $G(${r})=${max}$, then subtract $${t}$ to get $${max-t}$ euros.`)
  ]);
 });
 add("ai-objective-difference","words",4,I,"5.7","AI-SL5.7.form-objective AI-SL5.7.optimal-input AI-SL5.7.optimum-value","Compose an objective from a pair of competing models",({rng})=>{
  const a=rng.int(3,9), b=rng.int(73,95), c=rng.int(23,31), d=rng.int(6,11), x=(b-c)/(2*a), f=t=>(b-c)*t-a*t*t-d;
  const g=R`$G(q)=${poly([-a,b-c,-d],"q")}$`;
- return Q(R`An organiser models receipts by $R(q)=${b}q$ and total cost by $C(q)=${a}q^{2}+${c}q+${d}$, in euros. Treat $q$ as continuous for $0@le q@le 20$.`,{a,b,c,d},[
-  P("Write a model for receipts minus cost.",2,ans.expr(g.replace(/\$/g,""),["q"]),`Subtract the whole cost expression. This gives ${g}.`),
-  P("Find the output for greatest surplus, to three significant figures.",2,ans.sf(x,3),R`Solve $G'(q)=${b-c}-${2*a}q=0$. The quadratic opens downwards, so the maximum occurs at $q@approx${sf(x,3)}$.`),
-  P("Find the greatest surplus, to three significant figures.",1,ans.sf(f(x),3),R`Evaluate $G$ at the unrounded optimum to obtain $${sf(f(x),3)}$ euros.`)
+ return Q(R`A company sells $q$ litres of paint each day, where $0@le q@le 20$. The income, in euros, is $R(q)=${b}q$ and the total cost, in euros, is $C(q)=${a}q^{2}+${c}q+${d}$. The profit is the income minus the total cost.`,{a,b,c,d},[
+  P("Find an expression for the profit, $G(q)$, in terms of $q$.",2,ans.expr(g.replace(/\$/g,""),["q"]),`Subtract the whole expression for the cost. This gives ${g}.`),
+  P("Find the value of $q$ that gives the greatest profit. Give your answer to three significant figures.",2,ans.sf(x,3),R`Solve $G'(q)=${b-c}-${2*a}q=0$. The quadratic opens downwards, so the maximum occurs at $q@approx${sf(x,3)}$.`),
+  P("Find the greatest profit, in euros. Give your answer to three significant figures.",1,ans.sf(f(x),3),R`Substitute the unrounded value of $q$ into $G(q)$ to obtain $${sf(f(x),3)}$ euros.`)
  ]);
 });
 add("ai-trap-recover-endpoint","table",2,I,"5.8","AI-SL5.8.from-table AI-SL5.8.interval-width","Recover a missing endpoint from a trapezoidal estimate",({rng})=>{
  const h=rng.int(2,5), a=rng.int(3,7), b=rng.int(7,15), c=rng.int(17,25), S=h*(a+2*b+c)/2;
- return Q(R`The two-strip trapezoidal estimate from this table is $${S}$.`,{h,a,b,c,S},[
-  P("State the interval width.",1,ans.int(h),R`The successive times differ by $${h}$.`),
-  P("Find the missing reading.",2,ans.int(c),R`The estimate is $${h===2?"":frac(h,2)}@left(${a}+2(${b})+z@right)$.`,R`Set this equal to $${S}$ and solve to get $z=${c}$.`)
+ return Q(R`The table gives three values of a function $f$, where $z$ is unknown. The trapezoidal rule with two intervals gives the estimate $${S}$ for $@displaystyle@int_{0}^{${2*h}} f(t)@,@mathrm{d}t$.`,{h,a,b,c,S},[
+  P("Write down the width of each interval.",1,ans.int(h),R`The values of $t$ increase by $${h}$ each time.`),
+  P("Find the value of $z$.",2,ans.int(c),R`The estimate is $${h===2?"":frac(h,2)}@left(${a}+2(${b})+z@right)$.`,R`Set this equal to $${S}$ and solve to get $z=${c}$.`)
  ],{table:{head:[M("t"),M(0),M(h),M(2*h)],rows:[[M("f(t)"),M(a),M(b),M("z")]]}});
 });
 add("ai-trap-refine-midpoint","words",4,I,"5.8","AI-SL5.8.improve-estimate AI-SL5.8.accumulated-quantity","Improve a volume estimate with a halfway measurement",({rng})=>{
  const a=rng.int(17,59)/10, b=rng.int(22,50)/10, c=rng.int(89,135)/10, h=rng.int(13,24)/10, t=2*h, one=h*(a+c), two=h/2*(a+2*b+c), d=Math.abs(one-two);
- return Q(R`A pump's flow rate in litres per minute is $${a}$ at time $0$ and $${c}$ at time $${t}$ minutes. A halfway measurement gives $${b}$ litres per minute.`,{a,b,c,h},[
-  P("Estimate the volume using only the first and last readings, to three significant figures.",2,ans.sf(one,3),R`One trapezoid of width $${t}$ gives $${sf(one,3)}@text{ L}$.`),
-  P("Estimate the volume using all three readings, to three significant figures.",2,ans.sf(two,3),R`Use two trapezoids of width $${h}$. Count the middle reading twice to obtain $${sf(two,3)}@text{ L}$.`),
-  P("By how many litres do the estimates differ? Give three significant figures.",1,ans.sf(d,3),R`Subtract the unrounded estimates and take the magnitude: $${sf(d,3)}@text{ L}$.`)
+ return Q(R`Water flows through a pump. The flow rate is $${a}$ litres per minute at the start and $${c}$ litres per minute after $${t}$ minutes. After $${h}$ minutes, halfway through this time, the flow rate is $${b}$ litres per minute.`,{a,b,c,h},[
+  P("Use the trapezoidal rule with only the first and last flow rates to estimate the volume of water, in litres. Give your answer to three significant figures.",2,ans.sf(one,3),R`One trapezoid of width $${t}$ gives $${sf(one,3)}@text{ L}$.`),
+  P("Use the trapezoidal rule with all three flow rates to estimate the volume of water, in litres. Give your answer to three significant figures.",2,ans.sf(two,3),R`Use two trapezoids of width $${h}$. Count the middle flow rate twice to obtain $${sf(two,3)}@text{ L}$.`),
+  P("Find the positive difference between the two estimates, in litres. Give your answer to three significant figures.",1,ans.sf(d,3),R`Subtract the smaller unrounded estimate from the larger one: $${sf(d,3)}@text{ L}$.`)
  ]);
 });
 
@@ -7777,19 +7777,19 @@ add("aa-hl-corner-audit","equation",3,H,"5.12","AHL5.12.continuity AHL5.12.diffe
  // Write the piecewise text explicitly in terms of the centre to make gradients easy to inspect.
  const C=c>0?`+${c}`:c<0?`-${-c}`:"", Afx=a+B(h)+C, Bfx=(b===1?B(h):b+B(h))+"^{2}"+C;
  const Ftx=R`$f(x)=@begin{cases}${Afx},&x@le${h}@@${Bfx},&x>${h}@end{cases}$`;
- return Q(R`Consider ${Ftx}.`,{a,b,h,c},[
-  P(R`Find the two-sided limit as $x@to${h}$.`,2,ans.int(c),R`The shifted inputs tend to zero, so both pieces tend to $${c}$.`),
-  P("Find the left-hand derivative at the join.",1,ans.int(a),R`The gradient of the left-hand straight line is $${a}$.`),
-  P("Find the right-hand derivative at the join.",1,ans.int(0),R`The derivative of the right-hand quadratic approaches zero.`),
-  P("Which description holds at the join?",1,F(rng,["Continuous but not differentiable","corner"],[["Differentiable but not continuous","impossible"],["Both continuous and differentiable","smooth"]]),"The pieces agree in value at the join, but their one-sided gradients are not equal.")
+ return Q(R`The function $f$ is defined by ${Ftx}.`,{a,b,h,c},[
+  P(R`Find $@displaystyle@lim_{x@to${h}}f(x)$.`,2,ans.int(c),R`The expression in the brackets tends to zero, so both parts of the function tend to $${c}$.`),
+  P(R`Find the gradient of the graph of $f$ immediately to the left of $x=${h}$.`,1,ans.int(a),R`The gradient of the left-hand straight line is $${a}$.`),
+  P(R`Find the limit of the gradient of the graph of $f$ as $x$ tends to $${h}$ from the right.`,1,ans.int(0),R`The derivative of the right-hand quadratic approaches zero.`),
+  P(R`Which statement about $f$ at $x=${h}$ is true?`,1,F(rng,["It is continuous but not differentiable.","corner"],[["It is differentiable but not continuous.","impossible"],["It is continuous and differentiable.","smooth"]]),R`The two parts of the function have the same value at $x=${h}$, but the gradients on the two sides are not equal.`)
  ]);
 },{format:"mcq"});
 add("aa-hl-lhopital-validity","equation",1,H,"5.13","AHL5.13.indeterminate-form-condition","Choose whether l'Hôpital's rule can start a calculation",({rng})=>{
  const a=rng.int(2,9), b=rng.pick([0,0,2,3,5,7]), d=b===0?"x":`x+${b}`;
- const yes="Yes, the direct substitution has form zero over zero.";
- const no="No, direct substitution already gives a finite value.";
+ const yes="Yes, because direct substitution gives zero divided by zero.";
+ const no="No, because direct substitution gives the value of the limit.";
  return Q(R`Consider $@displaystyle@lim_{x@to0}@dfrac{@mathrm{e}^{${a}x}-1}{${d}}$.`,{a,b},[
-  P("Is l'Hôpital's rule justified on the original quotient?",2,F(rng,b===0?[yes,"yes"]:[no,"no"],[[b===0?no:yes,b===0?"no":"yes"],["No, exponential functions cannot be differentiated.","bad"]]),
+  P("Can l'Hôpital's rule be applied to this limit?",2,F(rng,b===0?[yes,"yes"]:[no,"no"],[[b===0?no:yes,b===0?"no":"yes"],["No, because the numerator cannot be differentiated.","bad"]]),
   b===0?"Both numerator and denominator tend to zero, and the derivative of the denominator is non-zero nearby.":"The numerator tends to zero but the denominator does not. Direct substitution already gives zero.")
  ]);
 },{format:"mcq"});
@@ -7797,10 +7797,10 @@ add("aa-hl-implicit-horizontal","equation",3,H,"5.14","AHL5.14.implicit-derivati
  const k=rng.int(1,6), h=rng.nonzero(-5,5), j=rng.nonzero(-5,5);
  const u=h>0?`x-${h}`:`x+${-h}`, v=j>0?`y-${j}`:`y+${-j}`;
  const deriv=R`$@dfrac{@mathrm{d}y}{@mathrm{d}x}=-@dfrac{2u+v}{u+2v}$`;
- return Q(R`Let $u=${u}$ and $v=${v}$. A closed curve is defined by $u^{2}+uv+v^{2}=${3*k*k}$. Consider the horizontal tangent with the greater $y$-coordinate.`,{k,h,j},[
-  P("Find the derivative of $y$ with respect to $x$, in terms of $u$ and $v$.",2,ans.expr(deriv.replace(/\$/g,""),["u","v"]),R`Differentiate implicitly, using $@dfrac{@mathrm{d}u}{@mathrm{d}x}=1$ and $@dfrac{@mathrm{d}v}{@mathrm{d}x}=@dfrac{@mathrm{d}y}{@mathrm{d}x}$.`,R`The result before rearranging is $2u+v+(u+2v)@dfrac{@mathrm{d}y}{@mathrm{d}x}=0$, giving ${deriv}.`),
-  P("Find the point's $x$-coordinate.",2,ans.int(h-k),R`With zero gradient, $2u+v=0$. Substituting $v=-2u$ gives $3u^{2}=${3*k*k}$.`,R`The greater $y$ corresponds to the greater $v$. Choose $u=-${k}$, so $x=${h-k}$.`),
-  P("Find the point's $y$-coordinate.",1,ans.int(j+2*k),R`Here $v=${2*k}$, so $y=${j+2*k}$. Also, $u+2v=${3*k}@ne0$, so the derivative is defined.`)
+ return Q(R`Let $u=${u}$ and $v=${v}$. A closed curve is defined by $u^{2}+uv+v^{2}=${3*k*k}$. At two points on the curve the tangent is horizontal. The point P is the one with the greater $y$-coordinate.`,{k,h,j},[
+  P(R`Find $@dfrac{@mathrm{d}y}{@mathrm{d}x}$ in terms of $u$ and $v$.`,2,ans.expr(deriv.replace(/\$/g,""),["u","v"]),R`Differentiate implicitly, using $@dfrac{@mathrm{d}u}{@mathrm{d}x}=1$ and $@dfrac{@mathrm{d}v}{@mathrm{d}x}=@dfrac{@mathrm{d}y}{@mathrm{d}x}$.`,R`The result before rearranging is $2u+v+(u+2v)@dfrac{@mathrm{d}y}{@mathrm{d}x}=0$, giving ${deriv}.`),
+  P("Find the $x$-coordinate of P.",2,ans.int(h-k),R`With zero gradient, $2u+v=0$. Substituting $v=-2u$ gives $3u^{2}=${3*k*k}$.`,R`The greater $y$ corresponds to the greater $v$. Choose $u=-${k}$, so $x=${h-k}$.`),
+  P("Find the $y$-coordinate of P.",1,ans.int(j+2*k),R`Here $v=${2*k}$, so $y=${j+2*k}$. Also, $u+2v=${3*k}@ne0$, so the derivative is defined.`)
  ]);
 });
 add("aa-hl-parts-frequency","equation",4,H,"5.16","AHL5.16.by-parts","Compare two oscillatory integrals using integration by parts",({rng})=>{
@@ -7814,60 +7814,60 @@ add("aa-hl-parts-frequency","equation",4,H,"5.16","AHL5.16.by-parts","Compare tw
 add("aa-hl-mac-inverse-coefficient","equation",3,H,"5.19","AHL5.19.multiply-series AHL5.19.derive-from-derivatives","Recover a missing multiplier from a Maclaurin coefficient",({rng})=>{
  const n=2*rng.int(1,3), p=rng.int(1,5), c=n*n/2+p*n, d=n**3/6+p*n*n/2;
  return Q(R`Let $f(x)=(1+px)@mathrm{e}^{${n}x}$. The coefficient of $x^{2}$ in its Maclaurin series is $${c}$.`,{n,p,c},[
-  P("Find the coefficient of $x$ in the exponential factor.",1,ans.int(n),R`Use $@mathrm{e}^{${n}x}=1+${n}x+${n*n/2}x^{2}+@cdots$.`),
-  P("Find $p$.",2,ans.int(p),R`The quadratic coefficient is $${n*n/2}+${n}p=${c}$, hence $p=${p}$.`),
+  P(R`Find the coefficient of $x$ in the Maclaurin series of $@mathrm{e}^{${n}x}$.`,1,ans.int(n),R`Use $@mathrm{e}^{${n}x}=1+${n}x+${n*n/2}x^{2}+@cdots$.`),
+  P("Find the value of $p$.",2,ans.int(p),R`The quadratic coefficient is $${n*n/2}+${n}p=${c}$, hence $p=${p}$.`),
   P("Find the coefficient of $x^{3}$ in $f(x)$.",2,ans.frac(Math.round(6*d),6),R`Add the exponential's cubic coefficient and $p$ times its quadratic coefficient. The result is $${frac(Math.round(6*d),6)}$.`)
  ]);
 });
 add("aa-hl-diff-eq-constant-solution","equation",1,H,"5.18","AHL5.18.separable AHL5.18.interpret-solution","Identify a solution lost by dividing through",({rng})=>{
  const n=rng.int(2,12), sign=rng.sign(), k=n*sign;
  const f=Y(k);
- return Q(R`Consider the differential equation $@dfrac{@mathrm{d}y}{@mathrm{d}x}=${f}^{2}$. A student divides by $${f}^{2}$ before integrating.`,{k},[
-  P("Determine the constant value of $y$ that division excludes.",2,ans.int(k),R`When $y=${k}$, both sides are zero. Dividing by zero excludes this valid constant solution.`)
+ return Q(R`Consider the differential equation $@dfrac{@mathrm{d}y}{@mathrm{d}x}=${f}^{2}$. A student separates the variables by dividing both sides by $${f}^{2}$. This method does not give one solution, in which $y$ is constant.`,{k},[
+  P("Find the value of $y$ in this constant solution.",2,ans.int(k),R`When $y=${k}$, both sides of the equation are zero, so this is a solution. Dividing by zero is not possible, so the student's method does not give it.`)
  ]);
 });
 add("ai-hl-nullcline-at-input","equation",2,J,"5.15","AI-AHL5.15.gradient-at-point AI-AHL5.15.zero-gradient-curve","Use a zero-slope line to locate a horizontal field segment",({rng})=>{
  const a=rng.int(2,5), b=rng.int(2,4), d=rng.nonzero(-4,4), k=rng.int(-5,5), x=d+b, v=k-a;
- return Q(R`A slope field is generated by $@dfrac{@mathrm{d}y}{@mathrm{d}x}=${a}${B(d)}+${b}${Y(k)}$.`,{a,b,d,k,x},[
-  P(R`At $x=${x}$, find the value of $y$ where the field segment is horizontal.`,2,ans.int(v),R`At this $x$, the numerator is zero when $${a*b}+${b}${Y(k)}=0$. Thus $y=${v}$.`),
-  P(R`Find the slope at the same $x$ one unit above this horizontal segment.`,1,ans.int(b),R`An increase of one in $y$ adds $${b}$ to the slope.`)
+ return Q(R`A slope field is drawn for the differential equation $@dfrac{@mathrm{d}y}{@mathrm{d}x}=${a}${B(d)}+${b}${Y(k)}$.`,{a,b,d,k,x},[
+  P(R`Find the value of $y$ for which the slope at the point $(${x},@,y)$ is zero.`,2,ans.int(v),R`At this value of $x$, the slope is zero when $${a*b}+${b}${Y(k)}=0$. Thus $y=${v}$.`),
+  P(R`Find the slope at the point with $x=${x}$ and a $y$-coordinate one greater than the value found in part (a).`,1,ans.int(b),R`An increase of one in $y$ adds $${b}$ to the slope.`)
  ]);
 });
 add("ai-hl-euler-recover-step","table",2,J,"5.16","AI-AHL5.16.single-equation AI-AHL5.16.use-output","Recover an Euler step size from the first row change",({rng})=>{
  const a=2*rng.int(2,6), x=rng.int(1,4), y=rng.int(2,6), d=rng.pick([2,4]), y1=y+(a+x)/d, x1=x+1/d, z=y1+(a+x1)/d;
- return Q(R`A student uses Euler's method for $@dfrac{@mathrm{d}y}{@mathrm{d}x}=x+${a}$ with a constant step size.`,{a,x,y,d,y1},[
+ return Q(R`A student uses Euler's method with a constant step size for the differential equation $@dfrac{@mathrm{d}y}{@mathrm{d}x}=x+${a}$. The table shows the first step.`,{a,x,y,d,y1},[
   P("Find the step size.",2,ans.frac(1,d),R`Divide the first change in $y$, $${y1-y}$, by the starting gradient $${a+x}$. This gives $${frac(1,d)}$.`),
-  P("Find the next estimate of $y$.",2,ans.frac(Math.round(z*d*d),d*d),R`Update the gradient using $x=${x1}$. Add $${frac(1,d)}$ times this gradient to $${y1}$, obtaining $${z}$.`)
+  P("Find the estimate of $y$ after the second step.",2,ans.frac(Math.round(z*d*d),d*d),R`Update the gradient using $x=${x1}$. Add $${frac(1,d)}$ times this gradient to $${y1}$, obtaining $${z}$.`)
  ],{table:{head:["Step",M("x"),M("y")],rows:[[M(0),M(x),M(y)],[M(1),"Unknown",M(y1)]]}});
 });
 add("ai-hl-shifted-equilibrium","equation",2,J,"5.17","AI-AHL5.17.equilibrium-points AI-AHL5.17.classify-equilibrium","Locate and classify a non-origin equilibrium",({rng})=>{
  const a=rng.int(1,5), b=rng.int(1,5), u=rng.nonzero(-6,6), v=rng.nonzero(-6,6), s=rng.sign(), t=rng.sign();
  const meaning=s>0?(t>0?"source":"saddle"):(t>0?"saddle":"sink");
  const term=(f,n)=>n===1?f:n===-1?`-${f}`:`${n}${f}`;
- return Q(R`A phase portrait comes from $@dfrac{@mathrm{d}x}{@mathrm{d}t}=${term(B(u),a*s)}$ and $@dfrac{@mathrm{d}y}{@mathrm{d}t}=${term(Y(v),b*t)}$.`,{a,b,u,v,s,t},[
-  P("Find the equilibrium's $x$-coordinate.",1,ans.int(u),R`The first rate is zero when $x=${u}$.`),
-  P("Find the equilibrium's $y$-coordinate.",1,ans.int(v),R`The second rate is zero when $y=${v}$.`),
-  P("Classify the equilibrium.",2,F(rng,[meaning[0].toUpperCase()+meaning.slice(1),meaning],["source","saddle","sink"].filter(k=>k!==meaning).map(k=>[k[0].toUpperCase()+k.slice(1),k])),`The two coordinates vary independently. The signs of the two rate coefficients identify a ${meaning}.`)
+ return Q(R`A system of differential equations is given by $@dfrac{@mathrm{d}x}{@mathrm{d}t}=${term(B(u),a*s)}$ and $@dfrac{@mathrm{d}y}{@mathrm{d}t}=${term(Y(v),b*t)}$.`,{a,b,u,v,s,t},[
+  P("Find the $x$-coordinate of the equilibrium point.",1,ans.int(u),R`The first rate is zero when $x=${u}$.`),
+  P("Find the $y$-coordinate of the equilibrium point.",1,ans.int(v),R`The second rate is zero when $y=${v}$.`),
+  P("What type of equilibrium point is this?",2,F(rng,[meaning[0].toUpperCase()+meaning.slice(1),meaning],["source","saddle","sink"].filter(k=>k!==meaning).map(k=>[k[0].toUpperCase()+k.slice(1),k])),`Each equation contains only one of the two variables, so the eigenvalues are the coefficients of the two brackets. Their signs show that the point is a ${meaning}.`)
  ]);
 },{format:"mcq"});
 add("ai-hl-euler-recover-velocity","table",2,J,"5.18","AI-AHL5.18.euler-system AI-AHL5.18.interpret-velocity","Recover the initial velocity from an Euler position row",({rng})=>{
  const x=rng.int(1,6), v=2*rng.int(2,6), k=rng.int(2,5), r=rng.pick([2,4]), h=1/r, x1=x+h*v, v1=v-h*k*x;
- return Q(R`A position obeys $x''=-${k}x$. Use Euler's method with step size $${h}$, treating velocity as a separate variable.`,{x,v,k,r,x1},[
-  P("Recover the initial velocity.",2,ans.int(v),R`The first displacement is $${x1-x}$. Dividing by the step size gives velocity $${v}$.`),
-  P("Find the velocity estimate after one step.",2,ans.frac(Math.round(r*v1),r),R`The initial acceleration is $-${k*x}$. Multiplying by the step size and adding to the initial velocity gives $${v1}$.`)
+ return Q(R`The position $x$ of a particle at time $t$ satisfies $x''=-${k}x$. Euler's method with step size $${h}$ is used with the variables $x$ and $v$, where $v=x'$ is the velocity. The table shows the first step for $x$.`,{x,v,k,r,x1},[
+  P("Find the initial velocity.",2,ans.int(v),R`The change in $x$ in the first step is $${x1-x}$. Dividing by the step size gives velocity $${v}$.`),
+  P("Find the estimate of the velocity after one step.",2,ans.frac(Math.round(r*v1),r),R`The initial acceleration is $-${k*x}$. Multiplying by the step size and adding to the initial velocity gives $${v1}$.`)
  ],{table:{head:[M("t"),M("x")],rows:[[M(0),M(x)],[M(h),M(x1)]]}});
 });
 add("ai-hl-euler-acceleration-zero","equation",1,J,"5.18","AI-AHL5.18.convert-to-system AI-AHL5.18.interpret-velocity","Find where damping exactly offsets constant acceleration",({rng})=>{
  const a=rng.int(2,7), v=rng.int(2,9);
- return Q(R`A motion model has $x''=${a*v}-${a}x'$. Let $v=x'$ denote velocity.`,{a,v},[
-  P("Find the velocity at which acceleration is zero.",2,ans.int(v),R`Set $${a*v}-${a}v=0$ and solve to obtain $v=${v}$.`)
+ return Q(R`The position $x$ of a particle satisfies $x''=${a*v}-${a}x'$. Let $v=x'$ be its velocity.`,{a,v},[
+  P("Find the velocity at which the acceleration is zero.",2,ans.int(v),R`Set $${a*v}-${a}v=0$ and solve to obtain $v=${v}$.`)
  ]);
 });
 add("ai-hl-verify-reciprocal-ode","equation",2,J,"5.14","AI-AHL5.14.verify-solution AI-AHL5.14.particular-solution","Verify a reciprocal solution against a differential equation and an initial condition",({rng})=>{
  const p=rng.int(2,6), k=rng.int(2,7), a=rng.int(2,5);
- return Q(R`A proposed solution to $@dfrac{@mathrm{d}y}{@mathrm{d}x}=-cy^{2}$ is $y=@dfrac{${p}}{${k}+${a}x}$ for $x@ge0$.`,{p,k,a},[
-  P("Find $c$ so the proposed solution satisfies the equation.",2,ans.frac(a,p),R`Differentiation gives $-@dfrac{${p*a}}{(${k}+${a}x)^{2}}$. Divide its magnitude by $y^{2}$ to obtain $c=${frac(a,p)}$.`),
-  P("Find the initial value $y(0)$.",1,ans.frac(p,k),R`Substitute $x=0$ into the proposed solution. This gives $y(0)=${frac(p,k)}$.`)
+ return Q(R`The function $y=@dfrac{${p}}{${k}+${a}x}$, for $x@ge0$, is a solution of the differential equation $@dfrac{@mathrm{d}y}{@mathrm{d}x}=-cy^{2}$, where $c$ is a constant.`,{p,k,a},[
+  P("Find the value of $c$.",2,ans.frac(a,p),R`Differentiation gives $-@dfrac{${p*a}}{(${k}+${a}x)^{2}}$. Set this equal to $-cy^{2}$ to obtain $c=${frac(a,p)}$.`),
+  P("Find the initial value $y(0)$.",1,ans.frac(p,k),R`Substitute $x=0$ into the solution. This gives $y(0)=${frac(p,k)}$.`)
  ]);
 });
 
@@ -7875,12 +7875,12 @@ add("slope-at-origin-select-term","equation",1,A,"5.3","SL5.3.gradient-at-point 
  const a=rng.int(2,6), b=rng.int(2,6), c=rng.nonzero(-8,8), d=rng.int(-8,8), n=rng.int(4,6);
  const p=R`${a}x^{${n}}+${b}x^{2}${c>0?"+":"-"}${Math.abs(c)===1?"":Math.abs(c)}x${d===0?"":d>0?"+"+d:d}`;
  return Q(R`Let $f(x)=${p}$.`,{a,b,c,d,n},[
-  P("Find the gradient at $x=0$.",2,ans.int(c),R`After differentiating, the higher-power terms are still multiples of $x$. At $x=0$ only the derivative of the linear term remains, giving $${c}$.`)
+  P("Find the gradient of the graph of $f$ at $x=0$.",2,ans.int(c),R`After differentiating, the higher-power terms are still multiples of $x$. At $x=0$ only the derivative of the linear term remains, giving $${c}$.`)
  ]);
 });
 add("aa-hl-mac-recover-derivatives","equation",2,H,"5.19","AHL5.19.derive-from-derivatives AHL5.19.differentiate-integrate-series","Recover derivatives from a displayed Maclaurin polynomial",({rng})=>{
  const a=rng.int(2,8), b=rng.nonzero(-6,6), c=rng.nonzero(-5,5), d=rng.nonzero(-8,8);
- return Q(R`A function has Maclaurin series $f(x)=${poly([d,c,b,a])}+@cdots$, where the omitted terms have degree at least four.`,{a,b,c,d},[
+ return Q(R`The Maclaurin series of a function $f$ is $f(x)=${poly([d,c,b,a])}+@cdots$, where the terms not shown have degree four or higher.`,{a,b,c,d},[
   P("Find $f''(0)$.",2,ans.int(2*c),R`The coefficient of $x^{2}$ is $@dfrac{f''(0)}{2!}=${c}$, so $f''(0)=${2*c}$.`),
   P("Find $f'''(0)$.",2,ans.int(6*d),R`The coefficient of $x^{3}$ is $@dfrac{f'''(0)}{3!}=${d}$, so $f'''(0)=${6*d}$.`)
  ]);
@@ -7888,18 +7888,18 @@ add("aa-hl-mac-recover-derivatives","equation",2,H,"5.19","AHL5.19.derive-from-d
 add("ai-hl-euler-initial-row-audit","equation",3,J,"5.18","AI-AHL5.18.convert-to-system AI-AHL5.18.euler-system AI-AHL5.18.interpret-velocity","Detect a mixed-row update in a coupled Euler step",({rng})=>{
  const x=rng.int(2,7), v=2*rng.int(1,3), a=rng.int(2,5), d=rng.int(1,3), r=rng.pick([2,4]), h=1/r, X=x+h*v, U=v-h*(a*x+d*v);
  const wrong=v-h*(a*X+d*v), df=U-wrong;
- return Q(R`A model has $x''=-${a}x-${d===1?"":d}x'$ with $x(0)=${x}$ and $x'(0)=${v}$. Use explicit Euler with step size $${h}$.`,{x,v,a,d,r},[
-  P("Find the first position estimate.",2,ans.frac(Math.round(X*r),r),R`Add the step size times the initial velocity. This gives $${X}$.`),
-  P("Find the first velocity estimate.",2,ans.frac(Math.round(U*r),r),R`Use the initial position and velocity in the acceleration. The first velocity estimate is $${U}$.`),
-  P(R`A student uses the new position to estimate velocity $${wrong}$. By how much does this underestimate your estimate?`,1,ans.frac(Math.round(df*r*r),r*r),R`Euler uses both rates from the old row. The amount underestimated is $${df}$.`)
+ return Q(R`The position $x$ of a particle satisfies $x''=-${a}x-${d===1?"":d}x'$, with $x(0)=${x}$ and $x'(0)=${v}$. Euler's method with step size $${h}$ is used to estimate the position $x$ and the velocity $x'$.`,{x,v,a,d,r},[
+  P("Find the estimate of the position after one step.",2,ans.frac(Math.round(X*r),r),R`Add the step size times the initial velocity. This gives $${X}$.`),
+  P("Find the estimate of the velocity after one step.",2,ans.frac(Math.round(U*r),r),R`Use the initial position and velocity in the acceleration. The first velocity estimate is $${U}$.`),
+  P(R`A student uses the new position, instead of the initial position, to estimate the velocity after one step and obtains $${wrong}$. Find how much smaller this is than the correct estimate.`,1,ans.frac(Math.round(df*r*r),r*r),R`Euler's method uses only the initial values in the first step. The difference is $${df}$.`)
  ]);
 });
 add("ai-hl-diff-eq-target-time","words",4,J,"5.14","AI-AHL5.14.separate-variables AI-AHL5.14.particular-solution AI-AHL5.14.interpret-model","Recover a decay parameter and predict a later threshold",({rng})=>{
  const s=rng.int(27,55), m=s-rng.int(7,12), n=m-rng.int(4,7), t=rng.int(3,9), k=(1/m-1/s)/t, tt=(1/n-1/s)/k;
- return Q(R`A process reduces a measured concentration $y$ according to $@dfrac{@mathrm{d}y}{@mathrm{d}t}=-ky^{2}$, where $k>0$. At $t=0$, $y=${s}$; at $t=${t}$, $y=${m}$.`,{s,m,n,t},[
+ return Q(R`The concentration $y$ of a substance at time $t$ satisfies $@dfrac{@mathrm{d}y}{@mathrm{d}t}=-ky^{2}$, where $k$ is a positive constant. When $t=0$, $y=${s}$, and when $t=${t}$, $y=${m}$.`,{s,m,n,t},[
   P(R`Find an expression for $@dfrac{1}{y}$ in terms of $k$ and $t$.`,2,ans.expr(R`@dfrac{1}{y}=kt+${frac(1,s)}`,["k","t"]),R`Separate variables and integrate $y^{-2}$. The initial value fixes the constant, giving $@dfrac{1}{y}=kt+${frac(1,s)}$.`),
-  P("Find $k$ to three significant figures.",2,ans.sf(k,3),R`Substitute the measured pair and solve: $k@approx${sf(k,3)}$.`),
-  P(R`Find the time when $y=${n}$, to three significant figures.`,2,ans.sf(tt,3),R`Set the reciprocal concentration to $${frac(1,n)}$ and solve with the unrounded parameter. This gives $t@approx${sf(tt,3)}$.`)
+  P("Find the value of $k$. Give your answer to three significant figures.",2,ans.sf(k,3),R`Substitute $t=${t}$ and $y=${m}$ and solve: $k@approx${sf(k,3)}$.`),
+  P(R`Find the value of $t$ when $y=${n}$. Give your answer to three significant figures.`,2,ans.sf(tt,3),R`Set $@dfrac{1}{y}=${frac(1,n)}$ and solve with the unrounded value of $k$. This gives $t@approx${sf(tt,3)}$.`)
  ]);
 });
 })(typeof window==="undefined"?globalThis:window);
@@ -8086,7 +8086,7 @@ QB_PRACTICE_PARTS.push([211, function () { // topic1.js
         { stem: "Let $n$ be an integer. Consider three consecutive integers.", ask: "Prove that the sum of three consecutive integers is divisible by $3$.",
           model: "$n + (n + 1) + (n + 2) = 3(n + 1)$, a multiple of $3$.",
           work: ["Three consecutive integers can be written as $n$, $n + 1$ and $n + 2$.", "$n + (n + 1) + (n + 2) = 3n + 3$", "$3n + 3 = 3(n + 1)$, and $n + 1$ is an integer, so the sum is divisible by $3$."] },
-        { stem: "Let $n$ be an integer. Consider an odd integer.", ask: "Prove that the square of an odd integer is one more than a multiple of $4$.",
+        { stem: "Let $n$ be an integer.", ask: "Prove that the square of an odd integer is one more than a multiple of $4$.",
           model: "$(2n + 1)^{2} = 4(n^{2} + n) + 1$.",
           work: ["An odd integer can be written as $2n + 1$.", "$(2n + 1)^{2} = 4n^{2} + 4n + 1$", "$4n^{2} + 4n + 1 = 4\\left(n^{2} + n\\right) + 1$, which is one more than a multiple of $4$."] },
         { stem: "Let $n$ be an integer. Consider four consecutive integers.", ask: "Prove that the sum of four consecutive integers is two more than a multiple of $4$.",
@@ -8113,7 +8113,7 @@ QB_PRACTICE_PARTS.push([211, function () { // topic1.js
         { stem: "Let $n$ be an integer. Consider the integers $n - 1$, $n$ and $n + 1$.", ask: "Prove that the sum of the squares of three consecutive integers is two more than a multiple of $3$.",
           model: "$(n - 1)^{2} + n^{2} + (n + 1)^{2} = 3n^{2} + 2$.",
           work: ["$(n - 1)^{2} + n^{2} + (n + 1)^{2} = n^{2} - 2n + 1 + n^{2} + n^{2} + 2n + 1$", "$(n - 1)^{2} + n^{2} + (n + 1)^{2} = 3n^{2} + 2$", "$n^{2}$ is an integer, so $3n^{2}$ is a multiple of $3$ and the sum is two more than a multiple of $3$."] },
-        { stem: "Let $n$ be an integer. Consider an odd integer.", ask: "Prove that one less than the square of any odd integer is divisible by $8$.",
+        { stem: "Let $n$ be an integer.", ask: "Prove that one less than the square of any odd integer is divisible by $8$.",
           model: "$(2n + 1)^{2} - 1 = 4n(n + 1)$, and $n(n + 1)$ is even, so this is a multiple of $8$.",
           work: ["An odd integer can be written as $2n + 1$.", "$(2n + 1)^{2} - 1 = 4n^{2} + 4n = 4n(n + 1)$", "One of the consecutive integers $n$ and $n + 1$ is even, so $n(n + 1)$ is even.", "So $4n(n + 1)$ is a multiple of $8$."] },
         { stem: "Let $n$ be an integer. Consider two consecutive odd integers.", ask: "Prove that one more than the product of two consecutive odd integers is a square number.",
@@ -8430,7 +8430,7 @@ QB_PRACTICE_PARTS.push([211, function () { // topic1.js
       do { b = rng.pick([2, 3, 4, 5, 6, 7, 10]); n = rng.int(2, 5); } while (b === n || Math.pow(b, n) > 2500 || Math.pow(b, n) === Math.pow(n, b));
       const N = Math.pow(b, n), o = (base, arg, res, why) => ({ text: `$\\log_{${base}} ${arg} = ${res}$`, value: [base, arg, res], why });
       return { params: { b, n, N }, stem: `It is given that $${b}^{${n}} = ${N}$.`, parts: [
-        P("Which statement says the same thing?", 2, ans.choice(rng, o(b, N, n), [
+        P("Which of the following statements is equivalent to this?", 2, ans.choice(rng, o(b, N, n), [
           o(n, N, b, "The base of the logarithm is the base of the power, not the index."), o(b, n, N, "The logarithm is the index, so the index stands alone on the right."),
           o(N, b, n, "The base of the logarithm is the number that is raised to a power.")]), [
           `$a^{x} = b$ says the same as $\\log_{a} b = x$.`, `Here the base is $${b}$ and the index is $${n}$, so $\\log_{${b}} ${N} = ${n}$.`])] };
@@ -9471,7 +9471,7 @@ QB_PRACTICE_PARTS.push([214, function () { // topic2.js
       };
       return {
         params:{a,h,k,l,r},
-        stem:`The function $f$ is defined by $f(x)=${formula}$ for $${l}<x<${r}$. Consider the increasing side of its graph, excluding the turning point.`,
+        stem:`The function $f$ is defined by $f(x)=${formula}$ for $${l}<x<${r}$. In this question, do not include the turning point in the interval where $f$ is increasing.`,
         parts:[
           P("On which open interval is $f$ increasing?",2,ans.choice(rng,{text:intervals[key],value:key},Object.keys(intervals).filter(v=>v!==key).map(v=>({
             text:intervals[v],value:v,why:"Locate the vertex and decide which side rises from left to right."
@@ -9479,16 +9479,16 @@ QB_PRACTICE_PARTS.push([214, function () { // topic2.js
             `The vertex is $${point(h,k)}$. The parabola opens ${up?"upwards, so it increases to the right of that":"downwards, so it increases to the left of that"} vertex.`,
             `Within the given domain and excluding the turning point, the increasing interval is ${interval}.`,
           ]),
-          P("Find the lower endpoint of the range on that increasing interval.",1,ans.int(lower),[
+          P("Find the lower endpoint of the range of $f$ on the interval in part (a).",1,ans.int(lower),[
             `The lower end is approached as $x$ tends to $${up?h:l}$ within the increasing interval. Substituting into the quadratic expression gives $${lower}$, but this endpoint is not included.`,
           ]),
-          P("Find the upper endpoint of the range on that increasing interval.",1,ans.int(upper),[
+          P("Find the upper endpoint of the range of $f$ on the interval in part (a).",1,ans.int(upper),[
             `The upper end is approached as $x$ tends to $${up?r:h}$ within the increasing interval. Substituting gives $${upper}$, which is not included either.`,
             `The range on this interval is $${lower}<f(x)<${upper}$.`,
           ]),
-          P("For which values of $c$ is there at least one $x$ on that increasing interval with $f(x)<c$?",2,
+          P("For which values of $c$ is there at least one value of $x$ in the interval in part (a) for which $f(x)<c$?",2,
             ans.choice(rng,{text:conditions.strict,value:"strict"},Object.keys(conditions).filter(v=>v!=="strict").map(v=>({
-              text:conditions[v],value:v,why:"This asks whether at least one output lies below the threshold, not whether the threshold itself lies in the range."
+              text:conditions[v],value:v,why:"This asks whether at least one value of $f(x)$ is less than $c$, not whether $c$ is in the range."
             })),4),[
               `If $c\\le ${lower}$, every output on the increasing part is greater than or equal to $c$, so none works.`,
               `If $c>${lower}$, an input close enough to the lower end of that interval has $f(x)<c$. The lower endpoint does not have to be attained.`,
@@ -11708,10 +11708,10 @@ QB_PRACTICE_PARTS.push([216, function () { // topic4.js
     skills: ["SL4.5.expected-occurrences", "SL4.5.complement"], title: "Expected numbers from a probability", source: "expected-number-probability",
     build({ rng }) {
       const n = rng.pick([80, 120, 150, 200, 240, 300, 360]), p = rng.pick([0.15, 0.2, 0.35, 0.45, 0.6, 0.05, 0.3]), e = Number((n * p).toFixed(4));
-      const what = rng.pick([["student at a school", "walks to school", "students"], ["seed in a packet", "fails to grow", "seeds"], ["customer of a cafe", "orders tea", "customers"], ["bolt made by a machine", "is too long", "bolts"]]);
+      const what = rng.pick([["student at a school", "walks to school", "students", "walk to school", "do not walk to school"], ["seed in a packet", "fails to grow", "seeds", "fail to grow", "grow"], ["customer of a cafe", "orders tea", "customers", "order tea", "do not order tea"], ["bolt made by a machine", "is too long", "bolts", "are too long", "are not too long"]]);
       return { params: { n, p }, stem: `The probability that a randomly chosen ${what[0]} ${what[1]} is $${num(p)}$. There are $${n}$ ${what[2]}.`, parts: [
-        P(`Find the expected number of ${what[2]} for which this happens.`, 2, ans.dec(e), [`Expected number $= np = ${n} \\times ${num(p)}$`, `Expected number $= ${num(e)}$`]),
-        P(`Find the expected number of ${what[2]} for which this does not happen.`, 2, ans.dec(n - e), [`The probability of the complement is $1 - ${num(p)} = ${num(1 - p)}$.`, `Expected number $= ${n} \\times ${num(1 - p)} = ${num(n - e)}$`])] };
+        P(`Find the expected number of ${what[2]} ${/^(stu|cus)/.test(what[2]) ? "who" : "that"} ${what[3]}.`, 2, ans.dec(e), [`Expected number $= np = ${n} \\times ${num(p)}$`, `Expected number $= ${num(e)}$`]),
+        P(`Find the expected number of ${what[2]} ${/^(stu|cus)/.test(what[2]) ? "who" : "that"} ${what[4]}.`, 2, ans.dec(n - e), [`The probability of the complement is $1 - ${num(p)} = ${num(1 - p)}$.`, `Expected number $= ${n} \\times ${num(1 - p)} = ${num(n - e)}$`])] };
     } });
   reg({
     type:"t4-expected-occurrences",unknown:"interpret-a-decimal-expectation",representation:"words",
@@ -11889,15 +11889,15 @@ QB_PRACTICE_PARTS.push([216, function () { // topic4.js
   }
   reg({...BIN,representation:"words",unknown:"least-trials-for-at-least-two-successes",levels:[4],
     notFor:["ai-sl","ai-hl"],skills:["SL4.8.cumulative-probability","SL4.8.find-n-or-p"],
-    title:"Find the least number of trials that makes two successes likely enough",
+    title:"Find the least number of trials for at least two successes",
     build({rng}) {
       const {p,limit,n}=rng.pick(twoThresholds), below=atLeastTwo(n-1,p), above=atLeastTwo(n,p);
       const pText=num(p), target=num(limit), six=v=>fmt.dp(v,6);
       return {
         params:{p,limit},
-        stem:`A device runs independent trials, each succeeding with probability $${pText}$. The count of successes in $n$ trials is $X$. The device is considered reliable only when the probability of at least two successes is strictly greater than $${target}$.`,
+        stem:`Each trial of a device is successful with probability $${pText}$, independently of the other trials. Let $X$ be the number of successes in $n$ trials. The value of $n$ is chosen so that the probability of at least two successes is greater than $${target}$.`,
         parts:[
-          P("Which expression gives the probability that needs to be compared with the limit?",1,ans.choice(rng,{
+          P("Which expression gives the probability of at least two successes?",1,ans.choice(rng,{
             text:"$1-\\mathrm{P}(X=0)-\\mathrm{P}(X=1)$",value:"zero-and-one",
           },[
             {text:"$1-\\mathrm{P}(X=0)$",value:"zero",why:"This leaves exactly one success in the event. At least two excludes one as well as zero."},
@@ -11908,23 +11908,23 @@ QB_PRACTICE_PARTS.push([216, function () { // topic4.js
           ]),
           P("Find the least possible number of trials.",2,ans.int(n),[
             `For a binomial count use $\\mathrm{P}(X\\ge2)=1-(1-p)^n-np(1-p)^{n-1}$. On a GDC, try increasing $n$ in $1-\\mathrm{P}(X\\le1)$ until the result is greater than $${target}$.`,
-            `The smallest passing count is $n=${n}$. Compare before rounding: a displayed value equal to the limit is not evidence that the limit has been exceeded.`,
+            `The smallest possible value is $n=${n}$. Compare the unrounded probability with $${target}$, because a rounded value can look equal to $${target}$.`,
           ]),
-          P("Give the probability of at least two successes with one fewer trial than your answer, to six decimal places.",1,ans.dp(below,6),[
+          P("Find the probability of at least two successes when there is one fewer trial than your answer to part (b), correct to six decimal places.",1,ans.dp(below,6),[
             `At $n=${n-1}$, the probability is $${six(below)}$ to six decimal places, below $${target}$.`,
           ]),
-          P("Give the probability of at least two successes at your chosen count, to six decimal places.",1,ans.dp(above,6),[
+          P("Find the probability of at least two successes for your answer to part (b), correct to six decimal places.",1,ans.dp(above,6),[
             `At $n=${n}$, the probability is $${six(above)}$ to six decimal places, above $${target}$.`,
           ]),
-          P("Why do these two consecutive trial counts establish that your answer is the least?",2,ans.choice(rng,{
-            text:"Adding a trial cannot undo successes already counted, so all earlier counts also fail when the preceding count fails.",value:"monotone",
+          P("Why do the answers to parts (c) and (d) show that your answer to part (b) is the least possible number?",2,ans.choice(rng,{
+            text:"Adding a trial cannot reduce the number of successes. So if one fewer trial is not enough, any smaller number is not enough.",value:"monotone",
           },[
-            {text:"One fewer trial fails, but a smaller count might still pass because the probability can rise and fall.",value:"non-monotone",why:"Compare the same sequence of trials before and after adding one. A success that has already occurred cannot be undone."},
-            {text:"A count passes whenever its displayed probability rounds to the limit.",value:"rounded",why:"The true probability has to exceed the limit strictly."},
+            {text:"One fewer trial is not enough, but a smaller number might be enough because the probability can rise and fall.",value:"non-monotone",why:"Compare the same sequence of trials before and after adding one. A success that has already occurred cannot be undone."},
+            {text:"A number of trials is enough whenever the probability rounds to the required value.",value:"rounded",why:"The unrounded probability must be greater than the required value."},
             {text:"The probability must jump by the same amount every time one trial is added.",value:"constant",why:"Adding a trial increases the chance here, but the increments do not have to be equal."},
           ],4),[
-            "Appending one trial leaves the number of successes unchanged or increases it. Thus the chance of at least two cannot decrease as the trial count grows.",
-            `Since $${n-1}$ fails and $${n}$ passes, no smaller trial count can pass.`,
+            "Adding one trial leaves the number of successes the same or increases it. So the probability of at least two successes cannot decrease as $n$ increases.",
+            `Since $${n-1}$ trials are not enough and $${n}$ trials are enough, no smaller number of trials is enough.`,
           ]),
         ],
       };
@@ -13818,24 +13818,24 @@ QB_PRACTICE_PARTS.push([217, function () { // topic5.js
         params: { a, u, b, gap },
         stem: `Two robots $\\mathrm A$ and $\\mathrm B$ travel along the same straight track in the same direction. At $t=0$, robot $\\mathrm A$ is $${gap}$ metres behind robot $\\mathrm B$. For $t\\ge0$, their velocities in metres per second are $${ma}(t)=${lin(a,u,"t")}$ and $${mb}(t)=${b}$, where $t$ is in seconds.`,
         parts: [
-          P("At what time, in seconds, do their velocities first become equal?", 1, ans.int(k), [
+          P("Find the time, in seconds, at which their velocities are equal.", 1, ans.int(k), [
             `Set $${ma}(t)=${mb}(t)$. Then $${lin(a,u,"t")}=${b}$, so $t=${k}$.`,
           ]),
           P("Find the greatest distance between the robots before their first meeting, in metres.", 3, ans.frac(widest.n, widest.d), [
-            `Let $s=x_{\\mathrm A}-x_{\\mathrm B}$ be the signed position difference. The relative velocity is $s'(t)=${ma}(t)-${mb}(t)=${relative}$.`,
+            `Let $s=x_{\\mathrm A}-x_{\\mathrm B}$ be the difference between their positions. The relative velocity is $s'(t)=${ma}(t)-${mb}(t)=${relative}$.`,
             `Integrate and use $s(0)=-${gap}$: $s(t)=${separation}$.`,
             `Before the first meeting, $s$ is negative. It decreases for $t<${k}$ and then increases, making the distance $-s(t)$ greatest at $t=${k}$. Its value is $${rat.tex(widest)}$ metres.`,
           ]),
           P("Find the first time, in seconds, when the robots meet.", 2, ans.int(meet), [
-            `Now set the signed position difference equal to zero: $${separation}=${factored}=0$.`,
+            `Now set the difference between their positions equal to zero: $${separation}=${factored}=0$.`,
             `The roots are $${-2 * r}$ and $${meet}$. Only the positive time is in the given domain.`,
           ]),
           P("Which statement is true at the instant when the robots' velocities are equal?", 1, ans.choice(rng, {
-            text: "The signed position difference is momentarily stationary, but the robots are still apart.", value: "gap-stationary",
+            text: "The distance between the robots is momentarily not changing, and they are at different positions.", value: "gap-stationary",
           }, [
-            { text: "They must be at the same position.", value: "meet", why: "Equal velocities make the derivative of the signed position difference zero. Their positions need not be equal." },
+            { text: "They must be at the same position.", value: "meet", why: "Equal velocities make the derivative of $x_{\\mathrm A}-x_{\\mathrm B}$ zero. Their positions need not be equal." },
             { text: "They are both momentarily at rest.", value: "rest", why: "Their shared velocity is not zero." },
-            { text: "The signed position difference is changing as fast as possible.", value: "fast", why: "The difference of their velocities, which is the rate of change of the gap here, is zero." },
+            { text: "The distance between the robots is changing as fast as possible.", value: "fast", why: "The difference of their velocities, which gives the rate of change of the distance between them, is zero." },
           ], 4), [
             `Relative velocity is zero at $t=${k}$, but their separation is $${rat.tex(widest)}$ metres then.`,
             `Their positions become equal at $t=${meet}$, not when their velocities match.`,
@@ -13880,10 +13880,10 @@ QB_PRACTICE_PARTS.push([217, function () { // topic5.js
               "Speed is the distance of the velocity from zero, so look for sections of the graph moving farther from the time axis.",
               `That happens on ${opts[correct]}. A graph below the axis can show increasing speed if the velocity becomes more negative.`,
             ]),
-          P("Find the total distance travelled during just those intervals of increasing speed, in metres.", 3, ans.frac(dist,2), [
-            ...absAreas, `Add the selected areas as positive quantities. The distance is $${frac(dist,2)}$ metres.`,
+          P("Find the total distance, in metres, travelled while the speed is increasing.", 3, ans.frac(dist,2), [
+            ...absAreas, `Add these areas. The distance is $${frac(dist,2)}$ metres.`,
           ]),
-          P("Find the signed displacement over those same intervals combined, in metres.", 2, ans.frac(delta,2), [
+          P("Find the total displacement, in metres, while the speed is increasing.", 2, ans.frac(delta,2), [
             ...signs, `Add the signed areas. The displacement is $${frac(delta,2)}$ metres.`,
           ]),
         ],
@@ -16948,26 +16948,26 @@ add("minimum-acceleration-from-jerk","acceleration-time-and-value","words",4,HA,
  const acceleration=t=>42*a*t**5+30*b*t**4-6*c*t;
  const t=bisect(jerk,0,2),acc=acceleration(t);
  return q(R`A cart moves along a straight rail. Its position relative to a marker is $s(t)=${a}t^7+${b}t^6-${c}t^3$ metres, for $0@le t@le2$ seconds.`, {a,b,c},
-  p("Find an expression for the rate of change of the cart’s acceleration.",2,A.expr(R`${210*a}t^4+${120*b}t^3-${6*c}`,["t"]),
+  p("Find an expression, in terms of $t$, for the rate of change of the cart’s acceleration.",2,A.expr(R`${210*a}t^4+${120*b}t^3-${6*c}`,["t"]),
    R`Acceleration is $s''(t)=${42*a}t^5+${30*b}t^4-${6*c}t$. Differentiate once more to obtain $s'''(t)$.`),
-  p("Use technology to find the time at which the cart’s acceleration is least. Give three significant figures.",2,dec(t),
+  p("Find the time, in seconds, at which the cart’s acceleration is least. Give your answer to three significant figures.",2,dec(t),
    R`The acceleration decreases when $s'''(t)<0$ and increases when $s'''(t)>0$. The third derivative increases from a negative value and has one zero on $[0,2]$, at $t@approx${s(t)}$ seconds.`),
   p("Find this minimum acceleration in metres per second squared, to three significant figures.",1,dec(acc),
    R`Substitute the unrounded time into $s''(t)$, not $s'''(t)$. This gives $s''(t)@approx${s(acc)}$.`));
 });
 
-add("limit-referenced-calibration","positive-threshold","words",4,HA,"5.13","AHL5.13.indeterminate-form-condition AHL5.13.lhopital","Prove a baseline limit and find a numerical tolerance crossing",({rng:r})=>{
+add("limit-referenced-calibration","positive-threshold","words",4,HA,"5.13","AHL5.13.indeterminate-form-condition AHL5.13.lhopital","Find a limit and solve an equation numerically",({rng:r})=>{
  const k=r.pick([2,3,4,6,7,8,9,10,11,12])/5,P=r.int(4,19),target=1+P/100,t=bisect(x=>Math.expm1(k*x)/(k*x)-target,0,1);
- return q(R`For a positive pulse duration $t$ in seconds, a sensor's response ratio is $R(t)=@dfrac{@mathrm{e}^{${n(k)}t}-1}{${n(k)}t}$. The limiting response as $t@to0^+$ is used as the baseline.`, {k,P},
+ return q(R`A pulse of duration $t$ seconds is sent to a sensor. The response ratio of the sensor is $R(t)=@dfrac{@mathrm{e}^{${n(k)}t}-1}{${n(k)}t}$, where $t>0$. The baseline is the limit of $R(t)$ as $t@to0^+$.`, {k,P},
   p("Use l’Hôpital’s rule to find the exact baseline.",2,A.int(1),R`Both numerator and denominator tend to zero. The ratio of their derivatives is $@mathrm{e}^{${n(k)}t}$, which tends to $1$ as $t@to0^+$.`),
-  p(R`For $0<t@le1$, the response ratio increases strictly. Use technology to find the duration at which it is $${P}@%$ above baseline. Give your answer in seconds to three significant figures.`,3,dec(t),
-   R`Solve $R(t)=${n(target)}$ on the positive domain; $t=0$ is not part of this equation. The crossing is $t@approx ${s(t)}$ seconds.`));
+  p(R`For $0<t@le1$, $R(t)$ is increasing. Find the duration, in seconds, for which $R(t)$ is $${P}@%$ greater than the baseline. Give your answer to three significant figures.`,3,dec(t),
+   R`Solve $R(t)=${n(target)}$ for $t>0$. The solution is $t@approx ${s(t)}$ seconds.`));
 });
 
-add("equal-slopes-cubic","inflection-and-coefficients","equation",3,HI,"5.10","AI-AHL5.10.find-second-derivative AI-AHL5.10.points-of-inflexion","Locate a cubic inflection from two equal tangent slopes",({rng:r})=>{
+add("equal-slopes-cubic","inflection-and-coefficients","equation",3,HI,"5.10","AI-AHL5.10.find-second-derivative AI-AHL5.10.points-of-inflexion","Find a point of inflexion from two equal gradients",({rng:r})=>{
  const m=r.int(2,6),d=r.int(1,5),u=d+r.int(1,6),S=r.int(8,95)*r.sign(),l=u-d,h=u+d,j=-3*m*u,c=S+3*m*l*h;
- return q(R`A cubic has the form $f(x)=${m}x^3+qx^2+cx$. Its tangents at $x=${l}$ and $x=${h}$ have the same gradient, $${S}$.`, {m,l,h,S},
-  p("Find the $x$-coordinate of the point of inflection.",2,A.int(u),R`The graph of $f'$ is a quadratic; its axis lies halfway between the two equal values, at $x=${u}$. The derivative $f''$ changes sign there.`),
+ return q(R`Let $f(x)=${m}x^3+qx^2+cx$, where $q$ and $c$ are constants. The tangents to the graph of $f$ at $x=${l}$ and $x=${h}$ have the same gradient, $${S}$.`, {m,l,h,S},
+  p("Find the $x$-coordinate of the point of inflexion.",2,A.int(u),R`The graph of $f'$ is a quadratic; its axis lies halfway between the two equal values, at $x=${u}$. The derivative $f''$ changes sign there.`),
   p("Find $q$.",2,A.int(j),R`Use $f''(x)=${6*m}x+2q$ and $f''(${u})=0$. This gives $q=${j}$.`),
   p("Find $c$.",1,A.int(c),R`Substitute $x=${l}$ into $f'(x)=${3*m}x^2+2qx+c$ and set it equal to $${S}$. This gives $c=${c}$.`));
 });
@@ -16975,35 +16975,35 @@ add("equal-slopes-cubic","inflection-and-coefficients","equation",3,HI,"5.10","A
 add("substitution-reversed-middle","signed-composite-integral","equation",3,HI,"5.11","AI-AHL5.11.inspection-substitution AI-AHL5.11.exact-definite-integral","Follow a substitution whose inner function reverses direction",({rng:r})=>{
  const a=r.int(4,9),c=r.int(2,9),g=r.int(2,5),h=r.int(1,g-1),d=r.int(2,7),l=a-g,u=a+h,U=g*g+c,V=h*h+c,N=d*(V**3-U**3);
  return q(R`Let $I=@displaystyle@int_{${l}}^{${u}} ${d}(x-${a})@bigl((x-${a})^2+${c}@bigr)^2@,@mathrm{d}x$. Use $u=(x-${a})^2+${c}$.`, {a,c,g,h,d},
-  p("State the $u$-bounds in order, starting with the lower $x$-bound.",2,A.pick({text:R`$${U}$ then $${V}$`,value:"kept"},[{text:R`$${V}$ then $${U}$`,value:"sorted",why:"Keep the order of the $x$-bounds, even when the first $u$-value is greater."},{text:R`$${l}$ then $${u}$`,value:"x-bounds",why:"Those are the $x$-bounds."},{text:R`$${l-a}$ then $${u-a}$`,value:"not-squared",why:"Square the bracket and add the constant to find $u$."}]),R`At $x=${l}$, $u=${U}$; at $x=${u}$, $u=${V}$. Keep this order even though $${U}>${V}$.`),
+  p("Which are the limits of the integral in terms of $u$, with the lower limit first?",2,A.pick({text:R`$${U}$ then $${V}$`,value:"kept"},[{text:R`$${V}$ then $${U}$`,value:"sorted",why:"Keep the order of the $x$-limits, even when the first $u$-value is greater."},{text:R`$${l}$ then $${u}$`,value:"x-bounds",why:"These are the $x$-limits."},{text:R`$${l-a}$ then $${u-a}$`,value:"not-squared",why:"Square the bracket and add the constant to find $u$."}]),R`At $x=${l}$, $u=${U}$; at $x=${u}$, $u=${V}$. Keep this order even though $${U}>${V}$.`),
   p("Find $I$ exactly.",2,exact(N,6),R`Since $@mathrm{d}u=2(x-${a})@,@mathrm{d}x$, evaluate $@dfrac{${d}}{6}[u^3]_{${U}}^{${V}}=${tidy(frac(N,6))}$.`),
-  p(R`Why does $u$ turning at $x=${a}$ not invalidate this substitution?`,1,A.pick({text:"The integrand has the form $h(u)$ multiplied by the derivative of $u$ throughout the interval.",value:"chain"},[{text:"The substitution $u$ is increasing throughout the interval.",value:"increasing",why:"It decreases first and then increases."},{text:"The turning point is outside the interval.",value:"outside",why:"Compare the turning point with the $x$-bounds."},{text:"The integrand is never zero.",value:"never-zero",why:"The factor from the derivative of $u$ is zero at the turning point."}]),
-   R`Split at $x=${a}$ if needed. The $u$-path goes from $${U}$ down to $${c}$ and then up to $${V}$. The overlap is traversed in opposite directions, cancelling the signed contributions.`));
+  p(R`Why can this substitution be used even though $u$ has a turning point at $x=${a}$?`,1,A.pick({text:"The integrand has the form $h(u)$ multiplied by the derivative of $u$ throughout the interval.",value:"chain"},[{text:"The substitution $u$ is increasing throughout the interval.",value:"increasing",why:"It decreases first and then increases."},{text:"The turning point is outside the interval.",value:"outside",why:"Compare the turning point with the $x$-limits."},{text:"The integrand is never zero.",value:"never-zero",why:"The factor from the derivative of $u$ is zero at the turning point."}]),
+   R`Split at $x=${a}$ if needed. The $u$-path goes from $${U}$ down to $${c}$ and then up to $${V}$. The parts of the integral over the same values of $u$ in opposite directions cancel.`));
 });
 
 add("axis-crossing-disk-switch","outer-radius-switch","equation",4,HI,"5.12","AI-AHL5.12.volume-y-axis AI-AHL5.12.composite-volume","Choose a disk radius when the region crosses the axis",({rng:r})=>{
  const k=r.int(2,9),c=r.int(22,65)/10,Y=2*k,t=k*Math.log(c),V=Math.PI*(c*c*t+k*(Math.exp(4)-c*c)/2);
- return q(R`For $0@le y@le ${Y}$, a region lies between $x=-${n(c)}$ and $x=@mathrm{e}^{@frac{y}{${k}}}$. It is rotated about the $y$-axis. Coordinates are in centimetres.`, {k,c},
-  p("Why is each horizontal cross-section a disk, not a washer with a hole?",1,A.pick({text:"The axis of rotation passes through the region.",value:"axis"},[{text:"The two boundary curves meet.",value:"meet",why:"One boundary is always left of the axis and the other is always right of it."},{text:"The two boundaries are the same distance from the axis.",value:"same",why:"One of the distances changes with $y$."},{text:"The region touches the axis at one point only.",value:"touches",why:"The region extends to both sides of the axis."}]),"The endpoints lie on opposite sides of the axis, so the segment includes every distance from zero out to the farther endpoint."),
-  p("Find the height at which the outer radius changes formula. Give three significant figures.",2,dec(t),R`The endpoints are equally far from the axis when $@mathrm{e}^{@frac{y}{${k}}}=${n(c)}$. Thus $y=${k}@ln(${n(c)})@approx${s(t)}$.`),
-  p("Calculate the volume in cubic centimetres to three significant figures.",3,dec(V),R`Write $t=${k}@ln(${n(c)})$. The volume is $@pi@left(@int_{0}^{t} ${n(c)}^2@,@mathrm{d}y+@int_{t}^{${Y}} @mathrm{e}^{@frac{2y}{${k}}}@,@mathrm{d}y@right)@approx${s(V)}$.`));
+ return q(R`For $0@le y@le ${Y}$, a region is bounded by $x=-${n(c)}$ and $x=@mathrm{e}^{@frac{y}{${k}}}$. It is rotated about the $y$-axis. Coordinates are in centimetres.`, {k,c},
+  p("Why is each horizontal cross-section of the solid a full disk, with no hole in the centre?",1,A.pick({text:"The axis of rotation passes through the region.",value:"axis"},[{text:"The two boundary curves meet.",value:"meet",why:"One boundary is always left of the axis and the other is always right of it."},{text:"The two boundaries are the same distance from the axis.",value:"same",why:"One of the distances changes with $y$."},{text:"The region touches the axis at one point only.",value:"touches",why:"The region extends to both sides of the axis."}]),"The endpoints lie on opposite sides of the axis, so the segment includes every distance from zero out to the farther endpoint."),
+  p("For small values of $y$, the radius of the disk is given by one expression. For larger values of $y$, it is given by a different expression. Find the value of $y$ at which the expression changes. Give your answer to three significant figures.",2,dec(t),R`The endpoints are equally far from the axis when $@mathrm{e}^{@frac{y}{${k}}}=${n(c)}$. Thus $y=${k}@ln(${n(c)})@approx${s(t)}$.`),
+  p("Calculate the volume of the solid, in cubic centimetres. Give your answer to three significant figures.",3,dec(V),R`Write $t=${k}@ln(${n(c)})$. The volume is $@pi@left(@int_{0}^{t} ${n(c)}^2@,@mathrm{d}y+@int_{t}^{${Y}} @mathrm{e}^{@frac{2y}{${k}}}@,@mathrm{d}y@right)@approx${s(V)}$.`));
 });
 
 add("parallel-slope-field-calibration","recover-flat-location","table",3,HI,"5.15","AI-AHL5.15.gradient-at-point AI-AHL5.15.zero-gradient-curve","Recover the zero-gradient line from parallel marked segments",({rng:r})=>{
  const a=r.int(2,7),b=r.int(2,6),d=r.int(1,3),x=r.int(3,8),y=r.int(2,7),j=r.int(2,6),w=x+1,X=x+b*d,Y=y+a*d,c=j-a*x+b*y,z=a*w+c;
- const obj=q(R`A slope field is generated by $@dfrac{@mathrm{d}y}{@mathrm{d}x}=${a}x-by+c$, with $b>0$. Two segments in the field are parallel and have the gradient shown.`, {a,x,y,X,Y,j,w},
+ const obj=q(R`A slope field is generated by $@dfrac{@mathrm{d}y}{@mathrm{d}x}=${a}x-by+c$, with $b>0$. The segments at the points P and Q are parallel. The table gives their gradient.`, {a,x,y,X,Y,j,w},
   p("Find $b$.",2,A.int(b),R`The gradients are equal, so $${a}(${X}-${x})=b(${Y}-${y})$. This gives $b=${b}$.`),
   p("Find $c$.",1,A.int(c),R`At $(${x},${y})$ the gradient is $${j}$. Substituting gives $c=${c}$.`),
-  p(R`At $x=${w}$, find the exact $y$-coordinate of the horizontal segment.`,2,exact(z,b),R`Set the gradient equal to zero: $${a}(${w})-${b}y+(${c})=0$, so $y=${frac(z,b)}$.`));
+  p(R`Find the exact $y$-coordinate of the point with $x=${w}$ at which the segment is horizontal.`,2,exact(z,b),R`Set the gradient equal to zero: $${a}(${w})-${b}y+(${c})=0$, so $y=${frac(z,b)}$.`));
  return {...obj,table:{head:["Point",tex("x"),tex("y"),"Gradient"],rows:[["P",tex(x),tex(y),tex(j)],["Q",tex(X),tex(Y),tex(j)]]}};
 });
 
 add("reverse-second-order-euler","initial-velocity","words",3,HI,"5.18","AI-AHL5.18.convert-to-system AI-AHL5.18.euler-system","Recover initial velocity from a two-step Euler position",({rng:r})=>{
  const d=r.int(3,8),k=r.int(2,d-1),x=r.int(3,12),v=r.int(3,9),a=r.int(2,8),M=d*d*x+(2*d-k)*v+a;
- return q(R`The position $x$ of a slider satisfies $x''=${a}-${k}x'$ and $x(0)=${x}$. Using two explicit Euler steps of size $${frac(1,d)}$ gives an estimated position of $${frac(M,d*d)}$ after the second step. In each step, use the position and velocity at its start for both updates.`, {d,k,x,a,M},
+ return q(R`The position $x$ of a slider satisfies $x''=${a}-${k}x'$ and $x(0)=${x}$. Euler’s method with step size $${frac(1,d)}$ is used for $x$ and $x'$. The estimated position after two steps is $${frac(M,d*d)}$.`, {d,k,x,a,M},
   p("Let $v=x'$. Write an expression for $v'$ in terms of $v$.",1,A.expr(R`v'=${a}-${k}v`,["v"]),R`Set $v=x'$. Then $v'=x''=${a}-${k}v$.`),
-  p("Find the initial velocity exactly.",3,A.int(v),R`With starting velocity $v_0$, $x_1=${x}+@dfrac{v_0}{${d}}$ and $v_1=v_0+@dfrac{${a}-${k}v_0}{${d}}$. Then $x_2=x_1+@dfrac{v_1}{${d}}$. Equating this to $${frac(M,d*d)}$ gives $v_0=${v}$.`),
-  p("Find the Euler estimate of velocity after the first step, exactly.",1,exact(d*v+a-k*v,d),R`Use $v_1=${v}+@dfrac{${a}-${k}(${v})}{${d}}=${frac(d*v+a-k*v,d)}$.`));
+  p("Find the exact initial velocity.",3,A.int(v),R`With starting velocity $v_0$, $x_1=${x}+@dfrac{v_0}{${d}}$ and $v_1=v_0+@dfrac{${a}-${k}v_0}{${d}}$. Then $x_2=x_1+@dfrac{v_1}{${d}}$. Equating this to $${frac(M,d*d)}$ gives $v_0=${v}$.`),
+  p("Find the exact value of the Euler estimate of the velocity after the first step.",1,exact(d*v+a-k*v,d),R`Use $v_1=${v}+@dfrac{${a}-${k}(${v})}{${d}}=${frac(d*v+a-k*v,d)}$.`));
 });
 
 add("phase-portrait-angular-direction","axis-crossing-and-radius","equation",3,HI,"5.17","AI-AHL5.17.gradient-direction AI-AHL5.17.match-portrait","Separate rotation from shrinking in a phase portrait",({rng:r})=>{
@@ -17014,14 +17014,14 @@ add("phase-portrait-angular-direction","axis-crossing-and-radius","equation",3,H
    R`On the positive $x$-axis the velocity points ${sg===1?"upwards":"downwards"}, so the angle ${sg===1?"increases":"decreases"}.`),
   p(R`The squared distance to the origin is $D=x^2+y^2$. Find the exact value of $@dfrac{D'}{D}$ at any point other than the origin.`,2,A.int(-2*a),
    R`Expand $D'=2xx'+2yy'$. The cross terms cancel and $D'=-${2*a}(x^2+y^2)=-${2*a}D$.`),
-  p("What happens to the distance from the origin?",1,A.pick({text:"It decreases",value:"towards"},[{text:"It increases",value:"away",why:"The derivative of the squared distance is negative."},{text:"It stays constant",value:"constant",why:"The derivative of the squared distance is not zero."}]),"The squared distance is positive and its derivative is negative, so the distance decreases."));
+  p("What happens to the distance from the origin as $t$ increases?",1,A.pick({text:"It decreases",value:"towards"},[{text:"It increases",value:"away",why:"The derivative of the squared distance is negative."},{text:"It stays constant",value:"constant",why:"The derivative of the squared distance is not zero."}]),"The squared distance is positive and its derivative is negative, so the distance decreases."));
 });
 
 add("perpendicular-motion-closest","closest-time","words",3,HI,"5.9","AI-AHL5.9.related-rates AI-AHL5.9.chain-rule","Use a distance derivative to find when approaching turns to receding",({rng:r})=>{
  const u=r.int(2,8),v=r.int(2,8),x=r.int(1,6),y=Math.floor(u*x/v)+r.int(2,12),den=u*u+v*v,tn=v*y-u*x;
- const task=q(R`Two robots move along straight tracks that meet at a right angle at C. At $t=0$, P is $${x}$ ${x===1?"metre":"metres"} east of C and moves east at $${u}$ metres per second. Q is $${y}$ ${y===1?"metre":"metres"} north of C and moves south at $${v}$ metres per second. Here $t$ is the time in seconds. Stop counting when Q reaches C.`, {u,v,x,y},
+ const task=q(R`Two robots move along straight tracks that meet at a right angle at C. At $t=0$, P is $${x}$ ${x===1?"metre":"metres"} east of C and moves east at $${u}$ metres per second. Q is $${y}$ ${y===1?"metre":"metres"} north of C and moves south at $${v}$ metres per second. The time $t$ is in seconds, and the motion ends when Q reaches C.`, {u,v,x,y},
   p("Let $D$ be the straight-line distance between the robots. Write an expression for $D^2$ in terms of $t$.",2,A.expr(R`(${x}+${u}t)^2+(${y}-${v}t)^2`,["t"]),"Apply Pythagoras to their distances from the crossing."),
-  p("Find the exact time when they are closest together.",2,exact(tn,den),R`Minimising $D$ is equivalent to minimising $D^2$. Its derivative is zero when $${u}(${x}+${u}t)=${v}(${y}-${v}t)$, so $t=${frac(tn,den)}$.`),
+  p("Find the exact time, in seconds, at which the robots are closest together.",2,exact(tn,den),R`Minimising $D$ is equivalent to minimising $D^2$. Its derivative is zero when $${u}(${x}+${u}t)=${v}(${y}-${v}t)$, so $t=${frac(tn,den)}$.`),
   p("Why is the distance smallest, not greatest, at this time?",1,A.pick({text:"The coefficient of $t^2$ in $D^2$ is positive.",value:"positive"},[{text:"The derivative of $D^2$ is zero at this time.",value:"zero",why:"That is also true at a greatest value."},{text:"Both robots are moving at constant speed.",value:"speed",why:"Constant speed alone does not decide between smallest and greatest."},{text:"One robot has reached the crossing.",value:"crossing",why:"The closest time need not be when a robot is at the crossing."}]),
    R`$D^2$ is a quadratic with positive coefficient $${den}$ on $t^2$. Also $D$ increases whenever $D^2$ increases, since distance is non-negative.`));
  const C=[0,0],P=[3,0],Q=[0,3];
@@ -17041,29 +17041,29 @@ add("perpendicular-motion-closest","closest-time","words",3,HI,"5.9","AI-AHL5.9.
 add("gradient-from-uneven-times","compare-secant-estimates","table",2,SA,"5.1","SL5.1.gradient-from-graph","Choose and compare secants using unequal sampling intervals",({rng:r})=>{
  const t=r.int(6,14),k=r.int(2,7),b=r.int(2,8),c=r.int(60,100),d=r.int(2,4),e=r.int(1,d-1),z=e+r.int(1,3);
  const h=x=>c+b*x+k*x*x,U=b+k*(e-d),V=b+k*z;
- const obj=q(R`The table gives the height $h$, in metres, of a lift platform at four times, in seconds. Two students estimate its instantaneous vertical velocity at $t=${t}$.`, {t,k,b,c,d,e,z},
-  p(R`Student A uses the earliest recorded time and the first recorded time after $t=${t}$. Find this secant slope in metres per second.`,1,A.int(U),R`The height changes by $${h(e)-h(-d)}$ metres over $${d+e}$ seconds, so the slope is $${U}$.`),
-  p(R`Student B uses $t=${t}$ and the last recorded time. Find this secant slope in metres per second.`,1,A.int(V),R`The height changes by $${h(z)-h(0)}$ metres over $${z}$ seconds, so the slope is $${V}$.`),
-  p("Do these measurements give the exact instantaneous velocity at the target time?",1,A.pick({text:"No, they give average velocities over intervals.",value:"average"},[{text:"Yes, the shorter interval gives the exact value.",value:"shorter",why:"A shorter interval gives a better estimate, not an exact value."},{text:"Yes, the mean of the two estimates is exact.",value:"mean",why:"The mean of two estimates is still an estimate."},{text:"No, velocity cannot be found from heights.",value:"heights",why:"Vertical velocity is the rate of change of height."}]),
-   "The recorded measurements determine the two secant slopes only. Instantaneous velocity is the tangent slope, or the limit of secant slopes as the time interval tends to zero."));
+ const obj=q(R`The table gives the height $h$, in metres, of a lift platform at four times, in seconds. Two students estimate the instantaneous vertical velocity of the platform at $${t}$ seconds.`, {t,k,b,c,d,e,z},
+  p(R`Student A uses the heights at $${t-d}$ seconds and $${t+e}$ seconds. Find this estimate, in metres per second.`,1,A.int(U),R`The height changes by $${h(e)-h(-d)}$ metres over $${d+e}$ seconds, so the slope is $${U}$.`),
+  p(R`Student B uses the heights at $${t}$ seconds and $${t+z}$ seconds. Find this estimate, in metres per second.`,1,A.int(V),R`The height changes by $${h(z)-h(0)}$ metres over $${z}$ seconds, so the slope is $${V}$.`),
+  p("Do these estimates give the exact instantaneous velocity?",1,A.pick({text:"No, they give average velocities over intervals.",value:"average"},[{text:"Yes, the shorter interval gives the exact value.",value:"shorter",why:"A shorter interval gives a better estimate, not an exact value."},{text:"Yes, the mean of the two estimates is exact.",value:"mean",why:"The mean of two estimates is still an estimate."},{text:"No, velocity cannot be found from heights.",value:"heights",why:"Vertical velocity is the rate of change of height."}]),
+   "Each estimate is the gradient of a chord. The instantaneous velocity is the gradient of the tangent, which is the limit of the gradient of a chord as the time interval tends to zero."));
  return {...obj,table:{head:["Time (s)",...[t-d,t,t+e,t+z].map(tex)],rows:[["Height (m)",...[-d,0,e,z].map(j=>tex(h(j)))]]}};
 });
 
 add("two-reversals-flow-budget","net-versus-intake","words",4,SI,"5.5","SL5.5.definite-integral-gdc SL5.5.area-positive","Separate intake from net change when a flow reverses twice",({rng:r})=>{
  const M=r.pick([5,6,7,8,10,11,12,13,14,15]),C=r.int(5,8),end=C+r.int(1,3),lo=(C-Math.sqrt(M))/2,hi=(C+Math.sqrt(M))/2;
  const G=t=>M*t+((C-2*t)**3-C**3)/6,gross=G(hi)-G(lo),net=G(end);
- return q(R`A reversible pump has signed flow rate $r(t)=${M}-(2t-${C})^2$ litres per minute for $0@le t@le ${end}$. Positive rates mean water enters the tank; negative rates mean water leaves it.`, {M,C,end},
-  p("Find the earlier reversal time to three significant figures.",1,dec(lo),R`Solving $r(t)=0$ gives $t=@dfrac{${C}@pm@sqrt{${M}}}{2}$. The earlier reversal is $${s(lo)}$ minutes.`),
-  p("Find the later reversal time to three significant figures.",1,dec(hi),R`The later solution is $${s(hi)}$ minutes. The pump moves water into the tank between the two roots.`),
-  p("Find the total amount of water pumped into the tank during the period, to three significant figures.",2,dec(gross),R`Integrate $r(t)$ only between the unrounded reversal times. This gives $${s(gross)}$ litres.`),
-  p("Find the signed net change in the amount of water in the tank, to three significant figures.",2,dec(net),R`Integrate the signed rate from $0$ to $${end}$, including the negative parts. The change is $${s(net)}$ litres.`));
+ return q(R`A pump can move water into or out of a tank. Its flow rate is $r(t)=${M}-(2t-${C})^2$ litres per minute for $0@le t@le ${end}$. The rate is positive when water enters the tank and negative when water leaves it. The pump changes direction twice.`, {M,C,end},
+  p("Find the first time, in minutes, at which the pump changes direction. Give your answer to three significant figures.",1,dec(lo),R`Solving $r(t)=0$ gives $t=@dfrac{${C}@pm@sqrt{${M}}}{2}$. The first time is $${s(lo)}$ minutes.`),
+  p("Find the second time, in minutes, at which the pump changes direction. Give your answer to three significant figures.",1,dec(hi),R`The second time is $${s(hi)}$ minutes. The pump moves water into the tank between the two roots.`),
+  p("Find the total amount of water, in litres, that enters the tank. Do not subtract the water that leaves. Give your answer to three significant figures.",2,dec(gross),R`Integrate $r(t)$ only between the two unrounded times. This gives $${s(gross)}$ litres.`),
+  p("Find the net change in the amount of water in the tank, in litres, to three significant figures.",2,dec(net),R`Integrate $r(t)$ from $0$ to $${end}$, including the negative parts. The change is $${s(net)}$ litres.`));
 },["aa-sl","aa-hl"]);
 
 add("shifted-inverse-drain","time-to-clearance","words",3,HI,"5.14","AI-AHL5.14.set-up AI-AHL5.14.separate-variables AI-AHL5.14.interpret-model","Calibrate a differential equation with a restricted physical domain",({rng:r})=>{
  const B=r.int(2,8),L=r.int(8,13),J=r.int(5,L-2),K=r.int(1,J-2),k=r.int(2,7),H=L*L-J*J,W=2*k,t0=frac(H,W);
- return q(R`The fluid surface is at height $h$ centimetres above the base of a tank. While $h>${B}$, the rate at which the height decreases is inversely proportional to the clearance above a side outlet at height $${B}$. Initially $h=${B+L}$; after $${t0}$ minutes, $h=${B+J}$.`, {B,L,J,K,H,W},
-  p(R`Write an expression for $@dfrac{@mathrm{d}h}{@mathrm{d}t}$ in terms of $h$ and a positive constant $k$.`,1,A.expr(R`-@dfrac{k}{h-${B}}`,["h","k"],{ranges:{h:[B+1,B+9]}}),R`The clearance is $h-${B}$ and the height is decreasing, so the derivative is negative.`),
-  p("Find $k$ exactly.",2,A.int(k),R`Separating and integrating gives $(h-${B})^2=${L*L}-2kt$. Using $h=${B+J}$ at $t=${t0}$ gives $k=${k}$.`),
+ return q(R`The fluid surface is at height $h$ centimetres above the base of a tank. While $h>${B}$, the rate at which $h$ decreases is inversely proportional to $h-${B}$, the height of the surface above a side outlet. Initially $h=${B+L}$, and after $${t0}$ minutes, $h=${B+J}$.`, {B,L,J,K,H,W},
+  p(R`Write an expression for $@dfrac{@mathrm{d}h}{@mathrm{d}t}$ in terms of $h$ and a positive constant $k$.`,1,A.expr(R`-@dfrac{k}{h-${B}}`,["h","k"],{ranges:{h:[B+1,B+9]}}),R`The rate is inversely proportional to $h-${B}$ and the height is decreasing, so the derivative is negative.`),
+  p("Find the exact value of $k$.",2,A.int(k),R`Separating and integrating gives $(h-${B})^2=${L*L}-2kt$. Using $h=${B+J}$ at $t=${t0}$ gives $k=${k}$.`),
   p(R`Find the exact time in minutes, measured from the start, when $h=${B+K}$.`,2,exact(L*L-K*K,2*k),R`The model applies because $${B+K}>${B}$. Solving $${K*K}=${L*L}-${2*k}t$ gives $t=${frac(L*L-K*K,2*k)}$.`));
 });
 })(typeof window==="undefined"?globalThis:window);
@@ -17086,93 +17086,93 @@ reg("radical-branch",AA,"2.10","SL2.10.solve-analytic SL2.10.number-of-solutions
  const form=T`$\sqrt{${L(k,z)}}=${L(1,-h)}$`, lo=h-c,hi=h+b;
  return Q({h,b,c,k,z},T`A student squares both sides when solving ${form}.`,
   P("Find the smaller root of the squared equation.",2,I(lo),T`Write $u=x-${h}$. The squared equation is $u^2-\left(${k}\right)u-${b*c}=0$, or $(u-${b})(u+${c})=0$. The smaller root of the equation in $x$ is $${lo}$.`),
-  P("Find the solution of the original equation.",3,I(hi),T`The right side of the original equation must be nonnegative. The smaller candidate makes it $-${c}$ and must be discarded.`,T`The larger candidate makes both sides equal to $${b}$, so $x=${hi}$ is valid.`));
+  P("Find the solution of the original equation.",3,I(hi),T`The right side of the original equation cannot be negative. The smaller root makes it $-${c}$, so this root is not a solution.`,T`The larger root makes both sides equal to $${b}$, so $x=${hi}$ is valid.`));
 });
 reg("cascade-range",AA,"2.5","SL2.5.composite-value SL2.5.inverse-domain-range",4,"words","Check whether cascaded instruments can reach a requested output",({rng:r})=>{
  const c=r.int(3,8),end=r.int(5,8),p=r.int(2,4),k=r.int(15,23)/100,base=r.int(28,55),limit=base*(1-Math.exp(-k*(c+p*end))),lo=base*(1-Math.exp(-k*c));
  const q=r.int(50,70)/100,valid=Math.round(lo+(limit-lo)*q),high=Number((limit+.4*(base-limit)).toFixed(3));
  const value=(-Math.log(1-valid/base)/k-c)/p;
- return Q({c,end,p,k,base,valid,high},T`An instrument sends input $x$ through $g(x)=${L(p,c)}$, then $f(u)=${base}\left(1-\mathrm{e}^{-${k}u}\right)$. The instrument only permits $0\le x\le ${end}$.`,
-  P("Find the maximum output, to three significant figures.",2,C(limit),T`The two stages are increasing, so the largest output is $f(g(${end}))\approx ${S(limit)}$.`),
-  P(T`Find the input that gives output $${valid}$, to three significant figures.`,2,C(value),T`Set $f(g(x))=${valid}$, isolate the exponential, and solve for $x$ using the unrounded values: $x\approx${S(value)}$.`),
-  P(T`Can the output be $${high}$? Select the reason.`,1,choice(r,opt("No. It exceeds the maximum on the permitted input domain.","dom"),opt("Yes. It is below the horizontal asymptote.","asym"),opt("No. It is below the output at input zero.","min")),T`The asymptote without the input cap is $y=${base}$, but the domain cap gives a lower maximum. The proposed value exceeds it.`));
+ return Q({c,end,p,k,base,valid,high},T`The functions $g$ and $f$ are defined by $g(x)=${L(p,c)}$ and $f(u)=${base}\left(1-\mathrm{e}^{-${k}u}\right)$. An instrument gives the output $f(g(x))$ for an input $x$, where $0\le x\le ${end}$.`,
+  P("Find the maximum output. Give your answer to three significant figures.",2,C(limit),T`The functions $g$ and $f$ are both increasing, so the largest output is $f(g(${end}))\approx ${S(limit)}$.`),
+  P(T`Find the input for which the output is $${valid}$. Give your answer to three significant figures.`,2,C(value),T`Set $f(g(x))=${valid}$, isolate the exponential, and solve for $x$ using the unrounded values: $x\approx${S(value)}$.`),
+  P(T`Is it possible for the output to be $${high}$?`,1,choice(r,opt("No, because it is greater than the maximum output for the given inputs.","dom"),opt("Yes, because it is below the horizontal asymptote of the graph of $f$.","asym"),opt("No, because it is less than the output when $x=0$.","min")),T`The horizontal asymptote is $y=${base}$, but the greatest input, $x=${end}$, gives a lower maximum. The value $${high}$ is greater than this maximum.`));
 });
 reg("paired-reflection",AI,"2.2","SL2.2.inverse-undo SL2.2.range",3,"table","Audit reflected points and bound an inverse",({rng:r})=>{
  const a=r.int(-8,-2),b=r.int(1,6),c=r.int(10,20),d=r.int(3,7),e=r.int(1,d-1),x=r.int(a+1,b-1),j=r.pick([0,1,2]);
  const pairs=[[a,c],[x,c+e],[b,c+d]];
  const bad=[pairs[j][1],pairs[j][0]+1];
  const proposal=pairs.map(([x,y],k)=>k===j?bad:[y,x]);
- const q=Q({pairs,proposal}, "The graph of an increasing one-to-one function is continuous between the first and last points in the table. It has no points outside this input interval. A student proposed three reflected points for its inverse.",
-  P("Find the lower endpoint of the inverse function's domain.",2,I(c),T`The inverse's domain is the full range of the original function, beginning at $${c}$.`),
-  P("Which proposed inverse point is wrong?",1,choice(r,opt("Row "+M(j+1),j),...[0,1,2].filter(k=>k!==j).map(k=>opt("Row "+M(k+1),k))),"Reflection in $y=x$ swaps the coordinates of each point. Check the two coordinates in each row."),
-  P("Find the correct second coordinate of the inverse point in that row.",2,I(pairs[j][0]),T`The corrected point swaps the original coordinates, giving $${V(pairs[j][1],pairs[j][0])}$.`));
- q.table={head:["Row","Point on original graph","Proposed point on inverse"],rows:pairs.map((a,i)=>[M(i+1),M(V(...a)),M(V(...proposal[i]))])};
+ const q=Q({pairs,proposal}, "The function $f$ is continuous and increasing. Its graph starts at the first point in the table and ends at the last point. A student writes down three points for the graph of the inverse function, $f^{-1}$. One of the student's points is wrong.",
+  P("Find the smallest value in the domain of $f^{-1}$.",2,I(c),T`The inverse's domain is the full range of the original function, beginning at $${c}$.`),
+  P("Which row of the table contains the wrong point?",1,choice(r,opt("Row "+M(j+1),j),...[0,1,2].filter(k=>k!==j).map(k=>opt("Row "+M(k+1),k))),"Reflection in $y=x$ swaps the coordinates of each point. Check the two coordinates in each row."),
+  P("Find the correct second coordinate of the wrong point.",2,I(pairs[j][0]),T`The correct point has the coordinates of the original point swapped. It is $${V(pairs[j][1],pairs[j][0])}$.`));
+ q.table={head:["Row","Point on the graph of $f$","Student's point for $f^{-1}$"],rows:pairs.map((a,i)=>[M(i+1),M(V(...a)),M(V(...proposal[i]))])};
  return q;
 });
 reg("holdout-tolerance",AI,"2.6","AI-SL2.6.test-model AI-SL2.6.limitations",3,"table","Audit a model against an error tolerance, not its fit points",({rng:r})=>{
  const a=r.int(12,28),b=r.int(2,8),n=r.int(3,7),tol=r.int(2,5),j=r.int(0,2),dir=r.sign();
  const hours=[n,n+1,n+2],observed=hours.map((x,i)=>a+b*x+(i===j?dir*(tol+r.int(1,3)):r.sign()*r.int(0,tol)));
  const error=observed[j]-a-b*hours[j];
- const q=Q({a,b,hours,observed,tol},T`A model for the number of boxes on a loading platform is $B(t)=${L(b,a,"t")}$, for hour $t$ after opening. The model was fitted to earlier data. During a later check the model is acceptable only if its prediction is within $${tol}$ boxes of each observed count, inclusive.`,
-  P("Find the hour for which the prediction fails the check.",2,I(hours[j]),"Calculate predictions for the three hours. Compare the absolute errors with the allowed tolerance, including equality."),
-  P("At that hour, find the signed error: observed minus predicted.",2,I(error),T`Subtract the predicted count $${a+b*hours[j]}$ from the observed count $${observed[j]}$. The signed error is $${error}$.`),
-  P("Select the appropriate conclusion.",1,choice(r,opt("The model fails the stated check because one prediction is outside tolerance.","fail"),opt("The model passes because most predictions are within tolerance.","majority"),opt("The model is invalid at all earlier times.","all")),"The rule applies to every check point. Failure on the later check does not establish what happened at all earlier times."));
- q.table={head:["Hour",...hours.map(M)],rows:[["Observed boxes",...observed.map(M)]]};return q;
+ const q=Q({a,b,hours,observed,tol},T`The number of boxes in a warehouse $t$ hours after it opens is modelled by $B(t)=${L(b,a,"t")}$. The model was found from data for earlier times. It is then checked with the three observed values in the table. The model is accepted only if every prediction differs from the observed value by at most $${tol}$ boxes.`,
+  P("Find the value of $t$ for which the prediction differs from the observed value by too much.",2,I(hours[j]),"Calculate the predictions for the three times. Compare the size of each error with the greatest difference allowed."),
+  P("For this value of $t$, find the observed value minus the predicted value.",2,I(error),T`Subtract the predicted value $${a+b*hours[j]}$ from the observed value $${observed[j]}$ to get $${error}$.`),
+  P("Which conclusion is correct?",1,choice(r,opt("The model is not accepted, because one of the predictions differs by too much.","fail"),opt("The model is accepted, because most of the predictions are close enough.","majority"),opt("The model is not accepted, and it must also be wrong at all earlier times.","all")),"The condition must be met for all three values. The check does not show whether the model is correct for earlier times."));
+ q.table={head:["$t$ (hours)",...hours.map(M)],rows:[["Observed number of boxes",...observed.map(M)]]};return q;
 });
 reg("extension-pole",AA,"3.1","SL3.1.midpoint-3d SL3.1.distance-3d",3,"words","Locate a relocated midpoint and compare cable lengths",({rng:r})=>{
  const [a,b,c]=[r.int(-5,5),r.int(-5,5),r.int(1,8)],u=r.int(2,7),v=r.int(1,6),w=r.int(2,5),k=r.int(1,4);
  const A0=[a,b,c],B0=[a+2*u,b+2*v,c+2*w],B1=[B0[0],B0[1],B0[2]+2*k],M1=[a+u,b+v,c+w+k],d2=4*(u*u+v*v+(w+k)**2);
- return Q({A0,B0,B1},T`A straight, taut cable is attached at $A${V(...A0)}$ and $B${V(...B0)}$. Coordinates are in metres, with $z$ vertical. The attachment at $B$ is raised by $${2*k}$ metres and a new taut cable is fitted. Its midpoint is $M$.`,
-  P("Find the height of the new midpoint above the plane $z=0$, in metres.",2,I(M1[2]),T`Average the endpoint heights: $\dfrac{${c}+${B1[2]}}2=${M1[2]}$.`),
-  P(T`The new cable length is $\sqrt{K}$ metres. Find $K$.`,2,I(d2),T`The coordinate changes are $${2*u}$, $${2*v}$ and $${2*(w+k)}$. Sum their squares.`),
-  P("By how much does the square of the cable length increase?",1,I(4*k*(2*w+k)),T`Horizontal changes are unchanged. Subtract the old squared vertical change from the new one: $${2*(w+k)}^{2}-${2*w}^{2}=${4*k*(2*w+k)}$.`));
+ return Q({A0,B0,B1},T`A straight, taut cable is attached at $A${V(...A0)}$ and $B${V(...B0)}$. Coordinates are in metres, with $z$ vertical. The point where the cable is attached at $B$ is then raised vertically by $${2*k}$ metres, and a new straight cable is fitted from $A$ to this higher point. The midpoint of the new cable is $M$.`,
+  P("Find the height of $M$ above the plane $z=0$, in metres.",2,I(M1[2]),T`Find the mean of the heights of the two ends: $\dfrac{${c}+${B1[2]}}2=${M1[2]}$.`),
+  P(T`The length of the new cable is $\sqrt{K}$ metres. Find the value of $K$.`,2,I(d2),T`The coordinate changes are $${2*u}$, $${2*v}$ and $${2*(w+k)}$. Sum their squares.`),
+  P("The length of the original cable is $\\sqrt{N}$ metres. Find the value of $K-N$.",1,I(4*k*(2*w+k)),T`Horizontal changes are unchanged. Subtract the old squared vertical change from the new one: $${2*(w+k)}^{2}-${2*w}^{2}=${4*k*(2*w+k)}$.`));
 });
 reg("bisector-translation",AI,"3.5","AI-SL3.5.bisector-equation AI-SL3.5.bisector-gradient",3,"words","Update a boundary after both sites move together",({rng:r})=>{
  const a=r.int(-4,6),b=r.int(-4,6),u=r.int(1,5),v=r.int(2,6),p=r.int(1,4),q=r.int(1,4),m=u*(a+u)+v*(b+v),change=u*p+v*q,K=m+change;
  const lhs=(u===1?"":u)+"x+"+v+"y";
- return Q({a,b,u,v,p,q},T`Two water stations at $${V(a,b)}$ and $${V(a+2*u,b+2*v)}$ are both moved $${p}$ units east and $${q}$ units north. Before the move their perpendicular bisector was $${lhs}=${m}$. After the move write it as $${lhs}=C$.`,
-  P("Find the gradient of the new boundary exactly.",1,A.frac(-u,v),T`The change moves both stations together so the direction of the line is unchanged. Its gradient is $${R(-u,v)}$.`),
-  P("Find $C$.",2,I(K),T`The new midpoint is $${V(a+u+p,b+v+q)}$. Substitute it into the boundary equation to obtain $C=${K}$.`),
-  P("Find the amount by which the boundary's $y$-intercept increases, giving an exact value.",2,A.frac(change,v),T`At $x=0$ the $y$-intercept equals the constant divided by $${v}$. The increase is $${R(change,v)}$.`));
+ return Q({a,b,u,v,p,q},T`Two water stations at $${V(a,b)}$ and $${V(a+2*u,b+2*v)}$ are both moved $${p}$ units in the positive $x$-direction and $${q}$ units in the positive $y$-direction. Before the move, the perpendicular bisector of the line segment joining the stations had equation $${lhs}=${m}$. After the move, its equation is $${lhs}=C$.`,
+  P("Find the exact gradient of the new perpendicular bisector.",1,A.frac(-u,v),T`Both stations move in the same way, so the direction of the line does not change. Its gradient is $${R(-u,v)}$.`),
+  P("Find the value of $C$.",2,I(K),T`The new midpoint is $${V(a+u+p,b+v+q)}$. Substitute it into the equation of the new bisector to obtain $C=${K}$.`),
+  P("Find the exact increase in the $y$-intercept of the perpendicular bisector.",2,A.frac(change,v),T`At $x=0$ the $y$-intercept equals the constant divided by $${v}$. The increase is $${R(change,v)}$.`));
 });
 reg("voronoi-added-edge",AI,"3.6","AI-SL3.6.draw-or-update AI-SL3.6.cell-measure",2,"words","Track area transferred to a new Voronoi site",({rng:r})=>{
  const a=r.int(2,6),b=r.int(2,6),u=r.int(1,5),H=r.int(3,11),W=2*(a+b+u)+2;
  const sites=[1,1+2*a,1+2*(a+b)],x1=1+a,x2=1+2*a+b;
- return Q({sites,H,W},T`A flat rectangular map is $0\le x\le${W}$ and $0\le y\le${H}$. It initially has two supply sites at $${V(sites[0],1)}$ and $${V(sites[2],1)}$. A third site opens at $${V(sites[1],1)}$. Each address uses its nearest site.`,
-  P("Find the width of the new site's Voronoi cell on this map.",2,I(a+b),T`Both cell edges are vertical bisectors, at $x=${x1}$ and $x=${x2}$. Their separation is $${a+b}$.`),
-  P("Find the area lost specifically by the original left-hand site.",2,I(H*b),T`Its right boundary was at $x=${1+a+b}$ and is now at $x=${x1}$. It loses a strip of width $${b}$ and height $${H}$.`));
+ return Q({sites,H,W},T`A map covers the rectangle $0\le x\le${W}$, $0\le y\le${H}$. At first there are two shops, at $${V(sites[0],1)}$ and $${V(sites[2],1)}$. A third shop then opens at $${V(sites[1],1)}$. A Voronoi diagram shows the region of the map that is closest to each shop.`,
+  P("Find the width of the Voronoi cell of the new shop.",2,I(a+b),T`The left and right edges of the cell are perpendicular bisectors, at $x=${x1}$ and $x=${x2}$. The distance between them is $${a+b}$.`),
+  P(T`Find the decrease in the area of the Voronoi cell of the shop at $${V(sites[0],1)}$ when the third shop opens.`,2,I(H*b),T`The right edge of this cell was at $x=${1+a+b}$ and is now at $x=${x1}$. It loses a strip of width $${b}$ and height $${H}$.`));
 });
 
 reg("orientation-ordered-maps",IH,"3.9","AI-AHL3.9.compose-transformations AI-AHL3.9.image-under-transformation AI-AHL3.9.area-scale-factor",3,"equation","Use one landmark image to identify transformation order",({rng:r})=>{
  const a=r.int(2,6),b=r.int(1,4),x=r.int(1,6),y=r.int(1,6),u=r.int(1,6),v=r.int(1,6),order=r.bool()?1:0;
  const go=(x,y)=>order?[-a*y+b*x,x]:[-y,a*x+b*y],W=go(x,y),R0=go(u,v);
- return Q({a,b,x,y,u,v,order,W},T`A point is transformed once by each matrix $D=\begin{pmatrix}${a}&${b}\\0&1\end{pmatrix}$ and $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. The point $${V(x,y)}$ has final image $${V(...W)}$.`,
-  P("What does the landmark image tell you about the order?",2,choice(r,opt(order?"J was applied first.":"D was applied first.",order),opt(order?"D was applied first.":"J was applied first.",1-order),opt("Either order can give this image.","either")),T`Compute each possible image. Applying $D$ first gives $${V(-y,a*x+b*y)}$; applying $J$ first gives $${V(-a*y+b*x,x)}$.`),
+ return Q({a,b,x,y,u,v,order,W},T`A point is transformed by one of the matrices below and then by the other. The matrices are $D=\begin{pmatrix}${a}&${b}\\0&1\end{pmatrix}$ and $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. The final image of the point $${V(x,y)}$ is $${V(...W)}$.`,
+  P("What does this image show about the order of the two transformations?",2,choice(r,opt(order?"The transformation $J$ was applied first.":"The transformation $D$ was applied first.",order),opt(order?"The transformation $D$ was applied first.":"The transformation $J$ was applied first.",1-order),opt("Both orders give this image.","either")),T`Compute each possible image. Applying $D$ first gives $${V(-y,a*x+b*y)}$; applying $J$ first gives $${V(-a*y+b*x,x)}$.`),
   P(T`For the same order, find the first coordinate of the image of $${V(u,v)}$.`,2,I(R0[0]),T`Use the same multiplication order for this new point. The image is $${V(...R0)}$.`),
   P("Find the area scale factor for the combined transformation.",1,I(a),T`Multiply the absolute determinants. The rotation has determinant $1$ and $D$ has determinant $${a}$, so the factor is $${a}$.`));
 });
 reg("release-delay",IH,"3.12","AI-AHL3.12.meet-or-collide AI-AHL3.12.time-shift",3,"words","Find the release delay that makes two vehicles meet",({rng:r})=>{
  const x=r.int(2,12),y=r.int(2,12),tB=r.int(2,6),d=r.int(1,5),tA=tB+d,u=r.int(1,4),v=r.int(1,4),w=r.int(1,4),z=-r.int(1,4);
  const Q0=[x+tA*u,y+tA*v],B0=[Q0[0]-tB*w,Q0[1]-tB*z];
- return Q({A0:[x,y],B0,Va:[u,v],Vb:[w,z]},T`Vehicle $A$ leaves point $${V(x,y)}$ at time $0$ with constant velocity $${V(u,v)}$. Vehicle $B$ waits at $${V(...B0)}$ until it is released, then travels with constant velocity $${V(w,z)}$. Positions are in metres and velocities are in metres per second. The vehicles must meet while both are moving.`,
-  P("Find the time since vehicle $A$ started when the vehicles can meet, in seconds.",3,I(tA),T`Let $t$ and $s$ be the travel times of $A$ and $B$. Match the two position coordinates: $${L(u,x,"t")}=${L(w,B0[0],"s")}$ and $${L(v,y,"t")}=${L(z,B0[1],"s")}$. Solving gives $t=${tA}$ and $s=${tB}$.`),
-  P("Find the required release delay for vehicle $B$, in seconds.",2,I(d),T`The travel times end at the same clock time, so the release delay is $t-s=${d}$.`));
+ return Q({A0:[x,y],B0,Va:[u,v],Vb:[w,z]},T`Vehicle $A$ leaves point $${V(x,y)}$ at time $0$ with constant velocity $${V(u,v)}$. Vehicle $B$ waits at $${V(...B0)}$ and starts to move $d$ seconds after vehicle $A$. It then travels with constant velocity $${V(w,z)}$. Positions are in metres and velocities are in metres per second. The two vehicles meet while both are moving.`,
+  P("Find the time, in seconds, from when vehicle $A$ starts until the vehicles meet.",3,I(tA),T`Let $t$ and $s$ be the travel times of $A$ and $B$. Equate the coordinates of the two positions: $${L(u,x,"t")}=${L(w,B0[0],"s")}$ and $${L(v,y,"t")}=${L(z,B0[1],"s")}$. Solving gives $t=${tA}$ and $s=${tB}$.`),
+  P("Find the value of $d$.",2,I(d),T`Vehicle $B$ travels for $s$ seconds and vehicle $A$ for $t$ seconds, so $B$ starts $d=t-s=${d}$ seconds after $A$.`));
 });
 reg("missing-intercept-plane",AH,"3.17","AHL3.17.plane-equation AHL3.17.point-in-plane",3,"equation","Infer a missing axis intercept from a point on a plane",({rng:r})=>{
  const a=r.int(2,6),b=r.int(2,7),c=r.int(2,8),m=r.int(1,3),n=r.int(1,3);
  const H=8*c, x=m*a,y=n*b,z=(8-m-n)*c;
  return Q({Ax:8*a,By:8*b,x,y,z},T`A plane cuts the positive $x$-axis at $${V(8*a,0,0)}$ and the positive $y$-axis at $${V(0,8*b,0)}$. It passes through $P${V(x,y,z)}$ and cuts the positive $z$-axis at $(0,0,h)$.`,
-  P(T`Write the plane in the form $\alpha x+\beta y+\gamma z=1$. Find $\alpha+\beta$ exactly.`,2,A.frac(a+b,8*a*b),T`Substitute the two known intercepts separately: $\alpha=${R(1,8*a)}$ and $\beta=${R(1,8*b)}$. Add these fractions.`),
-  P("Find $h$.",3,I(H),T`Substitute $P$ to get $\gamma\cdot ${z}=1-${R(m,8)}-${R(n,8)}$. This gives $\gamma=${R(1,H)}$. At the $z$-intercept, $\gamma h=1$, so $h=${H}$.`));
+  P(T`The equation of the plane is $\alpha x+\beta y+\gamma z=1$. Find the exact value of $\alpha+\beta$.`,2,A.frac(a+b,8*a*b),T`Substitute the two known intercepts separately: $\alpha=${R(1,8*a)}$ and $\beta=${R(1,8*b)}$. Add these fractions.`),
+  P("Find the value of $h$.",3,I(H),T`Substitute $P$ to get $\gamma\cdot ${z}=1-${R(m,8)}-${R(n,8)}$. This gives $\gamma=${R(1,H)}$. At the $z$-intercept, $\gamma h=1$, so $h=${H}$.`));
 });
 reg("symmetry-unknown-phase",AH,"3.11","AHL3.11.symmetry-relations AHL3.11.related-values",3,"equation","Recover the original phase quadrant from two shifted readings",({rng:r})=>{
  const h=r.int(2,7),l=r.int(1,h-1),n=h*h+l*l,C0=r.sign()*(h*h-l*l),S0=r.sign()*2*h*l;
  const e=r.int(1,3),f=r.int(1,3),k=2*e+1,j=2*f+1,p=(-1)**e*C0,q=(-1)**f*S0;
  const quadrant=C0>0?(S0>0?0:3):S0>0?1:2, names=["I","II","III","IV"];
- return Q({n,p,q,k,j},T`Two sensors record $\sin\left(\dfrac{${k}\pi}{2}-\theta\right)=${R(p,n)}$ and $\cos\left(\dfrac{${j}\pi}{2}-\theta\right)=${R(q,n)}$, where $0\le\theta<2\pi$.`,
-  P(T`Find $\cos\theta$ exactly.`,2,A.frac(C0,n),T`The shifted sine equals $${e%2?"-":""}\cos\theta$. Undo the sign from the half turns: $\cos\theta=${R(C0,n)}$.`),
-  P(T`Find $\tan\theta$ exactly.`,2,A.frac(S0,C0),T`The shifted cosine equals $${f%2?"-":""}\sin\theta$, so $\sin\theta=${R(S0,n)}$. Divide this by the recovered cosine.`),
-  P("In which quadrant is the unshifted angle?",1,choice(r,opt("Quadrant "+names[quadrant],quadrant),...[0,1,2,3].filter(i=>i!==quadrant).map(i=>opt("Quadrant "+names[i],i))),T`The signs of cosine and sine are ${C0>0?"positive":"negative"} and ${S0>0?"positive":"negative"}, respectively: quadrant ${names[quadrant]}.`));
+ return Q({n,p,q,k,j},T`It is given that $\sin\left(\dfrac{${k}\pi}{2}-\theta\right)=${R(p,n)}$ and $\cos\left(\dfrac{${j}\pi}{2}-\theta\right)=${R(q,n)}$, where $0\le\theta<2\pi$.`,
+  P(T`Find the exact value of $\cos\theta$.`,2,A.frac(C0,n),T`The first expression is equal to $${e%2?"-":""}\cos\theta$. Therefore $\cos\theta=${R(C0,n)}$.`),
+  P(T`Find the exact value of $\tan\theta$.`,2,A.frac(S0,C0),T`The second expression is equal to $${f%2?"-":""}\sin\theta$, so $\sin\theta=${R(S0,n)}$. Divide this by $\cos\theta$.`),
+  P(T`In which quadrant is $\theta$?`,1,choice(r,opt("Quadrant "+names[quadrant],quadrant),...[0,1,2,3].filter(i=>i!==quadrant).map(i=>opt("Quadrant "+names[i],i))),T`The signs of cosine and sine are ${C0>0?"positive":"negative"} and ${S0>0?"positive":"negative"}, respectively: quadrant ${names[quadrant]}.`));
 });
 reg("window-log-inequality",AH,"2.15","AHL2.15.graphical-inequality",4,"equation","Find where a logarithm beats a line inside a domain window",({rng:r})=>{
  const d=r.int(-4,3),slope=r.int(15,35)/100,c=Number((1+Math.log(slope)+r.int(18,36)/100).toFixed(4));
@@ -17180,10 +17180,10 @@ reg("window-log-inequality",AH,"2.15","AHL2.15.graphical-inequality",4,"equation
  const min=1e-5,max=60;
  const bis=(a,b)=>{let fa=fn(a);for(let i=0;i<60;i++){const m=(a+b)/2;if((fn(m)>0)===(fa>0)){a=m;fa=fn(a);}else b=m;}return (a+b)/2;};
  const peak=1/slope, left=bis(min,peak)+d,right=bis(peak,max)+d,W=Number((Math.round((right-d+.7)*10)/10+d).toFixed(3));
- return Q({d,slope,c,W},T`On the window $${d}<x\le${W}$, compare $g(x)=\ln(${L(1,-d)})$ and $f(x)=${slope}(${L(1,-d)})${c<0?"+"+(-c):"-"+c}$. Solve $g(x)\ge f(x)$.`,
-  P("Find the smaller boundary of the solution interval, to three significant figures.",2,C(left),T`Graph both functions only for $x>${d}$ and find the first intersection at $x\approx${S(left)}$.`),
-  P("Find the larger boundary, to three significant figures.",2,C(right),T`The second intersection is $x\approx${S(right)}$.`),
-  P("Select the part of the window on which the inequality holds.",1,choice(r,opt("Between the intersections, including both intersections.","inside"),opt("Strictly between the intersections, excluding both intersections.","strict"),opt("Outside the intersections, including both intersections.","outside")),"The logarithmic graph is above the line between intersections. Equality at each intersection is allowed."));
+ return Q({d,slope,c,W},T`Let $g(x)=\ln(${L(1,-d)})$ and $f(x)=${slope}(${L(1,-d)})${c<0?"+"+(-c):"-"+c}$ for $${d}<x\le${W}$. The graphs of $f$ and $g$ intersect at two points.`,
+  P("Find the smaller $x$-coordinate of the points of intersection. Give your answer to three significant figures.",2,C(left),T`Graph both functions only for $x>${d}$ and find the first intersection at $x\approx${S(left)}$.`),
+  P("Find the larger $x$-coordinate of the points of intersection. Give your answer to three significant figures.",2,C(right),T`The second intersection is $x\approx${S(right)}$.`),
+  P(T`Hence decide for which values of $x$, with $${d}<x\le${W}$, $g(x)\ge f(x)$.`,1,choice(r,opt("All values between the two points of intersection, including the values at both points.","inside"),opt("All values between the two points of intersection, but not the values at these points.","strict"),opt("All values that are not between the two points of intersection, and the values at both points.","outside")),"The graph of $g$ is above the line between the two points. The inequality includes equality, so the values at both points are included."));
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -17203,20 +17203,20 @@ QB_PRACTICE_PARTS.push([258, function () { // w3-number.js
   register({id:type+"/"+unknown+"/"+rep,type,home,syllabus:[code],skills:Array.isArray(skill)?skill:[skill],levels:[level],representation:rep,unknown,format:"value",calculator:level>=4,title,build,...options});
  };
 
- add("product-certificate","aa-sl","1.6",["SL1.6.inequality-proof","SL1.6.deduce-inequality"],4,"words","Prove and apply a product ceiling",({rng})=>{
+ add("product-certificate","aa-sl","1.6",["SL1.6.inequality-proof","SL1.6.deduce-inequality"],4,"words","Prove and use an inequality for a product",({rng})=>{
   const s=rng.int(2011,4349)/10, delta=s*rng.int(14,38)/100;
   const p=Math.round((s*s-delta*delta)*25)/100;
-  return {params:{s,p},stem:"A design uses two positive quantities "+m("x")+" and "+m("y")+". Its score is "+m("xy")+" and the total available is "+m("x+y="+num(s))+".",parts:[
-   P("Select the identity that proves "+m("4xy\\le (x+y)^2")+" for every allocation.",2,choice(rng,
+  return {params:{s,p},stem:"The positive real numbers "+m("x")+" and "+m("y")+" satisfy "+m("x+y="+num(s))+".",parts:[
+   P("Which identity proves that "+m("4xy\\le (x+y)^2")+" for all real values of "+m("x")+" and "+m("y")+"?",2,choice(rng,
     item(m("(x+y)^2-4xy=(x-y)^2"),"square"),
     item(m("(x+y)^2-4xy=x^2+y^2"),"omit"),
     item(m("(x+y)^2-4xy=(x-y)(x+y)"),"diff"),
     item(m("(x+y)^2-4xy=4(x-y)^2"),"scale")),
     "Expand both sides of the identity. A square is nonnegative, so the difference on the left is nonnegative."),
-   P("Find the greatest possible score, to three significant figures.",2,ans.sf(s*s/4),
-    "The inequality bounds the score by a quarter of the square of the total. Equal allocations make the square of their difference zero, so the upper bound is attained."),
-   P("A measured score is "+N(p)+". Use the identity to find the difference between the larger and smaller allocations, to three significant figures.",2,ans.sf(Math.sqrt(s*s-4*p)),
-    "Substitute the total and the measured product into the identity, then take the positive square root.")
+   P("Find the greatest possible value of "+m("xy")+", to three significant figures.",2,ans.sf(s*s/4),
+    "From the inequality, "+m("xy\\le\\dfrac{(x+y)^2}{4}")+". The two sides are equal when "+m("x=y")+", so this is the greatest value."),
+   P("Given that "+m("xy="+num(p))+", use the identity to find the difference between the larger and the smaller number, to three significant figures.",2,ans.sf(Math.sqrt(s*s-4*p)),
+    "Substitute the values of "+m("x+y")+" and "+m("xy")+" into the identity, then take the positive square root.")
   ]};
  });
 
@@ -17231,63 +17231,63 @@ QB_PRACTICE_PARTS.push([258, function () { // w3-number.js
    ]};
  },{notFor:["ai-sl","ai-hl"]});
 
- add("geometric-recovery-leg","aa-sl","1.3",["SL1.3.model","SL1.3.nth-term"],2,"words","Recover the absolute starting height from just the fall",({rng})=>{
+ add("geometric-recovery-leg","aa-sl","1.3",["SL1.3.model","SL1.3.nth-term"],2,"words","Find the height of a bounce from a decrease in height",({rng})=>{
   const b=rng.int(2,5),a=rng.int(1,b-1),n=rng.int(2,5),u=rng.int(3,13),top=u*b*b;
   const first=n,after=n+2;
-  return {params:{a,b,n,fall:u*(b*b-a*a)},stem:"After each bounce a marker reaches "+F(a,b)+" of the previous peak. From the peak after bounce "+N(first)+" to that after bounce "+N(after)+" the peak height drops by "+N(u*(b*b-a*a))+" cm.",parts:[
-   P("Find the peak height after bounce "+N(first)+". Give your answer in centimetres.",2,ans.int(top),"Two successive bounces multiply the earlier peak by the square of the ratio. The loss is the earlier peak times one minus that squared ratio."),
-   P("Find the peak height after bounce "+N(first+1)+". Give your answer in centimetres.",2,ans.int(u*a*b),"Multiply the earlier peak by the ratio once, not twice.")
+  return {params:{a,b,n,fall:u*(b*b-a*a)},stem:"After each bounce, a ball reaches a maximum height that is "+F(a,b)+" of its previous maximum height. The maximum height after bounce "+N(after)+" is "+N(u*(b*b-a*a))+" cm less than the maximum height after bounce "+N(first)+".",parts:[
+   P("Find the maximum height after bounce "+N(first)+", in centimetres.",2,ans.int(top),"Two bounces multiply the maximum height by the square of the ratio. The decrease is the earlier maximum height multiplied by one minus this square."),
+   P("Find the maximum height after bounce "+N(first+1)+", in centimetres.",2,ans.int(u*a*b),"Multiply the earlier maximum height by the ratio once, not twice.")
   ]};
  });
 
  add("depreciation-discrete-loss","aa-sl","1.4","SL1.4.depreciation",2,"words","Separate first-year loss from next-year loss",({rng})=>{
   const r=rng.int(2,8),base=rng.int(2,9),at=rng.int(1,7),P0=base*100;
   const ask=P0*(10-r)/10;
-  return{params:{r,firstloss:P0,at},stem:"A rented display loses "+N(10*r)+" percent of its opening value each year. In year "+N(at)+" it lost "+N(P0)+" euros.",parts:[
-   P("Find its value at the start of year "+N(at)+", in euros.",2,ans.frac(P0*10,r),"The observed loss is the opening value multiplied by the depreciation rate."),
-   P("Find how many euros it will lose in the following year if the rate stays the same.",2,ans.int(ask),"The following year begins with a smaller value. Its loss is the previous loss multiplied by the retention factor.")
+  return{params:{r,firstloss:P0,at},stem:"Each year, a display screen loses "+m(10*r+"\\%")+" of its value at the start of that year. In year "+N(at)+" it loses "+N(P0)+" euros.",parts:[
+   P("Find its value at the start of year "+N(at)+", in euros.",2,ans.frac(P0*10,r),"The loss is the value at the start of the year multiplied by the depreciation rate."),
+   P("Find the value that it loses in the following year, in euros.",2,ans.int(ask),"The following year begins with a smaller value. Its loss is "+F(10-r,10)+" of the previous loss.")
   ]};
  });
 
  add("change-base-reciprocal","aa-sl","1.7","SL1.7.change-of-base",1,"equation","Recognise the reciprocal when a logarithm swaps its base",({rng})=>{
   const p=rng.int(2,11),d=rng.int(2,10),u=rng.int(2,9),temp=rng.int(1,8);
   const q=p*d+temp;
-  return{params:{p,q,u},stem:"Suppose "+m("\\log_{a} b="+frac(p,q))+" for positive "+m("a,b")+" not equal to one.",parts:[
-   P("Find "+m("\\log_b(a^{"+u+"})")+" exactly.",2,ans.frac(u*q,p),"Swapping the base and argument takes the reciprocal. Then use the power law for the new argument.")
+  return{params:{p,q,u},stem:"It is given that "+m("\\log_{a} b="+frac(p,q))+", where "+m("a")+" and "+m("b")+" are positive and not equal to "+N(1)+".",parts:[
+   P("Find the exact value of "+m("\\log_b(a^{"+u+"})")+".",2,ans.frac(u*q,p),"Swapping the base and argument takes the reciprocal. Then use the power law for the new argument.")
   ]};
  });
 
- add("infinite-tail-fraction-test","aa-sl","1.8","SL1.8.convergence",1,"table","Select an alternating series that has a finite sum",({rng})=>{
+ add("infinite-tail-fraction-test","aa-sl","1.8","SL1.8.convergence",1,"table","Identify an infinite geometric series that has a finite sum",({rng})=>{
   const d=rng.int(2,16),a=rng.int(1,d-1),b=rng.int(2,14),k=rng.int(2,10);
   const terms=[b,-b,b],labels=["P","Q","R"];
   const ratios=[[-a,d],[-d,a],[k,1]];
   const order=rng.shuffle([0,1,2]);
   const chosen=labels[order.indexOf(0)];
-  return{params:{order,ratios},stem:"Each of the infinite geometric series has a first term of magnitude "+N(b)+". The table shows the signed first term and its common ratio.",
+  return{params:{order,ratios},stem:"The table shows the first term and the common ratio of three infinite geometric series.",
    table:{head:["Series","First term","Common ratio"],rows:order.map((v,i)=>[labels[i],N(terms[v]),F(...ratios[v])])},parts:[
     P("Which series has a finite sum?",2,choice(rng,item(chosen,chosen),...labels.filter(s=>s!==chosen).map(s=>item(s,s))),
      "The common ratio must have absolute value less than one. A negative ratio does not by itself prevent convergence.")
    ]};
  });
 
- add("log-two-measurements-repair","ai-hl","1.9",["AI-AHL1.9.combine","AI-AHL1.9.solve-equation"],3,"table","Repair an inconsistent logarithmic measurement without undoing both logs",({rng})=>{
+ add("log-two-measurements-repair","ai-hl","1.9",["AI-AHL1.9.combine","AI-AHL1.9.solve-equation"],3,"table","Correct a total of two logarithmic readings",({rng})=>{
   const a=rng.int(2,6),b=rng.int(2,6),p=rng.int(1,4),q=rng.int(1,4);
   const shift=rng.nonzero(-2,2),observed=a*b*10**Math.max(shift,0),scale=10**Math.max(-shift,0);
   const c=p+q;
-  return{params:{a,b,p,q,observed,scale},stem:"A record gives an incorrect sum of two logarithmic instrument readings. The two readings and the recorded total are shown.",
-   table:{head:["Quantity","Value"],rows:[["First reading",m(p+"+\\log_{10}("+a+")")],["Second reading",m(q+"+\\log_{10}("+b+")")],["Recorded total",m(c+"+\\log_{10}\\left("+frac(observed,scale)+"\\right)")]]},parts:[
-   P("Write the correct sum in the form "+m(c+"+\\log_{10} k")+" and give "+m("k")+".",2,ans.int(a*b),"Add the constants and use the product law for the two logarithms."),
-   P("Find correct sum minus recorded sum. Give an exact value.",3,ans.int(-shift),"The constants cancel. Combine the difference of logarithms into the logarithm of a quotient. The quotient is a power of ten, whose exponent can be read exactly.")
+  return{params:{a,b,p,q,observed,scale},stem:"The table shows two readings from an instrument and their total, as written in a report. The two readings are correct, but the total is wrong.",
+   table:{head:["Quantity","Value"],rows:[["First reading",m(p+"+\\log_{10}("+a+")")],["Second reading",m(q+"+\\log_{10}("+b+")")],["Total in the report",m(c+"+\\log_{10}\\left("+frac(observed,scale)+"\\right)")]]},parts:[
+   P("The correct total can be written in the form "+m(c+"+\\log_{10} k")+". Find the value of "+m("k")+".",2,ans.int(a*b),"Add the constants and use the product law for the two logarithms."),
+   P("Find the exact value of the correct total minus the total in the report.",3,ans.int(-shift),"The constants cancel. Combine the difference of logarithms into the logarithm of a quotient. The quotient is a power of ten, so its logarithm is the exponent.")
   ]};
  });
 
- add("weighted-pole-reconstruction","aa-hl","1.11",["AHL1.11.distinct-linear-factors","AHL1.11.cover-up-or-compare"],3,"equation","Recover both partial fractions from two weighted observations",({rng})=>{
+ add("weighted-pole-reconstruction","aa-hl","1.11",["AHL1.11.distinct-linear-factors","AHL1.11.cover-up-or-compare"],3,"equation","Find partial fractions from two function values",({rng})=>{
   const p=rng.int(1,7),gap=rng.int(2,6),q=p+gap,A=rng.nonzero(-6,7),k=rng.int(1,3),c=rng.nonzero(-6,7),B=2*k*c;
   const x=q+k,y=q+2*k,U=A+2*c*(x-p),V=A+c*(y-p);
-  return{params:{p,q,x,y,U,V},stem:"A proper rational function has the form "+m("R(x)=\\dfrac{A}{x-"+p+"}+\\dfrac{B}{x-"+q+"}")+". Let "+m("T(x)=(x-"+p+")R(x)")+" at all allowed inputs. It is known that "+m("T("+x+")="+num(U))+" and "+m("T("+y+")="+num(V))+".",parts:[
-   P("Find "+m("B")+".",3,ans.int(B),"After multiplying through, the observations are both of the form "+m("T(t)=A+B\\dfrac{t-"+p+"}{t-"+q+"}")+".",
+  return{params:{p,q,x,y,U,V},stem:"Let "+m("R(x)=\\dfrac{A}{x-"+p+"}+\\dfrac{B}{x-"+q+"}")+", where "+m("A")+" and "+m("B")+" are constants. Let "+m("T(x)=(x-"+p+")R(x)")+" for all values of "+m("x")+" at which "+m("R(x)")+" is defined. It is given that "+m("T("+x+")="+num(U))+" and "+m("T("+y+")="+num(V))+".",parts:[
+   P("Find "+m("B")+".",3,ans.int(B),"Multiplying "+m("R(x)")+" by "+m("x-"+p)+" gives "+m("T(x)=A+B\\dfrac{x-"+p+"}{x-"+q+"}")+". Substitute the two given values of "+m("x")+".",
     "Subtract the two equations to eliminate "+m("A")+" and solve the resulting linear equation."),
-   P("Find "+m("A")+".",2,ans.int(A),"Substitute the coefficient just found into either of the weighted observations.")
+   P("Find "+m("A")+".",2,ans.int(A),"Substitute the value of "+m("B")+" into either of the two equations.")
   ]};
  });
 
@@ -17307,31 +17307,31 @@ QB_PRACTICE_PARTS.push([258, function () { // w3-number.js
   // Different instruments can have different rounding step sizes; choose consistent displays.
   const B=steps[1]===2?b+b%2:b, A=steps[0]===2?a+a%2:a, estimate=A-B;
   const e=u+v,min=estimate-e,max=estimate+e;
-  return{params:{A,B,u,v},stem:"A sensor estimates a positive difference by subtracting displayed readings "+N(B)+" from "+N(A)+". The first reading is rounded to the nearest "+N(steps[0])+" units and the second to the nearest "+N(steps[1])+" units.",parts:[
+  return{params:{A,B,u,v},stem:"Two sensors display the readings "+N(A)+" and "+N(B)+". The first reading is rounded to the nearest "+(steps[0]===1?"unit":N(steps[0])+" units")+" and the second to the nearest "+(steps[1]===1?"unit":N(steps[1])+" units")+". The displayed difference, "+m(A+"-"+B)+", is used to estimate the true difference.",parts:[
    P("Find the lower bound for the true difference.",2,ans.dec(min),"Subtract the highest possible second reading from the lowest possible first reading."),
    P("Find the upper bound for the true difference.",1,ans.dec(max),"Subtract the lowest possible second reading from the highest possible first reading."),
-   P("Find the upper bound for the absolute percentage error in the displayed difference, using the true difference as the denominator. Give your answer to three significant figures.",3,ans.sf(100*e/min),
+   P("Find the upper bound for the percentage error when the displayed difference is used as an estimate of the true difference. Give your answer to three significant figures.",3,ans.sf(100*e/min),
     "The absolute error has the same bound at either end. Dividing by the smaller possible true difference makes the relative error larger.")
   ]};
  });
 
  add("annuity-shifted-stream","ai-sl","1.7",["AI-SL1.7.future-value-deposits","AI-SL1.7.compare-interpret"],3,"table","Compare deposit streams shifted by one period",({rng})=>{
   const d=rng.int(3,13),rate=rng.pick([1,2,4,5,8]),t=rng.int(3,7),first=rng.bool(),X=first?"A":"B",Y=first?"B":"A",when=[["End of month one","End of month "+N(t)],["End of month two","End of month "+N(t+1)]];
-  return{params:{d,rate,t,first},stem:"Two simulated plans each make "+N(t)+" deposits of "+N(d)+" euros, one per month. Plan "+X+"'s first deposit is at the end of month one; Plan "+Y+" starts one month later. Both accounts pay "+N(rate)+" percent interest each month before that month's deposit. Compare both balances just after Plan "+Y+"'s last deposit.",
+  return{params:{d,rate,t,first},stem:"In each of two savings plans, "+N(t)+" monthly deposits of "+N(d)+" euros are made. Plan "+X+" has its first deposit at the end of month one, and Plan "+Y+" starts one month later. Both accounts pay "+m(rate+"\\%")+" interest each month, which is added just before the deposit for that month. The balances of the two plans are compared just after the last deposit in Plan "+Y+".",
    table:{head:["Plan","First deposit","Last deposit"],rows:[["A",...when[first?0:1]],["B",...when[first?1:0]]]},parts:[
     P("Which plan has the greater balance?",1,choice(rng,item("Plan "+X,X),item("Plan "+Y,Y),item("They have the same balance","same")),"Every deposit in "+X+" was made one period earlier, so it earns one extra period of interest."),
-    P("By what exact percentage does "+X+"'s balance exceed "+Y+"'s?",2,ans.int(rate),"Each term of "+X+"'s balance is the corresponding term of "+Y+"'s balance multiplied by the same one-period growth factor."),
-    P("Find the exact ratio of "+Y+"'s balance to "+X+"'s balance. Give your answer as a fraction.",2,ans.frac(100,100+rate),"Reverse the direction of the comparison by taking the reciprocal of the multiplier.")
+    P("The balance of Plan "+X+" is "+m("p\\%")+" greater than the balance of Plan "+Y+". Find the exact value of "+m("p")+".",2,ans.int(rate),"Each term of "+X+"'s balance is the corresponding term of "+Y+"'s balance multiplied by the same one-period growth factor."),
+    P("Find the exact value of the balance of Plan "+Y+" divided by the balance of Plan "+X+". Give your answer as a fraction.",2,ans.frac(100,100+rate),"Reverse the direction of the comparison by taking the reciprocal of the multiplier.")
   ]};
  });
 
- add("eigenline-reconstruct-column","ai-hl","1.15",["AI-AHL1.15.eigenvectors","AI-AHL1.15.diagonalise"],3,"equation","Recover an unknown matrix from two eigenline responses",({rng})=>{
+ add("eigenline-reconstruct-column","ai-hl","1.15",["AI-AHL1.15.eigenvectors","AI-AHL1.15.diagonalise"],3,"equation","Find a matrix from its action on two eigenvectors",({rng})=>{
   const a=rng.nonzero(-5,6),d=rng.nonzero(-5,6),r=rng.nonzero(-6,6),s=rng.pick([-2,-1,1,2]),h=r+2*s;
   const A=[[r+s,s],[s,r+s]], v=[[a],[a]],w=[[d],[-d]];
-  return{params:{r,h,a,d},stem:"A real matrix "+m("M")+" sends "+m(prettyMatrix(v))+" to "+m(prettyMatrix([[h*a],[h*a]]))+" and sends "+m(prettyMatrix(w))+" to "+m(prettyMatrix([[r*d],[-r*d]]))+".",parts:[
-   P("Find the larger eigenvalue of "+m("M")+".",2,ans.int(Math.max(r,h)),"Each output is a scalar multiple of its nonzero input. Compare the two scale factors."),
-   P("Find the entry in row one, column two of "+m("M")+".",3,ans.int(A[0][1]),
-    "Scale the inputs to obtain "+m(prettyMatrix([[1],[1]]))+" and "+m(prettyMatrix([[1],[-1]]))+". Subtract these inputs and divide by two to obtain the second unit vector. Do the same to their outputs.")
+  return{params:{r,h,a,d},stem:"The real matrix "+m("M")+" satisfies "+m("M"+prettyMatrix(v)+"="+prettyMatrix([[h*a],[h*a]]))+" and "+m("M"+prettyMatrix(w)+"="+prettyMatrix([[r*d],[-r*d]]))+".",parts:[
+   P("Find the larger eigenvalue of "+m("M")+".",2,ans.int(Math.max(r,h)),"Each result is a scalar multiple of the vector that is multiplied by "+m("M")+". Compare the two scalars."),
+   P("Find the entry in the first row and second column of "+m("M")+".",3,ans.int(A[0][1]),
+    "Scale the two vectors to obtain "+m(prettyMatrix([[1],[1]]))+" and "+m(prettyMatrix([[1],[-1]]))+". Subtract these vectors and divide by two to obtain "+m(prettyMatrix([[0],[1]]))+". Do the same to the results. This gives the second column of "+m("M")+".")
   ]};
  });
 })(globalThis);
@@ -17358,50 +17358,50 @@ rg("outlier-equality","Identify an outlier and decide whether to keep it",S,"4.1
  const beyond=side<0?"below the lower quartile":"above the upper quartile", distance=Math.abs(v-near);
  return Q({a,g,side,v,confirmed},T`The lower and upper quartiles of a set of waiting times are $${a}$ and $${a+g}$ minutes. A value is an outlier if it lies more than $1.5$ interquartile ranges below the lower quartile or above the upper quartile.`,[
   P(T`Is a waiting time of $${v}$ minutes an outlier?`,1,C(r,out?"out":"inside",[V("Yes","out"),V("No","inside"),V("Cannot be determined from the given information","unknown")]),T`The interquartile range is $${a+g}-${a}=${g}$, so $1.5 \times ${g}=${1.5*g}$. The time is $${distance}$ minutes ${beyond}. This is ${out?"more":"not more"} than $${1.5*g}$, so it is ${out?"an outlier":"not an outlier"}.`),
-  P(`${confirmed?"A second clock independently confirms this time.":"A faulty clock gave this reading, and the correct time is not known."} What should the analyst do with this record?`,1,C(r,confirmed?"keep":"exclude",[V("Keep the recorded time in the data.","keep"),V("Exclude the recorded time and note why.","exclude"),V("Replace the recorded time with the nearest quartile.","replace")]),confirmed?"Keep the reading because it is a genuine observation, even if it is unusually far from the other values.":"Exclude the reading because it is a known error. An unusual value is not, on its own, a reason to exclude it.")
+  P(`${confirmed?"A second clock independently confirms this time.":"A faulty clock gave this reading, and the correct time is not known."} What should be done with this value?`,1,C(r,confirmed?"keep":"exclude",[V("Keep the time in the data.","keep"),V("Remove the time from the data and say why.","exclude"),V("Replace the time with the nearest quartile.","replace")]),confirmed?"Keep the value because it is correct, even if it is far from the other values.":"Remove the value because it is known to be an error. A value should not be removed only because it is unusual.")
  ]);
 });
 rg("box-summary-tradeoff","Compare two box summaries when IQR and total range disagree",S,"4.2",3,"table",["SL4.2.box-plot","SL4.2.compare-distributions"],({rng:r})=>{
  const base=r.int(24,63),k=r.int(5,10),l=r.int(2,k-2),outer=r.int(7,11),gap=r.int(1,8),adj=r.int(-3,3),iA=[base-outer,base,base+l,base+k,base+k+outer],b=base+adj,iB=[b-2,b,b+2,b+k+gap,b+k+gap+2],flip=r.int(0,1),a=flip?iB:iA,c=flip?iA:iB,k1=a[3]-a[1],k2=c[3]-c[1],ra=a[4]-a[0],rb=c[4]-c[0];
- return Q({a,c},"The two five-number summaries record complete sample ranges, with no omitted outliers.",[
-  P("How much larger is the larger interquartile range than the smaller one?",2,A.int(Math.abs(k1-k2)),T`The interquartile ranges are $${k1}$ and $${k2}$. They differ by $${Math.abs(k1-k2)}$.`),
-  P("Which batch has the wider overall range?",1,C(r,ra>rb?"A":"B",[V("Batch A.","A"),V("Batch B.","B"),V("Neither; the overall ranges are equal.","same")]),T`Use the endpoints, not the quartiles. The ranges are $${ra}$ and $${rb}$.`),
-  P("A supervisor adds a constant to every reading in batch B so its median matches batch A. What signed constant must be added?",2,A.int(a[2]-c[2]),T`Match the medians by adding $${a[2]}-${c[2]}=${a[2]-c[2]}$ to each reading. Translating an entire batch does not change either measure of spread.`)
+ return Q({a,c},"The table shows the minimum, quartiles, median and maximum for two batches of measurements, A and B. Neither batch has any outliers.",[
+  P("Find the positive difference between the interquartile ranges of the two batches.",2,A.int(Math.abs(k1-k2)),T`The interquartile ranges are $${k1}$ and $${k2}$. They differ by $${Math.abs(k1-k2)}$.`),
+  P("Which batch has the greater range?",1,C(r,ra>rb?"A":"B",[V("Batch A.","A"),V("Batch B.","B"),V("Neither; the ranges are equal.","same")]),T`Use the minimum and maximum, not the quartiles. The ranges are $${ra}$ and $${rb}$.`),
+  P("The same number $c$ is added to every measurement in batch B, so that the medians of the two batches are equal. Find the value of $c$.",2,A.int(a[2]-c[2]),T`Subtract the median of batch B from the median of batch A: $c=${a[2]}-${c[2]}=${a[2]-c[2]}$. Adding the same number to every measurement does not change the range or the interquartile range.`)
  ],table(["Batch","Minimum","Lower quartile","Median","Upper quartile","Maximum"],[["A",...a],["B",...c]]));
 });
 rg("pooled-spread-as-offsets","Recover pooled spread from two internally summarised batches",S,"4.3",4,"table",["SL4.3.mean-totals","SL4.3.sd-variance","SL4.3.compare-average-spread"],({rng:r})=>{
  const s=r.int(7,16),t=r.int(6,19),a=r.int(26,59),b=a+r.int(3,13),d=r.int(2,7),e=r.int(2,8),size=2*(s+t);
  const total=2*s*a+2*t*b,ss=s*((a-d)**2+(a+d)**2)+t*((b-e)**2+(b+e)**2),m=total/size,sd=Math.sqrt(ss/size-m*m);
- return Q({s,t,a,b,d,e},"Two workshops combined their measurements. Each row states how many times each of the two shown values occurs. Use population standard deviation: divide the total squared deviations by the number of values.",[
-  P("Find the mean of the combined data.",2,A.sf(m),T`There are $${size}$ measurements. Weight each displayed value by its frequency: the total is $${num(total)}$, hence mean $${sf(m)}$.`),
+ return Q({s,t,a,b,d,e},"Two workshops, A and B, combine their measurements. In each workshop only two different values were measured, and each of them occurred the number of times shown in the table.",[
+  P("Find the mean of the combined data.",2,A.sf(m),T`There are $${size}$ measurements. Multiply each value by its frequency and add: the total is $${num(total)}$, so the mean is $${sf(m)}$.`),
   P("Find the population standard deviation of the combined data.",3,A.sf(sd),T`Enter all four values with their frequencies in one-variable statistics, or use mean square minus square of the mean. The sum of weighted squares is $${num(ss)}$; the resulting standard deviation is $${sf(sd)}$.`),
-  P("Why is a weighted average of the two workshops' standard deviations not generally correct?",2,C(r,"offset",[V("It misses variation between the two workshops' means.","offset"),V("Standard deviation can only be computed on one workshop at a time.","single"),V("Unequal sample sizes make an overall mean impossible.","means")]),"Variation comes both from spread within each workshop and from the different locations of their centres.")
- ],table(["Workshop","Values measured","Frequency of each value"],[["A",T`$${a-d},\quad ${a+d}$`,s],["B",T`$${b-e},\quad ${b+e}$`,t]]));
+  P("A student finds the standard deviation of each workshop and then calculates the weighted mean of the two standard deviations. Why does this not give the standard deviation of the combined data?",2,C(r,"offset",[V("It does not take into account the difference between the means of the two workshops.","offset"),V("A standard deviation can be calculated only for the data from one workshop.","single"),V("The combined data have no mean if the workshops have different numbers of measurements.","means")]),"The spread of the combined data comes from the spread within each workshop and from the difference between the two means.")
+ ],table(["Workshop","Values","Frequency of each value"],[["A",T`$${a-d},\quad ${a+d}$`,s],["B",T`$${b-e},\quad ${b+e}$`,t]]));
 },true);
 rg("regression-crossover-window","Recover a fitted line and check where two predictions can be compared",S,"4.4",3,"table",["SL4.4.mean-point","SL4.4.predict","SL4.4.interpret-ab"],({rng:r})=>{
  const xbar=r.int(4,11),ybar=r.int(31,65),m=r.int(2,5),other=m+r.pick([-1,1])*r.int(1,2),crossAt=r.int(2,15),k=ybar-m*xbar,alt=k+(m-other)*crossAt;
  const lo=r.int(3,7),hi=r.int(9,13),okay=lo<=crossAt&&crossAt<=hi;
- return Q({xbar,ybar,m,other,alt,lo,hi},"Two separate datasets were each fitted with a least-squares regression of response on input. Treat predictions inside the stated common observed input range as interpolations.",[
-  P("Find the intercept of fitted line A.",2,A.int(k),T`The fitted line goes through its mean point. Substitute to get $${ybar}-${m}(${xbar})=${k}$.`),
-  P("At which input do the two model predictions agree?",2,A.int(crossAt),T`Equate the two fitted values and rearrange to get $x=${crossAt}$.`),
-  P(T`Classify that input relative to the common observed interval $[${lo},${hi}]$.`,1,C(r,okay?"in":crossAt<lo?"left":"right",[V("Interpolation in the common range.","in"),V("Extrapolation below the common range.","left"),V("Extrapolation above the common range.","right")]),T`Compare $${crossAt}$ with both observed endpoints.`)
- ],table(["Model","Slope","Intercept","Mean input","Mean response"],[["A",m,"Unknown",xbar,ybar],["B",other,alt,"Not given","Not given"]]));
+ return Q({xbar,ybar,m,other,alt,lo,hi},"The table gives information about the regression lines of $y$ on $x$ for two different sets of data, A and B.",[
+  P("Find the $y$-intercept of regression line A.",2,A.int(k),T`The regression line passes through the mean point. Substitute to get $${ybar}-${m}(${xbar})=${k}$.`),
+  P("Find the value of $x$ for which the two regression lines predict the same value of $y$.",2,A.int(crossAt),T`Equate the two expressions for $y$ and rearrange to get $x=${crossAt}$.`),
+  P(T`In both sets of data, the values of $x$ go from $${lo}$ to $${hi}$. Which description is correct for a prediction at the value of $x$ found in part (b)?`,1,C(r,okay?"in":crossAt<lo?"left":"right",[V("It is interpolation, because the value of $x$ is inside the range of the data.","in"),V("It is extrapolation, because the value of $x$ is below the range of the data.","left"),V("It is extrapolation, because the value of $x$ is above the range of the data.","right")]),T`Compare $${crossAt}$ with the smallest and largest values of $x$ in the data.`)
+ ],table(["Regression line","Gradient","$y$-intercept","Mean of $x$","Mean of $y$"],[["A",m,"Unknown",xbar,ybar],["B",other,alt,"Not given","Not given"]]));
 });
 rg("blend-payout-threshold","Match an expected payout, then assess the resulting chance of a large prize",S,"4.7",4,"table",["SL4.7.expected-value","SL4.7.table-probabilities","SL4.7.unknowns-from-mean"],({rng:r})=>{
  const base=r.int(3,9),step=r.int(2,6),d=r.int(9,18),u=r.int(2,4),v=r.int(5,8),wa=r.int(2,d-2),pa=u/10,pb=v/10,threshold=base+step,
    a=base+step*pa,b=base+step*2*pb,n=(10*base*d+step*(wa*u+2*(d-wa)*v));
- return Q({base,step,d,u,v,wa},"A toy dispenser chooses one mode at random and then draws a prize using the distribution for that mode. All prizes are measured in points.",[
-  P("Find the expectation for mode B alone. Give an exact value.",2,A.frac(10*base+2*step*v,10),T`Mode B has the base prize plus an extra $${2*step}$ points with probability $${frac(v,10)}$. Its expectation is $${num(b)}$.`),
-  P(T`The dispenser's overall expected prize is $${frac(n,10*d)}$. Find the exact probability it selects mode B.`,3,A.frac(d-wa,d),T`Write $p$ for the selection probability. Solve $(1-p)(${num(a)})+p(${num(b)})=${frac(n,10*d)}$ for $p$, giving $${frac(d-wa,d)}$.`),
-  P(T`Find the exact probability of a prize strictly greater than $${threshold}$ points.`,2,A.frac((d-wa)*v,10*d),T`Only the larger prize from mode B qualifies. Multiply the selection probability by $${frac(v,10)}$.`)
- ],table(["Mode","Base prize","Chance of base prize","Higher prize","Chance of higher prize"],[["A",base,N(1-pa),threshold,N(pa)],["B",base,N(1-pb),base+2*step,N(pb)]]));
+ return Q({base,step,d,u,v,wa},"A game machine chooses mode A or mode B at random. It then gives a prize, in points, with the probabilities shown in the table for that mode.",[
+  P("Find the exact expected prize when mode B is chosen.",2,A.frac(10*base+2*step*v,10),T`Mode B gives the lower prize plus an extra $${2*step}$ points with probability $${frac(v,10)}$. The expected prize is $${num(b)}$.`),
+  P(T`The expected prize in one game is $${frac(n,10*d)}$ points. Find the exact probability that the machine chooses mode B.`,3,A.frac(d-wa,d),T`Let $p$ be the probability that mode B is chosen. Solve $(1-p)(${num(a)})+p(${num(b)})=${frac(n,10*d)}$ for $p$, giving $${frac(d-wa,d)}$.`),
+  P(T`Find the exact probability that the prize in one game is greater than $${threshold}$ points.`,2,A.frac((d-wa)*v,10*d),T`Only the higher prize in mode B is greater than this. Multiply the probability that mode B is chosen by $${frac(v,10)}$.`)
+ ],table(["Mode","Lower prize","Probability of lower prize","Higher prize","Probability of higher prize"],[["A",base,N(1-pa),threshold,N(pa)],["B",base,N(1-pb),base+2*step,N(pb)]]));
 },true,true);
 rg("normal-union-reflection","Reflect a shifted interval without counting the overlap twice",S,"4.9",3,"words",["SL4.9.symmetry-probability","SL4.9.central-interval"],({rng:r})=>{
  const m=r.int(22,76),h=r.int(3,10),k=2*h+r.int(1,7),sigma=k+r.int(2,12);
  const q=Math.round(1000*(2*normalLeft(h/sigma)-1)),w=Math.round(1000*(normalLeft(h/sigma)-normalLeft(-k/sigma))),p=w-q,raw=w/1000;
- return Q({m,h,k,q,p,sigma},T`The normal variable $X$ has mean $${m}$. Its probability of falling from $${m-h}$ to $${m+h}$ is $${num(q/1000)}$. Its probability of falling from $${m-k}$ to $${m+h}$ is $${num(raw)}$. Use the quoted probabilities as exact for this exercise.`,[
-  P(T`Find the probability of falling from $${m+h}$ to $${m+k}$.`,3,A.frac(p,1000),T`Subtract the central interval from the wider interval to get the left flank. The right flank has that same mass by reflection about the mean.`),
-  P(T`Find the probability of falling outside $[${m-k},${m+k}]$.`,2,A.frac(1000-q-2*p,1000),T`The full inner region consists of the central probability and both flanks. Subtract $${num((q+2*p)/1000)}$ from one.`)
+ return Q({m,h,k,q,p,sigma},T`The random variable $X$ is normally distributed with mean $${m}$. It is given that $\mathrm{P}(${m-h}<X<${m+h})=${num(q/1000)}$ and $\mathrm{P}(${m-k}<X<${m+h})=${num(raw)}$.`,[
+  P(T`Find $\mathrm{P}(${m+h}<X<${m+k})$.`,3,A.frac(p,1000),T`Subtract the two given probabilities to find $\mathrm{P}(${m-k}<X<${m-h})$. By symmetry about the mean, this is equal to the required probability.`),
+  P(T`Find the probability that $X$ is less than $${m-k}$ or greater than $${m+k}$.`,2,A.frac(1000-q-2*p,1000),T`Add the answer to part (a) to $\mathrm{P}(${m-k}<X<${m+h})$ to get $\mathrm{P}(${m-k}<X<${m+k})=${num((q+2*p)/1000)}$. Subtract this from one.`)
  ]);
 });
 rg("spearman-reverse-scale","Reverse one rank column without breaking its ties",I,"4.10",2,"table",["AI-SL4.10.rank-data","AI-SL4.10.interpret-rs","AI-SL4.10.compare-with-r"],({rng:r})=>{
@@ -17410,21 +17410,21 @@ rg("spearman-reverse-scale","Reverse one rank column without breaking its ties",
  const cross=xr.reduce((s,v,i)=>s+(v-m)*(yr[i]-m),0);
  const variance=xs=>xs.reduce((s,x)=>s+(x-m)**2,0);
  const rs=Math.round(100*cross/Math.sqrt(variance(xr)*variance(yr)));
- return Q({n,start,rs,ax,b,k,xr},T`A study compares two variables using paired readings from $${n}$ samples. From the table, two samples tie in the Y positions shown. Rank from smallest to largest. The published Spearman coefficient, to two decimal places, is $${num(rs/100)}$. Y is then recoded to $y'=${ax}-${b}y$ before ranking again; X stays unchanged.`,[
-  P("Find the average rank of the tied Y readings after recoding.",2,A.frac(2*rev,2),T`The original average rank is $${num(r0)}$. Reversing the rank order maps each original rank $r$ to $${n+1}-r$. It therefore maps the tied average to $${num(rev)}$.`),
-  P("Using the displayed value, give the Spearman coefficient after recoding.",2,A.frac(-rs,100),T`The ranked Y column is reflected, so correlation changes sign but not magnitude. The new reported value is $${num(-rs/100)}$.`)
- ],table(["Readings","Original Y value","Original sorted positions occupied"],[["Tied pair",k,T`$${start}\text{ and }${start+1}$`]]));
+ return Q({n,start,rs,ax,b,k,xr},T`Two variables, $x$ and $y$, are measured for $${n}$ samples. The values of each variable are ranked from smallest to largest. Two samples have the same value of $y$, as shown in the table, and there are no other equal values. Spearman's rank correlation coefficient is $${num(rs/100)}$, correct to two decimal places. Each value of $y$ is then replaced by $w=${ax}-${b}y$, and the values of $w$ are ranked from smallest to largest.`,[
+  P("Find the rank given to each of the two equal values of $w$.",2,A.frac(2*rev,2),T`The two equal values of $y$ both have rank $${num(r0)}$. The order of the values of $w$ is the reverse of the order of the values of $y$, so a rank $r$ becomes $${n+1}-r$. The new rank is $${num(rev)}$.`),
+  P("Write down Spearman's rank correlation coefficient for $x$ and $w$, correct to two decimal places.",2,A.frac(-rs,100),T`The order of the ranks is reversed, so the coefficient changes sign but not size. The new value is $${num(-rs/100)}$.`)
+ ],table(["Samples","Value of $y$","Positions in the ordered list"],[["The two equal values",k,T`$${start}\text{ and }${start+1}$`]]));
 });
 rg("goodness-of-fit-critical-contribution","Find which categories drive a goodness-of-fit decision",I,"4.11",3,"table",["AI-SL4.11.expected-frequencies","AI-SL4.11.goodness-of-fit","AI-SL4.11.conclusion"],({rng:r})=>{
  const e=r.pick([20,25,28,32,36,40]),d=r.int(7,13),k=r.int(1,5),pivot=r.int(0,3),mid=(pivot+1)%4,last=(pivot+2)%4,raw=[e,e,e,e],cut=7.815,score=(d*d+k*k+(d-k)**2)/e,yes=score>cut;
  raw[pivot]+=d;raw[mid]-=k;raw[last]-=d-k;
- const names=["A","B","C","D"], opts=names.map(x=>V("Category "+x+".",x));
- return Q({e,raw},T`A workshop tests whether four equally likely labels match the observed counts. All observations are independent. The significance level is $5\%$ and the given critical chi-squared statistic is $7.815$; reject equal probabilities only if the statistic exceeds that value.`,[
-  P("Find the expected count in each category.",1,A.int(e),T`The total $${e*4}$ is split equally over the four categories, giving $${e}$.`),
-  P("Find the exact chi-squared statistic.",2,A.frac(d*d+k*k+(d-k)**2,e),T`Sum $\dfrac{(O-E)^2}{E}$ across all four categories. With common expected count $${e}$, this is $${frac(d*d+k*k+(d-k)**2,e)}$.`),
-  P("Which category contributes the most to the statistic?",1,C(r,names[pivot],opts),"Since expected counts are equal, the largest absolute deviation gives the largest contribution."),
-  P("Which decision follows from the stated rule?",1,C(r,yes?"reject":"retain",[V("Reject equal probabilities.","reject"),V("Do not reject equal probabilities.","retain"),V("The observations prove the probabilities equal.","proved")]),T`The statistic is ${yes?"above":"below"} $7.815$. A non-rejection would not prove equal probabilities.`)
- ],table(["Label",...names],[["Observed",...raw]]));
+ const names=["A","B","C","D"], opts=names.map(x=>V("Label "+x+".",x));
+ return Q({e,raw},T`Labels A, B, C and D are given to customers at random. The table shows the number of customers who received each label. A $\chi^2$ goodness of fit test at the $5\%$ significance level is used to test whether the four labels are equally likely. The critical value is $7.815$.`,[
+  P("Find the expected frequency of each label.",1,A.int(e),T`The total $${e*4}$ is divided equally between the four labels, giving $${e}$.`),
+  P(T`Find the exact value of the $\chi^2$ statistic.`,2,A.frac(d*d+k*k+(d-k)**2,e),T`Sum $\dfrac{(O-E)^2}{E}$ for all four labels. With expected frequency $${e}$, this is $${frac(d*d+k*k+(d-k)**2,e)}$.`),
+  P(T`Which label makes the largest contribution to the $\chi^2$ statistic?`,1,C(r,names[pivot],opts),"The expected frequencies are equal, so the label with the largest difference between observed and expected frequencies makes the largest contribution."),
+  P("What is the conclusion of the test?",1,C(r,yes?"reject":"retain",[V("There is sufficient evidence that the four labels are not equally likely.","reject"),V("There is not sufficient evidence that the four labels are not equally likely.","retain"),V("The test proves that the four labels are equally likely.","proved")]),T`The statistic is ${yes?"greater":"less"} than the critical value, $7.815$. A test cannot prove that the labels are equally likely.`)
+ ],table(["Label",...names],[["Observed frequency",...raw]]));
 });
 rg("compare-vertical-retunes","Compare two models using squared residuals",H,"4.13",2,"table",["AI-AHL4.13.ssres","AI-AHL4.13.minimise-ssres"],({rng:r})=>{
  const base=r.int(6,13),growth=r.int(3,7),obs=Array.from({length:3},(_,i)=>base+(i+1)*growth+r.int(-1,1));
@@ -17438,27 +17438,27 @@ rg("compare-vertical-retunes","Compare two models using squared residuals",H,"4.
 });
 rg("clt-average-or-total","Translate a threshold on an average and justify a normal model",H,"4.15",2,"words",["AI-AHL4.15.sample-mean","AI-AHL4.15.central-limit-theorem"],({rng:r})=>{
  const normal=r.int(0,1)===1,root=r.int(4,10),n=root*root,m=r.int(10,28),sd=r.int(2,6)*root,change=r.pick([-1,1])*r.int(1,4),k=m+change;
- return Q({n,m,sd,k,normal},T`A machine's reading is ${normal?"normally distributed":"not normally distributed"}. Its mean is $${m}$ and standard deviation is $${sd}$. Take $${n}$ independent readings from the same process. The average is $\bar X$ and the sum is $T$.`,[
-  P(T`Give the value $t$ such that $\bar X>${k}$ means exactly $T>t$.`,1,A.int(n*k),T`Multiply the threshold by the sample size. The two events are identical.`),
-  P(T`Find the standard deviation of $\bar X$.`,1,A.int(sd/root),T`Divide the individual standard deviation by $\sqrt{${n}}$, giving $${sd/root}$.`),
-  P("Which statement about this machine's readings and their average is justified?",1,C(r,normal?"exact":"limit",[V("The individual reading and every independent sample average are exactly normal.","exact"),V("The individual reading is not normal, but the standardised sample average converges to a standard normal distribution as sample size grows.","limit"),V("Taking additional readings makes the distribution of a single reading approach the normal distribution.","single")]),normal?"A normal source makes the individual reading exactly normal, and a sum of independent normal readings is exactly normal.":"The central limit theorem concerns the standardised sample average as sample size grows. Without more about the source, it does not guarantee approximation quality at the stated sample size. The standard deviation in (b) is exact.")
+ return Q({n,m,sd,k,normal},T`A reading taken by a machine is ${normal?"normally distributed":"not normally distributed"}. It has mean $${m}$ and standard deviation $${sd}$. The machine takes $${n}$ independent readings. Their mean is $\bar X$ and their sum is $T$.`,[
+  P(T`The event $\bar X>${k}$ is the same as the event $T>t$. Find the value of $t$.`,1,A.int(n*k),T`The sum is $${n}$ times the mean, so multiply $${k}$ by $${n}$.`),
+  P(T`Find the standard deviation of $\bar X$.`,1,A.int(sd/root),T`Divide the standard deviation of one reading by $\sqrt{${n}}$, giving $${sd/root}$.`),
+  P("Which statement about the readings from this machine is correct?",1,C(r,normal?"exact":"limit",[V("One reading is normally distributed, and the mean of any number of independent readings is also normally distributed.","exact"),V("One reading is not normally distributed, but the distribution of the mean of $n$ readings gets closer to a normal distribution as $n$ increases.","limit"),V("The distribution of one reading gets closer to a normal distribution as more readings are taken.","single")]),normal?"Each reading is normally distributed, and the mean of independent normally distributed readings is also normally distributed.":"This is the central limit theorem. It is about the mean of many readings, not about one reading.")
  ]);
 });
 rg("trade-false-alarm-and-miss","Compare false-alarm and miss probabilities when a cutoff changes",H,"4.18",3,"table",["AI-AHL4.18.error-probability","AI-AHL4.18.errors-in-context"],({rng:r})=>{
  const d=r.pick([20,25,40,50]),n0=r.int(2,5),n1=r.int(2,7),n2=r.int(1,4),nc=d-n0-n1-n2,alt0=r.int(1,4),alt1=r.int(2,5),alt2=r.int(3,7),alt3=d-alt0-alt1-alt2,x=r.int(5,14),strict=r.int(0,1)===1;
  const old=x+(strict?2:3),next=x+(strict?3:2),i=n2+(strict?n1:0),ii=alt0+alt1+(strict?alt2:0);
- return Q({d,n0,n1,n2,nc,alt0,alt1,alt2,alt3,x,old,next},T`A monitor returns one of four scores, in increasing order. The table gives exact probabilities when a machine is healthy or faulty. An alert rejects the healthy-state hypothesis.`,[
-  P(T`With the alert rule “score at least $${old}$”, find the exact probability of a Type I error.`,2,A.frac(i,d),T`Under healthy conditions, add the probability in the alert region. The total is $${frac(i,d)}$.`),
-  P(T`The rule is changed to “score at least $${next}$”. Find the exact probability of a Type II error under the faulty condition shown.`,2,A.frac(ii,d),T`Use the faulty distribution. Missing a fault means recording a score below $${next}$; its probability is $${frac(ii,d)}$.`),
-  P("How does the change in threshold affect the two error probabilities?",1,C(r,strict?"strict":"loose",[V("False alarms decrease; missed faults increase.","strict"),V("Both error probabilities decrease.","both"),V("False alarms increase; missed faults decrease.","loose")]),T`The new threshold ${strict?"removes a score from":"adds a score to"} the alert region. That score had positive probability under both conditions.`)
+ return Q({d,n0,n1,n2,nc,alt0,alt1,alt2,alt3,x,old,next},T`A monitor checks a machine and gives one of four scores. The table shows the probability of each score when the machine is healthy and when it is faulty. A hypothesis test uses the score to decide between $\mathrm{H}_0$: the machine is healthy, and $\mathrm{H}_1$: the machine is faulty. An alarm is given when $\mathrm{H}_0$ is rejected.`,[
+  P(T`An alarm is given when the score is at least $${old}$. Find the exact probability of a Type I error.`,2,A.frac(i,d),T`For a healthy machine, add the probabilities of the scores that give an alarm. The total is $${frac(i,d)}$.`),
+  P(T`The rule is changed so that an alarm is given when the score is at least $${next}$. Find the exact probability of a Type II error with the new rule.`,2,A.frac(ii,d),T`Use the probabilities for a faulty machine. There is no alarm if the score is below $${next}$; the probability is $${frac(ii,d)}$.`),
+  P("How does this change of rule affect the probabilities of the two types of error?",1,C(r,strict?"strict":"loose",[V("The probability of a Type I error decreases and the probability of a Type II error increases.","strict"),V("Both probabilities decrease.","both"),V("The probability of a Type I error increases and the probability of a Type II error decreases.","loose")]),T`With the new rule, ${strict?"one of the scores no longer gives":"one more score gives"} an alarm. This score is possible for a healthy machine and for a faulty machine.`)
  ],table(["Score",x,x+1,x+2,x+3],[["Healthy",...[nc,n0,n1,n2].map(v=>T`$${frac(v,d)}$`)],["Faulty",...[alt0,alt1,alt2,alt3].map(v=>T`$${frac(v,d)}$`)]]));
 });
 rg("markov-invert-mixed-start","Infer the starting distribution from a one-step outcome",H,"4.19",2,"table",["AI-AHL4.19.transition-matrix","AI-AHL4.19.n-step"],({rng:r})=>{
  const a=r.int(2,8),b=r.pick([1,2,3,4,5,6,7,8,9].filter(v=>Math.abs(v-a)>=2)),p=r.int(2,8),after=p*a+(10-p)*b,step2=after*a+(100-after)*b;
- return Q({a,b,p},"Machines switch between states A and B each day, with these transition probabilities. The columns are the starting states.",[
-  P(T`After one day the proportion in A is $${frac(after,100)}$. Find the exact initial proportion in A.`,2,A.frac(p,10),T`Let the initial proportion in A be $x$. Then $${frac(a,10)}x+${frac(b,10)}(1-x)=${frac(after,100)}$. Solving yields $${frac(p,10)}$.`),
-  P("Find the exact proportion in A after two days.",2,A.frac(step2,1000),T`Apply the same transition rule to the distribution after day one. The resulting proportion is $${frac(step2,1000)}$.`)
- ],table(["Destination","From A","From B"],[["A",T`$${frac(a,10)}$`,T`$${frac(b,10)}$`],["B",T`$${frac(10-a,10)}$`,T`$${frac(10-b,10)}$`]]));
+ return Q({a,b,p},"Each day, every machine in a large group is in state A or state B. The table shows the probabilities of moving from one state to the other, or staying in the same state, from one day to the next.",[
+  P(T`After one day, the proportion of machines in state A is $${frac(after,100)}$. Find the exact initial proportion of machines in state A.`,2,A.frac(p,10),T`Let the initial proportion in A be $x$. Then $${frac(a,10)}x+${frac(b,10)}(1-x)=${frac(after,100)}$. Solving yields $${frac(p,10)}$.`),
+  P("Find the exact proportion of machines in state A after two days.",2,A.frac(step2,1000),T`Use the same probabilities with the proportions after one day. The resulting proportion is $${frac(step2,1000)}$.`)
+ ],table(["Move","From A","From B"],[["To A",T`$${frac(a,10)}$`,T`$${frac(b,10)}$`],["To B",T`$${frac(10-a,10)}$`,T`$${frac(10-b,10)}$`]]));
 });
 })(typeof globalThis==="undefined"?this:globalThis);
 }]);
@@ -17664,7 +17664,7 @@ QB_PRACTICE_PARTS.push([262, function () { // w4-statistics.js
 "use strict";
 const E=root.QBEngine,{ans:A,fmt:F}=E,{num,frac,sf}=F,T=String.raw;
 const N=x=>T`$${num(x)}$`,P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
-const Q=(params,stem,parts,table)=>({params,stem:stem+(parts.some(p=>p.answer.sigfigs&&!p.answer.exact)?" Give approximate answers to $3$ significant figures. Keep unrounded values for later parts.":""),parts,...(table?{table}:{})});
+const Q=(params,stem,parts,table)=>({params,stem:stem+(parts.some(p=>p.answer.sigfigs&&!p.answer.exact)?" Give answers that are not exact to $3$ significant figures. Use unrounded values in later parts.":""),parts,...(table?{table}:{})});
 const table=(head,rows)=>({head,rows:rows.map(r=>r.map(v=>typeof v==="number"?N(v):v))});
 const V=(text,value)=>({text,value});
 const largeFraction=(n,d)=>{
@@ -17686,65 +17686,65 @@ const inv=p=>{let lo=-6,hi=6;for(let i=0;i<54;i++){const m=(lo+hi)/2;if(cdf(m)<p
 reg("uniform-numbered-window","Adjust a uniform sample space when a series of tickets is withdrawn","4.5",3,"words",["SL4.5.equally-likely","SL4.5.expected-occurrences","SL4.5.complement"],({rng:r})=>{
  const size=r.int(54,98),a=r.int(11,24),b=a+r.int(9,20),d=r.int(3,7),m=r.int(4,11),eligible=size-b+a-1;
  const hit=Math.floor(size/d)-Math.floor(b/d)+Math.floor((a-1)/d),total=m*eligible;
- return Q({size,a,b,d,m},T`Tickets are numbered from $1$ to $${size}$. All tickets numbered $${a}$ to $${b}$ inclusive are withdrawn. The machine chooses uniformly from the remaining tickets, returning each ticket before the next choice. It flashes if the ticket number is a multiple of $${d}$.`,[
+ return Q({size,a,b,d,m},T`Tickets are numbered from $1$ to $${size}$. The tickets numbered from $${a}$ to $${b}$ inclusive are removed. A machine chooses one of the remaining tickets at random and then returns it before the next choice. A light flashes if the number on the ticket is a multiple of $${d}$.`,[
   P("Find the number of remaining tickets.",1,A.int(eligible),T`The removed interval contains $${b}-${a}+1$ tickets. Subtract this from $${size}$.`),
-  P("Find the exact probability of a flash on one choice.",2,A.frac(hit,eligible),T`Count the retained multiples using the blocks before and after the withdrawal. There are $${Math.floor((a-1)/d)}$ and $${Math.floor(size/d)-Math.floor(b/d)}$ in the two blocks, so the probability is $${frac(hit,eligible)}$.`),
-  P(T`Find the expected number of choices without a flash in $${total}$ choices.`,2,A.int(m*(eligible-hit)),T`Multiply the complement from (b) by $${total}$. The result is $${m*(eligible-hit)}$.`)
+  P("Find the exact probability that the light flashes on one choice.",2,A.frac(hit,eligible),T`Count the multiples of $${d}$ before and after the removed tickets. There are $${Math.floor((a-1)/d)}$ and $${Math.floor(size/d)-Math.floor(b/d)}$ respectively, so the probability is $${frac(hit,eligible)}$.`),
+  P(T`The machine makes $${total}$ choices. Find the expected number of choices for which the light does not flash.`,2,A.int(m*(eligible-hit)),T`Subtract the probability in (b) from one and multiply by $${total}$. The result is $${m*(eligible-hit)}$.`)
  ]);
 });
-reg("empirical-reroute-cap","Plan a limited reroute using two empirical success rates","4.5",4,"table",["SL4.5.relative-frequency","SL4.5.expected-occurrences"],({rng:r})=>{
+reg("empirical-reroute-cap","Use relative frequencies to plan tests on two machines","4.5",4,"table",["SL4.5.relative-frequency","SL4.5.expected-occurrences"],({rng:r})=>{
  const s=r.int(7,14),t=r.int(9,15),lo=r.int(3,6),hi=lo+r.int(4,10),base=r.int(185,275),cap=r.int(21,48),delta=(hi-lo)/20,min=r.int(5,cap-3),
   target=Number((base*lo/20+delta*(min-.43)).toFixed(3)),initial=base*lo/20,max=initial+delta*cap;
- return Q({s,t,lo,hi,base,cap,target},T`A workshop must assign $${base}$ parts to two calibration routes. Historical data are shown. Use each empirical pass rate as the probability for each part sent there, unchanged by the assignment. Route B can take at most $${cap}$ of the parts; the rest go via A.`,[
-  P("Estimate the expected number that pass if everything goes via route A.",2,A.sf(initial),T`Use A's historical pass proportion $${frac(lo,20)}$ for the entire order, giving $${sf(initial)}$ passes in expectation.`),
-  P(T`Find the smallest whole number to send via route B if at least $${num(target)}$ passes are required in expectation.`,3,A.int(min),T`Moving one part from A to B increases its pass probability by $${num(delta)}$. With $x$ rerouted the expected count is $${num(initial)}+${num(delta)}x$. Solve the target inequality and round $x$ up to $${min}$; this is within the cap.`),
-  P("Find the largest expected number of passes under the cap.",2,A.sf(max),T`Route B has the higher pass rate, so use it for all $${cap}$ allowed parts. This gives $${sf(max)}$ expected passes.`)
- ],table(["Route","Parts previously sent","Parts passed"],[["A",s*20,s*lo],["B",t*20,t*hi]]));
+ return Q({s,t,lo,hi,base,cap,target},T`A workshop tests parts on two machines, A and B. The table shows how many parts were tested on each machine in the past, and how many passed. For each machine, the relative frequency of a pass is used as the probability that a part passes. A new order has $${base}$ parts. At most $${cap}$ of these can be tested on machine B, and the rest are tested on machine A.`,[
+  P("Find the expected number of parts that pass if all the parts are tested on machine A.",2,A.sf(initial),T`The probability of a pass on machine A is $${frac(lo,20)}$. The expected number is $${sf(initial)}$.`),
+  P(T`The expected number of parts that pass must be at least $${num(target)}$. Find the smallest number of parts that must be tested on machine B.`,3,A.int(min),T`Moving one part from A to B increases its pass probability by $${num(delta)}$. With $x$ parts on machine B, the expected number is $${num(initial)}+${num(delta)}x$. Set this greater than or equal to $${num(target)}$, solve and round $x$ up to $${min}$. This is not more than $${cap}$.`),
+  P("Find the greatest possible expected number of parts that pass.",2,A.sf(max),T`Machine B has the higher probability of a pass, so test the maximum of $${cap}$ parts on it. The expected number is $${sf(max)}$.`)
+ ],table(["Machine","Parts tested","Parts that passed"],[["A",s*20,s*lo],["B",t*20,t*hi]]));
 },true);
 reg("percent-improvement-before-forecast","Revise an expected count after a relative change, not a percentage-point change","4.5",4,"table",["SL4.5.relative-frequency","SL4.5.expected-occurrences","SL4.5.complement"],({rng:r})=>{
  const weights=r.int(5,15),a=r.int(137,246),n=weights*1000,f=weights*a,d=r.int(11,27),c=r.int(400,650),k=r.int(1,19),original=a/1000,revised=original*(1+d/100),naive=original+d/100,round=naive*c-revised*c,req=revised*c+k,ps=a*(100+d),minTotal=c+Math.floor((k*100000+ps-1)/ps);
- return Q({weights,a,d,c,k},T`A ticket desk records the proportion of bookings made through its app. A change is expected to increase that proportion by $${d}\%$ relative to what it was. The next week is expected to have $${c}$ bookings. Assume each booking has the revised app probability.`,[
-  P("Find the revised probability that a booking is not made through the app.",2,A.sf(1-revised),T`Multiply the empirical app proportion by $${num(1+d/100)}$, then take the complement: $${sf(1-revised)}$.`),
-  P(T`How many more app bookings would be forecast if $${d}\%$ were mistakenly read as a percentage-point increase? Give the difference in expected counts.`,3,A.sf(round),T`The mistaken probability is $${num(naive)}$, the correct probability is $${num(revised)}$. Multiply their difference by $${c}$, giving $${sf(round)}$.`),
-  P(T`The desk raises its target by $${k}$ app bookings above the revised expected app count. At the same revised probability, find the smallest whole total number of bookings needed to meet the raised target in expectation.`,2,A.int(minTotal),T`Divide $${num(req)}$ by the revised probability. Round the total bookings up to $${minTotal}$.`)
- ],table(["Historical total","Historical app bookings"],[[n,f]]));
+ return Q({weights,a,d,c,k},T`The table shows the number of bookings made with a theatre’s app, out of all its bookings. The proportion of bookings made with the app is expected to increase by $${d}\%$ of its present value. This new proportion is used as the probability that a booking is made with the app. The theatre expects $${c}$ bookings next week.`,[
+  P("Find the new probability that a booking is not made with the app.",2,A.sf(1-revised),T`Multiply the present proportion by $${num(1+d/100)}$, then subtract the result from one: $${sf(1-revised)}$.`),
+  P(T`A student makes a mistake and adds $${num(d/100)}$ to the present proportion instead of increasing it by $${d}\%$. Find how much greater the student’s expected number of app bookings for next week is than the correct expected number.`,3,A.sf(round),T`The student’s probability is $${num(naive)}$, the correct probability is $${num(revised)}$. Multiply their difference by $${c}$, giving $${sf(round)}$.`),
+  P(T`The theatre wants the expected number of app bookings to be at least $${k}$ more than the correct expected number for next week. The new probability does not change. Find the smallest total number of bookings that is needed.`,2,A.int(minTotal),T`Divide $${num(req)}$ by the new probability. Round the total bookings up to $${minTotal}$.`)
+ ],table(["Total number of bookings","Bookings made with the app"],[[n,f]]));
 },true);
-reg("reference-plus-signed-steps","Move by signed steps from a reference in equal units","4.12",0,"words",["SL4.12.standardise","SL4.12.z-score"],({rng:r})=>{
+reg("reference-plus-signed-steps","Find a value a given number of standard deviations from the mean","4.12",0,"words",["SL4.12.standardise","SL4.12.z-score"],({rng:r})=>{
  const a=r.int(22,67),b=r.int(3,9),k=r.pick([-1,1])*r.int(2,5),x=a+b*k;
- return Q({a,b,k},T`A reference mark on a measuring scale is $${a}$. One unit of shift on this scale changes the reading by $${b}$. A positive shift means moving to a higher reading.`,[
-  P(T`Find the reading after a shift of $${k}$ units from the reference.`,2,A.int(x),T`The change in reading is $${k}\times${b}$. Add this signed change to $${a}$ to get $${x}$.`)
+ return Q({a,b,k},T`A data set has mean $${a}$ and standard deviation $${b}$.`,[
+  P(T`Find the data value that is $${Math.abs(k)}$ standard deviations ${k<0?"below":"above"} the mean.`,2,A.int(x),T`Calculate $${a}${k<0?"-":"+"}${Math.abs(k)}\times${b}=${x}$.`)
  ]);
 });
-reg("inverse-z-specification","Turn a lower z-score limit into a raw measurement specification","4.12",2,"words",["SL4.12.z-score","SL4.12.standardise"],({rng:r})=>{
+reg("inverse-z-specification","Find a least accepted value from a z-score","4.12",2,"words",["SL4.12.z-score","SL4.12.standardise"],({rng:r})=>{
  const mean=r.int(40,94),sd=r.int(3,9)*2,z=-r.int(2,5)/2,cut=mean+sd*z,delta=r.int(-5,5),obs=cut+delta;
- return Q({mean,sd,z,obs},T`Measurements are standardised using mean $${mean}$ and standard deviation $${sd}$. The specification accepts any measurement with $z\geq ${num(z)}$.`,[
-  P("Find the lowest accepted raw measurement.",2,A.int(cut),T`Reverse the standardisation: $x=${mean}+(${num(z)})(${sd})=${cut}$.`),
-  P(T`A raw measurement is $${obs}$. Is it accepted?`,1,C(r,delta>=0?"yes":"no",[V("Yes: it meets the lower specification.","yes"),V("No: it is below the lower specification.","no"),V("It cannot be determined without the probability of the measurement.","unknown")]),T`Its raw value is ${delta>0?"above":delta===0?"equal to":"below"} $${cut}$. The lower cutoff is included.`)
+ return Q({mean,sd,z,obs},T`The lengths of metal rods, in millimetres, have mean $${mean}$ and standard deviation $${sd}$. A rod is accepted if the $z$-score of its length is at least $${num(z)}$.`,[
+  P("Find the least length that is accepted, in millimetres.",2,A.int(cut),T`Reverse the standardisation: $x=${mean}+(${num(z)})(${sd})=${cut}$.`),
+  P(T`A rod has length $${obs}$ millimetres. Is it accepted?`,1,C(r,delta>=0?"yes":"no",[V("Yes: its length is not below the least accepted length.","yes"),V("No: its length is below the least accepted length.","no"),V("It cannot be decided without knowing a probability.","unknown")]),T`Its length is ${delta>0?"greater than":delta===0?"equal to":"less than"} $${cut}$ millimetres. A length of exactly $${cut}$ millimetres is accepted.`)
  ]);
 });
-reg("pair-of-z-stamps","Reconstruct the unlabelled scale from two signed z-scores","4.12",3,"table",["SL4.12.z-score","SL4.12.unknown-mean-and-sd","SL4.12.standardise"],({rng:r})=>{
+reg("pair-of-z-stamps","Find a mean and standard deviation from two z-scores","4.12",3,"table",["SL4.12.z-score","SL4.12.unknown-mean-and-sd","SL4.12.standardise"],({rng:r})=>{
  const mu=r.int(41,82),u=r.int(3,9),v=-r.int(2,6),w=r.int(2,6),k=r.int(-4,4),x=mu+u*v,y=mu+u*w;
- return Q({mu,u,v,w,k},T`An instrument records raw readings along with their standardised scores. The two printed rows use the same unknown mean and positive standard deviation.`,[
-  P("Use both rows to find the standard deviation.",2,A.int(u),T`The change in raw readings is $${y-x}$ and the change in standardised scores is $${w-v}$. Hence the standard deviation is $${u}$.`),
-  P("Find the mean used by the instrument.",2,A.int(mu),T`Use $x=\mu+\sigma z$ in either row to identify $\mu=${mu}$.`),
-  P(T`Find the raw reading whose standardised score is $${k}$.`,1,A.int(mu+u*k),T`Apply the reconstructed conversion: $${mu}+(${u})(${k})=${mu+u*k}$.`)
- ],table(["Reading","Raw value","Standardised score"],[["First",x,v],["Second",y,w]]));
+ return Q({mu,u,v,w,k},T`The table shows two values from the same data set and their $z$-scores. The mean and the standard deviation of the data set are unknown.`,[
+  P("Find the standard deviation.",2,A.int(u),T`The difference between the values is $${y-x}$ and the difference between the $z$-scores is $${w-v}$. Divide to find that the standard deviation is $${u}$.`),
+  P("Find the mean.",2,A.int(mu),T`Use $x=\mu+\sigma z$ with either value to obtain $\mu=${mu}$.`),
+  P(T`Find the value that has a $z$-score of $${k}$.`,1,A.int(mu+u*k),T`Use the mean and the standard deviation: $${mu}+(${u})(${k})=${mu+u*k}$.`)
+ ],table(["Data value","$x$","$z$-score"],[["First",x,v],["Second",y,w]]));
 });
-reg("equal-percentile-window","Move a percentile window between normal distributions","4.12",3,"table",["SL4.12.compare-z","SL4.12.standardise"],({rng:r})=>{
+reg("equal-percentile-window","Match percentiles in two normal distributions","4.12",3,"table",["SL4.12.compare-z","SL4.12.standardise"],({rng:r})=>{
  const a=r.int(48,79),b=r.int(102,145),s=r.int(2,7)*2,t=r.int(3,9)*2,z0=-r.int(1,4)/2,z1=r.int(1,5)/2,
   lo=a+s*z0,hi=a+s*z1,b0=b+t*z0,b1=b+t*z1,probe=r.pick([b0-r.int(1,4),b1+r.int(1,4),r.int(b0,b1)]);
- return Q({a,b,s,t,z0,z1,probe},T`Measurements at each studio are normally distributed. Studio A flags its interval $[${lo},${hi}]$. Studio B wants its lower and upper cutoffs to sit at exactly the same respective percentiles as A's cutoffs.`,[
-  P("Find the lower cutoff for studio B.",2,A.int(b0),T`The lower cutoff at A has $z=${num(z0)}$. Matching this at B yields $${b}+${t}(${num(z0)})=${b0}$.`),
-  P("Find the upper cutoff for studio B.",2,A.int(b1),T`The upper cutoff at A has $z=${num(z1)}$. At B that is $${b1}$.`),
-  P(T`Where does a measurement of $${probe}$ at B lie relative to the new interval?`,1,C(r,probe<b0?"low":probe>b1?"high":"inside",[V("Below the interval.","low"),V("Inside the interval.","inside"),V("Above the interval.","high")]),"Compare the raw measurement with the two translated raw cutoffs.")
- ],table(["Studio","Mean","Standard deviation"],[["A",a,s],["B",b,t]]));
+ return Q({a,b,s,t,z0,z1,probe},T`The masses, in grams, of the items made by factory A and by factory B are normally distributed. The table shows the mean and the standard deviation for each factory. Factory A accepts items with masses in the interval $[${lo},${hi}]$. Factory B chooses its interval so that its lower and upper limits are at the same percentiles of its distribution as the limits of factory A.`,[
+  P("Find the lower limit for factory B, in grams.",2,A.int(b0),T`The lower limit for A has $z=${num(z0)}$. The same value of $z$ for B gives $${b}+${t}(${num(z0)})=${b0}$.`),
+  P("Find the upper limit for factory B, in grams.",2,A.int(b1),T`The upper limit for A has $z=${num(z1)}$. For B this is $${b1}$.`),
+  P(T`An item from factory B has a mass of $${probe}$ grams. Where is this mass in relation to the interval for factory B?`,1,C(r,probe<b0?"low":probe>b1?"high":"inside",[V("Below the interval.","low"),V("Inside the interval.","inside"),V("Above the interval.","high")]),"Compare the mass with the two limits for factory B.")
+ ],table(["Factory","Mean (g)","Standard deviation (g)"],[["A",a,s],["B",b,t]]));
 });
-reg("same-mean-binomial-risk","Compare binomial zero-success risks at one common mean","4.8",2,"words",["SL4.8.mean-variance","SL4.8.exact-probability","SL4.8.binomial-in-context"],({rng:r})=>{
+reg("same-mean-binomial-risk","Compare the probabilities of no successes for two teams","4.8",2,"words",["SL4.8.mean-variance","SL4.8.exact-probability","SL4.8.binomial-in-context"],({rng:r})=>{
  const n=r.int(2,4),a=r.pick([1,2,3]),d=r.pick([4,5]),flip=r.int(0,1),strong={n,d,p:a},weak={n:2*n,d:2*d,p:a},u=flip?strong:weak,v=flip?weak:strong;
- return Q({n,a,d,flip},T`Two teams investigate a report with independent searches, each of which either finds a relevant record or does not. Team A carries out $${u.n}$ searches with success probability $${frac(u.p,u.d)}$ each. Team B carries out $${v.n}$ searches with success probability $${frac(v.p,v.d)}$ each.`,[
-  P("Find the common expected number of successes. Give an exact fraction.",1,A.frac(n*a,d),T`In each case the number of searches times the success probability is $${frac(n*a,d)}$.`),
-  P("Find the exact probability that team A gets no success.",2,largeFraction((u.d-u.p)**u.n,u.d**u.n),T`All of A's searches must fail. Multiply the one-search failure probability for each independent search: $\left(${frac(u.d-u.p,u.d)}\right)^{${u.n}}$.`),
-  P("Which team is less likely to get no success?",1,C(r,flip?"A":"B",[V("Team A.","A"),V("Team B.","B"),V("The probabilities are equal.","tie")]),T`For each pair of weaker searches, the chance of two failures is $\left(1-\dfrac{p}{2}\right)^2$, which exceeds $1-p$ for a single stronger search with probability $p$. ${flip?"Team A":"Team B"} has the stronger searches.`)
+ return Q({n,a,d,flip},T`Two teams take shots in a game. All the shots are independent. Team A takes $${u.n}$ shots, and each shot is successful with probability $${frac(u.p,u.d)}$. Team B takes $${v.n}$ shots, and each shot is successful with probability $${frac(v.p,v.d)}$.`,[
+  P("The expected number of successful shots is the same for both teams. Find its exact value.",1,A.frac(n*a,d),T`For each team, the number of shots multiplied by the probability of success is $${frac(n*a,d)}$.`),
+  P("Find the exact probability that team A has no successful shots.",2,largeFraction((u.d-u.p)**u.n,u.d**u.n),T`All the shots taken by team A must fail. The shots are independent, so the probability is $\left(${frac(u.d-u.p,u.d)}\right)^{${u.n}}$.`),
+  P("Which team has the smaller probability of having no successful shots?",1,C(r,flip?"A":"B",[V("Team A.","A"),V("Team B.","B"),V("The probabilities are equal.","tie")]),T`One team takes twice as many shots, each with half the probability of success. Two of these shots both fail with probability $\left(1-\dfrac{p}{2}\right)^2$, which is greater than $1-p$, the probability that one shot of the other team fails. ${flip?"Team A":"Team B"} takes fewer shots, so it has the smaller probability.`)
  ]);
 });
 function predictX(rows,y){
@@ -17752,34 +17752,34 @@ function predictX(rows,y){
  const covariance=rows.reduce((s,z)=>s+(z[0]-mx)*(z[1]-my),0),varY=rows.reduce((s,z)=>s+(z[1]-my)**2,0);
  return mx+covariance/varY*(y-my);
 }
-reg("reverse-fit-calibration-flag","Compare x-on-y predictions before and after a suspect point is excluded","4.10",4,"table",["SL4.10.x-on-y-line","SL4.10.choose-line","SL4.10.predict-x"],({rng:r})=>{
+reg("reverse-fit-calibration-flag","Compare predictions of x from y with and without an outlier","4.10",4,"table",["SL4.10.x-on-y-line","SL4.10.choose-line","SL4.10.predict-x"],({rng:r})=>{
  const x0=r.int(23,43)+r.pick([.13,.17,.23,.37,.43,.51,.63,.77]),y0=r.int(14,31),step=r.int(2,5),slope=r.int(2,6)/2,k=r.int(5,12),sign=r.pick([-1,1]),
   rows=[[-3,1],[-1,-1],[1,-1],[3,1]].map(([u,e])=>[x0+slope*step*u+e,y0+step*u]),suspect=[x0+sign*k,y0],full=[...rows,suspect],y=y0+r.pick([-2,-1,1,2])*step,
   all=predictX(full,y),valid=predictX(rows,y),winner=r.int(0,1),observed=Number(((winner?valid:all)+.1*Math.sign(valid-all)).toFixed(3)),closer=Math.abs(observed-valid)<Math.abs(observed-all);
- return Q({rows,suspect,y,observed},"Estimate a missing input value from a known output using regression. One outlying input was recorded at the central output and carries a calibration flag; you will compare fits with and without that pair.",[
-  P(T`Using all five reported pairs, predict the input $x$ for output $y=${y}$.`,2,A.sf(all),T`Fit the regression of $x$ on $y$, since $x$ is being predicted. The full-data means are $(${num(x0+sign*k/5)}, \,${y0})$ as $(x,y)$, and the slope for predicting $x$ is $${num(slope)}$. The prediction is $${num(x0+sign*k/5)}+${num(slope)}(${y}-${y0})\approx ${sf(all)}$.`),
-  P(T`Remove only the flagged pair and predict $x$ again at $y=${y}$.`,2,A.sf(valid),T`Refit using the retained pairs. With the means $(${num(x0)},\,${y0})$ and slope $${num(slope)}$, substitute to obtain $${sf(valid)}$.`),
-  P(T`An independent measurement gives $x=${num(observed)}$ at $y=${y}$. Which model gave the smaller absolute prediction error for this measurement?`,1,C(r,closer?"retained":"all",[V("The fit excluding the flagged pair.","retained"),V("The fit using all five pairs.","all"),V("The absolute errors are equal.","same")]),"Compare the absolute distances to the independent value, using the unrounded predictions.")
- ],table(["Input $x$","Output $y$","Status"],[...rows.map(v=>[...v,"Retained"]),[...suspect,"Flagged"]]));
+ return Q({rows,suspect,y,observed},"The table shows five pairs of values of $x$, the setting of a machine, and $y$, its output. The last pair is an outlier and may be a recording error. A regression line is used to predict $x$ from $y$, first with all five pairs and then without the outlier.",[
+  P(T`Use the regression line for all five pairs to predict the value of $x$ when $y=${y}$.`,2,A.sf(all),T`Use the regression line of $x$ on $y$, because $x$ is being predicted. The mean point $(\bar{x},\,\bar{y})$ is $(${num(x0+sign*k/5)},\,${y0})$, and the coefficient of $y$ is $${num(slope)}$. The prediction is $${num(x0+sign*k/5)}+${num(slope)}(${y}-${y0})\approx ${sf(all)}$.`),
+  P(T`The outlier is removed. Use the regression line for the other four pairs to predict the value of $x$ when $y=${y}$.`,2,A.sf(valid),T`Find the new regression line of $x$ on $y$. The mean point is $(${num(x0)},\,${y0})$ and the coefficient of $y$ is $${num(slope)}$. Substitute to obtain $${sf(valid)}$.`),
+  P(T`A new measurement gives $x=${num(observed)}$ when $y=${y}$. Which prediction is closer to this value?`,1,C(r,closer?"retained":"all",[V("The prediction without the outlier.","retained"),V("The prediction from all five pairs.","all"),V("The two predictions are equally close.","same")]),"Find the difference between each unrounded prediction and the measured value, and compare the sizes of the differences.")
+ ],table(["Setting $x$","Output $y$","Outlier?"],[...rows.map(v=>[...v,"No"]),[...suspect,"Yes"]]));
 },true);
-reg("pooled-ogive-placement","Find a pooled percentile from two cumulative frequency profiles","4.2",4,"table",["SL4.2.cumfreq-quartiles","SL4.2.cumfreq-count","SL4.2.compare-distributions"],({rng:r})=>{
+reg("pooled-ogive-placement","Find a percentile of two combined groups","4.2",4,"table",["SL4.2.cumfreq-quartiles","SL4.2.cumfreq-count","SL4.2.compare-distributions"],({rng:r})=>{
  const a=r.int(6,14),b=a+r.int(6,12),c=b+r.int(7,15),d=r.int(3,13),e=d+r.int(19,36),f=e+r.int(22,34),
   g=r.int(9,28),h=g+r.int(12,25),j=h+r.int(10,35),p=r.pick([45,55,65,75]),prefix=[0,d+g,e+h,f+j],xs=[0,a,b,c],target=(f+j)*p/100,
   u=prefix.findIndex(v=>v>=target),quant=xs[u-1]+(xs[u]-xs[u-1])*(target-prefix[u-1])/(prefix[u]-prefix[u-1]),above=100*(f+j-e-h)/(f+j);
- return Q({a,b,c,d,e,f,g,h,j,p},T`The table summarises the cumulative number of readings at or below each threshold for two groups. Estimate values between listed thresholds by joining the cumulative totals with straight segments.`,[
-  P(T`Estimate the percentage of the pooled readings above $${b}$.`,2,A.sf(above),T`Subtract both counts at or below $${b}$ from the pooled size of $${f+j}$. Divide by the pooled size and express as a percentage: $${sf(above)}\%$.`),
-  P(T`Estimate the threshold at or below which $${p}\%$ of the pooled readings lie.`,3,A.sf(quant),T`Pool each cumulative count first. The target percentage corresponds to a count of $${num(target)}$; interpolate between $${xs[u-1]}$ and $${xs[u]}$ to obtain $${sf(quant)}$.`)
- ],table(["Threshold","Group A cumulative count","Group B cumulative count"],[[0,0,0],[a,d,g],[b,e,h],[c,f,j]]));
+ return Q({a,b,c,d,e,f,g,h,j,p},T`The table shows the cumulative frequencies of the times, in minutes, taken by two groups to complete a task. The two groups are combined. To estimate values between those in the table, the points on the cumulative frequency graph are joined by straight line segments.`,[
+  P(T`Find the percentage of all the times that are greater than $${b}$ minutes.`,2,A.sf(above),T`Subtract the cumulative frequencies of both groups at $${b}$ minutes from the total of $${f+j}$. Divide by this total and write the result as a percentage: $${sf(above)}\%$.`),
+  P(T`Estimate the time, in minutes, that $${p}\%$ of all the times do not exceed.`,3,A.sf(quant),T`Add the cumulative frequencies of the two groups first. The required cumulative frequency is $${num(target)}$. Use the straight line between $${xs[u-1]}$ and $${xs[u]}$ to obtain $${sf(quant)}$.`)
+ ],table(["Time (at most)","Cumulative frequency, group A","Cumulative frequency, group B"],[[0,0,0],[a,d,g],[b,e,h],[c,f,j]]));
 },true);
-reg("equal-cohort-quota-policy","Design normal-score cutoffs for equal expected recruitment then audit a common-cutoff policy",["4.12","4.9","4.11"],5,"table",["SL4.12.standardise","SL4.12.compare-z","SL4.12.z-score","SL4.9.inverse-normal","SL4.9.normal-probability","SL4.11.reverse-conditional"],({rng:r})=>{
+reg("equal-cohort-quota-policy","Find pass marks for two groups and use a common pass mark",["4.12","4.9","4.11"],5,"table",["SL4.12.standardise","SL4.12.compare-z","SL4.12.z-score","SL4.9.inverse-normal","SL4.9.normal-probability","SL4.11.reverse-conditional"],({rng:r})=>{
  const ma=r.int(58,67),mb=ma+r.int(2,6),sa=r.int(7,13),sb=r.int(5,10),na=r.int(95,182),nb=r.int(194,260),q=r.int(13,28),
   za=inv(1-q/na),zb=inv(1-q/nb),cA=ma+sa*za,cB=mb+sb*zb,nB=nb*(1-cdf((cA-mb)/sb)),po=nB/(q+nB);
- return Q({ma,mb,sa,sb,na,nb,q},T`Two cohorts have normally distributed placement scores with the parameters shown. Within a cohort, an applicant qualifies if their score is above its cutoff. A proposed policy aims for exactly $${q}$ expected qualifiers in each cohort; cutoffs are allowed to be non-integers.`,[
-  P("Find the cutoff for cohort A.",2,A.sf(cA),T`The required upper-tail probability is $${frac(q,na)}$. Find its standardised cutoff, approximately $${sf(za,5)}$, then transform to A's score scale, giving $${sf(cA)}$.`),
-  P("Find the cutoff for cohort B.",2,A.sf(cB),T`Use the different upper-tail probability $${frac(q,nb)}$. The standardised cutoff is about $${sf(zb,5)}$. Back-transform using B's scale: $${mb}+${sb}(${sf(zb,5)})\approx${sf(cB)}$.`),
-  P("Instead apply A's unrounded cutoff to both cohorts. Find the expected number of qualifiers in B under this common cutoff.",2,A.sf(nB),T`Standardise A's cutoff against B: $z_B=\dfrac{x_A-${mb}}{${sb}}\approx${sf((cA-mb)/sb,5)}$. The expectation is $${nb}\left(1-\Phi(z_B)\right)\approx${sf(nB)}$, where $\Phi$ is the standard normal cumulative probability.`),
-  P("Select an applicant uniformly from the combined original pool. Given that this applicant qualifies under the common cutoff, find the probability that the applicant is from B.",2,A.sf(po),T`The combined-pool probabilities weight each cohort by its applicant count. The population denominator cancels when conditioning, giving the expected B count divided by the combined expected count: $${sf(po)}$.`)
- ],table(["Cohort","Applicants","Mean score","Standard deviation"],[["A",na,ma,sa],["B",nb,mb,sb]]));
+ return Q({ma,mb,sa,sb,na,nb,q},T`The test scores of the applicants in each of two groups, A and B, are normally distributed. The table shows the number of applicants, the mean and the standard deviation for each group. Each group has a pass mark, which does not have to be an integer. An applicant qualifies if their score is greater than the pass mark. The pass marks are chosen so that the expected number of applicants who qualify is $${q}$ in each group.`,[
+  P("Find the pass mark for group A.",2,A.sf(cA),T`The required upper-tail probability is $${frac(q,na)}$. The corresponding $z$-value is approximately $${sf(za,5)}$. Use the mean and standard deviation of group A to obtain $${sf(cA)}$.`),
+  P("Find the pass mark for group B.",2,A.sf(cB),T`The required upper-tail probability is $${frac(q,nb)}$. The corresponding $z$-value is approximately $${sf(zb,5)}$. The pass mark is $${mb}+${sb}(${sf(zb,5)})\approx${sf(cB)}$.`),
+  P("The unrounded pass mark for group A is now used for both groups. Find the expected number of applicants in group B who qualify.",2,A.sf(nB),T`Standardise the pass mark using the mean and standard deviation of group B: $z_B=\dfrac{x_A-${mb}}{${sb}}\approx${sf((cA-mb)/sb,5)}$. The expectation is $${nb}\left(1-\Phi(z_B)\right)\approx${sf(nB)}$, where $\Phi$ is the standard normal cumulative probability.`),
+  P("An applicant is chosen at random from all the applicants in both groups. Given that this applicant qualifies with the common pass mark, find the probability that the applicant is from group B.",2,A.sf(po),T`Divide the expected number who qualify in group B by the expected number who qualify in both groups. The total number of applicants cancels. The probability is $${sf(po)}$.`)
+ ],table(["Group","Applicants","Mean score","Standard deviation"],[["A",na,ma,sa],["B",nb,mb,sb]]));
 },true);
 })(typeof globalThis==="undefined"?this:globalThis);
 }]);
@@ -17798,19 +17798,19 @@ function add(id,home,code,ids,level,rep,title,build,extra={}){
 }
 add("place-value-repair",AA,"1.1","SL1.1.convert",0,"equation","Repair a decimal move while keeping the same value",({rng:r})=>{
  const a=r.int(11,95),e=r.pick([-8,-7,-6,-5,-4,-3,-2,-1,2,3,4,5,6,7,8]),c=Number((a/10).toFixed(1));
- return Q({a,e},T`The expression $${exp(a,e)}$ is not in standard form because its first factor is too large.`,
-  P(T`Write $${exp(a,e)}=${exp(c,"k")}$. Find $k$.`,1,I(e+1),T`Moving the decimal point one place left divides the first factor by ten. Increase the exponent by one to multiply the second factor by ten. This keeps the value unchanged.`));
+ return Q({a,e},T`The expression $${exp(a,e)}$ is not in standard form, because $${a}$ is not less than $10$.`,
+  P(T`Given that $${exp(a,e)}=${exp(c,"k")}$, find the value of $k$.`,1,I(e+1),T`Moving the decimal point one place left divides the first factor by ten. Increase the exponent by one to multiply the second factor by ten. This keeps the value unchanged.`));
 });
 add("load-minimum",AA,"1.1","SL1.1.context SL1.1.add-subtract SL1.1.multiply-divide",2,"words","Combine unequal scientific scales and round a load count up",({rng:r})=>{
  const e=r.int(3,5),a=r.int(15,49),b=r.int(2,8),m=r.int(4,9),sum=a+b, n=Math.ceil(sum/m);
- return Q({e,a,b,m},T`A seed bank has two containers holding $${exp(a/10,e+1)}$ and $${exp(b,e)}$ grains respectively. A sealed bag can hold at most $${exp(m,e)}$ grains. Both containers must be emptied, and a last bag can be partly full.`,
-  P(T`The total is $K\times10^{${e}}$. Find $K$.`,2,I(sum),T`Rewrite the first amount as $${exp(a,e)}$. Add the coefficients now that the powers of ten agree.`),
+ return Q({e,a,b,m},T`A seed bank has two containers holding $${exp(a/10,e+1)}$ and $${exp(b,e)}$ grains respectively. A sealed bag can hold at most $${exp(m,e)}$ grains. All the grains from both containers are put into bags. The last bag can be partly full.`,
+  P(T`The total number of grains is $K\times10^{${e}}$. Find the value of $K$.`,2,I(sum),T`Rewrite the first amount as $${exp(a,e)}$. Add the coefficients now that the powers of ten agree.`),
   P("Find the least number of bags needed.",2,I(n),T`Each bag holds $${m}$ groups of $10^{${e}}$. Divide the total number of groups by $${m}$ and take the next whole number if a partial bag is needed.`));
 });
 add("remaining-value-rate",AA,"1.4","SL1.4.depreciation",1,"words","Read loss rather than retained value from a depreciation table",({rng:r})=>{
  const r0=r.int(11,47),a=r.int(6,38),v=100*a,w=(100-r0)*a;
- const q=Q({a,r0,v,w},"An old press loses the same percentage of its value each year. The first two valuations are listed below.",
-  P("Find the percentage depreciation in the first year.",2,I(r0),T`The loss is $${v-w}$. Divide it by the initial value $${v}$ and multiply by one hundred to get $${r0}\%$.`));
+ const q=Q({a,r0,v,w},"The value of a machine decreases by the same percentage each year. The table shows its value when it was bought and one year later.",
+  P("Find the percentage decrease in its value in the first year.",2,I(r0),T`The loss is $${v-w}$. Divide it by the initial value $${v}$ and multiply by one hundred to get $${r0}\%$.`));
  q.table={head:["At purchase (€)","One year later (€)"],rows:[[M(v),M(w)]]};
  return q;
 });
@@ -17822,8 +17822,8 @@ add("divisibility-condition",AA,"1.6","SL1.6.conditional-proof SL1.6.integer-pro
 });
 add("pascal-mirror-position",AA,"1.9","SL1.9.ncr-pascal SL1.9.specific-term",1,"equation","Locate the other coefficient at the mirror position",({rng:r})=>{
  const n=r.int(7,21),k=r.int(1,Math.floor((n-1)/2)),j=n-k;
- return Q({n,k},T`In the expansion of $(1+x)^{${n}}$, the coefficient of $${k===1?"x":"x^{"+k+"}"}$ appears at exactly one other power of $x$.`,
-  P("Give the exponent of that other power.",2,I(j),T`Choosing $${k}$ of the $${n}$ factors to contribute $x$ is equivalent to choosing which $${k}$ factors are left out at the complementary position. The symmetric coefficient occurs at exponent $${n}-${k}=${j}$.`));
+ return Q({n,k},T`In the expansion of $(1+x)^{${n}}$, exactly one other power of $x$ has the same coefficient as $${k===1?"x":"x^{"+k+"}"}$.`,
+  P("Write down the exponent of this other power of $x$.",2,I(j),T`Choosing $${k}$ of the $${n}$ factors to contribute $x$ is equivalent to choosing which $${k}$ factors do not contribute $x$. The equal coefficient therefore occurs at exponent $${n}-${k}=${j}$.`));
 });
 add("repair-geometric-record",AA,"1.3","SL1.3.find-r-u1 SL1.3.nth-term",2,"table","Find a missing term of a geometric sequence",({rng:r})=>{
  const j=r.int(1,12),u=r.int(3,17),b=r.pick([-4,-3,-2,2,3,4]),x=u*b,y=x*b;
@@ -17833,40 +17833,40 @@ add("repair-geometric-record",AA,"1.3","SL1.3.find-r-u1 SL1.3.nth-term",2,"table
  q.table={head:["Term",...([j,j+1,j+2].map(i=>M("u_{"+i+"}")))],rows:[["Value","Not given",M(x),M(y)]]};
  return q;
 });
-add("reroute-infinite-pool",AA,"1.8","SL1.8.sum-to-infinity SL1.8.find-unknown",2,"words","Move part of a fixed infinite sum to an up-front allocation",({rng:r})=>{
+add("reroute-infinite-pool",AA,"1.8","SL1.8.sum-to-infinity SL1.8.find-unknown",2,"words","Compare the sums of two infinite geometric series",({rng:r})=>{
  const p=r.int(3,12)*4,q=r.int(1,3);
  const total=p*4/(4-q);
  // The launch allocation is intentionally part of the modified schedule, not a geometric term.
  const allocated=Math.floor(total*r.int(25,46)/100);
- return Q({p,q,allocated},T`A permanent programme would begin by assigning $${p}$ points, then repeat forever with each assignment $${R(q,4)}$ of the previous one. An alternative has the same total. It first makes one launch allocation of $${allocated}$ points, not part of the series. It then makes an infinite geometric series of assignments with common ratio $${R(1,2)}$.`,
-  P("Find the original total exactly.",2,A.frac(4*p,4-q),T`Divide the first assignment by one minus the ratio. The total is $${R(4*p,4-q)}$.`),
-  P("Find the first assignment of the new geometric series exactly.",2,A.frac(4*p-allocated*(4-q),2*(4-q)),T`Subtract the launch allocation from the original total. With ratio one half the new geometric total is twice the first term, so divide the remainder by two.`));
+ return Q({p,q,allocated},T`The first term of an infinite geometric series is $${p}$ and its common ratio is $${R(q,4)}$. A second infinite geometric series has common ratio $${R(1,2)}$. When $${allocated}$ is added to the sum of the second series, the result is equal to the sum of the first series.`,
+  P("Find the exact sum of the first series.",2,A.frac(4*p,4-q),T`Divide the first term by one minus the common ratio. The sum is $${R(4*p,4-q)}$.`),
+  P("Find the exact first term of the second series.",2,A.frac(4*p-allocated*(4-q),2*(4-q)),T`Subtract $${allocated}$ from the sum of the first series to find the sum of the second. With common ratio one half, this sum is twice the first term, so divide it by two.`));
 });
 add("log-display-tolerance",AA,"1.5","SL1.5.log-context SL1.5.evaluate-tech SL1.5.exp-log-form",4,"words","Reverse a rounded logarithmic instrument reading into bounds",({rng:r})=>{
  const k=r.int(17,37)/10,h=r.int(9,31)/10,offset=r.int(1,4)/2;
  const a=(h-.05-offset)/k,b=(h+.05-offset)/k,lo=10**a,hi=10**b;
- return Q({k,h,offset},T`An instrument reports $L=${k}\log_{10} I+${offset}$ for intensity $I>0$. The screen shows $${h.toFixed(1)}$ to the nearest tenth. Ties round upward.`,
-  P("Find the exact lower boundary of the unrounded reading $L$.",1,A.frac(Math.round((h-.05)*100),100),T`A reading exactly half a tenth below the displayed value rounds up to it. The lower boundary is $${Number((h-.05).toFixed(2))}$.`),
-  P("Find the lower intensity boundary, to three significant figures.",2,S(lo),T`Isolate the logarithm at the lower reading boundary, then raise ten to that power. This gives $${F.sf(lo,3)}$.`),
-  P("Find the upper intensity boundary, to three significant figures.",2,S(hi),T`Use the upper reading boundary $${Number((h+.05).toFixed(2))}$ and perform the same inverse calculation. The boundary itself is excluded because a tie rounds up.`));
+ return Q({k,h,offset},T`An instrument measures $L=${k}\log_{10} I+${offset}$, where $I>0$ is the intensity. The screen shows the value of $L$ as $${h.toFixed(1)}$, rounded to the nearest tenth. Values exactly halfway between two tenths are rounded up.`,
+  P("Write down the exact lower bound of $L$.",1,A.frac(Math.round((h-.05)*100),100),T`A value exactly half a tenth below the displayed value rounds up to it. The lower bound is $${Number((h-.05).toFixed(2))}$.`),
+  P("Find the lower bound of $I$, to three significant figures.",2,S(lo),T`Substitute the lower bound of $L$ and solve for $\log_{10}I$, then raise ten to this power. This gives $${F.sf(lo,3)}$.`),
+  P("Find the upper bound of $I$, to three significant figures.",2,S(hi),T`Use the upper bound of $L$, $${Number((h+.05).toFixed(2))}$ and the same method. The value of $L$ is less than this upper bound, because a halfway value is rounded up.`));
 });
 add("possible-side-count",AI,"1.6","AI-SL1.6.write-bounds AI-SL1.6.bounds-of-calculation AI-SL1.6.whole-items-in-context",3,"words","Count the integer side lengths consistent with two rounded readings",({rng:r})=>{
  const L0=10*r.int(2,7),W0=10*r.int(1,5),shift=2*r.int(-10,8),p=2*(L0+W0)+shift;
  const a=Math.max(L0-5,p/2-W0-4),b=Math.min(L0+4,p/2-W0+5);
- return Q({L0,W0,p},T`A rectangle has whole-number side lengths in centimetres. Rounded to the nearest ten centimetres, the first length is $${L0}$ and the second is $${W0}$. Exact halfway values round upward. The exact perimeter is $${p}$ centimetres.`,
-  P("Find the least possible first length.",2,I(a),T`The first length begins at $${L0-5}$. The second length is no greater than $${W0+4}$, so the first length must also be at least $${p/2-W0-4}$. Take the larger lower bound.`),
-  P("Find the number of possible ordered pairs of side lengths.",3,I(b-a+1),T`The first length is no greater than $${L0+4}$, and the second is at least $${W0-5}$, so the first is also at most $${p/2-W0+5}$. The feasible whole lengths run from $${a}$ to $${b}$ inclusive, each fixing the second length.`));
+ return Q({L0,W0,p},T`The length and the width of a rectangular sheet, in centimetres, are both integers. Rounded to the nearest ten centimetres, the length is $${L0}$ and the width is $${W0}$. Halfway values are rounded up. The exact perimeter is $${p}$ centimetres.`,
+  P("Find the least possible length, in centimetres.",2,I(a),T`The length is at least $${L0-5}$. The width is at most $${W0+4}$, so the length must also be at least $${p/2-W0-4}$. Take the larger lower bound.`),
+  P("Find the number of possible pairs of length and width.",3,I(b-a+1),T`The length is at most $${L0+4}$, and the width is at least $${W0-5}$, so the length is also at most $${p/2-W0+5}$. The possible lengths are the integers from $${a}$ to $${b}$ inclusive, and each length gives one width.`));
 });
-add("alternating-retention",AA,"1.8","SL1.8.convergence SL1.8.sum-to-infinity SL1.8.sn-vs-sinf SL1.3.find-n SL1.3.model",5,"words","Decide when alternating retention has delivered a fixed fraction",({rng:r})=>{
+add("alternating-retention",AA,"1.8","SL1.8.convergence SL1.8.sum-to-infinity SL1.8.sn-vs-sinf SL1.3.find-n SL1.3.model",5,"words","Find when a series with two alternating ratios reaches a target",({rng:r})=>{
  const a=r.int(8,42),m=r.int(53,84),n=r.int(51,79),p=m/100,q=n/100,r0=p*q;
  const total=a*(1+p)/(1-r0),target=r.int(84,98)/100,steps=Math.ceil(Math.log(1-target)/Math.log(r0));
  const single=steps===1?a:a*(1+p)*(1-r0**(steps-1))/(1-r0)+a*r0**(steps-1);
  const earliest=single>=target*total?2*steps-1:2*steps;
- return Q({a,m,n,target},T`A sensor sends $${a}$ units in its first pulse. After each odd-numbered pulse the next pulse is $${m}\%$ of that pulse. After each even-numbered pulse the next pulse is $${n}\%$ of that pulse. The rule continues indefinitely. Management wants at least $${Math.round(100*target)}\%$ of the eventual total delivered.`,
-  P("Find the common ratio of the totals of consecutive pairs of pulses. Give an exact value.",2,A.exact(m*n/10000,String(m*n/10000)),T`Combine pulses in pairs: the first pair starts with $${a}$ and the second starts after both retention multipliers. Each pair scales by $${R(m,100)}\cdot${R(n,100)}=${m*n/10000}$.`),
-  P("Find the eventual total, to three significant figures.",2,S(total),T`The first pair totals $${a}\left(1+${R(m,100)}\right)$. The pair series converges because the ratio is below one. Divide the first pair by one minus the pair ratio.`),
-  P("Find the least number of complete pairs that guarantees the target has been met.",2,I(steps),T`After $k$ complete pairs the undelivered fraction is the pair ratio to the power $k$. Require this to be at most $${R(100-Math.round(100*target),100)}$, then find the least permitted whole $k$.`),
-  P("Find the least number of individual pulses that meets the target.",2,I(earliest),T`With one fewer complete pair the target has not been met. Test the next odd pulse by adding its size to that partial sum. The running total at that step is approximately $${F.sf(single,3)}$ units, compared with a target of approximately $${F.sf(target*total,3)}$. Use the unrounded numbers to decide.`));
+ return Q({a,m,n,target},T`A sensor sends $${a}$ units in its first pulse. The pulse after each odd-numbered pulse is $${m}\%$ of that pulse. The pulse after each even-numbered pulse is $${n}\%$ of that pulse. This pattern continues for ever. The target is to send at least $${Math.round(100*target)}\%$ of the total for infinitely many pulses.`,
+  P("The pulses are grouped in pairs: first and second, third and fourth, and so on. The totals of the pairs form a geometric sequence. Find its exact common ratio.",2,A.exact(m*n/10000,String(m*n/10000)),T`Combine pulses in pairs: the first pair starts with $${a}$ and the second starts after both percentages are applied. The common ratio is $${R(m,100)}\cdot${R(n,100)}=${m*n/10000}$.`),
+  P("Find the total for infinitely many pulses, in units, to three significant figures.",2,S(total),T`The first pair totals $${a}\left(1+${R(m,100)}\right)$. The series of pairs converges because the ratio is below one. Divide the first pair by one minus the pair ratio.`),
+  P("Find the least number of complete pairs of pulses for which the target is met.",2,I(steps),T`After $k$ complete pairs the fraction of the total that has not been sent is the common ratio to the power $k$. Require this to be at most $${R(100-Math.round(100*target),100)}$, then find the least integer $k$.`),
+  P("Find the least number of pulses for which the target is met.",2,I(earliest),T`With one fewer complete pair the target has not been met. Test the next odd pulse by adding its size to that partial sum. The running total at that step is approximately $${F.sf(single,3)}$ units, compared with a target of approximately $${F.sf(target*total,3)}$. Use the unrounded numbers to decide.`));
 },{syllabus:["1.8","1.3"]});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -18381,26 +18381,26 @@ const opt=(id,u,r,l,s,t,b)=>add(id,u,r,l,"ai-sl","5.7",s,t,b);
 const aa=(id,u,r,l,c,s,t,b)=>add(id,u,r,l,"aa-sl",c,s,t,b);
 
 area("area-share-by-strip","proportion-from-unintegrated-strip","equation",2,
-"SL5.5.definite-integral-gdc SL5.5.area-positive","Find the share of a positive area in a marked strip",({rng:r})=>{
+"SL5.5.definite-integral-gdc SL5.5.area-positive","Find part of an area as a percentage of the whole",({rng:r})=>{
  const a=r.int(2,7),b=r.int(3,18),w=r.int(2,6),l=r.int(1,4),u=l+w,H=u+r.int(2,6);
  const expr=R`@dfrac{${b}}{x+${a}}`,val=(m,n)=>b*Math.log((n+a)/(m+a));
  const strip=val(l,u),whole=val(0,H),pct=100*strip/whole;
- return q(R`The whole region lies between the curve $y=${expr}$ and the $x$-axis for $0@le x@le${H}$. A marked strip consists of the part of this region for $${l}@le x@le${u}$.`,{a,b,l,u,H},
- p("Find the area of the marked strip. Give three significant figures.",2,S(strip),
+ return q(R`The region $R$ is bounded by the curve $y=${expr}$, the $x$-axis and the lines $x=0$ and $x=${H}$. The region $S$ is the part of $R$ for which $${l}@le x@le${u}$.`,{a,b,l,u,H},
+ p("Find the area of $S$. Give your answer to three significant figures.",2,S(strip),
    R`Integrate the positive height: $${I(l,u,expr)}@approx${sf(strip)}$ square units.`),
- p("Find the percentage of the whole area in the strip. Give three significant figures.",2,S(pct),
-   R`The whole area is $${I(0,H,expr)}@approx${sf(whole)}$. Divide the unrounded strip area by the unrounded whole area and multiply by $100$: $${sf(pct)}@%$.`));
+ p("Find the area of $S$ as a percentage of the area of $R$. Give your answer to three significant figures.",2,S(pct),
+   R`The area of $R$ is $${I(0,H,expr)}@approx${sf(whole)}$. Divide the unrounded area of $S$ by the unrounded area of $R$ and multiply by $100$: $${sf(pct)}@%$.`));
 });
 
 area("two-nozzle-meter","reconstruct-independent-accumulation","table",2,
-"SL5.5.total-change-from-rate SL5.5.definite-integral-gdc","Separate one nozzle’s contribution to a combined meter reading",({rng:r})=>{
+"SL5.5.total-change-from-rate SL5.5.definite-integral-gdc","Find the volume from each of two pipes",({rng:r})=>{
  const a=r.int(3,12),k=r.int(2,8)/5,L=r.int(2,7),v=Math.ceil(a+k*L)+r.int(2,8),pre=r.int(11,51),post=pre+L*v;
- const expr=R`${a}+(${num(k)})t`,n1=a*L+k*L*L/2,n2=L*v-n1;
- const item=q(R`A cumulative water meter records the total litres supplied by two nozzles, A and B, into one tank. The table shows the meter at the start and end of a test. For this test, nozzle A supplies water at $${expr}$ litres per minute at time $t$ minutes from the start.`,{a,k,L,pre,post},
- p("Find the volume from nozzle A during the test. Give three significant figures.",2,S(n1),
+ const expr=R`${a}+${k===1?"":num(k)}t`,n1=a*L+k*L*L/2,n2=L*v-n1;
+ const item=q(R`A meter measures the total volume of water that flows into a tank through two pipes, A and B. The table shows the meter readings at the start and at the end of a test. During the test, water flows through pipe A at a rate of $${expr}$ litres per minute, where $t$ is the time in minutes from the start.`,{a,k,L,pre,post},
+ p("Find the volume of water, in litres, that flows through pipe A during the test. Give your answer to three significant figures.",2,S(n1),
    R`Integrate the rate over the test interval: $${I(0,L,expr,"t")}@approx${sf(n1)}$ litres.`),
- p("Find the volume from nozzle B during the test. Give three significant figures.",2,S(n2),
-   R`The two nozzles together supplied $${post}-${pre}=${L*v}$ litres. Subtract the unrounded amount from A: B supplied $${sf(n2)}$ litres.`));
+ p("Find the volume of water, in litres, that flows through pipe B during the test. Give your answer to three significant figures.",2,S(n2),
+   R`The total volume through both pipes is $${post}-${pre}=${L*v}$ litres. Subtract the unrounded volume for pipe A to obtain $${sf(n2)}$ litres.`));
  return {...item,table:{head:["Time (minutes)",T(0),T(L)],rows:[["Meter reading (litres)",T(pre),T(post)]]}};
 });
 
@@ -18408,104 +18408,104 @@ area("quadratic-area-budget","recover-partition-then-height","equation",3,
 "SL5.5.area-expression SL5.5.area-positive","Split an area using a proportion, then find the height at the cut",({rng:r})=>{
  const a=r.int(2,9),L=r.int(3,8),d=r.int(2,5),n=r.int(1,d-1),n3=n**3,d3=d**3;
  const cutN=L*n,heightN=a*cutN**2,wholeN=a*L**3;
- return q(R`Under the curve $y=${a}x^{2}$ from $x=0$ to $x=${L}$, a vertical line $x=c$ leaves $${F.frac(n3,d3)}$ of the total area to its left.`,{a,L,n:n3,d:d3},
-  p("Find the exact total area under the curve.",2,A.frac(wholeN,3),
+ return q(R`A region is bounded by the curve $y=${a}x^{2}$, the $x$-axis and the line $x=${L}$. The line $x=c$ divides the region into two parts. The area of the part to the left of this line is $${F.frac(n3,d3)}$ of the total area.`,{a,L,n:n3,d:d3},
+  p("Find the exact total area of the region.",2,A.frac(wholeN,3),
     R`The antiderivative is $@dfrac{${a}x^{3}}{3}$. Hence $${I(0,L,a+"x^{2}")}= @dfrac{${a}(@,${L}@,)^{3}}{3}=${F.frac(wholeN,3)}$.`),
   p("Find the exact value of $c$.",2,A.frac(cutN,d),
     R`Equate $@dfrac{${a}c^{3}}{3}$ to $${F.frac(n3,d3)}$ of the whole area. Thus $@left(@dfrac{c}{${L}}@right)^{3}=${F.frac(n3,d3)}$. Taking the positive cube root gives $c=${F.frac(cutN,d)}$.`),
-  p("Find the exact height of the curve at the cut.",1,A.frac(heightN,d*d),
+  p("Find the exact value of $y$ on the curve when $x=c$.",1,A.frac(heightN,d*d),
     R`Substitute $c=${F.frac(cutN,d)}$ into $y=${a}c^{2}=${F.frac(heightN,d*d)}$.`));
 });
 
 area("folded-shift-panel","compose-mirrored-area-with-offset","equation",3,
-"SL5.5.area-expression SL5.5.area-positive","Find the area under two panels with a reversed height profile",({rng:r})=>{
+"SL5.5.area-expression SL5.5.area-positive","Find the total area of two panels using transformations",({rng:r})=>{
  const a=r.int(2,8),b=r.int(4,19),c=r.int(2,12),L=r.int(2,5),j=r.int(2,4),w=j*L;
  const firstN=a*L**3+3*b*L,fullN=(1+j)*firstN+3*c*w;
- return q(R`Two adjacent panels share a vertical boundary at $x=${L}$. The first panel’s height is $h(x)=${a}x^{2}+${b}$ for $0@le x@le${L}$. The second uses the same heights in reverse order and stretches them horizontally to a width of $${w}$ units. It also adds $${c}$ units to every height. The second panel’s height is $h@left(${L}-@dfrac{x-${L}}{${j}}@right)+${c}$ for $${L}< x@le${L+w}$.`,{a,b,c,L,j},
+ return q(R`Two panels are next to each other and meet at $x=${L}$. The base of each panel is on the $x$-axis. The height of the first panel is $h(x)=${a}x^{2}+${b}$ for $0@le x@le${L}$. The top edge of the second panel is obtained from the top edge of the first by a reflection in a vertical line, a horizontal stretch to a width of $${w}$ units and a translation of $${c}$ units up. The height of the second panel is $h@left(${L}-@dfrac{x-${L}}{${j}}@right)+${c}$ for $${L}< x@le${L+w}$.`,{a,b,c,L,j},
   p("Find the exact area of the first panel.",2,A.frac(firstN,3),
     R`The first area is $${I(0,L,a+"x^{2}+"+b)}=@dfrac{${a}(@,${L}@,)^{3}}{3}+${b}(@,${L}@,)=${F.frac(firstN,3)}$ square units.`),
-  p("Find the exact combined area of both panels.",3,A.frac(fullN,3),
-    R`Reversing left and right preserves area. Horizontal stretching multiplies the original area by $${j}$. The height adjustment adds a rectangle of area $${c}(@,${w}@,)=${c*w}$. Thus the total is $(1+${j})@left(@,${F.frac(firstN,3)}@,@right)+${c*w}=${F.frac(fullN,3)}$ square units. Equivalently, integrate the two supplied heights on their respective intervals.`));
+  p("Find the exact total area of the two panels.",3,A.frac(fullN,3),
+    R`The reflection does not change the area. The horizontal stretch multiplies the area by $${j}$. The translation adds a rectangle of area $${c}(@,${w}@,)=${c*w}$. Thus the total is $(1+${j})@left(@,${F.frac(firstN,3)}@,@right)+${c*w}=${F.frac(fullN,3)}$ square units. Another method is to integrate the two height functions on their intervals.`));
 });
 
 opt("admissible-cost-table","choose-feasible-tabulated-minimizer","table",1,
-"AI-SL5.7.optimal-input","Choose the minimum-cost setting among admissible candidates",({rng:r})=>{
+"AI-SL5.7.optimal-input","Choose the setting with the lowest cost",({rng:r})=>{
  const l=r.int(2,8),d=r.int(2,7),price=r.int(18,42),inc=r.int(3,10),winner=r.int(0,2);
  const xs=Array.from({length:5},(_,i)=>l+i*d), min=xs[winner+1];
  const vals=xs.map((x,i)=>i===0?price-inc:i===4?price-2*inc:price+(i===winner+1?0:inc*(i+1)));
- const item=q(R`A production test estimates the total cost for five proposed machine settings. Only settings from $${xs[1]}$ to $${xs[3]}$, inclusive, may be used.`,{xs,vals},
-  p("Which of the permitted settings gives the lowest estimated cost?",2,J(min),
-    R`Discard the two outside settings, $${xs[0]}$ and $${xs[4]}$. Among the permitted columns, the lowest cost is $${price}$ currency units at setting $${min}$.`));
+ const item=q(R`The table shows the estimated cost of production for five settings of a machine. Only settings from $${xs[1]}$ to $${xs[3]}$, inclusive, are allowed.`,{xs,vals},
+  p("Write down the allowed setting that gives the lowest estimated cost.",2,J(min),
+    R`Discard the two outside settings, $${xs[0]}$ and $${xs[4]}$. For the allowed settings, the lowest cost is $${price}$ currency units at setting $${min}$.`));
  return {...item,table:{head:["Machine setting",...xs.map(T)],rows:[["Cost (currency units)",...vals.map(T)]]}};
 });
 
 opt("rising-cap-boundary","minimize-monotone-model-on-subinterval","words",1,
-"AI-SL5.7.optimal-input","Use monotonicity to locate a constrained minimum without solving a derivative equation",({rng:r})=>{
+"AI-SL5.7.optimal-input","Find a minimum at an endpoint of an interval",({rng:r})=>{
  const l=r.int(4,17),u=l+r.int(2,10),v=r.int(1,l-1),fall=r.int(0,1);
  const result=fall?u:l,direction=fall?"decreases":"increases",which=fall?"largest":"smallest";
- return q(R`A calibrated pump can run between $${l}$ and $${u}$ cycles per minute, inclusive. On the wider interval from $${v}$ to $${u+3}$ cycles per minute, its steady power consumption strictly ${direction} as the setting is increased.`,{l,u,v,fall},
- p("Give the permitted setting at which power consumption is lowest.",1,J(result),
-   R`As power consumption strictly ${direction}, use the ${which} permitted setting, $${result}$ cycles per minute. You do not need a stationary point.`));
+ return q(R`A pump can run at any speed from $${l}$ to $${u}$ cycles per minute, inclusive. A model shows that the power used by the pump ${direction} as the speed increases from $${v}$ to $${u+3}$ cycles per minute.`,{l,u,v,fall},
+ p("Write down the speed, in cycles per minute, at which the pump uses the least power.",1,J(result),
+   R`The power ${direction} as the speed increases, so use the ${which} possible speed, $${result}$ cycles per minute. A derivative is not needed.`));
 });
 
 opt("average-cost-reciprocal","differentiate-average-not-total-cost","words",3,
 "AI-SL5.7.form-objective AI-SL5.7.optimal-input AI-SL5.7.optimum-value","Minimise an average cost rather than total cost",({rng:r})=>{
  const b=r.int(2,8),c=r.int(5,24),m=r.int(3,12),a=b*m*m,lo=r.int(1,m-1),hi=m+r.int(2,7);
  const v=2*b*m+c;
- return q(R`A process runs for $x$ hours, where $${lo}@le x@le${hi}$ and fractional hours are permitted. Its total cost in currency units is $C(x)=${b}x^{2}+${c}x+${a}$. The aim is to minimise the average cost per running hour.`,{a,b,c,lo,hi},
- p("Write the average cost per running hour $M(x)$ in terms of $x$.",1,A.expr(R`M(x)=${b}x+${c}+@dfrac{${a}}{x}`,["x"]),
-   R`Divide total cost by the number of running hours: $M(x)=@dfrac{C(x)}{x}=${b}x+${c}+@dfrac{${a}}{x}$.`),
- p("Find the stationary running time.",2,J(m),
-   R`$M'(x)=${b}-@dfrac{${a}}{x^{2}}$, so $x^{2}=@dfrac{${a}}{${b}}=${m*m}$. Only $x=${m}$ is permitted.`),
- p("Which fact shows that this stationary time gives the least average cost in the interval?",1,A.pick({text:"$M'(x)$ is negative before it and positive after it.",value:"sign"},[{text:"$M'(x)$ is zero at this time.",value:"zero",why:"That is also true at a greatest value."},{text:"$M(x)$ is positive at this time.",value:"positive",why:"The sign of the cost does not show that it is least."},{text:"$M'(x)$ is positive before it and negative after it.",value:"reversed",why:"That would describe a greatest value."}]),
-   R`For $0<x<${m}$, $@dfrac{${a}}{x^{2}}>${b}$, so $M'(x)<0$. For $x>${m}$, $@dfrac{${a}}{x^{2}}<${b}$, so $M'(x)>0$. This minimum is inside the permitted interval.`),
+ return q(R`A process runs for $x$ hours, where $x$ is a real number and $${lo}@le x@le${hi}$. The total cost, in currency units, is $C(x)=${b}x^{2}+${c}x+${a}$. Let $M(x)$ be the average cost per hour.`,{a,b,c,lo,hi},
+ p("Write down an expression for $M(x)$ in terms of $x$.",1,A.expr(R`M(x)=${b}x+${c}+@dfrac{${a}}{x}`,["x"]),
+   R`Divide total cost by the number of hours: $M(x)=@dfrac{C(x)}{x}=${b}x+${c}+@dfrac{${a}}{x}$.`),
+ p("Find the value of $x$ for which $M'(x)=0$.",2,J(m),
+   R`$M'(x)=${b}-@dfrac{${a}}{x^{2}}$, so $x^{2}=@dfrac{${a}}{${b}}=${m*m}$. Only $x=${m}$ is in the interval.`),
+ p("Which fact shows that this value of $x$ gives the least average cost in the interval?",1,A.pick({text:"$M'(x)$ is negative before this value and positive after it.",value:"sign"},[{text:"$M'(x)$ is zero at this value.",value:"zero",why:"That is also true at a greatest value."},{text:"$M(x)$ is positive at this value.",value:"positive",why:"The sign of the cost does not show that it is least."},{text:"$M'(x)$ is positive before this value and negative after it.",value:"reversed",why:"That would describe a greatest value."}]),
+   R`For $0<x<${m}$, $@dfrac{${a}}{x^{2}}>${b}$, so $M'(x)<0$. For $x>${m}$, $@dfrac{${a}}{x^{2}}<${b}$, so $M'(x)>0$. This value of $x$ is in the given interval.`),
  p("Find the minimum average cost per hour.",1,J(v),
    R`$M(${m})=${b}(@,${m}@,)+${c}+@dfrac{${a}}{${m}}=${v}$ currency units per hour.`));
 });
 
 opt("disjoint-operating-bands","compare-stationary-with-feasible-band-ends","equation",3,
-"AI-SL5.7.optimal-input AI-SL5.7.optimum-value AI-SL5.7.test-optimality","Compare the best points in two permitted operating bands",({rng:r})=>{
+"AI-SL5.7.optimal-input AI-SL5.7.optimum-value AI-SL5.7.test-optimality","Find a maximum on two separate intervals",({rng:r})=>{
  const a=r.int(2,7),m=r.int(8,22),u=r.int(1,4),v=r.pick([1,2,3,4,5].filter(z=>z!==u));
  const l=m-u-r.int(1,3),b=m-u,c=m+v,d=c+r.int(1,6),M=a*Math.max(m-l,d-m)**2+r.int(60,150),win=u<v?b:c,F=x=>M-a*(x-m)**2;
- return q(R`The output of a device is modelled by $G(x)=${M}-${a}(x-${m})^{2}$, with $x$ measured in millimetres. A safety rule allows only settings in $[${l},${b}]$ or $[${c},${d}]$. Fractional settings within the two bands are permitted.`,{a,m,M,l,b,c,d},
- p("Find the setting at the maximum of the unrestricted model.",1,J(m),
-   R`The model is a downward parabola with its vertex at $x=${m}$. This is in the prohibited gap, not inside either band.`),
- p("Explain which setting to test in each band, before comparing their outputs.",2,
-   A.pick({text:R`$x=${b}$ and $x=${c}$`,value:"inner"},[{text:R`$x=${l}$ and $x=${d}$`,value:"outer",why:"The output falls as the setting moves away from the stationary point."},{text:R`$x=${l}$ and $x=${c}$`,value:"left-ends",why:"In the left band the output is still rising."},{text:R`$x=${m}$ only`,value:"stationary",why:"The stationary setting is not allowed."}]),
-   R`Output increases throughout the left band, giving its maximum at the right endpoint $x=${b}$. It decreases throughout the right band, giving its maximum at the left endpoint $x=${c}$.`),
- p("Find the permitted setting that maximises output.",1,J(win),
+ return q(R`The output of a device is modelled by $G(x)=${M}-${a}(x-${m})^{2}$, where the setting $x$ is in millimetres. For safety, only settings with $${l}@le x@le${b}$ or $${c}@le x@le${d}$ are allowed. The setting does not have to be an integer.`,{a,m,M,l,b,c,d},
+ p("Ignoring the safety condition, find the setting that gives the maximum output.",1,J(m),
+   R`The model is a downward parabola with its vertex at $x=${m}$. This setting is not allowed.`),
+ p("At which settings must the outputs be compared to find the greatest output for an allowed setting?",2,
+   A.pick({text:R`$x=${b}$ and $x=${c}$`,value:"inner"},[{text:R`$x=${l}$ and $x=${d}$`,value:"outer",why:"The output falls as the setting moves away from the stationary point."},{text:R`$x=${l}$ and $x=${c}$`,value:"left-ends",why:"In the first interval, the output increases as $x$ increases."},{text:R`$x=${m}$ only`,value:"stationary",why:"The stationary setting is not allowed."}]),
+   R`The output increases on the first interval, so it is greatest at $x=${b}$. It decreases on the second interval, so it is greatest at $x=${c}$.`),
+ p("Find the allowed setting that gives the greatest output.",1,J(win),
    R`Compare $G(${b})=${F(b)}$ and $G(${c})=${F(c)}$. The larger is at $x=${win}$ millimetres.`),
- p("Find the maximum permitted output.",1,J(F(win)),
+ p("Find the greatest output for an allowed setting.",1,J(F(win)),
    R`Substitute the chosen setting: $G(${win})=${F(win)}$.`));
 });
 
 aa("reverse-chain-calibrated-dose","fit-a-nonlinear-boundary-then-invert","words",4,"5.10",
-"SL5.10.inspection-substitution SL5.10.find-function-from-derivative","Recover a calibrated accumulation model and invert it",({rng:r})=>{
+"SL5.10.inspection-substitution SL5.10.find-function-from-derivative","Find a function from its derivative and solve for the time",({rng:r})=>{
  const k=r.int(5,21)/100,b=r.int(2,8),t0=r.int(1,2),t1=t0+1,reading=r.int(20,53),gain=r.int(12,35);
  const expr=R`${3*b}(@,${num(k)}@,)t^{2}@mathrm{e}^{${num(k)}t^{3}}`;
  const C=reading-b*Math.exp(k*t0**3),level=b*Math.exp(k*t1**3)+C,target=reading+gain;
  const tt=Math.cbrt(Math.log((target-C)/b)/k);
- return q(R`A sensor’s reading $M(t)$ changes at rate $M'(t)=${expr}$ for $t@ge0$, where $t$ is in minutes. The sensor reads $${reading}$ at $t=${t0}$.`,{k,b,t0,t1,reading,gain},
-  p("Find an expression for $M(t)$ that satisfies the given reading.",2,
+ return q(R`The reading $M(t)$ of a sensor satisfies $M'(t)=${expr}$ for $t@ge0$, where $t$ is the time in minutes. When $t=${t0}$, the reading is $${reading}$.`,{k,b,t0,t1,reading,gain},
+  p("Find an expression for $M(t)$.",2,
     A.expr(R`M(t)=${reading}+${b}(@mathrm{e}^{${num(k)}t^{3}}-@mathrm{e}^{${num(k)}(@,${t0}@,)^{3}})`,["t"],{rel:0.003,ranges:{t:[0.2,Math.max(t0,2)]}}),
     R`Since the derivative of $${num(k)}t^{3}$ is $3(@,${num(k)}@,)t^{2}$, the antiderivative is $${b}@mathrm{e}^{${num(k)}t^{3}}+C$. Substitution at $t=${t0}$ gives $C=${reading}-${b}@mathrm{e}^{${num(k)}(@,${t0}@,)^{3}}$.`),
-  p(R`Find $M(${t1})$, giving three significant figures.`,2,S(level),
-    R`Preserving the exact constant gives $M(${t1})=${reading}+${b}(@mathrm{e}^{${num(k)}(@,${t1}@,)^{3}}-@mathrm{e}^{${num(k)}(@,${t0}@,)^{3}})@approx${sf(level)}$.`),
-  p(R`Find the time when the reading first reaches $${target}$. Give three significant figures.`,2,S(tt),
-    R`Solve $@mathrm{e}^{${num(k)}t^{3}}=@mathrm{e}^{${num(k)}(@,${t0}@,)^{3}}+@dfrac{${gain}}{${b}}$. Taking a logarithm and cube root gives $t@approx${sf(tt)}$ minutes. The derivative is positive for $t>0$, so this crossing is unique.`));
+  p(R`Find the value of $M(${t1})$. Give your answer to three significant figures.`,2,S(level),
+    R`Use the exact constant: $M(${t1})=${reading}+${b}(@mathrm{e}^{${num(k)}(@,${t1}@,)^{3}}-@mathrm{e}^{${num(k)}(@,${t0}@,)^{3}})@approx${sf(level)}$.`),
+  p(R`Find the time, in minutes, at which the reading is $${target}$. Give your answer to three significant figures.`,2,S(tt),
+    R`Solve $@mathrm{e}^{${num(k)}t^{3}}=@mathrm{e}^{${num(k)}(@,${t0}@,)^{3}}+@dfrac{${gain}}{${b}}$. Taking a logarithm and cube root gives $t@approx${sf(tt)}$ minutes. The derivative is positive for $t>0$, so this is the only solution.`));
 });
 
 aa("calibrated-relative-decline","recover-decay-from-relative-gradient","words",4,"5.6",
-"SL5.6.product-rule SL5.6.chain-rule","Use relative rather than absolute gradient to calibrate a model",({rng:r})=>{
+"SL5.6.product-rule SL5.6.chain-rule","Use the value of a derivative divided by a function to find a constant",({rng:r})=>{
  const a=r.int(2,8),b=r.int(3,12),s=r.int(1,4),H=s+r.int(2,5),d=r.int(5,23)/100;
  const zz=s+a,k=d+1/zz,F=t=>b*(t+a)*Math.exp(-k*t),pct=100*(1-F(H)/F(s));
- return q(R`A signal has strength $S(t)=${b}(t+${a})@mathrm{e}^{-kt}$ for $t@ge0$, where $t$ is in minutes and $k$ is a positive constant. At $t=${s}$ its instantaneous rate of change divided by its strength is $-${num(d)}$ per minute.`,{a,b,s,H,d},
+ return q(R`A signal has strength $S(t)=${b}(t+${a})@mathrm{e}^{-kt}$ for $t@ge0$, where $t$ is in minutes and $k$ is a positive constant. When $t=${s}$, the value of $@dfrac{S'(t)}{S(t)}$ is $-${num(d)}$.`,{a,b,s,H,d},
   p(R`Find an expression for $@dfrac{S'(t)}{S(t)}$ in terms of $t$ and $k$.`,2,
     A.expr(R`@dfrac{1}{t+${a}}-k`,["t","k"]),
     R`The product and chain rules give $S'(t)=${b}@mathrm{e}^{-kt}-${b}k(t+${a})@mathrm{e}^{-kt}$. Divide by $${b}(t+${a})@mathrm{e}^{-kt}$.`),
-  p("Find $k$ to three significant figures.",2,S(k),
+  p("Find the value of $k$, to three significant figures.",2,S(k),
     R`At $t=${s}$, $@dfrac{1}{${zz}}-k=-${num(d)}$, so $k=${num(d)}+@dfrac{1}{${zz}}@approx${sf(k)}$.`),
-  p(R`Find the percentage decrease in $S$ between $t=${s}$ and $t=${H}$. Give three significant figures.`,2,S(pct),
+  p(R`Find the percentage decrease in $S$ from $t=${s}$ to $t=${H}$. Give your answer to three significant figures.`,2,S(pct),
     R`Use the exact $k$ from the previous part. $S(${s})@approx${sf(F(s))}$ and $S(${H})@approx${sf(F(H))}$. Apply $100@left(1-@dfrac{S(${H})}{S(${s})}@right)@approx${sf(pct)}@%$ using unrounded values.`));
 });
 })(typeof window==="undefined"?globalThis:window);
@@ -18529,39 +18529,39 @@ const choose=(r,labels,ans)=>A.choice(r,{text:labels[ans],value:ans},labels.flat
 
 add("sinusoid-return-same-phase","Find when a sinusoidal reading repeats in the same direction",ai,"2.5","AI-SL2.5.sinusoidal-model",1,"words",({rng:r})=>{
  const t=r.int(2,32),T=r.pick([6,8,10,12,14,16,18,20,24,28]),h=r.int(4,19),rise=r.bool();
- return q(R`A platform’s height varies sinusoidally with period $${T}$ seconds. At $t=${t}$ it crosses its mean height of $${h}$ metres while moving ${rise?"upwards":"downwards"}.`, {t,T,h,rise},
-  p("Find the next time in seconds when it crosses the mean moving in the same direction.",2,A.int(t+T),
-   R`Half a period later it crosses in the opposite direction. Add the full period: $${t}+${T}=${t+T}$.`));
+ return q(R`A platform’s height varies sinusoidally with period $${T}$ seconds. At $t=${t}$ seconds the platform is at its mean height of $${h}$ metres and is moving ${rise?"upwards":"downwards"}.`, {t,T,h,rise},
+  p("Find the next value of $t$ at which the platform is at its mean height and moving "+(rise?"upwards":"downwards")+".",2,A.int(t+T),
+   R`Half a period later the platform is at its mean height but moving in the opposite direction. Add the full period: $${t}+${T}=${t+T}$.`));
 });
 
 add("inverse-square-distance-control","Change distance to achieve an intensity multiplier",ai,"2.5","AI-SL2.5.variation",1,"words",({rng:r})=>{
  const a=r.int(2,13),k=r.int(2,6),up=r.bool(),at=k*a;
- return q(R`The brightness measured from a lamp is inversely proportional to the square of the distance $d$. The current distance is $${at}$ metres.`, {at,k,up},
-  p(R`What new distance in metres gives $${up?k*k:fr(1,k*k)}$ times the current brightness?`,2,A.int(up?a:k*at),
+ return q(R`The brightness of a lamp, measured at a distance of $d$ metres from the lamp, is inversely proportional to $d^2$. At first $d=${at}$.`, {at,k,up},
+  p(R`Find the distance, in metres, at which the brightness is $${up?k*k:fr(1,k*k)}$ times its first value.`,2,A.int(up?a:k*at),
    R`Use the ratio $@dfrac{I_{@mathrm{new}}}{I_{@mathrm{old}}}=@left(@dfrac{d_{@mathrm{old}}}{d_{@mathrm{new}}}@right)^2$. The distance must be ${up?"divided":"multiplied"} by $${k}$, giving $${up?a:k*at}$ metres.`));
 });
 
 add("floor-from-exponential-differences","Find the unobserved floor of an exponential model",ai,["2.6","2.5"],"AI-SL2.6.find-parameters AI-SL2.5.exponential-model AI-SL2.5.horizontal-asymptote",3,"table",({rng:r})=>{
  const b=r.int(11,35),c=r.int(2,8),den=r.pick([2,3,4]),a=c*den**2,obs=[b+a,b+c*den,b+c];
  const variant=r.pick([["A material cools in a chamber.","Temperature"],["After pumping stops, the flow rate settles towards a background level.","Flow rate"]]);
- return tbl(q(R`${variant[0]} The readings follow $y=B+A@,r^t$, where $0<r<1$. Times are equally spaced.`, {obs},
-  p("Find the exact value of $r$.",2,A.frac(1,den),R`The successive decreases are $${obs[0]-obs[1]}$ and $${obs[1]-obs[2]}$. Their ratio is $${fr(1,den)}$ because the baseline cancels from both changes.`),
-  p("Find the long-run reading $B$ exactly.",2,A.int(b),R`At $t=1$, $y_1-B=r(y_0-B)$. Rearrange for $B$, giving $${b}$.`),
-  p("Predict the reading at $t=3$ exactly.",2,A.frac(b*den+c,den),R`At $t=2$, the reading is $${c}$ above the baseline. After one more step its excess is $${fr(c,den)}$, so the reading is $${fr(b*den+c,den)}$.`)),
-  ["Time",m(0),m(1),m(2)],[[variant[1],...obs.map(m)]]);
+ return tbl(q(R`${variant[0]} The values of $y$ in the table are modelled exactly by $y=B+A@,r^t$, where $A$, $B$ and $r$ are constants and $0<r<1$.`, {obs},
+  p("Find the exact value of $r$.",2,A.frac(1,den),R`The successive decreases are $${obs[0]-obs[1]}$ and $${obs[1]-obs[2]}$. Their ratio is $${fr(1,den)}$ because $B$ cancels in both differences.`),
+  p("Find the value of $B$, which $y$ approaches in the long term.",2,A.int(b),R`At $t=1$, $y_1-B=r(y_0-B)$. Rearrange for $B$, giving $${b}$.`),
+  p("Find the exact value of $y$ predicted by the model at $t=3$.",2,A.frac(b*den+c,den),R`At $t=2$, $y$ is $${c}$ greater than $B$. At $t=3$ the difference is $${fr(c,den)}$, so $y$ is $${fr(b*den+c,den)}$.`)),
+  ["$t$",m(0),m(1),m(2)],[[variant[1]+", $y$",...obs.map(m)]]);
 });
 
 add("two-decays-with-reversing-order","Locate when a smaller initial reading becomes larger","ai-sl","2.5","AI-SL2.5.exponential-model AI-SL2.5.horizontal-asymptote",3,"equation",({rng:r})=>{
  const B=r.int(8,31),d=r.int(2,9),b=r.pick([2,3]),k=r.int(2,5),h=r.int(1,4),C=d*b**k,[X,Y]=r.bool()?["A","B"]:["B","A"];
- const models=["Model "+X,"Model "+Y,"The models remain equal"];
+ const models=["Model "+X,"Model "+Y,"The two values stay equal"];
  const exponent=h>1?R`-@dfrac{t}{${h}}`:"-t";
- return q(R`Two calibrations give readings at time $t@ge0$ hours: $${X}(t)=${B}+${2*C}@cdot${b}^{${exponent}}$ and $${Y}(t)=${B+d}+${C}@cdot${b}^{${exponent}}$.`, {B,d,b,h,C},
-  p(`Find the long-run value of $${Y}(t)-${X}(t)$.`,1,A.int(d),
+ return q(R`Two models for the amount of a substance after $t$ hours, where $t@ge0$, are $${X}(t)=${B}+${2*C}@cdot${b}^{${exponent}}$ and $${Y}(t)=${B+d}+${C}@cdot${b}^{${exponent}}$.`, {B,d,b,h,C},
+  p(`Find the value that $${Y}(t)-${X}(t)$ approaches as $t$ increases.`,1,A.int(d),
    R`The exponential terms tend to zero. The difference then tends to $(${B+d})-${B}=${d}$.`),
-  p("Find the exact time in hours when the two readings are equal.",3,A.int(h*k),
+  p("Find the exact time, in hours, at which the two values are equal.",3,A.int(h*k),
    R`At equality, $${C}@cdot${b}^{${exponent}}=${d}$. Since $${C}=${d}@cdot${b}^{${k}}$, the exponent equals $-${k}$. This gives $t=${h*k}$.`),
-  p("Which model gives the lower reading after this time?",1,choose(r,models,0),
-   R`The difference $${Y}(t)-${X}(t)$ is the positive floor difference minus a shrinking positive exponential term. It starts increasing through zero at equality and stays positive. Model ${X} is lower.`));
+  p("Which model gives the lower value after this time?",1,choose(r,models,0),
+   R`The difference $${Y}(t)-${X}(t)$ is $${d}$ minus a positive exponential term that decreases. The difference is zero when the two values are equal and is positive after that, so Model ${X} is lower.`));
 });
 
 
@@ -18569,44 +18569,44 @@ add("cubic-limited-run-window","Compare the lengths of two distinct time windows
  const a=r.int(2,5),b=a+r.int(2,4),c=b+r.int(2,5),H=r.int(58,91),K=r.int(2,6);
  // Leading coefficient is positive, so the above-threshold intervals are (a,b) and (c,end].
  const horizon=c+(b-a)+r.pick([-1,1,2]);
- return q(R`A controller displays the score $S(t)=${H}+${K}(t-${a})(t-${b})(t-${c})$ during a timed diagnostic, $0@le t@le ${horizon}$ minutes. High mode is on exactly when $S(t)>${H}$.`, {a,b,c,horizon,H,K},
-  p(R`Find the total number of minutes spent in high mode.`,3,A.int((b-a)+(horizon-c)),
-   R`The score equals the threshold at $t=${a},${b},${c}$. Between the first two roots exactly two factors are negative; after the last all are positive. High mode lasts $${b-a}$ minutes in the first interval and $${horizon-c}$ in the second.`),
-  p("Find the length of the longest uninterrupted stretch in high mode.",2,A.int(Math.max(b-a,horizon-c)),
-   R`Compare the durations of the two separate stretches. The longer is $${Math.max(b-a,horizon-c)}$ minutes. Do not join the stretches across the time below threshold.`));
+ return q(R`During a test, the score shown by a machine after $t$ minutes is $S(t)=${H}+${K}(t-${a})(t-${b})(t-${c})$, for $0@le t@le ${horizon}$. A warning light is on when $S(t)>${H}$ and off at all other times.`, {a,b,c,horizon,H,K},
+  p(R`Find the total time, in minutes, for which the light is on.`,3,A.int((b-a)+(horizon-c)),
+   R`The score is equal to $${H}$ at $t=${a},${b},${c}$. Between the first two roots exactly two factors are negative; after the last all are positive. The light is on for $${b-a}$ minutes in the first interval and $${horizon-c}$ in the second.`),
+  p("Find the longest time, in minutes, for which the light is on without going off.",2,A.int(Math.max(b-a,horizon-c)),
+   R`Compare the lengths of the two intervals. The longer is $${Math.max(b-a,horizon-c)}$ minutes. The light is off between the two intervals, so do not add them.`));
 });
 
 add("in-range-unphysical-model","Check a model prediction against physical limits",ai,"2.6","AI-SL2.6.test-model AI-SL2.6.limitations",1,"words",({rng:r})=>{
  const cap=r.int(18,65),gap=r.int(1,9),t=r.int(4,38),mode=r.int(0,2);
  const y=mode===0?-gap:mode===1?cap+gap:r.pick([0,cap,r.int(1,cap-1)]);
- const opts=["It is impossible because the amount is negative.","It is impossible because the amount exceeds the tank's capacity.","The amount is physically possible, but the model could still be inaccurate."];
- const detail=mode===0?"A negative volume is impossible.":mode===1?"This output exceeds the stated capacity.":"The output is within the stated limits, including empty and full. A prediction can be possible without being accurate.";
- return q(R`A tank can contain from $0$ to $${cap}$ litres, inclusive. A fitted model predicts $${y}$ litres at time $t=${t}$ minutes. This time lies within the range of times used to fit the model.`, {cap,y,t},
+ const opts=["It is impossible because the amount is negative.","It is impossible because the amount exceeds the tank's capacity.","The amount is possible, but the prediction could still be inaccurate."];
+ const detail=mode===0?"A negative volume is impossible.":mode===1?"This amount is greater than the capacity of the tank.":"The amount is possible, because the tank can be empty, full or partly full. A prediction can be possible without being accurate.";
+ return q(R`A tank has a capacity of $${cap}$ litres. A model for the amount of water in the tank was found from data. The model predicts $${y}$ litres at time $t=${t}$ minutes, which is inside the range of times in the data.`, {cap,y,t},
   p("What can be concluded about this prediction?",2,choose(r,opts,mode),detail));
 });
 add("bias-shift-held-out-check","Correct a signed model bias and test it on a separate observation",ai,"2.6","AI-SL2.6.test-model AI-SL2.6.find-parameters",3,"table",({rng:r})=>{
  const a=r.int(20,46),b=a+r.int(3,13),c=b+r.int(3,19),k=r.int(3,8)*r.sign(),test=r.pick([0,1,2,3,4,5,6,7,8])*(k>0?1:-1);
  const ref=r.bool()?-test:test,obs=[a,b,c],pred=[a+k,b+k,c+ref],newPred=c+ref-k,delta=Math.abs(ref-k)-Math.abs(ref);
- return tbl(q("A model’s signed error is its prediction minus the observation. A technician subtracts one constant from all predictions so that the two calibration entries match their observations. The test entry was not used for calibration.", {obs,pred},
-  p("Find the signed constant the technician must subtract.",2,A.int(k),
-   R`For each calibration case, prediction minus observation is $${k}$. Subtracting this signed value makes both match.`),
-  p("Find the corrected prediction for the test entry.",1,A.int(newPred),
-   R`Subtract the same constant from the original test prediction: $${pred[2]}-(${k})=${newPred}$.`),
-  p("Find corrected absolute test error minus original absolute test error.",2,A.int(delta),
-   R`The original absolute error is $${Math.abs(ref)}$. The new one is $${Math.abs(ref-k)}$. Their difference is $${delta}$. A negative result means the correction helped; a positive result means it made the test prediction worse.`)),
-  ["Entry","Calibration A","Calibration B","Test"],[["Observed",...obs.map(m)],["Predicted",...pred.map(m)]]);
+ return tbl(q("The table shows the observed values and the values predicted by a model for three measurements, P, Q and R. To correct the model, the same constant $c$ is subtracted from every prediction. The value of $c$ is chosen so that the predictions for P and Q are equal to the observed values. Measurement R is then used to test the corrected model.", {obs,pred},
+  p("Find the value of $c$.",2,A.int(k),
+   R`For both P and Q, the predicted value minus the observed value is $${k}$. Subtracting this makes the values equal.`),
+  p("Find the corrected prediction for R.",1,A.int(newPred),
+   R`Subtract the same constant from the original prediction for R: $${pred[2]}-(${k})=${newPred}$.`),
+  p("The absolute error is the positive difference between the predicted and observed values. For R, find the absolute error of the corrected prediction minus the absolute error of the original prediction.",2,A.int(delta),
+   R`The original absolute error is $${Math.abs(ref)}$. The new one is $${Math.abs(ref-k)}$. Their difference is $${delta}$. A negative result means that the correction improved the prediction for R; a positive result means that it made the prediction worse.`)),
+  ["Measurement","P","Q","R"],[["Observed",...obs.map(m)],["Predicted",...pred.map(m)]]);
 });
 
 add("difference-from-two-segment-tables","Recover two zeros by interpolating a difference graph",aa,"2.3","SL2.3.sum-difference",3,"table",({rng:r})=>{
  const u=r.int(1,8),d=r.int(2,8),e=r.int(2,8),g=[r.int(9,16),r.int(10,21),r.int(8,17)];
  const A0=r.int(2,8),B0=r.int(3,9),C0=r.int(2,8),sg=r.sign(),diff=[sg*A0,-sg*B0,sg*C0];
  const xs=[u,u+d,u+d+e],f=g.map((x,j)=>x+diff[j]),root1=u*(A0+B0)+d*A0,root2=(u+d)*(B0+C0)+e*B0;
- return tbl(q(R`Both $f$ and $g$ are straight between successive table entries, with no extensions. Let $h=f-g$.`, {xs,f,g},
+ return tbl(q(R`The graph of $f$ and the graph of $g$ are each made of two straight line segments that join the points given in the table. Let $h(x)=f(x)-g(x)$.`, {xs,f,g},
   p(R`Find the exact value of $h(${u+d})$.`,1,A.int(diff[1]),
-   R`At that input the difference is $${f[1]}-${g[1]}=${diff[1]}$.`),
-  p("Find the smaller zero of $h$ exactly.",2,A.frac(root1,A0+B0),
-   R`The first segment has endpoint differences $${diff[0]}$ and $${diff[1]}$. Start at $x=${u}$ and move $${fr(A0,A0+B0)}$ of the interval’s width: the zero is $${fr(root1,A0+B0)}$.`),
-  p("Find the larger zero of $h$ exactly.",2,A.frac(root2,B0+C0),
+   R`At this value of $x$ the difference is $${f[1]}-${g[1]}=${diff[1]}$.`),
+  p("Find the exact value of the smaller zero of $h$.",2,A.frac(root1,A0+B0),
+   R`The values of $h$ at the ends of the first segment are $${diff[0]}$ and $${diff[1]}$. Start at $x=${u}$ and move $${fr(A0,A0+B0)}$ of the interval’s width: the zero is $${fr(root1,A0+B0)}$.`),
+  p("Find the exact value of the larger zero of $h$.",2,A.frac(root2,B0+C0),
    R`On the next segment, start at $x=${u+d}$ and move $${fr(B0,B0+C0)}$ of its width. The zero is $${fr(root2,B0+C0)}$.`)),
   [m("x"),...xs.map(m)],[[m("f(x)"),...f.map(m)],[m("g(x)"),...g.map(m)]]);
 });
@@ -18615,26 +18615,26 @@ add("flat-maximum-threshold-window","Distinguish a flat maximum from a wider qua
  const a=r.int(2,5),b=a+r.int(2,7),d=r.int(2,8),s1=r.int(2,4),s2=r.int(2,4);
  const c=b+d,M=r.int(33,60),gap=r.int(1,3),V=M-gap,z0=M-a*s1,z3=M-d*s2;
  const duration=(b-a)*s1*s2+gap*(s1+s2);
- return tbl(q(R`A ramp profile is straight between consecutive records and is only defined over the table’s time span. Height is in centimetres and time in seconds. A switch is on whenever the height is at least $${V}$ centimetres.`, {a,b,c,z0,z3,M,V},
-  p("For how many seconds does the profile stay at its maximum height?",2,A.int(b-a),
-   R`The flat top is the entire interval from $${a}$ to $${b}$ seconds, so it lasts $${b-a}$ seconds.`),
-  p("Find the exact time in seconds when the switch first turns on.",2,A.frac(a*s1-gap,s1),
-   R`On the rising ramp, the height changes by $${s1}$ centimetres per second. Back up $${fr(gap,s1)}$ seconds from $${a}$ to reach the threshold: $t=${fr(a*s1-gap,s1)}$.`),
-  p("For how many seconds is the switch on? Give an exact answer.",2,A.frac(duration,s1*s2),
-   R`On the descending ramp it reaches threshold $${fr(gap,s2)}$ seconds after $${b}$. Add the two ramp times to the flat top duration: $${b-a}+${fr(gap,s1)}+${fr(gap,s2)}=${fr(duration,s1*s2)}$.`)),
-  ["Time",m(0),m(a),m(b),m(c)],[["Height",m(z0),m(M),m(M),m(z3)]]);
+ return tbl(q(R`The table gives the height of a platform, in centimetres, at four times, in seconds. Between these times the graph of height against time is a straight line. A switch is on when the height is at least $${V}$ centimetres.`, {a,b,c,z0,z3,M,V},
+  p("Find the time, in seconds, for which the platform stays at its maximum height.",2,A.int(b-a),
+   R`The platform is at its maximum height from $${a}$ to $${b}$ seconds, which is $${b-a}$ seconds.`),
+  p("Find the exact time, in seconds, at which the switch turns on.",2,A.frac(a*s1-gap,s1),
+   R`While the platform rises, its height increases by $${s1}$ centimetres per second. It reaches $${V}$ centimetres at $t=${a}-${fr(gap,s1)}=${fr(a*s1-gap,s1)}$.`),
+  p("Find the exact length of time, in seconds, for which the switch is on.",2,A.frac(duration,s1*s2),
+   R`While the platform goes down, its height decreases by $${s2}$ centimetres per second. The time it takes to reach $${V}$ centimetres, in seconds, is $${fr(gap,s2)}$. Add the three times: $${b-a}+${fr(gap,s1)}+${fr(gap,s2)}=${fr(duration,s1*s2)}$.`)),
+  ["Time (s)",m(0),m(a),m(b),m(c)],[["Height (cm)",m(z0),m(M),m(M),m(z3)]]);
 });
 
 add("composite-domain-reject-branch","Undo a two-stage calibration and reject its impossible branch",hl,"2.7","AI-AHL2.7.composite-equation AI-AHL2.7.inverse-domain-range",3,"words",({rng:r})=>{
  const h=r.int(3,12),m0=r.int(2,6),u=r.int(1,5),d=r.int(1,3),z=r.int(3,17),rad=d+m0*u;
  const c=h+d,reading=z+rad*rad;
- return q(R`A calibration first converts a nonnegative input $x$ to $u=f(x)=${m0}x+${c}$. Its displayed reading is then $g(u)=(u-${h})^2+${z}$. The displayed reading is $${reading}$.`, {h,m0,c,z,reading},
-  p("Ignoring the physical restriction, find the smaller algebraic candidate for $u$.",2,A.int(h-rad),
-   R`The equation is $(u-${h})^2=${rad*rad}$. The two candidates are $${h-rad}$ and $${h+rad}$; the smaller is $${h-rad}$.`),
-  p("Find the only allowed original input $x$ exactly.",2,A.int(u),
-   R`The smaller intermediate value gives a negative $x$ because it is less than $${c}$. Use the larger value $${h+rad}$ in $u=${m0}x+${c}$: $x=${u}$.`),
-  p("Find the least reading this calibration can display.",2,A.int(z+d*d),
-   R`Allowed intermediate values satisfy $u@ge${c}>${h}$, so $(u-${h})^2$ is smallest when $x=0$. The resulting reading is $${z+d*d}$.`));
+ return q(R`The functions $f$ and $g$ are defined by $f(x)=${m0}x+${c}$ for $x@ge0$ and $g(u)=(u-${h})^2+${z}$ for $u@in@mathbb{R}$. It is given that $g(f(x))=${reading}$. Let $u=f(x)$.`, {h,m0,c,z,reading},
+  p(R`Find the smaller solution of the equation $g(u)=${reading}$, where $u@in@mathbb{R}$.`,2,A.int(h-rad),
+   R`The equation is $(u-${h})^2=${rad*rad}$. The two solutions are $${h-rad}$ and $${h+rad}$; the smaller is $${h-rad}$.`),
+  p("Find the exact value of $x$.",2,A.int(u),
+   R`The smaller value of $u$ gives a negative $x$ because it is less than $${c}$. Use the larger value $${h+rad}$ in $u=${m0}x+${c}$: $x=${u}$.`),
+  p(R`Find the least possible value of $g(f(x))$ for $x@ge0$.`,2,A.int(z+d*d),
+   R`For $x@ge0$, the values of $u$ satisfy $u@ge${c}>${h}$, so $(u-${h})^2$ is smallest when $x=0$. The least value is $${z+d*d}$.`));
 });
 
 add("log-axis-next-grid-label","Continue consecutive major labels on a logarithmic scale",hl,"2.10","AI-AHL2.10.log-scale",1,"table",({rng:r})=>{
@@ -18642,16 +18642,16 @@ add("log-axis-next-grid-label","Continue consecutive major labels on a logarithm
  const at=fac*10**p0,B=fac*10**(p0+1),C=fac*10**(p0+2),D=fac*10**(p0-1);
  // Round the display data only to remove IEEE 754 dust from representing powers of ten.
  const val=x=>Number(x.toPrecision(8));
- return tbl(q("Consecutive marked gridlines of a base-ten logarithmic input axis are equally far apart. The gap between these gridlines is one whole base-ten unit on the transformed scale.", {at:val(at),B:val(B),over},
-  p(R`Find the missing labelled value on this original-unit axis.`,2,A.dec(val(over?C:D)),
-   R`In the increasing direction add one to the logarithm, which multiplies the original value by $10$. ${over?"Multiply the right-hand known label by":"Divide the left-hand known label by"} $10$ to get $${n(val(over?C:D))}$.`)),
+ return tbl(q("A graph has a logarithmic scale, with base ten, on its horizontal axis. Three gridlines, A, B and C, are equally spaced along this axis. The value of $\\log_{10}x$ increases by $1$ from each gridline to the next. The table shows the values of $x$ at two of the gridlines.", {at:val(at),B:val(B),over},
+  p(R`Find the missing value of $x$.`,2,A.dec(val(over?C:D)),
+   R`Adding one to $@log_{10}x$ multiplies $x$ by $10$. ${over?"Multiply the value at B by":"Divide the value at B by"} $10$ to get $${n(val(over?C:D))}$.`)),
   ["Gridline A","Gridline B","Gridline C"],[over?[m(n(val(at))),m(n(val(B))),"?"]:["?",m(n(val(at))),m(n(val(B)))]]);
 });
 
 add("decrease-to-multiplier","Convert a fixed percentage decrease to its repeated multiplier",ai,"2.5","AI-SL2.5.exponential-model",0,"words",({rng:r})=>{
  const percent=r.int(4,86);
- return q(R`Each day a process keeps all of its current amount except a fixed $${percent}@%$ loss.`, {percent},
-  p("Write the daily multiplier as a decimal.",1,A.dec((100-percent)/100),
+ return q(R`The amount of a substance decreases by $${percent}@%$ each day.`, {percent},
+  p("Write down the number by which the amount is multiplied each day. Give your answer as a decimal.",1,A.dec((100-percent)/100),
    R`Keep $100@%-${percent}@%=${100-percent}@%$ of the previous amount. As a decimal this is $${n((100-percent)/100)}$.`));
 });
 })(typeof window==="undefined"?globalThis:window);
@@ -19207,7 +19207,7 @@ const ph=z=>{
 const upperChi3=x=>2*(1-ph(Math.sqrt(x)))+Math.sqrt(2*x/Math.PI)*Math.exp(-x/2);
 const bin=(n,p,k)=>{let x=(1-p)**n;for(let i=1;i<=k;i++)x*=((n-i+1)/i)*p/(1-p);return x;};
 
-reg("validation-across-operating-ranges","Choose a measurement design using repeatability and criterion agreement",H,"4.12",4,"table",["AI-AHL4.12.design-collection","AI-AHL4.12.reliability","AI-AHL4.12.validity"],({rng:r})=>{
+reg("validation-across-operating-ranges","Compare methods of measurement for reliability and validity",H,"4.12",4,"table",["AI-AHL4.12.design-collection","AI-AHL4.12.reliability","AI-AHL4.12.validity"],({rng:r})=>{
  const limit=r.int(3,8),rep=r.int(86,91),d=()=>r.int(1,3),rOK=()=>rep+d(),rFail=()=>rep-d(),near=()=>limit-r.int(0,2),bad=()=>limit+d();
  const confusion=r.bool(),extra=r.bool(),rows=r.shuffle([
   {kind:"both",low:rOK(),high:rOK(),errL:near(),errH:near()},
@@ -19217,15 +19217,15 @@ reg("validation-across-operating-ranges","Choose a measurement design using repe
  ]);
  const pass=rows.findIndex(z=>z.kind==="both"),stable=rows.findIndex(z=>z.kind==="stable");
  const errors=r.shuffle([-r.int(1,5),-r.int(2,5),-r.int(2,6),0,r.int(2,5),r.int(1,4),r.int(2,6)]),rmse=Math.sqrt(sum(errors.map(x=>x*x))/errors.length);
- return Q({limit,rep,rows,errors},T`A workshop compares four ways to measure belt tension. Each method is tried twice on unchanged belts in both tension ranges. The table reports the test-retest correlation in each range, and the largest absolute error against an independent reference instrument in each range. A method qualifies only if both correlations are at least $${num(rep/100)}$ and neither largest error exceeds $${limit}\,\mathrm{N}$.`,[
-  P(T`A separate held-out instrument check has signed errors $${errors.map(num).join(",\\ ")}$ N. Find the root mean squared error, $\sqrt{\dfrac{\sum e_i^2}{7}}$, to three significant figures.`,2,A.sf(rmse),T`Square the errors before averaging; signed errors could cancel. The result is $\sqrt{\dfrac{${sum(errors.map(x=>x*x))}}{7}}\approx${sf(rmse)}\,\mathrm{N}$.`),
-  P("Which method qualifies for use across both ranges?",2,C(r,label(pass),rows.map((_,i)=>[label(i),"Method "+label(i)+"."])),T`Only method $${label(pass)}$ passes all four checks. Repeatability and agreement must be checked in both ranges.`),
-  P(T`Which claim best describes method $${label(stable)}$ under these rules?`,1,C(r,"stable",[["stable","It meets the repeatability rule but not the criterion-agreement rule."],["valid","It meets the criterion-agreement rule but not the repeatability rule."],["skip","Meeting the repeatability rule means the agreement check can be omitted."]]),"Repeating the method does not check whether its readings agree closely with the independent reference."),
-  P("Which follow-up best checks whether a recalibrated method agrees with the external criterion on new belts?",2,C(r,"hold",[["hold","Use new belts in both ranges and compare the recalibrated readings with independent reference measurements."],["reuse","Re-use only the belts used to fit the recalibration."],["repeat","Repeat the recalibrated procedure twice without using the reference."],["one","Check only the range in which the original method performed better."]]),"New belts avoid fitting and validating on the same observations. Both ranges and an independent reference are needed to check the stated use.")
+ return Q({limit,rep,rows,errors},T`A workshop compares four methods of measuring the tension in belts. Each method is used twice on the same belts, for low tension and for high tension. The table shows the correlation coefficient $r$ between the first and second measurements (test-retest), and the largest absolute error compared with a reference instrument. A method is accepted only if both correlation coefficients are at least $${num(rep/100)}$ and both largest errors are at most $${limit}\,\mathrm{N}$.`,[
+  P(T`In a separate test of an instrument, the seven errors $e_i$, in newtons, are $${errors.map(num).join(",\\ ")}$. Find the root mean square error, $\sqrt{\dfrac{\sum e_i^2}{7}}$, to three significant figures.`,2,A.sf(rmse),T`Square the errors before finding the mean, because positive and negative errors could cancel. The result is $\sqrt{\dfrac{${sum(errors.map(x=>x*x))}}{7}}\approx${sf(rmse)}\,\mathrm{N}$.`),
+  P("Which method is accepted?",2,C(r,label(pass),rows.map((_,i)=>[label(i),"Method "+label(i)+"."])),T`Only method $${label(pass)}$ satisfies all four conditions. Check both the correlation and the error for low and for high tension.`),
+  P(T`Which statement about method $${label(stable)}$ is correct?`,1,C(r,"stable",[["stable","It satisfies the condition for the correlation but not the condition for the errors."],["valid","It satisfies the condition for the errors but not the condition for the correlation."],["skip","It satisfies the condition for the correlation, so the errors do not need to be checked."]]),"A high correlation shows that the method is reliable. It does not show that the measurements are close to those of the reference instrument, so the method may not be valid."),
+  P("One of the methods is adjusted. Which test is best for checking that the adjusted method gives values close to those of the reference instrument?",2,C(r,"hold",[["hold","Use new belts with low and high tension, and compare the measurements with those of the reference instrument."],["reuse","Use only the belts that were used to make the adjustment."],["repeat","Use the adjusted method twice, without the reference instrument."],["one","Test only the tension range in which the original method was better."]]),"New belts are needed so that the method is not tested on the same data that were used to adjust it. Both tension ranges and the reference instrument are also needed.")
  ],["Method","Low tension","High tension"],rows.map((z,i)=>["Method "+label(i),T`Low: $r=${num(z.low/100)}$, max error $${z.errL}\,\mathrm{N}$`,T`High: $r=${num(z.high/100)}$, max error $${z.errH}\,\mathrm{N}$`]));
 },true);
 
-reg("sample-size-before-merging","Plan the smallest goodness-of-fit sample before choosing adjacent merges",H,"4.12",4,"table",["AI-AHL4.12.combine-categories","AI-AHL4.12.reduce-df","AI-SL4.11.expected-frequencies"],({rng:r})=>{
+reg("sample-size-before-merging","Combine categories and find the smallest sample size",H,"4.12",4,"table",["AI-AHL4.12.combine-categories","AI-AHL4.12.reduce-df","AI-SL4.11.expected-frequencies"],({rng:r})=>{
  const a=r.int(2,5),z=a+r.int(1,2),b=r.int(12,17),c=r.int(13,19),e=r.int(18,24),d=100-a-b-c-e-z,w=[a,b,c,d,e,z];
  const variants=[
   {id:"none",weights:w},{id:"left",weights:[a+b,c,d,e,z]},{id:"right",weights:[a,b,c,d,e+z]},{id:"both",weights:[a+b,c,d,e+z]}
@@ -19247,24 +19247,24 @@ reg("sample-size-before-merging","Plan the smallest goodness-of-fit sample befor
   const i=r.int(0,3),j=(i+r.int(1,3))%4;observed[i]--;observed[j]++;
  }
  const stat=r2(statOf()),p=upperChi3(stat),decision=p<.05?"reject":"retain";
- const choices=[["none","Do not merge."],["left","Merge only the two lowest categories."],["right","Merge only the two highest categories."],["both","Merge both pairs."]];
- return Q({w,stat,observed},T`A manufacturer plans a chi-squared goodness-of-fit study. The table shows planning percentages for six ordered output categories. Before collecting data, the team may merge the lowest two categories, the highest two, both pairs, or neither. It requires at least $3$ degrees of freedom and each expected frequency strictly greater than $5$. For both plans use the displayed percentages when planning the sample size.`,[
-  P("Plan F specifies all model parameters independently of the data. Which merge choice gives the smallest allowable sample?",1,C(r,"both",choices),"With no fitted parameters, four groups give three degrees of freedom. Merging both tails removes the two smallest individual probabilities and gives the highest minimum grouped probability."),
-  P("Find the smallest whole-number sample size for plan F.",1,A.int(needed(known)),T`The minimum grouped percentage is $${minimum(known)}\%$. Solve $n\times${frac(minimum(known),100)}>5$ and take the smallest integer strictly above the threshold.`),
-  P("Plan E estimates one parameter from these data. Which merge choice gives the smallest allowable sample?",1,C(r,"left",choices),T`Now $\mathrm{df}=k-2$, so keeping three degrees of freedom requires at least five groups. The rarer tail is the lowest category, so merge it rather than merging the other tail.`),
-  P("Find the smallest whole-number sample size for plan E.",1,A.int(needed(fit)),T`The unmerged highest category is now smallest at $${minimum(fit)}\%$. Use $n\times${frac(minimum(fit),100)}>5$ with a strict inequality.`),
-  P(T`The team uses the minimum-sample plan F and obtains $\chi^2=${num(stat)}$. Use technology to find its upper-tail $p$-value to three significant figures.`,2,A.sf(p),T`Plan F has four retained groups and fits no parameters. Evaluate $\mathrm{P}(\chi^2_3\geq${num(stat)})\approx${sf(p)}$.`),
-  P(T`Using a $5\%$ significance level, what is the conclusion about the hypothesised fit?`,1,C(r,decision,[["reject","There is sufficient evidence against the hypothesised fit."],["retain","There is insufficient evidence against the hypothesised fit."],["prove","The test proves the model is exactly correct."]]),T`Compare $p$ with $0.05$. Here $p${p<.05?"<":">"}0.05$, so ${p<.05?"reject":"do not reject"} the hypothesised model.`)
- ],["Category (low to high)","Planning percentage"],w.map((v,i)=>[label(i),v]));
+ const choices=[["none","Do not combine any categories."],["left","Combine only the two lowest categories."],["right","Combine only the two highest categories."],["both","Combine both pairs."]];
+ return Q({w,stat,observed},T`A manufacturer plans a chi-squared goodness of fit test. The table shows the expected percentage in each of six ordered categories. Before the data are collected, the two lowest categories can be combined, the two highest can be combined, both pairs can be combined, or no categories are combined. The test must have at least $3$ degrees of freedom, and every expected frequency must be greater than $5$. The percentages in the table are used to find the sample size for two plans, F and E.`,[
+  P("In plan F, no parameters are estimated from the data. Which choice gives the smallest possible sample size?",1,C(r,"both",choices),"No parameters are estimated, so four categories give three degrees of freedom. Combining both pairs makes the smallest percentage as large as possible."),
+  P("Find the smallest possible sample size for plan F.",1,A.int(needed(known)),T`The smallest percentage after combining is $${minimum(known)}\%$. Solve $n\times${frac(minimum(known),100)}>5$ and take the smallest integer that satisfies this inequality.`),
+  P("In plan E, one parameter is estimated from the data. Which choice gives the smallest possible sample size?",1,C(r,"left",choices),T`With $k$ categories there are now $k-2$ degrees of freedom, so at least five categories are needed. The lowest category has the smallest percentage, so combine the two lowest categories.`),
+  P("Find the smallest possible sample size for plan E.",1,A.int(needed(fit)),T`The highest category now has the smallest percentage, $${minimum(fit)}\%$. Solve $n\times${frac(minimum(fit),100)}>5$.`),
+  P(T`The manufacturer uses plan F with this smallest sample size and obtains $\chi^2_{\mathrm{calc}}=${num(stat)}$. Find the $p$-value, to three significant figures.`,2,A.sf(p),T`Plan F has four categories and no estimated parameters, so there are three degrees of freedom. Evaluate $\mathrm{P}(\chi^2_3\geq${num(stat)})\approx${sf(p)}$.`),
+  P(T`It is claimed that the percentages in the table are correct. State the conclusion of the test at the $5\%$ significance level.`,1,C(r,decision,[["reject","There is sufficient evidence that the percentages are not correct."],["retain","There is insufficient evidence that the percentages are not correct."],["prove","The test proves that the percentages are exactly correct."]]),T`Compare $p$ with $0.05$. Here $p${p<.05?"<":">"}0.05$, so ${p<.05?"reject":"do not reject"} the claim.`)
+ ],["Category (low to high)","Expected percentage"],w.map((v,i)=>[label(i),v]));
 },true);
 
 reg("normal-paired-difference","Combine distinct independent normal measurements into a difference",H,"4.15",2,"words",["AI-AHL4.15.normal-combination"],({rng:r})=>{
  const b=r.int(44,70),d=r.int(4,12),k=r.int(1,4),a=b+d,offset=r.pick([-8,-6,-4,-2,2,4,6,8]),m=d+offset*k;
  const probability=1-ph(offset/5);
- return Q({a,b,k,m},T`For one matched shipment, the masses $X$ and $Y$ of two separate parcels are independent and normally distributed. $X$ has mean $${a}$ kg and standard deviation $${3*k}$ kg; $Y$ has mean $${b}$ kg and standard deviation $${4*k}$ kg. The signed difference is $D=X-Y$.`,[
-  P("Find the mean of $D$ in kg.",1,A.int(d),T`Subtract the means: $${a}-${b}=${d}$.`),
-  P("Find the standard deviation of $D$ in kg.",1,A.int(5*k),T`The variances add under independence, even for a difference: $\sqrt{${3*k}^2+${4*k}^2}=${5*k}$.`),
-  P(T`Find $\mathrm{P}(D>${num(m)})$ to three significant figures.`,2,A.sf(probability),T`The standardised threshold is $z=${num(offset/5)}$. Use the upper tail of the normal distribution, giving $\mathrm{P}(D>${num(m)})\approx${sf(probability)}$.`)
+ return Q({a,b,k,m},T`The masses of two parcels, $X$ kg and $Y$ kg, are independent and normally distributed. $X$ has mean $${a}$ and standard deviation $${3*k}$, and $Y$ has mean $${b}$ and standard deviation $${4*k}$. Let $D=X-Y$.`,[
+  P("Find the mean of $D$.",1,A.int(d),T`Subtract the means: $${a}-${b}=${d}$.`),
+  P("Find the standard deviation of $D$.",1,A.int(5*k),T`$X$ and $Y$ are independent, so the variances are added, even for a difference: $\sqrt{${3*k}^2+${4*k}^2}=${5*k}$.`),
+  P(T`Find $\mathrm{P}(D>${num(m)})$ to three significant figures.`,2,A.sf(probability),T`The standardised value is $z=${num(offset/5)}$. Use the upper tail of the normal distribution, giving $\mathrm{P}(D>${num(m)})\approx${sf(probability)}$.`)
  ]);
 },true);
 
@@ -19272,85 +19272,85 @@ reg("confidence-label-recovery","Recover confidence levels from two intervals fr
  const mu=r.int(40,80)/2,se=r.int(9,27)/10,sw=r.bool(),a=r2(se*1.7530503557),b=r2(se*2.946712883);
  const wide=sw?"A":"B",narrow=sw?"B":"A",claim=r2(mu+r.pick([-1,1])*(a+b)/2);
  const rows=(sw?[b,a]:[a,b]).map((v,i)=>[label(i),r2(mu-v),r2(mu+v)]);
- return Q({rows,claim},T`Two two-sided one-sample $t$ confidence intervals for a mean processing time (seconds) were calculated from the same sample. One is a $90\%$ interval and the other is a $99\%$ interval. The labels were lost.`,[
-  P(T`Which interval is the $99\%$ interval?`,1,C(r,wide,[["A","Interval A."],["B","Interval B."],["unknown","The given intervals do not distinguish the confidence levels."]]),T`On the same sample, the higher confidence level needs the wider interval. Interval $${wide}$ is wider.`),
-  P(T`A specification suggests a mean of $${num(claim)}$ seconds. Which of the reported intervals contains this value?`,1,C(r,wide,[["A","Only interval A."],["B","Only interval B."],["both","Both."],["neither","Neither."]]),T`The stated value is outside $${narrow}$ but inside $${wide}$. This is a comparison to the reported endpoints, not a probability that the fixed mean equals the claim.`),
-  P("Find the sample mean used in these intervals.",1,A.dec(mu),"The two-sided intervals are symmetric about their common centre, the sample mean.")
- ],["Interval","Reported interval (s)"],rows.map(([id,l,u])=>["Interval "+id,T`$[${num(l)},\ ${num(u)}]$`]));
+ return Q({rows,claim},T`Two confidence intervals, A and B, for a population mean time, in seconds, are calculated from the same sample using the $t$-distribution. One is a $90\%$ confidence interval and the other is a $99\%$ confidence interval.`,[
+  P(T`Which is the $99\%$ confidence interval?`,1,C(r,wide,[["A","Interval A."],["B","Interval B."],["unknown","This cannot be decided from the intervals."]]),T`For the same sample, a higher confidence level gives a wider interval. Interval $${wide}$ is wider.`),
+  P(T`It is claimed that the population mean is $${num(claim)}$ seconds. Which of the intervals contain this value?`,1,C(r,wide,[["A","Only interval A."],["B","Only interval B."],["both","Both."],["neither","Neither."]]),T`The stated value is outside $${narrow}$ but inside $${wide}$. This compares the value with the endpoints. It does not give the probability that the claim is true.`),
+  P("Find the sample mean, in seconds.",1,A.dec(mu),"Both intervals are symmetric about the sample mean, so it is the midpoint of each interval.")
+ ],["Interval","Values (s)"],rows.map(([id,l,u])=>["Interval "+id,T`$[${num(l)},\ ${num(u)}]$`]));
 });
 
 reg("recover-prediction-from-mean-point","Recover a missing coefficient before predicting with the regression of x on y",S,"4.10",2,"words",["SL4.10.mean-point-intersection","SL4.10.predict-x"],({rng:r})=>{
  const xbar=r.int(22,60),ybar=10*r.int(4,9)+5*r.int(0,1),slope=r.int(2,7)/10,d=r.pick([-8,-7,-6,6,7,8]),y=ybar+d;
  const intercept=r2(xbar-slope*ybar),pred=r2(xbar+slope*d);
- return Q({xbar,ybar,slope,y},T`A calibration report gives mean dial setting $\bar{x}=${xbar}$ and mean measured output $\bar{y}=${ybar}$. Its least-squares prediction line for dial setting from measured output is $\widehat x=${num(slope)}y+b$, but the intercept $b$ is unreadable. Output $${y}$ is within the calibration range.`,[
-  P("Find the intercept $b$.",2,A.dec(intercept),T`The regression line passes through the mean point. Put $\widehat{x}=${xbar}$ and $y=${ybar}$, giving $b=${num(intercept)}$.`),
-  P(T`Predict the dial setting for output $y=${y}$. Give the exact decimal.`,1,A.dec(pred),T`Substitute $y=${y}$ in the completed line. This gives $\widehat{x}=${num(pred)}$.`)
+ return Q({xbar,ybar,slope,y},T`The setting $x$ of a dial and the output $y$ of a machine are recorded several times. The means are $\bar{x}=${xbar}$ and $\bar{y}=${ybar}$. The regression line of $x$ on $y$ is $x=${num(slope)}y+b$, where $b$ is a constant. The value $y=${y}$ is within the range of the data.`,[
+  P("Find the value of $b$.",2,A.dec(intercept),T`The regression line passes through the mean point. Substitute $x=${xbar}$ and $y=${ybar}$, giving $b=${num(intercept)}$.`),
+  P(T`Use the regression line to predict the value of $x$ when $y=${y}$. Give the exact value.`,1,A.dec(pred),T`Substitute $y=${y}$ in the equation of the line. This gives $x=${num(pred)}$.`)
  ]);
 });
 
 reg("independence-through-complement","Use split conditional probabilities to test independence and recover a joint probability",S,"4.11",2,"table",["SL4.11.test-independence","SL4.11.multiplication-rule"],({rng:r})=>{
  const n=r.int(3,7),u=r.int(6,13),v=r.bool()?u:u+r.pick([-3,-2,2,3]);
- return Q({n,u,v},T`A lab records whether a device receives a software update (event $B$) and whether it passes a stability check (event $A$). The table gives the group probabilities and the pass probability within each group. Neither group is empty.`,[
-  P("Are $A$ and $B$ independent?",1,C(r,u===v?"yes":"no",[["yes","Yes."],["no","No."],["unknown","Not enough information."]]),T`Compare $\mathrm{P}(A\mid B)$ and $\mathrm{P}(A\mid B')$. With both groups present, independence holds exactly when these are equal.`),
-  P(T`Find $\mathrm{P}(A\cap B')$ exactly.`,1,A.frac((10-n)*v,200),T`Multiply the probability of the non-updated group by its conditional pass probability: $${frac(10-n,10)}\times${frac(v,20)}=${frac((10-n)*v,200)}$.`),
-  P(T`Find $\mathrm{P}(A)$ exactly.`,2,A.frac(n*u+(10-n)*v,200),T`Use the disjoint updated and non-updated groups: $${frac(n*u,200)}+${frac((10-n)*v,200)}=${frac(n*u+(10-n)*v,200)}$.`)
- ],["Update status","Group and pass probabilities"],[["Updated",T`Group: $\mathrm{P}(B)=${frac(n,10)}$; pass: $\mathrm{P}(A\mid B)=${frac(u,20)}$`],["Not updated",T`Group: $\mathrm{P}(B')=${frac(10-n,10)}$; pass: $\mathrm{P}(A\mid B')=${frac(v,20)}$`]]);
+ return Q({n,u,v},T`Some of the devices in a laboratory receive a software update, and then all the devices are tested. A device is chosen at random. Let $A$ be the event that it passes the test and $B$ be the event that it received the update. The table gives some probabilities.`,[
+  P("Are $A$ and $B$ independent?",1,C(r,u===v?"yes":"no",[["yes","Yes."],["no","No."],["unknown","Not enough information."]]),T`Compare $\mathrm{P}(A\mid B)$ and $\mathrm{P}(A\mid B')$. The events are independent only if these are equal.`),
+  P(T`Find the exact value of $\mathrm{P}(A\cap B')$.`,1,A.frac((10-n)*v,200),T`Multiply $\mathrm{P}(B')$ by $\mathrm{P}(A\mid B')$: $${frac(10-n,10)}\times${frac(v,20)}=${frac((10-n)*v,200)}$.`),
+  P(T`Find the exact value of $\mathrm{P}(A)$.`,2,A.frac(n*u+(10-n)*v,200),T`Add $\mathrm{P}(A\cap B)$ and $\mathrm{P}(A\cap B')$: $${frac(n*u,200)}+${frac((10-n)*v,200)}=${frac(n*u+(10-n)*v,200)}$.`)
+ ],["Update","Probabilities"],[["Received",T`$\mathrm{P}(B)=${frac(n,10)}$, $\mathrm{P}(A\mid B)=${frac(u,20)}$`],["Not received",T`$\mathrm{P}(B')=${frac(10-n,10)}$, $\mathrm{P}(A\mid B')=${frac(v,20)}$`]]);
 });
 
-reg("match-standard-score-across-scales","Compare positions from two Normal models despite reversed raw scores",S,"4.12",2,"table",["SL4.12.standardise"],({rng:r})=>{
+reg("match-standard-score-across-scales","Compare scores from two normal distributions",S,"4.12",2,"table",["SL4.12.standardise"],({rng:r})=>{
  const m2=r.int(42,75),m1=m2+r.int(30,46),s1=2*r.int(2,6),s2=2*r.int(2,6),
  z1=r.pick([-1,-.5,0,.5]),z2=r.pick([1,1.5]),x1=m1+s1*z1,x2=m2+s2*z2,answer=m2+s2*z1;
- return Q({m1,m2,s1,s2,x1,x2},T`Two groups took different versions of a numerical assessment. Scores are modelled by the normal distribution within each version. The table shows one score on each version. A higher standardised score means a higher percentile under its own model.`,[
-  P("Find the standardised score for version A.",1,A.dec(z1),T`Subtract the group mean, then divide by its standard deviation: $z_A=\dfrac{${x1}-${m1}}{${s1}}=${num(z1)}$.`),
-  P("Which recorded score has the higher percentile in its own version?",1,C(r,"B",[["A","The score on version A."],["B","The score on version B."],["same","They are at the same percentile."]]),T`For B, $z_B=\dfrac{${x2}-${m2}}{${s2}}=${num(z2)}$. It is larger than $z_A$ even though B's raw score is smaller.`),
-  P("Which score on version B would match the percentile of the given version A score?",1,A.int(answer),T`Keep $z_A$ and use the mean and standard deviation of version B: $x_B=${m2}+${s2}\times(${num(z1)})=${answer}$.`)
+ return Q({m1,m2,s1,s2,x1,x2},T`Two groups of students took different versions, A and B, of a test. The scores on each version are normally distributed. The table shows the mean and the standard deviation (SD) for each version, and the score of one student on each version.`,[
+  P("Find the standardised value ($z$-score) of the score on version A.",1,A.dec(z1),T`Subtract the group mean, then divide by its standard deviation: $z_A=\dfrac{${x1}-${m1}}{${s1}}=${num(z1)}$.`),
+  P("Which of the two scores is at the higher percentile for its version?",1,C(r,"B",[["A","The score on version A."],["B","The score on version B."],["same","They are at the same percentile."]]),T`For B, $z_B=\dfrac{${x2}-${m2}}{${s2}}=${num(z2)}$. This is greater than $z_A$, even though the score on version B is lower.`),
+  P("Find the score on version B that is at the same percentile as the given score on version A.",1,A.int(answer),T`Keep $z_A$ and use the mean and standard deviation of version B: $x_B=${m2}+${s2}\times(${num(z1)})=${answer}$.`)
  ],["Version","Model and score"],[["Version A",T`Mean $${m1}$, SD $${s1}$, score $${x1}$`],["Version B",T`Mean $${m2}$, SD $${s2}$, score $${x2}$`]]);
 });
 
-reg("cap-and-coalesce-distribution","Rebuild a capped distribution before calculating its mean",S,"4.7",2,"table",["SL4.7.build-distribution","SL4.7.expected-value"],({rng:r})=>{
+reg("cap-and-coalesce-distribution","Find the distribution and mean when sales have a maximum",S,"4.7",2,"table",["SL4.7.build-distribution","SL4.7.expected-value"],({rng:r})=>{
  const c=r.int(6,12),x=[c-r.int(4,5),c-r.int(1,3),c,c+r.int(2,4),c+r.int(5,8)];
  const a=r.int(3,6),b=r.int(4,8),d=r.int(3,7),e=r.int(3,6),w=[a,b,d,e,32-a-b-d-e],m=sum(x.map((v,i)=>Math.min(c,v)*w[i]));
- return Q({x,w,c},T`The daily demand $X$ for a component has the following distribution. A small store can supply up to $${c}$ components a day, so units actually supplied are $Y=\min(X,${c})$.`,[
-  P(T`Find $\mathrm{P}(Y=${c})$ exactly.`,1,A.frac(sum(w.slice(2)),32),T`Demand equal to or above $${c}$ produces the same supplied amount. Add all three probabilities for those demand values.`),
-  P("Find the expected number of units supplied per day. Give an exact answer.",2,A.frac(m,32),T`Use distinct supply outcomes $${x[0]},\ ${x[1]},\ ${c}$. Weight the cap by the combined probability, rather than weighting each larger demand by its original size. The mean is $${frac(m,32)}$.`)
- ],["Demand x","Probability"],x.map((v,i)=>[v,T`$${frac(w[i],32)}$`]));
+ return Q({x,w,c},T`The table shows the probability distribution of $X$, the number of components that customers want to buy from a store in one day. The store can sell at most $${c}$ components in a day. The number of components sold is $Y$, so $Y=X$ if $X\leq${c}$ and $Y=${c}$ if $X>${c}$.`,[
+  P(T`Find the exact value of $\mathrm{P}(Y=${c})$.`,1,A.frac(sum(w.slice(2)),32),T`If $X\geq${c}$, then $Y=${c}$. Add the three probabilities for these values of $X$.`),
+  P("Find the exact expected number of components sold per day.",2,A.frac(m,32),T`The possible values of $Y$ are $${x[0]},\ ${x[1]},\ ${c}$. Multiply each value by its probability, using the answer to part (a) for $${c}$, and add. The expected value is $${frac(m,32)}$.`)
+ ],["$x$","$\\mathrm{P}(X=x)$"],x.map((v,i)=>[v,T`$${frac(w[i],32)}$`]));
 });
 
-reg("binomial-complement-counter","Translate failure-count bounds for a calculator tracking successes",S,"4.8",2,"words",["SL4.8.identify","SL4.8.cumulative-probability"],({rng:r})=>{
+reg("binomial-complement-counter","Find a binomial probability given numbers of failures",S,"4.8",2,"words",["SL4.8.identify","SL4.8.cumulative-probability"],({rng:r})=>{
  const n=r.int(9,16),s=r.int(6,16),p=s/20,a=r.int(2,n-5),b=a+r.int(2,4),lo=n-b+1,hi=n-a;
  const prob=sum(seq(hi-lo+1).map(i=>bin(n,p,lo+i)));
- return Q({n,s,a,b},T`Each of $${n}$ independently checked devices passes with probability $${num(p)}$. A calculator screen uses $X$ for the number passing. The reported event specifies failures instead: at least $${a}$ failures but fewer than $${b}$ failures.`,[
-  P(T`Write the event as $L\leq X\leq U$. Find the least permitted value $L$.`,1,A.int(lo),T`Failures equal $${n}-X$. Fewer than $${b}$ failures means at most $${b-1}$ failures, so $L=${n}-(${b-1})=${lo}$.`),
-  P("Find the greatest permitted value $U$.",1,A.int(hi),T`At least $${a}$ failures means at most $${hi}$ passes.`),
-  P("Find the probability of the reported event to three significant figures.",2,A.sf(prob),T`Use $X\sim\mathrm{B}(${n},${num(p)})$ and subtract $\mathrm{P}(X\leq${lo-1})$ from $\mathrm{P}(X\leq${hi})$. This gives $${sf(prob)}$.`)
+ return Q({n,s,a,b},T`A sample of $${n}$ devices is tested. Each device passes the test with probability $${num(p)}$, independently of the others. Let $X$ be the number of devices that pass. Let $E$ be the event that at least $${a}$ but fewer than $${b}$ devices fail.`,[
+  P(T`The event $E$ can be written as $L\leq X\leq U$, where $L$ and $U$ are integers. Find the value of $L$.`,1,A.int(lo),T`Failures equal $${n}-X$. Fewer than $${b}$ failures means at most $${b-1}$ failures, so $L=${n}-(${b-1})=${lo}$.`),
+  P("Find the value of $U$.",1,A.int(hi),T`At least $${a}$ failures means at most $${hi}$ passes.`),
+  P("Find $\\mathrm{P}(E)$, to three significant figures.",2,A.sf(prob),T`Use $X\sim\mathrm{B}(${n},${num(p)})$ and subtract $\mathrm{P}(X\leq${lo-1})$ from $\mathrm{P}(X\leq${hi})$. This gives $${sf(prob)}$.`)
  ]);
 },true);
 
-reg("rank-swap-local-audit","Update Spearman's coefficient when two assigned ranks were transposed",I,"4.10",2,"table",["AI-SL4.10.rank-data","AI-SL4.10.calculate-rs"],({rng:r})=>{
+reg("rank-swap-local-audit","Correct Spearman's rank correlation coefficient",I,"4.10",2,"table",["AI-SL4.10.rank-data","AI-SL4.10.calculate-rs"],({rng:r})=>{
  const n=r.int(5,8),a=r.shuffle(seq(n).map(i=>i+1)),b=r.shuffle(seq(n).map(i=>i+1)),i=r.int(0,n-1),j=(i+r.int(1,n-1))%n;
  const d2=z=>sum(a.map((v,k)=>(v-z[k])**2)),old=d2(b),newB=b.slice();[newB[i],newB[j]]=[newB[j],newB[i]];
  const d=d2(newB),den=n*(n*n-1),numerator=den-6*d;
- return Q({a,b,i,j,old},T`Two judges ranked the same $${n}$ entries with no ties. In the published table, Judge B's ranks on entries $${label(i)}$ and $${label(j)}$ were accidentally interchanged. Only these two entries are shown. The published sum of squared rank differences over all entries was $${old}$. For complete untied ranks use $r_s=1-\dfrac{6\sum d_i^2}{n(n^2-1)}$.`,[
-  P("Find the corrected sum of squared rank differences.",2,A.int(d),T`Remove the two old squared differences from $${old}$, then add the squared differences after swapping the two B ranks. Other entries are unchanged; the new sum is $${d}$.`),
-  P("Find the corrected Spearman coefficient exactly.",1,A.frac(numerator,den),T`Substitute $\sum d_i^2=${d}$ and $n=${n}$ into the given formula: $r_s=${frac(numerator,den)}$.`)
- ],["Entry","Published ranks"],[i,j].map(k=>["Entry "+label(k),T`A: $${a[k]}$; B: $${b[k]}$`]));
+ return Q({a,b,i,j,old},T`Two judges ranked the same $${n}$ entries in a competition. There were no equal ranks. In a report, Judge B's ranks for entries $${label(i)}$ and $${label(j)}$ were interchanged by mistake. The table shows the ranks in the report for these two entries only. Using the ranks in the report for all the entries, $\sum d_i^2=${old}$, where $d_i$ is the difference between the two ranks of an entry. When there are no equal ranks, Spearman's rank correlation coefficient is $r_s=1-\dfrac{6\sum d_i^2}{n(n^2-1)}$.`,[
+  P("Find the correct value of $\\sum d_i^2$.",2,A.int(d),T`Subtract the two squared differences for the ranks in the report from $${old}$. Then interchange the two ranks of Judge B and add the new squared differences. The other entries do not change. The correct sum is $${d}$.`),
+  P("Find the exact correct value of $r_s$.",1,A.frac(numerator,den),T`Substitute $\sum d_i^2=${d}$ and $n=${n}$ into the given formula: $r_s=${frac(numerator,den)}$.`)
+ ],["Entry","Ranks in the report"],[i,j].map(k=>["Entry "+label(k),T`A: $${a[k]}$; B: $${b[k]}$`]));
 });
 
-reg("chi-square-equal-residuals","Compare contributions from equal raw residuals and different expected counts",I,"4.11",2,"table",["AI-SL4.11.expected-frequencies","AI-SL4.11.chi-squared-independence"],({rng:r})=>{
+reg("chi-square-equal-residuals","Compare contributions to a chi-squared statistic",I,"4.11",2,"table",["AI-SL4.11.expected-frequencies","AI-SL4.11.chi-squared-independence"],({rng:r})=>{
  const a=r.int(12,22),b=a+r.int(5,12),c=r.int(14,25),d=r.pick([-1,1])*r.int(2,5),swap=r.bool(),a1=swap?b:a,b1=swap?a:b;
  const row=[a1+d,b1-d,c],second=[a1-d,b1+d,c];
- return Q({row,second},T`Two equal-sized groups each chose one of three activity types. The table gives their observed counts. Under independence, a cell with observed count $O$ and expected count $E$ contributes $(O-E)^2/E$ to the chi-squared statistic.`,[
-  P("Under independence, find the expected number of type A choices in the first group.",1,A.int(a1),"The two row totals are equal, so split the total for type A equally between them."),
-  P("Which first-group cell makes a larger contribution: type A or type B?",2,C(r,swap?"B":"A",[["A","The type A cell."],["B","The type B cell."],["same","They make equal contributions."]]),T`Both squared deviations are $${d*d}$. Divide by the expected counts $${a1}$ and $${b1}$ respectively, so the smaller expected count gives the larger contribution.`),
-  P("Find the exact combined contribution of the two type A cells.",1,A.frac(2*d*d,a1),T`The two type A deviations have opposite signs, the same square and the same expected count. Their total is $${frac(2*d*d,a1)}$.`)
- ],["Group","Observed counts"],[row,second].map((z,i)=>[T`Group $${i+1}$`,T`A: $${z[0]}$; B: $${z[1]}$; C: $${z[2]}$`]));
+ return Q({row,second},T`Each person in two groups of equal size chose one of three types of activity, A, B or C. The table shows the observed frequencies. In a chi-squared test for independence, a cell with observed frequency $O$ and expected frequency $E$ contributes $\dfrac{(O-E)^2}{E}$ to the chi-squared statistic.`,[
+  P("Find the expected frequency for type A in the first group.",1,A.int(a1),"The two row totals are equal, so split the total for type A equally between them."),
+  P("In the first group, which cell makes the larger contribution: type A or type B?",2,C(r,swap?"B":"A",[["A","The type A cell."],["B","The type B cell."],["same","They make equal contributions."]]),T`For both cells, $(O-E)^2=${d*d}$. Divide by the expected frequencies $${a1}$ and $${b1}$ respectively. The smaller expected frequency gives the larger contribution.`),
+  P("Find the exact total contribution of the two type A cells.",1,A.frac(2*d*d,a1),T`The two type A cells have the same expected frequency and the same value of $(O-E)^2$. Their total contribution is $${frac(2*d*d,a1)}$.`)
+ ],["Group","Observed frequencies"],[row,second].map((z,i)=>[T`Group $${i+1}$`,T`A: $${z[0]}$; B: $${z[1]}$; C: $${z[2]}$`]));
 });
 
-reg("poisson-zero-one-ratio","Recover a Poisson rate from adjacent masses, then change the exposure",H,"4.17",2,"words",["AI-AHL4.17.find-parameter","AI-AHL4.17.rescale-mean","AI-AHL4.17.poisson-probability"],({rng:r})=>{
+reg("poisson-zero-one-ratio","Find a Poisson mean and use it for a longer time",H,"4.17",2,"words",["AI-AHL4.17.find-parameter","AI-AHL4.17.rescale-mean","AI-AHL4.17.poisson-probability"],({rng:r})=>{
  const r4=r.int(3,13),lambda=r4/4,minutes=r.pick([10,12,15,20]),scale=r.int(2,3),t=minutes*scale,k=r.int(1,4),
  mu=scale*lambda,prob=Math.exp(-mu)*mu**k/seq(k).reduce((z,i)=>z*(i+1),1);
- return Q({r4,minutes,scale,k},T`Printer faults occur at a constant rate, and counts in disjoint time intervals are independent. The number $X$ in $${minutes}$ minutes has a Poisson distribution. The probability of one fault is $${num(lambda)}$ times the probability of no faults.`,[
-  P(T`Find the Poisson mean for an interval of $${minutes}$ minutes.`,2,A.dec(lambda),T`For a Poisson mean $\lambda$, $\mathrm{P}(X=1)=\lambda \mathrm{e}^{-\lambda}$ and $\mathrm{P}(X=0)=\mathrm{e}^{-\lambda}$. Their ratio is exactly $\lambda$.`),
+ return Q({r4,minutes,scale,k},T`Faults in a printer occur independently and at a constant mean rate. The number of faults, $X$, in $${minutes}$ minutes has a Poisson distribution, and $\mathrm{P}(X=1)=${num(lambda)}\,\mathrm{P}(X=0)$.`,[
+  P(T`Find the mean number of faults in $${minutes}$ minutes.`,2,A.dec(lambda),T`For a Poisson mean $\lambda$, $\mathrm{P}(X=1)=\lambda \mathrm{e}^{-\lambda}$ and $\mathrm{P}(X=0)=\mathrm{e}^{-\lambda}$. Their ratio is exactly $\lambda$.`),
   P(T`Find the probability of exactly $${k}$ faults in $${t}$ minutes, to three significant figures.`,2,A.sf(prob),T`Multiply the mean by $${scale}$ for the longer interval, then use $\mathrm{Po}(${num(mu)})$ at $${k}$. The probability is approximately $${sf(prob)}$.`)
  ]);
 },true);

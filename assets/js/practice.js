@@ -253,6 +253,8 @@
     } catch (_) {}
     history.replaceState(null, '', `${location.pathname}?${query()}`);
   }
+  // The question type's name, as the list of question types shows it.
+  const typeName = q => TYPES.types.find(t => t.id === q.type)?.name || q.title;
   // A subtopic narrowed to some of its question types: "2 of 5 types", and their names.
   const narrowed = code => {
     if (!state.scope.has(code) || !state.types.has(code)) return null;
@@ -861,7 +863,7 @@
     const related = item.level === 5 && state.itemMode === 'challenge' && state.scope.size
       ? q.syllabus.filter(code => !state.scope.has(code)) : [];
     return h('section', { class: 'block qcard', tabindex: '-1' },
-      h('div', { class: 'qmeta' }, ...(item.level === 5 ? q.syllabus : q.syllabus.slice(0, 2)).map(chip), settled ? h('span', { text: q.title }) : null, h('span', { class: 'sp' }),
+      h('div', { class: 'qmeta' }, ...(item.level === 5 ? q.syllabus : q.syllabus.slice(0, 2)).map(chip), settled ? h('span', { text: typeName(q) }) : null, h('span', { class: 'sp' }),
         h('span', { class: 'chip', text: `Level ${q.level}${name ? ` · ${name}` : ''}` }),
         calculatorStatus, h('span', { class: 'mono', text: `[${q.marks}]` })),
       formulas || calculatorButton ? h('div', { class: 'practice-question-tools no-print' },

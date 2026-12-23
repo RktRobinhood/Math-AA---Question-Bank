@@ -5,7 +5,7 @@
     {
       "id": "t4-wave2-repair-disproportionate-sample",
       "topic": 4,
-      "name": "Correct an overall estimate when strata are over- and undersampled",
+      "name": "Weighted estimate from unequal sampling rates",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -35,7 +35,7 @@
     {
       "id": "t4-wave2-histogram-split-bins",
       "topic": 4,
-      "name": "Read a cutoff inside a histogram bar before estimating a percentile",
+      "name": "Percentages and percentiles estimated from a histogram",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -65,7 +65,7 @@
     {
       "id": "t4-wave2-conditional-removal-reversal",
       "topic": 4,
-      "name": "Use a random removal before observing a two-draw result",
+      "name": "Conditional probability after a hidden bead is removed",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -95,7 +95,7 @@
     {
       "id": "t4-wave2-capped-payout-expectation",
       "topic": 4,
-      "name": "Compare a cap and an uncapped charge under the same distribution",
+      "name": "Expected cost with and without a maximum charge",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

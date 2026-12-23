@@ -4,7 +4,7 @@
     {
       "id": "w2-t5-stationary-curvature-from-coeff",
       "home": "ai-hl",
-      "name": "Read concavity at a stationary point from a local polynomial",
+      "name": "Second derivative test at a stationary point",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -31,7 +31,7 @@
     {
       "id": "w2-t5-reverse-chain-frequency",
       "home": "ai-hl",
-      "name": "Find the signed coefficient of a cosine antiderivative",
+      "name": "Integral of a sine function",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -58,7 +58,7 @@
     {
       "id": "w2-t5-net-inflow-two-decays",
       "home": "ai-hl",
-      "name": "Compare two accumulated transfers with different exponential rates",
+      "name": "Volume from exponential inflow and outflow rates",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -85,7 +85,7 @@
     {
       "id": "w2-t5-washer-slice-axis-reading",
       "home": "ai-hl",
-      "name": "Identify the inner radius of a slice about the y-axis",
+      "name": "Cross-section of a solid rotated about the y-axis",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -111,7 +111,7 @@
     {
       "id": "w2-t5-area-vertically-translated-density",
       "home": "ai-sl",
-      "name": "Recover a vertical shift from a known area",
+      "name": "Unknown constant from the area under a curve",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -138,7 +138,7 @@
     {
       "id": "w2-t5-trapezoid-unknown-sample-time",
       "home": "ai-sl",
-      "name": "Audit a constant sensor bias in equal-width trapezoids",
+      "name": "Correcting a constant error in a trapezoidal rule estimate",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -165,7 +165,7 @@
     {
       "id": "w2-t5-coupled-euler-substep",
       "home": "ai-hl",
-      "name": "Compare one Euler step with two half-steps for a coupled system",
+      "name": "Euler's method for a coupled system with one and two steps",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -192,7 +192,7 @@
     {
       "id": "w2-t5-reciprocal-sum-area-threshold",
       "home": "aa-hl",
-      "name": "Use the logarithmic antiderivative to solve an area threshold",
+      "name": "Unknown limit of an area with a logarithmic integral",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -219,7 +219,7 @@
     {
       "id": "w2-t5-isolated-zero-in-increasing-interval",
       "home": "aa-sl",
-      "name": "Decide which stationary input does not interrupt increase",
+      "name": "Sign of a derivative with a repeated root",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -245,7 +245,7 @@
     {
       "id": "w2-t5-revolution-truncated-apex-scale",
       "home": "aa-hl",
-      "name": "Find the portion of a solid produced before a given height",
+      "name": "Volume of revolution of part of a cone",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -271,7 +271,7 @@
     {
       "id": "w2-t5-integrating-power-prerequisite",
       "home": "aa-sl",
-      "name": "Recall the exponent relationship behind antidifferentiation",
+      "name": "Exponent before differentiating a power",
       "topic": 5,
       "kind": "prior-learning",
       "source": "extension",
@@ -300,7 +300,7 @@
     {
       "id": "w2-t5-revolve-positive-intersection-synoptic",
       "home": "aa-hl",
-      "name": "Connect an intersection, a region's area and its volume of revolution",
+      "name": "Area between two curves and its volume of revolution",
       "topic": 5,
       "kind": "skill",
       "source": "extension",

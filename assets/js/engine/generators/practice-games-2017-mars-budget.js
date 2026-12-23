@@ -49,7 +49,7 @@
     const D=det(a,b,c,d), X=d*E-c*R, Y=a*R-b*E;
     return {D,X:D<0?-X:X,Y:D<0?-Y:Y,Q:Math.abs(D),
       lines:[
-        "Use project counts "+M("x")+" (heaters) and "+M("y")+" (greenhouses): "+M(mat(a,b,c,d)+col("x","y")+"="+col(E,R))+".",
+        "Write the two equations for "+M("x")+" and "+M("y")+" as one matrix equation: "+M(mat(a,b,c,d)+col("x","y")+"="+col(E,R))+".",
         "Multiply both sides by the inverse: "+M(col("x","y")+"="+fmt.frac(1,D)+mat(d,-b,-c,a)+col(E,R))+".",
         "This gives "+M("x="+fmt.frac(X,D)+",\\quad y="+fmt.frac(Y,D))+"."
       ]};
@@ -62,46 +62,46 @@
       const f=fixture(rng,level),{a,b,c,d,lift,x,y,E,R}=f;
       const table={head:["Cost","Heater","Greenhouse"],rows:[["Energy",M(a),M(c)],["Material",M(b),M(d)]]};
       const mult=(a,x,c,y)=>M(a+"\\times"+x+"+"+c+"\\times"+y+"="+(a*x+c*y));
-      let stem="A Mars colony game allows two projects: build a heater or build a greenhouse. The table shows how many units of each resource one project uses.";
+      let stem="In a game about a colony on Mars, players build heaters and greenhouses. The table shows how many units of energy and material are needed to build one of each.";
       let parts;
       if(level===2){
         stem+=" The colony plans to build "+M(x)+" heaters and "+M(y)+" greenhouses.";
         parts=[
-          P("How many energy units will these projects use?",2,ans.int(E),"Multiply the energy row by the column of project counts: "+mult(a,x,c,y)+"."),
-          P("How many material units will these projects use?",2,ans.int(R),"Multiply the materials row by the same column: "+mult(b,x,d,y)+".")];
+          P("Find the total number of units of energy needed.",2,ans.int(E),"Multiply the energy row by the column of numbers built: "+mult(a,x,c,y)+"."),
+          P("Find the total number of units of material needed.",2,ans.int(R),"Multiply the material row by the same column: "+mult(b,x,d,y)+".")];
       }
       if(level>=4){
-        stem+=" The mission rule requires spending exactly "+M(E)+" energy and "+M(R)+" material units. Each project must be built whole, but you may build zero of either type.";
+        stem+=" A player must use exactly "+M(E)+" units of energy and "+M(R)+" units of material to build "+M("x")+" heaters and "+M("y")+" greenhouses, where "+M("x")+" and "+M("y")+" must be non-negative integers.";
         const p=plan(a,b,c,d,E,R);
         const possible=(p.X%p.Q===0&&p.Y%p.Q===0);
         parts=[
-          P("What is the determinant of the original resource matrix if energy is the first row and heaters are the first column?",1,ans.int(p.D),
+          P("The costs in the table form a "+M("2\\times 2")+" matrix, with energy in the first row and heaters in the first column. Find the determinant of this matrix.",1,ans.int(p.D),
             "Use the difference of the diagonal products: "+M(a+"\\times"+d+"-"+c+"\\times"+b+"="+p.D)+"."),
-          P("Using the original costs, find the heater count that spends both amounts exactly. For this part, allow fractions.",2,ans.frac(p.X,p.Q),...p.lines),
-          P("Find the corresponding greenhouse count.",2,ans.frac(p.Y,p.Q),...p.lines)
+          P("Using the costs in the table, find the value of "+M("x")+" for which both amounts are used exactly. In this part, "+M("x")+" does not have to be an integer.",2,ans.frac(p.X,p.Q),...p.lines),
+          P("Find the corresponding value of "+M("y")+". It does not have to be an integer.",2,ans.frac(p.Y,p.Q),...p.lines)
         ];
         if(level===4){
           const options=[
-            "Yes: both counts in the unique solution are whole numbers.",
-            "No: at least one count in the unique solution is not a whole number.",
+            "Yes: $x$ and $y$ are both integers.",
+            "No: at least one of $x$ and $y$ is not an integer.",
             "No: the equations have no real solution."
           ].map((text,value)=>({text,value}));
           const outcome=possible?0:1;
-          parts.push(P("Can the mission be completed under the whole-project rule?",1,ans.choice(rng,options[outcome],options.filter((_,i)=>i!==outcome)),
+          parts.push(P("Can the player use exactly these amounts of energy and material?",1,ans.choice(rng,options[outcome],options.filter((_,i)=>i!==outcome)),
             "A non-zero determinant means the real solution is unique.",
-            "Here the counts are "+F(p.X,p.Q)+" and "+F(p.Y,p.Q)+"; "+(possible?"both are whole.":"at least one is not whole.")));
+            "Here "+M("x="+fmt.frac(p.X,p.Q))+" and "+M("y="+fmt.frac(p.Y,p.Q))+"; "+(possible?"both are integers.":"at least one is not an integer.")));
         }else{
           const cc=c+lift,list=spending(a,b,cc,d,E,R),best=list.find(z=>z.energy>=E);
           const alt=plan(a,b,cc,d,E,R);
-          stem+=" A rule change increases the energy cost of each greenhouse to "+M(cc)+". Nothing else in the table changes. A grant can increase the energy budget by a whole number of units, all of which must also be spent.";
+          stem+=" The rules of the game then change: each greenhouse now needs "+M(cc)+" units of energy. The other costs stay the same. The player can be given extra units of energy, a whole number, and must use all of them.";
           parts.push(
-            P("Under the new rule, solve the matrix equation with no grant. What is the greenhouse count before applying the non-negative whole-number rule?",2,ans.frac(alt.Y,alt.Q),...alt.lines),
-            P("Find the smallest grant that makes an exact whole-project plan possible. Enter zero if no grant is needed.",3,ans.int(best.energy-E),
-              "Keep the materials equation unchanged: "+M(fmt.expr([[b,"x"],[d,"y"]])+"="+R)+". Try each integer "+M("y")+" from zero to "+M(Math.floor(R/d))+" and keep only non-negative whole-number "+M("x")+" values.",
-              "The resulting energy totals, including any below budget, are "+fmt.list(list.map(z=>M(z.energy)))+". The first at or above "+M(E)+" is "+M(best.energy)+".",
-              "The required grant is "+M(best.energy+"-"+E+"="+(best.energy-E))+"."),
-            P("How many greenhouses does the plan with that smallest grant build?",1,ans.int(best.j),
-              "The least valid energy total occurs for "+M("x="+best.i+",\\quad y="+best.j)+". This plan uses "+M(R)+" materials and "+M(best.energy)+" energy.")
+            P("Using the new cost and no extra energy, find the value of "+M("y")+" for which both amounts are used exactly. In this part, "+M("y")+" can be any real number.",2,ans.frac(alt.Y,alt.Q),...alt.lines),
+            P("Using the new cost, find the smallest number of extra units of energy for which "+M("x")+" and "+M("y")+" can both be non-negative integers. Give the answer zero if no extra energy is needed.",3,ans.int(best.energy-E),
+              "The equation for the material does not change: "+M(fmt.expr([[b,"x"],[d,"y"]])+"="+R)+". Try each integer "+M("y")+" from zero to "+M(Math.floor(R/d))+" and keep only non-negative whole-number "+M("x")+" values.",
+              "The resulting energy totals, including any below the original amount, are "+fmt.list(list.map(z=>M(z.energy)))+". The first at or above "+M(E)+" is "+M(best.energy)+".",
+              "The extra energy needed is "+M(best.energy+"-"+E+"="+(best.energy-E))+"."),
+            P("Find the number of greenhouses that are built with this smallest amount of extra energy.",1,ans.int(best.j),
+              "This energy total occurs for "+M("x="+best.i+",\\quad y="+best.j)+". This uses "+M(R)+" units of material and "+M(best.energy)+" units of energy.")
           );
         }
       }

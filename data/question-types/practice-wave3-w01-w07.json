@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Choose a Poisson observation period under two error limits",
+      "name": "Poisson test with limits on Type I and Type II errors",
       "syllabus": [
         "4.18",
         "4.17"
@@ -46,7 +46,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Find a plane through a hinge with equal angles and a side constraint",
+      "name": "Plane making equal angles with two intersecting planes",
       "syllabus": [
         "3.17",
         "3.18",

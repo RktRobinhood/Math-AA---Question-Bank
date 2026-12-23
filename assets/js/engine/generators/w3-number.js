@@ -13,20 +13,20 @@
   register({id:type+"/"+unknown+"/"+rep,type,home,syllabus:[code],skills:Array.isArray(skill)?skill:[skill],levels:[level],representation:rep,unknown,format:"value",calculator:level>=4,title,build,...options});
  };
 
- add("product-certificate","aa-sl","1.6",["SL1.6.inequality-proof","SL1.6.deduce-inequality"],4,"words","Prove and apply a product ceiling",({rng})=>{
+ add("product-certificate","aa-sl","1.6",["SL1.6.inequality-proof","SL1.6.deduce-inequality"],4,"words","Prove and use an inequality for a product",({rng})=>{
   const s=rng.int(2011,4349)/10, delta=s*rng.int(14,38)/100;
   const p=Math.round((s*s-delta*delta)*25)/100;
-  return {params:{s,p},stem:"A design uses two positive quantities "+m("x")+" and "+m("y")+". Its score is "+m("xy")+" and the total available is "+m("x+y="+num(s))+".",parts:[
-   P("Select the identity that proves "+m("4xy\\le (x+y)^2")+" for every allocation.",2,choice(rng,
+  return {params:{s,p},stem:"The positive real numbers "+m("x")+" and "+m("y")+" satisfy "+m("x+y="+num(s))+".",parts:[
+   P("Which identity proves that "+m("4xy\\le (x+y)^2")+" for all real values of "+m("x")+" and "+m("y")+"?",2,choice(rng,
     item(m("(x+y)^2-4xy=(x-y)^2"),"square"),
     item(m("(x+y)^2-4xy=x^2+y^2"),"omit"),
     item(m("(x+y)^2-4xy=(x-y)(x+y)"),"diff"),
     item(m("(x+y)^2-4xy=4(x-y)^2"),"scale")),
     "Expand both sides of the identity. A square is nonnegative, so the difference on the left is nonnegative."),
-   P("Find the greatest possible score, to three significant figures.",2,ans.sf(s*s/4),
-    "The inequality bounds the score by a quarter of the square of the total. Equal allocations make the square of their difference zero, so the upper bound is attained."),
-   P("A measured score is "+N(p)+". Use the identity to find the difference between the larger and smaller allocations, to three significant figures.",2,ans.sf(Math.sqrt(s*s-4*p)),
-    "Substitute the total and the measured product into the identity, then take the positive square root.")
+   P("Find the greatest possible value of "+m("xy")+", to three significant figures.",2,ans.sf(s*s/4),
+    "From the inequality, "+m("xy\\le\\dfrac{(x+y)^2}{4}")+". The two sides are equal when "+m("x=y")+", so this is the greatest value."),
+   P("Given that "+m("xy="+num(p))+", use the identity to find the difference between the larger and the smaller number, to three significant figures.",2,ans.sf(Math.sqrt(s*s-4*p)),
+    "Substitute the values of "+m("x+y")+" and "+m("xy")+" into the identity, then take the positive square root.")
   ]};
  });
 
@@ -41,63 +41,63 @@
    ]};
  },{notFor:["ai-sl","ai-hl"]});
 
- add("geometric-recovery-leg","aa-sl","1.3",["SL1.3.model","SL1.3.nth-term"],2,"words","Recover the absolute starting height from just the fall",({rng})=>{
+ add("geometric-recovery-leg","aa-sl","1.3",["SL1.3.model","SL1.3.nth-term"],2,"words","Find the height of a bounce from a decrease in height",({rng})=>{
   const b=rng.int(2,5),a=rng.int(1,b-1),n=rng.int(2,5),u=rng.int(3,13),top=u*b*b;
   const first=n,after=n+2;
-  return {params:{a,b,n,fall:u*(b*b-a*a)},stem:"After each bounce a marker reaches "+F(a,b)+" of the previous peak. From the peak after bounce "+N(first)+" to that after bounce "+N(after)+" the peak height drops by "+N(u*(b*b-a*a))+" cm.",parts:[
-   P("Find the peak height after bounce "+N(first)+". Give your answer in centimetres.",2,ans.int(top),"Two successive bounces multiply the earlier peak by the square of the ratio. The loss is the earlier peak times one minus that squared ratio."),
-   P("Find the peak height after bounce "+N(first+1)+". Give your answer in centimetres.",2,ans.int(u*a*b),"Multiply the earlier peak by the ratio once, not twice.")
+  return {params:{a,b,n,fall:u*(b*b-a*a)},stem:"After each bounce, a ball reaches a maximum height that is "+F(a,b)+" of its previous maximum height. The maximum height after bounce "+N(after)+" is "+N(u*(b*b-a*a))+" cm less than the maximum height after bounce "+N(first)+".",parts:[
+   P("Find the maximum height after bounce "+N(first)+", in centimetres.",2,ans.int(top),"Two bounces multiply the maximum height by the square of the ratio. The decrease is the earlier maximum height multiplied by one minus this square."),
+   P("Find the maximum height after bounce "+N(first+1)+", in centimetres.",2,ans.int(u*a*b),"Multiply the earlier maximum height by the ratio once, not twice.")
   ]};
  });
 
  add("depreciation-discrete-loss","aa-sl","1.4","SL1.4.depreciation",2,"words","Separate first-year loss from next-year loss",({rng})=>{
   const r=rng.int(2,8),base=rng.int(2,9),at=rng.int(1,7),P0=base*100;
   const ask=P0*(10-r)/10;
-  return{params:{r,firstloss:P0,at},stem:"A rented display loses "+N(10*r)+" percent of its opening value each year. In year "+N(at)+" it lost "+N(P0)+" euros.",parts:[
-   P("Find its value at the start of year "+N(at)+", in euros.",2,ans.frac(P0*10,r),"The observed loss is the opening value multiplied by the depreciation rate."),
-   P("Find how many euros it will lose in the following year if the rate stays the same.",2,ans.int(ask),"The following year begins with a smaller value. Its loss is the previous loss multiplied by the retention factor.")
+  return{params:{r,firstloss:P0,at},stem:"Each year, a display screen loses "+m(10*r+"\\%")+" of its value at the start of that year. In year "+N(at)+" it loses "+N(P0)+" euros.",parts:[
+   P("Find its value at the start of year "+N(at)+", in euros.",2,ans.frac(P0*10,r),"The loss is the value at the start of the year multiplied by the depreciation rate."),
+   P("Find the value that it loses in the following year, in euros.",2,ans.int(ask),"The following year begins with a smaller value. Its loss is "+F(10-r,10)+" of the previous loss.")
   ]};
  });
 
  add("change-base-reciprocal","aa-sl","1.7","SL1.7.change-of-base",1,"equation","Recognise the reciprocal when a logarithm swaps its base",({rng})=>{
   const p=rng.int(2,11),d=rng.int(2,10),u=rng.int(2,9),temp=rng.int(1,8);
   const q=p*d+temp;
-  return{params:{p,q,u},stem:"Suppose "+m("\\log_{a} b="+frac(p,q))+" for positive "+m("a,b")+" not equal to one.",parts:[
-   P("Find "+m("\\log_b(a^{"+u+"})")+" exactly.",2,ans.frac(u*q,p),"Swapping the base and argument takes the reciprocal. Then use the power law for the new argument.")
+  return{params:{p,q,u},stem:"It is given that "+m("\\log_{a} b="+frac(p,q))+", where "+m("a")+" and "+m("b")+" are positive and not equal to "+N(1)+".",parts:[
+   P("Find the exact value of "+m("\\log_b(a^{"+u+"})")+".",2,ans.frac(u*q,p),"Swapping the base and argument takes the reciprocal. Then use the power law for the new argument.")
   ]};
  });
 
- add("infinite-tail-fraction-test","aa-sl","1.8","SL1.8.convergence",1,"table","Select an alternating series that has a finite sum",({rng})=>{
+ add("infinite-tail-fraction-test","aa-sl","1.8","SL1.8.convergence",1,"table","Identify an infinite geometric series that has a finite sum",({rng})=>{
   const d=rng.int(2,16),a=rng.int(1,d-1),b=rng.int(2,14),k=rng.int(2,10);
   const terms=[b,-b,b],labels=["P","Q","R"];
   const ratios=[[-a,d],[-d,a],[k,1]];
   const order=rng.shuffle([0,1,2]);
   const chosen=labels[order.indexOf(0)];
-  return{params:{order,ratios},stem:"Each of the infinite geometric series has a first term of magnitude "+N(b)+". The table shows the signed first term and its common ratio.",
+  return{params:{order,ratios},stem:"The table shows the first term and the common ratio of three infinite geometric series.",
    table:{head:["Series","First term","Common ratio"],rows:order.map((v,i)=>[labels[i],N(terms[v]),F(...ratios[v])])},parts:[
     P("Which series has a finite sum?",2,choice(rng,item(chosen,chosen),...labels.filter(s=>s!==chosen).map(s=>item(s,s))),
      "The common ratio must have absolute value less than one. A negative ratio does not by itself prevent convergence.")
    ]};
  });
 
- add("log-two-measurements-repair","ai-hl","1.9",["AI-AHL1.9.combine","AI-AHL1.9.solve-equation"],3,"table","Repair an inconsistent logarithmic measurement without undoing both logs",({rng})=>{
+ add("log-two-measurements-repair","ai-hl","1.9",["AI-AHL1.9.combine","AI-AHL1.9.solve-equation"],3,"table","Correct a total of two logarithmic readings",({rng})=>{
   const a=rng.int(2,6),b=rng.int(2,6),p=rng.int(1,4),q=rng.int(1,4);
   const shift=rng.nonzero(-2,2),observed=a*b*10**Math.max(shift,0),scale=10**Math.max(-shift,0);
   const c=p+q;
-  return{params:{a,b,p,q,observed,scale},stem:"A record gives an incorrect sum of two logarithmic instrument readings. The two readings and the recorded total are shown.",
-   table:{head:["Quantity","Value"],rows:[["First reading",m(p+"+\\log_{10}("+a+")")],["Second reading",m(q+"+\\log_{10}("+b+")")],["Recorded total",m(c+"+\\log_{10}\\left("+frac(observed,scale)+"\\right)")]]},parts:[
-   P("Write the correct sum in the form "+m(c+"+\\log_{10} k")+" and give "+m("k")+".",2,ans.int(a*b),"Add the constants and use the product law for the two logarithms."),
-   P("Find correct sum minus recorded sum. Give an exact value.",3,ans.int(-shift),"The constants cancel. Combine the difference of logarithms into the logarithm of a quotient. The quotient is a power of ten, whose exponent can be read exactly.")
+  return{params:{a,b,p,q,observed,scale},stem:"The table shows two readings from an instrument and their total, as written in a report. The two readings are correct, but the total is wrong.",
+   table:{head:["Quantity","Value"],rows:[["First reading",m(p+"+\\log_{10}("+a+")")],["Second reading",m(q+"+\\log_{10}("+b+")")],["Total in the report",m(c+"+\\log_{10}\\left("+frac(observed,scale)+"\\right)")]]},parts:[
+   P("The correct total can be written in the form "+m(c+"+\\log_{10} k")+". Find the value of "+m("k")+".",2,ans.int(a*b),"Add the constants and use the product law for the two logarithms."),
+   P("Find the exact value of the correct total minus the total in the report.",3,ans.int(-shift),"The constants cancel. Combine the difference of logarithms into the logarithm of a quotient. The quotient is a power of ten, so its logarithm is the exponent.")
   ]};
  });
 
- add("weighted-pole-reconstruction","aa-hl","1.11",["AHL1.11.distinct-linear-factors","AHL1.11.cover-up-or-compare"],3,"equation","Recover both partial fractions from two weighted observations",({rng})=>{
+ add("weighted-pole-reconstruction","aa-hl","1.11",["AHL1.11.distinct-linear-factors","AHL1.11.cover-up-or-compare"],3,"equation","Find partial fractions from two function values",({rng})=>{
   const p=rng.int(1,7),gap=rng.int(2,6),q=p+gap,A=rng.nonzero(-6,7),k=rng.int(1,3),c=rng.nonzero(-6,7),B=2*k*c;
   const x=q+k,y=q+2*k,U=A+2*c*(x-p),V=A+c*(y-p);
-  return{params:{p,q,x,y,U,V},stem:"A proper rational function has the form "+m("R(x)=\\dfrac{A}{x-"+p+"}+\\dfrac{B}{x-"+q+"}")+". Let "+m("T(x)=(x-"+p+")R(x)")+" at all allowed inputs. It is known that "+m("T("+x+")="+num(U))+" and "+m("T("+y+")="+num(V))+".",parts:[
-   P("Find "+m("B")+".",3,ans.int(B),"After multiplying through, the observations are both of the form "+m("T(t)=A+B\\dfrac{t-"+p+"}{t-"+q+"}")+".",
+  return{params:{p,q,x,y,U,V},stem:"Let "+m("R(x)=\\dfrac{A}{x-"+p+"}+\\dfrac{B}{x-"+q+"}")+", where "+m("A")+" and "+m("B")+" are constants. Let "+m("T(x)=(x-"+p+")R(x)")+" for all values of "+m("x")+" at which "+m("R(x)")+" is defined. It is given that "+m("T("+x+")="+num(U))+" and "+m("T("+y+")="+num(V))+".",parts:[
+   P("Find "+m("B")+".",3,ans.int(B),"Multiplying "+m("R(x)")+" by "+m("x-"+p)+" gives "+m("T(x)=A+B\\dfrac{x-"+p+"}{x-"+q+"}")+". Substitute the two given values of "+m("x")+".",
     "Subtract the two equations to eliminate "+m("A")+" and solve the resulting linear equation."),
-   P("Find "+m("A")+".",2,ans.int(A),"Substitute the coefficient just found into either of the weighted observations.")
+   P("Find "+m("A")+".",2,ans.int(A),"Substitute the value of "+m("B")+" into either of the two equations.")
   ]};
  });
 
@@ -117,31 +117,31 @@
   // Different instruments can have different rounding step sizes; choose consistent displays.
   const B=steps[1]===2?b+b%2:b, A=steps[0]===2?a+a%2:a, estimate=A-B;
   const e=u+v,min=estimate-e,max=estimate+e;
-  return{params:{A,B,u,v},stem:"A sensor estimates a positive difference by subtracting displayed readings "+N(B)+" from "+N(A)+". The first reading is rounded to the nearest "+N(steps[0])+" units and the second to the nearest "+N(steps[1])+" units.",parts:[
+  return{params:{A,B,u,v},stem:"Two sensors display the readings "+N(A)+" and "+N(B)+". The first reading is rounded to the nearest "+(steps[0]===1?"unit":N(steps[0])+" units")+" and the second to the nearest "+(steps[1]===1?"unit":N(steps[1])+" units")+". The displayed difference, "+m(A+"-"+B)+", is used to estimate the true difference.",parts:[
    P("Find the lower bound for the true difference.",2,ans.dec(min),"Subtract the highest possible second reading from the lowest possible first reading."),
    P("Find the upper bound for the true difference.",1,ans.dec(max),"Subtract the lowest possible second reading from the highest possible first reading."),
-   P("Find the upper bound for the absolute percentage error in the displayed difference, using the true difference as the denominator. Give your answer to three significant figures.",3,ans.sf(100*e/min),
+   P("Find the upper bound for the percentage error when the displayed difference is used as an estimate of the true difference. Give your answer to three significant figures.",3,ans.sf(100*e/min),
     "The absolute error has the same bound at either end. Dividing by the smaller possible true difference makes the relative error larger.")
   ]};
  });
 
  add("annuity-shifted-stream","ai-sl","1.7",["AI-SL1.7.future-value-deposits","AI-SL1.7.compare-interpret"],3,"table","Compare deposit streams shifted by one period",({rng})=>{
   const d=rng.int(3,13),rate=rng.pick([1,2,4,5,8]),t=rng.int(3,7),first=rng.bool(),X=first?"A":"B",Y=first?"B":"A",when=[["End of month one","End of month "+N(t)],["End of month two","End of month "+N(t+1)]];
-  return{params:{d,rate,t,first},stem:"Two simulated plans each make "+N(t)+" deposits of "+N(d)+" euros, one per month. Plan "+X+"'s first deposit is at the end of month one; Plan "+Y+" starts one month later. Both accounts pay "+N(rate)+" percent interest each month before that month's deposit. Compare both balances just after Plan "+Y+"'s last deposit.",
+  return{params:{d,rate,t,first},stem:"In each of two savings plans, "+N(t)+" monthly deposits of "+N(d)+" euros are made. Plan "+X+" has its first deposit at the end of month one, and Plan "+Y+" starts one month later. Both accounts pay "+m(rate+"\\%")+" interest each month, which is added just before the deposit for that month. The balances of the two plans are compared just after the last deposit in Plan "+Y+".",
    table:{head:["Plan","First deposit","Last deposit"],rows:[["A",...when[first?0:1]],["B",...when[first?1:0]]]},parts:[
     P("Which plan has the greater balance?",1,choice(rng,item("Plan "+X,X),item("Plan "+Y,Y),item("They have the same balance","same")),"Every deposit in "+X+" was made one period earlier, so it earns one extra period of interest."),
-    P("By what exact percentage does "+X+"'s balance exceed "+Y+"'s?",2,ans.int(rate),"Each term of "+X+"'s balance is the corresponding term of "+Y+"'s balance multiplied by the same one-period growth factor."),
-    P("Find the exact ratio of "+Y+"'s balance to "+X+"'s balance. Give your answer as a fraction.",2,ans.frac(100,100+rate),"Reverse the direction of the comparison by taking the reciprocal of the multiplier.")
+    P("The balance of Plan "+X+" is "+m("p\\%")+" greater than the balance of Plan "+Y+". Find the exact value of "+m("p")+".",2,ans.int(rate),"Each term of "+X+"'s balance is the corresponding term of "+Y+"'s balance multiplied by the same one-period growth factor."),
+    P("Find the exact value of the balance of Plan "+Y+" divided by the balance of Plan "+X+". Give your answer as a fraction.",2,ans.frac(100,100+rate),"Reverse the direction of the comparison by taking the reciprocal of the multiplier.")
   ]};
  });
 
- add("eigenline-reconstruct-column","ai-hl","1.15",["AI-AHL1.15.eigenvectors","AI-AHL1.15.diagonalise"],3,"equation","Recover an unknown matrix from two eigenline responses",({rng})=>{
+ add("eigenline-reconstruct-column","ai-hl","1.15",["AI-AHL1.15.eigenvectors","AI-AHL1.15.diagonalise"],3,"equation","Find a matrix from its action on two eigenvectors",({rng})=>{
   const a=rng.nonzero(-5,6),d=rng.nonzero(-5,6),r=rng.nonzero(-6,6),s=rng.pick([-2,-1,1,2]),h=r+2*s;
   const A=[[r+s,s],[s,r+s]], v=[[a],[a]],w=[[d],[-d]];
-  return{params:{r,h,a,d},stem:"A real matrix "+m("M")+" sends "+m(prettyMatrix(v))+" to "+m(prettyMatrix([[h*a],[h*a]]))+" and sends "+m(prettyMatrix(w))+" to "+m(prettyMatrix([[r*d],[-r*d]]))+".",parts:[
-   P("Find the larger eigenvalue of "+m("M")+".",2,ans.int(Math.max(r,h)),"Each output is a scalar multiple of its nonzero input. Compare the two scale factors."),
-   P("Find the entry in row one, column two of "+m("M")+".",3,ans.int(A[0][1]),
-    "Scale the inputs to obtain "+m(prettyMatrix([[1],[1]]))+" and "+m(prettyMatrix([[1],[-1]]))+". Subtract these inputs and divide by two to obtain the second unit vector. Do the same to their outputs.")
+  return{params:{r,h,a,d},stem:"The real matrix "+m("M")+" satisfies "+m("M"+prettyMatrix(v)+"="+prettyMatrix([[h*a],[h*a]]))+" and "+m("M"+prettyMatrix(w)+"="+prettyMatrix([[r*d],[-r*d]]))+".",parts:[
+   P("Find the larger eigenvalue of "+m("M")+".",2,ans.int(Math.max(r,h)),"Each result is a scalar multiple of the vector that is multiplied by "+m("M")+". Compare the two scalars."),
+   P("Find the entry in the first row and second column of "+m("M")+".",3,ans.int(A[0][1]),
+    "Scale the two vectors to obtain "+m(prettyMatrix([[1],[1]]))+" and "+m(prettyMatrix([[1],[-1]]))+". Subtract these vectors and divide by two to obtain "+m(prettyMatrix([[0],[1]]))+". Do the same to the results. This gives the second column of "+m("M")+".")
   ]};
  });
 })(globalThis);

@@ -18,7 +18,7 @@ export default {
     const checkLine=(fn,v)=>[-2,1,3].every(u=>Math.abs(fn([a+u,b+v(u)]))<1e-8);
     T.require(checkLine(A,u=>k*u)&&checkLine(B,u=>u/l),"both lines satisfy their model");
     const option=(label,key)=>T.optionWhere(q,label,x=>x===key);
-    return {a:A(points.X),b:T.optionWhere(q,"b",(_,idx,txt)=>txt===dir(A(points.X))+" in model A; "+dir(B(points.X))+" in model B."),
+    return {a:A(points.X),b:T.optionWhere(q,"b",(_,idx,txt)=>txt==="The slope is "+dir(A(points.X))+" in model A and "+dir(B(points.X))+" in model B."),
       c:T.optionWhere(q,"c",(_,idx,txt)=>txt==="A: $v="+k+"u$; B: $v=\\dfrac{u}{"+l+"}$."),
       d:option("d",i[0]),e:option("e",j[0]),f:drift,g:option("g","no")};
   }

@@ -9,7 +9,7 @@
   const skills=["SL5.4.read-from-tangent","SL5.11.area-between-curves"];
   register({type:"t5-cw5-tangent-area-window",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],
     syllabus:["5.4","5.11"],skills,unknown:"identify-a-tangent-from-area-windows",representation:"words",format:"value",
-    levels:[5],calculator:false,title:"Which tangent produced the area reading?",
+    levels:[5],calculator:false,title:"Find a tangent from the area between it and the curve",
     build({rng}){
       const k=rng.pick([3,6,9]),m=rng.int(3,6),delta=rng.int(1,m-1),b=rng.int(2,7),c=rng.int(2,8),
         mode=rng.pick(["identify","new-minimum","above-maximum"]), right=2*m, leftT=m-delta, rightT=m+delta;
@@ -17,15 +17,15 @@
       const full=area(leftT,0,right), early=area(leftT,0,2),late=area(rightT,0,2);
       const maximum=area(0,0,right),minimum=area(m,0,right);
       const recorded=mode==="identify"?rng.pick([early,late]):mode==="new-minimum"?minimum:maximum+rng.int(1,6);
-      const graph={alt:"Two number lines on the same scale show the candidate area windows. Window A runs from zero to two. Window B is centred on the midpoint of the full interval.",shapes:[
+      const graph={alt:"Two number lines on the same scale show the two shorter intervals. Interval A is from zero to two. Interval B is centred on the midpoint of the full interval.",shapes:[
         {type:"line",from:[0,1.3],to:[2,1.3],label:"A"},
         {type:"point",at:[0,1.3],label:"0",dir:[-1,-1]},{type:"point",at:[2,1.3],label:"2",dir:[1,-1]},
         {type:"line",from:[m-1,-1.3],to:[m+1,-1.3],label:"B"},
         {type:"point",at:[m-1,-1.3],label:String(m-1),dir:[-1,-1]},{type:"point",at:[m+1,-1.3],label:String(m+1),dir:[1,-1]}
       ]};
-      const bound="On the full interval the area equals "+F(minimum)+" plus $"+(2*m*k)+"\\left(t-"+m+"\\right)^2$.";
+      const bound="The area from $x=0$ to $x="+right+"$ is "+F(minimum)+" plus $"+(2*m*k)+"\\left(t-"+m+"\\right)^2$.";
       const integrate=[
-        "Use the gap from part (b): $A(t)=\\displaystyle\\int_{0}^{"+right+"}"+k+"(x-t)^2\\,\\mathrm{d}x$.",
+        "Use the vertical distance from part (b): $A(t)=\\displaystyle\\int_{0}^{"+right+"}"+k+"(x-t)^2\\,\\mathrm{d}x$.",
         "Integrate: $A(t)="+(k/3)+"\\left[(x-t)^3\\right]_0^{"+right+"}$.",
         "Apply the limits: $A(t)="+(k/3)+"\\bigl[("+right+"-t)^3+t^3\\bigr]$.",
         "Expand and collect: $A(t)="+(2*m*k)+"t^2-"+(4*m*m*k)+"t+"+maximum+"$.",
@@ -35,31 +35,31 @@
       let final;
       if(mode==="identify"){
         const target=recorded===early?leftT:rightT;
-        final=P("For the tangent in part (c), the reading from window A is "+F(recorded)+". Which of the two possible values of $t$ produced it?",3,ans.int(target),
-          "Using the squared gap, the readings in window A for the smaller and larger candidates are "+F(early)+" and "+F(late)+" respectively. Only "+F(target)+" gives the specified reading.");
+        final=P("For the tangent in part (c), the area on interval A is "+F(recorded)+". Find the value of $t$.",3,ans.int(target),
+          "For the smaller and larger possible values of $t$, the areas on interval A are "+F(early)+" and "+F(late)+" respectively. Only $t="+target+"$ gives the area shown.");
       }else if(mode==="new-minimum"){
-        final=P("In a different run, the full-interval area is "+F(recorded)+". Find the only value of $t$ that can produce this reading.",3,ans.int(m),
-          bound,"The squared term must be zero. The only possible position is "+F(m)+".");
+        final=P("For a different tangent, the area from $x=0$ to $x="+right+"$ is "+F(recorded)+". Find the only possible value of $t$.",3,ans.int(m),
+          bound,"The squared term must be zero, so $t="+m+"$.");
       }else{
-        final=P("In a different run, the tool reports full-interval area "+F(recorded)+". How many tangent positions on the allowed interval can give that area?",3,ans.int(0),
-          bound,"The greatest distance from the midpoint on the permitted interval occurs at either endpoint, yielding area "+F(maximum)+". The new reading is greater, so there is no position.");
+        final=P("Find the number of values of $t$, with $0\\leq t\\leq "+right+"$, for which the area from $x=0$ to $x="+right+"$ is "+F(recorded)+".",3,ans.int(0),
+          bound,"The area is greatest when $t$ is at an endpoint of the interval, where it is "+F(maximum)+". The given area is greater than this, so there are no such values of $t$.");
       }
       return {params:{k,m,b,c,right,full,mode,recorded},graph,
-        stem:"A graph tool draws a tangent to $y="+k+"x^2+"+b+"x+"+c+"$ at $x=t$, with $0\\leq t\\leq "+right+"$. It reports the area between the curve and the tangent from $x=0$ to $x="+right+"$, but does not store $t$. It can also report the area in a shorter window: A is from $x=0$ to $x=2$, and B is from $x="+(m-1)+"$ to $x="+(m+1)+"$.",
+        stem:"A graph tool draws the tangent to the curve $y="+k+"x^2+"+b+"x+"+c+"$ at $x=t$, where $0\\leq t\\leq "+right+"$. It shows the area between the curve and the tangent from $x=0$ to $x="+right+"$, but it does not show the value of $t$. It can also show the area between the curve and the tangent on a shorter interval: interval A from $x=0$ to $x=2$, or interval B from $x="+(m-1)+"$ to $x="+(m+1)+"$.",
         parts:[
           P("Which is the equation of the tangent at $x=t$?",2,pick(rng,"line",[
             O("line",tang("-")),O("sign",tang("+")),O("slope",tang("-",k)),O("both",tang("+",k))
-          ]),"The slope is $"+2*k+"t+"+b+"$. Substitute the point on the curve at $x=t$ to find the constant term."),
-          P("At any $x$, the vertical gap between the curve and the tangent is $M\\left(x-t\\right)^2$. Find $M$.",2,ans.int(k),
+          ]),"The gradient is $"+2*k+"t+"+b+"$. Substitute the point on the curve at $x=t$ to find the constant term."),
+          P("The vertical distance between the curve and the tangent is $M\\left(x-t\\right)^2$. Find the value of $M$.",2,ans.int(k),
             "Subtract the tangent expression from the curve. Collect terms to get $"+k+"x^2-"+(2*k)+"tx+"+k+"t^2$, which factorises as stated. It is never negative."),
-          P("The full-interval area is "+F(full)+". Find the smaller possible value of $t$.",3,ans.int(leftT),
+          P("The area from $x=0$ to $x="+right+"$ is "+F(full)+". Find the smaller possible value of $t$.",3,ans.int(leftT),
             ...integrate,
             "Set the area to "+F(full)+" and subtract "+F(minimum)+": $"+(full-minimum)+"="+(2*m*k)+"(t-"+m+")^2$.",
             "Divide by "+F(2*m*k)+": $(t-"+m+")^2="+(delta*delta)+"$.",
             "Take both square roots: $t="+m+"\\pm "+delta+"$. Both "+F(leftT)+" and "+F(rightT)+" are allowed; choose the smaller."),
-          P("Which shorter window can distinguish the two possible tangents using one area reading?",2,pick(rng,"a",[
-            O("a","A only"),O("b","B only"),O("both","Either window"),O("none","Neither window")
-          ]),"The two tangent positions are symmetric about "+F(m)+". Window B is centred there, so reflecting the squared gap gives the same area. Window A is not centred there; its areas are "+F(early)+" and "+F(late)+"."),
+          P("The area in part (c) gives two possible tangents. The area on one of the shorter intervals is also known. Which interval would show which tangent was drawn?",2,pick(rng,"a",[
+            O("a","A only"),O("b","B only"),O("both","Either interval"),O("none","Neither interval")
+          ]),"The two tangent positions are symmetric about "+F(m)+". The midpoint of interval B is also "+F(m)+", so by symmetry the two tangents give the same area on interval B. On interval A, the areas are "+F(early)+" and "+F(late)+"."),
           final
         ]};
     }

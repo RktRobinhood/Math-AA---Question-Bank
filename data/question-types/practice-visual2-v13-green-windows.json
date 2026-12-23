@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Green Windows: gradients on checked intervals",
+      "name": "Sign of the gradient on given intervals",
       "syllabus": [
         "5.3"
       ],

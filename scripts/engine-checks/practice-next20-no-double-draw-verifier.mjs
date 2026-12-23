@@ -10,7 +10,7 @@ function verify(q,test){
   const sum1=tally(draw1),sum2=tally(draw2),one=sum1/N,two=sum2/draw2.length;
   const bad=how(draw1,0),safeCount=draw2.filter(x=>x>0).length;
   test.require(q.course==="aa-hl"&&bag.length>=6&&q.table.rows.length===4,"proper deck and exact course");
-  test.require(q.graph.alt.includes("ranks "+a+" and "+b)&&q.graph.shapes.some(x=>x.type==="text"&&x.text==="Draw pile"),"visible ranks match the dealt state");
+  test.require(q.graph.alt.includes("the numbers "+a+" and "+b)&&q.graph.shapes.some(x=>x.type==="text"&&x.text==="Draw pile"),"visible ranks match the dealt state");
   if(q.level===2)return {a:N,b:bad};
   if(q.level===3){
     const [c,d]=[1,2,3,4].filter(x=>!held.includes(x));

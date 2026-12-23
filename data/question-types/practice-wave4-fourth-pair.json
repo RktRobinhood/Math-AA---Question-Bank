@@ -10,7 +10,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "When Euler reaches equilibrium too soon",
+      "name": "Euler's method, exact solutions and step size",
       "syllabus": [
         "5.18"
       ],
@@ -43,7 +43,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "When a Markov chain enters a band for good",
+      "name": "Convergence of two Markov chains to a steady state",
       "syllabus": [
         "4.19"
       ],

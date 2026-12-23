@@ -11,7 +11,7 @@
       "topic": 5,
       "source": "extension",
       "kind": "skill",
-      "name": "Choose a setting that protects the weaker score",
+      "name": "Maximising the lower of two quadratic scores",
       "syllabus": [
         "5.7",
         "2.5"
@@ -46,7 +46,7 @@
       "topic": 1,
       "source": "extension",
       "kind": "skill",
-      "name": "Distinguish two powers from their Argand diagrams",
+      "name": "Powers of complex roots in the Argand diagram",
       "syllabus": [
         "1.14",
         "1.13"

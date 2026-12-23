@@ -10,7 +10,7 @@
       "topic": 1,
       "source": "extension",
       "kind": "skill",
-      "name": "Growing dot grids",
+      "name": "Arithmetic sequence in a growing dot pattern",
       "syllabus": [
         "1.2"
       ],
@@ -52,7 +52,7 @@
       "topic": 1,
       "source": "extension",
       "kind": "skill",
-      "name": "Tiles added at each stage",
+      "name": "Geometric series in a tile pattern",
       "syllabus": [
         "1.3",
         "1.2"

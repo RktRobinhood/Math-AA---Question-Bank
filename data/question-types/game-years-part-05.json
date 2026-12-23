@@ -4,7 +4,7 @@
     {
       "id": "t3-games-2023-camp-voronoi",
       "home": "ai-sl",
-      "name": "Rest-point territories (Baldur’s Gate 3 inspired)",
+      "name": "Voronoi boundaries and cells (Baldur’s Gate 3 inspired)",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -37,7 +37,7 @@
     {
       "id": "t1-games-2024-card-hand-ranks",
       "home": "aa-hl",
-      "name": "Card-hand workshop (Balatro inspired)",
+      "name": "Counting card hands with combinations (Balatro inspired)",
       "topic": 1,
       "source": "extension",
       "kind": "skill",
@@ -69,7 +69,7 @@
     {
       "id": "t3-games-2025-timing-window",
       "home": "aa-sl",
-      "name": "Rhythm cue timing (Clair Obscur: Expedition 33 inspired)",
+      "name": "Period and time above a level, sine model (Clair Obscur: Expedition 33 inspired)",
       "topic": 3,
       "source": "extension",
       "kind": "skill",
@@ -103,7 +103,7 @@
     {
       "id": "t4-games-2026-shot-plan-comeback",
       "home": "ai-sl",
-      "name": "Three-shot comeback (NBA 2K27 inspired)",
+      "name": "Binomial probabilities for three shots (NBA 2K27 inspired)",
       "topic": 4,
       "source": "extension",
       "kind": "skill",

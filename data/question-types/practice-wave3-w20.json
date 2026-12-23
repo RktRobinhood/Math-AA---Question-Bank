@@ -10,7 +10,7 @@
       "topic": 2,
       "source": "extension",
       "kind": "skill",
-      "name": "Certify a cubic\u2019s roots from two equal readings",
+      "name": "Number of real roots of a cubic from two equal values",
       "syllabus": [
         "2.12",
         "2.7"

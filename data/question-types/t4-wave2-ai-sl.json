@@ -5,7 +5,7 @@
     {
       "id": "t4-wave2-spearman-transform-one-score",
       "topic": 4,
-      "name": "Separate rank invariance from a genuine rank change",
+      "name": "Effect of changing units or one value on Spearman's coefficient",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -36,7 +36,7 @@
     {
       "id": "t4-wave2-test-observed-direction",
       "topic": 4,
-      "name": "Choose the correct one-sided p-value from a two-sided output",
+      "name": "One-tailed p-value from a two-tailed result",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

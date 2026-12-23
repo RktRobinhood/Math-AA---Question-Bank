@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Choose the cheapest links for an Euler circuit",
+      "name": "Extra edges needed for an Eulerian circuit",
       "syllabus": [
         "3.16"
       ],

@@ -7,7 +7,7 @@
     "topic": 1,
     "source": "extension",
     "kind": "skill",
-    "name": "Which asymptote did the record leave out?",
+    "name": "Partial fractions, asymptotes and missing numerator coefficients",
     "syllabus": ["1.11", "2.13"],
     "skills": ["AHL1.11.distinct-linear-factors", "AHL1.11.cover-up-or-compare", "AHL2.13.horizontal-asymptote", "AHL2.13.vertical-asymptotes"],
     "unknowns": [{

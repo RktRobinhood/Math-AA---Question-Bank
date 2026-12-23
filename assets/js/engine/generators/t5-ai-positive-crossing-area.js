@@ -12,7 +12,7 @@
   const int=(a,b,f)=>`\\displaystyle\\int_{${num(a)}}^{${num(b)}} ${f}\\,\\mathrm{d}x`;
 
   reg({unknown:"line-crossing",representation:"graph",levels:[2],calculator:false,source:"ai-sl-2022-may-tz2-p1-q06.a",
-       title:"Net difference or combined region area",
+       title:"Difference between two areas and total shaded area",
        skills:["SL5.5.area-expression","SL5.5.area-between-curves"],
        build({rng}){
     const a=rng.int(1,4),b=rng.int(1,4),m=rng.pick([.5,1,1.5,2]), w=a+b, h=m*a+rng.int(1,4), y0=round(h-m*a);
@@ -21,13 +21,13 @@
       functions:[{fn:{type:"poly",coeffs:[y0,m]},domain:[0,w],label:"f"},{fn:{type:"poly",coeffs:[h]},domain:[0,w],label:"g"}],
       regions:[{x:[0,a],fn:0,to:1},{x:[a,w],fn:0,to:1}]};
     return {params:{a,b,m,h,y0},graph,stem:`The graph shows $f(x) = ${poly([y0,m])}$ and $g(x) = ${num(h)}$ from $x = 0$ to $x = ${w}$. The two lines meet where $x = ${a}$; the regions between them are shaded.`,parts:[
-      P(`Find the difference between the areas under $f$ and $g$: $${int(0,w,"(f(x) - g(x))")}$. Give an exact answer.`,2,ans.dec(signed),[
+      P(`Find the exact value of $${int(0,w,"(f(x) - g(x))")}$.`,2,ans.dec(signed),[
         `The left region is a triangle of area ${tex(l)}, where $g$ is above $f$.`,
         `The right region is a triangle of area ${tex(r)}, where $f$ is above $g$.`,
-        `The net difference is $${num(r)} - ${num(l)} = ${num(signed)}$.`
+        `The integral is the right area minus the left area: $${num(r)} - ${num(l)} = ${num(signed)}$.`
       ]),
-      P("Find the combined geometric area of the two shaded regions. Give an exact answer.",2,ans.dec(total),[
-        `Geometric area adds both positive pieces: $${num(l)} + ${num(r)} = ${num(total)}$.`
+      P("Find the total area of the two shaded regions. Give an exact answer.",2,ans.dec(total),[
+        `Add the two positive areas: $${num(l)} + ${num(r)} = ${num(total)}$.`
       ])
     ]};
   }});
@@ -42,19 +42,19 @@
     const a=F(u)-F(0),b=F(u)-F(v),z=F(w)-F(v);
     const area=a+b+z, net=F(w)-F(0);
     const S=(gg,a,b) => int(a,b,gg);
-    return {params:{u,v,h,c,d,w},stem:`The graphs $f(x) = ${poly([c,d,1])}$ and $g(x) = ${num(h)}$ are both above the horizontal axis for $0 \\le x \\le ${w}$.`,parts:[
-      P("Find the smaller value of $x$ where the two graphs intersect.",1,ans.sf(u),[
+    return {params:{u,v,h,c,d,w},stem:`Consider the graphs of $f(x) = ${poly([c,d,1])}$ and $g(x) = ${num(h)}$ for $0 \\le x \\le ${w}$. Both graphs are above the horizontal axis.`,parts:[
+      P("The two graphs intersect at two points. Find the smaller of their $x$-coordinates.",1,ans.sf(u),[
         "Solve $f(x) = g(x)$ graphically or numerically.",
         `The smaller intersection occurs at $x = ${num(u)}$.`
       ]),
-      P("Find the larger value of $x$ where the two graphs intersect.",1,ans.sf(v),[
+      P("Find the larger of these $x$-coordinates.",1,ans.sf(v),[
         `The larger intersection occurs at $x = ${num(v)}$.`
       ]),
       P(`Calculate $${S("(f(x) - g(x))",0,w)}$.`,2,ans.sf(net),[
         "Enter the difference of the two functions and integrate over the whole interval.",
-        `This gives $${sf(net)}$, a net difference, not a combined geometric area.`
+        `This gives $${sf(net)}$, which is not the total area, because the part where $g$ is above $f$ is negative.`
       ]),
-      P("Find the total geometric area between the two graphs on this interval.",3,ans.sf(area),[
+      P(`Find the total area between the two graphs for $0 \\le x \\le ${w}$.`,3,ans.sf(area),[
         "The parabola is on top on the first and last intervals. The horizontal line is on top in the middle.",
         `Calculate $${S("(f(x) - g(x))",0,u)} + ${S("(g(x) - f(x))",u,v)} + ${S("(f(x) - g(x))",v,w)}$.`,
         `The total area is $${sf(area)}$ square units.`

@@ -4,7 +4,7 @@
     {
       "id": "w4-t1-place-value-repair",
       "home": "aa-sl",
-      "name": "Repair a decimal move while keeping the same value",
+      "name": "Rewriting a number in correct standard form",
       "topic": 1,
       "kind": "prior-learning",
       "source": "extension",
@@ -40,7 +40,7 @@
     {
       "id": "w4-t1-load-minimum",
       "home": "aa-sl",
-      "name": "Combine unequal scientific scales and round a load count up",
+      "name": "Addition and division in standard form, number of bags",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -68,7 +68,7 @@
     {
       "id": "w4-t1-remaining-value-rate",
       "home": "aa-sl",
-      "name": "Read loss rather than retained value from a depreciation table",
+      "name": "Annual depreciation rate from two values",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -94,7 +94,7 @@
     {
       "id": "w4-t1-divisibility-condition",
       "home": "aa-sl",
-      "name": "Deduce parity from a divisibility condition",
+      "name": "Divisibility by four and even or odd integers",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -121,7 +121,7 @@
     {
       "id": "w4-t1-pascal-mirror-position",
       "home": "aa-sl",
-      "name": "Locate the other coefficient at the mirror position",
+      "name": "Symmetry of binomial coefficients",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -175,7 +175,7 @@
     {
       "id": "w4-t1-reroute-infinite-pool",
       "home": "aa-sl",
-      "name": "Move part of a fixed infinite sum to an up-front allocation",
+      "name": "Infinite geometric series with equal sums to infinity",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -202,7 +202,7 @@
     {
       "id": "w4-t1-log-display-tolerance",
       "home": "aa-sl",
-      "name": "Reverse a rounded logarithmic instrument reading into bounds",
+      "name": "Bounds for a rounded logarithmic reading",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -230,7 +230,7 @@
     {
       "id": "w4-t1-possible-side-count",
       "home": "ai-sl",
-      "name": "Count the integer side lengths consistent with two rounded readings",
+      "name": "Possible whole-number lengths from rounded values",
       "topic": 1,
       "kind": "skill",
       "source": "extension",
@@ -258,7 +258,7 @@
     {
       "id": "w4-t1-alternating-retention",
       "home": "aa-sl",
-      "name": "Decide when alternating retention has delivered a fixed fraction",
+      "name": "Sum to infinity with two alternating ratios, sensor pulses",
       "topic": 1,
       "kind": "link",
       "source": "extension",

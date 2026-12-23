@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t4-next20-four-dice-pair",
-      "name": "Four-Dice Pair Lab: one roll, three splits",
+      "name": "Probability with four dice sorted into pairs",
       "home": "aa-sl",
       "courses": [
         "aa-sl",

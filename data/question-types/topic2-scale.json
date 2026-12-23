@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "fn-scale-finite-range",
-      "name": "Add the distinct outputs of a finite function",
+      "name": "Range of a function given in a table",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -29,7 +29,7 @@
     },
     {
       "id": "fn-scale-inverse-input-audit",
-      "name": "Check where a finite inverse is defined",
+      "name": "Domain and values of an inverse from a table",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -55,7 +55,7 @@
     },
     {
       "id": "fn-scale-line-axis-area",
-      "name": "Find a triangle area from both intercepts",
+      "name": "Area of a triangle formed by a line and the axes",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -81,7 +81,7 @@
     },
     {
       "id": "fn-scale-graph-other-branch",
-      "name": "Use symmetry to locate a matching marked height",
+      "name": "Symmetry of a parabola and points at equal height",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -107,7 +107,7 @@
     },
     {
       "id": "fn-scale-ahl-two-remainders",
-      "name": "Recover a cubic from two independent remainders",
+      "name": "Remainder theorem with two unknown coefficients",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -133,7 +133,7 @@
     },
     {
       "id": "fn-scale-ahl-root-product",
-      "name": "Recover two roots from the given root and Vieta constraints",
+      "name": "Sum and product of the remaining roots of a cubic",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -159,7 +159,7 @@
     },
     {
       "id": "fn-scale-ahl-hole-pole",
-      "name": "Distinguish a removable hole from a true vertical asymptote",
+      "name": "Missing points and vertical asymptotes of rational functions",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -185,7 +185,7 @@
     },
     {
       "id": "fn-scale-ahl-rational-range-disc",
-      "name": "Find range boundaries of a rational function using attainability",
+      "name": "Range of a rational function with a quadratic denominator",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -211,7 +211,7 @@
     },
     {
       "id": "fn-scale-ahl-reciprocal-symmetry",
-      "name": "Choose the constant that makes a rational function odd",
+      "name": "Unknown constant and symmetry of a rational function",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -237,7 +237,7 @@
     },
     {
       "id": "fn-scale-ahl-restricted-sqrt",
-      "name": "Invert a left-branch quadratic without taking the right square root",
+      "name": "Inverse of a quadratic on the left of its vertex",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -263,7 +263,7 @@
     },
     {
       "id": "fn-scale-ahl-cross-pole-inequality",
-      "name": "Solve a rational inequality without multiplying by an unknown sign",
+      "name": "Rational inequality with a quadratic numerator",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -289,7 +289,7 @@
     },
     {
       "id": "fn-scale-ahl-cubic-sign-repeated",
-      "name": "Use a repeated root without switching the sign there",
+      "name": "Cubic inequality with a repeated root",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -315,7 +315,7 @@
     },
     {
       "id": "fn-scale-ahl-modulus-inverse-level",
-      "name": "Count branches of a modulus parabola against a horizontal level",
+      "name": "Number of solutions of |f(x)| = k for a quadratic",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -341,7 +341,7 @@
     },
     {
       "id": "fn-scale-ahl-squared-collapse",
-      "name": "Track sign loss and duplicate outputs after squaring",
+      "name": "Graph of [f(x)]² and equal outputs",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -367,7 +367,7 @@
     },
     {
       "id": "fn-scale-inverse-reflect-coordinates",
-      "name": "Reflect a point onto the inverse graph",
+      "name": "Inverse value from a point on the graph",
       "source": "extension",
       "kind": "prior-learning",
       "topic": 2,
@@ -397,7 +397,7 @@
     },
     {
       "id": "fn-scale-transform-fixed-height",
-      "name": "Track a marked point through a horizontal reflection and shift",
+      "name": "Image of a point under y = f(−x + a) + b",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -423,7 +423,7 @@
     },
     {
       "id": "fn-scale-ai-tariff-break-even",
-      "name": "Choose the correct piece of a tiered tariff before solving",
+      "name": "Piecewise linear cost, time from a total charge",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -449,7 +449,7 @@
     },
     {
       "id": "fn-scale-ai-quadratic-reconstruction-context",
-      "name": "Reconstruct a quadratic arch from its floor contacts and a measured height",
+      "name": "Quadratic model of an arch from its width and one height",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -475,7 +475,7 @@
     },
     {
       "id": "fn-scale-ai-power-scaling",
-      "name": "Use two measurements to identify a power model",
+      "name": "Power model from two data points",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -501,7 +501,7 @@
     },
     {
       "id": "fn-scale-ai-validation-errors",
-      "name": "Choose a model using errors on held-out observations",
+      "name": "Comparing models by mean absolute error",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -527,7 +527,7 @@
     },
     {
       "id": "fn-scale-ai-extrapolation-domain",
-      "name": "Separate the validity of a formula from the evidence for a prediction",
+      "name": "Reliability of a prediction from a linear model",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -553,7 +553,7 @@
     },
     {
       "id": "fn-scale-ai-functional-calibration",
-      "name": "Reverse two calibration steps in the right order",
+      "name": "Composite of two linear functions and its inverse",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -579,7 +579,7 @@
     },
     {
       "id": "fn-scale-ai-compose-valid-input",
-      "name": "Pull an instrument's range of acceptable readings back to valid settings",
+      "name": "Domain from a restricted range, linear function",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -605,7 +605,7 @@
     },
     {
       "id": "fn-scale-ai-logistic-target",
-      "name": "Find when a logistic model reaches a target fraction of capacity",
+      "name": "Time for a logistic model to reach a fraction of its limit",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -631,7 +631,7 @@
     },
     {
       "id": "fn-scale-ai-half-life-delay",
-      "name": "Infer half-life from two later observations, then predict a threshold",
+      "name": "Half-life from two later measurements",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -657,7 +657,7 @@
     },
     {
       "id": "fn-scale-ai-piecewise-join-slope",
-      "name": "Choose a quadratic segment that meets a linear ramp and a later checkpoint",
+      "name": "Piecewise model with a linear and a quadratic part",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -683,7 +683,7 @@
     },
     {
       "id": "fn-scale-ai-sinusoid-cycle-window",
-      "name": "Use a known maximum and period to identify the next descending crossing",
+      "name": "Sinusoidal model from its maximum and period",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -709,7 +709,7 @@
     },
     {
       "id": "fn-scale-ai-logarithmic-combination",
-      "name": "Convert a logarithmic scale back before adding intensities",
+      "name": "Decibel level of two different sound sources",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -735,7 +735,7 @@
     },
     {
       "id": "fn-scale-ai-linearised-power-predict",
-      "name": "Read a line on log-log axes and predict in the original units",
+      "name": "Power model from a line on a log-log graph",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -761,7 +761,7 @@
     },
     {
       "id": "fn-scale-ai-semilog-two-stage",
-      "name": "Use a semi-log line to compare two decay paths and assess a mismatch",
+      "name": "Exponential models from lines on a semi-log graph",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -789,7 +789,7 @@
     },
     {
       "id": "fn-scale-graph-sum-from-plots",
-      "name": "Combine outputs read from two plotted functions",
+      "name": "Difference of two functions read from graphs",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -815,7 +815,7 @@
     },
     {
       "id": "fn-scale-composite-pullback-radical",
-      "name": "Pull a square-root domain through a decreasing inner function",
+      "name": "Domain of a composite with a square root",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -841,7 +841,7 @@
     },
     {
       "id": "fn-scale-quadratic-equal-heights",
-      "name": "Reconstruct a quadratic from equal heights and its vertical intercept",
+      "name": "Quadratic function from a table with equal outputs",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -867,7 +867,7 @@
     },
     {
       "id": "fn-scale-quadratic-integer-threshold",
-      "name": "Count integer parameters giving no real roots or one repeated root",
+      "name": "Integer parameter values for no real roots",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -893,7 +893,7 @@
     },
     {
       "id": "fn-scale-reciprocal-asymptote-from-samples",
-      "name": "Recover a reciprocal model and test an unreachable output",
+      "name": "Shifted reciprocal function from a table of values",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -921,7 +921,7 @@
     },
     {
       "id": "fn-scale-exponential-shift-three-observations",
-      "name": "Fit a shifted exponential by taking consecutive differences",
+      "name": "Shifted exponential function from three values",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -947,7 +947,7 @@
     },
     {
       "id": "fn-scale-gdc-nonpolynomial-two-crossings",
-      "name": "Isolate two exponential-line intersections with separate brackets",
+      "name": "Two solutions of an exponential and linear equation",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -973,7 +973,7 @@
     },
     {
       "id": "fn-scale-ai-model-tiebreak",
-      "name": "Use a middle observation to distinguish models agreeing at the endpoints",
+      "name": "Choosing between a linear and an exponential model",
       "source": "extension",
       "kind": "skill",
       "topic": 2,
@@ -999,7 +999,7 @@
     },
     {
       "id": "fn-scale-ai-discrete-fee-optimum",
-      "name": "Fit demand, maximise revenue over all permitted whole-euro fees, and test a restriction",
+      "name": "Linear demand and maximum revenue, ticket prices",
       "source": "extension",
       "kind": "skill",
       "topic": 2,

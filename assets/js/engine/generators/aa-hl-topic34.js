@@ -500,30 +500,30 @@
       const right={text:`$${difference(2*q)}$`,value:"remaining"};
       const wrong=[
         {text:"$0$",value:"zero",why:"The sine term stays the same, but the cosine term changes sign under the reflection."},
-        {text:`$${difference(-2*q)}$`,value:"reversed",why:"Keep the displayed order of subtraction: subtract the value at the reflected input from the value at the original input."},
+        {text:`$${difference(-2*q)}$`,value:"reversed",why:"Keep the displayed order of subtraction: subtract $f(\\pi-x)$ from $f(x)$."},
         {text:`$\\dfrac{${2*p}}{${d}+\\sin x}$`,value:"sine",why:"This is the term that stays the same and cancels in the subtraction."},
       ];
       return {
         params:{p,d,q,angle},
-        stem:`Let $f(x)=${ex}$ for $0<x<\\pi$ wherever this expression is defined. Compare the heights of the graph at $x$ and its reflection $\\pi-x$.`,
+        stem:`Let $f(x)=${ex}$ for all values of $x$ in $0<x<\\pi$ for which this expression is defined.`,
         parts:[
-          P("When both values exist, which expression equals $f(x)-f(\\pi-x)$?",2,ans.choice(rng,right,wrong,4),[
+          P("Which expression is equal to $f(x)-f(\\pi-x)$?",2,ans.choice(rng,right,wrong,4),[
             "Use $\\sin(\\pi-x)=\\sin x$ and $\\cos(\\pi-x)=-\\cos x$.",
             `The two sine-based terms cancel. The reciprocal cosine terms have opposite signs, so the difference is $${difference(2*q)}$.`,
           ]),
-          P(`Find the exact difference in height $f(x)-f(\\pi-x)$ at $x=${t}$.`,2,ans.int(exact),[
+          P(`Find the exact value of $f(x)-f(\\pi-x)$ when $x=${t}$.`,2,ans.int(exact),[
             `Here $\\cos x=${cosAt}$, so $${difference(2*q)}=${exact}$.`,
-            exact>0 ? "The height at the original input is greater." : "The height at the reflected input is greater.",
+            exact>0 ? "So $f(x)>f(\\pi-x)$ for this value of $x$." : "So $f(x)<f(\\pi-x)$ for this value of $x$.",
           ]),
-          P("Can the two heights ever be equal for an admissible input?",2,ans.choice(rng,{
-            text:"No: the difference is never zero where it is defined, and the midpoint is outside the domain.", value:"no",
+          P("Is there a value of $x$ in the domain of $f$ for which $f(x)=f(\\pi-x)$?",2,ans.choice(rng,{
+            text:"No: the difference is never zero, and $x=\\dfrac{\\pi}{2}$ is not in the domain.", value:"no",
           },[
-            {text:"Yes: the reflection gives equal heights at its midpoint.",value:"midpoint",why:"The fixed point would be a candidate only if the function were defined there."},
-            {text:"Yes: every reflected input has the same height because sine is unchanged.",value:"sine",why:"The sine term is only one part of the function; cosine changes sign."},
-            {text:"Yes: the heights are equal whenever the cosine is negative.",value:"negative",why:"A non-zero denominator can change the sign of the difference, but cannot make it zero."},
+            {text:"Yes: the values are equal when $x=\\dfrac{\\pi}{2}$.",value:"midpoint",why:"The function is not defined at $x=\\dfrac{\\pi}{2}$."},
+            {text:"Yes: the values are always equal because $\\sin(\\pi-x)=\\sin x$.",value:"sine",why:"The sine term is only one part of the function; cosine changes sign."},
+            {text:"Yes: the values are equal whenever $\\cos x$ is negative.",value:"negative",why:"A non-zero denominator can change the sign of the difference, but cannot make it zero."},
           ],4),[
-            `The numerator in the difference is non-zero. At any admissible input a quotient with this numerator cannot equal zero.`,
-            "At the only fixed point $x=\\dfrac{\\pi}{2}$, $\\cos x=0$. The midpoint is outside the domain, so it does not supply an equal-height pair.",
+            `The numerator of $${difference(2*q)}$ is not zero, so the difference cannot be zero for any $x$ in the domain.`,
+            "The values $x$ and $\\pi-x$ are the same only when $x=\\dfrac{\\pi}{2}$, and this value is not in the domain because $\\cos\\dfrac{\\pi}{2}=0$.",
           ]),
         ],
       };
@@ -542,38 +542,38 @@
       const F = expr([[a, `\\sin ${h ? `\\left(${shifted("x")}\\right)` : "x"}`],
         [b, `\\sin ${h ? `\\left(2\\left(${shifted("x")}\\right)\\right)` : "(2x)"}`], [k, ""]]);
       const proof = "$f(c+t)+f(c-t)=2f(c)$ for every real $t$.";
-      const fail = "For an opposite pair of inputs, the two heights do not sum to twice the centre height.";
+      const fail = "For some value of $t$, $f(c+t)+f(c-t)$ is not equal to $2f(c)$.";
       const wave = (s) => expr([[s * a, "\\sin t"], [b, "\\sin(2t)"]]);
       return {
         params: { h, k, a, b, third },
-        stem: `The graph of $f(x)=${F}$ is defined for all real $x$. A rotation through $180^\\circ$ about a centre of symmetry takes the graph onto itself. Find the centres whose $x$-coordinates lie in $${H}\\le x<${R}$.`,
+        stem: `The graph of $f(x)=${F}$ is defined for all real $x$. A point is a centre of symmetry of the graph if a rotation through $180^\\circ$ about the point maps the graph onto itself. The graph has two centres of symmetry with $${H}\\le x<${R}$.`,
         parts: [
-          P("Let $(c,f(c))$ be a candidate centre. Write a condition on $f$ that is necessary and sufficient for this point to be a centre.", 2, ans.self(proof), [
+          P("Write down a condition on $f$ that is necessary and sufficient for the point $(c,f(c))$ to be a centre of symmetry.", 2, ans.self(proof), [
             "After translating the origin to $(c,f(c))$, the graph is given by $g(t)=f(c+t)-f(c)$.",
             "The translated graph has rotational symmetry about the origin exactly when $g$ is odd: $g(-t)=-g(t)$ for every $t$.",
             `Rearrange this equation: ${proof}`,
           ]),
-          P("Find the smaller possible $x$-coordinate, and show how to limit the possible values of $c$.", 3, piAns(h * 30), [
+          P("Use your condition to find the smaller of the $x$-coordinates of the two centres of symmetry.", 3, piAns(h * 30), [
             `Write $z=${shifted("c")}$. Test the condition at $t=\\pi$. The first sine changes sign at $z\\pm\\pi$, but the second repeats at $2z\\pm2\\pi$.`,
-            `Subtracting twice the centre height gives $f(c+\\pi)+f(c-\\pi)-2f(c)=${coef(-4 * a, "\\sin z")}$.`,
+            `Subtracting $2f(c)$ gives $f(c+\\pi)+f(c-\\pi)-2f(c)=${coef(-4 * a, "\\sin z")}$.`,
             `Since $${a}\\ne0$, the result is zero only when $\\sin z=0$. On $0\\le z<2\\pi$, only $0$ and $\\pi$ are possible. The smaller $c$ is $${H}$.`,
           ]),
-          P("Find the larger possible $x$-coordinate.", 1, piAns((h + 6) * 30), [
+          P("Find the larger of the two $x$-coordinates.", 1, piAns((h + 6) * 30), [
             `At $z=\\pi$, the corresponding $x$-coordinate is $${L}$.`,
           ]),
-          P("Give the common height of the two centres, and verify that both satisfy your condition for every real $t$.", 2, ans.self(`Height $${k}$. Both translated functions are odd.`, { value: k }), [
-            `Both sine terms vanish at each candidate, so the common height is $${k}$.`,
-            `Subtract the centre height after translation. At the smaller candidate the result is $${wave(1)}$, and at the larger it is $${wave(-1)}$.`,
+          P("Find the $y$-coordinate of the two centres, and verify that both points satisfy your condition for every real $t$.", 2, ans.self(`The $y$-coordinate is $${k}$. Both translated functions are odd.`, { value: k }), [
+            `Both sine terms are zero at each point, so the $y$-coordinate of each point is $${k}$.`,
+            `Find $f(c+t)-f(c)$ for each point. For the smaller value of $c$ the result is $${wave(1)}$, and for the larger value it is $${wave(-1)}$.`,
             "Each expression is a sum of odd functions of $t$, so both points are centres for the whole graph.",
           ]),
-          P(`A student notices that the point with $x=${piFrac(third, 6)}$ has that same height and calls it another centre. Why does this argument fail?`, 2,
+          P(`A student notices that the point with $x=${piFrac(third, 6)}$ has the same $y$-coordinate and concludes that it is also a centre of symmetry. Why is this conclusion wrong?`, 2,
             ans.choice(rng, { text: fail, value: "odd-test" }, [
-              { text: "The point is actually outside the specified interval.", value: "domain" },
-              { text: "The point does not have the same height as the two centres.", value: "height" },
-              { text: "It is a centre: equal heights alone are sufficient.", value: "level-line", why: "Having the same height only places the point on a horizontal line. Rotational symmetry compares pairs of graph points about the candidate." },
+              { text: "The point is outside the given interval.", value: "domain" },
+              { text: "The point does not have the same $y$-coordinate as the two centres.", value: "height" },
+              { text: "The conclusion is correct: equal $y$-coordinates are sufficient.", value: "level-line", why: "Equal $y$-coordinates show only that the points are on the same horizontal line. Rotational symmetry compares pairs of points on the graph on either side of the centre." },
             ], 4), [
               `At this point $z=${piFrac(third - h, 6)}$. The two sine terms cancel in $f(c)$, but $\\sin z=\\dfrac{\\sqrt{3}}{2}$.`,
-              `For $t=\\pi$, $f(c+\\pi)+f(c-\\pi)-2f(c)=${surd(3, -2 * a)}\\ne0$. One failed pair is enough to rule it out.`,
+              `For $t=\\pi$, $f(c+\\pi)+f(c-\\pi)-2f(c)=${surd(3, -2 * a)}\\ne0$. One value of $t$ for which the condition fails is enough.`,
             ]),
         ],
       };
@@ -831,7 +831,7 @@
       do { d = rvec(rng, -5, 5); e = rvec(rng, -5, 5); if (dot(d, e) > 0 && rng.bool(0.6)) e = vmul(-1, e); th = (Math.acos(Math.abs(dot(d, e)) / (norm(d) * norm(e))) * 180) / Math.PI; } while (zeros(d) + zeros(e) > 1 || isZeroV(d) || isZeroV(e) || !(th > 10 && th < 85) || Math.abs(th - Math.round(th)) < 0.02);
       const a = rvec(rng, -6, 6), b = rvec(rng, -6, 6), dd = dot(d, e);
       return { params: { d, e }, stem: `The line $L_{1}$ has equation $${lineT(a, d)}$ and the line $L_{2}$ has equation $${lineT(b, e, "\\mu")}$.`, parts: [
-        P("Find the scalar product of the direction vectors as written in the two equations.", 1, ans.int(dd), [`$${col(d)} \\cdot ${col(e)} = ${dotW(d, e)} = ${dd}$`]),
+        P("Find the scalar product of the direction vectors in the two equations.", 1, ans.int(dd), [`$${col(d)} \\cdot ${col(e)} = ${dotW(d, e)} = ${dd}$`]),
         P("Find the acute angle between $L_{1}$ and $L_{2}$, in degrees.", 3, ans.sf(th, 3, { unit: "$^\\circ$", misconceptions: dd < 0 ? [{ value: 180 - th, text: "This is the obtuse angle between the direction vectors. The acute angle between the lines is asked for." }] : [] }), [
           `$\\cos\\theta = \\dfrac{|${dd}|}{\\sqrt{${n2(d)}}\\sqrt{${n2(e)}}}$, using the absolute value of the scalar product to get the acute angle`,
           "Reversing either direction vector changes the sign of the scalar product, but it does not change the acute angle between the lines.",
@@ -1165,7 +1165,7 @@
     build({ sit }) {
       const { d, n, phi } = sit, dn = dot(d, n);
       return { params: { d, n }, stem: lpStem(sit), parts: [
-        P("Find the scalar product of the direction vector of $L$ and the normal vector of $\\Pi$ that is read from its equation.", 1, ans.int(dn), [`$${col(d)} \\cdot ${col(n)} = ${dotW(d, n)} = ${dn}$`]),
+        P("Find the scalar product of the direction vector of $L$ and the normal vector of $\\Pi$ given by its equation.", 1, ans.int(dn), [`$${col(d)} \\cdot ${col(n)} = ${dotW(d, n)} = ${dn}$`]),
         P("Find the acute angle between $L$ and $\\Pi$, in degrees.", 3, ans.sf(phi, 3, { unit: "$^\\circ$", misconceptions: [{ value: 90 - phi, text: "This is the angle between the line and the normal. The angle with the plane is the difference between this and a right angle." }] }), [
           `The acute angle $\\alpha$ between the line and the normal has $\\cos\\alpha = \\dfrac{|${dn}|}{\\sqrt{${n2(d)}}\\sqrt{${n2(n)}}}$, so $\\alpha = ${sf(90 - phi)}^\\circ$.`,
           `The angle between the line and the plane is $90^\\circ - \\alpha = ${sf(phi)}^\\circ$.`])] };
@@ -1220,7 +1220,7 @@
       while (zeros(n1) + zeros(n2v) > 1 || isZeroV(n1) || isZeroV(n2v) || !(th > 10 && th < 86) || Math.abs(th - Math.round(th)) < 0.02 || !sameV(prim(n1), n1) || !sameV(prim(n2v), n2v));
       const d1 = rng.int(-9, 9), d2 = rng.int(-9, 9), dd = dot(n1, n2v);
       return { params: { n1, n2: n2v }, stem: `The plane $\\Pi_{1}$ has equation $${planeT(n1, d1)}$ and the plane $\\Pi_{2}$ has equation $${planeT(n2v, d2)}$.`, parts: [
-        P("Find the scalar product of the normal vectors of $\\Pi_{1}$ and $\\Pi_{2}$ that are read from the equations.", 1, ans.int(dd), [`$${col(n1)} \\cdot ${col(n2v)} = ${dotW(n1, n2v)} = ${dd}$`]),
+        P("Find the scalar product of the normal vectors of $\\Pi_{1}$ and $\\Pi_{2}$ given by the equations.", 1, ans.int(dd), [`$${col(n1)} \\cdot ${col(n2v)} = ${dotW(n1, n2v)} = ${dd}$`]),
         P("Find the acute angle between $\\Pi_{1}$ and $\\Pi_{2}$, in degrees.", 3, ans.sf(th, 3, { unit: "$^\\circ$", misconceptions: dd < 0 ? [{ value: 180 - th, text: "This is the obtuse angle between the normals. The acute angle between the planes is asked for." }] : [] }), [
           "The acute angle between the planes is the smaller of the angle between the displayed normals and its supplement. Reversing a normal does not change the plane.",
           ...(dd < 0 ? [`The displayed normals make an obtuse angle of approximately $${sf(180 - th)}^\\circ$. Take the acute angle instead: use the absolute value of the scalar product.`] : []),
@@ -1343,13 +1343,13 @@
       const tGoal = rat.Q(want - q[targetAxis], d[targetAxis]);
       const newK = rat.Q(rhs[2] * tGoal.d + step * tGoal.n, tGoal.d);
       return { params: { normals: [n1, n2v, n3], rhs, q, shift, observed, targetAxis, want },
-        stem: `The planes $\\Pi_1$: $${planeT(n1, rhs[0])}$, $\\Pi_2$: $${planeT(n2v, rhs[1])}$ and $\\Pi_3$: $${planeT(n3, rhs[2])}$ meet at $${pt("Q", q)}$. Only $\\Pi_3$ is moved. Its left-hand side stays the same and its right-hand side is replaced by $k$.`,
+        stem: `The planes $\\Pi_1$: $${planeT(n1, rhs[0])}$, $\\Pi_2$: $${planeT(n2v, rhs[1])}$ and $\\Pi_3$: $${planeT(n3, rhs[2])}$ meet at $${pt("Q", q)}$. The plane $\\Pi_3$ is then translated. The right-hand side of its equation becomes $k$ and the left-hand side does not change.`,
         parts: [
-          P(`Find the exact $${AX[observed]}$-coordinate of the new common point when $k = ${rhs[2] + shift}$.`, 3, ans.frac(moved.n, moved.d), [
+          P(`Find the exact $${AX[observed]}$-coordinate of the new point of intersection of the three planes when $k = ${rhs[2] + shift}$.`, 3, ans.frac(moved.n, moved.d), [
             `The first two planes do not change. Subtract the equations for $\\mathrm{Q}$ from those for the new point. If the change in $${AX[observed]}$ is $t$, the two fixed equations give changes $${expr([[u, "t"]])}$ in $${AX[axes[0]]}$ and $${expr([[v, "t"]])}$ in $${AX[axes[1]]}$.`,
             `The change vector is $t${col(d)}$. Substitution into the third equation gives $${expr([[step, "t"]])} = ${shift}$, so $t = ${frac(shift, step)}$.`,
             `The new $${AX[observed]}$-coordinate is $${q[observed]} ${shift * step < 0 ? "-" : "+"} ${frac(Math.abs(shift), Math.abs(step))} = ${rat.tex(moved)}$.`]),
-          P(`Instead, choose $k$ so the common point has $${AX[targetAxis]}$-coordinate $${want}$. Find the exact value of $k$.`, 2, ans.frac(newK.n, newK.d), [
+          P(`Find the exact value of $k$ for which the $${AX[targetAxis]}$-coordinate of the point of intersection is $${want}$.`, 2, ans.frac(newK.n, newK.d), [
             `On the intersection of the two fixed planes, the $${AX[targetAxis]}$-coordinate is $${expr([[q[targetAxis], ""], [d[targetAxis], "t"]])}$. Set this equal to $${want}$ to obtain $t = ${rat.tex(tGoal)}$.`,
             `The right-hand constant in the third equation is $${expr([[rhs[2], ""], [step, "t"]])}$. Substituting this value of $t$ gives $k = ${rat.tex(newK)}$.`])] };
     } });

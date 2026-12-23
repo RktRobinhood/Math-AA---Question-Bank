@@ -11,8 +11,8 @@
   const choose=(n,k)=>k===0?1:k===1?n:k===2?n*(n-1)/2:0;
   const chance=({n,m,k})=>Q(choose(m,k)*choose(n-m,2-k),choose(n,2));
   const probabilityAnswer=q=>ans.frac(q.n,q.d);
-  const wording=({n,m,k},policy)=>"Deck "+policy+" contains "+F(n)+" cards, "+F(m)+" marked. Success means "+
-    (k===0?"neither drawn card is marked.":k===1?"exactly one drawn card is marked.":"both drawn cards are marked.");
+  const wording=({n,m,k},policy)=>"Pack "+policy+" contains "+F(n)+" cards, of which "+F(m)+(m===1?" is":" are")+" red. Method "+policy+" succeeds if "+
+    (k===0?"neither of the two cards is red.":k===1?"exactly one of the two cards is red.":"both cards are red.");
   const fail=q=>R.sub(one,q);
   const pow=(q,n)=>Q(q.n**n,q.d**n);
   register({
@@ -35,36 +35,36 @@
       const threshold=goalMode==="exact-boundary"?fail(pow(r,2)):goalMode==="above-boundary"?R.add(fail(pow(r,2)),R.mul(pow(r,2),Q(1,10))):rng.pick([Q(9,10),Q(19,20),Q(99,100)]);
       let cap=1;while(R.sub(fail(pow(r,cap)),threshold).n<0)cap++;
       const mixPart=desiredMix?
-        P("The organisers want method A to account for "+V(desired)+" of all recorded successes when there is no round limit. Find the required probability $\\lambda$ of trying A first.",4,
+        P("The game continues until a method succeeds, with no limit on the number of rounds. Find the value of $\\lambda$ for which the probability that method A wins the game is "+V(desired)+".",4,
           probabilityAnswer(desiredMix),
-          "If $p_A$ is the chance of recording A in one round, the total over all rounds is $p_A+p_A r+p_A r^2+\\cdots$, where $r$ is the restart probability. Here $0<r<1$, so divide $p_A$ by $1-r$.",
-          "For this pair of decks, $p_A="+fmt.frac(a.n,a.d)+"\\left(\\lambda+(1-\\lambda)"+fmt.frac(fail(b).n,fail(b).d)+"\\right)$. Equate the infinite sum to "+V(desired)+" and solve to obtain $\\lambda="+fmt.frac(desiredMix.n,desiredMix.d)+"$"+"."):
-        P("The organisers want method A to account for "+V(desired)+" of all recorded successes when there is no round limit. Can any probability $\\lambda$ of trying A first achieve it?",4,
-          C(rng,[O("impossible","No. The target lies outside the range of possible shares.","Use the endpoints of the linear expression for the eventual share."),
-            O("zero","Yes. Always try B first.","Check the minimum possible proportion."),
-            O("one","Yes. Always try A first.","Check the maximum possible proportion.")],"impossible"),
-          "Add the geometric series of successive A records, with ratio $r$. The sum is the single-round A share divided by $1-r$. It increases linearly as the probability of trying A first goes from zero to one.",
-          "The range is "+V(lower)+" to "+V(upper)+", inclusive. The requested share "+V(desired)+" is outside that interval.");
+          "Let $p_A$ be the probability that A wins in a given round and let $r$ be the probability that both methods fail in a round. The probability that A wins the game is $p_A+p_A r+p_A r^2+\\cdots$. Here $0<r<1$, so divide $p_A$ by $1-r$.",
+          "For these two packs, $p_A="+fmt.frac(a.n,a.d)+"\\left(\\lambda+(1-\\lambda)"+fmt.frac(fail(b).n,fail(b).d)+"\\right)$. Equate the infinite sum to "+V(desired)+" and solve to obtain $\\lambda="+fmt.frac(desiredMix.n,desiredMix.d)+"$"+"."):
+        P("The game continues until a method succeeds, with no limit on the number of rounds. Is there a value of $\\lambda$ for which the probability that method A wins the game is "+V(desired)+"?",4,
+          C(rng,[O("impossible","No. This is outside the range of possible values of the probability.","Find the probability for $\\lambda=0$ and for $\\lambda=1$."),
+            O("zero","Yes. The value is $\\lambda=0$.","Find the smallest possible probability that A wins."),
+            O("one","Yes. The value is $\\lambda=1$.","Find the greatest possible probability that A wins.")],"impossible"),
+          "Let $r$ be the probability that both methods fail in a round. Add the probabilities that A wins in each round. They form a geometric series with ratio $r$, so the sum is the probability that A wins in the first round divided by $1-r$. It increases as $\\lambda$ increases from zero to one.",
+          "The range is "+V(lower)+" to "+V(upper)+", inclusive. The value "+V(desired)+" is outside this range.");
       const capGoal=threshold.d>9999?F(threshold.n/threshold.d):V(threshold);
-      return {params:{A,B,given,mode,goalMode,desiredMix,desired,threshold},stem:"A demonstration uses two separate decks. In either method, draw two cards without replacement. "+wording(A,"A")+" "+wording(B,"B")+
-        " At the start of each round try A first with probability $\\lambda$, otherwise try B first. Only try the other method if the first fails. Stop at the first successful method and record it; start a fresh round if both fail. The attempts on different decks and all new rounds use fresh independent shuffles. Initially use $\\lambda="+fmt.frac(given.n,given.d)+"$.",
+      return {params:{A,B,given,mode,goalMode,desiredMix,desired,threshold},stem:"A game uses two packs of cards, A and B. In method A, two cards are drawn without replacement from pack A. In method B, two cards are drawn without replacement from pack B. "+wording(A,"A")+" "+wording(B,"B")+
+        " In each round, method A is tried first with probability $\\lambda$; otherwise method B is tried first. The other method is tried only if the first one fails. The game ends when a method succeeds, and that method wins the game. If both methods fail, the cards are returned, the packs are shuffled and a new round begins. All attempts are independent.",
         parts:[
-          P("Find the success probability of one draw of two cards from deck A.",1,probabilityAnswer(a),"Count the successful unordered pairs out of all unordered pairs. The probability is "+V(a)+"."),
-          P("Find the success probability of one draw of two cards from deck B.",1,probabilityAnswer(b),"Using the same counting method for deck B gives "+V(b)+"."),
-          P("With the initial order probability, find the probability that a single round records method A.",2,probabilityAnswer(start),
-            "There are two disjoint routes. A is tried first and succeeds, or B is tried first and fails before A succeeds. Add the products for those two paths to get "+V(start)+"."),
-          P("Find the probability of restarting after one round. In your working, explain whether the order choice changes it.",2,probabilityAnswer(r),
-            "A restart requires both methods to fail. The two failure probabilities multiply to "+V(r)+" in either order, so the order choice does not affect the restart probability."),
+          P("Find the probability that method A succeeds when it is tried.",1,probabilityAnswer(a),"Divide the number of successful pairs of cards by the total number of pairs of cards. The probability is "+V(a)+"."),
+          P("Find the probability that method B succeeds when it is tried.",1,probabilityAnswer(b),"Using the same method for pack B gives "+V(b)+"."),
+          P("In this part, $\\lambda="+fmt.frac(given.n,given.d)+"$. Find the probability that method A wins in the first round.",2,probabilityAnswer(start),
+            "There are two ways for this to happen. A is tried first and succeeds, or B is tried first and fails before A succeeds. Add the probabilities of these two ways to get "+V(start)+"."),
+          P("Find the probability that both methods fail in a round. In your working, explain whether this probability depends on $\\lambda$.",2,probabilityAnswer(r),
+            "Multiply the probabilities that each method fails to get "+V(r)+". The product is the same in either order, so the probability does not depend on $\\lambda$."),
           mixPart,
-          P("Let $r$ be the restart probability. Which expression gives the probability of recording some success within $n$ rounds?",1,C(rng,[
-            O("cap","$1-r^n$","Only failing both methods in all rounds produces no record."),
-            O("restart","$r^n$","This is the probability of no record."),
-            O("independent-shares","$(1-r)^n$","Success in every round is not required.")],"cap"),
-            "The finite sum is $(1-r)(1+r+\\cdots+r^{n-1})=1-r^n$. It is also one minus the probability of restarting all $n$ times."),
-          P("Find the smallest number of rounds $n$ for which the probability of recording a success is at least "+capGoal+".",2,ans.int(cap),
-            "Compare successive powers of "+V(r)+" in $1-r^n$. The first value of $n$ meeting or exceeding the target is "+F(cap)+"."),
-          P("With the initial order probability restored, find the proportion of records credited to A among trials that succeed within this number of rounds.",1,probabilityAnswer(end),
-            "A records get the same finite geometric multiplier as all records, so the multiplier cancels in the conditional proportion. Divide "+V(start)+" by "+V(resolved)+" to get "+V(end)+".")
+          P("Let $r$ be the probability that both methods fail in a round. Which expression gives the probability that the game ends within $n$ rounds?",1,C(rng,[
+            O("cap","$1-r^n$","The game does not end within $n$ rounds only if both methods fail in every one of them."),
+            O("restart","$r^n$","This is the probability that the game has not ended after $n$ rounds."),
+            O("independent-shares","$(1-r)^n$","The game ends after only one success.")],"cap"),
+            "The finite sum is $(1-r)(1+r+\\cdots+r^{n-1})=1-r^n$. It is also one minus the probability that both methods fail in all $n$ rounds."),
+          P("Find the smallest value of $n$ for which the probability that the game ends within $n$ rounds is at least "+capGoal+".",2,ans.int(cap),
+            "Compare successive powers of "+V(r)+" in $1-r^n$. The first value of $n$ that is large enough is "+F(cap)+"."),
+          P("In this part, $\\lambda="+fmt.frac(given.n,given.d)+"$ again. Given that the game ends within the number of rounds found in part (g), find the probability that method A wins.",1,probabilityAnswer(end),
+            "The probability that A wins within $n$ rounds and the probability that the game ends within $n$ rounds are both geometric series with the same ratio and number of terms, so the common factor cancels. Divide "+V(start)+" by "+V(resolved)+" to get "+V(end)+".")
         ]};
     }
   });

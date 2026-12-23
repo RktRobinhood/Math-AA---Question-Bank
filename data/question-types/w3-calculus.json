@@ -4,7 +4,7 @@
     {
       "id": "w3-calculus-minimum-acceleration-from-jerk",
       "home": "aa-hl",
-      "name": "Locate the least acceleration using the third derivative",
+      "name": "Minimum acceleration using the third derivative",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -30,7 +30,7 @@
     {
       "id": "w3-calculus-limit-referenced-calibration",
       "home": "aa-hl",
-      "name": "Prove a baseline limit and find a numerical tolerance crossing",
+      "name": "L'Hôpital's rule and a numerical equation, sensor response",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -57,7 +57,7 @@
     {
       "id": "w3-calculus-equal-slopes-cubic",
       "home": "ai-hl",
-      "name": "Locate a cubic inflection from two equal tangent slopes",
+      "name": "Cubic with two equal gradients and its point of inflexion",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -84,7 +84,7 @@
     {
       "id": "w3-calculus-substitution-reversed-middle",
       "home": "ai-hl",
-      "name": "Follow a substitution whose inner function reverses direction",
+      "name": "Substitution with new limits in a definite integral",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -111,7 +111,7 @@
     {
       "id": "w3-calculus-axis-crossing-disk-switch",
       "home": "ai-hl",
-      "name": "Choose a disk radius when the region crosses the axis",
+      "name": "Volume of revolution when the region crosses the axis",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -138,7 +138,7 @@
     {
       "id": "w3-calculus-parallel-slope-field-calibration",
       "home": "ai-hl",
-      "name": "Recover the zero-gradient line from parallel marked segments",
+      "name": "Unknown constants from two parallel slope field segments",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -165,7 +165,7 @@
     {
       "id": "w3-calculus-reverse-second-order-euler",
       "home": "ai-hl",
-      "name": "Recover initial velocity from a two-step Euler position",
+      "name": "Initial velocity from two steps of Euler's method",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -192,7 +192,7 @@
     {
       "id": "w3-calculus-phase-portrait-angular-direction",
       "home": "ai-hl",
-      "name": "Separate rotation from shrinking in a phase portrait",
+      "name": "Phase portraits, direction of motion and distance from the origin",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -219,7 +219,7 @@
     {
       "id": "w3-calculus-perpendicular-motion-closest",
       "home": "ai-hl",
-      "name": "Use a distance derivative to find when approaching turns to receding",
+      "name": "Least distance between two objects moving at right angles",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -246,7 +246,7 @@
     {
       "id": "w3-calculus-gradient-from-uneven-times",
       "home": "aa-sl",
-      "name": "Choose and compare secants using unequal sampling intervals",
+      "name": "Average rates of change from a table",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -272,7 +272,7 @@
     {
       "id": "w3-calculus-two-reversals-flow-budget",
       "home": "ai-sl",
-      "name": "Separate intake from net change when a flow reverses twice",
+      "name": "Total inflow and net change from a flow rate",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -303,7 +303,7 @@
     {
       "id": "w3-calculus-shifted-inverse-drain",
       "home": "ai-hl",
-      "name": "Calibrate a differential equation with a restricted physical domain",
+      "name": "Differential equation for the height of fluid in a tank",
       "topic": 5,
       "kind": "skill",
       "source": "extension",

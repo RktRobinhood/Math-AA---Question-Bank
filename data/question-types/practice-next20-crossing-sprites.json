@@ -3,7 +3,7 @@
   "types": [
     {
       "id": "t3-next20-crossing-sprites",
-      "name": "Crossing Sprites: closest replay frame",
+      "name": "Shortest distance between two moving characters",
       "home": "ai-hl",
       "courses": [
         "ai-hl"

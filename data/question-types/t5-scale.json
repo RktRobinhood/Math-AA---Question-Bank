@@ -5,7 +5,7 @@
     {
       "id": "t5-scale-same-cubic-gradients",
       "home": "aa-sl",
-      "name": "Calibrate a cubic so two slopes agree",
+      "name": "Cubic with equal gradients at two points",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -32,7 +32,7 @@
     {
       "id": "t5-scale-reciprocal-target-slope",
       "home": "aa-sl",
-      "name": "Locate where a reciprocal model reaches a target gradient",
+      "name": "Point with a given gradient on a negative power curve",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -59,7 +59,7 @@
     {
       "id": "t5-scale-steepest-decline",
       "home": "aa-sl",
-      "name": "Use a second derivative to locate the steepest decline",
+      "name": "Fastest decrease using the second derivative",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -88,7 +88,7 @@
     {
       "id": "t5-scale-velocity-position-backwards",
       "home": "aa-sl",
-      "name": "Use signed areas to recover an initial position",
+      "name": "Initial position from a velocity-time graph",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -116,7 +116,7 @@
     {
       "id": "t5-scale-ai-stationary-bracket",
       "home": "ai-sl",
-      "name": "Find a stationary point using a table",
+      "name": "Stationary point from a table of values",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -142,7 +142,7 @@
     {
       "id": "t5-scale-ai-shift-stationary",
       "home": "ai-sl",
-      "name": "Track a turning point through a vertical adjustment",
+      "name": "Stationary point after a vertical translation",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -169,7 +169,7 @@
     {
       "id": "t5-scale-ai-zero-height-gradient",
       "home": "ai-sl",
-      "name": "Distinguish a curve's zero from a zero gradient",
+      "name": "Gradient of a cubic at its x-intercept",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -195,7 +195,7 @@
     {
       "id": "t5-scale-ai-whole-item-profit",
       "home": "ai-sl",
-      "name": "Convert a continuous profit optimum to a whole-number decision",
+      "name": "Maximum profit with whole numbers of items",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -223,7 +223,7 @@
     {
       "id": "t5-scale-ai-optimum-fixed-fee",
       "home": "ai-sl",
-      "name": "Tell what a flat fee changes about a profit maximum",
+      "name": "Effect of a fixed fee on maximum profit",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -250,7 +250,7 @@
     {
       "id": "t5-scale-ai-objective-difference",
       "home": "ai-sl",
-      "name": "Compose an objective from a pair of competing models",
+      "name": "Maximum profit from revenue and cost models",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -278,7 +278,7 @@
     {
       "id": "t5-scale-ai-trap-recover-endpoint",
       "home": "ai-sl",
-      "name": "Recover a missing endpoint from a trapezoidal estimate",
+      "name": "Missing value from a trapezoidal rule estimate",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -305,7 +305,7 @@
     {
       "id": "t5-scale-ai-trap-refine-midpoint",
       "home": "ai-sl",
-      "name": "Improve a volume estimate with a halfway measurement",
+      "name": "Trapezoidal rule estimates with one and two intervals",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -332,7 +332,7 @@
     {
       "id": "t5-scale-aa-hl-corner-audit",
       "home": "aa-hl",
-      "name": "Audit a continuous join where the one-sided gradients disagree",
+      "name": "One-sided derivatives where two pieces join",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -360,7 +360,7 @@
     {
       "id": "t5-scale-aa-hl-lhopital-validity",
       "home": "aa-hl",
-      "name": "Choose whether l'Hôpital's rule can start a calculation",
+      "name": "Conditions for using l'Hôpital's rule",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -386,7 +386,7 @@
     {
       "id": "t5-scale-aa-hl-implicit-horizontal",
       "home": "aa-hl",
-      "name": "Locate an implicit curve's upper horizontal tangent",
+      "name": "Horizontal tangents to an implicit curve",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -413,7 +413,7 @@
     {
       "id": "t5-scale-aa-hl-parts-frequency",
       "home": "aa-hl",
-      "name": "Compare two oscillatory integrals using integration by parts",
+      "name": "Integration by parts with x sin kx, comparing definite integrals",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -439,7 +439,7 @@
     {
       "id": "t5-scale-aa-hl-mac-inverse-coefficient",
       "home": "aa-hl",
-      "name": "Recover a missing multiplier from a Maclaurin coefficient",
+      "name": "Unknown constant from a Maclaurin coefficient",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -466,7 +466,7 @@
     {
       "id": "t5-scale-aa-hl-diff-eq-constant-solution",
       "home": "aa-hl",
-      "name": "Identify a solution lost by dividing through",
+      "name": "Constant solutions of a separable differential equation",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -493,7 +493,7 @@
     {
       "id": "t5-scale-ai-hl-nullcline-at-input",
       "home": "ai-hl",
-      "name": "Use a zero-slope line to locate a horizontal field segment",
+      "name": "Horizontal segments in a slope field",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -520,7 +520,7 @@
     {
       "id": "t5-scale-ai-hl-euler-recover-step",
       "home": "ai-hl",
-      "name": "Recover an Euler step size from the first row change",
+      "name": "Step size in Euler's method from a table",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -547,7 +547,7 @@
     {
       "id": "t5-scale-ai-hl-shifted-equilibrium",
       "home": "ai-hl",
-      "name": "Locate and classify a non-origin equilibrium",
+      "name": "Equilibrium point away from the origin",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -574,7 +574,7 @@
     {
       "id": "t5-scale-ai-hl-euler-recover-velocity",
       "home": "ai-hl",
-      "name": "Recover the initial velocity from an Euler position row",
+      "name": "Initial velocity from one step of Euler's method",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -601,7 +601,7 @@
     {
       "id": "t5-scale-ai-hl-euler-acceleration-zero",
       "home": "ai-hl",
-      "name": "Find where damping exactly offsets constant acceleration",
+      "name": "Velocity at which the acceleration is zero",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -628,7 +628,7 @@
     {
       "id": "t5-scale-ai-hl-verify-reciprocal-ode",
       "home": "ai-hl",
-      "name": "Verify a reciprocal solution against a differential equation and an initial condition",
+      "name": "Checking a solution of a differential equation",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -655,7 +655,7 @@
     {
       "id": "t5-scale-slope-at-origin-select-term",
       "home": "aa-sl",
-      "name": "Identify which polynomial term determines the slope at the origin",
+      "name": "Gradient of a polynomial at x = 0",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -682,7 +682,7 @@
     {
       "id": "t5-scale-aa-hl-mac-recover-derivatives",
       "home": "aa-hl",
-      "name": "Recover derivatives from a displayed Maclaurin polynomial",
+      "name": "Derivatives at zero from a Maclaurin series",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -709,7 +709,7 @@
     {
       "id": "t5-scale-ai-hl-euler-initial-row-audit",
       "home": "ai-hl",
-      "name": "Detect a mixed-row update in a coupled Euler step",
+      "name": "One step of Euler's method for a second-order equation",
       "topic": 5,
       "kind": "skill",
       "source": "extension",
@@ -737,7 +737,7 @@
     {
       "id": "t5-scale-ai-hl-diff-eq-target-time",
       "home": "ai-hl",
-      "name": "Recover a decay parameter and predict a later threshold",
+      "name": "Unknown rate constant in a differential equation, concentration",
       "topic": 5,
       "kind": "skill",
       "source": "extension",

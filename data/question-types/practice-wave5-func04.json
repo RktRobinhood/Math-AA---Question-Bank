@@ -7,7 +7,7 @@
     "topic": 2,
     "source": "extension",
     "kind": "skill",
-    "name": "Recover an input when the reading hides its sign",
+    "name": "Inverse of the modulus of a quadratic on restricted domains",
     "syllabus": ["2.14", "2.16"],
     "skills": ["AHL2.14.inverse-restricted", "AHL2.14.restrict-domain", "AHL2.16.modulus-equation", "AHL2.16.modulus-graph"],
     "unknowns": [{

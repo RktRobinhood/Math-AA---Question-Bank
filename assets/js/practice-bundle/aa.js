@@ -17,20 +17,20 @@ QB_PRACTICE_PARTS.push([0, function () { // aa-arithmetic-missing-days.js
         start=rng.int(3,n-5), gap=rng.int(2,Math.min(5,n-start-2)), end=start+gap;
       const days=i=>first+(i-1)*d;
       const full=n*(first+days(n))/2, lost=days(start)+days(end), observed=full-lost;
-      return {params:{n,d,first,gap,observed},stem:`A workshop records its output each day for $${n}$ consecutive days. The daily counts form an arithmetic sequence with first term $${first}$ and common difference $${d}$. Two days were left out of the exported record; the counts still in the record add to $${observed}$. The second missing day was $${gap}$ days after the first.`,parts:[
-        P("Find the combined output from the two missing days.",2,ans.int(lost,{misconceptions:[{value:full,text:"This is the output for all days. Subtract the output that was still recorded."}]}),
+      return {params:{n,d,first,gap,observed},stem:`A workshop records its output each day for $${n}$ consecutive days. The daily counts form an arithmetic sequence with first term $${first}$ and common difference $${d}$. The counts for two of the days have been lost. The sum of the other counts is $${observed}$. The second missing day was $${gap}$ days after the first.`,parts:[
+        P("Find the total output on the two missing days.",2,ans.int(lost,{misconceptions:[{value:full,text:"This is the output for all days. Subtract the sum of the counts that were not lost."}]}),
           `The full total is $S_{${n}}=\\dfrac{${n}}{2}\\left(${first}+${days(n)}\\right)=${full}$.`,
-          `Subtract what is still in the record: $${full}-${observed}=${lost}$.`),
-        P("What was the day number of the first missing record?",2,ans.int(start,{misconceptions:[{value:start-1,text:"The first day is the first term. It does not count as a step."},{value:end,text:"This is the later missing day. The question asks for the first."}]}),
+          `Subtract the sum of the other counts: $${full}-${observed}=${lost}$.`),
+        P("Find the day number of the first missing day.",2,ans.int(start,{misconceptions:[{value:start-1,text:"The first day is the first term. It does not count as a step."},{value:end,text:"This is the later missing day. The question asks for the first."}]}),
           `If the first missing count is $u$, the second is $u+${gap}d$. Thus $2u+${gap}(${d})=${lost}$, giving $u=${days(start)}$.`,
           `For the first missing day $j$, solve $${first}+(j-1)(${d})=${days(start)}$. This gives $j=${start}$.`),
-        P("What was the day number of the second missing record?",1,ans.int(end),
+        P("Find the day number of the second missing day.",1,ans.int(end),
           `It was $${gap}$ days later, so its day number was $${start}+${gap}=${end}$.`),
-        P("If the time gap were unknown, would the exported total alone identify the two missing days?",2,ans.choice(rng,
+        P("Suppose the number of days between the two missing days is not known. Is the sum of the other counts enough to find which two days are missing?",2,ans.choice(rng,
           O("no","No. Another pair of days can give the same missing total."),
           [O("yes","Yes. Each day has a different output.","Distinct counts do not guarantee distinct pair sums."),
            O("same","Yes. Each missing day must have half the missing total.","A mean of two daily counts need not equal either count."),
-           O("changed","No. The two missing counts would then have a different combined total.","The full total and the recorded total have not changed.")]),
+           O("changed","No. The two missing counts would then have a different combined total.","The total for all days and the sum of the other counts have not changed.")]),
           `Days $${start-1}$ and $${end+1}$ would also give $${days(start-1)}+${days(end+1)}=${lost}$. One count changes by $-d$ and the other by $d$, so the sum stays the same.`)
       ]};
     }
@@ -53,26 +53,26 @@ QB_PRACTICE_PARTS.push([9, function () { // aa-log-domain.js
     build({rng}){
       const a=rng.int(-6,4),b=a+rng.int(2,7),u=rng.int(1,5),left=a-u,right=b+u,k=u*(b-a+u);
       const q=fmt.lin(1,-a),r=fmt.lin(1,-b),prod="("+q+")("+r+")";
-      const both=ans.choice(rng,O("overlap-only","They agree where both original logarithms exist, but the product logarithm also has inputs where both factors are negative."),[
-        O("same-all","The logarithm law gives the same function for every input in either domain.","Combining the logarithms does not erase the restrictions on both original arguments."),
-        O("never","They never agree, because the two expressions have different domains.","Where both arguments are positive, the logarithm law gives the same value."),
-        O("zero","They agree whenever the product of the arguments is zero.","A logarithm of zero is not defined.")
+      const both=ans.choice(rng,O("overlap-only","$F(x)=G(x)$ for all $x$ in the domain of $F$, but $G$ is also defined when both factors are negative."),[
+        O("same-all","$F$ and $G$ are the same function, with the same domain.","Combining the logarithms does not erase the restrictions on both original arguments."),
+        O("never","$F(x)$ and $G(x)$ are never equal, because the functions have different domains.","Where both arguments are positive, the logarithm law gives the same value."),
+        O("zero","$F(x)=G(x)$ only when the product of the two factors is zero.","A logarithm of zero is not defined.")
       ]);
       const domain=ans.choice(rng,O("above-b","$x>"+b+"$"),[
         O("above-a","$x>"+a+"$","Both arguments must be positive, not just the first."),
         O("between","$"+a+"<x<"+b+"$","In this interval one argument is negative."),
         O("outside","$x<"+a+"$ or $x>"+b+"$","This is the domain of the logarithm of the product; the two separate arguments cannot both be negative.")
       ]);
-      return {params:{a,b,k},stem:"Let $F(x)="+ln(q)+"+"+ln(r)+"$ and $G(x)="+ln(prod)+"$, where logarithms are real.",
+      return {params:{a,b,k},stem:"Let $F(x)="+ln(q)+"+"+ln(r)+"$ and $G(x)="+ln(prod)+"$. Each function is defined for all real values of $x$ for which its expression is real.",
         parts:[
-          P("Which is the domain of $F$?",1,domain,"Each original logarithm needs a positive argument. This requires $x>"+a+"$ and $x>"+b+"$, so $x>"+b+"$."),
-          P("The equation $G(x)=\\ln "+k+"$ has two real solutions. Give the smaller solution.",2,ans.int(left),
+          P("What is the domain of $F$?",1,domain,"Each original logarithm needs a positive argument. This requires $x>"+a+"$ and $x>"+b+"$, so $x>"+b+"$."),
+          P("The equation $G(x)=\\ln "+k+"$ has two real solutions. Find the smaller solution.",2,ans.int(left),
             "Since "+N(k)+" is positive, equate arguments: $"+prod+"="+k+"$.",
             "Rearrange and factor: $("+fmt.lin(1,-left)+")("+fmt.lin(1,-right)+")=0$. The smaller solution is "+N(left)+"."),
-          P("Give the larger solution of $G(x)=\\ln "+k+"$.",1,ans.int(right),"The other factor gives $x="+right+"$. The positive product is "+N(k)+" there too."),
-          P("Give the solution of $F(x)=\\ln "+k+"$.",1,ans.int(right),
-            "Use the same factorization only on the original domain. The smaller root "+N(left)+" does not satisfy $x>"+b+"$, so retain "+N(right)+"."),
-          P("Which statement correctly compares the functions?",1,both,
+          P("Find the larger solution of $G(x)=\\ln "+k+"$.",1,ans.int(right),"The other factor gives $x="+right+"$. The positive product is "+N(k)+" there too."),
+          P("Hence find the solution of $F(x)=\\ln "+k+"$.",1,ans.int(right),
+            "Where $F$ is defined, $F(x)=G(x)$, so the solution must be one of the two values above. The smaller value "+N(left)+" does not satisfy $x>"+b+"$, so the solution is "+N(right)+"."),
+          P("Which statement about $F$ and $G$ is correct?",1,both,
             "If $x<"+a+"$, both separate arguments are negative but their product is positive. Only $G$ is defined there. Where $x>"+b+"$, both arguments are positive and $F(x)=G(x)$.")
         ]};
     }
@@ -141,14 +141,14 @@ QB_PRACTICE_PARTS.push([13, function () { // aa-sl-interval-extreme-tie.js
         P("Find the $x$-coordinate of the stationary point strictly inside the interval.",2,ans.int(p),[
           `The chain rule gives $f'(x)=${4*a}x(x^2-${p*p})$.`,
           `The only root of $f'(x)=0$ strictly between $0$ and $b$ is $x=${p}$. The root at $0$ is an endpoint.`]),
-        P("Find the value of the function at that stationary point.",1,ans.int(c),[
+        P("Find the value of $f$ at this stationary point.",1,ans.int(c),[
           `At $x=${p}$ the bracket is zero, so $f(${p})=${c}$. It is the ${middleKind} value because the squared term is non-negative.`]),
-        P(`Find the exact value of $b$ for which the ${kind} value is attained at two different inputs.`,3,ans.exact(p*Math.sqrt(2),`${p}\\sqrt{2}`),[
-          `The only possible candidates for the ${kind} value are the two endpoints because the sole interior stationary point gives the ${middleKind} value.`,
-          `For the two endpoints to tie, set $f(b)=f(0)$. After cancelling the constant and dividing by the nonzero factor, $(b^2-${p*p})^2=${p**4}$.`,
+        P(`Find the exact value of $b$ for which the ${kind} value of $f$ occurs at two different values of $x$.`,3,ans.exact(p*Math.sqrt(2),`${p}\\sqrt{2}`),[
+          `The ${kind} value can occur only at the endpoints, because the only stationary point inside the interval gives the ${middleKind} value.`,
+          `The values at the two endpoints must be equal, so set $f(b)=f(0)$. This simplifies to $(b^2-${p*p})^2=${p**4}$.`,
           `Since $b>${p}$, take the positive square root: $b^2-${p*p}=${p*p}$, so $b=${p}\\sqrt2$.`]),
         P(`For this value of $b$, write down the ${kind} value of $f$.`,1,ans.int(extreme),[
-          `The endpoints tie at $f(0)=f(b)=${signed(a)}\\cdot${p**4}${constant}=${extreme}$.`])
+          `The value at both endpoints is $f(0)=f(b)=${signed(a)}\\cdot${p**4}${constant}=${extreme}$.`])
       ]};
     }
   }]);
@@ -231,14 +231,14 @@ QB_PRACTICE_PARTS.push([16, function () { // aa-sl-ssa-height-boundary.js
     title:"Count possible triangles at the height boundary",
     build({rng}){
       const k=rng.int(4,17), off=rng.int(1,k-2), far=rng.int(0,k+2), b=2*k;
-      return {params:{k,off,far},stem:`The point $B$ is on a ray starting at $A$, with $B$ different from $A$. The fixed point $C$ lies $${b}$ cm from $A$, and the angle between $\\mathrm{AC}$ and the ray is $30^\\circ$. Let $H$ be the foot of the perpendicular from $C$ to the ray.`,parts:[
+      return {params:{k,off,far},stem:`A straight line starts at the point $A$ and continues without end in one direction. The point $B$ can be anywhere on this line except at $A$. The point $C$ is $${b}$ cm from $A$, and the angle between $\\mathrm{AC}$ and the line is $30^\\circ$. Let $H$ be the foot of the perpendicular from $C$ to the line.`,parts:[
         P("Find $\\mathrm{CH}$, in centimetres.",2,ans.int(k),[`$\\mathrm{CH}=AC\\sin 30^\\circ=${b}\\times\\frac12=${k}$ cm.`]),
-        P(`How many possible triangles $\\mathrm{ABC}$ have $\\mathrm{BC}=${k-off}$ cm?`,1,ans.int(0,{misconceptions:[{value:1,text:"Even the nearest point of the ray is farther from C than this length."}]}),[
-          `The perpendicular is the shortest distance from $C$ to the ray. Since $${k-off}<${k}$, no point on the ray is this close to $C$.`]),
-        P(`How many possible triangles $\\mathrm{ABC}$ have $\\mathrm{BC}=${k}$ cm?`,1,ans.int(1),["Only the foot of the perpendicular is at the minimum distance, so exactly one right-angled triangle is possible."]),
-        P(`How many possible triangles $\\mathrm{ABC}$ have $\\mathrm{BC}=${k+off}$ cm?`,2,ans.int(2,{misconceptions:[{value:1,text:"One point lies between A and H; the other lies beyond H."}]}),[
+        P(`Find the number of possible triangles $\\mathrm{ABC}$ with $\\mathrm{BC}=${k-off}$ cm.`,1,ans.int(0,{misconceptions:[{value:1,text:"Even the nearest point of the line is farther from C than this length."}]}),[
+          `The perpendicular is the shortest distance from $C$ to the line. Since $${k-off}<${k}$, no point on the line is this close to $C$.`]),
+        P(`Find the number of possible triangles $\\mathrm{ABC}$ with $\\mathrm{BC}=${k}$ cm.`,1,ans.int(1),["Only the foot of the perpendicular is at the minimum distance, so exactly one right-angled triangle is possible."]),
+        P(`Find the number of possible triangles $\\mathrm{ABC}$ with $\\mathrm{BC}=${k+off}$ cm.`,2,ans.int(2,{misconceptions:[{value:1,text:"One point lies between A and H; the other lies beyond H."}]}),[
           `The length is greater than $\\mathrm{CH}=${k}$ but less than $\\mathrm{CA}=${b}$. One suitable point lies between $A$ and $H$ and the other lies beyond $H$.`]),
-        P(`How many possible triangles $\\mathrm{ABC}$ have $\\mathrm{BC}=${b+far}$ cm?`,1,ans.int(1,{misconceptions:[{value:2,text:far===0?"One candidate is A itself and would not make a triangle.":"One intersection lies behind A, not on the ray."}]}),[
+        P(`Find the number of possible triangles $\\mathrm{ABC}$ with $\\mathrm{BC}=${b+far}$ cm.`,1,ans.int(1,{misconceptions:[{value:2,text:far===0?"One of the two points is A itself, which does not make a triangle.":"The second point would lie behind A, which is not on the line."}]}),[
           far===0 ? "One point at this distance is $A$ itself, which is not an allowed position for $B$. Only the point beyond $H$ gives a triangle."
             : "On the segment from $A$ to $H$ the distance from $C$ is never greater than $\\mathrm{CA}$. Only the point beyond $H$ gives a triangle."])
       ]};
@@ -266,12 +266,12 @@ QB_PRACTICE_PARTS.push([17, function () { // aa-sl-vertical-normal.js
         {value:"y-axis",text:eq("x",0),why:"A vertical line need not be the y-axis. The normal passes through P."},
         {value:"x-axis",text:eq("y",0),why:"The normal to a horizontal tangent is vertical, not horizontal."}
       ]);
-      return {params:{h,k,a,d}, stem:`The curve has equation $y=${fmt.coef(a,`(${x})^{2}`)} ${fmt.signed(k)}$. Let $P$ be its stationary point and $Q$ the point on the curve with $x=${qx}$.`,parts:[
+      return {params:{h,k,a,d}, stem:`A curve has equation $y=${fmt.coef(a,`(${x})^{2}`)} ${fmt.signed(k)}$. Let $P$ be its stationary point, and let $Q$ be the point on the curve with $x=${qx}$.`,parts:[
         P("Find the gradient of the tangent at $P$.",1,ans.int(0),["The derivative is zero at a stationary point."]),
-        P("Which is the equation of the normal at $P$?",2,opts,[`The tangent at $P$ is horizontal. The perpendicular line through $P$ is vertical, and its equation is $x=${h}$.`]),
+        P("What is the equation of the normal at $P$?",2,opts,[`The tangent at $P$ is horizontal. The perpendicular line through $P$ is vertical, and its equation is $x=${h}$.`]),
         P("Find the exact gradient of the normal at $Q$.",2,ans.frac(-1,slope,{misconceptions:[{value:slope,text:"That is the gradient of the tangent at Q. Take its negative reciprocal."}]}),[
           `At $Q$, the tangent gradient is $${2*a}(${x})$ evaluated at $x=${qx}$, which gives $${slope}$. The normal gradient is $${normal}$.`]),
-        P("Find the exact $y$-coordinate where the two normals meet.",2,ans.frac(numerator,2*a,{misconceptions:[{value:qy,text:"That is Q's y-coordinate. Move along the normal at Q until x equals the stationary point's x-coordinate."}]}),[
+        P("Find the exact $y$-coordinate of the point where the normals at $P$ and $Q$ meet.",2,ans.frac(numerator,2*a,{misconceptions:[{value:qy,text:"That is Q's y-coordinate. Move along the normal at Q until x equals the stationary point's x-coordinate."}]}),[
           `The normal at $Q$ passes through $(${qx},${qy})$ and has gradient $${normal}$. It meets the vertical normal at $x=${h}$.`,
           `Substituting gives $y=${fmt.expr([[qy,""],[[-1,slope],`(${h}-${fmt.paren(qx)})`]])}=${y}$.`])
       ]};
@@ -306,19 +306,19 @@ QB_PRACTICE_PARTS.push([18, function () { // aa-transform-order.js
       const direction = shift > 0 ? "right" : "left";
       return {
         params: { scaleDenominator, x, y, shift },
-        stem: `The point $\\mathrm{A}${point(x, y)}$ is on the graph of $y=f(x)$. A horizontal stretch has scale factor $${frac(1, scaleDenominator)}$. A translation moves points $${Math.abs(shift)}$ units to the ${direction}.`,
+        stem: `The point $\\mathrm{A}${point(x, y)}$ is on the graph of $y=f(x)$. Two transformations are considered: a horizontal stretch with scale factor $${frac(1, scaleDenominator)}$, and a translation of $${Math.abs(shift)}$ units to the ${direction}.`,
         parts: [
-          P("Find the $x$-coordinate of the image of $\\mathrm{A}$ after the stretch alone.", 1, ans.int(anchorUnits), [
+          P("Find the $x$-coordinate of the image of $\\mathrm{A}$ after the stretch only.", 1, ans.int(anchorUnits), [
             `The stretch divides the $x$-coordinate by $${scaleDenominator}$, so it becomes $\\dfrac{${x}}{${scaleDenominator}} = ${anchorUnits}$.`
           ]),
-          P("Find the $x$-coordinate after doing the stretch first, then the translation.", 1, ans.int(stretchThenShift), [
+          P("Find the $x$-coordinate of the image of $\\mathrm{A}$ after the stretch followed by the translation.", 1, ans.int(stretchThenShift), [
             `After the stretch the coordinate is $${anchorUnits}$. Apply the translation to that coordinate.`,
             `$x = ${anchorUnits} ${signed(shift)} = ${stretchThenShift}$.`
           ]),
-          P("Find the $x$-coordinate if the translation is done first, then the stretch.", 2, ans.int(shiftThenStretch), [
+          P("Find the $x$-coordinate of the image of $\\mathrm{A}$ after the translation followed by the stretch.", 2, ans.int(shiftThenStretch), [
             `First translate: $x = ${x} ${signed(shift)} = ${x + shift}$.`,
             `Now stretch: $x = \\dfrac{${x + shift}}{${scaleDenominator}} = ${shiftThenStretch}$.`,
-            "The orders give different $x$-coordinates. Neither move changes the $y$-coordinate."
+            "The orders give different $x$-coordinates. Neither transformation changes the $y$-coordinate."
           ])
         ]
       };
@@ -446,9 +446,8 @@ QB_PRACTICE_PARTS.push([60, function () { // practice-games-2013.js
       const perpEq="y"+fmt.signed(-py)+"="+perpGrad+"(x"+fmt.signed(-px)+")";
       const footText="The gradients multiply to "+M("-1")+", so the perpendicular through P is "+M(perpEq)+".";
       const coordText="Solve simultaneously with "+M("y="+roadEq)+" to obtain "+point(fx,fy)+".";
-      let stem="A route planner puts a marker P at "+point(px,py)+". Each axis uses the same distance units. The straight road has equation "+M("y="+roadEq)+".";
+      let stem="A route planner puts a marker P at "+point(px,py)+". One unit on each axis represents the same distance. A straight road has equation "+M("y="+roadEq)+".";
       stem+=level===3?" The road continues in both directions.":" Only the segment from A"+point(...a)+" to B"+point(...b)+" is open, including its endpoints.";
-      stem+=" Give the distance exactly or to three significant figures.";
       const points=[{x:px,y:py,label:"P"},...(level===5?[{x:a[0],y:a[1],label:"A"},{x:b[0],y:b[1],label:"B"}]:[])];
       const xx=points.map(p=>p.x),yy=points.map(p=>p.y);
       if(level===3){xx.push(fx);yy.push(fy);}
@@ -457,7 +456,7 @@ QB_PRACTICE_PARTS.push([60, function () { // practice-games-2013.js
       const graph={x:range(xx),y:range(yy),xStep:span>14?4:2,yStep:span>14?4:2,xLabel:"x",yLabel:"y",points,
         functions:[{fn:{type:"poly",coeffs:[fy-dy*fx/dx,dy/dx]},domain:level===5?[a[0],b[0]]:undefined}],
         alt:level===3?"A grid map shows the marker P and the straight road.":"A grid map shows the marker P and the available road from A to B."};
-      const len=P("Find the shortest distance from P to the "+(level===3?"road.":"road segment."),2,
+      const len=P("Find the shortest distance from P to the "+(level===3?"road.":"open segment of the road.")+" Give an exact answer or an answer correct to three significant figures.",2,
         ans.exact(Math.sqrt(dist),fmt.surd(dist)),
         "Apply the distance formula to P and "+point(nx,ny)+": "+M("\\sqrt{("+nx+"-("+px+"))^2+("+ny+"-("+py+"))^2}="+fmt.surd(dist))+".");
       let parts;
@@ -469,16 +468,16 @@ QB_PRACTICE_PARTS.push([60, function () { // practice-games-2013.js
       ];
       else {
         const winner=t===left?"A":t===right?"B":"interior";
-        const why=caseId===2?"The perpendicular foot is strictly inside the road segment.":
-          caseId>=3?"The perpendicular foot lies exactly at endpoint "+winner+".":
-            "The perpendicular foot lies outside the segment. Moving along the line away from the foot increases the distance to P by Pythagoras, so choose the endpoint nearer to the foot.";
+        const why=caseId===2?"The foot of the perpendicular is between A and B.":
+          caseId>=3?"The foot of the perpendicular is exactly at endpoint "+winner+".":
+            "The foot of the perpendicular lies outside the segment. Moving along the line away from the foot increases the distance to P by Pythagoras, so choose the endpoint nearer to the foot.";
         parts=[
-          P("On the full line, what is the "+M("x")+"-coordinate of the perpendicular foot from P?",3,ans.int(fx),footText,coordText),
-          P("Which part of the road segment contains its closest point to P?",2,
+          P("The segment AB is extended to a full straight line. Find the "+M("x")+"-coordinate of the foot of the perpendicular from P to this line.",3,ans.int(fx),footText,coordText),
+          P("Where on the open segment is the point closest to P?",2,
             ans.choice(rng,options.find(o=>o.value===winner),options.filter(o=>o.value!==winner)),why),
-          P("Find the "+M("x")+"-coordinate of that closest point.",1,ans.int(nx),
-            "Use the "+M("x")+"-coordinate of "+(winner==="interior"?"the perpendicular foot.":"endpoint "+winner+".")),
-          P("Find the "+M("y")+"-coordinate of that closest point.",1,ans.int(ny),
+          P("Find the "+M("x")+"-coordinate of this closest point.",1,ans.int(nx),
+            "Use the "+M("x")+"-coordinate of "+(winner==="interior"?"the foot of the perpendicular.":"endpoint "+winner+".")),
+          P("Find the "+M("y")+"-coordinate of this closest point.",1,ans.int(ny),
             "Substitute "+M("x="+nx)+" into the road equation. This gives "+M("y="+ny)+"."),
           len
         ];
@@ -696,7 +695,7 @@ QB_PRACTICE_PARTS.push([132, function () { // practice-wave2-w04.js
     type:"t3-ambiguous-case", unknown:"choose-a-measurement-to-distinguish-two-triangles",
     representation:"equation", format:"value", levels:[3], syllabus:["3.5","3.2"],
     skills:["SL3.5.ambiguous-case","SL3.2.sine-rule"],
-    title:"Choose a measurement that distinguishes two possible triangles",
+    title:"Decide between two possible triangles",
     build({rng}) {
       const [h,k,r]=rng.pick([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[8,15,17],[15,8,17]]);
       const d=k+rng.int(2,9), near=d-k, far=d+k;
@@ -704,26 +703,26 @@ QB_PRACTICE_PARTS.push([132, function () { // practice-wave2-w04.js
       const opts=[
         O("area","The area of triangle ABC.","The perpendicular height is fixed, but the two bases have different lengths."),
         O("sine","The sine of angle ABC.","The angles are supplementary and have the same sine."),
-        O("height","The perpendicular distance from C to the x-axis.","This is fixed by the position of C and does not depend on B."),
+        O("height","The perpendicular distance from C to the $x$-axis.","This is fixed by the position of C and does not depend on B."),
       ];
       return {
         params:{d,h,k,r,isNear},
-        stem:"In a coordinate plane "+M("A=(0,0)")+" and "+M("C=("+d+","+h+")")+". Point B lies on the positive "+M("x")+"-axis and "+M("BC="+r)+". There are two possible triangles.",
+        stem:"Triangle ABC lies in a coordinate plane, where "+M("A=(0,0)")+" and "+M("C=("+d+","+h+")")+". Point B lies on the positive "+M("x")+"-axis and "+M("BC="+r)+". There are two possible triangles.",
         parts:[
           P("Find the smaller possible "+M("x")+"-coordinate of B.",2,ans.int(near),[
             "If "+M("B=(x,0)")+", Pythagoras gives "+M("(x-"+d+")^2+"+h+"^2="+r+"^2")+".",
             "The horizontal distance from B to the foot of the perpendicular from C is "+M(String(k))+". The smaller coordinate is "+M(d+"-"+k+"="+near)+"."]),
           P("Find the larger possible "+M("x")+"-coordinate of B.",1,ans.int(far),[
             "The other position is the same distance on the opposite side of the foot, at "+M(d+"+"+k+"="+far)+"."]),
-          P("Find the exact value of "+M("\\sin\\angle \\mathrm{ABC}")+" for the triangle with the smaller coordinate.",2,ans.frac(h,r),[
+          P("Find the exact value of "+M("\\sin\\angle \\mathrm{ABC}")+" when B has the smaller "+M("x")+"-coordinate.",2,ans.frac(h,r),[
             "The acute angle between BC and the horizontal has sine "+F(h,r)+".",
-            "For the smaller coordinate, angle ABC is the supplement of this acute angle. Its sine is unchanged."]),
-          P("Which single measurement would distinguish the two triangles?",1,ans.choice(rng,opts[0],opts.slice(1),3),[
+            "When B has the smaller coordinate, angle ABC is the supplement of this acute angle. Its sine is unchanged."]),
+          P("Which of these measurements is different for the two possible triangles?",1,ans.choice(rng,opts[0],opts.slice(1),3),[
             "The other angle ABC is the acute one, so its sine is also "+F(h,r)+". The height is "+M(String(h))+" for both.",
-            "The areas are "+F(near*h,2)+" and "+F(far*h,2)+", because the bases are different. Only the area distinguishes the triangles."]),
-          P("The area of the actual triangle is "+(isNear?"less":"greater")+" than "+cut+" square units. Find the "+M("x")+"-coordinate of B.",1,ans.int(x),[
+            "The areas are "+F(near*h,2)+" and "+F(far*h,2)+", because the bases are different. Only the area is different."]),
+          P("It is now given that the area of triangle ABC is "+(isNear?"less":"greater")+" than "+cut+" square units. Find the "+M("x")+"-coordinate of B.",1,ans.int(x),[
             "An area of "+cut+" would require a base of "+M(String(d))+". The two possible bases are on opposite sides of this length.",
-            "The measured area selects "+M("B=("+x+",0)")+"."]),
+            "The area given means that "+M("B=("+x+",0)")+"."]),
         ],
       };
     },
@@ -776,33 +775,33 @@ QB_PRACTICE_PARTS.push([136, function () { // practice-wave2-w08.js
       const val=plans.map(([[i,j],k])=>(dims[i]+dims[j])**2+dims[k]**2);
       const base=dims.reduce((s,n)=>s+n*n,0), best=Math.min(...val);
       const mask=val.map((v,i)=>v===best?labels[i]:"").join("");
-      const label=(v)=>v.length===1?"Only "+v+".":v.length===2?v[0]+" and "+v[1]+" tie.":"All three tie.";
-      const equalOpts=["A","B","C","AB","AC","BC","ABC"].map(v=>O(v,label(v),"Compare all three squared lengths. Include every plan that attains the smallest value."));
+      const label=(v)=>v.length===1?"Only "+v+".":v.length===2?v[0]+" and "+v[1]+", which are equal.":"All three plans, which are equal.";
+      const equalOpts=["A","B","C","AB","AC","BC","ABC"].map(v=>O(v,label(v),"Compare all three squared lengths. Include every plan with the smallest value."));
       const plausible=equalOpts.filter(c=>c.value!==mask);
       const rules=[
-        O("small","Join the two smallest dimensions.","The common squared terms cancel; compare the products of the joined dimensions."),
-        O("large","Join the two largest dimensions.","That makes the additional product larger, not smaller."),
-        O("extremes","Join the smallest and largest dimensions.","The middle dimension is no larger than the largest, so pairing it with the smallest cannot make the product larger."),
+        O("small","Join the two smallest lengths.","The common squared terms cancel; compare the products of the joined lengths."),
+        O("large","Join the two largest lengths.","That makes the additional product larger, not smaller."),
+        O("extremes","Join the smallest and largest lengths.","The middle length is smaller than the largest, so joining it with the smallest gives a smaller product."),
       ];
       return {
         graph:cuboid(),params:{dims,plans,mode},
-        stem:"A cable connects opposite vertices "+M("P")+" and "+M("Q")+" of a cuboid. Its edge lengths "+M("x,y,z")+" in centimetres are "+dims.map(N).join(", ")+", respectively. The cable stays on the surface. The table gives three plans, each using two faces that share an edge. In the example, the faces of widths $x$ and $y$ are laid flat side by side. In the flat view, the dashed line is the edge where the two faces meet. The cable becomes the diagonal from $P$ to $Q$. Use the table to do the same for each plan.",
-        table:{head:["Plan","Widths joined","Height of strip"],rows:plans.map(([[i,j],k],row)=>[labels[row],M(letters[i]+"\\text{ and }"+letters[j]),M(letters[k])])},
+        stem:"A cable connects the opposite vertices "+M("P")+" and "+M("Q")+" of a cuboid. The edge lengths of the cuboid are "+dims.map((n,i)=>M(letters[i]+"="+num(n))).join(", ")+", in centimetres. The cable must stay on the surface of the cuboid. The table gives three plans. In each plan, the cable crosses two faces that share an edge. When these two faces are laid flat, they form a rectangle and the cable is its diagonal. The diagram shows this for the faces of widths $x$ and $y$.",
+        table:{head:["Plan","Widths joined","Height of rectangle"],rows:plans.map(([[i,j],k],row)=>[labels[row],M(letters[i]+"\\text{ and }"+letters[j]),M(letters[k])])},
         parts:[
-          ...plans.map(([[i,j],k],row)=>P("Find the square of the cable length for plan "+labels[row]+".",1,ans.int(val[row]),[
-            "After unfolding, the rectangular strip has width "+N(dims[i]+dims[j])+" and height "+N(dims[k])+".",
+          ...plans.map(([[i,j],k],row)=>P("The length of the cable in plan "+labels[row]+" is "+M("L")+" cm. Find the value of "+M("L^2")+".",1,ans.int(val[row]),[
+            "After unfolding, the rectangle has width "+N(dims[i]+dims[j])+" and height "+N(dims[k])+".",
             "By Pythagoras, the square of its diagonal is "+M("("+dims[i]+"+"+dims[j]+")^2+"+dims[k]+"^2="+num(val[row]))+"."])),
-          P("Which plan or plans are shortest?",2,ans.choice(rng,equalOpts.find(c=>c.value===mask),rng.shuffle(plausible),4),[
+          P("Which plan or plans give the shortest cable?",2,ans.choice(rng,equalOpts.find(c=>c.value===mask),rng.shuffle(plausible),4),[
             "All lengths are positive, so compare their squares directly. The smallest square is "+N(best)+".",
             label(mask)]),
-          P("A student calculates "+M("\\sqrt{"+num(base)+"}")+" centimetres instead. What has the student measured?",2,
-            ans.choice(rng,O("inside","The straight distance through the cuboid.","The straight line between opposite vertices passes through the cuboid’s interior."),
-             [O("face","A diagonal of a single face.","A face diagonal uses only two edge dimensions."),O("tie","One of the shortest permitted surface routes.","Unfolding introduces a positive cross term that the straight-line calculation leaves out.")],3),[
+          P("A student calculates the length as "+M("\\sqrt{"+num(base)+"}")+" centimetres. Which length has the student found?",2,
+            ans.choice(rng,O("inside","The straight-line distance from P to Q through the cuboid.","The straight line between opposite vertices passes through the inside of the cuboid."),
+             [O("face","A diagonal of a single face.","A face diagonal uses only two edge dimensions."),O("tie","The shortest distance from P to Q on the surface.","The squared surface length has an extra positive product term that is missing here.")],3),[
                "This uses "+M("x^2+y^2+z^2")+" for the space diagonal. The cable must stay on the surface."]),
-          P("If all three edge lengths differ, which widths should be joined to make the shortest of these routes?",2,
+          P("The three edge lengths of another cuboid are all different. Which two lengths should be joined to give the shortest cable?",2,
             ans.choice(rng,rules[0],rules.slice(1),3),[
               "Adding two widths before squaring gives an extra product term: "+M("(x+y)^2+z^2=x^2+y^2+z^2+2xy")+".",
-              "The other plans have the same sum of squares plus twice the corresponding product. Positive dimensions give the smallest product when the two smallest are paired. Equal upper dimensions can produce a tie; a cube gives three."]),
+              "The other plans have the same sum of squares plus twice the corresponding product. The product is smallest when the two smallest lengths are joined."]),
         ],
       };
     },
@@ -822,7 +821,7 @@ QB_PRACTICE_PARTS.push([138, function () { // practice-wave2-w10.js
     type:"t5-definite-integral-area",unknown:"find-where-signed-area-returns-to-zero",
     representation:"equation",format:"value",levels:[3],syllabus:["5.11"],
     skills:["SL5.11.unknown-limit-or-parameter","SL5.11.evaluate-definite","SL5.11.area-with-negative-regions"],
-    title:"Find where signed area returns to zero",
+    title:"Find where a definite integral is equal to zero",
     build({rng}){
       const a=rng.pick([-7,-5,-3,-1,1,2,4,6]), d=rng.int(2,7);
       const k=rng.pick([-3,-2,-1,1,2,3]), c=a+d;
@@ -831,17 +830,17 @@ QB_PRACTICE_PARTS.push([138, function () { // practice-wave2-w10.js
       const U=diff("x",a), A=shape+"\\left(\\dfrac{("+U+")^{3}}{3}-\\dfrac{"+d+"("+U+")^{2}}{2}\\right)";
       return {
         params:{a,d,k,c},
-        stem:"The curve is "+M("y=f(x)="+fx)+". Its two roots are "+M("x="+num(a))+" and "+M("x="+num(c))+". A point "+M("x=b")+" lies to the right of both roots. The signed integral of the curve from "+M("x="+num(a))+" to "+M("x=b")+" is zero.",
+        stem:"Consider the function "+M("f(x)="+fx)+". It is given that "+M("\\int_{"+num(a)+"}^{b}f(x)\\,\\mathrm{d}x=0")+", where "+M("b>"+num(c))+".",
         parts:[
-          P("Evaluate "+M("\\int_{"+num(a)+"}^{"+num(c)+"}f(x)\\,\\mathrm{d}x")+".",2,ans.frac(signed,6),[
+          P("Find the exact value of "+M("\\int_{"+num(a)+"}^{"+num(c)+"}f(x)\\,\\mathrm{d}x")+".",2,ans.frac(signed,6),[
             "Write "+M("f(x)="+shape+"\\left(("+U+")^{2}-"+d+"("+U+")\\right)")+".",
-            "An antiderivative is "+M(A)+". Its value at the first root is zero; at the second it is "+F(signed,6)+"."]),
+            "An antiderivative is "+M(A)+". Its value at the lower limit is zero and its value at the upper limit is "+F(signed,6)+"."]),
           P("Find the exact value of "+M("b")+".",3,ans.frac(bN,2),[
-            "The same antiderivative gives the signed integral from the first root. At "+M("x=b")+", it factors as "+M(shape+"("+diff("b",a)+")^{2}\\left(\\dfrac{"+diff("b",a)+"}{3}-\\dfrac{"+d+"}{2}\\right)")+".",
-            "The squared factor cannot vanish because "+M("b>"+num(c))+". Set the bracket equal to zero to get "+M(diff("b",a)+"="+frac(3*d,2))+", so "+M("b="+frac(bN,2))+"."]),
-          P("Find the total geometric area between the curve and the "+M("x")+"-axis from "+M("x="+num(a))+" to "+M("x=b")+".",2,ans.frac(Math.abs(signed),3),[
-            "The curve changes sign at the second root. The signed integral over the full interval is zero, so the two signed parts have opposite signs and equal magnitudes.",
-            "Both regions count positively. Take twice the magnitude of the first integral to get "+F(Math.abs(signed),3)+"."]),
+            "Use the same antiderivative with upper limit "+M("b")+". The integral is "+M(shape+"("+diff("b",a)+")^{2}\\left(\\dfrac{"+diff("b",a)+"}{3}-\\dfrac{"+d+"}{2}\\right)")+".",
+            "The squared factor is not zero because "+M("b>"+num(c))+". Set the bracket equal to zero to get "+M(diff("b",a)+"="+frac(3*d,2))+", so "+M("b="+frac(bN,2))+"."]),
+          P("Find the exact total area enclosed between the graph of "+M("y=f(x)")+" and the "+M("x")+"-axis from "+M("x="+num(a))+" to "+M("x=b")+".",2,ans.frac(Math.abs(signed),3),[
+            "The function changes sign at "+M("x="+num(c))+". The integral over the whole interval is zero, so the integrals over the two parts have opposite signs and equal size.",
+            "Both areas are positive, so the total area is twice the size of the first integral, which is "+F(Math.abs(signed),3)+"."]),
         ],
       };
     },

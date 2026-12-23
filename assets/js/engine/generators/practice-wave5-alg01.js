@@ -15,30 +15,30 @@
       const mode=rng.pick(["lower-endpoint","upper-endpoint","counterexample"]);
       const given=H-(k+1)**2;
       const rel=(sign,coeff)=>T`$w^2${sign}${2*m}w+B-${coeff}=0$`;
-      const why=T`If $z$ is on the circle, then $\overline z=\dfrac{${R*R}}{z}$, so $w=z+\overline z$ lies between $${-2*R}$ and $${2*R}$. Conversely, for $w$ in that closed interval, the roots of $z^2-wz+${R*R}=0$ are a conjugate pair or a repeated real endpoint. Their product is $${R*R}$, giving modulus $${R}$.`;
+      const why=T`If $z$ is on the circle, then $\overline z=\dfrac{${R*R}}{z}$, so $w=z+\overline z$ lies between $${-2*R}$ and $${2*R}$. Conversely, for any $w$ in this closed interval, the roots of $z^2-wz+${R*R}=0$ are a conjugate pair or a repeated real root. Their product is $${R*R}$, giving modulus $${R}$.`;
       let final;
       if(mode==="lower-endpoint"){
-        final=P(T`At $B=L$, find the repeated real root.`,2,ans.int(R),
+        final=P("When $B=L$, find the repeated real root.",2,ans.int(R),
           T`At the lower endpoint, the larger $w$ is $${2*R}$. Its quadratic is $(z-${R})^2=0$, so the repeated real root is $${R}$.`);
       }else if(mode==="upper-endpoint"){
-        final=P("At $B=H$, which description of the roots is correct?",2,pick(rng,"pair",[
-          O("pair","There are two distinct nonreal conjugate roots, each repeated."), O("four","There are four distinct nonreal roots."),
-          O("real","There is one repeated real root and a distinct nonreal conjugate pair."), O("same","There is one real root of multiplicity four.")
+        final=P("When $B=H$, which statement about the roots is correct?",2,pick(rng,"pair",[
+          O("pair","There are two distinct non-real conjugate roots, each repeated."), O("four","There are four distinct non-real roots."),
+          O("real","There is one repeated real root and a non-real conjugate pair."), O("same","There is one real root of multiplicity four.")
         ]),T`The two $w$ values coincide at $${m}$. The one quadratic $z^2-${m===1?"":m}z+${R*R}=0$ is repeated and has negative discriminant.`);
       }else{
-        final=P(T`A student says the product of the roots guarantees that they all lie on the circle. For $B=${given}$, how many roots are on the circle, counting multiplicity?`,2,ans.int(2),
+        final=P(T`A student claims that all the roots must lie on the circle because their product is $${R**4}$. For $B=${given}$, find the number of roots that lie on the circle, counted with multiplicity.`,2,ans.int(2),
           T`The larger $w$ is $${2*R+1}$, outside the interval, but the other is $${2*m-2*R-1}$, strictly inside. Thus only one conjugate pair lies on the circle. The root product is still $${R**4}$.`);
       }
-      return {params:{R,m,H,L,mode,given},stem:T`The polynomial $P_B(z)=z^4-${2*m}z^3+Bz^2-${2*m*R*R}z+${R**4}$ has real parameter $B$. We want to know when all its roots lie on the circle $|z|=${R}$. Since zero is not a root, take $w=z+\dfrac{${R*R}}{z}$.`,
+      return {params:{R,m,H,L,mode,given},stem:T`The polynomial $P_B(z)=z^4-${2*m}z^3+Bz^2-${2*m*R*R}z+${R**4}$ is defined for each real constant $B$. This question is about the values of $B$ for which all the roots of $P_B(z)=0$ lie on the circle $|z|=${R}$. Since zero is not a root, let $w=z+\dfrac{${R*R}}{z}$.`,
         parts:[
-          P("Which equation in $w$ is equivalent to the original equation after this substitution?",2,pick(rng,"right",[
+          P("Which equation in $w$ is equivalent to $P_B(z)=0$?",2,pick(rng,"right",[
             O("right",rel("-",2*R*R)),O("plus",rel("+",2*R*R)),O("one",rel("-",R*R)),O("square",rel("-",R**4))
           ]),T`Divide the quartic equation by $z^2$. Expanding $w^2$ gives the first and last terms of that equation plus $${2*R*R}$. Collect terms to get ${rel("-",2*R*R)}.`),
-          P("What is the largest real value of $w$ that can come from a root on the circle?",2,ans.int(2*R),why),
-          P("Find the lower endpoint $L$ of the values of $B$ for which all four roots lie on the circle, counting multiplicity.",3,ans.int(L),
+          P(T`Find the greatest value of $w$ when $|z|=${R}$.`,2,ans.int(2*R),why),
+          P("All four roots, counted with multiplicity, lie on the circle when $L\\le B\\le H$. Find the value of $L$.",3,ans.int(L),
             T`The two values of $w$ are $${m}\pm\sqrt{${H}-B}$. Both must lie in the closed interval. Since $${m}>0$, the upper bound is the tighter one: $\sqrt{${H}-B}\leq${k}$. Thus the lower endpoint is ${F(L)}.`),
-          P("Find the upper endpoint $H$ of that same interval.",2,ans.int(H),T`The two values of $w$ must be real. The expression under the square root is nonnegative exactly when $B\leq${H}$. Equality is permitted.`),
-          P("For how many integer values of $B$ do four distinct nonreal roots lie on the circle?",2,ans.int(H-L-1),
+          P("Find the value of $H$.",2,ans.int(H),T`The two values of $w$ must be real. The expression under the square root is nonnegative exactly when $B\leq${H}$. The equality is included.`),
+          P("Find the number of integer values of $B$ for which there are four distinct non-real roots, all on the circle.",2,ans.int(H-L-1),
             "Exclude both endpoints: at one endpoint a quadratic has a repeated real root, and at the other the two quadratics coincide. The valid integers are strictly between the endpoints."),
           final
         ]};

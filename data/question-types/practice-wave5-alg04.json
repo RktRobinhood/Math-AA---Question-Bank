@@ -7,7 +7,7 @@
     "topic": 1,
     "source": "extension",
     "kind": "skill",
-    "name": "What early repayment fee is still worth paying?",
+    "name": "Repaying a loan early and the greatest fee worth paying",
     "syllabus": ["1.7"],
     "skills": ["AI-SL1.7.find-payment", "AI-SL1.7.outstanding-balance", "AI-SL1.7.compare-interpret"],
     "unknowns": [{

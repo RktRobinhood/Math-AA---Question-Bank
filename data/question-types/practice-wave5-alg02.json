@@ -7,7 +7,7 @@
     "topic": 1,
     "source": "extension",
     "kind": "skill",
-    "name": "Separate a clock error from a scale error",
+    "name": "Exponential functions with a time shift and a scale factor",
     "syllabus": ["1.7", "2.9"],
     "skills": ["SL1.7.common-base", "SL1.7.solve-with-logs", "SL2.9.find-parameters"],
     "unknowns": [{

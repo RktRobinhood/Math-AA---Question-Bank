@@ -5,7 +5,7 @@
     {
       "id": "w6-statistics-recover-prediction-from-mean-point",
       "topic": 4,
-      "name": "Recover a missing coefficient before predicting with the regression of x on y",
+      "name": "Regression of x on y with an unknown intercept",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -36,7 +36,7 @@
     {
       "id": "w6-statistics-independence-through-complement",
       "topic": 4,
-      "name": "Use split conditional probabilities to test independence and recover a joint probability",
+      "name": "Test for independence from two conditional probabilities",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -66,7 +66,7 @@
     {
       "id": "w6-statistics-match-standard-score-across-scales",
       "topic": 4,
-      "name": "Compare positions from two Normal models despite reversed raw scores",
+      "name": "Comparing scores from two normal distributions with z-scores",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -94,7 +94,7 @@
     {
       "id": "w6-statistics-cap-and-coalesce-distribution",
       "topic": 4,
-      "name": "Rebuild a capped distribution before calculating its mean",
+      "name": "Expected value when a variable has a maximum, daily supply",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -124,7 +124,7 @@
     {
       "id": "w6-statistics-binomial-complement-counter",
       "topic": 4,
-      "name": "Translate failure-count bounds for a calculator tracking successes",
+      "name": "Binomial probability of failures from the number of successes",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

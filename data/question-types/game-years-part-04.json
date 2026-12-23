@@ -4,7 +4,7 @@
     {
       "id": "t4-games-2016-creature-survey",
       "home": "aa-sl",
-      "name": "Creature survey: which place? (Pokémon GO inspired)",
+      "name": "Conditional probability with two places (Pokémon GO inspired)",
       "topic": 4,
       "source": "extension",
       "kind": "skill",
@@ -42,7 +42,7 @@
     {
       "id": "t1-games-2018-bracket",
       "home": "aa-hl",
-      "name": "Knockout bracket: qualifier placement (Super Smash Bros. Ultimate inspired)",
+      "name": "Permutations and probability, knockout bracket (Super Smash Bros. Ultimate inspired)",
       "topic": 1,
       "source": "extension",
       "kind": "skill",
@@ -84,7 +84,7 @@
       "id": "t4-games-2019-bird-card-centres",
       "home": "ai-sl",
       "topic": 4,
-      "name": "Bird cards: compare habitat scores (Wingspan inspired)",
+      "name": "Comparing means and medians (Wingspan inspired)",
       "kind": "skill",
       "source": "extension",
       "syllabus": [
@@ -117,7 +117,7 @@
       "id": "t1-games-2022-upgrade-budget",
       "home": "aa-sl",
       "topic": 1,
-      "name": "Upgrade budget: geometric costs and whole-number boundaries (Elden Ring inspired)",
+      "name": "Geometric series with a budget, upgrade costs (Elden Ring inspired)",
       "kind": "skill",
       "source": "extension",
       "syllabus": [

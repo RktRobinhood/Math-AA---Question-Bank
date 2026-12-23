@@ -10,7 +10,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Same mean, different chance of qualifying",
+      "name": "Distributions with the same mean and different probabilities",
       "syllabus": [
         "4.7"
       ],

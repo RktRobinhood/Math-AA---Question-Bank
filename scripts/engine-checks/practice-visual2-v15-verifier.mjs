@@ -19,7 +19,7 @@ export default {
   const s=basic(q,T,5),p=q.graph.points;
   if(s.mode==="choose-report"){
    const winning=["ABCDE"[s.a],"ABCDE"[s.b]].join(" to ");
-   T.require(q.parts.slice(1).every(p=>!p.prompt.includes(winning)&&p.prompt.includes("report you identified in part (a)")),"student follow-ups do not give away the winning report");
+   T.require(q.parts.slice(1).every(p=>!p.prompt.includes(winning)&&p.prompt.includes("section you chose in part (a)")),"student follow-ups do not give away the winning section");
    T.require(q.parts[0].answer.options.includes(winning)&&q.parts[0].working.some(x=>x.includes(winning)),"winner only named in neutral choices and explanation");
    const after=j=>p.map((k,i)=>({...k,y:k.y+(j===i?s.delta:0)})), B=after(1),D=after(3);
    const report=(a,b)=>[B,D].map(x=>estimate(x,a,b));

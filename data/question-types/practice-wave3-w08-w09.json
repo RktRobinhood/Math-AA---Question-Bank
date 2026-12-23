@@ -11,7 +11,7 @@
       "topic": 1,
       "source": "extension",
       "kind": "skill",
-      "name": "Count legal settings under a fixed logarithmic product",
+      "name": "Logarithmic equation in two variables with a restricted range",
       "syllabus": [
         "1.7",
         "2.7"
@@ -48,7 +48,7 @@
       "topic": 4,
       "source": "extension",
       "kind": "skill",
-      "name": "Audit Pearson and Spearman after possible corrections",
+      "name": "Pearson's and Spearman's coefficients after removing a data point",
       "syllabus": [
         "4.10",
         "4.4"

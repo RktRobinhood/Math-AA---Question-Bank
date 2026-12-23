@@ -59,39 +59,39 @@ QB_PRACTICE_PARTS.push([19, function () { // ai-hl-binomial-two-limits.js
       const aEdge=up?min:n-min, bEdge=up?max:n-max;
       const lo=up?aEdge:bEdge, hi=up?bEdge:aEdge;
       const reject=up?ge:le, keep=up?le:ge, near=up?-1:1;
-      const inf=lo>hi?"There is no overlap. Moving the cutoff to fix one error makes the other too likely."
-        :lo===hi?"Only $c="+lo+"$ meets both limits."
-        :"Every integer from $"+lo+"$ to $"+hi+"$, inclusive, meets both limits.";
-      const labels={none:"No integer cutoff meets both limits.",one:"Exactly one integer cutoff meets both limits.",
-        several:"More than one integer cutoff meets both limits."};
+      const inf=lo>hi?"There is no overlap. Changing $c$ to make one error less likely makes the other too likely."
+        :lo===hi?"Only $c="+lo+"$ meets both requirements."
+        :"Every integer from $"+lo+"$ to $"+hi+"$, inclusive, meets both requirements.";
+      const labels={none:"No value of $c$ meets both requirements.",one:"Exactly one value of $c$ meets both requirements.",
+        several:"More than one value of $c$ meets both requirements."};
       const judgement=ans.choice(rng,O(shape,labels[shape]),
         Object.keys(labels).filter(key=>key!==shape).map(key=>O(key,labels[key],
-          "Compare the ranges of cutoffs that each limit permits; a workable cutoff has to be in both.")));
+          "Compare the values of c found in parts (a) and (b). A suitable value must meet both requirements.")));
       return {
         params:{n,p,alternative,a,b,up},
         stem:"A factory checks whether a new machine "+(up?"increases":"reduces")+" the proportion of parts with a defect. "+
-          "Let $p$ be the true proportion produced by the new machine. The team tests $"+H0+":p="+num(p)+"$ against $"+H1+":p"+(up?">":"<")+num(p)+"$. "+
-          "It inspects $"+n+"$ randomly selected parts. Assume the outcomes are independent and each part has the same defect probability. "+
-          "Let $X$ count the defective parts. The team will reject $"+H0+"$ when $X "+reject+" c$, where $c$ is an integer from $0$ to $"+n+"$. "+
+          "Let $p$ be the proportion of all parts made by the new machine that have a defect. The factory tests $"+H0+":p="+num(p)+"$ against $"+H1+":p"+(up?">":"<")+num(p)+"$. "+
+          "A random sample of $"+n+"$ parts is inspected. Assume that parts are defective independently of each other, each with probability $p$. "+
+          "Let $X$ be the number of defective parts in the sample. The factory will reject $"+H0+"$ when $X "+reject+" c$, where $c$ is an integer from $0$ to $"+n+"$. "+
           "The test must meet both requirements in the table.",
         table:{head:["Error","Requirement"],rows:[
           ["Type I","Probability less than $"+pct(a)+"$."],
           ["Type II","Probability less than $"+pct(b)+"$ when $p="+num(alternative)+"$."]
         ]},
         parts:[
-          P("Considering only the Type I error limit, find the "+(up?"smallest":"largest")+" permitted value of $c$.",2,
+          P("Find the "+(up?"smallest":"largest")+" value of $c$ that meets the requirement for the Type I error.",2,
             ans.int(aEdge,{misconceptions:[{value:aEdge+near,text:"This extra outcome makes the probability of a false alarm too large."}]}),
             "Under $"+H0+"$, use $X\\sim\\mathrm{B}("+n+",\\,"+num(p)+")$. A Type I error is rejecting in this model.",
             prob(reject,aEdge,p,alphaAt)+" This is below $"+pct(a)+"$.",
-            prob(reject,aEdge+near,p,alphaNext)+" This is above $"+pct(a)+"$, so the Type I limit requires $c "+reject+" "+aEdge+"$."),
-          P("Considering only the Type II error limit, find the "+(up?"largest":"smallest")+" permitted value of $c$.",2,
-            ans.int(bEdge,{misconceptions:[{value:bEdge-near,text:"This cutoff misses a real change too often. Include the boundary in the rejection region, not in its complement."}]}),
+            prob(reject,aEdge+near,p,alphaNext)+" This is above $"+pct(a)+"$, so the Type I requirement gives $c "+reject+" "+aEdge+"$."),
+          P("Find the "+(up?"largest":"smallest")+" value of $c$ that meets the requirement for the Type II error.",2,
+            ans.int(bEdge,{misconceptions:[{value:bEdge-near,text:"This value of c misses a real change too often. Include the boundary in the rejection region, not in its complement."}]}),
             "Use $X\\sim\\mathrm{B}("+n+",\\,"+num(alternative)+")$. A Type II error is not rejecting in this model: $X "+keep+" c"+(up?"-1":"+1")+"$.",
             prob(keep,bEdge+near,alternative,betaAt)+" This is below $"+pct(b)+"$.",
-            prob(keep,bEdge,alternative,betaNext)+" This is above $"+pct(b)+"$, so the Type II limit requires $c "+keep+" "+bEdge+"$."),
-          P("Can the machine's test use an integer cutoff that meets both limits?",1,judgement,
+            prob(keep,bEdge,alternative,betaNext)+" This is above $"+pct(b)+"$, so the Type II requirement gives $c "+keep+" "+bEdge+"$."),
+          P("Which statement about the values of $c$ is correct?",1,judgement,
             "The two ranges require $c "+ge+" "+lo+"$ and $c "+le+" "+hi+"$ at the same time.",inf),
-          P("Suppose the team uses the cutoff from part (b). Find the probability that it concludes the defect rate has changed when in fact it has not.",2,
+          P("The factory uses the value of $c$ from part (b). Find the probability that it concludes that the proportion of defective parts has "+(up?"increased":"decreased")+" when it has not changed.",2,
             ans.sf(alphaAtBetaEdge),
             "There has been no change, so use the model under $"+H0+"$. The incorrect conclusion is a rejection of $"+H0+"$.",
             prob(reject,bEdge,p,alphaAtBetaEdge)+" To three significant figures this is $"+sf(alphaAtBetaEdge)+"$.")
@@ -128,21 +128,21 @@ QB_PRACTICE_PARTS.push([20, function () { // ai-hl-markov-first-visit.js
       const [end]=simulate(M,n),[ever,earlier]=simulate(H,n),first=ever-earlier;
       return {
         params:{cols,n},
-        stem:"A library book moves between branches A, B and C. At the end of each day its branch is recorded. The next branch depends only on the current branch. "+
-          "The transition matrix is $M="+matrix(M)+"$. The columns give the current branch and the rows the next branch, both in the order A, B, C. The book starts at A before day one.",
+        stem:"A library book moves between branches A, B and C. Its branch is recorded at the end of each day. The branch at the end of the next day depends only on the current branch. "+
+          "The transition matrix is $M="+matrix(M)+"$. The columns give the current branch and the rows give the next branch, both in the order A, B, C. The book is at A at the start of day $1$.",
         parts:[
           P("Find the probability that the book is at C at the end of day $"+n+"$.",2,ans.sf(end),
             "Use the third entry of $M^{"+n+"}"+e+"$, giving $"+sf(end)+"$. This says where the book ends, not where it has been."),
-          P("A second model records whether the book has ever reached C by the end of a day. Which change correctly makes C mean ‘has reached C’?",1,
-            ans.choice(rng,O("lock-C","Replace the C column so that once the record reaches C, it stays there."),
-              [O("unchanged","Keep all columns unchanged.","The original chain can leave C after a visit, losing that visit history."),
-               O("zero-row","Set the C row to zero.","That would stop the record from reaching C at all."),
-               O("lock-A","Replace the A column so the record stays at A.","The record must follow real transfers before a first visit to C.")]),
-            "Transitions before the first visit do not change. After that visit the record stays in C, even if the book moves again."),
-          P("Find the probability that the book has reached C at least once by the end of day $"+n+"$.",2,ans.sf(ever,3,{
+          P("In a second model, state C means that the book has been at C at the end of at least one day. How should $M$ be changed for this model?",1,
+            ans.choice(rng,O("lock-C","Change the C column so that the book stays in state C once it gets there."),
+              [O("unchanged","Keep all columns unchanged.","In the original model the book can leave C, so the earlier visit is forgotten."),
+               O("zero-row","Change every entry in the C row to zero.","Then state C could never be reached."),
+               O("lock-A","Change the A column so that the book stays in state A.","Before the first visit to C, the book must move as in the original model.")]),
+            "Transitions before the first visit do not change. After that visit the second model stays in state C, even if the book moves again."),
+          P("Find the probability that the book has been at C at the end of at least one of the first $"+n+"$ days.",2,ans.sf(ever,3,{
             misconceptions:[{value:end,text:"This tracks the branch at the end of the last day, not the earlier visits."}]}),
             "The modified matrix is $H="+matrix(H)+"$. Take the third entry of $H^{"+n+"}"+e+"$: $"+sf(ever)+"$."),
-          P("Find the probability that the book reaches C for the first time on day $"+n+"$.",2,ans.sf(first,3,{
+          P("Find the probability that the book is at C for the first time at the end of day $"+n+"$.",2,ans.sf(first,3,{
             misconceptions:[{value:ever,text:"Subtract the probability that the book had already visited C by the end of the previous day."}]}),
             "A first visit on that day is included in ‘by day $"+n+"$’ but not in ‘by day $"+(n-1)+"$’.",
             "Subtract the third entry of $H^{"+(n-1)+"}"+e+"$ from the third entry of $H^{"+n+"}"+e+"$. Keeping unrounded values gives $"+sf(first)+"$.")
@@ -219,10 +219,10 @@ QB_PRACTICE_PARTS.push([22, function () { // ai-hl-paired-saving.js
       const no="The interval contains zero, so it does not give clear evidence of a positive population mean saving.";
       return {params:{before,after},
         stem:"A random sample of employees completes the same checklist with an old tool and a new tool. The table gives each employee's completion times in seconds. "+
-          "Let the saving be old time minus new time. Assume the population of individual savings is normally distributed, with unknown standard deviation.",
+          "Let the saving be old time minus new time. Assume that the savings are normally distributed, with unknown standard deviation.",
         table:{head:["Employee","Old tool (s)","New tool (s)"],rows:before.map((b,i)=>[m(String(i+1)),m(String(b)),m(String(after[i]))])},
         parts:[
-          P("What should be entered as the sample for a confidence interval for the mean saving?",1,
+          P("Which data should be used as the sample to find a confidence interval for the mean saving?",1,
             ans.choice(rng,O("same-person","One difference per employee: old time minus new time."),
               [O("pool","All the old and new times in one list.","Pooling the times mixes the two conditions and estimates a different mean."),
                O("new-only","Only the new times.","The aim is the saving relative to the old tool, not the new completion time alone."),
@@ -233,9 +233,9 @@ QB_PRACTICE_PARTS.push([22, function () { // ai-hl-paired-saving.js
           P("Find the lower bound of a $95\\%$ confidence interval for the population mean saving.",2,ans.sf(lo),
             "Use a one-sample $t$-interval on the list of differences, with $"+(n-1)+"$ degrees of freedom.",
             "The sample standard deviation is $"+sf(s,5)+"$. Using full precision gives a lower bound of $"+sf(lo)+"$."),
-          P("Find the upper bound of that interval.",1,ans.sf(hi),
+          P("Find the upper bound of this interval.",1,ans.sf(hi),
             "Add the margin of error to the sample mean instead of subtracting it. The upper bound is $"+sf(hi)+"$."),
-          P("What does the interval tell you about the population mean saving?",2,
+          P("What does the interval show about the population mean saving?",2,
             ans.choice(rng,O(high?"positive":"unclear",high?yes:no),
               [O(high?"unclear":"positive",high?no:yes,"Check whether zero lies between the two bounds."),
                O("all","Every employee saves time with the new tool.","This interval is for the mean, not for individual employees."),
@@ -285,7 +285,7 @@ QB_PRACTICE_PARTS.push([23, function () { // ai-hl-route-upgrade.js
      alt:"Six-station weighted network. "+edges.map(e=>edgeName(e)+": "+e[2]+" minutes").join("; "),
      shapes:[...edges.map(([a,b,w])=>({type:"line",from:pos[a],to:pos[b],label:String(w)})),...pos.map((at,i)=>({type:"point",at,label:names[i]}))]
     },
-    stem:"A crew checks every road of the network at least once, starting and finishing at station A. The diagram shows travel times in minutes. A proposal adds a compulsory two-way road from A to C taking $"+length+"$ minutes. All other roads and times stay the same.",
+    stem:"A crew must check every road in a network at least once, starting and finishing at station A. The diagram shows the travel times in minutes. A new two-way road from A to C, with a travel time of $"+length+"$ minutes, is planned. The crew must also check this road when it opens. All other roads and times stay the same.",
     parts:[
      P("Before the new road opens, find the least possible time, in minutes, for the crew to complete the route.",3,ans.int(oldTotal),
       "The sum of all the original edge weights is $"+sum(edges)+"$.",
@@ -294,7 +294,7 @@ QB_PRACTICE_PARTS.push([23, function () { // ai-hl-route-upgrade.js
      P("Which stations have odd degree after the new road opens?",1,ans.choice(rng,{text:newOdd,value:"CD"},[
       {text:oldOdd,value:"AD",why:"The new road changes parity at A and C."},{text:"A and C",value:"AC",why:"A becomes even; D stays odd."},{text:"B and D",value:"BD",why:"B is unchanged and remains even."}]),
       "Adding the road changes parity at its endpoints, A and C, but not at D. A becomes even, C becomes odd, and D stays odd."),
-     P("After the road opens, find the new least possible time, in minutes, for the complete route.",3,ans.int(newTotal),
+     P("After the new road opens, find the least possible time, in minutes, for the crew to complete the route.",3,ans.int(newTotal),
       "The crew must cover the new road at least once. The sum of the updated edge weights is $"+sum(edges)+"+"+length+"="+sum(afterEdges)+"$.",
       "Now repeat a shortest path between C and D: "+after.path+", taking $"+after.len+"$ minutes.",
       "The new minimum is $"+sum(afterEdges)+"+"+after.len+"="+newTotal+"$. It is "+(shorter?"lower":"higher")+" than the original minimum of $"+oldTotal+"$.")
@@ -657,13 +657,13 @@ QB_PRACTICE_PARTS.push([24, function () { // ai-hl-topic123.js
           P(`Find the exact entry in row $${i + 1}$ and column $2$ of $${x}$.`, 1, ans.frac(Xn[i][1], D), [
             `Keeping the same order gives $${x}=${ratioMat(Xn)}$. The requested entry is $${frac(Xn[i][1], D)}$.`,
           ]),
-          P(`Verify your result there: find the entry in ${pos} of $${x}${a}$.`, 1, ans.int(C[i][j]), [
+          P(`To check your answers, use your row of $${x}$ to find the entry in ${pos} of $${x}${a}$.`, 1, ans.int(C[i][j]), [
             `Multiply the row of your result by the column of $${a}$: ${rowTimesCol(Xn)}.`,
             `This gives $${C[i][j]}$, which matches the corresponding entry of $${b}$.`,
           ]),
-          P(`A student instead uses $${y}=${left}$. Find the exact entry in ${pos} of $${y}${a}$.`, 2, ans.frac(YnA[i][j], D), [
-            `The reverse order gives $${y}=${ratioMat(Yn)}$. Multiply back in the order of the original equation: ${rowTimesCol(Yn)}.`,
-            `This gives $${frac(YnA[i][j], D)}$, not $${C[i][j]}$. This single mismatch rules out $${y}$ as a solution.`,
+          P(`A student calculates $${y}=${left}$ instead of $${x}$. Find the exact entry in ${pos} of $${y}${a}$.`, 2, ans.frac(YnA[i][j], D), [
+            `The reverse order gives $${y}=${ratioMat(Yn)}$. Then multiply by $${a}$ on the right: ${rowTimesCol(Yn)}.`,
+            `This gives $${frac(YnA[i][j], D)}$, not $${C[i][j]}$. Therefore $${y}$ is not a solution of the original equation.`,
           ]),
         ],
       };
@@ -681,35 +681,35 @@ QB_PRACTICE_PARTS.push([24, function () { // ai-hl-topic123.js
       const standard=[next,current], reversed=[current,next], mistaken=[bad,previous];
       const shown=(u,v)=>`$${col(...u)}$ and $${col(...v)}$, respectively`;
       const pairOptions=[
-        {text:shown(standard,standard),value:[standard,standard],why:"The state orders differ, so the two outputs cannot use the same order."},
-        {text:shown(reversed,reversed),value:[reversed,reversed],why:"The original register stores the new current value first."},
-        {text:shown(standard,mistaken),value:[standard,mistaken],why:"The reversed register requires a different update matrix."},
+        {text:shown(standard,standard),value:[standard,standard],why:"The two vectors have their entries in different orders."},
+        {text:shown(reversed,reversed),value:[reversed,reversed],why:"In the first vector, the new value of C is the first entry."},
+        {text:shown(standard,mistaken),value:[standard,mistaken],why:"The second vector must be multiplied by N, not by M."},
       ];
       const audit=(v,why)=>({text:`$${col(...v)}$`,value:v,why});
       return{
         params:{a,b,previous,current},
-        stem:`A device stores a current value $C$ and a previous value $P$. The rule gives the next value $${expr([[a,"C"],[b,"P"]])}$, and the old current value then becomes the previous value. The original register stores the column ${m(col("C","P"))}; a second register stores ${m(col("P","C"))}. The rule itself does not change.`,
+        stem:`In a sequence of numbers, $C$ is the current term and $P$ is the previous term. The next term is $${expr([[a,"C"],[b,"P"]])}$. In each step, the next term becomes the new value of $C$, and the old value of $C$ becomes the new value of $P$. The two values can be written as the vector ${m(col("C","P"))} or as the vector ${m(col("P","C"))}.`,
         parts:[
-          P("Write the update matrix $M$ which acts on the original register. Which matrix is it?",2,ans.pick({text:`$${mat(M)}$`,value:"M"},[{text:`$${mat([[a,1],[b,0]])}$`,value:"transposed",why:"The rows, not the columns, produce the new entries."},{text:`$${mat([[a,b],[0,1]])}$`,value:"keeps-previous",why:"The new previous value is the old current value."},{text:`$${mat([[1,0],[a,b]])}$`,value:"rows-swapped",why:"The new current value belongs in the first position."}]),[
-            `The top row $(${a},${b})$ gives the new current value. The bottom row $(1,0)$ copies the old current value into the new previous position.`,
+          P(`In each step, the vector ${m(col("C","P"))} is multiplied by a matrix $M$ to give the new vector. Which matrix is $M$?`,2,ans.pick({text:`$${mat(M)}$`,value:"M"},[{text:`$${mat([[a,1],[b,0]])}$`,value:"transposed",why:"The rows, not the columns, produce the new entries."},{text:`$${mat([[a,b],[0,1]])}$`,value:"keeps-previous",why:"The new value of P is the old value of C."},{text:`$${mat([[1,0],[a,b]])}$`,value:"rows-swapped",why:"The new value of C must be the first entry."}]),[
+            `The top row $(${a},${b})$ gives the new value of $C$. The bottom row $(1,0)$ makes the new value of $P$ equal to the old value of $C$.`,
             `Therefore $M=${mat(M)}$.`,
           ]),
-          P("Write the update matrix $N$ which acts on the reversed register. Which matrix is it?",2,ans.pick({text:`$${mat(N)}$`,value:"N"},[{text:`$${mat([[0,1],[a,b]])}$`,value:"rule-order",why:"The first entry of this register is the previous value."},{text:`$${mat([[b,a],[0,1]])}$`,value:"rows-swapped",why:"The new previous value belongs in the first position."},{text:`$${mat([[1,0],[b,a]])}$`,value:"keeps-previous",why:"The new previous value is the old current value."}]),[
-            `The first output of the reversed register is the old current value, so the top row is $(0,1)$.`,
-            `With $P$ entered first and $C$ second, the new current value is $${expr([[b,"P"],[a,"C"]])}$. The bottom row is $(${b},${a})$, giving $N=${mat(N)}$.`,
+          P(`In each step, the vector ${m(col("P","C"))} is multiplied by a matrix $N$ to give the new vector. Which matrix is $N$?`,2,ans.pick({text:`$${mat(N)}$`,value:"N"},[{text:`$${mat([[0,1],[a,b]])}$`,value:"rule-order",why:"The first entry of this vector is P."},{text:`$${mat([[b,a],[0,1]])}$`,value:"rows-swapped",why:"The new value of P must be the first entry."},{text:`$${mat([[1,0],[b,a]])}$`,value:"keeps-previous",why:"The new value of P is the old value of C."}]),[
+            `The first entry of the new vector is the old value of $C$, so the top row is $(0,1)$.`,
+            `The new value of $C$ is $${expr([[b,"P"],[a,"C"]])}$, with $P$ first. The bottom row is $(${b},${a})$, giving $N=${mat(N)}$.`,
           ]),
-          P(`Initially $C=${current}$ and $P=${previous}$. What are the updated original and reversed registers, in that order?`,1,ans.choice(rng,{text:shown(standard,reversed),value:[standard,reversed]},pairOptions,4),[
-            `Apply each matrix to its own input ordering: $M${X}=${col(...standard)}$, and $N${Y}=${col(...reversed)}$.`,
+          P(`Initially $C=${current}$ and $P=${previous}$. After one step, what are the vectors ${m(col("C","P"))} and ${m(col("P","C"))}, respectively?`,1,ans.choice(rng,{text:shown(standard,reversed),value:[standard,reversed]},pairOptions,4),[
+            `Multiply each vector by its own matrix: $M${X}=${col(...standard)}$, and $N${Y}=${col(...reversed)}$.`,
             "The results contain the same two numbers in opposite positions.",
           ]),
-          P("A report used the original matrix on the reversed input without changing the order. Which column would the faulty calculation print?",2,
+          P(`By mistake, a student multiplies the initial vector ${m(col("P","C"))} by $M$. Which vector does the student obtain?`,2,
             ans.choice(rng,audit(mistaken),[
-              audit(reversed,"This is the correct update for the reversed register, not the result of the error."),
-              audit(standard,"This is the correct result for the original input order."),
-              audit([previous,bad],"This swaps the entries after multiplying. The report printed the matrix output without reordering it."),
+              audit(reversed,"This is the correct new vector, not the result of the mistake."),
+              audit(standard,"This is the result of multiplying the other vector by M."),
+              audit([previous,bad],"The entries are in the wrong order. Multiply the first row of M by the vector to find the first entry."),
             ],4),[
-              `The faulty multiplication is $M${Y}=${col(...mistaken)}$.`,
-              `Its second entry copies the old previous value $${previous}$ instead of recording the correct new current value $${next}$ in the second position. The update matrix depends on how the state is ordered.`,
+              `The student's calculation is $M${Y}=${col(...mistaken)}$.`,
+              `The correct new vector is $${col(...reversed)}$. The matrix must match the order of the entries in the vector.`,
             ]),
         ],
       };
@@ -1505,23 +1505,23 @@ QB_PRACTICE_PARTS.push([24, function () { // ai-hl-topic123.js
       const cycleRight=y===d?[d,e,f]:y===f?[f,e,d]:[e,d,f];
       const cycle=[c,notX,x,...cycleRight,c].map(v=>VN[v]).join("-");
       const initial=[
-        {text:"Eulerian circuit, but no Hamiltonian cycle",value:"euler-only",why:"Check whether any stations have odd degree."},
-        {text:"Open Eulerian trail, but no Hamiltonian cycle",value:"trail-only",why:"An open Eulerian trail needs exactly two odd-degree vertices."},
-        {text:"Both an Eulerian circuit and a Hamiltonian cycle",value:"both",why:"A cycle visiting every vertex cannot pass through the shared station twice."},
-        {text:"Hamiltonian cycle, but no Eulerian trail or circuit",value:"ham-only",why:"Check the number of odd-degree stations and what happens if the shared station is removed."}
+        {text:"It has an Eulerian circuit but no Hamiltonian cycle.",value:"euler-only",why:"Check whether any stations have odd degree."},
+        {text:"It has an Eulerian trail but no Eulerian circuit and no Hamiltonian cycle.",value:"trail-only",why:"An Eulerian trail that is not a circuit needs exactly two vertices of odd degree."},
+        {text:"It has an Eulerian circuit and a Hamiltonian cycle.",value:"both",why:"Look at the station that joins the two parts of the network. A Hamiltonian cycle cannot pass through it twice."},
+        {text:"It has a Hamiltonian cycle but no Eulerian trail or circuit.",value:"ham-only",why:"Check the number of stations of odd degree, and what happens if the station that joins the two parts is removed."}
       ], key=circuit?"euler-only":"trail-only";
-      return { params:{chosen,edges,shape}, graph:netFig({pos},edges), stem:`The diagram shows six stations in a connected network. A planner proposes adding a single direct edge from ${vx(x)} to ${vx(y)}.`, parts:[
+      return { params:{chosen,edges,shape}, graph:netFig({pos},edges), stem:`The diagram shows a connected network of six stations. It is planned to add one edge that joins ${vx(x)} and ${vx(y)}.`, parts:[
         P("Which statement is true of the network before the new edge is added?",2,ans.choice(rng,initial.find(o=>o.value===key),initial.filter(o=>o.value!==key),4),[
-          circuit?"All degrees are even, so there is an Eulerian circuit.":`Only ${fmt.list(oldOdd.map(vx))} have odd degree, so there is an open Eulerian trail but no Eulerian circuit.`,
+          circuit?"All degrees are even, so there is an Eulerian circuit.":`Only ${fmt.list(oldOdd.map(vx))} have odd degree, so there is an Eulerian trail but no Eulerian circuit.`,
           `Removing ${vx(c)} leaves two disconnected groups, so a cycle through all stations would have to revisit that station before returning to its start.`]),
-        P("After the proposed edge is added, how many vertices have odd degree?",1,ans.int(newOdd.length),[
+        P("Find the number of vertices of odd degree after the new edge is added.",1,ans.int(newOdd.length),[
           `Only the endpoints change degree: ${vx(x)} goes from $${before[x]}$ to $${after[x]}$, and ${vx(y)} goes from $${before[y]}$ to $${after[y]}$.`,
           `The odd-degree stations are ${fmt.list(newOdd.map(vx))}, giving $${newOdd.length}$ in total.`]),
-        P("Does adding that edge give a Hamiltonian cycle?",2,ans.choice(rng,{text:good?"Yes: a cycle can use the new edge to visit both groups":"No: a station would still have to be skipped or repeated",value:good?"yes":"no"},[
-          {text:good?"No: the route must still repeat the common station":"Yes: any edge joining the two groups is enough",value:good?"no":"yes",why:good?"Try tracing a cycle using the new edge.":"The right-hand group is a path. Entering it in the middle prevents the route from visiting both ends."},
-          {text:"It depends on which station the cycle starts at",value:"start",why:"Changing where you start a cycle does not make one exist."}
+        P("Does the network have a Hamiltonian cycle after the new edge is added?",2,ans.choice(rng,{text:good?"Yes, a cycle can use the new edge to go between the two parts of the network.":"No, a station would still have to be left out or visited twice.",value:good?"yes":"no"},[
+          {text:good?"No, the station that joins the two parts must still be visited twice.":"Yes, any edge that joins the two parts of the network is enough.",value:good?"no":"yes",why:good?"Try tracing a cycle using the new edge.":"The new edge goes to the middle of a path. From there, the route cannot visit both ends of the path."},
+          {text:"It depends on the station at which the cycle starts.",value:"start",why:"Changing where you start a cycle does not make one exist."}
         ]),[good?`For example, the cycle ${cycle} visits every station once before returning to its start.`:`With ${vx(c)} removed, the right-hand path has ends ${vx(d)} and ${vx(f)}. Entering at ${vx(e)} leaves no way to visit both ends without repeating a station.`]),
-        P("Starting from the original network, how many different single edges could be added to create a Hamiltonian cycle?",2,ans.int(2*right.length),[
+        P("Consider the original network again. Find the number of different edges that could be added, one at a time, to give a network with a Hamiltonian cycle.",2,ans.int(2*right.length),[
           `An edge must connect the two different groups left when ${vx(c)} is removed. Either ${vx(a)} or ${vx(b)} works on the left.`,
           shape==="outer-chord"?`The right-hand triangle has a path from any of its three stations through the other two to an exit at ${vx(d)} or ${vx(f)}.`:`The right-hand group is a path, so only its ends ${vx(d)} and ${vx(f)} work.`,
           `There are $2 \\times ${right.length}=${2*right.length}$ possible edges.`])
@@ -3564,48 +3564,48 @@ QB_PRACTICE_PARTS.push([62, function () { // practice-games-2015-intercept.js
       const equations="The two component equations are "+M(fmt.poly([u,a],"t")+"="+fmt.poly([h,c],"s"))+" and "+M(fmt.poly([v,b],"t")+"="+fmt.poly([k,d],"s"))+".";
       const solved="Solving the two component equations gives "+M("t="+tc+",\\;s="+tb)+".";
       const parts=[];
-      let stem="A top-down car-football replay treats the car and ball as moving points with constant velocities. The table gives each object's starting coordinates (metres) and velocity $v$. Interception means they are at the same coordinates at the same clock time.";
+      let stem="In a video game, a car and a ball move on a flat pitch with constant velocities. They are modelled as points. The table gives the starting position of each object, in metres, and its velocity $v$.";
       if(level===2){
-        stem+=" Both start moving at clock time zero.";
+        stem+=" Both start moving at the same time.";
         parts.push(
-          P("Find the ball’s "+M("x")+"-coordinate at clock time "+M(T)+(T===1?" second.":" seconds."),2,ans.int(c+h*T),
+          P("Find the ball’s "+M("x")+"-coordinate, in metres, "+M(T)+(T===1?" second":" seconds")+" after it starts moving.",2,ans.int(c+h*T),
             "Use the start coordinate and the horizontal change: "+M(fmt.num(c)+"+"+fmt.br(h)+fmt.br(T)+"="+(c+h*T))+"."),
-          P("Find the ball’s "+M("y")+"-coordinate at that time.",1,ans.int(d+k*T),
+          P("Find the ball’s "+M("y")+"-coordinate, in metres, at this time.",1,ans.int(d+k*T),
             "Use the vertical component: "+M(fmt.num(d)+"+"+fmt.br(k)+fmt.br(T)+"="+(d+k*T))+"."));
       }
       if(level>=4){
-        if(level===4)stem+=" Both start moving at clock time zero. The replay shows clock times from zero to "+M(T)+" seconds inclusive.";
-        if(level===5)stem+=" The ball starts at clock time zero. Let "+M("\\delta")+" be the car’s start time in seconds: positive means after the ball starts, negative means before. In this replay the car can start at zero or wait at its starting point for up to "+M(limit)+" seconds. The replay ends at "+M(T)+" seconds.";
+        if(level===4)stem+=" Both start moving at the same time. The straight paths of the car and the ball cross at the point "+M("\\mathrm{P}")+". A replay shows the first "+M(T)+" seconds of the motion.";
+        if(level===5)stem+=" The straight paths of the car and the ball cross at the point "+M("\\mathrm{P}")+". The car starts moving "+M("\\delta")+" seconds after the ball, where a negative value of "+M("\\delta")+" means that the car starts before the ball. In the game, the car can start with the ball or wait for up to "+M(limit)+(limit===1?" second":" seconds")+". A replay shows the first "+M(T)+" seconds after the ball starts moving.";
         parts.push(
-          P("Ignoring the replay time limit, how many seconds after the car starts moving does it reach the crossing point of the two straight paths?",level===4?2:3,ans.int(tc),setup,equations,solved),
-          P("Ignoring the replay time limit, how many seconds after the ball starts moving does it reach that crossing point?",level===4?2:2,ans.int(tb),setup,equations,solved));
+          P("Ignoring the time limit of the replay, find the time, in seconds, that the car takes to reach "+M("\\mathrm{P}")+" after it starts moving.",level===4?2:3,ans.int(tc),setup,equations,solved),
+          P("Ignoring the time limit of the replay, find the time, in seconds, that the ball takes to reach "+M("\\mathrm{P}")+" after it starts moving.",level===4?2:2,ans.int(tb),setup,equations,solved));
       }
       if(level===4){
         const outcome=tc!==tb?1:tc>T?2:0;
         const options=[
           "The car reaches the ball during the replay.",
-          "They pass through the crossing point at different times.",
-          "They arrive together, but after the replay ends."
+          "The car and the ball pass through "+M("\\mathrm{P}")+" at different times.",
+          "The car and the ball reach "+M("\\mathrm{P}")+" together, but after the replay ends."
         ].map((text,value)=>({text,value}));
-        parts.push(P("Find the "+M("x")+"-coordinate of the paths’ crossing point.",1,ans.int(x),
+        parts.push(P("Find the "+M("x")+"-coordinate of "+M("\\mathrm{P}")+".",1,ans.int(x),
           "Substitute the car’s travel time into its horizontal position: "+M(fmt.num(a)+"+"+fmt.br(u)+fmt.br(tc)+"="+x)+"."));
-        parts.push(P("Which conclusion follows?",2,ans.choice(rng,options[outcome],options.filter((_,i)=>i!==outcome)),solved,
-          outcome===1?"The travel times differ, so sharing a point on the map is not an interception.":outcome===2?"The common arrival time is greater than "+M(T)+".":"The arrival times match and are within the replay."));
+        parts.push(P("Which statement is correct?",2,ans.choice(rng,options[outcome],options.filter((_,i)=>i!==outcome)),solved,
+          outcome===1?"The travel times differ, so the car and the ball do not meet.":outcome===2?"The common arrival time is greater than "+M(T)+".":"The arrival times match and are within the replay."));
       }
       if(level===5){
         const wait=tb-tc, verdict=wait<0?1:wait>limit?2:0;
         const options=[
           "The required wait is allowed and they meet during the replay.",
-          "The car would have to start before clock time zero.",
+          "The car would have to start before the ball.",
           "The required wait is longer than the allowed maximum."
         ].map((text,value)=>({text,value}));
         parts.push(
-          P("Find the car’s required start time "+M("\\delta")+" for them to reach the crossing point together, even if the replay rules would not allow it.",2,ans.int(wait),
-            "Match the clock times: "+M("\\delta+"+tc+"="+tb)+".",
+          P("Find the value of "+M("\\delta")+" for which the car and the ball reach "+M("\\mathrm{P}")+" at the same time, even if this value is not allowed in the game.",2,ans.int(wait),
+            "The times at which they reach "+M("\\mathrm{P}")+", measured from when the ball starts, must be equal: "+M("\\delta+"+tc+"="+tb)+".",
             "So "+M("\\delta="+tb+"-"+tc+"="+wait)+". A negative result means the car would have to start early."),
-          P("Which conclusion follows for this replay?",2,ans.choice(rng,options[verdict],options.filter((_,i)=>i!==verdict)),
+          P("Which statement is correct for this game?",2,ans.choice(rng,options[verdict],options.filter((_,i)=>i!==verdict)),
             "A wait is allowed only if "+M("0\\leq \\delta\\leq "+limit)+". Also check that the ball’s arrival time "+M(tb)+" is no later than "+M(T)+".",
-            "The ball always moves left, so it reaches the car’s starting "+M("x")+"-coordinate only after crossing. Its height then is at least "+M(y)+", above the waiting car’s height "+M(b)+". There is no contact while the car waits."));
+            "The ball always moves left, so it reaches the car’s starting "+M("x")+"-coordinate only after passing through "+M("\\mathrm{P}")+". Its "+M("y")+"-coordinate is then at least "+M(y)+", which is greater than the waiting car’s "+M("y")+"-coordinate, "+M(b)+". So the ball does not hit the car while the car waits."));
       }
       return {stem,table,parts,params:{a,b,c,d,u,v,h,k,T,limit}};
     }
@@ -3664,7 +3664,7 @@ QB_PRACTICE_PARTS.push([64, function () { // practice-games-2017-mars-budget.js
     const D=det(a,b,c,d), X=d*E-c*R, Y=a*R-b*E;
     return {D,X:D<0?-X:X,Y:D<0?-Y:Y,Q:Math.abs(D),
       lines:[
-        "Use project counts "+M("x")+" (heaters) and "+M("y")+" (greenhouses): "+M(mat(a,b,c,d)+col("x","y")+"="+col(E,R))+".",
+        "Write the two equations for "+M("x")+" and "+M("y")+" as one matrix equation: "+M(mat(a,b,c,d)+col("x","y")+"="+col(E,R))+".",
         "Multiply both sides by the inverse: "+M(col("x","y")+"="+fmt.frac(1,D)+mat(d,-b,-c,a)+col(E,R))+".",
         "This gives "+M("x="+fmt.frac(X,D)+",\\quad y="+fmt.frac(Y,D))+"."
       ]};
@@ -3677,46 +3677,46 @@ QB_PRACTICE_PARTS.push([64, function () { // practice-games-2017-mars-budget.js
       const f=fixture(rng,level),{a,b,c,d,lift,x,y,E,R}=f;
       const table={head:["Cost","Heater","Greenhouse"],rows:[["Energy",M(a),M(c)],["Material",M(b),M(d)]]};
       const mult=(a,x,c,y)=>M(a+"\\times"+x+"+"+c+"\\times"+y+"="+(a*x+c*y));
-      let stem="A Mars colony game allows two projects: build a heater or build a greenhouse. The table shows how many units of each resource one project uses.";
+      let stem="In a game about a colony on Mars, players build heaters and greenhouses. The table shows how many units of energy and material are needed to build one of each.";
       let parts;
       if(level===2){
         stem+=" The colony plans to build "+M(x)+" heaters and "+M(y)+" greenhouses.";
         parts=[
-          P("How many energy units will these projects use?",2,ans.int(E),"Multiply the energy row by the column of project counts: "+mult(a,x,c,y)+"."),
-          P("How many material units will these projects use?",2,ans.int(R),"Multiply the materials row by the same column: "+mult(b,x,d,y)+".")];
+          P("Find the total number of units of energy needed.",2,ans.int(E),"Multiply the energy row by the column of numbers built: "+mult(a,x,c,y)+"."),
+          P("Find the total number of units of material needed.",2,ans.int(R),"Multiply the material row by the same column: "+mult(b,x,d,y)+".")];
       }
       if(level>=4){
-        stem+=" The mission rule requires spending exactly "+M(E)+" energy and "+M(R)+" material units. Each project must be built whole, but you may build zero of either type.";
+        stem+=" A player must use exactly "+M(E)+" units of energy and "+M(R)+" units of material to build "+M("x")+" heaters and "+M("y")+" greenhouses, where "+M("x")+" and "+M("y")+" must be non-negative integers.";
         const p=plan(a,b,c,d,E,R);
         const possible=(p.X%p.Q===0&&p.Y%p.Q===0);
         parts=[
-          P("What is the determinant of the original resource matrix if energy is the first row and heaters are the first column?",1,ans.int(p.D),
+          P("The costs in the table form a "+M("2\\times 2")+" matrix, with energy in the first row and heaters in the first column. Find the determinant of this matrix.",1,ans.int(p.D),
             "Use the difference of the diagonal products: "+M(a+"\\times"+d+"-"+c+"\\times"+b+"="+p.D)+"."),
-          P("Using the original costs, find the heater count that spends both amounts exactly. For this part, allow fractions.",2,ans.frac(p.X,p.Q),...p.lines),
-          P("Find the corresponding greenhouse count.",2,ans.frac(p.Y,p.Q),...p.lines)
+          P("Using the costs in the table, find the value of "+M("x")+" for which both amounts are used exactly. In this part, "+M("x")+" does not have to be an integer.",2,ans.frac(p.X,p.Q),...p.lines),
+          P("Find the corresponding value of "+M("y")+". It does not have to be an integer.",2,ans.frac(p.Y,p.Q),...p.lines)
         ];
         if(level===4){
           const options=[
-            "Yes: both counts in the unique solution are whole numbers.",
-            "No: at least one count in the unique solution is not a whole number.",
+            "Yes: $x$ and $y$ are both integers.",
+            "No: at least one of $x$ and $y$ is not an integer.",
             "No: the equations have no real solution."
           ].map((text,value)=>({text,value}));
           const outcome=possible?0:1;
-          parts.push(P("Can the mission be completed under the whole-project rule?",1,ans.choice(rng,options[outcome],options.filter((_,i)=>i!==outcome)),
+          parts.push(P("Can the player use exactly these amounts of energy and material?",1,ans.choice(rng,options[outcome],options.filter((_,i)=>i!==outcome)),
             "A non-zero determinant means the real solution is unique.",
-            "Here the counts are "+F(p.X,p.Q)+" and "+F(p.Y,p.Q)+"; "+(possible?"both are whole.":"at least one is not whole.")));
+            "Here "+M("x="+fmt.frac(p.X,p.Q))+" and "+M("y="+fmt.frac(p.Y,p.Q))+"; "+(possible?"both are integers.":"at least one is not an integer.")));
         }else{
           const cc=c+lift,list=spending(a,b,cc,d,E,R),best=list.find(z=>z.energy>=E);
           const alt=plan(a,b,cc,d,E,R);
-          stem+=" A rule change increases the energy cost of each greenhouse to "+M(cc)+". Nothing else in the table changes. A grant can increase the energy budget by a whole number of units, all of which must also be spent.";
+          stem+=" The rules of the game then change: each greenhouse now needs "+M(cc)+" units of energy. The other costs stay the same. The player can be given extra units of energy, a whole number, and must use all of them.";
           parts.push(
-            P("Under the new rule, solve the matrix equation with no grant. What is the greenhouse count before applying the non-negative whole-number rule?",2,ans.frac(alt.Y,alt.Q),...alt.lines),
-            P("Find the smallest grant that makes an exact whole-project plan possible. Enter zero if no grant is needed.",3,ans.int(best.energy-E),
-              "Keep the materials equation unchanged: "+M(fmt.expr([[b,"x"],[d,"y"]])+"="+R)+". Try each integer "+M("y")+" from zero to "+M(Math.floor(R/d))+" and keep only non-negative whole-number "+M("x")+" values.",
-              "The resulting energy totals, including any below budget, are "+fmt.list(list.map(z=>M(z.energy)))+". The first at or above "+M(E)+" is "+M(best.energy)+".",
-              "The required grant is "+M(best.energy+"-"+E+"="+(best.energy-E))+"."),
-            P("How many greenhouses does the plan with that smallest grant build?",1,ans.int(best.j),
-              "The least valid energy total occurs for "+M("x="+best.i+",\\quad y="+best.j)+". This plan uses "+M(R)+" materials and "+M(best.energy)+" energy.")
+            P("Using the new cost and no extra energy, find the value of "+M("y")+" for which both amounts are used exactly. In this part, "+M("y")+" can be any real number.",2,ans.frac(alt.Y,alt.Q),...alt.lines),
+            P("Using the new cost, find the smallest number of extra units of energy for which "+M("x")+" and "+M("y")+" can both be non-negative integers. Give the answer zero if no extra energy is needed.",3,ans.int(best.energy-E),
+              "The equation for the material does not change: "+M(fmt.expr([[b,"x"],[d,"y"]])+"="+R)+". Try each integer "+M("y")+" from zero to "+M(Math.floor(R/d))+" and keep only non-negative whole-number "+M("x")+" values.",
+              "The resulting energy totals, including any below the original amount, are "+fmt.list(list.map(z=>M(z.energy)))+". The first at or above "+M(E)+" is "+M(best.energy)+".",
+              "The extra energy needed is "+M(best.energy+"-"+E+"="+(best.energy-E))+"."),
+            P("Find the number of greenhouses that are built with this smallest amount of extra energy.",1,ans.int(best.j),
+              "This energy total occurs for "+M("x="+best.i+",\\quad y="+best.j)+". This uses "+M(R)+" units of material and "+M(best.energy)+" units of energy.")
           );
         }
       }
@@ -3814,28 +3814,28 @@ QB_PRACTICE_PARTS.push([79, function () { // practice-next20-crossing-sprites.js
       const k=r.int(2,5),v=r.int(1,2),z=r.int(1,2),p=r.int(1,k-1),q=r.int(1,3),h=r.int(7,15),a=2*v*z,b=v*k*k+2*v*z*z;
       const start=h-p,end=h+k+q,offset=r.int(1,k+1),at=h+offset;
       const X=t=>a*(t-h),Y=t=>b-v*(t-h)**2,D2=t=>X(t)**2+Y(t)**2;
-      const stem="In a game replay, two characters move in a flat scene. The table gives the horizontal and vertical displacement of the second character from the first, in pixels. Time "+M("t")+" is measured in seconds. Write "+M("u=t-"+h)+" to measure time from the middle of the action.";
+      const stem="Two characters in a video game move in a vertical plane. The table gives the horizontal and vertical displacements of the second character from the first, in pixels, at time "+M("t")+" seconds, where "+M("u=t-"+h)+".";
       const table={head:["Direction","Displacement (px)"],rows:[["Horizontal",M(a+"u")],["Vertical",M(b+"-"+(v===1?"":v)+"u^{2}")]]};
       const dis="Square the two perpendicular components, add them, and take the positive square root.";
       let parts;
       if(level===4)parts=[
-        P("Find the horizontal displacement at "+F(at)+" seconds, in pixels.",1,ans.int(X(at)),"Find the time offset and substitute it in the horizontal expression."),
-        P("Find the vertical displacement at the same time, in pixels.",1,ans.int(Y(at)),"Use the same offset in the vertical expression."),
-        P("Find the distance between the characters at that time, in pixels. Give three significant figures.",2,ans.sf(Math.sqrt(D2(at)),3),dis),
-        P("Find the distance at "+F(h-p)+" seconds, in pixels. Give three significant figures.",2,ans.sf(Math.sqrt(D2(h-p)),3),
-          "This time is before the reference, so the offset is negative. The distance is never negative; use both squared components.")];
+        P("Find the horizontal displacement when "+M("t="+at)+", in pixels.",1,ans.int(X(at)),"Find the value of "+M("u")+" and substitute it in the horizontal expression."),
+        P("Find the vertical displacement when "+M("t="+at)+", in pixels.",1,ans.int(Y(at)),"Use the same value of "+M("u")+" in the vertical expression."),
+        P("Find the distance between the characters when "+M("t="+at)+", in pixels. Give your answer to three significant figures.",2,ans.sf(Math.sqrt(D2(at)),3),dis),
+        P("Find the distance between the characters when "+M("t="+(h-p))+", in pixels. Give your answer to three significant figures.",2,ans.sf(Math.sqrt(D2(h-p)),3),
+          "At this time "+M("u")+" is negative. The distance is never negative; use both squared components.")];
       else parts=[
         P("Let "+M("S")+" be the squared distance between the characters. Find "+M("\\dfrac{\\mathrm{d}^{2}S}{\\mathrm{d}t^{2}}")+" at "+M("t="+h)+".",
-          3,ans.int(-4*v*v*k*k),"By the distance rule, "+M("S=("+a+"u)^{2}+("+b+"-"+(v===1?"":v)+"u^{2})^{2}")+". Differentiate twice. The derivative of the offset with respect to time is one."),
-        P("Classify the stationary value of "+M("S")+" at "+M("t="+h)+".",1,
+          3,ans.int(-4*v*v*k*k),"By the distance rule, "+M("S=("+a+"u)^{2}+("+b+"-"+(v===1?"":v)+"u^{2})^{2}")+". Differentiate twice. The derivative of "+M("u")+" with respect to "+M("t")+" is one."),
+        P("What type of stationary point does "+M("S")+" have at "+M("t="+h)+"?",1,
           ans.pick({text:"Local maximum, because the second derivative is negative",value:"max"},[{text:"Local minimum, because the second derivative is negative",value:"min",why:"A negative second derivative means that the graph is concave down."},{text:"Local minimum, because the characters are closest in the middle",value:"closest",why:"Use the sign of the second derivative, not the picture."},{text:"Point of inflexion, because the first derivative is zero",value:"inflexion",why:"A zero first derivative only shows that the point is stationary."}]),
           "Use the sign of the second derivative at the stationary point."),
-        P("Ignoring the crop, find the two other stationary times. Give the earlier time.",2,ans.int(h-k),
-          "The derivative is proportional to "+M("u(u^{2}-"+k*k+")")+". Apart from zero, its roots are "+M("u=\\pm"+k)+". Convert the negative offset to a time."),
-        P("Give the later stationary time.",1,ans.int(h+k),"Convert the positive offset to a time."),
-        P("The replay is cropped to "+M(start+"\\le t\\le "+end)+". Find the time of closest approach in the visible replay, checking stationary points and endpoints.",
-          2,ans.int(h+k),"Only the later minimum lies in the cropped interval. The central stationary point is a maximum, and neither endpoint gives a smaller squared distance."),
-        P("Find the squared distance at that closest time, in square pixels.",1,ans.int(D2(h+k)),"Substitute the later minimum into the two displacement components, then add their squares.")];
+        P(""+M("S")+" has two other stationary points. Find the smaller of the two values of "+M("t")+" at these points.",2,ans.int(h-k),
+          "The derivative is proportional to "+M("u(u^{2}-"+k*k+")")+". Apart from zero, its roots are "+M("u=\\pm"+k)+". Use the negative value to find "+M("t")+"."),
+        P("Write down the larger of these two values of "+M("t")+".",1,ans.int(h+k),"Use the positive value of "+M("u")+" to find "+M("t")+"."),
+        P("Now consider only "+M(start+"\\le t\\le "+end)+". Find the value of "+M("t")+" at which the characters are closest together.",
+          2,ans.int(h+k),"Only the later minimum lies in this interval. The central stationary point is a maximum, and neither endpoint gives a smaller squared distance."),
+        P("Find the value of "+M("S")+" when the characters are closest together in this interval, in square pixels.",1,ans.int(D2(h+k)),"Substitute the later minimum into the two displacement components, then add their squares.")];
       return {stem,table,parts,params:{k,v,z,p,q,h,a,b,at,start,end}};
     }
   });
@@ -3864,7 +3864,7 @@ QB_PRACTICE_PARTS.push([86, function () { // practice-next20-server-queue.js
       shapes.push({type:"text",at:[x,y+.39],text:n+" queue"},{type:"text",at:[x,y-.30],text:"Mean "+p});
     };
     row(0,1.05,"North",f.means[0]);row(0,-1.05,"South",f.means[1]);
-    return {shapes,compact:true,alt:"Queue beacons. North mean "+f.means[0]+" arrivals per minute. South mean "+f.means[1]+" arrivals per minute."};
+    return {shapes,compact:true,alt:"Two queues. North mean "+f.means[0]+" arrivals per minute. South mean "+f.means[1]+" arrivals per minute."};
   }
   for(const [unknown,level,title,skills] of modes)register({
     type:"t4-next20-server-queue",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],syllabus:level===5?["4.17","4.6"]:["4.17"],skills,unknown,title,representation:"table",
@@ -3879,41 +3879,41 @@ QB_PRACTICE_PARTS.push([86, function () { // practice-next20-server-queue.js
       const above=Math.ceil((f.shared+.012)*100)/100;
       if(level===5&&r.int(0,3)===0&&above<1)f={...f,target:above};
       const n=f.splits[1][0], S=fmt.num((Math.round((f.means[0]+f.means[1])*10))/10);
-      let stem="A game server groups new players into two queues, North and South. In one minute the numbers of arrivals have independent Poisson distributions with the means shown. With a reserved plan, each queue can admit only up to the number of slots assigned to it in that minute. A minute succeeds if every arrival can enter.";
+      let stem="A game server puts new players into two queues, North and South. The numbers of players who arrive at the two queues in one minute have independent Poisson distributions with the means shown. Each queue has a number of reserved slots. This is the greatest number of players that it can admit in one minute.";
       const layout=f.splits.map((_,i)=>i);
       const rotate=r.int(0,2);
       const order=layout.map(i=>(i+rotate)%3);
       const label=j=>plans[order.indexOf(j)];
       const table=level===3?{head:["Queue","Slots"],rows:[["North",F(n)],["South",F(f.k-n)]]}:{head:["Plan","North","South"],rows:order.map((j,i)=>[plans[i],...f.splits[j].map(F)])};
       const graph=diagram(f);
-      if(level>3)stem+=" The table shows reserved slots for each plan.";
-      const product=(j,marks)=>P("Find the success probability for "+(level===3?"the reserved plan":"plan "+label(j))+". Give three significant figures.",marks,ans.sf(f.probs[j],3),
+      if(level>3)stem+=" The table shows the number of reserved slots in three plans. A plan succeeds in a given minute if every player who arrives can enter.";
+      const product=(j,marks)=>P("Find the probability that plan "+label(j)+" succeeds in a given minute. Give your answer to three significant figures.",marks,ans.sf(f.probs[j],3),
         "Use a Poisson cumulative probability for each queue, at most "+F(f.splits[j][0])+" and "+F(f.splits[j][1])+" respectively. Multiply because the counts are independent.");
       const choices=plans.map(value=>({text:"Plan "+value,value}));
-      const winner=P("Which reserved plan has the greatest success probability?",2,ans.choice(r,choices.find(o=>o.value===label(f.best)),choices.filter(o=>o.value!==label(f.best))),
-        "Compare the products of the two cumulative probabilities without rounding before the comparison.");
+      const winner=P("Which of plans A, B and C has the greatest probability of success?",2,ans.choice(r,choices.find(o=>o.value===label(f.best)),choices.filter(o=>o.value!==label(f.best))),
+        "For each plan, multiply the two cumulative probabilities. Compare the unrounded products.");
       let parts;
       if(level===3){
         const t=r.int(2,7), extra=r.int(1,4), diff=r.int(-2,3);
-        stem+=" Assume the average arrival rates stay constant.";
+        stem+=" The mean arrival rates are constant.";
         const N=n+extra, Q=f.k-n+diff;
-        parts=[P("Find the mean number of arrivals in North over "+F(t)+" minutes.",2,ans.dec(t*f.means[0]),"Multiply the mean per minute by the number of minutes."),
-          P("In a particular minute, North receives "+F(N)+" arrivals and South receives "+F(Q)+". Using the reserved plan, how many of these arrivals cannot enter?",3,
-            ans.int(extra+Math.max(0,diff)),"For each queue, subtract its own capacity from its arrivals if it exceeds capacity. Add the positive differences; spare slots do not transfer.")];
+        parts=[P("Find the mean number of players who arrive at the North queue in "+F(t)+" minutes.",2,ans.dec(t*f.means[0]),"Multiply the mean per minute by the number of minutes."),
+          P("In one minute, "+F(N)+" players arrive at the North queue and "+F(Q)+(Q===1?" player arrives":" players arrive")+" at the South queue. Find the number of these players who cannot enter.",3,
+            ans.int(extra+Math.max(0,diff)),"If the number of arrivals at a queue is greater than its number of slots, subtract the slots from the arrivals. Add the results for the two queues. Spare slots in one queue cannot be used by the other.")];
         return {stem,table,graph,parts,params:{...f,order,t,N,Q}};
       }else if(level===4){
         parts=[product(order[0],3),winner];
       }else{
         const t=Math.round(f.target*100),below=f.k-1;
-        stem+=" With a shared plan, either queue can use any slot. A shared plan succeeds when the total arrivals do not exceed the number of shared slots. The server requires at least "+M(t+"\\%")+" of minutes to succeed.";
-        const decision=[{text:"Use "+F(below)+" shared slots.",value:"fewer"},{text:"Use "+F(f.k)+" shared slots.",value:"full"},{text:"Neither shared plan meets the target.",value:"neither"}];
+        stem+=" In a shared plan, players from both queues can use any slot, so the plan succeeds if the total number of arrivals is not greater than the number of shared slots. The target is a probability of success of at least "+M(t+"\\%")+".";
+        const decision=[{text:F(below)+" slots.",value:"fewer"},{text:F(f.k)+" slots.",value:"full"},{text:"Neither shared plan meets the target.",value:"neither"}];
         const right=f.sharedBelow>=f.target?"fewer":f.shared>=f.target?"full":"neither";
         parts=[winner,
-          P("Give the greatest reserved-plan success probability, to three significant figures.",2,ans.sf(f.probs[f.best],3),"Multiply the two cumulative Poisson probabilities for the best reserved split."),
-          P("Find the success probability for "+F(below)+" shared slots. Give three significant figures.",3,ans.sf(f.sharedBelow,3),
-            "The sum of the independent Poisson counts has mean "+M(S)+". Find its cumulative probability through "+F(below)+"."),
-          P("Shared plans with "+F(below)+" and "+F(f.k)+" slots are available. Which is the smallest plan that meets the target?",2,ans.choice(r,decision.find(o=>o.value===right),decision.filter(o=>o.value!==right)),
-            "Compare the probability for "+F(below)+" slots with "+M(t+"\\%")+". If it is too small, evaluate the cumulative probability through "+F(f.k)+" for the larger plan.")];
+          P("Find the probability of success for the plan in part (a). Give your answer to three significant figures.",2,ans.sf(f.probs[f.best],3),"Multiply the two cumulative Poisson probabilities for this plan."),
+          P("Find the probability of success for a shared plan with "+F(below)+" slots. Give your answer to three significant figures.",3,ans.sf(f.sharedBelow,3),
+            "The sum of the independent Poisson counts has mean "+M(S)+". Find its cumulative probability up to "+F(below)+"."),
+          P("Shared plans with "+F(below)+" and "+F(f.k)+" slots are available. What is the least number of shared slots that meets the target?",2,ans.choice(r,decision.find(o=>o.value===right),decision.filter(o=>o.value!==right)),
+            "Compare the probability for "+F(below)+" slots with "+M(t+"\\%")+". If it is too small, evaluate the cumulative probability up to "+F(f.k)+" for the larger plan.")];
       }
       return {stem,table,graph,parts,params:{...f,order}};
     }
@@ -3953,7 +3953,7 @@ QB_PRACTICE_PARTS.push([98, function () { // practice-visual-v10-rail-repair.js
     for(const a of [0,2])for(const b of [3,5])for(const c of [6,8])
       repair3.push([[a,b],[2-a,14-c],[8-b,c]]);
     const all=repair3.map(value);
-    const stem="A railway board shows the junctions and links that already exist. Links work in both directions. A new link must join two different rows; links can cross on the drawing without joining.";
+    const stem="The diagram shows the junctions and links of a railway network. Trains can use each link in both directions. A new link must join junctions in two different rows. New links can cross each other without forming a junction.";
     const rule=" The repaired network must be connected and have exactly two links at every junction.";
     const table=(n)=>({head:["New link","Cost"],rows:(n===2?edges2:edges3).map((ed,i)=>[name(ed),N(costs[i])])});
     return {costs,e,v,allowance,repair2,repair3,value,all,stem,rule,table,params:{costs,e,v,allowance}};
@@ -3962,7 +3962,7 @@ QB_PRACTICE_PARTS.push([98, function () { // practice-visual-v10-rail-repair.js
     build({rng}){const s=setup(rng),rows=rng.int(2,3);if(rows===3)s.v=rng.int(0,8);
       const n=roads3.filter(ed=>ed.includes(s.v)).length;
       return {graph:figure(rows),params:{...s.params,v:s.v,rows},stem:s.stem,parts:[
-        P("Find the degree of junction "+letters[s.v]+".",2,ans.int(n),"Count the existing links that touch this junction.")
+        P("Find the degree of junction "+letters[s.v]+".",2,ans.int(n),"Count the links that meet at this junction.")
       ]};}});
   const joinByEnds=[
     [[1,4]],
@@ -3971,12 +3971,12 @@ QB_PRACTICE_PARTS.push([98, function () { // practice-visual-v10-rail-repair.js
   ];
   register({...core,unknown:"join-two-rows-with-one-link",title:"Rail repair: join two separate rows",levels:[2],calculator:false,
     build({rng}){const s=setup(rng),ed=rng.pick(rng.pick(joinByEnds)), endpoint=([0,2,3,5].includes(ed[0])?1:0)+([0,2,3,5].includes(ed[1])?1:0), remaining=4-endpoint;
-      return {graph:figure(2),params:{...s.params,joined:ed},stem:s.stem+" Add a link from "+name(ed)+".",parts:[
-        P("After the new link is added, how many junctions have degree one?",2,ans.int(remaining),
+      return {graph:figure(2),params:{...s.params,joined:ed},stem:s.stem+" A new link is built from "+name(ed)+".",parts:[
+        P("After the new link is built, find the number of junctions that have degree one.",2,ans.int(remaining),
           "Before the new link, the four ends have degree one. The two middle junctions already have degree two.",
           N(endpoint)+" of the new link's endpoints were among the four ends. They no longer have degree one.",
           M("4-"+endpoint+"="+remaining)+" junctions still have degree one."),
-        P("After the new link is added, how many junctions can be reached starting at A, including A?",2,ans.int(6),
+        P("After the new link is built, find the number of junctions that can be reached from A, including A itself.",2,ans.int(6),
           "The new link connects the two rows. Starting in either row, you can now reach all the junctions.")
       ]};}});
   register({...core,unknown:"enumerate-two-row-repairs",title:"Rail repair: enumerate ways to satisfy the degree rule",levels:[3],calculator:false,
@@ -3986,33 +3986,33 @@ QB_PRACTICE_PARTS.push([98, function () { // practice-visual-v10-rail-repair.js
       const second=rng.pick(edges2.filter(edge=>edge!==initial&&(!initial||first.some(pair=>uses(pair,edge))===(condition===2))));
       const after=first.filter(pair=>!uses(pair,second));
       const matchText=pair=>pair.map(name).join(" and ");
-      return {graph:figure(2),params:{...s.params,closedFirst:initial,closedSecond:second},stem:s.stem+s.rule+(initial?" The new link "+name(initial)+" is unavailable.":""),parts:[
-        P("How many different sets of new links can make a valid repair?",3,ans.int(first.length),
+      return {graph:figure(2),params:{...s.params,closedFirst:initial,closedSecond:second},stem:s.stem+s.rule+(initial?" A new link from "+name(initial)+" cannot be built.":""),parts:[
+        P("Find the number of different sets of new links that repair the network.",3,ans.int(first.length),
           "The middle junctions already have degree two. Each endpoint needs one additional link.",
-          "Before checking availability, the two possible sets are "+s.repair2.map(matchText).join("; or ")+".",
-          initial?"The unavailable link rules out one set, leaving "+matchText(first[0])+".":"Both sets are available."),
-        P("If the new link "+name(second)+(initial?" also":"")+" becomes unavailable, how many valid sets remain?",2,ans.int(after.length),
-          after.length?"The set "+matchText(after[0])+" uses no unavailable link.":"The last available set uses the newly unavailable link. No valid set remains.")
+          "If every new link can be built, the two possible sets are "+s.repair2.map(matchText).join("; or ")+".",
+          initial?"One set uses the link that cannot be built, so only "+matchText(first[0])+" is left.":"Both sets are possible."),
+        P("A new link from "+name(second)+(initial?" also":"")+" cannot be built. Find the number of sets of new links that can still repair the network.",2,ans.int(after.length),
+          after.length?"The set "+matchText(after[0])+" can still be built.":"The only remaining set uses this link, so the network cannot be repaired.")
       ]};}});
   register({...core,niceOk:true,unknown:"compare-the-cost-of-two-repairs",title:"Rail repair: choose between the two matching patterns",levels:[4],calculator:true,
     build({rng}){const s=setup(rng),a=s.value(s.repair2[0]),b=s.value(s.repair2[1]);return {
-      graph:figure(2),table:s.table(2),params:s.params,stem:s.stem+s.rule+" The table gives the only available new links and their costs.",parts:[
+      graph:figure(2),table:s.table(2),params:s.params,stem:s.stem+s.rule+" The table shows the only new links that can be built and their costs.",parts:[
         P("If the link from A to D must be used, find the total cost of the new links.",3,ans.int(a),
           "Using A to D leaves C and F as the two endpoints still needing a link."),
-        P("Find the smallest total cost if there is no requirement to use A to D.",3,ans.int(Math.min(a,b)),
+        P("Find the smallest total cost if the link from A to D does not have to be used.",3,ans.int(Math.min(a,b)),
           "Compare the first repair with the alternative that links A to F and C to D. Their costs are "+N(a)+" and "+N(b)+".")
       ]};}});
   register({...core,unknown:"repair-three-rows-under-a-budget",title:"Rail repair: repair three rows within a budget",levels:[5],calculator:true,
     build({rng}){const s=setup(rng),least=Math.min(...s.all),budget=least+s.allowance;
-      return {graph:figure(3),table:s.table(3),params:s.params,stem:s.stem+s.rule+" The table gives the only available new links and their costs. You have a budget of "+N(budget)+".",parts:[
-        P("Ignoring cost, find how many distinct sets of new links repair the network.",3,ans.int(s.all.length),
+      return {graph:figure(3),table:s.table(3),params:s.params,stem:s.stem+s.rule+" The table shows the only new links that can be built and their costs. The budget is "+N(budget)+".",parts:[
+        P("Ignoring the cost, find the number of different sets of new links that repair the network.",3,ans.int(s.all.length),
           "Each separated row has exactly two ends needing a link. To make one connected network, each row must link once to each of the other two rows.",
           "For each row there are two ways to decide which end links to which neighbour. Multiply these independent choices."),
-        P("Find the minimum cost of a valid set of new links.",3,ans.int(least),
+        P("Find the minimum cost of repairing the network.",3,ans.int(least),
           "Use the endpoint choices to list all valid sets, adding the three costs for each. The costs, in increasing order, are "+s.all.slice().sort((x,y)=>x-y).map(N).join(", ")+".",
           "Take the smallest valid total, not simply the three cheapest individual links."),
-        P("Find the greatest budget that can remain after a valid repair.",2,ans.int(s.allowance),
-          "Spend the minimum on the new links and subtract this cost from the starting budget.")
+        P("Find the greatest amount of the budget that can be left after the network is repaired.",2,ans.int(s.allowance),
+          "Subtract the minimum cost from the budget.")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -4237,14 +4237,14 @@ QB_PRACTICE_PARTS.push([108, function () { // practice-visual-v20-resource-portr
      shapes.push(label([x+.15,y+.28],"P"));
    }
    const extra=x||y?" Marked point P is ("+x+", "+y+"); its dashed arrow shows the initial direction"+(tip?" and points towards ("+tip.map(v=>v.toFixed(2)).join(", ")+").":"."):"";
-   return {shapes,alt:"Phase portrait of resource deviations x and y, with direction arrows and origin O."+extra};
+   return {shapes,alt:"Phase portrait for the amounts x and y, with direction arrows and origin O."+extra};
  }
  const cf=(n,v)=>(n===1?"":n===-1?"-":String(n))+v;
  const plus=(n,v)=>(n>=0?"+":"")+cf(n,v);
  const rule=s=>M("\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}="+cf(s.p,"x")+plus(s.q,"y"))+" and "+M("\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}="+cf(s.q,"x")+plus(s.p,"y"));
- const narrative="A game board tracks two resources. The coordinates "+M("x")+" and "+M("y")+" are signed deviations from the target levels, so both targets are met at the origin.";
+ const narrative="In a game, "+M("x")+" and "+M("y")+" are the amounts of two resources above their target levels at time "+M("t")+". A negative value means that the amount is below the target level.";
  const problem=(s,extra,parts)=>({stem:narrative+" "+extra,graph:board(s,s.x,s.y),params:s,parts});
- const eq=s=>"The rates are "+rule(s)+".";
+ const eq=s=>"The amounts satisfy "+rule(s)+".";
  const quadrants=["Right and up","Left and up","Right and down","Left and down"];
  const classNames=["Stable node","Saddle","Unstable node"];
  const choice=(rng,items,k)=>ans.choice(rng,{text:items[k],value:k},items.flatMap((text,i)=>i===k?[]:[{text,value:i}]));
@@ -4252,40 +4252,40 @@ QB_PRACTICE_PARTS.push([108, function () { // practice-visual-v20-resource-portr
  register({...base,unknown:"read-motion-at-marked-state",title:"Resource board: read an arrow at a marked state",levels:[1],build({rng}){
    const s=init(rng);const n=rng.int(2,7);s.x=(rng.int(0,1)?1:-1)*n;s.y=(rng.int(0,1)?1:-1)*n;
    const [a,b]=rate(s,s.x,s.y);
-   return problem(s,"The board shows the arrow starting at "+M("P")+", whose coordinates are "+point(s.x,s.y)+".",
-      [P("Which direction does the state initially move?",2,choice(rng,quadrants,d(a,b)),"Read the arrow starting at P. Right or left tells you the sign of the horizontal change; up or down tells you the sign of the vertical change.")]);
+   return problem(s,"The phase portrait shows the point "+M("P")+point(s.x,s.y)+" and an arrow starting at "+M("P")+".",
+      [P("The system starts at "+M("P")+". In which direction does the point "+M("(x,y)")+" move at first?",2,choice(rng,quadrants,d(a,b)),"Read the arrow starting at P. Right or left tells you the sign of the horizontal change; up or down tells you the sign of the vertical change.")]);
  }});
  register({...base,unknown:"evaluate-two-component-rates",title:"Resource board: calculate the two rates at a state",levels:[2],build({rng}){
    const s=init(rng);s.x=rng.int(-5,5);s.y=rng.int(1,7);const [a,b]=rate(s,s.x,s.y);
-   return problem(s,eq(s)+" The board starts at "+point(s.x,s.y)+".",
-      [P("Find the initial signed rate of change of "+M("x")+".",2,ans.int(a),"Substitute both starting coordinates into the first equation."),
-       P("Find the initial signed rate of change of "+M("y")+".",2,ans.int(b),"Use the second equation at the same starting state.")]);
+   return problem(s,eq(s)+" Initially "+M("x="+s.x)+" and "+M("y="+s.y)+".",
+      [P("Find the initial value of "+M("\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}")+".",2,ans.int(a),"Substitute both starting values into the first equation."),
+       P("Find the initial value of "+M("\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}")+".",2,ans.int(b),"Substitute the same values into the second equation.")]);
  }});
  register({...base,calculator:false,unknown:"read-rates-on-two-diagonals",title:"Resource board: recover eigenvalues along the two diagonals",levels:[3],build({rng}){
    const s=init(rng);s.x=rng.int(2,7);s.y=s.x;
-   return problem(s,eq(s)+" Consider nonzero states on the diagonals "+M("y=x")+" and "+M("y=-x")+".",
-      [P("On "+M("y=x")+", find the multiplier that takes the state vector to its rate vector.",3,ans.int(s.grow),"Substitute "+M("y=x")+". Both components are multiplied by "+N(s.grow)+"."),
-       P("On "+M("y=-x")+", find the corresponding multiplier.",2,ans.int(s.stable),"Substitute "+M("y=-x")+". The rate vector is now "+N(s.stable)+" times the state vector.")]);
+   return problem(s,eq(s)+" At every point on the line "+M("y=x")+", and at every point on the line "+M("y=-x")+", "+M("\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=\\lambda x")+" and "+M("\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=\\lambda y")+". The constant "+M("\\lambda")+" is different for the two lines.",
+      [P("Find the value of "+M("\\lambda")+" for the line "+M("y=x")+".",3,ans.int(s.grow),"Substitute "+M("y=x")+". Both components are multiplied by "+N(s.grow)+"."),
+       P("Find the value of "+M("\\lambda")+" for the line "+M("y=-x")+".",2,ans.int(s.stable),"Substitute "+M("y=-x")+". Both components are now multiplied by "+N(s.stable)+".")]);
  }});
  register({...base,unknown:"find-nullcline-and-classify",title:"Resource board: distinguish instantaneous balance from long-term stability",levels:[4],build({rng}){
    const s=init(rng);s.x=rng.int(2,7);s.y=rng.int(1,7);s.factor=rng.int(2,7);
-   return problem(s,eq(s)+" The straight line where the horizontal rate is zero has equation "+M("y=mx")+".",
+   return problem(s,eq(s)+" The points where "+M("\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=0")+" form the straight line "+M("y=mx")+".",
       [P("Find the exact value of "+M("m")+".",2,ans.frac(-s.p,s.q),"Set the first rate equal to zero and rearrange for "+M("y")+"."),
-       P("Find the larger eigenvalue of the coefficient matrix.",1,ans.int(s.grow),"The equal-coordinate state and the opposite-coordinate state are eigendirections. The larger multiplier is "+N(s.grow)+"."),
-       P("Classify the equilibrium at the origin.",2,choice(rng,classNames,s.saddle?1:0),"The signs of the two eigenvalues classify the origin. A zero horizontal rate somewhere else on the board does not imply equilibrium."),
-       P("Now start at a nonzero state on "+M("y=x")+". How long does it take for the magnitude of the horizontal deviation to "+(s.saddle?"multiply by ":"divide by ")+N(s.factor)+"?",2,ans.sf(Math.log(s.factor)/Math.abs(s.grow)),"On that diagonal the deviation is exponential. Set "+M("\\mathrm{e}^{"+s.grow+"t}")+" equal to the required ratio and solve for "+M("t")+".")]);
+       P("Find the larger eigenvalue of the coefficient matrix.",1,ans.int(s.grow),"The eigenvectors are along the lines "+M("y=x")+" and "+M("y=-x")+". The larger eigenvalue is "+N(s.grow)+"."),
+       P("Classify the equilibrium at the origin.",2,choice(rng,classNames,s.saddle?1:0),"The signs of the two eigenvalues classify the origin. At other points on the line "+M("y=mx")+", only one of the two rates is zero, so these points are not in equilibrium."),
+       P("The system starts at a point on the line "+M("y=x")+", not at the origin. Find the time taken for the value of "+M("x")+" to be "+(s.saddle?"multiplied by ":"divided by ")+N(s.factor)+".",2,ans.sf(Math.log(s.factor)/Math.abs(s.grow)),"On this line "+M("x")+" changes exponentially. Set "+M("\\mathrm{e}^{"+s.grow+"t}")+" equal to the required ratio and solve for "+M("t")+".")]);
  }});
  register({...base,unknown:"restore-along-stable-diagonal",title:"Resource board: recover from a saddle with one adjustment",levels:[5],build({rng}){
    const s=init(rng,true);s.x=rng.int(2,6)*(rng.int(0,1)?1:-1);
    s.y=(Math.abs(s.x)+rng.int(1,4))*(rng.int(0,1)?-Math.sign(s.x):Math.sign(s.x));
    s.axis=rng.int(0,1);s.error=rng.int(1,3)*(rng.int(0,1)?1:-1);
    const v=s.axis===0?"x":"y",fix=-s.x-s.y,delta=s.error>0?"larger":"smaller";
-   const outcomes=["Both deviations eventually increase without bound.","Both deviations eventually decrease without bound.","Both deviations tend to zero."];
-   return problem(s,eq(s)+" Initially the state is "+point(s.x,s.y)+". You can make one signed adjustment to "+M(v)+", then leave the system to evolve freely. A positive adjustment adds to the chosen coordinate.",
+   const outcomes=["$x$ and $y$ both increase without limit.","$x$ and $y$ both decrease without limit.","$x$ and $y$ both tend to zero."];
+   return problem(s,eq(s)+" Initially "+M("x="+s.x)+" and "+M("y="+s.y)+". A player can add a number "+M("k")+" to the initial value of "+M(v)+", where "+M("k")+" may be negative. After this the system changes with no further action from the player.",
       [P("Find the positive eigenvalue of this system.",2,ans.int(s.grow),"Add the two rate equations. The sum of the coordinates is multiplied in its rate equation by "+N(s.grow)+"."),
-       P("Find the unique signed adjustment to "+M(v)+" that lets the state tend to the origin.",4,ans.int(fix),"The growing component is proportional to the sum of the coordinates. Make the sum zero: on the opposite-coordinate line the multiplier is negative, so both deviations shrink to zero."),
-       P("The actual adjustment is "+N(Math.abs(s.error))+" units "+delta+" than the one you calculated. What does the linear model predict in the long term?",2,choice(rng,outcomes,s.error>0?0:1),
-         "The sign of the remaining sum determines the sign of the growing component. It eventually outweighs the decaying difference of the two coordinates.")]);
+       P("Find the only value of "+M("k")+" for which "+M("x")+" and "+M("y")+" both tend to zero.",4,ans.int(fix),"The part of the solution that grows is proportional to "+M("x+y")+". Choose "+M("k")+" so that "+M("x+y=0")+". On the line "+M("y=-x")+" the eigenvalue is negative, so "+M("x")+" and "+M("y")+" both tend to zero."),
+       P("The player instead adds a number that is "+N(Math.abs(s.error))+" "+delta+" than the value of "+M("k")+" found in part (b). What does the model predict in the long term?",2,choice(rng,outcomes,s.error>0?0:1),
+         "The sign of "+M("x+y")+" after the change gives the sign of the part of the solution that grows. In the long term this part is much larger than the part that decays.")]);
  }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -4298,9 +4298,9 @@ QB_PRACTICE_PARTS.push([124, function () { // practice-visual2-v16-bead-delivery
  const K="t3-v2-bead-delivery", V=["AI-AHL3.10.displacement-vector","AI-AHL3.10.magnitude","AI-AHL3.10.vector-arithmetic"];
  const D="SL3.1.distance-3d";
  const C={type:K,home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],syllabus:["3.10"],skills:V,representation:"graph",format:"value",situationKey:"paired-bead-route-projections",calculator:false};
- const intro="The left drawing shows each bead’s horizontal coordinate and height as "+M("(x,z)")+". The right drawing shows "+M("(y,z)")+". Match the same letter in the two drawings to recover its three coordinates. Read the labels rather than measuring the drawing.";
- const example=" For example, on another board, left "+M("(2,7)")+" and right "+M("(4,7)")+" give "+M("(x,y,z)=(2,4,7)")+".";
- const introPath=" Each route follows straight segments and visits its beads in the order listed. All distances are in centimetres.";
+ const intro="The diagram shows two views of a set of beads. Each bead has coordinates "+M("(x,y,z)")+", where "+M("z")+" is its height. The left view gives "+M("(x,z)")+" for each bead and the right view gives "+M("(y,z)")+". The diagram is not to scale.";
+ const example=" For example, a bead labelled "+M("(2,7)")+" in the left view and "+M("(4,7)")+" in the right view has coordinates "+M("(2,4,7)")+".";
+ const introPath=" A thread passes through the beads of a route in the order listed, in straight lines. All distances are in centimetres.";
  const names=["A","B"];
  const vec=a=>M("\\begin{pmatrix}"+a.join("\\\\")+"\\end{pmatrix}");
  const sub=(a,b)=>a.map((v,i)=>v-b[i]),mag=a=>Math.hypot(...a),sq=a=>a.reduce((s,x)=>s+x*x,0);
@@ -4341,29 +4341,29 @@ function projections(points){
  register({...C,unknown:"read-a-projected-coordinate",title:"Bead Delivery: read a coordinate from two views",levels:[1],build({rng:r}){
   const s=setup(r),j=r.int(0,2),k=r.pick(["P","Q","T"]), sym=["x","y","z"][j];
   return {...get({...s,j,k},["O","P","Q","T"]),stem:intro+example,parts:[
-    P("Read the "+M(sym)+"-coordinate of "+k+".",1,ans.int(s.pts[k][j]),j===2?"Height is the second coordinate in both drawings.":"Locate "+k+" in the "+(j===0?"left":"right")+" drawing and read the first coordinate in its label.")
+    P("Write down the "+M(sym)+"-coordinate of bead "+k+".",1,ans.int(s.pts[k][j]),j===2?"Height is the second coordinate in both views.":"Locate "+k+" in the "+(j===0?"left":"right")+" view and read the first coordinate in its label.")
   ]};
  }});
- register({...C,unknown:"recover-directed-component",title:"Bead Delivery: find the signed components of a move",levels:[2],build({rng:r}){
+ register({...C,unknown:"recover-directed-component",title:"Bead Delivery: find components of a displacement",levels:[2],build({rng:r}){
   const s=setup(r), k=r.pick(["P","Q","T"]), l=r.pick(["O","P","Q","T"].filter(x=>x!==k)),j=r.int(0,2),z=(j+1)%3,syms=["x","y","z"],v=sub(s.pts[l],s.pts[k]);
   return {...get({...s,k,l,j,z},["O","P","Q","T"]),stem:intro,parts:[
-    P("Find the signed "+M(syms[j])+"-component of the displacement from "+k+" to "+l+".",2,ans.int(v[j]),"Subtract the start coordinate from the finish coordinate."),
-    P("Find the signed "+M(syms[z])+"-component of the same displacement.",2,ans.int(v[z]),"Subtract in the same order. A negative component is possible.")
+    P("Find the "+M(syms[j])+"-component of the displacement from "+k+" to "+l+".",2,ans.int(v[j]),"Subtract the start coordinate from the finish coordinate."),
+    P("Find the "+M(syms[z])+"-component of the same displacement.",2,ans.int(v[z]),"Subtract in the same order. A negative component is possible.")
   ]};
  }});
  register({...C,syllabus:["3.10","3.1"],skills:[...V,D],unknown:"compare-move-length-and-component",title:"Bead Delivery: compare displacements",levels:[3],build({rng:r}){
   const s=setup(r),k=r.pick(["P","Q","R","S"]),l=r.pick(["P","Q","R","S"].filter(x=>x!==k)), j=r.int(0,2), v=sub(s.pts[l],s.pts[k]),sym=["x","y","z"][j];
   return {...get({...s,k,l,j},[k,l,"T"]),stem:intro,parts:[
-   P("Find the signed "+M(sym)+"-component of the displacement from "+k+" to "+l+".",2,ans.int(v[j]),"Match the labels, then subtract the start coordinate from the end coordinate."),
-   P("Find the square of the length of this displacement.",3,ans.int(sq(v)),"The full displacement is "+vec(v)+". Add the squares of its three components; do not take a square root here.")
+   P("Find the "+M(sym)+"-component of the displacement from "+k+" to "+l+".",2,ans.int(v[j]),"Match the labels, then subtract the start coordinate from the end coordinate."),
+   P("Find the square of the magnitude of this displacement.",3,ans.int(sq(v)),"The full displacement is "+vec(v)+". Add the squares of its three components; do not take a square root here.")
   ]};
  }});
  register({...C,syllabus:["3.10","3.1"],skills:[...V,D],calculator:true,unknown:"separate-spool-from-displacement",title:"Bead Delivery: compare route length and displacement",levels:[4],build({rng:r}){
   const s=setup(r), i=s.routes.findIndex(x=>x.includes("P")),len=routeLength(s.pts,s.routes[i]),short=mag(sub(s.pts.T,s.pts.O));
   return {...get({...s,i},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s),parts:[
-    P("Find the length of Route "+names[i]+". Give three significant figures.",4,ans.sf(len,3),
-      "Reconstruct each bead’s position from the two views. Add the lengths of the three individual segments."),
-    P("Find how much longer Route "+names[i]+" is than the straight distance from O to T. Give three significant figures.",3,ans.sf(len-short,3),
+    P("Find the length of Route "+names[i]+". Give your answer to three significant figures.",4,ans.sf(len,3),
+      "Find the coordinates of each bead from the two views. Add the lengths of the three individual segments."),
+    P("Find how much longer Route "+names[i]+" is than the straight-line distance from O to T. Give your answer to three significant figures.",3,ans.sf(len-short,3),
       "The direct displacement is "+vec(sub(s.pts.T,s.pts.O))+". Subtract its magnitude from the route length before rounding.")
   ]};
  }});
@@ -4372,18 +4372,18 @@ function projections(points){
   const c=[{text:"Route A",value:0},{text:"Route B",value:1},{text:"Neither route",value:2}];
   if(r.pick([true,false])){
    const cap=Math.floor((lens[0]+lens[1])/2);
-   return {...get({...s,mode:"budget",cap,j},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s)+" A route must use no more than "+F(cap)+" centimetres of thread.",parts:[
-    P("Find the "+M(sym)+"-component of the end-to-end displacement, which is the same for both routes.",2,ans.int(dis[j]),"Subtract the coordinate of O from the corresponding coordinate of T."),
-    P("Find the difference in length between the two routes. Give three significant figures.",4,ans.sf(Math.abs(lens[0]-lens[1]),3),"Add the three segment lengths for each route, then subtract the shorter total from the longer one."),
-    P("Which route meets the thread limit?",2,ans.choice(r,c[winner],c.filter(x=>x.value!==winner)),"Compare each full route length with the limit. The equal end-to-end displacements do not imply equal route lengths.")
+   return {...get({...s,mode:"budget",cap,j},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s)+" A route can use no more than "+F(cap)+" centimetres of thread.",parts:[
+    P("Find the "+M(sym)+"-component of the displacement from O to T.",2,ans.int(dis[j]),"Subtract the coordinate of O from the corresponding coordinate of T."),
+    P("Find the positive difference between the lengths of the two routes. Give your answer to three significant figures.",4,ans.sf(Math.abs(lens[0]-lens[1]),3),"Add the three segment lengths for each route, then subtract the shorter total from the longer one."),
+    P("Which route meets the thread limit?",2,ans.choice(r,c[winner],c.filter(x=>x.value!==winner)),"Compare each full route length with the limit. The two routes have the same displacement from O to T, but their lengths are different.")
    ]};
   }
   const cap=Math.ceil(lens[winner]),limit=(s.pts.Q[0]+s.pts.T[0])/2, bottom=s.pts.Q[2];
-  return {...get({...s,mode:"restricted",cap,limit,bottom,j},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s)+" A new rule forbids any intermediate bead at height "+F(bottom)+" with horizontal coordinates satisfying both "+M("0<x<"+fmt.num(limit))+" and "+M("y="+s.pts.Q[1])+". The thread stock is "+F(cap)+" centimetres.",parts:[
-    P("Which bead is forbidden?",2,ans.choice(r,{text:"Q",value:0},[{text:"P",value:1},{text:"R",value:2},{text:"S",value:3}]),
-      "Q is the only intermediate bead at the stated height that matches both horizontal conditions."),
-    P("Find the length of the route that avoids that bead. Give three significant figures.",4,ans.sf(lens[1-winner],3),"Discard the route through Q. Add the lengths of the three segments on the other route."),
-    P("What is the least whole number of additional centimetres of thread needed to use that route?",2,ans.int(Math.ceil(lens[1-winner]-cap)),"Subtract the current stock from the length of the permitted route, then round up if needed.")
+  return {...get({...s,mode:"restricted",cap,limit,bottom,j},Object.keys(s.pts)),stem:intro+introPath+" "+pathText(s)+" A route cannot use any bead with "+M("z="+bottom)+", "+M("y="+s.pts.Q[1])+" and "+M("0<x<"+fmt.num(limit))+". There are "+F(cap)+" centimetres of thread available.",parts:[
+    P("Which bead cannot be used?",2,ans.choice(r,{text:"Q",value:0},[{text:"P",value:1},{text:"R",value:2},{text:"S",value:3}]),
+      "Q is the only bead whose coordinates satisfy all three conditions."),
+    P("Find the length of the route that does not use this bead. Give your answer to three significant figures.",4,ans.sf(lens[1-winner],3),"Do not use the route through Q. Add the lengths of the three segments on the other route."),
+    P("Find the smallest whole number of extra centimetres of thread needed for this route.",2,ans.int(Math.ceil(lens[1-winner]-cap)),"Subtract the length of thread available from the length of this route, then round up if needed.")
   ]};
  }});
 })(typeof window==="undefined"?globalThis:window);
@@ -4484,9 +4484,9 @@ const setup=r=>{
  const u=[a,0,0],v=sgns.map(s=>[0,b,s*c]),n=sgns.map(s=>[0,-s*a*c,a*b]);return {a,b,c,sgns,u,v,n};
 };
 const label=i=>["A","B"][i];
-const base=z=>"The two tiles are parallelograms. They share the first edge vector "+M("\\mathbf{u}="+vc(z.u).slice(1,-1))+". Tile A uses "+vc(z.v[0])+" as its second edge; tile B uses "+vc(z.v[1])+". The drawings are in perspective; use the stated vectors.";
-const order=" The outward normal is the cross product of the first edge with the second edge, in that order.";
-const face=" A face counts as front-facing only when its outward normal has a positive dot product with the viewing direction.";
+const base=z=>"Tiles A and B are parallelograms. For both tiles, the first edge is the vector "+vc(z.u)+". The second edge is "+vc(z.v[0])+" for tile A and "+vc(z.v[1])+" for tile B. The diagram is not to scale.";
+const order=" The outward normal of a tile is the vector product (first edge) "+M("\\times")+" (second edge).";
+const face=" A tile faces the viewer when the scalar product of its outward normal and the viewing direction is positive.";
 function pic(z){
  const proj=([x,y,h],i)=>[i*20+x+.48*y,.18*y+h];
  const sh=[];for(let i=0;i<2;i++){
@@ -4496,46 +4496,46 @@ function pic(z){
  }
  return {params:z,graph:{shapes:sh,alt:"Two parallelogram tiles in perspective. A and B have opposite tilt; their exact edge vectors are in the question."}};
 }
-register({...C,unknown:"tile-mirror-component",title:"Rotating Tile: read the mirrored component",levels:[1],build({rng:r}){
+register({...C,unknown:"tile-mirror-component",title:"Rotating Tile: read a component of an edge",levels:[1],build({rng:r}){
  const z=setup(r),j=r.int(0,1);return {...pic({...z,j}),stem:base(z),parts:[
- Q("Read the signed "+M("z")+"-component of the second edge of tile "+label(j)+".",1,z.v[j][2],"Read the third component of the second edge vector. Keep its sign.")]};
+ Q("Write down the "+M("z")+"-component of the second edge of tile "+label(j)+".",1,z.v[j][2],"Read the third component of the second edge vector. Keep its sign.")]};
 }});
 register({...C,unknown:"tile-normal-components",title:"Rotating Tile: calculate the outward normal",levels:[2],build({rng:r}){
  const z=setup(r),j=r.int(0,1);return {...pic({...z,j}),stem:base(z)+order,parts:[
- Q("Find the signed "+M("y")+"-component of the outward normal of tile "+label(j)+".",2,z.n[j][1],"Multiply the first edge’s horizontal component by the second edge’s vertical component and change the sign."),
+ Q("Find the "+M("y")+"-component of the outward normal of tile "+label(j)+".",2,z.n[j][1],"Multiply the first edge’s horizontal component by the second edge’s vertical component and change the sign."),
  Q("Find the "+M("z")+"-component of the same normal.",2,z.n[j][2],"Take the product of the first edge’s horizontal component and the second edge’s "+M("y")+"-component.")]};
 }});
-register({...C,unknown:"tile-mirror-area",title:"Rotating Tile: compare the areas of the mirror faces",levels:[3],build({rng:r}){
+register({...C,unknown:"tile-mirror-area",title:"Rotating Tile: compare the areas of the two tiles",levels:[3],build({rng:r}){
  const z=setup(r),area2=dot(z.n[0],z.n[0]);
  return {...pic(z),stem:base(z)+order,parts:[
- Q("Find the square of the area of tile A.",3,area2,"The area is the magnitude of the outward normal; square and sum its components."),
- Q("Find the difference between the squares of the two tile areas.",2,0,"Changing only the sign of a component does not change the squared magnitude.")]};
+ Q("The area of tile A is $k$ square units. Find the value of $k^2$.",3,area2,"The area is the magnitude of the outward normal; square and sum its components."),
+ Q("The area of tile B is $m$ square units. Find the value of $k^2-m^2$.",2,0,"Changing the sign of a component does not change the magnitude, so the two areas are equal.")]};
 }});
 register({...C,unknown:"tile-test-front-face",title:"Rotating Tile: test which faces the viewer",levels:[4],build({rng:r}){
  const z=setup(r),p=[0,z.b,z.c],d=z.n.map(n=>dot(n,p)), win=d.findIndex(n=>n>0);
  const opts=["Tile A only","Tile B only","Both tiles","Neither tile"].map((text,value)=>({text,value}));
- return {...pic({...z,p}),stem:base(z)+order+face+" The view direction is "+vc(p)+".",parts:[
- Q("Find the dot product of tile A’s outward normal with the viewing direction.",2,d[0],"Form the normal in the specified order and then take its dot product with the viewing direction."),
- Q("Find the dot product for tile B.",2,d[1],"The sign of the normal’s middle component changes."),
- P("Which tiles count as front-facing?",1,ans.choice(r,opts[win],opts.filter(o=>o.value!==win)),"A dot product of zero is not front-facing.")]};
+ return {...pic({...z,p}),stem:base(z)+order+face+" The viewing direction is "+vc(p)+".",parts:[
+ Q("Find the scalar product of the outward normal of tile A and the viewing direction.",2,d[0],"Find the outward normal first, then its scalar product with the viewing direction."),
+ Q("Find the scalar product of the outward normal of tile B and the viewing direction.",2,d[1],"The sign of the normal’s middle component changes."),
+ P("Which tiles face the viewer?",1,ans.choice(r,opts[win],opts.filter(o=>o.value!==win)),"A tile faces the viewer only if its scalar product is greater than zero.")]};
 }});
-register({...C,calculator:true,unknown:"tile-angle-select",title:"Rotating Tile: distinguish two front faces by angle",levels:[5],build({rng:r}){
+register({...C,calculator:true,unknown:"tile-angle-select",title:"Rotating Tile: use the angle to the viewing direction",levels:[5],build({rng:r}){
  let z,p,angleA,angleB;
  do{z=setup(r);p=[0,z.b,2*z.c];[angleA,angleB]=z.n.map(n=>angle(n,p));}while(Math.abs(angleA-60)<.1||Math.abs(angleB-60)<.1||(angleA<=60)===(angleB<=60));
  const win=angleA<=60?0:1,opts=["Tile A only","Tile B only","Both tiles","Neither tile"].map((text,value)=>({text,value}));
- return {...pic({...z,p}),stem:base(z)+order+face+" The viewing direction is "+vc(p)+". A tile passes only if it faces the viewer and the angle from its outward normal to the viewing direction is at most "+M("60^\\circ")+".",parts:[
- T("Find that angle for tile A, in degrees.",3,angleA,"Use the scalar product and divide by both vector magnitudes before taking the inverse cosine."),
- T("Find that angle for tile B, in degrees.",3,angleB,"Use the outward normal for tile B."),
- P("Which tiles pass both tests?",2,ans.choice(r,opts[win],opts.filter(o=>o.value!==win)),"Check both the front-facing sign and the angle limit.")]};
+ return {...pic({...z,p}),stem:base(z)+order+face+" The viewing direction is "+vc(p)+". A tile passes a test if it faces the viewer and the angle between its outward normal and the viewing direction is at most "+M("60^\\circ")+".",parts:[
+ T("Find the angle between the outward normal of tile A and the viewing direction, in degrees.",3,angleA,"Use the scalar product and divide by both vector magnitudes before taking the inverse cosine."),
+ T("Find the angle between the outward normal of tile B and the viewing direction, in degrees.",3,angleB,"Use the outward normal for tile B."),
+ P("Which tiles pass the test?",2,ans.choice(r,opts[win],opts.filter(o=>o.value!==win)),"An angle of at most $60^\\circ$ also means that the scalar product is positive.")]};
 }});
-register({...C,unknown:"tile-reverse-view",title:"Rotating Tile: find the first viewing direction that reveals both",levels:[5],build({rng:r}){
+register({...C,unknown:"tile-reverse-view",title:"Rotating Tile: find a viewing direction for which both tiles face the viewer",levels:[5],build({rng:r}){
  const z=setup(r),k=r.int(1,5),low=Math.floor(z.c*k/z.b)+1;
  const products=z.n.map(n=>dot(n,[0,k,low]));
  return {...pic({...z,k,low}),stem:base(z)+order+face+" The viewing direction is "+vc([0,k,"m"])+", where "+M("m")+" is a positive integer.",parts:[
- Q("Find the smallest possible value of "+M("m")+" for which both tiles face the viewer.",4,low,"Find the two dot products in terms of the unknown.",
- "For both products to be positive, the larger of the two lower bounds must be exceeded strictly."),
- Q("Find the smaller of the two dot products at that value.",2,Math.min(...products),"Substitute into both dot products and compare."),
- Q("Find the larger of the two dot products at that value.",2,Math.max(...products),"The other tile has the larger positive product.")]};
+ Q("Find the smallest possible value of "+M("m")+" for which both tiles face the viewer.",4,low,"Find the two scalar products in terms of $m$.",
+ "Both products must be positive, so $m$ must be greater than the larger of the two lower bounds."),
+ Q("For this value of $m$, find the smaller of the two scalar products of an outward normal and the viewing direction.",2,Math.min(...products),"Substitute into both scalar products and compare."),
+ Q("Find the larger of these two scalar products.",2,Math.max(...products),"The other tile has the larger positive product.")]};
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
@@ -4716,42 +4716,42 @@ QB_PRACTICE_PARTS.push([131, function () { // practice-wave2-w03.js
     type:"t4-ai-critical-region", unknown:"extra-trial-only-when-the-decision-is-open",
     representation:"words", format:"value", levels:[5], syllabus:["4.18","4.8"],
     skills:["AI-AHL4.18.critical-region","AI-AHL4.18.error-probability","AI-AHL4.18.proportion-test"],
-    title:"Keep the same binomial decision with fewer trials",
+    title:"Compare fault tests with four and five readings",
     build({rng}) {
       const [a,d,ac,bc]=rng.pick(cases), b=d-a;
       const tie=6*a*a*b*b, e=10*a**3*b*b+5*a**4*b+a**5, four=6*a*a*b*b+4*a**3*b+a**4;
       const N=(n,q)=>F(n,d**q), A=(n,q)=>ans.exact(n/d**q,latexFrac(n,d**q));
       const opts=[
-        O("tie","Take the fifth reading only if exactly two of the first four are high.","At two high readings, the fifth one can move the total across the cutoff."),
-        O("three","Take it only if exactly three of the first four are high.","With three high readings already recorded, no fifth result changes the decision. With two, the fifth result matters."),
-        O("low","Take it if at most one of the first four is high.","Even another high reading leaves at most two, so the decision is already settled."),
+        O("tie","Only if exactly two of the first four readings are high.","If two readings are high, the fifth reading decides whether the total reaches three."),
+        O("three","Only if exactly three of the first four readings are high.","If three readings are already high, the fifth reading does not change the decision. If two are high, the fifth reading matters."),
+        O("low","Only if at most one of the first four readings is high.","Even with another high reading, the total is at most two, so the decision is already known."),
       ];
       return {
         params:{a,d,ac,bc},
-        stem:"A sensor reading is either high or not high. Readings are independent. Compare a baseline probability "+M("p<\\tfrac12")+" of a high result with a fault probability "+M("1-p")+". Under either condition the probability of exactly two high readings out of four is "+N(tie,4)+". A test must have a false-alarm probability at most "+F(ac,1000)+" and a missed-fault probability at most "+F(bc,1000)+".",
+        stem:"A sensor on a machine takes independent readings. Each reading is either high or not high. The probability of a high reading is "+M("p")+" when there is no fault, where "+M("p<\\tfrac12")+", and "+M("1-p")+" when there is a fault. In both cases, the probability of exactly two high readings out of four is "+N(tie,4)+". A false alarm occurs if a test declares a fault when there is no fault. The probability of a false alarm must be at most "+F(ac,1000)+", and the probability of missing a fault must be at most "+F(bc,1000)+".",
         parts:[
-          P("Find the baseline probability "+M("p")+".",2,ans.frac(a,d),[
+          P("Find the value of "+M("p")+".",2,ans.frac(a,d),[
             "The probability of two high readings in four is "+M("6p^2(1-p)^2")+". Solve first for "+M("p(1-p)")+", taking the positive square root.",
-            "The two roots are "+F(a,d)+" and "+F(b,d)+". The smaller one is the baseline."]),
-          P("A four-reading rule declares a fault if at least two readings are high. Find its false-alarm probability.",2,A(four,4),[
-            "Under the baseline, calculate "+M("\\mathrm{P}(X\\ge2)")+" where "+M("X\\sim\\mathrm{B}(4,p)")+". This gives "+N(four,4)+", greater than the false-alarm limit."]),
-          P("Why can no rule of the form ‘declare a fault if at least c of four are high’ meet both limits?",2,
-            ans.choice(rng,O("limits","All cutoffs at or below two give too many false alarms. All cutoffs of three or above miss too many faults.",""),
-            [O("only2","A cutoff of two already gives too many false alarms, so no other cutoff can improve either error.","Raising the cutoff reduces false alarms but makes faults easier to miss."),O("three","A cutoff of three meets both limits.","At three the fault is missed when the count is at most two, too often for the stated limit.")],3),[
-              "At cutoff three, the missed-fault probability under "+M("1-p")+" is also "+N(four,4)+": counting at least two non-high results is equivalent. This exceeds the missed-fault limit.",
-              "Lowering the cutoff only increases false alarms; raising it only increases missed faults."]),
-          P("Instead, declare a fault if at least three out of five readings are high. When is a fifth reading actually needed to make exactly the same decision?",2,
+            "The two roots are "+F(a,d)+" and "+F(b,d)+". Since "+M("p<\\tfrac12")+", take the smaller one."]),
+          P("One test takes four readings and declares a fault if at least two of them are high. Find the probability of a false alarm for this test.",2,A(four,4),[
+            "When there is no fault, calculate "+M("\\mathrm{P}(X\\ge2)")+" where "+M("X\\sim\\mathrm{B}(4,p)")+". This gives "+N(four,4)+", which is greater than the limit for false alarms."]),
+          P("Consider tests that declare a fault if at least "+M("c")+" out of four readings are high. Why can no such test meet both limits?",2,
+            ans.choice(rng,O("limits","If "+M("c\\le2")+", there are too many false alarms. If "+M("c\\ge3")+", too many faults are missed.",""),
+            [O("only2","If "+M("c=2")+", there are too many false alarms, so no other value of "+M("c")+" can improve either error.","Increasing "+M("c")+" reduces false alarms but makes faults easier to miss."),O("three","If "+M("c=3")+", both limits are met.","When "+M("c=3")+", a fault is missed if at most two readings are high. This probability is greater than the limit.")],3),[
+              "When "+M("c=3")+", a fault is missed if at least two readings are not high. When there is a fault, each reading is not high with probability "+M("p")+", so this probability is also "+N(four,4)+". This is greater than the limit for missed faults.",
+              "Decreasing "+M("c")+" increases the probability of a false alarm. Increasing "+M("c")+" increases the probability of missing a fault."]),
+          P("A new test declares a fault if at least three out of five readings are high. After four readings, when is the fifth reading needed to make the decision?",2,
             ans.choice(rng,opts[0],opts.slice(1),3),[
-              "Zero or one high result after four cannot reach three. Three or four have already reached three.",
-              "Only two leaves the decision open: declare a fault if and only if the fifth result is high."]),
-          P("Find the false-alarm probability for this new rule.",2,A(e,5),[
-            "The rule gives exactly the same decision as the full five-reading rule for every possible sequence.",
+              "If zero or one of the first four readings is high, the total cannot reach three. If three or four are high, the total has already reached three.",
+              "If exactly two are high, a fault is declared if and only if the fifth reading is high."]),
+          P("In the new test, the fifth reading is taken only when it is needed. Find the probability of a false alarm for the new test.",2,A(e,5),[
+            "The decision is always the same as if all five readings were taken.",
             "Use "+M("\\mathrm{P}(Y\\ge3)")+" for "+M("Y\\sim\\mathrm{B}(5,p)")+". The result is "+N(e,5)+"."]),
-          P("Find the missed-fault probability for this new rule.",1,A(e,5),[
-            "Under the fault, a miss means at most two high results, equivalently at least three non-high results. The chance of a non-high reading under a fault is "+M("p")+".",
-            "So the missed-fault probability is also "+N(e,5)+"; both limits are met."]),
-          P("Find the expected number of readings under the baseline with this rule.",2,A(4*d**4+tie,4),[
-            "There are always four readings, plus one more exactly when the first four contain two highs.",
+          P("Find the probability that the new test misses a fault.",1,A(e,5),[
+            "A fault is missed if at most two of the five readings are high, so at least three are not high. When there is a fault, the probability that a reading is not high is "+M("p")+".",
+            "So the probability of missing a fault is also "+N(e,5)+"; both limits are met."]),
+          P("Find the expected number of readings taken in the new test when there is no fault.",2,A(4*d**4+tie,4),[
+            "There are always four readings, and one more if exactly two of the first four are high.",
             "Hence the expectation is "+M("4+"+latexFrac(tie,d**4))+", which is "+N(4*d**4+tie,4)+"."]),
         ],
       };
@@ -4773,7 +4773,7 @@ QB_PRACTICE_PARTS.push([133, function () { // practice-wave2-w05.js
     type:"t3-ai-matrix-transformations",unknown:"rebuild-nearest-station-regions-after-map-calibration",
     representation:"table",format:"value",levels:[5],syllabus:["3.9","3.6"],
     skills:["AI-AHL3.9.image-under-transformation","AI-SL3.6.nearest-site","AI-SL3.6.vertex"],
-    title:"Rebuild the nearest-station regions after a map correction",
+    title:"Voronoi diagrams before and after a map correction",
     build({rng}){
       const d=rng.int(3,8), e=rng.int(d+1,2*d-1), b=rng.int(2*d,3*d);
       const s=rng.pick([2,3]), f=2*d-e, t=s*s, w=rng.int(1,3);
@@ -4783,33 +4783,33 @@ QB_PRACTICE_PARTS.push([133, function () { // practice-wave2-w05.js
       const g=(t-1)*(2*d*e-e*e);
       const X=M("X"),old=F(oldN,2*b),rebuild=F(newN,2*b*t);
       const choices=[
-        O("b-c","Station B on the displayed map; station C after correction.","The corrected horizontal distances have more weight. Compare distances again."),
-        O("c-b","Station C on the displayed map; station B after correction.","On this part of the trail, the point originally belongs to B."),
-        O("same","The same station in both coordinate systems.","Unequal scaling can change the order of the distances."),
+        O("b-c","Station B on the map; station C after the correction.","The corrected horizontal distances have more weight. Compare distances again."),
+        O("c-b","Station C on the map; station B after the correction.","On this part of the trail, the point originally belongs to B."),
+        O("same","The same station on the map and after the correction.","Unequal scaling can change the order of the distances."),
       ];
       return {
         params:{d,e,b,s,w,pN,pD},
-        stem:"The coordinates shown on a map are distorted. The horizontal scale needs correcting: apply "+M("\\begin{pmatrix}"+s+"&0\\\\0&1\\end{pmatrix}")+" to every coordinate column vector. After correction, coordinates are in metres. The three stations are listed below. A point on a trail at displayed height "+M("y="+e)+" is assigned to its nearest station using ordinary Euclidean distance.",
-        table:{head:["Station","Displayed coordinates"],rows:[["A",M("(0,0)")],["B",M("("+b+","+e+")")],["C",M("(0,"+2*d+")")]]},
+        stem:"The horizontal scale of a map is wrong. The point with map coordinates "+M("(x,y)")+" has corrected coordinates "+M("(X,Y)")+", in metres, where "+M("\\begin{pmatrix}X\\\\Y\\end{pmatrix}=\\begin{pmatrix}"+s+"&0\\\\0&1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}")+". The table gives the map coordinates of three stations. A trail follows the line "+M("y="+e)+" on the map. Each point on the trail is assigned to its nearest station, measured in a straight line.",
+        table:{head:["Station","Map coordinates"],rows:[["A",M("(0,0)")],["B",M("("+b+","+e+")")],["C",M("(0,"+2*d+")")]]},
         parts:[
-          P("Find the corrected horizontal coordinate of station B.",1,ans.int(s*b),[
+          P("Find the corrected coordinate "+X+" of station B.",1,ans.int(s*b),[
             "The matrix multiplies the horizontal coordinate by "+M(String(s))+", so the corrected horizontal coordinate is "+M(String(s*b))+"."]),
-          P("For the trail point at displayed horizontal coordinate "+M(R(pN,pD))+", how does its nearest station change?",2,
+          P("Consider the point on the trail with map coordinate "+M("x="+R(pN,pD))+". Which station is nearest to this point on the map, and which is nearest after the correction?",2,
             ans.choice(rng,choices[0],choices.slice(1),3),[
-              "A is farther than C all along the trail: from the trail height, C has the smaller vertical separation and the same horizontal separation as A.",
-              "The displayed point is to the right of the displayed switch "+old+", so B is nearer before correction. It is to the left of the rebuilt switch "+rebuild+" when measured in the original displayed coordinate, so C is nearer after correction."]),
-          P("Without the correction, find the displayed horizontal coordinate on the trail where B and C tie.",2,ans.frac(oldN,2*b),[
-            "Equate "+M("(x-"+b+")^{2}")+" and "+M("x^{2}+"+f+"^{2}")+". The squared horizontal terms cancel.",
-            "The switch is at "+old+"."]),
-          P("After the correction, find the displayed horizontal coordinate where the rebuilt nearest-station boundary crosses the trail. Give your answer in the original displayed coordinate, not corrected metres.",2,ans.frac(newN,2*b*t),[
+              "A is farther away than C at every point on the trail, because C is closer vertically and A and C have the same horizontal coordinate.",
+              "On the map, B and C are equally close at "+M("x="+R(oldN,2*b))+". The point is to the right of this, so B is nearer. After the correction, B and C are equally close at map coordinate "+M("x="+R(newN,2*b*t))+". The point is to the left of this, so C is nearer."]),
+          P("Use distances on the map to find the value of "+M("x")+" at the point on the trail that is equidistant from B and C.",2,ans.frac(oldN,2*b),[
+            "Equate "+M("(x-"+b+")^{2}")+" and "+M("x^{2}+"+f+"^{2}")+". The "+M("x^2")+" terms cancel.",
+            "This gives "+M("x="+R(oldN,2*b))+"."]),
+          P("Now use corrected distances. Find the map coordinate "+M("x")+" of the point on the trail that is equidistant from B and C.",2,ans.frac(newN,2*b*t),[
             "Use the corrected coordinates for distances: equate "+M("("+s+"x-"+s*b+")^{2}")+" and "+M("("+s+"x)^{2}+"+f+"^{2}")+".",
-            "Solving directly for the displayed "+M("x")+" gives "+rebuild+". The unique nearest station flips from B to C strictly between the two switch values; at either endpoint, one construction gives a tie."]),
-          P("In corrected coordinates the line "+M("Y="+d)+" contains the tie edge for stations A and C. Find the horizontal coordinate "+X+" of its end point when the nearest-station regions are rebuilt using the corrected coordinates.",2,ans.frac(newTrip,2*s*b),[
-            "At the end point B is also the same distance away. On "+M("Y="+d)+", equate "+M("X^{2}+"+d+"^{2}")+" and "+M("(X-"+s*b+")^{2}+("+e+"-"+d+")^{2}")+".",
-            "The end point of the tie edge is at "+M("X="+frac(newTrip,2*s*b))+"."]),
-          P("Instead, stretch the complete old diagram by the same matrix. How many metres to the right of the stretched old end point is the rebuilt one?",2,ans.frac(g,2*s*b),[
-            "Before the correction, the three-way tie has displayed horizontal coordinate "+F(oldTrip,2*b)+". Stretching multiplies this coordinate by "+M(String(s))+".",
-            "Subtract the stretched old value from the rebuilt value; the difference is "+F(g,2*s*b)+" metres. The supporting line is unchanged, but its actual tie edge ends in a different place."]),
+            "Solving for the map coordinate gives "+M("x="+R(newN,2*b*t))+"."]),
+          P("A Voronoi diagram for the three stations is drawn using the corrected coordinates. The edge between the regions of A and C lies on the line "+M("Y="+d)+". Find the "+X+"-coordinate of the vertex of the diagram.",2,ans.frac(newTrip,2*s*b),[
+            "The vertex is equidistant from all three stations. On "+M("Y="+d)+", equate "+M("X^{2}+"+d+"^{2}")+" and "+M("(X-"+s*b+")^{2}+("+e+"-"+d+")^{2}")+".",
+            "The vertex is at "+M("X="+frac(newTrip,2*s*b))+"."]),
+          P("A student instead draws the Voronoi diagram on the original map and then transforms the whole diagram using the matrix. Find how far the vertex in the previous part is to the right of the vertex of the student's diagram, in metres.",2,ans.frac(g,2*s*b),[
+            "On the original map, the vertex has horizontal coordinate "+F(oldTrip,2*b)+". The matrix multiplies this coordinate by "+M(String(s))+".",
+            "Subtract this value from the answer to the previous part. The difference is "+F(g,2*s*b)+" metres."]),
         ],
       };
     },
@@ -4838,7 +4838,7 @@ QB_PRACTICE_PARTS.push([144, function () { // practice-wave2-w16.js
     type:"t4-ai-test-proportion",unknown:"compare-a-directional-proportion-and-severity-association",
     representation:"table",format:"mcq",levels:[5],syllabus:["4.18","4.11"],
     skills:["AI-AHL4.18.proportion-test","AI-SL4.11.chi-squared-independence","AI-SL4.11.conclusion"],
-    title:"Choose two tests for one table of service waits",
+    title:"Choose two tests for one table of waiting times",
     build({rng}){
       const n=rng.pick([50,60,70]),w=Math.round(.4*n)+rng.int(-1,1);
       const p=rng.pick([.4,.6]), high=rng.pick([false,true]), rev=rng.pick([false,true]);
@@ -4847,42 +4847,42 @@ QB_PRACTICE_PARTS.push([144, function () { // practice-wave2-w16.js
       const px=binomialLower(n,w,p),chi=2*(2*s-w)**2/w,py=Math.exp(-chi/2);
       const verdict=(a,b)=>a?(b?"both":"decrease"):(b?"association":"neither");
       const conclusions=[
-        O("both","There is evidence of a decrease at Site A and of an association across sites.","Compare each result separately with the stated significance level."),
-        O("decrease","There is evidence of a decrease at Site A, but not of an association across sites.","Use the binomial result for the decrease and the chi-squared result for association."),
-        O("association","There is evidence of an association across sites, but not of a decrease at Site A.","Use the binomial result for the decrease and the chi-squared result for association."),
-        O("neither","There is insufficient evidence for either claim.","A p-value less than the significance level counts as evidence against its own starting hypothesis."),
+        O("both","There is sufficient evidence for both Claim I and Claim II.","Compare each $p$-value separately with the significance level."),
+        O("decrease","There is sufficient evidence for Claim I, but not for Claim II.","Use the binomial test for Claim I and the $\\chi^2$ test for Claim II."),
+        O("association","There is sufficient evidence for Claim II, but not for Claim I.","Use the binomial test for Claim I and the $\\chi^2$ test for Claim II."),
+        O("neither","There is not sufficient evidence for either claim.","A p-value less than the significance level is evidence against $H_0$ for that test."),
       ];
       return {
         params:{n,w,p,A,B},
         table:{head:["Site","No wait","Short wait","Long wait"],rows:[["A",...A.map(M)],["B",...B.map(M)]]},
-        stem:"A service team takes one random sample of independent visits, recording the site and the wait category for each. The observed counts are shown. An earlier fixed benchmark for Site A put the probability of any wait at "+M(p.toFixed(2))+". Claim I: this probability at Site A is now lower. Claim II: site and wait category are associated. Test at the "+M("5\\%")+" significance level.",
+        stem:"A company takes a random sample of customer visits to two sites, A and B. The table shows the number of visits with no wait, a short wait and a long wait. All visits are independent. In the past, the probability that a customer at Site A had to wait (a short or a long wait) was "+M(p.toFixed(2))+". Claim I is that this probability is now lower. Claim II is that the length of wait is not independent of the site. Both claims are tested at the "+M("5\\%")+" significance level.",
         parts:[
-          P("Which pair of tests addresses Claim I and Claim II, respectively?",2,ans.choice(rng,
+          P("Which tests should be used for Claim I and Claim II, in that order?",2,ans.choice(rng,
             O("tests","A lower-tail one-sample binomial test; a chi-squared test for independence.",""),[
-            O("swapped","A chi-squared test for independence; a lower-tail one-sample binomial test.","The first test has a fixed benchmark and one site; the second uses all categories at both sites."),
-            O("gof","An upper-tail one-sample binomial test; a chi-squared goodness-of-fit test.","A claimed decrease requires a lower tail. Association is a two-variable test, not fit to a fixed distribution."),
-            O("both-sites","A comparison of the two sites’ wait proportions; a chi-squared test for independence.","Site B is not the fixed historical benchmark in Claim I.")
+            O("swapped","A chi-squared test for independence; a lower-tail one-sample binomial test.","Claim I compares one site with a fixed probability. Claim II uses all the categories at both sites."),
+            O("gof","An upper-tail one-sample binomial test; a chi-squared goodness-of-fit test.","A claimed decrease requires a lower tail. Claim II is about two variables, not about one fixed distribution."),
+            O("both-sites","A comparison of the two sites’ wait proportions; a chi-squared test for independence.","Claim I compares Site A with its own past probability, not with Site B.")
           ],4),[
-            "For Claim I, use "+M("H_0:p="+p.toFixed(2))+" against "+M("H_1:p<"+p.toFixed(2))+", with success meaning any wait at Site A.",
-            "For Claim II, the hypothesis is independence of site and the three-category wait variable."]),
-          P("Find the p-value for Claim I. Give three significant figures.",2,ans.sf(px),[
+            "For Claim I, use "+M("H_0:p="+p.toFixed(2))+" against "+M("H_1:p<"+p.toFixed(2))+", where "+M("p")+" is the probability that a customer at Site A has to wait.",
+            "For Claim II, "+M("H_0")+" is that the length of wait is independent of the site."]),
+          P("Find the $p$-value for Claim I. Give your answer to three significant figures.",2,ans.sf(px),[
             "Add the short and long waits at Site A, giving "+M(w)+" out of "+M(n)+".",
             "Find "+M("\\mathrm{P}(X\\le "+w+")")+" under "+M("X\\sim\\mathrm{B}("+n+","+p.toFixed(2)+")")+". The p-value is "+S(px)+"."]),
-          P("Find the chi-squared test statistic for the full table. Give three significant figures.",3,ans.sf(chi),[
+          P("Find the $\\chi^2$ test statistic for Claim II. Give your answer to three significant figures.",3,ans.sf(chi),[
             "Under independence, multiply each row total by the corresponding column total and divide by the grand total.",
             "Here both rows have expected counts "+M("("+String(n-w)+","+String(w/2)+","+String(w/2)+")")+", each at least five.",
             "Summing "+M("\\dfrac{(O-E)^2}{E}")+" gives "+S(chi)+". There are "+M("(2-1)(3-1)=2")+" degrees of freedom."]),
-          P("Which conclusion is supported at the stated significance level?",2,ans.choice(rng,conclusions.find(x=>x.value===verdict(px<.05,py<.05)),conclusions.filter(x=>x.value!==verdict(px<.05,py<.05)),4),[
+          P("Which conclusion is correct at the $5\\%$ significance level?",2,ans.choice(rng,conclusions.find(x=>x.value===verdict(px<.05,py<.05)),conclusions.filter(x=>x.value!==verdict(px<.05,py<.05)),4),[
             "The p-value for Claim I is "+S(px)+". The chi-squared upper-tail probability on "+M("2")+" degrees of freedom is "+S(py)+".",
-            "Compare each p-value with "+M("0.05")+" for its own claim. Not rejecting the starting hypothesis does not prove it."]),
-          P("What changes if short and long are merged into one ‘any wait’ category?",2,ans.choice(rng,
-            O("lost","The two sites have the same observed any-wait proportion. The comparison no longer tracks how long waits last.",""),[
-            O("proof","The recoded data prove the sites’ full wait distributions are identical.","The recoding erases the short–long distinction and makes no claim about the full distribution."),
+            "Compare each p-value with "+M("0.05")+" for its own claim. Not rejecting $H_0$ does not prove that it is true."]),
+          P("The short and long wait categories are now combined into one ‘wait’ category. Which statement is correct?",2,ans.choice(rng,
+            O("lost","The two sites have the same observed proportion of visits with a wait. The table no longer shows how long the waits are.",""),[
+            O("proof","The new table proves that the distributions of short and long waits are the same at both sites.","The new table does not separate short and long waits, so it cannot show this."),
             O("increase","The sites now look more different, because the two wait counts have been added.","Adding short and long produces the same observed proportion at both sites."),
-            O("benchmark","The recoding changes Claim I’s result, because Claim I previously used all three categories.","Claim I was already defined as the probability of any wait.")
+            O("benchmark","The result for Claim I changes, because that test used all three categories.","Claim I was already about the probability of having to wait.")
           ],4),[
-            "After recoding, each row has the same observed counts for no wait and any wait.",
-            "Whether a visit involves a wait and how long it lasts are different questions. The binomial analysis already used only the first of those distinctions."]),
+            "In the new table, both rows have the same observed counts.",
+            "Whether a visit involves a wait and how long it lasts are different questions. The binomial test for Claim I used only whether there was a wait, so its result does not change."]),
         ],
       };
     },
@@ -4924,31 +4924,31 @@ QB_PRACTICE_PARTS.push([149, function () { // practice-wave3-w04.js
     type:"t5-wave3-choose-euler-steps",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],syllabus:["5.16","5.14"],
     skills:["AI-AHL5.16.single-equation","AI-AHL5.16.accuracy","AI-AHL5.16.compare-values","AI-AHL5.14.separate-variables","AI-AHL5.14.particular-solution"],
     unknown:"choose-physical-step-count",representation:"words",format:"value",levels:[5],calculator:true,
-    title:"Choose an Euler step count for a decaying signal",
+    title:"Choose the number of Euler steps for a decaying signal",
     build({rng}){
       pool??=collect();const mode=rng.pick(Object.keys(pool)),{k,d,tol}=rng.pick(pool[mode]),ns=candidates(d),Tend=rng.pick([2,4,5,8,10]);
       const rate=Number((k/Tend).toFixed(5)), coeff=rate===1?"":String(rate);
       const A=rng.pick([40,65,90,120,150,180,210]), exact=A*Math.exp(-k),rows=ns.map(n=>calc(k,n));
       const q=rows[3], strict=mode==="tighten",activeTol=strict?tol/2:tol,best=rows.find(r=>pass(r,activeTol));
-      const chooseN=(n)=>choose(rng,[...ns.map(x=>O(String(x),N(x)+" steps","Choose the first count meeting both requirements.")),O("none","No allowed step count qualifies.","Compare all the permitted positive trajectories with the tolerance.")], n?String(n):"none");
+      const chooseN=(n)=>choose(rng,[...ns.map(x=>O(String(x),N(x)+" steps","Choose the smallest number of steps that meets both conditions.")),O("none","None of these numbers of steps meets both conditions.","Find the percentage error for every run whose values are all positive.")], n?String(n):"none");
       const factor=T`For a step length $h=\dfrac{${Tend}}{n}$, Euler's rule is $y_{i+1}=y_i+h\left(-${coeff}y_i\right)=\left(1-\dfrac{${k}}{n}\right)y_i$. Hence $y_n=${A}\left(1-\dfrac{${k}}{n}\right)^n$.`;
-      const physical=T`Since $y_0>0$, all Euler values stay positive exactly when $1-\dfrac{${k}}{n}>0$, or $n>${k}$. An even step count can return a positive endpoint after intermediate negative values.`;
-      const calcLine=T`The relative error in per cent is $100\dfrac{\left|y_n-y(${Tend})\right|}{y(${Tend})}$. Testing the permitted positive runs gives: `+rows.filter(r=>r.a>0).map(r=>N(r.n)+" steps: "+S(r.error)+" per cent").join("; ")+".";
-      let last=P(strict?T`The acceptance tolerance is halved to $${activeTol}\%$. Under the stricter tolerance, which permitted choice uses the fewest steps?`:"Which permitted choice uses the fewest steps and meets both requirements?",4,chooseN(best?.n),physical,calcLine,best?T`The first acceptable count is $${best.n}$.`:"Even the smallest error among the allowed positive runs exceeds the tolerance.");
+      const physical=T`Since $y_0>0$, all Euler values stay positive exactly when $1-\dfrac{${k}}{n}>0$, or $n>${k}$. With an even number of steps, the final value can be positive even when some earlier values are negative.`;
+      const calcLine=T`The relative error in per cent is $100\dfrac{\left|y_n-y(${Tend})\right|}{y(${Tend})}$. For the runs whose values are all positive: `+rows.filter(r=>r.a>0).map(r=>N(r.n)+" steps: "+S(r.error)+" per cent").join("; ")+".";
+      let last=P(strict?T`The greatest percentage error allowed is now changed to $${activeTol}\%$. Which is the smallest of the given numbers of steps that meets both conditions?`:"Which is the smallest of the given numbers of steps that meets both conditions?",4,chooseN(best?.n),physical,calcLine,best?T`The smallest number of steps that meets both conditions is $${best.n}$.`:"Even the smallest of these errors is greater than the percentage allowed.");
       if(mode==="audit"){
         const bad=rows[0];
-        last=P(T`A colleague recommends the $${bad.n}$-step run because its endpoint is positive and its percentage error meets tolerance. Which response is mathematically correct?`,4,choose(rng,[
-          O("reject","Reject it: the first intermediate value was negative.","Check the first Euler step."),
-          O("accept","Accept it: a positive endpoint guarantees positive intermediate values.","A negative multiplier can change the sign twice."),
-          O("exact","Reject it: Euler must give the exact endpoint, even within the stated tolerance.","The tolerance allows approximation, not an unphysical trajectory.")],"reject"),T`Its percentage error is ${S(bad.error)} per cent. Its first value is ${S(A*bad.a)}, so the numerical endpoint does not make the run acceptable.`,physical);
+        last=P(T`A colleague recommends the run with $${bad.n}$ steps because its final value is positive and its percentage error is small enough. Which response is correct?`,4,choose(rng,[
+          O("reject","Reject it, because the first computed value is negative.","Check the first Euler step."),
+          O("accept","Accept it, because a positive final value means that all the computed values are positive.","A negative multiplier can change the sign twice."),
+          O("exact","Reject it, because Euler's method must give the exact final value.","The percentage condition allows an approximate final value.")],"reject"),T`Its percentage error is ${S(bad.error)} per cent. Its first computed value is ${S(A*bad.a)}, which is negative, so the run is not accepted.`,physical);
       }else if(mode==="reverse"){
-        last=P("Ignore the permitted list and the error tolerance. What is the smallest positive whole-number step count for which all Euler values stay positive?",4,ans.int(Math.floor(k)+1),physical,T`The smallest integer strictly above $${k}$ is $${Math.floor(k)+1}$. A zero multiplier is not allowed.`);
+        last=P("The number of steps can now be any positive integer, and the percentage error is not considered. Find the smallest number of steps for which every computed value is positive.",4,ans.int(Math.floor(k)+1),physical,T`The smallest integer greater than $${k}$ is $${Math.floor(k)+1}$. A zero multiplier is not allowed.`);
       }
-      return {params:{mode,k,d,tol,Tend,A},stem:T`A sensor's positive excess signal $y$ decays according to $\dfrac{\mathrm{d}y}{\mathrm{d}t}=-${coeff}y$, with $y(0)=${A}$. The monitoring window is from $0$ to $${Tend}$ seconds. A simulator can use ${ns.map(N).join(", ")} equal Euler steps. A run is accepted only if every computed value is positive and the final percentage error relative to the exact value is at most $${tol}\%$.`,
+      return {params:{mode,k,d,tol,Tend,A},stem:T`The signal $y$ from a sensor after $t$ seconds satisfies $\dfrac{\mathrm{d}y}{\mathrm{d}t}=-${coeff}y$, with $y(0)=${A}$. Euler's method is used to estimate $y(${Tend})$ with $n$ equal steps, where $n$ can be ${ns.slice(0,-1).map(N).join(", ")} or ${N(ns.at(-1))}. A run of the method is accepted if it meets two conditions: every computed value of $y$ is positive, and the percentage error in the final value is at most $${tol}\%$.`,
         parts:[
-          P(T`Use separation of variables to find the exact model and give the signal at $t=${Tend}$ to three significant figures.`,3,ans.sf(exact,3),T`Integrating $\dfrac{1}{y}\,\mathrm{d}y=-${coeff}\,\mathrm{d}t$ gives $\ln y=-${coeff}t+C$. The positive initial signal gives $y(t)=${A}\mathrm{e}^{-${coeff}t}$, so the endpoint is ${S(exact)}.`),
-          P(T`For a run of $${q.n}$ steps, use the repeated Euler multiplier to find the endpoint to three significant figures.`,3,ans.sf(A*q.y,3),factor),
-          P(T`Find the percentage error for that $${q.n}$-step run to three significant figures. Enter the percentage as a number.`,2,ans.sf(q.error,3),T`Use $100\dfrac{\left|y_n-y(${Tend})\right|}{y(${Tend})}$ with unrounded values to obtain ${S(q.error)} per cent.`),
+          P(T`Solve the differential equation by separating the variables, and hence find $y(${Tend})$. Give your answer to three significant figures.`,3,ans.sf(exact,3),T`Integrating $\dfrac{1}{y}\,\mathrm{d}y=-${coeff}\,\mathrm{d}t$ gives $\ln y=-${coeff}t+C$. The positive initial signal gives $y(t)=${A}\mathrm{e}^{-${coeff}t}$, so $y(${Tend})$ is ${S(exact)}.`),
+          P(T`Use Euler's method with $${q.n}$ steps to estimate $y(${Tend})$. Give your answer to three significant figures.`,3,ans.sf(A*q.y,3),factor),
+          P(T`Find the percentage error in this estimate. Give your answer to three significant figures.`,2,ans.sf(q.error,3),T`Use $100\dfrac{\left|y_n-y(${Tend})\right|}{y(${Tend})}$ with unrounded values to obtain ${S(q.error)} per cent.`),
           last]};
     }
   });
@@ -5070,11 +5070,11 @@ QB_PRACTICE_PARTS.push([165, function () { // practice-wave4-calc05.js
   const O=(value,text)=>({value,text});
   const pick=(rng,key,os)=>ans.choice(rng,os.find(o=>o.value===key),os.filter(o=>o.value!==key),os.length);
   const direction=n=>n>0?"rising":n<0?"falling":"horizontal";
-  const both=(a,b)=>a+" in model A; "+b+" in model B.";
+  const both=(a,b)=>"The slope is "+a+" in model A and "+b+" in model B.";
   const pt=([x,y])=>"$("+x+","+y+")$";
   register({type:"t5-cw4-slope-field-probe",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],
     syllabus:["5.15"],skills:["AI-AHL5.15.gradient-at-point","AI-AHL5.15.match-field","AI-AHL5.15.zero-gradient-curve","AI-AHL5.15.sketch-solution"],unknown:"distinguish-slope-fields-with-limited-readings",representation:"words",format:"value",
-    levels:[5],calculator:true,title:"Which slope-field reading would settle it?",
+    levels:[5],calculator:true,title:"Distinguish between two slope fields",
     build({rng}){
       const a=rng.int(-4,4),b=rng.int(-4,4),k=rng.int(2,5),l=rng.int(2,5),s=rng.pick([-1,1]),edge=rng.pick(["A","B"]);
       const at=(u,v)=>[a+u,b+v],sign=s===1?"rising":"falling",opp=direction(-s);
@@ -5082,31 +5082,32 @@ QB_PRACTICE_PARTS.push([165, function () { // practice-wave4-calc05.js
       const shown=rng.pick([["I","L","X"],["L","X","I"],["X","I","L"],["I","X","L"],["L","I","X"],["X","L","I"]]);
       const nm=t=>"P_"+(shown.indexOf(t)+1), report=t=>"$"+nm(t)+"$";
       const probes=shown.map(t=>O(t,report(t)+" at "+pt(points[t])));
+      const named=shown.map(t=>"$"+nm(t)+pt(points[t]).slice(1));
       const minus=n=>n>0?"-"+n:n<0?"+"+(-n):"";
       const bright=edge==="A"?s*(1-l*k):s*(k*l-1);
       const boundary=edge==="A"?k*s:s;
-      return {params:{a,b,k,l,s,edge,points,shown},stem:"Two slope fields show the possible directions of short tangent segments. Write $u=x"+minus(a)+"$ and $v=y"+minus(b)+"$. Model A gives $y'="+k+"u-v$; model B gives $y'=u-"+l+"v$. A full reading reports rising, horizontal or falling, not the magnitude of the slope.",
+      return {params:{a,b,k,l,s,edge,points,shown},stem:"Two models, A and B, give two different slope fields. Let $u=x"+minus(a)+"$ and $v=y"+minus(b)+"$. In model A, $y'="+k+"u-v$. In model B, $y'=u-"+l+"v$. An instrument shows whether the slope at a point is rising, horizontal or falling, but it does not show the value of the gradient. The slopes are considered at the points "+named[0]+", "+named[1]+" and "+named[2]+".",
         parts:[
-          P("Evaluate the gradient in model A at "+pt(points.X)+".",1,ans.int(2*s*k),"Here $u="+(2*s)+"$ and $v=0$, so model A gives "+F(2*s*k)+"."),
-          P("Why does a full reading at "+pt(points.X)+" fail to distinguish the models?",2,
+          P("Find the gradient at "+pt(points.X)+" in model A.",1,ans.int(2*s*k),"Here $u="+(2*s)+"$ and $v=0$, so model A gives "+F(2*s*k)+"."),
+          P("Why can the instrument not distinguish between the two models at "+pt(points.X)+"?",2,
             pick(rng,"same",[O("same",both(sign,sign)),O("flip",both(sign,opp)),O("zero",both("horizontal","horizontal"))]),
-            "The two slopes are "+F(2*s*k)+" and "+F(2*s)+". The device reports their common direction, not their different magnitudes."),
-          P("Which two lines contain the horizontal segments?",2,pick(rng,"exact",[
+            "The two slopes are "+F(2*s*k)+" and "+F(2*s)+". The instrument shows only that both are "+sign+"."),
+          P("On which line is the slope horizontal in each model?",2,pick(rng,"exact",[
             O("exact","A: $v="+k+"u$; B: $v=\\dfrac{u}{"+l+"}$."),
             O("swapped","A: $v=\\dfrac{u}{"+l+"}$; B: $v="+k+"u$."),
             O("reversed","A: $v="+k+"u$; B: $v="+l+"u$.")]),
-            "Set each derivative to zero separately. This fixes a line of locations, not a horizontal solution curve."),
-          P("The three candidate probes are "+shown.map(t=>report(t)+" at "+pt(points[t])).join(", ")+". At which probe do the models predict strictly opposite directions?",2,pick(rng,"I",probes),
+            "Set each derivative equal to zero. The gradient is zero at every point on this line, but the line is not a solution curve."),
+          P("At which of the three points is the slope rising in one model and falling in the other?",2,pick(rng,"I",probes),
             "At "+report("I")+", the gradients are "+F(s*(k-1))+" and "+F(s*(1-l))+". They have opposite signs. At "+report("L")+" one gradient is exactly zero; at "+report("X")+" both signs agree."),
-          P("The replacement instrument can only report horizontal or not horizontal. Which probe now distinguishes the models?",2,pick(rng,"L",probes),
-            "At "+report("L")+", model "+edge+" gives $0$ and the other model gives "+F(bright)+". A pair of opposite nonzero slopes would both be reported as not horizontal."),
-          P("In model "+edge+", the segment at "+pt(points.L)+" is horizontal. Move one unit to the right, keeping $y$ fixed. What gradient does the model give at the new point?",1,
+          P("A second instrument shows only whether the slope is horizontal or not horizontal. At which of the three points can it distinguish between the two models?",2,pick(rng,"L",probes),
+            "At "+report("L")+", model "+edge+" gives $0$ and the other model gives "+F(bright)+". At each of the other two points, the slope is not horizontal in either model."),
+          P("In model "+edge+", the slope at "+pt(points.L)+" is horizontal. Find the gradient in this model at the point one unit to the right of "+pt(points.L)+".",1,
             ans.int(edge==="A"?k:1),"At the first point $v="+boundary+"$ and the gradient is zero. Increasing $x$ by one increases $u$ by one; in model "+edge+" the gradient rises by "+F(edge==="A"?k:1)+"."),
-          P("Does the horizontal segment at "+report("L")+" show that $y="+points.L[1]+"$ is a constant solution in model "+edge+"?",2,pick(rng,"no",[
-            O("no","No. At the same height, the model also gives a nonzero gradient."),
-            O("yes","Yes. A single horizontal segment fixes the solution at that height."),
-            O("unknown","The exact magnitude at the first point is needed before we can answer.")]),
-            "For a constant solution, the derivative must be zero along the entire horizontal line. The point one unit to the right disproves that.")
+          P("Does the horizontal slope at "+report("L")+" show that $y="+points.L[1]+"$ is a solution of the differential equation in model "+edge+"?",2,pick(rng,"no",[
+            O("no","No. The gradient is not zero at another point on this line."),
+            O("yes","Yes. One horizontal slope shows that $y$ is constant."),
+            O("unknown","It is not possible to decide without another measurement.")]),
+            "For a constant solution, the derivative must be zero at every point on the line. It is not zero at the point one unit to the right.")
         ]};
     }
   });
@@ -5142,13 +5143,13 @@ QB_PRACTICE_PARTS.push([166, function () { // practice-wave4-chi01.js
     return 1-Math.exp(-z)*z**1.5*sum/(.75*Math.sqrt(Math.PI));
   }
   const decision=(p)=>p<alpha?"Reject":"Do not reject";
-  const assessment=(bname,p)=>bname+": "+SF(p)+". "+decision(p)+" the fitted model.";
-  const pWork=(s,p,df)=>"On the calculator use the chi-square right-tail probability above the unrounded statistic (about "+SF(s)+") with "+F(df)+" degrees of freedom. This gives $p="+fmt.sf(p,3)+"$.";
+  const assessment=(bname,p)=>bname+": "+SF(p)+". "+decision(p)+" the model.";
+  const pWork=(s,p,df)=>"On the calculator, find the upper-tail chi-squared probability above the unrounded statistic (about "+SF(s)+") with "+F(df)+" degrees of freedom. This gives $p="+fmt.sf(p,3)+"$.";
   register({
     type:"t4-cw4-chi-two-legal-groupings",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],
     syllabus:["4.12"],skills:["AI-AHL4.12.combine-categories","AI-AHL4.12.reduce-df"],
     unknown:"audit-goodness-of-fit-across-legal-category-pools",representation:"table",format:"value",
-    levels:[5],calculator:true,title:"When a chi-square decision depends on grouping",
+    levels:[5],calculator:true,title:"Combine categories in a chi-squared goodness-of-fit test",
     build({rng}){
       const mode=rng.pick(Object.keys(bank)), fixture=rng.pick(bank[mode]), reversed=rng.pick([true,false]);
       const firstExpected=fixture.slice(0,3),firstObserved=fixture.slice(3);
@@ -5161,42 +5162,42 @@ QB_PRACTICE_PARTS.push([166, function () { // practice-wave4-chi01.js
       const reject=ps.map(p=>p<alpha),fixedReject=fixedPs.map(p=>p<alpha), flips=reject.map((x,i)=>x!==fixedReject[i]);
       const match=(a,b)=>a?(b?"both":"p"):(b?"q":"neither");
       return {params:{mode,fixture,reversed,o,e,n,pooledObserved,pooledExpected,df,fixedDf,stats,ps,fixedPs,reject,fixedReject,flips},
-        stem:"An independent random sample of "+F(n)+" service response times is sorted into bands A to E, from shortest to longest. A model assigns fixed probabilities to bands A, B and C. It splits the remaining probability between D and E using one parameter fitted from the observed ratio of D to E. The expected counts in the table come from this fit. Test the model at the "+F(alpha)+" significance level. Only adjacent bands may be combined, and every expected count used in the test must be greater than "+F(5)+".",
+        stem:"A random sample of "+F(n)+" service response times is sorted into five bands, A to E, from shortest to longest. In a model for these times, the probabilities of bands A, B and C are fixed. The remaining probability is divided between D and E using one parameter, which is estimated from the observed data. The table shows the observed frequencies and the expected frequencies for this model. A $\\chi^2$ goodness-of-fit test is carried out at the "+F(alpha)+" significance level. Only adjacent bands can be combined, and every expected frequency used in the test must be greater than "+F(5)+".",
         table:{head:["Band","Observed","Expected"],rows:bands.map((b,i)=>[b,F(o[i]),F(e[i])])},
         parts:[
-          P("Why is pooling needed, and which two alternatives combine as few bands as possible?",3,
+          P("Why must some bands be combined, and in which ways can this be done by combining only two bands?",3,
             choice(rng,[
-              O("pools","B has a low expected count. Merge A with B, or merge B with C.","Either single merge removes the only expected count at or below the permitted minimum."),
-              O("one-pool","B has a low expected count. Merge B with C only.","A and B are also adjacent and have a sufficiently large combined expected count."),
-              O("tails","D and E must be merged because their counts were fitted.","The fitting changes the degrees of freedom; it does not make these expected counts too small."),
-              O("none","No pooling is needed because the total sample is large.","The minimum applies to each expected count, not the sample size.")],"pools"),
-            "Band B has expected count "+F(e[1])+". Keeping it alone breaks the rule. The alternatives are P: merge A and B, or Q: merge B and C. Either leaves four bands, each with expected count greater than "+F(5)+"."),
-          P("Both procedures combine one pair: P combines A and B, and Q combines B and C. Find the degrees of freedom used in each test.",2,
-            ans.int(df),"Both groupings retain four categories. Subtract one for the fixed total and one for the fitted D–E split: $4-1-1=2$."),
+              O("pools","The expected frequency of B is too small. Combine A and B, or combine B and C.","Each of these removes the only expected frequency that is too small."),
+              O("one-pool","The expected frequency of B is too small. The only way is to combine B and C.","A and B are also adjacent, and their combined expected frequency is large enough."),
+              O("tails","D and E must be combined because a parameter was estimated for them.","Estimating a parameter changes the degrees of freedom. The expected frequencies of D and E are large enough."),
+              O("none","No bands need to be combined, because the total sample is large.","The condition is about each expected frequency, not the sample size.")],"pools"),
+            "Band B has expected frequency "+F(e[1])+", which is not greater than "+F(5)+". Combining A and B, or combining B and C, leaves four bands, each with expected frequency greater than "+F(5)+"."),
+          P("In test P, bands A and B are combined. In test Q, bands B and C are combined instead. The number of degrees of freedom is the same for both tests. Find this number.",2,
+            ans.int(df),"Both tests have four categories. Subtract one for the fixed total and one for the estimated parameter: $4-1-1=2$."),
           ...["P","Q"].map((name,i)=>{
             const report=p=>"$\\chi^2="+fmt.sf(stats[i],3)+",\\quad p="+fmt.sf(p,3)+"$";
-            return P("Find the test statistic and p-value for "+name+" to three significant figures. Select the matching pair.",2,
-              choice(rng,[O("exact",report(ps[i]),"This uses the pooled counts and the fitted-model degrees of freedom."),
-                O("fixed",report(fixedPs[i]),"This p-value treats the fitted parameter as fixed."),
-                O("left",report(1-ps[i]),"This p-value uses the lower tail instead of the upper tail.")],"exact"),
-              "For "+name+", the pooled observed counts are "+list(pooledObserved[i])+" and expected counts are "+list(pooledExpected[i])+".",
+            return P("Find the test statistic and the $p$-value for test "+name+". Which values are correct to three significant figures?",2,
+              choice(rng,[O("exact",report(ps[i]),"This uses the combined frequencies and the correct degrees of freedom."),
+                O("fixed",report(fixedPs[i]),"This $p$-value uses too many degrees of freedom. One parameter was estimated from the data."),
+                O("left",report(1-ps[i]),"This $p$-value uses the lower tail instead of the upper tail.")],"exact"),
+              "For test "+name+", the observed frequencies are "+list(pooledObserved[i])+" and the expected frequencies are "+list(pooledExpected[i])+".",
               "Use those two lists. The sum of $\\dfrac{(O-E)^2}{E}$ is "+SF(stats[i])+".",pWork(stats[i],ps[i],df));
           }),
-          P("Which procedures reject the fitted model at this significance level?",2,
+          P("In which tests is the model rejected at this significance level?",2,
             choice(rng,[O("both","Both P and Q."),O("p","P only."),O("q","Q only."),O("neither","Neither P nor Q.")],match(...reject)),
-            assessment("P",ps[0])+" "+assessment("Q",ps[1])+" Not rejecting is not proof that the model is true."),
-          P("Which rule would avoid picking a grouping for its result?",1,
+            assessment("P",ps[0])+" "+assessment("Q",ps[1])+" Not rejecting the model does not prove that it is true."),
+          P("Which rule avoids choosing which bands to combine because of the result it gives?",1,
             choice(rng,[
-              O("before","Choose a context-based pooling rule before inspecting the data.","This prevents choosing a grouping because of the resulting decision."),
-              O("smallest","Use whichever permitted grouping gives the smaller p-value.","This selects evidence after seeing the results."),
-              O("largest","Use whichever permitted grouping gives the larger p-value.","This also selects evidence after seeing the results.")
+              O("before","Decide which bands to combine, using the context, before looking at the data.","The choice cannot then depend on the result."),
+              O("smallest","Use the test that gives the smaller $p$-value.","This makes the choice after seeing the results."),
+              O("largest","Use the test that gives the larger $p$-value.","This also makes the choice after seeing the results.")
             ],"before"),
-            "For example, the analyst could decide in advance which neighbouring times receive the same service rating. If no rule was set and the decisions disagree, report the sensitivity."),
-          P("What degrees of freedom would someone use if they incorrectly treated every model parameter as fixed?",1,ans.int(fixedDf),
-            "The incorrect calculation would be $4-1=3$. The observed and expected lists, and the test statistics, would not change."),
-          P("Which decisions would change under this incorrect assumption?",1,
+            "For example, bands that are given the same service rating could be combined. If no rule was chosen in advance and the two tests give different conclusions, both results should be reported."),
+          P("A student forgets that one parameter was estimated from the data. Find the number of degrees of freedom that the student would use.",1,ans.int(fixedDf),
+            "The incorrect calculation would be $4-1=3$. The frequencies and the test statistics would not change."),
+          P("For which tests would the student reach a different conclusion from the correct one?",1,
             choice(rng,[O("both","Both P and Q."),O("p","P only."),O("q","Q only."),O("neither","Neither P nor Q.")],match(...flips)),
-            "Recalculate the right-tail probabilities with "+F(fixedDf)+" degrees of freedom, holding the statistics fixed. "+
+            "Find the upper-tail probabilities with "+F(fixedDf)+" degrees of freedom, using the same test statistics. "+
             assessment("P",fixedPs[0])+" "+assessment("Q",fixedPs[1]))
         ]};
     }
@@ -5507,7 +5508,7 @@ QB_PRACTICE_PARTS.push([196, function () { // practice-wave5-stat03.js
   const skills=["AI-AHL4.19.transition-matrix","AI-AHL4.19.steady-state","AI-AHL4.19.interpret-model","AI-AHL1.15.eigenvalues","AI-AHL1.15.eigenvectors"];
   register({type:"t4-cw5-even-week-transition",home:"ai-hl",notFor:["aa-sl","aa-hl","ai-sl"],
     syllabus:["4.19","1.15"],skills,unknown:"infer-weekly-model-from-two-week-matrix",representation:"words",format:"value",
-    levels:[5],calculator:true,title:"Can two-week records reveal the weekly model?",
+    levels:[5],calculator:true,title:"Find a weekly transition matrix from a two-week matrix",
     build({rng}){
       const d=rng.int(3,8),mode=rng.pick(["odd-week","stationary","one-model"]),flip=rng.int(0,1);
       const n0=mode==="one-model"?1:mode==="stationary"?1:rng.pick([2,3,4]);
@@ -5515,35 +5516,35 @@ QB_PRACTICE_PARTS.push([196, function () { // practice-wave5-stat03.js
       const n=flip?q-n0:n0,D=q*d*d, R11=n*d*d+q-n,R12=n*d*d-n;
       const pos=n*d+q-n,neg=n*d-q+n;
       const table={head:["After two weeks","From A","From B"],rows:[["In A",F(R11,D),F(R12,D)],["In B",F(D-R11,D),F(D-R12,D)]]};
-      const validity="The negative branch would give candidate entries "+F(neg,q*d)+" from A to A and "+F(n*d+n,q*d)+" from B to A.";
+      const validity="If the second eigenvalue of $T$ is negative, the probability of moving from A to A is "+F(neg,q*d)+" and the probability of moving from B to A is "+F(n*d+n,q*d)+".";
       let final, w=null;
       if(mode==="odd-week"){
         w=rng.pick([1,3]);
         const s=d**w;
-        final=P("Everyone starts in A. When the weekly model uses the negative eigenvalue, find the proportion in A after "+F(w)+(w===1?" week.":" weeks."),3,ans.frac(n*s-q+n,q*s),
-          "The starting column is the stationary column plus a multiple of the other eigenvector. The contribution from the second eigenvector is multiplied by the negative eigenvalue once per week. After the stated odd number of weeks the proportion in A is "+F(n*s-q+n,q*s)+".");
+        final=P("At the start, all the volunteers work on rota A. The second eigenvalue of $T$ is negative. Find the proportion of volunteers on rota A after "+F(w)+(w===1?" week.":" weeks."),3,ans.frac(n*s-q+n,q*s),
+          "Write the starting vector as the stationary vector plus a multiple of the other eigenvector. This second part is multiplied by the negative eigenvalue every week. The proportion on rota A is then "+F(n*s-q+n,q*s)+".");
       }else if(mode==="stationary"){
-        final=P("The group starts at the stationary proportions. Can a week-one record distinguish the two weekly models?",3,choice(rng,"no",[
-          O("no","No. Both preserve the stationary proportions."),O("odd","Yes. Odd weeks always distinguish the models."),
-          O("zero","Yes. A zero transition probability forces one state to disappear.")
-        ]),"The starting column has no contribution from the second eigenvector. Its stationary eigenvalue is the same in both models, so the record cannot distinguish them.");
+        final=P("At the start, the proportions on each rota are the stationary proportions. Would the proportions after one week show which of the two matrices $T$ is correct?",3,choice(rng,"no",[
+          O("no","No. With both matrices, the proportions do not change."),O("odd","Yes. The two matrices always give different proportions after an odd number of weeks."),
+          O("zero","Yes. With one of the matrices, there are no volunteers on one of the rotas after one week.")
+        ]),"The starting vector is an eigenvector with eigenvalue $1$ for both matrices, so the proportions after one week are the same for both.");
       }else{
-        final=P("Everyone starts in B. Find the proportion in A after one week under the valid weekly model.",3,ans.frac(n*d-n,q*d),
-          "Use the positive eigenvalue and apply the weekly model to the column for state B. This gives "+F(n*d-n,q*d)+".");
+        final=P("At the start, all the volunteers work on rota B. Find the proportion of volunteers on rota A after one week.",3,ans.frac(n*d-n,q*d),
+          "Use the positive eigenvalue and multiply the starting vector for rota B by $T$. This gives "+F(n*d-n,q*d)+".");
       }
       return {params:{n,q,d,mode,w},table,
-        stem:"Each volunteer works on rota A or rota B. Each week the same unknown transition matrix $T$ multiplies the column of proportions in A and B. The table gives the entries of the matrix $R=T^2$. A column tells you where a volunteer is after two weeks given their starting rota. The same starting rota labels apply to the columns of $T$. Since $TR=RT$ and $R$ has two distinct eigenvalues, you may use the fact that $T$ acts by multiplication on each eigenvector of $R$.",
+        stem:"Each week, every volunteer works on rota A or rota B. The changes from one week to the next are modelled by a transition matrix $T$, which is the same every week but is not known. The table gives the probabilities for a change over two weeks, which are the entries of the matrix $R=T^2$. In both $R$ and $T$, the columns represent the starting rota. It is given that every eigenvector of $R$ is also an eigenvector of $T$.",
         parts:[
-          P("Find the proportion in A in the stationary distribution for $R$.",2,ans.frac(n,q),
+          P("Find the proportion of volunteers on rota A in the steady state of $R$.",2,ans.frac(n,q),
             "Set $Rv=v$ with entries adding to one. Solve for the first entry to obtain "+F(n,q)+"."),
-          P("Find the eigenvalue of $R$ for the column with entries $1$ and $-1$.",2,ans.frac(1,d*d),
-            "Multiply $R$ by the column and compare its first entry with the original first entry. The eigenvalue is "+F(1,d*d)+"."),
-          P("The corresponding eigenvalue of $T$ may have either sign. Find its positive value.",2,ans.frac(1,d),
+          P("One eigenvector of $R$ is $\\begin{pmatrix}1\\\\-1\\end{pmatrix}$. Find the corresponding eigenvalue of $R$.",2,ans.frac(1,d*d),
+            "Multiply $R$ by this vector and compare the first entries. The eigenvalue is "+F(1,d*d)+"."),
+          P("For the same eigenvector, the eigenvalue of $T$ can be positive or negative. Find its positive value.",2,ans.frac(1,d),
             "Squaring the eigenvalue of $T$ must give the eigenvalue of $R$. Take the positive square root."),
-          P("If $T$ uses the positive eigenvalue in the preceding part, find the probability of moving from A to A in one week.",3,ans.frac(pos,q*d),
-            "The weekly action on the stationary vector preserves it, because the total proportion must still be one. Split the column that starts in A into the stationary vector plus a multiple of the second eigenvector, and apply $T$. Its first entry becomes "+F(pos,q*d)+"."),
-          P("How many weekly transition matrices with probabilities from zero to one, inclusive, give the observed $R$?",3,ans.int(mode==="one-model"?1:2),
-            validity,mode==="one-model"?"One of these two probabilities falls outside the permitted range. Only the positive branch is valid.":"Both probabilities and their complements are in range. Both signs therefore give valid weekly models."),
+          P("For the matrix $T$ with this positive eigenvalue, find the probability that a volunteer on rota A is also on rota A one week later.",3,ans.frac(pos,q*d),
+            "Multiplying the stationary vector by $T$ does not change it. Write the starting vector for rota A as the stationary vector plus a multiple of the second eigenvector, and multiply by $T$. The first entry is "+F(pos,q*d)+"."),
+          P("Find the number of possible transition matrices $T$ for which $T^2=R$.",3,ans.int(mode==="one-model"?1:2),
+            validity,mode==="one-model"?"One of these is not between $0$ and $1$, so only the positive eigenvalue gives a transition matrix.":"These are both between $0$ and $1$, so the positive and the negative eigenvalue both give a transition matrix."),
           final
         ]};
     }
@@ -8251,15 +8252,15 @@ R("repair-after-closure","table",["AI-AHL3.16.kruskal"],"Repair a minimum spanni
  const w=[r.int(2,5)];for(let j=1;j<8;j++)w.push(w[j-1]+gaps[(j-1)%3]);
  const base=[0,1,3,5],after=[1,2,3,5],edge=j=>tag(...edges[j]),distance=ids=>ids.reduce((n,j)=>n+w[j],0);
  const order=r.shuffle([...Array(8).keys()]);
- return{params:{nodes,edges,w},stem:"The table lists all available links of an undirected network joining five stations. The weights are costs in units.",
+ return{params:{nodes,edges,w},stem:"The table lists all available links of an undirected network joining five stations. The cost of a link is its weight.",
  table:{head:["Link","Cost"],rows:order.map(j=>[edge(j),F.m(F.num(w[j]))])},parts:[
- P("Use Kruskal’s algorithm on the original network. Which list gives the accepted links in order?",2,A.pick({text:base.map(edge).join(", "),value:"tree"},[{text:[0,1,2,3].map(edge).join(", "),value:"cheapest-four",why:"The third of these links makes a cycle."},{text:[0,1,3,4].map(edge).join(", "),value:"second-cycle",why:"The last of these links makes a cycle."},{text:[0,1,3,6].map(edge).join(", "),value:"dearer",why:"A cheaper link reaches the last station."}]),
+ P("Use Kruskal’s algorithm on the original network. Which list gives the links of the minimum spanning tree in the order in which they are chosen?",2,A.pick({text:base.map(edge).join(", "),value:"tree"},[{text:[0,1,2,3].map(edge).join(", "),value:"cheapest-four",why:"The third of these links makes a cycle."},{text:[0,1,3,4].map(edge).join(", "),value:"second-cycle",why:"The last of these links makes a cycle."},{text:[0,1,3,6].map(edge).join(", "),value:"dearer",why:"A cheaper link reaches the last station."}]),
    "Add "+edge(0)+" and "+edge(1)+". Skip "+edge(2)+" because it now makes a cycle. Add "+edge(3)+", skip "+edge(4)+" for the same reason, and add "+edge(5)+"."),
- P("Find the total cost of the original minimum spanning tree.",1,A.int(distance(base)),"Add the costs of the four accepted links: "+F.m(F.num(distance(base)))+"."),
- P("Link "+edge(0)+" closes. Which link is added to replace it in the new minimum spanning tree?",1,A.pick({text:edge(2),value:edges[2]},[3,4,5,6].filter(j=>j!==3&&j!==5).concat(7).map(j=>({text:edge(j),value:edges[j],why:"A cheaper available link reconnects the network."}))),
-  edge(2)+" is now the only available link incident to "+a+". The other three links of the original tree remain optimal."),
- P("Find the increase in the minimum total cost.",2,A.int(distance(after)-distance(base)),
-   "Re-running Kruskal gives "+after.map(edge).join(", ")+". The new total is "+F.m(F.num(distance(after)))+". Subtract the original total to get "+F.m(F.num(distance(after)-distance(base)))+".")
+ P("Find the total cost of the original minimum spanning tree.",1,A.int(distance(base)),"Add the costs of the four chosen links: "+F.m(F.num(distance(base)))+"."),
+ P("Link "+edge(0)+" closes. Which link replaces it in the new minimum spanning tree?",1,A.pick({text:edge(2),value:edges[2]},[3,4,5,6].filter(j=>j!==3&&j!==5).concat(7).map(j=>({text:edge(j),value:edges[j],why:"A cheaper available link reconnects the network."}))),
+  edge(2)+" is now the only available link at "+a+". The other three links of the original tree remain optimal."),
+ P("Find the increase in the total cost of the minimum spanning tree.",2,A.int(distance(after)-distance(base)),
+   "Using Kruskal’s algorithm again gives "+after.map(edge).join(", ")+". The new total is "+F.m(F.num(distance(after)))+". Subtract the original total to get "+F.m(F.num(distance(after)-distance(base)))+".")
  ]};
 });
 R("cycle-chord-route","words",["AI-AHL3.16.eulerian","AI-AHL3.16.hamiltonian"],"Compare Eulerian and Hamiltonian routes before and after removing a link",({rng:r})=>{
@@ -8274,13 +8275,13 @@ R("cycle-chord-route","words",["AI-AHL3.16.eulerian","AI-AHL3.16.hamiltonian"],"
  const trail=kind===0?cycle.concat(nodes[j]):kind===1?[nodes[j],...cycle,extra[1][1]]:null;
  const remove=tag(...extra[0]),more=extra.length===2,links=extra.map(e=>tag(...e)).join(" and ");
  return{params:{nodes,extra,trail},stem:"An undirected network has the cycle "+route(cycle)+ (more?" and two extra links, ":" and one extra link, ")+links+". There are no other links.",parts:[
-  P("How many vertices have odd degree in the original network?",1,A.int(odd.length),
+  P("Find the number of vertices of odd degree in the original network.",1,A.int(odd.length),
    "Each extra link adds one to the degree of its two endpoints. The vertices that end up with odd degree are "+odd.join(", ")+"."),
   P("Give an open Eulerian trail, or explain why none exists.",2,A.self(trail?route(trail):"No open Eulerian trail exists: four vertices have odd degree."),
    trail?"This route uses every link exactly once and joins the two odd-degree vertices.":"A connected graph has an open Eulerian trail only when exactly two vertices have odd degree."),
   P("Give a Hamiltonian cycle for the original network.",1,A.self(route(cycle)),
    "Use the listed cycle without the extra links. It visits every vertex exactly once before returning to the start."),
-  P("After removing link "+remove+", which of these exist?",2,
+  P("Link "+remove+" is removed. Which of these exist in the new network?",2,
    ((o,i)=>A.pick(o[i],[o[1-i],o[2],o[3]]))([{text:"A Hamiltonian cycle only",value:"hamiltonian"},{text:"Both an Eulerian circuit and a Hamiltonian cycle",value:"both"},{text:"An Eulerian circuit only",value:"eulerian",why:"The listed cycle is still available and visits every vertex once."},{text:"Neither",value:"neither",why:"The listed cycle is still available and visits every vertex once."}],more?0:1),
    more?"The other extra link still gives its two endpoints odd degree, so there is no Eulerian circuit. The original cycle is still available.":"All vertices now have degree two, and the original cycle uses every link and visits every vertex.")
  ]};
@@ -8421,101 +8422,101 @@ const N=x=>T`$${num(x)}$`,P=(prompt,marks,answer,...working)=>({prompt,marks,ans
 const Q=(params,stem,parts)=>({params,stem,parts});
 const C=(r,k,o)=>{const list=o.map(([value,text])=>({value,text}));return A.choice(r,list.find(x=>x.value===k),list.filter(x=>x.value!==k));};
 const add=(slug,title,code,level,rep,tags,build)=>{const prefix="AI-AHL"+code+".";return E.register({type:"w6-number-"+slug,title,home:"ai-hl",syllabus:[code],levels:[level],unknown:"reason",representation:rep,format:"value",skills:tags.split(" ").map(x=>prefix+x),source:"original-wave6",calculator:level===4,build});};
-const cx=(a,b)=>num(a)+(b<0?" - ":" + ")+num(Math.abs(b))+T`\mathrm{i}`;
+const cx=(a,b)=>num(a)+(b<0?" - ":" + ")+(Math.abs(b)===1?"":num(Math.abs(b)))+T`\mathrm{i}`;
 
-add("power-identity-backsolve","Recover a missing exponent from equality at every positive input","1.10",3,"equation","simplify-algebraic roots-as-powers evaluate-numerical",({rng:r})=>{
+add("power-identity-backsolve","Find an unknown exponent","1.10",3,"equation","simplify-algebraic roots-as-powers evaluate-numerical",({rng:r})=>{
  const p=r.int(2,7),q=r.int(3,5),d=r.int(1,5),k=3*q-d,m=k-2*p;
- return Q({p,q,d},T`For every $x>0$, two procedures produce the same number: $x^{\frac{m}{6}}\sqrt[3]{x^{${p}}}=\dfrac{\sqrt{x^{${q}}}}{x^{${frac(d,6)}}}$.`,[
- P("Write the right side as an exact single power of $x$. Enter its exponent.",2,A.frac(k,6),T`The square root gives exponent $${frac(q,2)}$. Subtract $${frac(d,6)}$ when dividing: $${frac(k,6)}$.`),
- P("Find the missing integer $m$.",2,A.int(m),T`The left side has exponent $\dfrac{m+${2*p}}{6}$. Equate the two exponents to get $m=${num(m)}$.`),
- P("Find their common output at $x=64$.",1,A.int(2**k),T`Since $64=2^{6}$, substitute into the combined power to get $2^{${k}}$.`)
+ return Q({p,q,d},T`For all $x>0$, $x^{\frac{m}{6}}\sqrt[3]{x^{${p}}}=\dfrac{\sqrt{x^{${q}}}}{x^{${frac(d,6).replace("\\dfrac","\\frac")}}}$, where $m$ is an integer.`,[
+ P("The right-hand side can be written as $x^{k}$. Find the exact value of $k$.",2,A.frac(k,6),T`The square root gives exponent $${frac(q,2)}$. Subtract $${frac(d,6)}$ when dividing: $${frac(k,6)}$.`),
+ P("Find the value of $m$.",2,A.int(m),T`The left side has exponent $\dfrac{m+${2*p}}{6}$. Equate the two exponents to get $m=${num(m)}$.`),
+ P("Find the value of each side when $x=64$.",1,A.int(2**k),T`Since $64=2^{6}$, the value is ${k===6?"$64$":T`$64^{${frac(k,6).replace("\\dfrac","\\frac")}}=2^{${k}}$`}.`)
  ]);
 });
-add("power-fourth-root-filter","Solve a hidden quadratic and reject an invalid fourth-root branch","1.10",3,"equation","roots-as-powers evaluate-numerical",({rng:r})=>{
+add("power-fourth-root-filter","Solve an equation with fractional powers","1.10",3,"equation","roots-as-powers evaluate-numerical",({rng:r})=>{
  const a=r.int(2,5),b=a+r.int(2,6),c=b-a,k=a*b;
- return Q({a,b},T`Consider $x^{\frac{1}{2}}+${c}x^{\frac{1}{4}}=${k}$ for $x\geq 0$. A substitution $u=x^{\frac{1}{4}}$ turns it into a quadratic.`,[
- P("Find its larger root in $u$.",2,A.int(a),T`$u^2+${c}u-${k}=(u-${a})(u+${b})$. The larger root is $${a}$.`),
- P("Why must the smaller root in $u$ be rejected?",1,C(r,"domain",[["domain","The principal fourth root is nonnegative."],["quadratic","A real quadratic cannot have a negative root."],["power","Raising a negative root to the fourth power gives a negative value."]]),T`The smaller root is $${-b}$, but $u$ is the principal fourth root, so $u\geq 0$.`),
- P("Find the solution for $x$.",2,A.int(a**4),T`Raise the admissible root to the fourth power: $${a}^{4}=${a**4}$.`)
+ return Q({a,b},T`Consider the equation $x^{\frac{1}{2}}+${c}x^{\frac{1}{4}}=${k}$ for $x\geq 0$. The substitution $u=x^{\frac{1}{4}}$ gives a quadratic equation in $u$.`,[
+ P("Find the larger root of the quadratic equation in $u$.",2,A.int(a),T`$u^2+${c}u-${k}=(u-${a})(u+${b})$. The larger root is $${a}$.`),
+ P("Why does the smaller root for $u$ not give a value of $x$?",1,C(r,"domain",[["domain","The value of $x^{\\frac{1}{4}}$ cannot be negative."],["quadratic","A real quadratic cannot have a negative root."],["power","Raising a negative root to the fourth power gives a negative value."]]),T`The smaller root is $${-b}$, but $u=x^{\frac{1}{4}}$, so $u\geq 0$.`),
+ P("Find the solution of the original equation.",2,A.int(a**4),T`Raise the positive root to the fourth power: $${a}^{4}=${a**4}$.`)
  ]);
 });
-add("power-competing-crossover","Find a whole-number switch between two opposite fractional-power responses","1.10",4,"words","evaluate-numerical simplify-algebraic",({rng:r})=>{
+add("power-competing-crossover","Compare two functions with fractional powers","1.10",4,"words","evaluate-numerical simplify-algebraic",({rng:r})=>{
  const a=r.int(13,24)/10,b=r.int(162,319)/10,x0=r.int(3,6),cross=(b/a)**(6/7),minimum=Math.floor(cross)+1;
- return Q({a,b,x0},T`A test setting $x>0$ produces readings $A(x)=${num(a)}x^{\frac{2}{3}}$ and $B(x)=${num(b)}x^{-\frac{1}{2}}$. Give noninteger numerical answers to $3$ significant figures.`,[
- P(T`Find the ratio $\dfrac{A(${x0})}{B(${x0})}$.`,2,A.sf((a/b)*x0**(7/6)),T`Dividing the powers gives $x^{\frac{2}{3}+\frac{1}{2}}=x^{\frac{7}{6}}$. Evaluate the ratio at the stated setting.`),
- P("Find the setting at which the two readings are equal.",3,A.sf(cross),T`Solve $x^{\frac{7}{6}}=\dfrac{${num(b)}}{${num(a)}}$ by raising to the power $\dfrac{6}{7}$. The crossover is about $${sf(cross)}$.`),
- P("Find the smallest positive whole-number setting where $A$ is strictly greater than $B$.",2,A.int(minimum),T`The ratio increases with $x$. Use the first integer strictly above the unrounded crossover: $${minimum}$.`)
+ return Q({a,b,x0},T`Let $A(x)=${num(a)}x^{\frac{2}{3}}$ and $B(x)=${num(b)}x^{-\frac{1}{2}}$ for $x>0$. Give answers that are not integers to $3$ significant figures.`,[
+ P(T`Find the value of $\dfrac{A(${x0})}{B(${x0})}$.`,2,A.sf((a/b)*x0**(7/6)),T`Dividing the powers gives $x^{\frac{2}{3}+\frac{1}{2}}=x^{\frac{7}{6}}$. Substitute $x=${x0}$.`),
+ P("Find the value of $x$ for which $A(x)=B(x)$.",3,A.sf(cross),T`Solve $x^{\frac{7}{6}}=\dfrac{${num(b)}}{${num(a)}}$ by raising to the power $\dfrac{6}{7}$. This gives $x\approx${sf(cross)}$.`),
+ P("Find the smallest positive integer $x$ for which $A(x)>B(x)$.",2,A.int(minimum),T`The ratio increases with $x$. Use the first integer greater than the unrounded answer to part (b): $${minimum}$.`)
  ]);
 });
-add("power-geometric-cancellation","Cancel setting drift by multiplying two power responses","1.10",4,"words","evaluate-numerical simplify-algebraic roots-as-powers",({rng:r})=>{
+add("power-geometric-cancellation","Combine two functions with fractional powers","1.10",4,"words","evaluate-numerical simplify-algebraic roots-as-powers",({rng:r})=>{
  const a=r.int(43,96)/10,b=r.int(103,181)/10,x=r.int(23,58)/10,k=r.int(11,39),[p,q]=r.pick([[2,3],[3,4],[5,6]]);
  const ax=a*x**(p/q),stable=Math.sqrt(a*b),delta=100*((1+k/100)**(p/q)-1);
- return Q({a,b,x,k,p,q},T`Two sensors report $A=${num(a)}x^{\frac{${p}}{${q}}}$ and $B=${num(b)}x^{-\frac{${p}}{${q}}}$ for an uncontrolled setting $x>0$. A combined reading is defined as $G=\sqrt{AB}$. Give numerical answers to $3$ significant figures.`,[
- P(T`Find sensor A's reading when $x=${num(x)}$.`,2,A.sf(ax),T`Substitute and evaluate the positive fractional power to get $${sf(ax)}$.`),
- P("Find the combined reading, simplifying the powers before calculating.",2,A.sf(stable),T`In the product the exponents add to zero, so $G=\sqrt{${num(a)}\times ${num(b)}}$ for every setting.`),
- P(T`Find the percentage increase in A alone if the setting rises by $${k}\%$.`,2,A.sf(delta),T`The setting factor is $${num(1+k/100)}$; raise it to $\dfrac{${p}}{${q}}$, subtract $1$, and multiply by $100$. The combined reading does not change.`)
+ return Q({a,b,x,k,p,q},T`The readings of two sensors, A and B, depend on a variable $x>0$. They are $A=${num(a)}x^{\frac{${p}}{${q}}}$ and $B=${num(b)}x^{-\frac{${p}}{${q}}}$. Let $G=\sqrt{AB}$. Give numerical answers to $3$ significant figures.`,[
+ P(T`Find the value of $A$ when $x=${num(x)}$.`,2,A.sf(ax),T`Substitute and evaluate the positive fractional power to get $${sf(ax)}$.`),
+ P("Simplify $AB$ and hence find the value of $G$.",2,A.sf(stable),T`In the product the exponents add to zero, so $G=\sqrt{${num(a)}\times ${num(b)}}$ for every value of $x$.`),
+ P(T`Find the percentage increase in $A$ when $x$ increases by $${k}\%$.`,2,A.sf(delta),T`The value of $x$ is multiplied by $${num(1+k/100)}$. Raise this to the power $\dfrac{${p}}{${q}}$, subtract $1$ and multiply by $100$.`)
  ]);
 });
-add("log-identity-weight","Determine a log weight from an identity, then quantify the residual","1.9",2,"equation","expand combine",({rng:r})=>{
+add("log-identity-weight","Find a constant in a logarithm identity","1.9",2,"equation","expand combine",({rng:r})=>{
  const k=r.int(2,5),d=r.int(2,4),m=r.int(2,6),p=k*d+m,a=r.int(2,7),b=r.int(2,3);
- return Q({k,d,m,p,a,b},T`For all $x>0$, $\ln(${a}x^{${p}})-k\ln(x^{${d}})=\ln(${a})+${m}\ln(x)$.`,[
- P("Find the constant $k$.",2,A.int(k),T`Expand the first logarithm. The coefficient of $\ln(x)$ on the left is $${p}-${d}k$, so it equals $${m}$.`),
- P(T`By how much does the whole expression increase when $x$ is multiplied by $${b}$? Write the increase as $\ln(R)$ and enter $R$.`,2,A.int(b**m),T`The $\ln(x)$ increase is $\ln(${b})$. Multiply by $${m}$, then use the power law to put the multiplier inside the logarithm.`)
+ return Q({k,d,m,p,a,b},T`For all $x>0$, $\ln(${a}x^{${p}})-k\ln(x^{${d}})=\ln(${a})+${m}\ln(x)$, where $k$ is a constant.`,[
+ P("Find the value of $k$.",2,A.int(k),T`Expand the first logarithm. The coefficient of $\ln(x)$ on the left is $${p}-${d}k$, so it equals $${m}$.`),
+ P(T`When $x$ is multiplied by $${b}$, the value of the expression increases by $\ln(R)$. Find the value of $R$.`,2,A.int(b**m),T`The value of $\ln(x)$ increases by $\ln(${b})$, so the expression increases by $${m}\ln(${b})=\ln(${b}^{${m}})$.`)
  ]);
 });
-add("log-average-missing-input","Recover a missing reading from the mean of three logs","1.9",2,"words","combine solve-equation",({rng:r})=>{
+add("log-average-missing-input","Find an unknown number from the mean of three logarithms","1.9",2,"words","combine solve-equation",({rng:r})=>{
  const c=12*r.int(1,6),p=r.pick([2,3,4]),q=r.pick([2,3,4]),a=c/p,b=c/q;
- return Q({c,a,b},T`A display reports the arithmetic mean of the natural logarithms of three positive readings. The display is exactly $\ln(${c})$. Two of the original readings are $${a}$ and $${b}$.`,[
- P("Find the product of all three original readings.",2,A.int(c**3),T`The sum of the three logs is $3\ln(${c})$. After combining the logarithms and exponentiating, the product is $${c}^{3}$.`),
- P("Find the missing reading.",2,A.int(c*p*q),T`Divide the product by $${a}\times ${b}$ to obtain $${c*p*q}$.`)
+ return Q({c,a,b},T`The mean of the natural logarithms of three positive numbers is $\ln(${c})$. Two of the numbers are $${a}$ and $${b}$.`,[
+ P("Find the product of the three numbers.",2,A.int(c**3),T`The sum of the three logs is $3\ln(${c})$. After combining the logarithms and exponentiating, the product is $${c}^{3}$.`),
+ P("Find the third number.",2,A.int(c*p*q),T`Divide the product by $${a}\times ${b}$ to obtain $${c*p*q}$.`)
  ]);
 });
-add("conjugate-reflection-components","Read the component and distance effects of conjugate reflection","1.12",1,"equation","conjugate argand-diagram modulus-argument",({rng:r})=>{
+add("conjugate-reflection-components","Reflect a complex number in the real axis","1.12",1,"equation","conjugate argand-diagram modulus-argument",({rng:r})=>{
  const x=r.nonzero(-9,9),y=r.nonzero(-9,9);
- return Q({x,y},T`The point for $z=${cx(x,y)}$ is reflected across the real axis to make $w$.`,[
- P("Write down the imaginary part of $w$.",1,A.int(-y),T`Conjugation reverses the sign of the imaginary component, giving $${-y}$.`),
- P("What happens to its modulus?",1,C(r,"equal",[["equal","It stays the same."],["double","It doubles."],["opposite","It changes sign."]]),"Reflection preserves distance from the origin.")
+ return Q({x,y},T`On an Argand diagram, the point representing $z=${cx(x,y)}$ is reflected in the real axis. The image represents the complex number $w$.`,[
+ P("Write down the imaginary part of $w$.",1,A.int(-y),T`The reflection changes the sign of the imaginary part, giving $${-y}$.`),
+ P("How does the modulus of $w$ compare with the modulus of $z$?",1,C(r,"equal",[["equal","It is the same."],["double","It is twice as large."],["opposite","It has the opposite sign."]]),"The image is the same distance from the origin.")
  ]);
 });
-add("conjugate-mix-reverse","Undo an unequal mix of a complex number and its conjugate","1.12",3,"equation","equate-parts conjugate arithmetic",({rng:r})=>{
+add("conjugate-mix-reverse","Solve an equation with a complex number and its conjugate","1.12",3,"equation","equate-parts conjugate arithmetic",({rng:r})=>{
  const a=r.int(2,9),b=r.int(1,a-1),x=r.nonzero(-8,8),y=r.nonzero(-8,8),u=(a+b)*x,v=(a-b)*y;
- return Q({a,b,u,v},T`A complex number $z=x+y\mathrm{i}$ satisfies $${a}z+${b}\overline z=${cx(u,v)}$.`,[
- P("Find the real component $x$.",2,A.int(x),T`The real component on the left is $(${a}+${b})x$, which equals $${num(u)}$.`),
- P("Find the imaginary component $y$.",2,A.int(y),T`The imaginary component on the left is $(${a}-${b})y$, which equals $${num(v)}$.`),
- P(T`Find $z\overline z$.`,1,A.int(x*x+y*y),T`Multiplication by the conjugate gives $x^{2}+y^{2}$.`)
+ return Q({a,b,u,v},T`The complex number $z=x+y\mathrm{i}$, where $x$ and $y$ are real, satisfies $${a}z+${b===1?"":b}\overline z=${cx(u,v)}$.`,[
+ P("Find the value of $x$.",2,A.int(x),T`The real part of the left-hand side is $(${a}+${b})x$, which equals $${num(u)}$.`),
+ P("Find the value of $y$.",2,A.int(y),T`The imaginary part of the left-hand side is $(${a}-${b})y$, which equals $${num(v)}$.`),
+ P(T`Find the value of $z\overline z$.`,1,A.int(x*x+y*y),T`Multiplication by the conjugate gives $x^{2}+y^{2}$.`)
  ]);
 });
-add("complex-circle-row","Recover a complex point from a distance and an imaginary component","1.12",4,"equation","modulus-argument equate-parts argand-diagram",({rng:r})=>{
+add("complex-circle-row","Find a complex number from a distance on an Argand diagram","1.12",4,"equation","modulus-argument equate-parts argand-diagram",({rng:r})=>{
  const a=r.nonzero(-6,8),b=r.int(2,8),delta=r.int(8,17),radius=r.int(27,63),v=b+delta/10,R=radius/10,h=Math.sqrt(radius*radius-delta*delta)/10,x=a-h,angle=Math.atan2(v,x);
- return Q({a,b,v,R},T`On an Argand diagram, $z$ is at distance $${num(R)}$ from $w=${cx(a,b)}$. The imaginary part of $z$ is $${num(v)}$. Of the two possible points, take the one with the smaller real part. Use $3$ significant figures and radians.`,[
- P("Find the magnitude of the horizontal separation of $z$ and $w$.",2,A.sf(h),T`Use $|z-w|^2=(\Re z-(${num(a)}))^2+(${num(delta/10)})^2$. The horizontal separation is the positive square root of the remaining difference.`),
- P("Find the real part of $z$.",2,A.sf(x),T`The smaller coordinate is the centre's real coordinate minus the horizontal separation: $${sf(x)}$.`),
- P("Find the principal argument of $z$.",2,A.sf(angle),T`Use the unrounded coordinate and the given imaginary component in the correct half-plane. The principal argument is $${sf(angle)}$ radians.`)
+ return Q({a,b,v,R},T`On an Argand diagram, the distance between the points representing $z$ and $w=${cx(a,b)}$ is $${num(R)}$. The imaginary part of $z$ is $${num(v)}$. There are two possible values of $z$. In this question, $z$ is the one with the smaller real part. Give answers to $3$ significant figures, with angles in radians.`,[
+ P("Find the horizontal distance between the points representing $z$ and $w$.",2,A.sf(h),T`Use $|z-w|^2=(\Re z-(${num(a)}))^2+(${num(delta/10)})^2$. The horizontal distance is the positive value of $|\Re z-(${num(a)})|$.`),
+ P("Find the real part of $z$.",2,A.sf(x),T`Subtract the horizontal distance from the real part of $w$: $${sf(x)}$.`),
+ P("Find the principal argument of $z$.",2,A.sf(angle),T`Use the unrounded real part and the given imaginary part, and check the quadrant. The principal argument is $${sf(angle)}$ radians.`)
  ]);
 });
-add("polar-cancel-vertical","Choose a polar magnitude so two phasors have a real sum","1.13",2,"equation","polar-to-cartesian geometric-interpretation",({rng:r})=>{
+add("polar-cancel-vertical","Find a modulus so that a sum is real","1.13",2,"equation","polar-to-cartesian geometric-interpretation",({rng:r})=>{
  const a=r.int(2,18),e=r.pick([-1,1]),ma=e<0?"-":"",mb=e>0?"-":"";
- return Q({a,e},T`Let $z=${a}\mathrm{e}^{${ma}\frac{\pi}{3}\mathrm{i}}$ and $w=r\mathrm{e}^{${mb}\frac{\pi}{6}\mathrm{i}}$, where $r>0$. Their sum is real. You may use $\sin\left(\frac{\pi}{6}\right)=\cos\left(\frac{\pi}{3}\right)=\dfrac{1}{2}$ and $\sin\left(\frac{\pi}{3}\right)=\cos\left(\frac{\pi}{6}\right)=\dfrac{\sqrt{3}}{2}$.`,[
- P(T`Write $r$ as $k\sqrt{3}$. Find $k$.`,2,A.int(a),T`The imaginary components point in opposite directions. Their magnitudes are $\dfrac{${a}\sqrt{3}}{2}$ and $\dfrac{r}{2}$. Equate them.`),
- P("Find the real sum $z+w$.",2,A.int(2*a),T`The real parts are $\dfrac{${a}}{2}$ and $\dfrac{r\sqrt{3}}{2}$. Their sum is $${2*a}$.`)
+ return Q({a,e},T`Let $z=${a}\mathrm{e}^{${ma}\frac{\pi}{3}\mathrm{i}}$ and $w=r\mathrm{e}^{${mb}\frac{\pi}{6}\mathrm{i}}$, where $r>0$. It is given that $z+w$ is real. You may use $\sin\left(\frac{\pi}{6}\right)=\cos\left(\frac{\pi}{3}\right)=\dfrac{1}{2}$ and $\sin\left(\frac{\pi}{3}\right)=\cos\left(\frac{\pi}{6}\right)=\dfrac{\sqrt{3}}{2}$.`,[
+ P(T`The exact value of $r$ can be written as $k\sqrt{3}$. Find the value of $k$.`,2,A.int(a),T`The imaginary parts have opposite signs. Their sizes are $\dfrac{${a}\sqrt{3}}{2}$ and $\dfrac{r}{2}$. Equate them.`),
+ P("Find the value of $z+w$.",2,A.int(2*a),T`The real parts are $\dfrac{${a}}{2}$ and $\dfrac{r\sqrt{3}}{2}$. Their sum is $${2*a}$.`)
  ]);
 });
-add("polar-ordered-map-inverse","Undo a rotation and translation, then quantify an order error","1.13",3,"equation","geometric-interpretation multiply-divide-powers",({rng:r})=>{
+add("polar-ordered-map-inverse","Reverse a rotation and a translation","1.13",3,"equation","geometric-interpretation multiply-divide-powers",({rng:r})=>{
  const a=r.nonzero(-7,7),b=r.nonzero(-7,7),u=r.nonzero(-12,12),v=r.nonzero(-12,12),e=r.pick([-1,1]);
  const z=[e*(v-b),-e*(u-a)];
- return Q({a,b,u,v,e},T`A point $z$ is first rotated about the origin by multiplication by $\mathrm{e}^{${e<0?"-":""}\frac{\pi}{2}\mathrm{i}}$, then translated by adding $${cx(a,b)}$. The image is $${cx(u,v)}$.`,[
- P("Find the real part of the original $z$.",2,A.int(z[0]),T`Subtract the translation first, then undo the rotation with the opposite quarter-turn. This gives real part $${num(z[0])}$.`),
- P("Find the imaginary part of the original $z$.",1,A.int(z[1]),T`The same inverse quarter-turn gives imaginary part $${num(z[1])}$.`),
- P("Instead translate this original point first and then rotate. Find the squared distance between the two images.",3,A.int(2*(a*a+b*b)),T`The images differ by the translation vector rotated through a quarter-turn minus the original translation vector. These two equal-length vectors are perpendicular. The squared distance is $2((${num(a)})^{2}+(${num(b)})^{2})$.`)
+ return Q({a,b,u,v,e},T`The complex number $z$ is first multiplied by $\mathrm{e}^{${e<0?"-":""}\frac{\pi}{2}\mathrm{i}}$, which gives a rotation about the origin on an Argand diagram. Then $${cx(a,b)}$ is added, which gives a translation. The result is $${cx(u,v)}$.`,[
+ P("Find the real part of $z$.",2,A.int(z[0]),T`Subtract the translation first, then undo the rotation with the opposite quarter-turn. This gives real part $${num(z[0])}$.`),
+ P("Find the imaginary part of $z$.",1,A.int(z[1]),T`The same inverse quarter-turn gives imaginary part $${num(z[1])}$.`),
+ P("The same translation is now applied to $z$ first, followed by the same rotation. Find the square of the distance between the new image and the original image.",3,A.int(2*(a*a+b*b)),T`The images differ by the translation vector rotated through a quarter-turn minus the original translation vector. These two equal-length vectors are perpendicular. The squared distance is $2((${num(a)})^{2}+(${num(b)})^{2})$.`)
  ]);
 });
-add("polar-inverse-wave-compensation","Design the missing sinusoid to obtain a specified resultant","1.13",4,"words","sum-sinusoids cartesian-to-polar polar-to-cartesian",({rng:r})=>{
+add("polar-inverse-wave-compensation","Find a signal from the sum of two signals","1.13",4,"words","sum-sinusoids cartesian-to-polar polar-to-cartesian",({rng:r})=>{
  const A0=r.int(24,97)/10,B=r.int(26,105)/10,a=r.int(3,13)/10,b=-r.int(3,12)/10,w=r.int(2,8);
  const X=A0*Math.cos(a)-B*Math.cos(b),Y=A0*Math.sin(a)-B*Math.sin(b),c=Math.hypot(X,Y),p=Math.atan2(Y,X);
- return Q({A0,B,a,b,w},T`A signal $${num(B)}\sin(${w}t-${num(-b)})$ is already present. Add one signal $C\sin(${w}t+\phi)$ with $C>0$ and $-\pi<\phi\leq\pi$ so that the resultant is $${num(A0)}\sin(${w}t+${num(a)})$. Use radians and $3$ significant figures.`,[
- P(T`Find the imaginary part of the added signal's complex coefficient after factoring out $\mathrm{e}^{${w}t\mathrm{i}}$.`,2,A.sf(Y),T`Subtract the two complex coefficients, target minus existing. Its imaginary part is $${num(A0)}\sin(${num(a)})-${num(B)}\sin(${num(b)})$.`),
- P("Find $C$.",2,A.sf(c),T`Use the modulus of that difference, about $${sf(c)}$. Do not subtract amplitudes directly.`),
- P("Find $\\phi$.",2,A.sf(p),T`With the unrounded real and imaginary components, find the argument of the difference in the specified interval.`)
+ return Q({A0,B,a,b,w},T`The sum of two signals is $${num(A0)}\sin(${w}t+${num(a)})$. The first signal is $${num(B)}\sin(${w}t-${num(-b)})$. The second signal is $C\sin(${w}t+\phi)$, where $C>0$ and $-\pi<\phi\leq\pi$. Give answers to $3$ significant figures, with angles in radians.`,[
+ P(T`The second signal is the imaginary part of $z\,\mathrm{e}^{${w}t\mathrm{i}}$, where $z=C\mathrm{e}^{\phi\mathrm{i}}$. Find the imaginary part of $z$.`,2,A.sf(Y),T`Write the sum and the first signal in the same way, and subtract the complex number for the first signal from the one for the sum. The imaginary part of $z$ is $${num(A0)}\sin(${num(a)})-${num(B)}\sin(${num(b)})$.`),
+ P("Find the value of $C$.",2,A.sf(c),T`$C$ is the modulus of $z$, which is about $${sf(c)}$. Do not subtract the amplitudes.`),
+ P("Find the value of $\\phi$.",2,A.sf(p),T`Use the unrounded real and imaginary parts to find the argument of $z$ in the given interval.`)
  ]);
 });
 })(typeof window==="undefined"?globalThis:window);

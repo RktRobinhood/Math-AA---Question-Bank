@@ -4,7 +4,7 @@
   "types": [
     {
       "id": "w3-trig-ssa-perimeter-cap",
-      "name": "Select a possible triangle using a perimeter limit",
+      "name": "Ambiguous case of the sine rule with a perimeter limit",
       "home": "aa-sl",
       "topic": 3,
       "kind": "skill",
@@ -30,7 +30,7 @@
     },
     {
       "id": "w3-trig-intercept-a-bearing",
-      "name": "Recover a missing sailing distance from a required final bearing",
+      "name": "Unknown distance in a journey with bearings",
       "home": "aa-sl",
       "topic": 3,
       "kind": "skill",
@@ -57,7 +57,7 @@
     },
     {
       "id": "w3-trig-same-travel-different-sweep",
-      "name": "Compare two sweep areas when the tips travel equally far",
+      "name": "Sector areas for equal arc lengths",
       "home": "ai-hl",
       "topic": 3,
       "kind": "skill",
@@ -84,7 +84,7 @@
     },
     {
       "id": "w3-trig-rising-baseline-crossing",
-      "name": "Find when a falling oscillation meets a rising baseline",
+      "name": "Intersection of a cosine model and a line",
       "home": "aa-sl",
       "topic": 3,
       "kind": "skill",

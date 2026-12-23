@@ -142,7 +142,7 @@ QB_PRACTICE_PARTS.push([68, function () { // practice-games-2021-racing-trapezia
       graph:{x:[0,T+1],y:[0,4*Math.ceil((maxY+1)/4)],xStep:points[1][0],yStep:4,xLabel:"Time (s)",yLabel:"Speed (m/s)",
         functions:[...(recovered?[{fn:{type:"pwl",points:coarse},domain:[0,T],dashed:true}]:[]),{fn:{type:"pwl",points},domain:[0,T]}],
         points:points.map(([x,y],i)=>({x,y,open:recovered&&i%2===1})),
-        alt:"Replay speed, plotted against time. "+(recovered?"The dashed line joins the initial readings; the solid line includes the recovered readings. ":"")+
+        alt:"Speed plotted against time. "+(recovered?"The dashed line joins the initial readings; the solid line includes the recovered readings. ":"")+
           points.map(([x,y],i)=>(recovered&&i%2===1?"Recovered ":"")+x+" s, "+y+" m/s").join("; ")+"."
       },
       table:{head:["Time (s)","$v$ (m/s)",...(recovered?["Set"]:[])],rows:points.map(([x,v],i)=>[F(x),F(v),...(recovered?[i%2?"Recovered":"Initial"]:[])])}
@@ -166,13 +166,13 @@ QB_PRACTICE_PARTS.push([68, function () { // practice-games-2021-racing-trapezia
     const diffWork=(distance,margin)=>"Subtract the rival's distance from the estimate: "+M(distance+"-"+rival+"="+fmt.num(margin))+" m.";
     const classify=margin=>margin===0?"A zero margin means both distances are equal.":F(margin)+(margin>0?" is positive, so the player is ahead.":" is negative, so the player is behind.");
     const estimateWork=(data,estimate)=>trapezia(data).map((_,i)=>localWork(data,i)).concat("Add the trapezia: "+M(trapezia(data).join("+")+"="+estimate)+" m.");
-    return {...present(points,true),params:{R},stem:"A racing replay first saved three equally spaced speed readings (Initial). The logger recovered two more readings (Recovered), making a second set of equally spaced readings when all five are used. The dashed line joins the initial readings; the solid line includes all five. Over the same "+F(T)+" s a rival drives at a constant "+F(R)+" m/s. A signed margin is the player's estimated distance minus the rival's distance.",parts:[
+    return {...present(points,true),params:{R},stem:"A racing replay first shows a player's speed at three equally spaced times (Initial). Two more readings are then recovered (Recovered), so there are five equally spaced readings in total. The dashed line joins the three initial readings and the solid line joins all five. During the same "+F(T)+" s, a rival drives at a constant speed of "+F(R)+" m/s. The margin is the player's estimated distance minus the rival's distance.",parts:[
       P("Using only the three initial readings, estimate the player's total distance, in metres.",2,ans.int(initial),...estimateWork(coarse,initial)),
       P("Using all five readings, estimate the player's total distance, in metres.",1,ans.int(recovered),...estimateWork(points,recovered)),
-      P("Find the signed margin from the initial estimate, in metres.",1,ans.int(A),"The rival travels "+M(R+"\\times"+T+"="+rival)+" m.",diffWork(initial,A)),
-      P("Find the signed margin from the estimate using all five readings, in metres.",1,ans.int(B),diffWork(recovered,B)),
-      P("According to the initial estimate, where does the player finish relative to the rival?",1,choice(r,A),classify(A)),
-      P("According to the estimate using all five readings, where does the player finish relative to the rival?",1,choice(r,B),classify(B))
+      P("Use the initial estimate to find the margin, in metres.",1,ans.int(A),"The rival travels "+M(R+"\\times"+T+"="+rival)+" m.",diffWork(initial,A)),
+      P("Use the estimate from all five readings to find the margin, in metres.",1,ans.int(B),diffWork(recovered,B)),
+      P("According to the initial estimate, where is the player at the end of this time?",1,choice(r,A),classify(A)),
+      P("According to the estimate from all five readings, where is the player at the end of this time?",1,choice(r,B),classify(B))
     ]};
   }});
 })(typeof window==="undefined"?globalThis:window);
@@ -221,14 +221,14 @@ QB_PRACTICE_PARTS.push([75, function () { // practice-next20-arena-independence.
       const parts=[], fields=[];
       for(let i=0;i<2;i++)fields.push(sizes[i]+" players · "+(i===shown?mat[i][0]+" wins":"Wins not shown"));
       const graph=scoreboard(fields);
-      let stem="Players chose Arena A or Arena B in an online game. The scoreboard gives counts from a random sample of players, with one independently played round per player. Across both arenas, "+F(totalWins)+" players won.";
-      parts.push(P("Find how many players "+(askLoss?"did not win":"won")+" in Arena "+name+".",level===3?2:1,ans.int(mat[which][askLoss?1:0]),"Subtract Arena "+other+"'s wins from the combined total."+(askLoss?" Then subtract those wins from Arena "+name+"'s player count.":"")));
+      let stem="In an online game, each player chooses Arena A or Arena B. The scoreboard shows the results for a random sample of players. Each of these players played one round, and the rounds were independent. In total, "+F(totalWins)+" of the players won.";
+      parts.push(P("Find the number of players who "+(askLoss?"did not win":"won")+" in Arena "+name+".",level===3?2:1,ans.int(mat[which][askLoss?1:0]),"Subtract Arena "+other+"'s wins from the total number of wins."+(askLoss?" Then subtract those wins from Arena "+name+"'s player count.":"")));
       if(level===3){
         parts.push(P("Calculate the expected number of wins in Arena "+name+" if arena and result are independent. Give an exact answer.",3,ans.frac(sizes[which]*totalWins,grand),
           "Multiply Arena "+name+"'s total by the combined proportion of wins."));
       }else{
-        stem+=" Use a chi-squared test of independence at the "+M("5\\%")+" level. The critical value for one degree of freedom is "+F(3.841)+".";
-        if(level===4)parts.push(P("Write down the degrees of freedom of the complete win/not-win table.",1,ans.int(1),"The table has two arena rows and two result columns."));
+        stem+=" A chi-squared test for independence between arena and result is carried out at the "+M("5\\%")+" significance level. The critical value for one degree of freedom is "+F(3.841)+".";
+        if(level===4)parts.push(P("Write down the number of degrees of freedom for this test.",1,ans.int(1),"The table has two arena rows and two result columns."));
         parts.push(P("Calculate the chi-squared statistic. Give your answer to three significant figures.",3,ans.sf(f.chi,3),
           "Use Arena A and B as the rows and won/not won as the columns. Subtract the shown wins from each arena total to obtain the not-won counts. Enter this table into the independence test. The expected count for wins in Arena "+name+" is "+F(exp)+"."));
         const reject={text:"There is evidence of an association.",value:"reject"};
@@ -239,13 +239,13 @@ QB_PRACTICE_PARTS.push([75, function () { // practice-next20-arena-independence.
       }
       let table;
       if(level===5){
-        stem+=" The table gives wins out of players, by arena and experience group.";
-        table={head:["Group","A","B"],rows:[0,1].map(j=>[j?"Veteran":"New",...order.map(i=>F(f.wins[i][j])+" of "+F(f.attendance[i][j]))])};
-        const good={text:"The arenas have equal win rates within each experience group.",value:"same"};
-        const wrong=[{text:"The same arena has a higher win rate within both groups.",value:"both"},{text:"The arena with the higher win rate switches between groups.",value:"switch"}];
-        parts.push(P("Compare the win rates within each experience group. Which statement fits the table?",2,ans.choice(r,good,wrong),
+        stem+=" The table shows the number of wins out of the number of players in each arena, for new players and for experienced players.";
+        table={head:["Group","A","B"],rows:[0,1].map(j=>[j?"Experienced":"New",...order.map(i=>F(f.wins[i][j])+" of "+F(f.attendance[i][j]))])};
+        const good={text:"The two arenas have equal win rates within each group.",value:"same"};
+        const wrong=[{text:"The same arena has a higher win rate within both groups.",value:"both"},{text:"The arena with the higher win rate is different in the two groups.",value:"switch"}];
+        parts.push(P("Compare the win rates in the two arenas within each group of players. Which statement is correct?",2,ans.choice(r,good,wrong),
           "Divide wins by players separately for each experience group and arena. For both arenas, the new-player rate is "+F(f.rates[0]*20)+" percent and the experienced-player rate is "+F(f.rates[1]*20)+" percent."));
-        parts.push(P("Why could a combined result alone, even a significant one, not show that switching arenas changes an individual player's chance of winning?",2,
+        parts.push(P("Explain why a significant result for the combined data would not show that changing arena changes a player's chance of winning.",2,
           ans.self("Players chose their arenas, and the arenas attracted different proportions of experienced players. Experience is an alternative explanation for different overall win rates."),
           "The mix of new and experienced players differs between the two arenas. Comparing their overall win rates does not hold experience fixed."));
       }
@@ -284,12 +284,12 @@ QB_PRACTICE_PARTS.push([77, function () { // practice-next20-campus-refill.js
     shapes.push(rect((f.x[0]+f.x[2])/2,0,(f.x[2]-f.x[0])/2+0.65,.035));
     stations.forEach((s,i)=>{const x=f.x[i];shapes.push(rect(x,0,.23*unit,.23*unit));label(x,.95*unit,s+" ("+x+", 0)");});
     groups.forEach((g,i)=>{const [x,y]=f.positions[i];point(x,y,.20*unit);label(x,y+(y>0?.72:-.72)*unit,g+" ("+x+", "+y+")");});
-    const alt="Campus map. Stations: "+stations.map((s,i)=>s+" ("+f.x[i]+", 0)").join("; ")+". Groups: "+groups.map((g,i)=>g+" ("+f.positions[i].join(", ")+")").join("; ")+".";
+    const alt="Campus map. Water refill stations: "+stations.map((s,i)=>s+" ("+f.x[i]+", 0)").join("; ")+". Groups: "+groups.map((g,i)=>g+" ("+f.positions[i].join(", ")+")").join("; ")+".";
     return {shapes,compact:true,alt};
   }
   for(const [unknown,level,syllabus,skills] of modes) register({
     type:"t3-next20-campus-refill",home:"ai-sl",notFor:["aa-sl","aa-hl"],syllabus,skills,unknown,
-    title:["","","Choose a group's nearest refill station","Use station groups to plan a survey","Update the survey after a station closes","Compare quotas based on people and water"][level],
+    title:["","","Choose a group's nearest refill station","Use station groups to plan a survey","Change the survey after a station closes","Compare samples based on students and on water used"][level],
     representation:"graph",levels:[level],calculator:level===5,format:"value",situationKey:"campus-refill-map",
     build({rng:r}){
       const scale=r.int(1,2),shift=r.int(0,7),headcounts=groups.map(()=>10*r.int(1,5));
@@ -300,20 +300,20 @@ QB_PRACTICE_PARTS.push([77, function () { // practice-next20-campus-refill.js
       const graph=diagram(f);
       const headQuota=f.closedQuotas[z];
       const sideVolume=z?f.volumeTotal-f.leftVolume:f.leftVolume;
-      const stem0="The map shows three refill stations, A to C, and four student groups, P to S. Each group uses the station nearest to its marked point, measured in a straight line.";
-      const stem=stem0+(level<3?"":" The survey samples one fifth of all students, with each station represented in proportion to the number of students using it.")+(level<4?"":" Station B closes, so its groups switch to the nearest open station.")+(level===5?" The organiser proposes using each station’s share of water volume instead of its share of students. The table shows each group’s size and the litres it uses. Group sizes and water use do not change when the station closes.":"");
+      const stem0="The map shows three water refill stations, A to C, and four student groups, P to S. Each group uses the station nearest to its marked point, measured in a straight line.";
+      const stem=stem0+(level<3?"":" A survey selects one fifth of all students. The number selected from each station is proportional to the number of students who use it.")+(level<4?"":" Station B closes, so the groups that used it now use the nearest open station.")+(level===5?" The total sample size stays the same. The organiser proposes that the number selected from each station should instead be proportional to the volume of water used there. The table shows the number of students in each group and the volume of water the group uses, in litres. These do not change when station B closes.":"");
       const table=level<3?undefined:{head:level===5?["Group","Students","Litres"]:["Group","Students"],rows:groups.map((g,i)=>level===5?[g,F(f.headcounts[i]),F(f.volumes[i])]:[g,F(f.headcounts[i])])};
-      const boundary=P("Give the "+M("x")+"-coordinate of the new boundary between the two stations' areas.",2,ans.int(f.newBoundary),"A and C lie on the same horizontal line. The line equidistant from them is vertical through their midpoint.");
-      const quota=P("How many students should the survey select from station "+side+" after B closes?",3,ans.int(headQuota),"Find the groups nearer "+side+" after B closes, add their student counts and take one fifth.");
+      const boundary=P("Find the "+M("x")+"-coordinate of the boundary between the regions nearest to A and nearest to C after B closes.",2,ans.int(f.newBoundary),"A and C lie on the same horizontal line. The line equidistant from them is vertical through their midpoint.");
+      const quota=P("Find the number of students the survey should select from station "+side+" after B closes"+(level===5?", using the number of students":"")+".",3,ans.int(headQuota),"Find the groups nearer "+side+" after B closes, add their student counts and take one fifth.");
       let parts;
       if(level===2){
         const choices=stations.map(value=>({text:"Station "+value,value}));
         parts=[P("Which station does group "+groups[which]+" use?",2,ans.choice(r,choices[key],choices.filter((_,i)=>i!==key)),"All stations are on the same horizontal line, so the vertical distance is the same. Compare the horizontal distances from the group."),
-          P("How far vertically is group "+groups[which]+" from the straight path through the stations, in map units?",1,ans.int(Math.abs(f.positions[which][1])),"The path is at "+M("y=0")+". Take the absolute value of the group’s vertical coordinate.")];
+          P("The three stations lie on a straight path. Find the shortest distance from group "+groups[which]+" to this path, in map units.",1,ans.int(Math.abs(f.positions[which][1])),"The path is at "+M("y=0")+". Take the absolute value of the group’s vertical coordinate.")];
       }else if(level===3){
         const openSide=r.int(0,2);
-        parts=[P("How many students are in the full survey sample?",2,ans.int(f.sample),"Add the four group sizes and divide by five."),
-          P("How many of the sampled students should come from station "+stations[openSide]+"?",3,ans.int(f.openQuotas[openSide]),"Find the groups nearest to this station on the map, add their sizes, then take one fifth.")];
+        parts=[P("Find the total number of students in the sample.",2,ans.int(f.sample),"Add the four group sizes and divide by five."),
+          P("Find the number of students that should be selected from station "+stations[openSide]+".",3,ans.int(f.openQuotas[openSide]),"Find the groups nearest to this station on the map, add their sizes, then take one fifth.")];
         return {stem,table,graph,parts,params:{...f,which,key,z,openSide}};
       }else if(level===4){
         parts=[boundary,quota];
@@ -322,8 +322,8 @@ QB_PRACTICE_PARTS.push([77, function () { // practice-next20-campus-refill.js
         underOptions.push({text:"Neither station",value:"neither"});
         const gap=(sideVolume*f.total-headQuota*5*f.volumeTotal);
         parts=[boundary,quota,
-          P("What fraction of the full sample would station "+side+" receive under the water-based proposal? Give the exact fraction.",2,ans.frac(sideVolume,f.volumeTotal),"Add the litres used by the groups assigned to "+side+" and divide by all litres used."),
-          P("Which open station would get a smaller share than its share of students?",2,ans.choice(r,underOptions.find(c=>c.value===f.under),underOptions.filter(c=>c.value!==f.under)),
+          P("Find the fraction of the sample that would be selected from station "+side+" under the organiser's proposal. Give an exact answer.",2,ans.frac(sideVolume,f.volumeTotal),"Add the litres used by the groups assigned to "+side+" and divide by all litres used."),
+          P("Under the organiser's proposal, which open station would have a share of the sample that is smaller than its share of the students?",2,ans.choice(r,underOptions.find(c=>c.value===f.under),underOptions.filter(c=>c.value!==f.under)),
             "For "+side+", compare its water share with "+M("\\frac{"+(headQuota*5)+"}{"+f.total+"}")+", its share of students. Its water share is "+(gap<0?"smaller":"larger")+"; the other station's share moves in the opposite direction.")];
       }
       return {stem,table,graph,parts,params:{...f,which,key,z}};
@@ -481,7 +481,7 @@ QB_PRACTICE_PARTS.push([157, function () { // practice-wave3-w16.js
     type:"t2-wave3-offset-proof-test",home:"ai-sl",notFor:["aa-sl","aa-hl"],syllabus:["2.5","1.6"],
     skills:["AI-SL2.5.exponential-model","AI-SL1.6.bounds-of-calculation","AI-SL1.6.write-bounds"],
     unknown:"design-pair-to-identify-a-model-under-error",representation:"table",format:"value",levels:[5],calculator:true,
-    title:"Choose readings that can distinguish two models",
+    title:"Choose measurements that distinguish between two models",
     build({rng}){
       const p=rng.pick([3,4,5,6,7]),q=rng.int(1,p-1),scale=3*rng.int(1,3),w=rng.int(2,7);
       const start=scale*p**3,end=scale*q**3,D=start-end;
@@ -495,7 +495,7 @@ QB_PRACTICE_PARTS.push([157, function () { // practice-wave3-w16.js
       const e4=noise==="touch"?strongest:noise==="wide"?strongest+rng.int(1,4):rng.int(1,strongest-1);
       const eligible=rows.filter(r=>r.gap>e4), score=r=>policy==="short"?(r.b-r.a)*w:r.cost;
       const best=eligible.length?Math.min(...eligible.map(score)):0;
-      const allTol=rows.map(({a,b,lin,exp},i)=>T`Pair $${String.fromCharCode(65+i)}$: linear drop ${F(lin)}, exponential drop ${F(exp)}.`);
+      const allTol=rows.map(({a,b,lin,exp},i)=>T`Pair $${String.fromCharCode(65+i)}$: the decrease is ${F(lin)} for the linear model and ${F(exp)} for the exponential model.`);
       const reading=rng.pick(["linear","exp","both","neither"]);
       const tested=rows.find(r=>r.gap===(reading==="both"?0:strongest));
       const d2=reading==="both"?2*tested.lin:reading==="neither"?2*Math.max(tested.lin,tested.exp)+e4+2:
@@ -506,25 +506,25 @@ QB_PRACTICE_PARTS.push([157, function () { // practice-wave3-w16.js
       const lin=T`$L(t)=${v(start)}-${v(D,3*w)}t$`;
       const exp=T`$M(t)=${v(start)}\left(${v(q,p)}\right)^{\frac{t}{${w}}}$`;
       const altExp=T`$M(t)=${v(start)}\left(${v(p,q)}\right)^{\frac{t}{${w}}}$`;
-      return {params:{start,end,w,e4,policy,noise,rows,d2,tested:rows.indexOf(tested)},stem:T`A light source starts at ${F(start)} intensity units and ends at ${F(end)} units after ${F(3*w)} minutes. These two reference values are exact. Model its intensity between those times in two ways, one linear and one exponential. In a repeat test a portable meter adds the same unknown offset to both measurements, plus separate errors each between $-${v(e4,4)}$ and $${v(e4,4)}$ units inclusive. Assume there is no other measurement error.`,
+      return {params:{start,end,w,e4,policy,noise,rows,d2,tested:rows.indexOf(tested)},stem:T`The intensity of a light source decreases from exactly ${F(start)} units to exactly ${F(end)} units in ${F(3*w)} minutes. The intensity after $t$ minutes is modelled in two ways: by a linear function $L(t)$ and by an exponential function $M(t)$. To decide between the models, the intensity will be measured with a meter at one of the pairs of times in the table. Each measurement is equal to the true intensity plus two errors. The first error is an unknown constant, which is the same for both measurements. The second error may be different for each measurement and is between $-${v(e4,4)}$ and $${v(e4,4)}$ units, inclusive.`,
         table:{head:["Pair","First time (min)","Second time (min)","Cost (tokens)"],rows:rows.map((r,i)=>[String.fromCharCode(65+i),F(r.a*w),F(r.b*w),F(r.cost)])},
         parts:[
-          P("Which pair of models agrees with both exact reference readings?",4,choose(rng,[
-            O("both",T`${lin} and ${exp}`,"The linear change over the test and the total exponential factor must both match."),
-            O("wrong-rate",T`${lin} and ${altExp}`,"The observed intensity decreases."),
-            O("wrong-slope",T`$L(t)=${v(start)}-${v(D,w)}t$ and ${exp}`,"Use the entire interval to compute the slope.")],"both"),
-            T`The slope is the net change divided by the full elapsed time. The exponential factor over $${w}$ minutes is the cube root of the end-to-start ratio, giving ${exp}.`),
-          P("Subtract the later measurement from the earlier one. By at most how many units can this measured drop differ from the true drop? Give an exact value.",3,ans.frac(e4,2),
-            T`The common offset cancels. Subtracting two separate errors can put them at opposing extremes. The largest possible absolute difference is twice the single-reading bound: ${F(e4,2)} units.`),
-          P(T`For each pair the experiment guarantees a distinction only if its two possible drop intervals have no common value. Find the ${policy==="short"?"shortest elapsed time in minutes":"lowest cost in tokens"} among pairs that guarantee a distinction. Enter $0$ if none guarantee a distinction.`,4,ans.int(best),
-            ...allTol,T`Each drop interval extends ${F(e4,2)} units on either side of its predicted drop. The centres must differ by strictly more than ${F(e4)} units; touching is not enough.`,
-            best?T`Among the qualifying pairs the ${policy==="short"?"shortest elapsed time":"lowest cost"} is ${F(best)}.`:"No listed pair has disjoint intervals."),
-          P(T`The meter reports a drop of ${F(d2,2)} units for pair $${String.fromCharCode(65+rows.indexOf(tested))}$. Which models are consistent with that one report?`,2,choose(rng,[
-            O("linear","The linear model only.","Check both closed intervals."),
-            O("exp","The exponential model only.","Check both closed intervals."),
-            O("both","Both models.","An overlap cannot distinguish them."),
-            O("neither","Neither model.","The observation is outside both allowed intervals.")],observed),
-            T`The linear model allows ${bnd(tested.lin)} and the exponential model allows ${bnd(tested.exp)}. Check the reported drop against both intervals, including endpoints.`)]};
+          P("Which pair of functions agrees with both exact values?",4,choose(rng,[
+            O("both",T`${lin} and ${exp}`,"Check the value of each function at the start and at the end."),
+            O("wrong-rate",T`${lin} and ${altExp}`,"The intensity decreases, so the base must be less than one."),
+            O("wrong-slope",T`$L(t)=${v(start)}-${v(D,w)}t$ and ${exp}`,"Use the whole time interval to find the gradient.")],"both"),
+            T`The gradient is the change in intensity divided by the total time. The exponential factor over $${w}$ minutes is the cube root of the final value divided by the initial value, which gives ${exp}.`),
+          P("The measured decrease is the first measurement minus the second measurement. Find the greatest possible difference, in units, between the measured decrease and the true decrease. Give an exact answer.",3,ans.frac(e4,2),
+            T`The constant error cancels. The difference is greatest when the other two errors are at opposite ends of their range, so it is twice the bound for one measurement: ${F(e4,2)} units.`),
+          P(T`For each pair of times, each model gives an interval of possible values for the measured decrease. The pair is suitable if these two intervals have no value in common. Find the ${policy==="short"?"shortest time, in minutes, between the two measurements":"lowest cost, in tokens,"} for a suitable pair. If no pair is suitable, give the answer $0$.`,4,ans.int(best),
+            ...allTol,T`Each interval extends ${F(e4,2)} units on either side of the decrease given by the model. The two decreases must differ by more than ${F(e4)} units, because intervals that touch have a value in common.`,
+            best?T`For the suitable pairs, the ${policy==="short"?"shortest time":"lowest cost"} is ${F(best)}.`:"For every pair, the two intervals have a value in common, so no pair is suitable."),
+          P(T`Pair $${String.fromCharCode(65+rows.indexOf(tested))}$ is used and the measured decrease is ${F(d2,2)} units. Which models are consistent with this value?`,2,choose(rng,[
+            O("linear","The linear model only.","Check both intervals, including the endpoints."),
+            O("exp","The exponential model only.","Check both intervals, including the endpoints."),
+            O("both","Both models.","Check whether the value is in both intervals."),
+            O("neither","Neither model.","Check whether the value is outside both intervals.")],observed),
+            T`The linear model allows ${bnd(tested.lin)} and the exponential model allows ${bnd(tested.exp)}. Check whether the measured decrease is in each interval, including the endpoints.`)]};
     }
   });
 })(typeof window==="undefined"?globalThis:window);
@@ -603,7 +603,7 @@ QB_PRACTICE_PARTS.push([200, function () { // skill-gaps-ai-sl.js
           P(`The model is $${Y} = ${model("k")}$. Find the value of $k$.`, 2, ans.sf(k), `Substitute the given pair of values: $${num(y0)} = ${p > 0 ? `k(${num(x0)})^{${p}}` : `\\dfrac{k}{${p === -1 ? num(x0) : `${num(x0)}^{2}`}}`}$.`, `$k = ${sf(k)}$`),
           P(`Find the value of $${Y}$ when $${X} = ${num(x1)}$.`, 1, ans.sf(y1), `Use the unrounded value of $k$: $${Y} = ${sf(y1)}$.`),
           P(`Find the value of $${X}$, in ${un}, when $${Y} = ${num(y2)}$.`, 2, ans.sf(x2), `Solve $${num(y2)} = ${model(sf(k))}$ for the positive value of $${X}$.`, `$${X} = ${sf(x2)}$`),
-          P(`$${X}$ increases by $${up}\\%$. Find the percentage ${change > 0 ? "increase" : "decrease"} in the ${noun}.`, 2, ans.sf(Math.abs(change)), `$${X}$ is multiplied by $${num(1 + up / 100)}$, so $${Y}$ is multiplied by $${num(1 + up / 100)}^{${p}} = ${sf(1 + change / 100, 4)}$.`, `This is ${change > 0 ? "an increase" : "a decrease"} of $${sf(Math.abs(change))}\\%$.`),
+          P(`The value of $${X}$ increases by $${up}\\%$. Find the percentage ${change > 0 ? "increase" : "decrease"} in the ${noun}.`, 2, ans.sf(Math.abs(change)), `$${X}$ is multiplied by $${num(1 + up / 100)}$, so $${Y}$ is multiplied by $${num(1 + up / 100)}^{${p}} = ${sf(1 + change / 100, 4)}$.`, `This is ${change > 0 ? "an increase" : "a decrease"} of $${sf(Math.abs(change))}\\%$.`),
         ] };
     } });
 
@@ -677,7 +677,7 @@ QB_PRACTICE_PARTS.push([209, function () { // t5-ai-positive-crossing-area.js
   const int=(a,b,f)=>`\\displaystyle\\int_{${num(a)}}^{${num(b)}} ${f}\\,\\mathrm{d}x`;
 
   reg({unknown:"line-crossing",representation:"graph",levels:[2],calculator:false,source:"ai-sl-2022-may-tz2-p1-q06.a",
-       title:"Net difference or combined region area",
+       title:"Difference between two areas and total shaded area",
        skills:["SL5.5.area-expression","SL5.5.area-between-curves"],
        build({rng}){
     const a=rng.int(1,4),b=rng.int(1,4),m=rng.pick([.5,1,1.5,2]), w=a+b, h=m*a+rng.int(1,4), y0=round(h-m*a);
@@ -686,13 +686,13 @@ QB_PRACTICE_PARTS.push([209, function () { // t5-ai-positive-crossing-area.js
       functions:[{fn:{type:"poly",coeffs:[y0,m]},domain:[0,w],label:"f"},{fn:{type:"poly",coeffs:[h]},domain:[0,w],label:"g"}],
       regions:[{x:[0,a],fn:0,to:1},{x:[a,w],fn:0,to:1}]};
     return {params:{a,b,m,h,y0},graph,stem:`The graph shows $f(x) = ${poly([y0,m])}$ and $g(x) = ${num(h)}$ from $x = 0$ to $x = ${w}$. The two lines meet where $x = ${a}$; the regions between them are shaded.`,parts:[
-      P(`Find the difference between the areas under $f$ and $g$: $${int(0,w,"(f(x) - g(x))")}$. Give an exact answer.`,2,ans.dec(signed),[
+      P(`Find the exact value of $${int(0,w,"(f(x) - g(x))")}$.`,2,ans.dec(signed),[
         `The left region is a triangle of area ${tex(l)}, where $g$ is above $f$.`,
         `The right region is a triangle of area ${tex(r)}, where $f$ is above $g$.`,
-        `The net difference is $${num(r)} - ${num(l)} = ${num(signed)}$.`
+        `The integral is the right area minus the left area: $${num(r)} - ${num(l)} = ${num(signed)}$.`
       ]),
-      P("Find the combined geometric area of the two shaded regions. Give an exact answer.",2,ans.dec(total),[
-        `Geometric area adds both positive pieces: $${num(l)} + ${num(r)} = ${num(total)}$.`
+      P("Find the total area of the two shaded regions. Give an exact answer.",2,ans.dec(total),[
+        `Add the two positive areas: $${num(l)} + ${num(r)} = ${num(total)}$.`
       ])
     ]};
   }});
@@ -707,19 +707,19 @@ QB_PRACTICE_PARTS.push([209, function () { // t5-ai-positive-crossing-area.js
     const a=F(u)-F(0),b=F(u)-F(v),z=F(w)-F(v);
     const area=a+b+z, net=F(w)-F(0);
     const S=(gg,a,b) => int(a,b,gg);
-    return {params:{u,v,h,c,d,w},stem:`The graphs $f(x) = ${poly([c,d,1])}$ and $g(x) = ${num(h)}$ are both above the horizontal axis for $0 \\le x \\le ${w}$.`,parts:[
-      P("Find the smaller value of $x$ where the two graphs intersect.",1,ans.sf(u),[
+    return {params:{u,v,h,c,d,w},stem:`Consider the graphs of $f(x) = ${poly([c,d,1])}$ and $g(x) = ${num(h)}$ for $0 \\le x \\le ${w}$. Both graphs are above the horizontal axis.`,parts:[
+      P("The two graphs intersect at two points. Find the smaller of their $x$-coordinates.",1,ans.sf(u),[
         "Solve $f(x) = g(x)$ graphically or numerically.",
         `The smaller intersection occurs at $x = ${num(u)}$.`
       ]),
-      P("Find the larger value of $x$ where the two graphs intersect.",1,ans.sf(v),[
+      P("Find the larger of these $x$-coordinates.",1,ans.sf(v),[
         `The larger intersection occurs at $x = ${num(v)}$.`
       ]),
       P(`Calculate $${S("(f(x) - g(x))",0,w)}$.`,2,ans.sf(net),[
         "Enter the difference of the two functions and integrate over the whole interval.",
-        `This gives $${sf(net)}$, a net difference, not a combined geometric area.`
+        `This gives $${sf(net)}$, which is not the total area, because the part where $g$ is above $f$ is negative.`
       ]),
-      P("Find the total geometric area between the two graphs on this interval.",3,ans.sf(area),[
+      P(`Find the total area between the two graphs for $0 \\le x \\le ${w}$.`,3,ans.sf(area),[
         "The parabola is on top on the first and last intervals. The horizontal line is on top in the middle.",
         `Calculate $${S("(f(x) - g(x))",0,u)} + ${S("(g(x) - f(x))",u,v)} + ${S("(f(x) - g(x))",v,w)}$.`,
         `The total area is $${sf(area)}$ square units.`
@@ -1525,48 +1525,48 @@ function add(id,home,code,ids,level,rep,title,build,extra={}){
 add("signed-bin-model",AI,"1.8","AI-SL1.8.set-up-system",1,"words","Set up a system from a total and a signed difference",({rng:r})=>{
  const y=r.int(9,31),d=r.int(2,14),big=r.bool(),sum=2*y+d;
  const diff=big?"a-b":"b-a",other=big?"b-a":"a-b",text=(q,v)=>M(T`a+b=${sum},\quad ${q}=${v}`);
- return Q({sum,d,big},T`A workshop stores a total of $${sum}$ reels in bins $A$ and $B$. Bin $${big?"A":"B"}$ contains $${d}$ more reels than the other bin. Let $a$ and $b$ be the reel counts.`,
-  P("Select the equations that encode the two facts.",2,C(r,O(text(diff,d),"correct"),O(text(other,d),"reverse"),O(M(T`a+b=${d},\quad ${diff}=${sum}`),"swap")),T`The total gives $a+b=${sum}$. Subtract the count in the smaller bin from the count in the larger bin to obtain $${diff}=${d}$.`));
+ return Q({sum,d,big},T`Two boxes, $A$ and $B$, contain a total of $${sum}$ books. Box $${big?"A":"B"}$ contains $${d}$ more books than the other box. Let $a$ and $b$ be the numbers of books in $A$ and $B$ respectively.`,
+  P("Which pair of equations represents this information?",2,C(r,O(text(diff,d),"correct"),O(text(other,d),"reverse"),O(M(T`a+b=${d},\quad ${diff}=${sum}`),"swap")),T`The total gives $a+b=${sum}$. Subtract the smaller number from the larger number to obtain $${diff}=${d}$.`));
 });
 add("cubic-missing-column",AI,"1.8","AI-SL1.8.polynomial-equation",1,"equation","Keep the zero coefficient when entering a cubic",({rng:r})=>{
  const a=r.pick([2,3,4,5]),b=r.nonzero(-13,13),c=r.nonzero(-18,18),omit=r.bool(),pos=omit?1:2;
  const coefficients=omit?[a,0,b,c]:[a,b,0,c],w=[a,b,c,0],flip=coefficients.map((x,i)=>i===pos?0:i===3?-x:x);
  const vector=z=>M(V(...z));
- return Q({coefficients},T`A polynomial solver asks for coefficients in the order $x^3$, $x^2$, $x$, constant. Use it on $${F.poly(coefficients)}=0$.`,
-  P("Select the coefficient list to enter.",2,C(r,O(vector(coefficients),"correct"),O(vector(w),"shift"),O(vector(flip),"flip")),T`Keep the place for $${omit?"x^2":"x"}$ even though its coefficient is zero. In the required order, the list is $${V(...coefficients)}$.`));
+ return Q({coefficients},T`A calculator solves polynomial equations. The coefficients are entered in the order $x^3$, $x^2$, $x$, constant. The equation to be solved is $${F.poly(coefficients)}=0$.`,
+  P("Which list of coefficients should be entered?",2,C(r,O(vector(coefficients),"correct"),O(vector(w),"shift"),O(vector(flip),"flip")),T`Enter a coefficient for $${omit?"x^2":"x"}$ even though it is zero. In the required order, the list is $${V(...coefficients)}$.`));
 });
 add("weighed-swap",AI,"1.8","AI-SL1.8.set-up-system AI-SL1.8.solve-system",3,"words","Recover individual masses from a total and the effect of a swap",({rng:r})=>{
  const a=r.int(3,12),b=a+r.int(2,9),p=r.int(2,6),q=r.int(3,7),k=r.int(2,p),u=r.int(2,6),v=r.int(2,6),W=p*a+q*b,change=k*(b-a);
- return Q({p,q,k,u,v,W,change},T`Identical small blocks each have mass $s$ kilograms, and identical large blocks each have mass $l$ kilograms. A batch of $${p}$ small and $${q}$ large blocks has mass $${W}$ kilograms. After replacing $${k}$ of its small blocks with $${k}$ large blocks, the scale reads $${change}$ kilograms more.`,
-  P("Find the mass of one large block, in kilograms.",2,I(b),T`The first fact gives $${p}s+${q}l=${W}$. The swap gives $${k}(l-s)=${change}$ because every replacement adds the difference in the two masses. Solving the system gives $l=${b}$.`),
+ return Q({p,q,k,u,v,W,change},T`Identical small blocks each have mass $s$ kilograms, and identical large blocks each have mass $l$ kilograms. A batch of $${p}$ small and $${q}$ large blocks has mass $${W}$ kilograms. When $${k}$ of the small blocks are replaced by $${k}$ large blocks, the mass of the batch increases by $${change}$ kilograms.`,
+  P("Find the mass of one large block, in kilograms.",2,I(b),T`The total mass gives $${p}s+${q}l=${W}$. The replacement gives $${k}(l-s)=${change}$, because each replacement adds the difference between the two masses. Solving the system gives $l=${b}$.`),
   P("Find the mass of one small block, in kilograms.",2,I(a),T`Use $l-s=${b-a}$ with the large-block mass, giving $s=${a}$.`),
-  P(T`Predict the mass of $${u}$ small and $${v}$ large blocks, in kilograms.`,1,I(u*a+v*b),T`Apply both masses to the new batch: $${u}\cdot${a}+${v}\cdot${b}=${u*a+v*b}$.`));
+  P(T`Find the total mass of $${u}$ small blocks and $${v}$ large blocks, in kilograms.`,1,I(u*a+v*b),T`Use the two masses: $${u}\cdot${a}+${v}\cdot${b}=${u*a+v*b}$.`));
 });
-add("recover-polynomial-record",AI,"1.8","AI-SL1.8.polynomial-equation AI-SL1.8.select-roots",3,"table","Recover a missing cubic coefficient from one verified zero",({rng:r})=>{
+add("recover-polynomial-record",AI,"1.8","AI-SL1.8.polynomial-equation AI-SL1.8.select-roots",3,"table","Find a coefficient of a cubic from one zero",({rng:r})=>{
  const u=-r.int(2,8),v=r.int(2,7),w=v+r.int(1,6),b=-(u+v+w),c=u*v+u*w+v*w,d=-u*v*w;
- const q=Q({b,d,v},T`A solver record for $f(x)=x^3+bx^2+cx+d$ is incomplete. The table gives the known coefficients. A separate check confirms that $x=${v}$ is a zero of $f$.`,
-  P("Find the missing coefficient $c$.",2,I(c),T`Substitute the verified zero: $${v}^3+\left(${N(b)}\right)\cdot${v}^2+c\cdot${v}+${N(d)}=0$. Solve for $c$, giving $${N(c)}$.`),
-  P("Find the smallest real zero of the completed equation.",2,I(u),T`Enter the completed coefficient list $${V(1,b,c,d)}$ in a polynomial solver, or graph the completed cubic. Read its leftmost zero: $${N(u)}$.`),
-  P("Find the largest real zero.",1,I(w),T`The other endpoint of the sorted solution list is $${N(w)}$.`));
- q.table={head:[M("b"),M("c"),M("d")],rows:[[M(N(b)),"Missing",M(N(d))]]};return q;
+ const q=Q({b,d,v},T`Let $f(x)=x^3+bx^2+cx+d$. The table gives the values of $b$ and $d$. It is known that $x=${v}$ is a zero of $f$.`,
+  P("Find the value of $c$.",2,I(c),T`Substitute the given zero: $${v}^3+\left(${N(b)}\right)\cdot${v}^2+c\cdot${v}+${N(d)}=0$. Solve for $c$, giving $${N(c)}$.`),
+  P("Find the smallest zero of $f$.",2,I(u),T`Enter the coefficients $${V(1,b,c,d)}$ in a polynomial solver, or draw the graph of $f$. The smallest zero is $${N(u)}$.`),
+  P("Find the largest zero of $f$.",1,I(w),T`The largest of the three zeros is $${N(w)}$.`));
+ q.table={head:[M("b"),M("c"),M("d")],rows:[[M(N(b)),"Unknown",M(N(d))]]};return q;
 });
 add("upper-tolerance-budget",AI,"1.6","AI-SL1.6.percentage-error AI-SL1.6.reverse-percentage-error",1,"words","Translate a stated percentage tolerance into the greatest acceptable reading",({rng:r})=>{
  const p=r.int(2,12),t=5*r.int(4,24),value=t*(100+p)/100;
- return Q({p,t},T`A check mass is exactly $${t}$ grams. A scale reading is acceptable if its absolute error is at most $${p}\%$ of the check mass. Equality is allowed.`,
-  P("Find the greatest acceptable scale reading, in grams.",2,A.exact(value,N(value)),T`The percentage is taken of the known mass. Add $${p}\%$ of $${t}$ to $${t}$, giving $${N(value)}$ grams.`));
+ return Q({p,t},T`An object with a mass of exactly $${t}$ grams is used to check a scale. The reading on the scale is acceptable if the percentage error is at most $${p}\%$.`,
+  P("Find the greatest acceptable reading, in grams.",2,A.exact(value,N(value)),T`The percentage is of the exact mass. Add $${p}\%$ of $${t}$ to $${t}$, giving $${N(value)}$ grams.`));
 });
-add("fin-loan-input-sign",AI,"1.7","AI-SL1.7.number-of-payments AI-SL1.7.find-payment",1,"words","Choose loan-solver signs from the borrower's cash flow",({rng:r})=>{
+add("fin-loan-input-sign",AI,"1.7","AI-SL1.7.number-of-payments AI-SL1.7.find-payment",1,"words","Enter a loan in a finance application",({rng:r})=>{
  const years=r.int(2,7),annual=r.pick([4,6,12]),loan=r.int(12,73)*100, periods=years*annual;
- return Q({years,annual,loan},T`A borrower receives €$${N(loan)}$ upfront and repays a loan over $${years}$ years, making $${annual}$ equal payments each year. Use the borrower's perspective and enter the amount received as a positive present value in a finance solver.`,
-  P("How many payments should be entered?",1,I(periods),T`Multiply $${annual}$ payments per year by $${years}$ years, so enter $${periods}$.`),
-  P("How should the repayment be signed?",1,C(r,O("Negative, because the borrower pays it out.","negative"),O("Positive, because the amount received is positive.","positive"),O("Zero, because the loan is fully repaid.","zero")),"The loan disbursement and the repayments move in opposite directions. Zero at the end refers to the outstanding balance, not the repayments."));
+ return Q({years,annual,loan},T`A student borrows €$${N(loan)}$ and repays the loan over $${years}$ years, with $${annual}$ equal payments each year. The student uses the finance application on a calculator and enters the loan as a positive present value, because the student receives this money.`,
+  P("Find the total number of payments.",1,I(periods),T`Multiply $${annual}$ payments per year by $${years}$ years to obtain $${periods}$.`),
+  P("What is the sign of the payment amount in the finance application?",1,C(r,O("Negative, because the student pays this money.","negative"),O("Positive, because the loan is positive.","positive"),O("Zero, because the loan is fully repaid.","zero")),"The student receives the loan and pays the repayments, so they have opposite signs. The value that is zero at the end is the balance, not the payment."));
 });
-add("fund-balancing-gift",AI,"1.7","AI-SL1.7.future-value-deposits AI-SL1.7.compare-interpret",3,"words","Compare a starting gift with equal deposits at the end of each year",({rng:r})=>{
+add("fund-balancing-gift",AI,"1.7","AI-SL1.7.future-value-deposits AI-SL1.7.compare-interpret",3,"words","Compare a starting amount with equal yearly deposits",({rng:r})=>{
  const n=2,p=r.pick([2,4,5,6,8]),k=r.int(2,7)*(p===5?4:25),gift=(200+p)*k,dep=r.int(5,26)*25;
  const U=100+p,growth=F.dp(U/100,2),A0=(gift*U*U+100*dep*(200+p))/10000,D=k*U*U/100;
- return Q({n,p,dep,gift},T`Two savings plans earn $${p}\%$ a year, compounded annually. Plan A begins with €$${N(gift)}$ and deposits €$${dep}$ at the end of each year. Plan B starts at zero and makes equal end-of-year deposits. Compare both balances just after the second deposit.`,
-  P("Find Plan A's final balance, in euros.",3,A.exact(A0,F.dp(A0,2)),T`The opening gift grows for two years; the first deposit grows for one year; the second deposit earns no interest. Thus the final balance is $${N(gift)}\left(${growth}\right)^2+${dep}\left(${growth}\right)+${dep}$, or €$${F.dp(A0,2)}$.`),
-  P("Find how much more Plan B must deposit each year than Plan A to give the same final balance.",2,A.exact(D,F.dp(D,2)),T`If the first extra deposit is $d$, it is worth $${growth}d$ at the end of year two. The second is still worth $d$. Together they must replace the grown gift. Solve $d\left(${growth}+1\right)=${N(gift)}\left(${growth}\right)^2$ to get €$${F.dp(D,2)}$.`));
+ return Q({n,p,dep,gift},T`Two savings plans pay interest of $${p}\%$ per year, compounded annually. Plan A starts with €$${N(gift)}$, and €$${dep}$ is added at the end of each year. Plan B starts with nothing, and an equal amount is added at the end of each year. The two balances are compared just after the second end-of-year deposit.`,
+  P("Find the balance of Plan A at this time, in euros.",3,A.exact(A0,F.dp(A0,2)),T`The starting amount earns interest for two years, the first deposit earns interest for one year, and the second deposit earns no interest. The balance is $${N(gift)}\left(${growth}\right)^2+${dep}\left(${growth}\right)+${dep}$, or €$${F.dp(A0,2)}$.`),
+  P("Both plans have the same balance at this time. Find how much greater each deposit in Plan B is than each deposit in Plan A, in euros.",2,A.exact(D,F.dp(D,2)),T`Let each deposit in Plan B be €$d$ greater. The first extra amount is worth $${growth}d$ at the end of year two, and the second is worth $d$. Their total must equal the value of the starting amount in Plan A. Solve $d\left(${growth}+1\right)=${N(gift)}\left(${growth}\right)^2$ to get €$${F.dp(D,2)}$.`));
 });
 add("matrix-order-dimensions",H,"1.14","AI-AHL1.14.multiply",1,"words","Determine which order of rectangular matrix multiplication is defined",({rng:r})=>{
  const [a,b,c]=r.sample([2,3,4,5,6,7,8],3),reverse=r.bool(),l=reverse?c:a,h=reverse?a:c;
@@ -1575,27 +1575,27 @@ add("matrix-order-dimensions",H,"1.14","AI-AHL1.14.multiply",1,"words","Determin
  return Q({pp,qq},T`Matrix $P$ has dimensions ${display(...pp)} and matrix $Q$ has dimensions ${display(...qq)}.`,
   P("Which product is defined, and what are its dimensions?",2,C(r,O(M(valid)+" with dimensions "+display(l,h),"valid"),O(M(invalid)+" with dimensions "+display(l,h),"wrong-order"),O(M(valid)+" with dimensions "+display(h,l),"reversed-size")),T`The inner dimensions agree only for $${valid}$. In row-by-column multiplication, the outer dimensions give the size ${display(l,h)}.`));
 });
-add("matrix-det-sign-control",H,"1.14","AI-AHL1.14.determinant AI-AHL1.14.unknown-entries AI-AHL1.14.inverse",3,"equation","Recover an adjustable matrix entry from a signed determinant target",({rng:r})=>{
+add("matrix-det-sign-control",H,"1.14","AI-AHL1.14.determinant AI-AHL1.14.unknown-entries AI-AHL1.14.inverse",3,"equation","Find an unknown matrix entry from the determinant",({rng:r})=>{
  const a=r.int(2,6),b=r.int(2,6),k=r.int(2,6),h=r.nonzero(-5,7),c=a*k,t=b*k+h,target=a*h;
  const mat=T`\begin{pmatrix}${a}&${b}\\${c}&x\end{pmatrix}`;
- return Q({a,b,c,target},T`Let $A=${mat}$. A control system changes the entry $x$ and needs an invertible matrix.`,
-  P("Find the value of $x$ for which the matrix is singular.",2,I(b*k),T`The determinant is $${a}x-${b*c}$. Set it to zero and solve, giving $x=${b*k}$.`),
-  P(T`Find $x$ when $\det A=${target}$.`,2,I(t),T`Solving $${a}x-${b*c}=${target}$ gives $x=${t}$.`),
-  P("For that value, find the bottom-right entry of the inverse exactly.",1,A.frac(1,h),T`The bottom-right entry of the adjugate is $${a}$. Divide by the determinant $${target}$, obtaining $${R(1,h)}$.`));
+ return Q({a,b,c,target},T`Let $A=${mat}$, where $x$ is a real number.`,
+  P("Find the value of $x$ for which $A$ has no inverse.",2,I(b*k),T`The determinant is $${a}x-${b*c}$. Set it to zero and solve, giving $x=${b*k}$.`),
+  P(T`Find the value of $x$ for which $\det A=${target}$.`,2,I(t),T`Solving $${a}x-${b*c}=${target}$ gives $x=${t}$.`),
+  P("For the value of $x$ in part (b), find the exact value of the entry in the second row and second column of $A^{-1}$.",1,A.frac(1,h),T`To find $A^{-1}$, the entries $${a}$ and $x$ change places, so this entry is $${a}$ divided by the determinant $${target}$. This gives $${R(1,h)}$.`));
 });
-add("power-scale-cancellation",H,"1.10","AI-AHL1.10.evaluate-numerical AI-AHL1.10.simplify-algebraic",2,"words","Compare the effects of two simultaneous fractional-power changes",({rng:r})=>{
+add("power-scale-cancellation",H,"1.10","AI-AHL1.10.evaluate-numerical AI-AHL1.10.simplify-algebraic",2,"words","Find the effect of changing two variables with rational exponents",({rng:r})=>{
  const a=r.int(2,6),b=r.int(2,9),[power,den]=r.pick([[1,2],[1,3],[2,3],[1,4],[3,4]]),td=r.pick([2,3]);
  const f=a**power,v=a**den,t=b**td;
- return Q({power,den,td,v,t},T`For two settings of a model, the same positive constant $k$ applies in $S=kV^{${R(power,den)}}T^{-${R(1,td)}}$, with positive $V$ and $T$. The second setting multiplies $V$ by $${N(v)}$ and multiplies $T$ by $${N(t)}$.`,
-  P("Find the factor multiplying the part of $S$ that depends on $V$.",1,I(f),T`Take the root of degree $${den}$ of $${N(v)}$${power===1?".":T`, then raise it to the power $${power}$.`} This gives $${f}$.`),
-  P("Find the ratio of the new value of $S$ to the old value, exactly.",2,A.frac(f,b),T`Taking the power $-${R(1,td)}$ of $${N(t)}$ gives $${R(1,b)}$. Multiply the two factors: the original inputs and $k$ cancel.`));
+ return Q({power,den,td,v,t},T`In a model, $S=kV^{${R(power,den)}}T^{-${R(1,td)}}$, where $V$ and $T$ are positive and $k$ is a positive constant. The value of $V$ is multiplied by $${N(v)}$ and the value of $T$ is multiplied by $${N(t)}$.`,
+  P(T`Find the number by which $V^{${R(power,den)}}$ is multiplied.`,1,I(f),T`Take the root of degree $${den}$ of $${N(v)}$${power===1?".":T`, then raise it to the power $${power}$.`} This gives $${f}$.`),
+  P("Find the exact value of the new value of $S$ divided by the original value of $S$.",2,A.frac(f,b),T`Taking the power $-${R(1,td)}$ of $${N(t)}$ gives $${R(1,b)}$. Multiply the two factors. The original values of $V$ and $T$ and the constant $k$ cancel.`));
 });
-add("eigenmode-tolerance",H,"1.15","AI-AHL1.15.powers-by-diagonalisation AI-AHL1.15.eigenvectors",4,"equation","Use signed eigenmodes to locate an error threshold",({rng:r})=>{
+add("eigenmode-tolerance",H,"1.15","AI-AHL1.15.powers-by-diagonalisation AI-AHL1.15.eigenvectors",4,"equation","Use eigenvectors to find when a difference becomes small",({rng:r})=>{
  const p=r.int(3,12),q=r.int(7,18),w=r.int(3,11)/100,rate=r.int(47,73)/100,step=r.int(2,4);
  const count=Math.ceil(Math.log(w/(2*q))/Math.log(rate)),diff=2*q*(-rate)**step;
- return Q({p,q,w,rate,step},T`A two-component signal starts at $${V(p+q,p-q)}$. Each iteration multiplies the signal vector by a matrix $A$. The vectors $${V(1,1)}$ and $${V(1,-1)}$ are eigenvectors of $A$, with eigenvalues $1$ and $-${rate}$ respectively.`,
-  P(T`Find the first component minus the second component after $${step}$ iterations, to three significant figures.`,3,SF(diff),T`In the given eigenvector basis the starting coefficients are $${p}$ and $${q}$. The first mode contributes equally to both components, so it cancels in the difference. The difference becomes $2\cdot${q}(-${rate})^{${step}}\approx${S(diff)}$.`),
-  P(T`Find the least number of iterations for which the magnitude of this difference is at most $${w}$.`,3,I(count),T`Its magnitude at step $n$ is $2\cdot${q}\left(${rate}\right)^n$. Solve the inequality by logarithms or successive values. The first acceptable integer is $${count}$.`));
+ return Q({p,q,w,rate,step},T`A signal is represented by a vector with two components. Its initial value is $${V(p+q,p-q)}$. In each step, the vector is multiplied by a matrix $A$. The vectors $${V(1,1)}$ and $${V(1,-1)}$ are eigenvectors of $A$, with eigenvalues $1$ and $-${rate}$ respectively.`,
+  P(T`After $${step}$ steps, find the first component minus the second component. Give your answer to three significant figures.`,3,SF(diff),T`The initial vector is $${p}${V(1,1)}+${q}${V(1,-1)}$. The first term contributes equally to both components, so it cancels in the difference. The difference is $2\cdot${q}(-${rate})^{${step}}\approx${S(diff)}$.`),
+  P(T`Find the least number of steps for which the absolute value of this difference is at most $${w}$.`,3,I(count),T`The absolute value after $n$ steps is $2\cdot${q}\left(${rate}\right)^n$. Solve the inequality with logarithms or by trying values of $n$. The least integer is $${count}$.`));
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);

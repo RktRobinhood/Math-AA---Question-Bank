@@ -10,7 +10,7 @@
       "topic": 3,
       "source": "extension",
       "kind": "skill",
-      "name": "Rotating Tile: orientation and the outward normal",
+      "name": "Vector product and normal vectors of tilted tiles",
       "syllabus": [
         "3.13"
       ],
