@@ -92,7 +92,7 @@ export default {
   },
   "t5-vary-profit-from-demand/best-price-from-a-demand-line/words": (q, T) => {
     const { a, b, c } = q.params, f = (p) => { const n = a - b * p; return n * p - n * c; }, e = T.extremum(f, 0, a / b); T.require(a - b * e.x > 5 && e.value > 0, "sells");
-    const V = { ok: f, rev: (p) => p * (a - b * p), one: (p) => p * (a - b * p) - c, div: (p) => a - b * p - c * p };
+    const V = { ok: f, add: (p) => (p + c) * (a - b * p), neg: (p) => (c - p) * (a - b * p), one: (p) => p * (a - b * p) - c };
     return { a: T.optionWhere(q, "a", (v) => [1, 2, 3].every((p) => T.close(V[v](p), f(p)))), b: T.approx(e.x, 1e-3) };
   },
   "t5-vary-cheapest-cable-route/crossing-point-of-least-cost/words": (q, T) => {

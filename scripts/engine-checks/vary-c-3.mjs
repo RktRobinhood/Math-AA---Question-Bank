@@ -87,7 +87,7 @@ export default {
     const { h, k, s, left } = q.params, f = (x) => x * x - 2 * h * x + h * h + k; return { a: only(T, whole(-60, 60, (x) => (left ? x <= h : x >= h) && f(x) === k + s * s)), b: Math.min(...whole(-60, 60, (x) => (left ? x <= h : x >= h)).map(f)) };
   },
   "fn-vary-parity-of-combinations/classify-combinations/equation": (q, T) => {
-    const f = (x) => x ** 3 + x, g = (x) => x ** 4 + 3, F = { "f(x)g(x)": (x) => f(x) * g(x), "[f(x)]^{2}": (x) => f(x) ** 2, "f(g(x))": (x) => f(g(x)), "g(f(x))": (x) => g(f(x)), "f(f(x))": (x) => f(f(x)), "xf(x)": (x) => x * f(x), "xg(x)": (x) => x * g(x), "f(x) + g(x)": (x) => f(x) + g(x), "f(x) + 1": (x) => f(x) + 1, "g(x) + 1": (x) => g(x) + 1, "g(x) + x^{2}": (x) => g(x) + x * x, "f(x) - 2x": (x) => f(x) - 2 * x };
+    const f = { "x^{3} + x": (x) => x ** 3 + x, "x^{3} - 2x": (x) => x ** 3 - 2 * x, "x^{5} + x": (x) => x ** 5 + x, "\\sin x": Math.sin, "x^{3} + 4x": (x) => x ** 3 + 4 * x }[q.params.f], g = { "x^{4} + 3": (x) => x ** 4 + 3, "x^{2} + 1": (x) => x * x + 1, "\\cos x + 2": (x) => Math.cos(x) + 2, "x^{2} + 5": (x) => x * x + 5, "x^{4} + x^{2}": (x) => x ** 4 + x * x }[q.params.g], F = { "f(x)g(x)": (x) => f(x) * g(x), "[f(x)]^{2}": (x) => f(x) ** 2, "f(g(x))": (x) => f(g(x)), "g(f(x))": (x) => g(f(x)), "f(f(x))": (x) => f(f(x)), "xf(x)": (x) => x * f(x), "xg(x)": (x) => x * g(x), "f(x) + g(x)": (x) => f(x) + g(x), "f(x) + 1": (x) => f(x) + 1, "g(x) + 1": (x) => g(x) + 1, "g(x) + x^{2}": (x) => g(x) + x * x, "f(x) - 2x": (x) => f(x) - 2 * x };
     const k = (h) => ([0.7, 1.3].every((x) => T.close(h(-x), -h(x))) ? "odd" : [0.7, 1.3].every((x) => T.close(h(-x), h(x))) ? "even" : "neither");
     return Object.fromEntries(q.params.t.map((t, i) => ["abc"[i], T.option(k(F[t]))]));
   },
@@ -120,8 +120,8 @@ export default {
     const { a, b, N } = q.params, ok = (x) => (a < b ? (x - a) ** 2 * (x - b) >= 0 : (x - a) ** 2 * (x - b) <= 0); return { a: only(T, whole(-40, 40, (x) => ok(x) && (a < b ? x < b : x > b))), b: whole(-40, 40, (x) => ok(x) && (a < b ? x <= N : x >= N)).length };
   },
   "fn-vary-inequality-collect-first/greatest-and-least-solutions/equation": (q, T) => {
-    const { k, S, p, lose } = q.params, ok = (x) => k * x ** 3 <= S * x * x + p * x, div = (x) => k * x * x <= S * x + p, xs = T.range(-20, 20, 0.25).filter((x) => x && (lose ? ok(x) && !div(x) : div(x) && !ok(x)));
-    return { a: whole(-50, 50, ok).pop(), b: T.optionWhere(q, "b", ([u, v]) => T.range(-20, 20, 0.25).filter((x) => x > u && x < v).every((x) => xs.includes(x)) && xs.every((x) => x >= u && x <= v)) };
+    const { k, S, p } = q.params, ok = (x) => k * x ** 3 <= S * x * x + p * x, div = (x) => k * x * x <= S * x + p, xs = T.range(-20, 20, 0.25).filter((x) => x && div(x) && !ok(x));
+    return { a: whole(-50, 50, ok).pop(), b: xs[0] - 0.25 };
   },
   "fn-vary-inequality-with-parameter/parameter-values-then-solve/equation": (q, T) => {
     const { a, n, K } = q.params, pos = (k) => T.extremum((x) => x * x + k * x + n, -60, 60, "min").value > 1e-9, B = whole(0, 60, pos).pop(), ok = (k) => (x) => (x - a) * (x * x + k * x + n) >= 0;

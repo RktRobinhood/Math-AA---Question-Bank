@@ -71,11 +71,11 @@
       P("Find the value of $k$.", 1, ans.int(c[2]), `$k = ${num(p)} \\times ${paren(a[2])} ${signed(q)} \\times ${paren(b[2])} = ${num(c[2])}$`),
     ] };
   });
-  G("t3-vary-shortest-combination", "parameter-for-least-length", 2, "3.12", "magnitude-unit vector-algebra", "Make the length of a vector as small as possible", ({ rng }) => {
-    const { a, b, t, m, B } = until(() => { const a = rv3(rng, -6, 7), b = nzv(rng, 3), B = len2(b), n = -dot(a, b), m2 = len2(vadd(a, b, n / B)); return n && n % B === 0 && m2 > 0 && a.every(Boolean) && { a, b, t: n / B, m: m2, B }; });
-    return { params: { a, b }, stem: `Let $${V("u")} = ${col(...a.map((x, i) => lin(b[i], x, "t")))}$, where $t \\in \\mathbb{R}$.`, parts: [
-      P(`Find the value of $t$ for which $${md(V("u"))}$ is as small as possible.`, 3, ans.int(t), `$${md(V("u"))}^{2} = ${a.map((x, i) => `(${lin(b[i], x, "t")})^{2}`).join(" + ")}$`, `$= ${poly([B, 2 * dot(a, b), len2(a)], "t")}$`, `The quadratic is smallest when $t = -\\dfrac{${num(2 * dot(a, b))}}{2 \\times ${B}} = ${num(t)}$.`),
-      P(`Find the exact smallest value of $${md(V("u"))}$.`, 1, ans.exact(Math.sqrt(m), rt(m)), `At $t = ${num(t)}$, $${V("u")} = ${col(...vadd(a, b, t))}$ and $${md(V("u"))} = ${rt(m)}$.`),
+  G("t3-vary-parameters-for-given-length", "parameters-for-given-length", 2, "3.12", "magnitude-unit vector-algebra", "Find when a vector with a parameter has a given length", ({ rng }) => {
+    const { a, b, u, v, B, L } = until(() => { const a = rv3(rng, -6, 7), b = nzv(rng, 3), B = len2(b), s = -2 * dot(a, b), u = rng.int(-5, 4), v = s / B - u, L = len2(vadd(a, b, u)); return Number.isInteger(v) && u && v && v > u && a.every(Boolean) && L !== len2(a) && { a, b, u, v, B, L }; });
+    return { params: { a, b, L }, stem: `Let $${V("u")} = ${col(...a.map((x, i) => lin(b[i], x, "t")))}$, where $t \\in \\mathbb{R}$. There are two values of $t$ for which $${md(V("u"))} = ${rt(L)}$.`, parts: [
+      P("Find the smaller of these two values of $t$.", 3, ans.int(u), `$${a.map((x, i) => `(${lin(b[i], x, "t")})^{2}`).join(" + ")} = ${L}$`, `Expand and collect terms: $${poly([B, 2 * dot(a, b), len2(a) - L], "t")} = 0$`, `$${k1(B)}${factor(u, "t")}${factor(v, "t")} = 0$, so the smaller value is $t = ${num(u)}$.`),
+      P(`Find $${V("u")}$ for the larger value of $t$. Write down its first component.`, 1, ans.int(a[0] + v * b[0]), `The larger value is $t = ${num(v)}$, so $${V("u")} = ${col(...vadd(a, b, v))}$ and the first component is $${num(a[0] + v * b[0])}$.`),
     ] };
   });
   G("t3-vary-lines-inside-a-triangle", "crossing-point-of-two-lines", 3, "3.12", "geometric-proof vector-algebra parallel-vectors", "Find where two lines inside a triangle cross, using vectors", ({ rng }) => {
@@ -141,7 +141,7 @@
       const n = u0 * u0 + u1 * u1 + u2 * u2, S = u1 * d + u2 * e, s = u0 * t + S, k = t * t + d * d + e * e; if (s <= 0 || (!d && !e) || n < 2) continue;
       const m = (4 * s * s) / (n * k); if (m !== 1 && m !== 2 && m !== 3) continue;
       const q = [4 * u0 * u0 - m * n, 8 * u0 * S, 4 * S * S - m * n * (d * d + e * e)]; if (!q[0] || !q[1]) continue;
-      const w = -q[1] / q[0] - t; if (Math.abs(w - t) > 1e-9 && u0 * w + S < -1e-9) angleCases.push({ u: [u0, u1, u2], d, e, m, t, S, q: prim(q[0] < 0 ? q.map((x) => -x) : q) });
+      const w = -q[1] / q[0] - t; if (t && Math.abs(w) > 1e-9 && Math.abs(w - t) > 1e-9 && u0 * w + S < -1e-9) angleCases.push({ u: [u0, u1, u2], d, e, m, t, S, q: prim(q[0] < 0 ? q.map((x) => -x) : q) });
     }
     const { u, d, e, m, t, S, q } = rng.pick(angleCases), th = { 1: "\\dfrac{\\pi}{3}", 2: "\\dfrac{\\pi}{4}", 3: "\\dfrac{\\pi}{6}" }[m], c = { 1: "\\dfrac{1}{2}", 2: "\\dfrac{\\sqrt{2}}{2}", 3: "\\dfrac{\\sqrt{3}}{2}" }[m], W = fmt.Q(-q[1] - q[0] * t, q[0]), n = len2(u);
     return { params: { u, d, e, m }, stem: `The angle between $${V("a")} = ${col(...u)}$ and $${V("b")} = ${col("t", d, e)}$ is $${th}$ radians.`, parts: [
@@ -160,7 +160,7 @@
     const F = (A, B, k) => (t) => { const u = vadd(A, [t, 0, k], -1), v = vadd(B, [t, 0, k], -1); return Math.acos(dot(u, v) / Math.sqrt(len2(u) * len2(v))); };
     const { A, B, k, t0, a, r, g } = until(() => { const A = [rng.int(5, 14), rng.int(2, 9), 0], B = [A[0] + rng.int(9, 20), -rng.int(2, 9), 0], k = rng.int(1, 3), t0 = rng.int(1, 4), s = A[0] + B[0], p = A[0] * B[0] + A[1] * B[1] + k * k, disc = s * s - 4 * p; if (disc <= 0) return null; const r = (s - Math.sqrt(disc)) / 2, f = F(A, B, k), a = f(t0), g = Math.sqrt(disc); return r > t0 + 1 && [a, r, g].every(safe) && !isSq(disc) && { A, B, k, t0, a, r, g }; }), s = A[0] + B[0], p = A[0] * B[0] + A[1] * B[1] + k * k;
     return { params: { A, B, k, t0 }, stem: `Lengths are in metres. A camera moves along a straight rail. Its position is $\\mathrm{C}(t,\\, 0,\\, ${k})$, where $t \\ge 0$. It points at two markers on the ground, $\\mathrm{A}${pt(...A)}$ and $\\mathrm{B}${pt(...B)}$.`, parts: [
-      P(`Find the angle $\\mathrm{ACB}$ when $t = ${t0}$. Give your answer in radians to three significant figures.`, 3, ans.sf(a), `$${AB("CA")} = ${col(...vadd(A, [t0, 0, k], -1))}$ and $${AB("CB")} = ${col(...vadd(B, [t0, 0, k], -1))}$`, `The scalar product is $${num(dot(vadd(A, [t0, 0, k], -1), vadd(B, [t0, 0, k], -1)))}$, and the squares of the lengths are $${len2(vadd(A, [t0, 0, k], -1))}$ and $${len2(vadd(B, [t0, 0, k], -1))}$.`, `The angle is $${sf(a)}$ radians.`),
+      P(`Find the angle $\\mathrm{ACB}$ when $t = ${t0}$. Give your answer in radians to three significant figures.`, 3, ans.sf(a), `$${AB("CA")} = ${col(...vadd(A, [t0, 0, k], -1))}$ and $${AB("CB")} = ${col(...vadd(B, [t0, 0, k], -1))}$`, `The scalar product is $${num(dot(vadd(A, [t0, 0, k], -1), vadd(B, [t0, 0, k], -1)))}$, and the squares of the lengths are $${len2(vadd(A, [t0, 0, k], -1))}$ and $${len2(vadd(B, [t0, 0, k], -1))}$.`, `$\\cos\\theta = \\dfrac{${num(dot(vadd(A, [t0, 0, k], -1), vadd(B, [t0, 0, k], -1)))}}{\\sqrt{${len2(vadd(A, [t0, 0, k], -1))}} \\times \\sqrt{${len2(vadd(B, [t0, 0, k], -1))}}}$, so the angle is $${sf(a)}$ radians.`),
       P("Find the first value of $t$ for which the angle $\\mathrm{ACB}$ is a right angle. Give your answer to three significant figures.", 3, ans.sf(r), `$${AB("CA")} \\cdot ${AB("CB")} = (${A[0]} - t)(${B[0]} - t) ${signed(A[1] * B[1])} + ${k * k} = 0$`, `$${poly([1, -s, p], "t")} = 0$`, `The smaller solution on a GDC is $t = ${sf(r)}$.`),
       P("Find the distance the camera moves between the two positions with a right angle. Give your answer to three significant figures.", 1, ans.sf(g), `The larger solution is $t = ${sf(r + g, 5)}$. The distance is $${sf(r + g, 5)} - ${sf(r, 5)} = ${sf(g)}$ metres.`),
     ] };
@@ -217,9 +217,9 @@
     ] };
   }, { rep: "words" });
   G("t3-vary-equal-distance-point", "parameter-for-equal-distances", 2, "3.14", "point-on-line AHL3.12.distance-between-points", "Find the point on a line that is equally far from two points", ({ rng }) => {
-    const { A, d, C, B, t, F } = until(() => { const { A, d } = lineOf(rng, 4), C = rv3(rng, -5, 6), B = rv3(rng, -5, 6), w = vadd(B, C, -1), k = 2 * dot(d, w), n = len2(B) - len2(C) - 2 * dot(A, w), t = n / k; return k && Number.isInteger(t) && t && Math.abs(t) < 6 && len2(vadd(vadd(A, d, t), C, -1)) && { A, d, C, B, t, F: vadd(A, d, t) }; }), q = (X) => [len2(d), 2 * dot(d, vadd(A, X, -1)), len2(vadd(A, X, -1))], D = len2(vadd(F, C, -1));
+    const { A, d, C, B, t, F } = until(() => { const { A, d } = lineOf(rng, 4), C = rv3(rng, -5, 6), B = rv3(rng, -5, 6), w = vadd(B, C, -1), k = 2 * dot(d, w), n = len2(B) - len2(C) - 2 * dot(A, w), t = n / k; return k && Number.isInteger(t) && t && Math.abs(t) < 6 && len2(vadd(vadd(A, d, t), C, -1)) && { A, d, C, B, t, F: vadd(A, d, t) }; }), q = (X) => [len2(d), 2 * dot(d, vadd(A, X, -1)), len2(vadd(A, X, -1))], D = len2(vadd(F, C, -1)), TM = (X) => A.map((x, i) => lin(d[i], x - X[i], "t")), CT = (X) => col(...TM(X)), SQ = (X) => TM(X).map((x) => (/^-?[\d]+$/.test(x) ? (x === "0" ? "" : `${/^-/.test(x) ? `(${x})` : x}^{2}`) : `(${x})^{2}`)).filter(Boolean).join(" + ");
     return { params: { A, d, B, C }, stem: `The point $\\mathrm{M}$ lies on the line $${LN(A, d)}$. It is the same distance from $\\mathrm{B}${pt(...B)}$ and $\\mathrm{C}${pt(...C)}$.`, parts: [
-      P("Find the value of $t$ at $\\mathrm{M}$.", 3, ans.int(t), `$\\mathrm{MB}^{2} = ${poly(q(B), "t")}$`, `$\\mathrm{MC}^{2} = ${poly(q(C), "t")}$`, `The two are equal: $${lin(q(B)[1], q(B)[2], "t")} = ${lin(q(C)[1], q(C)[2], "t")}$, so $t = ${num(t)}$.`),
+      P("Find the value of $t$ at $\\mathrm{M}$.", 3, ans.int(t), `$${AB("BM")} = ${CT(B)}$, so $\\mathrm{MB}^{2} = ${SQ(B)} = ${poly(q(B), "t")}$`, `$${AB("CM")} = ${CT(C)}$, so $\\mathrm{MC}^{2} = ${SQ(C)} = ${poly(q(C), "t")}$`, `The two are equal: $${lin(q(B)[1], q(B)[2], "t")} = ${lin(q(C)[1], q(C)[2], "t")}$, so $t = ${num(t)}$.`),
       P("Find the exact distance $\\mathrm{MB}$.", 1, ans.exact(Math.sqrt(D), rt(D)), `$\\mathrm{M}$ is the point $${pt(...F)}$, so $\\mathrm{MB} = ${rt(D)}$.`),
     ] };
   });

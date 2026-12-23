@@ -640,7 +640,7 @@
     g.levels = g.levels.slice().sort();
     byId.set(g.id, g);
     E.registry.push(g);
-    courseIndex.clear();
+    courseIndex.clear(); placed.clear();
     return g;
   };
   // Registers several generators that share fields: registerAll({home, syllabus, skills, ...}, [defs]).
@@ -652,7 +652,7 @@
     if (!g) return false;
     byId.delete(id);
     E.registry.splice(E.registry.indexOf(g), 1);
-    courseIndex.clear();
+    courseIndex.clear(); placed.clear();
     return true;
   };
 
@@ -666,12 +666,13 @@
   // catalogue, a generator is offered in the courses it lists (its home), codes as written.
   let catalogue = null;
   const courseMaps = new Map();    // course -> {byCode: code -> statement id, byId: id -> code}
+  const placed = new Map();        // generator -> {ids, courses}: worked out once, until the registry or catalogue changes
   const courseIndex = new Map();   // course -> {list: [{g, codes}], byPrimary: code -> [{g, codes}]}
   E.useCatalogue = function (cat) {
     if (cat === catalogue) return E;
     catalogue = cat || null;
     courseMaps.clear();
-    courseIndex.clear();
+    courseIndex.clear(); placed.clear();
     for (const c of Object.keys((cat && cat.statements) || {})) {
       const list = cat.statements[c];
       courseMaps.set(c, { byCode: new Map(list.map((s) => [s.code, s.id])), byId: new Map(list.map((s) => [s.id, s.code])) });
@@ -684,6 +685,12 @@
   }
   // The permanent statement ids of a generator, or null when no catalogue names its home course.
   function statementIds(g) {
+    maps();
+    const known = placed.get(g) || {};
+    if (known.ids === undefined) { known.ids = findStatementIds(g); placed.set(g, known); }
+    return known.ids;
+  }
+  function findStatementIds(g) {
     const home = maps().get(g.home);
     if (!home) return null;
     const ids = g.syllabus.map((code) => home.byCode.get(code));
@@ -716,6 +723,12 @@
   }
   // Every course a generator is offered in, home course first.
   function offeredIn(g) {
+    maps();
+    const known = placed.get(g) || {};
+    if (!known.courses) { known.courses = findCourses(g); placed.set(g, known); }
+    return known.courses.slice();
+  }
+  function findCourses(g) {
     const out = g.courses.filter((c) => codesIn(g, c));   // courses[0] is the home course
     for (const c of maps().keys()) if (!out.includes(c) && codesIn(g, c)) out.push(c);
     return out;
@@ -749,7 +762,7 @@
   // With a course, syllabus is in that course's codes.
   function describe(g, codes) {
     return { id: g.id, type: g.type, unknown: g.unknown, representation: g.representation, format: g.format, title: g.title || g.unknown,
-      courses: offeredIn(g), home: g.home, statements: statementIds(g), levels: g.levels.slice(), syllabus: (codes || g.syllabus).slice(), skills: g.skills.slice(),
+      courses: offeredIn(g), home: g.home, statements: (statementIds(g) || []).length ? statementIds(g).slice() : statementIds(g), levels: g.levels.slice(), syllabus: (codes || g.syllabus).slice(), skills: g.skills.slice(),
       calculator: Object.fromEntries(g.levels.map((l) => [l, calcOf(g, l)])), source: g.source || null, situation: g.situationKey || null };
   }
   // Generators matching a filter {course, type, unknown, representation, format, level, syllabus, skill, primary},
@@ -863,8 +876,12 @@
     return variants;
   };
 
-  // A short fingerprint of what the student sees, to spot the same question under two seeds.
-  E.signature = (q) => String(E.hash(q.stem + "|" + q.parts.map((p) => p.prompt + "=" + (p.answer.display || p.answer.correct)).join("|")));
+  // A short fingerprint of what the student sees, to spot the same question under two seeds:
+  // the wording, the table, the graph, the options in any order, and the answers.
+  E.signature = (q) => String(E.hash(worksheetVisibleKey(q) + "|" + q.parts.map((p) => p.answer.display || "").join("|")));
+  // The first version read the wording and the answers only. Worksheet links made with it must still
+  // give the same sheet, so the old worksheet selection keeps it.
+  const wordingKey = (q) => String(E.hash(q.stem + "|" + q.parts.map((p) => p.prompt + "=" + (p.answer.display || p.answer.correct)).join("|")));
 
   // ---- worksheet ---------------------------------------------------------------------
   // A fixed set of questions for printing. opts: {course, scope: [the course's codes], count, levels: {2: 1, 3: 1}
@@ -945,7 +962,7 @@
     const wanted = Object.keys(weights).map(Number).filter((l) => weights[l] > 0);
     const count = opts.count || 10;
     if (wanted.includes(5)) return challengeWorksheet(opts, course, r, weights, wanted, count);
-    const sheetKey = opts.selectionVersion === 2 ? worksheetVisibleKey : E.signature;
+    const sheetKey = opts.selectionVersion === 2 ? worksheetVisibleKey : wordingKey;
     const items = [];
     const seen = new Set();
     const realUsed = {};

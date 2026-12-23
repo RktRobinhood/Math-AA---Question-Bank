@@ -169,12 +169,17 @@
       P("Find the exact value of $\\tan(2\\alpha + \\beta)$.", 2, ans.frac(N.n, N.d), `$2\\alpha + \\beta = \\alpha + (\\alpha + \\beta)$, and $\\tan(\\alpha + \\beta) = ${sg}$.`, `The compound angle formula gives $\\left(${frac(a, b)} ${signed(sg)}\\right) \\div \\left(1 ${big ? "+" : "-"} ${frac(a, b)}\\right) = ${frac(a + sg * b, b)} \\div ${frac(b - sg * a, b)} = ${frac(N.n, N.d)}$.`),
     ] };
   });
+  const shiftCases = [];
   G("t3-vary-tangent-shift-equation", "constant-then-tangents", 3, "3.10", "compound-angle solve-equation", "Solve an equation that links tan of an angle and of a shifted angle", ({ rng }) => {
-    const { m, n, p } = until(() => { const [m, n] = rng.sample([2, 3, 4, 5, 6, 7, 8], 2).sort((a, b) => a - b), p = fmt.Q(m * n - 1, m + n); return p.d < 6 && { m, n, p }; }), k = m * n;
-    return { params: { m, n, k, p: p.n / p.d }, stem: `The acute angle $\\alpha$ satisfies $\\tan\\alpha = ${frac(p.n, p.d)}$. The acute angle $\\theta$ satisfies $\\tan(\\theta + \\alpha) = ${k}\\tan\\theta$. Let $t = \\tan\\theta$.`, parts: [
-      P(`The equation can be written as $${k}t^{2} - ct + 1 = 0$. Find the value of $c$.`, 3, ans.int(m + n), `Use the compound angle identity for $\\tan(\\theta + \\alpha)$ and multiply by its denominator: $t + ${frac(p.n, p.d)} = ${k}t\\left(1 - ${p.n === p.d ? "" : frac(p.n, p.d)}t\\right)$`, `$t + ${frac(p.n, p.d)} = ${k}t - ${frac(k * p.n, p.d)}t^{2}$, so $${frac(k * p.n, p.d)}t^{2} - ${k - 1}t + ${frac(p.n, p.d)} = 0$`, `Divide by $${frac(p.n, p.d)}$: $${k}t^{2} - ${m + n}t + 1 = 0$, so $c = ${m + n}$.`),
-      P("Find the smaller possible value of $\\tan\\theta$.", 2, ans.frac(1, n), `$(${m}t - 1)(${n}t - 1) = 0$`, `$t = ${frac(1, n)}$ or $t = ${frac(1, m)}$. The smaller value is $${frac(1, n)}$.`),
-      P("For the larger value of $\\tan\\theta$, find the exact value of $\\tan 2\\theta$.", 2, ans.frac(2 * m, m * m - 1), `$t = ${frac(1, m)}$, so $\\tan 2\\theta = \\dfrac{2t}{1 - t^{2}} = ${frac(2, m)} \\div ${frac(m * m - 1, m * m)}$.`, `$\\tan 2\\theta = ${frac(2 * m, m * m - 1)}$`),
+    if (!shiftCases.length) for (let q1 = 2; q1 <= 12; q1++) for (let p1 = 1; p1 < q1; p1++) for (let q2 = 2; q2 <= 12; q2++) for (let p2 = 1; p2 < q2; p2++) {
+      if (gcd(p1, q1) > 1 || gcd(p2, q2) > 1 || p1 * q2 >= p2 * q1 || (q1 * q2) % (p1 * p2)) continue;
+      const k = (q1 * q2) / (p1 * p2), c = fmt.Q(p1 * q2 + p2 * q1, p1 * p2), p = fmt.Q((k - 1) * c.d, c.n); if (k < 61 && p.n < 36 && p.d < 16) shiftCases.push({ s: [p1, q1], g: [p2, q2], k, c, p });
+    }
+    const { s, g, k, c, p } = rng.pick(shiftCases), T = frac(p.n, p.d), f = ([a, b]) => `(${lin(b, -a, "t")})`, d = s[0] * g[0];
+    return { params: { k, p: p.n / p.d }, stem: `The acute angle $\\alpha$ satisfies $\\tan\\alpha = ${T}$. The acute angle $\\theta$ satisfies $\\tan(\\theta + \\alpha) = ${k}\\tan\\theta$. Let $t = \\tan\\theta$.`, parts: [
+      P(`The equation can be written as $${k}t^{2} - ct + 1 = 0$. Find the value of $c$.`, 3, ans.frac(c.n, c.d), `Use the compound angle identity for $\\tan(\\theta + \\alpha)$ and multiply by its denominator: $t + ${T} = ${k}t\\left(1 - ${p.n === p.d ? "" : T}t\\right)$`, `$t + ${T} = ${k}t - ${coef(1, frac(k * p.n, p.d))}t^{2}$, so $${frac(k * p.n, p.d)}t^{2} - ${k - 1}t + ${T} = 0$`, `${p.n === p.d ? "Compare the coefficients of $t$" : `Divide by $${T}$`}: $c = ${k - 1}${p.n === p.d ? "" : ` \\div ${T} = ${frac(c.n, c.d)}`}$`),
+      P("Find the smaller possible value of $\\tan\\theta$.", 2, ans.frac(...s), `${d === 1 ? "Factorise" : `Multiply by $${d}$ and factorise`}: $${f(s)}${f(g)} = 0$`, `$t = ${frac(...s)}$ or $t = ${frac(...g)}$. The smaller value is $${frac(...s)}$.`),
+      P("For the larger value of $\\tan\\theta$, find the exact value of $\\tan 2\\theta$.", 2, ans.frac(2 * g[0] * g[1], g[1] ** 2 - g[0] ** 2), `$t = ${frac(...g)}$, so $\\tan 2\\theta = \\dfrac{2t}{1 - t^{2}} = ${frac(2 * g[0], g[1])} \\div ${frac(g[1] ** 2 - g[0] ** 2, g[1] ** 2)}$.`, `$\\tan 2\\theta = ${frac(2 * g[0] * g[1], g[1] ** 2 - g[0] ** 2)}$`),
     ] };
   });
   G("t3-vary-best-view-of-a-statue", "viewing-angle-model", 4, "3.10", "compound-angle", "Model the angle that an object fills in your view", ({ rng }) => {

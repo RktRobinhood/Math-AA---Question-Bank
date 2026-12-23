@@ -161,7 +161,7 @@ Mixes including level 5 use only generated questions at requested levels. By def
 | `QBEngine.useCatalogue(QB_TYPES)`, `QBEngine.courses()`, `QBEngine.courseInfo(course)` | Gives the engine the courses' syllabuses; the course ids; `{id, short, name, papers}` |
 | `QBEngine.hasNoCalculatorPaper(course)`, `QBEngine.levelName(level, course)`, `QBEngine.calculatorLabel(question)` | Calculator wording from the course's papers (see Courses) |
 | `QBEngine.LEVELS` | `{level: {name, marks: [min, max], calculator?}}` |
-| `QBEngine.signature(question)` | A fingerprint of what the student sees |
+| `QBEngine.signature(question)` | A fingerprint of what the student sees: the wording, table, graph, options in any order, and answers |
 | `QBEngine.segments(str)`, `QBEngine.strings(question)`, `QBEngine.lintText(str, strict)` | String helpers used by renderers and checks |
 | `QBEngine.parseNumber(text)`, `QBEngine.toleranceOf(answer)` | What `mark()` uses |
 

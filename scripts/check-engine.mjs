@@ -730,6 +730,17 @@ if (!ONLY) {
     assert(places.size === 3, "the right answer is not spread over the options");
   });
 
+  test("signature: new options, a new table or a new graph make a new question; a new option order does not", () => {
+    const q = E.make({ course: "aa-sl", generator: "t5-vary-signs-at-a-point/signs-of-both-derivatives/graph", level: 1, seed: 3 }), copy = () => JSON.parse(JSON.stringify(q));
+    const base = E.signature(q), moved = copy(), other = copy(), graph = copy();
+    const a = moved.parts.find((p) => p.answer.kind === "choice").answer;
+    a.options.reverse(); a.correct = a.options.length - 1 - a.correct;
+    other.parts.find((p) => p.answer.kind === "choice").answer.options[0] += ".";
+    graph.graph.x = [graph.graph.x[0], graph.graph.x[1] + 1];
+    assert(E.signature(moved) === base, "the order of the options changes the signature");
+    assert(E.signature(other) !== base && E.signature(graph) !== base, "a different question has the same signature");
+  });
+
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
     const question = { id: "scientific-input-test", parts: [{ label: "a", answer: E.ans.sf(-2.4e-6) }] };
     for (const response of ["-2.4e-6", "−2,4 × 10^−6", "-2.4x10^(-6)", "-0.0000024"]) {
@@ -766,7 +777,8 @@ if (!ONLY) {
     }
     const sum = lr.summary(scope);
     assert(sum.every((r) => r.status === "exam"), `after ${steps} correct answers not every subtopic is at the exam rung: ${sum.map((r) => r.code + ":" + r.status + ":" + r.level).join(" ")}`);
-    for (const c of scope) assert([...levelsSeen[c]].length === cov[c].levels.filter((l) => l >= 2 && l <= 4).length, `subtopic ${c} skipped a level on the way up`);
+    // Every level from 2 to 4, in turn. A Challenge, offered once a subtopic is Exam Ready, is not a step of the climb.
+    for (const c of scope) assert(cov[c].levels.filter((l) => l >= 2 && l <= 4).every((l) => levelsSeen[c].has(l)) && !levelsSeen[c].has(1), `subtopic ${c} skipped a level on the way up`);
     assert(repeats <= steps / 5, `the same question type came twice in a row ${repeats} times in ${steps}`);
     // At the exam rung: mostly exam-level exercises, with a self-marked past-paper question now and then.
     const served = [];

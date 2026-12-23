@@ -32,7 +32,7 @@ export default {
     const { A, B, C, i } = q.params, D = [0, 1, 2].map((j) => 2 * ((A[j] + C[j]) / 2) - B[j]); T.require(len(D.map((x, j) => x - A[j])) > 0 && eq(len(D.map((x, j) => x - C[j])), len(A.map((x, j) => x - B[j]))), "opposite sides"); return { a: D[i], b: near(T, len(D.map((x, j) => x - B[j]))) };
   },
   "t3-vary-combination-of-two-vectors/scalars-and-component/equation": (q, T) => { const { a, b, c } = q.params, [p, r] = only(T, pairs(-9, 9, (p, r) => [0, 1].every((i) => p * a[i] + r * b[i] === c[i]))); return { a: p, b: r, c: p * a[2] + r * b[2] }; },
-  "t3-vary-shortest-combination/parameter-for-least-length/equation": (q, T) => { const { a, b } = q.params, e = T.extremum((t) => len(a.map((x, i) => x + t * b[i])), -40, 40, "min", 8000); return { a: near(T, e.x, 1e-3), b: near(T, e.value) }; },
+  "t3-vary-parameters-for-given-length/parameters-for-given-length/equation": (q, T) => { const { a, b, L } = q.params, w = (t) => a.map((x, i) => x + t * b[i]), l = whole(-90, 90, (t) => eq(len(w(t)) ** 2, L, 1e-6)); T.require(l.length === 2, "two values"); return { a: l[0], b: w(l[1])[0] }; },
   "t3-vary-lines-inside-a-triangle/crossing-point-of-two-lines/equation": (q, T) => {
     const { p, q: Q } = q.params, A = [7, 1], B = [2, 6], F = A.map((x) => p * x), H = B.map((x) => Q * x), cr = (a, b) => a[0] * b[1] - a[1] * b[0], sub = (a, b) => a.map((x, i) => x - b[i]);
     const s = bisect((s) => cr(sub(A.map((x, i) => x + s * (H[i] - x)), B), sub(F, B)), 0, 1), X = A.map((x, i) => x + s * (H[i] - x)); return { a: near(T, Q), b: near(T, s), c: near(T, cr(A, X) / cr(A, B)) };

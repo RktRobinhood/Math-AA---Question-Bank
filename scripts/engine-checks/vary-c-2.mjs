@@ -87,9 +87,9 @@ export default {
     const { a, b, L, K } = q.params, u = (r) => 2 * a * r + b, F = (n) => a * n * n + L * n + K, base = F(1) === u(1), step = whole(1, 30, (k) => F(k) + u(k + 1) !== F(k + 1)).length === 0;
     return { a: u(1), b: F(1), c: T.option(base ? (step ? "both" : "step") : step ? "base" : "neither") };
   },
-  "t1-vary-finish-the-step/constants-in-inductive-step/equation": (q, T) => {
-    const { a, b } = q.params, S = (n) => T.sum(T.range(1, n), (r) => a * r + b);
-    return { a: only(T, whole(-60, 60, (c) => [3, 8].every((k) => S(k + 1) - S(k) === a * k + c))), b: only(T, whole(-60, 60, (m) => [3, 8].every((k) => 2 * S(k + 1) === (k + 1) * (a * k + m)))) };
+  "t1-vary-finish-the-step/write-inductive-step/equation": (q, T) => {
+    const { a, b } = q.params, S = (n) => T.sum(T.range(1, n), (r) => a * r + b); T.require([1, 4, 9].every((n) => 2 * S(n) === n * (a * n + a + 2 * b)), "a true result to prove");
+    return { a: only(T, whole(-60, 60, (c) => [3, 8].every((k) => S(k + 1) - S(k) === a * k + c))) };
   },
   "t1-vary-check-solution/choose-solution/equation": (q, T) => ({ a: T.optionWhere(q, "a", (v) => q.params.rows.every((r) => dot(r.slice(0, 3), v) === r[3])) }),
   "t1-vary-row-operation/new-second-equation/equation": (q, T) => {

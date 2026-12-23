@@ -45,9 +45,13 @@
     ] };
   }, { rep: "table" });
   G("t5-vary-first-line-of-lhopital", "choose-next-expression", 1, "5.13", "lhopital", "Choose the correct first line of l'Hôpital's rule", ({ rng }) => {
-    const a = rng.int(3, 9), b = until(() => rng.int(2, 9), (v) => v !== a), k = rng.int(0, 2), [N, DN, D0, DD, n0] = [[`${ex(a)} - 1`, `${a}${ex(a)}`, `\\sin(${b}x)`, `${b}\\cos(${b}x)`, `${ex(a)}`], [`\\sin(${a}x)`, `${a}\\cos(${a}x)`, `${ex(b)} - 1`, `${b}${ex(b)}`, `\\cos(${a}x)`], [`\\ln(1 + ${a}x)`, `\\left(\\dfrac{${a}}{1 + ${a}x}\\right)`, `\\sin(${b}x)`, `${b}\\cos(${b}x)`, ""]][k], quo = (u, v) => `$${LM(0, k === 2 && u === DN ? `\\left(\\dfrac{${a}}{1 + ${a}x} \\div (${v})\\right)` : `\\dfrac{${u}}{${v}}`)}$`;
-    return { params: { a, b, k }, stem: `Consider the limit $${LM(0, `\\dfrac{${N}}{${D0}}`)}$.`, parts: [
-      P("Which expression is equal to this limit by l'Hôpital's rule?", 1, ans.choice(rng, O("ok", quo(DN, DD)), [O("inv", k === 2 ? `$${LM(0, `\\left(${DD} \\div \\dfrac{${a}}{1 + ${a}x}\\right)`)}$` : quo(DD, DN), "The numerator and the denominator have changed places."), O("top", quo(DN, D0), "The denominator must be differentiated too."), O("quot", `$${LM(0, `\\dfrac{${D0} \\times ${DN.replace("\\left(", "").replace("\\right)", "").replace(/\\dfrac\{(\d)\}\{(.*)\}/, "$1($2)^{-1}")} - (${N}) \\times ${DD}}{(${D0})^{2}}`)}$`, "This is the quotient rule. L'Hôpital's rule differentiates the two parts separately.")]), "Both parts are $0$ at $x = 0$. Differentiate the numerator and the denominator separately.", `This gives $${LM(0, k === 2 ? `\\left(\\dfrac{${a}}{1 + ${a}x} \\div (${DD})\\right)` : `\\dfrac{${DN}}{${DD}}`)}$.`),
+    const a = rng.int(3, 9), b = until(() => rng.int(2, 9), (v) => v !== a), k = rng.int(0, 2), L = (u, v) => `$${LM(0, `\\dfrac{${u}}{${v}}`)}$`, sb1 = `\\sin(${b}x)`, cb = `${b}\\cos(${b}x)`, q1 = `(1 + ${a}x)`, l1 = `\\ln${q1}`;
+    const [N, D0, ok, inv, top, quot] = [
+      [`${ex(a)} - 1`, sb1, L(`${a}${ex(a)}`, cb), L(cb, `${a}${ex(a)}`), L(`${a}${ex(a)}`, sb1), L(`${a}${ex(a)}${sb1} - ${b}(${ex(a)} - 1)\\cos(${b}x)`, `\\sin^{2}(${b}x)`)],
+      [`\\sin(${a}x)`, `${ex(b)} - 1`, L(`${a}\\cos(${a}x)`, `${b}${ex(b)}`), L(`${b}${ex(b)}`, `${a}\\cos(${a}x)`), L(`${a}\\cos(${a}x)`, `${ex(b)} - 1`), L(`${a}(${ex(b)} - 1)\\cos(${a}x) - ${b}${ex(b)}\\sin(${a}x)`, `(${ex(b)} - 1)^{2}`)],
+      [l1, sb1, L(a, `${b}${q1}\\cos(${b}x)`), L(`${b}${q1}\\cos(${b}x)`, a), L(a, `${q1}${sb1}`), L(`${a}${sb1} - ${b}${q1}${l1}\\cos(${b}x)`, `${q1}\\sin^{2}(${b}x)`)]][k];
+    return { params: { a, b, k }, stem: `Consider the limit ${L(N, D0)}.`, parts: [
+      P("Which expression is equal to this limit by l'Hôpital's rule?", 1, ans.choice(rng, O("ok", ok), [O("inv", inv, "The numerator and the denominator have changed places."), O("top", top, "The denominator must be differentiated too."), O("quot", quot, "This is the quotient rule. L'Hôpital's rule differentiates the two parts separately.")]), "Both parts are $0$ at $x = 0$. Differentiate the numerator and the denominator separately.", ...(k === 2 ? [`The derivative of the numerator is $\\dfrac{${a}}{1 + ${a}x}$, and the derivative of the denominator is $${cb}$.`] : []), `This gives ${ok}.`),
     ] };
   });
   G("t5-vary-limit-from-tangents", "limit-from-gradients", 1, "5.13", "lhopital", "Use tangents on a graph to find the limit of a quotient", ({ rng }) => {
@@ -58,8 +62,8 @@
     ] };
   }, { rep: "graph" });
   G("t5-vary-count-uses-of-lhopital", "number-of-uses-and-limit", 2, "5.13", "lhopital-repeated", "Decide how many times l'Hôpital's rule is needed", ({ rng }) => {
-    const n = rng.int(2, 3), a = rng.pick([-4, -3, -2, 2, 3, 4, 5]), c = rng.int(1, 6), num0 = `${ex(a)} - 1 ${sb(-a, "x")}${n === 3 ? ` - ${frac(a * a, 2) === "1" ? "" : frac(a * a, 2)}x^{2}` : ""}`, q = fmt.Q(a ** n, c * fact(n));
-    return { params: { n, a, c }, stem: `Consider the limit $${LM(0, `\\left(\\left(${num0}\\right) \\div ${c === 1 ? "" : c}x^{${n}}\\right)`)}$.`, parts: [
+    const n = rng.int(2, 3), a = rng.pick(n === 2 ? [-4, -3, -2, 2, 3, 4, 5] : [-4, -2, 2, 4]), c = rng.int(1, 6), num0 = `${ex(a)} - 1 ${sb(-a, "x")}${n === 3 ? ` - ${frac(a * a, 2) === "1" ? "" : frac(a * a, 2)}x^{2}` : ""}`, q = fmt.Q(a ** n, c * fact(n));
+    return { params: { n, a, c }, stem: `Consider the limit $${LM(0, `\\dfrac{${num0}}{${c === 1 ? "" : c}x^{${n}}}`)}$.`, parts: [
       P("How many times must l'Hôpital's rule be used before the limit can be found by putting $x = 0$?", 2, ans.int(n), `The derivatives of $${c === 1 ? "" : c}x^{${n}}$ are $0$ at $x = 0$ until the constant $${c * fact(n)}$, which appears after $${n}$ steps.`, "The numerator is also $0$ at $x = 0$ at each earlier step, so the rule can be used each time."),
       P("Find the exact value of the limit.", 2, ans.frac(q.n, q.d), `After $${n}$ steps: $${LM(0, `\\dfrac{${num(a ** n)}${ex(a)}}{${c * fact(n)}}`)}$`, `$= ${frac(q.n, q.d)}$`),
     ] };
@@ -113,7 +117,7 @@
   G("t5-vary-differentiate-one-implicit-term", "choose-term-derivative", 1, "5.14", "implicit-derivative", "Differentiate one term of an implicit equation", ({ rng }) => {
     const a = rng.int(1, 6), m = rng.int(1, 4), n = rng.int(2, 5), dy = D("y", "x"), pw = (v, k) => (k === 0 ? "" : k === 1 ? v : `${v}^{${k}}`), t1 = `${k1(a * m)}${pw("x", m - 1)}${pw("y", n)}`, t2 = `${a * n}${pw("x", m)}${pw("y", n - 1)}`;
     return { params: { a, m, n }, stem: "The variables $x$ and $y$ are connected by an implicit equation.", parts: [
-      P(`What is the derivative of $${k1(a)}${pw("x", m)}${pw("y", n)}$ with respect to $x$?`, 1, ans.choice(rng, O([1, 1, 1], `$${t1} + ${t2}${dy}$`), [O([1, 1, 0], `$${t1} + ${t2}$`, `The derivative of $y$ with respect to $x$ is $${dy}$, not $1$.`), O([0, 1, 1], `$${k1(a * m * n)}${pw("x", m - 1)}${pw("y", n - 1)}${dy}$`, "The product rule is needed."), O([1, 1, 2], `$\\left(${t1} + ${t2}\\right)${dy}$`, `Only the derivative of the power of $y$ gives a factor $${dy}$.`)]), `Use the product rule and the chain rule.`, `$${t1} + ${t2}${dy}$`),
+      P(`What is the derivative of $${k1(a)}${pw("x", m)}${pw("y", n)}$ with respect to $x$?`, 1, ans.choice(rng, O([1, 1, 1], `$${t1} + ${t2}${dy}$`), [O([1, 1, 0], `$${t1} + ${t2}$`, `The derivative of $y$ with respect to $x$ is $${dy}$, not $1$.`), O([0, 1, 1], `$${k1(a * m * n)}${pw("x", m - 1)}${pw("y", n - 1)}${dy}$`, "The product rule is needed."), O([1, 1, 2], `$\\left(${t1} + ${t2}\\right)${dy}$`, `Only the derivative of the power of $y$ gives a factor $${dy}$.`)]), `Use the product rule: $${t1} + ${k1(a)}${pw("x", m)} \\times \\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(y^{${n}}\\right)$`, `By the chain rule, $\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(y^{${n}}\\right) = ${n}${pw("y", n - 1)}${dy}$.`, `$${t1} + ${t2}${dy}$`),
     ] };
   });
   G("t5-vary-rates-along-a-curve", "rate-of-other-coordinate", 1, "5.14", "related-rates", "Connect the rates of change of two coordinates", ({ rng }) => {
@@ -168,7 +172,7 @@
   }, { rep: "words" });
   G("t5-vary-two-boats", "distance-rate-and-closest", 4, "5.14", "related-rates", "Study the changing distance between two boats", ({ rng }) => {
     const { a, b, u, v, t, D1, r, tc } = until(() => { const a = rng.int(8, 30), b = rng.int(8, 30), u = rng.int(4, 18), v = rng.int(4, 18), t = rng.int(2, 6) / 4, x = a - u * t, y = b - v * t, D1 = Math.hypot(x, y), r = -(u * x + v * y) / D1, tc = (a * u + b * v) / (u * u + v * v), dm = Math.abs(a * v - b * u) / Math.hypot(u, v); return u !== v && t < tc - 0.2 && dm > 0.5 && x > 0 && [D1, r, tc].every(safe) && { a, b, u, v, t, D1, r, tc }; });
-    return { params: { a, b, u, v, t }, stem: `At noon boat A is $${a}$ km west of a buoy and sails east towards the buoy at $${u}$ km per hour. At the same time boat B is $${b}$ km south of the buoy and sails north at $${v}$ km per hour. After $t$ hours the distance between the boats is $D$ km.`, parts: [
+    return { params: { a, b, u, v, t }, stem: `At noon boat A is $${a}$ km west of a buoy and sails east towards the buoy at $${u}$ km per hour. At the same time boat B is $${b}$ km south of the buoy and sails north at $${v}$ km per hour. Both boats keep the same speed and direction after they pass the buoy. After $t$ hours the distance between the boats is $D$ km.`, parts: [
       P(`Find $D$ when $t = ${num(t)}$. Give your answer to three significant figures.`, 2, ans.sf(D1), `$D = \\sqrt{(${a} - ${u}t)^{2} + (${b} - ${v}t)^{2}}$`, `$D = ${sf(D1)}$`),
       P(`Find $${D("D", "t")}$ when $t = ${num(t)}$, in km per hour. Give your answer to three significant figures.`, 3, ans.sf(r), `$2D${D("D", "t")} = -${2 * u}(${a} - ${u}t) - ${2 * v}(${b} - ${v}t)$`, `Put in $t = ${num(t)}$ and $D = ${sf(D1, 5)}$: $${D("D", "t")} = ${sf(r)}$`),
       P("Find the value of $t$ when the boats are closest to each other. Give your answer to three significant figures.", 2, ans.sf(tc), `At this time $${D("D", "t")} = 0$: $${u}(${a} - ${u}t) + ${v}(${b} - ${v}t) = 0$`, `$t = \\dfrac{${num(a * u + b * v)}}{${u * u + v * v}} = ${sf(tc)}$`),
@@ -202,7 +206,7 @@
     ] };
   });
   G("t5-vary-area-under-power-curve", "exact-area-any-base", 2, "5.15", "exp-log-base-derivatives standard-integrals", "Integrate an exponential function with any base", ({ rng }) => {
-    const b = rng.int(2, 7), p = rng.int(0, 2), q = p + rng.int(1, b > 4 ? 2 : 3), k = rng.int(1, 6), N = k * (b ** q - b ** p), pw = (n) => (n < 2 ? num(b ** n) : `${b}^{${n}}`);
+    const b = rng.int(2, 7), p = rng.int(0, 2), q = p + rng.int(1, b > 4 ? 2 : 3), k = until(() => rng.int(1, 6), (k) => k !== b), N = k * (b ** q - b ** p), pw = (n) => (n < 2 ? num(b ** n) : `${b}^{${n}}`);
     return { params: { b, p, q, k }, stem: `The region between the curve $y = ${k === 1 ? "" : `${k} \\times `}${b}^{x}$, the $x$-axis and the lines $x = ${p}$ and $x = ${q}$ has area $\\dfrac{A}{\\ln ${b}}$.`, parts: [
       P("Find the value of $A$.", 3, ans.int(N), `The derivative of $${b}^{x}$ is $${b}^{x}\\ln ${b}$, so an antiderivative of $${b}^{x}$ is $\\dfrac{${b}^{x}}{\\ln ${b}}$.`, `The area is $\\dfrac{1}{\\ln ${b}}\\left(${k === 1 ? "" : `${k} \\times `}${pw(q)} - ${k === 1 ? "" : `${k} \\times `}${pw(p)}\\right)$.`, `$A = ${num(k * b ** q)} - ${k * b ** p} = ${num(N)}$`),
     ] };

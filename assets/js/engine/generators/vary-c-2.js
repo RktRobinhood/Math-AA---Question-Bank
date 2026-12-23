@@ -84,7 +84,7 @@
     ] };
   });
   G("t1-vary-growing-powers", "least-power-and-argument", 4, "1.14", "de-moivre-power", "Follow the powers of a complex number as they grow", ({ rng }) => {
-    const { a, b, M, n, th, m } = until(() => { const a = rng.int(5, 14) / 10, b = rng.int(3, 12) / 10, m = Math.hypot(a, b), M = rng.pick([50, 100, 200, 500, 1000]), n = Math.floor(Math.log(M) / Math.log(m)) + 1; if (!(m > 1.08 && n >= 5 && n <= 40)) return null; let th = (n * Math.atan2(b, a)) % (2 * Math.PI); if (th > Math.PI) th -= 2 * Math.PI; const e = Math.log(M) / Math.log(m); return safe(m) && safe(th) && Math.abs(th) > 0.1 && Math.abs(e - Math.round(e)) > 0.05 && { a, b, M, n, th, m }; });
+    const { a, b, M, n, th, m } = until(() => { const a = rng.int(5, 14) / 10, b = rng.int(3, 12) / 10, m = Math.hypot(a, b), M = rng.pick([50, 100, 200, 500, 1000]), n = Math.floor(Math.log(M) / Math.log(m)) + 1; if (b === 1 || !(m > 1.08 && n >= 5 && n <= 40)) return null; let th = (n * Math.atan2(b, a)) % (2 * Math.PI); if (th > Math.PI) th -= 2 * Math.PI; const e = Math.log(M) / Math.log(m); return safe(m) && safe(th) && Math.abs(th) > 0.1 && Math.abs(e - Math.round(e)) > 0.05 && { a, b, M, n, th, m }; });
     return { params: { a, b, M }, stem: `Let $z = ${num(a)} + ${num(b)}${I}$. The points that represent $z,\\ z^{2},\\ z^{3},\\ \\dots$ are plotted in an Argand diagram.`, parts: [
       P("Find $|z|$. Give your answer to three significant figures.", 1, ans.sf(m), `$|z| = \\sqrt{${num(a)}^{2} + ${num(b)}^{2}} = ${sf(m)}$`),
       P(`Find the least positive integer $n$ for which the distance of $z^{n}$ from the origin is greater than $${num(M)}$.`, 3, ans.int(n), `$|z^{n}| = |z|^{n}$, so $${sf(m, 5)}^{n} > ${num(M)}$.`, `$n > \\dfrac{\\ln ${num(M)}}{\\ln ${sf(m, 5)}} = ${sf(Math.log(M) / Math.log(m), 4)}$`, `$n = ${n}$`),
@@ -111,7 +111,7 @@
       [`There are no integers $a$ and $b$ for which ${S} = ${R}.`, `There are integers $a$ and $b$ for which ${S} = ${R}.`, [`There are integers $a$ and $b$ for which ${S} \\ne ${R}.`, `${S} = ${R} for all integers $a$ and $b$.`, `There are no integers $a$ and $b$ for which ${S} = ${R}.`]],
     ]);
     return { params: { st }, stem: `The following statement is to be proved by contradiction. ${st}`, parts: [
-      P("Which assumption should the proof start with?", 1, ans.choice(rng, O("negation", right), wrongs.map((w, i) => O(`other ${i}`, w, "This is not the opposite of the statement."))), "A proof by contradiction starts by assuming that the statement is false.", `The statement is false exactly when this is true. ${right}`),
+      P("Which assumption should the proof start with?", 1, ans.choice(rng, O("negation", right), wrongs.map((w, i) => O(`other ${i}`, w, "This is not the opposite of the statement."))), "A proof by contradiction starts by assuming that the statement is false.", "So the proof starts with the opposite of the statement:", right),
     ] };
   }, { rep: "words" });
   G("t1-vary-term-added-in-step", "choose-next-term", 1, "1.15", "induction-structure induction-series", "Find the term that is added in the inductive step", ({ rng }) => {
@@ -135,7 +135,7 @@
     ] };
   }, { rep: "words" });
   G("t1-vary-always-divides", "recursion-and-common-divisor", 2, "1.15", "induction-divisibility", "Link one case to the next in a divisibility proof", ({ rng }) => {
-    const { a, b, g } = until(() => { const a = rng.int(3, 12), b = rng.pick(NZ(-9, 9)), g = gcd(a + b, b * (1 - a)); return g > 2 && a + b > 0 && { a, b, g }; }), c = b * (1 - a);
+    const { a, b, g } = until(() => { const a = rng.int(3, 12), b = rng.pick(NZ(-9, 9)), g = gcd(a + b, b * (1 - a)); return g > 2 && a + b > 0 && b !== -1 && { a, b, g }; }), c = b * (1 - a);
     return { params: { a, b }, stem: `Let $f(n) = ${a}^{n} ${signed(b)}$, for $n \\in \\mathbb{Z}^{+}$.`, parts: [
       P(`It is given that $f(k + 1) = ${a}f(k) + c$ for every $k \\in \\mathbb{Z}^{+}$, where $c$ is a constant. Find the value of $c$.`, 2, ans.int(c), `$f(k + 1) = ${a} \\times ${a}^{k} ${signed(b)}$ and $${a}f(k) = ${a} \\times ${a}^{k} ${signed(a * b)}$`, `$c = ${num(b)} - ${paren(a * b)} = ${num(c)}$`),
       P("Hence find the greatest integer that divides $f(n)$ for every $n \\in \\mathbb{Z}^{+}$.", 2, ans.int(g), `It must divide $f(1) = ${a + b}$ and $f(2)$, so it must also divide $c = f(2) - ${a}f(1) = ${num(c)}$.`, `The highest common factor of $${a + b}$ and $${Math.abs(c)}$ is $${g}$. By induction it divides every $f(n)$, so the answer is $${g}$.`),
@@ -149,14 +149,14 @@
     return { params: { a, b, L, K }, stem: `A student claims that $\\displaystyle\\sum_{r=1}^{n} (${lin(2 * a, b, "r")}) = ${poly([a, L, K], "n")}$ for all $n \\in \\mathbb{Z}^{+}$, and tries to prove the claim by induction.`, parts: [
       P("Find the value of the left-hand side when $n = 1$.", 1, ans.int(u1), `There is one term, with $r = 1$: $${2 * a} ${signed(b)} = ${u1}$`),
       P("Find the value of the right-hand side when $n = 1$.", 1, ans.int(F(1)), `$${a} ${signed(L)}${K ? ` ${signed(K)}` : ""} = ${num(F(1))}$`),
-      P("Which describes the attempted proof?", 2, ans.choice(rng, opts[kind], opts.filter((_, i) => i !== kind)), `The base case ${u1 === F(1) ? "works, because the two values are equal" : "fails, because the two values are different"}.`, `From $n = k$ to $n = k + 1$ the left-hand side grows by $${2 * a}(k + 1) ${signed(b)} = ${lin(2 * a, u1, "k")}$.`, `The right-hand side grows by $${k1(a)}(2k + 1) ${signed(L)} = ${lin(2 * a, a + L, "k")}$, so the inductive step ${a + L === u1 ? "works" : "fails"}.`),
+      P("Which statement about a proof of this claim by induction is true?", 2, ans.choice(rng, opts[kind], opts.filter((_, i) => i !== kind)), `The base case ${u1 === F(1) ? "works, because the two values are equal" : "fails, because the two values are different"}.`, `From $n = k$ to $n = k + 1$ the left-hand side grows by $${2 * a}(k + 1) ${signed(b)} = ${lin(2 * a, u1, "k")}$.`, `The right-hand side grows by $${k1(a)}(2k + 1) ${signed(L)} = ${lin(2 * a, a + L, "k")}$, so the inductive step ${a + L === u1 ? "works" : "fails"}.`),
     ] };
   });
-  G("t1-vary-finish-the-step", "constants-in-inductive-step", 2, "1.15", "induction-series induction-structure", "Finish the algebra of an inductive step", ({ rng }) => {
+  G("t1-vary-finish-the-step", "write-inductive-step", 2, "1.15", "induction-series induction-structure", "Finish the algebra of an inductive step", ({ rng }) => {
     const { a, b } = until(() => { const a = rng.int(2, 9), b = rng.pick(NZ(-6, 9)); return a + 2 * b && a + b && { a, b }; }), q = a + 2 * b, m = 2 * a + 2 * b;
     return { params: { a, b }, stem: `The result $\\displaystyle\\sum_{r=1}^{n} (${lin(a, b, "r")}) = \\dfrac{n(${lin(a, q, "n")})}{2}$ is to be proved by induction. The result is assumed to be true for $n = k$.`, parts: [
       P(`The term added to reach $n = k + 1$ is $${coef(a, "k")} + c$. Find the value of $c$.`, 1, ans.int(a + b), `Put $r = k + 1$: $${a}(k + 1) ${signed(b)} = ${lin(a, a + b, "k")}$, so $c = ${num(a + b)}$.`),
-      P(`The sum to $k + 1$ terms can then be written as $\\dfrac{(k + 1)(${coef(a, "k")} + m)}{2}$. Find the value of $m$.`, 3, ans.int(m), `$\\dfrac{k(${lin(a, q, "k")})}{2} ${a + b ? "+" : ""} ${lin(a, a + b, "k")} = \\dfrac{${poly([a, q + 2 * a, m], "k")}}{2}$`, `$${poly([a, q + 2 * a, m], "k")} = (k + 1)(${lin(a, m, "k")})$`, `$m = ${num(m)}$. This is the result with $n = k + 1$, because $${a}(k + 1) ${signed(q)} = ${lin(a, m, "k")}$.`),
+      P(`Hence show that the result is also true for $n = k + 1$.`, 3, ans.self(`$\\displaystyle\\sum_{r=1}^{k+1} (${lin(a, b, "r")}) = \\dfrac{(k + 1)(${a}(k + 1) ${signed(q)})}{2}$`), `Add the next term to the assumed sum: $\\dfrac{k(${lin(a, q, "k")})}{2} ${a + b ? "+" : ""} ${lin(a, a + b, "k")}$`, `Use the common denominator $2$ and expand: $\\dfrac{${poly([a, q + 2 * a, m], "k")}}{2}$`, `Factorise: $\\dfrac{(k + 1)(${lin(a, m, "k")})}{2}$`, `This is the result with $n = k + 1$, because $${a}(k + 1) ${signed(q)} = ${lin(a, m, "k")}$.`),
     ] };
   });
 

@@ -54,14 +54,14 @@
   G("t5-vary-spot-the-substitution", "choose-substitution", 1, "5.16", "given-substitution", "Choose a substitution that makes an integral simple", ({ rng }) => {
     const a = rng.int(2, 9), n = rng.int(3, 8), [f, u, ws, dn] = rng.pick([
       [`\\dfrac{\\ln x}{x}`, "\\ln x", ["x \\ln x", "\\dfrac{1}{x}", "x^{2}"], "\\dfrac{1}{x}"],
-      [`\\dfrac{(\\ln x)^{${n}}}{${a}x}`, "\\ln x", ["(\\ln x)^{" + n + "}", `${a}x`, "\\dfrac{1}{x}"], "\\dfrac{1}{x}"],
+      [`\\dfrac{(\\ln x)^{${n}}}{${a}x}`, "\\ln x", ["x \\ln x", `${a}x`, "\\dfrac{1}{x}"], "\\dfrac{1}{x}"],
       [`\\sin x\\cos^{${n}}x`, "\\cos x", ["\\sin x", `\\sin x\\cos x`, "\\tan x"], "-\\sin x"],
       [`\\cos x\\,${EX}^{${a}\\sin x}`, "\\sin x", ["\\cos x", `${EX}^{\\cos x}`, "\\tan x"], "\\cos x"],
-      [`\\sec^{2}x\\tan^{${n}}x`, "\\tan x", ["\\cos x", "\\sec^{2} x", "\\sin x"], "\\sec^{2} x"],
-      [`\\dfrac{${EX}^{x}}{(${EX}^{x} + ${a})^{${n}}}`, `${EX}^{x} + ${a}`, [`(${EX}^{x} + ${a})^{${n}}`, `\\dfrac{1}{${EX}^{x}}`, `x + ${a}`], `${EX}^{x}`],
+      [`\\sec^{2}x\\tan^{${n}}x`, "\\tan x", ["\\cos x", "\\sec x", "\\sin x"], "\\sec^{2} x"],
+      [`\\dfrac{${EX}^{x}}{(${EX}^{x} + ${a})^{${n}}}`, `${EX}^{x} + ${a}`, [`${EX}^{2x}`, `\\dfrac{1}{${EX}^{x}}`, `x + ${a}`], `${EX}^{x}`],
     ]);
     return { params: { a, n, f }, stem: `Consider the integral $${INT(null, null, f)}$.`, parts: [
-      P("Which substitution changes this integral into a standard integral in $u$ alone?", 1, ans.choice(rng, O(u, `$u = ${u}$`), ws.map((w) => O(w, `$u = ${w}$`, "The derivative of this function is not a factor of the integral."))), `The derivative of $${u}$ is $${dn}$.`, "This is a factor of the function in the integral, up to a constant, and the rest depends only on $u$."),
+      P(`Which substitution changes this integral into the form $${f.startsWith("\\cos x") ? `k\\displaystyle\\int \\mathrm{e}^{mu}` : "k\\displaystyle\\int u^{m}"}\\,\\mathrm{d}u$, where $k$ and $m$ are constants?`, 1, ans.choice(rng, O(u, `$u = ${u}$`), ws.map((w) => O(w, `$u = ${w}$`, "With this substitution the integral does not get the required form."))), `The derivative of $${u}$ is $${dn}$.`, "This is a factor of the function in the integral, up to a constant, and the rest depends only on $u$."),
     ] };
   });
   G("t5-vary-mistake-in-parts", "wrong-line-and-correct-value", 1, "5.16", "by-parts", "Find the mistake in an integration by parts", ({ rng }) => {
@@ -158,7 +158,7 @@
     ] };
   });
   G("t5-vary-same-region-two-axes", "volumes-about-both-axes", 3, "5.17", "volume-between-curves volume-y-axis rearrange-for-x", "Rotate the same region about each axis", ({ rng }) => {
-    const { a, k, p, u, v } = until(() => { const a = rng.int(1, 4), p = rng.int(1, 6), k = a * p, u = fmt.Q(2 * k * k * p ** 3, 15), v = fmt.Q(k * p ** 3, 6); return u.n < 10000 && { a, k, p, u, v }; }), A = coef(a, "x^{2}"), B = coef(k, "x"), H = k * p, kk = k * k, aa = a * a;
+    const { a, k, p, u, v } = until(() => { const a = rng.int(1, 6), p = rng.int(1, 9), k = a * p, u = fmt.Q(2 * k * k * p ** 3, 15), v = fmt.Q(k * p ** 3, 6); return u.n < 10000 && { a, k, p, u, v }; }), A = coef(a, "x^{2}"), B = coef(k, "x"), H = k * p, kk = k * k, aa = a * a;
     return { params: { a, k }, stem: `The curve $y = ${A}$ and the line $y = ${B}$ enclose a region.`, parts: [
       P("Find the $x$-coordinate of the point, other than the origin, where the curve and the line meet.", 1, ans.int(p), `$${A} = ${B}$ and $x$ is not $0$, so $x = ${p}$.`),
       P("The region is rotated through $2\\pi$ radians about the $x$-axis. Find the exact volume of the solid.", 3, pq(u.n, u.d), `$\\pi${INT(0, p, `(${coef(kk, "x^{2}")} - ${coef(aa, "x^{4}")})`)} = \\pi\\left[${fp([[kk, 3, "x^{3}"], [-aa, 5, "x^{5}"]])}\\right]_{0}^{${p}}$`, `$= ${pt_(u)}$`),
@@ -194,7 +194,7 @@
   G("t5-vary-choose-method-for-equation", "choose-method", 1, "5.18", "separable homogeneous integrating-factor", "Choose a method for a first-order differential equation", ({ rng }) => {
     const a = rng.int(2, 9), b = rng.int(2, 9), k = rng.pick(["sep", "hom", "lin"]), i = rng.int(0, 1), M = { sep: "Separate the variables.", hom: "Use the substitution $y = vx$.", lin: "Use an integrating factor." }, f = { sep: [`${coef(a, "x")}(y^{2} + ${b})`, `\\dfrac{${EX}^{${a}x}}{y^{2} + ${b}}`], hom: [`\\dfrac{${a}x^{2} + ${b}y^{2}}{xy}`, `\\dfrac{y^{2} + ${a}xy + ${b}x^{2}}{x^{2}}`], lin: [`x^{${b}} - ${a}y`, `\\sin(${b}x) + ${a}y`] }[k][i];
     return { params: { a, b, k, i }, stem: `Consider the differential equation $${dyx} = ${f}$.`, parts: [
-      P("Which method solves this equation?", 1, ans.choice(rng, O(k, M[k]), [...Object.keys(M).filter((m) => m !== k).map((m) => O(m, M[m], "The equation does not have the form that this method needs.")), O("int", "Integrate the right-hand side with respect to $x$ only.", "The right-hand side also contains $y$.")]), { sep: "The right-hand side is a function of $x$ multiplied by a function of $y$.", hom: "The right-hand side depends only on $\\dfrac{y}{x}$.", lin: "The equation can be written with $y$ multiplied by a function of $x$ only, and it is not separable." }[k]),
+      P("Which method solves this equation?", 1, ans.choice(rng, O(k, M[k]), [...Object.keys(M).filter((m) => m !== k).map((m) => O(m, M[m], "The equation does not have the form that this method needs.")), O("int", "Integrate the right-hand side with respect to $x$ only.", "The right-hand side also contains $y$.")]), { sep: "The right-hand side is a function of $x$ multiplied by a function of $y$.", hom: `Divide each term: the right-hand side is $${i ? `\\left(\\dfrac{y}{x}\\right)^{2} + ${a}\\left(\\dfrac{y}{x}\\right) + ${b}` : `${a}\\left(\\dfrac{x}{y}\\right) + ${b}\\left(\\dfrac{y}{x}\\right)`}$. It depends only on $\\dfrac{y}{x}$.`, lin: `Rewrite the equation as $${dyx} ${i ? "-" : "+"} ${a}y = ${i ? `\\sin(${b}x)` : `x^{${b}}`}$. This has the form $${dyx} + py = q$, where $p$ and $q$ depend only on $x$.` }[k]),
     ] };
   });
   G("t5-vary-read-integrating-factor", "integrating-factor-value", 1, "5.18", "integrating-factor", "Find an integrating factor", ({ rng }) => {
@@ -276,7 +276,7 @@
     ] };
   });
   G("t5-vary-inverse-tangent-series", "series-by-integration-then-limit", 3, ["5.19", "5.13"], "differentiate-integrate-series substitute-series AHL5.13.limit-by-series", "Build the series of an inverse tangent function by integration", ({ rng }) => {
-    const a = rng.int(1, 5), k = rng.int(1, 4), ax = coef(a, "x"), q3 = fmt.Q(-(a ** 3), 3), q5 = fmt.Q(a ** 5, 5), L = fmt.Q(-(a ** 3), 3 * k);
+    const a = rng.int(2, 6), k = rng.int(1, 8), ax = coef(a, "x"), q3 = fmt.Q(-(a ** 3), 3), q5 = fmt.Q(a ** 5, 5), L = fmt.Q(-(a ** 3), 3 * k);
     return { params: { a, k }, stem: `Let $f(x) = \\arctan${a === 1 ? " x" : `(${a}x)`}$. For $-${frac(1, a)} < x < ${frac(1, a)}$, $f'(x) = ${a}(1 + ${a === 1 ? "" : a * a}x^{2})^{-1}$.`, parts: [
       P("Use the binomial theorem to find the coefficient of $x^{4}$ in the Maclaurin series of $f'(x)$.", 2, ans.int(a ** 5), `$(1 + ${a === 1 ? "" : a * a}x^{2})^{-1} = ${fp([[1, 1, ""], [-a * a, 1, "x^{2}"], [a ** 4, 1, "x^{4}"]])} - \\dots$`, `Multiply by $${a}$: the coefficient is $${num(a ** 5)}$.`),
       P("Hence find the coefficient of $x^{3}$ in the Maclaurin series of $f(x)$.", 2, ans.frac(q3.n, q3.d), `$f(0) = 0$, so $f(x) = ${INT(0, "x", `(${fp([[a, 1, ""], [-(a ** 3), 1, "t^{2}"], [a ** 5, 1, "t^{4}"]])} - \\dots)`, "t")}$.`, `$= ${fp([[a, 1, "x"], [q3.n, q3.d, "x^{3}"], [q5.n, q5.d, "x^{5}"]])} - \\dots$, so the coefficient is $${frac(q3.n, q3.d)}$.`),
@@ -284,7 +284,7 @@
     ] };
   });
   G("t5-vary-series-inside-a-series", "composite-coefficients-and-tangent", 3, "5.19", "substitute-series multiply-series derive-from-derivatives", "Put one Maclaurin series into another", ({ rng }) => {
-    const a = rng.int(1, 6), b = rng.int(1, 4), c2 = fmt.Q(a * a * b * b, 2), c3 = fmt.Q(a ** 3 * b ** 3 - a * b ** 3, 6), d3 = a ** 3 * b ** 3 - a * b ** 3, S = b === 1 ? "\\sin x" : `\\sin(${b}x)`, p = coef(a * b, "x"), s3 = fmt.Q(a * b ** 3, 6);
+    const { a, b } = until(() => ({ a: rng.int(1, 9), b: rng.int(1, 5) }), ({ a, b }) => a * b < 22), c2 = fmt.Q(a * a * b * b, 2), c3 = fmt.Q(a ** 3 * b ** 3 - a * b ** 3, 6), d3 = a ** 3 * b ** 3 - a * b ** 3, S = b === 1 ? "\\sin x" : `\\sin(${b}x)`, p = coef(a * b, "x"), s3 = fmt.Q(a * b ** 3, 6);
     return { params: { a, b }, stem: `Let $f(x) = ${EX}^{${k1(a)}${S}}$.`, parts: [
       P(`Find the coefficient of $x^{3}$ in the Maclaurin series of $${k1(a)}${S}$.`, 1, ans.frac(-s3.n, s3.d), `$${k1(a)}${S} = ${fp([[a * b, 1, "x"], [-s3.n, s3.d, "x^{3}"]])} + \\dots$`),
       P("Hence find the coefficient of $x^{2}$ in the Maclaurin series of $f$.", 2, ans.frac(c2.n, c2.d), `Put $u = ${k1(a)}${S}$ into $${EX}^{u} = 1 + u + \\dfrac{u^{2}}{2} + \\dfrac{u^{3}}{6} + \\dots$`, `Only $\\dfrac{u^{2}}{2}$ gives a term in $x^{2}$: $\\dfrac{(${p})^{2}}{2} = ${fp([[c2.n, c2.d, "x^{2}"]])}$`),
