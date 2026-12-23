@@ -101,7 +101,7 @@ add("aa-hl-mac-inverse-coefficient","equation",({n,c},T)=>{
  return {a:Math.round(dd(x=>Math.exp(n*x),0)),b:p,c:(n**3+3*p*n*n)/6};
 });
 add("aa-hl-diff-eq-constant-solution","equation",({k},T)=>{
- const rhs=y=>(y-k)**2, match=Array.from({length:19},(_,i)=>i-9).filter(y=>rhs(y)===0);
+ const rhs=y=>(y-k)**2, match=Array.from({length:41},(_,i)=>i-20).filter(y=>rhs(y)===0);
  T.require(match.length===1,"exactly one constant state");
  return {a:match[0]};
 });

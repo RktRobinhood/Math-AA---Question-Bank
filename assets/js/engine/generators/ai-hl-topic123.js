@@ -47,7 +47,7 @@
     build({ rng }) {
       // 2 ln x - ln(x + a) = ln k  gives  x^2 - kx - ka = 0  with roots r and -s
       let r, s, k, a;
-      do { r = rng.int(3, 12); s = rng.int(2, 8); k = r - s; a = (r * s) / k; } while (k < 2 || !Number.isInteger(a) || a > 24);
+      do { r = rng.int(3, 20); s = rng.int(2, 12); k = r - s; a = (r * s) / k; } while (k < 2 || !Number.isInteger(a) || a > 40);
       return { params: { a, k }, stem: `Consider the equation $2\\ln x - \\ln(${lin(1, a)}) = \\ln ${k}$, where $x > 0$.`, parts: [
         P(`The equation can be written as $x^{2} = p(${lin(1, a)})$. Find the value of $p$.`, 2, ans.int(k), [`$2\\ln x = \\ln\\left(x^{2}\\right)$, so the left side is $\\ln\\left(\\dfrac{x^{2}}{${lin(1, a)}}\\right)$.`,
           `$\\dfrac{x^{2}}{${lin(1, a)}} = ${k}$, so $x^{2} = ${k}(${lin(1, a)})$ and $p = ${k}$.`]),

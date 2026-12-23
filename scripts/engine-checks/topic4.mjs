@@ -311,7 +311,10 @@ export default {
     return { a: k, b: prob((x) => x >= xs[c]), c: prob((x) => x >= xs[lo] && x <= xs[hi]) };
   },
   "t4-discrete-distribution/k-from-sum/equation": (q, T) => {
-    const { w } = q.params, k = T.bisect((x) => T.sum(w) * x - 1, 0, 1);
+    const { xs } = q.params, [, tex, shown] = /X = x\) = (.+?)\$ for \$x = (.+?)\$/.exec(q.stem);
+    // the weights come from the printed formula, with k = 1
+    const js = tex.replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, "(($1)/($2))").replace(/\^\{(\d)\}/g, "**$1").replace(/(\d|k)(?=[kx(])/g, "$1*").replace(/x\*?\(/g, "x*(").replace(/k/g, "1");
+    const w = xs.map((x) => new Function("x", `return ${js}`)(x)), k = T.bisect((x) => T.sum(w) * x - 1, 0, 1);
     T.require(w.every((v) => v * k > 0 && v * k < 1), "every probability is valid");
     return { a: k };
   },

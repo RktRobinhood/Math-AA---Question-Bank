@@ -104,7 +104,19 @@
     { id: 4, kind: "test-retest", text: "A psychologist asks a group of people to fill in a wellbeing questionnaire in March and the same questionnaire again in April, then finds the correlation between the two sets of results." },
     { id: 5, kind: "criterion", text: "A sports scientist compares the results of a new quick fitness test with the results of an established laboratory measurement of fitness for the same athletes." },
     { id: 6, kind: "content", text: "An examiner checks each question of a mathematics test against the syllabus, to make sure that no topic is missing and none is tested too heavily." },
-    { id: 7, kind: "parallel", text: "Students sit one form of a reading test on Monday and a second form, written to the same specification with different passages, on Tuesday. The two sets of scores are compared." }];
+    { id: 7, kind: "parallel", text: "Students sit one form of a reading test on Monday and a second form, written to the same specification with different passages, on Tuesday. The two sets of scores are compared." },
+    { id: 8, kind: "test-retest", text: "A clinic gives the same memory test to the same patients on two days of one week, and compares the two sets of scores." },
+    { id: 9, kind: "parallel", text: "A language school writes two sets of questions of equal difficulty on the same vocabulary. Every learner answers both sets, and the two sets of scores are compared." },
+    { id: 10, kind: "content", text: "An engineer checks that a test for new pilots has questions on every skill in the training manual." },
+    { id: 11, kind: "criterion", text: "A university compares the scores on its entrance test with the marks that the same students get at the end of their first year." },
+    { id: 12, kind: "test-retest", text: "A coach asks the same players to complete the same questionnaire about sleep in two different weeks, and finds the correlation between the two sets of results." },
+    { id: 13, kind: "criterion", text: "A hospital compares the results of a new quick blood test with the results of a trusted laboratory test for the same patients." },
+    { id: 14, kind: "content", text: "Three history teachers read a new test and check that its questions represent all the periods in the course." },
+    { id: 15, kind: "parallel", text: "A company has two forms of a typing test that are designed to be equivalent. The same applicants take both forms, and the correlation between the two sets of scores is found." },
+    { id: 16, kind: "test-retest", text: "A scientist gives the same survey about food to the same families in May and in June, and compares the two sets of answers." },
+    { id: 17, kind: "criterion", text: "A music school compares the scores on a new listening test with the grades that the same pupils later get in a national music examination." },
+    { id: 18, kind: "content", text: "Before a survey about safety at work is used, a group of safety experts checks that it asks about every type of risk in the factory." },
+    { id: 19, kind: "parallel", text: "A teacher writes two versions of a geometry test, with different numbers but the same skills. The same class takes both versions, and the two sets of scores are compared." }];
   const RVN = { "test-retest": "Test-retest reliability", parallel: "Parallel-forms reliability", content: "Content validity", criterion: "Criterion-related validity" };
   const RVW = { "test-retest": "The same test is given twice to the same people; consistent results show test-retest reliability.", parallel: "Two equivalent versions of the test are compared; consistent results show parallel-forms reliability.",
     content: "Checking that the test covers everything it is meant to measure is a check of content validity.", criterion: "Comparing the results with an independent measure of the same quality is a check of criterion-related validity." };
@@ -725,7 +737,19 @@
     { id: 4, kind: "binomial", text: "The number of heads when a biased coin is flipped fifteen times." },
     { id: 5, kind: "normal", text: "The mass of a randomly chosen apple from a large orchard." },
     { id: 6, kind: "poisson", text: "The number of customers who arrive at a small post office in a ten-minute period, arriving independently at a constant average rate." },
-    { id: 7, kind: "binomial", text: "The number of people, out of thirty chosen at random, who are left-handed." }];
+    { id: 7, kind: "binomial", text: "The number of people, out of thirty chosen at random, who are left-handed." },
+    { id: 8, kind: "poisson", text: "The number of emails that reach an office in one hour, arriving independently at a constant average rate." },
+    { id: 9, kind: "binomial", text: "The number of seeds that grow from a packet of fifty, where each seed grows independently with the same probability." },
+    { id: 10, kind: "normal", text: "The time a randomly chosen adult takes to react to a sound, where the times are spread symmetrically about their mean." },
+    { id: 11, kind: "poisson", text: "The number of small faults in ten metres of cloth, where faults occur independently at a constant average rate." },
+    { id: 12, kind: "binomial", text: "The number of correct answers when a student guesses every answer in a test of twelve questions, each with four options." },
+    { id: 13, kind: "normal", text: "The volume of juice in a randomly chosen bottle that is filled by a machine." },
+    { id: 14, kind: "poisson", text: "The number of goals in a football match, where goals are scored independently at a constant average rate." },
+    { id: 15, kind: "binomial", text: "The number of sixes when a fair die is thrown twenty times." },
+    { id: 16, kind: "normal", text: "The length of a randomly chosen adult salmon from a large river." },
+    { id: 17, kind: "poisson", text: "The number of calls that a help line receives in half an hour, arriving independently at a constant average rate." },
+    { id: 18, kind: "binomial", text: "The number of successful shots when a basketball player takes ten shots, where each shot succeeds independently with the same probability." },
+    { id: 19, kind: "normal", text: "The error in a measurement of mass, where small errors are more common than large ones and positive and negative errors are equally likely." }];
   const MODEL_NAME = { poisson: "A Poisson distribution", binomial: "A binomial distribution", normal: "A normal distribution" };
   const MODEL_WHY = { poisson: "Events are counted in a fixed interval, occurring independently at a constant average rate, with no fixed number of trials.", binomial: "There is a fixed number of independent trials, each with the same probability of success.", normal: "The variable is continuous, and values are spread symmetrically about the mean." };
   reg({ type: "t4-ai-poisson-model", unknown: "choose-model", representation: "words", format: "mcq", levels: [1], fixedPool: true, syllabus: ["4.17"], skills: ["AI-AHL4.17.justify-model"],
@@ -901,7 +925,17 @@
   const TE = [
     { id: 0, h0: "a new medicine is no better than the existing one", h1: "the new medicine is better" }, { id: 1, h0: "a coin is fair", h1: "the coin is biased towards heads" },
     { id: 2, h0: "the mean mass of the bags filled by a machine is as stated on the label", h1: "the mean mass is less than stated" }, { id: 3, h0: "the pollution in a river is within the legal limit", h1: "the pollution is above the legal limit" },
-    { id: 4, h0: "a new fertiliser does not change the mean yield of a crop", h1: "the fertiliser increases the mean yield" }];
+    { id: 4, h0: "a new fertiliser does not change the mean yield of a crop", h1: "the fertiliser increases the mean yield" },
+    { id: 5, h0: "the mean waiting time at a clinic has not changed", h1: "the mean waiting time has increased" },
+    { id: 6, h0: "the choice of music and the age group of a listener are independent", h1: "the choice of music and the age group are not independent" },
+    { id: 7, h0: "there is no correlation between the hours of sleep and the test scores of students", h1: "there is a positive correlation between the hours of sleep and the test scores" },
+    { id: 8, h0: "the mean life of a battery is as advertised", h1: "the mean life is less than advertised" },
+    { id: 9, h0: "a die is fair", h1: "the die gives a six too often" },
+    { id: 10, h0: "a new teaching method has the same mean test score as the old method", h1: "the new method has a greater mean test score" },
+    { id: 11, h0: "the proportion of faulty parts from a machine is the same as usual", h1: "the proportion of faulty parts is greater than usual" },
+    { id: 12, h0: "the mean number of calls to a help line per hour is the same as last year", h1: "the mean number of calls per hour is greater than last year" },
+    { id: 13, h0: "the noise from a factory is within the permitted level", h1: "the noise is above the permitted level" },
+    { id: 14, h0: "a training programme does not change the mean race time of a group of runners", h1: "the programme reduces the mean race time" }];
   reg({ type: "t4-ai-type-errors", unknown: "identify", representation: "words", format: "mcq", levels: [1], fixedPool: true, syllabus: ["4.18"], skills: ["AI-AHL4.18.errors-in-context"],
     title: "Type I and Type II errors in context",
     build({ rng }) {
@@ -1325,7 +1359,19 @@
     { id: 2, text: "The temperature $T$ of a hot drink at time $t$ falls at a rate proportional to the difference between $T$ and the room temperature $R$.", ok: `${DE("T", "t")} = -k(T - R)`, bad: [`${DE("T", "t")} = -kT`, `${DE("T", "t")} = k(T - R)`, `${DE("T", "t")} = -k(T - R)t`] },
     { id: 3, text: "The volume $V$ of a balloon at time $t$ increases at a rate inversely proportional to $V$.", ok: `${DE("V", "t")} = \\dfrac{k}{V}`, bad: [`${DE("V", "t")} = kV`, `${DE("V", "t")} = -\\dfrac{k}{V}`, `${DE("V", "t")} = \\dfrac{k}{t}`] },
     { id: 4, text: "The depth $h$ of water in a leaking tank at time $t$ decreases at a rate proportional to the square root of $h$.", ok: `${DE("h", "t")} = -k\\sqrt{h}`, bad: [`${DE("h", "t")} = k\\sqrt{h}`, `${DE("h", "t")} = -kh^{2}`, `${DE("h", "t")} = -k\\sqrt{t}`] },
-    { id: 5, text: "In a town of $M$ people, the number $N$ who have heard a rumour at time $t$ increases at a rate proportional to the product of $N$ and the number who have not heard it.", ok: `${DE("N", "t")} = kN(M - N)`, bad: [`${DE("N", "t")} = kN`, `${DE("N", "t")} = k(M - N)`, `${DE("N", "t")} = k(N - M)`] }];
+    { id: 5, text: "In a town of $M$ people, the number $N$ who have heard a rumour at time $t$ increases at a rate proportional to the product of $N$ and the number who have not heard it.", ok: `${DE("N", "t")} = kN(M - N)`, bad: [`${DE("N", "t")} = kN`, `${DE("N", "t")} = k(M - N)`, `${DE("N", "t")} = k(N - M)`] },
+    { id: 6, text: "The area $A$ of a patch of oil on water at time $t$ increases at a rate proportional to the square root of $A$.", ok: `${DE("A", "t")} = k\\sqrt{A}`, bad: [`${DE("A", "t")} = kA`, `${DE("A", "t")} = -k\\sqrt{A}`, `${DE("A", "t")} = kA^{2}`] },
+    { id: 7, text: "The concentration $C$ of a chemical at time $t$ decreases at a rate proportional to the square of $C$.", ok: `${DE("C", "t")} = -kC^{2}`, bad: [`${DE("C", "t")} = -kC`, `${DE("C", "t")} = kC^{2}`, `${DE("C", "t")} = -k\\sqrt{C}`] },
+    { id: 8, text: "The area $S$ of a crystal at time $t$ increases at a rate proportional to $t$ and inversely proportional to $S$.", ok: `${DE("S", "t")} = \\dfrac{kt}{S}`, bad: [`${DE("S", "t")} = \\dfrac{kS}{t}`, `${DE("S", "t")} = kt`, `${DE("S", "t")} = -\\dfrac{kt}{S}`] },
+    { id: 9, text: "A lake can hold at most $L$ fish. The number $P$ of fish at time $t$ increases at a rate proportional to the difference between $L$ and $P$.", ok: `${DE("P", "t")} = k(L - P)`, bad: [`${DE("P", "t")} = k(P - L)`, `${DE("P", "t")} = kP`, `${DE("P", "t")} = kP(L - P)`] },
+    { id: 10, text: "The speed $v$ of a boat at time $t$ after its engine stops decreases at a rate proportional to the cube of $v$.", ok: `${DE("v", "t")} = -kv^{3}`, bad: [`${DE("v", "t")} = -kv`, `${DE("v", "t")} = kv^{3}`, `${DE("v", "t")} = -3kv`] },
+    { id: 11, text: "The height $H$ of a plant at time $t$, where $t > 0$, increases at a rate inversely proportional to $t$.", ok: `${DE("H", "t")} = \\dfrac{k}{t}`, bad: [`${DE("H", "t")} = \\dfrac{k}{H}`, `${DE("H", "t")} = kt`, `${DE("H", "t")} = -\\dfrac{k}{t}`] },
+    { id: 12, text: "The thickness $x$ of the ice on a lake at time $t$ increases at a rate inversely proportional to the square of $x$.", ok: `${DE("x", "t")} = \\dfrac{k}{x^{2}}`, bad: [`${DE("x", "t")} = \\dfrac{k}{x}`, `${DE("x", "t")} = kx^{2}`, `${DE("x", "t")} = -\\dfrac{k}{x^{2}}`] },
+    { id: 13, text: "The temperature $T$ of a cold drink at time $t$ rises at a rate proportional to the difference between the room temperature $R$ and $T$.", ok: `${DE("T", "t")} = k(R - T)`, bad: [`${DE("T", "t")} = k(T - R)`, `${DE("T", "t")} = kT`, `${DE("T", "t")} = k(R - T)t`] },
+    { id: 14, text: "A medicine enters the blood of a patient at a constant rate $a$. It also leaves the blood at a rate proportional to the amount $Q$ in the blood at time $t$.", ok: `${DE("Q", "t")} = a - kQ`, bad: [`${DE("Q", "t")} = a + kQ`, `${DE("Q", "t")} = -kQ`, `${DE("Q", "t")} = kQ - a`] },
+    { id: 15, text: "A population $P$ at time $t$ grows at a rate proportional to $P$, and animals are also removed at a constant rate $h$.", ok: `${DE("P", "t")} = kP - h`, bad: [`${DE("P", "t")} = kP + h`, `${DE("P", "t")} = h - kP`, `${DE("P", "t")} = k(P - h)`] },
+    { id: 16, text: "The depth $h$ of snow at time $t$ decreases at a rate proportional to $t$.", ok: `${DE("h", "t")} = -kt`, bad: [`${DE("h", "t")} = -kh`, `${DE("h", "t")} = kt`, `${DE("h", "t")} = -\\dfrac{k}{t}`] },
+    { id: 17, text: "The radius $r$ of a bubble at time $t$ increases at a rate inversely proportional to the square root of $r$.", ok: `${DE("r", "t")} = \\dfrac{k}{\\sqrt{r}}`, bad: [`${DE("r", "t")} = k\\sqrt{r}`, `${DE("r", "t")} = -\\dfrac{k}{\\sqrt{r}}`, `${DE("r", "t")} = \\dfrac{k}{r^{2}}`] }];
   reg({ type: "t5-ai-diff-eq", unknown: "set-up", representation: "words", format: "mcq", levels: [1], fixedPool: true, syllabus: ["5.14"], skills: ["AI-AHL5.14.set-up"],
     title: "Write a differential equation from a description",
     build({ rng }) {

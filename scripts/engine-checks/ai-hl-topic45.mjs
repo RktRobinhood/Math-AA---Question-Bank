@@ -38,7 +38,8 @@ function rk4(f, t0, y0, t1, n = 4000) { // y is an array
   return y;
 }
 
-const RV_KIND = ["test-retest", "parallel", "content", "criterion", "test-retest", "criterion", "content", "parallel"];
+const RV_KIND = ["test-retest", "parallel", "content", "criterion", "test-retest", "criterion", "content", "parallel",
+  "test-retest", "parallel", "content", "criterion", "test-retest", "criterion", "content", "parallel", "test-retest", "criterion", "content", "parallel"];
 const SURVEY_FLAW = ["leading", "double", "vague", "overlap", "negative"];
 function chi(q, T) {
   const s = q.params.sit, o = s.obs.slice(), e = s.exp.slice();
@@ -227,7 +228,8 @@ export default {
     const { p0, k } = q.params, lam = T.bisect((l) => Math.exp(-l) - p0, 0, 20);
     return { a: lam, b: 1 - poisCdf(lam, k), c: 1 - poisList(lam / 2, 0)[0] };
   },
-  "t4-ai-poisson-model/choose-model/words": (q, T) => { const k = ["poisson", "binomial", "normal", "poisson", "binomial", "normal", "poisson", "binomial"][q.params.id]; return { a: T.option(k), b: T.option(k) }; },
+  "t4-ai-poisson-model/choose-model/words": (q, T) => { const k = ["poisson", "binomial", "normal", "poisson", "binomial", "normal", "poisson", "binomial",
+      "poisson", "binomial", "normal", "poisson", "binomial", "normal", "poisson", "binomial", "normal", "poisson", "binomial", "normal"][q.params.id]; return { a: T.option(k), b: T.option(k) }; },
   "t4-ai-test-mean/z-test/words": (q, T) => {
     const { mu0, sd, n, less, alpha, xbar } = q.params, below = normBelow(xbar, mu0, sd / Math.sqrt(n), T), p = less ? below : 1 - below;
     T.require(Math.abs(p - alpha) > 0.2 * alpha, "the p-value is not on the boundary");
@@ -418,7 +420,8 @@ export default {
   },
   "t5-ai-diff-eq/set-up/words": (q, T) => {
     // the right-hand side as a function, from the description: check the correct option's sign and what it depends on
-    const want = [["N", "kN"], ["M", "-kM"], ["T", "-k(T - R)"], ["V", "\\dfrac{k}{V}"], ["h", "-k\\sqrt{h}"], ["N", "kN(M - N)"]][q.params.id];
+    const want = [["N", "kN"], ["M", "-kM"], ["T", "-k(T - R)"], ["V", "\\dfrac{k}{V}"], ["h", "-k\\sqrt{h}"], ["N", "kN(M - N)"],
+      ["A", "k\\sqrt{A}"], ["C", "-kC^{2}"], ["S", "\\dfrac{kt}{S}"], ["P", "k(L - P)"], ["v", "-kv^{3}"], ["H", "\\dfrac{k}{t}"], ["x", "\\dfrac{k}{x^{2}}"], ["T", "k(R - T)"], ["Q", "a - kQ"], ["P", "kP - h"], ["h", "-kt"], ["r", "\\dfrac{k}{\\sqrt{r}}"]][q.params.id];
     return { a: T.optionWhere(q, "a", (v, i, text) => text.endsWith(`= ${want[1]}$`) && text.includes(`\\mathrm{d}${want[0]}`)) };
   },
   "t5-ai-slope-field/gradient-at-point/equation": (q) => { const f = fieldF(q.params.id); return { a: f(...q.params.p1), b: f(...q.params.p2) }; },

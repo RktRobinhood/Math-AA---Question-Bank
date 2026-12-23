@@ -12,7 +12,7 @@
     angles.forEach((v,i)=>{
       const x=12*i, angle=Math.min(2*Math.PI-.06,v), a=Math.cos(angle)*radius,b=Math.sin(angle)*radius;
       shapes.push(ln([x,0],[x+radius,0]),ln([x,0],[x+a,b]),{type:"arc",centre:[x,0],radius,from:0,to:angle*180/Math.PI});
-      shapes.push(txt(x+.7,-.6,"Centre"),txt(x+4.5,-.4,"Radius"),txt(x+5.25*Math.cos(angle/2),5.25*Math.sin(angle/2)+.45,"Arc"));
+      shapes.push(txt(x+(angle>1.5*Math.PI?-1:.7),angle>1.5*Math.PI?.55:-.6,"Centre"),txt(x+4.5,-.4,"Radius"),txt(x+5.25*Math.cos(angle/2),5.25*Math.sin(angle/2)+.45,"Arc"));
       if(angles.length>1)shapes.push(txt(x+2,-1.55,i===0?"Overlay A":"Overlay B"));
     });
     return {shapes,alt:angles.length===1?"One sector overlay. Its curved edge connects the ends of two radii.":"Two overlays, each a sector with one curved edge and two straight radii."};
@@ -26,7 +26,8 @@
   }
   const exactPi=(n,d=1)=>ans.exact(Math.PI*n/d,pi(n,d));
   register({...core,unknown:"read-a-fraction-of-one-turn",title:"Spinner overlay: connect angle and fraction of a turn",levels:[1],calculator:false,
-    build({rng}){const s=setup(rng);return {graph:figure([s.angle]),params:s.params,stem:s.stem+" The angle is "+M(pi(s.p,s.q))+" radians.",parts:[
+    build({rng}){const s=setup(rng);[s.p,s.q]=rng.pick([[1,3],[1,2],[2,3],[3,4],[5,6],[1,4],[1,5],[1,6],[2,5],[3,5],[4,5],[5,9],[7,9],[5,12],[7,12],[3,10],[7,10],[5,4],[4,3],[3,2],[5,3],[7,4]]);s.angle=s.p*Math.PI/s.q;Object.assign(s.params,{p:s.p,q:s.q});
+      return {graph:figure([s.angle]),params:s.params,stem:s.stem+" The angle is "+M(pi(s.p,s.q))+" radians.",parts:[
       P("Convert the angle to degrees.",1,ans.frac(180*s.p,s.q),"A full revolution is "+M("2\\pi")+" radians or "+M("360^{\\circ}")+"."),
       P("What fraction of one full revolution is this angle? Give an exact fraction.",1,ans.frac(s.p,2*s.q),
         "Divide the marked angle by the full angle "+M("2\\pi")+".")

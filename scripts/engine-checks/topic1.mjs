@@ -111,7 +111,14 @@ export default {
   "t1-algebraic-proof/consecutive-sum/words": (q, T) => {
     // the claim in the question is tested on many integers
     const s = q.params.stem, ask = q.parts[0].prompt;
-    const ok = (n) => (/odd integers is divisible/.test(ask) ? (4 * n + 4) % 4 === 0 : /even integers/.test(ask) ? (2 * n * (2 * n + 2)) % 8 === 0 : /squares of two consecutive/.test(ask) ? Math.abs(((n + 1) ** 2 - n ** 2) % 2) === 1
+    const odd = (k) => 2 * k + 1, ev = (k) => 2 * k, md = (a, k) => ((a % k) + k) % k, sq = (a) => a * a, some = (f) => (n) => T.range(-9, 9).every((k) => f(k, n));
+    const more = [[/sum of four consecutive/, (n) => md(n + n + 1 + n + 2 + n + 3, 4) === 2], [/sum of five consecutive/, (n) => md([0, 1, 2, 3, 4].reduce((t, i) => t + n + i, 0), 5) === 0], [/product of two odd integers is odd/, some((k, n) => md(odd(k) * odd(n), 2) === 1)],
+      [/sum of the squares of two odd integers is even/, some((k, n) => md(sq(odd(k)) + sq(odd(n)), 2) === 0)], [/squares of two consecutive odd integers is divisible by \$8/, (n) => md(sq(odd(n + 1)) - sq(odd(n)), 8) === 0], [/squares of two consecutive even integers is divisible by \$4/, (n) => md(sq(ev(n + 1)) - sq(ev(n)), 4) === 0],
+      [/sum of the squares of two consecutive integers is odd/, (n) => md(sq(n) + sq(n + 1), 2) === 1], [/squares of three consecutive integers is two more/, (n) => md(sq(n - 1) + sq(n) + sq(n + 1), 3) === 2], [/one less than the square of any odd/, (n) => md(sq(odd(n)) - 1, 8) === 0],
+      [/one more than the product of two consecutive odd/, (n) => Number.isInteger(Math.sqrt(odd(n) * odd(n + 1) + 1))], [/sum of three consecutive even integers is divisible by \$6/, (n) => md(ev(n) + ev(n + 1) + ev(n + 2), 6) === 0], [/consecutive multiples of \$5\$ is always odd/, (n) => md(5 * n + 5 * (n + 1), 2) === 1],
+      [/\(n \+ 3\)\^\{2\} - \(n - 1\)\^\{2\}\$ is divisible by \$8/, (n) => md(sq(n + 3) - sq(n - 1), 8) === 0], [/\(n \+ 4\)\^\{2\} - \(n - 2\)\^\{2\}\$ is divisible by \$12/, (n) => md(sq(n + 4) - sq(n - 2), 12) === 0], [/squares of two consecutive odd integers is two more than a multiple of \$8/, (n) => md(sq(odd(n)) + sq(odd(n + 1)), 8) === 2]].filter(([re]) => re.test(ask));
+    T.require(more.length <= 1, "one claim");
+    const ok = more.length ? more[0][1] : (n) => (/odd integers is divisible/.test(ask) ? (4 * n + 4) % 4 === 0 : /even integers/.test(ask) ? (2 * n * (2 * n + 2)) % 8 === 0 : /squares of two consecutive/.test(ask) ? Math.abs(((n + 1) ** 2 - n ** 2) % 2) === 1
       : /three consecutive/.test(ask) ? (3 * n + 3) % 3 === 0 : /square of an odd/.test(ask) ? ((((2 * n + 1) ** 2 - 1) % 4) + 4) % 4 === 0 : false);
     T.require(s.length > 0 && T.range(-30, 30).every(ok), "the statement to prove is true");
     return {};

@@ -162,7 +162,7 @@
   reg({ type: "t3-exact-values", syllabus: ["3.5"], format: "mcq", representation: "equation", unknown: "related-value", levels: [3],
     skills: ["SL3.5.exact-special", "SL3.5.related-angles", "SL3.5.unit-circle"], title: "Exact trig ratios of an angle on the unit circle", source: "exact-trig-unit-circle",
     build({ rng }) {
-      const dg = rng.pick([120, 135, 150, 210, 225, 240, 300, 315, 330]);
+      const dg = rng.pick([120, 135, 150, 210, 225, 240, 300, 315, 330, -30, -45, -60, -120, -135, -150, 405, 420, 480, 495, 510]);
       const s = exact("sin", dg), c = exact("cos", dg), t = exact("tan", dg), names = ["first", "second", "third", "fourth"];
       return { params: { dg }, stem: `Let $\\theta = ${angleTex(dg)}$.`, parts: [
         P("Which quadrant contains the angle $\\theta$?", 1, ans.choice(rng, { text: `the ${names[s.quadrant - 1]} quadrant`, value: s.quadrant }, names.map((n, i) => ({ text: `the ${n} quadrant`, value: i + 1 })).filter((o) => o.value !== s.quadrant)), [
@@ -194,7 +194,39 @@
         { key: "fourth", ask: "Show that $\\cos^{4}\\theta - \\sin^{4}\\theta = \\cos 2\\theta$.", model: "Factorise as a difference of two squares, then use $\\cos^{2}\\theta + \\sin^{2}\\theta = 1$ and $\\cos^{2}\\theta - \\sin^{2}\\theta = \\cos 2\\theta$.",
           work: ["$\\cos^{4}\\theta - \\sin^{4}\\theta = \\left(\\cos^{2}\\theta + \\sin^{2}\\theta\\right)\\left(\\cos^{2}\\theta - \\sin^{2}\\theta\\right)$", "$\\cos^{2}\\theta + \\sin^{2}\\theta = 1$ and $\\cos^{2}\\theta - \\sin^{2}\\theta = \\cos 2\\theta$", "So $\\cos^{4}\\theta - \\sin^{4}\\theta = \\cos 2\\theta$."] },
         { key: "one-minus", ask: "Show that $\\dfrac{1 - \\cos 2\\theta}{2} = \\sin^{2}\\theta$.", model: "Replace $\\cos 2\\theta$ by $1 - 2\\sin^{2}\\theta$ and simplify.",
-          work: ["$\\cos 2\\theta = 1 - 2\\sin^{2}\\theta$", "$\\dfrac{1 - \\cos 2\\theta}{2} = \\dfrac{1 - \\left(1 - 2\\sin^{2}\\theta\\right)}{2} = \\dfrac{2\\sin^{2}\\theta}{2}$", "So $\\dfrac{1 - \\cos 2\\theta}{2} = \\sin^{2}\\theta$."] }]);
+          work: ["$\\cos 2\\theta = 1 - 2\\sin^{2}\\theta$", "$\\dfrac{1 - \\cos 2\\theta}{2} = \\dfrac{1 - \\left(1 - 2\\sin^{2}\\theta\\right)}{2} = \\dfrac{2\\sin^{2}\\theta}{2}$", "So $\\dfrac{1 - \\cos 2\\theta}{2} = \\sin^{2}\\theta$."] },
+        { key: "half-plus", ask: "Show that $\\dfrac{1 + \\cos 2\\theta}{2} = \\cos^{2}\\theta$.", model: "Replace $\\cos 2\\theta$ by $2\\cos^{2}\\theta - 1$ and simplify.",
+          work: ["$\\cos 2\\theta = 2\\cos^{2}\\theta - 1$", "$\\dfrac{1 + \\cos 2\\theta}{2} = \\dfrac{1 + 2\\cos^{2}\\theta - 1}{2} = \\dfrac{2\\cos^{2}\\theta}{2}$", "So $\\dfrac{1 + \\cos 2\\theta}{2} = \\cos^{2}\\theta$."] },
+        { key: "sum-squares", ask: "Show that $(\\sin\\theta + \\cos\\theta)^{2} + (\\sin\\theta - \\cos\\theta)^{2} = 2$.", model: "Expand both squares. The products cancel, and $\\sin^{2}\\theta + \\cos^{2}\\theta = 1$ is used twice.",
+          work: ["$(\\sin\\theta + \\cos\\theta)^{2} = 1 + 2\\sin\\theta\\cos\\theta$, because $\\sin^{2}\\theta + \\cos^{2}\\theta = 1$", "$(\\sin\\theta - \\cos\\theta)^{2} = 1 - 2\\sin\\theta\\cos\\theta$", "The sum is $1 + 1 = 2$, because the products cancel.", "So $(\\sin\\theta + \\cos\\theta)^{2} + (\\sin\\theta - \\cos\\theta)^{2} = 2$."] },
+        { key: "diff-squares", ask: "Show that $(\\sin\\theta + \\cos\\theta)^{2} - (\\sin\\theta - \\cos\\theta)^{2} = 2\\sin 2\\theta$.", model: "Expand both squares, subtract, and use $2\\sin\\theta\\cos\\theta = \\sin 2\\theta$.",
+          work: ["$(\\sin\\theta + \\cos\\theta)^{2} = \\sin^{2}\\theta + 2\\sin\\theta\\cos\\theta + \\cos^{2}\\theta$", "$(\\sin\\theta - \\cos\\theta)^{2} = \\sin^{2}\\theta - 2\\sin\\theta\\cos\\theta + \\cos^{2}\\theta$", "The difference is $4\\sin\\theta\\cos\\theta = 2 \\times 2\\sin\\theta\\cos\\theta = 2\\sin 2\\theta$.", "So $(\\sin\\theta + \\cos\\theta)^{2} - (\\sin\\theta - \\cos\\theta)^{2} = 2\\sin 2\\theta$."] },
+        { key: "sin-over-plus", ask: "Show that $\\dfrac{\\sin 2\\theta}{1 + \\cos 2\\theta} = \\tan\\theta$ for all values of $\\theta$ for which both sides are defined.", model: "Use $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ and $1 + \\cos 2\\theta = 2\\cos^{2}\\theta$, then cancel.",
+          work: ["$\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ and $1 + \\cos 2\\theta = 1 + 2\\cos^{2}\\theta - 1 = 2\\cos^{2}\\theta$", "$\\dfrac{\\sin 2\\theta}{1 + \\cos 2\\theta} = \\dfrac{2\\sin\\theta\\cos\\theta}{2\\cos^{2}\\theta} = \\dfrac{\\sin\\theta}{\\cos\\theta}$", "So $\\dfrac{\\sin 2\\theta}{1 + \\cos 2\\theta} = \\tan\\theta$."] },
+        { key: "minus-over-sin", ask: "Show that $\\dfrac{1 - \\cos 2\\theta}{\\sin 2\\theta} = \\tan\\theta$ for all values of $\\theta$ for which both sides are defined.", model: "Use $1 - \\cos 2\\theta = 2\\sin^{2}\\theta$ and $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$, then cancel.",
+          work: ["$1 - \\cos 2\\theta = 1 - \\left(1 - 2\\sin^{2}\\theta\\right) = 2\\sin^{2}\\theta$", "$\\dfrac{1 - \\cos 2\\theta}{\\sin 2\\theta} = \\dfrac{2\\sin^{2}\\theta}{2\\sin\\theta\\cos\\theta} = \\dfrac{\\sin\\theta}{\\cos\\theta}$", "So $\\dfrac{1 - \\cos 2\\theta}{\\sin 2\\theta} = \\tan\\theta$."] },
+        { key: "quartic-square", ask: "Show that $\\cos^{4}\\theta + 2\\sin^{2}\\theta\\cos^{2}\\theta + \\sin^{4}\\theta = 1$.", model: "The left side is the square of $\\cos^{2}\\theta + \\sin^{2}\\theta$.",
+          work: ["$\\cos^{4}\\theta + 2\\sin^{2}\\theta\\cos^{2}\\theta + \\sin^{4}\\theta = \\left(\\cos^{2}\\theta + \\sin^{2}\\theta\\right)^{2}$", "$\\cos^{2}\\theta + \\sin^{2}\\theta = 1$, so the left side is $1^{2}$.", "So $\\cos^{4}\\theta + 2\\sin^{2}\\theta\\cos^{2}\\theta + \\sin^{4}\\theta = 1$."] },
+        { key: "tan-plus", ask: "Show that $\\tan\\theta + \\dfrac{\\cos\\theta}{\\sin\\theta} = \\dfrac{2}{\\sin 2\\theta}$ for all values of $\\theta$ for which both sides are defined.", model: "Write $\\tan\\theta$ as $\\dfrac{\\sin\\theta}{\\cos\\theta}$, use a common denominator, then $\\sin^{2}\\theta + \\cos^{2}\\theta = 1$ and $2\\sin\\theta\\cos\\theta = \\sin 2\\theta$.",
+          work: ["$\\dfrac{\\sin\\theta}{\\cos\\theta} + \\dfrac{\\cos\\theta}{\\sin\\theta} = \\dfrac{\\sin^{2}\\theta + \\cos^{2}\\theta}{\\sin\\theta\\cos\\theta}$", "$= \\dfrac{1}{\\sin\\theta\\cos\\theta} = \\dfrac{2}{2\\sin\\theta\\cos\\theta}$", "So $\\tan\\theta + \\dfrac{\\cos\\theta}{\\sin\\theta} = \\dfrac{2}{\\sin 2\\theta}$."] },
+        { key: "sin-tan", ask: "Show that $\\sin 2\\theta\\tan\\theta = 1 - \\cos 2\\theta$ for all values of $\\theta$ for which both sides are defined.", model: "Use $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ and $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$.",
+          work: ["$\\sin 2\\theta\\tan\\theta = 2\\sin\\theta\\cos\\theta \\times \\dfrac{\\sin\\theta}{\\cos\\theta} = 2\\sin^{2}\\theta$", "$\\cos 2\\theta = 1 - 2\\sin^{2}\\theta$, so $2\\sin^{2}\\theta = 1 - \\cos 2\\theta$", "So $\\sin 2\\theta\\tan\\theta = 1 - \\cos 2\\theta$."] },
+        { key: "cos-over-minus", ask: "Show that $\\dfrac{\\cos^{2}\\theta}{1 - \\sin\\theta} = 1 + \\sin\\theta$ for all values of $\\theta$ for which both sides are defined.", model: "Replace $\\cos^{2}\\theta$ by $1 - \\sin^{2}\\theta$ and factorise.",
+          work: ["$\\cos^{2}\\theta = 1 - \\sin^{2}\\theta = (1 - \\sin\\theta)(1 + \\sin\\theta)$", "$\\dfrac{\\cos^{2}\\theta}{1 - \\sin\\theta} = \\dfrac{(1 - \\sin\\theta)(1 + \\sin\\theta)}{1 - \\sin\\theta}$", "So $\\dfrac{\\cos^{2}\\theta}{1 - \\sin\\theta} = 1 + \\sin\\theta$."] },
+        { key: "one-tan", ask: "Show that $\\cos^{2}\\theta\\left(1 + \\tan^{2}\\theta\\right) = 1$ for all values of $\\theta$ for which both sides are defined.", model: "Expand and use $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$.",
+          work: ["$\\cos^{2}\\theta\\left(1 + \\tan^{2}\\theta\\right) = \\cos^{2}\\theta + \\cos^{2}\\theta \\times \\dfrac{\\sin^{2}\\theta}{\\cos^{2}\\theta}$", "$= \\cos^{2}\\theta + \\sin^{2}\\theta = 1$", "So $\\cos^{2}\\theta\\left(1 + \\tan^{2}\\theta\\right) = 1$."] },
+        { key: "two-fractions", ask: "Show that $\\dfrac{1}{1 + \\sin\\theta} + \\dfrac{1}{1 - \\sin\\theta} = \\dfrac{2}{\\cos^{2}\\theta}$ for all values of $\\theta$ for which both sides are defined.", model: "Use the common denominator $(1 + \\sin\\theta)(1 - \\sin\\theta) = \\cos^{2}\\theta$.",
+          work: ["$\\dfrac{1}{1 + \\sin\\theta} + \\dfrac{1}{1 - \\sin\\theta} = \\dfrac{1 - \\sin\\theta + 1 + \\sin\\theta}{(1 + \\sin\\theta)(1 - \\sin\\theta)}$", "$= \\dfrac{2}{1 - \\sin^{2}\\theta}$, and $1 - \\sin^{2}\\theta = \\cos^{2}\\theta$", "So $\\dfrac{1}{1 + \\sin\\theta} + \\dfrac{1}{1 - \\sin\\theta} = \\dfrac{2}{\\cos^{2}\\theta}$."] },
+        { key: "triple-square", ask: "Show that $(\\sin 3\\theta + \\cos 3\\theta)^{2} = 1 + \\sin 6\\theta$.", model: "Expand the left side. Use $\\sin^{2}3\\theta + \\cos^{2}3\\theta = 1$ and $2\\sin 3\\theta\\cos 3\\theta = \\sin 6\\theta$.",
+          work: ["$(\\sin 3\\theta + \\cos 3\\theta)^{2} = \\sin^{2}3\\theta + 2\\sin 3\\theta\\cos 3\\theta + \\cos^{2}3\\theta$", "$\\sin^{2}3\\theta + \\cos^{2}3\\theta = 1$, and the double angle identity with the angle $3\\theta$ gives $2\\sin 3\\theta\\cos 3\\theta = \\sin 6\\theta$", "So $(\\sin 3\\theta + \\cos 3\\theta)^{2} = 1 + \\sin 6\\theta$."] },
+        { key: "four-theta", ask: "Show that $4\\sin\\theta\\cos\\theta\\cos 2\\theta = \\sin 4\\theta$.", model: "Use $2\\sin\\theta\\cos\\theta = \\sin 2\\theta$, and then the same identity with the angle $2\\theta$.",
+          work: ["$4\\sin\\theta\\cos\\theta\\cos 2\\theta = 2(2\\sin\\theta\\cos\\theta)\\cos 2\\theta = 2\\sin 2\\theta\\cos 2\\theta$", "The double angle identity with the angle $2\\theta$ gives $2\\sin 2\\theta\\cos 2\\theta = \\sin 4\\theta$", "So $4\\sin\\theta\\cos\\theta\\cos 2\\theta = \\sin 4\\theta$."] },
+        { key: "cos-over-sum", ask: "Show that $\\dfrac{\\cos 2\\theta}{\\cos\\theta + \\sin\\theta} = \\cos\\theta - \\sin\\theta$ for all values of $\\theta$ for which both sides are defined.", model: "Write $\\cos 2\\theta$ as $\\cos^{2}\\theta - \\sin^{2}\\theta$ and factorise.",
+          work: ["$\\cos 2\\theta = \\cos^{2}\\theta - \\sin^{2}\\theta = (\\cos\\theta + \\sin\\theta)(\\cos\\theta - \\sin\\theta)$", "$\\dfrac{\\cos 2\\theta}{\\cos\\theta + \\sin\\theta} = \\dfrac{(\\cos\\theta + \\sin\\theta)(\\cos\\theta - \\sin\\theta)}{\\cos\\theta + \\sin\\theta}$", "So $\\dfrac{\\cos 2\\theta}{\\cos\\theta + \\sin\\theta} = \\cos\\theta - \\sin\\theta$."] },
+        { key: "square-over", ask: "Show that $\\dfrac{(\\sin\\theta + \\cos\\theta)^{2} - 1}{\\sin\\theta} = 2\\cos\\theta$ for all values of $\\theta$ for which both sides are defined.", model: "Expand the square, use $\\sin^{2}\\theta + \\cos^{2}\\theta = 1$, and cancel $\\sin\\theta$.",
+          work: ["$(\\sin\\theta + \\cos\\theta)^{2} - 1 = \\sin^{2}\\theta + 2\\sin\\theta\\cos\\theta + \\cos^{2}\\theta - 1 = 2\\sin\\theta\\cos\\theta$", "$\\dfrac{2\\sin\\theta\\cos\\theta}{\\sin\\theta} = 2\\cos\\theta$", "So $\\dfrac{(\\sin\\theta + \\cos\\theta)^{2} - 1}{\\sin\\theta} = 2\\cos\\theta$."] },
+        { key: "cos-minus-square", ask: "Show that $\\cos 2\\theta + 2\\sin\\theta(\\sin\\theta + \\cos\\theta) = 1 + \\sin 2\\theta$.", model: "Expand the bracket. Use $\\cos 2\\theta = 1 - 2\\sin^{2}\\theta$ and $2\\sin\\theta\\cos\\theta = \\sin 2\\theta$.",
+          work: ["$\\cos 2\\theta + 2\\sin\\theta(\\sin\\theta + \\cos\\theta) = \\cos 2\\theta + 2\\sin^{2}\\theta + 2\\sin\\theta\\cos\\theta$", "$\\cos 2\\theta + 2\\sin^{2}\\theta = 1$ and $2\\sin\\theta\\cos\\theta = \\sin 2\\theta$", "So $\\cos 2\\theta + 2\\sin\\theta(\\sin\\theta + \\cos\\theta) = 1 + \\sin 2\\theta$."] }]);
       return { params: { key: c.key }, stem: "This question asks for a proof. Write every step, starting from one side of the identity.", parts: [P(c.ask, 4, ans.self(c.model), c.work)] };
     } });
 
@@ -242,15 +274,15 @@
   reg({ type: "t3-trig-quadratic", syllabus: ["3.8", "2.7"], format: "value", representation: "equation", unknown: "all-solutions", levels: [3],
     skills: ["SL3.8.quadratic-in-trig", "SL2.7.hidden-quadratic"], title: "A quadratic in sine or cosine", source: "trig-solve/quadratic cases",
     build({ rng }) {
-      const fn = rng.pick(["sin", "cos"]), half = rng.sign(), one = rng.sign();
+      const fn = rng.pick(["sin", "cos"]), half = rng.sign(), one = rng.pick([-1, 0, 1]), back = rng.bool(), from = back ? -180 : 0;
       // (2u - half)(u - one) = 0 with u = sin x or cos x: u = half/2 or u = one
       const cs = [2, -(2 * one + half), half * one], u1 = half / 2, u2 = one, lo = Math.min(u1, u2), hi = Math.max(u1, u2);
       const all = [];
-      for (let x = 0; x <= 360; x += 30) { const val = fn === "sin" ? Math.sin(rad(x)) : Math.cos(rad(x)); if (Math.abs(val - u1) < 1e-9 || Math.abs(val - u2) < 1e-9) all.push(x); }
+      for (let x = from; x <= from + 360; x += 30) { const val = fn === "sin" ? Math.sin(rad(x)) : Math.cos(rad(x)); if (Math.abs(val - u1) < 1e-9 || Math.abs(val - u2) < 1e-9) all.push(x); }
       const f2 = `\\${fn}^{2} x`, f1 = `\\${fn} x`, big = all[all.length - 1];
-      return { params: { fn, cs }, stem: `Consider the equation $${expr([[cs[0], f2], [cs[1], f1], [cs[2], ""]])} = 0$, for $0 \\le x \\le 2\\pi$.`, parts: [
+      return { params: { fn, cs, back }, stem: `Consider the equation $${expr([[cs[0], f2], [cs[1], f1], [cs[2], ""]])} = 0$, for $${back ? "-\\pi \\le x \\le \\pi" : "0 \\le x \\le 2\\pi"}$.`, parts: [
         P(`The equation gives two possible values of $${f1}$. Find the smaller value.`, 2, ans.frac(lo * 2, 2), [
-          `Let $u = ${f1}$: $${expr([[cs[0], "u^{2}"], [cs[1], "u"], [cs[2], ""]])} = 0$`, `$\\left(${expr([[2, "u"], [-half, ""]])}\\right)\\left(${expr([[1, "u"], [-one, ""]])}\\right) = 0$, so $u = ${frac(half, 2)}$ or $u = ${one}$`, `The smaller value is $${frac(lo * 2, 2)}$.`]),
+          `Let $u = ${f1}$: $${expr([[cs[0], "u^{2}"], [cs[1], "u"], [cs[2], ""]])} = 0$`, `$${one ? "" : "u"}\\left(${expr([[2, "u"], [-half, ""]])}\\right)${one ? `\\left(${expr([[1, "u"], [-one, ""]])}\\right)` : ""} = 0$, so $u = ${frac(half, 2)}$ or $u = ${one}$`, `The smaller value is $${frac(lo * 2, 2)}$.`]),
         P("Write down the larger value.", 1, ans.frac(hi * 2, 2), [`The larger value is $${frac(hi * 2, 2)}$.`]),
         P("Find the number of solutions of the equation in the given interval.", 2, ans.int(all.length), [
           `$${f1} = ${frac(half, 2)}$ and $${f1} = ${one}$ together give $x = ${all.map((x) => angleTex(x)).join(",\\ ")}$.`, `There are $${all.length}$ solutions.`]),
@@ -310,25 +342,28 @@
           `$\\mathrm{AM} = \\sqrt{${sq.join(" + ")}} = \\sqrt{${half * half}} = ${half}$`, `$\\mathrm{AB} = 2 \\times \\mathrm{AM} = ${2 * half}$`])] };
     } });
   const CONE = { type: "t3-solid-volume-area", syllabus: ["3.1"], representation: "words", format: "value", levels: [2], situationKey: "cone",
-    situation(rng) { const [r, h, l] = rng.pick([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13], [9, 12, 15], [12, 9, 15], [8, 15, 17], [15, 8, 17], [12, 16, 20], [7, 24, 25]]); return { r, h, l }; } };
+    situation(rng) { const [r, h, l] = rng.pick([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13], [9, 12, 15], [12, 9, 15], [8, 15, 17], [15, 8, 17], [12, 16, 20], [7, 24, 25],
+      [16, 12, 20], [10, 24, 26], [24, 10, 26], [15, 20, 25], [20, 15, 25], [24, 7, 25], [21, 20, 29], [9, 40, 41], [12, 35, 37], [18, 24, 30]]); return { r, h, l }; } };
+  // n pi / d with a space in the thousands
+  const piBig = (n, d) => { const q = rat.Q(n, d); return q.d === 1 ? `${num(q.n)}\\pi` : piFrac(q.n, q.d); };
   reg({ ...CONE, unknown: "cone-volume-from-slant", skills: ["SL3.1.volume-solids"], title: "Height and volume of a cone from its slant height",
     build({ sit }) {
       const { r, h, l } = sit;
       return { graph: coneFig(r, h, { radius: ul(r, "cm"), slant: ul(l, "cm"), height: "h" }), stem: `A right circular cone has a base of radius $${unit(r, "cm")}$ and a slant height of $${unit(l, "cm")}$. The diagram shows a vertical cross-section of the cone through its vertex.`, parts: [
         P("Find the vertical height of the cone, in centimetres.", 2, ans.int(h), [
-          `The radius, the height $h$ and the slant height form a right-angled triangle: $h^{2} = ${l}^{2} - ${r}^{2} = ${l * l - r * r}$`, `$h = ${h}$`]),
-        P("Find the volume of the cone, in cubic centimetres. Give your answer in terms of $\\pi$.", 2, ans.exact((Math.PI * r * r * h) / 3, piFrac(r * r * h, 3)), [
-          `$V = \\dfrac{1}{3}\\pi r^{2}h = \\dfrac{1}{3}\\pi${br(r)}^{2}${br(h)}$`, `$V = ${piFrac(r * r * h, 3)}\\text{ cm}^{3}$`])] };
+          `The radius, the height $h$ and the slant height form a right-angled triangle: $h^{2} = ${l}^{2} - ${r}^{2} = ${num(l * l - r * r)}$`, `$h = ${h}$`]),
+        P("Find the volume of the cone, in cubic centimetres. Give your answer in terms of $\\pi$.", 2, ans.exact((Math.PI * r * r * h) / 3, piBig(r * r * h, 3)), [
+          `$V = \\dfrac{1}{3}\\pi r^{2}h = \\dfrac{1}{3}\\pi${br(r)}^{2}${br(h)}$`, `$V = ${piBig(r * r * h, 3)}\\text{ cm}^{3}$`])] };
     } });
   reg({ ...CONE, unknown: "cone-total", skills: ["SL3.1.surface-area"], title: "Slant height and total surface area of a cone",
     build({ sit }) {
       const { r, h, l } = sit;
       return { graph: coneFig(r, h, { radius: ul(r, "cm"), height: ul(h, "cm"), slant: "l" }), stem: `A solid right circular cone has a base of radius $${unit(r, "cm")}$ and a vertical height of $${unit(h, "cm")}$. The diagram shows a vertical cross-section of the cone through its vertex.`, parts: [
         P("Find the slant height of the cone, in centimetres.", 2, ans.int(l), [
-          `The radius, the height and the slant height $l$ form a right-angled triangle: $l^{2} = ${r}^{2} + ${h}^{2} = ${l * l}$`, `$l = ${l}$`]),
+          `The radius, the height and the slant height $l$ form a right-angled triangle: $l^{2} = ${r}^{2} + ${h}^{2} = ${num(l * l)}$`, `$l = ${l}$`]),
         P("Find the total surface area of the cone, in square centimetres. Give your answer in terms of $\\pi$.", 2,
-          ans.exact(Math.PI * r * (l + r), piFrac(r * (l + r), 1), { misconceptions: [{ value: Math.PI * r * l, text: "This is the curved surface only. The total surface area includes the circular base." }] }), [
-            `$A = \\pi rl + \\pi r^{2} = \\pi${br(r)}${br(l)} + \\pi${br(r)}^{2}$`, `$A = ${r * l}\\pi + ${r * r}\\pi = ${piFrac(r * (l + r), 1)}\\text{ cm}^{2}$`])] };
+          ans.exact(Math.PI * r * (l + r), piBig(r * (l + r), 1), { misconceptions: [{ value: Math.PI * r * l, text: "This is the curved surface only. The total surface area includes the circular base." }] }), [
+            `$A = \\pi rl + \\pi r^{2} = \\pi${br(r)}${br(l)} + \\pi${br(r)}^{2}$`, `$A = ${r * l}\\pi + ${r * r}\\pi = ${piBig(r * (l + r), 1)}\\text{ cm}^{2}$`])] };
     } });
   reg({ type: "t3-solid-volume-area", syllabus: ["3.1"], representation: "words", format: "value", unknown: "sphere-volume", levels: [1],
     skills: ["SL3.1.volume-solids"], title: "Volume of a sphere in terms of pi",
@@ -875,9 +910,10 @@
     build({ rng }) {
       const common = rng.pick(["sin", "cos"]), inner = common === "sin" ? "cos" : "sin", sgn = rng.sign(), size = rng.pick([1, 2, 3]);
       const kAbs = size === 1 ? "" : `\\sqrt{${size}}`, halfTex = (sgn < 0 ? "-" : "") + (size === 1 ? "\\dfrac{1}{2}" : `\\dfrac{\\sqrt{${size}}}{2}`), half = (sgn * Math.sqrt(size)) / 2;
-      const zeros = common === "sin" ? [180] : [90, 270], others = NICE.filter((x) => Math.abs(exact(inner, x).value - half) < 1e-9), all = zeros.concat(others).sort((x, y) => x - y);
+      const back = rng.bool(), turn = (x) => (back && x > 180 ? x - 360 : x); // the interval is one turn from 0, or one turn centred on 0
+      const zeros = common === "sin" ? [back ? 0 : 180] : [90, turn(270)], others = NICE.filter((x) => Math.abs(exact(inner, x).value - half) < 1e-9).map(turn), all = zeros.concat(others).sort((x, y) => x - y);
       const rhs = `${sgn < 0 ? "-" : ""}${kAbs}\\${common} x`, moved = `2\\sin x\\cos x ${sgn > 0 ? "-" : "+"} ${kAbs}\\${common} x = 0`, bracket = `2\\${inner} x ${sgn > 0 ? "-" : "+"} ${kAbs || "1"}`;
-      return { params: { common, k: sgn * Math.sqrt(size) }, stem: `Consider the equation $\\sin 2x = ${rhs}$, for $0 < x < 2\\pi$.`, parts: [
+      return { params: { common, k: sgn * Math.sqrt(size), back }, stem: `Consider the equation $\\sin 2x = ${rhs}$, for $${back ? "-\\pi < x < \\pi" : "0 < x < 2\\pi"}$.`, parts: [
         P("Find the number of solutions of the equation in the given interval.", 3, ans.int(all.length, { misconceptions: [{ value: others.length, text: `Dividing both sides by $\\${common} x$ loses the solutions of $\\${common} x = 0$. Factorise instead.` }] }), [
           `$\\sin 2x = 2\\sin x\\cos x$, so $${moved}$`,
           `$\\${common} x\\left(${bracket}\\right) = 0$, so $\\${common} x = 0$ or $\\${inner} x = ${halfTex}$`,

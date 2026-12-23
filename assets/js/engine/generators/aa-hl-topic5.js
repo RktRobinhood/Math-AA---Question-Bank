@@ -737,12 +737,12 @@
   reg({ ...AY, unknown: "parabola-region", format: "mcq", levels: [2], skills: ["AHL5.17.area-y-axis", "AHL5.17.rearrange-for-x"], title: "Area between a parabola and the y-axis",
     build({ rng }) {
       let c, k;
-      do { c = rng.int(1, 5); k = rng.int(2, 4); } while (3 * c === k * k);
+      do { c = rng.int(1, 8); k = rng.int(2, 5); } while (3 * c === k * k);
       const q = c + k * k;
       const texK = { "sqrt-": `\\sqrt{y - ${c}}`, "sqrt+": `\\sqrt{y + ${c}}`, y2: `\\left(y^{2} + ${c}\\right)`, x: `\\left(x^{2} + ${c}\\right)` };
       const opt = (v, why) => ({ text: m(INT(v[0], v[1], texK[v[2]], v[2] === "x" ? "x" : "y")), value: v, why });
       return { params: { c, k }, stem: `The diagram shows the curve $y = x^{2} + ${c}$ for $x \\ge 0$ and the line $y = ${q}$. The shaded region $R$ is bounded by the curve, the $y$-axis and the line.`,
-        graph: { x: [-1, k + 1], y: [0, q + 2], xStep: 1, yStep: q > 12 ? 4 : 2, functions: [{ fn: { type: "poly", coeffs: [c, 0, 1] }, domain: [0, k + 0.6] }, { fn: { type: "poly", coeffs: [q] } }], regions: [{ x: [0, k], fn: 0, to: 1 }], alt: "A curve rising from the y-axis to meet a horizontal line, with the region between the curve, the y-axis and the line shaded" },
+        graph: { x: [-1, k + 1], y: [0, q + 2], xStep: 1, yStep: q > 24 ? 5 : q > 12 ? 4 : 2, functions: [{ fn: { type: "poly", coeffs: [c, 0, 1] }, domain: [0, k + 0.6] }, { fn: { type: "poly", coeffs: [q] } }], regions: [{ x: [0, k], fn: 0, to: 1 }], alt: "A curve rising from the y-axis to meet a horizontal line, with the region between the curve, the y-axis and the line shaded" },
         parts: [
           P("Which integral gives the area of $R$?", 2, ans.choice(rng, opt([c, q, "sqrt-"]), [
             opt([0, k, "x"], "This is the area between the curve and the $x$-axis."),
@@ -1170,7 +1170,7 @@
     } });
   reg({ ...MAC, unknown: "from-derivatives", levels: [3], skills: ["AHL5.19.derive-from-derivatives"], title: "Build a Maclaurin series from successive derivatives",
     build({ rng }) {
-      const kind = rng.pick(["tan", "lnsin", "arctan"]), a = rng.int(1, 4), ax = coef(a, "x"), a2 = a * a, a3 = a2 * a, A = (v) => (v === 1 ? "" : `${v}`);
+      const kind = rng.pick(["tan", "lnsin", "arctan", "arcsin", "expsin"]), a = rng.int(1, 4), ax = coef(a, "x"), a2 = a * a, a3 = a2 * a, A = (v) => (v === 1 ? "" : `${v}`);
       const d = {
         tan: { f: `\\tan ${ax}`, v: [a, 0, 2 * a3], w: [`$f'(x) = ${A(a)}\\sec^{2} ${ax}$, so $f'(0) = ${a}$.`, `$f''(x) = ${2 * a2}\\sec^{2} ${ax}\\tan ${ax}$, so $f''(0) = 0$.`,
           `By the product rule, $f^{(3)}(x) = ${4 * a3}\\sec^{2} ${ax}\\tan^{2} ${ax} + ${2 * a3}\\sec^{4} ${ax}$, so $f^{(3)}(0) = ${2 * a3}$.`] },
@@ -1178,17 +1178,22 @@
           `By the quotient rule, $f''(x) = \\dfrac{-${A(a2)}\\sin ${ax}(1 + \\sin ${ax}) - ${A(a2)}\\cos^{2} ${ax}}{(1 + \\sin ${ax})^{2}} = -\\dfrac{${a2}}{1 + \\sin ${ax}}$, so $f''(0) = ${-a2}$.`,
           `$f^{(3)}(x) = \\dfrac{${A(a3)}\\cos ${ax}}{(1 + \\sin ${ax})^{2}}$, so $f^{(3)}(0) = ${a3}$.`] },
         arctan: { f: `\\arctan ${ax}`, v: [a, 0, -2 * a3], w: [`$f'(x) = \\dfrac{${a}}{1 + ${A(a2)}x^{2}}$, so $f'(0) = ${a}$.`, `$f''(x) = -\\dfrac{${2 * a3}x}{\\left(1 + ${A(a2)}x^{2}\\right)^{2}}$, so $f''(0) = 0$.`,
-          `By the quotient rule, $f^{(3)}(x) = \\dfrac{-${2 * a3}\\left(1 + ${A(a2)}x^{2}\\right) + ${8 * a3 * a2}x^{2}}{\\left(1 + ${A(a2)}x^{2}\\right)^{3}}$, so $f^{(3)}(0) = ${-2 * a3}$.`] } }[kind];
+          `By the quotient rule, $f^{(3)}(x) = \\dfrac{-${2 * a3}\\left(1 + ${A(a2)}x^{2}\\right) + ${8 * a3 * a2}x^{2}}{\\left(1 + ${A(a2)}x^{2}\\right)^{3}}$, so $f^{(3)}(0) = ${-2 * a3}$.`] },
+        arcsin: { f: `\\arcsin ${ax}`, v: [a, 0, a3], w: [`$f'(x) = \\dfrac{${a}}{\\sqrt{1 - ${A(a2)}x^{2}}}$, so $f'(0) = ${a}$.`, `$f''(x) = ${A(a3)}x\\left(1 - ${A(a2)}x^{2}\\right)^{-\\frac{3}{2}}$, so $f''(0) = 0$.`,
+          `By the product rule, $f^{(3)}(x) = ${A(a3)}\\left(1 - ${A(a2)}x^{2}\\right)^{-\\frac{3}{2}} + ${3 * a3 * a2}x^{2}\\left(1 - ${A(a2)}x^{2}\\right)^{-\\frac{5}{2}}$, so $f^{(3)}(0) = ${a3}$.`] },
+        expsin: { f: `${E_}^{\\sin ${ax}}`, v: [a, a2, 0], w: [`$f'(x) = ${A(a)}\\cos ${ax}\\,${E_}^{\\sin ${ax}}$, so $f'(0) = ${a}$.`, `By the product rule, $f''(x) = ${A(a2)}\\left(\\cos^{2} ${ax} - \\sin ${ax}\\right)${E_}^{\\sin ${ax}}$, so $f''(0) = ${a2}$.`,
+          `By the product rule again, $f^{(3)}(x) = ${A(a3)}\\left(-2\\cos ${ax}\\sin ${ax} - \\cos ${ax}\\right)${E_}^{\\sin ${ax}} + ${A(a3)}\\left(\\cos^{2} ${ax} - \\sin ${ax}\\right)\\cos ${ax}\\,${E_}^{\\sin ${ax}}$`, `Take out the common factor: $f^{(3)}(x) = ${A(a3)}\\cos ${ax}\\left(\\cos^{2} ${ax} - 3\\sin ${ax} - 1\\right)${E_}^{\\sin ${ax}}$, so $f^{(3)}(0) = ${a3 === 1 ? "" : `${a3} \\times `}1 \\times (1 - 0 - 1) \\times 1 = 0$.`] } }[kind];
       const c3 = fmt.Q(d.v[2], 6);
       return { params: { kind, a }, stem: `Let $f(x) = ${d.f}$. The Maclaurin series of $f$ is $f(0) + f'(0)x + \\dfrac{f''(0)}{2!}x^{2} + \\dfrac{f^{(3)}(0)}{3!}x^{3} + \\dots$`, parts: [
         P("Find $f'(0)$.", 1, ans.int(d.v[0]), [d.w[0]]),
         P("Find $f''(0)$.", 2, ans.int(d.v[1]), [d.w[1]]),
         P("Find $f^{(3)}(0)$.", 2, ans.int(d.v[2]), [d.w[2]]),
-        P("Hence find the coefficient of $x^{3}$ in the Maclaurin series of $f$.", 1, ans.frac(c3.n, c3.d), [`The coefficient of $x^{3}$ is $\\dfrac{f^{(3)}(0)}{3!} = ${fr2(d.v[2], 6)}$.`])] };
+        P("Hence find the coefficient of $x^{3}$ in the Maclaurin series of $f$.", 1, ans.frac(c3.n, c3.d), [`The coefficient of $x^{3}$ is $\\dfrac{f^{(3)}(0)}{3!} = ${d.v[2] ? fr2(d.v[2], 6) : "0"}$.`])] };
     } });
   reg({ ...MAC, unknown: "integral-approximation", levels: [3], skills: ["AHL5.19.series-approximation", "AHL5.19.substitute-series", "AHL5.19.differentiate-integrate-series"], title: "Approximate an integral with a Maclaurin series",
     build({ rng }) {
-      const kind = rng.pick(["exp", "exp", "exp", "sin"]), half = kind === "exp" && rng.int(0, 3) > 0, a = rng.pick(kind === "sin" ? [1, 2] : half ? [1, -1, 2, -2, 3, -3] : [1, -1]), up = half ? "\\frac{1}{2}" : "1";
+      const [kind, a, half] = rng.pick([["exp", 1, 1], ["exp", -1, 1], ["exp", 2, 1], ["exp", -2, 1], ["exp", 3, 1], ["exp", -3, 1], ["exp", 1, 0], ["exp", -1, 0], ["sin", 1, 0], ["sin", 2, 0],
+        ["cos", 1, 0], ["cos", 1, 1], ["cos", 2, 1], ["cos", 3, 1], ["cos", 4, 1], ["cos", 5, 1], ["ln", 1, 1], ["ln", -1, 1], ["ln", 2, 1], ["ln", -2, 1], ["arctan", 1, 0], ["arctan", 1, 1]]), up = half ? "\\frac{1}{2}" : "1";
       const ax2 = coef(a, "x^{2}");
       if (kind === "exp") {
         const pn = half ? 2 : 1, v = fmt.rat.add(fmt.rat.add(fmt.Q(1, pn), fmt.Q(a, 3 * pn ** 3)), fmt.Q(a * a, 10 * pn ** 5));
@@ -1200,6 +1205,18 @@
             `$= \\left[${expr([[1, "x"], [fmt.Q(a, 3), "x^{3}"], [fmt.Q(a * a, 10), "x^{5}"]])}\\right]_{0}^{${up}}$`,
             `$= ${expr([[fmt.Q(1, pn), ""], [fmt.Q(a, 3 * pn ** 3), ""], [fmt.Q(a * a, 10 * pn ** 5), ""]])}$`,
             `$= ${frac(v.n, v.d)}$`])] };
+      }
+      if (kind === "cos" || kind === "ln" || kind === "arctan") {
+        // two non-zero terms c1 x^p1 + c2 x^p2
+        const [f, [c1, p1], [c2, p2]] = { cos: [`\\cos\\left(${ax2}\\right)`, [1, 0], [fmt.Q(-a * a, 2), 4]], ln: [`\\ln\\left(1 ${fmt.signed(a)}x^{2}\\right)`.replace(/([+-]) 1x/, "$1 x"), [a, 2], [fmt.Q(-a * a, 2), 4]], arctan: ["\\arctan\\left(x^{2}\\right)", [1, 2], [fmt.Q(-1, 3), 6]] }[kind];
+        const pw = (n) => (n === 0 ? "" : n === 1 ? "x" : `x^{${n}}`), two = expr([[c1, pw(p1)], [c2, pw(p2)]]), h = half ? 2 : 1, i1 = fmt.rat.div(c1, p1 + 1), i2 = fmt.rat.div(c2, p2 + 1), t1 = fmt.rat.div(i1, h ** (p1 + 1)), t2 = fmt.rat.div(i2, h ** (p2 + 1)), w = fmt.rat.add(t1, t2);
+        return { params: { kind, a, up: 1 / h }, stem: `Let $f(x) = ${f}$.`, parts: [
+          P(`Find the coefficient of $x^{${p2}}$ in the Maclaurin series of $f$.`, 2, ans.frac(c2.n, c2.d), [
+            `From the formula booklet, $${kind === "arctan" ? "\\arctan x = x - \\dfrac{x^{3}}{3} + \\dfrac{x^{5}}{5} - \\dots" : STD[kind]}$`, `Replacing $x$ by $${ax2}$: $f(x) = ${two} + \\dots$`]),
+          P(`Use the first two non-zero terms of this series to find an approximate value of $${INT(0, up, "f(x)")}$. Give your answer as a fraction.`, 4, ans.frac(w.n, w.d), [
+            `$${INT(0, up, "f(x)")} \\approx ${INT(0, up, `\\left(${two}\\right)`)}$`,
+            `$= \\left[${expr([[i1, pw(p1 + 1)], [i2, pw(p2 + 1)]])}\\right]_{0}^{${up}}$`,
+            `$= ${expr([[t1, ""], [t2, ""]])} = ${frac(w.n, w.d)}$`])] };
       }
       const v = fmt.rat.sub(fmt.Q(a, 3), fmt.Q(a * a * a, 42));
       return { params: { kind, a, up: 1 }, stem: `Let $f(x) = \\sin\\left(${ax2}\\right)$.`.replace("\\left(x^{2}\\right)", "\\left(x^{2}\\right)"), parts: [

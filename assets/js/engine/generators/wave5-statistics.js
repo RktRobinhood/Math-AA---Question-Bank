@@ -26,7 +26,7 @@ reg("rank-agreement-pattern","Recognise complete rank agreement and reversal",I,
 });
 
 reg("coefficient-target-selection","Match the association measure to the analytical goal",I,"4.10",1,"words",["AI-SL4.10.compare-with-r","AI-SL4.10.interpret-rs"],({rng:r})=>{
- const caseId=r.int(0,8),k=caseId%3;
+ const caseId=r.int(0,17),k=caseId%3;
  const cases=[
   ["A charge rises rapidly at first, then more slowly but never decreases.","One number should reflect how consistently the two variables move in the same order, not how straight the trend is."],
   ["A calibration graph is approximately a straight line.","The technician wants a coefficient for the strength and direction of a linear relationship on the original scales."],
@@ -36,7 +36,16 @@ reg("coefficient-target-selection","Match the association measure to the analyti
   ["Crop yield falls at first as salinity rises, then increases again over the displayed range.","A report asks whether one linear or monotonic association coefficient by itself adequately describes both halves of the curve."],
   ["A scale's displayed score consistently increases in a curved, monotonic trend as its input increases.","The purpose is to compare the ordering of inputs and outputs, not test linearity."],
   ["Fuel use and distance show an approximately straight-line trend over the observed range.","A researcher specifically wants the strength and direction of linear association between the measurements."],
-  ["A filter's response falls to a middle minimum, then rises again.","A single proposed coefficient is supposed to describe both opposing trends on the full interval."]
+  ["A filter's response falls to a middle minimum, then rises again.","A single proposed coefficient is supposed to describe both opposing trends on the full interval."],
+  ["The price of a used camera falls quickly in the first years and then more slowly, but it never rises.","The report should describe how strongly older cameras tend to be cheaper, without assuming a straight line."],
+  ["The extension of a spring is close to a straight-line function of the load.","The engineer wants to measure how close the points are to a straight line."],
+  ["The number of visitors to a beach rises until midday and falls in the afternoon.","A single number should describe the link between the time and the number of visitors for the whole day."],
+  ["Two judges put the same ten cakes in order from best to worst.","The aim is to measure how well the two orders agree."],
+  ["The height and the arm length of a group of adults follow an approximately straight-line trend.","A researcher wants the strength of the linear association between the two measurements."],
+  ["Fuel use per kilometre is high at low speeds, lowest at a medium speed and high again at high speeds.","A single coefficient is supposed to show the strong link between speed and fuel use."],
+  ["The number of bacteria grows faster and faster with time and never falls.","The purpose is to measure how consistently the number increases with time, not to fit a line."],
+  ["The cost of a taxi journey and its distance lie close to a straight line.","The analyst wants to use the actual values, not their ranks, to measure the linear association."],
+  ["The mark in a task is low for very little stress, highest for medium stress and low for very high stress.","A report wants one linear or monotonic coefficient for the whole range of stress."]
  ][caseId],key=["spearman","pearson","neither"][k];
  return Q({caseId},cases.join(" "),[
   P("Which measure is suited to the stated goal?",2,C(r,key,[["spearman","Spearman's rank coefficient."],["pearson","Pearson's correlation coefficient."],["neither","Neither coefficient alone describes the stated pattern."]]),

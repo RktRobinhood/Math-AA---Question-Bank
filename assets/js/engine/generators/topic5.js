@@ -129,7 +129,7 @@
   reg({ type: "t5-optimisation-modelling", syllabus: ["5.8"], representation: "words", format: "value", unknown: "quadratic-optimum", levels: [3],
     skills: ["SL5.8.optimisation-modelling"], title: "Largest rectangle with a fixed perimeter", source: "optimization-rectangle-section-b",
     build({ rng }) {
-      const per = rng.pick([40, 48, 60, 72, 36, 52, 84, 100]), half = per / 2, x = rat.Q(half, 2), area = rat.mul(x, x);
+      const per = 4 * rng.int(5, 30), half = per / 2, x = rat.Q(half, 2), area = rat.mul(x, x);
       return { params: { per }, stem: `A rectangle has perimeter $${unit(per, "cm")}$. One side has length $${unit("x", "cm")}$ and the area of the rectangle is $A\\text{ cm}^{2}$.`, parts: [
         P(`Show that $A = ${half}x - x^{2}$.`, 2, ans.self(`The other side is $${half} - x$, so $A = x(${half} - x) = ${half}x - x^{2}$.`), [
           `Let the other side be $y$. Then $2x + 2y = ${per}$, so $y = ${half} - x$.`, `$A = xy = x(${half} - x) = ${half}x - x^{2}$`]),
@@ -154,13 +154,13 @@
   const DI = { type: "t5-definite-integral-area", syllabus: ["5.11"], representation: "equation", format: "value" };
   reg({ ...DI, unknown: "area-below-axis", levels: [3], skills: ["SL5.11.area-with-negative-regions", "SL5.11.evaluate-definite"], title: "Area between a parabola and the x-axis", source: "integrate-area/A",
     build({ rng }) {
-      const p = rng.int(2, 7), area = rat.Q(p * p * p, 6);
-      return { params: { p }, stem: `The curve $C$ has equation $y = x(x - ${p})$.`, parts: [
-        P("The curve crosses the $x$-axis at the origin and at one other point. Write down the $x$-coordinate of this other point.", 1, ans.int(p), [`$x(x - ${p}) = 0$ gives $x = 0$ or $x = ${p}$.`]),
+      const p = rng.int(2, 9), c = rng.int(1, 3), area = rat.Q(c * p * p * p, 6), cp = c === 1 ? "" : `${c}`, body = poly([c, -c * p, 0]);
+      return { params: { p, c }, stem: `The curve $C$ has equation $y = ${cp}x(x - ${p})$.`, parts: [
+        P("The curve crosses the $x$-axis at the origin and at one other point. Write down the $x$-coordinate of this other point.", 1, ans.int(p), [`$${cp}x(x - ${p}) = 0$ gives $x = 0$ or $x = ${p}$.`]),
         P("Find the exact area of the region enclosed by $C$ and the $x$-axis.", 4, ans.frac(area.n, area.d), [
-          `Between $x = 0$ and $x = ${p}$ the curve is below the axis, so the area is $-\\displaystyle\\int_{0}^{${p}} \\left(x^{2} - ${p}x\\right)${dx}$.`,
-          `$\\displaystyle\\int_{0}^{${p}} \\left(x^{2} - ${p}x\\right)${dx} = \\left[\\dfrac{x^{3}}{3} - ${coef(rat.Q(p, 2), "x^{2}")}\\right]_{0}^{${p}}$`,
-          `$= ${frac(p * p * p, 3)} - ${frac(p * p * p, 2)} = ${frac(-p * p * p, 6)}$`, `Area $= ${rat.tex(area)}$`])] };
+          `Between $x = 0$ and $x = ${p}$ the curve is below the axis, so the area is $-\\displaystyle\\int_{0}^{${p}} \\left(${body}\\right)${dx}$.`,
+          `$\\displaystyle\\int_{0}^{${p}} \\left(${body}\\right)${dx} = \\left[${coef(rat.Q(c, 3), "x^{3}")} - ${coef(rat.Q(c * p, 2), "x^{2}")}\\right]_{0}^{${p}}$`,
+          `$= ${rat.tex(rat.Q(c * p * p * p, 3))} - ${rat.tex(rat.Q(c * p * p * p, 2))} = ${rat.tex(rat.neg(area))}$`, `Area $= ${rat.tex(area)}$`])] };
     } });
   reg({ ...DI, unknown: "evaluate-polynomial", levels: [2], skills: ["SL5.11.evaluate-definite", "SL5.5.antidiff-power"], title: "Evaluate a definite integral of a power", source: "integrate-area/B",
     build({ rng }) {
@@ -171,11 +171,11 @@
     } });
   reg({ ...DI, syllabus: ["5.11", "5.10"], unknown: "unknown-stretch", levels: [3], skills: ["SL5.11.unknown-limit-or-parameter", "SL5.11.evaluate-definite"], title: "Find a constant from the value of a definite integral", source: "integrate-area/definite integral with parameter",
     build({ rng }) {
-      const k = rng.int(2, 9), target = rat.Q(4 * k, 3), second = rat.Q(14 * k, 3);
-      return { params: { target: rat.num(target) }, stem: `It is given that $\\displaystyle\\int_{0}^{1} \\left(kx^{2} + k\\right)${dx} = ${rat.tex(target)}$, where $k$ is a constant.`, parts: [
-        P("Find the value of $k$.", 3, ans.int(k), [`$\\displaystyle\\int_{0}^{1} \\left(kx^{2} + k\\right)${dx} = \\left[\\dfrac{kx^{3}}{3} + kx\\right]_{0}^{1} = \\dfrac{4k}{3}$`, `$\\dfrac{4k}{3} = ${rat.tex(target)}$, so $k = ${k}$.`]),
-        P(`Hence find the exact value of $\\displaystyle\\int_{0}^{2} \\left(kx^{2} + k\\right)${dx}$.`, 3, ans.frac(second.n, second.d), [
-          `$\\left[${coef(rat.Q(k, 3), "x^{3}")} + ${k}x\\right]_{0}^{2} = ${frac(8 * k, 3)} + ${2 * k}$`, `$= ${rat.tex(second)}$`])] };
+      const k = rng.int(2, 9), n = rng.int(1, 4), target = rat.Q((3 * n + 1) * k, 3), second = rat.Q((6 * n + 8) * k, 3), f = `kx^{2} + ${coef(n, "k")}`, one = `${3 * n + 1}k`;
+      return { params: { target: rat.num(target), n }, stem: `It is given that $\\displaystyle\\int_{0}^{1} \\left(${f}\\right)${dx} = ${rat.tex(target)}$, where $k$ is a constant.`, parts: [
+        P("Find the value of $k$.", 3, ans.int(k), [`$\\displaystyle\\int_{0}^{1} \\left(${f}\\right)${dx} = \\left[\\dfrac{kx^{3}}{3} + ${coef(n, "kx")}\\right]_{0}^{1} = \\dfrac{${one}}{3}$`, `$\\dfrac{${one}}{3} = ${rat.tex(target)}$, so $k = ${k}$.`]),
+        P(`Hence find the exact value of $\\displaystyle\\int_{0}^{2} \\left(${f}\\right)${dx}$.`, 3, ans.frac(second.n, second.d), [
+          `$\\left[${coef(rat.Q(k, 3), "x^{3}")} + ${n * k}x\\right]_{0}^{2} = ${frac(8 * k, 3)} + ${2 * n * k}$`, `$= ${rat.tex(second)}$`])] };
     } });
   reg({ ...DI, syllabus: ["5.5", "5.11"], unknown: "area-above-axis", levels: [2], skills: ["SL5.11.evaluate-definite", "SL5.5.antidiff-power"], title: "Area under a parabola", source: "area-under-curve-basic",
     build({ rng }) {
@@ -188,12 +188,12 @@
   const AB = { type: "t5-area-between-curves", syllabus: ["5.11"], representation: "equation", format: "value" };
   reg({ ...AB, unknown: "area-line-curve", levels: [3], skills: ["SL5.11.area-between-curves"], title: "Area between a line through the origin and a parabola", source: "integrate-area/area between curves",
     build({ rng }) {
-      const mm = rng.int(2, 9), area = rat.Q(mm * mm * mm, 6);
-      return { params: { mm }, stem: `The line $y = ${mm}x$ and the curve $y = x^{2}$ enclose a finite region $R$.`, parts: [
-        P("The line and the curve meet at the origin and at one other point. Find the $x$-coordinate of this other point.", 2, ans.int(mm), [`$x^{2} = ${mm}x$ gives $x(x - ${mm}) = 0$, so $x = 0$ or $x = ${mm}$.`]),
+      const c = rng.int(1, 3), p = rng.int(2, c === 1 ? 9 : 8), mm = c * p, area = rat.Q(c * p * p * p, 6), cv = coef(c, "x^{2}");
+      return { params: { mm, c }, stem: `The line $y = ${mm}x$ and the curve $y = ${cv}$ enclose a finite region $R$.`, parts: [
+        P("The line and the curve meet at the origin and at one other point. Find the $x$-coordinate of this other point.", 2, ans.int(p), [`$${cv} = ${mm}x$ gives $${coef(c, "x")}(x - ${p}) = 0$, so $x = 0$ or $x = ${p}$.`]),
         P("Find the exact area of $R$.", 4, ans.frac(area.n, area.d), [
-          `For $0 \\le x \\le ${mm}$ the line is above the curve, so the area is $\\displaystyle\\int_{0}^{${mm}} \\left(${mm}x - x^{2}\\right)${dx}$.`,
-          `$= \\left[${coef(rat.Q(mm, 2), "x^{2}")} - \\dfrac{x^{3}}{3}\\right]_{0}^{${mm}}$`, `$= ${frac(mm * mm * mm, 2)} - ${frac(mm * mm * mm, 3)}$`, `$= ${rat.tex(area)}$`])] };
+          `For $0 \\le x \\le ${p}$ the line is above the curve, so the area is $\\displaystyle\\int_{0}^{${p}} \\left(${mm}x - ${cv}\\right)${dx}$.`,
+          `$= \\left[${coef(rat.Q(mm, 2), "x^{2}")} - ${coef(rat.Q(c, 3), "x^{3}")}\\right]_{0}^{${p}}$`, `$= ${rat.tex(rat.Q(c * p * p * p, 2))} - ${rat.tex(rat.Q(c * p * p * p, 3))}$`, `$= ${rat.tex(area)}$`])] };
     } });
   reg({ ...AB, unknown: "meeting-limits", levels: [3], skills: ["SL5.11.area-between-curves", "SL5.11.composite-region-area"], title: "Area between a line and a parabola that meet at two points", source: "area-between-curves-section-b",
     build({ rng }) {
@@ -769,15 +769,18 @@
     } });
   reg({ ...OM, unknown: "optimum-value", levels: [3], title: "Least surface area of a box with a fixed volume",
     build({ rng }) {
-      const open = rng.bool(), k = open ? rng.int(1, 5) : rng.int(2, 5), V = open ? 4 * k ** 3 : k ** 3, x = open ? 2 * k : k, c2 = open ? 1 : 2, least = c2 * x * x + (4 * V) / x;
-      const sq = coef(c2, "x^{2}"), Sx = `${sq} + \\dfrac{${4 * V}}{x}`;
-      return { params: { open, V }, stem: `${open ? "An open box (with no lid)" : "A closed box"} has a square base of side $x\\text{ cm}$ and height $h\\text{ cm}$. The volume of the box is $${unit(V, "cm")}^{3}$. The total area of ${open ? "its base and four sides" : "its six faces"} is $S\\text{ cm}^{2}$.`, parts: [
-        P(`Show that $S = ${Sx}$.`, 2, ans.self(`$x^{2}h = ${V}$, so $h = \\dfrac{${V}}{x^{2}}$ and $S = ${sq} + 4xh = ${Sx}$.`), [
-          `The volume is $x^{2}h = ${V}$, so $h = \\dfrac{${V}}{x^{2}}$.`, `$S = ${sq} + 4xh = ${sq} + 4x \\times \\dfrac{${V}}{x^{2}} = ${Sx}$`]),
-        P("Find the value of $x$ for which $S$ is least.", 3, ans.int(x), [`$\\dfrac{\\mathrm{d}S}{\\mathrm{d}x} = ${coef(2 * c2, "x")} - \\dfrac{${4 * V}}{x^{2}}$`,
-          `$\\dfrac{\\mathrm{d}S}{\\mathrm{d}x} = 0$ gives $${coef(2 * c2, "x^{3}")} = ${4 * V}$, so $x^{3} = ${(4 * V) / (2 * c2)}$ and $x = ${x}$.`,
-          `$\\dfrac{\\mathrm{d}^{2}S}{\\mathrm{d}x^{2}} = ${2 * c2} + \\dfrac{${8 * V}}{x^{3}} > 0$ for $x > 0$, so this is a minimum.`]),
-        P("Find the least value of $S$.", 2, ans.int(least), [`$S = ${coef(c2, `${br(x)}^{2}`)} + \\dfrac{${4 * V}}{${x}} = ${least}$`])] };
+      // the base is x by nx; [open, n, x at the minimum, volume]
+      const [open, n, x, V] = rng.pick([...[1, 2, 3, 4, 5, 6].map((k) => [true, 1, 2 * k, 4 * k ** 3]), ...[2, 3, 4, 5, 6, 7, 8].map((k) => [false, 1, k, k ** 3]),
+        [true, 2, 3, 36], [true, 2, 6, 288], [false, 2, 3, 72], [false, 2, 6, 576], [true, 3, 2, 18], [true, 3, 4, 144], [true, 3, 6, 486], [false, 3, 2, 36], [false, 3, 4, 288], [false, 3, 6, 972], [true, 4, 5, 400], [false, 4, 5, 800]]);
+      const c2 = (open ? 1 : 2) * n, w = (2 * (1 + n) * V) / n, least = c2 * x * x + w / x, base = coef(n, "x^{2}"), side = coef(2 * (1 + n), "xh"), h = `\\dfrac{${num(rat.Q(V, n).n)}}{${rat.Q(V, n).d === 1 ? "" : rat.Q(V, n).d}x^{2}}`;
+      const sq = coef(c2, "x^{2}"), Sx = `${sq} + \\dfrac{${num(w)}}{x}`;
+      return { params: { open, V, n }, stem: `${open ? "An open box (with no lid)" : "A closed box"} has a ${n === 1 ? "square base of side $x\\text{ cm}$" : `rectangular base with sides $x\\text{ cm}$ and $${n}x\\text{ cm}$,`} and height $h\\text{ cm}$. The volume of the box is $${unit(V, "cm")}^{3}$. The total area of ${open ? "its base and four sides" : "its six faces"} is $S\\text{ cm}^{2}$.`, parts: [
+        P(`Show that $S = ${Sx}$.`, 2, ans.self(`$${base}h = ${V}$, so $h = ${h}$ and $S = ${sq} + ${side} = ${Sx}$.`), [
+          `The volume is $${base}h = ${V}$, so $h = ${h}$.`, `$S = ${sq} + ${side} = ${sq} + ${2 * (1 + n)}x \\times ${h} = ${Sx}$`]),
+        P("Find the value of $x$ for which $S$ is least.", 3, ans.int(x), [`$\\dfrac{\\mathrm{d}S}{\\mathrm{d}x} = ${coef(2 * c2, "x")} - \\dfrac{${num(w)}}{x^{2}}$`,
+          `$\\dfrac{\\mathrm{d}S}{\\mathrm{d}x} = 0$ gives $${coef(2 * c2, "x^{3}")} = ${num(w)}$, so $x^{3} = ${num(w / (2 * c2))}$ and $x = ${x}$.`,
+          `$\\dfrac{\\mathrm{d}^{2}S}{\\mathrm{d}x^{2}} = ${2 * c2} + \\dfrac{${num(2 * w)}}{x^{3}} > 0$ for $x > 0$, so this is a minimum.`]),
+        P("Find the least value of $S$.", 2, ans.int(least), [`$S = ${coef(c2, `${br(x)}^{2}`)} + \\dfrac{${num(w)}}{${x}} = ${least}$`])] };
     } });
   reg({ type: "t5-ext-closed-interval-extremes", syllabus: ["5.8"], unknown: "greatest-least", representation: "equation", format: "value", levels: [3], skills: ["SL5.8.closed-interval-extremes", "SL5.8.find-stationary-points"], title: "Greatest and least values on a closed interval",
     build({ rng }) {
@@ -803,7 +806,7 @@
   const KD = { type: "t5-kinematics-distance", syllabus: ["5.9", "5.11"] };
   reg({ ...KD, unknown: "total-distance-split", representation: "equation", format: "value", levels: [3], skills: ["SL5.9.total-distance", "SL5.9.displacement-from-velocity", "SL5.9.rest-and-direction"], title: "Displacement and total distance when a particle turns round",
     build({ rng }) {
-      const c = rng.int(1, 2), k = rng.int(1, 3), T = 2 * k + rng.int(1, 2), r = 2 * k;
+      const k = rng.int(1, 3), c = rng.int(1, k === 3 ? 2 : 3), T = 2 * k + rng.int(1, 3), r = 2 * k;
       const S = (t) => c * (t ** 3 - 3 * k * t * t), back = -S(r), fwd = S(T) - S(r), anti = poly([c, -3 * c * k, 0, 0], "t"), vI = (lo, hi) => `\\displaystyle\\int_{${lo}}^{${hi}} v(t)\\,\\mathrm{d}t`;
       return { params: { c, k, T }, stem: `${MOVES} Its velocity, $v\\text{ m s}^{-1}$, at time $t$ seconds is $v(t) = ${poly([3 * c, -6 * c * k, 0], "t")}$, for $0 \\le t \\le ${T}$.`, parts: [
         P("Find the value of $t$, with $t > 0$, at which the particle is instantaneously at rest.", 2, ans.int(r), [`$v(t) = 0$ gives $${3 * c}t${factor(r, "t")} = 0$`, `$t = 0$ or $t = ${r}$, so the particle is at rest when $t = ${r}$.`]),
@@ -937,7 +940,7 @@
   reg({ type: "t5-ext-area-under-curve", syllabus: ["5.5", "5.11"], unknown: "area-gdc-limits", representation: "graph", format: "value", levels: [4], calculator: true,
     skills: ["SL5.5.area-positive", "SL5.5.definite-integral-gdc", "SL5.5.area-expression"], title: "Area between a curve and the x-axis with the GDC",
     build({ rng }) {
-      const a = rng.int(2, 5), b = rng.int(1, 3), f = (x) => a + b * x - Math.exp(x), F = (x) => a * x + (b * x * x) / 2 - Math.exp(x);
+      const a = rng.int(2, 7), b = rng.int(1, 4), f = (x) => a + b * x - Math.exp(x), F = (x) => a * x + (b * x * x) / 2 - Math.exp(x);
       const r1 = bisect(f, -a / b - 1, 0), r2 = bisect(f, 0, 6), area = F(r2) - F(r1), top = f(Math.log(b)), fx = expr([[a, ""], [b, "x"], [-1, "\\mathrm{e}^{x}"]]);
       return { params: { a, b },
         graph: { x: [Math.floor(r1) - 1, Math.ceil(r2) + 1], y: [-2, Math.ceil(top) + 1], xStep: 1, yStep: 1, functions: [{ fn: { type: "sum", of: [{ type: "poly", coeffs: [a, b] }, { type: "exp", a: -1 }] }, label: "f" }],
@@ -1044,15 +1047,15 @@
     } });
   reg({ ...DI, unknown: "area-across-root", representation: "graph", levels: [3], skills: ["SL5.11.area-with-negative-regions", "SL5.11.evaluate-definite"], title: "Area of a region that is partly below the x-axis",
     build({ rng }) {
-      const k = rng.int(1, 3), mU = k + rng.int(1, 2), I = rat.sub(rat.Q(mU ** 3, 3), k * k * mU), below = rat.Q(2 * k ** 3, 3), above = rat.add(I, below), area = rat.add(above, below);
-      const body = `\\left(x^{2} - ${k * k}\\right)${dx}`, J = (lo, hi) => `\\displaystyle\\int_{${lo}}^{${hi}} ${body}`;
-      return { params: { k, mU },
-        graph: { x: [-1, mU + 1], y: [-k * k - 1, mU * mU - k * k + 1], xStep: 1, functions: [{ fn: { type: "poly", coeffs: [-k * k, 0, 1] } }], asymptotes: [{ x: mU }], points: [{ x: k, y: 0 }], regions: [{ x: [0, mU], fn: 0 }], alt: "A parabola that crosses the x-axis, with a vertical dashed line to its right and the regions between the curve and the x-axis shaded" },
-        stem: `The diagram shows part of the curve $y = x^{2} - ${k * k}$ and the line $x = ${mU}$. The region $R$, shaded in the diagram, is bounded by the curve, the $x$-axis, the $y$-axis and the line $x = ${mU}$. Part of $R$ is below the $x$-axis and part is above it.`, parts: [
-          P(`Find $${J(0, mU)}$.`, 2, ans.frac(I.n, I.d), [`$\\left[\\dfrac{x^{3}}{3} - ${coef(k * k, "x")}\\right]_{0}^{${mU}} = ${frac(mU ** 3, 3)} - ${k * k * mU}$`, `$= ${rat.tex(I)}$`]),
-          P("Find the $x$-coordinate of the point where the curve crosses the positive $x$-axis.", 1, ans.int(k), [`$x^{2} - ${k * k} = 0$ and $x > 0$, so $x = ${k}$.`]),
+      const c = rng.int(1, 3), k = rng.int(1, 4), mU = k + rng.int(1, c === 1 && k < 4 ? 3 : 2), I = rat.sub(rat.Q(c * mU ** 3, 3), c * k * k * mU), below = rat.Q(2 * c * k ** 3, 3), above = rat.add(I, below), area = rat.add(above, below), fx = poly([c, 0, -c * k * k]);
+      const body = `\\left(${fx}\\right)${dx}`, J = (lo, hi) => `\\displaystyle\\int_{${lo}}^{${hi}} ${body}`;
+      return { params: { k, mU, c },
+        graph: { x: [-1, mU + 1], y: [-c * k * k - 1, c * (mU * mU - k * k) + 1], xStep: 1, functions: [{ fn: { type: "poly", coeffs: [-c * k * k, 0, c] } }], asymptotes: [{ x: mU }], points: [{ x: k, y: 0 }], regions: [{ x: [0, mU], fn: 0 }], alt: "A parabola that crosses the x-axis, with a vertical dashed line to its right and the regions between the curve and the x-axis shaded" },
+        stem: `The diagram shows part of the curve $y = ${fx}$ and the line $x = ${mU}$. The region $R$, shaded in the diagram, is bounded by the curve, the $x$-axis, the $y$-axis and the line $x = ${mU}$. Part of $R$ is below the $x$-axis and part is above it.`, parts: [
+          P(`Find $${J(0, mU)}$.`, 2, ans.frac(I.n, I.d), [`$\\left[${coef(rat.Q(c, 3), "x^{3}")} - ${coef(c * k * k, "x")}\\right]_{0}^{${mU}} = ${frac(c * mU ** 3, 3)} - ${c * k * k * mU}$`, `$= ${rat.tex(I)}$`]),
+          P("Find the $x$-coordinate of the point where the curve crosses the positive $x$-axis.", 1, ans.int(k), [`$${fx} = 0$ and $x > 0$, so $x = ${k}$.`]),
           P("Find the total area of $R$.", 3, ans.frac(area.n, area.d), [
-            `For $0 \\le x \\le ${k}$ the curve is below the axis: $${J(0, k)} = ${frac(k ** 3, 3)} - ${k ** 3} = ${rat.tex(rat.neg(below))}$, so this part has area $${rat.tex(below)}$.`,
+            `For $0 \\le x \\le ${k}$ the curve is below the axis: $${J(0, k)} = ${frac(c * k ** 3, 3)} - ${c * k ** 3} = ${rat.tex(rat.neg(below))}$, so this part has area $${rat.tex(below)}$.`,
             `For $${k} \\le x \\le ${mU}$ the curve is above the axis: $${J(k, mU)} = ${rat.tex(I)} - ${paren(rat.neg(below))} = ${rat.tex(above)}$`, `Total area: $${rat.tex(below)} + ${rat.tex(above)} = ${rat.tex(area)}$`])] };
     } });
   reg({ ...DI, unknown: "area-gdc", representation: "graph", levels: [4], calculator: true, skills: ["SL5.11.evaluate-definite", "SL5.5.definite-integral-gdc", "SL5.11.unknown-limit-or-parameter"], title: "Area under a curve with the GDC, and a line that halves it",
@@ -1102,7 +1105,7 @@
     } });
   reg({ ...AB, unknown: "gdc-area", representation: "graph", levels: [4], calculator: true, skills: ["SL5.11.area-between-curves", "SL5.5.definite-integral-gdc"], title: "Area between two curves with the GDC",
     build({ rng }) {
-      const a = rng.int(2, 4), b = rng.pick([0.5, 1, 1.5, 2]), d = (x) => a * Math.sin(x) - b * x * x, pX = bisect(d, 0.3, Math.PI), area = a * (1 - Math.cos(pX)) - (b * pX ** 3) / 3;
+      const a = rng.int(2, 6), b = rng.pick([0.5, 1, 1.5, 2, 2.5, 3].filter((t) => t <= a)), d = (x) => a * Math.sin(x) - b * x * x, pX = bisect(d, 0.3, Math.PI), area = a * (1 - Math.cos(pX)) - (b * pX ** 3) / 3;
       const xm = bisect((x) => a * Math.cos(x) - 2 * b * x, 0, pX), gap = d(xm), gx = coef(b, "x^{2}");
       return { params: { a, b },
         graph: { x: [0, 4], y: [-1, a + 1], xStep: 1, yStep: 1, functions: [{ fn: { type: "trig", name: "sin", a }, label: "f" }, { fn: { type: "poly", coeffs: [0, 0, b] }, label: "g" }], points: [{ x: pX, y: a * Math.sin(pX), label: "A" }], regions: [{ x: [0, pX], fn: 0, to: 1 }], alt: "A sine curve and a parabola that cross at the origin and at the point A, with the region between them shaded" },
@@ -1117,7 +1120,7 @@
   // ======================= second generators for two exam types =======================
   reg({ type: "t5-derivative-graph", syllabus: ["5.7", "5.8", "5.2"], unknown: "pick-f-from-derivative", representation: "graph", format: "graph-pick", levels: [3], skills: ["SL5.7.f-from-derivative-graph", "SL5.7.sketch-match-graphs", "SL5.7.concavity"], title: "Pick the graph of f from the graph of its derivative",
     build({ rng }) {
-      const d = rng.pick([1, 2]), mid = rng.int(-1, 1), s = rng.sign(), A = s * (d === 1 ? 3 : 0.75), a = mid - d, b = mid + d;
+      const d = rng.pick([1, 2]), mid = d === 1 ? rng.int(-3, 3) : rng.int(-2, 2), s = rng.sign(), A = s * (d === 1 ? 3 : 0.75), a = mid - d, b = mid + d;
       const W = (fn, alt) => win([-5, 5], [-6, 6], { functions: [{ fn }], alt });
       const cubic = (A2, m2, d2, k2) => ({ type: "transform", of: { type: "poly", coeffs: [0, -d2 * d2, 0, 1 / 3] }, a: A2, h: m2, k: k2 || 0 });
       const right = { graph: W(cubic(A, mid, d), "A cubic curve with two turning points"), value: "f" };
@@ -1143,7 +1146,7 @@
   reg({ type: "t5-normal-meets-curve", syllabus: ["5.4"], unknown: "normal-y-intercept", representation: "equation", format: "value", levels: [4], calculator: true,
     skills: ["SL5.4.tangent-meets-axes-or-curve", "SL5.4.normal-equation"], title: "Where a normal to a logarithmic curve meets the axes",
     build({ rng, course }) {
-      const a = rng.pick([2, 3, 4, 5, 6]), x0 = rng.pick([2, 3, 4, 5].filter((x) => a % x !== 0)), y0 = a * Math.log(x0) + x0, mm = a / x0 + 1, nm = -1 / mm, yi = y0 + x0 / mm, xi = x0 + mm * y0;
+      const a = rng.int(2, 9), x0 = rng.pick([2, 3, 4, 5, 6].filter((x) => a % x !== 0)), y0 = a * Math.log(x0) + x0, mm = a / x0 + 1, nm = -1 / mm, yi = y0 + x0 / mm, xi = x0 + mm * y0;
       return { params: { a, x0 }, stem: `The curve $C$ has equation $y = ${a}\\ln x + x$, for $x > 0$. The point $\\mathrm{A}$ on $C$ has $x$-coordinate $${x0}$. The normal to $C$ at $\\mathrm{A}$ meets the $y$-axis at $\\mathrm{Q}$ and the $x$-axis at $\\mathrm{R}$.`, parts: [
         P("Find the gradient of $C$ at $\\mathrm{A}$.", 2, ans.sf(mm), course === "ai-sl" ? [`On the GDC, evaluate the numerical derivative of the given curve at $x = ${x0}$. This gives the tangent gradient $m \\approx ${sf(mm)}$.`, "Keep the unrounded value to use for the perpendicular gradient."] : [`$${D} = \\dfrac{${a}}{x} + 1$`, `At $x = ${x0}$: $${D} = \\dfrac{${a}}{${x0}} + 1 \\approx ${sf(mm)}$`]),
         P("Find the gradient of the normal to $C$ at $\\mathrm{A}$.", 1, ans.sf(nm), [`The normal is perpendicular to the tangent, so its gradient is the negative reciprocal of the gradient of $C$: approximately $${sf(nm)}$.`]),

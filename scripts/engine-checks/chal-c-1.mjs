@@ -29,8 +29,8 @@ export default {
     T.require(T.close(P(p), apart), "the product agrees with the list"); return { a: block * fac(p) * fac(b), b: apart, c: sets(N, k).filter((m) => pop(m & (2 ** b - 1)) >= 2).length, d: whole(p, 200, (n) => P(n) > w / 100)[0] };
   },
   "t1-chal-sum-with-a-gap/telescoping-general-gap/equation": (q, T) => {
-    const { m, c, g, u } = q.params, S = (n, m) => { let s = 0; for (let k = 1; k <= n; k++) s += c / (k * (k + m)); return s; }, lim = (m) => { const f = (n) => S(n, m) + c / n - (c * (m + 1)) / (2 * n * n); return f(200000); }, L = lim(m);
-    let n = 1, s = c / (1 + m); while (L - s >= c / u) { n++; s += c / (n * (n + m)); }
+    const { m, c, g, w } = q.params, S = (n, m) => { let s = 0; for (let k = 1; k <= n; k++) s += c / (k * (k + m)); return s; }, lim = (m) => { const f = (n) => S(n, m) + c / n - (c * (m + 1)) / (2 * n * n); return f(200000); }, L = lim(m);
+    let n = 1, s = c / (1 + m); while (L - s >= w) { n++; s += c / (n * (n + m)); }
     // between whole numbers the finite sum is continued with the tail from n to infinity
     return { a: near(T, (c / (2 * (2 + m))) / (1 / 2 - 1 / (2 + m))), b: ({ n }) => { let t = 0; for (let k = 1; k <= 200000; k++) t += c / (k * (k + m)) - c / ((k + n) * (k + n + m)); return t + c / 200000 - c / (200000 + n); }, c: near(T, L, 1e-7), d: near(T, lim(g), 1e-7), e: n };
   },

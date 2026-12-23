@@ -412,18 +412,18 @@
   reg({ ...DISC, unknown: "k-interval", representation: "equation", format: "value", levels: [3],
     skills: ["SL2.7.discriminant-parameter", "SL2.7.solve-equation"], title: "Largest integer constant for two distinct roots", source: "quadratic-fn/discriminant parameter",
     build({ rng }) {
-      const b = 2 * rng.int(2, 8), c = (b * b) / 4 - 1;
-      return { params: { b }, stem: `The equation $x^{2} - ${b}x + c = 0$, where $c$ is an integer, has two distinct real roots.`, parts: [
-        P("Find the greatest possible value of $c$.", 3, ans.int(c), [`Two distinct real roots need $\\Delta > 0$: $${br(-b)}^{2} - 4c > 0$`, `$${b * b} - 4c > 0$, so $c < ${(b * b) / 4}$`, `The greatest integer is $c = ${c}$.`]),
-        P("For this value of $c$, find the smaller root of the equation.", 1, ans.int(b / 2 - 1), [`$${poly([1, -b, c])} = ${factor(b / 2 - 1)}${factor(b / 2 + 1)} = 0$`, `The smaller root is $x = ${b / 2 - 1}$.`]),
-        P("Write down the larger root.", 1, ans.int(b / 2 + 1), [`The larger root is $x = ${b / 2 + 1}$.`])] };
+      const b = rng.sign() * rng.int(4, 16), odd = b % 2 !== 0, c = Math.ceil((b * b) / 4) - 1, lo = odd ? (b - 1) / 2 : b / 2 - 1, hi = b - lo;
+      return { params: { b }, stem: `The equation $${expr([[1, "x^{2}"], [-b, "x"], [1, "c"]])} = 0$, where $c$ is an integer, has two distinct real roots.`, parts: [
+        P("Find the greatest possible value of $c$.", 3, ans.int(c), [`Two distinct real roots need $\\Delta > 0$: $${paren(-b)}^{2} - 4c > 0$`, `$${b * b} - 4c > 0$, so $c < ${frac(b * b, 4)}$`, `The greatest integer is $c = ${c}$.`]),
+        P("For this value of $c$, find the smaller root of the equation.", 1, ans.int(lo), [`$${poly([1, -b, c])} = ${factor(lo)}${factor(hi)} = 0$`, `The smaller root is $x = ${lo}$.`]),
+        P("Write down the larger root.", 1, ans.int(hi), [`The larger root is $x = ${hi}$.`])] };
     } });
   reg({ ...DISC, unknown: "k-for-equal-roots", representation: "equation", format: "value", levels: [3],
     skills: ["SL2.7.discriminant-parameter"], title: "Values of a constant for equal roots",
     build({ rng }) {
-      const s = rng.int(2, 6), c = s * s - 1, k1 = 2 - 2 * s, k2 = 2 + 2 * s;
-      return { params: { c }, stem: `The equation $x^{2} + kx + k + ${c} = 0$ has two equal real roots.`, parts: [
-        P("Find the smaller possible value of $k$.", 3, ans.int(k1), [`Equal roots need $\\Delta = 0$: $k^{2} - 4(k + ${c}) = 0$`, `$${poly([1, -4, -4 * c], "k")} = 0$, so $${factor(k1, "k")}${factor(k2, "k")} = 0$`, `$k = ${k1}$ or $k = ${k2}$; the smaller is $${k1}$.`]),
+      const m0 = rng.nonzero(-3, 3), s = Math.abs(m0) + rng.int(1, 5), c = s * s - m0 * m0, k1 = 2 * m0 - 2 * s, k2 = 2 * m0 + 2 * s, inner = poly([m0, c], "k");
+      return { params: { c, m: m0 }, stem: `The equation $${expr([[1, "x^{2}"], [1, "kx"], [m0, "k"], [c, ""]])} = 0$ has two equal real roots.`, parts: [
+        P("Find the smaller possible value of $k$.", 3, ans.int(k1), [`Equal roots need $\\Delta = 0$: $k^{2} - 4(${inner}) = 0$`, `$${poly([1, -4 * m0, -4 * c], "k")} = 0$, so $${factor(k1, "k")}${factor(k2, "k")} = 0$`, `$k = ${k1}$ or $k = ${k2}$; the smaller is $${k1}$.`]),
         P("Find the larger possible value of $k$.", 2, ans.int(k2), [`From the factorised equation, the larger value is $k = ${k2}$.`])] };
     } });
   reg({ type: "fn-quadratic-inequality", syllabus: ["2.7"], unknown: "solve-against-zero", representation: "equation", format: "mcq", levels: [3],
@@ -525,7 +525,7 @@
   reg({ ...LOGF, unknown: "pick-graph", representation: "graph", format: "graph-pick", levels: [2],
     skills: ["SL2.9.log-graph", "SL2.4.asymptotes", "SL2.2.domain"], title: "Pick the graph of a log function",
     build({ rng }) {
-      const h = rng.nonzero(-3, 3), a = rng.sign(), b = 2;
+      const h = rng.nonzero(-3, 3), a = rng.sign(), b = rng.pick([2, 3]);
       const gr = (a2, h2, flip) => ({ value: [a2, h2, flip], graph: win([-6, 6], [-5, 5], { functions: [{ fn: flip ? { type: "transform", q: -1, of: { type: "log", a: a2, base: b, h: h2 } } : { type: "log", a: a2, base: b, h: h2 } }], asymptotes: [{ x: flip ? -h2 : h2 }], alt: "A logarithmic curve with a vertical asymptote" }) });
       const wrongs = G.pickDistinct(gr(a, h, false).graph, [
         Object.assign(gr(a, -h, false), { why: "The asymptote is on the wrong side: $\\log(x - h)$ has the asymptote $x = h$." }),
@@ -1062,7 +1062,7 @@
     skills: ["SL2.3.sketch-from-info", "SL2.4.zeros-intercepts", "SL2.4.symmetry"], title: "Pick the graph that has the stated features",
     build({ rng }) {
       let p, q, a;
-      do { p = rng.int(-4, 2); q = p + 2 * rng.int(1, 2); a = rng.sign(); } while (p + q === 0 || q > 4 || p * q === 0);
+      do { p = rng.int(-5, 4); q = p + 2 * rng.int(1, 3); a = rng.sign(); } while (p + q === 0 || q > 5 || p * q === 0);
       const wrongs = G.pickDistinct(parab(a, p, q).graph, [
         Object.assign(parab(-a, p, q), { why: `This graph has a ${a > 0 ? "maximum" : "minimum"} point, not a ${a > 0 ? "minimum" : "maximum"} point.` }),
         Object.assign(parab(a, -q, -p), { why: "The zeros have the wrong signs." }),
@@ -1156,7 +1156,7 @@
   reg({ ...CALC, type: "fn-gdc-features", syllabus: ["2.4"], unknown: "zeros-gdc", representation: "equation", format: "value", levels: [2],
     skills: ["SL2.4.zeros-intercepts", "SL2.4.max-min"], title: "Zeros and a minimum of a cubic with technology",
     build({ rng }) {
-      const a = rng.pick([3, 4, 5]), b = rng.pick([1, 2, 3]), f = (x) => x * x * x - a * x * x + b;
+      const a = rng.int(3, 6), b = rng.int(1, a === 3 ? 3 : 6), f = (x) => x * x * x - a * x * x + b;
       const z1 = solve(f, -3, 0), z3 = solve(f, (2 * a) / 3, a + 1), low = f((2 * a) / 3);
       return { params: { a, b }, stem: `The function $f$ is defined by $f(x) = ${poly([1, -a, 0, b])}$, for $x \\in \\mathbb{R}$. The graph of $f$ crosses the $x$-axis three times.`, parts: [
         P("Find the smallest zero of $f$.", 2, ans.sf(z1), ["Graph $f$ on a calculator and use its zero (root) tool.", `The left-hand zero is $x = ${sf(z1)}$.`]),
@@ -1166,7 +1166,7 @@
   reg({ ...CALC, type: "fn-gdc-intersection", syllabus: ["2.4"], unknown: "solve-f-equals-g", representation: "equation", format: "value", levels: [2],
     skills: ["SL2.4.intersection"], title: "Where a parabola meets an exponential curve",
     build({ rng }) {
-      const c = rng.int(3, 8), b = rng.pick([2, 3]), dd = (x) => c - x * x - Math.pow(b, x);
+      const c = rng.int(3, 9), b = rng.pick([2, 3, 4, 5]), dd = (x) => c - x * x - Math.pow(b, x);
       const x1 = solve(dd, -4, 0), x2 = solve(dd, 0, 4);
       return { params: { c, b },
         graph: win([-4, 4], [-2, 10], { functions: [{ fn: { type: "poly", coeffs: [c, 0, -1] }, label: "f" }, { fn: { type: "exp", b }, label: "g" }], alt: "A parabola f opening downwards and an exponential curve g that cross twice" }),
@@ -1233,7 +1233,7 @@
   reg({ id: "t3-trig-sketch/sketch-reflected/transformed-wave", type: "t3-trig-sketch", syllabus: ["2.11", "3.7"], unknown: "sketch-reflected", representation: "graph", format: "graph-pick", levels: [2],
     skills: ["SL2.11.reflect", "SL2.11.sketch-transformed", "SL3.7.sketch"], title: "Pick the reflected and translated wave",
     build({ rng }) {
-      const A = rng.int(1, 3), d = rng.pick([-3, -2, 2, 3]);
+      const A = rng.int(1, 4), d = rng.nonzero(-3, 3);
       const gr = (a2, d2) => ({ value: [a2, d2], graph: { x: [0, 8], y: [-7, 7], xStep: 1, yStep: 1, functions: [wave(A, a2, d2)], alt: "A wave" } });
       const wrongs = G.pickDistinct(gr(-1, d).graph, [
         Object.assign(gr(1, d), { why: "The graph has been translated but not reflected." }),
@@ -1273,16 +1273,16 @@
           P("Find the length of time, in hours, for which the ship can enter the harbour.", 1, ans.sf(t2 - t1), [`$${more(t2)} - ${more(t1)} = ${sf(t2 - t1)}$`])] };
     } });
   reg({ id: "t3-trig-quadratic/values-of-u/hidden-quadratic", type: "t3-trig-quadratic", syllabus: ["2.7", "3.8"], unknown: "values-of-u", representation: "equation", format: "value", levels: [3],
-    skills: ["SL2.7.hidden-quadratic", "SL2.7.solve-equation", "SL3.8.quadratic-in-trig"], title: "A quadratic in disguise (sine)",
+    skills: ["SL2.7.hidden-quadratic", "SL2.7.solve-equation", "SL3.8.quadratic-in-trig"], title: "A quadratic in disguise (sine or cosine)",
     build({ rng }) {
-      const s = rng.sign(), k = rng.pick([-3, -2, 2, 3]), cs = [2, -(2 * k + s), s * k];
-      const lo = Math.min(s / 2, k), hi = Math.max(s / 2, k), x1 = s > 0 ? [1, 6] : [7, 6];
-      return { params: { cs }, stem: `Consider the equation $${expr([[cs[0], "\\sin^{2} x"], [cs[1], "\\sin x"], [cs[2], ""]])} = 0$, for $0 \\le x \\le 2\\pi$.`, parts: [
-        P("Let $u = \\sin x$. The equation becomes a quadratic in $u$. Find the smaller solution for $u$.", 2, lo === k ? ans.int(k) : ans.frac(s, 2), [
+      const s = rng.sign(), fn = rng.pick(["sin", "cos"]), k = rng.pick([-4, -3, -2, 2, 3, 4]), cs = [2, -(2 * k + s), s * k], f1 = `\\${fn} x`;
+      const lo = Math.min(s / 2, k), hi = Math.max(s / 2, k), [x1, x2] = fn === "sin" ? (s > 0 ? [[1, 6], [5, 6]] : [[7, 6], [11, 6]]) : s > 0 ? [[1, 3], [5, 3]] : [[2, 3], [4, 3]];
+      return { params: { cs, fn }, stem: `Consider the equation $${expr([[cs[0], `\\${fn}^{2} x`], [cs[1], f1], [cs[2], ""]])} = 0$, for $0 \\le x \\le 2\\pi$.`, parts: [
+        P(`Let $u = ${f1}$. The equation becomes a quadratic in $u$. Find the smaller solution for $u$.`, 2, lo === k ? ans.int(k) : ans.frac(s, 2), [
           `$${poly(cs, "u")} = 0$ factorises as $(${lin(2, -s, "u")})${factor(k, "u")} = 0$.`, `$u = ${frac(s, 2)}$ or $u = ${k}$; the smaller is $${lo === k ? k : frac(s, 2)}$.`]),
         P("Write down the larger solution for $u$.", 1, hi === k ? ans.int(k) : ans.frac(s, 2), [`The larger solution is $u = ${hi === k ? k : frac(s, 2)}$.`]),
         P("Hence find the smallest value of $x$ that satisfies the original equation.", 3, ans.exact((x1[0] * Math.PI) / x1[1], fmt.piFrac(x1[0], x1[1])), [
-          `$\\sin x = ${k}$ has no solution, because $-1 \\le \\sin x \\le 1$.`, `$\\sin x = ${frac(s, 2)}$ gives $x = ${s > 0 ? `${fmt.piFrac(1, 6)}$ or $x = ${fmt.piFrac(5, 6)}` : `${fmt.piFrac(7, 6)}$ or $x = ${fmt.piFrac(11, 6)}`}$ in the interval.`,
-          `The smallest is $x = ${fmt.piFrac(x1[0], x1[1])}$.`])] };
+          `$${f1} = ${k}$ has no solution, because $-1 \\le ${f1} \\le 1$.`, `$${f1} = ${frac(s, 2)}$ gives $x = ${fmt.piFrac(...x1)}$ or $x = ${fmt.piFrac(...x2)}$ in the interval.`,
+          `The smallest is $x = ${fmt.piFrac(...x1)}$.`])] };
     } });
 })(typeof globalThis !== "undefined" ? globalThis : this);

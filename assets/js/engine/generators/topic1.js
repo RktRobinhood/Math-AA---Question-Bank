@@ -181,7 +181,52 @@
           work: ["Three consecutive integers can be written as $n$, $n + 1$ and $n + 2$.", "$n + (n + 1) + (n + 2) = 3n + 3$", "$3n + 3 = 3(n + 1)$, and $n + 1$ is an integer, so the sum is divisible by $3$."] },
         { stem: "Let $n$ be an integer. Consider an odd integer.", ask: "Prove that the square of an odd integer is one more than a multiple of $4$.",
           model: "$(2n + 1)^{2} = 4(n^{2} + n) + 1$.",
-          work: ["An odd integer can be written as $2n + 1$.", "$(2n + 1)^{2} = 4n^{2} + 4n + 1$", "$4n^{2} + 4n + 1 = 4\\left(n^{2} + n\\right) + 1$, which is one more than a multiple of $4$."] }]);
+          work: ["An odd integer can be written as $2n + 1$.", "$(2n + 1)^{2} = 4n^{2} + 4n + 1$", "$4n^{2} + 4n + 1 = 4\\left(n^{2} + n\\right) + 1$, which is one more than a multiple of $4$."] },
+        { stem: "Let $n$ be an integer. Consider four consecutive integers.", ask: "Prove that the sum of four consecutive integers is two more than a multiple of $4$.",
+          model: "The sum is $4n + 6 = 4(n + 1) + 2$.",
+          work: ["Four consecutive integers can be written as $n$, $n + 1$, $n + 2$ and $n + 3$.", "$n + (n + 1) + (n + 2) + (n + 3) = 4n + 6$", "$4n + 6 = 4(n + 1) + 2$, and $n + 1$ is an integer, so the sum is two more than a multiple of $4$."] },
+        { stem: "Let $n$ be an integer. Consider five consecutive integers.", ask: "Prove that the sum of five consecutive integers is divisible by $5$.",
+          model: "The sum is $5n + 10 = 5(n + 2)$, a multiple of $5$.",
+          work: ["Five consecutive integers can be written as $n$, $n + 1$, $n + 2$, $n + 3$ and $n + 4$.", "The sum is $5n + 10$.", "$5n + 10 = 5(n + 2)$, and $n + 2$ is an integer, so the sum is divisible by $5$."] },
+        { stem: "Let $m$ and $n$ be integers. Consider two odd integers.", ask: "Prove that the product of two odd integers is odd.",
+          model: "$(2m + 1)(2n + 1) = 2(2mn + m + n) + 1$, which is odd.",
+          work: ["Two odd integers can be written as $2m + 1$ and $2n + 1$.", "$(2m + 1)(2n + 1) = 4mn + 2m + 2n + 1$", "$4mn + 2m + 2n + 1 = 2(2mn + m + n) + 1$, and $2mn + m + n$ is an integer, so the product is odd."] },
+        { stem: "Let $m$ and $n$ be integers. Consider two odd integers.", ask: "Prove that the sum of the squares of two odd integers is even.",
+          model: "$(2m + 1)^{2} + (2n + 1)^{2} = 2\\left(2m^{2} + 2m + 2n^{2} + 2n + 1\\right)$, which is even.",
+          work: ["Two odd integers can be written as $2m + 1$ and $2n + 1$.", "$(2m + 1)^{2} + (2n + 1)^{2} = 4m^{2} + 4m + 1 + 4n^{2} + 4n + 1$", "This is $2\\left(2m^{2} + 2m + 2n^{2} + 2n + 1\\right)$, and the bracket is an integer, so the sum is even."] },
+        { stem: "Let $n$ be an integer. Consider two consecutive odd integers.", ask: "Prove that the difference between the squares of two consecutive odd integers is divisible by $8$.",
+          model: "$(2n + 3)^{2} - (2n + 1)^{2} = 8(n + 1)$, a multiple of $8$.",
+          work: ["Two consecutive odd integers can be written as $2n + 1$ and $2n + 3$.", "$(2n + 3)^{2} - (2n + 1)^{2} = 4n^{2} + 12n + 9 - 4n^{2} - 4n - 1 = 8n + 8$", "$8n + 8 = 8(n + 1)$, and $n + 1$ is an integer, so the difference is divisible by $8$."] },
+        { stem: "Let $n$ be an integer. Consider two consecutive even integers.", ask: "Prove that the difference between the squares of two consecutive even integers is divisible by $4$.",
+          model: "$(2n + 2)^{2} - (2n)^{2} = 4(2n + 1)$, a multiple of $4$.",
+          work: ["Two consecutive even integers can be written as $2n$ and $2n + 2$.", "$(2n + 2)^{2} - (2n)^{2} = 4n^{2} + 8n + 4 - 4n^{2} = 8n + 4$", "$8n + 4 = 4(2n + 1)$, and $2n + 1$ is an integer, so the difference is divisible by $4$."] },
+        { stem: "Let $n$ be an integer. Consider the integers $n$ and $n + 1$.", ask: "Prove that the sum of the squares of two consecutive integers is odd.",
+          model: "$n^{2} + (n + 1)^{2} = 2\\left(n^{2} + n\\right) + 1$, which is odd.",
+          work: ["$n^{2} + (n + 1)^{2} = n^{2} + n^{2} + 2n + 1$", "$n^{2} + (n + 1)^{2} = 2\\left(n^{2} + n\\right) + 1$", "$n^{2} + n$ is an integer, so the sum is one more than an even number. It is odd."] },
+        { stem: "Let $n$ be an integer. Consider the integers $n - 1$, $n$ and $n + 1$.", ask: "Prove that the sum of the squares of three consecutive integers is two more than a multiple of $3$.",
+          model: "$(n - 1)^{2} + n^{2} + (n + 1)^{2} = 3n^{2} + 2$.",
+          work: ["$(n - 1)^{2} + n^{2} + (n + 1)^{2} = n^{2} - 2n + 1 + n^{2} + n^{2} + 2n + 1$", "$(n - 1)^{2} + n^{2} + (n + 1)^{2} = 3n^{2} + 2$", "$n^{2}$ is an integer, so $3n^{2}$ is a multiple of $3$ and the sum is two more than a multiple of $3$."] },
+        { stem: "Let $n$ be an integer. Consider an odd integer.", ask: "Prove that one less than the square of any odd integer is divisible by $8$.",
+          model: "$(2n + 1)^{2} - 1 = 4n(n + 1)$, and $n(n + 1)$ is even, so this is a multiple of $8$.",
+          work: ["An odd integer can be written as $2n + 1$.", "$(2n + 1)^{2} - 1 = 4n^{2} + 4n = 4n(n + 1)$", "One of the consecutive integers $n$ and $n + 1$ is even, so $n(n + 1)$ is even.", "So $4n(n + 1)$ is a multiple of $8$."] },
+        { stem: "Let $n$ be an integer. Consider two consecutive odd integers.", ask: "Prove that one more than the product of two consecutive odd integers is a square number.",
+          model: "$(2n + 1)(2n + 3) + 1 = (2n + 2)^{2}$, a square number.",
+          work: ["Two consecutive odd integers can be written as $2n + 1$ and $2n + 3$.", "$(2n + 1)(2n + 3) + 1 = 4n^{2} + 8n + 4$", "$4n^{2} + 8n + 4 = (2n + 2)^{2}$, and $2n + 2$ is an integer, so this is a square number."] },
+        { stem: "Let $n$ be an integer. Consider three consecutive even integers.", ask: "Prove that the sum of three consecutive even integers is divisible by $6$.",
+          model: "$2n + (2n + 2) + (2n + 4) = 6(n + 1)$, a multiple of $6$.",
+          work: ["Three consecutive even integers can be written as $2n$, $2n + 2$ and $2n + 4$.", "$2n + (2n + 2) + (2n + 4) = 6n + 6$", "$6n + 6 = 6(n + 1)$, and $n + 1$ is an integer, so the sum is divisible by $6$."] },
+        { stem: "Let $n$ be an integer. Consider two consecutive multiples of $5$.", ask: "Prove that the sum of two consecutive multiples of $5$ is always odd.",
+          model: "$5n + 5(n + 1) = 2(5n + 2) + 1$, which is odd.",
+          work: ["Two consecutive multiples of $5$ can be written as $5n$ and $5(n + 1)$.", "$5n + 5(n + 1) = 10n + 5$", "$10n + 5 = 2(5n + 2) + 1$, and $5n + 2$ is an integer, so the sum is odd."] },
+        { stem: "Let $n$ be an integer. Consider the expression $(n + 3)^{2} - (n - 1)^{2}$.", ask: "Prove that $(n + 3)^{2} - (n - 1)^{2}$ is divisible by $8$ for every integer $n$.",
+          model: "$(n + 3)^{2} - (n - 1)^{2} = 8(n + 1)$, a multiple of $8$.",
+          work: ["$(n + 3)^{2} - (n - 1)^{2} = n^{2} + 6n + 9 - \\left(n^{2} - 2n + 1\\right)$", "$(n + 3)^{2} - (n - 1)^{2} = 8n + 8$", "$8n + 8 = 8(n + 1)$, and $n + 1$ is an integer, so the expression is divisible by $8$."] },
+        { stem: "Let $n$ be an integer. Consider the expression $(n + 4)^{2} - (n - 2)^{2}$.", ask: "Prove that $(n + 4)^{2} - (n - 2)^{2}$ is divisible by $12$ for every integer $n$.",
+          model: "$(n + 4)^{2} - (n - 2)^{2} = 12(n + 1)$, a multiple of $12$.",
+          work: ["$(n + 4)^{2} - (n - 2)^{2} = n^{2} + 8n + 16 - \\left(n^{2} - 4n + 4\\right)$", "$(n + 4)^{2} - (n - 2)^{2} = 12n + 12$", "$12n + 12 = 12(n + 1)$, and $n + 1$ is an integer, so the expression is divisible by $12$."] },
+        { stem: "Let $n$ be an integer. Consider two consecutive odd integers.", ask: "Prove that the sum of the squares of two consecutive odd integers is two more than a multiple of $8$.",
+          model: "$(2n + 1)^{2} + (2n + 3)^{2} = 8(n + 1)^{2} + 2$.",
+          work: ["Two consecutive odd integers can be written as $2n + 1$ and $2n + 3$.", "$(2n + 1)^{2} + (2n + 3)^{2} = 4n^{2} + 4n + 1 + 4n^{2} + 12n + 9 = 8n^{2} + 16n + 10$", "$8n^{2} + 16n + 10 = 8\\left(n^{2} + 2n + 1\\right) + 2$, and $n^{2} + 2n + 1$ is an integer, so the sum is two more than a multiple of $8$."] }]);
       return { params: { stem: c.stem }, stem: c.stem, parts: [P(c.ask, 4, ans.self(c.model), c.work)] };
     } });
 
@@ -739,10 +784,10 @@
   reg({ ...BT, unknown: "ncr-value", levels: [1], skills: ["SL1.9.ncr-pascal"], title: "Evaluate a binomial coefficient",
     build({ rng }) {
       let n, r;
-      do { n = rng.int(5, 9); r = rng.int(2, 4); } while (r > n - 2);
+      do { n = rng.int(5, 12); r = rng.int(2, 4); } while (r > n - 2);
       const topList = Array.from({ length: r }, (_, i) => n - i), botList = Array.from({ length: r }, (_, i) => r - i), top = topList.reduce((a, b) => a * b, 1), bot = botList.reduce((a, b) => a * b, 1);
       return { params: { n, r }, stem: `Consider the binomial coefficient $\\dbinom{${n}}{${r}}$.`, parts: [
-        P("Find its value.", 2, ans.int(nCr(n, r)), [`$\\dbinom{${n}}{${r}} = \\dfrac{${topList.join(" \\times ")}}{${botList.join(" \\times ")}}$`, `$\\dbinom{${n}}{${r}} = \\dfrac{${top}}{${bot}} = ${nCr(n, r)}$`])] };
+        P("Find its value.", 2, ans.int(nCr(n, r)), [`$\\dbinom{${n}}{${r}} = \\dfrac{${topList.join(" \\times ")}}{${botList.join(" \\times ")}}$`, `$\\dbinom{${n}}{${r}} = \\dfrac{${num(top)}}{${bot}} = ${nCr(n, r)}$`])] };
     } });
   reg({ ...BT, unknown: "coefficient-plain", levels: [2], skills: ["SL1.9.specific-term", "SL1.9.ncr-pascal"], title: "Number of terms and one coefficient",
     build({ rng }) {

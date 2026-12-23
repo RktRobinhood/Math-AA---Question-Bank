@@ -60,11 +60,11 @@
       P("Explain why no complete domino covering is possible.",3,ans.self("Every domino covers one filled and one open dot; a complete covering requires equal counts; the board has unequal counts."),
         "Every domino would remove one filled and one open dot. The difference between the two counts would stay "+N(2)+", but a completely covered board would have difference "+N(0)+".")
     ]};}});
-  const ways=[1,1,2,3,5,8,13,21];
+  const ways=[1,1,2,3,5,8,13,21,34];
   register({...core,unknown:"compare-the-corner-decisions",title:"Domino board: compare two ways to start",levels:[4],
-    build({rng}){const w=rng.int(4,7),flip=rng.int(0,1),cells=grid(w,2);return {stem:stem+" The marked square A is in the top-left corner. Coverings count as different only if at least one pair of squares is different.",graph:figure(cells,flip,{labels:{"0,1":"A"}}),params:{w,flip,cells},parts:[
-      P("How many complete coverings use a vertical domino at A?",3,ans.int(ways[w-1]),"This leaves "+N(w-1)+" complete columns. At the left of any such strip, use one vertical domino or two stacked horizontal dominoes. These cases remove one or two columns, respectively. A strip of zero or one columns has one covering."),
-      P("How many complete coverings use a horizontal domino at A?",3,ans.int(ways[w-2]),"The square below A now also needs a horizontal domino, since a vertical one would overlap. The two dominoes leave "+N(w-2)+" complete columns. Count their coverings by the same two cases."),
+    build({rng}){const w=rng.int(4,8),flip=rng.int(0,1),cells=grid(w,2),up=rng.bool(),left=rng.bool(),at=[left?0:w-1,up?1:0];return {stem:stem+" The marked square A is in the "+(up?"top":"bottom")+"-"+(left?"left":"right")+" corner. Coverings count as different only if at least one pair of squares is different.",graph:figure(cells,flip,{labels:{[at.join()]:"A"}}),params:{w,flip,cells,at},parts:[
+      P("How many complete coverings use a vertical domino at A?",3,ans.int(ways[w-1]),"This leaves "+N(w-1)+" complete columns. At one end of any such strip, use one vertical domino or two stacked horizontal dominoes. These cases remove one or two columns, respectively. A strip of zero or one columns has one covering."),
+      P("How many complete coverings use a horizontal domino at A?",3,ans.int(ways[w-2]),"The square "+(up?"below":"above")+" A now also needs a horizontal domino, since a vertical one would overlap. The two dominoes leave "+N(w-2)+" complete columns. Count their coverings by the same two cases."),
       P("Find the total number of complete coverings.",1,ans.int(ways[w]),"The two starting orientations are disjoint and exhaustive. Add "+N(ways[w-1])+" and "+N(ways[w-2])+".")
     ]};}});
   // A and C are ordered around their shared neighbour; the two repairs differ structurally.

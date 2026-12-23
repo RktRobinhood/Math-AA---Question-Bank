@@ -38,7 +38,7 @@
   });
   register({...dotBase,unknown:"recover-stage-from-outer-ring",title:"Growing dot grids: recover a stage from its outer ring",
     build({rng}){
-      const s=rng.pick([3,5]),n=rng.int(6,12),r=ring(s,n);
+      const s=rng.pick([3,5]),n=rng.int(5,14),r=ring(s,n);
       return {params:{s,n,r},graph:dots(s),stem:intro+" At one stage exactly "+M(r)+" dots are added.",parts:[
         P("Find the stage at which those dots are added.",3,ans.int(n),
           "The first two rings have "+M(ring(s,2))+" and "+M(ring(s,3))+" dots. Each ring has four sides. Count the corners only once. The next ring has two more dots per side, so the ring sizes increase by "+M(8)+".",

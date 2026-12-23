@@ -159,7 +159,7 @@ add("aa-hl-mac-inverse-coefficient","equation",3,H,"5.19","AHL5.19.multiply-seri
  ]);
 });
 add("aa-hl-diff-eq-constant-solution","equation",1,H,"5.18","AHL5.18.separable AHL5.18.interpret-solution","Identify a solution lost by dividing through",({rng})=>{
- const n=rng.int(2,8), sign=rng.sign(), k=n*sign;
+ const n=rng.int(2,12), sign=rng.sign(), k=n*sign;
  const f=Y(k);
  return Q(R`Consider the differential equation $@dfrac{@mathrm{d}y}{@mathrm{d}x}=${f}^{2}$. A student divides by $${f}^{2}$ before integrating.`,{k},[
   P("Determine the constant value of $y$ that division excludes.",2,ans.int(k),R`When $y=${k}$, both sides are zero. Dividing by zero excludes this valid constant solution.`)

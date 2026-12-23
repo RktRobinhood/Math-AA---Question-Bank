@@ -592,24 +592,24 @@
           `But $${r}$ leaves remainder $${r % g}$ when divided by $${g}$, so it is not a multiple of $${g}$.`,
           `This is a contradiction, so there are no such integers $a$ and $b$.`])] };
     } });
-  reg({ ...PO, unknown: "contradiction-irrational", representation: "words", format: "mcq", levels: [3], skills: ["AHL1.15.contradiction"], title: "Proof by contradiction: an irrational square root",
+  reg({ ...PO, unknown: "contradiction-irrational", representation: "words", format: "mcq", levels: [3], skills: ["AHL1.15.contradiction"], title: "Proof by contradiction: an irrational root",
     build({ rng }) {
-      const p = rng.pick([2, 3, 5, 7, 11, 13]);
-      return { params: { p },
-        stem: `A proof by contradiction that $\\sqrt{${p}}$ is irrational begins with the assumption that $\\sqrt{${p}} = \\dfrac{a}{b}$, where $a$ and $b$ are positive integers with no common factor greater than $1$.`,
+      const [r, p] = rng.pick([...[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31].map((x) => [2, x]), ...[2, 3, 5, 7].map((x) => [3, x])]), cube = r === 3, rt = cube ? `\\sqrt[3]{${p}}` : `\\sqrt{${p}}`, big = p ** r, pc = `${big}c^{${r}}`, pb = `${p}b^{${r}}`, prc = `${p ** (r - 1)}c^{${r}}`;
+      return { params: { p, r },
+        stem: `A proof by contradiction that $${rt}$ is irrational begins with the assumption that $${rt} = \\dfrac{a}{b}$, where $a$ and $b$ are positive integers with no common factor greater than $1$.`,
         parts: [
-          P("Squaring both sides gives $a^{2} = kb^{2}$. Write down the value of $k$.", 1, ans.int(p), [`$${p} = \\dfrac{a^{2}}{b^{2}}$, so $a^{2} = ${p}b^{2}$ and $k = ${p}$.`]),
+          P(`${cube ? "Cubing" : "Squaring"} both sides gives $a^{${r}} = kb^{${r}}$. Write down the value of $k$.`, 1, ans.int(p), [`$${p} = \\dfrac{a^{${r}}}{b^{${r}}}$, so $a^{${r}} = ${pb}$ and $k = ${p}$.`]),
           P(`It follows that $a$ is a multiple of $${p}$, so $a = ${p}c$ for some integer $c$. What does this show about $b$?`, 1, ans.choice(rng, { text: `$b$ is also a multiple of $${p}$.`, value: "multiple" }, [
-            { text: `$b$ is not a multiple of $${p}$.`, value: "not-multiple", why: `Substituting $a = ${p}c$ gives $b^{2} = ${p}c^{2}$, which makes $b$ a multiple of $${p}$ as well.` },
+            { text: `$b$ is not a multiple of $${p}$.`, value: "not-multiple", why: `Substituting $a = ${p}c$ gives $b^{${r}} = ${prc}$, which makes $b$ a multiple of $${p}$ as well.` },
             { text: "$b$ must be equal to $1$.", value: "one", why: "Nothing forces this value." },
             { text: "$b$ is not an integer.", value: "not-integer", why: "$b$ is an integer by assumption; the contradiction is about common factors." }]), [
-            `$(${p}c)^{2} = ${p}b^{2}$ gives $${p * p}c^{2} = ${p}b^{2}$, so $b^{2} = ${p}c^{2}$.`, `So $b^{2}$ is a multiple of $${p}$, and since $${p}$ is prime, $b$ is also a multiple of $${p}$.`]),
+            `$(${p}c)^{${r}} = ${pb}$ gives $${pc} = ${pb}$, so $b^{${r}} = ${prc}$.`, `So $b^{${r}}$ is a multiple of $${p}$, and since $${p}$ is prime, $b$ is also a multiple of $${p}$.`]),
           P("Write out the complete proof, stating clearly what is contradicted.", 4, ans.self(`Both $a$ and $b$ are multiples of $${p}$, which contradicts the assumption that they have no common factor greater than $1$.`), [
-            `Assume $\\sqrt{${p}} = \\dfrac{a}{b}$, where $a$ and $b$ are positive integers with no common factor greater than $1$.`,
-            `Then $a^{2} = ${p}b^{2}$, so $a^{2}$ is a multiple of $${p}$. Since $${p}$ is prime, $a$ is a multiple of $${p}$: $a = ${p}c$ for some integer $c$.`,
-            `Then $${p * p}c^{2} = ${p}b^{2}$, so $b^{2} = ${p}c^{2}$ and $b$ is also a multiple of $${p}$.`,
+            `Assume $${rt} = \\dfrac{a}{b}$, where $a$ and $b$ are positive integers with no common factor greater than $1$.`,
+            `Then $a^{${r}} = ${pb}$, so $a^{${r}}$ is a multiple of $${p}$. Since $${p}$ is prime, $a$ is a multiple of $${p}$: $a = ${p}c$ for some integer $c$.`,
+            `Then $${pc} = ${pb}$, so $b^{${r}} = ${prc}$ and $b$ is also a multiple of $${p}$.`,
             `So $a$ and $b$ have the common factor $${p}$. This contradicts the assumption that they have no common factor greater than $1$.`,
-            `Hence $\\sqrt{${p}}$ cannot be written as a fraction of integers: it is irrational.`])] };
+            `Hence $${rt}$ cannot be written as a fraction of integers: it is irrational.`])] };
     } });
 
   // ======================= 1.16 systems of linear equations =======================
@@ -1007,9 +1007,10 @@
 
   // ======================= 2.16 graphs of |f(x)|, f(|x|), 1/f(x); modulus equations =======================
   const MG = { type: "fn-ahl-modulus-graphs", syllabus: ["2.16"], representation: "graph", format: "graph-pick" };
-  const mgSit = (rng) => { let p, q; do { q = rng.int(1, 4); p = q - rng.int(2, 4); } while (p === 0 || p === -q); return { p, q }; };
+  // p * q is the height at which y = f(|x|) meets the y-axis: it stays in the window
+  const mgSit = (rng) => { let p, q; do { q = rng.int(1, 5); p = q - rng.int(2, 5); } while (p === 0 || p === -q || p * q > 8); return { p, q }; };
   const mgF = (s) => ({ type: "poly", coeffs: [s.p * s.q, -(s.p + s.q), 1] });
-  const mgWin = (fn, extra) => win([-6, 6], [-6, 8], Object.assign({ functions: [{ fn }], alt: "The graph of a function" }, extra));
+  const mgWin = (fn, extra) => win([-6, 6], [-7, 8], Object.assign({ functions: [{ fn }], alt: "The graph of a function" }, extra));
   const mgAll = (s) => {
     const f = mgF(s), neg = (fn) => ({ type: "transform", of: fn, a: -1 }), flip = { type: "poly", coeffs: [s.p * s.q, s.p + s.q, 1] };
     return { f, abs: { type: "abs", of: f }, fabs: { type: "sum", of: [{ type: "poly", coeffs: [s.p * s.q, 0, 1] }, { type: "transform", of: { type: "abs", of: { type: "poly", coeffs: [0, 1] } }, a: -(s.p + s.q) }] },

@@ -12,7 +12,7 @@ const matches=(p,relation)=>Array.from({length:181},(_,x)=>x).filter(x=>relation
 export default {
  [K+"read-a-pointer-sign/graph"]:(q,T)=>{const s=basic(q,T,1);return {a:{optionValue:Math.sign(Math.round(q.graph.shapes[s.target==="A"?3:4].to[1]*1000))}};},
  [K+"find-the-faster-reading-exactly/graph"]:(q,T)=>{const s=basic(q,T,2);return {a:Math.sin(2*Math.atan2(s.y,s.sign*s.x))};},
- [K+"compare-mirrored-dial-positions/graph"]:(q,T)=>{const s=basic(q,T,3);return {a:{optionValue:Math.sign(Math.sin(2*rad(s.angle)))},b:{optionValue:Math.sign(Math.sin(2*rad(180-s.angle)))}};},
+ [K+"compare-mirrored-dial-positions/graph"]:(q,T)=>{const s=basic(q,T,3);return {a:{optionValue:Math.sign(Math.sin(2*rad(s.angle)))},b:{optionValue:Math.sign(Math.sin(2*rad(s.axis==="vertical"?180-s.angle:-s.angle)))}};},
  [K+"recover-the-nonzero-signed-match/graph"]:(q,T)=>{const s=basic(q,T,4),xs=matches(s,near);
    T.require(xs.length===3&&xs[0]===0&&xs[2]===180,"both zero endpoints retained");
    return {a:xs[1],b:xs.length};},
