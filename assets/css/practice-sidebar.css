@@ -22,7 +22,7 @@
 .practice-side .scope-row.on{box-shadow:inset 3px 0 var(--accent)}
 .practice-side .scope-main{display:grid;grid-template-columns:auto minmax(0,1fr) var(--practice-check-width);gap:6px;
  min-height:44px;padding-inline:var(--practice-sub-indent) var(--practice-rail-inset)}
-.practice-side .scope-main .t{font-weight:640;font-size:var(--fs-sm);line-height:1.23;overflow:visible}
+.practice-side .scope-main .t{font-weight:640;font-size:var(--fs-sm);line-height:1.23;display:block;overflow:visible}
 .practice-side .scope-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px var(--s2);
  padding:0 calc(var(--practice-rail-inset) + var(--practice-check-width) + 6px) var(--s2) var(--practice-sub-indent)}
 .practice-side .scope-meta .lv{text-align:start;white-space:normal;max-width:none}

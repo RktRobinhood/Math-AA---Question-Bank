@@ -79,7 +79,7 @@
     { id: 'questions', href: '', label: 'Questions', icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
     { id: 'statistics', href: 'statistics/', label: 'Statistics', icon: 'M5 20V11M12 20V4M19 20v-6' },
     { id: 'syllabus', href: 'syllabus/', label: 'Syllabus', icon: 'M5 6h14M5 12h14M5 18h9' },
-    { id: 'practice', href: 'practice.html', label: 'Practice', beta: true, icon: 'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3' },
+    { id: 'practice', href: 'practice.html', label: 'Practice', icon: 'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3' },
     { id: 'calculator-skills', href: 'calculator-skills/skills.html', label: 'Calculator Skills',
       short: 'Calc skills', beta: true,
       icon: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 7h6M9 11h1m4 0h1m-6 4h1m4 0h1m-6 3h1m4 0h1' },

@@ -14,7 +14,8 @@
     type:"t1-games-2018-bracket",home:"aa-hl",syllabus:level===5?["1.10","4.11"]:["1.10"],skills,unknown,title,representation:"table",
     levels:[level],calculator:level>=4,format:"value",
     build({rng}){
-      const n=rng.int(3,8),relB=rng.int(0,1),relC=rng.int(0,1),relD=rng.int(0,1),cap=rng.int(1,n-1),flip=rng.bool();
+      // The comparison level needs two free slots with A, and D in the same half as C, or a policy probability is trivial.
+      const n=rng.int(level===5?4:3,8),relB=rng.int(0,1),relC=rng.int(0,1),relD=level===5?0:rng.int(0,1),cap=rng.int(1,n-1),flip=rng.bool();
       const f=2*n, A=flip?"upper":"lower";
       const table={head:["Half","Open slots (labels)"],rows:[
         ["Upper",M("\\mathrm{U}_1")+" to "+M("\\mathrm{U}_{"+n+"}")],

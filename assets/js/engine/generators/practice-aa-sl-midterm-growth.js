@@ -73,7 +73,7 @@
           P("Find the lowest real setting allowed by the readability rule, to three significant figures.",2,ans.sf(at),
             "Set "+M("F(t)="+fmt.num(minimum))+" and isolate the power before taking logs.",M("t="+h+"+\\frac{\\ln("+fmt.num(minimum-k)+")}{\\ln("+b+")}")+"."),
           P("Find the greatest real setting allowed by the smooth adjustment rule, to three significant figures.",3,ans.sf(last),
-            "The amount of change for one step is "+M("F(t+1)-F(t)="+fmt.paren(b-1)+B(b,h))+". The constant baseline cancels.",
+            "The amount of change for one step is "+M("F(t+1)-F(t)="+(b===2?"":(b-1)+"\\times ")+B(b,h))+". The constant baseline cancels.",
             "Set the change equal to "+V(stepcap)+" and solve for the upper boundary."),
           P("How many whole-number settings satisfy both rules?",1,ans.int(u2-u1+1),
             "Use the unrounded limits. The permitted integers go from "+V(h+u1)+" to "+V(h+u2)+", inclusive.")];

@@ -598,14 +598,14 @@ table.heat { border-collapse: separate; border-spacing: 2px; font-size: 12px; }
 .qcard .ppart .pl .l { font: 650 14px var(--mono); color: var(--accent); flex: none; }
 .qcard .ppart .pl .mk { margin-left: auto; font: 500 13px var(--mono); color: var(--muted); flex: none; }
 .ans-row { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
-.ans-row .input { width: 190px; font-family: var(--mono); min-height: 44px; font-size: var(--fs-md); }
+.ans-row .input { width: 250px; max-width: 100%; font-family: var(--mono); min-height: 44px; font-size: var(--fs-md); }
 .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s2); }
 .opt { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; text-align: left; background: var(--surface); min-height: 44px; display: flex; gap: var(--s2); align-items: center; }
 .opt:hover { border-color: var(--faint); }
 .opt.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .opt.right { border-color: var(--good); background: var(--good-soft); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
-.opt svg, .graph svg { background: var(--paper); border-radius: var(--r-sm); max-width: 100%; height: auto; display: block; }
+.graph svg { background: var(--paper); border-radius: var(--r-sm); max-width: 100%; height: auto; display: block; }
 .graph { align-self: center; max-width: 100%; color: var(--paper-ink); }
 .opt .graph, .ws-doc .graph { color: var(--paper-ink); }
 .opt { color: inherit; }

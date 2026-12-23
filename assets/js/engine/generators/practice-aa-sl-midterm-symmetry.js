@@ -32,7 +32,7 @@
         M("x=\\dfrac{"+left+"+"+right+"}{2}="+h)+".");
       const curv=P("The profile is "+M("y="+H+"-a(x-p)^2")+", where "+M("p")+" is the horizontal coordinate of the vertex. Find "+M("a")+".",2,ans.int(a),
         "Use either marked point. Its distance from the axis is "+F(t)+" and its height is "+F(Y)+".",
-        M(H+"-"+Y+"=a"+fmt.paren(t)+"^2")+" gives "+M("a="+a)+".");
+        M(H+"-"+Y+"=a\\times "+t+"^2")+" gives "+M("a="+a)+".");
       let stem=start,parts;
       if(level===1){
         parts=[P("How far apart are A and B horizontally?",1,ans.int(2*t),"Subtract the smaller plotted coordinate from the larger."),axis];
@@ -64,7 +64,7 @@
           P("How many horizontal positions meet both height limits and the designer's coordinate restriction?",3,ans.int(2*(radius-inner+1)-clip),
             "The maximum permitted height requires a horizontal distance of at least "+F(inner)+" from the axis. The minimum permitted height allows a distance of at most "+F(radius)+".",
             "The two whole-number bands before restricting the coordinates are "+M(h-radius+"\\le x\\le "+(h-inner))+" and "+M(h+inner+"\\le x\\le "+(h+radius))+".",
-            "Only the designer's permitted coordinates count. The coordinate restriction removes "+F(clip)+" positions from the "+(reverse?"right":"left")+" band.")];
+            "Only the designer's permitted coordinates count. The coordinate restriction removes "+F(clip)+(clip===1?" position":" positions")+" from the "+(reverse?"right":"left")+" band.")];
       }
       return {stem,graph,parts,params:{h,t,H,a,Y,radius,inner,low,high,L,U,clip,arrow,offset}};
     }

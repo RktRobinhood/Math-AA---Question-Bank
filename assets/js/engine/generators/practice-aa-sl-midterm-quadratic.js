@@ -33,8 +33,8 @@
       const axis=P("Find the axis of symmetry, giving the value of "+M("c")+" in "+M("x=c")+".",1,ans.int(v),"The vertex lies above the midpoint of the two floor crossings.");
       const A=P("The formula is "+M("f(x)=a(x-p)(x-q)")+". Find "+M("a")+".",2,ans.int(-mag),
         "Use the two floor crossings for "+M("p")+" and "+M("q")+" and substitute the vertex.",
-        M(k+"=a"+fmt.paren(v-lo)+fmt.paren(v-hi))+".",
-        M(k+"="+fmt.paren((v-lo)*(v-hi))+"a")+".",
+        M(k+"=a\\times "+fmt.paren(v-lo)+"\\times "+fmt.paren(v-hi))+".",
+        M(k+"="+((v-lo)*(v-hi)===-1?"-":(v-lo)*(v-hi))+"a")+".",
         M("a="+"\\dfrac{"+k+"}{"+(v-lo)*(v-hi)+"}"+"="+(-mag))+".");
       const stem0="The graph shows a stage archway. The horizontal coordinate "+M("x")+" is measured in metres from a fixed mark on the floor, and "+M("f(x)")+" is the height above the floor in metres. The three marked points have integer coordinates.";
       let stem=stem0,parts;

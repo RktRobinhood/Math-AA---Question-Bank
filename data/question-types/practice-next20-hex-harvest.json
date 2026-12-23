@@ -17,7 +17,8 @@
       "syllabus": [
         "4.5",
         "4.6",
-        "4.7"
+        "4.7",
+        "4.8"
       ],
       "skills": [
         "SL4.5.equally-likely",
@@ -25,7 +26,8 @@
         "SL4.6.independent",
         "SL4.5.expected-occurrences",
         "SL4.7.build-distribution",
-        "SL4.7.expected-value"
+        "SL4.7.expected-value",
+        "SL4.8.cumulative-probability"
       ],
       "unknowns": [
         {

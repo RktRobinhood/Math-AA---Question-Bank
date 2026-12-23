@@ -66,10 +66,10 @@
   return {...zone({...z,theta,exit,left,right},false,exit),stem:note+aText(z)+" B has radius "+F(z.rB)+" m and covers angles from "+M("s")+" to "+M("s+"+rad(z.b))+
    ". Its starting angle "+M("s")+" can vary in "+interval(z.a-z.b,z.e)+". The shared area must be between "+piArea(low)+" and "+piArea(high)+
    " square metres, inclusive. The exit is "+F(exit)+" m from the centre at angle "+angle(theta)+". The boundaries count as lit. ",parts:[
-   Q("Find the smaller starting angle of B for which both the shared-area rule holds and the exit is lit. "+angleAsk,4,right[0]/180,
+   Q("Find the smallest possible starting angle of B for which both the shared-area rule holds and the exit is lit. "+angleAsk,4,right[0]/180,
     "The permitted angular width of the overlap is "+interval(z.lo,z.hi)+". When B enters A from below or leaves A above, the permitted starting ranges are "+interval(...left)+" and "+interval(...right)+".",
     "The exit lies past A’s upper ray. In the first range, B ends before that ray. In the second range, B reaches the exit; take the lower endpoint."),
-   Q("Find the larger starting angle that meets both requirements. "+angleAsk,2,right[1]/180,"Take the upper endpoint of the remaining starting range."),
+   Q("Find the largest possible starting angle that meets both requirements. "+angleAsk,2,right[1]/180,"Take the upper endpoint of the remaining starting range."),
    Q("Find the width of that range of starting angles. "+angleAsk,2,(right[1]-right[0])/180,"Subtract its two endpoints.")
   ]};
  }});

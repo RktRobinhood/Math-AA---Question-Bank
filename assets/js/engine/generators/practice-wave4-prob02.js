@@ -27,8 +27,8 @@
           "Multiply each score by its probability and add: $0+"+fmt.frac(p1,n)+"+"+fmt.frac(2*p2,n)+"+"+fmt.frac(k*b,n)+"="+fmt.frac(m,n)+"$."),
         P("For A, put $z=\\mathrm{P}(X="+k+")$. Which pair gives $\\mathrm{P}(X=1)$ and $\\mathrm{P}(X=2)$ in that order?",3,
           choice(r,[O("exact",formula(2*s-m,n,k-2)+" and "+formula(m-s,n,1-k),"These satisfy both equations."),
-            O("swap",formula(m-s,n,1-k)+" and "+formula(2*s-m,n,k-2),"The two masses are reversed."),
-            O("sign",formula(2*s-m,n,2-k)+" and "+formula(m-s,n,k-1),"Check the signs when eliminating the two unknown masses.")],"exact"),
+            O("swap",formula(m-s,n,1-k)+" and "+formula(2*s-m,n,k-2),"The two probabilities are reversed."),
+            O("sign",formula(2*s-m,n,2-k)+" and "+formula(m-s,n,k-1),"Check the signs when eliminating the two unknown probabilities.")],"exact"),
           "The missing probabilities sum to "+F(s,n)+". Their weighted contributions and "+F(k)+" times $z$ sum to "+F(m,n)+". Eliminate one probability."),
         P("Find the least feasible value of $z$.",1,ans.frac(loN,loD),
           "Nonnegative $\\mathrm{P}(X=1)$ and $z$ give the lower bound "+F(loN,loD)+"."),
@@ -36,14 +36,14 @@
           "Nonnegative $\\mathrm{P}(X=2)$ gives the upper bound "+F(hiN,hiD)+". The remaining constraints allow it."),
         P("Find the minimum possible qualifying probability for A. On paper, give a compatible table that attains it.",2,ans.frac(...lowQ),
           "Qualifying probability is "+formula(m-s,n,2-k)+", decreasing as $z$ increases.",
-          "At the greatest value of $z$, the four masses are "+witness(hiN,hiD)+"."),
+          "At the greatest value of $z$, the four probabilities are "+witness(hiN,hiD)+"."),
         P("Find the maximum possible qualifying probability for A. On paper, give a compatible table that attains it.",1,ans.frac(...highQ),
-          "At the least value of $z$, the four masses are "+witness(loN,loD)+".")
+          "At the least value of $z$, the four probabilities are "+witness(loN,loD)+".")
       ];
       const end={
         strict:()=>P("Can A strictly beat B on both qualifying and scoring "+F(k)+"?",2,
           choice(r,[O("never","No. One probability increases only as the other decreases.","B's value of z is the crossover for both."),
-            O("always","Yes. Increasing the top-score mass improves both probabilities.","The mean constraint forces the middle mass to fall faster."),
+            O("always","Yes. Increasing the top-score probability improves both probabilities.","The mean constraint forces the middle probability to fall faster."),
             O("ties","Yes. Matching B on both qualifies as strictly beating B.","A tie is not a strict improvement.")],"never"),
           "Beating B on qualifying needs $z<"+fmt.frac(b,n)+"$, while beating B on the top score needs $z>"+fmt.frac(b,n)+"$."),
         weak:()=>P("If A must be at least as good as B on both measures, what value of $z$ can A use?",2,ans.frac(b,n),
@@ -54,10 +54,10 @@
             O("none","No. There are no compatible tables.","The endpoint tables already show feasibility.")],"not-unique"),
           "Both endpoint tables preserve the same expectation and zero-score probability, but their probabilities of qualifying differ."),
         inconsistent:()=>P("Keep A's zero-score probability unchanged. Could A change its reported expectation to "+F(k*s+1,n)+"?",2,
-          choice(r,[O("impossible","No. Even moving all nonzero mass to the top score would not reach it.","The proposed expectation exceeds the largest possible."),
-            O("possible","Yes. Increase the probability of the top score enough.","The top-score probability cannot exceed all nonzero mass."),
-            O("unknown","The answer cannot be determined without knowing every mass.","The highest score gives a sharp upper bound regardless of the other masses.")],"impossible"),
-          "At most "+F(s,n)+" of the mass is at nonzero scores, each at most "+F(k)+", so the expectation cannot exceed "+F(k*s,n)+".")
+          choice(r,[O("impossible","No. Even moving all the probability for nonzero scores to the top score would not reach it.","The proposed expectation exceeds the largest possible."),
+            O("possible","Yes. Increase the probability of the top score enough.","The top-score probability cannot exceed the total for nonzero scores."),
+            O("unknown","The answer cannot be determined without knowing every probability.","The highest score gives a sharp upper bound regardless of the other probabilities.")],"impossible"),
+          "At most "+F(s,n)+" of the probability is at nonzero scores, each at most "+F(k)+", so the expectation cannot exceed "+F(k*s,n)+".")
       };
       return {params:{n,k,p0,p1,p2,b,m,mode},stem:"Two teams use one scoring station. Score $X$ is "+F(0)+", "+F(1)+", "+F(2)+" or "+F(k)+". At least two points qualifies. Team A only reports $\\mathrm{P}(X=0)="+fmt.frac(p0,n)+"$ and $\\mathrm{E}(X)="+fmt.frac(m,n)+"$. Team B reports the table.",
         table:{head:["Score","B probability"],rows:[[F(0),p0f],[F(1),F(p1,n)],[F(2),F(p2,n)],[F(k),z]]},

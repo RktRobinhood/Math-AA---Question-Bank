@@ -63,11 +63,11 @@
       }
       if(level===5){
         U=b**q+rng.int(1,b**(q+1)-b**q-1);gap=rng.pick([2,3,4,5]);baseUnits=coef*gap;bound=coef*U*(U+gap);
-        stem+=" Each tile needs "+F(unit)+(unit===1?" memory unit.":" memory units.")+" The viewer also stores a list of tile rows. The list uses "+F(baseUnits)+" memory units at zoom zero and is multiplied by the side scale factor at each zoom step. Tiles and index together can use at most "+F(bound)+" memory units.";
+        stem+=" Each tile needs "+F(unit)+(unit===1?" memory unit.":" memory units.")+" The viewer also stores a list of tile rows. The list uses "+F(baseUnits)+" memory units at zoom zero and is multiplied by the side scale factor at each zoom step. Tiles and list together can use at most "+F(bound)+" memory units.";
         parts=[along,increase,
-          P("Write down the total memory used at zoom zero.",1,ans.int(coef+baseUnits),"Add "+F(coef)+" for the original tiles to "+F(baseUnits)+" for the original index."),
+          P("Write down the total memory used at zoom zero.",1,ans.int(coef+baseUnits),"Add "+F(coef)+" for the original tiles to "+F(baseUnits)+" for the original list."),
           P("Let "+M("u="+b+"^z")+" where "+M("z")+" is the zoom level. Find the positive value of "+M("u")+" when the memory limit is reached exactly.",3,ans.int(U),
-            "The tiles use "+M(coef+"u^2")+" memory units, and the index uses "+M(baseUnits+"u")+".",
+            "The tiles use "+M(coef+"u^2")+" memory units, and the list uses "+M(baseUnits+"u")+".",
             M("u^2+"+gap+"u-"+fmt.num(U*(U+gap))+"="+fmt.factor(U,"u")+fmt.factor(-U-gap,"u")+"=0")+".",
             "The negative root is not possible since "+M("u="+b+"^z>0")+"."),
           P("Find the greatest allowed whole-number zoom level.",2,ans.int(q),

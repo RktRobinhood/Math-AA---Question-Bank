@@ -21,8 +21,10 @@
       const rows=order.map(i=>base[i].map(j=>order.indexOf(j)).sort((a,b)=>a-b));
       const b=order.indexOf(1),c=order.indexOf(2),name=i=>alphabet[i];
       const m=x=>rows.map((ends,i)=>rows.map((_,j)=>+(ends.includes(j)||(i===0&&j===x))));
-      const mb=m(b),mc=m(c),mode=rng.pick(["earliest","minimum-three","pooled","limit","decode"]);
+      const mb=m(b),mc=m(c),picked=rng.pick(["earliest","minimum-three","pooled","limit","decode"]);
       const first=Array.from({length:5},(_,i)=>i+2).find(k=>result(mb,k)[b]!==result(mc,k)[b]);
+      // A limit below the first diagnostic needs at least one permitted length of two or more.
+      const mode=picked==="limit"&&first<3?"earliest":picked;
       const low=mode==="minimum-three"||mode==="decode"?3:2;
       const hi=mode==="limit"?first-1:6;
       const diagnostic=Array.from({length:Math.max(0,hi-low+1)},(_,i)=>low+i).find(k=>result(mb,k)[b]!==result(mc,k)[b]);
@@ -33,8 +35,8 @@
       const options=[O("yes","Yes. A sufficiently large matrix power will always distinguish the models.","A later power can help only if the output keeps the distinguishing endpoints separate."),
         O("no","No. At every length the two models differ, if at all, by exchanging the two pooled endpoint counts.","Pair walks by exchanging the two ambiguous endpoint labels."),
         O("sum","Yes. Adding all the endpoint counts removes the ambiguity.","Adding pooled counts discards information and cannot distinguish these models.")];
-      const bounds=hi<low?"at most one step":hi===6?T`between $${low}$ and $6$ steps inclusive`:T`between $${low}$ and $${hi}$ steps inclusive`;
-      const method=T`Compute the A-start row using the chosen power of each matrix, comparing the entry for ${name(b)}. ${diagnostic?`The first permitted unequal pair is at $${diagnostic}$ steps: $${result(mb,diagnostic)[b]}$ with A→${name(b)}, and $${result(mc,diagnostic)[b]}$ with A→${name(c)}.`:"No permitted count reaches the first unequal pair."}`;
+      const bounds=hi===low?T`exactly $${low}$ steps`:hi===6?T`between $${low}$ and $6$ steps inclusive`:T`between $${low}$ and $${hi}$ steps inclusive`;
+      const method=T`Compute the A-start row using the chosen power of each matrix, comparing the entry for ${name(b)}. ${diagnostic?`The first permitted unequal pair is at $${diagnostic}$ steps: $${result(mb,diagnostic)[b]}$ with A→${name(b)}, and $${result(mc,diagnostic)[b]}$ with A→${name(c)}.`:"The two counts are equal at every permitted length."}`;
       const ends=mode==="pooled"?P("The operator can instead report just the total number of walks over all endpoints at each length. Can this reveal the added passage?",3,choose(rng,options,"no"),proof):
         mode==="decode"?P(T`The borrowed counter can isolate walks ending at ${name(b)}. Its first permitted diagnostic uses $${diagnostic}$ steps and reports $${read}$. Which passage was added?`,3,choose(rng,[
           O("b",T`A→${name(b)}`,"Compare the count in this model with the observed count."),

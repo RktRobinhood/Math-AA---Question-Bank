@@ -43,18 +43,18 @@ E.register({
    stem:"The diagram shows all currently open undirected links in a park. An inspection must start and finish at "+start+" and use each open link exactly once. Existing links cannot close. The table shows optional links and their one-time opening costs in credits. The unknown cost $x$ is positive. Traversal has no charge.",
    table:{head:["Optional link","Opening cost"],rows:order.map(i=>[optional[i],i===variable?"$x$":F(weights[i])])},
    parts:[
-    P("Identify the vertices of odd degree and explain why the current inspection is impossible.",2,pick(r,[
+    P("Which vertices have odd degree, making the inspection impossible at present?",2,pick(r,[
       O("odd",odd,"Each listed vertex meets three open links."),
       O("even",even,"These vertices meet two open links, so their degrees are even."),
       O("all",nodes.slice().sort().join(", "),"The outer loop contributes two links per vertex; the extra links do not touch every vertex.")
     ],"odd"),odd+" have degree three. A closed inspection would have to enter and leave each visited vertex, so every degree would be even."),
-    P("Find every set of optional links that would make the inspection possible. Explain how considering one optional link makes your list complete.",5,pick(r,[
+    P("Find every set of optional links that would make the inspection possible.",5,pick(r,[
       O("both",optionsStr(short,long),"Check that each originally odd vertex gains one link."),
       O("mixed",optionsStr([0,1],[2,3,4,5]),"This leaves the degrees of some vertices odd."),
       O("wrong-pair",optionsStr([0,4],[1,2,3,5]),"Check the number of new links at each originally odd vertex.")
     ],"both"),"The optional links form the cycle "+route([a,d,b,f,c,e,a])+". Each originally odd vertex needs exactly one of its two optional links; the other two vertices need both or neither.",
     "If "+optional[0]+" opens, the degree conditions force exactly these links: "+setString(short)+". If it does not, they force exactly these links: "+setString(long)+". The original loop keeps both resulting graphs connected."),
-    P("For which positive value of $x$ do the plans cost the same? State which set is cheaper on either side of this value.",3,A.int(boundary),
+    P("For which positive value of $x$ do the plans cost the same?",3,A.int(boundary),
      "The plan with links "+setString(variablePlan)+" costs $x+"+running+"$ credits. The plan with links "+setString(fixedPlan)+" costs "+F(fixedCost)+" credits.",
      "The costs agree at $x="+boundary+"$; the set with the unknown cost is cheaper below this value and the other set is cheaper above it."),
     P("Now let $x="+rv+"$. Give a closed inspection route for a cheapest plan and check that every open link is used once.",3,pick(r,[

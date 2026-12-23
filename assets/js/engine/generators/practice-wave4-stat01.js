@@ -56,7 +56,7 @@
             T`An estimate at most ${F(nThreshold,4)} means the cumulative count read at this time is at least ${F(ranks)}. The first allowed integer that works is $m=${v(weak)}$.`),
           P(T`Find the smallest count $m$ for which the estimated median is strictly less than ${F(nThreshold,4)} minutes.`,2,ans.int(strict),
             T`Now the cumulative count at the time must exceed ${F(ranks)}. The first allowed integer that works is $m=${v(strict)}$.`),
-          P(T`Take $m=${v(witness)}$. In each class put all the observations at one time. Keep that time fixed for the first and last classes. Which middle-class time pairs give a true median below and above ${F(nThreshold,4)} minutes?`,2,choice(rng,[
+          P(T`Take $m=${v(witness)}$. In each class put all the observations at one time. Keep that time fixed for the first and last classes. Each pair below is (time in the second class, time in the third class). Which pairs give a true median below and above ${F(nThreshold,4)} minutes?`,2,choice(rng,[
             O("both",both,"Keep the class frequencies fixed while moving times inside the corresponding classes."),
             O("same",T`Below: ${middle(rawLow)}. Above: ${middle(rawLow)}.`,"Identical raw records cannot show different medians."),
             O("reverse",T`Below: ${middle(rawHigh)}. Above: ${middle(rawLow)}.`,"Check the direction of the inequalities for the sorted central pair.")

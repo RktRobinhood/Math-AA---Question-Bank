@@ -66,7 +66,7 @@
         parts=[
           P("Find the perpendicular distance from A to the rail.",2,ans.int(u),T`Its closest point is the origin. Use $\sqrt{${a}^2+${h}^2}=${u}$.`),
           P("Find the perpendicular distance from B to the rail.",2,ans.int(v),T`Its closest rail point is $(${d},0,0)$. Use $\sqrt{${b}^2+${k}^2}=${v}$.`),
-          P("In a flat drawing with A above the rail and B below it, find the gradient of the straight line joining their images. Give three significant figures.",2,ans.sf(-(u+v)/d,3),flat,T`The vertical change is $-${u}-${v}$ and horizontal change is $${d}$.`),
+          P(T`In a flat drawing the rail is the horizontal axis. A and B keep their x-coordinates and their perpendicular distances from the rail, with A drawn above it and B below it. Find the gradient of the straight line joining A and B in this drawing. Give three significant figures.`,2,ans.sf(-(u+v)/d,3),flat,T`The vertical change is $-${u}-${v}$ and horizontal change is $${d}$.`),
           P("If a socket could be installed anywhere on the rail, where would the shortest cable meet it? Give the x-coordinate to three significant figures.",2,ans.sf(ideal,3),"In the flat drawing the straight segment is shorter than any broken route. It crosses the rail inside the allowed segment.",slope),
           P("Find the total cable length using socket L, to three significant figures.",2,ans.sf(X,3),T`Add $\sqrt{${x}^2+${u}^2}+\sqrt{(${d}-${x})^2+${v}^2}$.`),
           last,

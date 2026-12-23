@@ -68,7 +68,7 @@
           P("Give the greatest reserved-plan success probability, to three significant figures.",2,ans.sf(f.probs[f.best],3),"Multiply the two cumulative Poisson probabilities for the best reserved split."),
           P("Find the success probability for "+F(below)+" shared slots. Give three significant figures.",3,ans.sf(f.sharedBelow,3),
             "The sum of the independent Poisson counts has mean "+M(S)+". Find its cumulative probability through "+F(below)+"."),
-          P("Which is the smallest of the two shared plans that meets the target?",2,ans.choice(r,decision.find(o=>o.value===right),decision.filter(o=>o.value!==right)),
+          P("Shared plans with "+F(below)+" and "+F(f.k)+" slots are available. Which is the smallest plan that meets the target?",2,ans.choice(r,decision.find(o=>o.value===right),decision.filter(o=>o.value!==right)),
             "Compare the probability for "+F(below)+" slots with "+M(t+"\\%")+". If it is too small, evaluate the cumulative probability through "+F(f.k)+" for the larger plan.")];
       }
       return {stem,table,graph,parts,params:{...f,order}};

@@ -36,7 +36,7 @@
             T`Substitute $x=${p}$ and $b=${tex(p*p,m)}$ into $R(x)$ to get ${F(m)}.`,
             reported===m?"The reported height agrees.":"The reported height is not possible with the reported peak setting."),
           P("Which argument shows the peak is a maximum over the entire domain?",2,pick(rng,"global",[
-            O("global",T`$${m}-R(x)=\dfrac{(x-${p})^2}{x+b}$ is never negative.`),
+            O("global",T`With $H$ the actual peak height, $H-R(x)=\dfrac{(x-${p})^2}{x+b}$ is never negative.`),
             O("stationary","A stationary point is always a global maximum."),
             O("ends",T`$R(x)$ is zero at both endpoints, so every interior point is a global maximum.`)]),
             T`Since $x+b>0$, the displayed difference is non-negative and is zero only when $x=${p}$. Alternatively the numerator of $R'(x)$ decreases strictly on the domain and changes sign from positive to negative at $x=${p}$.`),

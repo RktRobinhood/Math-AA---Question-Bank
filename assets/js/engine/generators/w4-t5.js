@@ -8,7 +8,7 @@ const p=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
 const q=(stem,params,...parts)=>({stem,params,parts});
 const T=x=>F.m(String(x)), round=x=>A.sf(x,3), self=x=>A.self(x);
 const inv=(f,a,b)=>{for(let j=0;j<52;j++){const x=(a+b)/2;if(f(x)<0)a=x;else b=x;}return (a+b)/2;};
-const add=(id,u,rep,l,syllabus,skills,title,build)=>E.register({type:"w4-t5-"+id,unknown:u,representation:rep,format:"value",levels:[l],home:"aa-sl",syllabus,skills:skills.split(" "),title,calculator:l===4,source:"original-wave-4",build});
+const add=(id,u,rep,l,syllabus,skills,title,build,extra={})=>E.register({type:"w4-t5-"+id,unknown:u,representation:rep,format:"value",levels:[l],home:"aa-sl",syllabus,skills:skills.split(" "),title,calculator:l===4,source:"original-wave-4",build,...extra});
 
 add("paired-chord-calibration","separate-even-and-odd-contributions","table",3,["5.1"],"SL5.1.chord-to-tangent SL5.1.estimate-limit","Separate the effects on two opposite chord gradients",({rng:r})=>{
  const x=r.int(3,12),h=r.int(2,6),a=r.int(2,17)*r.sign(),b=r.int(2,8)*r.sign(),c=r.int(2,5),up=a+b*h+c*h*h,down=a-b*h+c*h*h;
@@ -42,13 +42,15 @@ add("monotonicity-with-hole","decrease-separated-by-excluded-input","equation",3
   p(R`Find $f'(${c+1})$ exactly.`,1,A.int((c+1-a)*(c+1-b)),R`At $x=${c+1}$ the denominator equals $1$. The product of the numerator factors is $${(c+1-a)*(c+1-b)}$.`));
 });
 
-add("rising-window-in-cycles","combine-two-rising-intervals","equation",4,["5.2"],"SL5.2.increasing-decreasing-intervals SL5.2.sign-at-point","Combine two increasing intervals within a nonaligned observation window",({rng:r})=>{
+add("rising-window-in-cycles","combine-two-rising-intervals","equation",4,["5.2"],"SL5.2.increasing-decreasing-intervals SL5.2.sign-at-point","Combine two increasing intervals within a nonaligned observation window",({rng:r,course})=>{
  const a=r.int(21,78)/100,k=r.int(2,7),lo=r.int(1,3)/100,rgt=r.int(20,45)/100,
     stop=(2+rgt)/k,t0=lo/k,w=Math.acos(a)/(Math.PI*k),
     tL=w,tR=2/k-w,lenL=tL-t0,lenR=Math.min(stop,2/k+w)-tR;
- return q(R`The rate of change of a signal satisfies $S'(t)=@cos(${k}@pi t)-${num(a)}$, with angles in radians. Observe it on $@left[@dfrac{${num(lo)}}{${k}},@dfrac{${num(2+rgt)}}{${k}}@right]$. Time is in seconds.`,{a,k,lo,rgt},
+ // AI SL has no radian measure, so its students meet the same wave in degrees.
+ const deg=course==="ai-sl",wave=deg?R`@cos(${180*k}t^{@circ})`:R`@cos(${k}@pi t)`,mode=deg?"with the angle in degrees":"with angles in radians";
+ return q(R`The rate of change of a signal satisfies $S'(t)=${wave}-${num(a)}$, ${mode}. Observe it while $${num(lo)}@le ${k}t@le ${num(2+rgt)}$. Time is in seconds.`,{a,k,lo,rgt},
   p("Find the first positive time when the signal changes from increasing to decreasing. Give three significant figures.",2,round(tL),
-  R`Solve $@cos(${k}@pi t)=${num(a)}$ in the first half-period. The first boundary is $t@approx${sf(tL)}$.`),
+  R`Solve $${wave}=${num(a)}$ in the first half-period. The first boundary is $t@approx${sf(tL)}$.`),
   p("Find the time when the signal next starts increasing. Give three significant figures.",2,round(tR),
   R`In the remainder of the same period, the cosine crosses the threshold at $t=@dfrac{2}{${k}}-t_{1}@approx${sf(tR)}$, where $t_{1}$ is the first boundary.`),
   p("Find the total time within the observed interval for which the signal is increasing. Give three significant figures.",2,round(lenL+lenR),
@@ -116,9 +118,9 @@ add("balanced-chord-quartic","zero-secant-calibrates-monotonicity","equation",5,
  return q(R`The curve $f(x)=${a}(x-${h})^4-B(x-${h})^2+${c}$ has a horizontal chord joining the points at $x=${h}-${d}$ and $x=${h}+${e}$.`,{a,s,h,c,d,e},
   p("Use the chord condition to find $B$ exactly.",3,A.int(b),
     R`A horizontal chord means equal endpoint values. Cancel the constant and use $B(${e}^2-${d}^2)=${a}(${e}^4-${d}^4)$. Divide by the positive difference of squares: $B=${num(b)}$.`),
-  p("State all maximal open intervals on which $f$ is strictly increasing.",3,self(R`$(${h-k},${h})$ and $(${h+k},@infty)$.`),
+  p("Find all the open intervals on which $f$ is increasing.",3,self(R`$(${h-k},${h})$ and $(${h+k},@infty)$.`),
     R`With $z=x-${h}$, the derivative is $${4*a}z(z-${k})(z+${k})$. It is positive when $-${k}<z<0$ or $z>${k}$.`),
   p(R`Find the exact vertical distance between the stationary point at $x=${h}$ and the one to its right.`,2,A.int(v),
     R`At the central point, $f=${c}$. At the right-hand stationary point, use $z=${k}$ and $B=2(${a})(${k})^2$. The central point is higher by $${a}(${k})^4=${num(v)}$.`));
-});
+},{notFor:["ai-sl"]});
 })(typeof window==="undefined"?globalThis:window);

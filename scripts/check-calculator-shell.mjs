@@ -71,7 +71,7 @@ function sharedFrame(html, page, expected, cacheVersionRequired) {
     return list[0];
   };
   const shell = exactlyOne('script', 'src', 'assets/js/shell.js');
-  if (cacheVersionRequired) assert.equal(shell.search, luckyShellPages.has(page) ? '?v=nav-5-lucky' : versionedShell, page + ' needs the common shell cache revision');
+  if (cacheVersionRequired) assert.equal(shell.search, luckyShellPages.has(page) ? '?v=nav-6-practice' : versionedShell, page + ' needs the common shell cache revision');
   exactlyOne('script', 'src', 'assets/js/course.js');
   exactlyOne('script', 'src', 'assets/js/courses.js');
   exactlyOne('link', 'href', 'assets/css/styles.css');

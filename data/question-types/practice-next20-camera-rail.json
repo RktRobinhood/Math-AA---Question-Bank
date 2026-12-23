@@ -14,13 +14,15 @@
       "syllabus": [
         "3.2",
         "2.6",
-        "2.2"
+        "2.2",
+        "2.7"
       ],
       "skills": [
         "SL3.2.cosine-rule-side",
         "SL2.6.vertex",
         "SL2.2.inverse-undo",
-        "SL2.2.domain"
+        "SL2.2.domain",
+        "SL2.7.solve-equation"
       ],
       "unknowns": [
         {
