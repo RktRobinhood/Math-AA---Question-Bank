@@ -455,7 +455,7 @@
     if (row.status === 'unavailable') return 'no questions yet';
     if (row.status === 'not-started') return row.attempts ? `not started · ${row.correct}/${row.attempts}` : 'not started';
     if (row.status === 'real-only') return row.attempts ? `past-paper questions · ${row.correct}/${row.attempts}` : 'past-paper questions';
-    if (row.status === 'exam') return 'exam questions';
+    if (row.status === 'exam') return 'exam level';
     if (row.status === 'review-due') return 'review due';
     if (row.status === 'refresh') return 'refreshing';
     if (row.status === 'level') return row.milestone >= 5 ? 'targeted practice' : `level ${row.level}`;
@@ -889,7 +889,7 @@
     const paper = q ? (C.info.papers || []).find(p => p.id === q.paper) : null;
     const whole = item.types?.length ? ' Exam questions cover the whole subtopic, not only the question types you chose.' : '';
     const why = item.reason === 'review' ? 'A review with a real exam question. Mark it yourself with the markscheme.' + whole
-      : item.reason === 'exam' ? 'You are at exam level here: a real exam question. Mark it yourself with the markscheme.' + whole
+      : item.reason === 'exam' ? 'You are at exam level here, so now and then you get a real exam question. Mark it yourself with the markscheme.' + whole
       : `There is no generated practice for ${item.unit} in ${C.short} yet, so here is a real exam question. Mark it yourself with the markscheme.`;
     return h('section', { class: 'block qcard', tabindex: '-1' },
       h('div', { class: 'qmeta' }, chip(item.unit), h('span', { text: q ? `Past-paper question · ${realTitle(q)}` : 'Past-paper question' }), h('span', { class: 'sp' }),
