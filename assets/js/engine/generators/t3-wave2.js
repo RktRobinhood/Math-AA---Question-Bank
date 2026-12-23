@@ -5,7 +5,7 @@ const E=root.QBEngine,{ans:A,fmt:F}=E,{frac,surd,sf,num,br}=F;
 const T=String.raw, D=Math.PI/180,C=x=>A.sf(x,3), I=x=>A.int(x);
 const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
 const Q=(params,stem,...parts)=>({params,stem,parts});
-const V=(...z)=>T`\left(${z.map(num).join(",\, ")}\right)`;
+const V=(...z)=>T`\left(${z.map(num).join(",\\, ")}\right)`;
 const S=x=>sf(x,3), M=x=>F.m(String(x));
 function add(id,title,home,c,skills,lv,rep,build,extra={}){
  E.register({type:"t3-wave2-"+id,title,home,syllabus:[c],skills:skills.split(" "),levels:[lv],calculator:lv===4,representation:rep,unknown:"result",format:"value",build,...extra});

@@ -59,7 +59,7 @@
             ],mode==="hit"?"equal":"above"),
             "The gaps stay positive until the last step. Its multiplier is "+V(R.sub(one,R.mul(R.mul(h,k),R.add(one,R.mul(steps-1,h)))))+".",
             mode==="hit"?"Euler lands at $A$ although the exact solution cannot. If continued, its zero slope keeps the estimate there.":"Euler overshoots $A$, which is impossible for this exact solution."),
-          P("Now use $n$ equal steps on $[0,T]$. Which strict inequality ensures all estimates strictly increase while staying below $A$?",3,choice(r,[
+          P("Now use $n$ equal steps on $[0,T]$. Which inequality is true exactly when all $n$ steps give a strictly larger estimate that is still below $A$?",3,choice(r,[
             O("strict","$kT((1+T)n-T)<n^2$","The last evaluated slope has the largest multiplier."),
             O("weak","$kT((1+T)n-T)\\le n^2$","Equality at the last step lands exactly on the target."),
             O("left-only","$kT<n$","This checks only the first multiplier, not the last one."),

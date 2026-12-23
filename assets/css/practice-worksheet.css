@@ -25,3 +25,5 @@
   .ws-work-label { font-size: 9pt; color: #555; }
   .ws-rule { height: 7mm; border-bottom: 0.3pt solid #c1c1c1; }
 }
+/* A long stem must not squeeze the question number against the first word. */
+.ws-doc .pl > b:first-child { flex: none; }

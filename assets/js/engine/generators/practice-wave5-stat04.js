@@ -39,7 +39,7 @@
           "Shifting the observations is not a valid way of improving the precision of the original report.");
       }
       return {params:{n,M,d,a,b,tcrit,mode,cap},table,
-        stem:"A lab takes two independent batches of measurements of processing time. For this question, assume all the original observations are independent and come from one normal population with unknown variance. The sample standard deviations in the table use the sample-size-minus-one denominator. The lab combines the batches to compute a single "+F(95)+" percent one-sample $t$ confidence interval. Use critical value $"+tcrit.toFixed(3)+"$ and keep unrounded intermediate values. Give noninteger numerical answers to three significant figures.",
+        stem:"A lab takes two independent batches of measurements of processing time. For this question, assume all the original observations are independent and come from one normal population with unknown variance. The sample standard deviations in the table use the sample-size-minus-one denominator. The lab combines the batches to compute a single "+F(95)+" percent one-sample $t$ confidence interval. Use critical value $"+tcrit.toFixed(3)+"$ and keep unrounded intermediate values. To combine two batches, add for each batch $(n-1)s^2+n(\\bar{x}-m)^2$, where $n$, $s$ and $\\bar{x}$ are its size, sample standard deviation and mean, and $m$ is the overall mean. The total is the sum of squared deviations of all the readings from $m$. Give noninteger numerical answers to three significant figures.",
         parts:[
           P("Find the mean of the combined observations in seconds.",2,ans.int(M),
             "The batches have the same size, so the combined mean is the average of their means."),

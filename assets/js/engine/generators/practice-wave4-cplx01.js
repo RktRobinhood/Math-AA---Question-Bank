@@ -15,9 +15,9 @@
       const p=rng.int(1,4),q=rng.nonzero(-4,4),A=p*p+q*q,B=p*p-q*q,D=2*p*q,M=2*rng.nonzero(-4,4),s=rng.pick([1,-1]),j=rng.int(1,3);
       const toZ=(u,v)=>[p*u-q*v,q*u+p*v], make=(fixed,free)=>s===1?toZ(fixed,free):toZ(free,fixed);
       const r=make(A*M,0), z=make(M/2,0), zOther=z.map(x=>-x), above=[make(M/2,j),make(M/2,-j)];
-      const min=A*(M/2)**2, mode=rng.pick(["below","equal","above"]), displayed=mode==="below"?min-1:mode==="equal"?min:min+A*j*j;
-      const count=mode==="below"?0:mode==="equal"?1:2;
-      const summary=mode==="below"?"There is no possible input.":mode==="equal"?"The only possible input is "+C(z)+".":"The possible inputs are "+C(above[0])+" and "+C(above[1])+".";
+      const min=A*(M/2)**2, mode=rng.pick(["below","above"]), displayed=mode==="below"?min-1:min+A*j*j;
+      const count=mode==="below"?0:2;
+      const summary=mode==="below"?"There is no possible input.":"The possible inputs are "+C(above[0])+" and "+C(above[1])+".";
       const rname=s===1?"u":"v", vname=s===1?"v":"u", den=s===1?"1+t":"1-t";
       const accessible="At $t="+s+"$, the component $"+rname+"$ is fixed at "+F(M/2)+" and $"+vname+"$ is free.";
       return {params:{p,q,A,B,D,M,s,j,r,min,mode,displayed},stem:"For real $t$, an instrument records $H_t(z)="+A+"z+t("+Z(B,D)+")\\overline z$. The recorded output is "+C(r)+". Write $z=x+y\\mathrm{i}$ with real $x,y$.",
@@ -32,7 +32,7 @@
               O("minus","Only $t=-1$; the other setting has no solution."),
               O("both","Both; both systems become dependent."),
               O("neither","Neither; both systems are inconsistent.")]),
-            "Write $z=("+Z(p,q)+")(u+v\\mathrm{i})$, with $u,v$ real. Then $H_t(z)="+A+"("+Z(p,q)+")((1+t)u+(1-t)v\\mathrm{i})$.",
+            "Since $("+Z(p,q)+")^2="+Z(B,D)+"$, it helps to write $z=("+Z(p,q)+")(u+v\\mathrm{i})$, with $u,v$ real. Then $H_t(z)="+A+"("+Z(p,q)+")((1+t)u+(1-t)v\\mathrm{i})$.",
             "With this output, the equations are $("+den+")"+rname+"="+M+"$ and $("+(s===1?"1-t":"1+t")+")"+vname+"=0$. "+accessible+" At $t="+(-s)+"$ the required nonzero component cannot be obtained."),
           P("At $t="+s+"$, the instrument also reports $|z|="+fmt.surd(displayed)+"$. How many inputs now fit both readings? State them on paper.",3,ans.int(count),
             accessible+" The squared modulus is $"+min+"+"+A+vname+"^2$. "+summary),

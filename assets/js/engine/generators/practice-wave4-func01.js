@@ -45,18 +45,12 @@
         (mode==="touch"?"The times for which both intensities meet the ceiling have exactly one common point.":"There is no time for which both graphs reach the ceiling.")+" The equal display readings occur only at the genuine crossing, at "+F(x)+"."
       ];
       const inference=reverse==="infer-ceiling";
-      const comparison=mode==="overlap"?[
-        O("correct","At a different matching time the true intensities differ, although both readings show the ceiling.","The graphs intersect at only one time."),
-        O("identical","The intensities agree at every time that the readings agree.","Two above-ceiling intensities need not be equal."),
-        O("different","Matching readings can never correspond to equal true intensities.","They do at the genuine intersection.")
-      ]:mode==="touch"?[
-        O("correct","Both readings show the ceiling, and the true intensities are equal.","The true crossing lies on the ceiling."),
-        O("different","They show the ceiling, but the true intensities are unequal.","The only matching time is the genuine crossing."),
-        O("below","The true intensities are equal below the ceiling.","The crossing is exactly on the ceiling, not below it.")
-      ]:[
-        O("correct","The equal reading is below the ceiling and gives the true intensity.","Neither graph reaches the ceiling at the crossing."),
-        O("capped","Both readings at the genuine crossing are capped.","The ceiling lies above the genuine crossing."),
-        O("no","The meter loses all evidence of the genuine crossing.","The true crossing is visible because it is below the ceiling.")
+      // One list for every case, so neither the prompt nor the options answer part (b).
+      const comparison=[
+        O("overlap","The displays also match at times when the actual intensities differ.","Matching readings away from the crossing need both intensities to reach the ceiling."),
+        O("touch","The displays match only when both actual intensities equal the ceiling.","Compare the intensity at the crossing with the ceiling."),
+        O("true-only","The displays match only when both actual intensities are equal and below the ceiling.","Compare the intensity at the crossing with the ceiling."),
+        O("never","The displays do not match when the actual intensities are equal.","Equal intensities always give equal readings.")
       ];
       return {params:{mode,reverse,x,d,width,a,H,star,c4,length4,reverse64,window},
         stem:"Two settings for a stage light are tested in separate runs. Their actual intensities are $f(t)="+f+"$ and $g(t)="+g+"$ for $"+(x-width)+"\\le t\\le "+(x+width)+"$, where $t$ is the time in seconds. The same meter is used in each test. It displays the actual intensity unless the intensity exceeds a ceiling, in which case it displays the ceiling. For the first trial the ceiling is "+F(c4,4)+".",
@@ -77,10 +71,8 @@
             "The graphs are mirror images about $t="+x+"$. An interval of length "+F(length4,4)+" has endpoints "+F(low8,8)+" and "+F(high8,8)+".",
             "At the left endpoint the lower intensity is $g$. Substitution gives $g\\left("+fmt.frac(low8,8)+"\\right)="+fmt.num(reverse64/64)+"$."+
             (inference?" This is the ceiling.":" Any higher ceiling shrinks the overlap, so this is the largest possible value.")),
-          P(mode==="overlap"?
-            "In the first trial, what can you conclude at a matching time other than "+F(x)+"?":
-            "At the matching time in the first trial, what statement describes the readings and the true intensities?",2,
-            choice(rng,comparison,"correct"),
+          P("Which statement about the first trial is correct?",2,
+            choice(rng,comparison,mode),
             mode==="overlap"?"All matching times except "+F(x)+" hide a difference in the two true intensities.":
             mode==="touch"?"At "+F(x)+", both actual intensities equal the ceiling "+F(star)+". If the ceiling were lowered, a whole interval of apparent agreement would appear.":
             "At "+F(x)+", the actual intensities agree at "+F(star)+", which the meter displays unchanged. Raising the ceiling leaves this true crossing visible.")

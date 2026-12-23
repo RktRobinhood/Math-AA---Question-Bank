@@ -31,9 +31,9 @@
       const response = (k * dist) ** 2, input = v + side * dist;
       const offset = fmt.lin(1, -v), outer = fmt.lin(1, -c, "t");
       const same = T`$g_{+}(x)=${c}+${k}(${offset}),\quad g_{-}(x)=${c}-${k}(${offset})$`;
-      const stem = T`A signal with input $x$ is processed by an affine rule $g$, then by $F(t)=(${outer})^{2}$. Tests give $(F\circ g)(x)=${k * k}(${offset})^{2}$ for every real $x$. To operate, the system must have $${runLow}\le x\le ${runHigh}$ and $${bandLow}\le g(x)\le ${bandHigh}$. Both intervals include their endpoints.`;
+      const stem = T`A signal with input $x$ is processed by a linear rule $g(x)=mx+b$, then by $F(t)=(${outer})^{2}$. Tests give $(F\circ g)(x)=${k * k}(${offset})^{2}$ for every real $x$. To operate, the system must have $${runLow}\le x\le ${runHigh}$ and $${bandLow}\le g(x)\le ${bandHigh}$. Both intervals include their endpoints.`;
       const derivation = [
-        T`Write $g(x)=mx+b$. The coefficient of $x^{2}$ in $(g(x)-${c})^{2}$ is $m^{2}$, so $m=\pm${k}$.`,
+        T`The coefficient of $x^{2}$ in $(g(x)-${c})^{2}$ is $m^{2}$, so $m=\pm${k}$.`,
         T`At the vertex $x=${v}$ the recorded output is zero, so $g(${v})=${c}$. Together these give exactly two rules: ${same}.`,
         "Substituting either rule into the outer square gives the same recorded curve.",
       ];
@@ -51,7 +51,7 @@
         const radius = k * Math.max(a, b), yMax = radius ** 2;
         return {
           params: { mode, k, c, v, runLow: revisedLow, runHigh: revisedHigh, bandLow, bandHigh },
-          stem: T`A signal with input $x$ is processed by an affine rule $g$, then by $F(t)=(${outer})^{2}$. Tests give $(F\circ g)(x)=${k * k}(${offset})^{2}$ for every real $x$. To operate, the system must have $${revisedLow}\le x\le ${revisedHigh}$ and $${bandLow}\le g(x)\le ${bandHigh}$. Both intervals include their endpoints.`,
+          stem: T`A signal with input $x$ is processed by a linear rule $g(x)=mx+b$, then by $F(t)=(${outer})^{2}$. Tests give $(F\circ g)(x)=${k * k}(${offset})^{2}$ for every real $x$. To operate, the system must have $${revisedLow}\le x\le ${revisedHigh}$ and $${bandLow}\le g(x)\le ${bandHigh}$. Both intervals include their endpoints.`,
           parts: [
             P("Find the magnitude of the gradient of $g$.", 2, ans.int(k), ...derivation),
             P(T`Find $g(${v})$.`, 2, ans.int(c), derivation[1]),

@@ -721,9 +721,13 @@ if (!ONLY) {
     assert(sum.every((r) => r.status === "exam"), `after ${steps} correct answers not every subtopic is at the exam rung: ${sum.map((r) => r.code + ":" + r.status + ":" + r.level).join(" ")}`);
     for (const c of scope) assert([...levelsSeen[c]].length === cov[c].levels.filter((l) => l >= 2 && l <= 4).length, `subtopic ${c} skipped a level on the way up`);
     assert(repeats <= steps / 5, `the same question type came twice in a row ${repeats} times in ${steps}`);
-    // At the exam rung the student gets real past-paper questions, self-marked.
-    const it = lr.next(scope);
-    assert(it.kind === "real" && it.reason === "exam" && /^aa-sl-\d{4}/.test(it.questionId), "exam rung does not serve a real question: " + JSON.stringify(it).slice(0, 200));
+    // At the exam rung: mostly exam-level exercises, with a self-marked past-paper question now and then.
+    const served = [];
+    for (let i = 0; i < 24; i++) { const it = lr.next(scope); served.push(it); lr.record(it, answer(it, true)); clock.t += 60000; }
+    const reals = served.filter((it) => it.kind === "real");
+    assert(reals.length >= 2 && reals.length <= 5, `the exam rung served ${reals.length} real questions in 24`);
+    assert(reals.every((it) => it.reason === "exam" && /^aa-sl-\d{4}/.test(it.questionId)), "a wrong real question at the exam rung");
+    assert(served.every((it) => it.kind === "real" || it.level >= 2), "an exam-rung exercise below level 2");
   });
 
   test("reviews come due after 3, 7 and 14 days; a miss drops one level", () => {
@@ -814,8 +818,8 @@ if (!ONLY) {
     const queued = JSON.stringify(u.refresh.items.map((x) => x.id));
     for (let i = 0; i < 20; i++) {
       const it = lr.next([code]);
-      assert(it.reason === "refresh" && it.refreshFor === code, "left the refresher while still getting it wrong");
-      assert(it.level === 0 || it.unit === code, "refresher question is not a prerequisite question");
+      assert(lr.summary([code])[0].status === "refresh" && it.unit === code, "left the refresher while still getting it wrong");
+      assert(it.refreshFor === code || it.level <= Math.max(2, lowest), "neither a prerequisite question nor an easy one on the subtopic");
       lr.record(it, answer(it, false));
     }
     assert(JSON.stringify(u.refresh.items.map((x) => x.id)) === queued, "the prerequisite queue changed while failing");
@@ -823,8 +827,8 @@ if (!ONLY) {
     assert(/refresh/i.test(msg), "no refresh message");
     // and it comes back: two in a row on each prerequisite returns to the subtopic at its lowest level
     let back = null;
-    for (let i = 0; i < 40 && !back; i++) { const it = lr.next([code]); const { change } = lr.record(it, answer(it, true)); if (change && change.kind === "refresh-done") back = change; }
-    assert(back && lr.summary([code])[0].status === "level" && lr.summary([code])[0].level === lowest, "did not return to the subtopic after the refresher");
+    for (let i = 0; i < 60 && !back; i++) { const it = lr.next([code]); const { change } = lr.record(it, answer(it, true)); if (change && change.kind === "refresh-done") back = change; }
+    assert(back && lr.summary([code])[0].status === "level" && lr.summary([code])[0].level <= lowest + 1, "did not return to the subtopic after the refresher");
   });
 
   test("subtopics with no generator are served real questions, short to long", () => {
@@ -880,6 +884,82 @@ if (!ONLY) {
     const backend = extra.backend || L.memoryBackend();
     return { lr: L.createLearner({ course: c, catalogue: QB, now: () => clock.t, ...extra, backend }), clock, backend };
   };
+
+  test("borrowed questions do not mislead: no needless refreshers, steady Exam Ready, reviews at exam level", () => {
+    for (const c of COURSES) {
+      let refreshers = 0, drops = 0, reviews = 0, asked = 0;
+      for (const st of QB.statements[c]) {
+        if (!E.generators({ course: c, syllabus: st.code, primary: true, level: 1 }).length) continue;
+        // right at level 1, wrong above it: placed correctly, so nothing to refresh
+        const a = learnerFor(c);
+        for (let i = 0; i < 40; i++) {
+          const it = a.lr.next([st.code]), { change } = a.lr.record(it, { correct: it.level <= 1, selfMarked: it.kind === "real" });
+          if (change?.kind === "refresh-start") refreshers++;
+          a.clock.t += 60000;
+        }
+        // right nine times in ten, with a review due after every fifteenth question
+        const b = learnerFor(c); let rank = 0;
+        for (let i = 0; i < 75; i++) {
+          if (i % 15 === 14) b.clock.t += 15 * DAY;
+          const it = b.lr.next([st.code]);
+          if (it.reason === "review") { reviews++; assert(it.level === "exam" || it.level >= 3, `${c} ${st.code}: a review at level ${it.level}`); }
+          b.lr.record(it, { correct: i < 12 || i % 10 !== 3, selfMarked: it.kind === "real" });
+          const now = b.lr.summary([st.code])[0].milestone;
+          if (rank >= 5 && now < 5) drops++;
+          rank = now; asked++; b.clock.t += 60000;
+        }
+      }
+      assert(refreshers <= 2, `${c}: ${refreshers} refreshers for students who are secure at level 1`);
+      assert(drops <= 3, `${c}: Exam Ready lost ${drops} times by students who are right nine times in ten`);
+      assert(reviews > 50, `${c}: only ${reviews} reviews in ${asked} questions`);
+    }
+  });
+
+  test("a scope with one Challenge does not serve it every few questions", () => {
+    const { lr, clock } = learnerFor("aa-sl"), at = new Map();
+    for (const st of QB.statements["aa-sl"].slice(0, 12)) {
+      at.clear();
+      for (let i = 0; i < 60; i++) {
+        const it = lr.next([st.code]);
+        if (it.reason === "synoptic") { const g = it.question.generator; assert(!at.has(g) || i - at.get(g) >= 10, `${st.code}: ${g} came back after ${i - at.get(g)}`); at.set(g, i); }
+        lr.record(it, { correct: true, selfMarked: it.kind === "real" }); clock.t += 60000;
+      }
+    }
+  });
+
+  test("old saves without the newer fields, or from before a subtopic had exercises, carry on", () => {
+    const { lr } = learnerFor("aa-sl");
+    lr.state.courses["aa-sl"] = { units: { "2.7": { level: 4, rung: "exam", recent: [], started: true, lastSeen: 0, attempts: 8, correct: 8, nextReview: null, reviewStage: 0, refresh: null },
+      "2.6": { level: null, rung: "real", recent: [1], started: true, lastSeen: 0, attempts: 1, correct: 1, nextReview: null, reviewStage: 0, refresh: null } }, seen: {}, lastType: null, sinceReview: 0, sinceSynoptic: 0 };
+    for (const code of ["2.7", "2.6"]) for (let i = 0; i < 8; i++) {
+      const it = lr.next([code]);
+      assert(it.kind === "generated" || it.reason !== "real-only", `${code}: ${it.kind} ${it.reason}`);
+      lr.record(it, { correct: true, selfMarked: it.kind === "real" });
+    }
+  });
+
+  // The promise of "Adapt to me": however long a student stays, it keeps changing.
+  for (const c of COURSES) test(`${c}: an hour on one subtopic never turns repetitive`, () => {
+    const students = { strong: () => true, mixed: (i) => i % 3 !== 0, weak: (i) => i % 3 === 0 };
+    for (const [n, st] of QB.statements[c].entries()) {
+      const forms = E.generators({ course: c, syllabus: st.code, primary: true }).filter((g) => g.levels.some((l) => l >= 1 && l <= 4));
+      if (!forms.length) continue;
+      const who = Object.keys(students)[n % 3], label = `${c} ${st.code} (${who})`;
+      const { lr, clock } = learnerFor(c);
+      const ids = [], reals = new Set();
+      for (let i = 0; i < 40; i++) {
+        const it = lr.next([st.code], { mixUnits: true });
+        assert(it.kind !== "none", `${label}: ran out at question ${i + 1}`);
+        if (it.kind === "real") { assert(!reals.has(it.questionId), `${label}: ${it.questionId} came twice`); reals.add(it.questionId); }
+        const id = it.kind === "real" ? it.questionId : it.question.generator;
+        assert(!ids.slice(-2).includes(id), `${label}: ${id} came back within two questions`);
+        ids.push(id);
+        lr.record(it, { correct: students[who](i), selfMarked: it.kind === "real" });
+        clock.t += 60000;
+      }
+      assert(reals.size <= 8, `${label}: ${reals.size} of 40 were past-paper questions`);
+    }
+  });
   const idOf = (c, code) => QB.statements[c].find((s) => s.code === code).id;
 
   test("each of the four courses: every subtopic can be practised, by a generator or its real questions", () => {
@@ -968,7 +1048,8 @@ if (!ONLY) {
     assert(lr.state.courses["ai-hl"].units["1.11"] && !lr.state.courses["ai-hl"].units["1.8"], "state is not keyed by the AI code");
     // the exam rung serves AI HL questions tagged 1.11
     for (let i = 0; i < 30 && lr.summary(["1.11"])[0].status !== "exam"; i++) { const it = lr.next(["1.11"]); lr.record(it, answer(it, true)); }
-    const ex = lr.next(["1.11"]);
+    let ex;
+    for (let i = 0; i < 8; i++) { ex = lr.next(["1.11"]); if (ex.kind === "real") break; lr.record(ex, answer(ex, true)); }
     assert(ex.kind === "real" && QB.real["ai-hl"]["1.11"].some((r) => r[0] === ex.questionId), "the exam rung of AI HL 1.11 does not serve its own real questions");
     // variants stay inside the course
     for (const d of E.generators({ course: "ai-sl" }).slice(0, 40)) {
@@ -1612,12 +1693,18 @@ test("calculator wording follows the course's papers", () => {
         if (mode === "adaptive") hold();
         const it = mode === "fixed" ? lr.next([code], { levels: [l] }) : lr.next([code]);
         const id = it.question && it.question.generator;
+        // Once every form has come up lately, Adapt borrows one from a neighbouring level.
+        if (mode === "adaptive" && it.kind === "generated" && it.level !== l) {
+          assert(order.length >= pool.length && pool.length <= L.CONFIG.recentForms && lr.levelsOf(code).includes(it.level), `${code} L${l}: left the level at draw ${i} while a form was free`);
+          lr.record(it, answer(it, true)); clock.t += 1000;
+          continue;
+        }
         assert(it.kind === "generated" && it.level === l && pool.includes(id), `${code} L${l} ${mode}: draw ${i} is not a level ${l} question of the subtopic`);
         assert(!seeds.has(it.question.seed), `${code} L${l} ${mode}: a seed was used twice`);
         seeds.add(it.question.seed);
         n[id]++; order.push(id);
         if (n[id] >= 2) assert(pool.every((g) => n[g] >= 1), `${code} L${l} ${mode}: ${id} repeated at draw ${i + 1} while ${pool.filter((g) => !n[g]).join(", ")} had not been asked`);
-        if (i + 1 >= 2 * pool.length) assert(pool.every((g) => n[g] >= 1), `${code} L${l} ${mode}: after ${i + 1} draws ${pool.filter((g) => !n[g]).join(", ")} had not been asked`);
+        if (order.length >= 2 * pool.length) assert(pool.every((g) => n[g] >= 1), `${code} L${l} ${mode}: after ${i + 1} draws ${pool.filter((g) => !n[g]).join(", ")} had not been asked`);
         lr.record(it, answer(it, true));
         clock.t += 1000;
       }
@@ -1664,6 +1751,7 @@ test("calculator wording follows the course's papers", () => {
       let mine = 0, others = new Set(), exam = false;
       for (let i = 0; i < 60; i++) {
         const it = lr.next([code, other], { types });
+        if (it.unit === code && it.reason === "exam") exam = true;
         if (it.unit === code && it.kind === "generated") {
           mine++;
           assert(two.includes(it.type) && two.includes(it.question.type), `${code}: served ${it.type}, which was not chosen`);

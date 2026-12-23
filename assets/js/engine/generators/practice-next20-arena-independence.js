@@ -65,7 +65,7 @@
         const wrong=[{text:"The same arena has a higher win rate within both groups.",value:"both"},{text:"The arena with the higher win rate switches between groups.",value:"switch"}];
         parts.push(P("Compare the win rates within each experience group. Which statement fits the table?",2,ans.choice(r,good,wrong),
           "Divide wins by players separately for each experience group and arena. For both arenas, the new-player rate is "+F(f.rates[0]*20)+" percent and the experienced-player rate is "+F(f.rates[1]*20)+" percent."));
-        parts.push(P("Why would the combined result alone fail to show that switching arenas changes an individual player's chance of winning?",2,
+        parts.push(P("Why could a combined result alone, even a significant one, not show that switching arenas changes an individual player's chance of winning?",2,
           ans.self("Players chose their arenas, and the arenas attracted different proportions of experienced players. Experience is an alternative explanation for different overall win rates."),
           "The mix of new and experienced players differs between the two arenas. Comparing their overall win rates does not hold experience fixed."));
       }

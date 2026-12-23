@@ -143,19 +143,19 @@
     ]};
   });
 
-  add("aa-rectangular-constraint-design","aa-sl","2.6","SL2.6.model",5,"words","Optimise a fenced rectangle with a minimum frontage",({rng})=>{
+  add("aa-rectangular-constraint-design","aa-sl","2.6","SL2.6.model",5,"words","Optimise a fenced rectangle with a minimum side length",({rng})=>{
     const s=rng.int(10,19),offset=rng.int(1,4),front=2*s+2*offset,F=4*s,cap=s-offset;
     return{params:{F,front},stem:"A rectangular plot lies against a long wall. The two sides perpendicular to the wall and the side opposite the wall use exactly "+m(num(F))+" metres of fence. The side opposite the wall must be at least "+m(num(front))+" metres long. Let "+m("x")+" be the length in metres of either perpendicular side.",parts:[
       P("Write an expression for the area in terms of "+m("x")+".",2,ans.self(m(fmt.poly([-2,F,0]))),
         "The remaining fence has length "+m(lin(-2,F))+". Multiply this by the perpendicular length."),
       P("Find the greatest allowed value of "+m("x")+".",2,ans.int(cap),
-        "Translate the frontage requirement into "+m(lin(-2,F)+"\\ge "+front)+" and solve."),
-      P("Find the unrestricted maximum area (if the minimum frontage requirement were removed).",2,ans.int(2*s*s),
-        "The quadratic opens down, with axis of symmetry at "+m(num(s))+". This is physically attainable without the frontage requirement."),
+        "Translate the minimum-length requirement into "+m(lin(-2,F)+"\\ge "+front)+" and solve."),
+      P("Find the unrestricted maximum area (if the minimum-length requirement were removed).",2,ans.int(2*s*s),
+        "The quadratic opens down, with axis of symmetry at "+m(num(s))+". This is physically attainable without the minimum-length requirement."),
       P("Find the actual maximum area.",2,ans.int(cap*front),
         "The area is increasing throughout the permitted interval, so take its right endpoint."),
       P("Which is the reason the unrestricted maximum cannot be used?",1,C(rng,
-        item("At the unrestricted maximum, the frontage is too short.","frontage"),item("At the unrestricted maximum, the fence would be too short.","fence"),item("The position of the vertex changes when the frontage condition is imposed.","vertex")),
+        item("At the unrestricted maximum, the side opposite the wall is too short.","frontage"),item("At the unrestricted maximum, the fence would be too short.","fence"),item("The position of the vertex changes when the minimum length is imposed.","vertex")),
         "The vertex is unchanged, but it lies beyond the right endpoint of the allowed interval.")
     ]};
   },{"syllabus":["2.6","2.4"],"skills":["SL2.6.model","SL2.4.max-min"],"niceOk":true});

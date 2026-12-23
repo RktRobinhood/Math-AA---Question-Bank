@@ -42,7 +42,7 @@
  }});
  register({...base,unknown:"integrate-an-offset-washer",title:"Token mould: integrate washers about a shifted axis",levels:[4],build({rng}){
    const s=sample(rng);const r=s.a+s.h/2, token=s.w*s.h*(s.h/3+s.a);
-   return make(s,"The region rotates around the dashed line "+M("y=-"+s.a)+". The top edge is "+top(s)+".",
+   return make(s,"The region rotates around the dashed line "+M("y=-"+s.a)+". The gap between this axis and the region leaves a cylindrical hole through the token. The top edge is "+top(s)+".",
      [P("Find the outer radius at the midpoint of the base, in cm.",2,ans.sf(r),"The outer radius is the height of the top edge plus the distance from the base to the rotation axis."),
       P("Calculate the volume of the resulting token, in "+M("\\mathrm{cm}^{3}")+".",4,ans.sf(Math.PI*token),
         "The inner radius is constant at "+N(s.a)+". Integrate "+M("\\pi[(y+"+s.a+")^2-"+s.a+"^2]")+" from "+M("x=0")+" to "+M("x="+s.w)+".")],s.a);
@@ -53,10 +53,10 @@
    const desc=s.sign>0?"further below the base":"closer to the base";
    const larger=s.sign>0?"The shifted-axis token is larger.":"The token rotated about the $y$-axis is larger.";
    const other=s.sign<0?"The shifted-axis token is larger.":"The token rotated about the y-axis is larger.";
-   return make(s,"Machine H rotates the triangle around "+M("y=-a")+" with "+M("a>0")+". Machine V rotates a copy around the "+M("y")+"-axis. Both machines are set to make equal volumes. A technician then moves the horizontal axis "+N(s.a)+" cm "+desc+" without changing the triangle.",
+   return make(s,"Machine H rotates the triangle around "+M("y=-a")+" with "+M("a>0")+". Machine V rotates a copy around the "+M("y")+"-axis. In Machine H, the gap between the axis and the triangle leaves a cylindrical hole through the token. Both machines are set to make equal volumes. A technician then moves the horizontal axis "+N(s.a)+" cm "+desc+" without changing the triangle.",
       [P("Find the exact volume of Machine V’s token divided by "+M("\\pi")+".",2,ans.frac(s.h*s.w*s.w,3),"Machine V makes a cone of radius "+N(s.w)+" and height "+N(s.h)+"."),
        P("Find the exact value of "+M("a")+" in the equal-volume setting.",4,ans.frac(s.w-s.h,3),
-        "A washer has outer radius "+M("a+y")+" and inner radius "+M("a")+". Its area divided by "+M("\\pi")+" expands to "+M("y^2+2ay")+". The integral of "+M("y")+" is the area of the triangle. Equate the two volumes."),
+        "Measure heights from the rotation axis: this is the volume under the raised top edge minus a cylinder. A washer has outer radius "+M("a+y")+" and inner radius "+M("a")+". Its area divided by "+M("\\pi")+" expands to "+M("y^2+2ay")+". The integral of "+M("y")+" is the area of the triangle. Equate the two volumes."),
        P("Find the magnitude of the resulting difference in volumes, in "+M("\\mathrm{cm}^{3}")+".",2,ans.sf(Math.abs(pDiff)),
         "Only the "+M("2ay")+" term changes. Integrate the change or multiply the shift by "+M("\\pi\\times "+s.w+"\\times "+s.h)+"."),
        P("Which token is now larger?",2,ans.choice(rng,{text:larger,value:s.sign},[{text:other,value:-s.sign},{text:"The volumes are still equal.",value:0}]),

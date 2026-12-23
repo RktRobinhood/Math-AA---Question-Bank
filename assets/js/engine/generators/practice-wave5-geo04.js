@@ -26,22 +26,11 @@
           {type:"point",at:A,label:"A",dir:[0,1]},{type:"point",at:B,label:"B",dir:[0,-1]},
           {type:"point",at:[0,0],label:"Start",dir:[-1,-1]},{type:"point",at:[end,0],label:"End",dir:[1,1]}
         ]};
-      let final;
-      if(mode==="reverse"){
-        const target=2*s, bound=right+wb-target;
-        final=P("Move sign B parallel to the walkway, keeping its height and perpendicular offset the same. What is the greatest new along-walkway coordinate of its base for which both signs qualify over a stretch at least "+F(target)+" metres long?",3,ans.int(bound),
-          "At the greatest feasible coordinate the shared stretch ends at "+F(right)+" and begins at "+F(right-target)+". The start of B's qualifying interval is "+F(wb)+" metres to the left of the coordinate of its base. Add that distance to obtain "+F(bound)+". Any move further right makes the overlap too short.");
-      }else if(mode==="touch"){
-        final=P("Find the along-walkway coordinate of the one point where both signs qualify.",3,ans.int(right),
-          "Sign A's interval ends at the exact point where sign B's begins. The minimum angle is inclusive, so that point counts for both signs.");
-      }else if(mode==="apart"){
-        final=P("There is a gap between the qualifying parts of the walkway. Find its length in metres.",3,ans.int(bleft-right),
-          "The gap runs from A's right endpoint "+F(right)+" to B's left endpoint "+F(bleft)+". Subtract to obtain "+F(bleft-right)+".");
-      }else{
-        final=P("Find the length in metres of the walkway stretch where both signs qualify.",3,ans.int(right-bleft),
-          "The overlap begins at B's left endpoint and finishes at A's right endpoint. Its length is "+F(right-bleft)+".");
-      }
-      return {params:{a,b,end,da,db,h,angle,mode},graph,stem:"A camera can be placed anywhere on a straight walkway. The coordinate $x$ measures metres from the start to the end at "+F(end)+". From $x="+a+"$ on the walkway, go "+F(da)+" metres at right angles to reach the base of sign A. From $x="+b+"$, go "+F(db)+" metres at right angles on the opposite side to reach the base of sign B. Both sign tops are "+theta+" metres vertically above the camera's level. A sign qualifies for the photo if the angle of elevation from the camera to its top, measured above the horizontal, is at least $"+angle+"^\\circ$. A separate shot of each sign may be taken from the same camera position.",
+      // The same request in every case, so its wording does not answer part (d).
+      const target=(mode==="reverse"?3:rng.pick([2,3]))*s, bound=right+wb-target;
+      const final=P("Sign B can be moved parallel to the walkway, keeping its height and perpendicular offset the same. Find the greatest along-walkway coordinate of its base for which both signs qualify over a stretch at least "+F(target)+" metres long.",3,ans.int(bound),
+        "At the greatest suitable coordinate the shared stretch ends at "+F(right)+" and begins at "+F(right-target)+". The start of B's qualifying interval is "+F(wb)+" metres before the coordinate of its base. Add that distance to obtain "+F(bound)+". Any move further along makes the overlap too short.");
+      return {params:{a,b,end,da,db,h,angle,mode,target},graph,stem:"A camera can be placed anywhere on a straight walkway. The coordinate $x$ measures metres from the start to the end at "+F(end)+". From $x="+a+"$ on the walkway, go "+F(da)+" metres at right angles to reach the base of sign A. From $x="+b+"$, go "+F(db)+" metres at right angles on the opposite side to reach the base of sign B. Both sign tops are "+theta+" metres vertically above the camera's level. A sign qualifies for the photo if the angle of elevation from the camera to its top, measured above the horizontal, is at least $"+angle+"^\\circ$. A separate shot of each sign may be taken from the same camera position.",
         parts:[
           P("Find the greatest horizontal distance in metres from the camera to a sign base for the sign to qualify.",2,ans.int(h),
             "At the minimum allowed angle, tangent is height divided by horizontal distance. Use the given height and angle to obtain "+F(h)+"."),

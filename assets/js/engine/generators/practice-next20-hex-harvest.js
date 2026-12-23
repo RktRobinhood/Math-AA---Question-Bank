@@ -14,7 +14,7 @@
     ["find-two-quiet-rounds",2,["4.5","4.6"],["SL4.5.complement","SL4.6.independent"]],
     ["compare-productive-rounds",3,["4.5"],["SL4.5.expected-occurrences"]],
     ["compare-token-distributions",4,["4.5","4.7"],["SL4.5.equally-likely","SL4.7.build-distribution","SL4.7.expected-value"]],
-    ["draft-for-two-different-goals",5,["4.5","4.6","4.7"],["SL4.5.expected-occurrences","SL4.6.independent","SL4.7.expected-value"]]
+    ["draft-for-two-different-goals",5,["4.5","4.6","4.7","4.8"],["SL4.5.expected-occurrences","SL4.6.independent","SL4.7.expected-value","SL4.8.cumulative-probability"]]
   ];
   for(const [unknown,level,syllabus,skills] of modes)register({
     type:"t4-next20-hex-harvest",home:"aa-sl",syllabus,skills,unknown,

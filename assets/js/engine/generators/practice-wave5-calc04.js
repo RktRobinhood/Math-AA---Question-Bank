@@ -35,7 +35,7 @@
       let final;
       if(mode==="identify"){
         const target=recorded===early?leftT:rightT;
-        final=P("A reading from window A is "+F(recorded)+". Which value of $t$ produced it?",3,ans.int(target),
+        final=P("For the tangent in part (c), the reading from window A is "+F(recorded)+". Which of the two possible values of $t$ produced it?",3,ans.int(target),
           "Using the squared gap, the readings in window A for the smaller and larger candidates are "+F(early)+" and "+F(late)+" respectively. Only "+F(target)+" gives the specified reading.");
       }else if(mode==="new-minimum"){
         final=P("In a different run, the full-interval area is "+F(recorded)+". Find the only value of $t$ that can produce this reading.",3,ans.int(m),

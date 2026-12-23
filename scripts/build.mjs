@@ -426,7 +426,7 @@ function appPage(file, base, tab, { topic = null, title = SITE_TITLE } = {}) {
     bodyAttrs: ` data-initial-tab="${tab}"${topic === null ? "" : ` data-topic="${topic}"`}`,
     body: `    <div id="app"><div class="loading">Loading the question bank…</div></div>`,
     sharedCssVersion: tab === "questions" ? "questions-topics-1" : "theme-3",
-    shellVersion: tab === "questions" ? "nav-5-lucky" : "nav-4",
+    shellVersion: tab === "questions" ? "nav-6-practice" : "nav-4",
     scripts: ["data.js", "basket.js", "generate.js", tab === "questions" ? "app.js?v=questions-lucky-1" : "app.js"].map((f) => `<script src="assets/js/${f}"></script>`),
   }));
 }
@@ -441,8 +441,8 @@ for (const [topic, name] of Object.entries(topics)) {
 
 // ---- practice (#35) -----------------------------------------------------------------
 write("practice.html", page({
-  sharedCssVersion: "worksheet-diagrams-1",
-  base: "./", title: "Practice | IB Math Question Bank", nav: "practice", calcNav: true, shellVersion: "nav-5-lucky", calcCssVersion: practiceVersion(ROOT, "css/calculator-integration.css"),
+  sharedCssVersion: "practice-1",
+  base: "./", title: "Practice | IB Math Question Bank", nav: "practice", calcNav: true, shellVersion: "nav-6-practice", calcCssVersion: practiceVersion(ROOT, "css/calculator-integration.css"),
   description: "Adaptive IB Mathematics practice for AA and AI, SL and HL: generated questions with worked solutions, by subtopic.",
   head: `\n    <link rel="stylesheet" href="./${practiceAsset(ROOT, "css/practice-formulas.css")}">\n    <link rel="stylesheet" href="./${practiceAsset(ROOT, "css/practice-sidebar.css")}">\n    <link rel="stylesheet" href="./${practiceAsset(ROOT, "css/practice-choices.css")}">\n    <link rel="stylesheet" href="./${practiceAsset(ROOT, "css/practice-worksheet.css")}">\n    <link rel="stylesheet" href="${practiceAsset(ROOT, "vendor/katex/katex.min.css")}">`,
   body: `    <div id="app"><div class="loading">Loading practice…</div></div>`,

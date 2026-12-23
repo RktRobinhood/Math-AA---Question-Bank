@@ -1540,8 +1540,8 @@
       return { params: { h }, stem: secondStem(s) + ` The equation is written as the coupled system $${DE("x", "t")} = y$, $${DE("y", "t")} = ${secondRhs(-s.b, -s.a, s.g)}$, and Euler's method is used with step size $0.1$.`, parts: [
         P("Find the approximate value of $x$ when $t = 0.1$.", 1, ans.sf(xs[1]), [`$x_{1} = x_{0} + 0.1y_{0} = ${s.x0} + 0.1${br(s.v0)} = ${sf(xs[1])}$`]),
         P("Find the approximate value of $y$ when $t = 0.1$.", 2, ans.sf(ys[1]), [`$y_{n+1} = y_{n} + 0.1(${secondRhs(-s.b, -s.a, s.g, "x_{n}", "y_{n}")})$`, `$y_{1} = ${s.v0} + 0.1 \\times ${paren(Number(f(s.x0, s.v0).toPrecision(6)))} = ${sf(ys[1])}$`]),
-        P(`Find the approximate displacement when $t = ${T}$.`, 3, ans.sf(xs[s.n]), ["Iterate both recurrences together, each step using the values of $x$ and $y$ from the step before.", `The successive values of $x$ are $${xs.slice(1).map(v5).join(",\\ ")}$.`, `The displacement is approximately $${sf(xs[s.n])}\\text{ m}$.`]),
-        P(`Find the approximate velocity when $t = ${T}$.`, 1, ans.sf(ys[s.n]), [`The velocity is $y$. Its successive values are $${ys.slice(1).map(v5).join(",\\ ")}$, so the velocity is approximately $${sf(ys[s.n])}\\text{ m s}^{-1}$.`])] };
+        P(`Find the approximate displacement when $t = ${T}$.`, 3, ans.sf(xs[s.n]), ["Iterate both recurrences together, each step using the values of $x$ and $y$ from the step before.", `The successive values of $x$ are $${xs.slice(1).map(v5).join("$, $")}$.`, `The displacement is approximately $${sf(xs[s.n])}\\text{ m}$.`]),
+        P(`Find the approximate velocity when $t = ${T}$.`, 1, ans.sf(ys[s.n]), [`The velocity is $y$. Its successive values are $${ys.slice(1).map(v5).join("$, $")}$, so the velocity is approximately $${sf(ys[s.n])}\\text{ m s}^{-1}$.`])] };
     } });
 
   // Distinct real roots; the observation is a position, not a velocity datum.

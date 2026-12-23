@@ -24,9 +24,9 @@
       const list=a=>"$r="+a.join("\\text{ or }r=")+"$";
       const setAt=(c,d)=>by[c][0]===d||by[c][1]===d;
       const alt=rs.filter(r=>!setAt(c,r));
-      const verdict=mode==="one"?"Find the only offset giving exactly one acceptable remainder.":
-        mode==="none"?"Find the smallest offset for which no integer makes the expression divisible by "+F(divisor)+".":
-        "Find the largest offset giving exactly two acceptable remainders.";
+      const verdict=mode==="one"?"Find the only value of $c$ for which exactly one remainder $r$ gives divisibility.":
+        mode==="none"?"Find the smallest value of $c$ for which no integer makes the expression divisible by "+F(divisor)+".":
+        "Find the largest value of $c$ for which exactly two remainders $r$ give divisibility.";
       const count=mode==="one"?1:mode==="none"?0:2, candidate=rs.filter(c=>by[c].length===count);
       const result=mode==="two"?candidate.at(-1):candidate[0];
       const empty="Divisibility depends on the remainder of "+F(0)+" through "+F(m-1)+", not on which integer representative was tested.";
@@ -55,7 +55,7 @@
             "Compute the remainder of $("+vn("r",s)+")("+vn("r",s+1)+")$ on division by "+F(m)+". It must equal "+F(c)+". This occurs at "+list([r1,r2])+"."),
           P(verdict,3,ans.int(result),
             empty,
-            "In order of $r$ from "+F(0)+" to "+F(m-1)+", the product remainders are "+rs.map(r=>F(residue(g(r)))).join(", ")+". The offsets with the requested number of occurrences are "+candidate.map(F).join(", ")+". The answer is "+F(result)+".")
+            "In order of $r$ from "+F(0)+" to "+F(m-1)+", the product remainders are "+rs.map(r=>F(residue(g(r)))).join(", ")+". The values of $c$ with the requested number of occurrences are "+candidate.map(F).join(", ")+". The answer is "+F(result)+".")
         ]};
     }
   });

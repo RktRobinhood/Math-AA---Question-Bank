@@ -18,7 +18,7 @@
   const modes=[
     ["measure-from-camera-position",3,["3.2"],["SL3.2.cosine-rule-side"]],
     ["find-the-closest-position",4,["3.2","2.6"],["SL3.2.cosine-rule-side","SL2.6.vertex"]],
-    ["select-an-inverse-branch",5,["3.2","2.2"],["SL3.2.cosine-rule-side","SL2.2.inverse-undo","SL2.2.domain"]]
+    ["select-an-inverse-branch",5,["3.2","2.2","2.7"],["SL3.2.cosine-rule-side","SL2.2.inverse-undo","SL2.2.domain","SL2.7.solve-equation"]]
   ];
   for(const [unknown,level,syllabus,skills] of modes)register({
     type:"t3-next20-camera-rail",home:"aa-sl",notFor:["aa-hl","ai-sl","ai-hl"],syllabus,skills,unknown,

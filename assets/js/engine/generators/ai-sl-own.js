@@ -1723,7 +1723,7 @@
       };
       return {
         params: { a, b },
-        stem: "A positive flow rate into a tank is recorded over $" + a.n + "$ equal intervals of $" + a.h + "$ minutes. " + runText(a),
+        stem: "A positive flow rate into a tank is recorded over $" + a.n + "$ equal intervals of $" + a.h + (a.h === 1 ? "$ minute. " : "$ minutes. ") + runText(a),
         parts: [
           P("Which statement about the true volume $V$, in litres, must be true?", 2, opts({
             lower: '$V\\ge ' + num(a.estimate) + '$',
@@ -1734,7 +1734,7 @@
             "The area of each trapezoid is " + (a.lower ? "no larger" : "no smaller") + " than the corresponding area under the curve. Adding the areas gives $V" + sym(a) + " " + num(a.estimate) + "$.",
           ]),
           ask(a, ""),
-          ask(b, "A second run uses $" + b.n + "$ equal intervals of $" + b.h + "$ minutes. " + runText(b) + " "),
+          ask(b, "A second run uses $" + b.n + "$ equal intervals of $" + b.h + (b.h === 1 ? "$ minute. " : "$ minutes. ") + runText(b) + " "),
         ],
       };
 

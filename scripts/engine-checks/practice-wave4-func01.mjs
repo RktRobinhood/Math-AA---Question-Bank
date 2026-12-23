@@ -21,6 +21,6 @@ export default {
     const numberText=s=>s.replace(/\\[a-z]+/gi,"").replace(/[{}$()]/g,"").trim();
     return {a:T.optionWhere(q,"a",(_,i,text)=>{const a=numberText(text).split(",").map(Number);return a.length===2&&T.close(a[0],at)&&T.close(a[1],value);}),
       b:T.optionWhere(q,"b",(_,i,text)=>{const a=numberText(text);if(!overlap)return a==="Only at "+x+".";const m=a.match(/^From ([\d.]+) to ([\d.]+), inclusive\.$/);return m&&Math.abs(Number(m[1])-begin)<.000501&&Math.abs(Number(m[2])-end)<.000501;}),
-      c:rev,d:T.optionWhere(q,"d",(_,i,text)=>text.startsWith(overlap?"At a different matching time":ceiling===value?"Both readings show the ceiling, and the true intensities":"The equal reading is below the ceiling"))};
+      c:rev,d:T.optionWhere(q,"d",(_,i,text)=>text.startsWith(overlap?"The displays also match":ceiling===value?"The displays match only when both actual intensities equal the ceiling":"The displays match only when both actual intensities are equal and below"))};
   }
 };

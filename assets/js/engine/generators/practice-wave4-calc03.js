@@ -59,7 +59,7 @@
             "If the far value is nonnegative, then $2k\\le b^2$, making this difference positive. If the far value is negative, then $2k>b^2>a^2$, so the near value $a^2(a^2-2k)$ is negative and $f(0)=0$ beats it."),
           P("Find the exact value of $k$ at which the far endpoint, "+xIs(far)+", and the central stationary point have equal values.",2,
             ans.frac(switch2,2),"The far-end value is $b^2(b^2-2k)$ with $b="+b+"$. Equate it to $f(0)=0$ to obtain "+kIs(switch2,2)+". For smaller $k$ the far endpoint wins; for larger $k$ the central point wins."),
-          P("At that greatest-value switch, which points achieve the greatest value?",1,
+          P("At this value of $k$, which points achieve the greatest value?",1,
             choice(rng,[
               O("both","Both "+xIs(far)+" and $x=0$.","They tie at zero, and no other point achieves that value on the domain."),
               O("far","Only "+xIs(far)+".","The centre also has value zero."),

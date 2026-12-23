@@ -70,6 +70,6 @@
         P("Find how many of the proposed totals for row three can be correct.",6,ans.int(valid.length),s.eliminate,
           "For each candidate subtract "+N(s.a+2*s.short)+" and divide by "+N(s.d)+". Keep only whole-number diamond values that meet the limit and leave the square value non-negative.",
           valid.length?"Valid totals: "+valid.map(N).join(", ")+".":"None of the proposed totals meets all the rules."),
-        P("Find the highest possible value of one square. Give $0$ if no proposed total can be correct.",2,ans.int(valid.length?s.short-(Math.min(...valid)-s.a-2*s.short)/s.d:0),"The square and diamond values add to "+N(s.short)+". The highest square value comes from the smallest allowed diamond value.")
+        P("Find the highest possible value of one square. Give $0$ if no proposed total can be correct.",2,ans.int(valid.length?s.short-(Math.min(...valid)-s.a-2*s.short)/s.d:0),valid.length?"The square and diamond values add to "+N(s.short)+". The highest square value comes from the smallest allowed diamond value.":"No proposed total can be correct, so the requested entry is "+N(0)+".")
       ]};}});
 })(typeof window==="undefined"?globalThis:window);

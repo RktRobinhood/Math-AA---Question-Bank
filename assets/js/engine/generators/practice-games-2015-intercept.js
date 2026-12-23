@@ -39,7 +39,7 @@
       if(level===2){
         stem+=" Both start moving at clock time zero.";
         parts.push(
-          P("Find the ball’s "+M("x")+"-coordinate at clock time "+M(T)+" seconds.",2,ans.int(c+h*T),
+          P("Find the ball’s "+M("x")+"-coordinate at clock time "+M(T)+(T===1?" second.":" seconds."),2,ans.int(c+h*T),
             "Use the start coordinate and the horizontal change: "+M(fmt.num(c)+"+"+fmt.br(h)+fmt.br(T)+"="+(c+h*T))+"."),
           P("Find the ball’s "+M("y")+"-coordinate at that time.",1,ans.int(d+k*T),
             "Use the vertical component: "+M(fmt.num(d)+"+"+fmt.br(k)+fmt.br(T)+"="+(d+k*T))+"."));

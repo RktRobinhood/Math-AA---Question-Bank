@@ -20,9 +20,9 @@
       const failures=[4,5].filter(t=>provisional(t)!==recorded[t-1]);
       let final;
       if(mode==="early-fault"){
-        final=P("If the final reading at minute five were unavailable, how many different cubics of the stated form would fit all but at most one of the first four readings?",3,ans.int(4),
-          "The first four readings do not all fit one cubic: the model from the first three misses the fourth.",
-          "Choose any three of the four readings. With the known zero at the start, each triple gives a unique cubic. The four cubics differ: if two were the same, they would fit all four readings. So four candidates remain.");
+        final=P("If the final reading at minute five were unavailable, how many different models $at^3+bt^2+ct$, where $a$ may be zero, would fit all but at most one of the first four readings?",3,ans.int(4),
+          "The first four readings do not all fit one model: the one from the first three misses the fourth.",
+          "Choose any three of the four readings. With the known zero at the start, each triple gives a unique model of this form. The four models differ: if two were the same, they would fit all four readings. So four candidates remain.");
       }else if(mode==="late-fault"){
         final=P("Find the correct level at the time of the faulty reading.",3,ans.int(model(faulty)),
           "The provisional model fits all the other readings. At the faulty time its prediction is "+F(model(faulty))+".");

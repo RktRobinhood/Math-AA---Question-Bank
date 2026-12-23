@@ -1550,7 +1550,8 @@ assert.equal(sineModel.calculator.steps.flatMap(step=>step.slice(0,-1)).length,s
 
 const shell=read('assets/js/shell.js');
 assert.match(shell,/id: 'explainers'[^\n]+alpha: true/);
-assert.match(shell,/id: 'practice'[^\n]+beta: true/);
+assert.match(shell,/id: 'practice'/);
+assert.doesNotMatch(shell,/id: 'practice'[^\n]+(?:alpha|beta): true/,'Practice left beta in December 2026');
 console.log('Explainers: course catalogue, unique cue IDs and gated attempts, strict math, pen timings, calculator replay parity and Alpha flag passed.');
 {
  const f='explainers/numerical-derivative-replay.js';

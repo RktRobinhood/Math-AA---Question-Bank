@@ -4,3 +4,5 @@
 }
 .qcard .opts > .opt { min-inline-size: 0; }
 .qcard .opt > b.mono { flex: none; }
+/* The end of a formula and the punctuation after it: see gluedMark in practice.js. */
+.mx-end { display: inline-block; white-space: nowrap; }

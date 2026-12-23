@@ -61,9 +61,9 @@
             O("restart","$r^n$","This is the probability of no record."),
             O("independent-shares","$(1-r)^n$","Success in every round is not required.")],"cap"),
             "The finite sum is $(1-r)(1+r+\\cdots+r^{n-1})=1-r^n$. It is also one minus the probability of restarting all $n$ times."),
-          P("Find the smallest cap giving at least "+capGoal+" probability of recording a success.",2,ans.int(cap),
-            "Compare successive powers of "+V(r)+" in $1-r^n$. The first cap meeting or exceeding the target is "+F(cap)+"."),
-          P("With the initial order probability restored, find the proportion of records credited to A among trials that succeed within this cap.",1,probabilityAnswer(end),
+          P("Find the smallest number of rounds $n$ for which the probability of recording a success is at least "+capGoal+".",2,ans.int(cap),
+            "Compare successive powers of "+V(r)+" in $1-r^n$. The first value of $n$ meeting or exceeding the target is "+F(cap)+"."),
+          P("With the initial order probability restored, find the proportion of records credited to A among trials that succeed within this number of rounds.",1,probabilityAnswer(end),
             "A records get the same finite geometric multiplier as all records, so the multiplier cancels in the conditional proportion. Divide "+V(start)+" by "+V(resolved)+" to get "+V(end)+".")
         ]};
     }

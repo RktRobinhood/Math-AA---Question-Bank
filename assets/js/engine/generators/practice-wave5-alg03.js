@@ -37,10 +37,10 @@
           pick(rng,side?"left":"right",[O("right",pos),O("left",neg),O("both","Both excluded inputs give vertical asymptotes.")]),predictions,"Only the matching candidate is consistent.");
       }
       const U=d===1?"u":"\\dfrac{u}{"+d+"}",V=e===1?"v":"\\dfrac{v}{"+e+"}";
-      return {params:{h,q,r,s,x,mode,observed},stem:"A record describes a rational function $F(x)=\\dfrac{Ax^2+Bx+C}{"+den+"}$. The original domain excludes "+pos+" and "+neg+", even if a factor cancels. The record gives horizontal asymptote $y="+h+"$ and $F("+q+")=0$. It states that exactly one of the excluded inputs gives a vertical asymptote, but does not say which.",
+      return {params:{h,q,r,s,x,mode,observed},stem:"A record describes a rational function $F(x)=\\dfrac{Ax^2+Bx+C}{"+den+"}$. It can also be written as $F(x)=A+\\dfrac{u}{"+lin(r)+"}+\\dfrac{v}{"+lin(s)+"}$, where $u$ and $v$ are constants. The original domain excludes "+pos+" and "+neg+", even if a factor cancels. The record gives horizontal asymptote $y="+h+"$ and $F("+q+")=0$. It states that exactly one of the excluded inputs gives a vertical asymptote, but does not say which.",
         parts:[
           P("Find $A$.",2,ans.int(h),"The numerator and denominator have equal degree. Their leading coefficient ratio equals the horizontal asymptote value."),
-          P("Write $F$ as $A+\\dfrac{u}{"+lin(r)+"}+\\dfrac{v}{"+lin(s)+"}$. Which equation follows from $F("+q+")=0$?",2,
+          P("Use the second form of $F(x)$. Which equation follows from $F("+q+")=0$?",2,
             pick(rng,"right",[O("right","$"+U+"-"+V+"="+h+"$"),O("sum","$"+U+"+"+V+"="+h+"$"),O("zero","$"+U+"-"+V+"=0$"),O("rev","$"+V+"-"+U+"="+h+"$")]),
             "At the recorded zero the first denominator is "+F(-d)+" and the second is "+F(e)+". Substitute these and rearrange."),
           P("Suppose "+pos+" is the only vertical asymptote. Find $u$.",2,ans.int(h*d),explanation),

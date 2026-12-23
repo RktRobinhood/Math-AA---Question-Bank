@@ -34,7 +34,7 @@
  }});
  register({...base,unknown:"take-one-euler-step",title:"Cooling chamber: make one Euler estimate",levels:[2],build({rng}){
    const s=setup(rng);s.step=[.5,1,1.5][rng.int(0,2)];const a=-s.slow*s.gap/10,b=run(s,s.slow,s.step,1);
-   return val(s,"Use "+M("k="+fmt.frac(s.slow,10))+" and Euler step size "+N(s.step)+" minutes.",
+   return val(s,"Use "+M("k="+fmt.frac(s.slow,10))+" and Euler step size "+N(s.step)+(s.step===1?" minute.":" minutes."),
      [P("Find the initial signed rate, in degrees per minute.",2,ans.sf(a),"Substitute the starting temperature."),
       P("Estimate the temperature after one Euler step.",2,ans.sf(b),row)]);
  }});

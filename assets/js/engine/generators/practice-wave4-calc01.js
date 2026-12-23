@@ -6,7 +6,7 @@
   const O=(value,text,why)=>({value,text,why});
   const P=(prompt,marks,answer,...working)=>({prompt,marks,answer,working});
   const choice=(r,items,id)=>ans.choice(r,items.find(o=>o.value===id),items.filter(o=>o.value!==id),items.length);
-  const modes=["clipped","positive-both","endpoint","unclipped","short-impossible","both-impossible"];
+  const modes=["clipped","positive-both","endpoint","unclipped","short-impossible"];
   E.register({
     type:"t5-cw4-unknown-reporting-window",home:"ai-sl",notFor:["aa-sl","aa-hl","ai-hl"],
     syllabus:["5.3","5.2","2.2"],skills:["SL5.3.unknown-coefficients","SL5.2.increasing-decreasing-intervals","SL5.2.sign-at-point","SL2.2.domain"],
@@ -17,7 +17,7 @@
       const aMax=c*c,end=2*c,short=c+d;
       const D=mode==="endpoint"?2*d:mode==="unclipped"?2*r.int(1,d-1):
         mode==="short-impossible"?2*r.int(Math.floor(short/2)+1,c):
-        mode==="both-impossible"?end+r.int(1,3):2*d+2*r.int(1,Math.floor((c-d-1)/2));
+        2*d+2*r.int(1,Math.floor((c-d-1)/2));
       const fullR=D<=end?D/2:null,shortR=D>short?null:D<=2*d?D/2:D-d;
       const fullA=fullR===null?null:aMax-fullR**2,shortA=shortR===null?null:aMax-shortR**2;
       const obs=mode==="clipped"?c+(fullR+shortR)/2:

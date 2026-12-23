@@ -40,6 +40,7 @@
   const HOME = TYPES.course || 'aa-sl';
   const base = document.body.dataset.base || './';
   const natural = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true });
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';   // option letters: some questions have more than six
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
   E.useCatalogue(TYPES);
 
@@ -198,11 +199,28 @@
     for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false && kid !== '') n.append(kid);
     return n;
   }
+  // Browsers may break a line between maths and the punctuation after it. Keep the last
+  // unbreakable piece of the maths and the punctuation in one box; the rest may still wrap.
+  function gluedMark(maths, mark) {
+    const last = [...maths.querySelectorAll('.katex-html > .base')].pop();
+    if (!last) return mark;
+    const box = document.createElement('span');
+    box.className = 'mx-end';
+    box.innerHTML = '<span class="katex"><span class="katex-html" aria-hidden="true"></span></span>';
+    box.querySelector('.katex-html').append(last);
+    box.append(mark);
+    return box;
+  }
   // Engine strings are plain text with inline maths in $...$.
   function mx(str, tag) {
     const node = document.createElement(tag || 'span');
     for (const seg of E.segments(String(str == null ? '' : str))) {
-      if (!seg.math) { node.append(seg.text); continue; }
+      if (!seg.math) {
+        const mark = node.lastElementChild && /^[.,;:?!)%]+/.exec(seg.text)?.[0];
+        if (mark) node.append(gluedMark(node.lastElementChild, mark));
+        node.append(seg.text.slice(mark ? mark.length : 0));
+        continue;
+      }
       const m = document.createElement('span');
       if (window.katex) {
         try { m.innerHTML = window.katex.renderToString(seg.text, { throwOnError: false }); } catch (_) { m.textContent = seg.text; }
@@ -437,7 +455,7 @@
     if (row.status === 'unavailable') return 'no questions yet';
     if (row.status === 'not-started') return row.attempts ? `not started · ${row.correct}/${row.attempts}` : 'not started';
     if (row.status === 'real-only') return row.attempts ? `past-paper questions · ${row.correct}/${row.attempts}` : 'past-paper questions';
-    if (row.status === 'exam') return 'exam questions';
+    if (row.status === 'exam') return 'exam level';
     if (row.status === 'review-due') return 'review due';
     if (row.status === 'refresh') return 'refreshing';
     if (row.status === 'level') return row.milestone >= 5 ? 'targeted practice' : `level ${row.level}`;
@@ -733,7 +751,7 @@
         const cls = ['opt', state.responses[p.label] === k ? 'sel' : '', done && res && k === res.expectedIndex ? 'right' : '', done && res && !res.correct && state.responses[p.label] === k ? 'wrong' : ''].join(' ');
         return h('button', { class: cls, type: 'button', role: 'radio', 'aria-checked': String(state.responses[p.label] === k), disabled: done,
           onclick: () => { state.responses[p.label] = k; render(); } },
-          a.kind === 'graph' ? svg(o, { width: 260, height: 200, label: 'ABCDEF'[k] }) : [h('b', { class: 'mono', text: 'ABCDEF'[k] }), mx(typeof o === 'string' ? o : o.text)]);
+          a.kind === 'graph' ? svg(o, { width: 260, height: 200, label: LETTERS[k] }) : [h('b', { class: 'mono', text: LETTERS[k] }), mx(typeof o === 'string' ? o : o.text)]);
       }));
     }
     const out = [];
@@ -791,7 +809,8 @@
   }
   function generatedView() {
     const q = state.question, item = state.item;
-    const name = E.levelName(q.level, C.id);
+    // Level 4 is named after Paper 2, which allows a calculator: do not say so on a by-hand question.
+    const name = q.level === 4 && !q.calculator && C.strict ? 'Exam level' : E.levelName(q.level, C.id);
     const settled = state.results && !state.selfLeft;
     const useCalculator = CALC?.eligible({ item, question: q, course: C.id, tab: state.tab });
     const calculatorButton = useCalculator ? h('button', {
@@ -870,7 +889,7 @@
     const paper = q ? (C.info.papers || []).find(p => p.id === q.paper) : null;
     const whole = item.types?.length ? ' Exam questions cover the whole subtopic, not only the question types you chose.' : '';
     const why = item.reason === 'review' ? 'A review with a real exam question. Mark it yourself with the markscheme.' + whole
-      : item.reason === 'exam' ? 'You are at exam level here: a real exam question. Mark it yourself with the markscheme.' + whole
+      : item.reason === 'exam' ? 'You are at exam level here, so now and then you get a real exam question. Mark it yourself with the markscheme.' + whole
       : `There is no generated practice for ${item.unit} in ${C.short} yet, so here is a real exam question. Mark it yourself with the markscheme.`;
     return h('section', { class: 'block qcard', tabindex: '-1' },
       h('div', { class: 'qmeta' }, chip(item.unit), h('span', { text: q ? `Past-paper question · ${realTitle(q)}` : 'Past-paper question' }), h('span', { class: 'sp' }),
@@ -1006,8 +1025,8 @@
         q.table ? tableOf(q.table) : null, q.graph ? svg(q.graph, { width: 320, height: 240 }) : null,
         ...q.parts.filter((p, k) => q.stem || k > 0).map(p => h('div', { class: 'ws-part' },
           h('div', { class: 'pl' }, q.parts.length > 1 ? h('span', { text: `(${p.label})` }) : null, mx(p.prompt), h('span', { class: 'mk', text: `[${p.marks}]` })),
-          p.answer.kind === 'choice' ? h('div', { class: 'pl ws-choices' }, ...p.answer.options.map((o, k) => h('span', { style: 'margin-right:18px' }, h('b', { text: `${'ABCDEF'[k]}  ` }), mx(typeof o === 'string' ? o : o.text)))) : null,
-          p.answer.kind === 'graph' ? h('div', { class: 'opts' }, ...p.answer.options.map((o, k) => svg(o, { width: 220, height: 170, label: 'ABCDEF'[k] }))) : null)), working(q.marks, i));
+          p.answer.kind === 'choice' ? h('div', { class: 'pl ws-choices' }, ...p.answer.options.map((o, k) => h('span', { style: 'margin-right:18px' }, h('b', { text: `${LETTERS[k]}  ` }), mx(typeof o === 'string' ? o : o.text)))) : null,
+          p.answer.kind === 'graph' ? h('div', { class: 'opts' }, ...p.answer.options.map((o, k) => svg(o, { width: 220, height: 170, label: LETTERS[k] }))) : null)), working(q.marks, i));
     };
     const key = (it, i) => {
       if (it.kind === 'real') {
@@ -1018,7 +1037,7 @@
       return h('div', { class: 'ws-q' }, h('b', { text: `${i + 1}.` }),
         ...q.parts.map(p => {
           const a = p.answer;
-          const ans = a.kind === 'choice' ? `${'ABCDEF'[a.correct]}: ${typeof a.options[a.correct] === 'string' ? a.options[a.correct] : a.options[a.correct].text}` : a.kind === 'graph' ? `Graph ${'ABCDEF'[a.correct]}` : a.display;
+          const ans = a.kind === 'choice' ? `${LETTERS[a.correct]}: ${typeof a.options[a.correct] === 'string' ? a.options[a.correct] : a.options[a.correct].text}` : a.kind === 'graph' ? `Graph ${LETTERS[a.correct]}` : a.display;
           return h('div', { style: 'margin:4px 0 8px' },
             h('div', {}, q.parts.length > 1 ? h('b', { text: `(${p.label}) ` }) : null, h('b', { text: 'Answer: ' }), mx(ans), `  [${p.marks}]`),
             h('ol', { style: 'margin:4px 0 0;padding-left:22px' }, ...p.working.map(w => h('li', {}, mx(w)))),

@@ -31,7 +31,7 @@
       const stem="In this card game, your score is the sum of the cards in front of you. If you draw a rank you already have, you score zero and the round ends. You already have ranks "+F(a)+" and "+F(b)+". The table shows the remaining deck. It is shuffled, and cards are not replaced.";
       const table={head:["Card rank","Cards left"],rows:bag.map(x=>[F(x),F(n[x])])};
       const fail=P("If you draw once, find the probability that your score becomes zero.",2,ans.frac(total-safe,total),
-        "The ranks already in front of you are the two that reset your score. Add those card counts and divide by the number remaining.");
+        "The ranks already in front of you are the two that make your score zero. Add those card counts and divide by the number remaining.");
       let parts;
       if(level===2)parts=[P("How many cards remain in the deck?",1,ans.int(total),"Add the counts in the table."),fail];
       if(level===3)parts=[fail,
@@ -40,7 +40,7 @@
         P("Find the probability of finishing with exactly "+F(bank+d)+" points.",1,ans.frac(n[d],total),
           "Only a card of rank "+F(d)+" produces that score.")];
       const draw1=P("Find the expected final score if you commit to exactly one draw. Give your answer to three significant figures.",3,ans.sf(one/total,3),
-        "A reset contributes zero. Multiply each of the two remaining non-reset scores by its probability, then add.");
+        "A repeated rank scores zero. Multiply each of the two other possible scores by its probability, then add.");
       const bankPart=P("Find the final score if you bank now without drawing.",1,ans.int(bank),"Add the two ranks you already have.");
       if(level===4){
         const wins=one>bank*total?"one draw":one<bank*total?"banking":"tie";
@@ -53,12 +53,12 @@
         const both=2*n[c]*n[d],den=total*(total-1),higher=Math.max(bank*den,one*(total-1));
         const minimum=Math.max(0,Math.floor((higher-two)/both)+1);
         parts=[bankPart,draw1,
-          P("Suppose you commit to two draws, unless the first ends the round. Find the probability of finishing without a reset. Give your answer to three significant figures.",3,
+          P("Suppose you commit to two draws, unless the first ends the round. Find the probability of finishing without a repeated rank. Give your answer to three significant figures.",3,
             ans.sf(both/den,3),
             "There are two successful orders: each remaining safe rank must occur once. For the second draw the deck has one fewer card."),
           P("Find the expected final score under this two-draw commitment. Give your answer to three significant figures.",2,ans.sf(two/den,3),
-            "Both successful orders yield the same score. Multiply it by the chance of avoiding a reset; all other paths score zero."),
-          P("The designer adds a whole-number bonus only for completing all four ranks without a reset. Find the smallest nonnegative bonus for which committing to two draws gives a strictly higher expected score than both other options.",3,
+            "Both successful orders yield the same score. Multiply it by the chance of avoiding a repeated rank; all other paths score zero."),
+          P("The designer adds a whole-number bonus only for completing all four ranks without a repeated rank. Find the smallest nonnegative bonus for which committing to two draws gives a strictly higher expected score than both other options.",3,
             ans.int(minimum),"A completion bonus increases the two-draw expectation by the bonus multiplied by the probability of completing.",
             "Compare the exact expectations with the higher of the bank score and the one-draw expectation. The inequality is strict, so a bonus that only makes the scores equal is not enough.")];
       }

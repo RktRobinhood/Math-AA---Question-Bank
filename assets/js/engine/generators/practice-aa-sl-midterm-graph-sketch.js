@@ -75,7 +75,7 @@
       const values=[k,y0,y1,y2],show=level!==5;
       const graph={x:[-0.7,2.7],y:[Math.min(...values)-2,Math.max(...values)+2],xLabel:"x",yLabel:"y",xStep:1,yStep:1,compact:true,
         functions:[{fn:{type:"exp",a:A,b,h:0,k},domain:[-0.55,2.55]}],asymptotes:show?[{y:k}]:[],points:p,
-        alt:"Exponential curve with marked points "+p.map(({x,y,label})=>label+" ("+x+", "+y+")").join(", ")+(show?". Horizontal asymptote y = "+k:". The horizontal asymptote is not labelled.")+"."};
+        alt:"Exponential curve with marked points "+p.map(({x,y,label})=>label+" ("+x+", "+y+")").join(", ")+(show?". Horizontal asymptote y = "+k:". The horizontal asymptote is not labelled")+"."};
       const mode=dec=== (A>0)?"decreasing":"increasing";
       const paper=(marks)=>P("Sketch the curve on paper. Label its horizontal asymptote and mark two exact points.",marks,
         ans.self("The horizontal asymptote is "+M("y="+k)+". The curve is "+mode+" and lies "+(A>0?"above":"below")+" the asymptote. It passes through "+pts(0,y0)+" and "+pts(1,y1)+"."),
