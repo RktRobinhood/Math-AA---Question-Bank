@@ -15,7 +15,7 @@ add("paired-chord-calibration","separate-even-and-odd-contributions","table",3,[
  const obj=q(R`Near $x=${x}$ a curve satisfies $f(${x}+k)-f(${x})=Ak+Bk^2+${c}k^3$. The table gives the gradient of the chord from input $${x}$ to input $${x}+k$.`,{x,h,c,up,down},
   p("Find $B$.",2,A.int(b),R`Dividing the ordinate difference by $k$ gives chord gradient $A+Bk+${c}k^2$. Subtract the row for negative $k$ from the row for positive $k$: $2(${h})B=${num(up)}-(${num(down)})$. Hence $B=${b}$.`),
   p(R`Find $f'(${x})$ exactly.`,2,A.int(a),R`The mean of the two chord gradients is $A+${c}(${h})^2$. Subtract the quadratic contribution to obtain $A=${a}$. As $k@to0$ the chord gradient tends to $A$.`),
-  p("Explain why averaging the opposite chord gradients does not give the tangent gradient exactly.",1,self("The linear chord terms cancel, but the quadratic chord terms do not."),
+  p("Why does averaging the opposite chord gradients not give the tangent gradient exactly?",1,A.pick({text:R`The terms in $k^2$ do not cancel.`,value:"quadratic"},[{text:R`The terms in $k$ do not cancel.`,value:"linear",why:"These terms have opposite signs, so they cancel."},{text:R`The constant terms cancel.`,value:"constant",why:"The constant term is the tangent gradient, and it stays."}]),
   R`Both chord gradients include the same strictly positive term $${c}(${h})^2$; changing the sign of $k$ does not change this term.`));
  return {...obj,table:{head:[T("k"),T(h),T(-h)],rows:[["Chord gradient",T(up),T(down)]]}};
 });
@@ -37,7 +37,7 @@ add("monotonicity-with-hole","decrease-separated-by-excluded-input","equation",3
  const a=r.int(1,9), c=a+r.int(2,6), b=c+r.int(2,7);
  return q(R`A function is differentiable for all real $x$ except $x=${c}$, where it is not defined. Its derivative is $f'(x)=@dfrac{(x-${a})(x-${b})}{(x-${c})^2}$.`,{a,b,c},
   p("Find the number of stationary points.",2,A.int(2),R`At $x=${a}$ and $x=${b}$ the numerator vanishes and the denominator does not. The excluded input $x=${c}$ is not a stationary point.`),
-  p("State all maximal open intervals on which the function is strictly decreasing.",2,self(R`$(${a},${c})$ and $(${c},${b})$.`),
+  p("On which open intervals is the function strictly decreasing? Choose the largest possible intervals.",2,A.pick({text:R`$(${a},${c})$ and $(${c},${b})$`,value:"split"},[{text:R`$(${a},${b})$`,value:"joined",why:"The function is not defined at one input between them."},{text:R`$(-@infty,${a})$ and $(${b},@infty)$`,value:"outside",why:"The derivative is positive there."},{text:R`$(${a},${c})$ only`,value:"first",why:"The derivative is also negative on the other side of the excluded input."}]),
   R`The squared denominator is positive wherever defined. The numerator is negative between its two roots. Split that interval at the excluded input.`),
   p(R`Find $f'(${c+1})$ exactly.`,1,A.int((c+1-a)*(c+1-b)),R`At $x=${c+1}$ the denominator equals $1$. The product of the numerator factors is $${(c+1-a)*(c+1-b)}$.`));
 });
@@ -86,7 +86,7 @@ add("inverse-power-slope-band","two-slope-thresholds","equation",4,["5.3"],"SL5.
  const a=r.int(2,8),b=r.int(7,24),g=r.int(3,21),j=g+r.int(4,19),f=x=>3*a*x*x-b/(x*x);
  const u=inv(x=>f(x)-g,.1,10),v=inv(x=>f(x)-j,.1,10);
  return q(R`The curve $y=${a}x^3+@dfrac{${b}}{x}$ is defined for $x>0$. Its tangent gradient is between $${g}$ and $${j}$, inclusive, on a single interval.`,{a,b,g,j},
-  p("Find an expression for the tangent gradient in terms of $x$.",2,self(R`$${3*a}x^2-@dfrac{${b}}{x^2}$`),
+  p("Find an expression for the tangent gradient in terms of $x$.",2,A.expr(R`${3*a}x^2-@dfrac{${b}}{x^2}`,["x"]),
   R`Write the reciprocal term as $${b}x^{-1}$ and differentiate each term.`),
   p(R`Find the smaller endpoint of the interval, to three significant figures.`,2,round(u),
   R`The gradient expression increases on $x>0$. Solve $@dfrac{@mathrm{d}y}{@mathrm{d}x}=${g}$ on that domain to obtain $x@approx${sf(u)}$.`),
@@ -97,7 +97,7 @@ add("inverse-power-slope-band","two-slope-thresholds","equation",4,["5.3"],"SL5.
 add("log-power-inflection","nonstationary-concavity-switch","equation",4,["5.7","5.6"],"SL5.7.find-second-derivative SL5.7.concavity SL5.6.standard-derivatives","Find where the concavity changes without a stationary point",({rng:r})=>{
  const a=r.int(2,10),b=r.int(45,160),x=(b/(20*a))**.2,y=a*x**5+b*Math.log(x),d=5*a*x**4+b/x;
  return q(R`For $x>0$, let $f(x)=${a}x^5+${b}@ln x$.`,{a,b},
-  p("Find an expression for $f''(x)$.",2,self(R`$f''(x)=${20*a}x^3-@dfrac{${b}}{x^2}$.`),
+  p("Find an expression for $f''(x)$.",2,A.expr(R`f''(x)=${20*a}x^3-@dfrac{${b}}{x^2}`,["x"]),
     R`First $f'(x)=${5*a}x^4+@dfrac{${b}}{x}$. Differentiate once more, remembering the minus sign from differentiating the reciprocal.`),
   p("Find the input of the point of inflection, to three significant figures.",2,round(x),
     R`Multiplying $f''(x)$ by the positive $x^2$ gives $${20*a}x^5-${b}$, which changes from negative to positive through one root at $x@approx${sf(x)}$.`),
@@ -118,7 +118,7 @@ add("balanced-chord-quartic","zero-secant-calibrates-monotonicity","equation",5,
  return q(R`The curve $f(x)=${a}(x-${h})^4-B(x-${h})^2+${c}$ has a horizontal chord joining the points at $x=${h}-${d}$ and $x=${h}+${e}$.`,{a,s,h,c,d,e},
   p("Use the chord condition to find $B$ exactly.",3,A.int(b),
     R`A horizontal chord means equal endpoint values. Cancel the constant and use $B(${e}^2-${d}^2)=${a}(${e}^4-${d}^4)$. Divide by the positive difference of squares: $B=${num(b)}$.`),
-  p("Find all the open intervals on which $f$ is increasing.",3,self(R`$(${h-k},${h})$ and $(${h+k},@infty)$.`),
+  p("On which open intervals is $f$ increasing?",3,A.pick({text:R`$(${h-k},${h})$ and $(${h+k},@infty)$`,value:"right"},[{text:R`$(-@infty,${h-k})$ and $(${h},${h+k})$`,value:"decreasing",why:"The derivative is negative on these intervals."},{text:R`$(${h},@infty)$`,value:"parabola",why:"The derivative has three zeros, not one."},{text:R`$(${h-k},${h+k})$`,value:"between",why:"The derivative changes sign at the middle zero."}]),
     R`With $z=x-${h}$, the derivative is $${4*a}z(z-${k})(z+${k})$. It is positive when $-${k}<z<0$ or $z>${k}$.`),
   p(R`Find the exact vertical distance between the stationary point at $x=${h}$ and the one to its right.`,2,A.int(v),
     R`At the central point, $f=${c}$. At the right-hand stationary point, use $z=${k}$ and $B=2(${a})(${k})^2$. The central point is higher by $${a}(${k})^4=${num(v)}$.`));

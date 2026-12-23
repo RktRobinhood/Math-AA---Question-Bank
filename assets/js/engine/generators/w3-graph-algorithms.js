@@ -15,10 +15,10 @@ R("repair-after-closure","table",["AI-AHL3.16.kruskal"],"Repair a minimum spanni
  const order=r.shuffle([...Array(8).keys()]);
  return{params:{nodes,edges,w},stem:"The table lists all available links of an undirected network joining five stations. The weights are costs in units.",
  table:{head:["Link","Cost"],rows:order.map(j=>[edge(j),F.m(F.num(w[j]))])},parts:[
- P("Use Kruskal’s algorithm on the original network. List the accepted links in order.",2,A.self(base.map(edge).join(", ")),
+ P("Use Kruskal’s algorithm on the original network. Which list gives the accepted links in order?",2,A.pick({text:base.map(edge).join(", "),value:"tree"},[{text:[0,1,2,3].map(edge).join(", "),value:"cheapest-four",why:"The third of these links makes a cycle."},{text:[0,1,3,4].map(edge).join(", "),value:"second-cycle",why:"The last of these links makes a cycle."},{text:[0,1,3,6].map(edge).join(", "),value:"dearer",why:"A cheaper link reaches the last station."}]),
    "Add "+edge(0)+" and "+edge(1)+". Skip "+edge(2)+" because it now makes a cycle. Add "+edge(3)+", skip "+edge(4)+" for the same reason, and add "+edge(5)+"."),
  P("Find the total cost of the original minimum spanning tree.",1,A.int(distance(base)),"Add the costs of the four accepted links: "+F.m(F.num(distance(base)))+"."),
- P("Link "+edge(0)+" closes. Which link is added to replace it in the new minimum spanning tree?",1,A.self(edge(2)),
+ P("Link "+edge(0)+" closes. Which link is added to replace it in the new minimum spanning tree?",1,A.pick({text:edge(2),value:edges[2]},[3,4,5,6].filter(j=>j!==3&&j!==5).concat(7).map(j=>({text:edge(j),value:edges[j],why:"A cheaper available link reconnects the network."}))),
   edge(2)+" is now the only available link incident to "+a+". The other three links of the original tree remain optimal."),
  P("Find the increase in the minimum total cost.",2,A.int(distance(after)-distance(base)),
    "Re-running Kruskal gives "+after.map(edge).join(", ")+". The new total is "+F.m(F.num(distance(after)))+". Subtract the original total to get "+F.m(F.num(distance(after)-distance(base)))+".")
@@ -42,8 +42,8 @@ R("cycle-chord-route","words",["AI-AHL3.16.eulerian","AI-AHL3.16.hamiltonian"],"
    trail?"This route uses every link exactly once and joins the two odd-degree vertices.":"A connected graph has an open Eulerian trail only when exactly two vertices have odd degree."),
   P("Give a Hamiltonian cycle for the original network.",1,A.self(route(cycle)),
    "Use the listed cycle without the extra links. It visits every vertex exactly once before returning to the start."),
-  P("After removing link "+remove+", decide whether an Eulerian circuit and a Hamiltonian cycle exist.",2,
-   A.self(more?"No Eulerian circuit; the Hamiltonian cycle still exists.":"An Eulerian circuit and a Hamiltonian cycle both exist."),
+  P("After removing link "+remove+", which of these exist?",2,
+   ((o,i)=>A.pick(o[i],[o[1-i],o[2],o[3]]))([{text:"A Hamiltonian cycle only",value:"hamiltonian"},{text:"Both an Eulerian circuit and a Hamiltonian cycle",value:"both"},{text:"An Eulerian circuit only",value:"eulerian",why:"The listed cycle is still available and visits every vertex once."},{text:"Neither",value:"neither",why:"The listed cycle is still available and visits every vertex once."}],more?0:1),
    more?"The other extra link still gives its two endpoints odd degree, so there is no Eulerian circuit. The original cycle is still available.":"All vertices now have degree two, and the original cycle uses every link and visits every vertex.")
  ]};
 });

@@ -625,6 +625,8 @@ table.qtable { width: auto; margin: 0 auto; }
 .next-row { display: flex; gap: var(--s2); flex-wrap: wrap; }
 .info-btn { margin-left: auto; width: 26px; height: 26px; flex: none; align-self: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: italic 700 13px Georgia, serif; }
 .info-btn:hover, .info-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.ans-expr .input { width: 340px; }
+.ans-preview { min-height: 2.4em; padding-top: var(--s1); overflow-x: auto; }
 .typing-help ul { margin: var(--s1) 0 0; padding-left: 18px; }
 .real-q { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
 .real-q img { display: block; width: 100%; }

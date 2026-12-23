@@ -21,7 +21,7 @@ add("minimum-acceleration-from-jerk","acceleration-time-and-value","words",4,HA,
  const acceleration=t=>42*a*t**5+30*b*t**4-6*c*t;
  const t=bisect(jerk,0,2),acc=acceleration(t);
  return q(R`A cart moves along a straight rail. Its position relative to a marker is $s(t)=${a}t^7+${b}t^6-${c}t^3$ metres, for $0@le t@le2$ seconds.`, {a,b,c},
-  p("Find an expression for the rate of change of the cart’s acceleration.",2,show(R`$s'''(t)=${210*a}t^4+${120*b}t^3-${6*c}$`),
+  p("Find an expression for the rate of change of the cart’s acceleration.",2,A.expr(R`${210*a}t^4+${120*b}t^3-${6*c}`,["t"]),
    R`Acceleration is $s''(t)=${42*a}t^5+${30*b}t^4-${6*c}t$. Differentiate once more to obtain $s'''(t)$.`),
   p("Use technology to find the time at which the cart’s acceleration is least. Give three significant figures.",2,dec(t),
    R`The acceleration decreases when $s'''(t)<0$ and increases when $s'''(t)>0$. The third derivative increases from a negative value and has one zero on $[0,2]$, at $t@approx${s(t)}$ seconds.`),
@@ -32,7 +32,7 @@ add("minimum-acceleration-from-jerk","acceleration-time-and-value","words",4,HA,
 add("limit-referenced-calibration","positive-threshold","words",4,HA,"5.13","AHL5.13.indeterminate-form-condition AHL5.13.lhopital","Prove a baseline limit and find a numerical tolerance crossing",({rng:r})=>{
  const k=r.pick([2,3,4,6,7,8,9,10,11,12])/5,P=r.int(4,19),target=1+P/100,t=bisect(x=>Math.expm1(k*x)/(k*x)-target,0,1);
  return q(R`For a positive pulse duration $t$ in seconds, a sensor's response ratio is $R(t)=@dfrac{@mathrm{e}^{${n(k)}t}-1}{${n(k)}t}$. The limiting response as $t@to0^+$ is used as the baseline.`, {k,P},
-  p("Use l’Hôpital’s rule to justify the exact baseline.",2,show("The baseline is $1$."),R`Both numerator and denominator tend to zero. The ratio of their derivatives is $@mathrm{e}^{${n(k)}t}$, which tends to $1$ as $t@to0^+$.`),
+  p("Use l’Hôpital’s rule to find the exact baseline.",2,A.int(1),R`Both numerator and denominator tend to zero. The ratio of their derivatives is $@mathrm{e}^{${n(k)}t}$, which tends to $1$ as $t@to0^+$.`),
   p(R`For $0<t@le1$, the response ratio increases strictly. Use technology to find the duration at which it is $${P}@%$ above baseline. Give your answer in seconds to three significant figures.`,3,dec(t),
    R`Solve $R(t)=${n(target)}$ on the positive domain; $t=0$ is not part of this equation. The crossing is $t@approx ${s(t)}$ seconds.`));
 });
@@ -48,16 +48,16 @@ add("equal-slopes-cubic","inflection-and-coefficients","equation",3,HI,"5.10","A
 add("substitution-reversed-middle","signed-composite-integral","equation",3,HI,"5.11","AI-AHL5.11.inspection-substitution AI-AHL5.11.exact-definite-integral","Follow a substitution whose inner function reverses direction",({rng:r})=>{
  const a=r.int(4,9),c=r.int(2,9),g=r.int(2,5),h=r.int(1,g-1),d=r.int(2,7),l=a-g,u=a+h,U=g*g+c,V=h*h+c,N=d*(V**3-U**3);
  return q(R`Let $I=@displaystyle@int_{${l}}^{${u}} ${d}(x-${a})@bigl((x-${a})^2+${c}@bigr)^2@,@mathrm{d}x$. Use $u=(x-${a})^2+${c}$.`, {a,c,g,h,d},
-  p("State the $u$-bounds in order, starting with the lower $x$-bound.",2,show(R`$${U}$ first, then $${V}$`),R`At $x=${l}$, $u=${U}$; at $x=${u}$, $u=${V}$. Keep this order even though $${U}>${V}$.`),
+  p("State the $u$-bounds in order, starting with the lower $x$-bound.",2,A.pick({text:R`$${U}$ then $${V}$`,value:"kept"},[{text:R`$${V}$ then $${U}$`,value:"sorted",why:"Keep the order of the $x$-bounds, even when the first $u$-value is greater."},{text:R`$${l}$ then $${u}$`,value:"x-bounds",why:"Those are the $x$-bounds."},{text:R`$${l-a}$ then $${u-a}$`,value:"not-squared",why:"Square the bracket and add the constant to find $u$."}]),R`At $x=${l}$, $u=${U}$; at $x=${u}$, $u=${V}$. Keep this order even though $${U}>${V}$.`),
   p("Find $I$ exactly.",2,exact(N,6),R`Since $@mathrm{d}u=2(x-${a})@,@mathrm{d}x$, evaluate $@dfrac{${d}}{6}[u^3]_{${U}}^{${V}}=${tidy(frac(N,6))}$.`),
-  p(R`Why does $u$ turning at $x=${a}$ not invalidate this substitution?`,1,show("The integrand is a chain-rule derivative; overlapping traversals cancel."),
+  p(R`Why does $u$ turning at $x=${a}$ not invalidate this substitution?`,1,A.pick({text:"The integrand has the form $h(u)$ multiplied by the derivative of $u$ throughout the interval.",value:"chain"},[{text:"The substitution $u$ is increasing throughout the interval.",value:"increasing",why:"It decreases first and then increases."},{text:"The turning point is outside the interval.",value:"outside",why:"Compare the turning point with the $x$-bounds."},{text:"The integrand is never zero.",value:"never-zero",why:"The factor from the derivative of $u$ is zero at the turning point."}]),
    R`Split at $x=${a}$ if needed. The $u$-path goes from $${U}$ down to $${c}$ and then up to $${V}$. The overlap is traversed in opposite directions, cancelling the signed contributions.`));
 });
 
 add("axis-crossing-disk-switch","outer-radius-switch","equation",4,HI,"5.12","AI-AHL5.12.volume-y-axis AI-AHL5.12.composite-volume","Choose a disk radius when the region crosses the axis",({rng:r})=>{
  const k=r.int(2,9),c=r.int(22,65)/10,Y=2*k,t=k*Math.log(c),V=Math.PI*(c*c*t+k*(Math.exp(4)-c*c)/2);
  return q(R`For $0@le y@le ${Y}$, a region lies between $x=-${n(c)}$ and $x=@mathrm{e}^{@frac{y}{${k}}}$. It is rotated about the $y$-axis. Coordinates are in centimetres.`, {k,c},
-  p("Explain why each horizontal cross-section is a disk, not a washer with a hole.",1,show("The horizontal slice contains the axis."),"The endpoints lie on opposite sides of the axis, so the segment includes every distance from zero out to the farther endpoint."),
+  p("Why is each horizontal cross-section a disk, not a washer with a hole?",1,A.pick({text:"The axis of rotation passes through the region.",value:"axis"},[{text:"The two boundary curves meet.",value:"meet",why:"One boundary is always left of the axis and the other is always right of it."},{text:"The two boundaries are the same distance from the axis.",value:"same",why:"One of the distances changes with $y$."},{text:"The region touches the axis at one point only.",value:"touches",why:"The region extends to both sides of the axis."}]),"The endpoints lie on opposite sides of the axis, so the segment includes every distance from zero out to the farther endpoint."),
   p("Find the height at which the outer radius changes formula. Give three significant figures.",2,dec(t),R`The endpoints are equally far from the axis when $@mathrm{e}^{@frac{y}{${k}}}=${n(c)}$. Thus $y=${k}@ln(${n(c)})@approx${s(t)}$.`),
   p("Calculate the volume in cubic centimetres to three significant figures.",3,dec(V),R`Write $t=${k}@ln(${n(c)})$. The volume is $@pi@left(@int_{0}^{t} ${n(c)}^2@,@mathrm{d}y+@int_{t}^{${Y}} @mathrm{e}^{@frac{2y}{${k}}}@,@mathrm{d}y@right)@approx${s(V)}$.`));
 });
@@ -74,7 +74,7 @@ add("parallel-slope-field-calibration","recover-flat-location","table",3,HI,"5.1
 add("reverse-second-order-euler","initial-velocity","words",3,HI,"5.18","AI-AHL5.18.convert-to-system AI-AHL5.18.euler-system","Recover initial velocity from a two-step Euler position",({rng:r})=>{
  const d=r.int(3,8),k=r.int(2,d-1),x=r.int(3,12),v=r.int(3,9),a=r.int(2,8),M=d*d*x+(2*d-k)*v+a;
  return q(R`The position $x$ of a slider satisfies $x''=${a}-${k}x'$ and $x(0)=${x}$. Using two explicit Euler steps of size $${frac(1,d)}$ gives an estimated position of $${frac(M,d*d)}$ after the second step. In each step, use the position and velocity at its start for both updates.`, {d,k,x,a,M},
-  p("Write the two first-order differential equations using velocity $v$.",1,show(R`$x'=v$, $v'=${a}-${k}v$`),R`Set $v=x'$. Then $v'=x''=${a}-${k}v$.`),
+  p("Let $v=x'$. Write an expression for $v'$ in terms of $v$.",1,A.expr(R`v'=${a}-${k}v`,["v"]),R`Set $v=x'$. Then $v'=x''=${a}-${k}v$.`),
   p("Find the initial velocity exactly.",3,A.int(v),R`With starting velocity $v_0$, $x_1=${x}+@dfrac{v_0}{${d}}$ and $v_1=v_0+@dfrac{${a}-${k}v_0}{${d}}$. Then $x_2=x_1+@dfrac{v_1}{${d}}$. Equating this to $${frac(M,d*d)}$ gives $v_0=${v}$.`),
   p("Find the Euler estimate of velocity after the first step, exactly.",1,exact(d*v+a-k*v,d),R`Use $v_1=${v}+@dfrac{${a}-${k}(${v})}{${d}}=${frac(d*v+a-k*v,d)}$.`));
 });
@@ -83,19 +83,19 @@ add("phase-portrait-angular-direction","axis-crossing-and-radius","equation",3,H
  const a=r.int(2,8),b=r.int(2,9),d=r.int(2,7),sg=r.sign();
  return q(R`A phase-plane system has $x'=-${a}x${sg===1?"-":"+"}${b}y$ and $y'=${sg===1?"":"-"}${b}x-${a}y$. A trajectory passes through $(${d},0)$.`, {a,b,d,sg},
   p("Find the vertical component of velocity at this point.",1,A.int(sg*b*d),R`With $x=${d}$ and $y=0$, $y'=${sg*b*d}$.`),
-  p("Is the motion around the origin clockwise or anticlockwise at this point? Explain.",1,show(sg===1?"Anticlockwise":"Clockwise"),
+  p("What is the direction of motion around the origin at this point?",1,((o,i)=>A.pick(o[i],[o[1-i],o[2]]))([{text:"Anticlockwise",value:"anti"},{text:"Clockwise",value:"clock"},{text:"Straight towards the origin",value:"straight",why:"The velocity has a nonzero vertical component at this point."}],sg===1?0:1),
    R`On the positive $x$-axis the velocity points ${sg===1?"upwards":"downwards"}, so the angle ${sg===1?"increases":"decreases"}.`),
   p(R`The squared distance to the origin is $D=x^2+y^2$. Find the exact value of $@dfrac{D'}{D}$ at any point other than the origin.`,2,A.int(-2*a),
    R`Expand $D'=2xx'+2yy'$. The cross terms cancel and $D'=-${2*a}(x^2+y^2)=-${2*a}D$.`),
-  p("Does the trajectory move towards or away from the origin? Justify your answer.",1,show("Towards the origin."),"The squared distance is positive and its derivative is negative, so the distance decreases."));
+  p("What happens to the distance from the origin?",1,A.pick({text:"It decreases",value:"towards"},[{text:"It increases",value:"away",why:"The derivative of the squared distance is negative."},{text:"It stays constant",value:"constant",why:"The derivative of the squared distance is not zero."}]),"The squared distance is positive and its derivative is negative, so the distance decreases."));
 });
 
 add("perpendicular-motion-closest","closest-time","words",3,HI,"5.9","AI-AHL5.9.related-rates AI-AHL5.9.chain-rule","Use a distance derivative to find when approaching turns to receding",({rng:r})=>{
  const u=r.int(2,8),v=r.int(2,8),x=r.int(1,6),y=Math.floor(u*x/v)+r.int(2,12),den=u*u+v*v,tn=v*y-u*x;
  const task=q(R`Two robots move along straight tracks that meet at a right angle at C. At $t=0$, P is $${x}$ ${x===1?"metre":"metres"} east of C and moves east at $${u}$ metres per second. Q is $${y}$ ${y===1?"metre":"metres"} north of C and moves south at $${v}$ metres per second. Here $t$ is the time in seconds. Stop counting when Q reaches C.`, {u,v,x,y},
-  p("Let $D$ be the straight-line distance between the robots. Write an expression for $D^2$ in terms of $t$.",2,show(R`$D^2=(${x}+${u}t)^2+(${y}-${v}t)^2$`),"Apply Pythagoras to their distances from the crossing."),
+  p("Let $D$ be the straight-line distance between the robots. Write an expression for $D^2$ in terms of $t$.",2,A.expr(R`(${x}+${u}t)^2+(${y}-${v}t)^2`,["t"]),"Apply Pythagoras to their distances from the crossing."),
   p("Find the exact time when they are closest together.",2,exact(tn,den),R`Minimising $D$ is equivalent to minimising $D^2$. Its derivative is zero when $${u}(${x}+${u}t)=${v}(${y}-${v}t)$, so $t=${frac(tn,den)}$.`),
-  p("Explain why the distance is smallest at this time.",1,show("The quadratic for squared distance has a positive leading coefficient."),
+  p("Why is the distance smallest, not greatest, at this time?",1,A.pick({text:"The coefficient of $t^2$ in $D^2$ is positive.",value:"positive"},[{text:"The derivative of $D^2$ is zero at this time.",value:"zero",why:"That is also true at a greatest value."},{text:"Both robots are moving at constant speed.",value:"speed",why:"Constant speed alone does not decide between smallest and greatest."},{text:"One robot has reached the crossing.",value:"crossing",why:"The closest time need not be when a robot is at the crossing."}]),
    R`$D^2$ is a quadratic with positive coefficient $${den}$ on $t^2$. Also $D$ increases whenever $D^2$ increases, since distance is non-negative.`));
  const C=[0,0],P=[3,0],Q=[0,3];
  return {...task,graph:{
@@ -117,7 +117,7 @@ add("gradient-from-uneven-times","compare-secant-estimates","table",2,SA,"5.1","
  const obj=q(R`The table gives the height $h$, in metres, of a lift platform at four times, in seconds. Two students estimate its instantaneous vertical velocity at $t=${t}$.`, {t,k,b,c,d,e,z},
   p(R`Student A uses the earliest recorded time and the first recorded time after $t=${t}$. Find this secant slope in metres per second.`,1,A.int(U),R`The height changes by $${h(e)-h(-d)}$ metres over $${d+e}$ seconds, so the slope is $${U}$.`),
   p(R`Student B uses $t=${t}$ and the last recorded time. Find this secant slope in metres per second.`,1,A.int(V),R`The height changes by $${h(z)-h(0)}$ metres over $${z}$ seconds, so the slope is $${V}$.`),
-  p("Do these measurements establish the exact instantaneous velocity at the target time? Explain.",1,show("No. They give average velocities over intervals, not the limiting slope."),
+  p("Do these measurements give the exact instantaneous velocity at the target time?",1,A.pick({text:"No, they give average velocities over intervals.",value:"average"},[{text:"Yes, the shorter interval gives the exact value.",value:"shorter",why:"A shorter interval gives a better estimate, not an exact value."},{text:"Yes, the mean of the two estimates is exact.",value:"mean",why:"The mean of two estimates is still an estimate."},{text:"No, velocity cannot be found from heights.",value:"heights",why:"Vertical velocity is the rate of change of height."}]),
    "The recorded measurements determine the two secant slopes only. Instantaneous velocity is the tangent slope, or the limit of secant slopes as the time interval tends to zero."));
  return {...obj,table:{head:["Time (s)",...[t-d,t,t+e,t+z].map(tex)],rows:[["Height (m)",...[-d,0,e,z].map(j=>tex(h(j)))]]}};
 });
@@ -135,7 +135,7 @@ add("two-reversals-flow-budget","net-versus-intake","words",4,SI,"5.5","SL5.5.de
 add("shifted-inverse-drain","time-to-clearance","words",3,HI,"5.14","AI-AHL5.14.set-up AI-AHL5.14.separate-variables AI-AHL5.14.interpret-model","Calibrate a differential equation with a restricted physical domain",({rng:r})=>{
  const B=r.int(2,8),L=r.int(8,13),J=r.int(5,L-2),K=r.int(1,J-2),k=r.int(2,7),H=L*L-J*J,W=2*k,t0=frac(H,W);
  return q(R`The fluid surface is at height $h$ centimetres above the base of a tank. While $h>${B}$, the rate at which the height decreases is inversely proportional to the clearance above a side outlet at height $${B}$. Initially $h=${B+L}$; after $${t0}$ minutes, $h=${B+J}$.`, {B,L,J,K,H,W},
-  p(R`Use a positive constant $k$ to write a differential equation for $h$.`,1,show(R`$@dfrac{@mathrm{d}h}{@mathrm{d}t}=-@dfrac{k}{h-${B}}$`),R`The clearance is $h-${B}$ and the height is decreasing, so the derivative is negative.`),
+  p(R`Write an expression for $@dfrac{@mathrm{d}h}{@mathrm{d}t}$ in terms of $h$ and a positive constant $k$.`,1,A.expr(R`-@dfrac{k}{h-${B}}`,["h","k"],{ranges:{h:[B+1,B+9]}}),R`The clearance is $h-${B}$ and the height is decreasing, so the derivative is negative.`),
   p("Find $k$ exactly.",2,A.int(k),R`Separating and integrating gives $(h-${B})^2=${L*L}-2kt$. Using $h=${B+J}$ at $t=${t0}$ gives $k=${k}$.`),
   p(R`Find the exact time in minutes, measured from the start, when $h=${B+K}$.`,2,exact(L*L-K*K,2*k),R`The model applies because $${B+K}>${B}$. Solving $${K*K}=${L*L}-${2*k}t$ gives $t=${frac(L*L-K*K,2*k)}$.`));
 });

@@ -44,7 +44,7 @@ add("phase-threshold-two-times","Solve a weighted sine and cosine model twice in
 add("reflected-signal-difference","Use reflection symmetry to compare a signal with its mirror",AH,"3.11","AHL3.11.symmetry-relations AHL3.11.simplify-expression",4,"equation",({rng:r})=>{
  const a=r.int(2,9),b=r.int(3,9),c=r.int(1,9)/2, t=Math.acos(c/(2*b)),y=a*Math.sin(t)+b*Math.cos(t);
  return Q({a,b,c},T`Let $f(x)=${a}\sin x+${b}\cos x$ and $g(x)=f(x)-f(\pi-x)$ for $0\le x\le\pi$. Angles are measured in radians.`,
-  P("Simplify the expression for $g$.",2,A.self(T`$g(x)=${2*b}\cos x$`),T`In the reflected input, the sine is the same and the cosine changes sign. Subtraction gives $g(x)=${2*b}\cos x$.`),
+  P("Simplify the expression for $g$.",2,A.expr(T`g(x)=${2*b}\cos x`,["x"]),T`In the reflected input, the sine is the same and the cosine changes sign. Subtraction gives $g(x)=${2*b}\cos x$.`),
   P(T`Find the unique $x$ at which $g(x)=${c}$, to three significant figures.`,2,C(t),T`Solve $\cos x=${frac(Math.round(2*c),4*b)}$. Cosine is strictly decreasing on this interval, so $x\approx${S(t)}$ is unique.`),
   P("Find the original value of $f$ at that input, to three significant figures.",1,C(y),T`Evaluate the original sine-plus-cosine expression at the unrounded input to get $${S(y)}$.`));
 });
@@ -79,7 +79,7 @@ add("ai-nearest-sensor-switch","Locate where a moving rover switches between two
  const t=(a*a+b*b-a*x-b*y)/(a*u+b*v), px=x+u*t,py=y+v*t,dd=Math.hypot(px,py);
  const eq=T`$${a}x+${b}y=${a*a+b*b}$`;
  return Q({a,b,x,y,u,v},T`Sensors are at $${V(0,0)}$ and $${V(2*a,2*b)}$. A rover starts at $${V(x,y)}$ and travels on the straight path $x=${x}+${u}t$, $y=${y}+${v}t$, where $t\ge0$.`,
-  P("Write the equation of the boundary between the nearer-sensor regions.",2,A.self(eq),T`Square both distances and equate them. The quadratic terms cancel, leaving ${eq}.`),
+  P("Write the equation of the boundary between the nearer-sensor regions.",2,A.expr(eq.replace(/\$/g,""),["x","y"],{equation:true}),T`Square both distances and equate them. The quadratic terms cancel, leaving ${eq}.`),
   P("Find when the two sensors are equally near, to three significant figures.",2,C(t),T`Substitute the rover's coordinates into the boundary equation and solve for time: $t\approx${S(t)}$.`),
   P("Find the distance to either sensor at that moment, to three significant figures.",2,C(dd),T`Use the unrounded time to find the position, then use the distance from the origin. This gives $${S(dd)}$.`));
 });

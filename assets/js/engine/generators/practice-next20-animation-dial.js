@@ -32,7 +32,7 @@
           P("The editor now requests a quadratic coefficient of "+R(r24,4)+" without changing the cubic coefficient. What value of "+M("b")+" would this require?",2,
             ans.frac(revised4,4),"The unchanged cubic coefficient fixes "+M("n")+". Work back from the new quadratic coefficient."),
           P("Decide whether the revised request is possible on this device. Explain.",1,
-            ans.self("It is "+(revised4<=4*B?"possible":"not possible")+". The revised "+M("b")+(revised4<=4*B?" lies within ":" is greater than the top of ")+M("0\\le b\\le "+B)+"."),
+            ((o)=>ans.pick(o[revised4<=4*B?0:1],[o[revised4<=4*B?1:0],o[2]]))([{text:"It is possible, because the revised "+M("b")+" lies on the dial.",value:"possible"},{text:"It is not possible, because the revised "+M("b")+" is above the top of the dial.",value:"too-high"},{text:"It is not possible, because the revised "+M("b")+" is negative.",value:"negative"}]),
             "Compare the required setting with the device's allowed interval.")];
       }
       return {stem,table,parts,params:{n,B,b4,revised4}};

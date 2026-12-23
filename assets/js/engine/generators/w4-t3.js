@@ -37,7 +37,7 @@ add("fundamental-harmonic-crossings","Discard an infeasible cosine level, then t
  const m=r.int(16,24)/100,d=r.int(26,60)/100,disc=1-8*m*(d-m);
  const u=2*(d-m)/(1+Math.sqrt(disc)),v=(1+Math.sqrt(disc))/(4*m),t=Math.acos(u),last=2*Math.PI+t;
  return Q(R`Two signals are $f(x)=@cos x$ and $g(x)=${n(d)}+${n(m)}@cos(2x)$ on $-@pi@le x@le3@pi$. All angles are in radians.`, {m,d},
-  P(R`Set $f(x)=g(x)$ and write a quadratic equation in $u=@cos x$.`,2,A.self(R`$${n(2*m)}u^2-u+${n(d-m)}=0$`),
+  P(R`Set $f(x)=g(x)$ and write a quadratic equation in $u=@cos x$.`,2,A.expr(R`${n(2*m)}u^2-u+${n(d-m)}=0`,["u"],{equation:true,ranges:{u:[-0.95,0.95]}}),
    R`Substitute $@cos(2x)=2u^2-1$ and move all terms to one side.`),
   P("Find the value of $u$ that can correspond to a crossing, to three significant figures.",2,dec(u),
    R`The quadratic roots are approximately $${s(u)}$ and $${s(v)}$. Reject the second because no cosine exceeds $1$.`),
@@ -50,7 +50,7 @@ add("unsigned-signal-tolerance","Choose both branches of an unsigned trig tolera
  const a=r.int(28,47)/10, d=r.int(2,8)/10, h=d+r.int(6,11)/10, hi=(d+h)/a,lo=(d-h)/a, p=Math.asin(hi),q=2*Math.PI+Math.asin(lo);
  // The amplitude chosen here is strictly larger than both levels, including at max d/h.
  return Q(R`A position indicator shows $y(t)=${n(a)}@sin t$ for $0@le t<2@pi$, in radians. Its reference level is $${n(d)}$. The indicator flags whenever the absolute difference between the reading and the reference equals $${n(h)}$.`, {a,d,h},
-  P("Write the two signed reading levels which would trigger the flag.",2,A.self(R`$${n(d-h)}$ and $${n(d+h)}$`),
+  P("Which two reading levels trigger the flag?",2,A.pick({text:R`$${n(d-h)}$ and $${n(d+h)}$`,value:"both-sides"},[{text:R`$${n(-h)}$ and $${n(h)}$`,value:"about-zero",why:"The difference is measured from the reference level, not from zero."},{text:R`$${n(-d-h)}$ and $${n(d+h)}$`,value:"mirrored",why:"Subtract the difference from the reference level to find the lower reading."},{text:R`$${n(d)}$ and $${n(d+h)}$`,value:"one-side",why:"At the reference level the difference is zero."}]),
    R`The absolute difference ignores sign: the signed difference is $-${n(h)}$ or $${n(h)}$. Add the reference to both.`),
   P("How many times does the indicator flag during this interval?",1,A.int(4),
    "Each signed reading lies strictly between the extrema and is nonzero. A full cycle meets each of those distinct levels twice."),
@@ -76,7 +76,7 @@ add("double-angle-interval-compatibility","Use the doubled-cosine interval to ch
    R`Write $@cos(2@theta)=1-2@sin^2@theta$. All permitted sine values are positive, so the least doubled cosine uses the greatest sine value, $${n(b)}$. The result is $${s(lo)}$.`),
   P(R`Find the greatest possible value of $@cos(2@theta)$, to three significant figures.`,2,dec(hi),
    R`The greatest doubled cosine uses $@sin@theta=${n(a)}$, giving $${s(hi)}$.`),
-  P("Are the reported readings compatible? Justify your conclusion.",1,A.self(ok?"Yes, they are compatible.":"No, they are incompatible."),
+  P("Are the reported readings compatible?",1,((o,i)=>A.pick(o[i],[o[1-i],o[2]]))([{text:R`Yes, a value of $@sin@theta$ in the interval gives the second reading.`,value:"yes"},{text:R`No, no value of $@sin@theta$ in the interval gives the second reading.`,value:"no"},{text:"It cannot be decided without the angle.",value:"angle",why:"The double angle identity links the two readings directly."}],ok?0:1),
    R`Compare the second reading with the full unrounded interval. It is ${ok?"inside":"above"} that interval, so the two readings ${ok?"can":"cannot"} come from the same angle.`));
 });
 

@@ -21,7 +21,7 @@ const C={
   const ts=T.range(-15,15).filter(t=>a*t+u===P[0]);
   T.require(a!==0&&ts.length===1&&b*ts[0]+w===P[1],"first two coordinates fit one unique parameter");
   const fits=c*ts[0]+h===P[2];
-  T.require(q.parts[2].answer.display.startsWith(fits?"Yes.":"No."),"membership verdict independently verified");
+  T.require(q.parts[2].answer.values[q.parts[2].answer.correct]===(fits?"on":"off"),"membership verdict independently verified");
   return {a:ts[0],b:c*ts[0]+h};
  },
  "line-nonzero-parameter-anchor/reconstruct-origin-of-parameter/equation":({h,d,P},T)=>{

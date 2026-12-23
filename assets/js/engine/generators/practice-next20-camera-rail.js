@@ -53,8 +53,8 @@
             P("Solve the distance equation before applying the rail limits. Give the smaller solution for "+M("s")+".",2,ans.int(m-k),
               "Completing the square gives "+M("(s-"+m+")^2="+k*k)+". The smaller solution uses the negative square root."),
             P("Give the larger solution for "+M("s")+".",1,ans.int(m+k),"Use the positive square root."),
-            P("Explain why only one of these positions is possible on the original rail.",2,
-              ans.self("The rail allows "+M("0\\le s\\le "+length)+". Only "+M("s="+(m-k))+" is in that interval; "+M("s="+(m+k))+" is past E."),
+            P("Which statement explains why only one of these positions is possible on the original rail?",2,
+              ans.pick({text:"The larger value of "+M("s")+" is past E.",value:"past-end"},[{text:"The smaller value of "+M("s")+" is behind O.",value:"behind-start",why:"Compare both values with "+M("0")+" and with the length of the rail."},{text:"A squared distance can come from only one position.",value:"one-position",why:"Two points on a straight line can be the same distance from a marker."},{text:"The two values of "+M("s")+" give different distances to the marker.",value:"different",why:"Both values satisfy the same distance equation."}]),
               "Check each algebraic solution against the rail length shown in the plan."),
             P("The crew extends the rail straight past E. Find the smallest length of extension, in metres, that makes the other position reachable.",
               2,ans.int(k-t),"Subtract the original length from the farther solution: "+M((m+k)+"-"+length+"="+(k-t))+".")];

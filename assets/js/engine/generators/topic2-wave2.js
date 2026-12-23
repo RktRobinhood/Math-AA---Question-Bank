@@ -146,7 +146,7 @@
   add("aa-rectangular-constraint-design","aa-sl","2.6","SL2.6.model",5,"words","Optimise a fenced rectangle with a minimum side length",({rng})=>{
     const s=rng.int(10,19),offset=rng.int(1,4),front=2*s+2*offset,F=4*s,cap=s-offset;
     return{params:{F,front},stem:"A rectangular plot lies against a long wall. The two sides perpendicular to the wall and the side opposite the wall use exactly "+m(num(F))+" metres of fence. The side opposite the wall must be at least "+m(num(front))+" metres long. Let "+m("x")+" be the length in metres of either perpendicular side.",parts:[
-      P("Write an expression for the area in terms of "+m("x")+".",2,ans.self(m(fmt.poly([-2,F,0]))),
+      P("Write an expression for the area in terms of "+m("x")+".",2,ans.expr(fmt.poly([-2,F,0]),["x"]),
         "The remaining fence has length "+m(lin(-2,F))+". Multiply this by the perpendicular length."),
       P("Find the greatest allowed value of "+m("x")+".",2,ans.int(cap),
         "Translate the minimum-length requirement into "+m(lin(-2,F)+"\\ge "+front)+" and solve."),

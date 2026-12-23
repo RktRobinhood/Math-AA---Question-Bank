@@ -43,7 +43,7 @@ add("line-one-coordinate-inconsistent","test-membership-after-one-coordinate","e
   R`Solve $${u}+${scalar(a)}t=${P[0]}$, so $t=${t}$.`),
  p("Find the z-coordinate of the line at that parameter.",1,I(actual),
   R`Evaluate the third component: $${h}+${scalar(c)}(@,${scalar(t)}@,)=${actual}$.`),
- p("Determine whether $P$ lies on the line. Justify.",1,X(d?"No. The third coordinate does not match.":"Yes. All three coordinates match at the same parameter."),
+ p("Does $P$ lie on the line?",1,((o,i)=>A.pick(o[i],[o[1-i],o[2],o[3]]))([{text:"Yes, one parameter gives all three coordinates",value:"on"},{text:"No, the third coordinate does not match",value:"off"},{text:"Yes, matching the first coordinate is enough",value:"first",why:"All three coordinates must match for the same parameter."},{text:"No, a line in three dimensions has no single point $P$ on it",value:"never",why:"Every value of the parameter gives a point on the line."}],d?1:0),
   d?R`The first coordinate fixes $t=${t}$. The third coordinate is then $${actual}$, not $${P[2]}$.`:
   R`At $t=${t}$ the second coordinate is $${w}+${scalar(b)}(@,${scalar(t)}@,)=${P[1]}$ and the third is $${actual}$. All three match.`));
 });
@@ -99,7 +99,7 @@ add("audit-one-unlogged-edge","recover-endpoints-from-degree-deficits","words",2
  const degree=names.map(x=>list.filter(k=>k.includes(x)).length+Number(tag.includes(x)));
  return q(R`A simple undirected graph has vertices ${names.join(", ")}. Its edge list is ${list.join(", ")} plus one missing record. The audited degrees, in vertex order, are $${degree.join(",@, ")}$.`,{names,list,degree},
  p("Find the total number of edges in the complete record.",1,I(num),R`The audited degrees sum to $${degree.reduce((a,b)=>a+b)}$. Divide by two because each edge contributes at two endpoints, giving $${num}$.`),
- p("State the missing edge and explain how the audit identifies its endpoints.",2,X("The missing edge is "+tag+". Only A and "+missing+" have an understated degree in the listed edges."),
+ p("Which edge is missing?",2,A.pick({text:tag,value:tag},["A"+names[1],...names.slice(2).map(x=>"A"+x),...options].filter(x=>x!==tag).slice(-3).map(x=>({text:x,value:x,why:list.includes(x)?"This edge is already in the list.":"Compare the audited degrees of both endpoints with the listed edges."}))),
   R`Compare listed with audited degree at every vertex. Only A and ${missing} are short by one, so the missing edge joins those two vertices.`));
 });
 

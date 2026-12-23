@@ -8,7 +8,7 @@ export default {
       return [c1[0],c2[0],c1[1],c2[1]];
     };
     for (const [i,fn] of [[0,original],[1,reverse]]) {
-      const actual=q.parts[i].answer.display.match(/\\begin\{pmatrix\}\s*([0-9\s&\\]+)\\end\{pmatrix\}/);
+      const actual=q.parts[i].answer.options[q.parts[i].answer.correct].match(/\\begin\{pmatrix\}\s*([0-9\s&\\]+)\\end\{pmatrix\}/);
       T.require(Boolean(actual));
       T.require(JSON.stringify(actual[1].match(/\d+/g).map(Number))===JSON.stringify(matrix(fn)));
     }

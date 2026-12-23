@@ -28,8 +28,8 @@
       else parts=[
         P("Let "+M("S")+" be the squared distance between the characters. Find "+M("\\dfrac{\\mathrm{d}^{2}S}{\\mathrm{d}t^{2}}")+" at "+M("t="+h)+".",
           3,ans.int(-4*v*v*k*k),"By the distance rule, "+M("S=("+a+"u)^{2}+("+b+"-"+(v===1?"":v)+"u^{2})^{2}")+". Differentiate twice. The derivative of the offset with respect to time is one."),
-        P("Classify the stationary value of "+M("S")+" at "+M("t="+h)+". Explain.",1,
-          ans.self("It is a local maximum because the second derivative is negative."),
+        P("Classify the stationary value of "+M("S")+" at "+M("t="+h)+".",1,
+          ans.pick({text:"Local maximum, because the second derivative is negative",value:"max"},[{text:"Local minimum, because the second derivative is negative",value:"min",why:"A negative second derivative means that the graph is concave down."},{text:"Local minimum, because the characters are closest in the middle",value:"closest",why:"Use the sign of the second derivative, not the picture."},{text:"Point of inflexion, because the first derivative is zero",value:"inflexion",why:"A zero first derivative only shows that the point is stationary."}]),
           "Use the sign of the second derivative at the stationary point."),
         P("Ignoring the crop, find the two other stationary times. Give the earlier time.",2,ans.int(h-k),
           "The derivative is proportional to "+M("u(u^{2}-"+k*k+")")+". Apart from zero, its roots are "+M("u=\\pm"+k)+". Convert the negative offset to a time."),

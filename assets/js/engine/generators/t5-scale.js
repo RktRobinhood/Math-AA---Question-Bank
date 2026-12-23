@@ -26,7 +26,7 @@ add("reciprocal-target-slope","words",4,A,"5.3","SL5.3.negative-powers SL5.3.poi
  const a=rng.int(16,87), p=rng.int(2,4), h=rng.int(3,12), g=rng.int(3,14), x=(p*a/g)**(1/(p+1)), f=t=>h+a*t**(-p);
  const fprime=R`$f'(x)=-${p*a}x^{-${p+1}}$`;
  return Q(R`A calibration curve is modelled by $f(x)=${h}+${a}x^{-${p}}$ for $x>0$.`,{a,p,h,g},[
-  P("Find $f'(x)$.",2,ans.self(fprime),`The power rule gives ${fprime}.`),
+  P("Find $f'(x)$.",2,ans.expr(fprime.replace(/\$/g,""),["x"]),`The power rule gives ${fprime}.`),
   P(R`Find the input giving gradient $-${g}$, to three significant figures.`,2,ans.sf(x,3),R`Rearrange to $x^{${p+1}}=${frac(p*a,g)}$ and choose the positive solution.`,R`$x@approx${sf(x,3)}$.`),
   P("Find the function value there, to three significant figures.",1,ans.sf(f(x),3),R`Substitute the unrounded input into $f$ to get $${sf(f(x),3)}$.`)
  ]);
@@ -35,7 +35,7 @@ add("steepest-decline","words",4,A,"5.7","SL5.7.find-second-derivative SL5.7.int
  const a=rng.int(7,26), d=rng.int(2,6), end=3*d, t=2*d, v=-a*Math.exp(-2);
  const fp=R`$S'(t)=${a}@mathrm{e}^{-@frac{t}{${d}}}@left(1-@dfrac{t}{${d}}@right)$`;
  return Q(R`A signal is modelled by $S(t)=${a}t@mathrm{e}^{-@frac{t}{${d}}}$ for $0@le t@le${end}$.`,{a,d,end},[
-  P("Find $S'(t)$.",2,ans.self(fp),`The product rule gives ${fp}.`),
+  P("Find $S'(t)$.",2,ans.expr(fp.replace(/\$/g,""),["t"]),`The product rule gives ${fp}.`),
   P("Find when the instantaneous rate of change is least.",2,ans.int(t),R`$S''(t)=${frac(a,d)}@mathrm{e}^{-@frac{t}{${d}}}@left(@dfrac{t}{${d}}-2@right)$ changes from negative to positive at $t=${t}$.`,R`The gradient is least there.`),
   P("Find the least rate of change, to three significant figures.",2,ans.sf(v,3),R`Evaluate $S'(${t})=-${a}@mathrm{e}^{-2}@approx${sf(v,3)}$.`)
  ]);
@@ -90,7 +90,7 @@ add("ai-objective-difference","words",4,I,"5.7","AI-SL5.7.form-objective AI-SL5.
  const a=rng.int(3,9), b=rng.int(73,95), c=rng.int(23,31), d=rng.int(6,11), x=(b-c)/(2*a), f=t=>(b-c)*t-a*t*t-d;
  const g=R`$G(q)=${poly([-a,b-c,-d],"q")}$`;
  return Q(R`An organiser models receipts by $R(q)=${b}q$ and total cost by $C(q)=${a}q^{2}+${c}q+${d}$, in euros. Treat $q$ as continuous for $0@le q@le 20$.`,{a,b,c,d},[
-  P("Write a model for receipts minus cost.",2,ans.self(g),`Subtract the whole cost expression. This gives ${g}.`),
+  P("Write a model for receipts minus cost.",2,ans.expr(g.replace(/\$/g,""),["q"]),`Subtract the whole cost expression. This gives ${g}.`),
   P("Find the output for greatest surplus, to three significant figures.",2,ans.sf(x,3),R`Solve $G'(q)=${b-c}-${2*a}q=0$. The quadratic opens downwards, so the maximum occurs at $q@approx${sf(x,3)}$.`),
   P("Find the greatest surplus, to three significant figures.",1,ans.sf(f(x),3),R`Evaluate $G$ at the unrounded optimum to obtain $${sf(f(x),3)}$ euros.`)
  ]);
@@ -137,7 +137,7 @@ add("aa-hl-implicit-horizontal","equation",3,H,"5.14","AHL5.14.implicit-derivati
  const u=h>0?`x-${h}`:`x+${-h}`, v=j>0?`y-${j}`:`y+${-j}`;
  const deriv=R`$@dfrac{@mathrm{d}y}{@mathrm{d}x}=-@dfrac{2u+v}{u+2v}$`;
  return Q(R`Let $u=${u}$ and $v=${v}$. A closed curve is defined by $u^{2}+uv+v^{2}=${3*k*k}$. Consider the horizontal tangent with the greater $y$-coordinate.`,{k,h,j},[
-  P("Find the derivative of $y$ with respect to $x$, in terms of $u$ and $v$.",2,ans.self(deriv),R`Differentiate implicitly, using $@dfrac{@mathrm{d}u}{@mathrm{d}x}=1$ and $@dfrac{@mathrm{d}v}{@mathrm{d}x}=@dfrac{@mathrm{d}y}{@mathrm{d}x}$.`,R`The result before rearranging is $2u+v+(u+2v)@dfrac{@mathrm{d}y}{@mathrm{d}x}=0$, giving ${deriv}.`),
+  P("Find the derivative of $y$ with respect to $x$, in terms of $u$ and $v$.",2,ans.expr(deriv.replace(/\$/g,""),["u","v"]),R`Differentiate implicitly, using $@dfrac{@mathrm{d}u}{@mathrm{d}x}=1$ and $@dfrac{@mathrm{d}v}{@mathrm{d}x}=@dfrac{@mathrm{d}y}{@mathrm{d}x}$.`,R`The result before rearranging is $2u+v+(u+2v)@dfrac{@mathrm{d}y}{@mathrm{d}x}=0$, giving ${deriv}.`),
   P("Find the point's $x$-coordinate.",2,ans.int(h-k),R`With zero gradient, $2u+v=0$. Substituting $v=-2u$ gives $3u^{2}=${3*k*k}$.`,R`The greater $y$ corresponds to the greater $v$. Choose $u=-${k}$, so $x=${h-k}$.`),
   P("Find the point's $y$-coordinate.",1,ans.int(j+2*k),R`Here $v=${2*k}$, so $y=${j+2*k}$. Also, $u+2v=${3*k}@ne0$, so the derivative is defined.`)
  ]);
@@ -145,7 +145,7 @@ add("aa-hl-implicit-horizontal","equation",3,H,"5.14","AHL5.14.implicit-derivati
 add("aa-hl-parts-frequency","equation",4,H,"5.16","AHL5.16.by-parts","Compare two oscillatory integrals using integration by parts",({rng})=>{
  const n=rng.int(2,5), h=rng.int(7,13)/10, a=rng.int(2,5), evalI=b=>a*(Math.sin(b*h)/b**2-h*Math.cos(b*h)/b), l=evalI(n), u=evalI(n+1);
  return Q(R`For a positive integer $k$, define $I(k)=@displaystyle@int_{0}^{${h}} ${a}x@sin(kx)@,@mathrm{d}x$, with angles in radians.`,{n,h,a},[
-  P(R`Use integration by parts to find an antiderivative of $${a}x@sin(kx)$.`,2,ans.self(R`$-@dfrac{${a}x@cos(kx)}{k}+@dfrac{${a}@sin(kx)}{k^{2}}+C$`),R`Take $u=${a}x$ and $@mathrm{d}v=@sin(kx)@,@mathrm{d}x$. The remaining integral after applying parts is a multiple of cosine.`),
+  P(R`Use integration by parts to find an antiderivative of $${a}x@sin(kx)$.`,2,ans.expr(R`-@dfrac{${a}x@cos(kx)}{k}+@dfrac{${a}@sin(kx)}{k^{2}}+C`,["x","k"],{constant:true}),R`Take $u=${a}x$ and $@mathrm{d}v=@sin(kx)@,@mathrm{d}x$. The remaining integral after applying parts is a multiple of cosine.`),
   P(R`Find $I(${n})$ to three significant figures.`,2,ans.sf(l,3),R`Both terms vanish at $x=0$. Evaluate the upper endpoint in radian mode: $${sf(l,3)}$.`),
   P(R`Find $I(${n+1})-I(${n})$ to three significant figures.`,2,ans.sf(u-l,3),R`Use the same antiderivative at the new frequency, then subtract the unrounded integrals to get $${sf(u-l,3)}$.`)
  ]);
@@ -236,7 +236,7 @@ add("ai-hl-euler-initial-row-audit","equation",3,J,"5.18","AI-AHL5.18.convert-to
 add("ai-hl-diff-eq-target-time","words",4,J,"5.14","AI-AHL5.14.separate-variables AI-AHL5.14.particular-solution AI-AHL5.14.interpret-model","Recover a decay parameter and predict a later threshold",({rng})=>{
  const s=rng.int(27,55), m=s-rng.int(7,12), n=m-rng.int(4,7), t=rng.int(3,9), k=(1/m-1/s)/t, tt=(1/n-1/s)/k;
  return Q(R`A process reduces a measured concentration $y$ according to $@dfrac{@mathrm{d}y}{@mathrm{d}t}=-ky^{2}$, where $k>0$. At $t=0$, $y=${s}$; at $t=${t}$, $y=${m}$.`,{s,m,n,t},[
-  P(R`Write the relationship between $@dfrac{1}{y}$ and $t$, in terms of $k$.`,2,ans.self(R`$@dfrac{1}{y}=kt+${frac(1,s)}$`),R`Separate variables and integrate $y^{-2}$. The initial value fixes the constant, giving $@dfrac{1}{y}=kt+${frac(1,s)}$.`),
+  P(R`Find an expression for $@dfrac{1}{y}$ in terms of $k$ and $t$.`,2,ans.expr(R`@dfrac{1}{y}=kt+${frac(1,s)}`,["k","t"]),R`Separate variables and integrate $y^{-2}$. The initial value fixes the constant, giving $@dfrac{1}{y}=kt+${frac(1,s)}$.`),
   P("Find $k$ to three significant figures.",2,ans.sf(k,3),R`Substitute the measured pair and solve: $k@approx${sf(k,3)}$.`),
   P(R`Find the time when $y=${n}$, to three significant figures.`,2,ans.sf(tt,3),R`Set the reciprocal concentration to $${frac(1,n)}$ and solve with the unrounded parameter. This gives $t@approx${sf(tt,3)}$.`)
  ]);

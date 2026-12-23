@@ -22,13 +22,13 @@ N("stationary-spacing-from-slope","Find the separation of stationary points from
  return Q(R`A differentiable function has $f'(x)=${a}${dx(h)}^{2}-k$. At $x=${x}$ its gradient is $${v}$.`,{h,d,a,n,k,x,v},
  P("Find $k$.",1,j(k),R`Substitution gives $${v}=${a}@times ${n}^{2}-k$, so $k=${k}$.`),
  P("Find the horizontal distance between the two stationary points.",2,j(2*d),R`Setting $f'(x)=0$ gives $${dx(h)}^{2}=${d*d}$. The points lie $${d}$ units on either side of $x=${h}$, hence are $${2*d}$ units apart.`),
- P("Which stationary point has the greater function value? Justify your answer.",1,self(R`The one at $x=${h-d}$, because $f'(x)<0$ between them.`),R`Between the two zeros the squared term is smaller than $${d*d}$. Consequently the function decreases from the left stationary point to the right one.`));
+ P("Which stationary point has the greater function value?",1,A.pick({text:R`The one at $x=${h-d}$, because $f$ decreases between them`,value:"left"},[{text:R`The one at $x=${h+d}$, because $f$ increases between them`,value:"right",why:"The gradient is negative between the two points."},{text:R`The one at $x=${h+d}$, because its $x$-coordinate is greater`,value:"larger-x",why:"A greater input does not mean a greater output."},{text:"They are equal, because both gradients are zero",value:"equal",why:"A zero gradient says nothing about the height of the curve."}]),R`Between the two zeros the squared term is smaller than $${d*d}$. Consequently the function decreases from the left stationary point to the right one.`));
 });
 
 N("contract-retarget-demand","Infer a pricing parameter from the revenue-maximising choice","ai-sl","5.7","AI-SL5.7.form-objective AI-SL5.7.parameter-from-optimum",2,"words",({rng:r})=>{
  const m=r.int(4,11),b=r.int(2,8),s=r.int(1,m-1),v=m+s,k=2*m*b;
  return Q(R`A club offers access tokens at one price, $x$ credits per token. Its demand model predicts $k-${b}x$ sales, with $0@le x@le${v}$. The revenue-maximising price is known to be $${m}$ credits, strictly inside the interval.`,{m,b,v},
- P("Write the revenue in terms of $x$ and $k$.",1,self(R`$R(x)=x(k-${b}x)$.`),R`Multiply the price $x$ by the predicted demand $k-${b}x$.`),
+ P("Write the revenue in terms of $x$ and $k$.",1,A.expr(R`R(x)=x(k-${b}x)`,["x","k"]),R`Multiply the price $x$ by the predicted demand $k-${b}x$.`),
  P("Find the value of $k$.",2,j(k),R`At the interior maximum, $R'(x)=k-${2*b}x=0$. Using the observed best price $x=${m}$ gives $k=${k}$. The quadratic opens downward.`));
 });
 
@@ -54,14 +54,14 @@ N("stationarity-before-curvature","Separate the condition for stationarity from 
  return Q(R`Let $f(x)=${expr}+k${dx(p)}$. The gradient at $x=${x}$ is $${3*a+2*b+m}$, where $k$ is a constant.`,{p,a,b,m,c,x},
  P("Find the value of $k$.",1,j(m),R`$f'(x)=${3*a}${dx(p)}^{2}${b>0?"+":"-"}${Math.abs(2*b)}${dx(p)}+k$. At $x=${x}$ the displacement is one, giving $k=${m}$.`),
  P(R`Find $f''(${p})$.`,1,j(2*b),R`$f''(x)=${6*a}${dx(p)}${b>0?"+":"-"}${Math.abs(2*b)}$. Substitute $x=${p}$.`),
- P(R`Does the second derivative test establish a local extremum of $f$ at $x=${p}$? Give a reason.`,2,self(R`No. $f'(${p})=${m}@ne0$, so the point is not stationary.`),R`Before using the second derivative test for an extremum, check stationarity. At this point the first derivative is $k=${m}$, not zero.`));
+ P(R`Does the second derivative test show that $f$ has a local maximum or minimum at $x=${p}$?`,2,A.pick({text:R`No, because the gradient at $x=${p}$ is not zero`,value:"not-stationary"},[{text:R`Yes, a local minimum, because $f''(${p})>0$`,value:"min",why:"The test applies only at a stationary point."},{text:R`Yes, a local maximum, because $f''(${p})>0$`,value:"max",why:"The test applies only at a stationary point."},{text:R`No, because $f''(${p})=0$`,value:"zero",why:"The second derivative is not zero here."}]),R`Before using the second derivative test for an extremum, check stationarity. At this point the first derivative is $k=${m}$, not zero.`));
 });
 
 N("double-zero-is-not-inflexion","Distinguish a double zero of curvature from a genuine change of concavity","ai-hl","5.10","AI-AHL5.10.concavity AI-AHL5.10.points-of-inflexion",2,"equation",({rng:r})=>{
  const a=r.int(1,5),b=a+r.int(2,6),C=r.nonzero(-4,4),up=C>0;
  return Q(R`A twice differentiable function has $f''(x)=${C}${dx(a)}^{2}${dx(b)}$. Its second derivative is zero at $x=${a}$ and $x=${b}$.`,{a,b,C},
  P("Find the $x$-coordinate of the point of inflexion.",2,j(b),R`The squared factor is positive on either side of $${a}$, so there is no sign change there. The unsquared factor changes sign at $${b}$, so this is the point of inflexion.`),
- P(R`State the concavity immediately to the left and right of $x=${a}$.`,1,self("Concave "+(up?"down":"up")+" on both sides."),R`Near $x=${a}$ the factor $${dx(b)}$ stays negative, and the squared factor is positive on both sides. The constant determines whether the product is negative or positive.`));
+ P(R`What is the concavity just to the left and just to the right of $x=${a}$?`,1,((o,i)=>A.pick(o[i],[o[1-i],o[2],o[3]]))([{text:"Concave down on both sides",value:"down"},{text:"Concave up on both sides",value:"up"},{text:"Concave down on the left and concave up on the right",value:"down-up",why:"The squared factor does not change sign."},{text:"Concave up on the left and concave down on the right",value:"up-down",why:"The squared factor does not change sign."}],up?0:1),R`Near $x=${a}$ the factor $${dx(b)}$ stays negative, and the squared factor is positive on both sides. The constant determines whether the product is negative or positive.`));
 });
 
 N("rate-band-width","Locate the slowest instant, then measure how long the rate stays near it","ai-hl","5.10","AI-AHL5.10.greatest-rate-of-change AI-AHL5.10.points-of-inflexion",4,"words",({rng:r})=>{
@@ -81,7 +81,7 @@ N("order-after-reversed-input","Track monotonic intervals under reversed input a
  P("Find the left endpoint of the domain of $g$.",1,j(T-u),R`The largest permissible input to $f$ is $${u}$, which corresponds to the smallest input to $g$: $x=${T}-${u}=${T-u}$.`),
  P("Find the right endpoint of the domain of $g$.",1,j(T-l),R`The smallest input to $f$ corresponds to the largest input to $g$: $x=${T}-${l<0?"("+l+")":l}=${T-l}$.`),
  P("Find the $x$-coordinate where the direction of change of $g$ switches.",1,j(T-a),R`The switch is where $${T}-x=${a}$, giving $x=${T-a}$.`),
- P("State on which of the two pieces $g$ is increasing. Explain why.",2,self(R`$g$ increases on $[${T-a},${T-l}]$.`),R`The increasing piece of $f$ lies over inputs from $${l}$ to $${a}$. As $x$ increases across the corresponding interval, the argument of $f$ decreases, then subtracting $f$ reverses the change again. The other piece decreases.`));
+ P("On which interval is $g$ increasing?",2,A.pick({text:R`$[${T-a},${T-l}]$`,value:"right"},[{text:R`$[${T-u},${T-a}]$`,value:"other",why:"Both the reversed input and the subtraction change the direction."},{text:R`$[${T-u},${T-l}]$`,value:"whole",why:"The function $g$ changes direction inside its domain."},...(l>=T-a&&a<=T-l?[]:[{text:R`$[${l},${a}]$`,value:"unmoved",why:"That is where $f$ increases; the input of $f$ in $g$ is reversed."}])]),R`The increasing piece of $f$ lies over inputs from $${l}$ to $${a}$. As $x$ increases across the corresponding interval, the argument of $f$ decreases, then subtracting $f$ reverses the change again. The other piece decreases.`));
 });
 
 N("pair-of-gradient-readings","Recover inverse-power model coefficients from two gradient readings","ai-sl","5.3","SL5.3.negative-powers SL5.3.gradient-at-point SL5.3.unknown-coefficients",3,"equation",({rng:r})=>{

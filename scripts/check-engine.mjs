@@ -59,7 +59,7 @@ function texError(src) {
 }
 
 // ---- verifiers ---------------------------------------------------------------------
-const verifiers = {};
+const verifiers = {}, morePartVerifiers = {};
 const checkDir = path.join(ROOT, "scripts", "engine-checks");
 // every .mjs file of the folder except the shared tools: topicN.mjs and any file added beside them
 for (const f of fs.readdirSync(checkDir).filter((x) => x.endsWith(".mjs") && x !== "tools.mjs").sort()) {
@@ -67,6 +67,11 @@ for (const f of fs.readdirSync(checkDir).filter((x) => x.endsWith(".mjs") && x !
   for (const [id, fn] of Object.entries(mod.default || {})) {
     if (verifiers[id]) throw new Error(`verifier for ${id} defined twice (${f})`);
     verifiers[id] = fn;
+  }
+  // "more" verifies single parts beside the main verifier of the same generator
+  for (const [id, fn] of Object.entries(mod.more || {})) {
+    if (morePartVerifiers[id]) throw new Error(`extra verifier for ${id} defined twice (${f})`);
+    morePartVerifiers[id] = fn;
   }
 }
 
@@ -162,7 +167,7 @@ function checkQuestion(g, level, seed, stats) {
     if (!p.prompt) fail(3, `(${p.label}) has no prompt`);
     if (!p.working.length) fail(3, `(${p.label}) has no worked solution`);
     const a = p.answer;
-    if (!a || !["number", "choice", "graph", "self"].includes(a.kind)) { fail(6, `(${p.label}) has no valid answer`); continue; }
+    if (!a || !["number", "choice", "graph", "expression", "self"].includes(a.kind)) { fail(6, `(${p.label}) has no valid answer`); continue; }
     if (a.kind === "number") {
       if (!isFinite(a.value) || Object.is(a.value, -0)) fail(3, `(${p.label}) value is ${Object.is(a.value, -0) ? "-0" : a.value}`);
       const exact = a.tolerance === 0 || a.exact === true;
@@ -195,6 +200,14 @@ function checkQuestion(g, level, seed, stats) {
       for (let i = 0; i < n; i++) if (mk(i).correct !== (i === a.correct)) fail(6, `(${p.label}) option ${i} is marked wrongly`);
       if (a.kind === "choice" && !mk(a.options[a.correct]).correct) fail(6, `(${p.label}) the correct option text is not accepted`);
       if (mk(n).correct || mk(-1).correct) fail(6, `(${p.label}) an option that does not exist is accepted`);
+    } else if (a.kind === "expression") {
+      if (!mk(a.source).correct) fail(6, `(${p.label}) the model expression is not accepted: ${a.source}`);
+      const [l, r] = a.equation ? a.source.split("=") : [null, a.source.replace(/^[^=]*=/, "")];
+      if (a.equation ? !mk(`3(${r}) = 3(${l})`).correct : !mk(`(2(${a.constant ? r.replace(/\+\s*C\s*$/, "") : r}))/2${a.constant ? " + C" : ""}`).correct) fail(6, `(${p.label}) an equivalent form is rejected`);
+      if (mk(a.equation ? `${l} = ${r} + 1` : `(${r})*${1 + Math.max(0.001, 5 * (a.rel || 0))}${a.constant ? " + " + a.vars[0] : ""}`).correct || mk(a.equation ? `${l} = ${r} + ${a.vars[0]}` : `-(${r})`).correct) fail(6, `(${p.label}) a wrong expression is accepted`);
+      if (!mk("abc?").invalid || !mk("").invalid) fail(6, `(${p.label}) nonsense is accepted`);
+      if (E.algebra.preview(a.source, a).why) fail(6, `(${p.label}) the model expression has no preview`);
+      else { const e = texError(E.algebra.preview(a.source, a).tex); if (e) fail(5, `(${p.label}) preview: KaTeX: ${e}`); }
     } else {
       if (!a.display) fail(6, `(${p.label}) a self-marked part needs a model answer`);
       if (!mk(true).correct || mk(false).correct) fail(6, `(${p.label}) self-marking does not follow the student's verdict`);
@@ -219,7 +232,7 @@ function checkQuestion(g, level, seed, stats) {
   const v = verifiers[g.id];
   if (v) {
     let expected = null;
-    try { expected = v(q, T); } catch (e) { fail(e instanceof VerifyError ? 4 : 2, `verifier: ${e.message}`); }
+    try { expected = v(q, T); if (morePartVerifiers[g.id]) expected = { ...expected, ...morePartVerifiers[g.id](q, T) }; } catch (e) { fail(e instanceof VerifyError ? 4 : 2, `verifier: ${e.message}`); }
     if (expected) {
       for (const p of q.parts) {
         const a = p.answer, x = expected[p.label];
@@ -228,6 +241,12 @@ function checkQuestion(g, level, seed, stats) {
         if (a.kind === "number") {
           const val = typeof x === "number" ? x : x.value, tol = typeof x === "number" ? 1e-6 * Math.max(1, Math.abs(val)) : x.tol;
           if (!(Math.abs(val - a.value) <= tol)) fail(2, `(${p.label}) answer ${a.value}, verifier ${val}`);
+        } else if (a.kind === "expression") {
+          // the verifier gives a function of the letters; for an equation, one that is zero on its solutions
+          const f = E.algebra.model(a).f, at = E.algebra.points(a, 9).map((pt) => [f({ C: 0, ...pt }), x(pt), pt]).filter(([u, w]) => Number.isFinite(u) && Number.isFinite(w));
+          const top = at.reduce((b, r) => (Math.abs(r[0]) > Math.abs(b[0]) ? r : b), [0, 1]), k = a.equation ? top[1] / top[0] : 1, d = a.constant ? at[0][1] - at[0][0] : 0;
+          const tol = (w) => Math.max(1e-5, a.rel || 0) * Math.max(1e-3, Math.abs(w), Math.abs(d));
+          if (at.length < 5 || !at.every(([u, w]) => Math.abs(w - k * u - d) <= tol(w))) fail(2, `(${p.label}) expression ${a.source} disagrees with the verifier`);
         } else {
           let idx = x.index;
           if (x.optionValue !== undefined) {
@@ -303,7 +322,7 @@ if (!ONLY) {
     if (it.kind === "generated") {
       for (const p of it.question.parts) {
         const a = p.answer;
-        const r = a.kind === "number" ? (correct ? a.value : a.value + 10 * E.toleranceOf(a) + 1) : a.kind === "self" ? correct : correct ? a.correct : (a.correct + 1) % a.options.length;
+        const r = a.kind === "expression" ? (correct ? a.source : "0") : a.kind === "number" ? (correct ? a.value : a.value + 10 * E.toleranceOf(a) + 1) : a.kind === "self" ? correct : correct ? a.correct : (a.correct + 1) % a.options.length;
         assert(E.mark(it.question, p.label, r).correct === correct, `mark() disagreed with the scripted answer on ${it.question.id}`);
       }
     }
@@ -508,7 +527,7 @@ if (!ONLY) {
       codeKeys.add(JSON.stringify(code.parts.slice(0, 2).map(p => p.answer.value)));
       diagnostics.add(code.params.diagnostic.length);
       const route = E.make({ course: "ai-hl", generator: "w3-graph-cycle-chord-route/reasoning/words", level: 3, seed });
-      routeKeys.add(JSON.stringify([route.parts[0].answer.value, route.parts[3].answer.display]));
+      routeKeys.add(JSON.stringify([route.parts[0].answer.value, route.parts[3].answer.values[route.parts[3].answer.correct]]));
     }
     assert(codeKeys.size >= 12 && diagnostics.size === 3, "the code boards lost diagnostic variation");
     assert(routeKeys.size === 3, "the network routes lost an odd-degree or circuit outcome");
@@ -674,13 +693,41 @@ if (!ONLY) {
       const decisions = new Set(), combinations = new Set();
       for(let seed=1;seed<=384;seed++){
         const q=E.make({course,generator,level:4,seed}), p=q.params.p;
-        const key=q.parts[2].answer.display;
+        const key=q.parts[2].answer.options[q.parts[2].answer.correct];
         decisions.add(key);
         combinations.add(q.parts[1].answer.value+"/"+key);
         assert(key.includes(p<.01?"at both":p<.05?"at the lower level; reject":"at either"),"wrong follow-up conclusion");
       }
       assert(decisions.size===3 && combinations.size===9,course+" lost decision variety");
     }
+  });
+
+  test("typed algebra: equivalent forms are right, near misses are wrong, unreadable input is not marked", () => {
+    const cases = [
+      [["\\dfrac{2x}{5} - 12x^{-4}", ["x"]], ["2x/5-12x^-4", "f'(x) = 0.4x - 12/x^4", "(2x^5-60)/(5x^4)"], ["2x/5-12x^4", "2x/5"], ["2y/5", "2x/5-", "(2x/5"]],
+      [["-\\dfrac{x\\cos(kx)}{k}+\\dfrac{\\sin(kx)}{k^{2}}+C", ["x", "k"], { constant: true }], ["sin(kx)/k^2 - x cos(kx)/k + c"], ["sin(kx)/k^2 - x cos(kx)/k", "sin(kx)/k^2 + x cos(kx)/k + C"], []],
+      [["7x+6y=85", ["x", "y"], { equation: true }], ["y=(85-7x)/6", "14x+12y=170"], ["7x+6y=84", "0=0"], ["7x+6y"]],
+      [["-\\dfrac{k}{h-8}", ["h", "k"], { ranges: { h: [9, 17] } }], ["k/(8-h)", "dh/dt = -k/(h-8)"], ["-k/h-8"], []],
+    ];
+    for (const [args, right, wrong, unreadable] of cases) {
+      const question = { id: "typed-algebra", parts: [{ label: "a", answer: E.ans.expr(...args) }] };
+      for (const x of right) assert(E.mark(question, "a", x).correct, "equivalent form refused: " + x);
+      for (const x of wrong) { const m = E.mark(question, "a", x); assert(!m.correct && !m.invalid, "a wrong form was not marked wrong: " + x); }
+      for (const x of unreadable) { const m = E.mark(question, "a", x); assert(m.invalid && m.why, "unreadable input was marked: " + x); }
+    }
+    const missing = E.mark({ id: "c", parts: [{ label: "a", answer: E.ans.expr("x^2+C", ["x"], { constant: true }) }] }, "a", "x^2");
+    assert(!missing.correct && /constant/.test(missing.misconception), "a missing constant of integration is not explained");
+    assert(E.algebra.preview("e^(-t/5)", E.ans.expr("t", ["t"])).tex.includes("\\frac"), "no preview");
+  });
+
+  test("fixed choices: options are shuffled per question, and the same for the same question", () => {
+    const id = "t1-w2-third-report-check/third-report-check/equation", places = new Set();
+    for (let seed = 1; seed <= 40; seed++) {
+      const make = () => E.make({ course: "aa-hl", generator: id, level: E.generator(id).levels[0], seed }).parts.find((p) => p.answer.kind === "choice").answer;
+      assert(JSON.stringify(make()) === JSON.stringify(make()), "the order changed for the same seed");
+      places.add(make().correct);
+    }
+    assert(places.size === 3, "the right answer is not spread over the options");
   });
 
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {

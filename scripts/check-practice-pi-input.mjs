@@ -27,7 +27,10 @@ for (const input of ["pi/0", "pi^2", "pi+1", "3e8*pi", "1 2pi", "2*pi/-6", "++pi
 }
 for (const [display,exact] of [["$\\dfrac{1}{4\\pi}$",true],["$1+\\pi$",true],["$\\pi^2$",true],["$1.23$",false],["$\\pi$",false]]) {
   assert.equal(E.acceptsPi(fake(display, 1, exact).parts[0].answer), false, display);
-  assert.ok(E.mark(fake(display, 1, exact), "a", "pi").invalid);
+  // Sums and logarithms can be typed too: readable, but still wrong here. Anything else cannot be read.
+  const r=E.mark(fake(display, 1, exact), "a", "pi");
+  assert.equal(r.correct,false);
+  assert.equal(Boolean(r.invalid),!E.acceptsExactForm(fake(display, 1, exact).parts[0].answer));
 }
 for (const input of ["1/2", "0,5", "0.5", "+.5"]) {
   assert.equal(E.mark(fake("$\\dfrac{1}{2}$", 0.5), "a", input).correct, true);
