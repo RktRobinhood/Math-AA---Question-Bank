@@ -5,12 +5,12 @@ const slope = (f, x, h = 1e-4) => (8 * (f(x + h) - f(x - h)) - (f(x + 2 * h) - f
 
 export default {
   "t5-chal-water-slide/curve-from-conditions-then-support/words": (q, T) => {
-    const { L, m, H, g, h1, m2 } = q.params, f = (x) => H + T.integrate((u) => -m * (1 - u / L), 0, x, 200); // the gradient goes from -m to 0 at a constant rate
+    const { L, m, H, g, p } = q.params, f = (x) => H + T.integrate((u) => -m * (1 - u / L), 0, x, 200); // the gradient goes from -m to 0 at a constant rate
     const a = (f(2) - 2 * f(1) + f(0)) / 2, x1 = T.bisect((x) => slope(f, x, 1e-2) + g, 0, L), dir = [1, -1 / slope(f, x1, 1e-2)], t = T.bisect((t) => f(x1) + t * dir[1], -50, 50);
     T.require(near(slope(f, L, 1e-2) + 1, 1, 1e-6), "horizontal at the end");
-    // second slide: shorten it until the needed starting gradient reaches the limit
-    const fall = (k) => T.bisect((w) => T.integrate((u) => w * (1 - u / k), 0, k, 100) - (H - h1), 0, 1000), L2 = T.bisect((k) => fall(k) - m2, 0.05, 100, 60);
-    return { a: T.approx(a, 1e-6), b: T.approx(f(L), 1e-7), c: T.approx(x1 + t, 1e-5), d: T.approx(L2, 1e-5) };
+    // where does the tangent at each point of the slide meet the ground? only one of them passes through the start of the bar
+    const z = T.roots((x) => f(x) + slope(f, x, 1e-2) * (p - x), 0.0137, L - 1e-3, 401); T.require(z.length === 1 && p > z[0], "one point of contact, above and to the left of the start of the bar");
+    return { a: T.approx(a, 1e-6), b: T.approx(f(L), 1e-7), c: T.approx(x1 + t, 1e-5), d: T.approx(z[0], 1e-5) };
   },
   "t5-chal-hidden-ground/line-of-sight-over-a-hill/words": (q, T) => {
     const { s, k, a, Y, d } = q.params, f = (x) => (s * s - x * x) / k;

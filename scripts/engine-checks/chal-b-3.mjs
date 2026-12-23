@@ -38,11 +38,14 @@ export default {
     const Q1 = f(q1), Q3 = f(q3); return { a: T.approx(f(x), 1e-8), b: T.approx(T.bisect((v) => f(v) - v, -500, 700), 1e-6), c: T.approx(Q1 - 1.5 * (Q3 - Q1), 1e-8), d: T.approx(T.bisect((v) => (n1 * M + n2 * f(v)) / (n1 + n2) - X, -200, 300), 1e-6) };
   },
   "t4-chal-footprints/two-lines-from-data/table": (q, T) => {
-    const { xs, ys, x0, y0 } = q.params, [m, k] = fit(xs, ys), [c, d] = fit(ys, xs), r = (X, Y) => Math.sqrt(fit(X, Y)[0] * fit(Y, X)[0]);
+    const { xs, ys: typed, avg, x0, y0 } = q.params, r = (X, Y) => Math.sqrt(Math.max(0, fit(X, Y)[0] * fit(Y, X)[0])), cut = (l, i) => l.filter((_, j) => j !== i);
+    // the wrong height is the one without which the others fit best; try values until the mean is right
+    const rs = xs.map((_, i) => r(cut(xs, i), cut(typed, i))), i = rs.indexOf(Math.max(...rs)); T.require(rs.every((v, j) => j === i || v < rs[i] - 0.03), "it is clear which height is wrong");
+    let right = 0; for (let v = 100; v < 250; v++) if (Math.abs((sum(cut(typed, i)) + v) / 8 - avg) < 1e-9) right = v; const ys = typed.map((y, j) => (j === i ? right : y)), [m, k] = fit(xs, ys), [c, d] = fit(ys, xs);
     // carry out the change that the last part describes and compare
     const ninth = /ninth adult/.test(q.parts[3].prompt), X2 = ninth ? xs.concat(sum(xs) / 8) : xs.map((x) => 10 * x), Y2 = ninth ? ys.concat(sum(ys) / 8) : ys, eq = (a, b) => Math.abs(a - b) < 1e-7 * (1 + Math.abs(b));
     const sameR = eq(r(X2, Y2), r(xs, ys)), l1 = fit(X2, Y2), l2 = fit(Y2, X2), sameL = eq(l1[0], m) && eq(l1[1], k) && eq(l2[0], c) && eq(l2[1], d); T.require(Math.min(...xs) < x0 && x0 < Math.max(...xs) && Math.min(...ys) < y0 && y0 < Math.max(...ys), "estimates inside the data");
-    return { a: T.approx(r(xs, ys), 1e-7), b: T.approx(m * x0 + k, 1e-6), c: T.approx(c * y0 + d, 1e-6), d: T.option(sameR ? (sameL ? "same" : "unit") : sameL ? "lines" : "all") };
+    return { a: right, b: T.approx(m * x0 + k, 1e-6), c: T.approx(c * y0 + d, 1e-6), d: T.option(sameR ? (sameL ? "same" : "unit") : sameL ? "lines" : "all") };
   },
   "t4-chal-beehive-records/lost-value-from-two-lines/words": (q, T) => {
     const { a, b, c, d, n, rest, y0 } = q.params, x = T.bisect((x) => c * (a * x + b) + d - x, -500, 500), y = T.bisect((y) => a * (c * y + d) + b - y, -900, 900); T.require(a * c > 0 && a * c < 1, "possible pair of lines");

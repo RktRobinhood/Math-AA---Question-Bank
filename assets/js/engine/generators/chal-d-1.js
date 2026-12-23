@@ -118,7 +118,7 @@
       P(`The regression line of $${LG}T$ on $${LG}r$ gives a model $T = ar^{n}$. Find the value of $n$.`, 2, ans.sf(n), `Linear regression on the GDC: gradient $${sf(n, 4)}$`, `The gradient is the exponent, so $n = ${sf(n)}$.`),
       P("Find the value of $a$.", 2, ans.sf(A), `The line meets the vertical axis at $${sf(Math.log10(A), 4)}$. This is $${LG}a$.`, `$a = 10^{${sf(Math.log10(A), 4)}} = ${sf(A)}$`),
       P("The speed of a moon is the distance around the circle divided by the time. Therefore the speed is $br^{k}$, where $b$ is a constant. Use the unrounded value of $n$ to find the value of $k$.", 2, ans.sf(1 - n), `The speed is $\\dfrac{2\\pi r}{ar^{n}}$, so $k = 1 - n$.`, `$k = ${sf(1 - n)}$`),
-      P(`Two other moons fit the model. The time for one of them is $${f}$ times the time for the other. Find the ratio of the greater radius to the smaller radius, as one number.`, 2, ans.sf(f ** (1 / n)), `The ratio $q$ of the radii satisfies $q^{n} = ${f}$.`, `$q = ${f}^{\\frac{1}{n}} = ${sf(f ** (1 / n))}$`),
+      P(`Two other moons fit the model. The time for one of them is $${f}$ times the time for the other. Use the unrounded value of $n$ to find the ratio of the greater radius to the smaller radius, as one number.`, 2, ans.sf(f ** (1 / n)), `The ratio $q$ of the radii satisfies $q^{n} = ${f}$.`, `$q = ${f}^{\\frac{1}{n}} = ${sf(f ** (1 / n))}$`),
       P(`A fifth moon has $r = ${X}$ and $T = ${num(Y)}$. Find the percentage error of the value of $T$ from the model. Use the unrounded values of $a$ and $n$.`, 2, ans.sf(pe), `The model gives $T = ${sf(A * X ** n, 4)}$.`, `$\\left|\\dfrac{${sf(A * X ** n, 4)} - ${num(Y)}}{${num(Y)}}\\right| \\times 100\\% = ${sf(pe)}\\%$`),
     ] };
   });

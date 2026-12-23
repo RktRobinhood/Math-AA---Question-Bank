@@ -155,23 +155,27 @@
     const W = opts.width || 320, H = opts.height || 240, pad = 14;
     const [x0, x1] = graph.x, [y0, y1] = graph.y;
     if (!(x1 > x0) || !(y1 > y0)) throw new Error("graph window is empty");
-    const sx = (x) => pad + ((x - x0) / (x1 - x0)) * (W - 2 * pad);
-    const sy = (y) => H - pad - ((y - y0) / (y1 - y0)) * (H - 2 * pad);
-    const r2 = (v) => Math.round(v * 100) / 100;
     const xs = graph.xStep || niceStep(x1 - x0), ys = graph.yStep || niceStep(y1 - y0);
     const ax = Math.min(Math.max(0, x0), x1), ay = Math.min(Math.max(0, y0), y1);
+    // The numbers of the y-axis stand to its left: near the left edge, the graph makes room for them.
+    let wide = 0;
+    for (let k = Math.ceil(y0 / ys); k * ys <= y1; k++) if (k) wide = Math.max(wide, tick(k * ys).length * 5.8 + 5);
+    const left = Math.max(pad, wide - ((ax - x0) / (x1 - x0)) * (W - 2 * pad));
+    const sx = (x) => left + ((x - x0) / (x1 - x0)) * (W - pad - left);
+    const sy = (y) => H - pad - ((y - y0) / (y1 - y0)) * (H - 2 * pad);
+    const r2 = (v) => Math.round(v * 100) / 100;
     const out = [];
     out.push(`<svg xmlns="http://www.w3.org/2000/svg" class="qb-graph" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(graph.alt || "Graph")}" font-family="inherit" font-size="10">`);
     const grid = [], labels = [];
     // Every grid line is drawn, but a number is printed only as often as there is room for it,
     // so small graphs (pick-the-graph options) do not get overlapping labels.
     const widest = Math.max(String(tick(x0)).length, String(tick(x1)).length, String(tick(x1 - xs)).length);
-    const everyX = Math.max(1, Math.ceil((widest * 6 + 8) / ((xs / (x1 - x0)) * (W - 2 * pad))));
+    const everyX = Math.max(1, Math.ceil((widest * 6 + 8) / ((xs / (x1 - x0)) * (W - pad - left))));
     const everyY = Math.max(1, Math.ceil(13 / ((ys / (y1 - y0)) * (H - 2 * pad))));
     for (let k = Math.ceil(x0 / xs - 1e-9); k * xs <= x1 + 1e-9; k++) {
       const x = k * xs;
       grid.push(`M${r2(sx(x))} ${r2(sy(y0))}V${r2(sy(y1))}`);
-      if (k % everyX === 0 && Math.abs(x) > 1e-9 && sx(x) > pad + 4 && sx(x) < W - pad - 4) labels.push(`<text x="${r2(sx(x))}" y="${r2(Math.min(sy(ay) + 11, H - 2))}" text-anchor="middle">${tick(x)}</text>`);
+      if (k % everyX === 0 && Math.abs(x) > 1e-9 && sx(x) > left + 4 && sx(x) < W - pad - 4) labels.push(`<text x="${r2(sx(x))}" y="${r2(Math.min(sy(ay) + 11, H - 2))}" text-anchor="middle">${tick(x)}</text>`);
     }
     for (let k = Math.ceil(y0 / ys - 1e-9); k * ys <= y1 + 1e-9; k++) {
       const y = k * ys;

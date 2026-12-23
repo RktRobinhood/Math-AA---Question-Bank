@@ -23,14 +23,14 @@ export default {
   },
   "t5-chal-average-speed-cameras/average-over-a-shrinking-interval/words": (q, T) => {
     const { v1, p, r, T: end, t0, lim } = q.params, s = (t) => v1 * t + p * t * t - r * t ** 3, z = T.roots((t) => slope(s, t, 1e-2) - lim, 0, end, 2003); T.require(z.length === 2 && s(end) / end < lim, "faster than the limit in the middle only");
-    return { a: s(end) / end, b: ({ h }) => (s(t0 + h) - s(t0)) / h, c: T.approx(slope(s, t0, 1e-2), 1e-7), d: T.approx(z[1] - z[0], 1e-5) };
+    return { a: s(end) / end, b: T.approx(s(t0 + 1) - s(t0), 1e-7), c: T.approx(slope(s, t0, 1e-2), 1e-5), d: T.approx(z[1] - z[0], 1e-5) };
   },
-  "t5-chal-when-is-there-an-inverse/largest-domain-for-an-inverse/equation": (q, T) => {
-    const { a, L, c0, k0, w } = q.params, f = (k) => (x) => a * x ** 3 + k * x * x + L * x + c0, up = (k) => { const g = f(k); for (let i = -4000; i < 4000; i++) if (g((i + 1) / 200) <= g(i / 200)) return false; return true; };
+  "t5-chal-when-is-there-an-inverse/parameter-then-intervals/equation": (q, T) => {
+    const { a, L, c0, k0 } = q.params, f = (k) => (x) => a * x ** 3 + k * x * x + L * x + c0, up = (k) => { const g = f(k); for (let i = -4000; i < 4000; i++) if (g((i + 1) / 200) <= g(i / 200)) return false; return true; };
     let n = 0, best = -1; for (let k = -200; k <= 200; k++) if (up(k)) { n++; best = k; }
     // walk away from a point while the function keeps moving in one direction
     const g = f(k0), walk = (from, dir) => { let x = from; const s = Math.sign(g(x + dir / 500) - g(x)); while (Math.sign(g(x + dir / 500) - g(x)) === s && Math.abs(x) < 300) x += dir / 500; return Math.round(x * 50) / 50; };
-    const ends = [walk(w, 1), walk(w, -1)]; return { a: best, b: n, c: walk(0, k0 < 0 ? 1 : -1), d: Math.min(...ends.map(g)) };
+    const dir = k0 < 0 ? 1 : -1, first = walk(0, dir), second = walk(first + dir / 100, dir); return { a: best, b: n, c: first, d: Math.min(g(first), g(second)) };
   },
   "t5-chal-smooth-ramp/cubic-ramp-and-safety-rule/words": (q, T) => {
     // level at both ends means the gradient is a multiple of x(L - x); the multiple is fixed by the height
