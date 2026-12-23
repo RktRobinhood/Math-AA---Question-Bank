@@ -809,7 +809,8 @@
   }
   function generatedView() {
     const q = state.question, item = state.item;
-    const name = E.levelName(q.level, C.id);
+    // Level 4 is named after Paper 2, which allows a calculator: do not say so on a by-hand question.
+    const name = q.level === 4 && !q.calculator && C.strict ? 'Exam level' : E.levelName(q.level, C.id);
     const settled = state.results && !state.selfLeft;
     const useCalculator = CALC?.eligible({ item, question: q, course: C.id, tab: state.tab });
     const calculatorButton = useCalculator ? h('button', {
