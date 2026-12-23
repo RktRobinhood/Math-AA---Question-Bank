@@ -47,7 +47,7 @@
     build({ rng }) {
       // 2 ln x - ln(x + a) = ln k  gives  x^2 - kx - ka = 0  with roots r and -s
       let r, s, k, a;
-      do { r = rng.int(3, 12); s = rng.int(2, 8); k = r - s; a = (r * s) / k; } while (k < 2 || !Number.isInteger(a) || a > 24);
+      do { r = rng.int(3, 20); s = rng.int(2, 12); k = r - s; a = (r * s) / k; } while (k < 2 || !Number.isInteger(a) || a > 40);
       return { params: { a, k }, stem: `Consider the equation $2\\ln x - \\ln(${lin(1, a)}) = \\ln ${k}$, where $x > 0$.`, parts: [
         P(`The equation can be written as $x^{2} = p(${lin(1, a)})$. Find the value of $p$.`, 2, ans.int(k), [`$2\\ln x = \\ln\\left(x^{2}\\right)$, so the left side is $\\ln\\left(\\dfrac{x^{2}}{${lin(1, a)}}\\right)$.`,
           `$\\dfrac{x^{2}}{${lin(1, a)}} = ${k}$, so $x^{2} = ${k}(${lin(1, a)})$ and $p = ${k}$.`]),
@@ -383,11 +383,11 @@
         params:{a,b,previous,current},
         stem:`A device stores a current value $C$ and a previous value $P$. The rule gives the next value $${expr([[a,"C"],[b,"P"]])}$, and the old current value then becomes the previous value. The original register stores the column ${m(col("C","P"))}; a second register stores ${m(col("P","C"))}. The rule itself does not change.`,
         parts:[
-          P("Write the update matrix $M$ which acts on the original register. Work this out before checking your answer.",2,ans.self(`$M=${mat(M)}$`),[
+          P("Write the update matrix $M$ which acts on the original register. Which matrix is it?",2,ans.pick({text:`$${mat(M)}$`,value:"M"},[{text:`$${mat([[a,1],[b,0]])}$`,value:"transposed",why:"The rows, not the columns, produce the new entries."},{text:`$${mat([[a,b],[0,1]])}$`,value:"keeps-previous",why:"The new previous value is the old current value."},{text:`$${mat([[1,0],[a,b]])}$`,value:"rows-swapped",why:"The new current value belongs in the first position."}]),[
             `The top row $(${a},${b})$ gives the new current value. The bottom row $(1,0)$ copies the old current value into the new previous position.`,
             `Therefore $M=${mat(M)}$.`,
           ]),
-          P("Write the update matrix $N$ which acts on the reversed register.",2,ans.self(`$N=${mat(N)}$`),[
+          P("Write the update matrix $N$ which acts on the reversed register. Which matrix is it?",2,ans.pick({text:`$${mat(N)}$`,value:"N"},[{text:`$${mat([[0,1],[a,b]])}$`,value:"rule-order",why:"The first entry of this register is the previous value."},{text:`$${mat([[b,a],[0,1]])}$`,value:"rows-swapped",why:"The new previous value belongs in the first position."},{text:`$${mat([[1,0],[b,a]])}$`,value:"keeps-previous",why:"The new previous value is the old current value."}]),[
             `The first output of the reversed register is the old current value, so the top row is $(0,1)$.`,
             `With $P$ entered first and $C$ second, the new current value is $${expr([[b,"P"],[a,"C"]])}$. The bottom row is $(${b},${a})$, giving $N=${mat(N)}$.`,
           ]),

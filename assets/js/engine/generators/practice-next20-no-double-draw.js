@@ -45,8 +45,8 @@
       if(level===4){
         const wins=one>bank*total?"one draw":one<bank*total?"banking":"tie";
         parts=[draw1,fail,
-          P("Which option gives the greater expected score? Give a reason. If neither does, state that they tie.",2,
-            ans.self("The result is "+wins+". Compare "+F(bank)+" with "+ans.frac(one,total).display+"."),
+          P("Which option gives the greater expected score? ",2,
+            ((o)=>ans.pick(o.find(x=>x.value===wins),o.filter(x=>x.value!==wins)))([{text:"One draw",value:"one draw"},{text:"Banking now",value:"banking"},{text:"Neither: they tie",value:"tie"}]),
             "The certain score from banking must be compared with the mean, not the best possible result of a draw.")];
       }
       if(level===5){

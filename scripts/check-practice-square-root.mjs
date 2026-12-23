@@ -27,7 +27,10 @@ for(const wrong of ["sqrt(-3)", "sqrt(3)/0","5/7*sqrt(3)","√3+2","3sqrt(9)^2",
 }
 for(const [display,exact] of [["$2+\\sqrt{3}$",true],["$\\dfrac{1}{\\sqrt{3}}$",true],["$\\sqrt{3}$",false],["$2.5$",false]]){
   assert.equal(E.acceptsSquareRoot(fake(display,1,exact).parts[0].answer),false);
-  assert.ok(E.mark(fake(display,1,exact),"a","√3").invalid);
+  // Sums and logarithms can be typed too: readable, but still wrong here. Anything else cannot be read.
+  const r=E.mark(fake(display,1,exact),"a","√3");
+  assert.equal(r.correct,false);
+  assert.equal(Boolean(r.invalid),!E.acceptsExactForm(fake(display,1,exact).parts[0].answer));
 }
 assert.ok(E.mark(fake("$\\pi$",Math.PI),"a","pi").correct);
 assert.ok(E.mark(fake("$\\dfrac{1}{2}$",.5),"a","1/2").correct);

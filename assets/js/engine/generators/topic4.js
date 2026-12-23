@@ -33,20 +33,33 @@
     skills: ["SL4.1.bias-reliability", "SL4.1.sampling-technique"], title: "Spot the bias and choose a better sampling method", source: "sampling-bias-method",
     build({ rng }) {
       const c = rng.pick([
-        { pop: "all the students in a school", bad: "asking only the members of the mathematics club", missed: "students who are not in the club",
+        { pop: "all the students in a school", bad: "asking only the members of the mathematics club", bad2: "asking the students who are waiting for one school bus", missed2: "students who travel in another way", missed: "students who are not in the club",
           good: "Take a stratified sample, with students chosen at random from every year group.", poor: ["Ask the first students to arrive at the library.", "Ask only the students in one class.", "Let students choose whether to answer an online form."] },
-        { pop: "all the members of a gym", bad: "asking only the people who train early in the morning", missed: "members who train at other times",
+        { pop: "all the members of a gym", bad: "asking only the people who train early in the morning", bad2: "asking only the people in a swimming class", missed2: "members who do not swim", missed: "members who train at other times",
           good: "Take a systematic sample from the full membership list, with a random starting point.", poor: ["Ask the people using one machine.", "Ask only the members who are friends of the staff.", "Put a form on the counter for anyone who wants to fill it in."] },
-        { pop: "all the households in a town", bad: "posting an optional survey on the town website", missed: "households that do not visit the website or choose not to answer",
+        { pop: "all the households in a town", bad: "posting an optional survey on the town website", bad2: "asking the parents at one primary school", missed2: "households without children at that school", missed: "households that do not visit the website or choose not to answer",
           good: "Choose households at random from the full register of addresses.", poor: ["Knock on the doors in one street.", "Ask the people at the town market on one morning.", "Ask the households nearest the town hall."] },
-        { pop: "all the passengers who use a railway station", bad: "asking only passengers who are waiting on one platform on a Sunday", missed: "passengers who travel on other days or from other platforms",
-          good: "Choose times and platforms at random across the whole week and ask passengers at each.", poor: ["Ask the passengers in the first-class lounge.", "Ask only people buying coffee at the kiosk.", "Ask the staff what passengers think."] }]);
-      return { params: { pop: c.pop }, stem: `A researcher wants to find out the opinion of ${c.pop}. The researcher plans to collect data by ${c.bad}.`, parts: [
-        P("Which statement best explains why this method is likely to be biased?", 2, ans.choice(rng, { text: `It leaves out ${c.missed}, whose opinions may be different.`, value: "bias" }, [
+        { pop: "all the passengers who use a railway station", bad: "asking only passengers who are waiting on one platform on a Sunday", bad2: "asking only passengers who buy a ticket from a person at the ticket office", missed2: "passengers who use a machine or buy a ticket online", missed: "passengers who travel on other days or from other platforms",
+          good: "Choose times and platforms at random across the whole week and ask passengers at each.", poor: ["Ask the passengers in the first-class lounge.", "Ask only people buying coffee at the kiosk.", "Ask the staff what passengers think."] },
+        { pop: "all the workers in a hospital", bad: "asking only the doctors who are in one meeting", bad2: "asking only the workers on the night shift", missed2: "workers who work during the day", missed: "workers with other jobs and workers who are not in the meeting",
+          good: "Take a stratified sample, with workers chosen at random from every type of job.", poor: ["Ask the first workers to arrive on Monday.", "Ask only the workers in one department.", "Ask the managers to answer for their teams."] },
+        { pop: "all the people who borrow books from a library", bad: "asking only the people who come to a talk about poetry", bad2: "asking only the children in the reading club", missed2: "borrowers who are adults or are not in the club", missed: "borrowers who do not come to the talk",
+          good: "Use the full list of borrowers and choose people with a random number generator.", poor: ["Ask the people at the nearest table.", "Leave a form at the entrance for anyone who wants to answer.", "Ask only the borrowers who are friends of the staff."] },
+        { pop: "all the owners of a new phone", bad: "reading only the comments that owners write on a website", bad2: "asking only the owners who bring a phone for repair", missed2: "owners whose phones work well", missed: "owners who do not write comments",
+          good: "Choose owners at random from the full list of registered phones.", poor: ["Ask the owners who telephone to complain.", "Ask the owners in one shop.", "Ask the people who work for the company."] },
+        { pop: "all the players in a football league", bad: "asking only the players of the team at the top of the league", bad2: "asking only the players who were injured last season", missed2: "players who were not injured", missed: "players in the other teams",
+          good: "Take a stratified sample, with players chosen at random from every team.", poor: ["Ask the players who train on one evening.", "Ask only the captains.", "Ask the players who follow the league on the internet."] },
+        { pop: "all the visitors to a zoo in one year", bad: "asking only school groups in June", bad2: "asking only people who bought a ticket for the whole year", missed2: "visitors who buy a ticket for one day", missed: "visitors who are not in a school group or who come in other months",
+          good: "Choose days at random from the whole year, and ask every tenth visitor on each of these days.", poor: ["Ask the visitors in the café on one day.", "Ask only the visitors who stop to talk to a guide.", "Ask the first visitors on the first day of the year."] },
+        { pop: "all the farmers in a region", bad: "asking only the farmers who sell at one market", bad2: "asking only the farmers who keep animals", missed2: "farmers who grow only crops", missed: "farmers who sell in other places",
+          good: "Use the official register of farms, and choose farms at random from every size group.", poor: ["Ask the farmers who live near the main road.", "Ask only the farmers with the largest farms.", "Ask farmers to telephone with their opinions."] }]);
+      const second = rng.bool(), bad = second ? c.bad2 : c.bad, missed = second ? c.missed2 : c.missed;
+      return { params: { pop: c.pop }, stem: `A researcher wants to find out the opinion of ${c.pop}. The researcher plans to collect data by ${bad}.`, parts: [
+        P("Which statement best explains why this method is likely to be biased?", 2, ans.choice(rng, { text: `It leaves out ${missed}, whose opinions may be different.`, value: "bias" }, [
           { text: "The sample is too large to analyse.", value: "size", why: "A large sample is not a source of bias." },
           { text: "Every member of the population is equally likely to be chosen.", value: "random", why: "That would describe a random sample, which is not biased." },
           { text: "The researcher has not said what the opinion is about.", value: "topic", why: "Bias comes from who is asked, not from the topic." }]), [
-          `A sample should represent ${c.pop}.`, `This method leaves out ${c.missed}, so some opinions are missed.`]),
+          `A sample should represent ${c.pop}.`, `This method leaves out ${missed}, so some opinions are missed.`]),
         P("Which method would give a more reliable result?", 2, ans.choice(rng, { text: c.good, value: "good" }, c.poor.map((t) => ({ text: t, value: "poor", why: "This still reaches only part of the population, chosen by convenience." }))), [
           "A reliable method gives every part of the population a planned chance of being chosen.", c.good])] };
     } });
@@ -1002,7 +1015,8 @@
   reg({ type: "t4-discrete-distribution", syllabus: ["4.7"], representation: "equation", format: "value", unknown: "k-from-sum", levels: [1],
     skills: ["SL4.7.find-k"], title: "Find the constant in a probability function",
     build({ rng }) {
-      const f = rng.pick([{ tex: "kx", w: (x) => x, lo: 1, n: [3, 4, 5, 6] }, { tex: "k(x + 1)", w: (x) => x + 1, lo: 0, n: [3, 4, 5] }, { tex: "kx^{2}", w: (x) => x * x, lo: 1, n: [3, 4] }, { tex: "k(2x + 1)", w: (x) => 2 * x + 1, lo: 0, n: [3, 4] }]);
+      const f = rng.pick([{ tex: "kx", w: (x) => x, lo: 1, n: [3, 4, 5, 6] }, { tex: "k(x + 1)", w: (x) => x + 1, lo: 0, n: [3, 4, 5] }, { tex: "kx^{2}", w: (x) => x * x, lo: 1, n: [3, 4] }, { tex: "k(2x + 1)", w: (x) => 2 * x + 1, lo: 0, n: [3, 4] },
+        { tex: "k(x + 2)", w: (x) => x + 2, lo: 1, n: [3, 4, 5] }, { tex: "k(6 - x)", w: (x) => 6 - x, lo: 1, n: [3, 4, 5] }, { tex: "k(3x - 1)", w: (x) => 3 * x - 1, lo: 1, n: [3, 4] }, { tex: "k(x^{2} + 1)", w: (x) => x * x + 1, lo: 0, n: [3, 4] }, { tex: "kx(5 - x)", w: (x) => x * (5 - x), lo: 1, n: [3, 4] }]);
       const n = rng.pick(f.n), xs = Array.from({ length: n }, (_, i) => f.lo + i), w = xs.map(f.w), total = sum(w);
       return { params: { xs, w }, stem: `The discrete random variable $X$ has probability distribution $\\mathrm{P}(X = x) = ${f.tex}$ for $x = ${listTex(xs)}$, where $k$ is a constant.`, parts: [
         P("Find the value of $k$.", 2, ans.frac(1, total), [`The probabilities add up to $1$: $${w.map((v) => coef(v, "k")).join(" + ")} = 1$`, `$${total}k = 1$, so $k = ${frac(1, total)}$`])] };
@@ -1338,7 +1352,8 @@
     build({ rng }) {
       const c = rng.pick([
         ["the number of hours a student revises", "the test score of the student"], ["the age of a car in years", "the value of the car"], ["the midday temperature", "the number of cold drinks a shop sells"],
-        ["the height of a tree", "the width of its trunk"], ["the time an athlete trains each week", "the race time of the athlete"]]);
+        ["the height of a tree", "the width of its trunk"], ["the time an athlete trains each week", "the race time of the athlete"],
+        ["the floor area of a flat", "the monthly rent of the flat"], ["the mass of a parcel", "the cost of sending the parcel"], ["the distance of a house from the city centre", "the price of the house"], ["the depth of a point in a lake", "the water temperature at that point"], ["the length of a fish", "the mass of the fish"], ["the engine power of a motorcycle", "the greatest speed of the motorcycle"], ["the amount of rain in a month", "the yield of a field of rice"]]);
       const wantX = rng.bool(), known = wantX ? "y" : "x", want = wantX ? "x" : "y", right = wantX ? "x on y" : "y on x";
       const line = (k) => (k === "y on x" ? "The regression line of $y$ on $x$" : "The regression line of $x$ on $y$");
       return { params: { wantX }, stem: `For a set of paired data, $x$ is ${c[0]} and $y$ is ${c[1]}. A value of $${known}$ is known, and an estimate of the matching value of $${want}$ is needed. The known value lies inside the range of the data.`, parts: [

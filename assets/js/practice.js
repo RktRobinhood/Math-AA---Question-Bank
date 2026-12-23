@@ -714,7 +714,7 @@
     const marks = Object.fromEntries(answered.map(p => [p.label, E.mark(q, p.label, state.responses[p.label])]));
     const invalid = answered.filter(p => marks[p.label].invalid);
     if (invalid.length) {
-      answerHint('Check the format for part' + (invalid.length === 1 ? '' : 's') + ' ' + invalid.map(p => '(' + p.label + ')').join(', ') + '. Leave out units, or skip this question.', invalid[0], true);
+      answerHint('Check the format for part' + (invalid.length === 1 ? '' : 's') + ' ' + invalid.map(p => '(' + p.label + ')').join(', ') + '. ' + (marks[invalid[0].label].why || 'Leave out units, or skip this question.'), invalid[0], true);
       return;
     }
     state.hint = '';
@@ -730,6 +730,7 @@
     render();
   }
 
+  const typed = p => p.answer.kind === 'number' || p.answer.kind === 'expression';
   function partView(q, p) {
     const res = state.results && state.results[p.label];
     const done = Boolean(state.results);
@@ -746,6 +747,19 @@
           oninput: e => { state.responses[p.label] = e.target.value; },
           onkeydown: e => { if (e.key === 'Enter' && !done) { e.preventDefault(); check(); } } }),
         a.unit ? mx(a.unit) : null);
+    } else if (a.kind === 'expression') {
+      // What has been typed so far is shown as maths, so a missing bracket is seen before marking.
+      const seen = h('div', { class: 'ans-preview', 'aria-live': 'polite' });
+      const show = text => {
+        const r = String(text || '').trim() ? E.algebra.preview(text, a) : null;
+        seen.replaceChildren(...(!r ? [] : r.tex ? [h('span', { class: 'muted', text: 'Reads as ' }), mx(`$${r.tex}$`)] : [h('span', { class: 'muted', text: r.why })]));
+      };
+      input = h('div', { class: 'ans-expr' }, h('div', { class: 'ans-row' },
+        h('input', { class: 'input', type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', value: state.responses[p.label] || '', disabled: done,
+          placeholder: a.equation ? 'type an equation' : 'type an expression', 'aria-label': `Answer${q.parts.length > 1 ? ` to part (${p.label})` : ''}: ${a.equation ? 'an equation' : 'an expression'} using ${a.vars.join(', ')}`,
+          oninput: e => { state.responses[p.label] = e.target.value; show(e.target.value); },
+          onkeydown: e => { if (e.key === 'Enter' && !done) { e.preventDefault(); check(); } } })), seen);
+      show(state.responses[p.label]);
     } else if (a.kind === 'choice' || a.kind === 'graph') {
       input = h('div', { class: 'opts', role: 'radiogroup' }, ...a.options.map((o, k) => {
         const cls = ['opt', state.responses[p.label] === k ? 'sel' : '', done && res && k === res.expectedIndex ? 'right' : '', done && res && !res.correct && state.responses[p.label] === k ? 'wrong' : ''].join(' ');
@@ -757,12 +771,12 @@
     const out = [];
     if (done && a.kind !== 'self' && res) {
       out.push(h('div', { class: `verdict ${res.correct ? 'ok' : 'no'}` },
-        res.correct ? 'Correct. ' : res.invalid ? 'That is not a number. ' : 'Not quite. ', res.correct ? null : 'Answer: ', res.correct ? null : mx(res.expected),
+        res.correct ? 'Correct. ' : res.invalid ? 'That could not be read. ' : 'Not quite. ', res.correct ? null : 'Answer: ', res.correct ? null : mx(res.expected),
         res.misconception ? h('div', { style: 'font-weight:500;margin-top:4px' }, mx(res.misconception.text || res.misconception)) : null));
     }
     if (done) {
       out.push(h('div', { class: 'working' }, h('span', { class: 'cap', text: 'Worked solution' }),
-        h('ol', {}, ...p.working.map(w => h('li', {}, mx(w)))),
+        h('ol', {}, ...p.working.map(w => h('li', {}, h('div', { class: 'wline' }, mx(w))))),
         a.kind === 'self' && a.display ? h('p', {}, h('b', { text: 'Answer: ' }), mx(a.display)) : null,
         a.kind === 'self' && a.solutionGraph ? svg(a.solutionGraph, { width: 320, height: 240 }) : null));
       if (a.kind === 'self') {
@@ -864,9 +878,9 @@
       !state.results ? h('div', { class: 'next-row' },
         h('button', { class: 'btn', type: 'button', text: q.parts.every(p => p.answer.kind === 'self') ? 'Show the worked solution' : 'Check', onclick: check }),
         h('button', { class: 'link', type: 'button', text: 'Skip', onclick: nextQuestion }),
-        q.parts.some(p => p.answer.kind === 'number') ? h('button', { class: 'info-btn', type: 'button', text: 'i', title: 'How to type answers', 'aria-label': 'How to type answers', 'aria-expanded': String(Boolean(state.help)),
+        q.parts.some(p => typed(p)) ? h('button', { class: 'info-btn', type: 'button', text: 'i', title: 'How to type answers', 'aria-label': 'How to type answers', 'aria-expanded': String(Boolean(state.help)),
           onclick: () => { state.help = !state.help; render(); } }) : null) : null,
-      !state.results && state.help && q.parts.some(p => p.answer.kind === 'number') ? h('div', { class: 'verdict info typing-help' },
+      !state.results && state.help && q.parts.some(p => typed(p)) ? h('div', { class: 'verdict info typing-help' },
         h('b', { text: 'Typing answers' }),
         h('ul', null,
           h('li', { text: 'Whole numbers, decimals and negatives: 12, 0.75, -3.' }),
@@ -874,6 +888,8 @@
           h('li', { text: 'Standard form: type 2.4e-6 or 2.4 × 10^-6.' }),
           h('li', { text: 'When the box says "to 3 s.f.", round to three significant figures, for example 2.47.' }),
           h('li', { text: 'Leave out units: they are shown beside the box.' }),
+          h('li', { text: 'Exact values: type sqrt(5) for a root, pi for π, ln(2) for a logarithm and e^2 for a power of e.' }),
+          q.parts.some(p => p.answer.kind === 'expression') ? h('li', { text: 'Algebra: type x^2 for a power, 5/(x+1) for a fraction and e^(-2x) with brackets round the power. Any equivalent form is accepted.' }) : null,
           h('li', { text: 'Press Enter to check.' }))) : null,
       settled && state.change && state.change.text ? h('div', { class: 'verdict info' }, mx(state.change.text)) : null,
       settled && state.change && state.change.saved === false ? h('div', { class: 'verdict no', text: 'This browser would not save your progress (private window or full storage).' }) : null,

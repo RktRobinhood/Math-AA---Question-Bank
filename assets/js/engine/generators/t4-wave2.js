@@ -81,13 +81,13 @@ rg("test-retest-versus-calibration","Diagnose a stable calibration error without
  ],table(["Standard","Reference","First run","Second run"],ref.map((x,i)=>row(i+1,x,one[i],two[i]))));
 });
 rg("held-out-residual-check","Select a model using separate held-out observations",H,"4.13",3,"table",["AI-AHL4.13.ssres","AI-AHL4.13.r-squared","AI-AHL4.13.compare-models"],({rng:r})=>{
- const scale=r.int(2,7),start=r.int(5,11),d=r.int(2,5),startY=r.int(25,45),rA=r.int(1,4),rB=r.int(5,8),side=r.pick([-1,1]),r1=r.int(84,92),r2=r.int(94,99);
- const observed=Array.from({length:3},(_,i)=>startY+scale*i*i),x=observed.map((_,i)=>start+d*i),pa=observed.map((y,i)=>y+side*([1,rA,2][i])),pb=observed.map((y,i)=>y+side*([rB,4,5][i]));
+ const scale=r.int(2,7),start=r.int(5,11),d=r.int(2,5),startY=r.int(25,45),rA=r.int(1,4),rB=r.int(5,8),side=r.pick([-1,1]),low=r.int(84,92),high=r.int(94,99),swap=r.bool(),[r1,r2]=swap?[high,low]:[low,high],X=swap?"B":"A",Y=swap?"A":"B";
+ const observed=Array.from({length:3},(_,i)=>startY+scale*i*i),x=observed.map((_,i)=>start+d*i),better=observed.map((y,i)=>y+side*([1,rA,2][i])),worse=observed.map((y,i)=>y+side*([rB,4,5][i])),[pa,pb]=swap?[worse,better]:[better,worse];
  const ss=q=>observed.reduce((s,y,i)=>s+(y-q[i])**2,0);
- return Q({x,observed,pa,pb,r1,r2},T`Quadratic model A and cubic model B were fitted to the same training data. Training $R^2$ was $${num(r1/100)}$ for A and $${num(r2/100)}$ for B. Predictive performance will be judged by sum of squared residuals on the separate held-out data shown.`,[
+ return Q({x,observed,pa,pb,r1,r2},T`${swap?"Cubic":"Quadratic"} model A and ${swap?"quadratic":"cubic"} model B were fitted to the same training data. Training $R^2$ was $${num(r1/100)}$ for A and $${num(r2/100)}$ for B. Predictive performance will be judged by sum of squared residuals on the separate held-out data shown.`,[
   P("Find the held-out sum of squared residuals for model A.",2,A.int(ss(pa)),T`Subtract each prediction from its observed value, square each residual, then sum: $${ss(pa)}$.`),
   P("Find the held-out sum of squared residuals for model B.",2,A.int(ss(pb)),T`The sum of squares from the other prediction column is $${ss(pb)}$.`),
-  P("Which model is better according to the stated predictive criterion?",1,choice(r,val("Model A, because its held-out error is smaller.","A"),[val("Model B, because its training $R^2$ is larger.","B"),val("Neither; the held-out errors are equal.","tie")]),"The higher training $R^2$ does not imply better prediction on separate observations.")
+  P("Which model is better according to the stated predictive criterion?",1,choice(r,val(`Model ${X}, because its held-out error is smaller.`,X),[val(`Model ${Y}, because its training $R^2$ is larger.`,Y),val("Neither; the held-out errors are equal.","tie")]),"The higher training $R^2$ does not imply better prediction on separate observations.")
  ],table(["Input","Observed","Model A prediction","Model B prediction"],x.map((u,i)=>row(u,observed[i],pa[i],pb[i]))));
 });
 rg("paired-independent-contrasts","Distinguish systematic shifts from independent variation",H,"4.14",2,"words",["AI-AHL4.14.linear-combination","AI-AHL4.14.linear-transformation"],({rng:r})=>{

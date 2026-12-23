@@ -419,13 +419,13 @@ export default {
     return { a: ap(T, cs[2], 1e-5), b: ap(T, cs[3], 1e-5) };
   },
   "t5-ahl-maclaurin/from-derivatives/equation": (q, T) => {
-    const { kind, a } = q.params, f = kind === "tan" ? (x) => Math.tan(a * x) : kind === "lnsin" ? (x) => Math.log(1 + Math.sin(a * x)) : (x) => Math.atan(a * x);
+    const { kind, a } = q.params, f = { tan: (x) => Math.tan(a * x), lnsin: (x) => Math.log(1 + Math.sin(a * x)), arctan: (x) => Math.atan(a * x), arcsin: (x) => Math.asin(a * x), expsin: (x) => Math.exp(Math.sin(a * x)) }[kind];
     const cs = taylor(f, 0, 0.1 / a);
     return { a: ap(T, T.deriv(f, 0, 1e-4), 1e-6), b: ap(T, T.deriv2(f, 0, 1e-3), 1e-4), c: ap(T, 6 * cs[3], 1e-5), d: ap(T, cs[3], 1e-5) };
   },
   "t5-ahl-maclaurin/integral-approximation/equation": (q, T) => {
-    const { kind, a, up } = q.params, f = kind === "exp" ? (x) => Math.exp(a * x * x) : (x) => Math.sin(a * x * x), cs = taylor(f, 0, 0.2, 14);
-    const top = kind === "exp" ? 4 : 6, P = (x) => cs.slice(0, top + 1).reduce((s, c, i) => s + c * x ** i, 0);
+    const { kind, a, up } = q.params, f = { exp: (x) => Math.exp(a * x * x), sin: (x) => Math.sin(a * x * x), cos: (x) => Math.cos(a * x * x), ln: (x) => Math.log(1 + a * x * x), arctan: (x) => Math.atan(x * x) }[kind], cs = taylor(f, 0, 0.2, 14);
+    const top = kind === "sin" || kind === "arctan" ? 6 : 4, P = (x) => cs.slice(0, top + 1).reduce((s, c, i) => s + c * x ** i, 0);
     // the truncated series integrated numerically; it must also be a fair approximation to the true integral
     const approx = T.integrate(P, 0, up), exact = T.integrate(f, 0, up);
     T.require(Math.abs(approx - exact) < 0.1 * Math.abs(exact), "the series gives a usable approximation");

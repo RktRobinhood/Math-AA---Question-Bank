@@ -54,8 +54,8 @@
           3,ans.int(min),"Evaluate one minus the probability of two failures. This increases with the timer setting. Check the first valid whole second and the second immediately before it."),
           P("At that setting, find the probability that both laps qualify. Give your answer to three significant figures.",
             2,ans.sf(both(min),3),"Multiply the individual qualifying probabilities; the two laps are independent."),
-          P("The organizer also wants the probability that both qualify to be at most "+M(cap+"\\%")+". Is any whole-second setting able to meet both requirements? Give a reason.",
-            3,ans.self(both(min)<=cap/100?"Yes. The smallest setting meeting the first requirement also meets the second.":"No. The smallest setting meeting the first requirement already exceeds the second cap; raising the timer only makes both laps more likely to qualify."),
+          P("The organizer also wants the probability that both qualify to be at most "+M(cap+"\\%")+". Is any whole-second setting able to meet both requirements?",
+            3,((o,ok)=>ans.pick(o[ok?0:1],[o[ok?1:0],o[2],o[3]]))([{text:"Yes, the smallest setting that meets the first requirement also meets the second.",value:"yes"},{text:"No, the smallest setting that meets the first requirement is already above the cap, and a later timer only raises the probability.",value:"no"},{text:"Yes, a later timer lowers the probability that both laps qualify.",value:"later",why:"A later timer makes it more likely that each lap qualifies."},{text:"No, an earlier timer always breaks the cap.",value:"earlier",why:"An earlier timer lowers the probability that both laps qualify."}],both(min)<=cap/100),
             "A larger timer increases each track's qualifying probability and therefore also increases the chance that both qualify.")];
       }
       return {stem:summary,table,parts,params:{ma,mb,sa,sb,time,pct,min,cap,...(level===3?{z0,z1}:{})}};

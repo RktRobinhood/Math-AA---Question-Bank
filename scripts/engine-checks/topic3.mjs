@@ -115,8 +115,24 @@ export default {
   "t3-prove-identity/expand-square/equation": (q, T) => {
     const k = q.params.key;
     const sides = { plus: [(t) => (Math.sin(t) + Math.cos(t)) ** 2, (t) => 1 + Math.sin(2 * t)], minus: [(t) => (Math.sin(t) - Math.cos(t)) ** 2, (t) => 1 - Math.sin(2 * t)],
-      fourth: [(t) => Math.cos(t) ** 4 - Math.sin(t) ** 4, (t) => Math.cos(2 * t)], "one-minus": [(t) => (1 - Math.cos(2 * t)) / 2, (t) => Math.sin(t) ** 2] }[k];
-    T.require(T.range(-3, 3, 0.37).every((t) => Math.abs(sides[0](t) - sides[1](t)) < 1e-12), "the identity is true");
+      fourth: [(t) => Math.cos(t) ** 4 - Math.sin(t) ** 4, (t) => Math.cos(2 * t)], "one-minus": [(t) => (1 - Math.cos(2 * t)) / 2, (t) => Math.sin(t) ** 2],
+      "half-plus": [(t) => (1 + Math.cos(2 * t)) / 2, (t) => Math.cos(t) ** 2],
+      "sum-squares": [(t) => (Math.sin(t) + Math.cos(t)) ** 2 + (Math.sin(t) - Math.cos(t)) ** 2, (t) => 2],
+      "diff-squares": [(t) => (Math.sin(t) + Math.cos(t)) ** 2 - (Math.sin(t) - Math.cos(t)) ** 2, (t) => 2 * Math.sin(2 * t)],
+      "sin-over-plus": [(t) => Math.sin(2 * t) / (1 + Math.cos(2 * t)), (t) => Math.tan(t)],
+      "minus-over-sin": [(t) => (1 - Math.cos(2 * t)) / Math.sin(2 * t), (t) => Math.tan(t)],
+      "quartic-square": [(t) => Math.cos(t) ** 4 + 2 * (Math.sin(t) * Math.cos(t)) ** 2 + Math.sin(t) ** 4, (t) => 1],
+      "tan-plus": [(t) => Math.tan(t) + Math.cos(t) / Math.sin(t), (t) => 2 / Math.sin(2 * t)],
+      "sin-tan": [(t) => Math.sin(2 * t) * Math.tan(t), (t) => 1 - Math.cos(2 * t)],
+      "cos-over-minus": [(t) => Math.cos(t) ** 2 / (1 - Math.sin(t)), (t) => 1 + Math.sin(t)],
+      "one-tan": [(t) => Math.cos(t) ** 2 * (1 + Math.tan(t) ** 2), (t) => 1],
+      "two-fractions": [(t) => 1 / (1 + Math.sin(t)) + 1 / (1 - Math.sin(t)), (t) => 2 / Math.cos(t) ** 2],
+      "triple-square": [(t) => (Math.sin(3 * t) + Math.cos(3 * t)) ** 2, (t) => 1 + Math.sin(6 * t)],
+      "four-theta": [(t) => 4 * Math.sin(t) * Math.cos(t) * Math.cos(2 * t), (t) => Math.sin(4 * t)],
+      "cos-over-sum": [(t) => Math.cos(2 * t) / (Math.cos(t) + Math.sin(t)), (t) => Math.cos(t) - Math.sin(t)],
+      "square-over": [(t) => ((Math.sin(t) + Math.cos(t)) ** 2 - 1) / Math.sin(t), (t) => 2 * Math.cos(t)],
+      "cos-minus-square": [(t) => Math.cos(2 * t) + 2 * Math.sin(t) * (Math.sin(t) + Math.cos(t)), (t) => 1 + Math.sin(2 * t)] }[k];
+    T.require(T.range(-3, 3, 0.37).every((t) => Math.abs(sides[0](t) - sides[1](t)) < 1e-10 * (1 + Math.abs(sides[1](t)))), "the identity is true");
     return {};
   },
   "t3-trig-read-features/amp-period/equation": (q, T) => {
@@ -146,13 +162,13 @@ export default {
     return { a: r[0], b: r[1] };
   },
   "t3-trig-quadratic/all-solutions/equation": (q, T) => {
-    const { fn, cs } = q.params, us = T.roots((u) => T.poly(cs, u), -3, 3, 6001);
+    const { fn, cs, back } = q.params, from = back ? -Math.PI : 0, us = T.roots((u) => T.poly(cs, u), -3, 3, 6001);
     T.require(us.length === 2 && us.every((u) => Math.abs(u) <= 1), "two usable values of the ratio");
     // solutions of the whole equation: scan a fine grid for zeros (some are double roots, so no sign change)
     const g = (x) => T.poly(cs, trig[fn](x));
     const sols = [];
-    for (let k = 0; k <= 720; k++) { const x = (TWO_PI * k) / 720; if (Math.abs(g(x)) < 1e-9) sols.push(x); }
-    for (let k = 0; k < 7200; k++) { const x0 = (TWO_PI * k) / 7200, x1 = (TWO_PI * (k + 1)) / 7200; if (g(x0) * g(x1) < -1e-18) T.require(sols.some((s) => Math.abs(s - (x0 + x1) / 2) < 0.01), "every solution is a multiple of a quarter degree"); }
+    for (let k = 0; k <= 720; k++) { const x = from + (TWO_PI * k) / 720; if (Math.abs(g(x)) < 1e-9) sols.push(x); }
+    for (let k = 0; k < 7200; k++) { const x0 = from + (TWO_PI * k) / 7200, x1 = from + (TWO_PI * (k + 1)) / 7200; if (g(x0) * g(x1) < -1e-18) T.require(sols.some((s) => Math.abs(s - (x0 + x1) / 2) < 0.01), "every solution is a multiple of a quarter degree"); }
     return { a: us[0], b: us[1], c: sols.length, d: sols[sols.length - 1] };
   },
   // ---- second set ----
@@ -392,7 +408,7 @@ export default {
     return { a: r[0], b: r.length, c: r[r.length - 1] };
   },
   "t3-trig-equation/double-equals-sin/equation": (q, T) => {
-    const { common, k } = q.params, r = T.roots((x) => Math.sin(2 * x) - k * trig[common](x), 1e-6, TWO_PI - 1e-6, 40000);
+    const { common, k, back } = q.params, from = back ? -Math.PI : 0, r = T.roots((x) => Math.sin(2 * x) - k * trig[common](x), from + 1e-6, from + TWO_PI - 1.3e-6, 40001);
     T.require(r.length >= 3, "the factor and the bracket both give solutions");
     return { a: r.length, b: r[0], c: r[r.length - 1] };
   },

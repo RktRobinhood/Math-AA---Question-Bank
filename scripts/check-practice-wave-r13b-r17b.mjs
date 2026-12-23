@@ -26,10 +26,9 @@ for (const course of ["aa-sl","aa-hl","ai-sl","ai-hl"]) {
 }
 const matrix=make(register,261,"ai-hl");
 assert.deepEqual(matrix.params,{a:1,b:2,previous:2,current:5});
-assert.equal(matrix.parts[0].answer.kind,"self");
-assert.equal(matrix.parts[1].answer.kind,"self");
-assert.match(matrix.parts[0].answer.display,/1 & 2.+1 & 0/);
-assert.match(matrix.parts[1].answer.display,/0 & 1.+2 & 1/);
+const shown=i=>matrix.parts[i].answer.options[matrix.parts[i].answer.correct];
+assert.match(shown(0),/1 & 2.+1 & 0/);
+assert.match(shown(1),/0 & 1.+2 & 1/);
 assert.deepEqual([val(matrix,2),val(matrix,3)],[[[9,5],[5,9]],[12,2]]);
 const controls=make(sensors,6067,"ai-sl");
 assert.deepEqual(controls.params,{period:12,H:10,models:[{kind:"sin",amp:4,base:8},{kind:"cos",amp:4,base:8}]});

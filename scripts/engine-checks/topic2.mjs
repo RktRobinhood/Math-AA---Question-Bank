@@ -175,9 +175,9 @@ export default {
     return { a: best, b: r[0], c: r[1] };
   },
   "fn-discriminant/k-for-equal-roots/equation": (q, T) => {
-    const { c } = q.params;
-    // k values for which the minimum value of x^2 + kx + k + c is zero
-    const ks = T.roots((k) => k + c - (k * k) / 4, -60, 60, 24000);
+    const { c, m } = q.params;
+    // k values for which the minimum value of x^2 + kx + mk + c is zero
+    const ks = T.roots((k) => m * k + c - (k * k) / 4, -60, 60, 24000);
     T.require(ks.length === 2, "two values of k");
     return { a: ks[0], b: ks[1] };
   },
@@ -577,9 +577,9 @@ export default {
     return { a: d(t0), b: r[0], c: r[1], d: r[1] - r[0] };
   },
   "t3-trig-quadratic/values-of-u/hidden-quadratic": (q, T) => {
-    const { cs } = q.params, u = quad(cs, T);
-    T.require(u.length === 2 && u.filter((v) => Math.abs(v) <= 1).length === 1, "two values of u, one of them a possible sine");
-    const xs = T.roots((x) => T.poly(cs, Math.sin(x)), 0, 2 * Math.PI, 40000);
+    const { cs, fn } = q.params, u = quad(cs, T);
+    T.require(u.length === 2 && u.filter((v) => Math.abs(v) <= 1).length === 1, "two values of u, one of them a possible sine or cosine");
+    const xs = T.roots((x) => T.poly(cs, Math[fn](x)), 0, 2 * Math.PI, 40000);
     T.require(xs.length === 2, "two solutions in the interval");
     return { a: u[0], b: u[1], c: xs[0] };
   },

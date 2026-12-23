@@ -18,7 +18,7 @@ reg("stationary-curvature-from-coeff","equation","curvature",1,h,["5.10"],"AI-AH
  const t=r.int(2,9),k=r.int(2,8)*r.sign(),n=r.int(2,5),j=r.int(2,12);
  return Q(R`The function $f(x)=${n}(x-${t})^{3}${k>0?'+':'-'}${Math.abs(k)}(x-${t})^{2}+${j}$ has a stationary point at $x=${t}$.`,{t,k,n,j},
  P(R`Find $f''(${t})$.`,1,A.int(2*k),R`The cubic's contribution to $f''$ is proportional to $x-${t}$ and so vanishes at this point. The quadratic contributes $2(${k})=${2*k}$.`),
- P("Classify the point using the second derivative test.",1,A.self(k>0?"Local minimum":"Local maximum"),R`At the stationary point the second derivative is ${k>0?'positive':'negative'}, so it is a local ${k>0?'minimum':'maximum'}.`));
+ P("Classify the point using the second derivative test.",1,((o,i)=>A.pick(o[i],[o[1-i],o[2]]))([{text:"Local minimum",value:"min"},{text:"Local maximum",value:"max"},{text:"Point of inflexion",value:"inflexion",why:"The second derivative is not zero at the point."}],k>0?0:1),R`At the stationary point the second derivative is ${k>0?'positive':'negative'}, so it is a local ${k>0?'minimum':'maximum'}.`));
 });
 
 reg("reverse-chain-frequency","equation","signed-coefficient",1,h,["5.11"],"AI-AHL5.11.standard-integrals AI-AHL5.11.linear-composites","Find the signed coefficient of a cosine antiderivative",({rng:r})=>{
@@ -31,7 +31,7 @@ reg("net-inflow-two-decays","words","change",4,h,["5.11"],"AI-AHL5.11.standard-i
  const u=r.int(14,27),v=r.int(4,13),p=r.int(3,7),q=p+r.int(1,3),end=r.int(4,8),base=r.int(30,80);
  const net=u*10/p*(-Math.expm1(-p*end/10))-v*10/q*(-Math.expm1(-q*end/10));
  return Q(R`A tank contains $${base}$ litres at $t=0$. Inflow is $${u}@mathrm{e}^{-${frac(p,10)}t}$ and outflow is $${v}@mathrm{e}^{-${q===10?"":frac(q,10)}t}$, in litres per minute.`,{u,v,p,q,end,base},
- P(R`Write a definite integral for the change in the number of litres from $t=0$ to $t=${end}$.`,2,A.self(R`$@int_{0}^{${end}}@left(${u}@mathrm{e}^{-${frac(p,10)}t}-${v}@mathrm{e}^{-${q===10?"":frac(q,10)}t}@right)@,@mathrm{d}t$`),"Integrate the net rate: inflow minus outflow."),
+ P(R`Let $R(t)$ be the rate of change of the number of litres at time $t$. Find an expression for $R(t)$.`,2,A.expr(R`R(t)=${u}@mathrm{e}^{-${frac(p,10)}t}-${v}@mathrm{e}^{-${q===10?"":frac(q,10)}t}`,["t"]),"The net rate is inflow minus outflow. Its definite integral gives the change in volume."),
  P(R`Calculate the number of litres at $t=${end}$ to three significant figures.`,3,calc(base+net),R`The antiderivative of $@mathrm{e}^{-kt}$ is $-@dfrac{@mathrm{e}^{-kt}}{k}$. Evaluate both terms and add the starting volume to get $${sf(base+net,3)}@text{ L}$.`));
 });
 
@@ -80,16 +80,16 @@ reg("reciprocal-sum-area-threshold","equation","upper-bound",4,b,["5.15"],"AHL5.
  let lo=0,hi=12;for(let j=0;j<55;j++){const z=(lo+hi)/2;if(F0(z)<K)lo=z;else hi=z;}
  const t=(lo+hi)/2;
  return Q(R`The graph $y=@dfrac{${u}}{x+${a0}}+@dfrac{${v}}{x+${b0}}$ is above the $x$-axis on $0@le x@le12$.`,{a0,b0,u,v,K},
- P(R`Write an equation for the bound $t$ at which the area from $0$ to $t$ is $${K}$.`,2,A.self(R`$${u}@ln@left(@dfrac{t+${a0}}{${a0}}@right)+${v}@ln@left(@dfrac{t+${b0}}{${b0}}@right)=${K}$`),"Integrate each reciprocal and subtract its value at zero."),
+ P(R`Find an expression for the area under the graph from $0$ to $t$, in terms of $t$.`,2,A.expr(R`${u}@ln@left(@dfrac{t+${a0}}{${a0}}@right)+${v}@ln@left(@dfrac{t+${b0}}{${b0}}@right)`,["t"]),"Integrate each reciprocal and subtract its value at zero."),
  P("Solve for $t$ to three significant figures.",2,calc(t),R`The numerical solution is $t@approx${sf(t,3)}$.`),
- P("Explain why there is no other solution in the interval.",1,A.self("The accumulated area is strictly increasing."),"The rate of increase of the area is the positive integrand, so the same area cannot be reached at two different inputs."));
+ P("Why is there no other solution in the interval?",1,A.pick({text:"The area increases as $t$ increases.",value:"increasing"},[{text:"The graph is a straight line.",value:"line",why:"The graph is a sum of two reciprocal curves."},{text:"The graph crosses the $x$-axis only once.",value:"crosses",why:"The graph stays above the $x$-axis in the interval."},{text:"The integrand is decreasing.",value:"integrand",why:"That is true, but the area is unique because the integrand is positive."}]),"The rate of increase of the area is the positive integrand, so the same area cannot be reached at two different inputs."));
 });
 
 reg("isolated-zero-in-increasing-interval","equation","monotonic-set",2,a,["5.2"],"SL5.2.increasing-decreasing-intervals","Decide which stationary input does not interrupt increase",({rng:r})=>{
  const u=r.int(1,7),v=u+r.int(1,7),j=r.int(2,7);
  return Q(R`A differentiable function has derivative $f'(x)=${j}(x-${u})(x-${v})^2$ on the real line.`,{u,v,j},
  P("Find the input where the derivative changes sign.",2,A.int(u),R`The squared factor has the same sign either side of $x=${v}$. The linear factor changes sign at $x=${u}$.`),
- P("State the maximal open interval on which the function is strictly increasing.",2,A.self(R`$(${u},@infty)$`),R`The derivative is positive to the right of $${u}$ except at the isolated point $${v}$. There is no constant or decreasing segment there.`));
+ P("What is the largest open interval on which the function is strictly increasing?",2,A.pick({text:R`$(${u},@infty)$`,value:"after-u"},[{text:R`$(${v},@infty)$`,value:"after-v",why:"The derivative is also positive between the two zeros."},{text:R`$(-@infty,${u})$`,value:"before-u",why:"The derivative is negative there."},{text:R`$(${u},${v})$`,value:"between",why:"A single zero of the derivative does not stop the function increasing."}]),R`The derivative is positive to the right of $${u}$ except at the isolated point $${v}$. There is no constant or decreasing segment there.`));
 });
 
 reg("revolution-truncated-apex-scale","words","volume-ratio",2,b,["5.17"],"AHL5.17.volume-x-axis","Find the portion of a solid produced before a given height",({rng:r})=>{

@@ -17,7 +17,7 @@ const cutChecks={
 const rad=Math.PI/180, s=x=>Math.sin(rad*x), reading=(t,a)=>2*s(t)*Math.cos(rad*a);
 const dialChecks={
  "dial-reflected-angle":z=>[-z.a],
- "dial-cancel-readings":z=>[s(z.start+z.a),s(z.start-z.a),0],
+ "dial-cancel-readings":z=>[s(z.start+z.side*z.a),s(z.start-z.side*z.a),0],
  "dial-nonzero-centre":z=>[reading(z.t,z.a),reading(z.t+z.offset,z.a)],
  "dial-zero-retest":z=>[reading(z.start+90,z.a),0,z.turns.indexOf(90)+1],
  "dial-detection-threshold":(z,T)=>{const a=z.q.map(t=>Math.abs(reading(t,z.a)-reading(t,z.b))); T.require(a.filter(x=>x>=z.limit).length===1,"exactly one distinct test");return [...a,a.findIndex(x=>x>=z.limit)+1];},

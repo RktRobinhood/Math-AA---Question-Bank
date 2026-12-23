@@ -79,11 +79,11 @@ export default {
   T.require(extremum===error(Math.min(...samples)),"relative error highest at smallest feasible difference");
   return{a:Math.min(...samples),b:Math.max(...samples),c:T.approx(extremum,1e-8)};
  },
- [id("annuity-shifted-stream","table")]:({params:{d,rate,t}},T)=>{
+ [id("annuity-shifted-stream","table")]:({params:{d,rate,t,first}},T)=>{
   const simulate=first=>{let value=0;for(let k=1;k<=t+1;k++){value+=rate*value/100;if(first<=k&&k<first+t)value+=d;}return value;};
   const [a,b]=[simulate(1),simulate(2)];
   T.require(a>b&&t>=3&&d>0&&b>t*d,"monthly deposits and correct earlier start advantage");
-  return{a:T.option("A"),b:T.approx(100*(a-b)/b,1e-8),c:T.approx(b/a,1e-8)};
+  return{a:T.option(first?"A":"B"),b:T.approx(100*(a-b)/b,1e-8),c:T.approx(b/a,1e-8)};
  },
  [id("eigenline-reconstruct-column","equation")]:({params:{r,h,a,d}},T)=>{
   const v=[a,a],w=[d,-d],u=v.map(x=>h*x),z=w.map(x=>r*x);

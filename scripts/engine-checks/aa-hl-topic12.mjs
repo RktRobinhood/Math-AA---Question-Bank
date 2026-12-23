@@ -276,11 +276,12 @@ export default {
     return { a: g, b: r - g * Math.floor(r / g) };
   },
   "t1-ahl-proof-other/contradiction-irrational/words": (q, T) => {
-    const p = q.params.p;
+    const { p, r } = q.params, root = Math.pow(p, 1 / r);
     T.require(isPrime(p), "the number under the root is prime");
-    // b^2 = p c^2: every b up to a bound that makes c an integer is a multiple of p
-    for (let b = 1; b <= 200; b++) { const c = Math.sqrt((b * b) / p); if (Number.isInteger(c)) T.require(b % p === 0, "b is a multiple of p"); }
-    return { a: Math.round(Math.sqrt(p) * Math.sqrt(p)), b: T.option("multiple") };
+    T.require(q.stem.includes(r === 3 ? `\\sqrt[3]{${p}}` : `\\sqrt{${p}}`), "the root in the question");
+    // p c^r = p^2 c'^r and so on: every b for which b^r is a multiple of p is itself a multiple of p
+    for (let b = 1; b <= 200; b++) if (b ** r % p === 0) T.require(b % p === 0, "b is a multiple of p");
+    return { a: Math.round(root ** r), b: T.option("multiple") };
   },
   // ======================= 1.16 =======================
   "t1-ahl-linear-systems/classify/equation": (q, T) => {

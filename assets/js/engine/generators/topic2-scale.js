@@ -82,7 +82,7 @@
     const rhs=fmt.expr([[1,sq(h)],[p,""]]);
     return {params:{h,k,a,p},stem:"The function "+m("f(x)="+fmt.expr([[k,""],[1,Q(a,rhs)]]))+" is defined for every real "+m("x")+".",parts:[
       P("Find the greatest attained output.",3,ans.frac(k*p+a,p),"The denominator is at least "+m(num(p))+" because the square is nonnegative.","Equality occurs at "+m("x="+h)+"; the reciprocal term is greatest there."),
-      P("State the lower boundary of the range and say whether it is attained.",2,S(iv(k,frac(k*p+a,p),false,true)),"The reciprocal term is strictly positive for every finite input.","It tends to zero as the input tends to either infinity. The range is "+m(iv(k,frac(k*p+a,p),false,true))+".")
+      P("What is the range of "+m("f")+"?",2,ans.pick({text:m(iv(k,frac(k*p+a,p),false,true)),value:"open-closed"},[{text:m(iv(k,frac(k*p+a,p),true,true)),value:"closed-closed",why:"The value "+m(k)+" is approached but never reached."},{text:m("\\left("+k+",\\, "+frac(k*p+a,p)+"\\right)"),value:"open-open",why:"The greatest value is reached when the squared term is zero."},{text:m(iv(k,"\\infty",false,false)),value:"unbounded",why:"The denominator is never smaller than "+m(p)+"."}]),"The reciprocal term is strictly positive for every finite input.","It tends to zero as the input tends to either infinity. The range is "+m(iv(k,frac(k*p+a,p),false,true))+".")
     ]};
   });
   add("ahl-reciprocal-symmetry","aa-hl","2.14","AHL2.14.odd-even-test",2,"equation","Test whether a vertical shift makes a rational function odd",({rng})=>{
@@ -105,7 +105,7 @@
     const a=rng.int(2,5),h=rng.int(-5,5),k=rng.int(-7,1),j=rng.int(2,6),Y=k+a*j*j;
     const inside=Q(lin(1,-k,"x"),a),inverse=fmt.expr([[h,""],[-1,"\\sqrt{"+inside+"}"]]);
     return {params:{a,h,k,Y},stem:"Let "+m("f(x)="+fx(a,h,k))+" with domain "+m("x\\le "+h)+".",parts:[
-      P("Determine the domain of the inverse function.",2,S(iv(k,"\\infty",true,false)),"The range of the original left-hand branch is "+m("y\\ge "+k)+".","This is the domain of the inverse."),
+      P("What is the domain of the inverse function?",2,ans.pick({text:m(iv(k,"\\infty",true,false)),value:"from-k"},[{text:m(iv(k,"\\infty",false,false)),value:"open",why:"The vertex belongs to the graph, so its height is included."},{text:m("(-\\infty,\\, "+h+"]"),value:"own-domain",why:"That is the domain of "+m("f")+", which is the range of the inverse."},{text:m("(-\\infty,\\, "+k+"]"),value:"below",why:"The parabola opens upwards."}]),"The range of the original left-hand branch is "+m("y\\ge "+k)+".","This is the domain of the inverse."),
       P("Find "+m("f^{-1}("+Y+")")+".",3,ans.int(h-j),"Solve "+m("y="+fx(a,h,k))+" for the original input.","Only the negative square-root branch makes the original input at most "+m(num(h))+".",m("f^{-1}(x)="+inverse)+" gives "+m(num(h-j))+".")
     ]};
   });
@@ -207,7 +207,7 @@
   add("ai-functional-calibration","ai-hl","2.7","AI-AHL2.7.composite-equation",4,"words","Reverse two calibration steps in the right order",({rng})=>{
     const a=rng.int(2,4),b=rng.int(3,7),p=rng.int(2,5),q=rng.int(4,8),t=rng.int(2,8),raw=a*t+b,Y=p*raw+q;
     return {params:{a,b,p,q,Y},stem:"A controller first converts setting "+m("x")+" to raw output "+m("f(x)="+lin(a,b))+". Its display then applies "+m("g(y)="+lin(p,q,"y"))+" to the raw output.",parts:[
-      P("Write the display function in the form "+m("Ax+B")+".",2,S(lin(p*a,p*b+q)),"The display receives the raw output, so the function is "+m("(g\\circ f)(x)")+".","Substitute and expand to obtain "+m(lin(p*a,p*b+q))+"."),
+      P("Write the display function in the form "+m("Ax+B")+".",2,ans.expr(lin(p*a,p*b+q),["x"]),"The display receives the raw output, so the function is "+m("(g\\circ f)(x)")+".","Substitute and expand to obtain "+m(lin(p*a,p*b+q))+"."),
       P("Find the raw output when the display reads "+m(num(Y))+".",2,ans.int(raw),"Undo the display conversion first.","Subtract its constant, then divide by its multiplier."),
       P("Find the original controller setting.",2,ans.int(t),"Now undo the raw-output conversion to recover the setting.")
     ]};
@@ -315,7 +315,7 @@
       P("Find "+m("a")+".",2,ans.int(a),"Use the difference of the first two outputs, now that the denominator terms are known."),
       P("Find "+m("c")+".",1,ans.int(k),"Substitute one of the given points and subtract the reciprocal term."),
       P("Predict the output at "+m("x="+u)+".",2,ans.int(f(u)),"Evaluate the fitted expression at the new input."),
-      P("Explain why the model never attains output "+m("y=c")+".",2,ans.self("The numerator is nonzero, so the reciprocal term cannot vanish at a finite input."),"The horizontal asymptote is approached only in the limit here.")
+      P("Why does the model never give the output "+m("y=c")+"?",2,ans.pick({text:"The fraction has a nonzero numerator, so it is never zero.",value:"nonzero"},[{text:"The denominator is zero there.",value:"denominator",why:"A zero denominator gives the vertical asymptote."},{text:"The table stops before that output.",value:"table",why:"The reason must hold for every input, not only those in the table."},{text:"The output is always less than "+m("c")+".",value:"below",why:"To the right of the vertical asymptote the fraction is positive."}]),"The horizontal asymptote is approached only in the limit here.")
     ]};
   },{"syllabus":["2.8","2.2"],"skills":["SL2.8.find-constants","SL2.2.range"]});
   add("exponential-shift-three-observations","aa-sl","2.9","SL2.9.find-parameters",3,"table","Fit a shifted exponential by taking consecutive differences",({rng})=>{

@@ -25,6 +25,7 @@
     downWindow: 3,          // look at this many latest answers at a level ...
     downWrong: 2,           // ... and move down when this many are wrong
     refreshStreak: 2,       // correct in a row to clear one prerequisite
+    refreshRight: 4,        // right answers in all that end a refresher, however many prerequisites are left
     reviewDays: [3, 7, 14], // exam-rung checks, days after the previous step
     reviewEvery: 4,         // while other work remains, at most one due review per this many questions
     activeUnits: 3,         // subtopics worked on side by side
@@ -284,6 +285,14 @@
       }
       return items;
     }
+    // For a new refresher: the prerequisites met longest ago come first, so the next one is different.
+    function longestAgo(items) {
+      const rot = cs().rot || {};
+      const met = (it) => Math.max(0, ...E.generators(it.kind === "type" ? { course, type: it.id, level: 0 } : { course, syllabus: it.id, primary: true }).map((g) => (rot[g.id] ? rot[g.id][1] : 0)));
+      return items.map((it) => [met(it), it]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    }
+    // Two names are enough for a message; the queue can be longer.
+    const firstNames = (items) => items.slice(0, 2).map((x) => x.name).join(" and ");
     me.prerequisites = prerequisites;
     me.levelsOf = levelsOf;
     me.typesOf = typesOf;
@@ -754,7 +763,8 @@
           cur.streak = ok ? cur.streak + 1 : 0;
           if (cur.streak >= cfg.refreshStreak) u.refresh.items.splice(u.refresh.items.indexOf(cur), 1);
         }
-        if (!u.refresh.items.length) {
+        if (ok) u.refresh.right = (u.refresh.right || 0) + 1;
+        if (!u.refresh.items.length || u.refresh.right >= cfg.refreshRight) {
           u.refresh = null; u.recent = [];
           const ls = levelsOf(code, sel);
           u.level = ls[0];
@@ -787,12 +797,12 @@
           const below = ls.filter((l) => l < u.level);
           if (below.length) { const to = below[below.length - 1]; ch = change(code, "down", { from: u.level, to }); u.level = to; u.recent = []; }
           else {
-            const items = prerequisites(code);
+            const items = longestAgo(prerequisites(code));
             u.recent = [];
             if (u.refresh) ch = change(code, "stay", { from: u.level, to: u.level }); // already refreshing
             else if (items.length) {
               u.refresh = { items };
-              ch = change(code, "refresh-start", { from: u.level, to: "refresh", names: items.map((x) => x.name).join(", then ") });
+              ch = change(code, "refresh-start", { from: u.level, to: "refresh", names: firstNames(items) });
             } else ch = change(code, "stay", { from: u.level, to: u.level });
           }
         }
@@ -843,7 +853,7 @@
         }
         if (!u || (!u.started && !u.mastery)) { row.next = `Start at level ${levels.find((l) => l >= cfg.startLevel) || levels[levels.length - 1]}.`; return row; }
         row.level = u.rung === "exam" && milestone >= 5 ? "exam" : u.mastery ? Math.min(milestone, cfg.maxLevel) : u.level;
-        if (u.refresh && u.refresh.items.length) { row.status = "refresh"; row.next = `Refresh ${u.refresh.items.map((x) => x.name).join(", then ")}, then return at level ${levels[0]}.`; }
+        if (u.refresh && u.refresh.items.length) { row.status = "refresh"; row.next = `Refresh ${firstNames(u.refresh.items)}, then return at level ${levels[0]}.`; }
         else if (row.level === "exam") {
           row.reviewDue = u.nextReview !== null && u.nextReview <= t;
           row.status = row.reviewDue ? "review-due" : "exam";

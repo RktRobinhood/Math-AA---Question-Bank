@@ -29,22 +29,22 @@ register({...C,unknown:"dial-reflected-angle",title:"Optical Dial: identify the 
   Q("Give the signed angle of sensor B in degrees. Use a negative value for a clockwise angle.",2,-a,"The two sensor angles are reflections across the centre line.")]};
 }});
 register({...C,unknown:"dial-cancel-readings",title:"Optical Dial: add signed reflected readings",levels:[2],build({rng:r}){
- const a=r.pick([30,45,60]),e=exact(a),start=r.int(0,1)*180,k=start===0?1:-1;
- return {...dial({a,start},[[start+a,"Sensor A: "+(start+a)+"°"],[start-a,"Sensor B"]]),stem:intro+" The centre pointer is at "+d(start)+".",parts:[
+ const a=r.pick([30,45,60,120,135,150]),e=exact(a>90?180-a:a),start=r.int(0,1)*180,side=r.pick([1,-1]),k=(start===0?1:-1)*side,at=(start+side*a+360)%360;
+ return {...dial({a,start,side},[[at,"Sensor A: "+at+"°"],[start-side*a,"Sensor B"]]),stem:intro+" The centre pointer is at "+d(start)+".",parts:[
   X("Find the exact reading at A.",1,k*e[0],(k<0?"-":"")+e[1],"Read A’s angle from the dial and use its sine."),
   X("Find the exact reading at B.",2,-k*e[0],(k>0?"-":"")+e[1],"The other angle is the reflection of A across the horizontal centre line. The sine changes sign."),
   Q("Give the value on the display.",1,0,"The two equal and opposite readings add to zero.")]};
 }});
 register({...C,unknown:"dial-nonzero-centre",title:"Optical Dial: compare two settings exactly",levels:[3],build({rng:r}){
- const t=r.pick([30,45,60]),a=t,offset=r.pick([90,180]),s=t+a,e=exact(s===120?60:s);
- const alt=offset===180?-e[0]:cos(s)+1,altTex=offset===180?"-"+e[1]:({60:"\\dfrac{3}{2}",90:"1",120:"\\dfrac{1}{2}"})[s];
- return {...dial({t,a,offset},[[s,"Sensor A: "+s+"°"],[0,"Sensor B"]]),stem:intro+" Sensor B starts on the reference line. The whole dial is then turned anticlockwise through "+d(offset)+".",parts:[
+ const t=r.pick([15,30,45,60,75]),a=t,offset=r.pick([90,180,270,-90,-270]),s=t+a,e=exact(s>90?180-s:s),up=offset===90||offset===-270;
+ const alt=offset===180?-e[0]:(up?1:-1)*(cos(s)+1),altTex=offset===180?"-"+e[1]:(up?"":"-")+({30:"\\dfrac{2+\\sqrt{3}}{2}",60:"\\dfrac{3}{2}",90:"1",120:"\\dfrac{1}{2}",150:"\\dfrac{2-\\sqrt{3}}{2}"})[s];
+ return {...dial({t,a,offset},[[s,"Sensor A: "+s+"°"],[0,"Sensor B"]]),stem:intro+" Sensor B starts on the reference line. The whole dial is then turned "+(offset<0?"clockwise":"anticlockwise")+" through "+d(Math.abs(offset))+".",parts:[
   X("Find the exact starting display.",2,e[0],e[1],"At the starting position the second sine is zero. Use the marked angle and relate an obtuse angle to its acute reference angle if useful."),
-  X("Find the exact display after the turn.",3,alt,altTex,"Add the turn to each sensor angle, then use the related-angle values before adding the signed readings.")]};
+  X("Find the exact display after the turn.",3,alt,altTex,(offset<0?"Subtract the turn from":"Add the turn to")+" each sensor angle, then use the related-angle values before adding the signed readings.")]};
 }});
 register({...B,unknown:"dial-zero-retest",title:"Optical Dial: choose a test that can distinguish two alignments",levels:[4],build({rng:r}){
- const a=r.pick([30,45,60]),start=r.int(0,1)*180,e=exact(90-a),sign=start===0?1:-1;
- const turns=r.shuffle([90,180]),j=turns.indexOf(90),test="AB"[j],symbol=({30:"\\sqrt{3}",45:"\\sqrt{2}",60:"1"})[a];
+ const a=r.pick([30,45,60,120,135,150]),start=r.int(0,1)*180,ref=a>90?180-a:a,e=exact(90-ref),sign=(start===0)===(a<90)?1:-1;
+ const turns=r.shuffle([90,180]),j=turns.indexOf(90),test="AB"[j],symbol=({30:"\\sqrt{3}",45:"\\sqrt{2}",60:"1"})[ref];
  return {...dial({a,start,turns},turns.map((t,i)=>[start+t,"Test "+"AB"[i]+": "+t+"° turn"])),stem:intro+" The centre pointer starts at "+d(start)+". The sensors may each be "+d(a)+" or "+d(90)+" from the centre. Either setting gives a zero display at the start. The test marks are turns anticlockwise from that starting point.",parts:[
   X("If the offset is "+d(a)+", find the exact display at test "+test+".",3,sign*2*e[0],(sign<0?"-":"")+symbol,"At the new centre the two readings are both the cosine of the offset with the same sign."),
   Q("If the offset is "+d(90)+", find the display at that same test mark.",2,0,"The readings remain opposite when the offset is a quarter-turn."),

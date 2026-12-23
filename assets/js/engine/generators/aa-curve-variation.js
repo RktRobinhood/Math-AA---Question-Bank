@@ -143,7 +143,7 @@
     const a=rng.int(4,11), b=rng.int(3,10), area=rng.int(31,94);
     const x=Math.sqrt(b*area/a), y=area/x, cost=2*a*x+2*b*y;
     return q(`A rectangular animal enclosure has area $${area}\\text{ m}^{2}$. Its two sides of length $x$ use fencing at $${a}$ euros per metre. The other pair use fencing at $${b}$ euros per metre.`,{a,b,area},[
-      P("Write the total cost in terms of $x$.",2,ans.self(`$C(x) = ${2*a}x + \\dfrac{${2*b*area}}{x}$`),`The other side is $\\dfrac{${area}}{x}$ metres.`,`The total cost is $C(x) = ${2*a}x + \\dfrac{${2*b*area}}{x}$ for $x > 0$.`),
+      P("Write the total cost in terms of $x$.",2,ans.expr(`C(x) = ${2*a}x + \\dfrac{${2*b*area}}{x}`,["x"]),`The other side is $\\dfrac{${area}}{x}$ metres.`,`The total cost is $C(x) = ${2*a}x + \\dfrac{${2*b*area}}{x}$ for $x > 0$.`),
       P("Find the value of $x$ that gives the minimum cost, to three significant figures.",3,ans.sf(x,3),`Graph $C$ over positive $x$, or solve $C'(x) = ${2*a} - \\dfrac{${2*b*area}}{x^{2}} = 0$.`,"The derivative changes from negative to positive at the unique positive solution.",`$x \\approx ${sf(x,3)}\\text{ m}$.`),
       P("Find the minimum cost in euros, to three significant figures.",1,ans.sf(cost,3),`Evaluate $C$ using the unrounded value of $x$ to obtain $${sf(cost,3)}$ euros.`)
     ]);
@@ -153,7 +153,7 @@
     const a=rng.int(10,17), b=rng.int(5,8), d=rng.pick([3,4,5]), h=rng.int(20,31), end=3*d;
     const t=d*Math.log(a*d/b), f=x=>h+a*x-b*Math.exp(x/d);
     return q(`A sensor response is modelled by $S(t) = ${h} + ${a}t - ${b}\\mathrm{e}^{t/${d}}$ over $0 \\le t \\le ${end}$ minutes.`.replace(`t/${d}`,`\\frac{t}{${d}}`),{a,b,d,h,end},[
-      P("Find $S'(t)$.",2,ans.self(`$S'(t) = ${a} - ${frac(b,d)}\\mathrm{e}^{\\frac{t}{${d}}}$`),`Differentiate the exponential using the chain rule. $S'(t) = ${a} - ${frac(b,d)}\\mathrm{e}^{\\frac{t}{${d}}}$.`),
+      P("Find $S'(t)$.",2,ans.expr(`S'(t) = ${a} - ${frac(b,d)}\\mathrm{e}^{\\frac{t}{${d}}}`,["t"]),`Differentiate the exponential using the chain rule. $S'(t) = ${a} - ${frac(b,d)}\\mathrm{e}^{\\frac{t}{${d}}}$.`),
       // The build bounds below guarantee a unique stationary point inside the given interval.
       P("Find the time when the largest response occurs, to three significant figures.",2,ans.sf(t,3),`Solve $S'(t) = 0$ on the allowed interval; this gives $t \\approx ${sf(t,3)}$.`,`The derivative decreases through zero, so the response rises then falls.`),
       P("Find the largest response, to three significant figures.",2,ans.sf(f(t),3),`Check the endpoints $S(0) \\approx ${sf(f(0),3)}$ and $S(${end}) \\approx ${sf(f(end),3)}$.`,`At the unrounded stationary time the response is greater: $S(t) \\approx ${sf(f(t),3)}$.`)

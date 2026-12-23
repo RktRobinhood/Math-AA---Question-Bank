@@ -57,7 +57,7 @@
       return {stem:stem+" In the top view the rails appear to cross.",...draw(pts),params:{pts},parts:[
         P("Find the "+M("x")+"-coordinate of the crossing in the top view.",1,ans.int(x),"The entire dashed rail has this fixed "+M("x")+"-coordinate."),
         P("At the top-view crossing, calculate the height on CD minus the height on AB.",3,ans.int(gap),"The common horizontal point is halfway along each rail. Average the endpoint heights on each rail and subtract in the stated order."),
-        P("Explain how this difference tells you whether the rails meet.",2,ans.self("They meet if and only if their heights at the top-view crossing are equal."),
+        P("How does this difference tell you whether the rails meet?",2,ans.pick({text:"They meet only if the difference is zero.",value:"zero"},[{text:"They meet whenever the top view shows a crossing.",value:"top-view",why:"The top view does not show heights."},{text:"They meet only if the difference is positive.",value:"positive",why:"A nonzero difference means that one rail passes above the other."},{text:"They meet if the rails are not parallel.",value:"not-parallel",why:"In three dimensions, lines that are not parallel can be skew."}]),
           gap===0?"Both rails reach the same height at the same horizontal point. They meet.":"Their heights differ at the only candidate crossing, so the rails do not meet.")
       ]};}});
   register({...core,niceOk:true,unknown:"classify-two-extended-rails",title:"Rail junction: classify the extended supporting lines",levels:[4],calculator:true,

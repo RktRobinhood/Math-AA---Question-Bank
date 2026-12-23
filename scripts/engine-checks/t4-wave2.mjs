@@ -58,7 +58,7 @@ const h={
   const {observed,pa,pb,r1,r2}=q.params;
   const loss=col=>col.map((x,i)=>Math.abs(x-observed[i])).map(x=>x*x).reduce((a,b)=>a+b,0);
   const a=loss(pa),b=loss(pb);
-  T.require(r1<r2&&a<b,"the training and held-out metrics do not rank the models alike");
+  T.require((r1<r2)===(a<b),"the training and held-out metrics do not rank the models alike");
   return {a,b,c:T.option(a<b?"A":a>b?"B":"tie")};
  },
  "paired-independent-contrasts":(q,T)=>{

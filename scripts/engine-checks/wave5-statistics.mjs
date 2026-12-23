@@ -13,8 +13,9 @@ const forms={
  },
  "coefficient-target-selection":(q,T)=>{
   const {caseId}=q.params;
-  T.require(Number.isInteger(caseId)&&caseId>=0&&caseId<=8,"valid qualitative evidence case");
-  const k=[{spearman:true},{pearson:true},{neither:true},{spearman:true},{pearson:true},{neither:true},{spearman:true},{pearson:true},{neither:true}];
+  T.require(Number.isInteger(caseId)&&caseId>=0&&caseId<=17,"valid qualitative evidence case");
+  const k=[{spearman:true},{pearson:true},{neither:true},{spearman:true},{pearson:true},{neither:true},{spearman:true},{pearson:true},{neither:true},
+   {spearman:true},{pearson:true},{neither:true},{spearman:true},{pearson:true},{neither:true},{spearman:true},{pearson:true},{neither:true}];
   return {a:T.option(Object.keys(k[caseId])[0])};
  },
  "rank-update-new-pair":(q,T)=>{

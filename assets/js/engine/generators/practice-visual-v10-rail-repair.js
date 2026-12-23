@@ -36,8 +36,9 @@
     return {costs,e,v,allowance,repair2,repair3,value,all,stem,rule,table,params:{costs,e,v,allowance}};
   }
   register({...core,unknown:"count-the-existing-links-at-a-junction",title:"Rail repair: find a junction degree",levels:[1],calculator:false,
-    build({rng}){const s=setup(rng),n=roads2.filter(ed=>ed.includes(s.v)).length;
-      return {graph:figure(2),params:s.params,stem:s.stem,parts:[
+    build({rng}){const s=setup(rng),rows=rng.int(2,3);if(rows===3)s.v=rng.int(0,8);
+      const n=roads3.filter(ed=>ed.includes(s.v)).length;
+      return {graph:figure(rows),params:{...s.params,v:s.v,rows},stem:s.stem,parts:[
         P("Find the degree of junction "+letters[s.v]+".",2,ans.int(n),"Count the existing links that touch this junction.")
       ]};}});
   const joinByEnds=[

@@ -23,9 +23,9 @@ export default {
     return {a:1,b:b-n};},
   [key+"prove-the-unequal-board-impossible/graph"]:(q,T)=>{base(q,T,3);const [a,b]=totals(q.params.cells,q.params.flip);
     T.require(a!==b&&count(q.params.cells)===0,"unequal dots and no perfect cover");return {a:Math.min(a,b)};},
-  [key+"compare-the-corner-decisions/graph"]:(q,T)=>{base(q,T,4);const {cells}=q.params,corner=[0,1];
+  [key+"compare-the-corner-decisions/graph"]:(q,T)=>{base(q,T,4);const {cells,at:corner}=q.params,[x,y]=corner,n=cells.length/2;T.require((x===0||x===n-1)&&y<2&&q.stem.includes(" in the "+(y?"top":"bottom")+"-"+(x?"right":"left")+" corner"),"A is in the stated corner");
     const after=(p)=>count(cells.filter(x=>!eq(x,corner)&&!eq(x,p)));
-    return {a:after([0,0]),b:after([1,1]),c:count(cells)};},
+    return {a:after([x,1-y]),b:after([x?x-1:1,y]),c:count(cells)};},
   [key+"refute-balance-then-repair/graph"]:(q,T)=>{base(q,T,5);const {cells,candidates,flip,active}=q.params,[a,b]=totals(cells,flip);
     const named=label=>cells.find(x=>active[x.join()]===label), p=named("A"), c=named("C");
     const neigh=(x,board=cells)=>board.filter(y=>adj(x,y));

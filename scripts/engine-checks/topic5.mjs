@@ -75,7 +75,7 @@ export default {
     return { a: T.approx(T.deriv(v, t), 1e-6), b: T.approx(s0 + T.integrate(v, 0, t), 1e-7) };
   },
   "t5-definite-integral-area/area-below-axis/equation": (q, T) => {
-    const { p } = q.params, f = (x) => x * (x - p);
+    const { p, c } = q.params, f = (x) => c * x * (x - p);
     const z = T.roots(f, 0.5, 20, 3900);
     T.require(z.length === 1, "one crossing besides the origin");
     return { a: z[0], b: T.integrate((x) => Math.abs(f(x)), 0, p) };
@@ -85,7 +85,7 @@ export default {
     return { a: T.integrate((x) => a * x ** n, 0, b) };
   },
   "t5-definite-integral-area/unknown-stretch/equation": (q, T) => {
-    const { target } = q.params, I = (k, hi) => T.integrate((x) => k * x * x + k, 0, hi);
+    const { target, n } = q.params, I = (k, hi) => T.integrate((x) => k * (x * x + n), 0, hi);
     const k = T.bisect((x) => I(x, 1) - target, 0, 50);
     return { a: k, b: I(Math.round(k), 2) };
   },
@@ -95,7 +95,7 @@ export default {
     return { a: T.integrate(f, 0, u) };
   },
   "t5-area-between-curves/area-line-curve/equation": (q, T) => {
-    const { mm } = q.params, d = (x) => mm * x - x * x;
+    const { mm, c } = q.params, d = (x) => mm * x - c * x * x;
     const z = T.roots(d, 0.5, 20, 3900);
     T.require(z.length === 1, "one meeting point besides the origin");
     return { a: z[0], b: T.integrate((x) => Math.abs(d(x)), 0, z[0]) };
@@ -379,7 +379,7 @@ export default {
     return { b: T.approx(best.x, 1e-5), c: ap(T, best.value) };
   },
   "t5-optimisation-modelling/optimum-value/words": (q, T) => {
-    const { open, V } = q.params, S = (x) => (open ? 1 : 2) * x * x + (4 * V) / x, best = T.extremum(S, 0.3, 40, "min", 8000);
+    const { open, V, n } = q.params, S = (x) => { const long = n * x, h = V / (x * long); return (open ? 1 : 2) * x * long + 2 * h * (x + long); }, best = T.extremum(S, 0.3, 40, "min", 8000);
     return { b: T.approx(best.x, 1e-4), c: T.approx(best.value, 1e-6) };
   },
   "t5-ext-closed-interval-extremes/greatest-least/equation": (q, T) => {
@@ -470,7 +470,7 @@ export default {
     return { a: T.approx(Math.exp(T.integrate((x) => a / x, 1, k)), 1e-6), b: T.approx(Math.exp(T.integrate((x) => c / (c * x + 1), 0, p)), 1e-6) };
   },
   "t5-definite-integral-area/area-across-root/graph": (q, T) => {
-    const { k, mU } = q.params, f = (x) => x * x - k * k, z = T.roots(f, 0.001, mU - 0.0013, 4000);
+    const { k, mU, c } = q.params, f = (x) => c * (x - k) * (x + k), z = T.roots(f, 0.001, mU - 0.0013, 4000);
     T.require(z.length === 1, "the curve crosses the axis once inside the region");
     T.require(Math.abs(T.evalGraph(q.graph.functions[0].fn, 0.7) - f(0.7)) < 1e-9, "the graph drawn is the curve");
     return { a: T.approx(T.integrate(f, 0, mU), 1e-8), b: T.approx(z[0], 1e-6), c: T.approx(pieces(T, f, [0, z[0], mU]), 1e-7) };

@@ -22,7 +22,7 @@ const visible = text => Array.from(text.matchAll(/([A-F]) to ([A-F])/g), m => [m
 const same = ([a,b],[x,y]) => a===x && b===y || a===y && b===x;
 
 export default {
-  [key+"count-the-existing-links-at-a-junction/graph"]:(q,T)=>{base(q,T,1);return {a:graph(2).degree[q.params.v]};},
+  [key+"count-the-existing-links-at-a-junction/graph"]:(q,T)=>{base(q,T,1);return {a:graph(q.params.rows).degree[q.params.v]};},
   [key+"join-two-rows-with-one-link/graph"]:(q,T)=>{
     base(q,T,2);
     const links=visible(q.stem);

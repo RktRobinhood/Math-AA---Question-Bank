@@ -155,23 +155,27 @@
     const W = opts.width || 320, H = opts.height || 240, pad = 14;
     const [x0, x1] = graph.x, [y0, y1] = graph.y;
     if (!(x1 > x0) || !(y1 > y0)) throw new Error("graph window is empty");
-    const sx = (x) => pad + ((x - x0) / (x1 - x0)) * (W - 2 * pad);
-    const sy = (y) => H - pad - ((y - y0) / (y1 - y0)) * (H - 2 * pad);
-    const r2 = (v) => Math.round(v * 100) / 100;
     const xs = graph.xStep || niceStep(x1 - x0), ys = graph.yStep || niceStep(y1 - y0);
     const ax = Math.min(Math.max(0, x0), x1), ay = Math.min(Math.max(0, y0), y1);
+    // The numbers of the y-axis stand to its left: near the left edge, the graph makes room for them.
+    let wide = 0;
+    for (let k = Math.ceil(y0 / ys); k * ys <= y1; k++) if (k) wide = Math.max(wide, tick(k * ys).length * 5.8 + 5);
+    const left = Math.max(pad, wide - ((ax - x0) / (x1 - x0)) * (W - 2 * pad));
+    const sx = (x) => left + ((x - x0) / (x1 - x0)) * (W - pad - left);
+    const sy = (y) => H - pad - ((y - y0) / (y1 - y0)) * (H - 2 * pad);
+    const r2 = (v) => Math.round(v * 100) / 100;
     const out = [];
     out.push(`<svg xmlns="http://www.w3.org/2000/svg" class="qb-graph" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(graph.alt || "Graph")}" font-family="inherit" font-size="10">`);
     const grid = [], labels = [];
     // Every grid line is drawn, but a number is printed only as often as there is room for it,
     // so small graphs (pick-the-graph options) do not get overlapping labels.
     const widest = Math.max(String(tick(x0)).length, String(tick(x1)).length, String(tick(x1 - xs)).length);
-    const everyX = Math.max(1, Math.ceil((widest * 6 + 8) / ((xs / (x1 - x0)) * (W - 2 * pad))));
+    const everyX = Math.max(1, Math.ceil((widest * 6 + 8) / ((xs / (x1 - x0)) * (W - pad - left))));
     const everyY = Math.max(1, Math.ceil(13 / ((ys / (y1 - y0)) * (H - 2 * pad))));
     for (let k = Math.ceil(x0 / xs - 1e-9); k * xs <= x1 + 1e-9; k++) {
       const x = k * xs;
       grid.push(`M${r2(sx(x))} ${r2(sy(y0))}V${r2(sy(y1))}`);
-      if (k % everyX === 0 && Math.abs(x) > 1e-9 && sx(x) > pad + 4 && sx(x) < W - pad - 4) labels.push(`<text x="${r2(sx(x))}" y="${r2(Math.min(sy(ay) + 11, H - 2))}" text-anchor="middle">${tick(x)}</text>`);
+      if (k % everyX === 0 && Math.abs(x) > 1e-9 && sx(x) > left + 4 && sx(x) < W - pad - 4) labels.push(`<text x="${r2(sx(x))}" y="${r2(Math.min(sy(ay) + 11, H - 2))}" text-anchor="middle">${tick(x)}</text>`);
     }
     for (let k = Math.ceil(y0 / ys - 1e-9); k * ys <= y1 + 1e-9; k++) {
       const y = k * ys;
@@ -190,20 +194,45 @@
     for (const pts of G.regionOutlines(graph)) {
       if (pts.length > 2) out.push(`<path class="qb-graph-shade" d="${pts.map((p, j) => `${j ? "L" : "M"}${r2(sx(p.x))} ${r2(sy(p.y))}`).join("")}Z" fill="currentColor" fill-opacity="0.16" stroke="none"/>`);
     }
-    G.pieces(graph).forEach((pieces, i) => {
+    const names = []; // drawn last, over every curve
+    const all = G.pieces(graph), busy = []; // everything a name has to keep clear of, in pixels
+    all.forEach((pieces) => pieces.forEach((piece) => piece.forEach((p, j) => {
+      const q = piece[j + 1] || p, n = Math.min(40, Math.ceil(Math.hypot(sx(q.x) - sx(p.x), sy(q.y) - sy(p.y)) / 4)) || 1;
+      for (let k = 0; k < n; k++) busy.push([sx(p.x + ((q.x - p.x) * k) / n), sy(p.y + ((q.y - p.y) * k) / n)]);
+    })));
+    for (const p of graph.points || []) { busy.push([sx(p.x), sy(p.y)]); if (p.label) busy.push([sx(p.x) + 9, sy(p.y) - 9]); }
+    for (let x = pad; x <= W - pad; x += 6) busy.push([x, sy(ay)], [x, sy(ay) + 8]); // the axes and their numbers
+    for (let y = pad; y <= H - pad; y += 6) busy.push([sx(ax), y], [sx(ax) - 9, y]);
+    // The first place beside the curve that is clear; failing that, the clearest.
+    const placeName = (piece) => {
+      let best = null;
+      for (const at of [0.85, 0.75, 0.93, 0.6, 0.15, 0.25, 0.4]) for (const [dx, dy] of [[8, -8], [-8, -8], [9, 5], [-9, 5], [0, -11], [0, 11]]) {
+        const p = piece[Math.floor((piece.length - 1) * at)], x = sx(p.x) + dx, y = sy(p.y) + dy;
+        if (x < 8 || x > W - 12 || y < 10 || y > H - 8) continue;
+        const room = Math.min(...busy.map(([u, v]) => Math.hypot(u - x, v - y)));
+        if (!best || room > best.room + 0.5) best = { x, y, room };
+        if (room >= 8) return best;
+      }
+      return best;
+    };
+    all.forEach((pieces, i) => {
       const f = graph.functions[i];
       const path = pieces.map((piece) => piece.map((p, j) => `${j ? "L" : "M"}${r2(sx(p.x))} ${r2(sy(p.y))}`).join("")).join("");
       if (path) out.push(`<path class="qb-graph-curve qb-graph-curve-${i}" d="${path}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"${f.dashed ? ' stroke-dasharray="6 4"' : ""}/>`);
       if (f.label && pieces.length) {
-        const last = pieces[pieces.length - 1], p = last[Math.floor(last.length * 0.85)];
-        out.push(`<text class="qb-graph-label" x="${r2(Math.min(sx(p.x) + 5, W - 12))}" y="${r2(Math.max(sy(p.y) - 5, 10))}" fill="currentColor" font-style="italic">${esc(f.label)}</text>`);
+        const long = pieces.reduce((u, v) => (v.length > u.length ? v : u)), at = placeName(long);
+        if (at) {
+          busy.push([at.x, at.y]);
+          names.push(`<text class="qb-graph-label" x="${r2(at.x)}" y="${r2(at.y + 3.5)}" text-anchor="middle" fill="currentColor" font-style="italic">${esc(f.label)}</text>`);
+        }
       }
     });
     for (const p of graph.points || []) {
       if (p.x < x0 || p.x > x1 || p.y < y0 || p.y > y1) continue;
       out.push(`<circle class="qb-graph-point" cx="${r2(sx(p.x))}" cy="${r2(sy(p.y))}" r="3.2" fill="${p.open ? "none" : "currentColor"}" stroke="currentColor" stroke-width="1.4"/>`);
-      if (p.label) out.push(`<text class="qb-graph-label" x="${r2(Math.min(sx(p.x) + 6, W - 14))}" y="${r2(Math.max(sy(p.y) - 6, 10))}" fill="currentColor">${esc(p.label)}</text>`);
+      if (p.label) names.push(`<text class="qb-graph-label" x="${r2(Math.min(sx(p.x) + 6, W - 14))}" y="${r2(Math.max(sy(p.y) - 6, 10))}" fill="currentColor">${esc(p.label)}</text>`);
     }
+    out.push(...names);
     if (opts.label) out.push(`<text class="qb-graph-option" x="${W - 6}" y="${H - 6}" text-anchor="end" font-size="13" font-weight="bold" fill="currentColor">${esc(opts.label)}</text>`);
     out.push("</svg>");
     return out.join("");

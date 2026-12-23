@@ -12,7 +12,7 @@
     representation:"equation",format:"value",levels:[3],syllabus:["1.7"],
     skills:["SL1.7.log-laws"],title:"Reject an invalid unknown logarithm base",
     build({rng}){
-      const [u,v]=rng.pick([[-4,1],[-3,1],[-2,1],[-1,2],[0,1],[1,1],[1,2],[1,3],[2,3],[3,2],[2,1],[3,1],[4,1],[5,1]]);
+      const [u,v]=rng.pick([[-4,1],[-3,1],[-2,1],[-1,2],[0,1],[1,1],[1,2],[1,3],[2,3],[3,2],[2,1],[3,1],[4,1],[5,1],[-5,1],[-1,3],[-3,2],[1,4],[3,4],[2,5],[4,3],[5,2],[6,1],[-2,3]]);
       const c=u+v;
       const lead=c===0?"":c===v?"b":c===-v?"-b":fr(c,v)+"b";
       const arg=lead+(u===0?"":u<0?(lead?"+":"")+fr(-u,v):"-"+fr(u,v));

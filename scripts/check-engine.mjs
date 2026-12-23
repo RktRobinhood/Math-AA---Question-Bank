@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 // Automated checks for the practice engine. Exits non-zero on any failure.
 //
-//   node scripts/check-engine.mjs [--seeds 300] [--only <text in generator id>] [--verbose]
+//   node scripts/check-engine.mjs [--seeds 300] [--only <text in generator id>] [--jobs <n>] [--verbose]
+//
+// The full run is shared between processes, one per processor up to four (--jobs changes that):
+// each checks its part of the generators (--part 0/4, 1/4, ...) and one more runs the tests
+// (--part tests). Nothing is left out, and the run fails if any process does.
 //
 // For every generator, every level it offers, and --seeds seeds (300 unless told otherwise):
 //   1 deterministic      the same request and seed give an identical question
@@ -17,6 +21,7 @@
 //                        figures are sound, with every label drawn clear of the lines; shaded regions show;
 //                        wrong graph options differ visibly from the correct one
 // Then: selection rules (scripted students), storage and migration, variants and worksheets.
+import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -31,6 +36,23 @@ const argOf = (flag, def) => (args.includes(flag) ? args[args.indexOf(flag) + 1]
 const SEEDS = Number(argOf("--seeds", 300));
 const ONLY = argOf("--only", null);
 const VERBOSE = args.includes("--verbose");
+const PART = argOf("--part", null), JOBS = Number(argOf("--jobs", Math.min(4, os.availableParallelism())));
+if (!ONLY && !PART && JOBS > 1) {
+  const run = (part) => new Promise((done) => {
+    const child = spawn(process.execPath, [new URL(import.meta.url).pathname, ...args, "--part", part], { stdio: ["ignore", "pipe", "pipe"] });
+    let text = "";
+    child.stdout.on("data", (d) => (text += d));
+    child.stderr.on("data", (d) => (text += d));
+    child.on("error", (e) => { console.log(`---- part ${part} ----\n${e}`); done(false); });
+    child.on("close", (code) => { console.log(`---- part ${part} ----\n${text.trimEnd()}`); done(code === 0); });
+  });
+  const results = await Promise.all(["tests", ...Array.from({ length: JOBS }, (_, i) => `${i}/${JOBS}`)].map(run));
+  if (!results.every(Boolean)) { console.error("check-engine: FAILED (see the part above)"); process.exit(1); }
+  console.log("check-engine: every part passed");
+  process.exit(0);
+}
+const [PART_AT, PARTS] = PART && PART !== "tests" ? PART.split("/").map(Number) : [0, 1];
+if (!(PARTS >= 1 && PART_AT >= 0 && PART_AT < PARTS)) throw new Error(`bad --part ${PART}`);
 
 const E = loadEngine();
 const T = makeTools(E);
@@ -59,7 +81,7 @@ function texError(src) {
 }
 
 // ---- verifiers ---------------------------------------------------------------------
-const verifiers = {};
+const verifiers = {}, morePartVerifiers = {};
 const checkDir = path.join(ROOT, "scripts", "engine-checks");
 // every .mjs file of the folder except the shared tools: topicN.mjs and any file added beside them
 for (const f of fs.readdirSync(checkDir).filter((x) => x.endsWith(".mjs") && x !== "tools.mjs").sort()) {
@@ -67,6 +89,11 @@ for (const f of fs.readdirSync(checkDir).filter((x) => x.endsWith(".mjs") && x !
   for (const [id, fn] of Object.entries(mod.default || {})) {
     if (verifiers[id]) throw new Error(`verifier for ${id} defined twice (${f})`);
     verifiers[id] = fn;
+  }
+  // "more" verifies single parts beside the main verifier of the same generator
+  for (const [id, fn] of Object.entries(mod.more || {})) {
+    if (morePartVerifiers[id]) throw new Error(`extra verifier for ${id} defined twice (${f})`);
+    morePartVerifiers[id] = fn;
   }
 }
 
@@ -162,7 +189,7 @@ function checkQuestion(g, level, seed, stats) {
     if (!p.prompt) fail(3, `(${p.label}) has no prompt`);
     if (!p.working.length) fail(3, `(${p.label}) has no worked solution`);
     const a = p.answer;
-    if (!a || !["number", "choice", "graph", "self"].includes(a.kind)) { fail(6, `(${p.label}) has no valid answer`); continue; }
+    if (!a || !["number", "choice", "graph", "expression", "self"].includes(a.kind)) { fail(6, `(${p.label}) has no valid answer`); continue; }
     if (a.kind === "number") {
       if (!isFinite(a.value) || Object.is(a.value, -0)) fail(3, `(${p.label}) value is ${Object.is(a.value, -0) ? "-0" : a.value}`);
       const exact = a.tolerance === 0 || a.exact === true;
@@ -195,6 +222,14 @@ function checkQuestion(g, level, seed, stats) {
       for (let i = 0; i < n; i++) if (mk(i).correct !== (i === a.correct)) fail(6, `(${p.label}) option ${i} is marked wrongly`);
       if (a.kind === "choice" && !mk(a.options[a.correct]).correct) fail(6, `(${p.label}) the correct option text is not accepted`);
       if (mk(n).correct || mk(-1).correct) fail(6, `(${p.label}) an option that does not exist is accepted`);
+    } else if (a.kind === "expression") {
+      if (!mk(a.source).correct) fail(6, `(${p.label}) the model expression is not accepted: ${a.source}`);
+      const [l, r] = a.equation ? a.source.split("=") : [null, a.source.replace(/^[^=]*=/, "")];
+      if (a.equation ? !mk(`3(${r}) = 3(${l})`).correct : !mk(`(2(${a.constant ? r.replace(/\+\s*C\s*$/, "") : r}))/2${a.constant ? " + C" : ""}`).correct) fail(6, `(${p.label}) an equivalent form is rejected`);
+      if (mk(a.equation ? `${l} = ${r} + 1` : `(${r})*${1 + Math.max(0.001, 5 * (a.rel || 0))}${a.constant ? " + " + a.vars[0] : ""}`).correct || mk(a.equation ? `${l} = ${r} + ${a.vars[0]}` : `-(${r})`).correct) fail(6, `(${p.label}) a wrong expression is accepted`);
+      if (!mk("abc?").invalid || !mk("").invalid) fail(6, `(${p.label}) nonsense is accepted`);
+      if (E.algebra.preview(a.source, a).why) fail(6, `(${p.label}) the model expression has no preview`);
+      else { const e = texError(E.algebra.preview(a.source, a).tex); if (e) fail(5, `(${p.label}) preview: KaTeX: ${e}`); }
     } else {
       if (!a.display) fail(6, `(${p.label}) a self-marked part needs a model answer`);
       if (!mk(true).correct || mk(false).correct) fail(6, `(${p.label}) self-marking does not follow the student's verdict`);
@@ -219,7 +254,7 @@ function checkQuestion(g, level, seed, stats) {
   const v = verifiers[g.id];
   if (v) {
     let expected = null;
-    try { expected = v(q, T); } catch (e) { fail(e instanceof VerifyError ? 4 : 2, `verifier: ${e.message}`); }
+    try { expected = v(q, T); if (morePartVerifiers[g.id]) expected = { ...expected, ...morePartVerifiers[g.id](q, T) }; } catch (e) { fail(e instanceof VerifyError ? 4 : 2, `verifier: ${e.message}`); }
     if (expected) {
       for (const p of q.parts) {
         const a = p.answer, x = expected[p.label];
@@ -228,6 +263,12 @@ function checkQuestion(g, level, seed, stats) {
         if (a.kind === "number") {
           const val = typeof x === "number" ? x : x.value, tol = typeof x === "number" ? 1e-6 * Math.max(1, Math.abs(val)) : x.tol;
           if (!(Math.abs(val - a.value) <= tol)) fail(2, `(${p.label}) answer ${a.value}, verifier ${val}`);
+        } else if (a.kind === "expression") {
+          // the verifier gives a function of the letters; for an equation, one that is zero on its solutions
+          const f = E.algebra.model(a).f, at = E.algebra.points(a, 9).map((pt) => [f({ C: 0, ...pt }), x(pt), pt]).filter(([u, w]) => Number.isFinite(u) && Number.isFinite(w));
+          const top = at.reduce((b, r) => (Math.abs(r[0]) > Math.abs(b[0]) ? r : b), [0, 1]), k = a.equation ? top[1] / top[0] : 1, d = a.constant ? at[0][1] - at[0][0] : 0;
+          const tol = (w) => Math.max(1e-5, a.rel || 0) * Math.max(1e-3, Math.abs(w), Math.abs(d));
+          if (at.length < 5 || !at.every(([u, w]) => Math.abs(w - k * u - d) <= tol(w))) fail(2, `(${p.label}) expression ${a.source} disagrees with the verifier`);
         } else {
           let idx = x.index;
           if (x.optionValue !== undefined) {
@@ -245,7 +286,7 @@ function checkQuestion(g, level, seed, stats) {
 }
 
 // ---- run the generators ---------------------------------------------------------------------
-const gens = E.registry.filter((g) => !ONLY || g.id.includes(ONLY));
+const gens = PART === "tests" ? [] : E.registry.filter((g) => !ONLY || g.id.includes(ONLY)).filter((g, i) => i % PARTS === PART_AT);
 let failedGens = 0, questions = 0;
 const totals = { verified: 0, graphs: 0, p2: 0, p2nice: 0 };
 const started = Date.now();
@@ -279,7 +320,7 @@ const tests = [];
 const test = (name, fn) => { try { fn(); tests.push([name, null]); } catch (e) { if (process.env.QB_TRACE) console.error(e); tests.push([name, e.message || String(e)]); } };
 const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
 
-if (!ONLY) {
+if (!ONLY && (!PART || PART === "tests")) {
   const ctx = standaloneContext();
   const errors = [];
   const quiet = console.log; console.log = () => {};
@@ -303,7 +344,7 @@ if (!ONLY) {
     if (it.kind === "generated") {
       for (const p of it.question.parts) {
         const a = p.answer;
-        const r = a.kind === "number" ? (correct ? a.value : a.value + 10 * E.toleranceOf(a) + 1) : a.kind === "self" ? correct : correct ? a.correct : (a.correct + 1) % a.options.length;
+        const r = a.kind === "expression" ? (correct ? a.source : "0") : a.kind === "number" ? (correct ? a.value : a.value + 10 * E.toleranceOf(a) + 1) : a.kind === "self" ? correct : correct ? a.correct : (a.correct + 1) % a.options.length;
         assert(E.mark(it.question, p.label, r).correct === correct, `mark() disagreed with the scripted answer on ${it.question.id}`);
       }
     }
@@ -508,7 +549,7 @@ if (!ONLY) {
       codeKeys.add(JSON.stringify(code.parts.slice(0, 2).map(p => p.answer.value)));
       diagnostics.add(code.params.diagnostic.length);
       const route = E.make({ course: "ai-hl", generator: "w3-graph-cycle-chord-route/reasoning/words", level: 3, seed });
-      routeKeys.add(JSON.stringify([route.parts[0].answer.value, route.parts[3].answer.display]));
+      routeKeys.add(JSON.stringify([route.parts[0].answer.value, route.parts[3].answer.values[route.parts[3].answer.correct]]));
     }
     assert(codeKeys.size >= 12 && diagnostics.size === 3, "the code boards lost diagnostic variation");
     assert(routeKeys.size === 3, "the network routes lost an odd-degree or circuit outcome");
@@ -674,13 +715,52 @@ if (!ONLY) {
       const decisions = new Set(), combinations = new Set();
       for(let seed=1;seed<=384;seed++){
         const q=E.make({course,generator,level:4,seed}), p=q.params.p;
-        const key=q.parts[2].answer.display;
+        const key=q.parts[2].answer.options[q.parts[2].answer.correct];
         decisions.add(key);
         combinations.add(q.parts[1].answer.value+"/"+key);
         assert(key.includes(p<.01?"at both":p<.05?"at the lower level; reject":"at either"),"wrong follow-up conclusion");
       }
       assert(decisions.size===3 && combinations.size===9,course+" lost decision variety");
     }
+  });
+
+  test("typed algebra: equivalent forms are right, near misses are wrong, unreadable input is not marked", () => {
+    const cases = [
+      [["\\dfrac{2x}{5} - 12x^{-4}", ["x"]], ["2x/5-12x^-4", "f'(x) = 0.4x - 12/x^4", "(2x^5-60)/(5x^4)"], ["2x/5-12x^4", "2x/5"], ["2y/5", "2x/5-", "(2x/5"]],
+      [["-\\dfrac{x\\cos(kx)}{k}+\\dfrac{\\sin(kx)}{k^{2}}+C", ["x", "k"], { constant: true }], ["sin(kx)/k^2 - x cos(kx)/k + c"], ["sin(kx)/k^2 - x cos(kx)/k", "sin(kx)/k^2 + x cos(kx)/k + C"], []],
+      [["7x+6y=85", ["x", "y"], { equation: true }], ["y=(85-7x)/6", "14x+12y=170"], ["7x+6y=84", "0=0"], ["7x+6y"]],
+      [["-\\dfrac{k}{h-8}", ["h", "k"], { ranges: { h: [9, 17] } }], ["k/(8-h)", "dh/dt = -k/(h-8)"], ["-k/h-8"], []],
+    ];
+    for (const [args, right, wrong, unreadable] of cases) {
+      const question = { id: "typed-algebra", parts: [{ label: "a", answer: E.ans.expr(...args) }] };
+      for (const x of right) assert(E.mark(question, "a", x).correct, "equivalent form refused: " + x);
+      for (const x of wrong) { const m = E.mark(question, "a", x); assert(!m.correct && !m.invalid, "a wrong form was not marked wrong: " + x); }
+      for (const x of unreadable) { const m = E.mark(question, "a", x); assert(m.invalid && m.why, "unreadable input was marked: " + x); }
+    }
+    const missing = E.mark({ id: "c", parts: [{ label: "a", answer: E.ans.expr("x^2+C", ["x"], { constant: true }) }] }, "a", "x^2");
+    assert(!missing.correct && /constant/.test(missing.misconception), "a missing constant of integration is not explained");
+    assert(E.algebra.preview("e^(-t/5)", E.ans.expr("t", ["t"])).tex.includes("\\frac"), "no preview");
+  });
+
+  test("fixed choices: options are shuffled per question, and the same for the same question", () => {
+    const id = "t1-w2-third-report-check/third-report-check/equation", places = new Set();
+    for (let seed = 1; seed <= 40; seed++) {
+      const make = () => E.make({ course: "aa-hl", generator: id, level: E.generator(id).levels[0], seed }).parts.find((p) => p.answer.kind === "choice").answer;
+      assert(JSON.stringify(make()) === JSON.stringify(make()), "the order changed for the same seed");
+      places.add(make().correct);
+    }
+    assert(places.size === 3, "the right answer is not spread over the options");
+  });
+
+  test("signature: new options, a new table or a new graph make a new question; a new option order does not", () => {
+    const q = E.make({ course: "aa-sl", generator: "t5-vary-signs-at-a-point/signs-of-both-derivatives/graph", level: 1, seed: 3 }), copy = () => JSON.parse(JSON.stringify(q));
+    const base = E.signature(q), moved = copy(), other = copy(), graph = copy();
+    const a = moved.parts.find((p) => p.answer.kind === "choice").answer;
+    a.options.reverse(); a.correct = a.options.length - 1 - a.correct;
+    other.parts.find((p) => p.answer.kind === "choice").answer.options[0] += ".";
+    graph.graph.x = [graph.graph.x[0], graph.graph.x[1] + 1];
+    assert(E.signature(moved) === base, "the order of the options changes the signature");
+    assert(E.signature(other) !== base && E.signature(graph) !== base, "a different question has the same signature");
   });
 
   test("scientific notation: base-ten numbers grade without evaluating expressions", () => {
@@ -719,7 +799,8 @@ if (!ONLY) {
     }
     const sum = lr.summary(scope);
     assert(sum.every((r) => r.status === "exam"), `after ${steps} correct answers not every subtopic is at the exam rung: ${sum.map((r) => r.code + ":" + r.status + ":" + r.level).join(" ")}`);
-    for (const c of scope) assert([...levelsSeen[c]].length === cov[c].levels.filter((l) => l >= 2 && l <= 4).length, `subtopic ${c} skipped a level on the way up`);
+    // Every level from 2 to 4, in turn. A Challenge, offered once a subtopic is Exam Ready, is not a step of the climb.
+    for (const c of scope) assert(cov[c].levels.filter((l) => l >= 2 && l <= 4).every((l) => levelsSeen[c].has(l)) && !levelsSeen[c].has(1), `subtopic ${c} skipped a level on the way up`);
     assert(repeats <= steps / 5, `the same question type came twice in a row ${repeats} times in ${steps}`);
     // At the exam rung: mostly exam-level exercises, with a self-marked past-paper question now and then.
     const served = [];
@@ -884,6 +965,26 @@ if (!ONLY) {
     const backend = extra.backend || L.memoryBackend();
     return { lr: L.createLearner({ course: c, catalogue: QB, now: () => clock.t, ...extra, backend }), clock, backend };
   };
+
+  test("refreshers: every subtopic has one, it is short, and it asks in a different way each time", () => {
+    for (const c of Object.keys(QB.statements)) for (const { code } of QB.statements[c]) {
+      const store = L.createStore({ getItem: () => null, setItem: () => {}, removeItem: () => {} });
+      let t = 1e12, inside = false, asked = [], message = "";
+      const lr = L.createLearner({ course: c, catalogue: QB, store, now: () => (t += 60000) });
+      for (let i = 0; i < 60; i++) {
+        const it = lr.next([code]);
+        if (it.kind !== "generated") break;
+        if (inside) asked.push(it.question.generator);
+        const { change } = lr.record(it, { correct: inside });
+        if (change && change.kind === "refresh-start") { inside = true; message = change.message; }
+        if (change && change.kind === "refresh-done") { inside = false; break; }
+      }
+      assert(asked.length && !inside, `${c} ${code}: no refresher, or one that does not end`);
+      assert(asked.length <= lr.config.refreshRight + 1, `${c} ${code}: ${asked.length} questions in a refresher answered right`);
+      assert(new Set(asked).size === asked.length, `${c} ${code}: a refresher asks the same way twice`);
+      assert(message.length < 200, `${c} ${code}: the refresher message is too long: ${message}`);
+    }
+  });
 
   test("borrowed questions do not mislead: no needless refreshers, steady Exam Ready, reviews at exam level", () => {
     for (const c of COURSES) {
