@@ -65,7 +65,7 @@ export default {
     const { mx, mn, t0, p, u, L } = q.params, a = (mx - mn) / 2, d = mx - a, b = root((b) => b * p - 2 * Math.PI, 0, 10), f = (t) => a * Math.cos(b * (t - t0)) + d, r = T.roots((t) => f(t) - L, 0, p, 4000); T.require(r.length === 2, "two crossings"); T.require(eq(T.extremum(f, 0, p, "min").value, mn, 1e-5), "least value");
     return { a: near(T, a), b: near(T, d), c: near(T, b), d: near(T, f(u)), e: near(T, r[1] - r[0]) };
   },
-  "t3-vary-other-solution/second-solution-from-the-first/equation": (q, T) => { const { f, x1 } = q.params, g = (x) => Math[f]((x * Math.PI) / 180), k = g(x1); return { a: only(T, whole(0, 3600, (i) => eq(g(i / 10), k)).map((i) => i / 10).filter((x) => !eq(x, x1))) }; },
+  "t3-vary-other-solution/second-solution-from-the-first/equation": (q, T) => { const { f, x1 } = q.params, g = (x) => Math[f]((x * Math.PI) / 180), k = g(x1); return { a: only(T, whole(-1800, 1800, (i) => eq(g(i / 10), k)).map((i) => i / 10).filter((x) => !eq(x, x1))) }; },
   "t3-vary-how-many-solutions/number-of-solutions/equation": (q, T) => { const { f, v, k } = q.params; return { a: T.roots((x) => Math[f](x) - v, 1e-6, 2 * k * Math.PI - 1e-6, 3001).length }; },
   "t3-vary-missed-solution/solution-that-is-missing/words": (q, T) => { const { b, t } = q.params, s = whole(0, 180, (x) => (b * x) % 180 !== 90 && Math.abs(Math.sin(((b * x - t) * Math.PI) / 180)) < 1e-9); T.require(s.length === b, "all solutions"); return { a: s[b - 1] }; },
   "t3-vary-isolate-first/acute-solution-after-rearranging/equation": (q, T) => { const { f, a, c, v } = q.params; return { a: only(T, whole(1, 89, (x) => eq(a * Math[f]((x * Math.PI) / 180) + c, v))) }; },

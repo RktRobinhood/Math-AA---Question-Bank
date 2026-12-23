@@ -95,7 +95,7 @@
       P(`Which of these lets you find ${k[2]} in one step?`, 1, ans.choice(rng, o[k[0]], Object.values(o).filter((x) => x.value !== k[0])), k[3], `Use ${o[k[0]].text}.`)] };
   });
   add("t3-vary-area-direct", 1, "3.2", "area-sine", "area-in-one-step", "words", "Area of a triangle from two sides and an angle", ({ rng }) => {
-    const { a, b, t, S } = until(() => { const a = rng.int(5, 40), b = rng.int(5, 40), t = rng.int(25, 150), S = 0.5 * a * b * Math.sin(t * RAD); return a !== b && t !== 90 && !edge(S) && { a, b, t, S }; }), c = rng.pick([["A triangular garden", "m", "metres"], ["A triangular flag", "cm", "centimetres"], ["A triangular tile", "cm", "centimetres"], ["A triangular field", "m", "metres"]]);
+    const { a, b, t, S } = until(() => { const a = rng.int(5, 40), b = rng.int(5, 40), t = rng.int(25, 150), S = 0.5 * a * b * Math.sin(t * RAD); return a !== b && t !== 90 && !edge(S) && { a, b, t, S }; }), c = rng.pick([["A triangular garden", "m", "metres"], ["A triangular flag", "cm", "centimetres"], ["A triangular tile", "cm", "centimetres"], ["A triangular field", "m", "metres"]].filter((k) => !k[0].includes("field") || Math.min(a, b) >= 25));
     return { params: { a, b, t }, stem: `${c[0]} has two sides of lengths $${a}\\text{ ${c[1]}}$ and $${b}\\text{ ${c[1]}}$. The angle between these two sides is $${t}^\\circ$.`, parts: [
       P(`Find the area, in square ${c[2]}.`, 2, ans.sf(S, 3, mis(S, [2 * S, "Do not forget the factor of one half."], [0.5 * a * b * Math.cos(t * RAD), "The area formula uses the sine of the angle."])), `$\\dfrac{1}{2} \\times ${a} \\times ${b} \\times \\sin ${t}^\\circ$`, `$= ${sf(S)}$ ${SF3}`)] };
   }, true);
@@ -164,7 +164,7 @@
   add("t3-vary-compass-to-bearing", 1, "3.3", "bearings", "bearing-from-directions", "words", "Turn a compass direction into a bearing", ({ rng }) => {
     const N = [["north", 0], ["east", 90], ["south", 180], ["west", 270]], turn = rng.int(1, 8) * 10 + rng.int(0, 5), i = rng.pick([1, 2, 3]), cw = rng.bool(), [n1, b1] = N[i], n2 = N[(i + (cw ? 1 : 3)) % 4][0], v = b1 + (cw ? 1 : -1) * turn, D = rng.pick([["north-east", 45], ["south-east", 135], ["south-west", 225], ["north-west", 315]]);
     return { params: { from: n1, to: n2, turn, D: D[0] }, stem: "A bearing is measured clockwise from north and is written with three figures.", parts: [
-      P(`A boat sails ${D[0]}. Write down its bearing, in degrees.`, 1, ans.int(D[1]), `The direction ${D[0]} is halfway between two of the main directions, so the bearing is $${String(D[1]).padStart(3, "0")}^\\circ$.`),
+      P(`A boat sails ${D[0]}. Write down its bearing, in degrees.`, 1, Object.assign(ans.int(D[1]), { display: `$${String(D[1]).padStart(3, "0")}$` }), `The direction ${D[0]} is halfway between two of the main directions, so the bearing is $${String(D[1]).padStart(3, "0")}^\\circ$.`),
       P(`A second boat sails in the direction $${turn}^\\circ$ from ${n1} towards ${n2}. Find its bearing, in degrees.`, 1, ans.int(v, mis(v, [b1 - (cw ? 1 : -1) * turn, `Check which way the turn goes from ${n1}.`], [turn, "Measure the angle clockwise from north."])), `The bearing of ${n1} is $${String(b1).padStart(3, "0")}^\\circ$.`, `Towards ${n2} is ${cw ? "clockwise, so add" : "anticlockwise, so subtract"}: $${b1} ${cw ? "+" : "-"} ${turn} = ${v}$.`)] };
   });
   add("t3-vary-distance-from-depression", 1, "3.3 3.2", "elevation-depression SL3.2.right-side", "horizontal-distance", "words", "A horizontal distance from an angle of depression", ({ rng }) => {
@@ -186,7 +186,7 @@
       P("Find the bearing of $\\mathrm{F}$ from $\\mathrm{S}$, in degrees.", 3, ans.sf(B), `The angle between ${ns} and the line $${seg("SF")}$ has tangent $\\dfrac{${b}}{${a}}$.`, `This angle is $${sf(t, 4)}^\\circ$.`, how, `The bearing is $${sf(B)}^\\circ$ ${SF3}.`)] };
   }, true);
   add("t3-vary-shadow-change", 2, "3.3 3.2", "elevation-depression two-observations SL3.2.right-angle", "angle-after-shadow-grows", "words", "A shadow that becomes longer", ({ rng }) => {
-    const { s, t, h, d, v } = until(() => { const s = rng.int(5, 40), t = rng.int(35, 65), h = s * Math.tan(t * RAD), d = rng.int(3, 30), v = Math.atan(h / (s + d)) / RAD; return t !== 45 && !edge(h) && !edge(v) && v < t - 5 && { s, t, h, d, v }; }), c = rng.pick(["tree", "statue", "lamp post", "tower"]);
+    const { s, t, h, d, v } = until(() => { const s = rng.int(5, 40), t = rng.int(35, 65), h = s * Math.tan(t * RAD), d = rng.int(3, 30), v = Math.atan(h / (s + d)) / RAD; return t !== 45 && !edge(h) && !edge(v) && v < t - 5 && { s, t, h, d, v }; }), c = rng.pick([["tree", 4, 25], ["statue", 3, 12], ["lamp post", 4, 12], ["tower", 15, 999]].filter(([, lo, hi]) => h >= lo && h <= hi))[0];
     return { params: { s, t, d }, stem: `A vertical ${c} stands on horizontal ground. When the angle of elevation of the sun is $${t}^\\circ$, the shadow of the ${c} is $${s}\\text{ m}$ long.`, parts: [
       P(`Find the height of the ${c}, in metres.`, 2, ans.sf(h), `$\\tan ${t}^\\circ = \\dfrac{h}{${s}}$`, `$h = ${s}\\tan ${t}^\\circ = ${sf(h)}$ ${SF3}`),
       P(`Later the shadow is $${d}\\text{ m}$ longer. Find the new angle of elevation of the sun, in degrees.`, 2, ans.sf(v), `The shadow is now $${s} + ${d} = ${s + d}\\text{ m}$, so $\\tan\\theta = \\dfrac{${sf(h, 5)}}{${s + d}}$.`, `$\\theta = ${sf(v)}^\\circ$ ${SF3}`)] };
@@ -223,7 +223,7 @@
       P(`Find the perimeter, in ${c[2]}.`, 2, ans.dec(p, mis(p, [l, "The perimeter also includes the two straight edges."], [tidy(l + r), "There are two straight edges."])), `The arc has length $${r} \\times ${num(th)} = ${num(l)}$.`, `Add the two radii: $${num(l)} + 2 \\times ${r} = ${num(p)}$.`)] };
   });
   add("t3-vary-angle-from-perimeter", 2, "3.4", "arc-length sector-area", "angle-from-perimeter", "words", "From the perimeter to the angle and the area", ({ rng }) => {
-    const r = rng.int(4, 20), th = rng.int(4, 28) / 10, p = tidy(r * th + 2 * r), S = tidy((r * r * th) / 2), c = rng.pick([["A garden", "m", "metres", "fence"], ["A sign", "cm", "centimetres", "metal strip"], ["A stained glass window", "cm", "centimetres", "lead strip"]]);
+    const c = rng.pick([["A garden", "m", "metres", "fence", 4, 20], ["A sign", "cm", "centimetres", "metal strip", 20, 60], ["A stained glass window", "cm", "centimetres", "lead strip", 20, 60]]), r = rng.int(c[4], c[5]), th = rng.int(4, 28) / 10, p = tidy(r * th + 2 * r), S = tidy((r * r * th) / 2);
     return { params: { r, p }, stem: `${c[0]} has the shape of a sector of a circle with radius $${r}\\text{ ${c[1]}}$. A ${c[3]} of length $${num(p)}\\text{ ${c[1]}}$ goes exactly once round its whole edge.`, parts: [
       P("Find the angle of the sector, in radians.", 2, ans.dec(th, mis(th, [tidy(p / r), "Subtract the two straight edges first."])), `$2 \\times ${r} + ${r}\\theta = ${num(p)}$`, `$${r}\\theta = ${num(tidy(p - 2 * r))}$, so $\\theta = ${num(th)}$.`),
       P(`Hence find the area of the ${c[0].split(" ").slice(1).join(" ")}, in square ${c[2]}.`, 2, ans.dec(S), `$\\dfrac{1}{2} \\times ${r}^{2} \\times ${num(th)} = ${num(S)}$`)] };

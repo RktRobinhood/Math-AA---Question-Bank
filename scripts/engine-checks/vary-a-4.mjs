@@ -77,7 +77,7 @@ export default {
     return { a: T.optionWhere(q, "a", ([d, s]) => [0.5, 1.2, 2].every((x) => (d === "v" ? eq(g(x), s * f(x)) : eq(g(s * x), f(x))))) };
   },
   "fn-vary-log-two-ways/same-graph-two-transformations/equation": (q, T) => {
-    const { b, m, n, j } = q.params, l = (x) => Math.log(x) / Math.log(b), x = 3.7; let y = l(b ** j); y *= n; y += m;
-    return { a: near(T, l(b ** m * x) - l(x)), b: near(T, l(x ** n) / l(x)), c: near(T, y), d: near(T, root((k) => l(k * x ** n) - (n * l(x) + m), 1e-3, 1e5)) };
+    const { b, m, n, j, s, w } = q.params, l = (x) => Math.log(x) / Math.log(b), x = 3.7; let y = l(b ** j); y *= s; y += w;
+    return { a: near(T, l(b ** m * x) - l(x)), b: near(T, l(x ** n) / l(x)), c: near(T, y), d: near(T, root((k) => l(k * x ** s) - (s * l(x) + w), 1e-3, 1e5)) };
   },
 };

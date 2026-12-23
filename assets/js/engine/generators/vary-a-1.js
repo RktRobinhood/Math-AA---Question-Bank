@@ -84,7 +84,7 @@
     const { L, d, q } = until(() => { const d = rng.pick([1.5, 2, 2.5, 3, 4]), q = rng.pick([0.4, 0.5, 0.6, 0.8, 1.2, 1.4, 1.6, 2, 2.2, 3, 3.5]), L = tidy(d * q); return L >= 1.2 && L < 10 && { L, d, q }; });
     const up = q < 1, b = up ? tidy(q * 10) : q, n = e - j - (up ? 1 : 0), ask = u === "km" ? "The number of wavelengths that fit along the cable" : j === -10 ? "The number of atoms that fit side by side along the wire" : "The number of bacteria in the line, placed end to end,";
     return { params: { L, d, e, j }, stem: `${thing} $${num(L)}\\text{ ${u}}$ long. ${small} $${S(d, j)}\\text{ m}$.`, parts: [
-      P("The length in metres is written in standard form. Write down the power of ten.", 1, ans.int(e), `$1\\text{ ${u}} = 10^{${e}}\\text{ m}$, so the length is $${S(L, e)}\\text{ m}$.`),
+      P("The length is $a \\times 10^{k}\\text{ m}$, where $1 \\le a < 10$ and $k$ is an integer. Write down the value of $k$.", 1, ans.int(e), `$1\\text{ ${u}} = 10^{${e}}\\text{ m}$, so the length is $${S(L, e)}\\text{ m}$.`),
       P(`${ask} is $b \\times 10^{n}$, where $1 \\le b < 10$ and $n$ is an integer. Find the value of $b$.`, 2, ans.dec(b), `$\\dfrac{${S(L, e)}}{${S(d, j)}} = ${num(q)} \\times 10^{${e - j}}$`, up ? `$${num(q)} = ${num(b)} \\times 10^{-1}$, so $b = ${num(b)}$.` : `$b = ${num(b)}$`),
       P("Find the value of $n$.", 1, ans.int(n), up ? `$${num(b)} \\times 10^{-1} \\times 10^{${e - j}} = ${S(b, n)}$, so $n = ${n}$.` : `$${e} - (${j}) = ${n}$`)] };
   });

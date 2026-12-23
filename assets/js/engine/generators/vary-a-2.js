@@ -129,11 +129,11 @@
       P(`The correct answer is $${l} k$. Find the value of $k$.`, 2, ans.int(k), `$${m}${l} ${a} = ${l} ${a ** m}$`, `$k = \\dfrac{${a ** m} \\times ${d}}{${c}} = ${k}$`)] };
   });
   add("t1-vary-log-sequence", 3, "1.7 1.2", "log-laws SL1.2.sum", "arithmetic-sequence-of-logarithms", "equation", "Logarithms that form an arithmetic sequence", ({ rng }) => {
-    const { a, r, n } = until(() => { const a = rng.int(2, 9), r = rng.int(2, 6), n = rng.pick([5, 6, 7, 8, 9, 10]); return a !== r && { a, r, n }; });
+    const { a, r, n } = until(() => { const a = rng.int(2, 9), r = rng.int(2, 6), n = rng.pick([5, 6, 7, 8, 9, 10]); return a !== r && !["24", "42", "82", "84", "39", "93"].includes(`${a}${r}`) && { a, r, n }; });
     return { params: { a, r, n }, stem: `The first three terms of a sequence are $\\ln ${a}$, $\\ln ${a * r}$ and $\\ln ${a * r * r}$.`, parts: [
       P("The sequence is arithmetic, with common difference $\\ln k$. Find the value of $k$.", 2, ans.int(r, mis(r, [a * r - a, "A difference of logarithms is the logarithm of a quotient."])), `$\\ln ${a * r} - \\ln ${a} = \\ln\\left(\\dfrac{${a * r}}{${a}}\\right)$`, `$= \\ln ${r}$, so $k = ${r}$.`),
-      P(`The sum of the first $${n}$ terms can be written in the form $p\\ln ${a} + q\\ln ${r}$, where $p$ and $q$ are integers. Find the value of $q$.`, 3, ans.int((n * (n - 1)) / 2, mis((n * (n - 1)) / 2, [n - 1, "That is the multiple of the difference in the last term only."])), `$S_{${n}} = \\dfrac{${n}}{2}\\left(2\\ln ${a} + ${n - 1}\\ln ${r}\\right)$`, `$S_{${n}} = ${n}\\ln ${a} + ${(n * (n - 1)) / 2}\\ln ${r}$`, `$q = ${(n * (n - 1)) / 2}$`),
-      P(`Given that $\\mathrm{e}^{u_{${n}}} = ${a} \\times ${r}^{m}$, where $u_{${n}}$ is the term with $n = ${n}$, find the value of $m$.`, 1, ans.int(n - 1), `$u_{${n}} = \\ln ${a} + ${n - 1}\\ln ${r} = \\ln\\left(${a} \\times ${r}^{${n - 1}}\\right)$, so $m = ${n - 1}$.`)] };
+      P(`The sum of the first $${n}$ terms can be written in the form $p\\ln ${a} + q\\ln k$, where $p$ and $q$ are integers. Find the value of $q$.`, 3, ans.int((n * (n - 1)) / 2, mis((n * (n - 1)) / 2, [n - 1, "That is the multiple of the difference in the last term only."])), `$S_{${n}} = \\dfrac{${n}}{2}\\left(2\\ln ${a} + ${n - 1}\\ln ${r}\\right)$`, `$S_{${n}} = ${n}\\ln ${a} + ${(n * (n - 1)) / 2}\\ln ${r}$`, `$q = ${(n * (n - 1)) / 2}$`),
+      P(`Given that $\\mathrm{e}^{u_{${n}}} = ${a} \\times k^{m}$, where $u_{${n}}$ is the term with $n = ${n}$, find the value of $m$.`, 1, ans.int(n - 1), `$u_{${n}} = \\ln ${a} + ${n - 1}\\ln ${r} = \\ln\\left(${a} \\times ${r}^{${n - 1}}\\right)$, so $m = ${n - 1}$.`)] };
   });
 
   // ======== 1.8 Infinite geometric series ========
