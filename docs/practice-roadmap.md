@@ -42,4 +42,6 @@ Some skills have exercises at levels 1 and 2 only. Most are single steps (read a
 
 ## How to add content
 
+Ideas for new question types are in the [practice source library](research/practice-sources/README.md).
+
 The recipe (generator, independent verifier, catalogue fragment, checks) is in [practice-engine.md](practice-engine.md), sections "Adding a generator and its verifier" and "Writing generators for AA HL, AI SL and AI HL content". Each batch is three new files and touches nothing else.
