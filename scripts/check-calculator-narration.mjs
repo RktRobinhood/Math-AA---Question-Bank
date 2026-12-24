@@ -6,9 +6,9 @@ import {createRequire} from "node:module";
 import {fileURLToPath} from "node:url";
 import {execFileSync} from "node:child_process";
 import vm from "node:vm";
+import {decode,requiredPoints} from "./lib/recorded-narration.mjs";
 const root=new URL("../calculator-skills/",import.meta.url), handoff=new URL("paperclip-audio/",root);
 const require=createRequire(import.meta.url);
-const {decode,requiredPoints}=require("../calculator-skills/paperclip-audio/recorded-watch.js");
 const load=url=>JSON.parse(fs.readFileSync(url,"utf8"));
 const at=(base,file)=>new URL(file,base);
 const hash=b=>createHash("sha256").update(b).digest("hex");
@@ -172,8 +172,7 @@ for(const x of lessons){
   const loader=fs.readFileSync(at(route,"watch-media.js"),"utf8");
   for(const k of ["pack.audioSha256","cfg.transcriptSha","cfg.cueSha","pack.captions","pack.anchors"])assert(loader.includes(k),x.id+" signed media fields");
  }else{
-  assert(html.indexOf("recorded-watch.js")<html.indexOf('src="lesson.js'),x.id+" script order");
-  assert(fs.readFileSync(at(route,"lesson.js"),"utf8").includes("QBRecordedWatch?.bind("),x.id+" pause binding");
+  assert.fail(x.id+" must play through the shared Watch player");
  }
  assert.equal(at(root,x.nativeMediaAdapter.syncDestination).href,at(route,"narration.sync.json").href,x.id);
  assert.equal(at(root,x.nativeMediaAdapter.audioDestination).href,at(route,"narration.mp3").href,x.id);
@@ -224,6 +223,12 @@ for(const item of fresh.lessons){
   if(decodeAudio)assert(Math.abs(probe(fileURLToPath(dest))-spec.beats.at(-1).end)<=.12,item.id+" template audio duration");
   templateRecorded++;return matched(row);
  });
+}
+// Pacing changes the holds between steps, never the recorded speech (ADR 0005).
+for(const file of fs.readdirSync(root,{recursive:true})){
+ if(!/\.(?:m?js|html)$/.test(file)||/vendor|(?:^|[\\/])solve[\\/]app\.js$/.test(file))continue;
+ for(const [use,value] of fs.readFileSync(at(root,file.split(path.sep).join("/")),"utf8").matchAll(/\bplaybackRate\s*=(?!=)\s*([^;,}\n]+)/gi))
+  assert.equal(value.trim(),"1","calculator-skills/"+file+": "+use+" changes the speed of recorded speech");
 }
 assert.equal(entries.length,lessons.length+fresh.lessons.length);
 assert.equal(new Set(entries.map(r=>r.route)).size,entries.length,"Audio queue routes must be unique.");
