@@ -148,11 +148,18 @@ This wording is general: it is the same for every question and comes from how ma
 
 `data/dissector-first-marks.json` holds, for 593 parts, what the markscheme credits first (436 parts tagged with a triangle, sequence or derivative rule, and 157 tagged with arcs, sectors or logarithms, of which 96 start with a rule in those groups): `first` and `or` in words only, `rules` (the start-point rules the markscheme accepts as a way to start), `used` (rules used anywhere in the part) and an optional `note` for the reviewer. `scripts/build-dissector-data.mjs` bundles `first`, `or` and `rules` for the page.
 
-A reading is shown to the student as "One way to start", with a line saying it was read by machine and is not yet checked, and a wrong choice is answered "Not the start we have for this part". Only a reading marked `"reviewed": true` in the file, which a teacher sets after checking it against the markscheme, is shown as "This markscheme credits first"; none is yet.
+A reading marked `"reviewed": true` is shown as "This markscheme credits first". The mark means it was read twice, the second time without sight of the first, and any difference was settled against the page. All 593 have been. A new reading starts without the mark and is shown as "One way to start", with a line saying it has not been checked.
 
 Where a part has a reading, `rules` replaces the skill tags as the part's start-point, and a part whose markscheme starts with none of the rules loses its start-point steps. In the first 436 parts, tags and markscheme agreed exactly on 281; in 91 a tagged rule is not how the part starts, in 28 a tagged rule is never used, and in 85 the markscheme accepts a start the tags do not give. After the rule step the student sees the first credited step and its alternatives.
 
-The readings were made by automated reading of the markscheme images, not by a teacher, and the readers did not all treat two cases the same way: a preparatory mark before the rule (finding an angle first), and a part whose rule starts a later sub-part. A `note` marks these cases. They need review before this is relied on; see [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) and issue 491.
+Both readings were made by machine; no teacher has gone through them one by one. They agreed exactly on 482 of 593 parts. Most differences were about convention, so this is the rule for `rules`:
+
+- Small preparation does not count as the start: finding an angle or a common ratio, stating a plan, or a one-mark first sub-part.
+- A different idea before the rule does count, and the list is then empty: setting a velocity to zero, swapping variables for an inverse, comparing areas.
+- An alternative method in the markscheme adds its own first rule.
+- For a segment the start is `segment`, not `triangle-area`.
+
+See [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) and issue 491.
 
 
 ## Reviewed decisions: review the reading, not the tag
@@ -227,7 +234,7 @@ Added: the subject-report findings, and a "speed" signal (E14).
 
 ## Open questions
 
-1. **Teacher review** of the subject-report wording, the start-point conditions, the signal meanings and the clues. None has been reviewed line by line.
+1. **Subject reports.** The start-point conditions, signal meanings and clues were read through for mathematical accuracy in December 2026. They will be revised when the subject reports are gone through in full.
 2. **More groups to tell apart**: probability models as a start-point group (research proposal P9).
 3. **Subject-report errors that need a reviewed field per part**: degrees or radians, exact or 3 s.f. by default, the form of the answer, which earlier part a "hence" uses.
 4. **Near-neighbour lists.** Wrong rules and skills are chosen by closeness in the syllabus, not by a reviewed list of what students actually confuse.

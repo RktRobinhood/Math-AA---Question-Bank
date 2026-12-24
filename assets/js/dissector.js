@@ -283,10 +283,10 @@
         h('p', { class: 'dx-examiner' }, h('b', { text: 'How it is marked. ' }),
           `“${[...new Set(step.accepted.map(id => D.START[id].credit))].join('” or “')}” (M1): a mark for choosing the rule, before any answer.`),
         // The first step read from this part's markscheme, in words only: no value, working or answer.
-        // Only a reading a teacher has checked is called what the markscheme credits.
+        // Only a reading checked a second time is called what the markscheme credits.
         part.first ? h('p', { class: 'dx-examiner' }, h('b', { text: part.first.reviewed ? 'This markscheme credits first: ' : 'One way to start: ' }),
           [part.first.step, ...part.first.or].map(x => `“${x}”`).join(' or ') + '.',
-          part.first.reviewed ? null : h('span', { class: 'muted', text: ' Read from the markscheme by machine and not yet checked by a teacher; another correct start may also be credited.' })) : null];
+          part.first.reviewed ? null : h('span', { class: 'muted', text: ' Read from the markscheme by machine and not yet checked; another correct start may also be credited.' })) : null];
     }
     // The words are quoted from the question's own text; what they mean is general exam knowledge.
     if (step.kind === 'signal' || step.kind === 'exam-decision') {

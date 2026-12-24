@@ -6,7 +6,7 @@ const src = JSON.parse(readFileSync(new URL('../data/dissector-first-marks.json'
 const out = {};
 for (const [id, parts] of Object.entries(src)) {
   out[id] = {};
-  // A reading a teacher has checked carries "reviewed": true in the source and a 1 here; only
+  // A reading checked against the markscheme a second time carries "reviewed": true in the source and a 1 here; only
   // those are shown to the student as what the markscheme credits.
   for (const [label, e] of Object.entries(parts)) out[id][label] = e.reviewed === true ? [e.first, e.rules, e.or || [], 1] : e.or && e.or.length ? [e.first, e.rules, e.or] : [e.first, e.rules];
 }

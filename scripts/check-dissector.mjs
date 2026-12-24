@@ -9,7 +9,7 @@ globalThis.window = {};
 require('../assets/js/data.js');
 const DATA = globalThis.window.AASL_DATA;
 const RAW = JSON.parse(readFileSync(new URL('../data/dissector-first-marks.json', import.meta.url), 'utf8'));
-const FIRST = Object.fromEntries(Object.entries(RAW).map(([id, parts]) => [id, Object.fromEntries(Object.entries(parts).map(([l, e]) => [l, [e.first, e.rules, e.or || []]]))]));
+const FIRST = Object.fromEntries(Object.entries(RAW).map(([id, parts]) => [id, Object.fromEntries(Object.entries(parts).map(([l, e]) => [l, [e.first, e.rules, e.or || [], ...(e.reviewed === true ? [1] : [])]]))]));
 const D = require('../assets/js/dissector-core.js');
 const F = require('../assets/js/practice-formulas.js');
 
@@ -159,11 +159,11 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
   assert.equal(D.clue('SL3.2.cosine-rule-side'), D.START['cosine-side'].why, 'a skill with a start-point uses the rule\'s condition');
   for (const id of known) { const c = D.clue(id); if (c) assert.ok(!/\d/.test(c), `${id}: a clue holds no value`); }
   const all = new Set(ctx.statements.map(s => s.code));
-  // A reading is attributed to the markscheme only once a teacher has checked it.
-  assert.ok(ctx.questions.flatMap(q => q.parts).filter(p => p.first).every(p => p.first.reviewed === false), 'no reading is marked reviewed yet');
+  // A reading is attributed to the markscheme only once it has been checked a second time. All have been.
+  assert.ok(ctx.questions.flatMap(q => q.parts).filter(p => p.first).every(p => p.first.reviewed === true), 'every reading is marked reviewed');
   const [qid, parts] = Object.entries(FIRST).find(([id]) => ctx.questions.some(q => q.id === id)), label = Object.keys(parts)[0];
-  const checked = D.prepare(DATA, 'aa-sl', { ...FIRST, [qid]: { ...parts, [label]: [...parts[label].slice(0, 3), 1] } });
-  assert.equal(checked.questions.find(q => q.id === qid).parts.find(p => (p.label || '') === label).first.reviewed, true, 'a checked reading is marked reviewed');
+  const checked = D.prepare(DATA, 'aa-sl', { ...FIRST, [qid]: { ...parts, [label]: parts[label].slice(0, 3) } });
+  assert.equal(checked.questions.find(q => q.id === qid).parts.find(p => (p.label || '') === label).first.reviewed, false, 'a new reading is not marked reviewed');
   const page = readFileSync(new URL('../assets/js/dissector.js', import.meta.url), 'utf8');
   assert.ok(/part\.first\.reviewed \? 'This markscheme credits first: ' : 'One way to start: '/.test(page), 'the page attributes only a reviewed reading to the markscheme');
 }

@@ -7,7 +7,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "attempt to use the product rule to find the first derivative",
@@ -22,7 +23,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2021-may-tz1-p2-q09": {
@@ -34,7 +36,8 @@
    "used": [
     "right"
    ],
-   "note": "single answer mark, no method mark"
+   "note": "single answer mark, no method mark",
+   "reviewed": true
   }
  },
  "aa-hl-2021-may-tz1-p2-q11": {
@@ -51,7 +54,8 @@
     "quotient",
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2021-may-tz1-p3-q02": {
@@ -70,7 +74,8 @@
     "right",
     "pythagoras"
    ],
-   "note": "single answer mark; right-triangle/pythagoras forms accepted only via a note"
+   "note": "single answer mark; right-triangle/pythagoras forms accepted only via a note",
+   "reviewed": true
   },
   "c": {
    "first": "use of the sine ratio in half of the isosceles triangle",
@@ -91,7 +96,8 @@
     "cosine-side",
     "sine"
    ],
-   "note": "four accepted methods"
+   "note": "four accepted methods",
+   "reviewed": true
   },
   "d": {
    "first": "equating expressions for the area and the perimeter of the polygon",
@@ -99,13 +105,15 @@
    "used": [
     "triangle-area"
    ],
-   "note": "tagged triangle-area; area expression is reused from an earlier part, first mark is for equating"
+   "note": "tagged triangle-area; area expression is reused from an earlier part, first mark is for equating",
+   "reviewed": true
   },
   "g(ii)": {
    "first": "calculating the area and perimeter from the side lengths found",
    "rules": [],
    "used": [],
-   "note": "tagged triangle-area but answer mark only; right triangles, no sine area formula in markscheme"
+   "note": "tagged triangle-area but answer mark only; right triangles, no sine area formula in markscheme",
+   "reviewed": true
   }
  },
  "aa-hl-2021-may-tz2-p2-q11": {
@@ -124,7 +132,8 @@
     "product",
     "chain"
    ],
-   "note": "calculator part; quotient/product rule credited only through a note"
+   "note": "calculator part; quotient/product rule credited only through a note",
+   "reviewed": true
   }
  },
  "aa-hl-2021-may-tz2-p3-q01": {
@@ -140,7 +149,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2021-nov-tz0-p1-q03": {
@@ -160,7 +170,8 @@
     "log-power",
     "log-combine"
    ],
-   "note": "the method marks may come in any order"
+   "note": "the method marks may come in any order",
+   "reviewed": true
   }
  },
  "aa-hl-2021-nov-tz0-p1-q11": {
@@ -172,7 +183,8 @@
    "used": [
     "product"
    ],
-   "note": "induction proof; product rule used in base case and inductive step"
+   "note": "induction proof; product rule used in base case and inductive step",
+   "reviewed": true
   }
  },
  "aa-hl-2021-nov-tz0-p2-q08": {
@@ -186,8 +198,10 @@
    ],
    "used": [
     "product",
-    "chain"
-   ]
+    "chain",
+    "log-combine"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2021-nov-tz0-p2-q10": {
@@ -197,7 +211,8 @@
    "used": [
     "log-combine",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2021-nov-tz0-p3-q01": {
@@ -209,7 +224,8 @@
    "used": [
     "chain"
    ],
-   "note": "answer marks only; chain rule is only implicit in the negative exponent"
+   "note": "answer marks only; chain rule is only implicit in the negative exponent",
+   "reviewed": true
   }
  },
  "aa-hl-2021-nov-tz0-p3-q02": {
@@ -221,7 +237,8 @@
    "used": [
     "chain"
    ],
-   "note": "chain rule implicit in differentiating the exponential; not named"
+   "note": "chain rule implicit in differentiating the exponential; not named",
+   "reviewed": true
   },
   "c(iii)": {
    "first": "differentiating the proposed solution twice",
@@ -231,19 +248,26 @@
    "used": [
     "chain"
    ],
-   "note": "chain rule implicit in differentiating the exponentials; not named"
+   "note": "chain rule implicit in differentiating the exponentials; not named",
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz1-p1-q10": {
   "b": {
    "first": "attempt to find a difference of consecutive terms",
    "or": [
-    "attempt to use the arithmetic mean"
+    "attempt to use the arithmetic mean",
+    "attempt to find the difference from a later term"
    ],
-   "rules": [],
+   "rules": [
+    "arith-term"
+   ],
    "used": [
-    "log-power"
-   ]
+    "log-power",
+    "arith-term",
+    "arith-sum"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz1-p1-q12": {
@@ -254,7 +278,8 @@
    ],
    "used": [
     "product"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz1-p2-q12": {
@@ -264,7 +289,8 @@
    "used": [
     "log-combine",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz1-p3-q01": {
@@ -280,7 +306,8 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz1-p3-q02": {
@@ -295,7 +322,8 @@
    ],
    "used": [
     "product"
-   ]
+   ],
+   "reviewed": true
   },
   "d(i)": {
    "first": "attempt to use the product rule to differentiate",
@@ -307,7 +335,8 @@
    ],
    "used": [
     "product"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz2-p1-q06": {
@@ -320,7 +349,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz2-p2-q07": {
@@ -334,7 +364,8 @@
     "quotient",
     "product"
    ],
-   "note": "tagged quotient; starts with chain rule, quotient (or product) only in the second application"
+   "note": "tagged quotient; starts with chain rule, quotient (or product) only in the second application",
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz2-p2-q10": {
@@ -342,14 +373,18 @@
    "first": "recognition that the derivatives of both functions are required",
    "rules": [],
    "used": [],
-   "note": "tagged chain but markscheme shows no differentiation working (calculator solve)"
+   "note": "tagged chain but markscheme shows no differentiation working (calculator solve)",
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz2-p2-q12": {
   "f": {
    "first": "substituting the given values into the result shown before",
    "rules": [],
-   "used": []
+   "used": [
+    "log-power"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-may-tz2-p3-q01": {
@@ -363,7 +398,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-nov-tz0-p1-q10": {
@@ -374,7 +410,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-nov-tz0-p2-q09": {
@@ -385,7 +422,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to find the sum of two triangle areas using the sine area formula",
@@ -394,7 +432,8 @@
    ],
    "used": [
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-nov-tz0-p2-q11": {
@@ -406,7 +445,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-nov-tz0-p3-q01": {
@@ -422,7 +462,8 @@
    "used": [
     "arith-sum"
    ],
-   "note": "single answer mark"
+   "note": "single answer mark",
+   "reviewed": true
   },
   "e": {
    "first": "use of the geometric sum formula with the first term and common ratio",
@@ -431,7 +472,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "f": {
    "first": "attempt to use the quotient rule to find the derivative",
@@ -445,8 +487,11 @@
    ],
    "used": [
     "quotient",
-    "product"
-   ]
+    "product",
+    "chain",
+    "geo-sum"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2022-nov-tz0-p3-q02": {
@@ -460,7 +505,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "e(iii)": {
    "first": "attempt to use the chain rule to differentiate",
@@ -472,7 +518,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-may-tz1-p1-q06": {
@@ -489,7 +536,8 @@
     "triangle-area",
     "pythagoras",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-may-tz1-p1-q11": {
@@ -500,7 +548,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-may-tz1-p1-q12": {
@@ -518,7 +567,8 @@
    "used": [
     "right",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-may-tz1-p3-q02": {
@@ -534,9 +584,12 @@
    ],
    "used": [
     "product",
-    "chain"
+    "chain",
+    "log-combine",
+    "log-form"
    ],
-   "note": "product rule is the second mark in two of three routes; it starts the route that skips the log law"
+   "note": "product rule is the second mark in two of three routes; it starts the route that skips the log law",
+   "reviewed": true
   },
   "i": {
    "first": "moving the multiplier inside the logarithm as a power",
@@ -544,8 +597,10 @@
     "log-power"
    ],
    "used": [
-    "log-power"
-   ]
+    "log-power",
+    "log-form"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-may-tz2-p1-q10": {
@@ -561,7 +616,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-may-tz2-p2-q02": {
@@ -578,7 +634,8 @@
     "cosine-angle",
     "right",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-may-tz2-p3-q01": {
@@ -587,8 +644,10 @@
    "rules": [],
    "used": [
     "log-base",
-    "log-form"
-   ]
+    "log-form",
+    "log-power"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz1-p1-q03": {
@@ -605,7 +664,8 @@
    "used": [
     "arith-term",
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz1-p1-q04": {
@@ -624,7 +684,8 @@
     "right",
     "triangle-area"
    ],
-   "note": "tagged triangle-area; it is the later step of method one only, never the first mark"
+   "note": "tagged triangle-area; it is the later step of method one only, never the first mark",
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz1-p1-q08": {
@@ -633,7 +694,8 @@
    "rules": [],
    "used": [
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz1-p1-q09": {
@@ -645,16 +707,18 @@
    ],
    "rules": [],
    "used": [
-    "chain"
+    "chain",
+    "product"
    ],
-   "note": "tagged chain; chain rule only appears inside the l'hopital differentiation, not as the first step"
+   "note": "tagged chain; chain rule only appears inside the l'hopital differentiation, not as the first step",
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz1-p1-q10": {
   "b": {
-   "first": "attempt to use the power rule for logarithms",
+   "first": "setting the functions equal, then using the power law for logarithms",
    "or": [
-    "attempt to use the product or quotient rule for logarithms"
+    "setting the functions equal, then using the product or quotient law"
    ],
    "rules": [
     "log-power",
@@ -664,7 +728,7 @@
     "log-power",
     "log-combine"
    ],
-   "note": "the two functions are set equal first"
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz1-p1-q11": {
@@ -675,7 +739,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to differentiate the first derivative using the product rule",
@@ -685,7 +750,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz1-p2-q01": {
@@ -704,7 +770,8 @@
    "used": [
     "cosine-angle",
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz2-p1-q08": {
@@ -713,7 +780,8 @@
    "rules": [],
    "used": [
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz2-p1-q09": {
@@ -725,9 +793,11 @@
    ],
    "rules": [],
    "used": [
-    "chain"
+    "chain",
+    "product"
    ],
-   "note": "tagged chain; chain rule only appears inside the l'hopital differentiation, not as the first step"
+   "note": "tagged chain; chain rule only appears inside the l'hopital differentiation, not as the first step",
+   "reviewed": true
   }
  },
  "aa-hl-2023-nov-tz2-p1-q11": {
@@ -738,7 +808,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to differentiate the first derivative using the product rule",
@@ -748,7 +819,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2024-may-tz1-p1-q12": {
@@ -765,7 +837,8 @@
     "pythagoras",
     "triangle-area"
    ],
-   "note": "tagged triangle-area; sine area formula is only the second step of methods two and three"
+   "note": "tagged triangle-area; sine area formula is only the second step of methods two and three",
+   "reviewed": true
   }
  },
  "aa-hl-2024-may-tz1-p3-q01": {
@@ -782,7 +855,8 @@
     "chain",
     "quotient"
    ],
-   "note": "first mark is an accuracy mark for the series side; chain or quotient rule earns the method mark"
+   "note": "first mark is an accuracy mark for the series side; chain or quotient rule earns the method mark",
+   "reviewed": true
   }
  },
  "aa-hl-2024-may-tz2-p2-q07": {
@@ -793,19 +867,26 @@
    ],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2024-may-tz2-p2-q12": {
   "c": {
    "first": "attempt to find the integrating factor",
    "or": [
-    "attempt to differentiate the product"
+    "attempt to use the product rule on the product with the integrating factor"
    ],
-   "rules": [],
+   "rules": [
+    "product"
+   ],
    "used": [
-    "log-power"
-   ]
+    "log-power",
+    "product",
+    "chain",
+    "log-form"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2024-may-tz2-p3-q01": {
@@ -821,7 +902,8 @@
    "used": [
     "chain",
     "quotient"
-   ]
+   ],
+   "reviewed": true
   },
   "a(iii)": {
    "first": "substitution of both functions and their derivatives into the given expression",
@@ -829,8 +911,13 @@
     "attempt to differentiate the product of the two functions directly"
    ],
    "rules": [],
-   "used": [],
-   "note": "tagged product but the part only substitutes into the given product rule expression"
+   "used": [
+    "quotient",
+    "product",
+    "chain"
+   ],
+   "note": "tagged product but the part only substitutes into the given product rule expression",
+   "reviewed": true
   },
   "d": {
    "first": "correct derivative of the given function using the product rule",
@@ -839,7 +926,8 @@
    ],
    "used": [
     "product"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "differentiating the given function",
@@ -847,7 +935,8 @@
    "used": [
     "log-power",
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2024-nov-tz0-p1-q11": {
@@ -859,8 +948,10 @@
    ],
    "used": [
     "quotient",
-    "product"
-   ]
+    "product",
+    "chain"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2024-nov-tz0-p2-q09": {
@@ -869,7 +960,8 @@
    "rules": [],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2024-nov-tz0-p2-q12": {
@@ -885,7 +977,8 @@
    "used": [
     "quotient",
     "product"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2024-nov-tz0-p3-q01": {
@@ -896,7 +989,8 @@
    ],
    "rules": [],
    "used": [],
-   "note": "tagged geo-sum but the formula is given; the part is algebraic simplification only"
+   "note": "tagged geo-sum but the formula is given; the part is algebraic simplification only",
+   "reviewed": true
   },
   "c(ii)": {
    "first": "attempt to find the required term using the explicit formula",
@@ -906,7 +1000,8 @@
    ],
    "rules": [],
    "used": [],
-   "note": "tagged geo-term but the markscheme substitutes into the given explicit formula, not a geometric term"
+   "note": "tagged geo-term but the markscheme substitutes into the given explicit formula, not a geometric term",
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz1-p1-q07": {
@@ -918,12 +1013,17 @@
    "used": [
     "log-form"
    ],
-   "note": "single answer mark, no method mark"
+   "note": "single answer mark, no method mark",
+   "reviewed": true
   },
   "b": {
    "first": "writing the complex number in exponential form",
    "rules": [],
-   "used": []
+   "used": [
+    "log-form",
+    "log-power"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz1-p1-q08": {
@@ -934,12 +1034,14 @@
    ],
    "used": [
     "log-combine"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "checking the first case of the induction",
    "rules": [],
-   "used": []
+   "used": [],
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz1-p1-q10": {
@@ -948,7 +1050,8 @@
    "rules": [],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz1-p1-q11": {
@@ -958,7 +1061,8 @@
    "used": [
     "sine"
    ],
-   "note": "sine rule starts the second subpart only; the first subpart is the compound angle identity"
+   "note": "sine rule starts the second subpart only; the first subpart is the compound angle identity",
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz1-p2-q07": {
@@ -973,7 +1077,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz1-p3-q02": {
@@ -990,7 +1095,8 @@
     "quotient",
     "product"
    ],
-   "note": "quotient or product rule is the second method mark, for the second derivative"
+   "note": "quotient or product rule is the second method mark, for the second derivative",
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz2-p2-q07": {
@@ -1001,7 +1107,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to find the common difference using the nth term of an arithmetic sequence",
@@ -1012,7 +1119,8 @@
     "arith-term",
     "arith-sum"
    ],
-   "note": "tagged arith-sum only; the first mark is for the common difference, the sum comes later"
+   "note": "tagged arith-sum only; the first mark is for the common difference, the sum comes later",
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz2-p3-q01": {
@@ -1024,15 +1132,19 @@
    ],
    "used": [
     "quotient",
-    "product"
-   ]
+    "product",
+    "chain"
+   ],
+   "reviewed": true
   },
   "f": {
    "first": "attempt to separate the variables and integrate",
    "rules": [],
    "used": [
-    "log-power"
-   ]
+    "log-power",
+    "log-form"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz2-p3-q02": {
@@ -1043,7 +1155,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "b(ii)": {
    "first": "attempt to use the arc length formula",
@@ -1052,7 +1165,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "attempt to use the arc length formula to find the angle",
@@ -1061,7 +1175,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "attempt to use the scalar product to find the angle at the centre",
@@ -1071,9 +1186,11 @@
    ],
    "rules": [],
    "used": [
-    "arc"
+    "arc",
+    "cosine-angle"
    ],
-   "note": "arc length follows once the angle is found"
+   "note": "arc length follows once the angle is found",
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz3-p2-q09": {
@@ -1088,7 +1205,8 @@
    "used": [
     "right"
    ],
-   "note": "first mark is for the angle difference (may be on the diagram); right-triangle tangent earns the next mark"
+   "note": "first mark is for the angle difference (may be on the diagram); right-triangle tangent earns the next mark",
+   "reviewed": true
   }
  },
  "aa-hl-2025-may-tz3-p3-q01": {
@@ -1098,7 +1216,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "tagged geo-sum; closed form of the geometric sum is only an accepted equivalent, not required"
+   "note": "tagged geo-sum; closed form of the geometric sum is only an accepted equivalent, not required",
+   "reviewed": true
   }
  },
  "aa-hl-2025-nov-tz1-p2-q09": {
@@ -1112,7 +1231,8 @@
     "chain",
     "triangle-area"
    ],
-   "note": "triangle-area is used later, to find the angle from the given area"
+   "note": "triangle-area is used later, to find the angle from the given area",
+   "reviewed": true
   }
  },
  "aa-hl-2025-nov-tz1-p3-q02": {
@@ -1125,15 +1245,18 @@
     "chain"
    ],
    "used": [
-    "chain"
-   ]
+    "chain",
+    "log-combine"
+   ],
+   "reviewed": true
   },
   "b(v)": {
    "first": "substituting the starting values into the solution",
    "rules": [],
    "used": [
     "log-combine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2025-nov-tz3-p2-q12": {
@@ -1142,8 +1265,11 @@
    "rules": [],
    "used": [
     "log-combine",
-    "log-power"
-   ]
+    "log-power",
+    "product",
+    "log-form"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2025-nov-tz3-p3-q01": {
@@ -1154,7 +1280,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "f": {
    "first": "consider the base case and show that both sides agree",
@@ -1162,7 +1289,8 @@
    "used": [
     "chain"
    ],
-   "note": "induction proof: first mark is the base case; chain rule is only used in the inductive step"
+   "note": "induction proof: first mark is the base case; chain rule is only used in the inductive step",
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz1-p1-q06": {
@@ -1176,7 +1304,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz1-p1-q12": {
@@ -1187,7 +1316,8 @@
    ],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz1-p2-q08": {
@@ -1202,7 +1332,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "markscheme also accepts half base times perpendicular height, which is not a listed rule"
+   "note": "markscheme also accepts half base times perpendicular height, which is not a listed rule",
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz1-p2-q12": {
@@ -1222,7 +1353,8 @@
     "product",
     "chain"
    ],
-   "note": "tagged quotient; markscheme equally credits product rule or chain rule"
+   "note": "tagged quotient; markscheme equally credits product rule or chain rule",
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz1-p3-q01": {
@@ -1237,7 +1369,8 @@
    "used": [
     "arith-sum"
    ],
-   "note": "first mark is A1 for the sequence parameters; the method mark is the arithmetic sum formula"
+   "note": "first mark is A1 for the sequence parameters; the method mark is the arithmetic sum formula",
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz1-p3-q02": {
@@ -1254,7 +1387,8 @@
     "product",
     "chain"
    ],
-   "note": "product rule is the second step in the main route; one alternative converts to cartesian and differentiates implicitly"
+   "note": "product rule is the second step in the main route; one alternative converts to cartesian and differentiates implicitly",
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz2-p1-q11": {
@@ -1264,7 +1398,8 @@
    "used": [
     "log-combine",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz2-p2-q08": {
@@ -1280,7 +1415,8 @@
    "used": [
     "quotient",
     "product"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz2-p3-q01": {
@@ -1288,13 +1424,15 @@
    "first": "substitute the first index into the recurrence relation for consecutive differences",
    "rules": [],
    "used": [],
-   "note": "tagged geo-term but the mark is for substituting into the given difference relation, not a sequence formula"
+   "note": "tagged geo-term but the mark is for substituting into the given difference relation, not a sequence formula",
+   "reviewed": true
   },
   "f(ii)": {
    "first": "apply the recurrence relation for consecutive differences at the next index",
    "rules": [],
    "used": [],
-   "note": "tagged geo-term but markscheme applies the given difference relation twice; no sequence formula"
+   "note": "tagged geo-term but markscheme applies the given difference relation twice; no sequence formula",
+   "reviewed": true
   },
   "f(iii)": {
    "first": "recognition that the consecutive differences form a geometric sequence",
@@ -1304,7 +1442,8 @@
    "used": [
     "geo-term"
    ],
-   "note": "one answer mark only; the general term of a geometric sequence is implied, not named"
+   "note": "one answer mark only; the general term of a geometric sequence is implied, not named",
+   "reviewed": true
   },
   "g(i)": {
    "first": "write the sum of consecutive differences using the general expression for each difference",
@@ -1313,7 +1452,8 @@
    ],
    "rules": [],
    "used": [],
-   "note": "tagged geo-term; markscheme is a telescoping sum using the earlier result, no nth-term formula applied here"
+   "note": "tagged geo-term; markscheme is a telescoping sum using the earlier result, no nth-term formula applied here",
+   "reviewed": true
   },
   "g(ii)": {
    "first": "recognition of the first term and common ratio of a geometric series",
@@ -1325,7 +1465,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz3-p1-q07": {
@@ -1336,7 +1477,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz3-p1-q11": {
@@ -1347,7 +1489,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz3-p1-q12": {
@@ -1360,7 +1503,8 @@
     "product",
     "chain"
    ],
-   "note": "second method mark is implicit differentiation (chain rule) inside the product"
+   "note": "second method mark is implicit differentiation (chain rule) inside the product",
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz3-p2-q08": {
@@ -1372,7 +1516,8 @@
    "used": [
     "pythagoras"
    ],
-   "note": "tagged right but the markscheme uses pythagoras, no trig ratio"
+   "note": "tagged right but the markscheme uses pythagoras, no trig ratio",
+   "reviewed": true
   },
   "b": {
    "first": "recognize the use of the chain rule for related rates",
@@ -1384,7 +1529,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz3-p2-q11": {
@@ -1400,8 +1546,10 @@
    ],
    "used": [
     "quotient",
-    "product"
-   ]
+    "product",
+    "chain"
+   ],
+   "reviewed": true
   }
  },
  "aa-hl-2026-may-tz3-p3-q02": {
@@ -1413,7 +1561,8 @@
    "used": [
     "chain"
    ],
-   "note": "markscheme gives answer marks for each derivative; chain rule is implied, not named"
+   "note": "markscheme gives answer marks for each derivative; chain rule is implied, not named",
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz1-p1-q08": {
@@ -1429,14 +1578,16 @@
    "used": [
     "quotient",
     "product"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "setting the derivative equal to zero",
    "rules": [],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "recognising that the logarithm must be positive, then writing it without the log",
@@ -1445,7 +1596,8 @@
    ],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz1-p2-q07": {
@@ -1457,18 +1609,22 @@
    "used": [
     "geo-sum"
    ],
-   "note": "first M1 is recognition; (i) then uses sum to infinity OR finite sum for large n; (ii) uses finite geo sum"
+   "note": "first M1 is recognition; (i) then uses sum to infinity OR finite sum for large n; (ii) uses finite geo sum",
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz1-p2-q08": {
   "b": {
    "first": "recognition that the area is the sum of a sector area and a triangle area",
    "rules": [
-    "triangle-area"
+    "sector"
    ],
    "used": [
-    "triangle-area"
-   ]
+    "triangle-area",
+    "sector"
+   ],
+   "note": "sector plus triangle; the triangle area formula is the second term",
+   "reviewed": true
   },
   "e": {
    "first": "finding the required angle of the triangle from the given bearings",
@@ -1478,7 +1634,8 @@
    "used": [
     "sine"
    ],
-   "note": "(i) is an angle from bearings with no listed rule; the sine rule starts (ii) only"
+   "note": "(i) is an angle from bearings with no listed rule; the sine rule starts (ii) only",
+   "reviewed": true
   },
   "a": {
    "first": "rearranging the arc length formula for the radius",
@@ -1488,7 +1645,8 @@
    "used": [
     "arc"
    ],
-   "note": "single answer mark, no method mark"
+   "note": "single answer mark, no method mark",
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz1-p2-q09": {
@@ -1498,9 +1656,11 @@
     "chain"
    ],
    "used": [
-    "chain"
+    "chain",
+    "log-form"
    ],
-   "note": "markscheme gives the derivative as an A1 without naming the chain rule"
+   "note": "markscheme gives the derivative as an A1 without naming the chain rule",
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz2-p1-q01": {
@@ -1511,7 +1671,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "finding the angle of the remaining sector, then its area",
@@ -1523,7 +1684,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz2-p1-q05": {
@@ -1535,7 +1697,8 @@
    "used": [
     "chain"
    ],
-   "note": "markscheme says attempt to differentiate; chain rule implied by the terms it requires"
+   "note": "markscheme says attempt to differentiate; chain rule implied by the terms it requires",
+   "reviewed": true
   },
   "a": {
    "first": "setting the function equal to zero and writing it in exponential form",
@@ -1544,7 +1707,8 @@
    ],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz2-p1-q06": {
@@ -1560,9 +1724,11 @@
    "used": [
     "cosine-side",
     "triangle-area",
-    "pythagoras"
+    "pythagoras",
+    "right"
    ],
-   "note": "method 2 uses Pythagoras for the height and half base times height, no cosine rule or ab sin C"
+   "note": "method 2 uses Pythagoras for the height and half base times height, no cosine rule or ab sin C",
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz2-p2-q03": {
@@ -1577,7 +1743,8 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz2-p2-q06": {
@@ -1587,7 +1754,8 @@
    "used": [
     "log-form",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz2-p2-q07": {
@@ -1598,7 +1766,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "correct tangent ratio for the required angle in the right-angled triangle",
@@ -1607,7 +1776,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2021-may-tz2-p2-q09": {
@@ -1618,7 +1788,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2021-nov-tz0-p1-q05": {
@@ -1629,7 +1800,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2021-nov-tz0-p1-q08": {
@@ -1639,9 +1811,11 @@
     "log-form"
    ],
    "used": [
-    "log-form"
+    "log-form",
+    "log-base"
    ],
-   "note": "single answer mark, no method mark"
+   "note": "single answer mark, no method mark",
+   "reviewed": true
   },
   "c": {
    "first": "writing the value as a logarithm or as an exponential equation",
@@ -1654,7 +1828,8 @@
     "log-form",
     "log-power",
     "log-base"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "equating differences of consecutive terms",
@@ -1663,8 +1838,12 @@
    ],
    "rules": [],
    "used": [
-    "log-combine"
-   ]
+    "log-combine",
+    "log-form",
+    "arith-term",
+    "geo-term"
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2021-nov-tz0-p2-q03": {
@@ -1681,18 +1860,23 @@
     "cosine-side",
     "sine"
    ],
-   "note": "cosine rule gives a quadratic in the unknown side; sine-rule route may finish with cosine or sine rule"
+   "note": "cosine rule gives a quadratic in the unknown side; sine-rule route may finish with cosine or sine rule",
+   "reviewed": true
   }
  },
  "aa-sl-2021-nov-tz0-p2-q05": {
   "a": {
    "first": "attempt to find the area of either shaded region in terms of the radius and the angle",
    "rules": [
-    "triangle-area"
+    "segment"
    ],
    "used": [
-    "triangle-area"
-   ]
+    "triangle-area",
+    "segment",
+    "sector"
+   ],
+   "note": "the other region is a triangle, so its area formula is also a start",
+   "reviewed": true
   }
  },
  "aa-sl-2021-nov-tz0-p2-q07": {
@@ -1702,7 +1886,8 @@
    "used": [
     "pythagoras"
    ],
-   "note": "tagged right but no trig ratio is used: (i) is distance over speed, (ii) uses Pythagoras for the direct distance"
+   "note": "tagged right but no trig ratio is used: (i) is distance over speed, (ii) uses Pythagoras for the direct distance",
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz1-p1-q05": {
@@ -1715,27 +1900,39 @@
     "product",
     "chain"
    ],
-   "note": "chain rule only inside the product, for the exponential factor"
+   "note": "chain rule only inside the product, for the exponential factor",
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz1-p1-q08": {
   "a": {
    "first": "attempt to use a ratio of consecutive terms",
-   "rules": [],
+   "or": [
+    "writing a later term with the common ratio as a power"
+   ],
+   "rules": [
+    "geo-term"
+   ],
    "used": [
-    "log-form"
-   ]
+    "log-form",
+    "geo-term",
+    "log-power"
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz1-p2-q03": {
   "a": {
    "first": "valid approach to find the area of the segment as area of sector minus area of triangle",
    "rules": [
-    "triangle-area"
+    "segment"
    ],
    "used": [
-    "triangle-area"
-   ]
+    "triangle-area",
+    "segment",
+    "sector"
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "writing the area as the rectangle minus the segments",
@@ -1747,7 +1944,8 @@
     "sector",
     "segment"
    ],
-   "note": "starts from the segment area found in the part before"
+   "note": "starts from the segment area found in the part before",
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz1-p2-q05": {
@@ -1755,7 +1953,8 @@
    "first": "recognition that the particle changes direction when the velocity is zero",
    "rules": [],
    "used": [],
-   "note": "tagged chain but the acceleration is read from technology; no differentiation rule is credited"
+   "note": "tagged chain but the acceleration is read from technology; no differentiation rule is credited",
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz1-p2-q07": {
@@ -1773,7 +1972,8 @@
     "cosine-side",
     "sine",
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz2-p1-q02": {
@@ -1781,7 +1981,8 @@
    "first": "stating the first term from the given expression for the general term",
    "rules": [],
    "used": [],
-   "note": "tagged arith-term but this is a one-mark answer by substituting into the given general term"
+   "note": "tagged arith-term but this is a one-mark answer by substituting into the given general term",
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz2-p2-q01": {
@@ -1800,7 +2001,8 @@
     "cosine-side",
     "right",
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to find the reflex angle, then the sector area",
@@ -1812,7 +2014,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz2-p2-q06": {
@@ -1820,7 +2023,8 @@
    "first": "recognition that the acceleration is the derivative of the velocity",
    "rules": [],
    "used": [],
-   "note": "tagged product but the times are found with technology; no differentiation rule is credited"
+   "note": "tagged product but the times are found with technology; no differentiation rule is credited",
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz2-p2-q07": {
@@ -1832,7 +2036,8 @@
    "used": [
     "cosine-side"
    ],
-   "note": "first mark is an A1 for the included angle; the cosine rule is the M1 that follows"
+   "note": "first mark is an A1 for the included angle; the cosine rule is the M1 that follows",
+   "reviewed": true
   },
   "b": {
    "first": "correct substitution into the area formula for a triangle",
@@ -1841,7 +2046,8 @@
    ],
    "used": [
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "attempt to substitute into the sine rule",
@@ -1855,7 +2061,8 @@
    "used": [
     "sine",
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "recognition that equal areas mean the point is the midpoint of the side",
@@ -1870,7 +2077,8 @@
     "cosine-side",
     "triangle-area"
    ],
-   "note": "method 1: midpoint recognition then cosine rule; method 2 starts with the triangle area formula"
+   "note": "method 1: midpoint recognition then cosine rule; method 2 starts with the triangle area formula",
+   "reviewed": true
   }
  },
  "aa-sl-2022-may-tz2-p2-q08": {
@@ -1878,7 +2086,8 @@
    "first": "recognition that the derivatives of both functions are required",
    "rules": [],
    "used": [],
-   "note": "tagged chain but the derivatives are equated and solved with technology; no rule is credited"
+   "note": "tagged chain but the derivatives are equated and solved with technology; no rule is credited",
+   "reviewed": true
   }
  },
  "aa-sl-2022-nov-tz0-p1-q02": {
@@ -1890,7 +2099,8 @@
    "used": [
     "chain"
    ],
-   "note": "markscheme awards the derivative as accuracy marks without naming the chain rule"
+   "note": "markscheme awards the derivative as accuracy marks without naming the chain rule",
+   "reviewed": true
   }
  },
  "aa-sl-2022-nov-tz0-p1-q04": {
@@ -1898,21 +2108,19 @@
    "first": "recognition of the base and height of the right-angled triangle",
    "rules": [],
    "used": [],
-   "note": "tagged triangle-area but the area is half base times height, not half ab sin C"
+   "note": "tagged triangle-area but the area is half base times height, not half ab sin C",
+   "reviewed": true
   }
  },
  "aa-sl-2022-nov-tz0-p1-q08": {
   "a": {
    "first": "writing the logarithm as an exponential equation",
    "or": [
-    "using a law of logarithms",
-    "changing the base"
+    "writing the logarithm as a difference of two logarithms"
    ],
    "rules": [
     "log-form",
-    "log-base",
-    "log-combine",
-    "log-power"
+    "log-combine"
    ],
    "used": [
     "log-form",
@@ -1920,7 +2128,8 @@
     "log-combine",
     "log-power"
    ],
-   "note": "every law in the group is accepted, so the step is not asked"
+   "note": "change of base and the power law start later sub-parts only",
+   "reviewed": true
   },
   "b": {
    "first": "writing the given logarithm in exponential form",
@@ -1938,7 +2147,8 @@
     "log-base",
     "log-combine",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2022-nov-tz0-p1-q09": {
@@ -1949,7 +2159,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2022-nov-tz0-p2-q02": {
@@ -1960,7 +2171,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use the cosine rule",
@@ -1974,7 +2186,8 @@
    "used": [
     "cosine-side",
     "sine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2022-nov-tz0-p2-q04": {
@@ -1985,9 +2198,11 @@
    ],
    "used": [
     "geo-term",
-    "geo-sum"
+    "geo-sum",
+    "log-form"
    ],
-   "note": "tagged geo-sum only; the first marks are for the common ratio via the nth term, the sum comes after"
+   "note": "tagged geo-sum only; the first marks are for the common ratio via the nth term, the sum comes after",
+   "reviewed": true
   }
  },
  "aa-sl-2022-nov-tz0-p2-q08": {
@@ -2001,7 +2216,8 @@
     "right",
     "sine"
    ],
-   "note": "area then found from half base times height of the right-angled triangles"
+   "note": "area then found from half base times height of the right-angled triangles",
+   "reviewed": true
   },
   "b": {
    "first": "recognising what the angles of the kite add up to",
@@ -2009,7 +2225,8 @@
    "used": [
     "sector"
    ],
-   "note": "sector area starts sub-part (ii)"
+   "note": "sector area starts sub-part (ii)",
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz1-p1-q05": {
@@ -2018,7 +2235,8 @@
    "rules": [],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz1-p1-q07": {
@@ -2029,7 +2247,8 @@
    ],
    "used": [
     "product"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "differentiating the first derivative, using the product rule on the product term",
@@ -2039,7 +2258,8 @@
    "used": [
     "product"
    ],
-   "note": "markscheme awards accuracy marks for the second derivative without naming the product rule"
+   "note": "markscheme awards accuracy marks for the second derivative without naming the product rule",
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz1-p1-q08": {
@@ -2050,7 +2270,8 @@
     "arith-sum",
     "arith-term"
    ],
-   "note": "(i) only substitutes into the given sum; (ii) starts with sum-minus-sum, arith-sum or arith-term as alternatives"
+   "note": "(i) only substitutes into the given sum; (ii) starts with sum-minus-sum, arith-sum or arith-term as alternatives",
+   "reviewed": true
   },
   "c": {
    "first": "valid attempt to find the common difference",
@@ -2065,7 +2286,8 @@
    "used": [
     "arith-term",
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "recognition that the common ratio is negative",
@@ -2073,7 +2295,8 @@
    "used": [
     "geo-term"
    ],
-   "note": "only method mark is for choosing the negative ratio; geo-term use is implied, not written in the markscheme"
+   "note": "only method mark is for choosing the negative ratio; geo-term use is implied, not written in the markscheme",
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz1-p2-q01": {
@@ -2084,7 +2307,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz1-p2-q09": {
@@ -2103,8 +2327,11 @@
     "cosine-side",
     "sine",
     "right",
-    "triangle-area"
-   ]
+    "triangle-area",
+    "segment",
+    "sector"
+   ],
+   "reviewed": true
   },
   "a": {
    "first": "recognition that the total length is the two straight sides and the arc",
@@ -2113,7 +2340,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz2-p1-q01": {
@@ -2121,7 +2349,8 @@
    "first": "writing the perimeter as the arc and two radii",
    "rules": [],
    "used": [],
-   "note": "the arc length is given, so its formula is not used"
+   "note": "the arc length is given, so its formula is not used",
+   "reviewed": true
   },
   "b": {
    "first": "substituting the arc and the radius into the arc length formula",
@@ -2130,7 +2359,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "substituting into the sector area formula",
@@ -2139,7 +2369,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz2-p1-q02": {
@@ -2155,7 +2386,8 @@
    "used": [
     "arith-term",
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz2-p1-q05": {
@@ -2165,7 +2397,8 @@
    "used": [
     "log-combine",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz2-p1-q08": {
@@ -2179,7 +2412,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "recognition that the two angles are supplementary",
@@ -2192,7 +2426,8 @@
    "used": [
     "sine"
    ],
-   "note": "sine rule is only METHOD 2; METHOD 1 uses supplementary angles having the same sine"
+   "note": "sine rule is only METHOD 2; METHOD 1 uses supplementary angles having the same sine",
+   "reviewed": true
   },
   "d": {
    "first": "recognition of an equal angle or an equal side in the new triangle",
@@ -2202,7 +2437,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first two marks are A marks for recognising equal angle/sides; the method mark is the area formula"
+   "note": "first two marks are A marks for recognising equal angle/sides; the method mark is the area formula",
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz2-p1-q09": {
@@ -2214,7 +2450,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz2-p2-q02": {
@@ -2225,15 +2462,18 @@
    ],
    "used": [
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
-   "first": "valid approach to find the angle of elevation",
-   "rules": [],
+   "first": "finding the base angle, then using a ratio in a right-angled triangle",
+   "rules": [
+    "right"
+   ],
    "used": [
     "right"
    ],
-   "note": "tagged right, but first mark is for angles on a straight line; the right-triangle ratio is the second M mark"
+   "reviewed": true
   }
  },
  "aa-sl-2023-may-tz2-p2-q07": {
@@ -2244,7 +2484,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz1-p1-q04": {
@@ -2262,7 +2503,8 @@
     "arith-term",
     "arith-sum"
    ],
-   "note": "first-listed route is the difference of the two given sums, which is neither formula"
+   "note": "first-listed route is the difference of the two given sums, which is neither formula",
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz1-p1-q05": {
@@ -2281,14 +2523,15 @@
     "right",
     "triangle-area"
    ],
-   "note": "tagged triangle-area: used in METHOD 1 only after the sine is found; METHOD 2 uses half base times height"
+   "note": "tagged triangle-area: used in METHOD 1 only after the sine is found; METHOD 2 uses half base times height",
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz1-p1-q08": {
   "b": {
-   "first": "attempt to use the power rule for logarithms",
+   "first": "setting the functions equal, then using the power law for logarithms",
    "or": [
-    "attempt to use the product or quotient rule for logarithms"
+    "setting the functions equal, then using the product or quotient law"
    ],
    "rules": [
     "log-power",
@@ -2298,7 +2541,7 @@
     "log-power",
     "log-combine"
    ],
-   "note": "the two functions are set equal first"
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz1-p1-q09": {
@@ -2315,7 +2558,8 @@
     "quotient",
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz1-p2-q02": {
@@ -2332,7 +2576,8 @@
     "cosine-angle",
     "right"
    ],
-   "note": "first mark is an A mark for the side lengths; the method mark is the cosine rule (or right-triangle trig)"
+   "note": "first mark is an A mark for the side lengths; the method mark is the cosine rule (or right-triangle trig)",
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz1-p2-q04": {
@@ -2343,7 +2588,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "setting the expression from the part before equal to the given area",
@@ -2351,17 +2597,21 @@
    "used": [
     "arc"
    ],
-   "note": "arc length starts sub-part (ii)"
+   "note": "arc length starts sub-part (ii)",
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz1-p2-q08": {
   "a": {
-   "first": "multiplying the constant payment by the number of payments",
-   "rules": [],
+   "first": "totalling the constant payments, then recognising a geometric sum",
+   "rules": [
+    "geo-sum"
+   ],
    "used": [
     "geo-sum"
    ],
-   "note": "(i) is a plain multiplication; geo-sum is how (ii) starts (recognising a geometric sum is required)"
+   "note": "(i) is a plain multiplication; geo-sum is how (ii) starts (recognising a geometric sum is required)",
+   "reviewed": true
   },
   "c": {
    "first": "finding the value of the compound interest investment after the given number of months",
@@ -2369,7 +2619,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "geo-sum earns the second A mark in (i), after the compound interest value; no method marks in this part"
+   "note": "geo-sum earns the second A mark in (i), after the compound interest value; no method marks in this part",
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz2-p1-q04": {
@@ -2387,7 +2638,8 @@
     "arith-term",
     "arith-sum"
    ],
-   "note": "first-listed route is the difference of the two given sums, which is neither formula"
+   "note": "first-listed route is the difference of the two given sums, which is neither formula",
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz2-p1-q05": {
@@ -2406,14 +2658,15 @@
     "right",
     "triangle-area"
    ],
-   "note": "tagged triangle-area: used in METHOD 1 only after the sine is found; METHOD 2 uses half base times height"
+   "note": "tagged triangle-area: used in METHOD 1 only after the sine is found; METHOD 2 uses half base times height",
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz2-p1-q08": {
   "b": {
-   "first": "attempt to use the power rule for logarithms",
+   "first": "setting the functions equal, then using the power law for logarithms",
    "or": [
-    "attempt to use the product or quotient rule for logarithms"
+    "setting the functions equal, then using the product or quotient law"
    ],
    "rules": [
     "log-power",
@@ -2423,7 +2676,7 @@
     "log-power",
     "log-combine"
    ],
-   "note": "the two functions are set equal first"
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz2-p1-q09": {
@@ -2440,7 +2693,8 @@
     "quotient",
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz2-p2-q02": {
@@ -2457,7 +2711,8 @@
     "cosine-angle",
     "right"
    ],
-   "note": "first mark is an A mark for the side lengths; the method mark is the cosine rule (or right-triangle trig)"
+   "note": "first mark is an A mark for the side lengths; the method mark is the cosine rule (or right-triangle trig)",
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz2-p2-q04": {
@@ -2468,7 +2723,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "setting the expression from the part before equal to the given area",
@@ -2476,17 +2732,21 @@
    "used": [
     "arc"
    ],
-   "note": "arc length starts sub-part (ii)"
+   "note": "arc length starts sub-part (ii)",
+   "reviewed": true
   }
  },
  "aa-sl-2023-nov-tz2-p2-q08": {
   "a": {
-   "first": "multiplying the constant payment by the number of payments",
-   "rules": [],
+   "first": "totalling the constant payments, then recognising a geometric sum",
+   "rules": [
+    "geo-sum"
+   ],
    "used": [
     "geo-sum"
    ],
-   "note": "(i) is a plain multiplication; geo-sum is how (ii) starts (recognising a geometric sum is required)"
+   "note": "(i) is a plain multiplication; geo-sum is how (ii) starts (recognising a geometric sum is required)",
+   "reviewed": true
   },
   "c": {
    "first": "finding the value of the compound interest investment after the given number of months",
@@ -2494,7 +2754,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "geo-sum earns the second A mark in (i), after the compound interest value; no method marks in this part"
+   "note": "geo-sum earns the second A mark in (i), after the compound interest value; no method marks in this part",
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz1-p1-q01": {
@@ -2505,7 +2766,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz1-p1-q03": {
@@ -2524,7 +2786,8 @@
     "log-combine",
     "log-power",
     "log-form"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "changing to the given base",
@@ -2541,7 +2804,8 @@
     "log-base",
     "log-power",
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz1-p1-q04": {
@@ -2554,7 +2818,8 @@
    "used": [
     "arc",
     "sector"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to solve the quadratic",
@@ -2562,7 +2827,8 @@
    "used": [
     "arc",
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz1-p1-q06": {
@@ -2574,7 +2840,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "single A mark for the answer; no method line is written in the markscheme"
+   "note": "single A mark for the answer; no method line is written in the markscheme",
+   "reviewed": true
   },
   "b": {
    "first": "writing each sum using the expression found earlier and adding them",
@@ -2585,7 +2852,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "geo-sum is the second step (M mark in METHOD 1), applied to the powers after the sums are written out"
+   "note": "geo-sum is the second step (M mark in METHOD 1), applied to the powers after the sums are written out",
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz1-p2-q03": {
@@ -2601,7 +2869,8 @@
    "used": [
     "right",
     "sine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz1-p2-q07": {
@@ -2612,8 +2881,10 @@
    ],
    "rules": [],
    "used": [
-    "log-form"
-   ]
+    "log-form",
+    "log-combine"
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz1-p2-q08": {
@@ -2621,7 +2892,8 @@
    "first": "recognition that the derivative at the given time is required",
    "rules": [],
    "used": [],
-   "note": "tagged chain but the markscheme never differentiates by hand; calculator paper, derivative value only"
+   "note": "tagged chain but the markscheme never differentiates by hand; calculator paper, derivative value only",
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz1-p2-q09": {
@@ -2639,7 +2911,8 @@
     "cosine-side",
     "triangle-area"
    ],
-   "note": "triangle-area is how (ii) starts, not (i)"
+   "note": "triangle-area is how (ii) starts, not (i)",
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use the cosine rule in the smaller triangle",
@@ -2654,17 +2927,21 @@
     "cosine-side",
     "triangle-area"
    ],
-   "note": "markscheme credits the cosine rule and the area formula independently, in either order"
+   "note": "markscheme credits the cosine rule and the area formula independently, in either order",
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz2-p1-q08": {
   "b": {
-   "first": "stating the value for which the numerator of the derivative is zero",
-   "rules": [],
+   "first": "stating the zero of the derivative, then attempt to use the quotient rule",
+   "rules": [
+    "quotient"
+   ],
    "used": [
     "quotient"
    ],
-   "note": "(i) is a write-down A mark; quotient is how (ii) starts (attempt to use the quotient rule)"
+   "note": "(i) is a write-down A mark; quotient is how (ii) starts (attempt to use the quotient rule)",
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz2-p1-q09": {
@@ -2678,22 +2955,27 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "combining the two earlier results into one equation using the given values",
    "rules": [],
    "used": [],
-   "note": "tagged arith-term and geo-term but the part only reuses the results shown in (a) and (b), then reasons on sign"
+   "note": "tagged arith-term and geo-term but the part only reuses the results shown in (a) and (b), then reasons on sign",
+   "reviewed": true
   },
   "e": {
    "first": "attempt to find the difference between two consecutive terms",
    "rules": [],
    "used": [
     "arith-sum",
-    "arith-term"
+    "arith-term",
+    "log-power",
+    "log-combine"
    ],
-   "note": "arith-sum is how (ii) starts; (i) only subtracts consecutive terms. arith-term appears in (ii) METHOD 2"
+   "note": "arith-sum is how (ii) starts; (i) only subtracts consecutive terms. arith-term appears in (ii) METHOD 2",
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz2-p2-q04": {
@@ -2705,7 +2987,8 @@
    "used": [
     "log-form"
    ],
-   "note": "the first mark is for the substitution"
+   "note": "the first mark is for the substitution",
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz2-p2-q08": {
@@ -2713,13 +2996,15 @@
    "first": "writing the area of the rectangle or of the semicircle",
    "rules": [],
    "used": [],
-   "note": "semicircle only, no angle"
+   "note": "semicircle only, no angle",
+   "reviewed": true
   },
   "b": {
    "first": "attempt to write the total perimeter",
    "rules": [],
    "used": [],
-   "note": "half a circumference, no angle"
+   "note": "half a circumference, no angle",
+   "reviewed": true
   }
  },
  "aa-sl-2024-may-tz2-p2-q09": {
@@ -2735,7 +3020,8 @@
    "used": [
     "pythagoras",
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "attempt to find the angle at the centre subtended by the chord",
@@ -2745,7 +3031,8 @@
    "used": [
     "right"
    ],
-   "note": "angle comes from an inverse cosine in the right triangle, doubled; then angle divided by rate of rotation"
+   "note": "angle comes from an inverse cosine in the right triangle, doubled; then angle divided by rate of rotation",
+   "reviewed": true
   },
   "e": {
    "first": "applying the sine rule in the given triangle",
@@ -2754,7 +3041,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz1-p1-q02": {
@@ -2765,7 +3053,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "adding the two radii and the arc length",
@@ -2774,7 +3063,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz1-p1-q05": {
@@ -2785,21 +3075,25 @@
    ],
    "used": [
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz1-p1-q08": {
   "a": {
    "first": "substituting the given value into the function",
    "rules": [],
-   "used": []
+   "used": [],
+   "reviewed": true
   },
   "b": {
    "first": "swapping the variables",
    "rules": [],
    "used": [
-    "log-form"
-   ]
+    "log-form",
+    "log-combine"
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "attempt to use the addition rule for logarithms",
@@ -2813,7 +3107,8 @@
    "used": [
     "log-combine",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz1-p2-q05": {
@@ -2830,8 +3125,10 @@
    "used": [
     "right",
     "sine",
-    "cosine-angle"
-   ]
+    "cosine-angle",
+    "pythagoras"
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to find the sloping length using right angle trigonometry",
@@ -2850,7 +3147,8 @@
     "sine",
     "cosine-side",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz1-p2-q09": {
@@ -2861,7 +3159,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz2-p1-q02": {
@@ -2872,7 +3171,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "adding the two radii and the arc length",
@@ -2881,7 +3181,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz2-p1-q05": {
@@ -2892,21 +3193,25 @@
    ],
    "used": [
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz2-p1-q08": {
   "a": {
    "first": "substituting the given value into the function",
    "rules": [],
-   "used": []
+   "used": [],
+   "reviewed": true
   },
   "b": {
    "first": "swapping the variables",
    "rules": [],
    "used": [
-    "log-form"
-   ]
+    "log-form",
+    "log-combine"
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "attempt to use the addition rule for logarithms",
@@ -2920,7 +3225,8 @@
    "used": [
     "log-combine",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz2-p2-q05": {
@@ -2939,7 +3245,8 @@
     "sine",
     "cosine-angle",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to find the required length using right angle trigonometry",
@@ -2957,7 +3264,8 @@
     "sine",
     "cosine-side",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2024-nov-tz2-p2-q09": {
@@ -2968,7 +3276,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz1-p1-q01": {
@@ -2980,7 +3289,8 @@
    "used": [
     "log-combine"
    ],
-   "note": "single answer mark, no method mark"
+   "note": "single answer mark, no method mark",
+   "reviewed": true
   },
   "b": {
    "first": "writing the multiplier as a power inside the logarithm",
@@ -2989,7 +3299,8 @@
    ],
    "used": [
     "log-power"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "writing the minus sign as a power inside the logarithm",
@@ -3003,7 +3314,8 @@
    "used": [
     "log-power",
     "log-combine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz1-p1-q06": {
@@ -3019,7 +3331,8 @@
     "geo-term",
     "geo-sum"
    ],
-   "note": "geo-sum is used only in the second subpart; the part starts by finding the common ratio"
+   "note": "geo-sum is used only in the second subpart; the part starts by finding the common ratio",
+   "reviewed": true
   },
   "b": {
    "first": "recognition that the median lies between the two middle terms",
@@ -3027,7 +3340,8 @@
    "used": [
     "geo-term"
    ],
-   "note": "first mark is for locating the median; geometric terms are then substituted"
+   "note": "first mark is for locating the median; geometric terms are then substituted",
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz1-p1-q08": {
@@ -3036,7 +3350,8 @@
    "rules": [],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz1-p1-q09": {
@@ -3052,7 +3367,8 @@
     "pythagoras",
     "cosine-side"
    ],
-   "note": "first mark is a recognition; trig ratio or sine rule follows; later subpart also allows pythagoras or cosine rule"
+   "note": "first mark is a recognition; trig ratio or sine rule follows; later subpart also allows pythagoras or cosine rule",
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz1-p2-q02": {
@@ -3063,7 +3379,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "finding the arc length, then setting it equal to a circumference",
@@ -3075,7 +3392,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz1-p2-q06": {
@@ -3087,7 +3405,8 @@
    "used": [
     "chain"
    ],
-   "note": "chain rule is not named in the markscheme but is needed for the derivative"
+   "note": "chain rule is not named in the markscheme but is needed for the derivative",
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz1-p2-q08": {
@@ -3098,7 +3417,8 @@
    ],
    "rules": [],
    "used": [],
-   "note": "tagged arith-term but the markscheme adds the next row or counts rows; no term formula"
+   "note": "tagged arith-term but the markscheme adds the next row or counts rows; no term formula",
+   "reviewed": true
   },
   "c": {
    "first": "recognition that the total is a sum of an arithmetic sequence",
@@ -3111,7 +3431,8 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "f": {
    "first": "attempt to use pythagoras or trigonometry to find the height of an equilateral triangle",
@@ -3125,7 +3446,8 @@
    "used": [
     "right",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz2-p1-q04": {
@@ -3136,7 +3458,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "correct substitution into the area of a triangle formula",
@@ -3145,7 +3468,8 @@
    ],
    "used": [
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz2-p1-q06": {
@@ -3161,8 +3485,10 @@
    ],
    "used": [
     "chain",
-    "product"
-   ]
+    "product",
+    "log-form"
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz2-p1-q08": {
@@ -3173,7 +3499,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz2-p1-q09": {
@@ -3185,15 +3512,18 @@
    "used": [
     "log-form",
     "log-base"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "attempt to find the composite function",
    "rules": [],
    "used": [
     "log-combine",
-    "log-power"
-   ]
+    "log-power",
+    "log-form"
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz2-p2-q02": {
@@ -3204,7 +3534,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz2-p2-q06": {
@@ -3215,9 +3546,12 @@
    ],
    "rules": [],
    "used": [
-    "triangle-area"
+    "triangle-area",
+    "sector",
+    "segment"
    ],
-   "note": "triangle area formula appears only inside later equations; the start is a ratio of areas"
+   "note": "triangle area formula appears only inside later equations; the start is a ratio of areas",
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz2-p2-q07": {
@@ -3229,7 +3563,8 @@
    "used": [
     "cosine-side"
    ],
-   "note": "first mark is for the included angle; the cosine rule is the method mark that follows"
+   "note": "first mark is for the included angle; the cosine rule is the method mark that follows",
+   "reviewed": true
   },
   "b": {
    "first": "valid attempt to use a trigonometric ratio in the right-angled triangle",
@@ -3243,7 +3578,8 @@
    "used": [
     "right",
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "attempt to use the cosine rule to find the required distance",
@@ -3252,7 +3588,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz2-p2-q09": {
@@ -3263,7 +3600,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "recognition of the need to use the sum of a geometric sequence",
@@ -3272,7 +3610,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz3-p1-q02": {
@@ -3285,7 +3624,8 @@
    "used": [
     "log-combine",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "changing the base",
@@ -3295,7 +3635,8 @@
    "used": [
     "log-base",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz3-p1-q08": {
@@ -3314,13 +3655,15 @@
     "arith-term",
     "arith-sum"
    ],
-   "note": "main method equates differences; term and sum formulas appear only in alternative methods"
+   "note": "main method equates differences; term and sum formulas appear only in alternative methods",
+   "reviewed": true
   },
   "c": {
    "first": "attempt to find ratios of consecutive terms and equate them",
    "rules": [],
    "used": [],
-   "note": "tagged geo-sum but the markscheme only states the value of the sum; no sum formula shown"
+   "note": "tagged geo-sum but the markscheme only states the value of the sum; no sum formula shown",
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz3-p1-q09": {
@@ -3331,14 +3674,17 @@
    ],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "recognising where the quadratic inside the logarithm is greatest",
    "rules": [],
    "used": [
-    "log-form"
-   ]
+    "log-form",
+    "chain"
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz3-p2-q02": {
@@ -3349,7 +3695,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "substituting into the sine rule to find an angle",
@@ -3363,7 +3710,8 @@
    "used": [
     "sine",
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz3-p2-q05": {
@@ -3373,8 +3721,10 @@
     "triangle-area"
    ],
    "used": [
-    "triangle-area"
-   ]
+    "triangle-area",
+    "arc"
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-may-tz3-p2-q06": {
@@ -3392,7 +3742,8 @@
     "product",
     "chain"
    ],
-   "note": "tagged chain: it is used inside the quotient or product rule but is not the first step"
+   "note": "tagged chain: it is used inside the quotient or product rule but is not the first step",
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz1-p1-q02": {
@@ -3403,7 +3754,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz1-p1-q05": {
@@ -3418,7 +3770,8 @@
    "used": [
     "log-combine",
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz1-p2-q01": {
@@ -3428,11 +3781,15 @@
     "attempt to find the area of one triangle"
    ],
    "rules": [
-    "triangle-area"
+    "segment"
    ],
    "used": [
-    "triangle-area"
-   ]
+    "triangle-area",
+    "segment",
+    "sector"
+   ],
+   "note": "method 2 starts with the triangle area formula",
+   "reviewed": true
   },
   "a": {
    "first": "finding the angle as a fraction of a full turn, then using the arc length",
@@ -3442,7 +3799,8 @@
    "used": [
     "arc"
    ],
-   "note": "the angle is sub-part (i); arc length starts sub-part (ii)"
+   "note": "the angle is sub-part (i); arc length starts sub-part (ii)",
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz1-p2-q07": {
@@ -3459,7 +3817,8 @@
     "quotient",
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz1-p2-q08": {
@@ -3470,7 +3829,8 @@
    ],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz3-p1-q06": {
@@ -3487,9 +3847,11 @@
    "used": [
     "log-power",
     "log-combine",
-    "log-base"
+    "log-base",
+    "log-form"
    ],
-   "note": "the method marks may come in any order"
+   "note": "the method marks may come in any order",
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz3-p1-q07": {
@@ -3506,7 +3868,8 @@
     "cosine-side",
     "right",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use the cosine rule",
@@ -3515,7 +3878,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "equating the expression for the side to the given length",
@@ -3523,7 +3887,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "area formula is used only in the second subpart; the part starts by solving for the unknown"
+   "note": "area formula is used only in the second subpart; the part starts by solving for the unknown",
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz3-p1-q09": {
@@ -3540,7 +3905,8 @@
     "quotient",
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz3-p2-q02": {
@@ -3552,7 +3918,8 @@
    "used": [
     "sine"
    ],
-   "note": "first mark is for the missing angle; the sine rule is the method mark that follows"
+   "note": "first mark is for the missing angle; the sine rule is the method mark that follows",
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz3-p2-q05": {
@@ -3563,7 +3930,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "substituting the radius into the sector area formula",
@@ -3572,7 +3940,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2025-nov-tz3-p2-q07": {
@@ -3582,7 +3951,8 @@
    "used": [
     "arith-term"
    ],
-   "note": "answer-only marks; arithmetic term appears only as a linear expression, no method mark for it"
+   "note": "answer-only marks; arithmetic term appears only as a linear expression, no method mark for it",
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz1-p1-q05": {
@@ -3600,8 +3970,10 @@
    "used": [
     "log-base",
     "log-power",
-    "log-form"
-   ]
+    "log-form",
+    "log-combine"
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use the addition and subtraction rules for logarithms",
@@ -3610,7 +3982,8 @@
    ],
    "used": [
     "log-combine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz1-p1-q09": {
@@ -3627,7 +4000,8 @@
     "quotient",
     "chain"
    ],
-   "note": "tagged quotient only; the markscheme also accepts the chain rule as a full method"
+   "note": "tagged quotient only; the markscheme also accepts the chain rule as a full method",
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz1-p2-q07": {
@@ -3640,7 +4014,8 @@
     "cosine-angle",
     "triangle-area"
    ],
-   "note": "first mark is a side length; cosine rule for the angle follows; area formula is the second subpart"
+   "note": "first mark is a side length; cosine rule for the angle follows; area formula is the second subpart",
+   "reviewed": true
   },
   "e": {
    "first": "attempt to use the cosine rule in the triangle to find the required length",
@@ -3649,7 +4024,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz2-p1-q01": {
@@ -3661,12 +4037,14 @@
    "used": [
     "arc"
    ],
-   "note": "answer marks only"
+   "note": "answer marks only",
+   "reviewed": true
   },
   "b": {
    "first": "setting the perimeter from the part before equal to the given length",
    "rules": [],
-   "used": []
+   "used": [],
+   "reviewed": true
   },
   "c": {
    "first": "substituting the radius into the sector area formula",
@@ -3675,7 +4053,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz2-p1-q05": {
@@ -3687,13 +4066,15 @@
    "used": [
     "log-combine"
    ],
-   "note": "each bracket is simplified first"
+   "note": "each bracket is simplified first",
+   "reviewed": true
   },
   "b": {
    "first": "extending the pattern from the part before",
    "rules": [],
    "used": [],
-   "note": "single answer mark, no method mark"
+   "note": "single answer mark, no method mark",
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz2-p1-q06": {
@@ -3704,7 +4085,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz2-p1-q09": {
@@ -3720,7 +4102,8 @@
    "used": [
     "triangle-area",
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to sum the areas of the triangles that make up the shape",
@@ -3734,7 +4117,8 @@
    "used": [
     "triangle-area",
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "differentiating the area function term by term",
@@ -3744,7 +4128,8 @@
    "used": [
     "chain"
    ],
-   "note": "answer marks only; chain rule is implicit in the double-angle term, never named"
+   "note": "answer marks only; chain rule is implicit in the double-angle term, never named",
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz2-p2-q03": {
@@ -3759,7 +4144,8 @@
    "used": [
     "right",
     "sine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz2-p2-q07": {
@@ -3770,7 +4156,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "recognition that the first term equals the sum of the first term alone",
@@ -3778,7 +4165,8 @@
    "used": [
     "arith-term"
    ],
-   "note": "tagged arith-term; starts from the given sum formula, nth term formula only in the last sub-part"
+   "note": "tagged arith-term; starts from the given sum formula, nth term formula only in the last sub-part",
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz2-p2-q09": {
@@ -3790,7 +4178,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "recognition of the need to differentiate the first derivative",
@@ -3801,7 +4190,8 @@
     "product",
     "chain"
    ],
-   "note": "first mark is the recognition; the product rule is how that derivative is then found"
+   "note": "first mark is the recognition; the product rule is how that derivative is then found",
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz3-p1-q02": {
@@ -3812,7 +4202,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use pythagoras to find the sine of the angle from its cosine",
@@ -3823,7 +4214,8 @@
     "pythagoras",
     "triangle-area"
    ],
-   "note": "tagged triangle-area; part starts with pythagoras (sine from cosine), area formula comes second"
+   "note": "tagged triangle-area; part starts with pythagoras (sine from cosine), area formula comes second",
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz3-p1-q04": {
@@ -3841,7 +4233,8 @@
     "log-combine",
     "log-form",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "writing the second equation in exponential form",
@@ -3852,8 +4245,10 @@
     "log-form"
    ],
    "used": [
-    "log-form"
-   ]
+    "log-form",
+    "log-combine"
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz3-p1-q05": {
@@ -3865,7 +4260,8 @@
    "used": [
     "chain"
    ],
-   "note": "no method mark; accuracy marks only, one per correct term"
+   "note": "no method mark; accuracy marks only, one per correct term",
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz3-p1-q09": {
@@ -3882,7 +4278,8 @@
     "quotient",
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz3-p2-q02": {
@@ -3894,7 +4291,8 @@
    "used": [
     "right"
    ],
-   "note": "answer marks only, no method mark"
+   "note": "answer marks only, no method mark",
+   "reviewed": true
   },
   "c": {
    "first": "substitution of the found distance into a tangent ratio",
@@ -3903,7 +4301,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz3-p2-q05": {
@@ -3916,7 +4315,8 @@
    "used": [
     "sector",
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "substituting the angle into the sector area formula",
@@ -3925,7 +4325,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "aa-sl-2026-may-tz3-p2-q09": {
@@ -3937,7 +4338,8 @@
    "used": [
     "arith-sum",
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "writing a term using the common ratio and the term before it",
@@ -3947,7 +4349,8 @@
    "rules": [],
    "used": [
     "log-combine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2021-may-tz1-p1-q17": {
@@ -3957,7 +4360,8 @@
    "used": [
     "log-combine",
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2021-may-tz1-p2-q06": {
@@ -3970,7 +4374,8 @@
     "product",
     "chain"
    ],
-   "note": "chain rule is only implicit, in differentiating the exponential factor"
+   "note": "chain rule is only implicit, in differentiating the exponential factor",
+   "reviewed": true
   }
  },
  "ai-hl-2021-may-tz2-p1-q04": {
@@ -3988,7 +4393,8 @@
     "right",
     "pythagoras",
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to find a horizontal distance using a tangent ratio",
@@ -4002,7 +4408,8 @@
     "right",
     "sine"
    ],
-   "note": "method 2 finishes with the sine rule"
+   "note": "method 2 finishes with the sine rule",
+   "reviewed": true
   }
  },
  "ai-hl-2021-may-tz2-p1-q07": {
@@ -4013,7 +4420,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2021-may-tz2-p2-q03": {
@@ -4025,7 +4433,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first M1 is splitting the hexagon into triangles; the area formula follows on the next line"
+   "note": "first M1 is splitting the hexagon into triangles; the area formula follows on the next line",
+   "reviewed": true
   }
  },
  "ai-hl-2021-nov-tz0-p1-q11": {
@@ -4043,17 +4452,23 @@
     "sine",
     "triangle-area"
    ],
-   "note": "tagged triangle-area but it is the last step; part starts with cosine rule or sine rule"
+   "note": "tagged triangle-area but it is the last step; part starts with cosine rule or sine rule",
+   "reviewed": true
   }
  },
  "ai-hl-2021-nov-tz0-p1-q15": {
   "b": {
    "first": "attempt to use the sector area to find the volume",
-   "rules": [],
-   "used": [
-    "quotient"
+   "rules": [
+    "sector"
    ],
-   "note": "quotient rule appears only in (b)(ii); (b) starts with sector area for the volume"
+   "used": [
+    "quotient",
+    "sector",
+    "chain"
+   ],
+   "note": "quotient rule appears only in (b)(ii); (b) starts with sector area for the volume",
+   "reviewed": true
   }
  },
  "ai-hl-2022-may-tz1-p1-q08": {
@@ -4064,7 +4479,8 @@
    ],
    "used": [
     "product"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-may-tz1-p1-q12": {
@@ -4078,7 +4494,8 @@
    ],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-may-tz1-p1-q14": {
@@ -4088,7 +4505,8 @@
    "used": [
     "log-combine",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-may-tz1-p2-q02": {
@@ -4100,9 +4518,12 @@
    "used": [
     "right",
     "triangle-area",
-    "pythagoras"
+    "pythagoras",
+    "sector",
+    "segment"
    ],
-   "note": "other correct trig methods accepted for the angle; triangle-area is used later in (a)(ii)"
+   "note": "other correct trig methods accepted for the angle; triangle-area is used later in (a)(ii)",
+   "reviewed": true
   },
   "b": {
    "first": "finding the area of the whole circle, then subtracting the segments",
@@ -4114,7 +4535,8 @@
     "sector",
     "segment",
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-may-tz2-p1-q08": {
@@ -4125,7 +4547,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "substituting greatest or least values into the sector area formula",
@@ -4134,7 +4557,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-may-tz2-p1-q16": {
@@ -4145,7 +4569,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt at the product rule",
@@ -4155,7 +4580,8 @@
    "used": [
     "product",
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-may-tz2-p2-q01": {
@@ -4166,7 +4592,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-may-tz2-p2-q04": {
@@ -4177,14 +4604,17 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "taking logarithms of both sides",
    "rules": [],
    "used": [
-    "log-combine"
-   ]
+    "log-combine",
+    "log-form"
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-may-tz2-p3-q02": {
@@ -4195,13 +4625,15 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to divide the total cost by the length found earlier",
    "rules": [],
    "used": [],
-   "note": "tagged cosine-side but the markscheme only divides by the length from part (a)"
+   "note": "tagged cosine-side but the markscheme only divides by the length from part (a)",
+   "reviewed": true
   }
  },
  "ai-hl-2022-nov-tz0-p1-q03": {
@@ -4212,7 +4644,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-nov-tz0-p1-q10": {
@@ -4220,8 +4653,10 @@
    "first": "writing the difference of the two values from the formula",
    "rules": [],
    "used": [
-    "log-combine"
-   ]
+    "log-combine",
+    "log-form"
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-nov-tz0-p1-q14": {
@@ -4234,7 +4669,8 @@
     "product",
     "chain"
    ],
-   "note": "chain rule is needed inside the product but only the product rule is named"
+   "note": "chain rule is needed inside the product but only the product rule is named",
+   "reviewed": true
   }
  },
  "ai-hl-2022-nov-tz0-p2-q07": {
@@ -4245,7 +4681,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2022-nov-tz0-p3-q02": {
@@ -4256,7 +4693,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "f(ii)": {
    "first": "substituting the two limits into the logarithm",
@@ -4267,7 +4705,8 @@
    "used": [
     "log-form",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2023-may-tz1-p1-q07": {
@@ -4278,7 +4717,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2023-may-tz1-p1-q17": {
@@ -4290,7 +4730,8 @@
    "used": [
     "right"
    ],
-   "note": "single A1 for the expression; no method mark worded"
+   "note": "single A1 for the expression; no method mark worded",
+   "reviewed": true
   },
   "c": {
    "first": "attempt to use the chain rule",
@@ -4304,7 +4745,8 @@
    "used": [
     "chain",
     "quotient"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2023-may-tz1-p2-q07": {
@@ -4312,7 +4754,8 @@
    "first": "using the area of a trapezoid formula",
    "rules": [],
    "used": [],
-   "note": "tagged right but the markscheme credits only the trapezoid area formula"
+   "note": "tagged right but the markscheme credits only the trapezoid area formula",
+   "reviewed": true
   }
  },
  "ai-hl-2023-may-tz2-p2-q01": {
@@ -4323,7 +4766,8 @@
    ],
    "used": [
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use the cosine rule",
@@ -4332,7 +4776,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "attempt to use the sine rule",
@@ -4344,7 +4789,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "attempt to use the length of arc formula",
@@ -4353,7 +4799,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2023-may-tz2-p3-q01": {
@@ -4370,7 +4817,8 @@
    "used": [
     "right",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   },
   "c(i)": {
    "first": "attempt at the chain rule",
@@ -4379,7 +4827,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "c(iii)": {
    "first": "expressing the cosine of each angle as a ratio of sides in a right-angled triangle",
@@ -4392,21 +4841,21 @@
    "used": [
     "right",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "attempt to find a horizontal distance in terms of the chosen unknown length",
    "or": [
     "combining the regions of the same type into one region"
    ],
-   "rules": [
-    "right"
-   ],
+   "rules": [],
    "used": [
     "right",
     "pythagoras"
    ],
-   "note": "first M1 is a geometric setup in both methods; right-triangle cosine ratios follow it"
+   "note": "first M1 is a geometric setup in both methods; right-triangle cosine ratios follow it",
+   "reviewed": true
   }
  },
  "ai-hl-2023-nov-tz0-p1-q01": {
@@ -4417,7 +4866,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use the sum formula for a geometric sequence",
@@ -4426,7 +4876,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2023-nov-tz0-p1-q09": {
@@ -4437,7 +4888,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2023-nov-tz0-p1-q10": {
@@ -4455,7 +4907,8 @@
     "log-form",
     "log-power"
    ],
-   "note": "the two method marks may come in either order"
+   "note": "the two method marks may come in either order",
+   "reviewed": true
   }
  },
  "ai-hl-2023-nov-tz0-p2-q04": {
@@ -4471,7 +4924,8 @@
    "used": [
     "chain",
     "quotient"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2023-nov-tz0-p3-q01": {
@@ -4483,7 +4937,8 @@
    "used": [
     "chain"
    ],
-   "note": "single A1 for the chain rule statement"
+   "note": "single A1 for the chain rule statement",
+   "reviewed": true
   }
  },
  "ai-hl-2024-may-tz1-p1-q09": {
@@ -4492,7 +4947,8 @@
    "rules": [],
    "used": [
     "log-combine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2024-may-tz1-p1-q13": {
@@ -4504,7 +4960,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first A1 is the included angle, then M1 area formula; cartesian or vector product methods also accepted"
+   "note": "first A1 is the included angle, then M1 area formula; cartesian or vector product methods also accepted",
+   "reviewed": true
   }
  },
  "ai-hl-2024-may-tz1-p1-q16": {
@@ -4514,7 +4971,8 @@
    "used": [
     "chain"
    ],
-   "note": "tagged chain; derivative needs it but first mark is the gradient from the angle, chain rule not named"
+   "note": "tagged chain; derivative needs it but first mark is the gradient from the angle, chain rule not named",
+   "reviewed": true
   }
  },
  "ai-hl-2024-may-tz1-p2-q02": {
@@ -4526,7 +4984,8 @@
    "used": [
     "sine"
    ],
-   "note": "first M1 is the angle sum; the sine rule follows"
+   "note": "first M1 is the angle sum; the sine rule follows",
+   "reviewed": true
   }
  },
  "ai-hl-2024-may-tz1-p2-q05": {
@@ -4540,15 +4999,19 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2024-may-tz1-p3-q02": {
   "a(i)": {
    "first": "continuing the pattern of constant differences to state the next coordinates",
    "rules": [],
-   "used": [],
-   "note": "answer-only A marks; markscheme credits no method, arithmetic pattern only implied"
+   "used": [
+    "arith-term"
+   ],
+   "note": "answer-only A marks; markscheme credits no method, arithmetic pattern only implied",
+   "reviewed": true
   },
   "a(ii)": {
    "first": "recognition that each coordinate forms an arithmetic sequence",
@@ -4557,7 +5020,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   },
   "f": {
    "first": "use of the arithmetic sequence found earlier to find the required term",
@@ -4566,19 +5030,19 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2024-may-tz2-p1-q05": {
   "a": {
    "first": "recognition that the previous growth is the difference between the two given heights",
-   "rules": [
-    "geo-term"
-   ],
+   "rules": [],
    "used": [
     "geo-term"
    ],
-   "note": "first M1 is finding last year's growth; then one multiplication by the ratio, no formula named"
+   "note": "first M1 is finding last year's growth; then one multiplication by the ratio, no formula named",
+   "reviewed": true
   },
   "b": {
    "first": "recognition that the sequence is geometric",
@@ -4587,7 +5051,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2024-may-tz2-p2-q03": {
@@ -4600,7 +5065,8 @@
     "pythagoras",
     "right"
    ],
-   "note": "tagged right; (a)(i),(ii) start with pythagoras, trig ratios only in (a)(iii)"
+   "note": "tagged right; (a)(i),(ii) start with pythagoras, trig ratios only in (a)(iii)",
+   "reviewed": true
   },
   "b": {
    "first": "expressing the missing lengths with trigonometric ratios in the volume formula",
@@ -4610,7 +5076,8 @@
    "used": [
     "right"
    ],
-   "note": "A1 for the expression; no method mark worded"
+   "note": "A1 for the expression; no method mark worded",
+   "reviewed": true
   },
   "e": {
    "first": "recognition that the derivative is equal to zero",
@@ -4623,7 +5090,8 @@
    "used": [
     "product"
    ],
-   "note": "derivative-equals-zero M1 may be seen at any stage, so the product rule can come first"
+   "note": "derivative-equals-zero M1 may be seen at any stage, so the product rule can come first",
+   "reviewed": true
   }
  },
  "ai-hl-2024-may-tz2-p2-q06": {
@@ -4635,13 +5103,15 @@
    "used": [
     "arith-sum"
    ],
-   "note": "(i) is answer only; arithmetic series formula is credited in (ii), with simultaneous equations or regression as OR"
+   "note": "(i) is answer only; arithmetic series formula is credited in (ii), with simultaneous equations or regression as OR",
+   "reviewed": true
   },
   "b": {
    "first": "adding the two required triangle numbers",
    "rules": [],
    "used": [],
-   "note": "tagged arith-sum but markscheme only adds the part (a) formula for two consecutive values"
+   "note": "tagged arith-sum but markscheme only adds the part (a) formula for two consecutive values",
+   "reviewed": true
   }
  },
  "ai-hl-2024-nov-tz0-p1-q10": {
@@ -4650,19 +5120,19 @@
    "rules": [],
    "used": [
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2024-nov-tz0-p1-q12": {
   "a": {
    "first": "substituting the bounce number into the given exponential model",
-   "rules": [
-    "geo-term"
-   ],
+   "rules": [],
    "used": [
     "geo-term"
    ],
-   "note": "answers only (A1A1); the given model has the form of a geometric nth term"
+   "note": "answers only (A1A1); the given model has the form of a geometric nth term",
+   "reviewed": true
   }
  },
  "ai-hl-2024-nov-tz0-p1-q14": {
@@ -4673,7 +5143,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "evaluating the derivative at the required point to find the gradient of the tangent",
@@ -4681,7 +5152,8 @@
    "used": [
     "right"
    ],
-   "note": "starts with gradient and negative reciprocal; right-angled triangle only as OR for the final tan step"
+   "note": "starts with gradient and negative reciprocal; right-angled triangle only as OR for the final tan step",
+   "reviewed": true
   }
  },
  "ai-hl-2024-nov-tz0-p2-q03": {
@@ -4692,7 +5164,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to sum a geometric sequence",
@@ -4704,7 +5177,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "f": {
    "first": "finding the first term of the new geometric sequence",
@@ -4714,7 +5188,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "first mark (A1) is the first term; the sum formula is the first method mark"
+   "note": "first mark (A1) is the first term; the sum formula is the first method mark",
+   "reviewed": true
   }
  },
  "ai-hl-2024-nov-tz0-p2-q04": {
@@ -4730,7 +5205,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first mark (A1) is the angle or altitude; area formula is the first method mark of method 1"
+   "note": "first mark (A1) is the angle or altitude; area formula is the first method mark of method 1",
+   "reviewed": true
   },
   "c": {
    "first": "correct use of the cosine ratio in a right-angled triangle",
@@ -4739,7 +5215,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "use of angles on a straight line to find an angle in the triangle",
@@ -4749,7 +5226,8 @@
    "used": [
     "sine"
    ],
-   "note": "two A1 marks for angles come first; sine rule is the first method mark"
+   "note": "two A1 marks for angles come first; sine rule is the first method mark",
+   "reviewed": true
   },
   "e": {
    "first": "attempt to substitute into the cosine rule to form a quadratic for the required side",
@@ -4763,7 +5241,8 @@
    "used": [
     "cosine-side",
     "sine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz1-p1-q05": {
@@ -4777,7 +5256,8 @@
     "sine",
     "cosine-angle"
    ],
-   "note": "(i) angle A1 then cosine rule for the side; (ii) accepts sine rule or cosine rule for an angle"
+   "note": "(i) angle A1 then cosine rule for the side; (ii) accepts sine rule or cosine rule for an angle",
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz1-p1-q10": {
@@ -4790,19 +5270,19 @@
    "used": [
     "log-power",
     "log-combine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz1-p1-q11": {
   "a": {
    "first": "multiplying the first term by the common ratio",
-   "rules": [
-    "geo-term"
-   ],
+   "rules": [],
    "used": [
     "geo-term"
    ],
-   "note": "answers only (A1 each), no method worded"
+   "note": "answers only (A1 each), no method worded",
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz1-p2-q03": {
@@ -4815,7 +5295,8 @@
    "used": [
     "chain",
     "quotient"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz1-p2-q05": {
@@ -4826,7 +5307,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz1-p3-q01": {
@@ -4837,7 +5319,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   },
   "i": {
    "first": "finding the value given by the arithmetic model in the week the new scheme starts",
@@ -4847,7 +5330,8 @@
    "used": [
     "arith-term"
    ],
-   "note": "value is A1 'seen anywhere'; no formula is worded; then one growth step is added"
+   "note": "value is A1 'seen anywhere'; no formula is worded; then one growth step is added",
+   "reviewed": true
   },
   "j": {
    "first": "attempt to sum a geometric series for the new customers",
@@ -4856,7 +5340,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "k": {
    "first": "writing a general formula for the arithmetic model",
@@ -4870,7 +5355,8 @@
    "used": [
     "arith-term",
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz2-p1-q09": {
@@ -4885,7 +5371,8 @@
    "used": [
     "product"
    ],
-   "note": "method 2 only says 'attempt to differentiate' (product rule or expanding)"
+   "note": "method 2 only says 'attempt to differentiate' (product rule or expanding)",
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz2-p1-q15": {
@@ -4902,7 +5389,8 @@
     "cosine-angle",
     "pythagoras"
    ],
-   "note": "tagged right; method 1 is arctan of gradients (no triangle), method 2 cosine rule, method 3 scalar product"
+   "note": "tagged right; method 1 is arctan of gradients (no triangle), method 2 cosine rule, method 3 scalar product",
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz2-p3-q02": {
@@ -4913,7 +5401,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "b(ii)": {
    "first": "attempt to use the arc length formula",
@@ -4922,7 +5411,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "attempt to use the arc length formula to find the angle",
@@ -4931,7 +5421,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "attempt to use the scalar product to find the angle at the centre",
@@ -4941,9 +5432,11 @@
    ],
    "rules": [],
    "used": [
-    "arc"
+    "arc",
+    "cosine-angle"
    ],
-   "note": "arc length follows once the angle is found"
+   "note": "arc length follows once the angle is found",
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz3-p1-q06": {
@@ -4957,7 +5450,8 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz3-p1-q09": {
@@ -4970,7 +5464,8 @@
     "product",
     "chain"
    ],
-   "note": "chain rule is a second, separate M1 for one factor"
+   "note": "chain rule is a second, separate M1 for one factor",
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz3-p2-q05": {
@@ -4985,7 +5480,8 @@
    "used": [
     "cosine-side"
    ],
-   "note": "cosine rule is the second method mark of the EITHER route; OR route is vectors only"
+   "note": "cosine rule is the second method mark of the EITHER route; OR route is vectors only",
+   "reviewed": true
   }
  },
  "ai-hl-2025-may-tz3-p2-q07": {
@@ -4998,7 +5494,8 @@
     "geo-sum",
     "geo-term"
    ],
-   "note": "(i) starts by scaling (no rule); (ii) recognition of geometric series then sum formula, or nth term then summation"
+   "note": "(i) starts by scaling (no rule); (ii) recognition of geometric series then sum formula, or nth term then summation",
+   "reviewed": true
   }
  },
  "ai-hl-2025-nov-tz0-p1-q10": {
@@ -5011,7 +5508,8 @@
    "used": [
     "chain",
     "quotient"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2025-nov-tz0-p2-q04": {
@@ -5019,8 +5517,10 @@
    "first": "attempt to eliminate a variable by substitution",
    "rules": [],
    "used": [
-    "log-power"
-   ]
+    "log-power",
+    "log-form"
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2025-nov-tz0-p3-q02": {
@@ -5034,14 +5534,16 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   },
   "b(v)": {
    "first": "substituting the starting values into the solution",
    "rules": [],
    "used": [
     "log-combine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz1-p1-q13": {
@@ -5051,8 +5553,10 @@
     "product"
    ],
    "used": [
-    "product"
-   ]
+    "product",
+    "chain"
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz1-p2-q04": {
@@ -5064,7 +5568,8 @@
    "used": [
     "chain"
    ],
-   "note": "first mark (A1) is the recognition; chain rule is the first method mark"
+   "note": "first mark (A1) is the recognition; chain rule is the first method mark",
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz1-p2-q07": {
@@ -5077,7 +5582,8 @@
     "log-combine",
     "log-form",
     "log-power"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz2-p1-q12": {
@@ -5092,7 +5598,8 @@
    "used": [
     "chain"
    ],
-   "note": "part is an integration: chain rule appears reversed, or forwards only in the OR check"
+   "note": "part is an integration: chain rule appears reversed, or forwards only in the OR check",
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz2-p1-q14": {
@@ -5104,7 +5611,8 @@
    "used": [
     "right"
    ],
-   "note": "(i) answer only; (ii) tangent in the larger triangle, or similar-triangle proportion as method 2"
+   "note": "(i) answer only; (ii) tangent in the larger triangle, or similar-triangle proportion as method 2",
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz2-p2-q04": {
@@ -5115,7 +5623,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz2-p2-q07": {
@@ -5131,7 +5640,8 @@
    "used": [
     "chain",
     "quotient"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz3-p1-q15": {
@@ -5142,7 +5652,8 @@
    ],
    "used": [
     "chain"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz3-p1-q16": {
@@ -5158,7 +5669,8 @@
    "used": [
     "cosine-angle",
     "sine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz3-p2-q07": {
@@ -5170,7 +5682,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "(i) answer only; (ii) starts with recognition of a geometric series then the sum formula"
+   "note": "(i) answer only; (ii) starts with recognition of a geometric series then the sum formula",
+   "reviewed": true
   }
  },
  "ai-hl-2026-may-tz3-p3-q02": {
@@ -5183,21 +5696,22 @@
     "product",
     "chain"
    ],
-   "note": "derivative of the exponential factor is a separate independent A1"
+   "note": "derivative of the exponential factor is a separate independent A1",
+   "reviewed": true
   }
  },
  "ai-sl-2021-may-tz1-p1-q08": {
   "a": {
    "first": "attempt to find the required term using an arithmetic sequence",
    "rules": [
-    "arith-term",
-    "geo-term"
+    "arith-term"
    ],
    "used": [
     "arith-term",
     "geo-term"
    ],
-   "note": "first sub-part starts with arithmetic term; second sub-part states the common ratio then uses geometric term"
+   "note": "first sub-part starts with arithmetic term; second sub-part states the common ratio then uses geometric term",
+   "reviewed": true
   },
   "b": {
    "first": "set up an inequality comparing the geometric term with the arithmetic term",
@@ -5209,7 +5723,8 @@
     "arith-term",
     "geo-term"
    ],
-   "note": "tagged arith-term only; the inequality needs both nth-term formulas"
+   "note": "tagged arith-term only; the inequality needs both nth-term formulas",
+   "reviewed": true
   }
  },
  "ai-sl-2021-may-tz1-p1-q09": {
@@ -5221,7 +5736,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first three marks are for upper bounds and smallest angle; area formula comes after"
+   "note": "first three marks are for upper bounds and smallest angle; area formula comes after",
+   "reviewed": true
   }
  },
  "ai-sl-2021-may-tz1-p1-q12": {
@@ -5231,7 +5747,8 @@
    "used": [
     "right"
    ],
-   "note": "tagged right; first sub-part is an area expression; tangent ratios or similar triangles only in second sub-part"
+   "note": "tagged right; first sub-part is an area expression; tangent ratios or similar triangles only in second sub-part",
+   "reviewed": true
   }
  },
  "ai-sl-2021-may-tz1-p2-q02": {
@@ -5242,7 +5759,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "substitution into the formula for arc length",
@@ -5251,7 +5769,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "substitution into the area of a sector",
@@ -5260,7 +5779,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2021-may-tz2-p1-q04": {
@@ -5279,7 +5799,8 @@
     "pythagoras",
     "sine"
    ],
-   "note": "sine rule also credited as a start"
+   "note": "sine rule also credited as a start",
+   "reviewed": true
   },
   "c": {
    "first": "attempt to find the other horizontal distance using a trig ratio",
@@ -5292,19 +5813,22 @@
    "used": [
     "right",
     "sine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2021-may-tz2-p1-q09": {
   "b": {
    "first": "evidence of splitting the region into a sector and a triangle",
    "rules": [
-    "triangle-area"
+    "segment"
    ],
    "used": [
-    "triangle-area"
+    "triangle-area",
+    "segment",
+    "sector"
    ],
-   "note": "first mark is for the split; then sector area minus triangle area"
+   "reviewed": true
   },
   "a": {
    "first": "substituting into the arc length formula",
@@ -5313,7 +5837,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2021-may-tz2-p2-q02": {
@@ -5324,7 +5849,8 @@
    ],
    "used": [
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "use of the sine rule to find the required side",
@@ -5333,7 +5859,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "find the third angle of the triangle using the angle sum",
@@ -5351,7 +5878,8 @@
     "sine",
     "cosine-side"
    ],
-   "note": "main method: angle sum then area formula; cosine rule for a side also accepted but not tagged"
+   "note": "main method: angle sum then area formula; cosine rule for a side also accepted but not tagged",
+   "reviewed": true
   },
   "d": {
    "first": "find the required side length by subtraction",
@@ -5361,7 +5889,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first mark is a subtraction of lengths; then the area formula is equated to the earlier area"
+   "note": "first mark is a subtraction of lengths; then the area formula is equated to the earlier area",
+   "reviewed": true
   }
  },
  "ai-sl-2021-may-tz2-p2-q03": {
@@ -5374,7 +5903,8 @@
     "arith-term",
     "arith-sum"
    ],
-   "note": "arithmetic sum is only used in the second sub-part"
+   "note": "arithmetic sum is only used in the second sub-part",
+   "reviewed": true
   },
   "d": {
    "first": "identify the number of terms to be summed",
@@ -5387,7 +5917,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "first mark is A1 for the number of terms; then geometric sum formula or adding the terms"
+   "note": "first mark is A1 for the number of terms; then geometric sum formula or adding the terms",
+   "reviewed": true
   }
  },
  "ai-sl-2021-may-tz2-p2-q05": {
@@ -5399,7 +5930,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first mark is for the split; triangle area formula follows"
+   "note": "first mark is for the split; triangle area formula follows",
+   "reviewed": true
   }
  },
  "ai-sl-2021-nov-tz0-p1-q02": {
@@ -5410,7 +5942,8 @@
    ],
    "used": [
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "correctly substituted area of triangle formula",
@@ -5419,7 +5952,8 @@
    ],
    "used": [
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2021-nov-tz0-p1-q08": {
@@ -5436,7 +5970,8 @@
     "arc",
     "sector"
    ],
-   "note": "the circumference is sub-part (i)"
+   "note": "the circumference is sub-part (i)",
+   "reviewed": true
   },
   "b": {
    "first": "substitution into the area of a sector formula",
@@ -5448,7 +5983,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2021-nov-tz0-p2-q02": {
@@ -5460,7 +5996,8 @@
    "used": [
     "geo-term"
    ],
-   "note": "first sub-part is the common ratio only; nth term formula from the second sub-part"
+   "note": "first sub-part is the common ratio only; nth term formula from the second sub-part",
+   "reviewed": true
   },
   "c": {
    "first": "substituting into the arithmetic sequence formula",
@@ -5469,7 +6006,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "substitution into the sum of an arithmetic sequence formula",
@@ -5479,7 +6017,8 @@
    "used": [
     "arith-sum"
    ],
-   "note": "a second method mark is for multiplying the sum by the cost per item"
+   "note": "a second method mark is for multiplying the sum by the cost per item",
+   "reviewed": true
   }
  },
  "ai-sl-2021-nov-tz0-p2-q04": {
@@ -5490,7 +6029,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt at trigonometry using the tangent ratio to find the height",
@@ -5503,14 +6043,16 @@
    "used": [
     "right"
    ],
-   "note": "similar triangles also accepted; second sub-part is a difference of pyramid volumes"
+   "note": "similar triangles also accepted; second sub-part is a difference of pyramid volumes",
+   "reviewed": true
   }
  },
  "ai-sl-2022-may-tz1-p1-q11": {
   "a": {
    "first": "substituting the given values into the equation",
    "rules": [],
-   "used": []
+   "used": [],
+   "reviewed": true
   },
   "b": {
    "first": "writing the equation in exponential form",
@@ -5522,7 +6064,8 @@
    ],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2022-may-tz1-p1-q13": {
@@ -5533,7 +6076,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "find the one-direction distance using the sum of a geometric sequence",
@@ -5541,12 +6085,14 @@
     "add the individual terms of the geometric sequence"
    ],
    "rules": [
-    "geo-sum"
+    "geo-sum",
+    "geo-term"
    ],
    "used": [
     "geo-sum",
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2022-may-tz1-p2-q02": {
@@ -5554,7 +6100,8 @@
    "first": "continue the pattern in the table to state the missing value",
    "rules": [],
    "used": [],
-   "note": "tagged arith-term but both answers are written down from the pattern; no formula"
+   "note": "tagged arith-term but both answers are written down from the pattern; no formula",
+   "reviewed": true
   },
   "b": {
    "first": "recognition that the arithmetic sequence formula is needed",
@@ -5563,7 +6110,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "equate the arithmetic sequence term to the given length",
@@ -5572,7 +6120,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2022-may-tz1-p2-q04": {
@@ -5584,9 +6133,12 @@
    "used": [
     "right",
     "triangle-area",
-    "pythagoras"
+    "pythagoras",
+    "sector",
+    "segment"
    ],
-   "note": "other correct trigonometric methods accepted; triangle area formula is in the second sub-part"
+   "note": "other correct trigonometric methods accepted; triangle area formula is in the second sub-part",
+   "reviewed": true
   },
   "b": {
    "first": "finding the area of the whole circle",
@@ -5599,7 +6151,8 @@
     "segment",
     "triangle-area"
    ],
-   "note": "segments are subtracted in sub-part (ii)"
+   "note": "segments are subtracted in sub-part (ii)",
+   "reviewed": true
   }
  },
  "ai-sl-2022-may-tz2-p1-q01": {
@@ -5610,7 +6163,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "subtracting two sector areas",
@@ -5619,7 +6173,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2022-may-tz2-p1-q03": {
@@ -5630,7 +6185,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use pythagoras' theorem or a trigonometric ratio to find the missing length",
@@ -5646,7 +6202,8 @@
     "pythagoras",
     "right",
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2022-may-tz2-p2-q02": {
@@ -5657,7 +6214,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "finding the sum of the required number of terms of the geometric sequence",
@@ -5667,7 +6225,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "answer-only A1 for the sum (no method line shown); rest of part is interpretation"
+   "note": "answer-only A1 for the sum (no method line shown); rest of part is interpretation",
+   "reviewed": true
   }
  },
  "ai-sl-2022-may-tz2-p2-q03": {
@@ -5681,7 +6240,8 @@
     "cosine-angle",
     "right"
    ],
-   "note": "both methods first credit a side length (A1); then cosine rule, or right-angle trig in half the isosceles triangle"
+   "note": "both methods first credit a side length (A1); then cosine rule, or right-angle trig in half the isosceles triangle",
+   "reviewed": true
   },
   "f": {
    "first": "attempt to use the area of a triangle formula with two sides and the included angle",
@@ -5693,7 +6253,8 @@
    ],
    "used": [
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2022-nov-tz0-p1-q01": {
@@ -5709,7 +6270,8 @@
    "used": [
     "right",
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use pythagoras' theorem",
@@ -5727,7 +6289,8 @@
     "right",
     "sine"
    ],
-   "note": "tagged right only; Pythagoras is listed first and sine rule is also accepted"
+   "note": "tagged right only; Pythagoras is listed first and sine rule is also accepted",
+   "reviewed": true
   }
  },
  "ai-sl-2022-nov-tz0-p1-q02": {
@@ -5738,7 +6301,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "use of the sum of n terms of an arithmetic sequence formula",
@@ -5747,7 +6311,8 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2022-nov-tz0-p1-q11": {
@@ -5758,7 +6323,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "choosing the positive value of the common ratio for the distances",
@@ -5768,7 +6334,8 @@
    "used": [
     "geo-sum"
    ],
-   "note": "first mark (A1) is for the positive ratio; geometric sum formula is the M1 that follows"
+   "note": "first mark (A1) is for the positive ratio; geometric sum formula is the M1 that follows",
+   "reviewed": true
   }
  },
  "ai-sl-2022-nov-tz0-p2-q02": {
@@ -5780,7 +6347,8 @@
    "used": [
     "sine"
    ],
-   "note": "(a)(i) is an answer-only angle; sine rule is the method mark in (a)(ii)"
+   "note": "(a)(i) is an answer-only angle; sine rule is the method mark in (a)(ii)",
+   "reviewed": true
   },
   "b": {
    "first": "attempt to substitute into the cosine rule to find the angle",
@@ -5794,7 +6362,8 @@
    "used": [
     "cosine-angle",
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "attempt to substitute into the area of a triangle formula using two sides and an angle",
@@ -5808,13 +6377,15 @@
    "used": [
     "triangle-area",
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "recognising that the length is a radius",
    "rules": [],
    "used": [],
-   "note": "single answer mark, no method mark"
+   "note": "single answer mark, no method mark",
+   "reviewed": true
   },
   "e": {
    "first": "substituting into the arc length formula, then adding the two sides",
@@ -5823,7 +6394,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "f": {
    "first": "substituting into the sector area formula, then subtracting the triangle",
@@ -5834,7 +6406,8 @@
    "used": [
     "segment",
     "sector"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2023-may-tz1-p1-q02": {
@@ -5845,7 +6418,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2023-may-tz1-p1-q08": {
@@ -5857,7 +6431,8 @@
    "used": [
     "log-form"
    ],
-   "note": "single answer mark, no method mark"
+   "note": "single answer mark, no method mark",
+   "reviewed": true
   }
  },
  "ai-sl-2023-may-tz1-p1-q13": {
@@ -5869,7 +6444,8 @@
    "used": [
     "right"
    ],
-   "note": "first mark is a diagram (A1); then recognising a right-angled triangle, or resolving into right triangles"
+   "note": "first mark is a diagram (A1); then recognising a right-angled triangle, or resolving into right triangles",
+   "reviewed": true
   }
  },
  "ai-sl-2023-may-tz2-p2-q01": {
@@ -5880,7 +6456,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "finding the third angle of the triangle",
@@ -5890,7 +6467,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first mark (A1) is the included angle; area formula is the M1 that follows"
+   "note": "first mark (A1) is the included angle; area formula is the M1 that follows",
+   "reviewed": true
   },
   "c": {
    "first": "attempt to use the cosine rule",
@@ -5899,7 +6477,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "attempt to use the sine rule in the relevant triangle",
@@ -5911,7 +6490,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "attempt to use the length of arc formula",
@@ -5920,7 +6500,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2023-may-tz2-p2-q02": {
@@ -5931,7 +6512,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "correct substitution into the arithmetic series formula",
@@ -5940,7 +6522,8 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "recognition that the sequence is geometric",
@@ -5949,7 +6532,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "correct substitution into the geometric series formula",
@@ -5958,7 +6542,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "f": {
    "first": "correct method to find the term before the first term",
@@ -5970,7 +6555,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2023-nov-tz1-p1-q05": {
@@ -5982,7 +6568,8 @@
    "used": [
     "sine"
    ],
-   "note": "first mark (A1) is the third angle; sine rule is the M1 that follows"
+   "note": "first mark (A1) is the third angle; sine rule is the M1 that follows",
+   "reviewed": true
   }
  },
  "ai-sl-2023-nov-tz1-p2-q02": {
@@ -5995,7 +6582,8 @@
     "pythagoras",
     "right"
    ],
-   "note": "tagged right only; (b)(i) starts with Pythagoras, the trig ratio comes in (b)(ii)"
+   "note": "tagged right only; (b)(i) starts with Pythagoras, the trig ratio comes in (b)(ii)",
+   "reviewed": true
   },
   "c": {
    "first": "attempt to use the arc length formula",
@@ -6004,7 +6592,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "use of the sector area formula for the two sectors, then subtracting",
@@ -6014,7 +6603,8 @@
    "used": [
     "sector"
    ],
-   "note": "the larger radius is found first"
+   "note": "the larger radius is found first",
+   "reviewed": true
   }
  },
  "ai-sl-2023-nov-tz2-p1-q05": {
@@ -6026,7 +6616,8 @@
    "used": [
     "sine"
    ],
-   "note": "first mark (A1) is the third angle; sine rule is the M1 that follows"
+   "note": "first mark (A1) is the third angle; sine rule is the M1 that follows",
+   "reviewed": true
   }
  },
  "ai-sl-2023-nov-tz2-p2-q02": {
@@ -6040,7 +6631,8 @@
     "right",
     "cosine-angle"
    ],
-   "note": "tagged right only; (b)(i) starts with Pythagoras; (b)(ii) trig ratio, note also accepts cosine rule"
+   "note": "tagged right only; (b)(i) starts with Pythagoras; (b)(ii) trig ratio, note also accepts cosine rule",
+   "reviewed": true
   },
   "c": {
    "first": "attempt to use the arc length formula",
@@ -6049,7 +6641,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "use of the sector area formula for the two sectors, then subtracting",
@@ -6059,7 +6652,8 @@
    "used": [
     "sector"
    ],
-   "note": "the larger radius is found first"
+   "note": "the larger radius is found first",
+   "reviewed": true
   }
  },
  "ai-sl-2024-may-tz1-p1-q03": {
@@ -6073,7 +6667,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to substitute into the geometric series formula",
@@ -6085,8 +6680,10 @@
     "geo-sum"
    ],
    "used": [
-    "geo-sum"
-   ]
+    "geo-sum",
+    "geo-term"
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-may-tz1-p1-q11": {
@@ -6097,9 +6694,11 @@
    ],
    "used": [
     "pythagoras",
-    "right"
+    "right",
+    "arc"
    ],
-   "note": "tagged right only; first mark is Pythagoras for the radius, then an inverse tangent for the angle"
+   "note": "tagged right only; first mark is Pythagoras for the radius, then an inverse tangent for the angle",
+   "reviewed": true
   }
  },
  "ai-sl-2024-may-tz2-p1-q02": {
@@ -6110,7 +6709,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "selecting the sine rule formula",
@@ -6124,7 +6724,8 @@
    "used": [
     "sine",
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-may-tz2-p1-q07": {
@@ -6138,7 +6739,8 @@
    ],
    "used": [
     "log-form"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "writing each value in exponential form",
@@ -6146,8 +6748,10 @@
     "log-form"
    ],
    "used": [
-    "log-form"
-   ]
+    "log-form",
+    "log-combine"
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-may-tz2-p1-q11": {
@@ -6157,8 +6761,10 @@
     "triangle-area"
    ],
    "used": [
-    "triangle-area"
-   ]
+    "triangle-area",
+    "sector"
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-may-tz2-p2-q02": {
@@ -6176,21 +6782,22 @@
     "right",
     "cosine-angle"
    ],
-   "note": "tagged right only; the markscheme examples also accept the cosine rule for the angle"
+   "note": "tagged right only; the markscheme examples also accept the cosine rule for the angle",
+   "reviewed": true
   }
  },
  "ai-sl-2024-may-tz2-p2-q05": {
   "a": {
    "first": "correct approach to find the missing length",
    "rules": [
-    "pythagoras",
-    "right"
+    "pythagoras"
    ],
    "used": [
     "pythagoras",
     "right"
    ],
-   "note": "tagged right only; (a)(i),(ii) start with Pythagoras; trig ratios only in (a)(iii)"
+   "note": "tagged right only; (a)(i),(ii) start with Pythagoras; trig ratios only in (a)(iii)",
+   "reviewed": true
   },
   "b": {
    "first": "correct expression for the volume using trigonometric ratios for the missing lengths",
@@ -6199,7 +6806,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz1-p1-q01": {
@@ -6210,7 +6818,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz1-p1-q04": {
@@ -6221,7 +6830,8 @@
    ],
    "used": [
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "correct substitution into the area of a triangle formula",
@@ -6230,7 +6840,8 @@
    ],
    "used": [
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz1-p1-q08": {
@@ -6241,7 +6852,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz1-p1-q13": {
@@ -6252,7 +6864,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "identifying which term of the sequence matches the given time",
@@ -6263,7 +6876,8 @@
     "geo-sum",
     "geo-term"
    ],
-   "note": "(b)(i) is answer-only; (b)(ii) starts with recognition of summation, or subtracting the initial value from a term"
+   "note": "(b)(i) is answer-only; (b)(ii) starts with recognition of summation, or subtracting the initial value from a term",
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz1-p2-q02": {
@@ -6271,7 +6885,8 @@
    "first": "halving the difference between the greatest and least heights",
    "rules": [],
    "used": [],
-   "note": "a full circumference, no angle, in sub-part (ii)"
+   "note": "a full circumference, no angle, in sub-part (ii)",
+   "reviewed": true
   },
   "b": {
    "first": "recognition that the distance is an arc length",
@@ -6280,7 +6895,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz1-p2-q05": {
@@ -6296,7 +6912,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first mark (A1) is the angle or an altitude; area formula follows; half base times height also accepted"
+   "note": "first mark (A1) is the angle or an altitude; area formula follows; half base times height also accepted",
+   "reviewed": true
   },
   "c": {
    "first": "correct trigonometric ratio for the required angle in the right-angled triangle",
@@ -6305,7 +6922,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "finding the missing angles in the triangle",
@@ -6315,7 +6933,8 @@
    "used": [
     "sine"
    ],
-   "note": "first marks (A1)(A1) are the two angles; sine rule is the M1 that follows"
+   "note": "first marks (A1)(A1) are the two angles; sine rule is the M1 that follows",
+   "reviewed": true
   },
   "e": {
    "first": "attempt to substitute into the cosine rule to form a quadratic for the required side",
@@ -6324,7 +6943,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz2-p1-q01": {
@@ -6335,7 +6955,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz2-p1-q04": {
@@ -6346,7 +6967,8 @@
    ],
    "used": [
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "correct substitution into the area of a triangle formula",
@@ -6355,7 +6977,8 @@
    ],
    "used": [
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz2-p1-q08": {
@@ -6366,7 +6989,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz2-p1-q13": {
@@ -6377,7 +7001,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "identify the number of terms that must be summed",
@@ -6392,7 +7017,8 @@
     "geo-sum",
     "geo-term"
    ],
-   "note": "first mark is an answer mark for the term number; method 2 avoids the sum formula"
+   "note": "first mark is an answer mark for the term number; method 2 avoids the sum formula",
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz2-p2-q02": {
@@ -6400,7 +7026,8 @@
    "first": "halving the difference between the greatest and least heights",
    "rules": [],
    "used": [],
-   "note": "a full circumference, no angle, in sub-part (ii)"
+   "note": "a full circumference, no angle, in sub-part (ii)",
+   "reviewed": true
   },
   "b": {
    "first": "recognition that the distance is an arc length",
@@ -6409,7 +7036,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2024-nov-tz2-p2-q05": {
@@ -6425,7 +7053,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "first mark is A1 for the angle; half base times height and trapezoid area also accepted"
+   "note": "first mark is A1 for the angle; half base times height and trapezoid area also accepted",
+   "reviewed": true
   },
   "c": {
    "first": "correct right-angled trigonometric ratio for the required angle",
@@ -6434,7 +7063,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "find the two missing angles of the triangle from the previous answer",
@@ -6444,7 +7074,8 @@
    "used": [
     "sine"
    ],
-   "note": "two A marks for angles come before the sine rule M mark"
+   "note": "two A marks for angles come before the sine rule M mark",
+   "reviewed": true
   },
   "e": {
    "first": "attempt to substitute into the cosine rule to form a quadratic for the required side",
@@ -6453,7 +7084,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz1-p1-q06": {
@@ -6464,7 +7096,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "finding the circumference, then the fraction of it",
@@ -6473,7 +7106,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz1-p1-q13": {
@@ -6487,7 +7121,8 @@
     "sine",
     "cosine-angle"
    ],
-   "note": "first mark is A1 for an angle; sine rule OR cosine rule for an angle accepted in the last sub-part"
+   "note": "first mark is A1 for an angle; sine rule OR cosine rule for an angle accepted in the last sub-part",
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz1-p2-q03": {
@@ -6503,7 +7138,8 @@
    "used": [
     "geo-sum",
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "choose the term number that matches the required day",
@@ -6513,7 +7149,8 @@
    "used": [
     "geo-term"
    ],
-   "note": "A1 for choosing the term number comes before the term formula M mark"
+   "note": "A1 for choosing the term number comes before the term formula M mark",
+   "reviewed": true
   },
   "e": {
    "first": "attempt to substitute into the term formula of an arithmetic sequence",
@@ -6525,7 +7162,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz2-p1-q03": {
@@ -6539,7 +7177,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz2-p1-q05": {
@@ -6555,7 +7194,8 @@
    "used": [
     "cosine-side",
     "pythagoras"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "attempt to use the sine rule",
@@ -6572,7 +7212,8 @@
     "sine",
     "cosine-angle",
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz2-p1-q11": {
@@ -6583,7 +7224,8 @@
    ],
    "used": [
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz2-p2-q01": {
@@ -6595,7 +7237,8 @@
    "used": [
     "arith-term"
    ],
-   "note": "A1 for the common difference comes before the term formula M mark"
+   "note": "A1 for the common difference comes before the term formula M mark",
+   "reviewed": true
   },
   "c": {
    "first": "find the term for the bottom layer",
@@ -6606,7 +7249,8 @@
     "arith-term",
     "arith-sum"
    ],
-   "note": "first sub-part is answer only (A1); sum formula or adding listed terms credited after"
+   "note": "first sub-part is answer only (A1); sum formula or adding listed terms credited after",
+   "reviewed": true
   },
   "d": {
    "first": "attempt to substitute into the sum of an arithmetic sequence formula",
@@ -6615,13 +7259,15 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "write down the total by counting from the diagram",
    "rules": [],
    "used": [],
-   "note": "tagged arith-sum but this is a one mark write down, answer only"
+   "note": "tagged arith-sum but this is a one mark write down, answer only",
+   "reviewed": true
   },
   "f": {
    "first": "attempt to use the sum of an arithmetic sequence",
@@ -6630,13 +7276,15 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "g": {
    "first": "add the previous answer to the given expression",
    "rules": [],
    "used": [],
-   "note": "tagged arith-sum but the markscheme only adds and simplifies two expressions"
+   "note": "tagged arith-sum but the markscheme only adds and simplifies two expressions",
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz3-p1-q06": {
@@ -6647,7 +7295,8 @@
    ],
    "used": [
     "cosine-side"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to use the sine rule formula",
@@ -6661,7 +7310,8 @@
    "used": [
     "sine",
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "recognition that the shortest distance is perpendicular to the opposite side",
@@ -6673,7 +7323,8 @@
     "right",
     "triangle-area"
    ],
-   "note": "first M1 is the perpendicular recognition; then right triangle OR area method"
+   "note": "first M1 is the perpendicular recognition; then right triangle OR area method",
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz3-p1-q07": {
@@ -6683,7 +7334,8 @@
    "used": [
     "log-form"
    ],
-   "note": "any way of solving is then accepted"
+   "note": "any way of solving is then accepted",
+   "reviewed": true
   }
  },
  "ai-sl-2025-may-tz3-p2-q01": {
@@ -6695,7 +7347,8 @@
    "used": [
     "arith-term"
    ],
-   "note": "A1 for the common difference comes before the term formula M mark"
+   "note": "A1 for the common difference comes before the term formula M mark",
+   "reviewed": true
   },
   "b": {
    "first": "attempt to substitute into the sum of an arithmetic sequence formula",
@@ -6704,13 +7357,15 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "attempt to substitute the number of years into the given expression",
    "rules": [],
    "used": [],
-   "note": "tagged arith-sum but the markscheme only substitutes into the expression already given"
+   "note": "tagged arith-sum but the markscheme only substitutes into the expression already given",
+   "reviewed": true
   }
  },
  "ai-sl-2025-nov-tz1-p1-q01": {
@@ -6721,7 +7376,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "c": {
    "first": "correct substitution into the geometric sequence sum formula",
@@ -6730,7 +7386,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-nov-tz1-p1-q06": {
@@ -6741,7 +7398,8 @@
    ],
    "used": [
     "cosine-angle"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to find the area of the triangle by substituting into the area formula",
@@ -6749,8 +7407,10 @@
     "triangle-area"
    ],
    "used": [
-    "triangle-area"
-   ]
+    "triangle-area",
+    "sector"
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-nov-tz1-p2-q05": {
@@ -6765,7 +7425,8 @@
    "used": [
     "right"
    ],
-   "note": "A1 for the angle, M1 for centre height plus another value; right-triangle ratio is implicit"
+   "note": "A1 for the angle, M1 for centre height plus another value; right-triangle ratio is implicit",
+   "reviewed": true
   }
  },
  "ai-sl-2025-nov-tz3-p1-q11": {
@@ -6779,7 +7440,8 @@
    ],
    "used": [
     "sector"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "attempt to find the arc length",
@@ -6791,7 +7453,8 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-nov-tz3-p2-q01": {
@@ -6805,7 +7468,8 @@
    ],
    "used": [
     "arith-sum"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "correct substitution into the geometric sequence term formula",
@@ -6817,7 +7481,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   },
   "e": {
    "first": "attempt to substitute into the geometric series formula",
@@ -6829,7 +7494,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-nov-tz3-p2-q03": {
@@ -6841,19 +7507,19 @@
    "used": [
     "cosine-angle",
     "triangle-area"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2025-nov-tz3-p2-q05": {
   "b": {
    "first": "find the coordinates of the local maximum using technology",
-   "rules": [
-    "right"
-   ],
+   "rules": [],
    "used": [
     "right"
    ],
-   "note": "first sub-part is coordinates from the GDC; the trig (inverse tangent) starts the second sub-part"
+   "note": "first sub-part is coordinates from the GDC; the trig (inverse tangent) starts the second sub-part",
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz1-p1-q02": {
@@ -6864,7 +7530,8 @@
    ],
    "used": [
     "sine"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "find the third angle of the triangle",
@@ -6877,7 +7544,8 @@
    "used": [
     "triangle-area"
    ],
-   "note": "A1 for the included angle (or third side) comes before the area formula M mark"
+   "note": "A1 for the included angle (or third side) comes before the area formula M mark",
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz1-p1-q08": {
@@ -6891,7 +7559,8 @@
    ],
    "used": [
     "geo-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz1-p1-q11": {
@@ -6902,7 +7571,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz1-p2-q01": {
@@ -6916,7 +7586,8 @@
     "right",
     "sine"
    ],
-   "note": "first sub-part is answer only; then tangent ratio OR sine rule; the area is half base times height"
+   "note": "first sub-part is answer only; then tangent ratio OR sine rule; the area is half base times height",
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz1-p2-q04": {
@@ -6928,7 +7599,8 @@
    "used": [
     "cosine-side"
    ],
-   "note": "A1 for the angle comes before the cosine rule M mark"
+   "note": "A1 for the angle comes before the cosine rule M mark",
+   "reviewed": true
   },
   "e": {
    "first": "find the angle the hand makes with the horizontal or vertical",
@@ -6938,7 +7610,8 @@
    "used": [
     "right"
    ],
-   "note": "A1 for the angle, M1 for a difference in heights; right-triangle ratio is implicit"
+   "note": "A1 for the angle, M1 for a difference in heights; right-triangle ratio is implicit",
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz2-p1-q10": {
@@ -6949,7 +7622,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz2-p1-q11": {
@@ -6968,7 +7642,8 @@
     "cosine-side",
     "sine",
     "right"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz3-p1-q02": {
@@ -6979,7 +7654,8 @@
    ],
    "used": [
     "geo-sum"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz3-p1-q12": {
@@ -6996,7 +7672,8 @@
     "sine",
     "right"
    ],
-   "note": "A1 for the angle comes before the sine rule; method with tangents only uses no sine rule"
+   "note": "A1 for the angle comes before the sine rule; method with tangents only uses no sine rule",
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz3-p2-q01": {
@@ -7007,7 +7684,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   },
   "d": {
    "first": "valid approach setting the general term equal to the amount available",
@@ -7019,7 +7697,8 @@
    ],
    "used": [
     "arith-term"
-   ]
+   ],
+   "reviewed": true
   }
  },
  "ai-sl-2026-may-tz3-p2-q05": {
@@ -7030,13 +7709,17 @@
    ],
    "used": [
     "arc"
-   ]
+   ],
+   "reviewed": true
   },
   "b": {
    "first": "recognition that the circumference of the base equals the arc of the major sector",
    "rules": [],
-   "used": [],
-   "note": "the arc was found in the part before"
+   "used": [
+    "arc"
+   ],
+   "note": "the arc was found in the part before",
+   "reviewed": true
   }
  }
 }

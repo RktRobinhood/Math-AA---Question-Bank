@@ -3580,15 +3580,13 @@
     {
      "label": "b",
      "syllabus": [
-      "5.9",
-      "5.6"
+      "5.9"
      ],
      "skill": "Acceleration as derivative of velocity at direction change",
-     "review": "agreed",
+     "review": "adjudicated",
      "sub": [
       "SL5.9.rest-and-direction",
-      "SL5.9.velocity-acceleration",
-      "SL5.6.chain-rule"
+      "SL5.9.velocity-acceleration"
      ],
      "subPassA": [
       "SL5.9.rest-and-direction",
@@ -3598,7 +3596,8 @@
      "subPassB": [
       "SL5.9.rest-and-direction",
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "rationale": "December 2026: 5.6 removed. The derivative is found with technology and no differentiation rule earns a mark, so the marks are for reading the derivative as a rate."
     },
     {
      "label": "c",
@@ -4502,14 +4501,12 @@
     {
      "label": "b",
      "syllabus": [
-      "5.9",
-      "5.6"
+      "5.9"
      ],
      "skill": "Acceleration as derivative of velocity, solve a = -1.9 on GDC",
-     "review": "agreed",
+     "review": "adjudicated",
      "sub": [
-      "SL5.9.velocity-acceleration",
-      "SL5.6.product-rule"
+      "SL5.9.velocity-acceleration"
      ],
      "subPassA": [
       "SL5.9.velocity-acceleration"
@@ -4517,7 +4514,8 @@
      "subPassB": [
       "SL5.9.velocity-acceleration",
       "SL5.6.product-rule"
-     ]
+     ],
+     "rationale": "December 2026: 5.6 removed. The derivative is found with technology and no differentiation rule earns a mark, so the marks are for reading the derivative as a rate."
     },
     {
      "label": "c",
@@ -10165,12 +10163,11 @@
     {
      "label": "c",
      "syllabus": [
-      "5.1",
-      "5.6"
+      "5.1"
      ],
      "skill": "Rate of change of sinusoidal model at a point",
      "review": "adjudicated",
-     "rationale": "The M1 is 'recognition that H'(13) is required', i.e. the derivative as a rate of change (5.1), with differentiating the sine model (5.6) as the supporting skill.",
+     "rationale": "December 2026: 5.6 removed. The derivative is found with technology and no differentiation rule earns a mark, so the marks are for reading the derivative as a rate.",
      "passA": [
       "5.1",
       "5.6"
@@ -10180,8 +10177,7 @@
       "5.1"
      ],
      "sub": [
-      "SL5.1.interpret-derivative",
-      "SL5.6.chain-rule"
+      "SL5.1.interpret-derivative"
      ],
      "subPassA": [
       "SL5.1.interpret-derivative",
@@ -14071,7 +14067,7 @@
      "skill": "Extend arithmetic pattern to find next term of sum",
      "review": "agreed",
      "sub": [
-      "SL1.2.nth-term",
+      "SL1.2.sum",
       "SL1.2.model"
      ],
      "subPassA": [
@@ -14080,7 +14076,8 @@
      ],
      "subPassB": [
       "SL1.2.nth-term"
-     ]
+     ],
+     "rationale": "December 2026: the marks are for adding the next row to the total, a sum, not for finding a term."
     },
     {
      "label": "c",

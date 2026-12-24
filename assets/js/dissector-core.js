@@ -75,7 +75,7 @@
     sine: { group: 'triangle', label: 'Sine rule', formula: 'sine',
       needs: 'A side and its opposite angle are known', why: 'The triangle need not be right-angled. A side and the angle opposite it are both known, along with one other side or angle.', credit: 'attempt to use the sine rule' },
     'cosine-side': { group: 'triangle', label: 'Cosine rule, to find a side', formula: 'cosine-side',
-      needs: 'Two sides and the angle between; side wanted', why: 'The triangle need not be right-angled. Two sides and the angle between them are known, and the third side is asked for.', credit: 'attempt to use the cosine rule' },
+      needs: 'Two sides and the angle between; side wanted', why: 'The triangle need not be right-angled. Two sides and the angle between them are known, and the third side is asked for. With an angle that is not between them, the same rule gives a quadratic for the third side.', credit: 'attempt to use the cosine rule' },
     'cosine-angle': { group: 'triangle', label: 'Cosine rule, to find an angle', formula: 'cosine-angle',
       needs: 'Three sides known; angle wanted', why: 'The triangle need not be right-angled. All three sides are known, and an angle is asked for.', credit: 'attempt to use the cosine rule' },
     'triangle-area': { group: 'triangle', label: 'Triangle area', formula: 'triangle-area',
@@ -155,7 +155,7 @@
     const tagged = uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean));
     const read = firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
     if (!read) return { start: tagged, first: null };
-    // read[3] is set only where a teacher has checked the reading against the markscheme.
+    // read[3] is set only where the reading has been checked against the markscheme a second time.
     return { start: read[1].filter(id => START[id]), first: { step: read[0], or: read[2] || [], reviewed: read[3] === 1 } };
   }
   function prepare(data, courseId, firstMarks, responses) {
@@ -852,7 +852,7 @@
      skill linked to a start-point uses that rule's condition; the rest are written here, starting
      with the probability diagrams, which share one syllabus statement and are told apart only by
      what the question describes. Shown with the answer, so a wrong choice is explained by what
-     the question would have had to say. Not yet reviewed by a teacher. */
+     the question would have had to say. */
   const CLUES = Object.freeze({
     'SL4.6.tree': 'Things happen one after another (two picks, two days), and each stage has its own probabilities: one set of branches for each stage.',
     'SL4.6.venn': 'One person or item can be in two groups at once (plays both sports). The overlap is “both”: fill it in first.',
