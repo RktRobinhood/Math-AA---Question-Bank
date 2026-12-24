@@ -4678,7 +4678,7 @@ QB_PRACTICE_PARTS.push([37, function () { // chal-c-2.js
   }, { calc: false });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([56, function () { // practice-games-2009-deck-composition.js
+QB_PRACTICE_PARTS.push([57, function () { // practice-games-2009-deck-composition.js
 /* Dominion inspiration: original deck composition and hand probabilities. */
 (function(root){
   "use strict";
@@ -4761,7 +4761,7 @@ QB_PRACTICE_PARTS.push([56, function () { // practice-games-2009-deck-compositio
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([58, function () { // practice-games-2011.js
+QB_PRACTICE_PARTS.push([59, function () { // practice-games-2011.js
 /* Square-layer block builds. Original mathematical scenario, inspired by block-building games. */
 (function(root){
   "use strict";
@@ -4810,7 +4810,7 @@ QB_PRACTICE_PARTS.push([58, function () { // practice-games-2011.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([59, function () { // practice-games-2012.js
+QB_PRACTICE_PARTS.push([60, function () { // practice-games-2012.js
 /* Inventory counting model, with coordinates unique up to turning the bar end-for-end. */
 (function(root){
   "use strict";
@@ -4866,7 +4866,7 @@ QB_PRACTICE_PARTS.push([59, function () { // practice-games-2012.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([65, function () { // practice-games-2018-bracket.js
+QB_PRACTICE_PARTS.push([66, function () { // practice-games-2018-bracket.js
 /* Original AA HL Practice model inspired by a fighting-game tournament bracket. */
 (function(root){
   "use strict";
@@ -4951,7 +4951,7 @@ QB_PRACTICE_PARTS.push([65, function () { // practice-games-2018-bracket.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([71, function () { // practice-games-2024-card-hand-ranks.js
+QB_PRACTICE_PARTS.push([72, function () { // practice-games-2024-card-hand-ranks.js
 /* Original Practice, inspired by 2024 games. */
 
 (function(root){
@@ -4985,7 +4985,7 @@ QB_PRACTICE_PARTS.push([71, function () { // practice-games-2024-card-hand-ranks
  });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([74, function () { // practice-next20-animation-dial.js
+QB_PRACTICE_PARTS.push([75, function () { // practice-next20-animation-dial.js
 /* Original fictional replay zoom model (AA HL 1.9 × 5.19). */
 (function(root){
   "use strict";
@@ -5028,7 +5028,7 @@ QB_PRACTICE_PARTS.push([74, function () { // practice-next20-animation-dial.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([84, function () { // practice-next20-no-double-draw.js
+QB_PRACTICE_PARTS.push([85, function () { // practice-next20-no-double-draw.js
 /* Original four-rank draw-or-bank classroom game. Inspiration: https://theop.games/products/flip-7 */
 (function(root){
   "use strict";
@@ -5098,7 +5098,7 @@ QB_PRACTICE_PARTS.push([84, function () { // practice-next20-no-double-draw.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([91, function () { // practice-visual-v03-pegs.js
+QB_PRACTICE_PARTS.push([92, function () { // practice-visual-v03-pegs.js
 /* V03: a three-peg puzzle motivates, but does not replace, an induction argument. */
 (function(root){
   "use strict";
@@ -5160,7 +5160,7 @@ QB_PRACTICE_PARTS.push([91, function () { // practice-visual-v03-pegs.js
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([93, function () { // practice-visual-v05-dial.js
+QB_PRACTICE_PARTS.push([94, function () { // practice-visual-v05-dial.js
 /* V05: one Argand-space dial, from reading a radius to inverse turn constraints. */
 (function(root){
   "use strict";
@@ -5236,7 +5236,7 @@ QB_PRACTICE_PARTS.push([93, function () { // practice-visual-v05-dial.js
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([97, function () { // practice-visual-v09-clues.js
+QB_PRACTICE_PARTS.push([98, function () { // practice-visual-v09-clues.js
 /* V09: clue cards with independent clues within a pack, and a real posterior reversal. */
 (function(root){
   "use strict";
@@ -5301,7 +5301,7 @@ QB_PRACTICE_PARTS.push([97, function () { // practice-visual-v09-clues.js
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([99, function () { // practice-visual-v11-crafting-audit.js
+QB_PRACTICE_PARTS.push([100, function () { // practice-visual-v11-crafting-audit.js
 /* V11: one illustrated inventory, from translating a recipe to auditing a report. */
 (function(root){
   "use strict";
@@ -5378,7 +5378,7 @@ QB_PRACTICE_PARTS.push([99, function () { // practice-visual-v11-crafting-audit.
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([103, function () { // practice-visual-v15-spatial-rails.js
+QB_PRACTICE_PARTS.push([104, function () { // practice-visual-v15-spatial-rails.js
 /* V15: two honest orthographic views; solve in space and then enforce segment limits. */
 (function(root){
   "use strict";
@@ -5467,7 +5467,7 @@ QB_PRACTICE_PARTS.push([103, function () { // practice-visual-v15-spatial-rails.
         ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([114, function () { // practice-visual2-v06-code.js
+QB_PRACTICE_PARTS.push([115, function () { // practice-visual2-v06-code.js
 /* V2-06: original three-slot code board; clue counts and distinct diagnostic partitions. */
 (function(root){
   "use strict";
@@ -5567,7 +5567,7 @@ QB_PRACTICE_PARTS.push([114, function () { // practice-visual2-v06-code.js
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([115, function () { // practice-visual2-v07-hinged-panel.js
+QB_PRACTICE_PARTS.push([116, function () { // practice-visual2-v07-hinged-panel.js
 /* V2-07: surface area of two triangular plates, not projection or facing angle. */
 (function(root){
 "use strict";
@@ -5634,7 +5634,7 @@ register({...C,unknown:"hinge-material-budget",title:"Hinged Panel: maximize hei
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([116, function () { // practice-visual2-v08-lift-handoff.js
+QB_PRACTICE_PARTS.push([117, function () { // practice-visual2-v08-lift-handoff.js
 /* V2-08: a plan-view crossing need not be a simultaneous service-cart handoff. */
 (function(root){
  "use strict";
@@ -5714,7 +5714,7 @@ QB_PRACTICE_PARTS.push([116, function () { // practice-visual2-v08-lift-handoff.
  }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([117, function () { // practice-visual2-v09-optical-dial.js
+QB_PRACTICE_PARTS.push([118, function () { // practice-visual2-v09-optical-dial.js
 /* V2-09. Optical desk dial: one signed display, two sensor angles. */
 (function(root){
 "use strict";
@@ -5784,7 +5784,7 @@ register({...Calc,unknown:"dial-infer-two-settings",title:"Dial with two sensors
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([118, function () { // practice-visual2-v10-depth-probe.js
+QB_PRACTICE_PARTS.push([119, function () { // practice-visual2-v10-depth-probe.js
 /* V2-10. Distinguish the triangular face from its extending plane. */
 (function(root){
  "use strict";
@@ -5865,7 +5865,7 @@ QB_PRACTICE_PARTS.push([118, function () { // practice-visual2-v10-depth-probe.j
  }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([130, function () { // practice-wave2-w01-w02.js
+QB_PRACTICE_PARTS.push([131, function () { // practice-wave2-w01-w02.js
 /* Original AA HL Exam designs W2-01 and W2-02, from the reviewed ledger #319. */
 (function (root) {
   "use strict";
@@ -5963,7 +5963,7 @@ QB_PRACTICE_PARTS.push([130, function () { // practice-wave2-w01-w02.js
   }]);
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([141, function () { // practice-wave2-w13.js
+QB_PRACTICE_PARTS.push([142, function () { // practice-wave2-w13.js
 /* Original Practice Challenge W2-13 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -6022,7 +6022,7 @@ QB_PRACTICE_PARTS.push([141, function () { // practice-wave2-w13.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([143, function () { // practice-wave2-w15.js
+QB_PRACTICE_PARTS.push([144, function () { // practice-wave2-w15.js
 /* Original Practice Challenge W2-15 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -6071,7 +6071,7 @@ QB_PRACTICE_PARTS.push([143, function () { // practice-wave2-w15.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([145, function () { // practice-wave2-w17.js
+QB_PRACTICE_PARTS.push([146, function () { // practice-wave2-w17.js
 /* Original Practice Challenge W2-17 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -6130,7 +6130,7 @@ QB_PRACTICE_PARTS.push([145, function () { // practice-wave2-w17.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([152, function () { // practice-wave3-w10.js
+QB_PRACTICE_PARTS.push([153, function () { // practice-wave3-w10.js
 /* Original Wave 3 Challenge W10. Research ledger #319. */
 (function(root){
   "use strict";
@@ -6198,7 +6198,7 @@ QB_PRACTICE_PARTS.push([152, function () { // practice-wave3-w10.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([159, function () { // practice-wave3-w20.js
+QB_PRACTICE_PARTS.push([160, function () { // practice-wave3-w20.js
 /* Original Wave 3 Challenge W20 (ledger #319). */
 (function(root){
   "use strict";
@@ -6254,7 +6254,7 @@ QB_PRACTICE_PARTS.push([159, function () { // practice-wave3-w20.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([164, function () { // practice-wave4-calc04.js
+QB_PRACTICE_PARTS.push([165, function () { // practice-wave4-calc04.js
 /* Original Practice Wave 4: a false equilibrium from a finite Euler step. */
 (function(root){
   "use strict";
@@ -6334,7 +6334,7 @@ QB_PRACTICE_PARTS.push([164, function () { // practice-wave4-calc04.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([167, function () { // practice-wave4-cplx01.js
+QB_PRACTICE_PARTS.push([168, function () { // practice-wave4-cplx01.js
 /* Original Practice Wave 4: a modulus can restore a coordinate lost by a conjugate measurement. */
 (function(root){
   "use strict";
@@ -6384,7 +6384,7 @@ QB_PRACTICE_PARTS.push([167, function () { // practice-wave4-cplx01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([169, function () { // practice-wave4-func02.js
+QB_PRACTICE_PARTS.push([170, function () { // practice-wave4-func02.js
 /* Original Practice Wave 4: local agreement does not identify a transformation. */
 (function(root){
   "use strict";
@@ -6437,7 +6437,7 @@ QB_PRACTICE_PARTS.push([169, function () { // practice-wave4-func02.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([178, function () { // practice-wave4-trig01.js
+QB_PRACTICE_PARTS.push([179, function () { // practice-wave4-trig01.js
 /* Original Practice Wave 4: a combined reading from two principal inverse functions. */
 (function(root){
   "use strict";
@@ -6505,7 +6505,7 @@ QB_PRACTICE_PARTS.push([178, function () { // practice-wave4-trig01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([179, function () { // practice-wave4-vec01.js
+QB_PRACTICE_PARTS.push([180, function () { // practice-wave4-vec01.js
 /* Original Practice Wave 4: inverse scalar products and a separating measurement (#319). */
 (function(root){
 "use strict";
@@ -6554,7 +6554,7 @@ E.register({
 });
 })(typeof window!=="undefined"?window:globalThis);
 }]);
-QB_PRACTICE_PARTS.push([180, function () { // practice-wave5-alg01.js
+QB_PRACTICE_PARTS.push([181, function () { // practice-wave5-alg01.js
 /* AA HL Wave 5: use conjugate roots to certify a whole quartic root set. */
 (function(root){
   "use strict";
@@ -6603,7 +6603,7 @@ QB_PRACTICE_PARTS.push([180, function () { // practice-wave5-alg01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([182, function () { // practice-wave5-alg03.js
+QB_PRACTICE_PARTS.push([183, function () { // practice-wave5-alg03.js
 /* AA HL Wave 5: reconstruct missing asymptote information with partial fractions. */
 (function(root){
   "use strict";
@@ -6659,7 +6659,7 @@ QB_PRACTICE_PARTS.push([182, function () { // practice-wave5-alg03.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([190, function () { // practice-wave5-func04.js
+QB_PRACTICE_PARTS.push([191, function () { // practice-wave5-func04.js
 /* AA HL Wave 5: recover branch information after applying a modulus to output. */
 (function(root){
   "use strict";
@@ -6716,7 +6716,7 @@ QB_PRACTICE_PARTS.push([190, function () { // practice-wave5-func04.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([192, function () { // practice-wave5-geo03.js
+QB_PRACTICE_PARTS.push([193, function () { // practice-wave5-geo03.js
 /* AA HL Wave 5: use an integral and inverse-tangent range to restore a viewing angle. */
 (function(root){
   "use strict";
@@ -6788,7 +6788,7 @@ QB_PRACTICE_PARTS.push([192, function () { // practice-wave5-geo03.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([198, function () { // skill-gaps-aa-hl.js
+QB_PRACTICE_PARTS.push([199, function () { // skill-gaps-aa-hl.js
 /* AA HL skills that had no generated practice below Challenge (skill coverage audit, December 2026).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/skill-gaps-aa-hl.mjs, same ids. */
 (function (root) {
@@ -7059,7 +7059,7 @@ QB_PRACTICE_PARTS.push([198, function () { // skill-gaps-aa-hl.js
     } });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([230, function () { // vary-c-1.js
+QB_PRACTICE_PARTS.push([231, function () { // vary-c-1.js
 /* More ways of practising AA HL subtopics, part 1: counting, partial fractions and complex numbers.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-c-1.mjs, same ids. */
 (function (root) {
@@ -7348,7 +7348,7 @@ QB_PRACTICE_PARTS.push([230, function () { // vary-c-1.js
   }, { rep: "words" });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([231, function () { // vary-c-2.js
+QB_PRACTICE_PARTS.push([232, function () { // vary-c-2.js
 /* More ways of practising AA HL subtopics, part 2: de Moivre, proof and systems of equations.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-c-2.mjs, same ids. */
 (function (root) {
@@ -7579,7 +7579,7 @@ QB_PRACTICE_PARTS.push([231, function () { // vary-c-2.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([232, function () { // vary-c-3.js
+QB_PRACTICE_PARTS.push([233, function () { // vary-c-3.js
 /* More ways of practising AA HL subtopics, part 3: polynomials, rational functions, symmetry, inequalities and modulus graphs.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-c-3.mjs, same ids. */
 (function (root) {
@@ -7910,7 +7910,7 @@ QB_PRACTICE_PARTS.push([232, function () { // vary-c-3.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([233, function () { // vary-c-4.js
+QB_PRACTICE_PARTS.push([234, function () { // vary-c-4.js
 /* More ways of practising AA HL subtopics, part 4: reciprocal and inverse ratios, compound angles and symmetry.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-c-4.mjs, same ids. */
 (function (root) {
@@ -8161,7 +8161,7 @@ QB_PRACTICE_PARTS.push([233, function () { // vary-c-4.js
   }, { rep: "words" });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([234, function () { // vary-c-5.js
+QB_PRACTICE_PARTS.push([235, function () { // vary-c-5.js
 /* More ways of practising AA HL subtopics, part 5: vectors, scalar products and lines in space.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-c-5.mjs, same ids. */
 (function (root) {
@@ -8465,7 +8465,7 @@ QB_PRACTICE_PARTS.push([234, function () { // vary-c-5.js
   }, { rep: "words" });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([235, function () { // vary-c-6.js
+QB_PRACTICE_PARTS.push([236, function () { // vary-c-6.js
 /* More ways of practising AA HL subtopics, part 6: vector products, planes and lines with planes.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-c-6.mjs, same ids. */
 (function (root) {
@@ -8716,7 +8716,7 @@ QB_PRACTICE_PARTS.push([235, function () { // vary-c-6.js
   }, { rep: "words" });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([236, function () { // vary-c-7.js
+QB_PRACTICE_PARTS.push([237, function () { // vary-c-7.js
 /* More ways of practising AA HL subtopics, part 7: Bayes' theorem, random variables, limits and continuity.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-c-7.mjs, same ids. */
 (function (root) {
@@ -8957,7 +8957,7 @@ QB_PRACTICE_PARTS.push([236, function () { // vary-c-7.js
   }, { rep: "words" });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([237, function () { // vary-c-8.js
+QB_PRACTICE_PARTS.push([238, function () { // vary-c-8.js
 /* More ways of practising AA HL subtopics, part 8: l'Hôpital's rule, implicit differentiation and further derivatives.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-c-8.mjs, same ids. */
 (function (root) {
@@ -9201,7 +9201,7 @@ QB_PRACTICE_PARTS.push([237, function () { // vary-c-8.js
   }, { rep: "words" });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([238, function () { // vary-c-9.js
+QB_PRACTICE_PARTS.push([239, function () { // vary-c-9.js
 /* More ways of practising AA HL subtopics, part 9: substitution, by parts, volumes, differential equations and Maclaurin series.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-c-9.mjs, same ids. */
 (function (root) {

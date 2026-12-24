@@ -63,29 +63,30 @@
     useEngine();
   }
 
-  /* Generated exercises come from the Practice engine. Its script list (the engine, then every
-     generator file) is written into practice.html by the build, so it is read from there rather
-     than kept as a second list. It is fetched only when generated exercises are wanted, and only
-     to make exercises: no save is opened. */
+  /* Generated exercises come from the Practice engine. Its script list (the loader, which names each
+     course's generator files, the catalogue and the engine) is written into practice.html by the
+     build, so it is read from there rather than kept as a second list; D.engineScripts picks them
+     out and scripts/check-dissector.mjs checks that it finds them. They are fetched only when
+     generated exercises are wanted, one course at a time, and only to make exercises: no save is
+     opened. */
   let engineReady = null;
-  function loadEngine() {
-    if (engineReady) return engineReady;
-    engineReady = fetch(base + 'practice.html').then(r => { if (!r.ok) throw new Error('practice.html ' + r.status); return r.text(); }).then(html => {
-      const srcs = [...html.matchAll(/<script src="(assets\/js\/(?:question-types\.js|engine\/)[^"]*)"><\/script>/g)].map(m => m[1]);
-      if (srcs.length < 4) throw new Error('No Practice engine scripts found');
-      return Promise.all(srcs.map(src => new Promise((ok, fail) => {
+  function loadEngine(course) {
+    engineReady ||= fetch(base + 'practice.html').then(r => { if (!r.ok) throw new Error('practice.html ' + r.status); return r.text(); })
+      .then(html => Promise.all(D.engineScripts(html).map(attributes => new Promise((ok, fail) => {
         const el = document.createElement('script');
-        el.src = base + src; el.async = false; el.onload = ok; el.onerror = () => fail(new Error('Could not load ' + src));
+        for (const [name, value] of attributes) el.setAttribute(name, name === 'src' ? base + value : value);
+        el.async = false; el.onload = ok; el.onerror = () => fail(new Error('Could not load ' + el.src));
         document.head.append(el);
-      })));
-    }).then(() => { if (!window.QBEngine) throw new Error('Practice engine missing'); return window.QBEngine; });
-    return engineReady;
+      }))));
+    // A failed download can be tried again by choosing the source or the course again.
+    engineReady.catch(() => { engineReady = null; });
+    return engineReady.then(() => window.QB_PRACTICE_LOAD.load(course)).then(() => window.QBEngine);
   }
   function useEngine() {
     if (state.source === 'real' || state.ctx.generated.length) return;
     const course = state.course;
     state.engine = 'loading';
-    loadEngine().then(E => {
+    loadEngine(course).then(E => {
       if (state.course !== course) return;
       state.ctx.generated = D.generated(state.ctx, E.generators({ course }), window.QB_DISSECTOR_ROUTES);
       state.engine = 'ready';
@@ -227,12 +228,12 @@
     if (!p || !p.anchor) return;
     const full = app.querySelectorAll('.dx-paper .dx-page-full')[p.anchor.image];
     if (!full) return;
-    const box = full.getBoundingClientRect(), next = it.q.parts[index + 1];
-    const y1 = next && next.anchor && next.anchor.image === p.anchor.image ? next.anchor.y : it.q.end && it.q.end.image === p.anchor.image ? it.q.end.y : 1;
-    window.scrollTo({ top: Math.max(0, scrollY + box.top + box.height * p.anchor.y - 90), behavior: 'smooth' });
+    const box = full.getBoundingClientRect(), next = it.q.parts[index + 1], y0 = D.startAt(p).y;
+    const y1 = next && next.anchor && next.anchor.image === p.anchor.image ? D.startAt(next).y : it.q.end && it.q.end.image === p.anchor.image ? it.q.end.y : 1;
+    window.scrollTo({ top: Math.max(0, scrollY + box.top + box.height * y0 - 90), behavior: 'smooth' });
     if (index === it.step.part) return;
     app.querySelectorAll('.dx-ref').forEach(x => x.remove());
-    const mark = h('span', { class: 'region on dx-ref', style: `top:${(p.anchor.y * 100).toFixed(2)}%;height:${(Math.max(y1 - p.anchor.y, 0.01) * 100).toFixed(2)}%` });
+    const mark = h('span', { class: 'region on dx-ref', style: `top:${(y0 * 100).toFixed(2)}%;height:${(Math.max(y1 - y0, 0.01) * 100).toFixed(2)}%` });
     full.append(mark);
     setTimeout(() => mark.remove(), 4000);
   }
@@ -282,10 +283,10 @@
         h('p', { class: 'dx-examiner' }, h('b', { text: 'How it is marked. ' }),
           `“${[...new Set(step.accepted.map(id => D.START[id].credit))].join('” or “')}” (M1): a mark for choosing the rule, before any answer.`),
         // The first step read from this part's markscheme, in words only: no value, working or answer.
-        // Only a reading a teacher has checked is called what the markscheme credits.
+        // Only a reading checked a second time is called what the markscheme credits.
         part.first ? h('p', { class: 'dx-examiner' }, h('b', { text: part.first.reviewed ? 'This markscheme credits first: ' : 'One way to start: ' }),
           [part.first.step, ...part.first.or].map(x => `“${x}”`).join(' or ') + '.',
-          part.first.reviewed ? null : h('span', { class: 'muted', text: ' Read from the markscheme by machine and not yet checked by a teacher; another correct start may also be credited.' })) : null];
+          part.first.reviewed ? null : h('span', { class: 'muted', text: ' Read from the markscheme by machine and not yet checked; another correct start may also be credited.' })) : null];
     }
     // The words are quoted from the question's own text; what they mean is general exam knowledge.
     if (step.kind === 'signal' || step.kind === 'exam-decision') {
@@ -342,36 +343,6 @@
       shown.map(p => h('div', { class: 'dx-ex-part' + (at === p.label ? ' dx-ex-on' : '') }, lettered ? h('b', { text: `(${p.label})` }) : null, mx(p.prompt, 'span'), h('span', { class: 'mono dx-ex-marks', text: `[${p.marks}]` }))));
   }
 
-  // Where each part really starts on a page. The archive anchors a part at the line that carries its
-  // label, but the part also owns the lines between the previous part's marks line and that label:
-  // its "(b)" heading and any lead-in text. The previous part's marks line is found by its "[n]" in
-  // the right margin, and the part starts on the first blank row under it.
-  const TOPS = new Map();
-  function partTops(img, q, im) {
-    if (TOPS.has(img.src)) return TOPS.get(img.src);
-    const tops = {};
-    try {
-      const W = img.naturalWidth, H = img.naturalHeight;
-      const c = document.createElement('canvas'); c.width = W; c.height = H;
-      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
-      const mw = Math.ceil(W * 0.05);
-      const margin = g.getImageData(Math.floor(W * 0.935), 0, mw, H).data, all = g.getImageData(0, 0, W, H).data;
-      const ink = (data, w, y) => { for (let x = 0, n = y * w * 4; x < w; x++, n += 4) if (data[n] * 0.299 + data[n + 1] * 0.587 + data[n + 2] * 0.114 < 140) return true; return false; };
-      q.parts.forEach((p, k) => {
-        const prev = k ? q.parts[k - 1].anchor : null;
-        if (!prev || !p.anchor || p.anchor.image !== im) return;
-        const y = Math.floor(p.anchor.y * H), lo = prev.image === im ? Math.floor(prev.y * H) : 0;
-        let r = -1;
-        for (let row = y - 3; row >= lo; row--) if (ink(margin, mw, row)) { r = row; break; }
-        if (r < 0) { if (prev.image !== im) tops[k] = 0; return; }
-        while (r < y && ink(all, W, r)) r++;
-        tops[k] = r / H;
-      });
-    } catch (e) { /* the archive's own anchors are used instead */ }
-    TOPS.set(img.src, tops);
-    return tops;
-  }
-
   function paper(q, partIndex, opening = false) {
     const pct = x => `${+(x * 100).toFixed(2)}%`;
     // While a question is being worked through, it is shown only as far as the part the student
@@ -385,21 +356,21 @@
       const full = h('div', { class: 'dx-page-full' }, img);
       const layout = () => {
         if (!img.naturalWidth) return;
-        const W = img.naturalWidth, H = img.naturalHeight, tops = partTops(img, q, im);
+        const W = img.naturalWidth, H = img.naturalHeight;
         // Where the page stops: at the next part while working through, otherwise just above the
         // printed working space under the question. A tightly cut image has none and is left whole.
         let stop = 1;
-        if (next && next.anchor) { if (next.anchor.image === im) stop = tops[partIndex + 1] !== undefined ? tops[partIndex + 1] + 0.003 : Math.max(next.anchor.y - 0.012, 0); }
+        if (next && next.anchor) { if (next.anchor.image === im) stop = next.top != null ? next.top : Math.max(next.anchor.y - 0.012, 0); }
         else if (q.end && q.end.y > 0 && q.end.image === im && (1 - q.end.y) * H > 0.04 * W) stop = Math.max(q.end.y - 0.003, 0.001);
         page.hidden = stop < 0.01;
         if (stop < 1) { page.style.aspectRatio = `${W} / ${Math.max(1, Math.round(H * stop))}`; page.classList.add('dx-cropped'); }
         // The part being asked about is marked, from its first line to its last.
         full.querySelectorAll('.region').forEach(x => x.remove());
         if (opening && part?.anchor) {
-          const y1 = im < part.anchor.image ? stop : im === part.anchor.image ? Math.max(part.anchor.y - 0.006, 0) : 0;
+          const y1 = im < part.anchor.image ? stop : im === part.anchor.image ? Math.max(D.startAt(part).y - 0.006, 0) : 0;
           if (y1 > 0) full.append(h('span', { class: 'region on dx-opening-region', style: `top:0;height:${pct(y1)}` }));
         } else if (part && part.anchor && im >= part.anchor.image) {
-          const y0 = im > part.anchor.image ? 0 : Math.max((tops[partIndex] !== undefined ? tops[partIndex] : part.anchor.y) - 0.002, 0);
+          const y0 = im > part.anchor.image ? 0 : Math.max(D.startAt(part).y - 0.002, 0);
           const y1 = stop < 1 ? stop : q.end && q.end.image === im ? q.end.y : 1;
           if (y1 > y0) full.append(h('span', { class: 'region on', style: `top:${pct(y0)};height:${pct(y1 - y0)}` }));
         }

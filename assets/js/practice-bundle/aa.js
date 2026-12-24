@@ -326,7 +326,7 @@ QB_PRACTICE_PARTS.push([18, function () { // aa-transform-order.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([57, function () { // practice-games-2010-quadratic-clearance.js
+QB_PRACTICE_PARTS.push([58, function () { // practice-games-2010-quadratic-clearance.js
 /* Angry Birds inspiration: original cartoon arc; no motion equations assumed. */
 (function(root){
   "use strict";
@@ -414,7 +414,7 @@ QB_PRACTICE_PARTS.push([57, function () { // practice-games-2010-quadratic-clear
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([60, function () { // practice-games-2013.js
+QB_PRACTICE_PARTS.push([61, function () { // practice-games-2013.js
 /* Original open-world route-planner exercise. The road is an abstract straight line or segment. */
 (function(root){
   "use strict";
@@ -487,7 +487,7 @@ QB_PRACTICE_PARTS.push([60, function () { // practice-games-2013.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([61, function () { // practice-games-2014.js
+QB_PRACTICE_PARTS.push([62, function () { // practice-games-2014.js
 /* Simplified 2048-style rounds: pairs, parallel trays, and scored merges. */
 (function(root){
   "use strict";
@@ -546,7 +546,7 @@ QB_PRACTICE_PARTS.push([61, function () { // practice-games-2014.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([63, function () { // practice-games-2016-creature-survey.js
+QB_PRACTICE_PARTS.push([64, function () { // practice-games-2016-creature-survey.js
 /* Original AA Practice model inspired by location-based creature encounters. */
 (function(root){
   "use strict";
@@ -616,7 +616,7 @@ QB_PRACTICE_PARTS.push([63, function () { // practice-games-2016-creature-survey
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([85, function () { // practice-next20-rail-map-bonus.js
+QB_PRACTICE_PARTS.push([86, function () { // practice-next20-rail-map-bonus.js
 /* Original rail board: compare affine score rules under a piece budget. */
 (function(root){
   "use strict";
@@ -681,7 +681,7 @@ QB_PRACTICE_PARTS.push([85, function () { // practice-next20-rail-map-bonus.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([132, function () { // practice-wave2-w04.js
+QB_PRACTICE_PARTS.push([133, function () { // practice-wave2-w04.js
 /* Original Practice Exam form W2-04 from the reviewed ledger #319. */
 (function (root) {
   "use strict";
@@ -729,7 +729,7 @@ QB_PRACTICE_PARTS.push([132, function () { // practice-wave2-w04.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([136, function () { // practice-wave2-w08.js
+QB_PRACTICE_PARTS.push([137, function () { // practice-wave2-w08.js
 /* Original Practice Challenge W2-08 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -808,7 +808,7 @@ QB_PRACTICE_PARTS.push([136, function () { // practice-wave2-w08.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([138, function () { // practice-wave2-w10.js
+QB_PRACTICE_PARTS.push([139, function () { // practice-wave2-w10.js
 /* Original Practice Exam form W2-10 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -847,7 +847,7 @@ QB_PRACTICE_PARTS.push([138, function () { // practice-wave2-w10.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([140, function () { // practice-wave2-w12.js
+QB_PRACTICE_PARTS.push([141, function () { // practice-wave2-w12.js
 /* Original Practice Exam form W2-12 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -899,7 +899,7 @@ QB_PRACTICE_PARTS.push([140, function () { // practice-wave2-w12.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([142, function () { // practice-wave2-w14.js
+QB_PRACTICE_PARTS.push([143, function () { // practice-wave2-w14.js
 /* Original Practice Exam form W2-14 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -953,7 +953,7 @@ QB_PRACTICE_PARTS.push([142, function () { // practice-wave2-w14.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([223, function () { // vary-a-6.js
+QB_PRACTICE_PARTS.push([224, function () { // vary-a-6.js
 /* More kinds of question for the AA SL subtopics 3.5 to 3.8, at every level.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-a-6.mjs, same ids. */
 (function (root) {
@@ -1206,7 +1206,7 @@ QB_PRACTICE_PARTS.push([223, function () { // vary-a-6.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([226, function () { // vary-b-3.js
+QB_PRACTICE_PARTS.push([227, function () { // vary-b-3.js
 /* More kinds of question for long sessions on one subtopic: statistics and probability, 4.10 to 4.12.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-b-3.mjs, same ids. */
 (function (root) {
@@ -1466,7 +1466,7 @@ QB_PRACTICE_PARTS.push([226, function () { // vary-b-3.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([228, function () { // vary-b-5.js
+QB_PRACTICE_PARTS.push([229, function () { // vary-b-5.js
 /* More kinds of question for long sessions on one subtopic: calculus, 5.6 to 5.8.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-b-5.mjs, same ids. */
 (function (root) {

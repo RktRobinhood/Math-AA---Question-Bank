@@ -9,7 +9,7 @@ globalThis.window = {};
 require('../assets/js/data.js');
 const DATA = globalThis.window.AASL_DATA;
 const RAW = JSON.parse(readFileSync(new URL('../data/dissector-first-marks.json', import.meta.url), 'utf8'));
-const FIRST = Object.fromEntries(Object.entries(RAW).map(([id, parts]) => [id, Object.fromEntries(Object.entries(parts).map(([l, e]) => [l, [e.first, e.rules, e.or || []]]))]));
+const FIRST = Object.fromEntries(Object.entries(RAW).map(([id, parts]) => [id, Object.fromEntries(Object.entries(parts).map(([l, e]) => [l, [e.first, e.rules, e.or || [], ...(e.reviewed === true ? [1] : [])]]))]));
 const D = require('../assets/js/dissector-core.js');
 const F = require('../assets/js/practice-formulas.js');
 
@@ -139,7 +139,14 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
   const ctx = D.prepare(DATA, 'aa-sl', FIRST), plain = D.prepare(DATA, 'aa-sl');
   const read = ctx.questions.flatMap(q => q.parts).filter(p => p.first);
   assert.ok(read.length > 100, `aa-sl parts with a reading (${read.length})`);
-  assert.ok(plain.questions.flatMap(q => q.parts).filter(p => p.start.length).length >= read.length);
+  // Arc, sector, segment and logarithm rules come from a reading only: a tag does not say which one starts the part.
+  const groupsOf = c => new Set(c.questions.flatMap(q => q.parts).filter(D.startable).map(p => D.START[p.start[0]].group));
+  assert.deepEqual([...groupsOf(ctx)].sort(), ['circle', 'derivative', 'log', 'sequence', 'triangle']);
+  assert.ok(!groupsOf(plain).has('circle') && !groupsOf(plain).has('log'), 'no circle or logarithm start-point without a reading');
+  // Every rule a reading accepts as a start is in one group, so no accepted rule is dropped from the options.
+  for (const [id, parts] of Object.entries(RAW)) for (const [label, e] of Object.entries(parts)) {
+    if (e.rules.some(x => ['circle', 'log'].includes(D.START[x].group))) assert.equal(new Set(e.rules.map(x => D.START[x].group)).size, 1, `${id} (${label}): rules from two groups`);
+  }
   for (const q of ctx.questions) for (const p of q.parts) if (p.first) assert.deepEqual(p.start, RAW[q.id][p.label || ''].rules.filter(r => D.START[r]));
   console.log(`Question Dissector: ${n} markscheme readings checked.`);
 }
@@ -152,11 +159,11 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
   assert.equal(D.clue('SL3.2.cosine-rule-side'), D.START['cosine-side'].why, 'a skill with a start-point uses the rule\'s condition');
   for (const id of known) { const c = D.clue(id); if (c) assert.ok(!/\d/.test(c), `${id}: a clue holds no value`); }
   const all = new Set(ctx.statements.map(s => s.code));
-  // A reading is attributed to the markscheme only once a teacher has checked it.
-  assert.ok(ctx.questions.flatMap(q => q.parts).filter(p => p.first).every(p => p.first.reviewed === false), 'no reading is marked reviewed yet');
+  // A reading is attributed to the markscheme only once it has been checked a second time. All have been.
+  assert.ok(ctx.questions.flatMap(q => q.parts).filter(p => p.first).every(p => p.first.reviewed === true), 'every reading is marked reviewed');
   const [qid, parts] = Object.entries(FIRST).find(([id]) => ctx.questions.some(q => q.id === id)), label = Object.keys(parts)[0];
-  const checked = D.prepare(DATA, 'aa-sl', { ...FIRST, [qid]: { ...parts, [label]: [...parts[label].slice(0, 3), 1] } });
-  assert.equal(checked.questions.find(q => q.id === qid).parts.find(p => (p.label || '') === label).first.reviewed, true, 'a checked reading is marked reviewed');
+  const checked = D.prepare(DATA, 'aa-sl', { ...FIRST, [qid]: { ...parts, [label]: parts[label].slice(0, 3) } });
+  assert.equal(checked.questions.find(q => q.id === qid).parts.find(p => (p.label || '') === label).first.reviewed, false, 'a new reading is not marked reviewed');
   const page = readFileSync(new URL('../assets/js/dissector.js', import.meta.url), 'utf8');
   assert.ok(/part\.first\.reviewed \? 'This markscheme credits first: ' : 'One way to start: '/.test(page), 'the page attributes only a reviewed reading to the markscheme');
 }
@@ -631,4 +638,43 @@ console.log(`Question Dissector: ${steps} steps checked across four courses, ${r
   assert.equal(stale.questions.find(q => q.id === id).parts[0].response, null);
   assert.equal(stale.questions.find(q => q.id === id).parts[1].response, null);
   console.log('Question Dissector: verified response evidence, two equal-total demand contrasts, and no fabricated fallback.');
+}
+
+// The page finds the Practice engine through practice.html. When Practice changed what it loads, the
+// Dissector lost its generated exercises without any check failing, so both ends are checked here:
+// the scripts are found, and loading them the way the page does gives the same exercises.
+{
+  const page = readFileSync(new URL('../practice.html', import.meta.url), 'utf8');
+  const scripts = D.engineScripts(page).map(list => Object.fromEntries(list));
+  const file = src => new URL('../' + src.split('?')[0], import.meta.url);
+  for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const files = scripts[0]['data-' + course].split(' ');
+    assert.ok(files.length >= 3 && files.every(src => existsSync(file(src))), `${course}: Practice generator files listed on the loader`);
+    const window = { QB_PRACTICE_PARTS: [] };
+    const run = src => new Function('window', 'globalThis', 'QB_PRACTICE_PARTS', readFileSync(file(src), 'utf8')).call(window, window, window, window.QB_PRACTICE_PARTS);
+    for (const s of scripts.slice(1)) run(s.src);
+    files.forEach(run);
+    const globalEngine = globalThis.QBEngine;
+    globalThis.QBEngine = window.QBEngine;
+    try { for (const [, register] of window.QB_PRACTICE_PARTS.sort((a, b) => a[0] - b[0])) register(); }
+    finally { globalThis.QBEngine = globalEngine; }
+    const ids = list => list.map(g => g.id).sort();
+    assert.deepEqual(ids(window.QBEngine.generators({ course })), ids(globalEngine.generators({ course })), `${course}: the page's bundles hold every generator`);
+  }
+  assert.throws(() => D.engineScripts('<script src="assets/js/practice.js"></script>'), /practice-load/);
+  console.log('Question Dissector: generated exercises load from the files practice.html lists, for each course.');
+}
+
+// A part starts at the text that introduces it, and the part before it stops there.
+{
+  const q = D.prepare(DATA, 'aa-sl', FIRST).questions.find(x => x.id === 'aa-sl-2026-may-tz1-p1-q07');
+  const [b, c] = [q.parts[1], q.parts[2]];
+  assert.ok(c.top < c.anchor.y - 0.02, 'the line "Consider the function g" belongs to (c)');
+  assert.equal(D.regions(q, 2)[0].y0, c.top);
+  assert.equal(D.regions(q, 1).at(-1).y1, c.top);
+  for (const x of DATA.questions) x.parts.forEach((p, i) => {
+    if (p.top === undefined) return;
+    const before = x.parts[i - 1]?.anchor;
+    assert.ok(before && p.top < p.anchor.y && (before.image < p.anchor.image || before.y < p.top), `${x.id} ${p.label}: a lead-in sits between two parts`);
+  });
 }

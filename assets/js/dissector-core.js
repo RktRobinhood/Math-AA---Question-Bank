@@ -75,7 +75,7 @@
     sine: { group: 'triangle', label: 'Sine rule', formula: 'sine',
       needs: 'A side and its opposite angle are known', why: 'The triangle need not be right-angled. A side and the angle opposite it are both known, along with one other side or angle.', credit: 'attempt to use the sine rule' },
     'cosine-side': { group: 'triangle', label: 'Cosine rule, to find a side', formula: 'cosine-side',
-      needs: 'Two sides and the angle between; side wanted', why: 'The triangle need not be right-angled. Two sides and the angle between them are known, and the third side is asked for.', credit: 'attempt to use the cosine rule' },
+      needs: 'Two sides and the angle between; side wanted', why: 'The triangle need not be right-angled. Two sides and the angle between them are known, and the third side is asked for. With an angle that is not between them, the same rule gives a quadratic for the third side.', credit: 'attempt to use the cosine rule' },
     'cosine-angle': { group: 'triangle', label: 'Cosine rule, to find an angle', formula: 'cosine-angle',
       needs: 'Three sides known; angle wanted', why: 'The triangle need not be right-angled. All three sides are known, and an angle is asked for.', credit: 'attempt to use the cosine rule' },
     'triangle-area': { group: 'triangle', label: 'Triangle area', formula: 'triangle-area',
@@ -94,7 +94,24 @@
       needs: 'Two expressions multiplied', why: 'The expression to differentiate is two expressions in the variable multiplied together.', credit: 'attempt to use the product rule' },
     quotient: { group: 'derivative', label: 'Quotient rule', formula: 'quotient',
       needs: 'One expression divided by another', why: 'The expression to differentiate is one expression in the variable divided by another.', credit: 'attempt to use the quotient rule' },
+    arc: { group: 'circle', label: 'Arc length', tex: R`l=r\theta\ (\text{radians})\qquad l=\tfrac{\theta}{360}\cdot 2\pi r\ (\text{degrees})`,
+      needs: 'A length along the curved edge', why: 'The part is about a length measured along the curve, which may be one piece of a perimeter.', credit: 'attempt to use the arc length formula' },
+    sector: { group: 'circle', label: 'Sector area', tex: R`A=\tfrac12 r^2\theta\ (\text{radians})\qquad A=\tfrac{\theta}{360}\cdot \pi r^2\ (\text{degrees})`,
+      needs: 'An area bounded by two radii and an arc', why: 'The part is about an area with two radii and an arc as its edges, or a region made only of such areas.', credit: 'attempt to use the sector area formula' },
+    segment: { group: 'circle', label: 'Segment: sector minus triangle', tex: R`A=\tfrac12 r^2(\theta-\sin\theta)\ (\text{radians})`,
+      needs: 'An area between a chord and an arc', why: 'The region lies between a chord and an arc, so it is the sector with the triangle taken away.', credit: 'attempt to use the sector area minus the triangle area' },
+    'log-form': { group: 'log', label: 'Swap log form and exponential form', tex: R`a^x=b\iff x=\log_a b`,
+      needs: 'One log, or one power, equal to a value', why: 'A single logarithm or a single power is equal to something, so writing it in the other form frees the unknown.', credit: 'attempt to use the exponential form of a logarithm' },
+    'log-combine': { group: 'log', label: 'Product or quotient law', tex: R`\log_a xy=\log_a x+\log_a y\qquad \log_a\tfrac{x}{y}=\log_a x-\log_a y`,
+      needs: 'Logs added or subtracted, same base', why: 'Logarithms with the same base are added or subtracted, or one logarithm holds a product or a quotient.', credit: 'attempt to use the product or quotient law of logarithms' },
+    'log-power': { group: 'log', label: 'Power law', tex: R`\log_a x^m=m\log_a x`,
+      needs: 'A multiple of a log, or a power inside it', why: 'A number multiplies a logarithm, or the logarithm holds a power, and moving it makes the rest simpler.', credit: 'attempt to use the power law of logarithms' },
+    'log-base': { group: 'log', label: 'Change of base', tex: R`\log_a x=\frac{\log_b x}{\log_b a}`,
+      needs: 'Logs with different bases', why: 'The logarithms, or the logarithm and the values given, have different bases.', credit: 'attempt to use the change of base rule' },
   });
+  /* The circle and logarithm rules have no entry in SKILL_START. Their skill tags do not say which
+     rule starts a part (one tag covers all the laws of logarithms, and most sector exercises carry
+     both the arc and the area tag), so only a markscheme reading gives these start-points. */
   const SKILL_START = Object.freeze({
     'SL3.2.right-ratio': 'right', 'SL3.2.right-side': 'right', 'SL3.2.right-angle': 'right',
     'SL3.2.sine-rule': 'sine', 'SL3.2.cosine-rule-side': 'cosine-side', 'SL3.2.cosine-rule-angle': 'cosine-angle',
@@ -129,16 +146,16 @@
   const codeOrder = (a, b) => a.code.localeCompare(b.code, 'en', { numeric: true });
 
   // ── the course's questions, read in the course's own codes ───────────────
-  // How a part starts. The skill tags name the rules a part uses; where its markscheme has been
+  // How a part starts. The skill tags name most of the rules a part uses; where its markscheme has been
   // read (firstMarks: {questionId: {partLabel: [first, rules, or?]}}), the rules the markscheme
   // accepts as a start replace them, and a part whose markscheme starts with none has no start-point.
   // A start-point can be asked only when some rule of its group is not an accepted start.
   const startable = p => p.start.length > 0 && groupOf(p.start[0]).some(id => !p.start.includes(id));
   function startOf(q, p, firstMarks) {
     const tagged = uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean));
-    const read = tagged.length && firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
+    const read = firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
     if (!read) return { start: tagged, first: null };
-    // read[3] is set only where a teacher has checked the reading against the markscheme.
+    // read[3] is set only where the reading has been checked against the markscheme a second time.
     return { start: read[1].filter(id => START[id]), first: { step: read[0], or: read[2] || [], reviewed: read[3] === 1 } };
   }
   function prepare(data, courseId, firstMarks, responses) {
@@ -159,7 +176,7 @@
         const st = uniq(p.syllabus.map(s => home.get(s.split(' ')[0]))).map(id => byId.get(id));
         const evidence = responses?.[q.id]?.[p.label];
         const response = evidence?.marks === p.marks ? evidence : null;
-        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, response, method: String(p.skill || '').trim(), signals: p.signals || [],
+        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, top: p.top ?? null, response, method: String(p.skill || '').trim(), signals: p.signals || [],
           statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
           skills: (p.sub || []).map(s => ({ id: s.id, name: said.get(s.id) || s.name })),
           ...startOf(q, p, firstMarks) };
@@ -835,7 +852,7 @@
      skill linked to a start-point uses that rule's condition; the rest are written here, starting
      with the probability diagrams, which share one syllabus statement and are told apart only by
      what the question describes. Shown with the answer, so a wrong choice is explained by what
-     the question would have had to say. Not yet reviewed by a teacher. */
+     the question would have had to say. */
   const CLUES = Object.freeze({
     'SL4.6.tree': 'Things happen one after another (two picks, two days), and each stage has its own probabilities: one set of branches for each stage.',
     'SL4.6.venn': 'One person or item can be in two groups at once (plays both sports). The overlap is “both”: fill it in first.',
@@ -857,12 +874,25 @@
     return picked.length === step.correct.length && picked.every(id => step.correct.includes(id));
   }
 
-  // The page from a part's anchor to the next part's anchor, for marking where the student is.
+  // The Practice page's scripts that make exercises, as attribute lists, from practice.html's text.
+  const ENGINE_FILES = ['practice-load.js', 'practice-bundle/catalogue.js', 'engine/engine.js', 'engine/graph.js'];
+  function engineScripts(html) {
+    const tags = [...html.matchAll(/<script\b([^>]*\bsrc="[^"]*"[^>]*)><\/script>/g)].map(m => [...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(a => [a[1], a[2]]));
+    return ENGINE_FILES.map(file => {
+      const tag = tags.find(attributes => attributes.some(([name, value]) => name === 'src' && value.split('?')[0] === 'assets/js/' + file));
+      if (!tag) throw new Error('practice.html does not load ' + file);
+      return tag;
+    });
+  }
+
+  // Where a part starts on the page: its letter's line, or the text above it that introduces it.
+  const startAt = p => p.anchor && p.top != null ? { image: p.anchor.image, y: p.top } : p.anchor;
+  // The page from a part's start to the next part's start, for marking where the student is.
   function regions(q, index) {
-    const from = q.parts[index].anchor;
+    const from = startAt(q.parts[index]);
     if (!from || !q.images.length) return [];
     const next = q.parts[index + 1];
-    const to = (next && next.anchor) || q.end || { image: q.images.length - 1, y: 1 };
+    const to = (next && startAt(next)) || q.end || { image: q.images.length - 1, y: 1 };
     const out = [];
     for (let im = from.image; im <= to.image; im++) {
       const y0 = im === from.image ? from.y : 0, y1 = im === to.image ? to.y : 1;
@@ -871,5 +901,5 @@
     return out;
   }
 
-  return Object.freeze({ START, SKILL_START, REPORT, rng, shuffle, prepare, generated, teaches, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, clue, SIGNAL: id => SIGNAL.get(id), eligible, emptyReason, inside, plan, build, mark, regions, partName, startable });
+  return Object.freeze({ START, SKILL_START, REPORT, rng, shuffle, prepare, generated, teaches, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, clue, SIGNAL: id => SIGNAL.get(id), eligible, emptyReason, inside, plan, build, mark, regions, startAt, engineScripts, partName, startable });
 });

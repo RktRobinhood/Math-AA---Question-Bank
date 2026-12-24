@@ -262,6 +262,15 @@ if (checkOnly) process.exit(0);
 // the text itself is not shipped. A question with no text simply has no signals.
 const questionText = readJsonIf("data/question-text.json", { questions: {} }).questions;
 const { findSignals } = createRequire(import.meta.url)("../assets/js/dissector-core.js");
+// The other parts a part says it needs: "using part (b)", or the part before it for "hence". Used to
+// warn a teacher who leaves a part out of a paper. OCR can miss one, so no warning is not a promise.
+function partRefs(parts, i, text) {
+  const own = parts[i].label[0], letters = [...new Set(parts.map((p) => p.label[0]))];
+  const refs = new Set([...String(text || "").matchAll(/\bparts?\s*\(?\s*([a-j])\s*\)(?:\s*(?:and|or|,)\s*\(?([a-j])\))?/gi)].flatMap((m) => [m[1], m[2]]).filter(Boolean).map((l) => l.toLowerCase()));
+  if (/\bhence\b/i.test(text || "") && letters.indexOf(own) > 0 && parts[i - 1].label[0] !== own) refs.add(parts[i - 1].label[0]);
+  const out = letters.filter((l) => l && l !== own && refs.has(l));
+  return out.length ? { refs: out } : {};
+}
 const records = [];
 for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
   const { meta: m, course: c, crop, tags: t } = q;
@@ -273,6 +282,8 @@ for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
     skill: t ? t.parts[i].skill : "",
     sub: t?.parts[i].sub ? t.parts[i].sub.map((id) => ({ id, name: subtagName.get(id) })) : [],
     anchor: p.anchor,
+    ...(p.top !== undefined ? { top: p.top } : {}),
+    ...partRefs(crop.parts, i, questionText[q.id]?.parts?.[i]?.text),
     signals: t?.parts[i].sub ? findSignals(questionText[q.id]?.parts?.[i]?.text, t.parts[i].sub) : [],
   }));
   // Question tags: union of part tags, ordered by the marks they carry; ties keep part order,
@@ -461,15 +472,19 @@ const slim = (r) => ({
   id: r.id, title: r.title, marks: r.marks, section: r.section, paper: r.paper, year: r.year, session: r.session,
   timezone: r.timezone, course: r.course, courses: r.courses, topicNumbers: r.topicNumbers,
   paperImages: r.paperImages, markschemeImages: r.markschemeImages,
-  parts: r.parts.map((p) => ({ label: p.label, marks: p.marks, skill: p.skill, syllabus: p.syllabus })),
+  // where each part sits, so that parts can be left out of a paper (basket.js)
+  end: r.end,
+  parts: r.parts.map((p) => ({ label: p.label, marks: p.marks, skill: p.skill, syllabus: p.syllabus, anchor: p.anchor, top: p.top, refs: p.refs })),
 });
 
-// Each part runs from its anchor to the next part's anchor, across page breaks. The last part
+// Each part runs from its start to the next part's start, across page breaks. A part starts at its
+// anchor (its letter's line), or at its "top" where text above the letter introduces it. The last part
 // stops at the question's "end" (where the answer space starts), not at the bottom of the image.
+const partStart = (p) => p.anchor && p.top !== undefined ? { image: p.anchor.image, y: p.top } : p.anchor;
 function partRegions(r) {
   return r.parts.map((p, i) => {
-    const from = p.anchor;
-    const to = r.parts[i + 1]?.anchor || r.end || { image: r.paperImages.length - 1, y: 1 };
+    const from = partStart(p);
+    const to = (r.parts[i + 1] && partStart(r.parts[i + 1])) || r.end || { image: r.paperImages.length - 1, y: 1 };
     const out = [];
     for (let im = from.image; im <= to.image; im++) {
       const y0 = im === from.image ? from.y : 0;
@@ -516,9 +531,11 @@ function questionSheet(r, base) {
   const pct = (x) => `${+(x * 100).toFixed(2)}%`;
   return r.paperImages.map((src, im) => {
     // A region starts half a line above its anchor, so the shading covers the part's first line.
+    // A "top" is already clear of the line above it.
     const overlay = r.parts.flatMap((p, i) => regions[i].filter((g) => g.image === im).map((g) => {
-      const up0 = g.y0 > 0 ? 10 : 0;
-      const up1 = g.y1 < 1 && r.parts[i + 1] ? 10 : 0;
+      const up = (part) => part && part.top === undefined ? 10 : 0;
+      const up0 = g.y0 > 0 ? up(p) : 0;
+      const up1 = g.y1 < 1 ? up(r.parts[i + 1]) : 0;
       return `<span class="region" data-part="${i}" style="top:calc(${pct(g.y0)} - ${up0}px);height:calc(${pct(g.y1 - g.y0)} + ${up0 - up1}px)"></span>`;
     })).join("");
     return `<div class="qpage"><img src="${base}${src}" alt="Question, page ${im + 1}"${im ? ' loading="lazy"' : ""}>${overlay}${textLayer(r.id, im, src)}</div>`;

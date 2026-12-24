@@ -1,0 +1,186 @@
+{
+ "about": "Exam-level questions for skills that had exercises at levels 1 and 2 only (December 2026)",
+ "home": "aa-sl",
+ "types": [
+  {
+   "id": "t3-exam-prove-then-use",
+   "home": "aa-sl",
+   "topic": 3,
+   "source": "extension",
+   "kind": "skill",
+   "name": "Prove an identity, then use it",
+   "syllabus": [
+    "3.6",
+    "3.8"
+   ],
+   "skills": [
+    "SL3.6.prove-identity",
+    "SL3.6.simplify",
+    "SL3.8.solve-basic"
+   ],
+   "unknowns": [
+    {
+     "id": "tangent-identity",
+     "asked": "prove an identity, solve an equation with it and find an exact value",
+     "level": 3,
+     "reps": [
+      "equation"
+     ],
+     "skills": [
+      "SL3.6.prove-identity",
+      "SL3.6.simplify",
+      "SL3.8.solve-basic"
+     ]
+    }
+   ],
+   "representations": [
+    {
+     "rep": "equation"
+    }
+   ]
+  },
+  {
+   "id": "t3-exam-squared-sine-model",
+   "home": "aa-sl",
+   "topic": 3,
+   "source": "extension",
+   "kind": "skill",
+   "name": "Rewrite a squared sine model and use it",
+   "syllabus": [
+    "3.6",
+    "3.7",
+    "3.8"
+   ],
+   "skills": [
+    "SL3.6.prove-identity",
+    "SL3.6.double-angle-values",
+    "SL3.7.model-context",
+    "SL3.8.graphical"
+   ],
+   "unknowns": [
+    {
+     "id": "rewrite-then-find-a-time",
+     "asked": "rewrite a model, then find its greatest value and two times",
+     "level": 4,
+     "reps": [
+      "words"
+     ],
+     "skills": [
+      "SL3.6.prove-identity",
+      "SL3.6.double-angle-values",
+      "SL3.7.model-context",
+      "SL3.8.graphical"
+     ]
+    }
+   ],
+   "representations": [
+    {
+     "rep": "words"
+    }
+   ]
+  },
+  {
+   "id": "fn-ahl-exam-even-reflection",
+   "home": "aa-hl",
+   "topic": 2,
+   "source": "extension",
+   "kind": "skill",
+   "name": "Use the graph of f to describe y = f(|x|)",
+   "syllabus": [
+    "2.16",
+    "2.6"
+   ],
+   "skills": [
+    "AHL2.16.f-of-modulus",
+    "SL2.6.vertex"
+   ],
+   "unknowns": [
+    {
+     "id": "features-of-f-of-modulus",
+     "asked": "the zeros, the least value and a line that meets the graph three times",
+     "level": 3,
+     "reps": [
+      "equation"
+     ],
+     "skills": [
+      "AHL2.16.f-of-modulus",
+      "SL2.6.vertex"
+     ]
+    }
+   ],
+   "representations": [
+    {
+     "rep": "equation"
+    }
+   ]
+  },
+  {
+   "id": "t5-ai-exam-moved-equilibrium",
+   "home": "ai-hl",
+   "topic": 5,
+   "source": "extension",
+   "kind": "skill",
+   "name": "Find and classify an equilibrium point away from the origin",
+   "syllabus": [
+    "5.17"
+   ],
+   "skills": [
+    "AI-AHL5.17.equilibrium-points",
+    "AI-AHL5.17.classify-equilibrium"
+   ],
+   "unknowns": [
+    {
+     "id": "locate-then-classify",
+     "asked": "the equilibrium point, an eigenvalue and the behaviour near the point",
+     "level": 4,
+     "reps": [
+      "equation"
+     ],
+     "skills": [
+      "AI-AHL5.17.equilibrium-points",
+      "AI-AHL5.17.classify-equilibrium"
+     ]
+    }
+   ],
+   "representations": [
+    {
+     "rep": "equation"
+    }
+   ]
+  },
+  {
+   "id": "t5-ai-exam-competing-species",
+   "home": "ai-hl",
+   "topic": 5,
+   "source": "extension",
+   "kind": "skill",
+   "name": "Find where two competing species can both live",
+   "syllabus": [
+    "5.17"
+   ],
+   "skills": [
+    "AI-AHL5.17.equilibrium-points",
+    "AI-AHL5.17.gradient-direction"
+   ],
+   "unknowns": [
+    {
+     "id": "coexistence-and-direction",
+     "asked": "the equilibrium point with both species, and the direction of change at another point",
+     "level": 4,
+     "reps": [
+      "words"
+     ],
+     "skills": [
+      "AI-AHL5.17.equilibrium-points",
+      "AI-AHL5.17.gradient-direction"
+     ]
+    }
+   ],
+   "representations": [
+    {
+     "rep": "words"
+    }
+   ]
+  }
+ ]
+}

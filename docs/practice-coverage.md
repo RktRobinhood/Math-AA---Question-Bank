@@ -6,10 +6,10 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 | Course | Subtopics | With generated questions | Real questions only | Nothing yet | Generators offered |
 |---|---|---|---|---|---|
-| AA SL | 51 | 51 | 0 | 0 | 1310 |
-| AA HL | 83 | 83 | 0 | 0 | 1863 |
+| AA SL | 51 | 51 | 0 | 0 | 1312 |
+| AA HL | 83 | 83 | 0 | 0 | 1866 |
 | AI SL | 39 | 39 | 0 | 0 | 922 |
-| AI HL | 78 | 78 | 0 | 0 | 1649 |
+| AI HL | 78 | 78 | 0 | 0 | 1651 |
 
 - **Release minimum:** at least one generator at level 2 and one at level 3 or 4.
 - **Full:** every exam question type the catalogue lists for the subtopic has at least two generators (two unknowns or representations).
@@ -19,7 +19,7 @@ Every generator is written for a home course, **aa-sl** unless it names another 
 
 ## AA SL
 
-1310 generators over 917 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
+1312 generators over 919 question types are offered in AA SL. 51 of 51 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **51 of 51** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 51 with generated questions; the middle one has 21): 4.2 Histograms, cumulative frequency graphs and box plots (18 ways, 12 types); 4.9 Normal distribution and calculations (18 ways, 13 types); 1.4 Financial applications of geometric sequences and series (18 ways, 14 types); 1.9 Binomial theorem (18 ways, 14 types); 4.7 Discrete random variables (18 ways, 14 types); 3.7 Circular functions: graphs, composites and transformations (18 ways, 15 types); 3.8 Solving trigonometric equations (18 ways, 15 types); 5.3 Differentiating polynomials, n in Z (18 ways, 15 types).
@@ -51,7 +51,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 16 | 22 | 25 | 13 | no |
 | 3.4 Circle: radians, arcs and sectors | yes | no | 2 of 3 | 0, 1, 2, 3, 4, 5 | 15 | 22 | 27 | 22 | no |
 | 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 15 | 21 | 23 | 19 | no |
-| 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4, 5 | 16 | 21 | 24 | 20 | no |
+| 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4, 5 | 18 | 23 | 26 | 20 | no |
 | 3.7 Circular functions: graphs, composites and transformations | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 15 | 18 | 21 | 21 | no |
 | 3.8 Solving trigonometric equations | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 15 | 18 | 19 | 26 | no |
 | 4.1 Concepts, reliability and sampling techniques | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 14 | 19 | 22 | 5 | no |
@@ -71,18 +71,18 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 15 | 18 | 22 | 21 | no |
 | 5.4 Tangents and normals | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 14 | 21 | 26 | 23 | no |
 | 5.5 Integration introduction, areas between curve and x-axis | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 18 | 19 | 21 | 21 | no |
-| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 14 | 19 | 22 | 34 | no |
+| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 14 | 19 | 22 | 31 | no |
 | 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 12 | 19 | 21 | 18 | no |
 | 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 12 | 22 | 25 | 35 | no |
 | 5.9 Kinematics problems | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 20 | 29 | 32 | 22 | no |
 | 5.10 Indefinite integration, reverse chain and substitution | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 15 | 22 | 25 | 26 | no |
 | 5.11 Definite integrals, areas under curve onto x-axis and areas between curves | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 13 | 25 | 27 | 35 | no |
 
-Generators per level: level 0: 61, level 1: 288, level 2: 321, level 3: 296, level 4: 204, level 5: 141.
+Generators per level: level 0: 61, level 1: 288, level 2: 321, level 3: 297, level 4: 205, level 5: 141.
 
 ## AA HL
 
-1863 generators over 1354 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
+1866 generators over 1357 question types are offered in AA HL. 83 of 83 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **83 of 83** subtopics; full tier for 46.
 
 **Thinnest subtopics** (fewest ways of asking among the 83 with generated questions; the middle one has 19): 4.13 Bayes' theorem (17 ways, 11 types); 4.4 Pearson's, scatter diagrams and equation of y on x (17 ways, 13 types); 5.12 Continuity, differentiability, limits and differentiation from first principles (17 ways, 13 types); 2.8 Reciprocal and simple rational functions, equations of asymptotes (17 ways, 14 types); 3.7 Circular functions: graphs, composites and transformations (17 ways, 14 types); 5.1 Introduction to calculus (17 ways, 14 types); 2.14 Odd and even functions, inverses with a restricted domain, self-inverse functions (17 ways, 15 types); 2.15 Solving inequalities g(x) ≥ f(x) graphically and analytically (17 ways, 15 types).
@@ -120,13 +120,13 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 2.13 Rational functions with a quadratic numerator or denominator | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 14 | 18 | 19 | 11 | no |
 | 2.14 Odd and even functions, inverses with a restricted domain, self-inverse functions | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 15 | 17 | 18 | 15 | no |
 | 2.15 Solving inequalities g(x) ≥ f(x) graphically and analytically | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 15 | 17 | 18 | 9 | no |
-| 2.16 Graphs of |f(x)|, f(|x|), 1/f(x), f(ax + b) and [f(x)]²; modulus equations and inequalities | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 13 | 18 | 20 | 10 | no |
+| 2.16 Graphs of |f(x)|, f(|x|), 1/f(x), f(ax + b) and [f(x)]²; modulus equations and inequalities | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 14 | 19 | 21 | 10 | no |
 | 3.1 3D space, volume, angles, distance and midpoints | yes | no | 4 of 4 | 0, 1, 2, 3, 4, 5 | 14 | 19 | 23 | 19 | no |
 | 3.2 2D and 3D trigonometry, sine rule, cosine rule and area | yes | no | 6 of 6 | 0, 1, 2, 3, 4 | 17 | 23 | 28 | 42 | no |
 | 3.3 Applications of trigonometry | yes | yes | 2 of 2 | 0, 1, 2, 3, 4, 5 | 16 | 22 | 25 | 8 | no |
 | 3.4 Circle: radians, arcs and sectors | yes | no | 2 of 3 | 0, 1, 2, 3, 4, 5 | 14 | 18 | 22 | 19 | no |
 | 3.5 Unit circle definitions, exact trig ratios and ambiguous case of sine rule | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 14 | 20 | 22 | 17 | no |
-| 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4, 5 | 15 | 18 | 20 | 35 | no |
+| 3.6 Pythagorean identity and double angles | yes | no | 2 of 2 | 1, 2, 3, 4, 5 | 17 | 20 | 22 | 35 | no |
 | 3.7 Circular functions: graphs, composites and transformations | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 14 | 17 | 19 | 20 | no |
 | 3.8 Solving trigonometric equations | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 15 | 18 | 19 | 32 | no |
 | 3.9 Reciprocal trigonometric ratios, Pythagorean identities and inverse trigonometric functions | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 13 | 18 | 21 | 24 | no |
@@ -158,7 +158,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 15 | 18 | 22 | 14 | no |
 | 5.4 Tangents and normals | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 14 | 21 | 25 | 24 | no |
 | 5.5 Integration introduction, areas between curve and x-axis | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 18 | 19 | 21 | 19 | no |
-| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 14 | 19 | 23 | 55 | no |
+| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 14 | 19 | 23 | 52 | no |
 | 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 12 | 19 | 20 | 25 | no |
 | 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 12 | 22 | 25 | 40 | no |
 | 5.9 Kinematics problems | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 20 | 29 | 32 | 18 | no |
@@ -173,7 +173,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.18 First-order differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 10 | 19 | 23 | 27 | no |
 | 5.19 Maclaurin series | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 14 | 20 | 22 | 17 | no |
 
-Generators per level: level 0: 62, level 1: 429, level 2: 480, level 3: 439, level 4: 277, level 5: 180.
+Generators per level: level 0: 62, level 1: 429, level 2: 480, level 3: 441, level 4: 278, level 5: 180.
 
 ## AI SL
 
@@ -228,10 +228,10 @@ Generators per level: level 0: 54, level 1: 209, level 2: 229, level 3: 163, lev
 
 ## AI HL
 
-1649 generators over 1257 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
+1651 generators over 1259 question types are offered in AI HL. 78 of 78 subtopics have generated questions; 0 use real questions only.
 Release minimum reached for **78 of 78** subtopics; full tier for 15.
 
-**Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 18): 5.9 Further differentiation: standard derivatives, chain, product and quotient rules, related rates (16 ways, 11 types); 5.15 Slope fields (17 ways, 11 types); 5.17 Phase portraits for coupled linear differential equations (17 ways, 11 types); 5.16 Euler's method for single and coupled first-order equations (17 ways, 12 types); 4.4 Pearson's, scatter diagrams and equation of y on x (17 ways, 13 types); 5.14 Setting up differential equations and separating variables (17 ways, 13 types); 1.8 Solving linear systems and polynomial equations with technology (17 ways, 14 types); 1.9 Laws of logarithms (17 ways, 14 types).
+**Thinnest subtopics** (fewest ways of asking among the 78 with generated questions; the middle one has 18): 5.9 Further differentiation: standard derivatives, chain, product and quotient rules, related rates (16 ways, 11 types); 5.15 Slope fields (17 ways, 11 types); 5.16 Euler's method for single and coupled first-order equations (17 ways, 12 types); 4.4 Pearson's, scatter diagrams and equation of y on x (17 ways, 13 types); 5.14 Setting up differential equations and separating variables (17 ways, 13 types); 1.8 Solving linear systems and polynomial equations with technology (17 ways, 14 types); 1.9 Laws of logarithms (17 ways, 14 types); 1.15 Eigenvalues, eigenvectors and diagonalisation of 2 × 2 matrices (17 ways, 14 types).
 
 | Subtopic | Release minimum | Full | Exam types covered | Levels | Question types | Ways of asking | Generators | Real questions | Real only |
 |---|---|---|---|---|---|---|---|---|---|
@@ -311,10 +311,10 @@ Release minimum reached for **78 of 78** subtopics; full tier for 15.
 | 5.14 Setting up differential equations and separating variables | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 13 | 17 | 18 | 21 | no |
 | 5.15 Slope fields | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 11 | 17 | 20 | 9 | no |
 | 5.16 Euler's method for single and coupled first-order equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 12 | 17 | 19 | 14 | no |
-| 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 11 | 17 | 18 | 18 | no |
+| 5.17 Phase portraits for coupled linear differential equations | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 13 | 19 | 20 | 18 | no |
 | 5.18 Second-order differential equations by Euler's method | yes | no | 0 of 0 | 1, 2, 3, 4, 5 | 16 | 18 | 20 | 9 | no |
 
-Generators per level: level 0: 57, level 1: 400, level 2: 434, level 3: 299, level 4: 322, level 5: 141.
+Generators per level: level 0: 57, level 1: 400, level 2: 434, level 3: 299, level 4: 324, level 5: 141.
 
 ## Bank parts not assigned to a question type
 

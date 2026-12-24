@@ -3527,7 +3527,7 @@ QB_PRACTICE_PARTS.push([41, function () { // chal-e-2.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([62, function () { // practice-games-2015-intercept.js
+QB_PRACTICE_PARTS.push([63, function () { // practice-games-2015-intercept.js
 /* Original AI HL Practice model inspired by a car-football game replay. */
 (function(root){
   "use strict";
@@ -3613,7 +3613,7 @@ QB_PRACTICE_PARTS.push([62, function () { // practice-games-2015-intercept.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([64, function () { // practice-games-2017-mars-budget.js
+QB_PRACTICE_PARTS.push([65, function () { // practice-games-2017-mars-budget.js
 /* Original AI HL Practice model inspired by a Mars colony resource game. */
 (function(root){
   "use strict";
@@ -3726,7 +3726,7 @@ QB_PRACTICE_PARTS.push([64, function () { // practice-games-2017-mars-budget.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([78, function () { // practice-next20-checkpoint-replay.js
+QB_PRACTICE_PARTS.push([79, function () { // practice-next20-checkpoint-replay.js
 /* Original Practice draft: choose one Markov policy or resample before each move. */
 (function(root){
   "use strict";
@@ -3797,7 +3797,7 @@ QB_PRACTICE_PARTS.push([78, function () { // practice-next20-checkpoint-replay.j
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([79, function () { // practice-next20-crossing-sprites.js
+QB_PRACTICE_PARTS.push([80, function () { // practice-next20-crossing-sprites.js
 /* Original fictional replay geometry: minimize squared separation on the visible time window. */
 (function(root){
   "use strict";
@@ -3842,7 +3842,7 @@ QB_PRACTICE_PARTS.push([79, function () { // practice-next20-crossing-sprites.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([86, function () { // practice-next20-server-queue.js
+QB_PRACTICE_PARTS.push([87, function () { // practice-next20-server-queue.js
 /* Original game-server model: reserved versus shared capacity in one window. */
 (function(root){
   "use strict";
@@ -3921,7 +3921,7 @@ QB_PRACTICE_PARTS.push([86, function () { // practice-next20-server-queue.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([98, function () { // practice-visual-v10-rail-repair.js
+QB_PRACTICE_PARTS.push([99, function () { // practice-visual-v10-rail-repair.js
 /* V10: complete a network under exact local degree rules and total connection costs. */
 (function(root){
   "use strict";
@@ -4017,7 +4017,7 @@ QB_PRACTICE_PARTS.push([98, function () { // practice-visual-v10-rail-repair.js
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([105, function () { // practice-visual-v17-square-frame.js
+QB_PRACTICE_PARTS.push([106, function () { // practice-visual-v17-square-frame.js
 /* V17: a square frame grows while the square hole changes size. */
 (function(root){
   "use strict";
@@ -4072,7 +4072,7 @@ QB_PRACTICE_PARTS.push([105, function () { // practice-visual-v17-square-frame.j
   }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([106, function () { // practice-visual-v18-token-mould.js
+QB_PRACTICE_PARTS.push([107, function () { // practice-visual-v18-token-mould.js
 /* V18: same triangular profile, two axes, different token volumes. */
 (function(root){
  "use strict";
@@ -4139,7 +4139,7 @@ QB_PRACTICE_PARTS.push([106, function () { // practice-visual-v18-token-mould.js
  }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([107, function () { // practice-visual-v19-cooling-band.js
+QB_PRACTICE_PARTS.push([108, function () { // practice-visual-v19-cooling-band.js
 /* V19: an arcade chamber cools. Two plausible settings give two Euler predictions. */
 (function(root){
  "use strict";
@@ -4205,7 +4205,7 @@ QB_PRACTICE_PARTS.push([107, function () { // practice-visual-v19-cooling-band.j
  }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([108, function () { // practice-visual-v20-resource-portrait.js
+QB_PRACTICE_PARTS.push([109, function () { // practice-visual-v20-resource-portrait.js
 /* V20: a two-resource board describes signed deviations from target. */
 (function(root){
  "use strict";
@@ -4290,7 +4290,7 @@ QB_PRACTICE_PARTS.push([108, function () { // practice-visual-v20-resource-portr
  }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([124, function () { // practice-visual2-v16-bead-delivery.js
+QB_PRACTICE_PARTS.push([125, function () { // practice-visual2-v16-bead-delivery.js
 /* V2-16. Read two projections to compare routes with the same displacement. */
 (function(root){
  "use strict";
@@ -4389,7 +4389,7 @@ function projections(points){
  }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([125, function () { // practice-visual2-v17-moving-guide.js
+QB_PRACTICE_PARTS.push([126, function () { // practice-visual2-v17-moving-guide.js
 /* V2-17: follow a moving target on a slope field and check Euler estimates. */
 (function(root){
 "use strict";
@@ -4468,7 +4468,7 @@ register({...V,unknown:"guide-select-step-size",title:"Euler's method: compare t
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([126, function () { // practice-visual2-v18-rotating-tile.js
+QB_PRACTICE_PARTS.push([127, function () { // practice-visual2-v18-rotating-tile.js
 /* V2-18. Equal area does not imply the same outward direction. */
 (function(root){
 "use strict";
@@ -4540,7 +4540,7 @@ register({...C,unknown:"tile-reverse-view",title:"Rotating Tile: find a viewing 
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([127, function () { // practice-visual2-v19-lantern-overlay.js
+QB_PRACTICE_PARTS.push([128, function () { // practice-visual2-v19-lantern-overlay.js
 /* V2-19. Two lantern sectors, one shared region. */
 (function(root){
  "use strict";
@@ -4637,7 +4637,7 @@ QB_PRACTICE_PARTS.push([127, function () { // practice-visual2-v19-lantern-overl
  }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([128, function () { // practice-visual2-v20-balance-cut.js
+QB_PRACTICE_PARTS.push([129, function () { // practice-visual2-v20-balance-cut.js
 /* V2-20: equal area is not equal width. */
 (function(root){
 "use strict";
@@ -4702,7 +4702,7 @@ register({...calc,unknown:"cut-infer-curve-shift",title:"Balance the cut: find t
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([131, function () { // practice-wave2-w03.js
+QB_PRACTICE_PARTS.push([132, function () { // practice-wave2-w03.js
 /* Original Practice Challenge W2-03 from the reviewed ledger #319. */
 (function (root) {
   "use strict";
@@ -4760,7 +4760,7 @@ QB_PRACTICE_PARTS.push([131, function () { // practice-wave2-w03.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([133, function () { // practice-wave2-w05.js
+QB_PRACTICE_PARTS.push([134, function () { // practice-wave2-w05.js
 /* Original Practice Challenge W2-05 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -4817,7 +4817,7 @@ QB_PRACTICE_PARTS.push([133, function () { // practice-wave2-w05.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([144, function () { // practice-wave2-w16.js
+QB_PRACTICE_PARTS.push([145, function () { // practice-wave2-w16.js
 /* Original Practice Challenge W2-16 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -4890,7 +4890,7 @@ QB_PRACTICE_PARTS.push([144, function () { // practice-wave2-w16.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([149, function () { // practice-wave3-w04.js
+QB_PRACTICE_PARTS.push([150, function () { // practice-wave3-w04.js
 /* Original Wave 3 Challenge W04. Research ledger #319. */
 (function(root){
   "use strict";
@@ -4955,7 +4955,7 @@ QB_PRACTICE_PARTS.push([149, function () { // practice-wave3-w04.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([154, function () { // practice-wave3-w12.js
+QB_PRACTICE_PARTS.push([155, function () { // practice-wave3-w12.js
 /* Original Wave 3 Challenge W12; ledger #319. */
 (function(root){
   "use strict";
@@ -5011,7 +5011,7 @@ QB_PRACTICE_PARTS.push([154, function () { // practice-wave3-w12.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([156, function () { // practice-wave3-w15.js
+QB_PRACTICE_PARTS.push([157, function () { // practice-wave3-w15.js
 /* Original Wave 3 Challenge W15 (ledger #319). */
 (function(root){
   "use strict";
@@ -5061,7 +5061,7 @@ QB_PRACTICE_PARTS.push([156, function () { // practice-wave3-w15.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([165, function () { // practice-wave4-calc05.js
+QB_PRACTICE_PARTS.push([166, function () { // practice-wave4-calc05.js
 /* Original Practice Wave 4: a probe's value depends on what the instrument reports. */
 (function(root){
   "use strict";
@@ -5114,7 +5114,7 @@ QB_PRACTICE_PARTS.push([165, function () { // practice-wave4-calc05.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([166, function () { // practice-wave4-chi01.js
+QB_PRACTICE_PARTS.push([167, function () { // practice-wave4-chi01.js
 /* Original Practice Wave 4: two legal category pools in a goodness-of-fit test. */
 (function(root){
   "use strict";
@@ -5205,7 +5205,7 @@ QB_PRACTICE_PARTS.push([166, function () { // practice-wave4-chi01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([172, function () { // practice-wave4-graph01.js
+QB_PRACTICE_PARTS.push([173, function () { // practice-wave4-graph01.js
 /* Original Practice Wave 4: optional links and Euler circuits (ledger #319). */
 (function(root){
 "use strict";
@@ -5277,7 +5277,7 @@ E.register({
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([173, function () { // practice-wave4-markov01.js
+QB_PRACTICE_PARTS.push([174, function () { // practice-wave4-markov01.js
 /* Original Practice Wave 4: first entry and permanent entry in a Markov chain. */
 (function(root){
   "use strict";
@@ -5371,7 +5371,7 @@ QB_PRACTICE_PARTS.push([173, function () { // practice-wave4-markov01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([189, function () { // practice-wave5-func03.js
+QB_PRACTICE_PARTS.push([190, function () { // practice-wave5-func03.js
 /* AI HL Wave 5: use exact cubic fits to diagnose a faulty reading. */
 (function(root){
   "use strict";
@@ -5427,7 +5427,7 @@ QB_PRACTICE_PARTS.push([189, function () { // practice-wave5-func03.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([191, function () { // practice-wave5-geo02.js
+QB_PRACTICE_PARTS.push([192, function () { // practice-wave5-geo02.js
 /* Wave 5 AI HL: use area and point measurements to reconstruct a printer transformation. */
 (function(root){
   "use strict";
@@ -5497,7 +5497,7 @@ QB_PRACTICE_PARTS.push([191, function () { // practice-wave5-geo02.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([196, function () { // practice-wave5-stat03.js
+QB_PRACTICE_PARTS.push([197, function () { // practice-wave5-stat03.js
 /* AI HL Wave 5: infer a weekly transition from a two-week matrix. */
 (function(root){
   "use strict";
@@ -5552,7 +5552,7 @@ QB_PRACTICE_PARTS.push([196, function () { // practice-wave5-stat03.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([197, function () { // practice-wave5-stat04.js
+QB_PRACTICE_PARTS.push([198, function () { // practice-wave5-stat04.js
 /* AI HL Wave 5: audit precision when the overall mean hides two different batch means. */
 (function(root){
   "use strict";
@@ -5610,7 +5610,7 @@ QB_PRACTICE_PARTS.push([197, function () { // practice-wave5-stat04.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([241, function () { // vary-d-3.js
+QB_PRACTICE_PARTS.push([242, function () { // vary-d-3.js
 /* More kinds of question for AI HL logarithms, rational exponents and complex numbers in Cartesian form (1.9, 1.10, 1.12).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-d-3.mjs, same ids. */
 (function (root) {
@@ -5839,7 +5839,7 @@ QB_PRACTICE_PARTS.push([241, function () { // vary-d-3.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([242, function () { // vary-d-4.js
+QB_PRACTICE_PARTS.push([243, function () { // vary-d-4.js
 /* More kinds of question for AI HL polar form, matrices and eigenvalues (1.13, 1.14, 1.15).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-d-4.mjs, same ids. */
 (function (root) {
@@ -6059,7 +6059,7 @@ QB_PRACTICE_PARTS.push([242, function () { // vary-d-4.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([243, function () { // vary-d-5.js
+QB_PRACTICE_PARTS.push([244, function () { // vary-d-5.js
 /* More kinds of question for AI HL composite and inverse functions, further models, and logarithmic scales (2.7, 2.9, 2.10).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-d-5.mjs, same ids. */
 (function (root) {
@@ -6300,7 +6300,7 @@ QB_PRACTICE_PARTS.push([243, function () { // vary-d-5.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([244, function () { // vary-d-6.js
+QB_PRACTICE_PARTS.push([245, function () { // vary-d-6.js
 /* More kinds of question for AI HL radians, the unit circle, matrix transformations and vectors (3.7 to 3.10).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-d-6.mjs, same ids. */
 (function (root) {
@@ -6564,7 +6564,7 @@ QB_PRACTICE_PARTS.push([244, function () { // vary-d-6.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([245, function () { // vary-d-7.js
+QB_PRACTICE_PARTS.push([246, function () { // vary-d-7.js
 /* More kinds of question for AI HL vector lines, vector motion, and scalar and vector products (3.11 to 3.13).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-d-7.mjs, same ids. */
 (function (root) {
@@ -6751,7 +6751,7 @@ QB_PRACTICE_PARTS.push([245, function () { // vary-d-7.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([246, function () { // vary-d-8.js
+QB_PRACTICE_PARTS.push([247, function () { // vary-d-8.js
 /* More kinds of question for AI HL graph theory: types of graph, adjacency matrices and route algorithms (3.14 to 3.16).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-d-8.mjs, same ids. */
 (function (root) {
@@ -6989,7 +6989,7 @@ QB_PRACTICE_PARTS.push([246, function () { // vary-d-8.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([249, function () { // vary-e-2.js
+QB_PRACTICE_PARTS.push([250, function () { // vary-e-2.js
 /* More kinds of question for AI HL 4.12 to 4.15: collecting data, regression models, random variables, sample means.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-e-2.mjs, same ids. */
 (function (root) {
@@ -7322,7 +7322,7 @@ QB_PRACTICE_PARTS.push([249, function () { // vary-e-2.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([250, function () { // vary-e-3.js
+QB_PRACTICE_PARTS.push([251, function () { // vary-e-3.js
 /* More kinds of question for AI HL 4.16 to 4.19: confidence intervals, the Poisson distribution, hypothesis tests, Markov chains.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-e-3.mjs, same ids. */
 (function (root) {
@@ -7615,7 +7615,7 @@ QB_PRACTICE_PARTS.push([250, function () { // vary-e-3.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([251, function () { // vary-e-4.js
+QB_PRACTICE_PARTS.push([252, function () { // vary-e-4.js
 /* More kinds of question for AI HL 5.9 to 5.12: derivatives, the second derivative, integration, areas and volumes.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-e-4.mjs, same ids. */
 (function (root) {
@@ -7880,7 +7880,7 @@ QB_PRACTICE_PARTS.push([251, function () { // vary-e-4.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([252, function () { // vary-e-5.js
+QB_PRACTICE_PARTS.push([253, function () { // vary-e-5.js
 /* More kinds of question for AI HL 5.14 to 5.18: differential equations, slope fields, the method of Euler, phase portraits,
    second-order equations. Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-e-5.mjs, same ids. */
 (function (root) {
@@ -8237,7 +8237,7 @@ QB_PRACTICE_PARTS.push([252, function () { // vary-e-5.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([257, function () { // w3-graph-algorithms.js
+QB_PRACTICE_PARTS.push([258, function () { // w3-graph-algorithms.js
 /* Original exact-answer graph tasks for AI HL 3.16. */
 (function(root){
 "use strict";
@@ -8289,7 +8289,7 @@ R("cycle-chord-route","words",["AI-AHL3.16.eulerian","AI-AHL3.16.hamiltonian"],"
 });
 })(typeof window!=="undefined"?window:globalThis);
 }]);
-QB_PRACTICE_PARTS.push([275, function () { // wave6-geometry.js
+QB_PRACTICE_PARTS.push([276, function () { // wave6-geometry.js
 /* Original 2021 AI HL Geometry and Trigonometry practice. Exam metadata is not source text. */
 (function(root){"use strict";
 const E=root.QBEngine,{ans:A,fmt:F}=E;
@@ -8415,7 +8415,7 @@ add("walk-random-choice-from-parallel-arrows","normalize-local-outdegree-before-
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([276, function () { // wave6-number.js
+QB_PRACTICE_PARTS.push([277, function () { // wave6-number.js
 /* Wave 6 original AI HL Topic 1: rational powers, log laws and complex numbers. */
 (function(g){"use strict";
 const E=g.QBEngine,{ans:A,fmt:F}=E,{num,frac,sf}=F,T=String.raw;

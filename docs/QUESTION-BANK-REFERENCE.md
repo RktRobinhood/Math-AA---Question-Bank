@@ -70,6 +70,11 @@ The **list** view (the ☰ button beside Sort) shows one line per question, like
 
 - Drag to reorder (arrows on a phone), **×** to remove, **Shuffle** for a random order.
 - **⇄** offers similar real questions to swap in: same course, calculator policy, section and similar marks. See [docs/variants.md](variants.md).
+- **✂** leaves out parts of a question, on your paper only; the archive page does not change. At least one part stays, and a question with one part has no ✂.
+  - The parts that stay are relettered (a), (b), (c), and the marks change on the question, the cover and the totals.
+  - Text that introduces a hidden part stays if a later part is kept, because that part may need it.
+  - Wording inside a question is not rewritten: "use part (b)" still says (b). The panel warns where a part refers to one that is hidden or relettered. It works from machine-read text, so read the preview before printing.
+  - The markscheme is printed whole. Its heading says which parts are not set and what the others are now called.
 
 **Set up and export** opens the settings beside a live preview of the paper. The preview is the whole document: scroll through it, and use −, +, **Fit** and **Width** to zoom.
 
@@ -191,6 +196,7 @@ Every question is tagged **per part**: (a), (b), (c)(i) and so on. Each part has
 - `data/crops.json` lists, for each question, its section, its images, its parts and their marks, and where each part label sits on the image (`anchor`).
   - A part with sub-parts is anchored at its letter's line, not at its "(i)". `scripts/part_anchors.py` repairs a manifest from the images (Tesseract) where an anchor sits below its label.
   - `end` is where the last part stops and the answer space begins, so a part's highlight does not run over the writing area. `scripts/part_ends.py` finds it from the image.
+  - `top` is where a part starts when text above its letter introduces it ("Consider the function g"). The question page and the Dissector mark the part from there. `scripts/part_tops.py` finds it from the marks "[n]" in the right margin.
 - A question that has been cropped but not tagged yet is published with a "Tags pending" badge.
 
 ### Rebuilding
@@ -214,6 +220,12 @@ py scripts/match_shared.py --sl-pdfs <sl dir> --hl-pdfs <hl dir> --sl-manifest d
 
 # Record where each question's last part ends (after any re-crop)
 py scripts/part_ends.py data/crops.json data/crops-aa-hl.json data/crops-ai-sl.json data/crops-ai-hl.json
+
+# Record where the text that introduces a part starts (after any re-crop)
+py scripts/part_tops.py data/crops.json data/crops-aa-hl.json data/crops-ai-sl.json data/crops-ai-hl.json
+
+# Test the cropping scripts on a made-up paper, after changing any of them (needs no exam PDFs)
+py scripts/check-recrop.py
 
 py scripts/contact_sheet.py assets/exam-images sheet.png aa-sl-2024-may-tz1-p1-   # eyeball one paper's crops
 node scripts/build.mjs              # validates, then writes data.js and the static pages
