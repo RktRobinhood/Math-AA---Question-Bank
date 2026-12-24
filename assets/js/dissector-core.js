@@ -94,7 +94,24 @@
       needs: 'Two expressions multiplied', why: 'The expression to differentiate is two expressions in the variable multiplied together.', credit: 'attempt to use the product rule' },
     quotient: { group: 'derivative', label: 'Quotient rule', formula: 'quotient',
       needs: 'One expression divided by another', why: 'The expression to differentiate is one expression in the variable divided by another.', credit: 'attempt to use the quotient rule' },
+    arc: { group: 'circle', label: 'Arc length', tex: R`l=r\theta\ (\text{radians})\qquad l=\tfrac{\theta}{360}\cdot 2\pi r\ (\text{degrees})`,
+      needs: 'A length along the curved edge', why: 'The part is about a length measured along the curve, which may be one piece of a perimeter.', credit: 'attempt to use the arc length formula' },
+    sector: { group: 'circle', label: 'Sector area', tex: R`A=\tfrac12 r^2\theta\ (\text{radians})\qquad A=\tfrac{\theta}{360}\cdot \pi r^2\ (\text{degrees})`,
+      needs: 'An area bounded by two radii and an arc', why: 'The part is about an area with two radii and an arc as its edges, or a region made only of such areas.', credit: 'attempt to use the sector area formula' },
+    segment: { group: 'circle', label: 'Segment: sector minus triangle', tex: R`A=\tfrac12 r^2(\theta-\sin\theta)\ (\text{radians})`,
+      needs: 'An area between a chord and an arc', why: 'The region lies between a chord and an arc, so it is the sector with the triangle taken away.', credit: 'attempt to use the sector area minus the triangle area' },
+    'log-form': { group: 'log', label: 'Swap log form and exponential form', tex: R`a^x=b\iff x=\log_a b`,
+      needs: 'One log, or one power, equal to a value', why: 'A single logarithm or a single power is equal to something, so writing it in the other form frees the unknown.', credit: 'attempt to use the exponential form of a logarithm' },
+    'log-combine': { group: 'log', label: 'Product or quotient law', tex: R`\log_a xy=\log_a x+\log_a y\qquad \log_a\tfrac{x}{y}=\log_a x-\log_a y`,
+      needs: 'Logs added or subtracted, same base', why: 'Logarithms with the same base are added or subtracted, or one logarithm holds a product or a quotient.', credit: 'attempt to use the product or quotient law of logarithms' },
+    'log-power': { group: 'log', label: 'Power law', tex: R`\log_a x^m=m\log_a x`,
+      needs: 'A multiple of a log, or a power inside it', why: 'A number multiplies a logarithm, or the logarithm holds a power, and moving it makes the rest simpler.', credit: 'attempt to use the power law of logarithms' },
+    'log-base': { group: 'log', label: 'Change of base', tex: R`\log_a x=\frac{\log_b x}{\log_b a}`,
+      needs: 'Logs with different bases', why: 'The logarithms, or the logarithm and the values given, have different bases.', credit: 'attempt to use the change of base rule' },
   });
+  /* The circle and logarithm rules have no entry in SKILL_START. Their skill tags do not say which
+     rule starts a part (one tag covers all the laws of logarithms, and most sector exercises carry
+     both the arc and the area tag), so only a markscheme reading gives these start-points. */
   const SKILL_START = Object.freeze({
     'SL3.2.right-ratio': 'right', 'SL3.2.right-side': 'right', 'SL3.2.right-angle': 'right',
     'SL3.2.sine-rule': 'sine', 'SL3.2.cosine-rule-side': 'cosine-side', 'SL3.2.cosine-rule-angle': 'cosine-angle',
@@ -129,14 +146,14 @@
   const codeOrder = (a, b) => a.code.localeCompare(b.code, 'en', { numeric: true });
 
   // ── the course's questions, read in the course's own codes ───────────────
-  // How a part starts. The skill tags name the rules a part uses; where its markscheme has been
+  // How a part starts. The skill tags name most of the rules a part uses; where its markscheme has been
   // read (firstMarks: {questionId: {partLabel: [first, rules, or?]}}), the rules the markscheme
   // accepts as a start replace them, and a part whose markscheme starts with none has no start-point.
   // A start-point can be asked only when some rule of its group is not an accepted start.
   const startable = p => p.start.length > 0 && groupOf(p.start[0]).some(id => !p.start.includes(id));
   function startOf(q, p, firstMarks) {
     const tagged = uniq((p.sub || []).map(s => SKILL_START[s.id]).filter(Boolean));
-    const read = tagged.length && firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
+    const read = firstMarks && firstMarks[q.id] && firstMarks[q.id][p.label || ''];
     if (!read) return { start: tagged, first: null };
     // read[3] is set only where a teacher has checked the reading against the markscheme.
     return { start: read[1].filter(id => START[id]), first: { step: read[0], or: read[2] || [], reviewed: read[3] === 1 } };

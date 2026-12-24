@@ -143,6 +143,26 @@
    ]
   }
  },
+ "aa-hl-2021-nov-tz0-p1-q03": {
+  "": {
+   "first": "attempt to change the base",
+   "or": [
+    "attempt to use the power rule",
+    "attempt to use the product or quotient rule"
+   ],
+   "rules": [
+    "log-base",
+    "log-power",
+    "log-combine"
+   ],
+   "used": [
+    "log-base",
+    "log-power",
+    "log-combine"
+   ],
+   "note": "the method marks may come in any order"
+  }
+ },
  "aa-hl-2021-nov-tz0-p1-q11": {
   "a": {
    "first": "showing the base case by differentiating the product",
@@ -167,6 +187,16 @@
    "used": [
     "product",
     "chain"
+   ]
+  }
+ },
+ "aa-hl-2021-nov-tz0-p2-q10": {
+  "e": {
+   "first": "attempt to split into partial fractions",
+   "rules": [],
+   "used": [
+    "log-combine",
+    "log-power"
    ]
   }
  },
@@ -204,6 +234,18 @@
    "note": "chain rule implicit in differentiating the exponentials; not named"
   }
  },
+ "aa-hl-2022-may-tz1-p1-q10": {
+  "b": {
+   "first": "attempt to find a difference of consecutive terms",
+   "or": [
+    "attempt to use the arithmetic mean"
+   ],
+   "rules": [],
+   "used": [
+    "log-power"
+   ]
+  }
+ },
  "aa-hl-2022-may-tz1-p1-q12": {
   "c": {
    "first": "attempt to use the product rule at least once",
@@ -212,6 +254,16 @@
    ],
    "used": [
     "product"
+   ]
+  }
+ },
+ "aa-hl-2022-may-tz1-p2-q12": {
+  "c": {
+   "first": "attempt to separate the variables",
+   "rules": [],
+   "used": [
+    "log-combine",
+    "log-power"
    ]
   }
  },
@@ -291,6 +343,13 @@
    "rules": [],
    "used": [],
    "note": "tagged chain but markscheme shows no differentiation working (calculator solve)"
+  }
+ },
+ "aa-hl-2022-may-tz2-p2-q12": {
+  "f": {
+   "first": "substituting the given values into the result shown before",
+   "rules": [],
+   "used": []
   }
  },
  "aa-hl-2022-may-tz2-p3-q01": {
@@ -478,6 +537,15 @@
     "chain"
    ],
    "note": "product rule is the second mark in two of three routes; it starts the route that skips the log law"
+  },
+  "i": {
+   "first": "moving the multiplier inside the logarithm as a power",
+   "rules": [
+    "log-power"
+   ],
+   "used": [
+    "log-power"
+   ]
   }
  },
  "aa-hl-2023-may-tz2-p1-q10": {
@@ -510,6 +578,16 @@
     "cosine-angle",
     "right",
     "pythagoras"
+   ]
+  }
+ },
+ "aa-hl-2023-may-tz2-p3-q01": {
+  "e": {
+   "first": "differentiating the logarithm and setting the gradient equal to that of the line",
+   "rules": [],
+   "used": [
+    "log-base",
+    "log-form"
    ]
   }
  },
@@ -549,6 +627,15 @@
    "note": "tagged triangle-area; it is the later step of method one only, never the first mark"
   }
  },
+ "aa-hl-2023-nov-tz1-p1-q08": {
+  "b": {
+   "first": "attempt to substitute the limits into the integrated expression",
+   "rules": [],
+   "used": [
+    "log-power"
+   ]
+  }
+ },
  "aa-hl-2023-nov-tz1-p1-q09": {
   "b": {
    "first": "recognition that the limit is an indeterminate form needing l'hopital's rule",
@@ -561,6 +648,23 @@
     "chain"
    ],
    "note": "tagged chain; chain rule only appears inside the l'hopital differentiation, not as the first step"
+  }
+ },
+ "aa-hl-2023-nov-tz1-p1-q10": {
+  "b": {
+   "first": "attempt to use the power rule for logarithms",
+   "or": [
+    "attempt to use the product or quotient rule for logarithms"
+   ],
+   "rules": [
+    "log-power",
+    "log-combine"
+   ],
+   "used": [
+    "log-power",
+    "log-combine"
+   ],
+   "note": "the two functions are set equal first"
   }
  },
  "aa-hl-2023-nov-tz1-p1-q11": {
@@ -600,6 +704,15 @@
    "used": [
     "cosine-angle",
     "right"
+   ]
+  }
+ },
+ "aa-hl-2023-nov-tz2-p1-q08": {
+  "b": {
+   "first": "attempt to substitute the limits into the integrated expression",
+   "rules": [],
+   "used": [
+    "log-power"
    ]
   }
  },
@@ -672,6 +785,29 @@
    "note": "first mark is an accuracy mark for the series side; chain or quotient rule earns the method mark"
   }
  },
+ "aa-hl-2024-may-tz2-p2-q07": {
+  "": {
+   "first": "writing the equation in exponential form to get one variable in terms of the other",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
+  }
+ },
+ "aa-hl-2024-may-tz2-p2-q12": {
+  "c": {
+   "first": "attempt to find the integrating factor",
+   "or": [
+    "attempt to differentiate the product"
+   ],
+   "rules": [],
+   "used": [
+    "log-power"
+   ]
+  }
+ },
  "aa-hl-2024-may-tz2-p3-q01": {
   "a(i)": {
    "first": "attempt to use the chain rule to find the derivative",
@@ -704,6 +840,14 @@
    "used": [
     "product"
    ]
+  },
+  "e": {
+   "first": "differentiating the given function",
+   "rules": [],
+   "used": [
+    "log-power",
+    "log-form"
+   ]
   }
  },
  "aa-hl-2024-nov-tz0-p1-q11": {
@@ -716,6 +860,15 @@
    "used": [
     "quotient",
     "product"
+   ]
+  }
+ },
+ "aa-hl-2024-nov-tz0-p2-q09": {
+  "a": {
+   "first": "recognition that the common ratio lies between minus one and one",
+   "rules": [],
+   "used": [
+    "log-form"
    ]
   }
  },
@@ -754,6 +907,48 @@
    "rules": [],
    "used": [],
    "note": "tagged geo-term but the markscheme substitutes into the given explicit formula, not a geometric term"
+  }
+ },
+ "aa-hl-2025-may-tz1-p1-q07": {
+  "a": {
+   "first": "writing the number as a power of e, or the power as a logarithm",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ],
+   "note": "single answer mark, no method mark"
+  },
+  "b": {
+   "first": "writing the complex number in exponential form",
+   "rules": [],
+   "used": []
+  }
+ },
+ "aa-hl-2025-may-tz1-p1-q08": {
+  "a": {
+   "first": "writing the constant as a logarithm, then combining the two",
+   "rules": [
+    "log-combine"
+   ],
+   "used": [
+    "log-combine"
+   ]
+  },
+  "b": {
+   "first": "checking the first case of the induction",
+   "rules": [],
+   "used": []
+  }
+ },
+ "aa-hl-2025-may-tz1-p1-q10": {
+  "d": {
+   "first": "writing the composite function",
+   "rules": [],
+   "used": [
+    "log-form"
+   ]
   }
  },
  "aa-hl-2025-may-tz1-p1-q11": {
@@ -831,6 +1026,13 @@
     "quotient",
     "product"
    ]
+  },
+  "f": {
+   "first": "attempt to separate the variables and integrate",
+   "rules": [],
+   "used": [
+    "log-power"
+   ]
   }
  },
  "aa-hl-2025-may-tz2-p3-q02": {
@@ -842,6 +1044,36 @@
    "used": [
     "right"
    ]
+  },
+  "b(ii)": {
+   "first": "attempt to use the arc length formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "d": {
+   "first": "attempt to use the arc length formula to find the angle",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "e": {
+   "first": "attempt to use the scalar product to find the angle at the centre",
+   "or": [
+    "using the cosine rule to find that angle",
+    "using the vector product to find that angle"
+   ],
+   "rules": [],
+   "used": [
+    "arc"
+   ],
+   "note": "arc length follows once the angle is found"
   }
  },
  "aa-hl-2025-may-tz3-p2-q09": {
@@ -895,6 +1127,23 @@
    "used": [
     "chain"
    ]
+  },
+  "b(v)": {
+   "first": "substituting the starting values into the solution",
+   "rules": [],
+   "used": [
+    "log-combine"
+   ]
+  }
+ },
+ "aa-hl-2025-nov-tz3-p2-q12": {
+  "d": {
+   "first": "attempt to use the given substitution",
+   "rules": [],
+   "used": [
+    "log-combine",
+    "log-power"
+   ]
   }
  },
  "aa-hl-2025-nov-tz3-p3-q01": {
@@ -914,6 +1163,31 @@
     "chain"
    ],
    "note": "induction proof: first mark is the base case; chain rule is only used in the inductive step"
+  }
+ },
+ "aa-hl-2026-may-tz1-p1-q06": {
+  "": {
+   "first": "attempt to write the unshaded area as the difference of two sectors",
+   "or": [
+    "recognising the shaded area as a fraction of the whole sector"
+   ],
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  }
+ },
+ "aa-hl-2026-may-tz1-p1-q12": {
+  "c": {
+   "first": "attempt to write both sides as powers of e",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
   }
  },
  "aa-hl-2026-may-tz1-p2-q08": {
@@ -981,6 +1255,16 @@
     "chain"
    ],
    "note": "product rule is the second step in the main route; one alternative converts to cartesian and differentiates implicitly"
+  }
+ },
+ "aa-hl-2026-may-tz2-p1-q11": {
+  "b": {
+   "first": "attempt to integrate the partial fractions",
+   "rules": [],
+   "used": [
+    "log-combine",
+    "log-power"
+   ]
   }
  },
  "aa-hl-2026-may-tz2-p2-q08": {
@@ -1146,6 +1430,22 @@
     "quotient",
     "product"
    ]
+  },
+  "b": {
+   "first": "setting the derivative equal to zero",
+   "rules": [],
+   "used": [
+    "log-form"
+   ]
+  },
+  "d": {
+   "first": "recognising that the logarithm must be positive, then writing it without the log",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
   }
  },
  "aa-sl-2021-may-tz1-p2-q07": {
@@ -1179,6 +1479,16 @@
     "sine"
    ],
    "note": "(i) is an angle from bearings with no listed rule; the sine rule starts (ii) only"
+  },
+  "a": {
+   "first": "rearranging the arc length formula for the radius",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ],
+   "note": "single answer mark, no method mark"
   }
  },
  "aa-sl-2021-may-tz1-p2-q09": {
@@ -1193,6 +1503,29 @@
    "note": "markscheme gives the derivative as an A1 without naming the chain rule"
   }
  },
+ "aa-sl-2021-may-tz2-p1-q01": {
+  "a": {
+   "first": "writing the arc in terms of the radius with the arc length formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "b": {
+   "first": "finding the angle of the remaining sector, then its area",
+   "or": [
+    "area of the circle minus the area of the shaded sector"
+   ],
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  }
+ },
  "aa-sl-2021-may-tz2-p1-q05": {
   "b": {
    "first": "attempt to differentiate the logarithmic function using the chain rule",
@@ -1203,6 +1536,15 @@
     "chain"
    ],
    "note": "markscheme says attempt to differentiate; chain rule implied by the terms it requires"
+  },
+  "a": {
+   "first": "setting the function equal to zero and writing it in exponential form",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
   }
  },
  "aa-sl-2021-may-tz2-p1-q06": {
@@ -1235,6 +1577,16 @@
    ],
    "used": [
     "arith-sum"
+   ]
+  }
+ },
+ "aa-sl-2021-may-tz2-p2-q06": {
+  "b": {
+   "first": "substituting the given values into the exponential equation",
+   "rules": [],
+   "used": [
+    "log-form",
+    "log-power"
    ]
   }
  },
@@ -1277,6 +1629,41 @@
    ],
    "used": [
     "chain"
+   ]
+  }
+ },
+ "aa-sl-2021-nov-tz0-p1-q08": {
+  "b": {
+   "first": "writing the inverse of the exponential as a logarithm",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ],
+   "note": "single answer mark, no method mark"
+  },
+  "c": {
+   "first": "writing the value as a logarithm or as an exponential equation",
+   "rules": [
+    "log-form",
+    "log-power",
+    "log-base"
+   ],
+   "used": [
+    "log-form",
+    "log-power",
+    "log-base"
+   ]
+  },
+  "d": {
+   "first": "equating differences of consecutive terms",
+   "or": [
+    "writing consecutive terms with the common difference as a power"
+   ],
+   "rules": [],
+   "used": [
+    "log-combine"
    ]
   }
  },
@@ -1331,6 +1718,15 @@
    "note": "chain rule only inside the product, for the exponential factor"
   }
  },
+ "aa-sl-2022-may-tz1-p1-q08": {
+  "a": {
+   "first": "attempt to use a ratio of consecutive terms",
+   "rules": [],
+   "used": [
+    "log-form"
+   ]
+  }
+ },
  "aa-sl-2022-may-tz1-p2-q03": {
   "a": {
    "first": "valid approach to find the area of the segment as area of sector minus area of triangle",
@@ -1340,6 +1736,18 @@
    "used": [
     "triangle-area"
    ]
+  },
+  "b": {
+   "first": "writing the area as the rectangle minus the segments",
+   "or": [
+    "finding the area of one segment from the given area"
+   ],
+   "rules": [],
+   "used": [
+    "sector",
+    "segment"
+   ],
+   "note": "starts from the segment area found in the part before"
   }
  },
  "aa-sl-2022-may-tz1-p2-q05": {
@@ -1392,6 +1800,18 @@
     "cosine-side",
     "right",
     "sine"
+   ]
+  },
+  "b": {
+   "first": "attempt to find the reflex angle, then the sector area",
+   "or": [
+    "area of the circle minus the area of the unshaded sector"
+   ],
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
    ]
   }
  },
@@ -1481,6 +1901,46 @@
    "note": "tagged triangle-area but the area is half base times height, not half ab sin C"
   }
  },
+ "aa-sl-2022-nov-tz0-p1-q08": {
+  "a": {
+   "first": "writing the logarithm as an exponential equation",
+   "or": [
+    "using a law of logarithms",
+    "changing the base"
+   ],
+   "rules": [
+    "log-form",
+    "log-base",
+    "log-combine",
+    "log-power"
+   ],
+   "used": [
+    "log-form",
+    "log-base",
+    "log-combine",
+    "log-power"
+   ],
+   "note": "every law in the group is accepted, so the step is not asked"
+  },
+  "b": {
+   "first": "writing the given logarithm in exponential form",
+   "or": [
+    "changing to another base",
+    "expanding the logarithm of the product"
+   ],
+   "rules": [
+    "log-form",
+    "log-base",
+    "log-combine"
+   ],
+   "used": [
+    "log-form",
+    "log-base",
+    "log-combine",
+    "log-power"
+   ]
+  }
+ },
  "aa-sl-2022-nov-tz0-p1-q09": {
   "b": {
    "first": "attempt to use the chain rule",
@@ -1542,6 +2002,23 @@
     "sine"
    ],
    "note": "area then found from half base times height of the right-angled triangles"
+  },
+  "b": {
+   "first": "recognising what the angles of the kite add up to",
+   "rules": [],
+   "used": [
+    "sector"
+   ],
+   "note": "sector area starts sub-part (ii)"
+  }
+ },
+ "aa-sl-2023-may-tz1-p1-q05": {
+  "": {
+   "first": "recognition of a quadratic in the exponential",
+   "rules": [],
+   "used": [
+    "log-form"
+   ]
   }
  },
  "aa-sl-2023-may-tz1-p1-q07": {
@@ -1628,6 +2105,41 @@
     "right",
     "triangle-area"
    ]
+  },
+  "a": {
+   "first": "recognition that the total length is the two straight sides and the arc",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  }
+ },
+ "aa-sl-2023-may-tz2-p1-q01": {
+  "a": {
+   "first": "writing the perimeter as the arc and two radii",
+   "rules": [],
+   "used": [],
+   "note": "the arc length is given, so its formula is not used"
+  },
+  "b": {
+   "first": "substituting the arc and the radius into the arc length formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "c": {
+   "first": "substituting into the sector area formula",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
   }
  },
  "aa-sl-2023-may-tz2-p1-q02": {
@@ -1643,6 +2155,16 @@
    "used": [
     "arith-term",
     "arith-sum"
+   ]
+  }
+ },
+ "aa-sl-2023-may-tz2-p1-q05": {
+  "": {
+   "first": "attempt to integrate by inspection or substitution",
+   "rules": [],
+   "used": [
+    "log-combine",
+    "log-power"
    ]
   }
  },
@@ -1762,6 +2284,23 @@
    "note": "tagged triangle-area: used in METHOD 1 only after the sine is found; METHOD 2 uses half base times height"
   }
  },
+ "aa-sl-2023-nov-tz1-p1-q08": {
+  "b": {
+   "first": "attempt to use the power rule for logarithms",
+   "or": [
+    "attempt to use the product or quotient rule for logarithms"
+   ],
+   "rules": [
+    "log-power",
+    "log-combine"
+   ],
+   "used": [
+    "log-power",
+    "log-combine"
+   ],
+   "note": "the two functions are set equal first"
+  }
+ },
  "aa-sl-2023-nov-tz1-p1-q09": {
   "a": {
    "first": "attempt to use the quotient rule",
@@ -1794,6 +2333,25 @@
     "right"
    ],
    "note": "first mark is an A mark for the side lengths; the method mark is the cosine rule (or right-triangle trig)"
+  }
+ },
+ "aa-sl-2023-nov-tz1-p2-q04": {
+  "a": {
+   "first": "use of the sector area formula for at least one sector",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  },
+  "b": {
+   "first": "setting the expression from the part before equal to the given area",
+   "rules": [],
+   "used": [
+    "arc"
+   ],
+   "note": "arc length starts sub-part (ii)"
   }
  },
  "aa-sl-2023-nov-tz1-p2-q08": {
@@ -1851,6 +2409,23 @@
    "note": "tagged triangle-area: used in METHOD 1 only after the sine is found; METHOD 2 uses half base times height"
   }
  },
+ "aa-sl-2023-nov-tz2-p1-q08": {
+  "b": {
+   "first": "attempt to use the power rule for logarithms",
+   "or": [
+    "attempt to use the product or quotient rule for logarithms"
+   ],
+   "rules": [
+    "log-power",
+    "log-combine"
+   ],
+   "used": [
+    "log-power",
+    "log-combine"
+   ],
+   "note": "the two functions are set equal first"
+  }
+ },
  "aa-sl-2023-nov-tz2-p1-q09": {
   "a": {
    "first": "attempt to use the quotient rule",
@@ -1885,6 +2460,25 @@
    "note": "first mark is an A mark for the side lengths; the method mark is the cosine rule (or right-triangle trig)"
   }
  },
+ "aa-sl-2023-nov-tz2-p2-q04": {
+  "a": {
+   "first": "use of the sector area formula for at least one sector",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  },
+  "b": {
+   "first": "setting the expression from the part before equal to the given area",
+   "rules": [],
+   "used": [
+    "arc"
+   ],
+   "note": "arc length starts sub-part (ii)"
+  }
+ },
  "aa-sl-2023-nov-tz2-p2-q08": {
   "a": {
    "first": "multiplying the constant payment by the number of payments",
@@ -1911,6 +2505,63 @@
    ],
    "used": [
     "arith-term"
+   ]
+  }
+ },
+ "aa-sl-2024-may-tz1-p1-q03": {
+  "a": {
+   "first": "writing the logarithm of a quotient as a difference",
+   "or": [
+    "using the power rule with a negative power",
+    "writing an exponential equation"
+   ],
+   "rules": [
+    "log-combine",
+    "log-power",
+    "log-form"
+   ],
+   "used": [
+    "log-combine",
+    "log-power",
+    "log-form"
+   ]
+  },
+  "b": {
+   "first": "changing to the given base",
+   "or": [
+    "using the power rule",
+    "writing an exponential equation"
+   ],
+   "rules": [
+    "log-base",
+    "log-power",
+    "log-form"
+   ],
+   "used": [
+    "log-base",
+    "log-power",
+    "log-form"
+   ]
+  }
+ },
+ "aa-sl-2024-may-tz1-p1-q04": {
+  "a": {
+   "first": "writing one equation for the perimeter and one for the area",
+   "rules": [
+    "arc",
+    "sector"
+   ],
+   "used": [
+    "arc",
+    "sector"
+   ]
+  },
+  "b": {
+   "first": "attempt to solve the quadratic",
+   "rules": [],
+   "used": [
+    "arc",
+    "sector"
    ]
   }
  },
@@ -1950,6 +2601,18 @@
    "used": [
     "right",
     "sine"
+   ]
+  }
+ },
+ "aa-sl-2024-may-tz1-p2-q07": {
+  "a": {
+   "first": "attempt to interchange the variables",
+   "or": [
+    "checking that the two functions undo each other"
+   ],
+   "rules": [],
+   "used": [
+    "log-form"
    ]
   }
  },
@@ -2033,6 +2696,32 @@
    "note": "arith-sum is how (ii) starts; (i) only subtracts consecutive terms. arith-term appears in (ii) METHOD 2"
   }
  },
+ "aa-sl-2024-may-tz2-p2-q04": {
+  "c": {
+   "first": "setting the model equal to the given level, then undoing the logarithm",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ],
+   "note": "the first mark is for the substitution"
+  }
+ },
+ "aa-sl-2024-may-tz2-p2-q08": {
+  "a": {
+   "first": "writing the area of the rectangle or of the semicircle",
+   "rules": [],
+   "used": [],
+   "note": "semicircle only, no angle"
+  },
+  "b": {
+   "first": "attempt to write the total perimeter",
+   "rules": [],
+   "used": [],
+   "note": "half a circumference, no angle"
+  }
+ },
  "aa-sl-2024-may-tz2-p2-q09": {
   "a": {
    "first": "attempt to use pythagoras' theorem to find half of the chord",
@@ -2068,6 +2757,26 @@
    ]
   }
  },
+ "aa-sl-2024-nov-tz1-p1-q02": {
+  "a": {
+   "first": "setting the sector area formula equal to the given area",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  },
+  "b": {
+   "first": "adding the two radii and the arc length",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  }
+ },
  "aa-sl-2024-nov-tz1-p1-q05": {
   "": {
    "first": "attempt to substitute into the cosine rule",
@@ -2076,6 +2785,34 @@
    ],
    "used": [
     "cosine-angle"
+   ]
+  }
+ },
+ "aa-sl-2024-nov-tz1-p1-q08": {
+  "a": {
+   "first": "substituting the given value into the function",
+   "rules": [],
+   "used": []
+  },
+  "b": {
+   "first": "swapping the variables",
+   "rules": [],
+   "used": [
+    "log-form"
+   ]
+  },
+  "d": {
+   "first": "attempt to use the addition rule for logarithms",
+   "or": [
+    "writing the whole argument as a power, then using the power rule"
+   ],
+   "rules": [
+    "log-combine",
+    "log-power"
+   ],
+   "used": [
+    "log-combine",
+    "log-power"
    ]
   }
  },
@@ -2127,6 +2864,26 @@
    ]
   }
  },
+ "aa-sl-2024-nov-tz2-p1-q02": {
+  "a": {
+   "first": "setting the sector area formula equal to the given area",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  },
+  "b": {
+   "first": "adding the two radii and the arc length",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  }
+ },
  "aa-sl-2024-nov-tz2-p1-q05": {
   "": {
    "first": "attempt to substitute into the cosine rule",
@@ -2135,6 +2892,34 @@
    ],
    "used": [
     "cosine-angle"
+   ]
+  }
+ },
+ "aa-sl-2024-nov-tz2-p1-q08": {
+  "a": {
+   "first": "substituting the given value into the function",
+   "rules": [],
+   "used": []
+  },
+  "b": {
+   "first": "swapping the variables",
+   "rules": [],
+   "used": [
+    "log-form"
+   ]
+  },
+  "d": {
+   "first": "attempt to use the addition rule for logarithms",
+   "or": [
+    "writing the whole argument as a power, then using the power rule"
+   ],
+   "rules": [
+    "log-combine",
+    "log-power"
+   ],
+   "used": [
+    "log-combine",
+    "log-power"
    ]
   }
  },
@@ -2186,6 +2971,41 @@
    ]
   }
  },
+ "aa-sl-2025-may-tz1-p1-q01": {
+  "a": {
+   "first": "writing the two logarithms as one",
+   "rules": [
+    "log-combine"
+   ],
+   "used": [
+    "log-combine"
+   ],
+   "note": "single answer mark, no method mark"
+  },
+  "b": {
+   "first": "writing the multiplier as a power inside the logarithm",
+   "rules": [
+    "log-power"
+   ],
+   "used": [
+    "log-power"
+   ]
+  },
+  "c": {
+   "first": "writing the minus sign as a power inside the logarithm",
+   "or": [
+    "writing the logarithm of the fraction as a difference"
+   ],
+   "rules": [
+    "log-power",
+    "log-combine"
+   ],
+   "used": [
+    "log-power",
+    "log-combine"
+   ]
+  }
+ },
  "aa-sl-2025-may-tz1-p1-q06": {
   "a": {
    "first": "use of two consecutive terms to find a common ratio",
@@ -2210,6 +3030,15 @@
    "note": "first mark is for locating the median; geometric terms are then substituted"
   }
  },
+ "aa-sl-2025-may-tz1-p1-q08": {
+  "d": {
+   "first": "writing the composite function",
+   "rules": [],
+   "used": [
+    "log-form"
+   ]
+  }
+ },
  "aa-sl-2025-may-tz1-p1-q09": {
   "a": {
    "first": "recognition that the two sides of the right-angled triangle are diameters",
@@ -2224,6 +3053,29 @@
     "cosine-side"
    ],
    "note": "first mark is a recognition; trig ratio or sine rule follows; later subpart also allows pythagoras or cosine rule"
+  }
+ },
+ "aa-sl-2025-may-tz1-p2-q02": {
+  "a": {
+   "first": "attempt to use the sector area formula, in radians or degrees",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  },
+  "b": {
+   "first": "finding the arc length, then setting it equal to a circumference",
+   "or": [
+    "setting the curved surface area of the cone equal to the sector area"
+   ],
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
   }
  },
  "aa-sl-2025-may-tz1-p2-q06": {
@@ -2324,6 +3176,26 @@
    ]
   }
  },
+ "aa-sl-2025-may-tz2-p1-q09": {
+  "a": {
+   "first": "writing the inverse value as an exponential equation or as a logarithm",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form",
+    "log-base"
+   ]
+  },
+  "c": {
+   "first": "attempt to find the composite function",
+   "rules": [],
+   "used": [
+    "log-combine",
+    "log-power"
+   ]
+  }
+ },
  "aa-sl-2025-may-tz2-p2-q02": {
   "c": {
    "first": "valid attempt to use a trig ratio in a right-angled triangle",
@@ -2403,6 +3275,29 @@
    ]
   }
  },
+ "aa-sl-2025-may-tz3-p1-q02": {
+  "a": {
+   "first": "correct use of the product rule or the power rule for logarithms",
+   "rules": [
+    "log-combine",
+    "log-power"
+   ],
+   "used": [
+    "log-combine",
+    "log-power"
+   ]
+  },
+  "b": {
+   "first": "changing the base",
+   "rules": [
+    "log-base"
+   ],
+   "used": [
+    "log-base",
+    "log-power"
+   ]
+  }
+ },
  "aa-sl-2025-may-tz3-p1-q08": {
   "a": {
    "first": "attempt to equate differences of consecutive terms",
@@ -2426,6 +3321,24 @@
    "rules": [],
    "used": [],
    "note": "tagged geo-sum but the markscheme only states the value of the sum; no sum formula shown"
+  }
+ },
+ "aa-sl-2025-may-tz3-p1-q09": {
+  "c": {
+   "first": "writing the equation without the logarithm",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
+  },
+  "d": {
+   "first": "recognising where the quadratic inside the logarithm is greatest",
+   "rules": [],
+   "used": [
+    "log-form"
+   ]
   }
  },
  "aa-sl-2025-may-tz3-p2-q02": {
@@ -2493,6 +3406,21 @@
    ]
   }
  },
+ "aa-sl-2025-nov-tz1-p1-q05": {
+  "b": {
+   "first": "attempt to use the quotient rule for logarithms",
+   "or": [
+    "writing the constant as a logarithm first"
+   ],
+   "rules": [
+    "log-combine"
+   ],
+   "used": [
+    "log-combine",
+    "log-form"
+   ]
+  }
+ },
  "aa-sl-2025-nov-tz1-p2-q01": {
   "b": {
    "first": "attempt to find the area of at least one segment",
@@ -2505,6 +3433,16 @@
    "used": [
     "triangle-area"
    ]
+  },
+  "a": {
+   "first": "finding the angle as a fraction of a full turn, then using the arc length",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ],
+   "note": "the angle is sub-part (i); arc length starts sub-part (ii)"
   }
  },
  "aa-sl-2025-nov-tz1-p2-q07": {
@@ -2522,6 +3460,36 @@
     "product",
     "chain"
    ]
+  }
+ },
+ "aa-sl-2025-nov-tz1-p2-q08": {
+  "c": {
+   "first": "matching the two bases, then writing the power as a logarithm",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
+  }
+ },
+ "aa-sl-2025-nov-tz3-p1-q06": {
+  "": {
+   "first": "attempt to use the power, product or quotient rule",
+   "or": [
+    "attempt to change the base"
+   ],
+   "rules": [
+    "log-power",
+    "log-combine",
+    "log-base"
+   ],
+   "used": [
+    "log-power",
+    "log-combine",
+    "log-base"
+   ],
+   "note": "the method marks may come in any order"
   }
  },
  "aa-sl-2025-nov-tz3-p1-q07": {
@@ -2587,6 +3555,26 @@
    "note": "first mark is for the missing angle; the sine rule is the method mark that follows"
   }
  },
+ "aa-sl-2025-nov-tz3-p2-q05": {
+  "a": {
+   "first": "writing the perimeter as the arc length and two radii",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "b": {
+   "first": "substituting the radius into the sector area formula",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  }
+ },
  "aa-sl-2025-nov-tz3-p2-q07": {
   "a": {
    "first": "finding the simple interest earned in one period",
@@ -2595,6 +3583,34 @@
     "arith-term"
    ],
    "note": "answer-only marks; arithmetic term appears only as a linear expression, no method mark for it"
+  }
+ },
+ "aa-sl-2026-may-tz1-p1-q05": {
+  "a": {
+   "first": "attempt to use the change of base rule",
+   "or": [
+    "attempt to use the power rule",
+    "writing the logarithm in exponential form"
+   ],
+   "rules": [
+    "log-base",
+    "log-power",
+    "log-form"
+   ],
+   "used": [
+    "log-base",
+    "log-power",
+    "log-form"
+   ]
+  },
+  "b": {
+   "first": "attempt to use the addition and subtraction rules for logarithms",
+   "rules": [
+    "log-combine"
+   ],
+   "used": [
+    "log-combine"
+   ]
   }
  },
  "aa-sl-2026-may-tz1-p1-q09": {
@@ -2634,6 +3650,50 @@
    "used": [
     "cosine-side"
    ]
+  }
+ },
+ "aa-sl-2026-may-tz2-p1-q01": {
+  "a": {
+   "first": "writing the arc length in terms of the radius",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ],
+   "note": "answer marks only"
+  },
+  "b": {
+   "first": "setting the perimeter from the part before equal to the given length",
+   "rules": [],
+   "used": []
+  },
+  "c": {
+   "first": "substituting the radius into the sector area formula",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  }
+ },
+ "aa-sl-2026-may-tz2-p1-q05": {
+  "a": {
+   "first": "attempt to use a law for the sum or the difference of logarithms",
+   "rules": [
+    "log-combine"
+   ],
+   "used": [
+    "log-combine"
+   ],
+   "note": "each bracket is simplified first"
+  },
+  "b": {
+   "first": "extending the pattern from the part before",
+   "rules": [],
+   "used": [],
+   "note": "single answer mark, no method mark"
   }
  },
  "aa-sl-2026-may-tz2-p1-q06": {
@@ -2766,6 +3826,36 @@
    "note": "tagged triangle-area; part starts with pythagoras (sine from cosine), area formula comes second"
   }
  },
+ "aa-sl-2026-may-tz3-p1-q04": {
+  "a": {
+   "first": "use of a law of logarithms",
+   "or": [
+    "use of exponential form"
+   ],
+   "rules": [
+    "log-combine",
+    "log-form",
+    "log-power"
+   ],
+   "used": [
+    "log-combine",
+    "log-form",
+    "log-power"
+   ]
+  },
+  "b": {
+   "first": "writing the second equation in exponential form",
+   "or": [
+    "substituting the result from the part before into the second equation"
+   ],
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
+  }
+ },
  "aa-sl-2026-may-tz3-p1-q05": {
   "a": {
    "first": "differentiating term by term, using the chain rule on the composite term",
@@ -2816,6 +3906,28 @@
    ]
   }
  },
+ "aa-sl-2026-may-tz3-p2-q05": {
+  "a": {
+   "first": "writing one equation for the area and one for the perimeter",
+   "rules": [
+    "sector",
+    "arc"
+   ],
+   "used": [
+    "sector",
+    "arc"
+   ]
+  },
+  "b": {
+   "first": "substituting the angle into the sector area formula",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  }
+ },
  "aa-sl-2026-may-tz3-p2-q09": {
   "e": {
    "first": "attempt to substitute into a formula for the sum of the arithmetic sequence",
@@ -2825,6 +3937,26 @@
    "used": [
     "arith-sum",
     "geo-term"
+   ]
+  },
+  "d": {
+   "first": "writing a term using the common ratio and the term before it",
+   "or": [
+    "attempt to find the difference between consecutive terms"
+   ],
+   "rules": [],
+   "used": [
+    "log-combine"
+   ]
+  }
+ },
+ "ai-hl-2021-may-tz1-p1-q17": {
+  "": {
+   "first": "writing the translated function",
+   "rules": [],
+   "used": [
+    "log-combine",
+    "log-form"
    ]
   }
  },
@@ -2935,6 +4067,30 @@
    ]
   }
  },
+ "ai-hl-2022-may-tz1-p1-q12": {
+  "b": {
+   "first": "writing the equation in exponential form",
+   "or": [
+    "substituting the given values into the required form"
+   ],
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
+  }
+ },
+ "ai-hl-2022-may-tz1-p1-q14": {
+  "b": {
+   "first": "substituting the limits into the integrated expression",
+   "rules": [],
+   "used": [
+    "log-combine",
+    "log-power"
+   ]
+  }
+ },
  "ai-hl-2022-may-tz1-p2-q02": {
   "a": {
    "first": "use of a trigonometric ratio in a right-angled triangle to find an angle",
@@ -2947,6 +4103,38 @@
     "pythagoras"
    ],
    "note": "other correct trig methods accepted for the angle; triangle-area is used later in (a)(ii)"
+  },
+  "b": {
+   "first": "finding the area of the whole circle, then subtracting the segments",
+   "or": [
+    "splitting the region into triangles and sectors"
+   ],
+   "rules": [],
+   "used": [
+    "sector",
+    "segment",
+    "triangle-area"
+   ]
+  }
+ },
+ "ai-hl-2022-may-tz2-p1-q08": {
+  "a": {
+   "first": "substituting into the sector area formula",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  },
+  "b": {
+   "first": "substituting greatest or least values into the sector area formula",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
   }
  },
  "ai-hl-2022-may-tz2-p1-q16": {
@@ -2990,6 +4178,13 @@
    "used": [
     "chain"
    ]
+  },
+  "c": {
+   "first": "taking logarithms of both sides",
+   "rules": [],
+   "used": [
+    "log-combine"
+   ]
   }
  },
  "ai-hl-2022-may-tz2-p3-q02": {
@@ -3017,6 +4212,15 @@
    ],
    "used": [
     "right"
+   ]
+  }
+ },
+ "ai-hl-2022-nov-tz0-p1-q10": {
+  "c": {
+   "first": "writing the difference of the two values from the formula",
+   "rules": [],
+   "used": [
+    "log-combine"
    ]
   }
  },
@@ -3052,6 +4256,17 @@
    ],
    "used": [
     "geo-sum"
+   ]
+  },
+  "f(ii)": {
+   "first": "substituting the two limits into the logarithm",
+   "or": [
+    "writing one limit as the other times an exponential"
+   ],
+   "rules": [],
+   "used": [
+    "log-form",
+    "log-power"
    ]
   }
  },
@@ -3129,6 +4344,15 @@
    ],
    "used": [
     "sine"
+   ]
+  },
+  "d": {
+   "first": "attempt to use the length of arc formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
    ]
   }
  },
@@ -3216,6 +4440,24 @@
    ]
   }
  },
+ "ai-hl-2023-nov-tz0-p1-q10": {
+  "c": {
+   "first": "attempt to use the addition or subtraction law for logarithms",
+   "or": [
+    "undoing the logarithm first"
+   ],
+   "rules": [
+    "log-combine",
+    "log-form"
+   ],
+   "used": [
+    "log-combine",
+    "log-form",
+    "log-power"
+   ],
+   "note": "the two method marks may come in either order"
+  }
+ },
  "ai-hl-2023-nov-tz0-p2-q04": {
   "c": {
    "first": "rewriting the function with a negative power and attempting the chain rule",
@@ -3242,6 +4484,15 @@
     "chain"
    ],
    "note": "single A1 for the chain rule statement"
+  }
+ },
+ "ai-hl-2024-may-tz1-p1-q09": {
+  "b": {
+   "first": "recognising the area as the integral between the limits",
+   "rules": [],
+   "used": [
+    "log-combine"
+   ]
   }
  },
  "ai-hl-2024-may-tz1-p1-q13": {
@@ -3393,6 +4644,15 @@
    "note": "tagged arith-sum but markscheme only adds the part (a) formula for two consecutive values"
   }
  },
+ "ai-hl-2024-nov-tz0-p1-q10": {
+  "c": {
+   "first": "setting the composite function equal to the given value",
+   "rules": [],
+   "used": [
+    "log-power"
+   ]
+  }
+ },
  "ai-hl-2024-nov-tz0-p1-q12": {
   "a": {
    "first": "substituting the bounce number into the given exponential model",
@@ -3520,6 +4780,19 @@
    "note": "(i) angle A1 then cosine rule for the side; (ii) accepts sine rule or cosine rule for an angle"
   }
  },
+ "ai-hl-2025-may-tz1-p1-q10": {
+  "a": {
+   "first": "correct use of one law of logarithms",
+   "rules": [
+    "log-power",
+    "log-combine"
+   ],
+   "used": [
+    "log-power",
+    "log-combine"
+   ]
+  }
+ },
  "ai-hl-2025-may-tz1-p1-q11": {
   "a": {
    "first": "multiplying the first term by the common ratio",
@@ -3641,6 +4914,36 @@
    "used": [
     "right"
    ]
+  },
+  "b(ii)": {
+   "first": "attempt to use the arc length formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "d": {
+   "first": "attempt to use the arc length formula to find the angle",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "e": {
+   "first": "attempt to use the scalar product to find the angle at the centre",
+   "or": [
+    "using the cosine rule to find that angle",
+    "using the vector product to find that angle"
+   ],
+   "rules": [],
+   "used": [
+    "arc"
+   ],
+   "note": "arc length follows once the angle is found"
   }
  },
  "ai-hl-2025-may-tz3-p1-q06": {
@@ -3711,6 +5014,15 @@
    ]
   }
  },
+ "ai-hl-2025-nov-tz0-p2-q04": {
+  "c": {
+   "first": "attempt to eliminate a variable by substitution",
+   "rules": [],
+   "used": [
+    "log-power"
+   ]
+  }
+ },
  "ai-hl-2025-nov-tz0-p3-q02": {
   "b(iii)": {
    "first": "attempt to differentiate a logarithm of a function using the chain rule",
@@ -3722,6 +5034,13 @@
    ],
    "used": [
     "chain"
+   ]
+  },
+  "b(v)": {
+   "first": "substituting the starting values into the solution",
+   "rules": [],
+   "used": [
+    "log-combine"
    ]
   }
  },
@@ -3746,6 +5065,19 @@
     "chain"
    ],
    "note": "first mark (A1) is the recognition; chain rule is the first method mark"
+  }
+ },
+ "ai-hl-2026-may-tz1-p2-q07": {
+  "e": {
+   "first": "writing the right-hand side as a single logarithm",
+   "rules": [
+    "log-combine"
+   ],
+   "used": [
+    "log-combine",
+    "log-form",
+    "log-power"
+   ]
   }
  },
  "ai-hl-2026-may-tz2-p1-q12": {
@@ -3773,6 +5105,17 @@
     "right"
    ],
    "note": "(i) answer only; (ii) tangent in the larger triangle, or similar-triangle proportion as method 2"
+  }
+ },
+ "ai-hl-2026-may-tz2-p2-q04": {
+  "f": {
+   "first": "attempt to use the arc length formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
   }
  },
  "ai-hl-2026-may-tz2-p2-q07": {
@@ -3900,6 +5243,24 @@
    "used": [
     "cosine-side"
    ]
+  },
+  "d": {
+   "first": "substitution into the formula for arc length",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "e": {
+   "first": "substitution into the area of a sector",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
   }
  },
  "ai-sl-2021-may-tz2-p1-q04": {
@@ -3944,6 +5305,15 @@
     "triangle-area"
    ],
    "note": "first mark is for the split; then sector area minus triangle area"
+  },
+  "a": {
+   "first": "substituting into the arc length formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
   }
  },
  "ai-sl-2021-may-tz2-p2-q02": {
@@ -4052,6 +5422,35 @@
    ]
   }
  },
+ "ai-sl-2021-nov-tz0-p1-q08": {
+  "a": {
+   "first": "setting the arc length equal to the circumference of the base",
+   "or": [
+    "setting the sector area equal to the curved surface area of the cone"
+   ],
+   "rules": [
+    "arc",
+    "sector"
+   ],
+   "used": [
+    "arc",
+    "sector"
+   ],
+   "note": "the circumference is sub-part (i)"
+  },
+  "b": {
+   "first": "substitution into the area of a sector formula",
+   "or": [
+    "substitution into the curved surface area of a cone formula"
+   ],
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  }
+ },
  "ai-sl-2021-nov-tz0-p2-q02": {
   "b": {
    "first": "state the common ratio of the geometric sequence",
@@ -4105,6 +5504,25 @@
     "right"
    ],
    "note": "similar triangles also accepted; second sub-part is a difference of pyramid volumes"
+  }
+ },
+ "ai-sl-2022-may-tz1-p1-q11": {
+  "a": {
+   "first": "substituting the given values into the equation",
+   "rules": [],
+   "used": []
+  },
+  "b": {
+   "first": "writing the equation in exponential form",
+   "or": [
+    "substituting the given values into the required form"
+   ],
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
   }
  },
  "ai-sl-2022-may-tz1-p1-q13": {
@@ -4169,6 +5587,39 @@
     "pythagoras"
    ],
    "note": "other correct trigonometric methods accepted; triangle area formula is in the second sub-part"
+  },
+  "b": {
+   "first": "finding the area of the whole circle",
+   "or": [
+    "splitting the region into triangles and sectors"
+   ],
+   "rules": [],
+   "used": [
+    "sector",
+    "segment",
+    "triangle-area"
+   ],
+   "note": "segments are subtracted in sub-part (ii)"
+  }
+ },
+ "ai-sl-2022-may-tz2-p1-q01": {
+  "a": {
+   "first": "attempt to substitute into the length of arc formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "b": {
+   "first": "subtracting two sector areas",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
   }
  },
  "ai-sl-2022-may-tz2-p1-q03": {
@@ -4358,6 +5809,32 @@
     "triangle-area",
     "right"
    ]
+  },
+  "d": {
+   "first": "recognising that the length is a radius",
+   "rules": [],
+   "used": [],
+   "note": "single answer mark, no method mark"
+  },
+  "e": {
+   "first": "substituting into the arc length formula, then adding the two sides",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "f": {
+   "first": "substituting into the sector area formula, then subtracting the triangle",
+   "rules": [
+    "segment",
+    "sector"
+   ],
+   "used": [
+    "segment",
+    "sector"
+   ]
   }
  },
  "ai-sl-2023-may-tz1-p1-q02": {
@@ -4369,6 +5846,18 @@
    "used": [
     "sine"
    ]
+  }
+ },
+ "ai-sl-2023-may-tz1-p1-q08": {
+  "b": {
+   "first": "writing the equation in exponential form",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ],
+   "note": "single answer mark, no method mark"
   }
  },
  "ai-sl-2023-may-tz1-p1-q13": {
@@ -4422,6 +5911,15 @@
    ],
    "used": [
     "sine"
+   ]
+  },
+  "e": {
+   "first": "attempt to use the length of arc formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
    ]
   }
  },
@@ -4498,6 +5996,25 @@
     "right"
    ],
    "note": "tagged right only; (b)(i) starts with Pythagoras, the trig ratio comes in (b)(ii)"
+  },
+  "c": {
+   "first": "attempt to use the arc length formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "d": {
+   "first": "use of the sector area formula for the two sectors, then subtracting",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ],
+   "note": "the larger radius is found first"
   }
  },
  "ai-sl-2023-nov-tz2-p1-q05": {
@@ -4524,6 +6041,25 @@
     "cosine-angle"
    ],
    "note": "tagged right only; (b)(i) starts with Pythagoras; (b)(ii) trig ratio, note also accepts cosine rule"
+  },
+  "c": {
+   "first": "attempt to use the arc length formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "d": {
+   "first": "use of the sector area formula for the two sectors, then subtracting",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ],
+   "note": "the larger radius is found first"
   }
  },
  "ai-sl-2024-may-tz1-p1-q03": {
@@ -4588,6 +6124,29 @@
    "used": [
     "sine",
     "cosine-angle"
+   ]
+  }
+ },
+ "ai-sl-2024-may-tz2-p1-q07": {
+  "b": {
+   "first": "attempt to change to exponential form",
+   "or": [
+    "solving the equation with a graph or solver"
+   ],
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
+   ]
+  },
+  "c": {
+   "first": "writing each value in exponential form",
+   "rules": [
+    "log-form"
+   ],
+   "used": [
+    "log-form"
    ]
   }
  },
@@ -4707,6 +6266,23 @@
    "note": "(b)(i) is answer-only; (b)(ii) starts with recognition of summation, or subtracting the initial value from a term"
   }
  },
+ "ai-sl-2024-nov-tz1-p2-q02": {
+  "a": {
+   "first": "halving the difference between the greatest and least heights",
+   "rules": [],
+   "used": [],
+   "note": "a full circumference, no angle, in sub-part (ii)"
+  },
+  "b": {
+   "first": "recognition that the distance is an arc length",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  }
+ },
  "ai-sl-2024-nov-tz1-p2-q05": {
   "b": {
    "first": "finding the angle of one of the triangles that make up the base",
@@ -4819,6 +6395,23 @@
    "note": "first mark is an answer mark for the term number; method 2 avoids the sum formula"
   }
  },
+ "ai-sl-2024-nov-tz2-p2-q02": {
+  "a": {
+   "first": "halving the difference between the greatest and least heights",
+   "rules": [],
+   "used": [],
+   "note": "a full circumference, no angle, in sub-part (ii)"
+  },
+  "b": {
+   "first": "recognition that the distance is an arc length",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  }
+ },
  "ai-sl-2024-nov-tz2-p2-q05": {
   "b": {
    "first": "find the angle in one of the equal triangles that make up the base",
@@ -4860,6 +6453,26 @@
    ],
    "used": [
     "cosine-side"
+   ]
+  }
+ },
+ "ai-sl-2025-may-tz1-p1-q06": {
+  "a": {
+   "first": "finding the area of a circle, then the fraction of it",
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  },
+  "b": {
+   "first": "finding the circumference, then the fraction of it",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
    ]
   }
  },
@@ -5063,6 +6676,16 @@
    "note": "first M1 is the perpendicular recognition; then right triangle OR area method"
   }
  },
+ "ai-sl-2025-may-tz3-p1-q07": {
+  "b": {
+   "first": "setting the model equal to the given level",
+   "rules": [],
+   "used": [
+    "log-form"
+   ],
+   "note": "any way of solving is then accepted"
+  }
+ },
  "ai-sl-2025-may-tz3-p2-q01": {
   "a": {
    "first": "identify the common difference of the sequence",
@@ -5143,6 +6766,32 @@
     "right"
    ],
    "note": "A1 for the angle, M1 for centre height plus another value; right-triangle ratio is implicit"
+  }
+ },
+ "ai-sl-2025-nov-tz3-p1-q11": {
+  "a": {
+   "first": "attempt to use the area of a sector formula",
+   "or": [
+    "attempt to use the volume of a cylinder formula, then the fraction of it"
+   ],
+   "rules": [
+    "sector"
+   ],
+   "used": [
+    "sector"
+   ]
+  },
+  "b": {
+   "first": "attempt to find the arc length",
+   "or": [
+    "attempt to find the area of one rectangle"
+   ],
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
   }
  },
  "ai-sl-2025-nov-tz3-p2-q01": {
@@ -5371,6 +7020,23 @@
    "used": [
     "arith-term"
    ]
+  }
+ },
+ "ai-sl-2026-may-tz3-p2-q05": {
+  "a": {
+   "first": "attempt to substitute into the arc length formula",
+   "rules": [
+    "arc"
+   ],
+   "used": [
+    "arc"
+   ]
+  },
+  "b": {
+   "first": "recognition that the circumference of the base equals the arc of the major sector",
+   "rules": [],
+   "used": [],
+   "note": "the arc was found in the part before"
   }
  }
 }

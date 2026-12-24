@@ -42,10 +42,10 @@ With everything ticked (December 2026):
 
 | Course | Exam questions served (of all) | With a big part | Steps: signal / rule / skill / plan / reviewed | Kinds of generated exercise |
 | --- | --- | --- | --- | --- |
-| AA SL | 365 of 396 | 253 | 508 / 105 / 62 / 343 / 32 | 101 |
-| AA HL | 514 of 541 | 416 | 769 / 118 / 58 / 635 / 21 | 95 |
-| AI SL | 334 of 386 | 186 | 526 / 125 / 72 / 247 / 5 | 68 |
-| AI HL | 440 of 484 | 317 | 668 / 120 / 56 / 424 / 13 | 71 |
+| AA SL | 370 of 396 | 253 | 508 / 150 / 62 / 343 / 32 | 101 |
+| AA HL | 518 of 541 | 416 | 769 / 156 / 58 / 635 / 21 | 95 |
+| AI SL | 338 of 386 | 186 | 526 / 150 / 72 / 247 / 5 | 68 |
+| AI HL | 442 of 484 | 317 | 668 / 136 / 56 / 424 / 13 | 71 |
 
 About three steps in four show a subject-report finding with the answer.
 
@@ -108,8 +108,10 @@ A start-point is authored once per rule, not per question: `START` in `assets/js
 | Triangle | Right-triangle ratios, Pythagoras, sine rule, cosine rule for a side, cosine rule for an angle, triangle area |
 | Sequence | Arithmetic term, arithmetic sum, geometric term, geometric sum |
 | Derivative | Chain, product and quotient rules |
+| Circle | Arc length, sector area, segment (sector minus triangle) |
+| Logarithm | Swapping log and exponential form, product or quotient law, power law, change of base |
 
-`SKILL_START` links a skill to its rule. A part or exercise gets the start-point steps only if one of its skills is linked. **The conditions were written for this Alpha and have not yet been reviewed by a teacher.**
+`SKILL_START` links a skill to its rule, and a part or exercise with a linked skill gets the start-point step. The circle and logarithm rules are not linked: one tag covers every law of logarithms, and most sector exercises carry both the arc and the area tag. They come only from a [markscheme reading](#markscheme-readings), so generated exercises do not have them. **The conditions were written for this Alpha and have not yet been reviewed by a teacher.**
 
 
 ## Signal words
@@ -144,13 +146,13 @@ This wording is general: it is the same for every question and comes from how ma
 
 ## Markscheme readings
 
-`data/dissector-first-marks.json` holds, for every part that has a start-point (436 parts in 289 questions), what its markscheme credits first: `first` and `or` in words only, `rules` (the start-point rules the markscheme accepts as a way to start), `used` (rules used anywhere in the part) and an optional `note` for the reviewer. `scripts/build-dissector-data.mjs` bundles `first`, `or` and `rules` for the page.
+`data/dissector-first-marks.json` holds, for 593 parts, what the markscheme credits first (436 parts tagged with a triangle, sequence or derivative rule, and 157 tagged with arcs, sectors or logarithms, of which 96 start with a rule in those groups): `first` and `or` in words only, `rules` (the start-point rules the markscheme accepts as a way to start), `used` (rules used anywhere in the part) and an optional `note` for the reviewer. `scripts/build-dissector-data.mjs` bundles `first`, `or` and `rules` for the page.
 
 A reading is shown to the student as "One way to start", with a line saying it was read by machine and is not yet checked, and a wrong choice is answered "Not the start we have for this part". Only a reading marked `"reviewed": true` in the file, which a teacher sets after checking it against the markscheme, is shown as "This markscheme credits first"; none is yet.
 
-Where a part has a reading, `rules` replaces the skill tags as the part's start-point, and a part whose markscheme starts with none of the rules loses its start-point steps. Tags and markscheme agreed exactly on 281 of the 436 parts; in 91 a tagged rule is not how the part starts, in 28 a tagged rule is never used, and in 85 the markscheme accepts a start the tags do not give. After the rule step the student sees the first credited step and its alternatives.
+Where a part has a reading, `rules` replaces the skill tags as the part's start-point, and a part whose markscheme starts with none of the rules loses its start-point steps. In the first 436 parts, tags and markscheme agreed exactly on 281; in 91 a tagged rule is not how the part starts, in 28 a tagged rule is never used, and in 85 the markscheme accepts a start the tags do not give. After the rule step the student sees the first credited step and its alternatives.
 
-The readings were made by automated reading of the markscheme images, not by a teacher, and the readers did not all treat two cases the same way: a preparatory mark before the rule (finding an angle first), and a part whose rule starts a later sub-part. 196 parts carry a note. They need review before this is relied on; see [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) and issue 491.
+The readings were made by automated reading of the markscheme images, not by a teacher, and the readers did not all treat two cases the same way: a preparatory mark before the rule (finding an angle first), and a part whose rule starts a later sub-part. A `note` marks these cases. They need review before this is relied on; see [decision record 0007](adr/0007-dissect-exam-questions-without-working.md) and issue 491.
 
 
 ## Reviewed decisions: review the reading, not the tag
@@ -226,7 +228,7 @@ Added: the subject-report findings, and a "speed" signal (E14).
 ## Open questions
 
 1. **Teacher review** of the subject-report wording, the start-point conditions, the signal meanings and the clues. None has been reviewed line by line.
-2. **More groups to tell apart**: probability models as a start-point group (research proposal P9), arc and sector, logarithm laws.
+2. **More groups to tell apart**: probability models as a start-point group (research proposal P9).
 3. **Subject-report errors that need a reviewed field per part**: degrees or radians, exact or 3 s.f. by default, the form of the answer, which earlier part a "hence" uses.
 4. **Near-neighbour lists.** Wrong rules and skills are chosen by closeness in the syllabus, not by a reviewed list of what students actually confuse.
 5. **Accepting a second valid representation** (a table where the tag says tree) as right. The feedback explains the difference but the choice is still marked against the tag.

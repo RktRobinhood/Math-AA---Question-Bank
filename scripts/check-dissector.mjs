@@ -139,7 +139,14 @@ for (const skill of Object.keys(D.SKILL_START)) assert.ok(known.has(skill), `${s
   const ctx = D.prepare(DATA, 'aa-sl', FIRST), plain = D.prepare(DATA, 'aa-sl');
   const read = ctx.questions.flatMap(q => q.parts).filter(p => p.first);
   assert.ok(read.length > 100, `aa-sl parts with a reading (${read.length})`);
-  assert.ok(plain.questions.flatMap(q => q.parts).filter(p => p.start.length).length >= read.length);
+  // Arc, sector, segment and logarithm rules come from a reading only: a tag does not say which one starts the part.
+  const groupsOf = c => new Set(c.questions.flatMap(q => q.parts).filter(D.startable).map(p => D.START[p.start[0]].group));
+  assert.deepEqual([...groupsOf(ctx)].sort(), ['circle', 'derivative', 'log', 'sequence', 'triangle']);
+  assert.ok(!groupsOf(plain).has('circle') && !groupsOf(plain).has('log'), 'no circle or logarithm start-point without a reading');
+  // Every rule a reading accepts as a start is in one group, so no accepted rule is dropped from the options.
+  for (const [id, parts] of Object.entries(RAW)) for (const [label, e] of Object.entries(parts)) {
+    if (e.rules.some(x => ['circle', 'log'].includes(D.START[x].group))) assert.equal(new Set(e.rules.map(x => D.START[x].group)).size, 1, `${id} (${label}): rules from two groups`);
+  }
   for (const q of ctx.questions) for (const p of q.parts) if (p.first) assert.deepEqual(p.start, RAW[q.id][p.label || ''].rules.filter(r => D.START[r]));
   console.log(`Question Dissector: ${n} markscheme readings checked.`);
 }
