@@ -52,7 +52,7 @@ QB_PRACTICE_PARTS.push([28, function () { // ai-sl-sector-ladder.js
   ]);
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([55, function () { // practice-games-2008-arc-routes.js
+QB_PRACTICE_PARTS.push([56, function () { // practice-games-2008-arc-routes.js
 /* Mario Kart Wii inspiration: independently modelled constant-speed courses. */
 (function(root){
   "use strict";
@@ -113,7 +113,7 @@ QB_PRACTICE_PARTS.push([55, function () { // practice-games-2008-arc-routes.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([68, function () { // practice-games-2021-racing-trapezia.js
+QB_PRACTICE_PARTS.push([69, function () { // practice-games-2021-racing-trapezia.js
 /* Original practice family inspired by Forza Horizon 5 (2021): recovered replay frames. */
 (function(root){
   "use strict";
@@ -177,7 +177,7 @@ QB_PRACTICE_PARTS.push([68, function () { // practice-games-2021-racing-trapezia
   }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([75, function () { // practice-next20-arena-independence.js
+QB_PRACTICE_PARTS.push([76, function () { // practice-next20-arena-independence.js
 /* Original game scoreboards for a test of independence. */
 (function(root){
   "use strict";
@@ -254,7 +254,7 @@ QB_PRACTICE_PARTS.push([75, function () { // practice-next20-arena-independence.
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([77, function () { // practice-next20-campus-refill.js
+QB_PRACTICE_PARTS.push([78, function () { // practice-next20-campus-refill.js
 /* Original AI survey family: use a map to assign people to refill stations. */
 (function(root){
   "use strict";
@@ -331,7 +331,7 @@ QB_PRACTICE_PARTS.push([77, function () { // practice-next20-campus-refill.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([81, function () { // practice-next20-ghost-trial.js
+QB_PRACTICE_PARTS.push([82, function () { // practice-next20-ghost-trial.js
 /* Fictional replay time trials; mechanic inspiration: https://www.nintendo.com/jp/ichikara/aabpa/index_en.html */
 (function(root){
   "use strict";
@@ -397,7 +397,7 @@ QB_PRACTICE_PARTS.push([81, function () { // practice-next20-ghost-trial.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([135, function () { // practice-wave2-w07.js
+QB_PRACTICE_PARTS.push([136, function () { // practice-wave2-w07.js
 /* Original Practice Challenge W2-07 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -467,7 +467,7 @@ QB_PRACTICE_PARTS.push([135, function () { // practice-wave2-w07.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([157, function () { // practice-wave3-w16.js
+QB_PRACTICE_PARTS.push([158, function () { // practice-wave3-w16.js
 /* Original Wave 3 Challenge W16 (ledger #319). */
 (function(root){
   "use strict";
@@ -529,7 +529,7 @@ QB_PRACTICE_PARTS.push([157, function () { // practice-wave3-w16.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([200, function () { // skill-gaps-ai-sl.js
+QB_PRACTICE_PARTS.push([201, function () { // skill-gaps-ai-sl.js
 /* AI SL skills that had no generated practice below Challenge (skill coverage audit, December 2026).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/skill-gaps-ai-sl.mjs, same ids. */
 (function (root) {
@@ -662,7 +662,7 @@ QB_PRACTICE_PARTS.push([200, function () { // skill-gaps-ai-sl.js
     } });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([209, function () { // t5-ai-positive-crossing-area.js
+QB_PRACTICE_PARTS.push([210, function () { // t5-ai-positive-crossing-area.js
 /* Original AI SL/HL integration practice; keeps both functions above the x-axis. */
 (function (root) {
   "use strict";
@@ -728,7 +728,7 @@ QB_PRACTICE_PARTS.push([209, function () { // t5-ai-positive-crossing-area.js
   }});
 })(typeof globalThis==="undefined"?this:globalThis);
 }]);
-QB_PRACTICE_PARTS.push([239, function () { // vary-d-1.js
+QB_PRACTICE_PARTS.push([240, function () { // vary-d-1.js
 /* More kinds of question for the AI SL statements 1.6 to 1.8, 2.5 and 2.6, which AA SL does not have.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-d-1.mjs, same ids. */
 (function (root) {
@@ -985,7 +985,7 @@ QB_PRACTICE_PARTS.push([239, function () { // vary-d-1.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([240, function () { // vary-d-2.js
+QB_PRACTICE_PARTS.push([241, function () { // vary-d-2.js
 /* More kinds of question for the AI SL statements 3.4 to 3.6: sectors in degrees, perpendicular bisectors, Voronoi diagrams.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-d-2.mjs, same ids. */
 (function (root) {
@@ -1216,7 +1216,7 @@ QB_PRACTICE_PARTS.push([240, function () { // vary-d-2.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([248, function () { // vary-e-1.js
+QB_PRACTICE_PARTS.push([249, function () { // vary-e-1.js
 /* More kinds of question for the AI SL statements of topics 4 and 5 that AA does not have.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-e-1.mjs, same ids. */
 (function (root) {
@@ -1509,7 +1509,7 @@ QB_PRACTICE_PARTS.push([248, function () { // vary-e-1.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([271, function () { // wave5-number.js
+QB_PRACTICE_PARTS.push([272, function () { // wave5-number.js
 /* Original Wave 5 Number and Algebra, native AI course routes. */
 (function(root){
 "use strict";

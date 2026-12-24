@@ -233,7 +233,7 @@ QB_PRACTICE_PARTS.push([32, function () { // chal-a-3.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([147, function () { // practice-wave3-w01-w07.js
+QB_PRACTICE_PARTS.push([148, function () { // practice-wave3-w01-w07.js
 /* Original AI HL Practice design W3-01, from inventory #319. */
 (function(root){
   "use strict";
@@ -367,7 +367,7 @@ QB_PRACTICE_PARTS.push([147, function () { // practice-wave3-w01-w07.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([184, function () { // practice-wave5-calc01-calc02.js
+QB_PRACTICE_PARTS.push([185, function () { // practice-wave5-calc01-calc02.js
 /* Original Practice Wave 5 Challenges: fit a rational maximum; recover a saddle from sensor readings. */
 (function(root){
   "use strict";

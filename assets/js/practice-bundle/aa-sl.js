@@ -38,7 +38,7 @@ QB_PRACTICE_PARTS.push([11, function () { // aa-sl-arithmetic-corrected-term.js
   });
 })(typeof globalThis!=="undefined"?globalThis:this);
 }]);
-QB_PRACTICE_PARTS.push([44, function () { // practice-aa-sl-merge-replay.js
+QB_PRACTICE_PARTS.push([45, function () { // practice-aa-sl-merge-replay.js
 /* Original merge-log audit; scoring inspiration: https://gabrielecirulli.github.io/2048/ */
 (function(root){
   "use strict";
@@ -101,7 +101,7 @@ QB_PRACTICE_PARTS.push([44, function () { // practice-aa-sl-merge-replay.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([45, function () { // practice-aa-sl-midterm-disc-plot.js
+QB_PRACTICE_PARTS.push([46, function () { // practice-aa-sl-midterm-disc-plot.js
 /* AA SL: read a graph of the discriminant, then compare actual roots. */
 (function(root){
   "use strict";
@@ -185,7 +185,7 @@ QB_PRACTICE_PARTS.push([45, function () { // practice-aa-sl-midterm-disc-plot.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([46, function () { // practice-aa-sl-midterm-graph-sketch.js
+QB_PRACTICE_PARTS.push([47, function () { // practice-aa-sl-midterm-graph-sketch.js
 /* Original AA SL graph <-> equation practice, with paper sketches and exact checks. */
 (function(root){
   "use strict";
@@ -305,7 +305,7 @@ QB_PRACTICE_PARTS.push([46, function () { // practice-aa-sl-midterm-graph-sketch
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([47, function () { // practice-aa-sl-midterm-graphs.js
+QB_PRACTICE_PARTS.push([48, function () { // practice-aa-sl-midterm-graphs.js
 /* Original AA SL classroom review: two drawn functions and parameter discriminants. */
 (function(root){
   "use strict";
@@ -438,7 +438,7 @@ QB_PRACTICE_PARTS.push([47, function () { // practice-aa-sl-midterm-graphs.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([48, function () { // practice-aa-sl-midterm-growth.js
+QB_PRACTICE_PARTS.push([49, function () { // practice-aa-sl-midterm-growth.js
 /* AA SL midterm visual practice: growth chart and logarithmic readback. */
 (function(root){
   "use strict";
@@ -524,7 +524,7 @@ QB_PRACTICE_PARTS.push([48, function () { // practice-aa-sl-midterm-growth.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([49, function () { // practice-aa-sl-midterm-quadratic.js
+QB_PRACTICE_PARTS.push([50, function () { // practice-aa-sl-midterm-quadratic.js
 /* AA SL 2.6: choose a quadratic form to read and compare profiles. */
 (function(root){
   "use strict";
@@ -612,7 +612,7 @@ QB_PRACTICE_PARTS.push([49, function () { // practice-aa-sl-midterm-quadratic.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([50, function () { // practice-aa-sl-midterm-rational.js
+QB_PRACTICE_PARTS.push([51, function () { // practice-aa-sl-midterm-rational.js
 /* AA SL 2.8: graph-first reciprocal calibration and operating windows. */
 (function(root){
   "use strict";
@@ -688,7 +688,7 @@ QB_PRACTICE_PARTS.push([50, function () { // practice-aa-sl-midterm-rational.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([51, function () { // practice-aa-sl-midterm-sound.js
+QB_PRACTICE_PARTS.push([52, function () { // practice-aa-sl-midterm-sound.js
 /* Original AA SL logarithm tasks. Meter model reference:
    https://openstax.org/books/physics/pages/14-2-sound-intensity-and-sound-level */
 (function(root){
@@ -771,7 +771,7 @@ QB_PRACTICE_PARTS.push([51, function () { // practice-aa-sl-midterm-sound.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([52, function () { // practice-aa-sl-midterm-symmetry.js
+QB_PRACTICE_PARTS.push([53, function () { // practice-aa-sl-midterm-symmetry.js
 /* Original AA SL: use quadratic symmetry to calculate from a measured profile. */
 (function(root){
   "use strict";
@@ -845,7 +845,7 @@ QB_PRACTICE_PARTS.push([52, function () { // practice-aa-sl-midterm-symmetry.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([53, function () { // practice-aa-sl-midterm-zoom.js
+QB_PRACTICE_PARTS.push([54, function () { // practice-aa-sl-midterm-zoom.js
 /* AA SL exponent laws through two zoom panels, with a quadratic memory model at Challenge. */
 (function(root){
   "use strict";
@@ -927,7 +927,7 @@ QB_PRACTICE_PARTS.push([53, function () { // practice-aa-sl-midterm-zoom.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([72, function () { // practice-games-2025-timing-window.js
+QB_PRACTICE_PARTS.push([73, function () { // practice-games-2025-timing-window.js
 /* Original Practice, inspired by 2025 games. */
 
 (function(root){
@@ -968,7 +968,7 @@ QB_PRACTICE_PARTS.push([72, function () { // practice-games-2025-timing-window.j
  });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([76, function () { // practice-next20-camera-rail.js
+QB_PRACTICE_PARTS.push([77, function () { // practice-next20-camera-rail.js
 /* Original camera-rail distance model. The diagram is regenerated with the data. */
 (function(root){
   "use strict";
@@ -1036,7 +1036,7 @@ QB_PRACTICE_PARTS.push([76, function () { // practice-next20-camera-rail.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([88, function () { // practice-visual-sequences.js
+QB_PRACTICE_PARTS.push([89, function () { // practice-visual-sequences.js
 /* Original diagram-led Exam Practice on stage amounts and running totals. */
 (function(root){
   "use strict";
@@ -1144,7 +1144,7 @@ QB_PRACTICE_PARTS.push([88, function () { // practice-visual-sequences.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([90, function () { // practice-visual-v02-beacons.js
+QB_PRACTICE_PARTS.push([91, function () { // practice-visual-v02-beacons.js
 /* V02: scientific notation, inverse powers and overlapping detection windows. */
 (function(root){
   "use strict";
@@ -1218,7 +1218,7 @@ QB_PRACTICE_PARTS.push([90, function () { // practice-visual-v02-beacons.js
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([95, function () { // practice-visual-v07-replay.js
+QB_PRACTICE_PARTS.push([96, function () { // practice-visual-v07-replay.js
 /* V07: directional calibration, including the decision cost of inverting the wrong fit. */
 (function(root){
   "use strict";
@@ -1284,7 +1284,7 @@ QB_PRACTICE_PARTS.push([95, function () { // practice-visual-v07-replay.js
     ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([96, function () { // practice-visual-v08-spinner.js
+QB_PRACTICE_PARTS.push([97, function () { // practice-visual-v08-spinner.js
 /* V08: a game-board overlay distinguishes the curved edge, all edges, and painted area. */
 (function(root){
   "use strict";
@@ -1349,7 +1349,7 @@ QB_PRACTICE_PARTS.push([96, function () { // practice-visual-v08-spinner.js
       ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([100, function () { // practice-visual-v12-domino-parity.js
+QB_PRACTICE_PARTS.push([101, function () { // practice-visual-v12-domino-parity.js
 /* V12: a checkerboard invariant, then a counterexample and forced cells. */
 (function(root){
   "use strict";
@@ -1471,7 +1471,7 @@ QB_PRACTICE_PARTS.push([100, function () { // practice-visual-v12-domino-parity.
     }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([104, function () { // practice-visual-v16-energy-meter.js
+QB_PRACTICE_PARTS.push([105, function () { // practice-visual-v16-energy-meter.js
 /* V16: build an accumulated meter from a positive rate, then compare calibrations. */
 (function(root){
   "use strict";
@@ -1542,7 +1542,7 @@ QB_PRACTICE_PARTS.push([104, function () { // practice-visual-v16-energy-meter.j
         ]};}});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([109, function () { // practice-visual2-v01-scoreboard.js
+QB_PRACTICE_PARTS.push([110, function () { // practice-visual2-v01-scoreboard.js
 /* V2-01: an original scoreboard; two axis conversions, one unchanged fitted line. */
 (function(root){
   "use strict";
@@ -1633,7 +1633,7 @@ QB_PRACTICE_PARTS.push([109, function () { // practice-visual2-v01-scoreboard.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([110, function () { // practice-visual2-v02-sensor.js
+QB_PRACTICE_PARTS.push([111, function () { // practice-visual2-v02-sensor.js
 /* V2-02: different sample intervals reveal a single exponent-copy fault. */
 (function(root){
   "use strict";
@@ -1695,7 +1695,7 @@ QB_PRACTICE_PARTS.push([110, function () { // practice-visual2-v02-sensor.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([111, function () { // practice-visual2-v03-raised-gate.js
+QB_PRACTICE_PARTS.push([112, function () { // practice-visual2-v03-raised-gate.js
 /* V2-03: finite rail contacts under a vertical lift, including endpoint and tangency distinctions. */
 (function(root){
   "use strict";
@@ -1789,7 +1789,7 @@ QB_PRACTICE_PARTS.push([111, function () { // practice-visual2-v03-raised-gate.j
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([112, function () { // practice-visual2-v04-twin-dial.js
+QB_PRACTICE_PARTS.push([113, function () { // practice-visual2-v04-twin-dial.js
 /* V2-04: unit-circle readouts, double angles and signed versus unsigned height. */
 (function(root){
  "use strict";
@@ -1868,7 +1868,7 @@ QB_PRACTICE_PARTS.push([112, function () { // practice-visual2-v04-twin-dial.js
  }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([113, function () { // practice-visual2-v05-ferry-board.js
+QB_PRACTICE_PARTS.push([114, function () { // practice-visual2-v05-ferry-board.js
 /* V2-05. Position, speed, and lead are different observations. */
 (function(root){
 "use strict";
@@ -1933,7 +1933,7 @@ register({...D,unknown:"ferry-lead-versus-marker",title:"Ferry Board: compare th
 }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([160, function () { // practice-wave4-alg01.js
+QB_PRACTICE_PARTS.push([161, function () { // practice-wave4-alg01.js
 /* Original Practice Wave 4: a divisibility guarantee and its complete set of remainders. */
 (function(root){
   "use strict";
@@ -1997,7 +1997,7 @@ QB_PRACTICE_PARTS.push([160, function () { // practice-wave4-alg01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([170, function () { // practice-wave4-geo01.js
+QB_PRACTICE_PARTS.push([171, function () { // practice-wave4-geo01.js
 /* Original Practice Wave 4: a route chosen before measurement differs from one chosen after. */
 (function(root){
   "use strict";
@@ -2058,7 +2058,7 @@ QB_PRACTICE_PARTS.push([170, function () { // practice-wave4-geo01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([174, function () { // practice-wave4-prob01.js
+QB_PRACTICE_PARTS.push([175, function () { // practice-wave4-prob01.js
 /* Original Practice Wave 4: first successful method, geometric repetition, and a deadline. */
 (function(root){
   "use strict";
@@ -2131,7 +2131,7 @@ QB_PRACTICE_PARTS.push([174, function () { // practice-wave4-prob01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([175, function () { // practice-wave4-prob02.js
+QB_PRACTICE_PARTS.push([176, function () { // practice-wave4-prob02.js
 /* Original Practice Wave 4: same mean, different probability of qualifying. */
 (function(root){
   "use strict";
@@ -2200,7 +2200,7 @@ QB_PRACTICE_PARTS.push([175, function () { // practice-wave4-prob02.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([176, function () { // practice-wave4-stat01.js
+QB_PRACTICE_PARTS.push([177, function () { // practice-wave4-stat01.js
 /* Original Practice Wave 4: a missing cumulative reading (ledger #319). */
 (function (root) {
   "use strict";
@@ -2272,7 +2272,7 @@ QB_PRACTICE_PARTS.push([176, function () { // practice-wave4-stat01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([177, function () { // practice-wave4-stat02.js
+QB_PRACTICE_PARTS.push([178, function () { // practice-wave4-stat02.js
 /* Original Practice Wave 4: a mean recovers the missing entries, but spread identifies the file. */
 (function(root){
   "use strict";
@@ -2350,7 +2350,7 @@ QB_PRACTICE_PARTS.push([177, function () { // practice-wave4-stat02.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([181, function () { // practice-wave5-alg02.js
+QB_PRACTICE_PARTS.push([182, function () { // practice-wave5-alg02.js
 /* AA SL Wave 5: invert shared time and scale changes using exponent laws. */
 (function(root){
   "use strict";
@@ -2401,7 +2401,7 @@ QB_PRACTICE_PARTS.push([181, function () { // practice-wave5-alg02.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([185, function () { // practice-wave5-calc03.js
+QB_PRACTICE_PARTS.push([186, function () { // practice-wave5-calc03.js
 /* Wave 5 AA SL: second-derivative signs constrain how the turning points change. */
 (function(root){
   "use strict";
@@ -2463,7 +2463,7 @@ QB_PRACTICE_PARTS.push([185, function () { // practice-wave5-calc03.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([186, function () { // practice-wave5-calc04.js
+QB_PRACTICE_PARTS.push([187, function () { // practice-wave5-calc04.js
 /* AA SL Wave 5: use the area to identify a missing tangent. */
 (function(root){
   "use strict";
@@ -2532,7 +2532,7 @@ QB_PRACTICE_PARTS.push([186, function () { // practice-wave5-calc04.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([195, function () { // practice-wave5-stat02.js
+QB_PRACTICE_PARTS.push([196, function () { // practice-wave5-stat02.js
 /* AA SL Wave 5: infer a hidden source when a binomial count is incompletely reported. */
 (function(root){
   "use strict";

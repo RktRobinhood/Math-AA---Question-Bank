@@ -27,7 +27,7 @@ A second pass then added variety, so that a long session on one subtopic does no
 | AI HL | Plot Euler output as a phase-plane trajectory (5.16) | Practice cannot ask a student to draw. |
 | AI HL | Linearise a non-linear system near an equilibrium point (5.17) | The method is not prescribed by the guide, although one past-paper question leads students through it. |
 
-Some skills have exercises at levels 1 and 2 only. Most are single steps (read an asymptote, classify data, state a domain), which exam questions use inside longer ones. The ones worth adding at exam level first are trigonometric identities (AA SL 3.6), the modulus transformations (AA HL 2.16), and equilibrium points (AI HL 5.17).
+Some skills have exercises at levels 1 and 2 only. Most are single steps (read an asymptote, classify data, state a domain), which exam questions use inside longer ones. `exam-gaps.js` added exam-level questions for the three judged most useful: trigonometric identities (AA SL 3.6), the graph of f(|x|) (AA HL 2.16) and equilibrium points (AI HL 5.17).
 
 ## 3. Kinds of practice that do not exist yet
 

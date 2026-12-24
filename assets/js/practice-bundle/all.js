@@ -3518,7 +3518,115 @@ QB_PRACTICE_PARTS.push([40, function () { // chal-e-1.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([42, function () { // exam-variety.js
+QB_PRACTICE_PARTS.push([42, function () { // exam-gaps.js
+/* Exam-level questions for three skills that had exercises at levels 1 and 2 only: proving a
+   trigonometric identity and using it (AA 3.6), the graph of f(|x|) (AA HL 2.16) and equilibrium
+   points of a coupled system (AI HL 5.17).
+   Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/exam-gaps.mjs, same ids. */
+(function (root) {
+  "use strict";
+  const E = root.QBEngine;
+  const { ans, fmt } = E;
+  const { num, signed, factor, poly, piFrac, sf, expr, coef } = fmt;
+  const lin = ([p, q]) => expr([[p, "x"], [q, "y"]]);
+  const root3 = (m) => coef(m, "\\sqrt{3}");
+  const P = (prompt, marks, answer, ...working) => ({ prompt, marks, answer, working });
+  const O = (text, value, why) => ({ text, value, why });
+  const until = (make) => { for (let i = 0; i < 5000; i++) { const r = make(); if (r) return r; } throw new Error("no parameters found"); };
+  const tidy = (x) => Number(x.toPrecision(12));
+  // too close to a rounding boundary at three significant figures
+  const edge = (v) => { const s = Math.abs(v) / 10 ** (Math.floor(Math.log10(Math.abs(v))) - 2); return Math.abs(s - Math.floor(s) - 0.5) < 0.03; };
+  const add = (home, level, type, unknown, representation, syllabus, skills, title, build) =>
+    E.registerAll({ home, format: "value", calculator: level === 4 }, [{ type, unknown, representation, levels: [level], syllabus, skills, title, build }]);
+
+  // tan(theta) = value: [angle as a fraction of pi, value over the multiplier m, its LaTeX]
+  const TAN = [[1, 6, 1 / Math.sqrt(3), (m) => (m % 3 ? `\\frac{${root3(m)}}{3}` : root3(m / 3))], [1, 4, 1, (m) => `${m}`], [1, 3, Math.sqrt(3), (m) => root3(m)],
+    [2, 3, -Math.sqrt(3), (m) => `-${root3(m)}`], [3, 4, -1, (m) => `-${m}`], [5, 6, -1 / Math.sqrt(3), (m) => (m % 3 ? `-\\frac{${root3(m)}}{3}` : `-${root3(m / 3)}`)]];
+  // tan of half of a special angle: [n, d, sin and cos of the double angle, a, b, c] with value a + b root c
+  const HALF = [[1, 8, "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{2}}{2}", -1, 1, 2], [3, 8, "\\frac{\\sqrt{2}}{2}", "-\\frac{\\sqrt{2}}{2}", 1, 1, 2],
+    [1, 12, "\\frac{1}{2}", "\\frac{\\sqrt{3}}{2}", 2, -1, 3], [5, 12, "\\frac{1}{2}", "-\\frac{\\sqrt{3}}{2}", 2, 1, 3]];
+  add("aa-sl", 3, "t3-exam-prove-then-use", "tangent-identity", "equation", ["3.6", "3.8"], ["SL3.6.prove-identity", "SL3.6.simplify", "SL3.8.solve-basic"], "Prove an identity, then use it", ({ rng }) => {
+    const form = rng.int(0, 1), m = rng.int(1, 6), i = rng.int(0, 5), j = rng.int(0, 3), [n, d, , tex] = TAN[i], [hn, hd, s2, c2, a, b, c] = HALF[j];
+    const M = (body) => (m === 1 ? body : `${m}${body}`), two = piFrac(hn, hd / 2);
+    const left = form ? "\\frac{\\sin 2\\theta}{1 + \\cos 2\\theta}" : "\\frac{1 - \\cos 2\\theta}{\\sin 2\\theta}";
+    const equation = form ? `\\frac{${M("\\sin 2\\theta")}}{1 + \\cos 2\\theta}` : `\\frac{${m} - ${M("\\cos 2\\theta")}}{\\sin 2\\theta}`;
+    const value = b < 0 ? `${a} - \\sqrt{${c}}` : a < 0 ? `\\sqrt{${c}} - ${-a}` : `${a} + \\sqrt{${c}}`;
+    return { params: { form, m, i, j }, stem: `In this question, $0 < \\theta < \\pi$ and $\\theta \\ne \\frac{\\pi}{2}$.`, parts: [
+      P(`Show that $${left} = \\tan\\theta$.`, 3, ans.self(form ? "$\\frac{2\\sin\\theta\\cos\\theta}{2\\cos^{2}\\theta} = \\tan\\theta$" : "$\\frac{2\\sin^{2}\\theta}{2\\sin\\theta\\cos\\theta} = \\tan\\theta$"),
+        ...(form ? ["Choose the form of $\\cos 2\\theta$ that removes the $1$: $1 + \\cos 2\\theta = 1 + 2\\cos^{2}\\theta - 1 = 2\\cos^{2}\\theta$.", "The numerator is $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.", "$\\frac{2\\sin\\theta\\cos\\theta}{2\\cos^{2}\\theta} = \\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$"]
+          : ["Choose the form of $\\cos 2\\theta$ that removes the $1$: $1 - \\cos 2\\theta = 1 - (1 - 2\\sin^{2}\\theta) = 2\\sin^{2}\\theta$.", "The denominator is $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$.", "$\\frac{2\\sin^{2}\\theta}{2\\sin\\theta\\cos\\theta} = \\frac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$"])),
+      P(`Hence solve $${equation} = ${tex(m)}$. Give your answer in terms of $\\pi$.`, 2, ans.exact((n * Math.PI) / d, piFrac(n, d)),
+        m === 1 ? `By part (a), the equation is $\\tan\\theta = ${tex(1)}$.` : `By part (a), the equation is $${m}\\tan\\theta = ${tex(m)}$, so $\\tan\\theta = ${tex(1)}$.`, `Between $0$ and $\\pi$ there is one solution, $\\theta = ${piFrac(n, d)}$.`),
+      P(`Use part (a) to find the exact value of $\\tan ${piFrac(hn, hd)}$ in the form $a + b\\sqrt{${c}}$, where $a$ and $b$ are integers.`, 2, ans.exact(a + b * Math.sqrt(c), value),
+        `Put $\\theta = ${piFrac(hn, hd)}$, so $2\\theta = ${two}$, with $\\sin ${two} = ${s2}$ and $\\cos ${two} = ${c2}$.`, `$\\tan ${piFrac(hn, hd)} = ${form ? `${s2} \\div \\left(1 ${c2[0] === "-" ? c2.replace("-", "- ") : `+ ${c2}`}\\right)` : `\\left(1 ${c2[0] === "-" ? `+ ${c2.slice(1)}` : `- ${c2}`}\\right) \\div ${s2}`}$`, `Rationalise the denominator: $\\tan ${piFrac(hn, hd)} = ${value}$.`),
+    ] };
+  });
+
+  add("aa-sl", 4, "t3-exam-squared-sine-model", "rewrite-then-find-a-time", "words", ["3.6", "3.7", "3.8"], ["SL3.6.prove-identity", "SL3.6.double-angle-values", "SL3.7.model-context", "SL3.8.graphical"], "Rewrite a squared sine model and use it", ({ rng }) => {
+    const [who, what, unit] = rng.pick([["A buoy moves up and down in a harbour.", "Its height above the sea bed", "metres"], ["A platform in a theatre rises and falls.", "Its height above the stage", "metres"], ["A toy hangs from a spring.", "Its height above the floor", "decimetres"], ["The water in a wave tank rises and falls.", "Its depth at one wall", "decimetres"]]);
+    const { A, B, k, H, t } = until(() => { const A = 2 * rng.int(1, 6), B = rng.int(2, 15), k = rng.int(3, 19) / 10, H = tidy(B + (A * rng.int(2, 18)) / 20), t = Math.asin(Math.sqrt((H - B) / A)) / k; return k !== 1 && k !== 0.5 && H !== B + A / 2 && !edge(t) && !edge((Math.PI / k) - t) && { A, B, k, H, t }; });
+    const mid = B + A / 2, half = A / 2, w = tidy(2 * k), T2 = Math.PI / k - t, c = half === 1 ? "" : half;
+    return { params: { A, B, k, H }, stem: `${who} ${what}, $h$ ${unit}, after $t$ seconds is modelled by $h = ${A}\\sin^{2}(${num(k)}t) + ${B}$, for $t \\ge 0$. Angles are in radians.`, parts: [
+      P(`Show that $h = ${mid} - ${c}\\cos(${num(w)}t)$.`, 2, ans.self(`$\\sin^{2}(${num(k)}t) = \\frac{1 - \\cos(${num(w)}t)}{2}$`), `$\\cos(${num(w)}t) = 1 - 2\\sin^{2}(${num(k)}t)$, so $\\sin^{2}(${num(k)}t) = \\frac{1 - \\cos(${num(w)}t)}{2}$.`, `$h = ${A} \\times \\frac{1 - \\cos(${num(w)}t)}{2} + ${B} = ${half} - ${c}\\cos(${num(w)}t) + ${B} = ${mid} - ${c}\\cos(${num(w)}t)$`),
+      P("Write down the greatest value of $h$.", 1, ans.int(A + B), `The least value of the cosine is $-1$, so the greatest value of $h$ is $${mid} + ${half} = ${A + B}$.`),
+      P(`Find the first time at which $h = ${num(H)}$.`, 2, ans.sf(t), `Draw $y = ${mid} - ${c}\\cos(${num(w)}t)$ and $y = ${num(H)}$ on the GDC.`, `The first intersection is at $t = ${sf(t)}$ seconds.`),
+      P(`Find the second time at which $h = ${num(H)}$.`, 1, ans.sf(T2), `The next intersection of the two graphs is at $t = ${sf(T2)}$ seconds.`),
+    ] };
+  });
+
+  add("aa-hl", 3, "fn-ahl-exam-even-reflection", "features-of-f-of-modulus", "equation", ["2.16", "2.6"], ["AHL2.16.f-of-modulus", "SL2.6.vertex"], "Use the graph of f to describe y = f(|x|)", ({ rng }) => {
+    const { p, q } = until(() => { const p = rng.int(-6, 5), q = p + 2 * rng.int(1, 6); return p + q > 0 && { p, q }; });
+    const S = p + q, C = p * q, h = S / 2, least = h * h - S * h + C, zeros = p > 0 ? 4 : p === 0 ? 3 : 2, f = poly([1, -S, C]);
+    return { params: { S, C }, stem: `The function $f$ is given by $f(x) = ${f}$, for $x \\in \\mathbb{R}$. Consider the graph of $y = f(|x|)$.`, parts: [
+      P("Find the number of points where the graph of $y = f(|x|)$ meets the $x$-axis.", 2, ans.int(zeros), `$f(x) = ${p === 0 ? "x" : factor(p)}${factor(q)}$, so $f(|x|) = 0$ when $|x| = ${p}$ or $|x| = ${q}$.`,
+        p > 0 ? `Each value is positive, so each gives two values of $x$: there are $4$ points.` : p === 0 ? `$|x| = 0$ gives one value of $x$ and $|x| = ${q}$ gives two: there are $3$ points.` : `$|x| = ${p}$ is impossible and $|x| = ${q}$ gives two values of $x$: there are $2$ points.`),
+      P("Find the least value of $f(|x|)$.", 2, ans.int(least), `For $x \\ge 0$ the graph is the graph of $f$, and for $x < 0$ it is the reflection of that part in the $y$-axis.`, `The vertex of $f$ is at $x = ${h}$, which is positive, so it is on the graph.`, `The least value is $f(${h}) = ${least}$.`),
+      P("Find the value of $k$ for which $f(|x|) = k$ has exactly three solutions.", 2, ans.int(C), "The graph is symmetrical in the $y$-axis, so solutions come in pairs, $x$ and $-x$. An odd number of solutions needs $x = 0$ to be one of them.", `$k = f(0) = ${C}$. This is above the least value, so the line $y = ${C}$ meets the graph at two more points.`),
+    ] };
+  });
+
+  const D = (v) => `\\frac{\\mathrm{d}${v}}{\\mathrm{d}t}`;
+  const KIND = { source: "Unstable: every trajectory moves away from it.", sink: "Stable: every trajectory moves towards it.", saddle: "A saddle point: trajectories approach along one direction and leave along another.", spiralIn: "Stable: trajectories spiral in towards it.", spiralOut: "Unstable: trajectories spiral out from it." };
+  const WHY = { source: "This needs two positive real eigenvalues.", sink: "This needs two negative real eigenvalues.", saddle: "This needs real eigenvalues with opposite signs.", spiralIn: "This needs complex eigenvalues with a negative real part.", spiralOut: "This needs complex eigenvalues with a positive real part." };
+  add("ai-hl", 4, "t5-ai-exam-moved-equilibrium", "locate-then-classify", "equation", ["5.17"], ["AI-AHL5.17.equilibrium-points", "AI-AHL5.17.classify-equilibrium"], "Find and classify an equilibrium point away from the origin", ({ rng }) => {
+    const want = rng.pick(Object.keys(KIND));
+    const r = until(() => {
+      const [a, b, c, d] = [0, 0, 0, 0].map(() => rng.nonzero(-5, 5)), X = rng.nonzero(-6, 6), Y = rng.nonzero(-6, 6), e = -(a * X + b * Y), f = -(c * X + d * Y), tr = a + d, det = a * d - b * c, disc = tr * tr - 4 * det;
+      if (!e || !f || !det || !tr || !disc) return 0;
+      const kind = disc < 0 ? (tr < 0 ? "spiralIn" : "spiralOut") : det < 0 ? "saddle" : tr < 0 ? "sink" : "source", big = (tr + Math.sqrt(Math.max(disc, 0))) / 2;
+      return kind === want && (disc < 0 ? disc % 4 && !edge(Math.sqrt(-disc) / 2) && !Number.isInteger(Math.sqrt(-disc)) : (!Number.isInteger(big) && !edge(big) && Math.abs(big) > 0.1)) && { a, b, c, d, e, f, X, Y, tr, det, disc, kind, big };
+    });
+    const { a, b, c, d, e, f, X, Y, tr, det, disc, kind, big } = r, real = disc > 0, im = Math.sqrt(-disc) / 2;
+    const quad = `\\lambda^{2} ${tr < 0 ? "+" : "-"} ${Math.abs(tr) === 1 ? "" : Math.abs(tr)}\\lambda ${signed(det)} = 0`;
+    return { params: { a, b, c, d, e, f, real: +real }, stem: `A system of differential equations is given by $${D("x")} = ${lin([a, b])} ${signed(e)}$ and $${D("y")} = ${lin([c, d])} ${signed(f)}$. It has one equilibrium point.`, parts: [
+      P("Find the $x$-coordinate of the equilibrium point.", 2, ans.int(X), `At an equilibrium point both rates are zero: $${lin([a, b])} = ${num(-e)}$ and $${lin([c, d])} = ${num(-f)}$.`, `Solve the two equations together on the GDC: $x = ${X}$`),
+      P("Find the $y$-coordinate of the equilibrium point.", 1, ans.int(Y), `The same solution gives $y = ${Y}$.`),
+      real ? P("The constants move the equilibrium point but do not change the eigenvalues of the matrix of coefficients. Find the greater eigenvalue.", 2, ans.sf(big), `The eigenvalues satisfy $${quad}$.`, `They are $${sf(big)}$ and $${sf(tr - big)}$, so the greater one is $${sf(big)}$.`)
+        : P("The constants move the equilibrium point but do not change the eigenvalues of the matrix of coefficients. The eigenvalues are complex, $p \\pm q\\mathrm{i}$ with $q > 0$. Find the value of $q$.", 2, ans.sf(im), `The eigenvalues satisfy $${quad}$.`, `They are $${num(tr / 2)} \\pm ${sf(im)}\\mathrm{i}$, so $q = ${sf(im)}$.`),
+      P("Which statement describes the equilibrium point?", 1, ans.pick(O(KIND[kind], kind), Object.keys(KIND).filter((x) => x !== kind).map((x) => O(KIND[x], x, WHY[x]))),
+        real ? (kind === "saddle" ? "The eigenvalues are real with opposite signs, so it is a saddle point." : `Both eigenvalues are real and ${kind === "sink" ? "negative, so trajectories move towards the point." : "positive, so trajectories move away from the point."}`) : `The eigenvalues are complex, so trajectories spiral. The real part is ${tr < 0 ? "negative, so they move in." : "positive, so they move out."}`),
+    ] };
+  });
+
+  add("ai-hl", 4, "t5-ai-exam-competing-species", "coexistence-and-direction", "words", ["5.17"], ["AI-AHL5.17.equilibrium-points", "AI-AHL5.17.gradient-direction"], "Find where two competing species can both live", ({ rng }) => {
+    const [place, u, v] = rng.pick([["In a lake", "perch", "roach"], ["In a forest", "red deer", "roe deer"], ["On an island", "brown rats", "black rats"], ["In a meadow", "hares", "rabbits"], ["On a reef", "blue crabs", "green crabs"]]);
+    const r = until(() => {
+      const [b, c, e, f] = [0, 0, 0, 0].map(() => rng.int(1, 9) / 100), X = rng.int(2, 15), Y = rng.int(2, 15), a = tidy(b * X + c * Y), d = tidy(e * X + f * Y), x1 = tidy(X + rng.nonzero(-45, 45) / 10), y1 = tidy(Y + rng.nonzero(-45, 45) / 10);
+      if (Math.abs(b * f - c * e) < 1e-9 || Number.isInteger(x1) || Number.isInteger(y1) || a === 1 || d === 1 || x1 < 1 || y1 < 1) return 0;
+      const dx = tidy(x1 * (a - b * x1 - c * y1)), dy = tidy(y1 * (d - e * x1 - f * y1));
+      return Math.abs(dx) > 0.02 && Math.abs(dy) > 0.02 && !edge(dx) && { a, b, c, d, e, f, X, Y, x1, y1, dx, dy };
+    });
+    const { a, b, c, d, e, f, X, Y, x1, y1, dx, dy } = r, T = (p, q) => `The number of ${u} ${p ? "increases" : "decreases"} and the number of ${v} ${q ? "increases" : "decreases"}.`;
+    return { params: { a, b, c, d, e, f, x1, y1 }, stem: `${place}, $x$ hundred ${u} and $y$ hundred ${v} compete for food. After $t$ years a model is $${D("x")} = x(${num(a)} - ${num(b)}x - ${num(c)}y)$ and $${D("y")} = y(${num(d)} - ${num(e)}x - ${num(f)}y)$. There is one equilibrium point at which both species are present.`, parts: [
+      P("Find the value of $x$ at this equilibrium point.", 2, ans.int(X), `Neither $x$ nor $y$ is zero, so both brackets are zero: $${num(b)}x + ${num(c)}y = ${num(a)}$ and $${num(e)}x + ${num(f)}y = ${num(d)}$.`, `Solve the two equations together on the GDC: $x = ${X}$`),
+      P("Find the value of $y$ at this equilibrium point.", 1, ans.int(Y), `The same solution gives $y = ${Y}$.`),
+      P(`Find $${D("x")}$ when $x = ${num(x1)}$ and $y = ${num(y1)}$.`, 1, ans.sf(dx), `$${num(x1)}(${num(a)} - ${num(b)} \\times ${num(x1)} - ${num(c)} \\times ${num(y1)}) = ${sf(dx)}$`),
+      P("What happens to the two populations at that moment?", 2, ans.pick(O(T(dx > 0, dy > 0), `${+(dx > 0)}${+(dy > 0)}`), [[1, 1], [1, 0], [0, 1], [0, 0]].filter(([p, q]) => p !== +(dx > 0) || q !== +(dy > 0)).map(([p, q]) => O(T(p, q), `${p}${q}`, "Find the sign of each rate of change at this point."))), `$${D("x")} = ${sf(dx)}$ is ${dx > 0 ? "positive" : "negative"}.`, `$${D("y")} = ${num(y1)}(${num(d)} - ${num(e)} \\times ${num(x1)} - ${num(f)} \\times ${num(y1)}) = ${sf(dy)}$ is ${dy > 0 ? "positive" : "negative"}.`),
+    ] };
+  });
+})(typeof window !== "undefined" ? window : globalThis);
+}]);
+QB_PRACTICE_PARTS.push([43, function () { // exam-variety.js
 /* More ways of asking exam-level questions, in the subtopics where a long Adapt session had the fewest.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/exam-variety.mjs, same ids. */
 (function (root) {
@@ -3816,7 +3924,7 @@ QB_PRACTICE_PARTS.push([42, function () { // exam-variety.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([43, function () { // extended-levels.js
+QB_PRACTICE_PARTS.push([44, function () { // extended-levels.js
 /* Original prerequisite and synoptic families. No selection changes. */
 (function (root) {
   'use strict';
@@ -4007,7 +4115,7 @@ QB_PRACTICE_PARTS.push([43, function () { // extended-levels.js
   }});
 })(typeof window !== 'undefined' ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([54, function () { // practice-games-2007-navigation.js
+QB_PRACTICE_PARTS.push([55, function () { // practice-games-2007-navigation.js
 /* Halo 3 inspiration: original non-combat waypoint navigation model. */
 (function(root){
   "use strict";
@@ -4076,7 +4184,7 @@ QB_PRACTICE_PARTS.push([54, function () { // practice-games-2007-navigation.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([66, function () { // practice-games-2019-bird-card-centres.js
+QB_PRACTICE_PARTS.push([67, function () { // practice-games-2019-bird-card-centres.js
 /* Original practice family inspired by Wingspan (2019): scores in two toy card collections. */
 (function(root){
   "use strict";
@@ -4127,7 +4235,7 @@ QB_PRACTICE_PARTS.push([66, function () { // practice-games-2019-bird-card-centr
   }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([67, function () { // practice-games-2020-team-log-rates.js
+QB_PRACTICE_PARTS.push([68, function () { // practice-games-2020-team-log-rates.js
 /* Original practice family inspired by Among Us (2020): comparing observational success rates. */
 (function(root){
   "use strict";
@@ -4186,7 +4294,7 @@ QB_PRACTICE_PARTS.push([67, function () { // practice-games-2020-team-log-rates.
   }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([69, function () { // practice-games-2022-upgrade-budget.js
+QB_PRACTICE_PARTS.push([70, function () { // practice-games-2022-upgrade-budget.js
 /* Original practice family inspired by Elden Ring (2022): a simplified geometric upgrade model. */
 (function(root){
   "use strict";
@@ -4233,7 +4341,7 @@ QB_PRACTICE_PARTS.push([69, function () { // practice-games-2022-upgrade-budget.
   }});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([80, function () { // practice-next20-four-dice-pair.js
+QB_PRACTICE_PARTS.push([81, function () { // practice-next20-four-dice-pair.js
 /* Original four-dice classroom game. Split-mechanic inspiration: https://www.eagle-gryphon.com/products/cant-stop-1 */
 (function(root){
   "use strict";
@@ -4316,7 +4424,7 @@ QB_PRACTICE_PARTS.push([80, function () { // practice-next20-four-dice-pair.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([82, function () { // practice-next20-ghost-upload.js
+QB_PRACTICE_PARTS.push([83, function () { // practice-next20-ghost-upload.js
 /* Original fictional replay-feed audit. */
 (function(root){
   "use strict";
@@ -4389,7 +4497,7 @@ QB_PRACTICE_PARTS.push([82, function () { // practice-next20-ghost-upload.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([83, function () { // practice-next20-hex-harvest.js
+QB_PRACTICE_PARTS.push([84, function () { // practice-next20-hex-harvest.js
 /* Original classroom game. Inspiration: https://www.catan.com/understand-catan/game-rules */
 (function(root){
   "use strict";
@@ -4464,7 +4572,7 @@ QB_PRACTICE_PARTS.push([83, function () { // practice-next20-hex-harvest.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([129, function () { // practice-wave-r06-r09.js
+QB_PRACTICE_PARTS.push([130, function () { // practice-wave-r06-r09.js
 /* Original Exam-level forms from the verified Practice research ledger #319, R06-B and R09-A. */
 (function (root) {
   "use strict";
@@ -4554,7 +4662,7 @@ QB_PRACTICE_PARTS.push([129, function () { // practice-wave-r06-r09.js
   }]);
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([139, function () { // practice-wave2-w11.js
+QB_PRACTICE_PARTS.push([140, function () { // practice-wave2-w11.js
 /* Original Practice Challenge W2-11 from the reviewed ledger #319. */
 (function(root){
   "use strict";
@@ -4604,7 +4712,7 @@ QB_PRACTICE_PARTS.push([139, function () { // practice-wave2-w11.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([146, function () { // practice-wave2-w18-w19.js
+QB_PRACTICE_PARTS.push([147, function () { // practice-wave2-w18-w19.js
 /* Original Practice Challenge designs W2-18 and W2-19, from the reviewed ledger #319. */
 (function (root) {
   "use strict";
@@ -4736,7 +4844,7 @@ QB_PRACTICE_PARTS.push([146, function () { // practice-wave2-w18-w19.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([148, function () { // practice-wave3-w02-w03.js
+QB_PRACTICE_PARTS.push([149, function () { // practice-wave3-w02-w03.js
 /* Original Practice Challenges W3-02 and W3-03; inventory #319. */
 (function (root) {
   "use strict";
@@ -4898,7 +5006,7 @@ QB_PRACTICE_PARTS.push([148, function () { // practice-wave3-w02-w03.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([150, function () { // practice-wave3-w05-w06.js
+QB_PRACTICE_PARTS.push([151, function () { // practice-wave3-w05-w06.js
 /* Original Practice Challenges W3-05 and W3-06; inventory #319. */
 (function (root) {
   "use strict";
@@ -5067,7 +5175,7 @@ QB_PRACTICE_PARTS.push([150, function () { // practice-wave3-w05-w06.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([151, function () { // practice-wave3-w08-w09.js
+QB_PRACTICE_PARTS.push([152, function () { // practice-wave3-w08-w09.js
 /* Original Practice Challenges W3-08 and W3-09; inventory #319. */
 (function (root) {
   "use strict";
@@ -5219,7 +5327,7 @@ QB_PRACTICE_PARTS.push([151, function () { // practice-wave3-w08-w09.js
   });
 })(globalThis);
 }]);
-QB_PRACTICE_PARTS.push([153, function () { // practice-wave3-w11-w13.js
+QB_PRACTICE_PARTS.push([154, function () { // practice-wave3-w11-w13.js
 /* Original current-syllabus SL Challenge designs, Practice ledger #319. */
 (function(root){
   "use strict";
@@ -5368,7 +5476,7 @@ QB_PRACTICE_PARTS.push([153, function () { // practice-wave3-w11-w13.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([155, function () { // practice-wave3-w14-w17.js
+QB_PRACTICE_PARTS.push([156, function () { // practice-wave3-w14-w17.js
 /* Original current-syllabus AI SL Challenge design W3-14, Practice ledger #319. */
 (function(root){
   "use strict";
@@ -5514,7 +5622,7 @@ QB_PRACTICE_PARTS.push([155, function () { // practice-wave3-w14-w17.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([158, function () { // practice-wave3-w18-w19.js
+QB_PRACTICE_PARTS.push([159, function () { // practice-wave3-w18-w19.js
 /* Original AI SL Challenge W3-19, Practice ledger #319. */
 (function(root){
   "use strict";
@@ -5628,7 +5736,7 @@ QB_PRACTICE_PARTS.push([158, function () { // practice-wave3-w18-w19.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([194, function () { // practice-wave5-stat01-geo01.js
+QB_PRACTICE_PARTS.push([195, function () { // practice-wave5-stat01-geo01.js
 /* Original Practice Wave 5 Challenges: independence after combining counts and a folded tray with cutting tolerance. */
 (function (root) {
   "use strict";
@@ -5762,7 +5870,7 @@ QB_PRACTICE_PARTS.push([194, function () { // practice-wave5-stat01-geo01.js
   });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([199, function () { // skill-gaps-ai-hl.js
+QB_PRACTICE_PARTS.push([200, function () { // skill-gaps-ai-hl.js
 /* AI HL skills that had no generated practice below Challenge (skill coverage audit, December 2026).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/skill-gaps-ai-hl.mjs, same ids. */
 (function (root) {
@@ -6075,7 +6183,7 @@ QB_PRACTICE_PARTS.push([199, function () { // skill-gaps-ai-hl.js
     } });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([201, function () { // skill-gaps-sl.js
+QB_PRACTICE_PARTS.push([202, function () { // skill-gaps-sl.js
 /* Syllabus skills that had no generated practice in the SL statements (skill coverage audit, December 2026).
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/skill-gaps-sl.mjs, same ids. */
 (function (root) {
@@ -6452,7 +6560,7 @@ QB_PRACTICE_PARTS.push([201, function () { // skill-gaps-sl.js
     } });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([202, function () { // t1-scale.js
+QB_PRACTICE_PARTS.push([203, function () { // t1-scale.js
 /* Original Topic 1 extension. Level 3 is exact by hand; Level 4 uses numeric technology. */
 (function(root){
 "use strict";
@@ -6699,7 +6807,7 @@ reg('infinite-measurements','remaining-from-consecutive-partial-sums','1.8',['sn
 });
 })(typeof window==='undefined'?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([203, function () { // t1-w2.js
+QB_PRACTICE_PARTS.push([204, function () { // t1-w2.js
 /* Wave 2: original numbers and algebra practice, with native marking. */
 (function(root) {
 "use strict";
@@ -6832,7 +6940,7 @@ return Q({b,k,s},`Let $p=${num(s)}$ and $q=${num(k)}$.`,[
 }}]);
 })(typeof globalThis==="undefined"?this:globalThis);
 }]);
-QB_PRACTICE_PARTS.push([204, function () { // t3-scale.js
+QB_PRACTICE_PARTS.push([205, function () { // t3-scale.js
 /* Original geometry and trigonometry practice. */
 (function(root){
 "use strict";
@@ -6998,7 +7106,7 @@ sh("staggered-crossing","Find when two rovers reach the crossing point of their 
 },H);
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([205, function () { // t3-wave2.js
+QB_PRACTICE_PARTS.push([206, function () { // t3-wave2.js
 /* Geometry and trigonometry: original bounded generation families. */
 (function(root){
 "use strict";
@@ -7115,7 +7223,7 @@ add("ai-closed-walks-wheel","Count walks of length two and three",IH,"3.15","AI-
 
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([206, function () { // t4-scale.js
+QB_PRACTICE_PARTS.push([207, function () { // t4-scale.js
 /* Original statistics and probability variety pack. */
 (function (root) {
   "use strict";
@@ -7385,7 +7493,7 @@ return Q({c,s,a,b,k},`The normal random variable $X$ has mean ${N(c)}, and $\\ma
   }}]);
 })(typeof globalThis==="undefined"?this:globalThis);
 }]);
-QB_PRACTICE_PARTS.push([207, function () { // t4-variation-pack.js
+QB_PRACTICE_PARTS.push([208, function () { // t4-variation-pack.js
 /* Original Practice questions; independent verifier: scripts/engine-checks/t4-variation-pack.mjs. */
 (function (root) {
   "use strict";
@@ -7524,7 +7632,7 @@ QB_PRACTICE_PARTS.push([207, function () { // t4-variation-pack.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([208, function () { // t4-wave2.js
+QB_PRACTICE_PARTS.push([209, function () { // t4-wave2.js
 /* Topic 4, second original variety wave. Loaded by the native practice registry. */
 (function(root){
 "use strict";
@@ -7658,7 +7766,7 @@ rg("markov-recover-transition","Find an unknown transition probability",H,"4.19"
 });
 })(typeof globalThis==="undefined"?this:globalThis);
 }]);
-QB_PRACTICE_PARTS.push([210, function () { // t5-scale.js
+QB_PRACTICE_PARTS.push([211, function () { // t5-scale.js
 /* Original, bounded calculus practice; uses the bank's ordinary answer and table contracts. */
 (function(root){
 "use strict";
@@ -7904,7 +8012,7 @@ add("ai-hl-diff-eq-target-time","words",4,J,"5.14","AI-AHL5.14.separate-variable
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([211, function () { // topic1.js
+QB_PRACTICE_PARTS.push([212, function () { // topic1.js
 /* Topic 1 (Number and algebra) generators. Self-contained: needs only engine.js.
    Each generator's independent verifier is in scripts/engine-checks/topic1.mjs under the same id.
    `source` names the old practice template a generator was ported from. */
@@ -8802,7 +8910,7 @@ QB_PRACTICE_PARTS.push([211, function () { // topic1.js
     } });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([212, function () { // topic2-scale.js
+QB_PRACTICE_PARTS.push([213, function () { // topic2-scale.js
 /* Original Functions practice extensions for the four IB Mathematics courses. */
 (function (root) {
   "use strict";
@@ -9167,7 +9275,7 @@ QB_PRACTICE_PARTS.push([212, function () { // topic2-scale.js
 
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([213, function () { // topic2-wave2.js
+QB_PRACTICE_PARTS.push([214, function () { // topic2-wave2.js
 /* Original Functions templates targeting the post-Wave-1 coverage gaps. */
 (function(root) {
   "use strict";
@@ -9331,7 +9439,7 @@ QB_PRACTICE_PARTS.push([213, function () { // topic2-wave2.js
   },{"syllabus":["2.6","2.4"],"skills":["SL2.6.model","SL2.4.max-min"],"niceOk":true});
 })(globalThis);
 }]);
-QB_PRACTICE_PARTS.push([214, function () { // topic2.js
+QB_PRACTICE_PARTS.push([215, function () { // topic2.js
 /* Topic 2 (Functions) generators. Self-contained: needs only engine.js and graph.js.
    Each generator's independent verifier is in scripts/engine-checks/topic2.mjs under the same id.
    `source` names the old practice template a generator was ported from. */
@@ -10621,7 +10729,7 @@ QB_PRACTICE_PARTS.push([214, function () { // topic2.js
     } });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([215, function () { // topic3.js
+QB_PRACTICE_PARTS.push([216, function () { // topic3.js
 /* Topic 3 (Geometry and trigonometry) generators. Self-contained: needs only engine.js.
    Each generator's independent verifier is in scripts/engine-checks/topic3.mjs under the same id.
    `source` names the old practice template a generator was ported from. */
@@ -11584,7 +11692,7 @@ QB_PRACTICE_PARTS.push([215, function () { // topic3.js
     } });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([216, function () { // topic4.js
+QB_PRACTICE_PARTS.push([217, function () { // topic4.js
 /* Topic 4 (Statistics and probability) generators. Self-contained: needs only engine.js.
    Each generator's independent verifier is in scripts/engine-checks/topic4.mjs under the same id.
    `source` names the old practice template a generator was ported from. */
@@ -12952,7 +13060,7 @@ QB_PRACTICE_PARTS.push([216, function () { // topic4.js
     } });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([217, function () { // topic5.js
+QB_PRACTICE_PARTS.push([218, function () { // topic5.js
 /* Topic 5 (Calculus) generators. Self-contained: needs only engine.js.
    Each generator's independent verifier is in scripts/engine-checks/topic5.mjs under the same id.
    `source` names the old practice template a generator was ported from. */
@@ -14110,7 +14218,7 @@ QB_PRACTICE_PARTS.push([217, function () { // topic5.js
     } });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([218, function () { // vary-a-1.js
+QB_PRACTICE_PARTS.push([219, function () { // vary-a-1.js
 /* More kinds of question for the AA SL subtopics 1.1 to 1.5, at every level.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-a-1.mjs, same ids. */
 (function (root) {
@@ -14392,7 +14500,7 @@ QB_PRACTICE_PARTS.push([218, function () { // vary-a-1.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([219, function () { // vary-a-2.js
+QB_PRACTICE_PARTS.push([220, function () { // vary-a-2.js
 /* More kinds of question for the AA SL subtopics 1.6 to 1.9, at every level.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-a-2.mjs, same ids. */
 (function (root) {
@@ -14635,7 +14743,7 @@ QB_PRACTICE_PARTS.push([219, function () { // vary-a-2.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([220, function () { // vary-a-3.js
+QB_PRACTICE_PARTS.push([221, function () { // vary-a-3.js
 /* More kinds of question for the AA SL subtopics 2.1 to 2.5, at every level.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-a-3.mjs, same ids. */
 (function (root) {
@@ -14866,7 +14974,7 @@ QB_PRACTICE_PARTS.push([220, function () { // vary-a-3.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([221, function () { // vary-a-4.js
+QB_PRACTICE_PARTS.push([222, function () { // vary-a-4.js
 /* More kinds of question for the AA SL subtopics 2.6 to 2.11, at every level.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-a-4.mjs, same ids. */
 (function (root) {
@@ -15144,7 +15252,7 @@ QB_PRACTICE_PARTS.push([221, function () { // vary-a-4.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([222, function () { // vary-a-5.js
+QB_PRACTICE_PARTS.push([223, function () { // vary-a-5.js
 /* More kinds of question for the AA SL subtopics 3.1 to 3.4, at every level.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-a-5.mjs, same ids. */
 (function (root) {
@@ -15403,7 +15511,7 @@ QB_PRACTICE_PARTS.push([222, function () { // vary-a-5.js
   });
 })(typeof window !== "undefined" ? window : globalThis);
 }]);
-QB_PRACTICE_PARTS.push([224, function () { // vary-b-1.js
+QB_PRACTICE_PARTS.push([225, function () { // vary-b-1.js
 /* More kinds of question for long sessions on one subtopic: statistics and probability, 4.1 to 4.6.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-b-1.mjs, same ids. */
 (function (root) {
@@ -15759,7 +15867,7 @@ QB_PRACTICE_PARTS.push([224, function () { // vary-b-1.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([225, function () { // vary-b-2.js
+QB_PRACTICE_PARTS.push([226, function () { // vary-b-2.js
 /* More kinds of question for long sessions on one subtopic: statistics and probability, 4.7 to 4.9.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-b-2.mjs, same ids. */
 (function (root) {
@@ -15979,7 +16087,7 @@ QB_PRACTICE_PARTS.push([225, function () { // vary-b-2.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([227, function () { // vary-b-4.js
+QB_PRACTICE_PARTS.push([228, function () { // vary-b-4.js
 /* More kinds of question for long sessions on one subtopic: calculus, 5.1 to 5.5.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-b-4.mjs, same ids. */
 (function (root) {
@@ -16279,7 +16387,7 @@ QB_PRACTICE_PARTS.push([227, function () { // vary-b-4.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([229, function () { // vary-b-6.js
+QB_PRACTICE_PARTS.push([230, function () { // vary-b-6.js
 /* More kinds of question for long sessions on one subtopic: calculus, 5.9 to 5.11.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-b-6.mjs, same ids. */
 (function (root) {
@@ -16497,7 +16605,7 @@ QB_PRACTICE_PARTS.push([229, function () { // vary-b-6.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([247, function () { // vary-d-9.js
+QB_PRACTICE_PARTS.push([248, function () { // vary-d-9.js
 /* More kinds of question for content that AI shares with AA, where practice was still thin: sequences, exponents, functions,
    graphs, triangles, infinite series and transformations. Self-contained: needs only engine.js. Verifiers: vary-d-9.mjs, same ids. */
 (function (root) {
@@ -16704,7 +16812,7 @@ QB_PRACTICE_PARTS.push([247, function () { // vary-d-9.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([253, function () { // vary-e-6.js
+QB_PRACTICE_PARTS.push([254, function () { // vary-e-6.js
 /* More kinds of question for straight-line motion (SL5.9), and one each for SL5.2 and SL5.3. Home aa-sl, so they are also offered in AI HL.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/vary-e-6.mjs, same ids. */
 (function (root) {
@@ -16807,7 +16915,7 @@ QB_PRACTICE_PARTS.push([253, function () { // vary-e-6.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([254, function () { // w2-t5.js
+QB_PRACTICE_PARTS.push([255, function () { // w2-t5.js
 /* Original Practice wave 2, calculus. */
 (function(root){
 'use strict';
@@ -16924,7 +17032,7 @@ reg("revolve-positive-intersection-synoptic","equation","meeting-and-volume",5,b
 });
 })(typeof window!=="undefined"?window:globalThis);
 }]);
-QB_PRACTICE_PARTS.push([255, function () { // w3-calculus.js
+QB_PRACTICE_PARTS.push([256, function () { // w3-calculus.js
 /* Original Wave 3 Practice calculus. */
 (function(root){
 "use strict";
@@ -17068,7 +17176,7 @@ add("shifted-inverse-drain","time-to-clearance","words",3,HI,"5.14","AI-AHL5.14.
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([256, function () { // w3-functions-geometry.js
+QB_PRACTICE_PARTS.push([257, function () { // w3-functions-geometry.js
 /* Original bounded Wave 3 families, Functions and Geometry. */
 (function(root){
 "use strict";
@@ -17187,7 +17295,7 @@ reg("window-log-inequality",AH,"2.15","AHL2.15.graphical-inequality",4,"equation
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([258, function () { // w3-number.js
+QB_PRACTICE_PARTS.push([259, function () { // w3-number.js
 /* Wave 3: original numbers and algebra practice for native IB course routes. */
 (function(root) {
  "use strict";
@@ -17336,7 +17444,7 @@ QB_PRACTICE_PARTS.push([258, function () { // w3-number.js
  });
 })(globalThis);
 }]);
-QB_PRACTICE_PARTS.push([259, function () { // w3-statistics.js
+QB_PRACTICE_PARTS.push([260, function () { // w3-statistics.js
 /* Original Topic 4 structural practice, Wave 3. */
 (function(root){
 "use strict";
@@ -17462,7 +17570,7 @@ rg("markov-invert-mixed-start","Infer the starting distribution from a one-step 
 });
 })(typeof globalThis==="undefined"?this:globalThis);
 }]);
-QB_PRACTICE_PARTS.push([260, function () { // w3-trig.js
+QB_PRACTICE_PARTS.push([261, function () { // w3-trig.js
 (function(root){
 "use strict";
 const E=root.QBEngine,{ans:A,fmt:F}=E,R=String.raw,D=Math.PI/180,N=x=>A.sf(x,3),I=x=>A.int(x),S=x=>F.sf(x,3);
@@ -17515,7 +17623,7 @@ reg("rising-baseline-crossing","Find when a buoy and a balloon have the same hei
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([261, function () { // w4-functions.js
+QB_PRACTICE_PARTS.push([262, function () { // w4-functions.js
 /* Wave 4: original native Functions practice. */
 (function(root){"use strict";
 const {ans,fmt,register}=root.QBEngine,{num,lin,frac}=fmt;
@@ -17658,7 +17766,7 @@ add("reciprocal-linear-tradeoff","2.8","SL2.8.rational-model",5,"words","Find th
 },{syllabus:["2.8","2.4"],skills:["SL2.8.rational-model","SL2.4.max-min","SL2.4.intersection"]});
 })(globalThis);
 }]);
-QB_PRACTICE_PARTS.push([262, function () { // w4-statistics.js
+QB_PRACTICE_PARTS.push([263, function () { // w4-statistics.js
 /* Original native statistics and probability, Wave 4. */
 (function(root){
 "use strict";
@@ -17783,7 +17891,7 @@ reg("equal-cohort-quota-policy","Find pass marks for two groups and use a common
 },true);
 })(typeof globalThis==="undefined"?this:globalThis);
 }]);
-QB_PRACTICE_PARTS.push([263, function () { // w4-t1.js
+QB_PRACTICE_PARTS.push([264, function () { // w4-t1.js
 /* Wave 4: original Numbers and Algebra families, with bounded parameters. */
 (function(root){
 "use strict";
@@ -17870,7 +17978,7 @@ add("alternating-retention",AA,"1.8","SL1.8.convergence SL1.8.sum-to-infinity SL
 },{syllabus:["1.8","1.3"]});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([264, function () { // w4-t3.js
+QB_PRACTICE_PARTS.push([265, function () { // w4-t3.js
 /* Wave 4: original geometry and trigonometry Practice families. */
 (function(root){
 "use strict";
@@ -18002,7 +18110,7 @@ add("compass-turn-wrap","Find a bearing after a clockwise turn past north","3.3"
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([265, function () { // w4-t5.js
+QB_PRACTICE_PARTS.push([266, function () { // w4-t5.js
 /* Original Wave 4 calculus. Parameters are bounded; exam pointers live outside generator code. */
 (function(root){
 "use strict";
@@ -18130,7 +18238,7 @@ add("balanced-chord-quartic","zero-secant-calibrates-monotonicity","equation",5,
 },{notFor:["ai-sl"]});
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([266, function () { // warm-b-1.js
+QB_PRACTICE_PARTS.push([267, function () { // warm-b-1.js
 /* Warm-up questions (level 0), number, algebra and graphs: one short prior-learning question each, served by the learner
    as a refresher. The catalogue file with the same name says which skills each of them supports.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/warm-b-1.mjs, same ids. */
@@ -18256,7 +18364,7 @@ QB_PRACTICE_PARTS.push([266, function () { // warm-b-1.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([267, function () { // warm-b-2.js
+QB_PRACTICE_PARTS.push([268, function () { // warm-b-2.js
 /* Warm-up questions (level 0), geometry, statistics, probability and rates: one short prior-learning question each, served by the learner
    as a refresher. The catalogue file with the same name says which skills each of them supports.
    Self-contained: needs only engine.js. Verifiers: scripts/engine-checks/warm-b-2.mjs, same ids. */
@@ -18362,7 +18470,7 @@ QB_PRACTICE_PARTS.push([267, function () { // warm-b-2.js
   });
 })(typeof globalThis !== "undefined" ? globalThis : this);
 }]);
-QB_PRACTICE_PARTS.push([268, function () { // wave5-calculus.js
+QB_PRACTICE_PARTS.push([269, function () { // wave5-calculus.js
 /* Ten original 2021-syllabus practice families; exam references are skill metadata only. */
 (function(root) {
 "use strict";
@@ -18510,7 +18618,7 @@ aa("calibrated-relative-decline","recover-decay-from-relative-gradient","words",
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([269, function () { // wave5-functions.js
+QB_PRACTICE_PARTS.push([270, function () { // wave5-functions.js
 /* Original geometry-free AI modelling and functions, Wave 5. */
 (function(root){
 "use strict";
@@ -18656,7 +18764,7 @@ add("decrease-to-multiplier","Convert a fixed percentage decrease to its repeate
 });
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([270, function () { // wave5-geometry.js
+QB_PRACTICE_PARTS.push([271, function () { // wave5-geometry.js
 // Wave 5 geometry: original questions and worked answers.
 (function(root){
 "use strict";
@@ -18797,7 +18905,7 @@ add("postman-budget-road-limit","Find the greatest road length that keeps an ins
 });
 })(typeof globalThis!=="undefined"?globalThis:this);
 }]);
-QB_PRACTICE_PARTS.push([272, function () { // wave5-statistics.js
+QB_PRACTICE_PARTS.push([273, function () { // wave5-statistics.js
 /* Original Wave 5 practice: ranked data, sampling design and probability. */
 (function(root){
 "use strict";
@@ -18958,7 +19066,7 @@ reg("poisson-two-interval-composition","Find Poisson probabilities for two inter
 },true);
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([273, function () { // wave6-calculus.js
+QB_PRACTICE_PARTS.push([274, function () { // wave6-calculus.js
 /* Original native calculus progression; no examination material reproduced. */
 (function(root){"use strict";
 const E=root.QBEngine,{ans:A,fmt:F}=E;
@@ -19054,7 +19162,7 @@ N("pair-of-gradient-readings","Find two constants from two gradients","ai-sl","5
 });
 })(typeof globalThis!=="undefined"?globalThis:this);
 }]);
-QB_PRACTICE_PARTS.push([274, function () { // wave6-functions.js
+QB_PRACTICE_PARTS.push([275, function () { // wave6-functions.js
 /* Original bounded function and modelling activities, Wave 6. */
 (function(root){
 "use strict";
@@ -19187,7 +19295,7 @@ add("log-difference-slope-two-axis","Use a straight line on a log–log graph",h
 
 })(typeof window==="undefined"?globalThis:window);
 }]);
-QB_PRACTICE_PARTS.push([277, function () { // wave6-statistics.js
+QB_PRACTICE_PARTS.push([278, function () { // wave6-statistics.js
 /* Original Wave 6 Topic 4: instrument design, comparison and probability structures. */
 (function(root){
 "use strict";
