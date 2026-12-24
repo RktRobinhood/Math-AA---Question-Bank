@@ -219,6 +219,9 @@ py scripts/part_ends.py data/crops.json data/crops-aa-hl.json data/crops-ai-sl.j
 # Record where the text that introduces a part starts (after any re-crop)
 py scripts/part_tops.py data/crops.json data/crops-aa-hl.json data/crops-ai-sl.json data/crops-ai-hl.json
 
+# Test the cropping scripts on a made-up paper, after changing any of them (needs no exam PDFs)
+py scripts/check-recrop.py
+
 py scripts/contact_sheet.py assets/exam-images sheet.png aa-sl-2024-may-tz1-p1-   # eyeball one paper's crops
 node scripts/build.mjs              # validates, then writes data.js and the static pages
 node scripts/build.mjs --check      # validate only
