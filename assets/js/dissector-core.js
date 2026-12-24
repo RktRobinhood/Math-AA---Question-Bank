@@ -159,7 +159,7 @@
         const st = uniq(p.syllabus.map(s => home.get(s.split(' ')[0]))).map(id => byId.get(id));
         const evidence = responses?.[q.id]?.[p.label];
         const response = evidence?.marks === p.marks ? evidence : null;
-        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, response, method: String(p.skill || '').trim(), signals: p.signals || [],
+        return { index, label: p.label, marks: p.marks, anchor: p.anchor || null, top: p.top ?? null, response, method: String(p.skill || '').trim(), signals: p.signals || [],
           statements: st, topics: st.every(Boolean) ? uniq(st.map(s => String(s.topic))) : [],
           skills: (p.sub || []).map(s => ({ id: s.id, name: said.get(s.id) || s.name })),
           ...startOf(q, p, firstMarks) };
@@ -857,12 +857,25 @@
     return picked.length === step.correct.length && picked.every(id => step.correct.includes(id));
   }
 
-  // The page from a part's anchor to the next part's anchor, for marking where the student is.
+  // The Practice page's scripts that make exercises, as attribute lists, from practice.html's text.
+  const ENGINE_FILES = ['practice-load.js', 'practice-bundle/catalogue.js', 'engine/engine.js', 'engine/graph.js'];
+  function engineScripts(html) {
+    const tags = [...html.matchAll(/<script\b([^>]*\bsrc="[^"]*"[^>]*)><\/script>/g)].map(m => [...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(a => [a[1], a[2]]));
+    return ENGINE_FILES.map(file => {
+      const tag = tags.find(attributes => attributes.some(([name, value]) => name === 'src' && value.split('?')[0] === 'assets/js/' + file));
+      if (!tag) throw new Error('practice.html does not load ' + file);
+      return tag;
+    });
+  }
+
+  // Where a part starts on the page: its letter's line, or the text above it that introduces it.
+  const startAt = p => p.anchor && p.top != null ? { image: p.anchor.image, y: p.top } : p.anchor;
+  // The page from a part's start to the next part's start, for marking where the student is.
   function regions(q, index) {
-    const from = q.parts[index].anchor;
+    const from = startAt(q.parts[index]);
     if (!from || !q.images.length) return [];
     const next = q.parts[index + 1];
-    const to = (next && next.anchor) || q.end || { image: q.images.length - 1, y: 1 };
+    const to = (next && startAt(next)) || q.end || { image: q.images.length - 1, y: 1 };
     const out = [];
     for (let im = from.image; im <= to.image; im++) {
       const y0 = im === from.image ? from.y : 0, y1 = im === to.image ? to.y : 1;
@@ -871,5 +884,5 @@
     return out;
   }
 
-  return Object.freeze({ START, SKILL_START, REPORT, rng, shuffle, prepare, generated, teaches, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, clue, SIGNAL: id => SIGNAL.get(id), eligible, emptyReason, inside, plan, build, mark, regions, partName, startable });
+  return Object.freeze({ START, SKILL_START, REPORT, rng, shuffle, prepare, generated, teaches, statementWords, SIGNALS, findSignals, BIG, PLAN_MAX, isBig, hasPlan, chunks, clue, SIGNAL: id => SIGNAL.get(id), eligible, emptyReason, inside, plan, build, mark, regions, startAt, engineScripts, partName, startable });
 });

@@ -195,7 +195,7 @@ The first fourteen routes cover four areas, in `assets/js/dissector-routes.js`; 
 
 ## Marking the part
 
-A part is marked from the first blank row under the previous part's marks line to its own last line, so its heading and lead-in text are marked with it. The archive anchors a part at the line carrying its label; the page finds the previous part's "[n]" in the right margin of the image to place the true start. The reveal uses the same position.
+A part is marked from the first blank row under the previous part's marks line to its own last line, so its heading and lead-in text are marked with it. The archive anchors a part at the line carrying its label; where text above the label introduces the part, `scripts/part_tops.py` finds the previous part's "[n]" in the right margin and stores the true start as `top`, which the question page uses too. The reveal uses the same position.
 
 
 ## On a phone and with a keyboard

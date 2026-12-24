@@ -632,3 +632,42 @@ console.log(`Question Dissector: ${steps} steps checked across four courses, ${r
   assert.equal(stale.questions.find(q => q.id === id).parts[1].response, null);
   console.log('Question Dissector: verified response evidence, two equal-total demand contrasts, and no fabricated fallback.');
 }
+
+// The page finds the Practice engine through practice.html. When Practice changed what it loads, the
+// Dissector lost its generated exercises without any check failing, so both ends are checked here:
+// the scripts are found, and loading them the way the page does gives the same exercises.
+{
+  const page = readFileSync(new URL('../practice.html', import.meta.url), 'utf8');
+  const scripts = D.engineScripts(page).map(list => Object.fromEntries(list));
+  const file = src => new URL('../' + src.split('?')[0], import.meta.url);
+  for (const course of ['aa-sl', 'aa-hl', 'ai-sl', 'ai-hl']) {
+    const files = scripts[0]['data-' + course].split(' ');
+    assert.ok(files.length >= 3 && files.every(src => existsSync(file(src))), `${course}: Practice generator files listed on the loader`);
+    const window = { QB_PRACTICE_PARTS: [] };
+    const run = src => new Function('window', 'globalThis', 'QB_PRACTICE_PARTS', readFileSync(file(src), 'utf8')).call(window, window, window, window.QB_PRACTICE_PARTS);
+    for (const s of scripts.slice(1)) run(s.src);
+    files.forEach(run);
+    const globalEngine = globalThis.QBEngine;
+    globalThis.QBEngine = window.QBEngine;
+    try { for (const [, register] of window.QB_PRACTICE_PARTS.sort((a, b) => a[0] - b[0])) register(); }
+    finally { globalThis.QBEngine = globalEngine; }
+    const ids = list => list.map(g => g.id).sort();
+    assert.deepEqual(ids(window.QBEngine.generators({ course })), ids(globalEngine.generators({ course })), `${course}: the page's bundles hold every generator`);
+  }
+  assert.throws(() => D.engineScripts('<script src="assets/js/practice.js"></script>'), /practice-load/);
+  console.log('Question Dissector: generated exercises load from the files practice.html lists, for each course.');
+}
+
+// A part starts at the text that introduces it, and the part before it stops there.
+{
+  const q = D.prepare(DATA, 'aa-sl', FIRST).questions.find(x => x.id === 'aa-sl-2026-may-tz1-p1-q07');
+  const [b, c] = [q.parts[1], q.parts[2]];
+  assert.ok(c.top < c.anchor.y - 0.02, 'the line "Consider the function g" belongs to (c)');
+  assert.equal(D.regions(q, 2)[0].y0, c.top);
+  assert.equal(D.regions(q, 1).at(-1).y1, c.top);
+  for (const x of DATA.questions) x.parts.forEach((p, i) => {
+    if (p.top === undefined) return;
+    const before = x.parts[i - 1]?.anchor;
+    assert.ok(before && p.top < p.anchor.y && (before.image < p.anchor.image || before.y < p.top), `${x.id} ${p.label}: a lead-in sits between two parts`);
+  });
+}

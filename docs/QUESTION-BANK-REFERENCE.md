@@ -191,6 +191,7 @@ Every question is tagged **per part**: (a), (b), (c)(i) and so on. Each part has
 - `data/crops.json` lists, for each question, its section, its images, its parts and their marks, and where each part label sits on the image (`anchor`).
   - A part with sub-parts is anchored at its letter's line, not at its "(i)". `scripts/part_anchors.py` repairs a manifest from the images (Tesseract) where an anchor sits below its label.
   - `end` is where the last part stops and the answer space begins, so a part's highlight does not run over the writing area. `scripts/part_ends.py` finds it from the image.
+  - `top` is where a part starts when text above its letter introduces it ("Consider the function g"). The question page and the Dissector mark the part from there. `scripts/part_tops.py` finds it from the marks "[n]" in the right margin.
 - A question that has been cropped but not tagged yet is published with a "Tags pending" badge.
 
 ### Rebuilding
@@ -214,6 +215,9 @@ py scripts/match_shared.py --sl-pdfs <sl dir> --hl-pdfs <hl dir> --sl-manifest d
 
 # Record where each question's last part ends (after any re-crop)
 py scripts/part_ends.py data/crops.json data/crops-aa-hl.json data/crops-ai-sl.json data/crops-ai-hl.json
+
+# Record where the text that introduces a part starts (after any re-crop)
+py scripts/part_tops.py data/crops.json data/crops-aa-hl.json data/crops-ai-sl.json data/crops-ai-hl.json
 
 py scripts/contact_sheet.py assets/exam-images sheet.png aa-sl-2024-may-tz1-p1-   # eyeball one paper's crops
 node scripts/build.mjs              # validates, then writes data.js and the static pages

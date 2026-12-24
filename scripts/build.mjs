@@ -273,6 +273,7 @@ for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
     skill: t ? t.parts[i].skill : "",
     sub: t?.parts[i].sub ? t.parts[i].sub.map((id) => ({ id, name: subtagName.get(id) })) : [],
     anchor: p.anchor,
+    ...(p.top !== undefined ? { top: p.top } : {}),
     signals: t?.parts[i].sub ? findSignals(questionText[q.id]?.parts?.[i]?.text, t.parts[i].sub) : [],
   }));
   // Question tags: union of part tags, ordered by the marks they carry; ties keep part order,
@@ -464,12 +465,14 @@ const slim = (r) => ({
   parts: r.parts.map((p) => ({ label: p.label, marks: p.marks, skill: p.skill, syllabus: p.syllabus })),
 });
 
-// Each part runs from its anchor to the next part's anchor, across page breaks. The last part
+// Each part runs from its start to the next part's start, across page breaks. A part starts at its
+// anchor (its letter's line), or at its "top" where text above the letter introduces it. The last part
 // stops at the question's "end" (where the answer space starts), not at the bottom of the image.
+const partStart = (p) => p.anchor && p.top !== undefined ? { image: p.anchor.image, y: p.top } : p.anchor;
 function partRegions(r) {
   return r.parts.map((p, i) => {
-    const from = p.anchor;
-    const to = r.parts[i + 1]?.anchor || r.end || { image: r.paperImages.length - 1, y: 1 };
+    const from = partStart(p);
+    const to = (r.parts[i + 1] && partStart(r.parts[i + 1])) || r.end || { image: r.paperImages.length - 1, y: 1 };
     const out = [];
     for (let im = from.image; im <= to.image; im++) {
       const y0 = im === from.image ? from.y : 0;
@@ -516,9 +519,11 @@ function questionSheet(r, base) {
   const pct = (x) => `${+(x * 100).toFixed(2)}%`;
   return r.paperImages.map((src, im) => {
     // A region starts half a line above its anchor, so the shading covers the part's first line.
+    // A "top" is already clear of the line above it.
     const overlay = r.parts.flatMap((p, i) => regions[i].filter((g) => g.image === im).map((g) => {
-      const up0 = g.y0 > 0 ? 10 : 0;
-      const up1 = g.y1 < 1 && r.parts[i + 1] ? 10 : 0;
+      const up = (part) => part && part.top === undefined ? 10 : 0;
+      const up0 = g.y0 > 0 ? up(p) : 0;
+      const up1 = g.y1 < 1 ? up(r.parts[i + 1]) : 0;
       return `<span class="region" data-part="${i}" style="top:calc(${pct(g.y0)} - ${up0}px);height:calc(${pct(g.y1 - g.y0)} + ${up0 - up1}px)"></span>`;
     })).join("");
     return `<div class="qpage"><img src="${base}${src}" alt="Question, page ${im + 1}"${im ? ' loading="lazy"' : ""}>${overlay}${textLayer(r.id, im, src)}</div>`;
