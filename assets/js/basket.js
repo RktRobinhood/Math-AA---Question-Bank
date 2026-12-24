@@ -28,9 +28,46 @@
     return {
       id: q.id, title: q.title, marks: q.marks, section: q.section, paper: q.paper, timezone: q.timezone,
       year: q.year, session: q.session, course: q.course, topicNumbers: q.topicNumbers,
-      paperImages: q.paperImages, markschemeImages: q.markschemeImages,
-      parts: (q.parts || []).map(p => ({ label: p.label, marks: p.marks, skill: p.skill, syllabus: p.syllabus })),
+      paperImages: q.paperImages, markschemeImages: q.markschemeImages, end: q.end,
+      parts: (q.parts || []).map(p => ({ label: p.label, marks: p.marks, skill: p.skill, syllabus: p.syllabus, anchor: p.anchor, top: p.top, refs: p.refs })),
     };
+  }
+
+  // ── leaving parts out ────────────────────────────────────────────────────
+  // A lettered part, (a) or (b) with everything under it, can be left off this paper. The question
+  // in the archive is untouched: `hidden` lists the letters left out, `marks` is what remains and
+  // `allMarks` what the full question carries. generate.js cuts and reletters the images.
+  const letterOf = p => String(p.label || '')[0] || '';
+  const lettersOf = q => [...new Set((q.parts || []).map(letterOf))].filter(Boolean);
+  const hiddenOf = q => (q.hidden || []).filter(l => lettersOf(q).includes(l));
+  const canHide = q => lettersOf(q).length > 1 && q.parts.every(p => letterOf(p) && p.anchor);
+  function setHidden(id, letter, out) {
+    const items = load();
+    const q = items.find(x => x.id === id);
+    if (!q) return;
+    const hidden = lettersOf(q).filter(l => (l === letter ? out : hiddenOf(q).includes(l)));
+    if (hidden.length >= lettersOf(q).length) return;   // at least one part stays
+    if (q.allMarks === undefined) q.allMarks = q.marks;
+    if (hidden.length) q.hidden = hidden; else delete q.hidden;
+    q.marks = q.allMarks - q.parts.filter(p => hidden.includes(letterOf(p))).reduce((s, p) => s + p.marks, 0);
+    save(items);
+    sync();
+  }
+  // What a teacher should check: a kept part that names a part left out, or one that has a new letter.
+  function hideNotes(q) {
+    const hidden = hiddenOf(q);
+    if (!hidden.length) return [];
+    const kept = lettersOf(q).filter(l => !hidden.includes(l));
+    const now = l => 'abcdefghij'[kept.indexOf(l)];
+    const notes = [];
+    for (const l of kept) {
+      const refs = [...new Set(q.parts.filter(p => letterOf(p) === l).flatMap(p => p.refs || []))];
+      for (const r of refs) {
+        if (hidden.includes(r)) notes.push(`Part (${l}) uses part (${r}), which is left out.`);
+        else if (now(r) !== r) notes.push(`Part (${l}) may refer to part (${r}), which is now (${now(r)}).`);
+      }
+    }
+    return notes;
   }
   function lookup(id) {
     if (window.AASL_Q && window.AASL_Q.id === id) return window.AASL_Q;
@@ -55,6 +92,7 @@
     reorder(items) { save(items); sync(); },
     clear() { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} sync(); },
     refresh: syncButtons,
+    setHidden, hiddenOf, lettersOf, hideNotes,
   };
   window.AASL_BASKET = api;
 
@@ -93,7 +131,7 @@
   function topicMarks(items) {
     const by = new Map();
     for (const q of items) {
-      const tagged = (q.parts || []).filter(p => p.syllabus && p.syllabus.length);
+      const tagged = (q.parts || []).filter(p => p.syllabus && p.syllabus.length && !hiddenOf(q).includes(letterOf(p)));
       if (tagged.length) {
         for (const p of tagged) for (const s of p.syllabus) {
           const t = String(s).split('.')[0];
@@ -115,13 +153,19 @@
       panel.setAttribute('aria-label', 'Your paper');
       document.body.appendChild(panel);
       panel.addEventListener('click', onClick);
+      panel.addEventListener('change', e => {
+        const { part, q } = e.target.dataset;
+        if (!part) return;
+        setHidden(q, part, !e.target.checked);
+        panel.querySelector(`[data-part="${part}"]`)?.focus();
+      });
       wireDrag();
     }
     panel.hidden = !open;
     document.body.classList.toggle('paper-open', open);
     if (!open) return;
 
-    const items = load();
+    const items = load().map(located);
     const marks = items.reduce((s, q) => s + (q.marks || 0), 0);
     const topics = topicMarks(items);
     panel.innerHTML = `
@@ -136,18 +180,40 @@
         <li class="di" data-id="${esc(q.id)}" draggable="true">
           <span class="h" title="Drag to reorder" aria-hidden="true">⋮⋮</span>
           <span class="no">${i + 1}</span>
-          <a class="tt" href="${base}questions/${esc(q.id)}/"><b>${esc(codeTitle(q))}</b><span>${esc((q.parts || []).map(p => p.skill).filter(Boolean).join('; ') || (q.section ? 'Section ' + q.section : ''))}</span></a>
+          <a class="tt" href="${base}questions/${esc(q.id)}/"><b>${esc(codeTitle(q))}</b><span>${hiddenOf(q).length ? `Without ${esc(hiddenOf(q).map(l => `(${l})`).join(', '))} · ` : ''}${esc((q.parts || []).filter(p => !hiddenOf(q).includes(letterOf(p))).map(p => p.skill).filter(Boolean).join('; ') || (q.section ? 'Section ' + q.section : ''))}</span></a>
           <span class="mk">[${q.marks || 0}]</span>
           <span class="mv"><button type="button" data-act="up" aria-label="Move up"${i === 0 ? ' disabled' : ''}>↑</button><button type="button" data-act="down" aria-label="Move down"${i === items.length - 1 ? ' disabled' : ''}>↓</button></span>
+          ${canHide(q) ? `<button type="button" class="rm" data-act="parts" title="Leave parts out" aria-label="Leave out parts of ${esc(q.title)}" aria-expanded="${partsFor === q.id}">✂</button>` : ''}
           ${canSwap() ? `<button type="button" class="rm" data-act="swap" title="Swap for a similar question" aria-label="Swap ${esc(q.title)} for a similar question" aria-expanded="${swapFor === q.id}">⇄</button>` : ''}
           <button type="button" class="rm" data-act="remove" aria-label="Remove ${esc(q.title)}">×</button>
-        </li>${swapFor === q.id ? swapHtml(q) : ''}`).join('')}
+        </li>${partsFor === q.id && canHide(q) ? partsHtml(q) : ''}${swapFor === q.id ? swapHtml(q) : ''}`).join('')}
         ${items.length ? '' : '<li class="hint">Press + on any question to add it here. Then set up the cover sheet and export a PDF or Word file.</li>'}
       </ol>
       <div class="df">
         ${items.length ? `<div class="row"><span class="muted">Drag to reorder</span>${items.length > 1 ? '<button type="button" class="link" data-act="shuffle" title="Put the questions in a random order (Section A stays before Section B)">Shuffle</button>' : ''}<button type="button" class="link" data-act="clear">Clear all</button></div>` : ''}
         <button type="button" class="btn" data-act="export"${items.length ? '' : ' disabled'}>Set up and export →</button>
       </div>`;
+  }
+
+  // ── the parts list ───────────────────────────────────────────────────────
+  let partsFor = null;
+  // A paper saved before parts could be left out has no positions: take them from the page's data.
+  function located(q) {
+    if (!q.parts || q.parts.every(p => p.anchor)) return q;
+    const full = lookup(q.id);
+    if (!full || !(full.parts || []).every(p => p.anchor)) return q;
+    const items = load(), i = items.findIndex(x => x.id === q.id);
+    items[i] = slim(full);
+    save(items);
+    return items[i];
+  }
+  function partsHtml(q) {
+    const hidden = hiddenOf(q), letters = lettersOf(q), last = letters.length - hidden.length === 1;
+    const notes = hideNotes(q);
+    return `<li class="swap"><fieldset class="pts"><legend class="cap">Parts on this paper</legend>${letters.map(l => {
+      const own = q.parts.filter(p => letterOf(p) === l), on = !hidden.includes(l);
+      return `<label><input type="checkbox" data-part="${esc(l)}" data-q="${esc(q.id)}"${on ? ' checked' : ''}${on && last ? ' disabled' : ''}><b>(${esc(l)})</b><span>${esc(own.map(p => p.skill).filter(Boolean).join('; '))}</span><i>[${own.reduce((s, p) => s + p.marks, 0)}]</i></label>`;
+    }).join('')}</fieldset>${notes.length ? `<ul class="note" role="status">${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}${hidden.length ? '<p class="note">The parts that stay are relettered. Read the question in the preview before you print: it may still mention something you left out.</p>' : ''}</li>`;
   }
 
   // ── swap for a similar question ──────────────────────────────────────────
@@ -212,6 +278,7 @@
     else if (act === 'remove') api.remove(id);
     else if (act === 'up') move(id, -1);
     else if (act === 'down') move(id, 1);
+    else if (act === 'parts') { partsFor = partsFor === id ? null : id; render(); panel.querySelector(`.di[data-id="${CSS.escape(id)}"] [data-act="parts"]`)?.focus(); }
     else if (act === 'swap') { swapFor = swapFor === id ? null : id; render(); }
     else if (act === 'use') {
       const q = lookup(e.target.closest('[data-use]').dataset.use);

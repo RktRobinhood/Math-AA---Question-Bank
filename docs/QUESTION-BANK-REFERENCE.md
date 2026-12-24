@@ -70,6 +70,11 @@ The **list** view (the ☰ button beside Sort) shows one line per question, like
 
 - Drag to reorder (arrows on a phone), **×** to remove, **Shuffle** for a random order.
 - **⇄** offers similar real questions to swap in: same course, calculator policy, section and similar marks. See [docs/variants.md](variants.md).
+- **✂** leaves out parts of a question, on your paper only; the archive page does not change. At least one part stays, and a question with one part has no ✂.
+  - The parts that stay are relettered (a), (b), (c), and the marks change on the question, the cover and the totals.
+  - Text that introduces a hidden part stays if a later part is kept, because that part may need it.
+  - Wording inside a question is not rewritten: "use part (b)" still says (b). The panel warns where a part refers to one that is hidden or relettered. It works from machine-read text, so read the preview before printing.
+  - The markscheme is printed whole. Its heading says which parts are not set and what the others are now called.
 
 **Set up and export** opens the settings beside a live preview of the paper. The preview is the whole document: scroll through it, and use −, +, **Fit** and **Width** to zoom.
 

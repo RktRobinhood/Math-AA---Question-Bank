@@ -262,6 +262,15 @@ if (checkOnly) process.exit(0);
 // the text itself is not shipped. A question with no text simply has no signals.
 const questionText = readJsonIf("data/question-text.json", { questions: {} }).questions;
 const { findSignals } = createRequire(import.meta.url)("../assets/js/dissector-core.js");
+// The other parts a part says it needs: "using part (b)", or the part before it for "hence". Used to
+// warn a teacher who leaves a part out of a paper. OCR can miss one, so no warning is not a promise.
+function partRefs(parts, i, text) {
+  const own = parts[i].label[0], letters = [...new Set(parts.map((p) => p.label[0]))];
+  const refs = new Set([...String(text || "").matchAll(/\bparts?\s*\(?\s*([a-j])\s*\)(?:\s*(?:and|or|,)\s*\(?([a-j])\))?/gi)].flatMap((m) => [m[1], m[2]]).filter(Boolean).map((l) => l.toLowerCase()));
+  if (/\bhence\b/i.test(text || "") && letters.indexOf(own) > 0 && parts[i - 1].label[0] !== own) refs.add(parts[i - 1].label[0]);
+  const out = letters.filter((l) => l && l !== own && refs.has(l));
+  return out.length ? { refs: out } : {};
+}
 const records = [];
 for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
   const { meta: m, course: c, crop, tags: t } = q;
@@ -274,6 +283,7 @@ for (const q of questions.sort((a, b) => a.id.localeCompare(b.id))) {
     sub: t?.parts[i].sub ? t.parts[i].sub.map((id) => ({ id, name: subtagName.get(id) })) : [],
     anchor: p.anchor,
     ...(p.top !== undefined ? { top: p.top } : {}),
+    ...partRefs(crop.parts, i, questionText[q.id]?.parts?.[i]?.text),
     signals: t?.parts[i].sub ? findSignals(questionText[q.id]?.parts?.[i]?.text, t.parts[i].sub) : [],
   }));
   // Question tags: union of part tags, ordered by the marks they carry; ties keep part order,
@@ -462,7 +472,9 @@ const slim = (r) => ({
   id: r.id, title: r.title, marks: r.marks, section: r.section, paper: r.paper, year: r.year, session: r.session,
   timezone: r.timezone, course: r.course, courses: r.courses, topicNumbers: r.topicNumbers,
   paperImages: r.paperImages, markschemeImages: r.markschemeImages,
-  parts: r.parts.map((p) => ({ label: p.label, marks: p.marks, skill: p.skill, syllabus: p.syllabus })),
+  // where each part sits, so that parts can be left out of a paper (basket.js)
+  end: r.end,
+  parts: r.parts.map((p) => ({ label: p.label, marks: p.marks, skill: p.skill, syllabus: p.syllabus, anchor: p.anchor, top: p.top, refs: p.refs })),
 });
 
 // Each part runs from its start to the next part's start, across page breaks. A part starts at its

@@ -71,7 +71,7 @@ Release minimum reached for **51 of 51** subtopics; full tier for 46.
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 15 | 18 | 22 | 21 | no |
 | 5.4 Tangents and normals | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 14 | 21 | 26 | 23 | no |
 | 5.5 Integration introduction, areas between curve and x-axis | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 18 | 19 | 21 | 21 | no |
-| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 14 | 19 | 22 | 34 | no |
+| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 14 | 19 | 22 | 31 | no |
 | 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 12 | 19 | 21 | 18 | no |
 | 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 12 | 22 | 25 | 35 | no |
 | 5.9 Kinematics problems | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 20 | 29 | 32 | 22 | no |
@@ -158,7 +158,7 @@ Release minimum reached for **83 of 83** subtopics; full tier for 46.
 | 5.3 Differentiating polynomials, n in Z | yes | yes | 1 of 1 | 0, 1, 2, 3, 4, 5 | 15 | 18 | 22 | 14 | no |
 | 5.4 Tangents and normals | yes | yes | 5 of 5 | 1, 2, 3, 4, 5 | 14 | 21 | 25 | 24 | no |
 | 5.5 Integration introduction, areas between curve and x-axis | yes | yes | 3 of 3 | 0, 1, 2, 3, 4, 5 | 18 | 19 | 21 | 19 | no |
-| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 14 | 19 | 23 | 55 | no |
+| 5.6 Differentiating polynomials n in Q, chain, product and quotient rules | yes | yes | 4 of 4 | 1, 2, 3, 4, 5 | 14 | 19 | 23 | 52 | no |
 | 5.7 The second derivative | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 12 | 19 | 20 | 25 | no |
 | 5.8 Optimization, local extrema and points of inflexion | yes | yes | 3 of 3 | 1, 2, 3, 4, 5 | 12 | 22 | 25 | 40 | no |
 | 5.9 Kinematics problems | yes | yes | 2 of 2 | 1, 2, 3, 4, 5 | 20 | 29 | 32 | 18 | no |

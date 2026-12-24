@@ -406,17 +406,139 @@
 
   function imageSize(src) {
     if (!_sizes.has(src)) {
-      _sizes.set(src, new Promise(res => {
+      _sizes.set(src, !_cuts.has(src) ? new Promise(res => {
         const img = new Image();
         img.onload = () => res(img.naturalWidth && img.naturalHeight ? { w: img.naturalWidth, h: img.naturalHeight } : FALLBACK_SIZE);
         img.onerror = () => { _sizes.delete(src); res(FALLBACK_SIZE); };
         img.src = getBase() + src;
-      }));
+      }) : drawn(src, false).then(c => (c ? { w: c.width, h: c.height } : { w: 1, h: 0, empty: true })).catch(() => { _sizes.delete(src); return FALLBACK_SIZE; }));
     }
     return _sizes.get(src);
   }
 
-  const imagesOf = (q, type) => (type === 'questions' ? q.paperImages : q.markschemeImages) || [];
+  const imagesOf = (q, type) => (type === 'questions' ? cutImages(q) : q.markschemeImages) || [];
+
+  // ─── Parts left out (basket.js) ───────────────────────────────────────────
+  // A question with parts left out is drawn from the same images with those parts cut away, the
+  // rest relettered and the maximum mark rewritten. Each such image is known by its path plus the
+  // parts left out; _cuts holds what to do to it. The archived image itself never changes.
+  // The markscheme is not cut: it is not known where each part sits on it, and a later part may
+  // rest on an earlier one's working. Its heading says which parts are on the paper instead.
+  const _cuts = new Map();
+  const letterOf = p => String(p.label || '')[0] || '';
+
+  function cutImages(q) {
+    const hidden = window.AASL_BASKET.hiddenOf(q);
+    if (!hidden.length) return q.paperImages;
+    const letters = window.AASL_BASKET.lettersOf(q);
+    const kept = letters.filter(l => !hidden.includes(l));
+    const first = l => q.parts.find(p => letterOf(p) === l);
+    const last = q.paperImages.length - 1;
+    // Where a letter's print starts. Text that introduces a part ("Consider the function g") stays
+    // when the part is left out but a later one is kept, because that one may need it.
+    const start = (l, withLeadIn) => { const p = first(l); return { image: p.anchor.image, y: withLeadIn && p.top !== undefined ? p.top : p.anchor.y }; };
+    const plans = q.paperImages.map(() => ({ cuts: [], letters: [] }));
+    letters.forEach((l, i) => {
+      if (!hidden.includes(l)) { const at = start(l, false); plans[at.image].letters.push({ y: at.y, text: `(${'abcdefghij'[kept.indexOf(l)]})`, was: l }); return; }
+      const from = start(l, !letters.slice(i + 1).some(x => kept.includes(x)));
+      const to = i + 1 < letters.length ? start(letters[i + 1], true) : q.end || { image: last, y: 1 };
+      for (let im = from.image; im <= to.image; im++) plans[im].cuts.push([im === from.image ? from.y : 0, im === to.image ? to.y : 1]);
+    });
+    plans[0].marks = q.marks;
+    return q.paperImages.map((src, i) => {
+      const key = `${src}#without=${hidden.join('')}`;
+      _cuts.set(key, plans[i]);
+      return key;
+    });
+  }
+
+  // Which printed parts a question's markscheme heading should name, or '' when all are set.
+  function partsNote(q) {
+    const hidden = window.AASL_BASKET.hiddenOf(q);
+    if (!hidden.length) return '';
+    const kept = window.AASL_BASKET.lettersOf(q).filter(l => !hidden.includes(l));
+    // Neighbouring parts that moved by the same amount are named together: (c)-(f) is (b)-(e).
+    const runs = [];
+    kept.forEach((l, i) => {
+      const now = 'abcdefghij'[i], last = runs[runs.length - 1], shift = l.charCodeAt(0) - now.charCodeAt(0);
+      if (last && last.shift === shift) { last.to = l; last.nowTo = now; } else runs.push({ shift, from: l, to: l, now, nowTo: now });
+    });
+    const span = (a, b) => a === b ? `(${a})` : `(${a})-(${b})`;
+    const moved = runs.filter(r => r.shift).map(r => `${span(r.from, r.to)} is ${span(r.now, r.nowTo)} on the paper`);
+    return ` - ${q.marks} marks. Not set: ${hidden.map(l => `(${l})`).join(', ')}.${moved.length ? ` ${moved.join('; ')}.` : ''}`;
+  }
+
+  // Cut and reletter one image on its canvas. Sizes are shares of the width: every crop is the same
+  // A4 column. Returns the new canvas, or null when nothing printed is left on it.
+  function applyCut(canvas, plan) {
+    const w = canvas.width, h = canvas.height, ctx = canvas.getContext('2d');
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const dark = (x, y) => { const i = (y * w + x) * 4; return data[i] + data[i + 1] + data[i + 2] < 420; };
+    const inkedRow = (y, x0 = 0, x1 = w) => { for (let x = x0; x < x1; x++) if (dark(x, y)) return true; return false; };
+    const font = Math.round(w * 0.0205);
+    ctx.textBaseline = 'alphabetic';
+    // The print between x0 and x1 on the line at y: its box, ending at the first wide gap.
+    const wordAt = (y0, y1, x0, x1, gap) => {
+      const col = x => { for (let y = y0; y < y1; y++) if (dark(x, y)) return true; return false; };
+      let a = x0; while (a < x1 && !col(a)) a++;
+      if (a === x1) return null;
+      let b = a; for (let x = a; x < x1 && x - b <= gap; x++) if (col(x)) b = x;
+      let top = y0; while (top < y1 && !inkedRow(top, a, b + 1)) top++;
+      let bottom = top; while (bottom + 1 < y1 && inkedRow(bottom + 1, a, b + 1)) bottom++;
+      return { x: a, y: top, w: b - a + 1, h: bottom - top + 1 };
+    };
+    const rewrite = (box, text) => {
+      // in the ink the paper was printed in: the darkest pixel of what is replaced
+      let ink = [35, 31, 32], best = 766;
+      for (let y = box.y; y < box.y + box.h; y++) for (let x = box.x; x < box.x + box.w; x++) {
+        const i = (y * w + x) * 4, sum = data[i] + data[i + 1] + data[i + 2];
+        if (sum < best) { best = sum; ink = [data[i], data[i + 1], data[i + 2]]; }
+      }
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(box.x - 2, box.y - 2, box.w + 4, box.h + 4);
+      ctx.fillStyle = `rgb(${ink.join()})`; ctx.font = `${font}px Arial, "Liberation Sans", Helvetica, sans-serif`;
+      // Brackets hang below the line by about a fifth of the letter size.
+      ctx.fillText(text, box.x - 1, box.y + box.h - Math.round(font * 0.21));
+    };
+    for (const l of plan.letters) {
+      if (l.text === `(${l.was})`) continue;
+      const y = Math.max(0, Math.round(l.y * h) - 4);
+      const box = wordAt(y, Math.min(h, y + Math.round(w * 0.038)), Math.round(w * 0.068), Math.round(w * 0.125), Math.round(w * 0.01));
+      if (box) rewrite(box, l.text);
+    }
+    if (plan.marks !== undefined) {
+      let y = 0; while (y < h && !inkedRow(y, Math.round(w * 0.068), Math.round(w * 0.5))) y++;
+      const box = wordAt(Math.max(0, y - 2), Math.min(h, y + Math.round(w * 0.03)), Math.round(w * 0.068), Math.round(w * 0.5), Math.round(w * 0.02));
+      if (box) rewrite(box, `[Maximum mark: ${plan.marks}]`);
+    }
+    // A cut moves up to the nearest gap between lines, so tall maths on the next line keeps its top.
+    // The gap must be several rows high: the space inside a small fraction in an exponent is not one.
+    const GAP = Math.round(w * 0.006);
+    const blank = v => {
+      const y = Math.round(v * h);
+      if (y <= 0 || y >= h) return Math.max(0, Math.min(h, y));
+      let first = null, run = 0;
+      // Already in a gap: the blank rows below count too.
+      if (!inkedRow(y)) while (run < GAP && (y + run + 1 >= h || !inkedRow(y + run + 1))) run++;
+      if (run >= GAP) return y;
+      for (let k = 0; k < w * 0.045 && y - k > 0; k++) {
+        if (inkedRow(y - k)) { run = 0; continue; }
+        if (first === null) first = y - k;
+        if (++run >= GAP) return Math.min(y, y - k + GAP - 1);
+      }
+      return first === null ? y : first;
+    };
+    const keep = []; let at = 0;
+    for (const [a, b] of plan.cuts) { const from = blank(a); if (from > at) keep.push([at, from]); at = Math.max(at, blank(b)); }
+    if (at < h) keep.push([at, h]);
+    const printed = keep.filter(([a, b]) => { for (let y = a; y < b; y++) if (inkedRow(y)) return true; return false; });
+    if (!printed.length) return null;
+    const out = document.createElement('canvas');
+    out.width = w; out.height = printed.reduce((s, [a, b]) => s + b - a, 0);
+    const octx = out.getContext('2d');
+    let y = 0;
+    for (const [a, b] of printed) { octx.drawImage(canvas, 0, a, w, b - a, 0, y, w, b - a); y += b - a; }
+    return out;
+  }
 
   async function loadSizes(items, type) {
     const srcs = items.flatMap(q => imagesOf(q, type));
@@ -439,10 +561,11 @@
       const newPage = () => { page = { kind: 'q', n: ++n, qi, parts: [] }; pages.push(page); y = MARGIN; };
       images.forEach((src, ii) => {
         const size = sizes.get(src) || FALLBACK_SIZE;
+        if (size.empty) return;   // every part on it is left out
         let w = CONTENT_W, h = w * size.h / size.w;
         if (!page) {
           newPage();
-          page.parts.push({ t: 'banner', text: `Question ${qi + 1}`, y });
+          page.parts.push({ t: 'banner', text: `Question ${qi + 1}${type === 'markscheme' ? partsNote(q) : ''}`, y });
           y += BANNER_H;
         } else if (y + IMG_GAP + h > bottom) newPage();
         else y += IMG_GAP;
@@ -519,7 +642,7 @@
     const px = v => `${Math.round(v * 100) / 100}px`;
     const partHtml = p => p.t === 'banner'
       ? `<div class="qn" style="top:${px(p.y + 3)}">${escHtml(p.text)}</div>`
-      : `<img class="qimg"${p.ii === 0 && s.hideNumbers !== false ? ` data-mask="${escHtml(p.src)}"` : ''} style="left:${px(p.x)};top:${px(p.y)};width:${px(p.w)};height:${px(p.h)}" src="${getBase() + p.src}" alt="">`;
+      : `<img class="qimg"${_cuts.has(p.src) || (p.ii === 0 && s.hideNumbers !== false) ? ` data-mask="${escHtml(p.src)}"${p.ii === 0 && s.hideNumbers !== false ? ' data-number' : ''}` : ''} style="left:${px(p.x)};top:${px(p.y)};width:${px(p.w)};height:${px(p.h)}" src="${_cuts.has(p.src) ? 'data:,' : getBase() + p.src}" alt="">`;
     const pageHtml = p => {
       const foot = p.n && s.showPageNumbers ? `<div class="foot">Page ${p.n} of ${pages.numbered}</div>` : '';
       let inner = '';
@@ -537,7 +660,7 @@
     _mask = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const img = e.target; _mask.unobserve(img);
-      fetchImageAsPng(img.dataset.mask, [], true).then(url => { if (img.isConnected) img.src = url; }).catch(() => {});
+      fetchImageAsPng(img.dataset.mask, [], img.dataset.number !== undefined).then(url => { if (img.isConnected) img.src = url; }).catch(() => {});
     }), { root: document.getElementById('aasl-pv-stage'), rootMargin: '300px' });
     fitEl.querySelectorAll('img[data-mask]').forEach(img => _mask.observe(img));
     document.getElementById('aasl-pv-where').textContent =
@@ -691,8 +814,9 @@
     return top < 0 ? null : { x: 0, y: Math.max(0, top - 3), width: w, height: bottom - top + 7 };
   }
 
-  async function fetchImageAsPng(relSrc, maskRegions, hideNumber) {
-    const url = getBase() + relSrc;
+  // An image on a canvas: its number blanked, and any parts left out cut away (null: nothing left).
+  async function drawn(relSrc, hideNumber, maskRegions) {
+    const url = getBase() + relSrc.split('#')[0];
     const img = new Image();
     img.crossOrigin = 'anonymous';
     await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
@@ -712,6 +836,11 @@
       ctx.fillStyle = '#ffffff';
       maskRegions.forEach(r => ctx.fillRect(r.x, r.y, r.width, r.height));
     }
+    return _cuts.has(relSrc) ? applyCut(canvas, _cuts.get(relSrc)) : canvas;
+  }
+
+  async function fetchImageAsPng(relSrc, maskRegions, hideNumber) {
+    const canvas = await drawn(relSrc, hideNumber, maskRegions);
 
     return new Promise(res => canvas.toBlob(blob => {
       const reader = new FileReader();
@@ -971,14 +1100,14 @@
     // Content pages
     for (let qi = 0; qi < items.length; qi++) {
       const q = items[qi];
-      const images = type === 'questions' ? q.paperImages : q.markschemeImages;
+      const images = imagesOf(q, type);
       if (!images || !images.length) continue;
 
       const children = [];
 
       // Banner
       children.push(new Paragraph({
-        children: [new TextRun({ text: `Question ${qi + 1}`, bold: true, size: 24 })],
+        children: [new TextRun({ text: `Question ${qi + 1}`, bold: true, size: 24 }), ...(type === 'markscheme' && partsNote(q) ? [new TextRun({ text: partsNote(q), size: 18 })] : [])],
         spacing: { before: 120, after: 80 }
       }));
 
@@ -986,6 +1115,7 @@
         const maskRegions = getMaskRegions(q.id, type === 'questions' ? 'paper' : 'markscheme', ii);
         try {
           const size = sizes.get(images[ii]);
+          if (size && size.empty) continue;
           if (!size || size.missing) throw new Error('missing');
           const dataUrl = await fetchImageAsPng(images[ii], maskRegions, ii === 0 && s.hideNumbers !== false);
           const base64  = dataUrl.split(',')[1];

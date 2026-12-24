@@ -330,6 +330,12 @@ body.paper-open { padding-right: var(--paper-w); }
 .di .mv button, .di .rm { color: var(--muted); font-size: 15px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--r-sm); }
 .di .mv button:hover, .di .rm:hover { background: var(--sunk); color: var(--ink); }
 .swap { border: 1px solid var(--accent); border-radius: var(--r); padding: var(--s2) 10px; background: var(--accent-soft); list-style: none; }
+.pts { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pts label { display: grid; grid-template-columns: auto auto 1fr auto; gap: 8px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.35; cursor: pointer; }
+.pts label b { font: 650 12px var(--mono); }
+.pts label i { font: 500 12px var(--mono); color: var(--muted); }
+.pts label:has(input:not(:checked)) span { color: var(--muted); text-decoration: line-through; }
+.swap ul.note { margin: 6px 0; padding-left: 18px; }
 .sw-row { display: flex; gap: var(--s2); align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
 .sw-row .tt { flex: 1; min-width: 0; color: inherit; }
 .sw-row .tt b { display: block; font: 650 12px var(--mono); }
