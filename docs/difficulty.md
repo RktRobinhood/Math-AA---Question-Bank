@@ -50,3 +50,15 @@ The parts were split into four batches. Each batch was rated from its markscheme
   - 10 are exam parts that add an unsignposted condition or a proof. Examples are the binomial-with-unknown-n questions and the log-terms-arithmetic proof.
   - 4 sit between a type's two levels.
 - **Level spread.** Level 1: 28 parts. Level 2: 68. Level 3: 37. Level 4: 27.
+
+### Topic 2, Functions (226 parts, 2027-01-02)
+
+The parts were split into four batches of about 56, each rated from its markschemes by a separate agent, under Paperclip FAL-2280. The rubric is unchanged from Topic 1. After the four batches were compared, one 2-mark Paper 1 part that adds a single condition to the previous part's result was moved from level 4 to 3, because the earlier part signposts it.
+
+- **Blind sample.** 48 Practice items (12 at each of levels 1 to 4, generators with a Topic 2 primary code, seed 7). 34 ratings matched exactly (71%) and 47 were within one level (98%).
+- **What still differs.** Of the 14 mismatches, 5 are 2-mark level 1 items (two table or graph look-ups, one rearrangement) that the rater put at level 2. 5 are level 4 items that the rater put lower: contextual questions done by hand, and one GDC solve of a single given equation on two intervals. That one, which the rater called level 2, was the only rating two levels apart. The other 4 sit between levels 2 and 3, two each way.
+- **Linked parts.** 131 of the 171 linked parts sit at one of their type's levels. Of the other 40:
+  - 18 are single steps of a chain that Practice asks whole. Most are one GDC keystroke, a t = 0 substitution into an exponential model, or a sketch that copies earlier results, against types at levels 2 to 4.
+  - 9 are exam parts that add an unsignposted condition or a show-that. Six of them are discriminant parts with a parameter, against `fn-discriminant` at levels 2 to 3.
+  - 13 sit between a type's two levels. Most are short composite or inverse steps at level 2, against types at levels 1 and 3.
+- **Level spread.** Level 1: 77 parts. Level 2: 94. Level 3: 36. Level 4: 19. Topic 2 has more level 1 parts than Topic 1 because many papers ask for asymptotes, intercepts, a single substitution or a GDC feature on its own.
