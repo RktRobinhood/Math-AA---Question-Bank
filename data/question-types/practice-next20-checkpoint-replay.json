@@ -49,7 +49,9 @@
         }
       ],
       "representations": [
-        "table"
+        {
+          "rep": "table"
+        }
       ]
     }
   ]
