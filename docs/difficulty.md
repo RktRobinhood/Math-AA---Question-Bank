@@ -1,0 +1,52 @@
+# Exam part difficulty
+
+Issue [#536](https://github.com/RktRobinhood/Math-AA---Question-Bank/issues/536). The owner decided the scale and the review route on [wasteland-academy#726](https://github.com/RktRobinhood/wasteland-academy/issues/726). An agent assigns the levels and checks them against Practice. The owner does not review them.
+
+## Where it lives
+
+Each AA SL part in `data/tags.json` carries `difficulty` (1 to 4) and `difficultyReason` (one line naming what the markscheme awards). The file's top-level `difficulty` object records the scale, the topics finished so far (`topics`) and one entry per batch, giving who assigned it, when, and the calibration result. `node scripts/build.mjs --check` refuses:
+
+- a value other than 1 to 4,
+- a level without a reason, and
+- a part with no level whose first code is in a finished topic.
+
+Wasteland's bank exchange reads `difficulty` from the part.
+
+## The scale
+
+These are the same levels as Practice (`QBEngine.LEVELS`) and Wasteland's `game/data/catalogue.json`, so a level means the same thing in both repos. One level is given per part, judged from the work the markscheme rewards. Marks are a guide, not the rule.
+
+| Level | Name | A part is at this level when |
+|---|---|---|
+| 1 | Recall | One step: write down a value, read a graph or table, quote a fact, make one substitution or press one calculator key. Usually 1 to 2 marks. |
+| 2 | Procedure | One skill in a few routine steps, where the question or an earlier part makes the method clear. Usually 2 to 4 marks. |
+| 3 | Paper 1 exam level | Several steps, or two chained skills, done by hand in a familiar exam form. Usually 4 to 7 marks. A shorter part counts when its key idea is not signposted. |
+| 4 | Paper 2 exam level, or a harder Paper 1 item | Multi-step exam work where the calculator does part of the solution beyond one keystroke: solving an equation the student set up, finding the least n from a table, or building a model from context. Also a Paper 1 part that combines conditions, needs an unsignposted strategy, or is a proof or "show that" whose steps are not laid out. |
+
+Tie-breaks:
+
+- A Paper 2 part that is one substitution or one keystroke is level 1 or 2.
+- A routine Paper 2 part that uses one skill is level 2.
+- A "show that" whose steps are given in the stem is at most level 3.
+- A part that only copies an earlier result is level 1.
+
+## Checking against Practice
+
+Each batch is checked against Practice in two ways.
+
+1. **Blind sample.** Practice questions from the batch's topic, at known levels, are rated on this scale with their level, marks and generator hidden. The check counts how often the rating matches the level Practice gives them.
+2. **Linked parts.** The catalogue links some exam parts to a question type (`types[].parts`). Each linked part is compared with the levels that type's AA SL generators cover. A part that is not at one of those levels explains why in its reason. Usually the exam asks one step of a chain that Practice asks as a whole, or adds a step the generators do not ask.
+
+## Batches
+
+### Topic 1, Number and algebra (160 parts, 2027-01-01)
+
+The parts were split into four batches. Each batch was rated from its markschemes by a separate agent, under Paperclip FAL-2265.
+
+- **Blind sample.** 48 Practice items (12 at each of levels 1 to 4, generators with a Topic 1 primary code, seed 7). 31 ratings matched exactly (65%) and 47 were within one level (98%). The first version of the rubric treated level 4 as unsignposted problem-solving, and its ratings matched 30 (62.5%) exactly and 42 (88%) within one level. The rubric was changed to Practice's meaning of level 4, and the parts were re-rated against the new version.
+- **What still differs.** Practice sets a whole generated question's level by its total marks band, while the blind rater judged the hardest single decision. Of the 17 mismatches, 11 are routine multi-part contextual questions that Practice puts at level 3 or 4 and the rater put one level lower. In 5 the rater was one level higher. Only one, a mean of three standard-form values that Practice calls level 4, was two levels apart.
+- **Linked parts.** 95 of the 124 linked parts sit at one of their type's levels. Of the other 29:
+  - 15 are single steps of a chain that Practice asks whole. These are mostly the compound-interest parts on one TVM solve, at level 1 or 2 against Practice's 3 to 4.
+  - 10 are exam parts that add an unsignposted condition or a proof. Examples are the binomial-with-unknown-n questions and the log-terms-arithmetic proof.
+  - 4 sit between a type's two levels.
+- **Level spread.** Level 1: 28 parts. Level 2: 68. Level 3: 37. Level 4: 27.
