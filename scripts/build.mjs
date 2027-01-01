@@ -145,7 +145,12 @@ let missingSub = 0;
 const questions = [];
 for (const c of courses) {
   const crops = readJsonIf(c.crops, {});
-  const tagFile = readJsonIf(c.tags, { questions: {} }).questions;
+  const tagJson = readJsonIf(c.tags, { questions: {} });
+  const tagFile = tagJson.questions;
+  // Reviewed difficulty (issue #536): levels 1 to 4, as in Practice (QBEngine.LEVELS) and the
+  // Wasteland catalogue. `difficulty.topics` lists the topics whose parts are all levelled; a part
+  // whose first code is in one of them must carry a level and its reason. See docs/difficulty.md.
+  const levelled = new Set(tagJson.difficulty?.topics || []);
   for (const id of Object.keys(tagFile)) if (!crops[id]) errors.push(`${id}: tagged in ${c.tags} but missing from ${c.crops}`);
   for (const [id, t] of Object.entries(tagFile)) {
     if (!SOURCES.includes(t.source)) errors.push(`${id}: source ${JSON.stringify(t.source)} in ${c.tags} is not one of ${SOURCES.join(", ")}`);
@@ -177,6 +182,10 @@ for (const c of courses) {
           if (!s) errors.push(`${id} (${p.label}): unknown ${c.subject.toUpperCase()} code ${code}`);
           else if (!s.courses.includes(c.id)) errors.push(`${id} (${p.label}): ${code} is not in the ${c.short} syllabus`);
         }
+        if (p.difficulty !== undefined || p.difficultyReason !== undefined) {
+          if (![1, 2, 3, 4].includes(p.difficulty)) errors.push(`${id} (${p.label}): difficulty ${JSON.stringify(p.difficulty)} is not a level 1 to 4`);
+          if (typeof p.difficultyReason !== "string" || !p.difficultyReason.trim()) errors.push(`${id} (${p.label}): difficulty needs a one-line difficultyReason`);
+        } else if (levelled.has(String(p.syllabus?.[0] || "").split(".")[0])) errors.push(`${id} (${p.label}): topic ${p.syllabus[0].split(".")[0]} is levelled, but this part has no difficulty`);
         if (!p.sub) { missingSub++; continue; }
         // Every sub-tag sits under one of the part's codes, and every code has at least one.
         const codes = (p.syllabus || []).map((code) => tables[c.subject].get(code)).filter(Boolean);

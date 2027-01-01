@@ -36,6 +36,8 @@ _Avoid_: “Variant” without saying whether the form changed or only the numbe
 
 **Practice level**: A difficulty rung in **Practice**, not the SL/HL of a **Course** or a **Paper** number. A fixed band offers a set of rungs without advancing mastery.
 
+**Exam part difficulty**: The **Practice level** (1 to 4) an **Exam question** part would sit at, judged from its markscheme and stored as `difficulty` with a one-line `difficultyReason` in the course's tags file. See [docs/difficulty.md](docs/difficulty.md).
+
 **Practice scope**: The **Course** and **Syllabus codes** selected for study, with optional restrictions on the **Question types** to include.
 
 **Calculator Skills**: The standalone library of lessons on specific TI-Nspire CX II-T workflows. Lessons have **Watch**, and **Try** where the relevant calculator workflow can be practised.
