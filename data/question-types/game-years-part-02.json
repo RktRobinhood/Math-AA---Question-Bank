@@ -30,7 +30,9 @@
         }
       ],
       "representations": [
-        "diagram"
+        {
+          "rep": "diagram"
+        }
       ],
       "source": "extension"
     },
@@ -62,7 +64,9 @@
         }
       ],
       "representations": [
-        "diagram"
+        {
+          "rep": "diagram"
+        }
       ],
       "source": "extension"
     },
@@ -103,7 +107,9 @@
         }
       ],
       "representations": [
-        "table"
+        {
+          "rep": "table"
+        }
       ],
       "source": "extension"
     },
@@ -145,7 +151,9 @@
         }
       ],
       "representations": [
-        "graph"
+        {
+          "rep": "graph"
+        }
       ],
       "source": "extension"
     }

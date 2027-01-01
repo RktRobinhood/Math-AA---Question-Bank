@@ -35,7 +35,9 @@
         }
       ],
       "representations": [
-        "table"
+        {
+          "rep": "table"
+        }
       ],
       "supports": []
     },
@@ -76,7 +78,9 @@
         }
       ],
       "representations": [
-        "table"
+        {
+          "rep": "table"
+        }
       ],
       "supports": []
     },
@@ -98,7 +102,9 @@
       "supports": [],
       "parts": [],
       "representations": [
-        "table"
+        {
+          "rep": "table"
+        }
       ],
       "unknowns": [
         {
@@ -133,7 +139,9 @@
       "supports": [],
       "parts": [],
       "representations": [
-        "table"
+        {
+          "rep": "table"
+        }
       ],
       "unknowns": [
         {

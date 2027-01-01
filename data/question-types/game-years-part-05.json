@@ -30,7 +30,9 @@
         }
       ],
       "representations": [
-        "table"
+        {
+          "rep": "table"
+        }
       ],
       "supports": []
     },
@@ -62,7 +64,9 @@
         }
       ],
       "representations": [
-        "words"
+        {
+          "rep": "words"
+        }
       ],
       "supports": []
     },
@@ -96,7 +100,9 @@
         }
       ],
       "representations": [
-        "words"
+        {
+          "rep": "words"
+        }
       ],
       "supports": []
     },
@@ -130,7 +136,9 @@
         }
       ],
       "representations": [
-        "words"
+        {
+          "rep": "words"
+        }
       ],
       "supports": []
     }
