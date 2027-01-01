@@ -43,6 +43,9 @@ const docs = readJson("data/syllabus-docs-aa.json");
 const docsAaHl = readJson("data/syllabus-docs-aa-hl.json");
 const docsAi = readJson("data/syllabus-docs-ai.json");
 const shared = readJsonIf("data/shared.json", { appearances: {} }).appearances;
+// Where a question comes from (#535). Every question in the tag files is an IB examination paper.
+// Add a value, and say what it means in docs/QUESTION-BANK-REFERENCE.md, when a new kind of source first arrives.
+const SOURCES = ["ib-exam"];
 
 // ---- syllabus statements, per subject, keyed by the code taggers use -----------
 const codeOrder = (c) => c.split(".").map(Number).reduce((a, n) => a * 100 + n, 0);
@@ -144,6 +147,9 @@ for (const c of courses) {
   const crops = readJsonIf(c.crops, {});
   const tagFile = readJsonIf(c.tags, { questions: {} }).questions;
   for (const id of Object.keys(tagFile)) if (!crops[id]) errors.push(`${id}: tagged in ${c.tags} but missing from ${c.crops}`);
+  for (const [id, t] of Object.entries(tagFile)) {
+    if (!SOURCES.includes(t.source)) errors.push(`${id}: source ${JSON.stringify(t.source)} in ${c.tags} is not one of ${SOURCES.join(", ")}`);
+  }
   for (const [id, crop] of Object.entries(crops)) {
     const m = parseId(id);
     if (!m) { errors.push(`${id}: id does not match ${ID}`); continue; }
