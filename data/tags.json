@@ -3,7 +3,8 @@
  "difficulty": {
   "scale": "Levels 1 to 4, the same as Practice (QBEngine.LEVELS) and Wasteland's catalogue: 1 Recall, 2 Procedure, 3 Paper 1 exam level, 4 Paper 2 exam level or a harder Paper 1 item. See docs/difficulty.md.",
   "topics": [
-   "1"
+   "1",
+   "2"
   ],
   "batches": [
    {
@@ -13,6 +14,14 @@
     "by": "Curriculum Author agent (Paperclip FAL-2265), from each part's markscheme",
     "approval": "Owner decision on wasteland-academy#726 (Paperclip FAL-2238, card d02b0508): agent-assigned and checked against Practice, no owner review",
     "calibration": "48 Practice items rated blind: 31 exact (65%), 47 within one level (98%). 95 of 124 parts linked to a Practice type sit at one of its levels; the other 29 say why in their reason"
+   },
+   {
+    "topic": "2",
+    "parts": 226,
+    "date": "2027-01-02",
+    "by": "Curriculum Author agent (Paperclip FAL-2280), from each part's markscheme",
+    "approval": "Owner decision on wasteland-academy#726 (Paperclip FAL-2238, card d02b0508): agent-assigned and checked against Practice, no owner review",
+    "calibration": "48 Practice items rated blind: 34 exact (71%), 47 within one level (98%). 131 of 171 parts linked to a Practice type sit at one of its levels; the other 40 say why in their reason"
    }
   ]
  },
@@ -40,7 +49,9 @@
      "sub": [
       "SL2.5.composite-value",
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: read f(2) off the graph then feed it back in for the composite; two chained reads. Practice fn-graph-table-composite-inverse has levels 1, 3 only; this part sits between them"
     },
     {
      "label": "b",
@@ -55,7 +66,9 @@
       "SL2.11.stretch",
       "SL2.11.translate",
       "SL2.3.sketch-from-info"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: apply a vertical stretch and shift to a piecewise graph; one routine transformation skill"
     }
    ],
    "confidence": "high"
@@ -295,7 +308,9 @@
      "review": "agreed",
      "sub": [
       "SL2.7.discriminant-parameter"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)M1A1(M1)A1R1: equate line and curve, set discriminant zero in m, solve and reject m=0 with a reason; show-that with an unlaid-out strategy and an extra condition. Above Practice fn-discriminant (2-3): the exam adds a step its generators do not ask"
     },
     {
      "label": "b",
@@ -306,7 +321,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.factorised-form"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: factorise 4x^2-8x and match the roots to p and q; short routine step"
     },
     {
      "label": "c",
@@ -318,7 +335,9 @@
      "sub": [
       "SL2.6.complete-square",
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: find the vertex by axis of symmetry or completing the square; routine signposted procedure"
     },
     {
      "label": "d",
@@ -418,7 +437,9 @@
      ],
      "subPassB": [
       "SL2.9.exp-log-inverse"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: see that x^4>0 so sign rests on ln x, giving x>1; short routine reasoning"
     },
     {
      "label": "e",
@@ -441,7 +462,9 @@
       "SL2.3.sketch-from-info",
       "SL2.4.zeros-intercepts",
       "SL2.4.asymptotes"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: sketch using the intercept, maximum and asymptote found earlier; features supplied by prior parts"
     }
    ],
    "confidence": "medium"
@@ -889,7 +912,9 @@
      "review": "agreed",
      "sub": [
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: set the given area expression equal to 460 and solve on GDC; equation essentially handed over"
     },
     {
      "label": "d",
@@ -937,7 +962,9 @@
      "review": "agreed",
      "sub": [
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: intersect f with y=x on the GDC; one routine calculator procedure"
     },
     {
      "label": "b",
@@ -1032,7 +1059,9 @@
      ],
      "subPassB": [
       "SL5.11.composite-region-area"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1: see the region is symmetric in y=x and double the earlier area; short but the key idea is not signposted. Above Practice fn-inverse-reflection (1-2): the exam adds a step its generators do not ask"
     }
    ],
    "confidence": "medium"
@@ -1552,7 +1581,9 @@
       "SL2.3.sketch-from-equation",
       "SL2.4.max-min",
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: GDC sketch on a restricted domain showing max, root and endpoints; routine graphing"
     },
     {
      "label": "b",
@@ -1690,7 +1721,9 @@
      "sub": [
       "SL2.6.vertex",
       "SL2.2.range"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: locate the vertex and state the range; routine quadratic procedure"
     },
     {
      "label": "b",
@@ -1721,7 +1754,9 @@
      "subPassB": [
       "SL2.5.composite-expression",
       "SL2.7.discriminant"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)(A1)A1: form g(f(x)) and use the range of f (or a discriminant) to force it <=0 for all x; inequality condition not signposted"
     }
    ],
    "confidence": "medium"
@@ -1738,7 +1773,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: substitute t=0 into the model; one substitution. Below Practice fn-exponential-model (2-4): one step of the chain Practice asks as a whole"
     },
     {
      "label": "b",
@@ -2082,7 +2119,9 @@
       "SL2.6.factorised-form",
       "SL2.6.vertex",
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1(M1)A1: roots from factorised form, then axis and vertex by substitution; routine signposted steps"
     },
     {
      "label": "b",
@@ -2093,7 +2132,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.complete-square"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: copy the vertex found in (a) into vertex form. Below Practice fn-quadratic-from-conditions (2-3): one step of the chain Practice asks as a whole"
     }
    ],
    "confidence": "high"
@@ -2128,7 +2169,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: write down both asymptotes of a rational function; recall"
     },
     {
      "label": "b",
@@ -2157,7 +2200,9 @@
      "subPassB": [
       "SL2.4.zeros-intercepts",
       "SL2.8.sketch-rational"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: set numerator zero and x=0 for intercepts; one substitution each"
     },
     {
      "label": "c",
@@ -2179,7 +2224,9 @@
      "sub": [
       "SL2.8.sketch-rational",
       "SL2.3.sketch-from-equation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: sketch two branches using the asymptotes already found; one mark from prior results. Below Practice fn-rational-sketch (2-3): one step of the chain Practice asks as a whole"
     }
    ],
    "confidence": "high"
@@ -2237,7 +2284,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: evaluate the tangent line at x=4 to get f(4); one substitution"
     },
     {
      "label": "c",
@@ -2248,7 +2297,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.composite-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: compute g(4) and then use f(4) from (b); short routine composite"
     },
     {
      "label": "d",
@@ -2381,7 +2432,9 @@
      "sub": [
       "SL2.3.sketch-from-equation",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1A1: solve the quadratic by hand for the root and sketch with domain and vertex; routine sketch procedure"
     },
     {
      "label": "c",
@@ -2443,7 +2496,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL1.5.exp-log-form"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: write the inverse of 8^x as log base 8; recall"
     },
     {
      "label": "c",
@@ -2639,7 +2694,9 @@
      "sub": [
       "SL2.10.solve-gdc",
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: GDC zeros of a given function; one keystroke. Below Practice fn-gdc-features (2): one step of the chain Practice asks as a whole"
     },
     {
      "label": "b",
@@ -2662,7 +2719,9 @@
       "SL2.3.sketch-from-equation",
       "SL2.4.zeros-intercepts",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: GDC sketch showing roots, maximum and endpoints; routine graphing"
     }
    ],
    "confidence": "medium"
@@ -2771,7 +2830,9 @@
      ],
      "subPassB": [
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: GDC solve of the given equation theta=2sin theta; one keystroke. Below Practice fn-gdc-solve-equation (2-4): one step of the chain Practice asks as a whole"
     }
    ],
    "confidence": "medium"
@@ -3133,7 +3194,9 @@
       "SL2.1.gradient",
       "SL2.1.parallel-perpendicular",
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: gradient of BC, negative reciprocal, point-gradient line; routine signposted steps"
     },
     {
      "label": "b",
@@ -3144,7 +3207,9 @@
      "review": "agreed",
      "sub": [
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: substitute the point into the line and solve for k; one substitution"
     }
    ],
    "confidence": "high"
@@ -3259,7 +3324,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.composite-expression"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: replace x by 2x in f; one substitution"
     },
     {
      "label": "b",
@@ -3330,7 +3397,9 @@
      "subPassB": [
       "SL2.11.describe",
       "SL2.11.translate"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: name the horizontal and vertical translations from the equation; recall"
     },
     {
      "label": "b",
@@ -3376,7 +3445,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.axis-symmetry"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: axis of symmetry by -b/2a or completing the square; short routine step"
     },
     {
      "label": "b",
@@ -3388,7 +3459,9 @@
      "sub": [
       "SL2.7.discriminant",
       "SL2.7.discriminant-parameter"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1A1: state discriminant zero then substitute and solve for p; signposted routine steps"
     },
     {
      "label": "c",
@@ -3685,7 +3758,9 @@
      "sub": [
       "SL2.7.solve-equation",
       "SL4.7.find-k"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1R1: solve the given quadratic and reject the root giving a negative probability; one routine skill plus a check"
     },
     {
      "label": "c",
@@ -3878,7 +3953,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1: write down the vertical asymptote and find the horizontal one; routine rational-function facts"
     },
     {
      "label": "b",
@@ -3891,7 +3968,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL2.11.reflect"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1(A1)(A1)A1 + (M1)(A1)M1A1: find the inverse by hand, then show f^-1 = -f(-x) algebraically; two chained skills, reflections named in the stem"
     },
     {
      "label": "c",
@@ -4025,7 +4104,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read g(0) from the table"
     },
     {
      "label": "b",
@@ -4036,7 +4117,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.composite-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: two table reads chained for the composite; short routine step. Practice fn-graph-table-composite-inverse has levels 1, 3 only; this part sits between them"
     },
     {
      "label": "c",
@@ -4047,7 +4130,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A2: read the x with f(x)=0 from the table"
     }
    ],
    "confidence": "medium"
@@ -4141,7 +4226,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: write down the asymptotes; recall"
     },
     {
      "label": "b",
@@ -4154,7 +4241,9 @@
      "sub": [
       "SL2.8.sketch-rational",
       "SL2.3.sketch-from-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: sketch the branches with asymptotes and both intercepts; routine sketch"
     },
     {
      "label": "c",
@@ -4176,7 +4265,9 @@
      "sub": [
       "SL2.3.read-graph",
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read the inequality solution off the sketch. Below Practice fn-rational-sketch (2-3): one step of the chain Practice asks as a whole"
     }
    ],
    "confidence": "medium"
@@ -4246,7 +4337,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.axis-symmetry"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: write the axis of symmetry from the vertex"
     },
     {
      "label": "b",
@@ -4258,7 +4351,9 @@
      "sub": [
       "SL2.6.vertex",
       "SL2.6.find-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1(M1)A1: put vertex into vertex form and substitute a point for a; routine signposted steps"
     },
     {
      "label": "c",
@@ -4339,7 +4434,9 @@
      "sub": [
       "SL2.7.hidden-quadratic",
       "SL2.8.rational-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1A1: equate rational and linear, clear the fraction to a quadratic, solve by hand and pick B; several chained steps"
     },
     {
      "label": "b",
@@ -4798,7 +4895,9 @@
      ],
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1(M1)A1: read one value and substitute t=0 into the model; single substitutions"
     },
     {
      "label": "b",
@@ -4827,7 +4926,9 @@
      "subPassB": [
       "SL2.4.intersection",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A2: intersect the two given models on GDC, all three solutions; routine calculator procedure"
     },
     {
      "label": "c",
@@ -4971,7 +5072,9 @@
      "sub": [
       "SL2.1.parallel-perpendicular",
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: same gradient through the origin; one step"
     },
     {
      "label": "b",
@@ -4983,7 +5086,9 @@
      "sub": [
       "SL2.1.parallel-perpendicular",
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: perpendicular gradient and point-gradient line; routine signposted steps"
     },
     {
      "label": "c",
@@ -4994,7 +5099,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.composite-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: evaluate h(0) then apply g; short routine composite"
     }
    ],
    "confidence": "high"
@@ -5188,7 +5295,9 @@
      "sub": [
       "SL2.6.find-equation",
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(A1)A1: vertex into vertex form, substitute intercept for a; routine procedure"
     },
     {
      "label": "b",
@@ -5211,7 +5320,9 @@
       "SL2.6.find-equation",
       "SL2.6.vertex",
       "SL2.2.range"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1(M1)A1 + (M1)(A1)A1: two point conditions give p and t by hand, then vertex and range; two chained skills in exam form"
     },
     {
      "label": "c",
@@ -5237,7 +5348,9 @@
      "subPassB": [
       "SL2.7.discriminant",
       "SL2.7.discriminant-parameter"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(M1)A1R1R1: equate with parameters, find a discriminant in p and t and argue it is always positive; general show-that, strategy not laid out. Above Practice fn-discriminant (2-3): the exam adds a step its generators do not ask"
     }
    ],
    "confidence": "medium"
@@ -5444,7 +5557,9 @@
      "review": "agreed",
      "sub": [
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: GDC maximum of a given function; one keystroke. Below Practice fn-gdc-features (2): one step of the chain Practice asks as a whole"
     },
     {
      "label": "b",
@@ -5455,7 +5570,9 @@
      "review": "agreed",
      "sub": [
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: GDC zero of a given function; one keystroke. Below Practice fn-gdc-features (2): one step of the chain Practice asks as a whole"
     },
     {
      "label": "c",
@@ -5524,7 +5641,9 @@
      "subPassB": [
       "SL2.9.exp-model",
       "SL2.9.find-parameters"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)(A1)(M1)(A1)(M1)A1: turn an 11% drop over 8 years into an equation for k, solve, then predict at t=27; building the model from context, unscaffolded"
     }
    ],
    "confidence": "medium"
@@ -5697,7 +5816,9 @@
      "sub": [
       "SL2.10.solve-gdc",
       "SL3.8.graphical"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)A1(M1)A1: equate the area expression to the circle area, cancel r, solve the trig-linear equation on GDC; GDC solves the equation the student set up"
     }
    ],
    "confidence": "medium"
@@ -5802,7 +5923,9 @@
      ],
      "sub": [
       "SL2.1.midpoint"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: midpoint formula; one substitution"
     },
     {
      "label": "b",
@@ -5814,7 +5937,9 @@
      "sub": [
       "SL2.1.gradient",
       "SL2.1.parallel-perpendicular"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: gradient of PQ then negative reciprocal; short routine steps"
     },
     {
      "label": "c",
@@ -5825,7 +5950,9 @@
      "review": "agreed",
      "sub": [
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: write the line from the midpoint and gradient found earlier; one substitution"
     }
    ],
    "confidence": "medium"
@@ -5853,7 +5980,9 @@
      "sub": [
       "SL2.8.rational-intercepts",
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "M1A1: set numerator to zero and read off x = -1; one step"
     },
     {
      "label": "b",
@@ -5864,7 +5993,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: write down both asymptotes of a linear-over-linear function; recall"
     },
     {
      "label": "c",
@@ -5875,7 +6006,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.find-inverse"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: swap x and y, collect y terms, factor out y for the inverse; routine procedure. Practice fn-inverse-algebraic has levels 1, 3 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -5997,7 +6130,9 @@
       "SL2.7.discriminant-parameter",
       "SL2.7.hidden-quadratic",
       "SL1.7.hidden-quadratic"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "M1M1A1A1A1A1: spot a quadratic in e^x, require discriminant >= 0, solve ln k <= 9/4 and keep k > 0; unsignposted strategy combining conditions on Paper 1. Above Practice fn-discriminant (2-3): the exam adds a step its generators do not ask"
     }
    ],
    "confidence": "medium"
@@ -6055,7 +6190,9 @@
      "review": "agreed",
      "sub": [
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "M1A1: substitute x = 0 into h; one substitution"
     },
     {
      "label": "b",
@@ -6420,7 +6557,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.composite-expression"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "M1A1: substitute tan x into the cubic; one substitution"
     },
     {
      "label": "b",
@@ -6433,7 +6572,9 @@
      "sub": [
       "SL2.3.sketch-from-equation",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: graph the composite on the GDC and copy shape, endpoints and labelled extrema; routine GDC sketch"
     }
    ],
    "confidence": "high"
@@ -6450,7 +6591,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.function-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "M1A1: evaluate the quadratic model at 25; one substitution"
     },
     {
      "label": "b",
@@ -6567,7 +6710,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: evaluate the model at t = 0 and t = 3; single substitutions. Below Practice fn-exponential-model (2-4): one step of the chain Practice asks as a whole"
     },
     {
      "label": "b",
@@ -6652,7 +6797,9 @@
      ],
      "subPassB": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1: recognise t tending to infinity and read the constant term as room temperature; short step with context read"
     },
     {
      "label": "f",
@@ -6935,7 +7082,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: write down vertical and horizontal asymptotes; recall"
     },
     {
      "label": "b",
@@ -6948,7 +7097,9 @@
      "sub": [
       "SL2.4.zeros-intercepts",
       "SL2.8.rational-intercepts"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: set x = 0 and y = 0 to get both intercepts; two routine substitutions"
     },
     {
      "label": "c",
@@ -6969,7 +7120,9 @@
      "sub": [
       "SL2.8.sketch-rational",
       "SL2.3.sketch-from-equation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: sketch two branches using the features already found; copies earlier results. Below Practice fn-rational-sketch (2-3): one step of the chain Practice asks as a whole"
     }
    ],
    "confidence": "high"
@@ -7042,7 +7195,9 @@
      },
      "sub": [
       "SL2.5.composite-expression"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "M1A1M1A1M1A1A1: form g(f(x)), equate coefficients, solve a = +/-2 and pair each with b via the x coefficient; unsignposted coefficient-matching with two cases on Paper 1"
     }
    ],
    "confidence": "medium"
@@ -7059,7 +7214,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.axis-symmetry"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read axis of symmetry from the vertex; recall"
     },
     {
      "label": "b",
@@ -7070,7 +7227,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: read h and k from the given vertex; recall"
     },
     {
      "label": "c",
@@ -7087,7 +7246,9 @@
      ],
      "subPassB": [
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "M1A1: substitute x = 0 into the vertex form; one substitution"
     },
     {
      "label": "d",
@@ -7135,7 +7296,9 @@
      ],
      "subPassB": [
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1M1A1M1A1A1A1: equate parabola and normal, solve the quadratic by hand, find Q, then the distance formula; several chained steps in a familiar Paper 1 form"
     }
    ],
    "confidence": "medium"
@@ -7228,7 +7391,9 @@
      ],
      "subPassB": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1AG: rearrange the circle equation and take the positive root; one step. Below Practice t5-optimisation-modelling (3-4): one step of the chain Practice asks as a whole"
     },
     {
      "label": "b",
@@ -7351,7 +7516,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read initial amount at t = 0; one value. Below Practice fn-exponential-model (2-4): one step of the chain Practice asks as a whole"
     },
     {
      "label": "b",
@@ -7580,7 +7747,9 @@
       "SL2.5.find-inverse",
       "SL2.5.inverse-domain-range",
       "SL2.2.range"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1M1A1A1: invert the square-root function, then use range of h for the domain and domain of h for the range; two chained skills by hand"
     },
     {
      "label": "b",
@@ -7591,7 +7760,9 @@
      "review": "agreed",
      "sub": [
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: set h = h^-1 (or h = x) and solve on the GDC; routine single-skill Paper 2 step"
     },
     {
      "label": "c",
@@ -7861,7 +8032,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.composite-expression"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "M1A1: substitute f into g; one substitution"
     },
     {
      "label": "b",
@@ -7880,7 +8053,9 @@
      ],
      "sub": [
       "SL2.5.composite-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: evaluate the composite at 4, set equal to 11 and solve k^2 = 25 for both signs; routine signposted steps"
     }
    ],
    "confidence": "high"
@@ -8118,7 +8293,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.log-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: state vertical asymptote x = 0 of the log; recall. Below Practice fn-log-function-features (2): one step of the chain Practice asks as a whole"
     },
     {
      "label": "b",
@@ -8152,7 +8329,9 @@
       "SL1.7.log-laws",
       "SL2.7.discriminant",
       "SL2.7.inequality"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1M1M1A1 + A1M1A1 + M1A1: combine logs to reach the given quadratic, apply discriminant > 0, solve the quadratic inequality with d > 0; show-that steps laid out in the stem, so at most level 3"
     },
     {
      "label": "c",
@@ -8163,7 +8342,9 @@
      "review": "agreed",
      "sub": [
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1M1A1M1A1: substitute d, solve the quadratic with surds by hand and subtract the roots; several steps in a familiar Paper 1 form"
     }
    ],
    "confidence": "medium"
@@ -8324,7 +8505,9 @@
      "sub": [
       "SL2.3.sketch-from-equation",
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: graph on the GDC and sketch roots, minimum, intercept and endpoints; routine GDC sketch"
     },
     {
      "label": "b",
@@ -8343,7 +8526,9 @@
      ],
      "subPassB": [
       "SL2.11.composite-transform"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: match g to f to read stretch factor and vertical shift; one transformation skill, no GDC needed. Practice fn-transform-describe has levels 1, 3 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -8808,7 +8993,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.composite-expression"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "M1A1: substitute f into g; one substitution"
     },
     {
      "label": "b",
@@ -8819,7 +9006,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.composite-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: evaluate the composite at 2, set equal to 10 and solve k^2 = 9 for both signs; routine signposted steps"
     }
    ],
    "confidence": "high"
@@ -9041,7 +9230,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.log-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: state vertical asymptote x = 0 of the log; recall. Below Practice fn-log-function-features (2): one step of the chain Practice asks as a whole"
     },
     {
      "label": "b",
@@ -9068,7 +9259,9 @@
      "review": "agreed",
      "sub": [
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1M1A1M1A1: substitute d, solve the quadratic with surds by hand and subtract the roots; several steps in a familiar Paper 1 form"
     }
    ],
    "confidence": "high"
@@ -9229,7 +9422,9 @@
      "sub": [
       "SL2.3.sketch-from-equation",
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: graph on the GDC and sketch roots, minimum, intercept and endpoints; routine GDC sketch"
     },
     {
      "label": "b",
@@ -9249,7 +9444,9 @@
      ],
      "subPassB": [
       "SL2.11.composite-transform"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: match g to f to read stretch factor and vertical shift; one transformation skill, no GDC needed. Practice fn-transform-describe has levels 1, 3 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -9716,7 +9913,9 @@
      "sub": [
       "SL2.7.solve-equation",
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1M1A1: solve the given quadratic (repeated root) then substitute r back for theta; routine signposted steps"
     }
    ],
    "confidence": "high"
@@ -9906,7 +10105,9 @@
       "SL2.8.asymptotes",
       "SL2.3.sketch-from-equation",
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1A1A1: find asymptotes and intercepts and sketch two branches; routine rational-function sketch"
     },
     {
      "label": "b",
@@ -9919,7 +10120,9 @@
      "sub": [
       "SL2.2.range",
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: write the range from the horizontal asymptote; recall. Below Practice fn-domain-range (2-3): one step of the chain Practice asks as a whole"
     },
     {
      "label": "c",
@@ -9930,7 +10133,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.axis-symmetry"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1AG: use symmetry about x = 2 to get the other root; one step"
     },
     {
      "label": "d",
@@ -9949,7 +10154,9 @@
      ],
      "subPassB": [
       "SL2.6.find-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: expand from the two roots (or use the axis) to read b and c; routine procedure"
     },
     {
      "label": "e",
@@ -9960,7 +10167,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "M1A1: substitute x = 2 into g; one substitution"
     },
     {
      "label": "f",
@@ -9988,7 +10197,9 @@
      ],
      "subPassB": [
       "SL2.10.number-of-solutions"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1: sketch both graphs on one set of axes and count three intersections; short but the graphical strategy is not signposted"
     }
    ],
    "confidence": "medium"
@@ -10440,7 +10651,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL1.5.exp-log-form"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1M1A1AG: swap x and y and take logs to reach the given inverse; routine show-that with the form given. Practice fn-exp-log-inverse-composite has levels 1, 3 only; this part sits between them"
     },
     {
      "label": "b",
@@ -10459,7 +10672,9 @@
      ],
      "sub": [
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1M1A1: find both intersections on the GDC then apply the distance formula; two chained skills. Practice fn-gdc-intersection has levels 2, 4 only; this part sits between them"
     },
     {
      "label": "c",
@@ -10481,7 +10696,9 @@
       "SL2.11.composite-transform",
       "SL2.11.reflect",
       "SL2.2.domain"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: write the reflected and shifted function and carry over the domain; routine transformation"
     },
     {
      "label": "d",
@@ -10592,7 +10809,9 @@
      ],
      "sub": [
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1: intersect the two given models on the GDC; routine single GDC step"
     }
    ],
    "confidence": "medium"
@@ -10652,7 +10871,9 @@
      ],
      "sub": [
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "M1A1A1: eliminate a variable between the cosine-rule and area equations and solve the resulting nonlinear equation on the GDC for two lengths; GDC solves the equation the student set up"
     }
    ],
    "confidence": "medium"
@@ -10672,7 +10893,9 @@
       "SL2.2.evaluate-notation",
       "SL2.5.composite-value",
       "SL2.2.inverse-undo"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1A1: read f(4), f(f(4)) and f^-1(3) from the graph; graph reading"
     },
     {
      "label": "b",
@@ -10685,7 +10908,9 @@
      "sub": [
       "SL2.2.inverse-undo",
       "SL2.3.sketch-from-info"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: reflect the curve in y = x through swapped intercepts; routine procedure"
     }
    ],
    "confidence": "high"
@@ -10719,7 +10944,9 @@
      "review": "agreed",
      "sub": [
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: factorise or use the formula on a quadratic; routine procedure"
     },
     {
      "label": "b",
@@ -10749,7 +10976,9 @@
      "sub": [
       "SL2.7.hidden-quadratic",
       "SL1.7.hidden-quadratic"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1: set 3^x equal to the roots from (a) and reject the negative one; hence-signposted disguised quadratic"
     }
    ],
    "confidence": "medium"
@@ -10775,7 +11004,9 @@
      "sub": [
       "SL2.1.gradient",
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1M1A1A1: midpoint, gradient through origin, line equation with surds; routine signposted steps"
     },
     {
      "label": "b",
@@ -10792,7 +11023,9 @@
      ],
      "subPassB": [
       "SL2.1.intersection-lines"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1A1: use the perpendicular condition to place B at x = 6, then area as two triangles; key decomposition not signposted"
     }
    ],
    "confidence": "medium"
@@ -10862,7 +11095,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: write down the horizontal asymptote; recall"
     },
     {
      "label": "b",
@@ -10897,7 +11132,9 @@
       "SL2.7.discriminant-parameter",
       "SL2.10.number-of-solutions",
       "SL2.8.rational-equation"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "A1 + M1A1M1A1 + A2: count solutions, form the quadratic from line = curve, use discriminant zero (or tangency at x = 0) for m, then the range of m for two solutions; combined conditions on Paper 1. Above Practice fn-discriminant (2-3): the exam adds a step its generators do not ask"
     }
    ],
    "confidence": "medium"
@@ -10977,7 +11214,9 @@
       "SL2.11.stretch",
       "SL2.11.translate",
       "SL3.7.transformations"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1A1: scale f by 0.7 and match the principal axis or maximum to find the shift q; key link between the two models not signposted"
     }
    ],
    "confidence": "high"
@@ -11008,7 +11247,9 @@
       "SL2.7.discriminant",
       "SL5.2.increasing-decreasing-intervals",
       "SL2.6.complete-square"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1R1A1: complete the square or use the discriminant to argue positivity, then read x > -1 from the numerator of f'; routine signposted steps"
     },
     {
      "label": "b",
@@ -11257,7 +11498,9 @@
      "review": "agreed",
      "sub": [
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: GDC intersections of the quadratic and exponential; one routine Paper 2 skill"
     },
     {
      "label": "b",
@@ -11715,7 +11958,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: substitute t = 0 into the quadratic model; one step"
     },
     {
      "label": "g",
@@ -11736,7 +11981,9 @@
      "subPassB": [
       "SL2.10.solve-gdc",
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "A1M1A1A1: write w as the difference of g and the sine-rule model, GDC solves w = 0 the student set up, then evaluate the position; calculator does the solve"
     }
    ],
    "confidence": "medium"
@@ -11923,7 +12170,9 @@
      "review": "agreed",
      "sub": [
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: gradient and intercept from the two axis intercepts on the graph; short routine procedure"
     },
     {
      "label": "b",
@@ -11950,7 +12199,9 @@
      ],
      "subPassB": [
       "SL2.6.find-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: use the roots read from the graph via symmetry, substitution or factorised form to get b; one routine skill"
     },
     {
      "label": "c",
@@ -12053,7 +12304,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL1.5.exp-log-form"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)(A1)A1: swap x and y, rewrite the log as an exponential, make y the subject; standard inverse procedure. Practice fn-exp-log-inverse-composite has levels 1, 3 only; this part sits between them"
     },
     {
      "label": "c",
@@ -12074,7 +12327,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL2.2.inverse-undo"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: evaluate the inverse at 0 (or reuse part a); one step"
     },
     {
      "label": "d",
@@ -12087,7 +12342,9 @@
      "sub": [
       "SL2.11.describe",
       "SL1.7.log-laws"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(M1)A1A2: split log2(32x^2) with product and power laws into 5 + 2log2 x, then name stretch and translation in order; Paper 1 strategy not laid out. Above Practice fn-transform-describe (1-3): the exam adds a step its generators do not ask"
     }
    ],
    "confidence": "medium"
@@ -12165,7 +12422,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: two direct substitutions into the root function; one keystroke each"
     },
     {
      "label": "b",
@@ -12186,7 +12445,9 @@
      "sub": [
       "SL2.4.zeros-intercepts",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: GDC zeros of the function; one routine Paper 2 skill"
     },
     {
      "label": "c",
@@ -12199,7 +12460,9 @@
      "sub": [
       "SL2.3.sketch-from-equation",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: sketch with endpoints, intercepts and maximum from earlier parts and the GDC; routine graphing"
     }
    ],
    "confidence": "medium"
@@ -12357,7 +12620,9 @@
      "subPassB": [
       "SL2.7.discriminant-parameter",
       "SL2.2.domain"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "R1(A1)(A1)M1A1: realise the log argument must stay positive for all x, form the discriminant in r and solve the quadratic inequality; unsignposted combined conditions. Above Practice fn-discriminant (2-3): the exam adds a step its generators do not ask"
     }
    ],
    "confidence": "medium"
@@ -12509,7 +12774,9 @@
      ],
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: evaluate B(100) and read 1.007 as 0.7% annual growth; routine substitution and interpretation"
     },
     {
      "label": "d",
@@ -12528,7 +12795,9 @@
      ],
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: evaluate the logistic model at t = 100; one keystroke. Below Practice fn-exponential-model (2-4): one step of the chain Practice asks as a whole"
     },
     {
      "label": "e",
@@ -12550,7 +12819,9 @@
      "sub": [
       "SL2.4.max-min",
       "SL2.3.sum-difference"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(M1)A1: build the difference of the two models, GDC finds its maximum, convert t to a year; unsignposted model built and solved on the calculator"
     },
     {
      "label": "f",
@@ -12874,7 +13145,9 @@
      "review": "agreed",
      "sub": [
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: gradient and intercept from the two axis intercepts on the graph; short routine procedure"
     },
     {
      "label": "b",
@@ -12892,7 +13165,9 @@
      ],
      "subPassB": [
       "SL2.6.find-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: use the roots read from the graph via symmetry, substitution or factorised form to get b; one routine skill"
     },
     {
      "label": "c",
@@ -12988,7 +13263,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL1.5.exp-log-form"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)(A1)A1: swap x and y, rewrite the log as an exponential, make y the subject; standard inverse procedure. Practice fn-exp-log-inverse-composite has levels 1, 3 only; this part sits between them"
     },
     {
      "label": "c",
@@ -13009,7 +13286,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL2.2.inverse-undo"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: evaluate the inverse at 0 (or reuse part a); one step"
     },
     {
      "label": "d",
@@ -13121,7 +13400,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: two direct substitutions into the root function; one keystroke each"
     },
     {
      "label": "b",
@@ -13140,7 +13421,9 @@
      ],
      "sub": [
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: GDC zeros of the function; one routine Paper 2 skill"
     },
     {
      "label": "c",
@@ -13161,7 +13444,9 @@
      ],
      "subPassB": [
       "SL2.3.sketch-from-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: sketch with endpoints, intercepts and maximum from earlier parts and the GDC; routine graphing"
     }
    ],
    "confidence": "high"
@@ -13341,7 +13626,9 @@
      "sub": [
       "SL2.7.discriminant-parameter",
       "SL2.2.domain"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "R1(A1)(A1)M1A1: realise the log argument must stay positive for all x, form the discriminant in r and solve the quadratic inequality; unsignposted combined conditions. Above Practice fn-discriminant (2-3): the exam adds a step its generators do not ask"
     }
    ],
    "confidence": "medium"
@@ -13474,7 +13761,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: evaluate B(100) and read 1.005 as 0.5% annual growth; routine substitution and interpretation"
     },
     {
      "label": "d",
@@ -13485,7 +13774,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: evaluate the logistic model at t = 100; one keystroke. Below Practice fn-exponential-model (2-4): one step of the chain Practice asks as a whole"
     },
     {
      "label": "e",
@@ -13505,7 +13796,9 @@
      "subPassB": [
       "SL2.4.max-min",
       "SL2.3.sum-difference"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(M1)A1: build the difference of the two models, GDC finds its maximum, convert t to a year; unsignposted model built and solved on the calculator"
     },
     {
      "label": "f",
@@ -13974,7 +14267,9 @@
      ],
      "subPassB": [
       "SL2.6.complete-square"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)(A1)A1: get a from the leading coefficient, h from the root midpoint or completing the square, then k; several hand steps in a familiar form"
     },
     {
      "label": "b",
@@ -14005,7 +14300,9 @@
      ],
      "subPassB": [
       "SL2.6.sketch"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1A1: sketch the parabola with intercepts and vertex already known; routine graphing"
     },
     {
      "label": "c",
@@ -14016,7 +14313,9 @@
      "review": "agreed",
      "sub": [
       "SL2.7.inequality"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)(A1)A1: rearrange f(x) <= 40 to a quadratic, find critical values by hand, choose the interval; chained steps without a calculator"
     },
     {
      "label": "d",
@@ -14048,7 +14347,9 @@
       "SL2.5.composite-expression",
       "SL2.7.inequality",
       "SL2.9.exp-log-inverse"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(M1)A1: compose f with ln x, reuse the interval from (c) for ln x and exponentiate; two skills chained"
     }
    ],
    "confidence": "medium"
@@ -14613,7 +14914,9 @@
      "sub": [
       "SL2.7.inequality",
       "SL1.2.sum-unknown"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)A1: set n(3n+1)/2 <= 728, GDC solves or tables it, take the largest whole n; calculator finds the bound from a set-up inequality"
     },
     {
      "label": "e",
@@ -14692,7 +14995,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL2.8.rational-inverse"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: find the inverse of the rational function (or f(f(x))) and note it equals f; routine signposted procedure. Practice fn-inverse-algebraic has levels 1, 3 only; this part sits between them"
     },
     {
      "label": "b",
@@ -14714,7 +15019,9 @@
      "sub": [
       "SL2.4.max-min",
       "SL2.2.inverse-undo"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)(A1)A1A1: build the distance OP in k and minimise on the GDC, or use symmetry about y = x; model built and solved with the calculator"
     },
     {
      "label": "c",
@@ -14725,7 +15032,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: quote both asymptotes of a linear-over-linear function in c and d; recall"
     },
     {
      "label": "d",
@@ -14745,7 +15054,9 @@
      ],
      "subPassB": [
       "SL2.5.find-inverse"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1: use self-inverse to equate the asymptotes (or inverse) and get d; short but the key idea is not signposted"
     },
     {
      "label": "e",
@@ -14776,7 +15087,9 @@
      "subPassB": [
       "SL2.8.sketch-rational",
       "SL2.3.sketch-from-info"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1A1A1A1: sketch 1/g with asymptotes from the zero and asymptote of g, the hole at -3 and the intercept; several linked features"
     }
    ],
    "confidence": "medium"
@@ -14852,7 +15165,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: evaluate f(0); one substitution"
     },
     {
      "label": "b",
@@ -14863,7 +15178,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: state the horizontal asymptote from the leading coefficients; recall"
     },
     {
      "label": "c",
@@ -14886,7 +15203,9 @@
      "sub": [
       "SL2.2.range",
       "SL2.11.reflect"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1: reflect f in the x-axis on x >= 0, find both range ends and which is included; key idea and endpoint care not signposted"
     }
    ],
    "confidence": "medium"
@@ -14945,7 +15264,9 @@
      "sub": [
       "SL2.7.discriminant-parameter",
       "SL2.7.inequality"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1A1: set discriminant > 0, expand in k, solve the quadratic inequality by hand; several chained steps"
     },
     {
      "label": "b",
@@ -14964,7 +15285,9 @@
      ],
      "subPassB": [
       "SL2.7.discriminant-parameter"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1: add the product-of-roots > 0 condition to the result of (a); short, but the extra condition is not signposted"
     }
    ],
    "confidence": "high"
@@ -15239,7 +15562,9 @@
      "subPassB": [
       "SL2.5.find-inverse",
       "SL2.11.describe"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1 A1A1: invert 1 + log2 x, then rewrite 4^x as 2^(2x) to name the translation and stretch in order; two skills chained, link not given"
     },
     {
      "label": "c",
@@ -15252,7 +15577,9 @@
      "sub": [
       "SL2.5.composite-expression",
       "SL1.7.log-laws"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1(A1)A1: compose and simplify 4^(1+log2 x) with index and log laws to 4x^2; show-that whose steps are not laid out, but short"
     },
     {
      "label": "d",
@@ -15854,7 +16181,9 @@
      ],
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read f(-3) from the graph; one step"
     },
     {
      "label": "b",
@@ -15873,7 +16202,9 @@
      "subPassB": [
       "SL2.2.range",
       "SL2.2.inverse-undo"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: domain of the inverse is the range read from the graph; recall"
     },
     {
      "label": "c",
@@ -15894,7 +16225,9 @@
      "subPassB": [
       "SL2.2.inverse-undo",
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: apply f to both sides using f(-3), solve the linear equation; routine inverse step. Practice fn-graph-table-composite-inverse has levels 1, 3 only; this part sits between them"
     }
    ],
    "confidence": "medium"
@@ -15954,7 +16287,9 @@
      ],
      "subPassB": [
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1: equate line and curve and rearrange to the given quadratic; routine show-that. Practice fn-curve-intersection-quadratic has levels 1, 3 only; this part sits between them"
     },
     {
      "label": "b",
@@ -15974,7 +16309,9 @@
      "subPassB": [
       "SL2.7.discriminant-parameter",
       "SL5.4.tangency-condition"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1A1A1A1: set the discriminant to zero for tangency and solve the quadratic in m for surd roots; several hand steps in a familiar form"
     }
    ],
    "confidence": "medium"
@@ -16205,7 +16542,9 @@
      "sub": [
       "SL2.7.solve-equation",
       "SL2.7.inequality"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: factorise the quadratic, then sign diagram for > 0; routine signposted steps"
     },
     {
      "label": "b",
@@ -16218,7 +16557,9 @@
      "sub": [
       "SL2.9.log-graph",
       "SL2.4.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: asymptotes at the roots already found in (a); copies an earlier result. Below Practice fn-log-of-quadratic (2-3): one step of the chain Practice asks as a whole"
     },
     {
      "label": "c",
@@ -16239,7 +16580,9 @@
      "subPassB": [
       "SL2.7.solve-equation",
       "SL1.5.exp-log-form"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1A1: log = 0 means argument = 1, solve the new quadratic by formula for exact surds; two skills chained by hand"
     },
     {
      "label": "d",
@@ -16252,7 +16595,9 @@
      "sub": [
       "SL2.6.vertex",
       "SL1.5.exp-log-form"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)A1(A1)A1(M1)A1: see the log is largest where its quadratic argument peaks, find the vertex value 9, solve log_k 9 = 2 and reject k = -3; unsignposted Paper 1 strategy. Above Practice fn-log-of-quadratic (2-3): the exam adds a step its generators do not ask"
     }
    ],
    "confidence": "medium"
@@ -16485,7 +16830,9 @@
      ],
      "sub": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1R1: evaluate f(1.63) and compare with 2.16 to justify below; routine substitution with a reason. Practice fn-evaluate-function has levels 1, 4 only; this part sits between them"
     },
     {
      "label": "c",
@@ -16496,7 +16843,9 @@
      "review": "agreed",
      "sub": [
       "SL2.1.gradient"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: gradient from the general form of the line; one step"
     },
     {
      "label": "d",
@@ -16527,7 +16876,9 @@
      "subPassB": [
       "SL2.4.intersection",
       "SL5.4.tangent-meets-axes-or-curve"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: GDC intersection of the line and the curve; one routine Paper 2 skill"
     },
     {
      "label": "f",
@@ -16788,7 +17139,9 @@
       "SL2.11.translate",
       "SL2.11.reflect",
       "SL2.11.stretch"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1A1: match four transformed graphs (two translations, reflection in y-axis, horizontal stretch) to their equations; four quick identifications of one skill"
     }
    ],
    "confidence": "high"
@@ -16880,7 +17233,9 @@
      "sub": [
       "SL2.6.find-equation",
       "SL2.6.y-intercept"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1: read c from the y-intercept, substitute the x-intercept to get a; routine signposted steps"
     },
     {
      "label": "b",
@@ -16952,7 +17307,9 @@
      "sub": [
       "SL2.6.vertex",
       "SL2.6.axis-symmetry"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1AG: vertex x from -b/2a, substitute into line and quadratic to confirm p; short signposted show-that"
     },
     {
      "label": "b",
@@ -16972,7 +17329,9 @@
      "subPassB": [
       "SL2.6.vertex",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)(M1)(A1)A1: vertex x in terms of q, substitute into both curve and line, solve q^2-4q=0 and reject q=0; chained skills with a parameter, by hand"
     }
    ],
    "confidence": "high"
@@ -16991,7 +17350,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1: evaluate a linear function then swap x and y for the inverse; routine procedure"
     },
     {
      "label": "b",
@@ -17002,7 +17363,9 @@
      "review": "agreed",
      "sub": [
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: read gradient and intercept from the graph and write the line; short routine procedure"
     },
     {
      "label": "c",
@@ -17028,7 +17391,9 @@
      "subPassB": [
       "SL2.2.inverse-undo",
       "SL2.5.find-inverse"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: use h^-1(x)=-2 means x=h(-2), or invert h and solve; one routine idea"
     },
     {
      "label": "d",
@@ -17047,7 +17412,9 @@
      ],
      "subPassB": [
       "SL2.5.composite-expression"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1: compose f with h (or f^-1 with g), equate coefficients to find m and c; two function skills chained, key idea not signposted"
     },
     {
      "label": "e",
@@ -17059,7 +17426,9 @@
      "sub": [
       "SL2.5.identity",
       "SL2.5.find-inverse"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognise k is h^-1 and rearrange; short routine inverse"
     },
     {
      "label": "f",
@@ -17070,7 +17439,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.inverse-undo"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: state reflection in y=x; quoted fact"
     }
    ],
    "confidence": "high"
@@ -17243,7 +17614,9 @@
      "subPassB": [
       "SL2.7.solve-equation",
       "SL3.5.unit-circle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: quadratic formula with surd coefficients, simplify to root2+-1, choose root using tan22.5<1; hand surd work plus a justified root choice"
     }
    ],
    "confidence": "medium"
@@ -17482,7 +17855,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: write down vertical and horizontal asymptotes of a linear-over-linear function; recall"
     },
     {
      "label": "b",
@@ -17558,7 +17933,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: substitute t=12 into the model and round to an integer; one substitution"
     },
     {
      "label": "b",
@@ -17666,7 +18043,9 @@
      "subPassB": [
       "SL2.10.context-apply",
       "SL2.9.find-parameters"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: set G(15)=6995 and solve for A on the GDC; routine one-skill Paper 2 solve of a signposted equation"
     },
     {
      "label": "f",
@@ -17706,7 +18085,9 @@
      "subPassB": [
       "SL2.9.exp-model",
       "SL2.4.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: one reason comparing bounded and unbounded models; short interpretation"
     }
    ],
    "confidence": "medium"
@@ -17931,7 +18312,9 @@
      ],
      "subPassB": [
       "NEW:SL2.8.find-constants|Find unknown constants in a rational function from given points"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1M1A1: substitute two given points, solve the linear pair for A and B; routine signposted steps"
     },
     {
      "label": "b",
@@ -17953,7 +18336,9 @@
      "subPassB": [
       "SL2.11.describe",
       "SL2.8.transformed-reciprocal"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1A1(A1)A1: rewrite as 2+14/(x-4), then name translation and vertical stretch in a valid order; two chained skills by hand, ordering matters"
     }
    ],
    "confidence": "high"
@@ -18039,7 +18424,9 @@
       "SL2.7.solve-equation",
       "SL3.2.area-sine",
       "SL3.5.exact-triangle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1 (M1)(A1)A1: square AB=7 to a quadratic, reject the invalid root, then half ab sin60 exactly; two chained skills in familiar exam form"
     }
    ],
    "confidence": "high"
@@ -18056,7 +18443,9 @@
      "review": "agreed",
      "sub": [
       "SL2.7.discriminant-parameter"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1M1AG: write the discriminant, require it negative, pick the largest positive integer k; short routine show-that"
     },
     {
      "label": "b",
@@ -18068,7 +18457,9 @@
      "sub": [
       "SL2.6.axis-symmetry",
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1: axis of symmetry from -b/2a, substitute for the minimum point; routine signposted steps"
     },
     {
      "label": "c",
@@ -18129,7 +18520,9 @@
      "sub": [
       "SL2.4.zeros-intercepts",
       "SL1.7.solve-with-logs"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1 (M1)(M1)A1A1: y-intercept by substitution, then x-intercept by factorising e^x(5-e^x)=0 and taking ln; two intercepts with an exponential equation by hand"
     },
     {
      "label": "b",
@@ -18140,7 +18533,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.range"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: state range from the given maximum value; read off"
     },
     {
      "label": "c",
@@ -18509,7 +18904,9 @@
      "sub": [
       "SL2.4.max-min",
       "SL5.8.optimise-given-function"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: minimise the given S(r) on the GDC and read S and r; routine one-skill Paper 2 part"
     }
    ],
    "confidence": "medium"
@@ -18587,7 +18984,9 @@
      "subPassB": [
       "SL2.4.zeros-intercepts",
       "SL5.9.motion-graphs"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read the first positive zero of s(t) from the GDC; one keystroke"
     },
     {
      "label": "e",
@@ -18649,7 +19048,9 @@
      "sub": [
       "SL2.6.axis-symmetry",
       "SL2.6.factorised-form"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1AG: roots 2 and q, axis of symmetry is their midpoint so q=6; short routine show-that"
     },
     {
      "label": "b",
@@ -18660,7 +19061,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: substitute x=4 into f for the vertex; one substitution"
     },
     {
      "label": "c",
@@ -18671,7 +19074,9 @@
      "review": "agreed",
      "sub": [
       "SL2.2.range"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: range f(x)>=-12 from the minimum found earlier; copies an earlier result"
     }
    ],
    "confidence": "high"
@@ -18858,7 +19263,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1 (M1)A1: vertical asymptote from the denominator, horizontal from the ratio of x-coefficients or limit; routine procedure"
     },
     {
      "label": "b",
@@ -18869,7 +19276,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.rational-intercepts"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: numerator zero for the x-intercept and f(0) for the y-intercept; routine signposted steps"
     },
     {
      "label": "c",
@@ -18884,7 +19293,9 @@
       "SL2.11.describe",
       "SL2.5.composite-expression",
       "SL2.2.range"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1 (M1)A1: see g(f(x))=f(x)+4 as a vertical translation, then shift the horizontal asymptote to give the range; two chained skills, range step not signposted"
     }
    ],
    "confidence": "high"
@@ -19067,7 +19478,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: substitute t=0 into the model; one substitution"
     },
     {
      "label": "b",
@@ -19078,7 +19491,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: substitute t=15 and evaluate on the calculator; one substitution"
     },
     {
      "label": "c",
@@ -19106,7 +19521,9 @@
      "subPassB": [
       "SL2.9.exp-graph",
       "SL2.4.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: state the long-run temperature as the constant term; recall"
     }
    ],
    "confidence": "medium"
@@ -19225,7 +19642,9 @@
      "review": "agreed",
      "sub": [
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: read local max and min coordinates from the GDC; one calculator operation each"
     },
     {
      "label": "b",
@@ -19518,7 +19937,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.complete-square"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: complete the square on a monic quadratic; one routine procedure"
     },
     {
      "label": "b",
@@ -19529,7 +19950,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: read the vertex from the completed-square form; write-down"
     },
     {
      "label": "c",
@@ -19540,7 +19963,9 @@
      "review": "agreed",
      "sub": [
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: square root of the minimum value 16; one step"
     }
    ],
    "confidence": "high"
@@ -19587,7 +20012,9 @@
      "review": "agreed",
      "sub": [
       "SL2.5.composite-expression"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1AG: substitute g into f and expand to the given form; routine signposted steps"
     },
     {
      "label": "b",
@@ -19716,7 +20143,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.rational-intercepts"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: substitute x=0 and set numerator zero for the intercepts; one step each"
     },
     {
      "label": "b",
@@ -19727,7 +20156,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.asymptotes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: write down both asymptotes of a linear-over-linear function; recall"
     },
     {
      "label": "c",
@@ -19738,7 +20169,9 @@
      "review": "agreed",
      "sub": [
       "SL2.8.sketch-rational"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: sketch two branches with the found asymptotes and intercepts; routine once earlier parts are done"
     },
     {
      "label": "d",
@@ -19761,7 +20194,9 @@
       "SL2.5.find-inverse",
       "SL2.5.inverse-domain-range",
       "SL2.8.rational-inverse"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1 A1: swap x and y, collect y terms and factor to invert a rational function, then give its domain; several algebraic steps by hand"
     },
     {
      "label": "e",
@@ -19783,7 +20218,9 @@
      "sub": [
       "SL2.8.rational-equation",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1(M1)A1: equate f to its inverse (or to x), clear fractions to 2x^2-9x+9=0 and solve; two chained skills in familiar exam form"
     }
    ],
    "confidence": "medium"
@@ -20162,7 +20599,9 @@
      "sub": [
       "SL2.4.max-min",
       "SL5.8.optimise-given-function"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: minimise the given A(r) on the GDC, read A and r; routine one-skill Paper 2 part"
     }
    ],
    "confidence": "medium"
@@ -20354,7 +20793,9 @@
      ],
      "subPassB": [
       "SL2.10.inequality-graphical"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)A1: set up n^2+99n>750(1-0.6^n) from earlier results, solve on GDC and round up to least n; least n by technology"
     }
    ],
    "confidence": "medium"
@@ -20431,7 +20872,9 @@
      "sub": [
       "SL2.3.sketch-from-equation",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: sketch the curve over its domain from the GDC and label the maximum; routine technology procedure"
     },
     {
      "label": "b",
@@ -20714,7 +21157,9 @@
      "sub": [
       "SL2.5.find-inverse",
       "SL2.8.rational-inverse"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: swap x and y and rearrange to invert a rational function; one routine procedure"
     },
     {
      "label": "b",
@@ -20726,7 +21171,9 @@
      "sub": [
       "SL2.5.composite-expression",
       "SL2.5.identity"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: apply f^-1 to both sides of f(g(x/3))=x and rescale to g(x)=f^-1(3x); short but key idea not signposted"
     }
    ],
    "confidence": "medium"
@@ -20744,7 +21191,9 @@
      "sub": [
       "SL2.6.factorised-form",
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1 A1(M1)A1: roots from intercept form, vertex at their midpoint and substitute; routine signposted steps"
     },
     {
      "label": "b",
@@ -20763,7 +21212,9 @@
      ],
      "subPassB": [
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: h and k from the vertex found in (a); copies an earlier result"
     },
     {
      "label": "c",
@@ -20781,7 +21232,9 @@
      "subPassB": [
       "SL2.1.gradient",
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: two points on the line from the graph and gradient formula for m; routine procedure"
     },
     {
      "label": "d",
@@ -20794,7 +21247,9 @@
      "sub": [
       "SL2.7.discriminant-parameter",
       "SL2.10.number-of-solutions"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)A1 (A1)A1: translated parabola needs vertex above the axis (or discriminant) for two roots, plus f(0)<0 for both positive, giving 8<p<9; combines conditions on a parameter"
     }
    ],
    "confidence": "medium"
@@ -21023,7 +21478,9 @@
      "review": "agreed",
      "sub": [
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: initial value at t=0; one substitution"
     },
     {
      "label": "b",
@@ -21036,7 +21493,9 @@
      "sub": [
       "SL2.9.find-parameters",
       "SL1.7.solve-with-logs"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: substitute half the initial volume and t=4, solve for k on GDC or by logs; routine one-skill Paper 2 part"
     },
     {
      "label": "c",
@@ -21058,7 +21517,9 @@
      "sub": [
       "SL2.9.exp-model",
       "SL1.7.solve-with-logs"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: put k back into the model, set V=8 and solve for t on the GDC; routine one-skill Paper 2 part"
     }
    ],
    "confidence": "medium"
