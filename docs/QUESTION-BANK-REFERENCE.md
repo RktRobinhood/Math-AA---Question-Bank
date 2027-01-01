@@ -187,11 +187,12 @@ Every question is tagged **per part**: (a), (b), (c)(i) and so on. Each part has
 
 - `data/syllabus.json` holds the tagging rules: what each statement covers and when it applies. Boundaries like 5.3 vs 5.6 or 4.9 vs 4.12 are spelled out there.
 - `data/tags.json` holds the per-part tags.
+  - Each question records its `source`, where it comes from. The one value so far is `"ib-exam"`, an IB examination paper, and every question in the four tag files has it. The build refuses a question with no `source` or with another value. A new value, such as a specimen paper or a teacher-written set, is added to this list (and to `SOURCES` in `scripts/build.mjs`) when such a question first arrives.
   - Each part was tagged by two independent reviewers working blind from the question and markscheme.
   - Where they disagreed, an adjudicator decided and recorded a `rationale`, along with both original tag sets. These parts are marked `"review": "adjudicated"`.
   - To correct a tag, edit this file and re-run the build.
 - **Sub-tags** ([#5](https://github.com/RktRobinhood/Math-AA---Question-Bank/issues/5)): each statement lists its `subtags`, the skills inside it, with ids like `SL2.1.gradient`. A part's `sub` names the skills that earn its marks: at least one under each of its codes, and none from other statements.
-  - AA SL's sub-tags are Wasteland Academy's skill map (`curriculum/aa-sl.json`), id for id. AI statements shared with AA take AA's list.
+  - AA SL's sub-tags are Wasteland Academy's skill map (`curriculum/aa-sl.json`), id for id. AI statements shared with AA take AA's list, and a `shared` entry in `data/syllabus-ai.json` may add AI-only sub-tags after it (such as `SL2.4.interval-from-graph` and `SL5.5.area-between-curves`). A type brief whose home is AA SL or AA HL names only AA's list.
   - `node scripts/build.mjs --todo-sub <course> [prefix]` lists tagged questions whose parts still lack sub-tags, with the sub-tags each part may use.
 - `data/crops.json` lists, for each question, its section, its images, its parts and their marks, and where each part label sits on the image (`anchor`).
   - A part with sub-parts is anchored at its letter's line, not at its "(i)". `scripts/part_anchors.py` repairs a manifest from the images (Tesseract) where an anchor sits below its label.

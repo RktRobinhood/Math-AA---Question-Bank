@@ -2,6 +2,7 @@
  "about": "Per-part syllabus tags for AA HL. Each part was tagged by two independent blind reviewers against data/syllabus.json and data/syllabus-aa-hl.json; parts where they disagreed were settled by an adjudicator (review: adjudicated, with rationale and both original tag sets). HL appearances of SL questions (data/shared.json) take the SL tags and are not listed here.",
  "questions": {
   "aa-hl-2021-may-tz1-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -20,6 +21,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz1-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -47,6 +49,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz1-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -66,6 +69,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz1-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -95,6 +99,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz1-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -158,6 +163,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz1-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -205,6 +211,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz1-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -236,6 +243,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz1-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -284,6 +292,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz1-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -323,6 +332,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz1-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -373,6 +383,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz1-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -479,6 +490,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz1-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -582,6 +594,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz1-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -832,6 +845,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz1-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -999,6 +1013,7 @@
    "confidence": "low"
   },
   "aa-hl-2021-may-tz2-p1-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -1029,6 +1044,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz2-p1-q05": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -1059,6 +1075,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz2-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -1075,6 +1092,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz2-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -1122,6 +1140,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz2-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -1160,6 +1179,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz2-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -1312,6 +1332,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz2-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -1386,6 +1407,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz2-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -1413,6 +1435,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz2-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -1449,6 +1472,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz2-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -1467,6 +1491,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz2-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -1519,6 +1544,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-may-tz2-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -1618,6 +1644,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz2-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -1759,6 +1786,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz2-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -1950,6 +1978,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-may-tz2-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -2150,6 +2179,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-nov-tz0-p1-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2213,6 +2243,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p1-q03": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -2231,6 +2262,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2259,6 +2291,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -2278,6 +2311,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2315,6 +2349,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2386,6 +2421,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2480,6 +2516,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p2-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2541,6 +2578,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2576,6 +2614,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2612,6 +2651,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-nov-tz0-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2650,6 +2690,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2758,6 +2799,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p2-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2850,6 +2892,7 @@
    "confidence": "medium"
   },
   "aa-hl-2021-nov-tz0-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -2941,6 +2984,7 @@
    "confidence": "high"
   },
   "aa-hl-2021-nov-tz0-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3118,6 +3162,7 @@
    "confidence": "low"
   },
   "aa-hl-2021-nov-tz0-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -3290,6 +3335,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz1-p1-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -3318,6 +3364,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz1-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -3343,6 +3390,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz1-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3374,6 +3422,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz1-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -3399,6 +3448,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz1-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3427,6 +3477,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz1-p1-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3472,6 +3523,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz1-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3569,6 +3621,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz1-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3672,6 +3725,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz1-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3707,6 +3761,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz1-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3763,6 +3818,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz1-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3792,6 +3848,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz1-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3821,6 +3878,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz1-p2-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3893,6 +3951,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz1-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -3949,6 +4008,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz1-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -4092,6 +4152,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz1-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -4348,6 +4409,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz2-p1-q03": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -4401,6 +4463,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz2-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -4442,6 +4505,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz2-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -4478,6 +4542,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz2-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -4509,6 +4574,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz2-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -4525,6 +4591,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz2-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -4583,6 +4650,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz2-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -4671,6 +4739,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz2-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -4690,6 +4759,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz2-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -4738,6 +4808,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz2-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -4759,6 +4830,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz2-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -4787,6 +4859,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-may-tz2-p2-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -4892,6 +4965,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz2-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -4980,6 +5054,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz2-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5101,6 +5176,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz2-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -5335,6 +5411,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-may-tz2-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5575,6 +5652,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p1-q05": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5604,6 +5682,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-nov-tz0-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -5631,6 +5710,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-nov-tz0-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5675,6 +5755,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5714,6 +5795,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p1-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5798,6 +5880,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5828,6 +5911,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-nov-tz0-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5901,6 +5985,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5938,6 +6023,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-nov-tz0-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -5983,6 +6069,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -6009,6 +6096,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6048,6 +6136,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6108,6 +6197,7 @@
    "confidence": "high"
   },
   "aa-hl-2022-nov-tz0-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6186,6 +6276,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6342,6 +6433,7 @@
    "confidence": "medium"
   },
   "aa-hl-2022-nov-tz0-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6541,6 +6633,7 @@
    "confidence": "low"
   },
   "aa-hl-2023-may-tz1-p1-q03": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -6571,6 +6664,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz1-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -6589,6 +6683,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz1-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -6618,6 +6713,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz1-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6656,6 +6752,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz1-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -6684,6 +6781,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz1-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6766,6 +6864,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz1-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6861,6 +6960,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz1-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6890,6 +6990,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz1-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -6929,6 +7030,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz1-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -6957,6 +7059,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz1-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -6980,6 +7083,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz1-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7076,6 +7180,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz1-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7170,6 +7275,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz1-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7301,6 +7407,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz1-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7552,6 +7659,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz2-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7579,6 +7687,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz2-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -7596,6 +7705,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz2-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7649,6 +7759,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz2-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7707,6 +7818,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz2-p1-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7782,6 +7894,7 @@
    "confidence": "low"
   },
   "aa-hl-2023-may-tz2-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7864,6 +7977,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz2-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7946,6 +8060,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz2-p2-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -7973,6 +8088,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz2-p2-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -8001,6 +8117,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz2-p2-q04": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -8019,6 +8136,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz2-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -8058,6 +8176,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz2-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -8086,6 +8205,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz2-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -8145,6 +8265,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz2-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -8170,6 +8291,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-may-tz2-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -8240,6 +8362,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz2-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -8335,6 +8458,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz2-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -8501,6 +8625,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-may-tz2-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -8701,6 +8826,7 @@
    "confidence": "low"
   },
   "aa-hl-2023-nov-tz0-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -8973,6 +9099,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz0-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -9114,6 +9241,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz1-p1-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9141,6 +9269,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9170,6 +9299,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q03": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9197,6 +9327,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q04": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -9215,6 +9346,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q05": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -9240,6 +9372,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -9257,6 +9390,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -9274,6 +9408,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9303,6 +9438,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9342,6 +9478,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz1-p1-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9393,6 +9530,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9492,6 +9630,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9545,6 +9684,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz1-p2-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9574,6 +9714,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz1-p2-q04": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9616,6 +9757,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9645,6 +9787,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9674,6 +9817,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9716,6 +9860,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz1-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9763,6 +9908,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p2-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9833,6 +9979,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz1-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -9941,6 +10088,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz1-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10043,6 +10191,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz2-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -10060,6 +10209,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz2-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -10077,6 +10227,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz2-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10106,6 +10257,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz2-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10145,6 +10297,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz2-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10244,6 +10397,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz2-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10297,6 +10451,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz2-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10326,6 +10481,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz2-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10355,6 +10511,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz2-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10397,6 +10554,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz2-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10444,6 +10602,7 @@
    "confidence": "high"
   },
   "aa-hl-2023-nov-tz2-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10554,6 +10713,7 @@
    "confidence": "medium"
   },
   "aa-hl-2023-nov-tz2-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10658,6 +10818,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz1-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -10676,6 +10837,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz1-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -10704,6 +10866,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz1-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10732,6 +10895,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz1-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10783,6 +10947,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz1-p1-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10866,6 +11031,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz1-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -10966,6 +11132,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz1-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11097,6 +11264,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz1-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11151,6 +11319,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz1-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -11170,6 +11339,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz1-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11206,6 +11376,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz1-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11243,6 +11414,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz1-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11342,6 +11514,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz1-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11444,6 +11617,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz1-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -11679,6 +11853,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz1-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11812,6 +11987,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p1-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -11837,6 +12013,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11884,6 +12061,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11933,6 +12111,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -11959,6 +12138,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz2-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -11998,6 +12178,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz2-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -12097,6 +12278,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -12204,6 +12386,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -12227,6 +12410,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz2-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -12264,6 +12448,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -12317,6 +12502,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -12358,6 +12544,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p2-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -12425,6 +12612,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-may-tz2-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -12537,6 +12725,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -12668,6 +12857,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-may-tz2-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -12847,6 +13037,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-nov-tz0-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -12883,6 +13074,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-nov-tz0-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -12924,6 +13116,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-nov-tz0-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -12971,6 +13164,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-nov-tz0-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13019,6 +13213,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-nov-tz0-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13079,6 +13274,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-nov-tz0-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13194,6 +13390,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-nov-tz0-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13232,6 +13429,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-nov-tz0-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13270,6 +13468,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-nov-tz0-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13301,6 +13500,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-nov-tz0-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13333,6 +13533,7 @@
    "confidence": "high"
   },
   "aa-hl-2024-nov-tz0-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13425,6 +13626,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-nov-tz0-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13525,6 +13727,7 @@
    "confidence": "medium"
   },
   "aa-hl-2024-nov-tz0-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13722,6 +13925,7 @@
    "confidence": "low"
   },
   "aa-hl-2024-nov-tz0-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -13929,6 +14133,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz1-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -13957,6 +14162,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz1-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -13987,6 +14193,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz1-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14035,6 +14242,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz1-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -14054,6 +14262,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz1-p1-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14157,6 +14366,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz1-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14203,6 +14413,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz1-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14285,6 +14496,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz1-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14331,6 +14543,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz1-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14381,6 +14594,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz1-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14423,6 +14637,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz1-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14460,6 +14675,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz1-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14541,6 +14757,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz1-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14643,6 +14860,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz1-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14770,6 +14988,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz1-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14954,6 +15173,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz2-p1-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -14981,6 +15201,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p1-q04": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15012,6 +15233,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -15037,6 +15259,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15076,6 +15299,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz2-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -15094,6 +15318,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15151,6 +15376,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15242,6 +15468,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz2-p2-q04": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15270,6 +15497,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15299,6 +15527,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -15316,6 +15545,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15367,6 +15597,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15443,6 +15674,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz2-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15568,6 +15800,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz2-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -15761,6 +15994,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz2-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -15891,6 +16125,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p1-q03": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -15910,6 +16145,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz3-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -15937,6 +16173,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz3-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -15971,6 +16208,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -16000,6 +16238,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz3-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -16035,6 +16274,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -16136,6 +16376,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -16207,6 +16448,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p2-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -16232,6 +16474,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -16266,6 +16509,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz3-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -16292,6 +16536,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -16318,6 +16563,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -16375,6 +16621,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -16455,6 +16702,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz3-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -16538,6 +16786,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-may-tz3-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -16719,6 +16968,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-may-tz3-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -16930,6 +17180,7 @@
    "confidence": "low"
   },
   "aa-hl-2025-nov-tz1-p1-q05": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -16961,6 +17212,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz1-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -16978,6 +17230,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz1-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -17016,6 +17269,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz1-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -17066,6 +17320,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz1-p1-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -17141,6 +17396,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz1-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -17232,6 +17488,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz1-p2-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -17250,6 +17507,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz1-p2-q05": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -17287,6 +17545,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz1-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -17321,6 +17580,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz1-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -17339,6 +17599,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz1-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -17358,6 +17619,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz1-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -17431,6 +17693,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz1-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -17564,6 +17827,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz1-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -17787,6 +18051,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz1-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -17977,6 +18242,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz3-p1-q05": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18023,6 +18289,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz3-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -18040,6 +18307,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz3-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18070,6 +18338,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz3-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18134,6 +18403,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz3-p1-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18231,6 +18501,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz3-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18302,6 +18573,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz3-p2-q05": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -18335,6 +18607,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz3-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -18363,6 +18636,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz3-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18401,6 +18675,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz3-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18441,6 +18716,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz3-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -18457,6 +18733,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz3-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18508,6 +18785,7 @@
    "confidence": "high"
   },
   "aa-hl-2025-nov-tz3-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18573,6 +18851,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz3-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18733,6 +19012,7 @@
    "confidence": "medium"
   },
   "aa-hl-2025-nov-tz3-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18871,6 +19151,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -18888,6 +19169,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz1-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18927,6 +19209,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -18958,6 +19241,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz1-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -19010,6 +19294,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -19106,6 +19391,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -19177,6 +19463,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -19193,6 +19480,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz1-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -19220,6 +19508,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz1-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -19291,6 +19580,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -19335,6 +19625,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -19431,6 +19722,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -19521,6 +19813,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -19802,6 +20095,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz1-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -19985,6 +20279,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p1-q03": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -20003,6 +20298,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz2-p1-q04": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20033,6 +20329,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p1-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -20050,6 +20347,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz2-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -20067,6 +20365,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz2-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20094,6 +20393,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz2-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -20113,6 +20413,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz2-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20215,6 +20516,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20305,6 +20607,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p2-q05": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -20322,6 +20625,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz2-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20350,6 +20654,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz2-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20389,6 +20694,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20418,6 +20724,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20470,6 +20777,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20571,6 +20879,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -20672,6 +20981,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -20859,6 +21169,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz2-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21013,6 +21324,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz3-p1-q04": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -21040,6 +21352,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz3-p1-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21079,6 +21392,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz3-p1-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -21097,6 +21411,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz3-p1-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "",
@@ -21114,6 +21429,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz3-p1-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21216,6 +21532,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz3-p1-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21300,6 +21617,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz3-p2-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21349,6 +21667,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz3-p2-q06": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21377,6 +21696,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz3-p2-q07": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21417,6 +21737,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz3-p2-q08": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21446,6 +21767,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz3-p2-q09": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21475,6 +21797,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz3-p2-q10": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21528,6 +21851,7 @@
    "confidence": "high"
   },
   "aa-hl-2026-may-tz3-p2-q11": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21631,6 +21955,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz3-p2-q12": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a",
@@ -21723,6 +22048,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz3-p3-q01": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
@@ -21968,6 +22294,7 @@
    "confidence": "medium"
   },
   "aa-hl-2026-may-tz3-p3-q02": {
+   "source": "ib-exam",
    "parts": [
     {
      "label": "a(i)",
