@@ -4,7 +4,8 @@
   "scale": "Levels 1 to 4, the same as Practice (QBEngine.LEVELS) and Wasteland's catalogue: 1 Recall, 2 Procedure, 3 Paper 1 exam level, 4 Paper 2 exam level or a harder Paper 1 item. See docs/difficulty.md.",
   "topics": [
    "1",
-   "2"
+   "2",
+   "3"
   ],
   "batches": [
    {
@@ -22,6 +23,14 @@
     "by": "Curriculum Author agent (Paperclip FAL-2280), from each part's markscheme",
     "approval": "Owner decision on wasteland-academy#726 (Paperclip FAL-2238, card d02b0508): agent-assigned and checked against Practice, no owner review",
     "calibration": "48 Practice items rated blind: 34 exact (71%), 47 within one level (98%). 131 of 171 parts linked to a Practice type sit at one of its levels; the other 40 say why in their reason"
+   },
+   {
+    "topic": "3",
+    "parts": 217,
+    "date": "2027-01-02",
+    "by": "Curriculum Author agent (Paperclip FAL-2281), from each part's markscheme",
+    "approval": "Owner decision on wasteland-academy#726 (Paperclip FAL-2238, card d02b0508): agent-assigned and checked against Practice, no owner review",
+    "calibration": "48 Practice items rated blind: 30 exact (62.5%), 47 within one level (98%). 123 of 165 parts linked to a Practice type with levels sit at one of its levels; the other 42 say why in their reason"
    }
   ]
  },
@@ -268,7 +277,9 @@
      "subPassB": [
       "SL3.6.prove-identity",
       "SL1.6.identity-lhs-rhs"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1 AG: expand sin 2x and cos 2x with double angle formulae and simplify to the given form; short one-sided show-that"
     },
     {
      "label": "b",
@@ -291,7 +302,9 @@
      "subPassB": [
       "SL3.8.factorise-not-divide",
       "SL3.8.solve-basic"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1(M1)(A1)A2: factorise using the identity from (a), solve tan x=1 and sin x=-1/2, all four exact values in the interval; two chained skills by hand"
     }
    ],
    "confidence": "high"
@@ -698,7 +711,9 @@
      "sub": [
       "SL3.7.model-context",
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1A1(M1)A1: build a, b, c of the Ferris wheel cosine model from the context, including the negative sign of a and the period; several linked values from an unsignposted model"
     }
    ],
    "confidence": "high"
@@ -867,7 +882,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: rearrange arc length 28=r theta for r; one step"
     },
     {
      "label": "b",
@@ -901,7 +918,9 @@
       "SL3.4.segment-shaded",
       "SL3.4.sector-area",
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1A1 AG: see the shape as sector plus triangle, use sin(pi-theta)=sin theta and substitute r=28/theta to reach the given area; show-that with unlaid steps"
     },
     {
      "label": "c",
@@ -932,7 +951,9 @@
      },
      "sub": [
       "SL3.3.multi-triangle"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: base angle of the isosceles triangle is theta/2 from the angle sum; short routine step. Practice t3-composite-circular-region is at levels 3, 4; the exam asks one angle step of the region chain it asks whole"
     },
     {
      "label": "e",
@@ -945,7 +966,9 @@
      "sub": [
       "SL3.3.bearings",
       "SL3.2.sine-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1(M1)A1A1: turn the bearings into the angle ABC=105, then choose and apply the sine rule for BC; two chained skills. Practice t3-bearings-elevation has levels 1, 2, 4 only; this part sits between them"
     }
    ],
    "confidence": "medium"
@@ -1078,7 +1101,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(A1)A1: arc length r for a 1 radian angle, perimeter 3r=12, so r=4; one skill in a few routine steps"
     },
     {
      "label": "b",
@@ -1097,7 +1122,9 @@
      ],
      "subPassB": [
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: major sector as circle minus minor sector or with angle 2pi-1, exact answer; routine sector area"
     }
    ],
    "confidence": "high"
@@ -1133,7 +1160,9 @@
      "review": "agreed",
      "sub": [
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1 AG: substitute cos^2 x=1-sin^2 x and rearrange to the given quadratic; one substitution"
     },
     {
      "label": "b",
@@ -1162,7 +1191,9 @@
      "subPassB": [
       "SL3.8.quadratic-in-trig",
       "SL3.5.exact-special"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1(A1)A1A1: factorise the quadratic in sin x, reject sin x=2, solve sin x=1/2 on 0 to 2pi exactly; two chained skills by hand"
     }
    ],
    "confidence": "high"
@@ -1244,7 +1275,9 @@
       "SL3.2.cosine-rule-side",
       "SL3.2.area-sine",
       "SL3.6.ratio-from-ratio"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1(M1)(A1)(M1)A1: cosine rule with sides x and 2x for x, sin C from cos C by the Pythagorean identity, exact area; several steps by hand in a familiar form"
     }
    ],
    "confidence": "high"
@@ -1351,7 +1384,9 @@
      ],
      "sub": [
       "SL3.8.solve-basic"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: solve cos x=-1 on 0 to 4pi, both values; routine trig equation"
     },
     {
      "label": "b",
@@ -1382,7 +1417,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: substitute into the cone total surface area formula and solve for l; one formula in a few steps"
     },
     {
      "label": "d",
@@ -1393,7 +1430,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)M1A1: Pythagoras for the height from l and r, then exact cone volume; routine steps with the method clear"
     }
    ],
    "confidence": "high"
@@ -1847,7 +1886,9 @@
      "sub": [
       "SL3.2.right-side",
       "SL3.3.elevation-depression"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: tan 0.6=h/12 from the angle of elevation; one routine right-triangle step on the calculator"
     },
     {
      "label": "b",
@@ -1869,7 +1910,9 @@
      "sub": [
       "SL3.2.right-angle",
       "SL3.3.elevation-depression"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: inverse tan of h over the new distance 5; one routine right-triangle step"
     },
     {
      "label": "c",
@@ -1886,7 +1929,9 @@
      ],
      "subPassB": [
       "SL3.3.multi-triangle"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: blade length as the centre height minus 1.8 and 2.5 from the context; short contextual step"
     },
     {
      "label": "d",
@@ -1906,7 +1951,9 @@
      "subPassB": [
       "SL3.7.equation-from-graph",
       "SL3.7.model-context"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: amplitude is the blade length and the axis the centre height, or two equations from max and min; routine model parameters"
     },
     {
      "label": "e",
@@ -1918,7 +1965,9 @@
      "sub": [
       "SL3.7.read-features",
       "SL3.7.model-context"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)A1: period 2pi/b, then 60 over the period as a whole number of passes; routine period use in context. Practice t3-trig-model-use is at levels 3, 4; the exam asks only the period step of the model chain it asks whole"
     }
    ],
    "confidence": "medium"
@@ -2388,7 +2437,9 @@
       "SL3.8.quadratic-in-trig",
       "SL3.8.compound-angle",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)(A1)(A1)A1: use (a) to set the numerator to zero, factorise the quadratic in sin 2theta, reject 3, solve for theta in the interval; two chained skills by hand"
     }
    ],
    "confidence": "medium"
@@ -2741,7 +2792,9 @@
       "SL3.2.cosine-rule-side",
       "SL3.2.sine-rule",
       "SL3.5.ambiguous-case"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(A1)(M1)A1: ambiguous case set up by cosine rule as a quadratic in AB or sine rule with two angles, GDC solve, choose the smaller triangle for the least perimeter; unsignposted two-triangle case with GDC"
     }
    ],
    "confidence": "high"
@@ -2803,7 +2856,9 @@
       "SL3.4.segment-shaded",
       "SL3.2.area-sine",
       "SL3.5.unit-circle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1(A1)A1 AG: segment as sector minus triangle, the other triangle with sin(pi-theta), equate and simplify to theta=2sin theta; show-that with unlaid steps"
     },
     {
      "label": "b",
@@ -2941,7 +2996,9 @@
      "sub": [
       "SL3.3.multi-triangle",
       "SL3.2.right-side"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(A1)A1: time as distance over speed for each leg, Pythagoras for the direct route; routine steps"
     },
     {
      "label": "b",
@@ -3009,7 +3066,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1 AG: period 12=2pi/b gives b=pi/6; one substitution"
     },
     {
      "label": "b",
@@ -3020,7 +3079,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: amplitude as (max-min)/2 from the given heights; one substitution"
     },
     {
      "label": "c",
@@ -3031,7 +3092,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: principal axis as (max+min)/2 from the given heights; one substitution"
     },
     {
      "label": "d",
@@ -3051,7 +3114,9 @@
      "subPassB": [
       "SL3.7.equation-from-graph",
       "SL3.7.transformations"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1: use the first high tide at t=4.5 to find the horizontal shift, by solving or a quarter period; key idea not signposted"
     },
     {
      "label": "e",
@@ -3062,7 +3127,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.model-context"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: evaluate the model at t=12; one substitution on the calculator. Practice t3-trig-model-use is at levels 3, 4; the exam asks one evaluation of the model it asks whole"
     },
     {
      "label": "f",
@@ -3075,7 +3142,9 @@
      "sub": [
       "SL3.8.graphical",
       "SL3.7.model-context"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: GDC solve H(t)=5, take the interval above 5 m and double it over 24 hours; GDC solve plus interpretation over two cycles. Practice t3-trig-model-equation is at level 4; the exam hands over the equation and asks only its GDC solve and reading"
     }
    ],
    "confidence": "high"
@@ -3340,7 +3409,9 @@
       "SL3.8.compound-angle",
       "SL3.8.factorise-not-divide",
       "SL3.5.exact-special"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1(A1)(A1)A1A1: equate to 2cos 2x, rewrite as tan 2x=1/sqrt3, solve for 2x then x in the interval exactly; several steps by hand"
     }
    ],
    "confidence": "high"
@@ -3428,7 +3499,9 @@
      "subPassB": [
       "SL3.7.read-features",
       "SL3.7.transformations"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)A1(M1)(A1)A1: use the minimum -4 of the sine term and g(x)>=7 to bound q, then the y-intercept for the least r; combines an inequality condition with a substitution, unsignposted. Practice t3-trig-model-parameters is at levels 2, 3; this part adds the unsignposted minimum condition g(x)>=7"
     }
    ],
    "confidence": "medium"
@@ -3589,7 +3662,9 @@
       "SL3.6.prove-identity",
       "SL1.9.full-expansion",
       "SL1.6.identity-lhs-rhs"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(A1)A1(M1)A1 AG: expand (1-a)^3, recognise a=cos 2x, then the double angle identity to reach 8sin^6 x; signposted two-part show-that chaining two skills. Practice t3-prove-identity is at level 2; this part adds a binomial expansion before the identity"
     },
     {
      "label": "b",
@@ -3708,7 +3783,9 @@
      "sub": [
       "SL3.4.segment-shaded",
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: segment as sector minus triangle with r=2; one routine formula. Practice t3-composite-circular-region is at levels 3, 4; the exam asks one segment of the region chain it asks whole"
     },
     {
      "label": "b",
@@ -3728,7 +3805,9 @@
      ],
      "subPassB": [
       "SL3.4.segment-shaded"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)A1: build rectangle minus two segments equal to 13.4 and solve for theta on the GDC; equation the student sets up, solved on the calculator. Practice t3-arc-sector is at levels 1, 2, 3; this part adds a GDC solve of an equation built from the diagram"
     }
    ],
    "confidence": "medium"
@@ -3892,7 +3971,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: 3D distance formula between the two points; one substitution"
     },
     {
      "label": "b",
@@ -3903,7 +3984,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.cosine-rule-side"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: cosine rule in the isosceles face with two sides from (a) and the given angle; routine single rule"
     },
     {
      "label": "c",
@@ -3914,7 +3997,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: set the pyramid volume formula equal to 57.2 with the square base and solve for h; routine formula rearrangement"
     },
     {
      "label": "d",
@@ -4286,7 +4371,9 @@
      "sub": [
       "SL3.8.compound-angle",
       "SL3.5.exact-special"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)(R1)A1A1: reference angle pi/4, reject the negative solution, use 7pi/4 to get the least positive x exactly; several steps with a reasoned choice"
     }
    ],
    "confidence": "high"
@@ -4573,7 +4660,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.cosine-rule-side"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: cosine rule with two radii and the angle 1.9 for the chord; routine single rule"
     },
     {
      "label": "b",
@@ -4584,7 +4673,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: major sector with reflex angle 2pi-1.9, or circle minus sector; routine sector area"
     }
    ],
    "confidence": "high"
@@ -4828,7 +4919,9 @@
      "sub": [
       "SL3.2.cosine-rule-side",
       "SL3.3.bearings"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)(A1)A1: angle ABC=27 from the bearing, then the cosine rule for AC; routine Paper 2 steps"
     },
     {
      "label": "b",
@@ -4839,7 +4932,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: substitute into half ab sin C; one substitution. Practice t3-triangle-area is at levels 3, 4; the exam asks one substitution with the angle already given"
     },
     {
      "label": "c",
@@ -4850,7 +4945,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.sine-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: sine or cosine rule for angle CAB using AC from (a); routine single rule"
     },
     {
      "label": "d",
@@ -4870,7 +4967,9 @@
      "sub": [
       "SL3.2.cosine-rule-side",
       "SL3.3.multi-triangle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)(A1)A1: recognise equal areas put D at the midpoint of AC, then cosine rule in triangle ABD for BD; key idea not signposted, then a chained rule"
     }
    ],
    "confidence": "high"
@@ -5143,7 +5242,9 @@
      "sub": [
       "SL3.1.midpoint-3d",
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: 3D midpoint for the centre and half the distance AB for the radius; two routine formulas"
     },
     {
      "label": "b",
@@ -5155,7 +5256,9 @@
      "sub": [
       "SL3.1.distance-3d",
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: height as the distance from the centre to V, then exact cone volume; routine steps with the method clear"
     }
    ],
    "confidence": "high"
@@ -5185,7 +5288,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: identify the two legs a and (a^2-1)/2 and use half base times height; short routine step. Practice t3-triangle-area is at levels 3, 4; the exam asks only the right-triangle half base times height"
     }
    ],
    "confidence": "medium"
@@ -5411,7 +5516,9 @@
      "sub": [
       "SL3.8.quadratic-in-trig",
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)A1A1: reduce to one trig function, tan^2 x=1/3 or similar with the plus or minus, both exact roots in 0 to pi; several steps by hand"
     },
     {
      "label": "b",
@@ -5473,7 +5580,9 @@
      ],
      "subPassB": [
       "SL3.7.sketch"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: sketch with the minimum, endpoints and intercepts found earlier and the right concavity; copies earlier results into several features"
     }
    ],
    "confidence": "high"
@@ -5529,7 +5638,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.sine-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: sine rule for angle BAC with the given angle and two sides; routine single rule"
     },
     {
      "label": "b",
@@ -5540,7 +5651,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.cosine-rule-side"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: third angle then sine or cosine rule for AB; routine single rule"
     }
    ],
    "confidence": "high"
@@ -5776,7 +5889,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.right-side"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1 AG: right-triangle trig for AE=r/tan alpha, kite as two congruent triangles, to the given area; show-that with unlaid steps"
     },
     {
      "label": "b",
@@ -5796,7 +5911,9 @@
      "sub": [
       "SL3.4.segment-shaded",
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)(A1)A1: kite angle sum gives DOE=pi-2alpha, then area of R as kite minus sector; two chained skills"
     },
     {
      "label": "c",
@@ -6061,7 +6178,9 @@
      ],
      "subPassB": [
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1 AG: substitute cos 2x=1-2sin^2 x and rearrange to the given quadratic; one substitution"
     },
     {
      "label": "b",
@@ -6091,7 +6210,9 @@
      ],
      "subPassB": [
       "SL3.8.quadratic-in-trig"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)A1A1A1: factorise the quadratic in sin x, solve sin x=1/2 and sin x=-1 in the interval, three exact values; two chained skills by hand"
     }
    ],
    "confidence": "high"
@@ -6149,7 +6270,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: read the period 4m from the intercepts and set 4m=2pi/q; one routine idea"
     },
     {
      "label": "b",
@@ -6173,7 +6296,9 @@
       "SL3.7.sketch",
       "SL3.7.transformations",
       "SL2.11.stretch"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1A1A1: see the horizontal stretch 3/2 gives period 6m, then sketch amplitude 3 with max, min and intercepts on 0 to 6m; several linked features. Practice t3-trig-sketch is at level 2; this part adds the unsignposted stretch factor from q, read off the earlier graph"
     }
    ],
    "confidence": "high"
@@ -6474,7 +6599,9 @@
      "review": "agreed",
      "sub": [
       "SL3.3.bearings"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: turn the bearings into angles at J and find the angle at D from the angle sum; a few routine steps"
     },
     {
      "label": "b",
@@ -6487,7 +6614,9 @@
      "sub": [
       "SL3.2.sine-rule",
       "SL3.3.bearings"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: sine rule with two known angles and a side, GDC evaluates; routine Paper 2 skill"
     }
    ],
    "confidence": "high"
@@ -6933,7 +7062,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1 AG: arc = 45 - 20 = 25, then 25 = 12 theta gives the stated angle; short show-that with clear method"
     },
     {
      "label": "b",
@@ -6956,7 +7087,9 @@
      "subPassB": [
       "SL3.4.segment-shaded",
       "SL3.2.cosine-rule-side"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)(M1)(A1)(M1)A1: find w by cosine rule or right-angle trig, segment as sector minus triangle, add the 10 by w rectangle; dissection chosen unaided but familiar"
     },
     {
      "label": "c",
@@ -7002,7 +7135,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: perimeter is arc plus two radii, 10+4+4; one step"
     },
     {
      "label": "b",
@@ -7013,7 +7148,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: 10 = 4 theta gives theta = 2.5; one substitution into the arc formula"
     },
     {
      "label": "c",
@@ -7024,7 +7161,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: one substitution into 1/2 r^2 theta"
     }
    ],
    "confidence": "high"
@@ -7316,7 +7455,9 @@
      "sub": [
       "SL3.6.ratio-from-ratio",
       "SL3.6.double-angle-values"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: sin theta from cos theta by Pythagoras, then sin 2theta = 2 sin cos; two routine steps laid out in (i) and (ii)"
     },
     {
      "label": "b",
@@ -7329,7 +7470,9 @@
      "sub": [
       "SL3.2.sine-rule",
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1 AG: sine rule with the values from (a), simplify to b = 3a/4; signposted show-that"
     },
     {
      "label": "c",
@@ -7350,7 +7493,9 @@
      "subPassB": [
       "SL3.5.unit-circle",
       "SL3.2.sine-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: see CAD and BAC are supplementary so share a sine, or use the isosceles side CD = a in the sine rule; short part whose key idea is not signposted"
     },
     {
      "label": "d",
@@ -7361,7 +7506,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(A1)(M1)(A1)A1: spot AD = b = 3a/4 and the angle at C from the isosceles triangle, then 1/2 ab sin C with surds; two chained ideas by hand"
     }
    ],
    "confidence": "medium"
@@ -7486,7 +7633,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.cosine-rule-angle"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: cosine rule for an angle from three given sides; routine Paper 2 skill"
     },
     {
      "label": "b",
@@ -7499,7 +7648,9 @@
      "sub": [
       "SL3.2.right-side",
       "SL3.3.elevation-depression"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)A1: theta = (180 - APB)/2 from angles on a line, then h = 150 sin theta; a few routine steps"
     }
    ],
    "confidence": "high"
@@ -7831,7 +7982,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: period = 2pi/7.8; one substitution"
     },
     {
      "label": "b",
@@ -7842,7 +7995,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: amplitude (max-min)/2 with a negative as it starts at the minimum, b as the midline; routine procedure"
     },
     {
      "label": "c",
@@ -7860,7 +8015,9 @@
      ],
      "subPassB": [
       "SL3.7.model-context"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: divide 5 s by the period or count maxima on the graph; a short routine count. Practice t3-trig-model-use is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "d",
@@ -7871,7 +8028,9 @@
      "review": "agreed",
      "sub": [
       "SL3.8.compound-angle"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: set H(t) = 1.5 and solve on the GDC for the first root; set up then one keystroke. Practice t3-trig-model-equation is at level 4; the exam asks one GDC solve of the chain it asks whole"
     },
     {
      "label": "e",
@@ -7884,7 +8043,9 @@
      "sub": [
       "SL3.8.compound-angle",
       "SL4.5.equally-likely"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(M1)A1: GDC finds both roots of H = 1.5, time above per cycle, scale by 6 cycles over 5 s as a probability; unsignposted chain with the calculator"
     }
    ],
    "confidence": "medium"
@@ -7977,7 +8138,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read the amplitude 7 from the graph"
     },
     {
      "label": "b",
@@ -7989,7 +8152,9 @@
      "sub": [
       "SL3.7.read-features",
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(A1)A1: read the period pi, then b = 2pi/period; a few routine steps"
     },
     {
      "label": "c",
@@ -8015,7 +8180,9 @@
      ],
      "subPassB": [
       "SL3.5.exact-special"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: substitute pi/12 to get 7 sin(pi/6), exact value 1/2; routine substitution and recall"
     }
    ],
    "confidence": "high"
@@ -8159,7 +8326,9 @@
      "sub": [
       "SL3.2.area-sine",
       "SL3.6.ratio-from-ratio"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1(M1)(A1)A1: sin A from cos A by the identity or Pythagoras, then 1/2 ab sin C with surds; two chained skills by hand"
     }
    ],
    "confidence": "high"
@@ -8473,7 +8642,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: 3D distance formula; one substitution"
     },
     {
      "label": "b",
@@ -8486,7 +8657,9 @@
      "sub": [
       "SL3.2.cosine-rule-angle",
       "SL3.1.angle-two-lines"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)(A1)A1: note VC = BV and BC = 6, then cosine rule for the angle; routine Paper 2 skill"
     }
    ],
    "confidence": "high"
@@ -8546,7 +8719,9 @@
      "sub": [
       "SL3.4.sector-area",
       "SL3.4.segment-shaded"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1 AG: difference of two sector areas with angle 4.8; short show-that with a clear method. Practice t3-composite-circular-region is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -8576,7 +8751,9 @@
      "subPassB": [
       "SL3.4.arc-length",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1(A1)(M1)A1: solve 240 - 2.4r^2 = 176 for r, then perimeter as two arcs plus 2(10 - r); two chained steps"
     }
    ],
    "confidence": "medium"
@@ -8666,7 +8843,9 @@
      "sub": [
       "SL3.1.surface-area",
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1 AG: pi x^2 h = 41 gives h, substitute into 2pi x h + 4pi x^2; signposted show-that"
     },
     {
      "label": "b",
@@ -8938,7 +9117,9 @@
      ],
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read the amplitude 5 from the graph"
     },
     {
      "label": "b",
@@ -8950,7 +9131,9 @@
      "sub": [
       "SL3.7.read-features",
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(A1)A1: read the period pi, then b = 2pi/period; a few routine steps"
     },
     {
      "label": "c",
@@ -8976,7 +9159,9 @@
      "subPassB": [
       "SL3.5.exact-special",
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: substitute pi/6 to get 5 cos(pi/3), exact value 1/2; routine substitution and recall"
     }
    ],
    "confidence": "high"
@@ -9096,7 +9281,9 @@
      "sub": [
       "SL3.2.area-sine",
       "SL3.6.ratio-from-ratio"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1(M1)(A1)A1: sin A from cos A by the identity or Pythagoras, then 1/2 ab sin C with surds; two chained skills by hand"
     }
    ],
    "confidence": "high"
@@ -9382,7 +9569,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: 3D distance formula; one substitution"
     },
     {
      "label": "b",
@@ -9403,7 +9592,9 @@
      "subPassB": [
       "SL3.2.cosine-rule-angle",
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)(A1)A1: note VC = BV and BC = 8, then cosine rule for the angle; routine Paper 2 skill"
     }
    ],
    "confidence": "high"
@@ -9463,7 +9654,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.segment-shaded"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1 AG: difference of two sector areas with angle 5.2; short show-that with a clear method. Practice t3-composite-circular-region is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -9495,7 +9688,9 @@
       "SL3.4.arc-length",
       "SL3.4.sector-area",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1(A1)(M1)A1: solve 260 - 2.6r^2 = 64 for r, then perimeter as two arcs plus 2(10 - r); two chained steps"
     }
    ],
    "confidence": "high"
@@ -9600,7 +9795,9 @@
      ],
      "subPassB": [
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1 AG: pi x^2 h = 45 gives h, substitute into 2pi x h + 4pi x^2; signposted show-that"
     },
     {
      "label": "b",
@@ -9900,7 +10097,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.sector-two-conditions"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1A1M1A1 AG: write perimeter and area equations, eliminate theta to reach the quadratic; two formulas combined by hand to a given result"
     },
     {
      "label": "b",
@@ -9942,7 +10141,9 @@
      ],
      "subPassB": [
       "SL3.8.solve-basic"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: write sin 2x = 2 sin x cos x, divide by cos x, solve sin x = 1/2 for both exact roots in 0 to pi; identity then equation by hand"
     },
     {
      "label": "b",
@@ -10449,7 +10650,9 @@
      "sub": [
       "SL3.2.right-side",
       "SL3.3.elevation-depression"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: tan 58 = 18.2/(r+5) after taking off eye height, subtract 5; routine right-angle trig"
     },
     {
      "label": "b",
@@ -10460,7 +10663,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution into the cone volume formula"
     }
    ],
    "confidence": "high"
@@ -10737,7 +10942,9 @@
      "subPassB": [
       "SL3.7.read-features",
       "SL3.7.model-context"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: half period pi/0.513 or GDC times of low and high tide, convert the excess to minutes; routine procedure. Practice t3-trig-model-use is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -10750,7 +10957,9 @@
      "sub": [
       "SL3.8.graphical",
       "SL3.7.model-context"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: GDC solves H(t) = 1 and the gap between consecutive roots is read off; set up then calculator. Practice t3-trig-model-equation is at level 4; the exam asks one GDC solve of the chain it asks whole"
     },
     {
      "label": "c",
@@ -10789,7 +10998,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "A1A1(M1)(A1)A1(M1)A1: a and d from high and low tide, period from twice the low-high gap in hours, c as the midpoint time for the sine phase; model built from context. Practice t3-trig-model-parameters is at levels 2, 3; this part adds the phase shift c read from clock times in context"
     },
     {
      "label": "e",
@@ -10840,7 +11051,9 @@
       "SL3.2.sine-rule",
       "SL3.5.ambiguous-case",
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)(M1)A1(M1)A1A1: sine rule gives both angles at B in the ambiguous case, angle sum gives OAB, then two areas by 1/2 ab sin C; signposted chain of two skills"
     },
     {
      "label": "b",
@@ -10852,7 +11065,9 @@
      "sub": [
       "SL3.2.cosine-rule-side",
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)A1(M1)A1A1 AG: cosine rule and area formula in x and y, eliminate xy to reach the given form; show-that whose steps are not laid out"
     },
     {
      "label": "c",
@@ -10927,7 +11142,9 @@
      "review": "agreed",
      "sub": [
       "SL3.8.compound-angle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1A1: tan^-1 1 = 45, set 2x - 5 = 45 and 225, halve for both solutions in the interval; several steps in a familiar form"
     }
    ],
    "confidence": "high"
@@ -11151,7 +11368,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1 AG: period 12 so b = 2pi/12; one substitution"
     },
     {
      "label": "b",
@@ -11169,7 +11388,9 @@
      ],
      "subPassB": [
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: read amplitude 5 and principal axis 15 from the graph; two look-ups"
     },
     {
      "label": "c",
@@ -11192,7 +11413,9 @@
      "subPassB": [
       "SL3.7.model-context",
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1(M1)A1R1: g(5) with exact sin(5pi/6) = 1/2, then maximum 11 + 3.5 < 15; two short routine steps. Practice t3-trig-model-use is at levels 3, 4; the exam asks two separate single steps of the chain it asks whole"
     },
     {
      "label": "d",
@@ -11813,7 +12036,9 @@
      ],
      "subPassB": [
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: rectangle 2xh plus semicircle 1/2 pi x^2; two routine area formulas. Practice t3-composite-circular-region is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -11824,7 +12049,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1 AG: perimeter 2x + 2h + pi x = 10 rearranged for h; signposted show-that. Practice t3-composite-circular-region is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -11893,7 +12120,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.right-side"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1 AG: Pythagoras gives half the chord, double it; short show-that with a clear method"
     },
     {
      "label": "b",
@@ -11904,7 +12133,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.convert"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1 AG: 2pi/16 = pi/8; one step"
     },
     {
      "label": "c",
@@ -11925,7 +12156,9 @@
      "subPassB": [
       "SL3.4.arc-length",
       "SL3.2.right-angle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)(A1)A1: angle ASB = 2 arccos(14/20), divide by the rate pi/8 rad/s for T; two chained ideas, the subtended angle not signposted"
     },
     {
      "label": "d",
@@ -11936,7 +12169,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.convert"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: alpha = pi t/8 from part (b); write down"
     },
     {
      "label": "e",
@@ -11947,7 +12182,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.sine-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1M1A1 AG: sine rule in ASD with angle ADS = pi - beta - alpha, substitute alpha = pi t/8; sine rule named but the variable angle is found by the student. Practice t3-sine-cosine-rule has levels 2, 4 only; this part sits between them"
     },
     {
      "label": "f",
@@ -12028,7 +12265,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: set 1/2 r^2 theta equal to the given area and solve for r; one formula used backwards"
     },
     {
      "label": "b",
@@ -12039,7 +12278,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: perimeter as two radii plus arc r theta; one routine formula"
     }
    ],
    "confidence": "high"
@@ -12133,7 +12374,9 @@
      "subPassB": [
       "SL3.2.cosine-rule-angle",
       "SL3.6.ratio-from-ratio"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1(A1)M1A1(A1)A1: cosine rule for cos 2theta, then cos 2theta = 2cos^2 theta - 1 and rationalise the exact root; two chained skills by hand, identity unsignposted"
     }
    ],
    "confidence": "high"
@@ -12361,7 +12604,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(A1)A1AG: show-that assembling outer and inner curved surfaces and two annular ends; several pieces, the inner surface not prompted. Practice t3-solid-volume-area has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "b",
@@ -12372,7 +12617,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1M1A1M1A1AG: isolate h from S = 240pi, volume as difference of cylinders, substitute and simplify; show-that chaining two skills by hand. Practice t3-solid-volume-area has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "c",
@@ -12580,7 +12827,9 @@
      ],
      "sub": [
       "SL3.2.right-angle"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: read the gradient as a tan ratio and take the complement to get the angle with the vertical; one routine trig step"
     },
     {
      "label": "b",
@@ -12593,7 +12842,9 @@
      "sub": [
       "SL3.2.right-side",
       "SL3.3.multi-triangle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1(A1)A1: pick right triangles in the roof, DE from sin and half-span, add DC, then extra 20/tan piece for BA; several steps in context, calculator only evaluates. Practice t3-right-angle-trig is at levels 1, 2; this part adds choosing and chaining several right triangles in context"
     }
    ],
    "confidence": "medium"
@@ -12868,7 +13119,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1(M1)A1: write down the amplitude and period 2pi/b; two separate recall steps"
     },
     {
      "label": "b",
@@ -12881,7 +13134,9 @@
      "sub": [
       "SL3.7.equation-from-graph",
       "SL2.3.sum-difference"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1A1: graph f+g on the GDC and read amplitude, b from the period and first maximum for c; routine GDC reading, method given"
     },
     {
      "label": "c",
@@ -12902,7 +13157,9 @@
      "sub": [
       "SL3.7.model-context",
       "SL5.9.max-speed"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: time of first maximum of the velocity model from the GDC or where cos = -1; one step. Practice t3-trig-model-use is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "d",
@@ -12923,7 +13180,9 @@
      "sub": [
       "SL3.7.model-context",
       "SL5.9.max-speed"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1: period from b, then count the minima (bumps) from the first one inside 120 s; one mark but a small counting step beyond dividing. Practice t3-trig-model-use is at levels 3, 4; the exam asks one counting step of the chain it asks whole"
     },
     {
      "label": "e",
@@ -13012,7 +13271,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: set 1/2 r^2 theta equal to the given area and solve for r; one formula used backwards"
     },
     {
      "label": "b",
@@ -13023,7 +13284,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: perimeter as two radii plus arc r theta; one routine formula"
     }
    ],
    "confidence": "high"
@@ -13108,7 +13371,9 @@
      "subPassB": [
       "SL3.2.cosine-rule-angle",
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1(A1)M1A1(A1)A1: cosine rule for cos 2theta, then cos 2theta = 2cos^2 theta - 1 and rationalise the exact root; two chained skills by hand, identity unsignposted. Practice t3-sine-cosine-rule has levels 2, 4 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -13339,7 +13604,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(A1)A1AG: show-that assembling outer and inner curved surfaces and two annular ends; several pieces, the inner surface not prompted. Practice t3-solid-volume-area has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "b",
@@ -13350,7 +13617,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1M1A1M1A1AG: isolate h from S = 240pi, volume as difference of cylinders, substitute and simplify; show-that chaining two skills by hand. Practice t3-solid-volume-area has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "c",
@@ -13578,7 +13847,9 @@
      ],
      "subPassB": [
       "SL3.2.right-angle"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: read the gradient as a tan ratio and take the complement to get the angle with the vertical; one routine trig step"
     },
     {
      "label": "b",
@@ -13599,7 +13870,9 @@
      "subPassB": [
       "SL3.3.multi-triangle",
       "SL3.2.right-side"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1(A1)A1: pick right triangles in the roof, DE from sin and half-span, add DC, then extra 20/tan piece for BA; several steps in context, calculator only evaluates. Practice t3-right-angle-trig is at levels 1, 2; this part adds choosing and chaining several right triangles in context"
     }
    ],
    "confidence": "medium"
@@ -13852,7 +14125,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1(M1)A1: write down the amplitude and period 2pi/b; two separate recall steps"
     },
     {
      "label": "b",
@@ -13873,7 +14148,9 @@
      "sub": [
       "SL3.7.equation-from-graph",
       "SL2.3.sum-difference"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1A1: graph f+g on the GDC and read amplitude, b from the period and first maximum for c; routine GDC reading, method given"
     },
     {
      "label": "c",
@@ -13894,7 +14171,9 @@
      "sub": [
       "SL3.7.model-context",
       "SL5.9.max-speed"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: time of first maximum of the velocity model from the GDC or where cos = -1; one step. Practice t3-trig-model-use is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "d",
@@ -13915,7 +14194,9 @@
      "sub": [
       "SL3.7.model-context",
       "SL5.9.max-speed"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1: period from b, then count the minima (bumps) from the first one inside 120 s; one mark but a small counting step beyond dividing. Practice t3-trig-model-use is at levels 3, 4; the exam asks one counting step of the chain it asks whole"
     },
     {
      "label": "e",
@@ -14375,7 +14656,9 @@
      "sub": [
       "SL3.2.right-ratio",
       "SL3.2.right-side"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1AG M1A1: AB = 2r and BC = 2R, then cos and sin in right triangle ABC give R and h; routine right-triangle trig, triangle named"
     },
     {
      "label": "b",
@@ -14388,7 +14671,9 @@
      "sub": [
       "SL3.1.surface-area",
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1A1M1A1AG: two end circles plus curved surface in r and theta, then cos^2 = 1 - sin^2 to reach the form; show-that chaining mensuration and an identity. Practice t3-solid-volume-area has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "c",
@@ -14411,7 +14696,9 @@
       "SL3.8.factorise-not-divide",
       "SL3.1.surface-area",
       "SL3.5.unit-circle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1R1A1AG: equate 4pi r^2 to 2S, simplify, factor out sin theta and reject sin theta = 0 with a reason; show-that by hand in familiar form, target given"
     },
     {
      "label": "d",
@@ -14424,7 +14711,9 @@
      "sub": [
       "SL3.1.volume-solids",
       "SL3.6.ratio-from-ratio"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1A1: volume pi R^2 h in r and theta, exact sin and cos from tan theta = 2 via a right triangle, simplify surds; two chained skills by hand. Practice t3-solid-volume-area has levels 1, 2, 4 only; this part sits between them"
     }
    ],
    "confidence": "medium"
@@ -14492,7 +14781,9 @@
      "subPassB": [
       "SL3.4.convert",
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: sector area with a reflex angle in degrees or converted to radians; one routine formula"
     },
     {
      "label": "b",
@@ -14512,7 +14803,9 @@
      ],
      "subPassB": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1: arc length of the sector becomes the cone base circumference 2pi r, solve for r; short but the key link is not signposted"
     }
    ],
    "confidence": "high"
@@ -14529,7 +14822,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: period of a tan(2x)+b is pi/2; quote one fact"
     },
     {
      "label": "b",
@@ -14549,7 +14844,9 @@
      ],
      "subPassB": [
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: substitute the two points to get two linear equations in a and b and solve; one routine procedure"
     }
    ],
    "confidence": "high"
@@ -14968,7 +15265,9 @@
      "subPassB": [
       "SL3.2.right-side",
       "SL1.2.sum"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(M1)(A1)A1: height of equilateral triangle of side 88, model stack height as n times it, solve n > 26.2, least n = 27, then t_27; model built from context and least n"
     }
    ],
    "confidence": "medium"
@@ -15224,7 +15523,9 @@
      "sub": [
       "SL3.2.sine-rule",
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)M1A1AG: sine rule with the given angles, expand sin 2theta = 2 sin theta cos theta and cancel sin theta; show-that with the rule named but the identity unsignposted. Practice t3-sine-cosine-rule has levels 2, 4 only; this part sits between them"
     },
     {
      "label": "b",
@@ -15235,7 +15536,9 @@
      "review": "agreed",
      "sub": [
       "SL3.6.ratio-from-ratio"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1: sin theta from cos theta via sin^2 + cos^2 = 1 or a right triangle, exact surd; one routine identity step"
     },
     {
      "label": "c",
@@ -15246,7 +15549,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: set 1/2 ab sin C equal to 2 root 14 and solve for DC with surds; one formula used backwards. Practice t3-triangle-area is at levels 3, 4; the exam asks one step, with sin theta already found in (b)"
     }
    ],
    "confidence": "high"
@@ -15310,7 +15615,9 @@
      ],
      "subPassB": [
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1AG: substitute the point into the distance formula and simplify; one substitution"
     },
     {
      "label": "b",
@@ -15439,7 +15746,9 @@
      "subPassB": [
       "SL3.7.equation-from-graph",
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1(M1)A1: a = -36 from radius and the lowest start, b from 2pi/b = 12; two routine model parameters"
     },
     {
      "label": "b",
@@ -15458,7 +15767,9 @@
      },
      "sub": [
       "SL3.7.sketch"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: sketch one period of the model with maximum (6, 80) and end points (0, 8), (12, 8); routine sketch from known features"
     },
     {
      "label": "c",
@@ -15477,7 +15788,9 @@
      ],
      "sub": [
       "SL3.8.compound-angle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1(M1)A1: set up h(t) >= 26, solve cos = 1/2 with exact values for t = 2, 10, then the interval length; trig inequality by hand in familiar form. Practice t3-trig-model-equation is at level 4; the exam gives the model and exact values, solved by hand without the GDC"
     },
     {
      "label": "d",
@@ -15657,7 +15970,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: 3D distance VX from the two points; one substitution"
     },
     {
      "label": "b",
@@ -15674,7 +15989,9 @@
      ],
      "subPassB": [
       "SL3.1.angle-two-lines"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: diagonal of the 5 cm square by Pythagoras; one substitution"
     },
     {
      "label": "c",
@@ -15694,7 +16011,9 @@
      "subPassB": [
       "SL3.1.angle-line-plane",
       "SL3.2.right-angle"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: tan of the angle in triangle VXC using VX and half the diagonal; one routine trig ratio using earlier results. Practice t3-3d-angle is at level 4; the exam asks one step of the chain it asks whole, with lengths found in (a) and (b)"
     }
    ],
    "confidence": "high"
@@ -15839,7 +16158,9 @@
      "subPassB": [
       "SL3.4.segment-shaded",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)A1(A1)A1(M1)A1: ratio gives triangle or sector area, write equations in r and theta, eliminate and GDC-solve a transcendental equation; equation set up by the student and solved on the GDC"
     }
    ],
    "confidence": "high"
@@ -15858,7 +16179,9 @@
      "sub": [
       "SL3.2.cosine-rule-side",
       "SL3.3.bearings"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)(A1)A1: angle JCL = 28 from the bearing, then cosine rule for JL; one routine rule after a bearing step"
     },
     {
      "label": "b",
@@ -15871,7 +16194,9 @@
      "sub": [
       "SL3.3.elevation-depression",
       "SL3.2.right-side"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: tan of the angle of depression with the 60 m height gives BL; one routine trig ratio"
     },
     {
      "label": "c",
@@ -15882,7 +16207,9 @@
      "review": "agreed",
      "sub": [
       "SL3.3.bearings"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: back bearing from 121 degrees, 180 + 121 = 301; one routine bearings step"
     },
     {
      "label": "d",
@@ -15893,7 +16220,9 @@
      "review": "agreed",
      "sub": [
       "SL3.3.multi-triangle"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: time = distance / speed, converted to minutes; one substitution"
     },
     {
      "label": "e",
@@ -15906,7 +16235,9 @@
      "sub": [
       "SL3.2.cosine-rule-side",
       "SL3.3.multi-triangle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1A1: find angle BLC = 31 from the bearings, cosine rule for BC, both travel times and compare; several chained steps, angle unsignposted. Practice t3-sine-cosine-rule has levels 2, 4 only; this part sits between them"
     }
    ],
    "confidence": "medium"
@@ -16246,7 +16577,9 @@
      "sub": [
       "SL3.6.prove-identity",
       "SL1.6.identity-lhs-rhs"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1A1AG: prove cos^4 x - sin^4 x = cos 2x by difference of squares and cos^2 + sin^2 = 1; identity proof by hand, factorisation unsignposted. Practice t3-prove-identity is at level 2; this part adds the unsignposted difference-of-squares factorisation"
     },
     {
      "label": "b",
@@ -16614,7 +16947,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: 3D distance AB from the two points; one substitution"
     },
     {
      "label": "b",
@@ -16625,7 +16960,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: total surface area as half of 4pi r^2 plus the flat circle; one routine formula with the base remembered"
     }
    ],
    "confidence": "high"
@@ -16642,7 +16979,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.cosine-rule-side"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: cosine rule for BC from two sides and the included angle; one routine rule"
     },
     {
      "label": "b",
@@ -16653,7 +16992,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.sine-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: sine or cosine rule for angle ACB using BC from (a); one routine rule"
     }
    ],
    "confidence": "high"
@@ -16763,7 +17104,9 @@
      "sub": [
       "SL3.2.area-sine",
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)(M1)A1: solve 1/2 r^2 sin 2.51 = 26 for r, then major arc r(2pi - 2.51); two chained skills, calculator only evaluates"
     }
    ],
    "confidence": "high"
@@ -16811,7 +17154,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1(A1)A1: write down amplitude 2/pi and period 2pi/(3pi); two recall steps"
     },
     {
      "label": "b",
@@ -17564,7 +17909,9 @@
      "subPassB": [
       "SL3.6.prove-identity",
       "SL1.6.identity-lhs-rhs"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)A1AG: replace tan by sin/cos, simplify with cos^2 + sin^2 = 1 and 2 sin cos = sin 2theta; identity proof by hand"
     },
     {
      "label": "b",
@@ -17583,7 +17930,9 @@
      ],
      "sub": [
       "SL3.8.compound-angle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(A1)(A1)(M1)A1: use (a) for sin 2theta = 1/2, exact angles 30 and 150 in the doubled interval, halve to 15 and 75; double-angle trig equation by hand"
     },
     {
      "label": "c",
@@ -17594,7 +17943,9 @@
      "review": "agreed",
      "sub": [
       "SL3.5.exact-special"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(A1)M1A1AG: put theta = 22.5 into (a), use sin 45 = 1/root 2, rearrange to the quadratic; show-that signposted by the stem"
     },
     {
      "label": "d",
@@ -17634,7 +17985,9 @@
      "sub": [
       "SL3.4.convert",
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(A1)A1: central angle 2pi/5 of the pentagon, then r theta = 12 solved for r; arc length formula in a few routine steps"
     },
     {
      "label": "b",
@@ -17647,7 +18000,9 @@
      "sub": [
       "SL3.4.segment-shaded",
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: segment as sector minus triangle half r^2 sin theta, times five; one routine Paper 2 area skill"
     }
    ],
    "confidence": "high"
@@ -17764,7 +18119,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(A1)A1: read a=-5 from the graph, period 32 gives b=2pi/32; read and one formula"
     },
     {
      "label": "b",
@@ -17775,7 +18132,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: state the period k=32 already found in (a); copies an earlier result"
     },
     {
      "label": "c",
@@ -17788,7 +18147,9 @@
      "sub": [
       "SL3.7.transformations",
       "SL2.11.translate"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: horizontal translation q=8 and p=5 to rewrite the cosine as a sine; one routine transformation idea"
     }
    ],
    "confidence": "high"
@@ -18391,7 +18752,9 @@
      "subPassB": [
       "SL3.2.cosine-rule-side",
       "SL3.5.exact-triangle"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: cosine rule with cos 60 = 1/2 to get root 7; one routine skill"
     },
     {
      "label": "b",
@@ -18402,7 +18765,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.cosine-rule-side"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1(A1)A1A1A1: cosine rule with algebraic sides, expand two squares and the product, simplify to the given root; show-that by hand with the rule given"
     },
     {
      "label": "c",
@@ -18626,7 +18991,9 @@
      "review": "agreed",
      "sub": [
       "SL3.3.bearings"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: deduce the interior angle 34 from the bearings; one fact"
     },
     {
      "label": "b",
@@ -18639,7 +19006,9 @@
      "sub": [
       "SL3.2.sine-rule",
       "SL3.3.bearings"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)(A1)A1: angle LBP=20 from bearings, then sine rule for LB; routine one-skill Paper 2 part"
     }
    ],
    "confidence": "high"
@@ -18662,7 +19031,9 @@
      ],
      "subPassB": [
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1: substitute cos 2x = 1-2sin^2 x and expand to the given form; signposted show-that"
     },
     {
      "label": "b",
@@ -18675,7 +19046,9 @@
      "sub": [
       "SL3.8.quadratic-in-trig",
       "SL2.7.hidden-quadratic"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: solve the quadratic in sin x or the equation on the GDC, two angles in the interval; routine one-skill Paper 2 part"
     }
    ],
    "confidence": "high"
@@ -18737,7 +19110,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1: perimeter r theta + 2r equals 1.5 times the circumference, rearrange to the given r; signposted show-that"
     },
     {
      "label": "b",
@@ -18757,7 +19132,9 @@
      "subPassB": [
       "SL3.4.sector-two-conditions",
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1: substitute the r from (a) into the sector area equal to 64pi, GDC solve for theta; equation built from context and solved, set-up signposted by (a)"
     }
    ],
    "confidence": "medium"
@@ -18869,7 +19246,9 @@
      "sub": [
       "SL3.1.volume-solids",
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)A1(M1)(A1)(M1)A1: hemisphere plus cone volume, then slant height by Pythagoras for the curved area; several routine steps chaining two formulas"
     },
     {
      "label": "b",
@@ -18880,7 +19259,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: set the composite volume to 120 and rearrange for h; signposted show-that"
     },
     {
      "label": "c",
@@ -18891,7 +19272,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: slant height root(r^2+h^2) with the given h, into pi r l; signposted show-that"
     },
     {
      "label": "d",
@@ -19396,7 +19779,9 @@
      ],
      "subPassB": [
       "SL2.2.evaluate-notation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "M1A1: substitute theta=0, F=300 with cos 0 = 1, sin 0 = 0; one substitution"
     },
     {
      "label": "b",
@@ -19422,7 +19807,9 @@
      "subPassB": [
       "SL3.5.exact-special",
       "SL2.2.function-model"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1(M1)A1: exact values at pi/6, clear the fraction and solve the linear surd equation for mu; signposted show-that"
     },
     {
      "label": "c",
@@ -19607,7 +19994,9 @@
      "subPassB": [
       "SL3.7.model-context",
       "SL3.7.read-features"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1(M1)A1: centre height and radius for a and b, 360/c = 4 for c; a few routine reads from context"
     },
     {
      "label": "b",
@@ -19625,7 +20014,9 @@
      ],
      "subPassB": [
       "SL3.7.transformations"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: substitute a point or spot the horizontal shift d=1 for the sine form; one routine idea"
     }
    ],
    "confidence": "medium"
@@ -19693,7 +20084,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.midpoint-3d"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: centre as the midpoint of the diameter AB; one formula"
     },
     {
      "label": "b",
@@ -19704,7 +20097,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: 3D distance from centre to an end to show root 14; one substitution"
     },
     {
      "label": "c",
@@ -19715,7 +20110,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: sphere volume with r = root 14; one substitution"
     },
     {
      "label": "d",
@@ -19727,7 +20124,9 @@
      "sub": [
       "SL3.2.cosine-rule-angle",
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)(A1)A1(M1)(A1)A1: AB as the diameter, cosine rule for angle BAP, then half ab sin C; two chained skills in familiar exam form"
     },
     {
      "label": "e",
@@ -19738,7 +20137,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.cosine-rule-side"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1R1: choose triangle CAP with the angle from (d), cosine rule for CP, compare with the radius to justify inside; key idea not signposted"
     }
    ],
    "confidence": "high"
@@ -19898,7 +20299,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: arc r times 1.5, add two radii; write down the formula"
     },
     {
      "label": "b",
@@ -19909,7 +20312,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.arc-length"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: solve 3.5r = 14; one step"
     },
     {
      "label": "c",
@@ -19920,7 +20325,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: sector area half r^2 theta with r=4; one substitution"
     }
    ],
    "confidence": "high"
@@ -19982,7 +20389,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.equation-from-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: max to min is half a period so 2pi/b = 4pi, b = 1/2; one fact read from the graph"
     },
     {
      "label": "b",
@@ -20367,7 +20776,9 @@
      "sub": [
       "SL3.2.area-sine",
       "SL3.5.exact-triangle"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)(A1)A1: sum three triangle areas half ab sin C with exact sines of pi/6 and 2pi/3; split signposted in the stem, routine steps"
     },
     {
      "label": "b",
@@ -20380,7 +20791,9 @@
      "sub": [
       "SL3.2.area-sine",
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1A1: general area as 2 triangles in theta plus one with angle pi-2theta, using sin(pi-2theta)=sin 2theta for the given form; key identity not signposted"
     },
     {
      "label": "c",
@@ -20558,7 +20971,9 @@
      "subPassB": [
       "SL3.2.right-side",
       "SL3.2.sine-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)(A1)(M1)A1: right-triangle trig for DB, angle sums in ADB, sine rule for AD; unstructured two-triangle chain"
     }
    ],
    "confidence": "medium"
@@ -20575,7 +20990,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: set pi r^2 h = 500 and rearrange for h; one step"
     },
     {
      "label": "b",
@@ -20586,7 +21003,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: closed cylinder surface area, substitute h to the given form; signposted show-that"
     },
     {
      "label": "c",
@@ -21013,7 +21432,9 @@
      "review": "agreed",
      "sub": [
       "SL3.2.cosine-rule-side"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: cosine rule with the given cos = 1/5 to get AC = 7; one routine skill"
     },
     {
      "label": "b",
@@ -21026,7 +21447,9 @@
      "sub": [
       "SL3.6.ratio-from-ratio",
       "SL3.2.area-sine"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(A1)A1: exact sine from cos via Pythagoras to the given value, then half ab sin C; each sub-step signposted and routine"
     }
    ],
    "confidence": "high"
@@ -21268,7 +21691,9 @@
      "sub": [
       "SL3.8.factorise-not-divide",
       "SL3.6.simplify"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)(M1)A2: double-angle identities, factorise 2sin x(cos x - sin x), solve both factors on 0 to pi; several steps by hand in familiar exam form"
     },
     {
      "label": "b",
@@ -21279,7 +21704,9 @@
      "review": "agreed",
      "sub": [
       "SL3.7.sketch"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1A1: sketch sin 2x and 1-cos 2x on the domain, label the intersections from (a); two routine transformed graphs"
     },
     {
      "label": "c",
@@ -21422,7 +21849,9 @@
      "sub": [
       "SL3.2.right-ratio",
       "SL3.3.elevation-depression"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: write tan 40 = h/x and tan 15 = h/(70+x) from the diagram; write down two ratios"
     },
     {
      "label": "b",
@@ -21448,7 +21877,9 @@
      ],
      "subPassB": [
       "SL3.3.two-observations"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: eliminate h between the two relations and solve the linear equation for x; one routine step signposted by (a)"
     },
     {
      "label": "c",
@@ -21461,7 +21892,9 @@
      "sub": [
       "SL3.2.right-side",
       "SL3.3.elevation-depression"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: h = x tan 40 with x from (b); one substitution"
     }
    ],
    "confidence": "medium"
@@ -21588,7 +22021,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.sector-two-conditions"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)(M1)(A1)A1: form sector area and perimeter equations, eliminate R, GDC solve and reject the invalid root; equations the student sets up, solved on the calculator"
     },
     {
      "label": "b",
@@ -21599,7 +22034,9 @@
      "review": "agreed",
      "sub": [
       "SL3.4.sector-area"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: substitute theta into half r^2 theta = 18 for r; one substitution"
     }
    ],
    "confidence": "medium"
@@ -21666,7 +22103,9 @@
      "sub": [
       "SL3.1.midpoint-3d",
       "SL3.1.distance-3d"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: centre as the 3D midpoint, radius by the 3D distance formula; two routine formulas"
     },
     {
      "label": "b",
@@ -21677,7 +22116,9 @@
      "review": "agreed",
      "sub": [
       "SL3.1.volume-solids"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: sphere volume with r = root 34; one substitution"
     },
     {
      "label": "c",
@@ -21707,7 +22148,9 @@
      "subPassB": [
       "SL3.1.volume-solids",
       "SL3.1.surface-area"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1M1A1: write x^3 y = 1000 and the cuboid surface area, substitute y to the given form; signposted show-that"
     },
     {
      "label": "d",
