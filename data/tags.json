@@ -5,7 +5,8 @@
   "topics": [
    "1",
    "2",
-   "3"
+   "3",
+   "4"
   ],
   "batches": [
    {
@@ -31,6 +32,14 @@
     "by": "Curriculum Author agent (Paperclip FAL-2281), from each part's markscheme",
     "approval": "Owner decision on wasteland-academy#726 (Paperclip FAL-2238, card d02b0508): agent-assigned and checked against Practice, no owner review",
     "calibration": "48 Practice items rated blind: 30 exact (62.5%), 47 within one level (98%). 123 of 165 parts linked to a Practice type with levels sit at one of its levels; the other 42 say why in their reason"
+   },
+   {
+    "topic": "4",
+    "parts": 286,
+    "date": "2027-01-02",
+    "by": "Curriculum Author agent (Paperclip FAL-2282), from each part's markscheme",
+    "approval": "Owner decision on wasteland-academy#726 (Paperclip FAL-2238, card d02b0508): agent-assigned and checked against Practice, no owner review",
+    "calibration": "48 Practice items rated blind: 30 exact (62.5%), 46 within one level (96%). 174 of 224 parts linked to a Practice type with levels sit at one of its levels; the other 50 say why in their reason"
    }
   ]
  },
@@ -175,7 +184,9 @@
      "sub": [
       "SL4.2.outlier-test",
       "SL4.2.box-plot"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1: applies the 1.5 x IQR fence in reverse, U + 30 >= 75, to find the least upper quartile. The inverse use is not signposted"
     },
     {
      "label": "b",
@@ -201,7 +212,9 @@
      ],
      "subPassB": [
       "SL4.3.quartiles-discrete"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: uses IQR = U - L with the result of (a) for the least lower quartile. Practice t4-summary-statistics has levels 1, 3 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -494,7 +507,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.find-k"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: sums the table entries to 1 and solves a linear equation in p"
     },
     {
      "label": "b",
@@ -505,7 +520,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: routine E(X) from the table in terms of p, then substitutes p"
     },
     {
      "label": "c",
@@ -516,7 +533,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.find-k"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(M1)A1: deduces 0 <= r <= 1 and the matching bound on q from the probability conditions. The key idea is not signposted"
     },
     {
      "label": "d",
@@ -527,7 +546,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1A1: writes E(Y) in one parameter and evaluates it at the ends of the range from (c) to give the interval"
     },
     {
      "label": "e",
@@ -549,7 +570,9 @@
      "sub": [
       "SL4.6.sample-space-grid",
       "SL4.7.unknowns-from-mean"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)M1A1A1A1: lists outcomes with A < B over two dice, sets the sum to 1/2, solves for q or r and finds E(Y). Practice t4-sample-space is at levels 1, 2; this part adds building and solving an equation"
     }
    ],
    "confidence": "medium"
@@ -594,7 +617,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.regression-y-on-x"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: reads the y on x regression coefficients from the GDC"
     },
     {
      "label": "b",
@@ -605,7 +630,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution of the given x into the regression line"
     },
     {
      "label": "c",
@@ -623,7 +650,9 @@
      },
      "sub": [
       "SL4.4.mean-point"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: writes down the mean point from the GDC, a single read"
     },
     {
      "label": "d",
@@ -642,7 +671,9 @@
      ],
      "sub": [
       "SL4.4.mean-point"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: draws the line through the mean point with a correct intercept on the scatter diagram"
     }
    ],
    "confidence": "medium"
@@ -659,7 +690,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC normal cdf evaluation below a given value"
     },
     {
      "label": "b",
@@ -670,7 +703,9 @@
      "review": "agreed",
      "sub": [
       "SL4.5.expected-occurrences"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: multiplies the probability from (a) by 100. Practice t4-expected-occurrences is at levels 2; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -693,7 +728,9 @@
      "sub": [
       "SL4.11.conditional-distributions",
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: identifies the conditional event, uses symmetry and divides normal probabilities. Practice t4-conditional-probability has levels 1, 2, 4 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -1294,7 +1331,9 @@
      "review": "agreed",
      "sub": [
       "SL4.2.cumfreq-quartiles"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: finds the median position and reads the value off the cumulative frequency graph"
     },
     {
      "label": "b",
@@ -1311,7 +1350,9 @@
      ],
      "subPassB": [
       "SL4.2.cumfreq-count"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: converts the top 10 percent to a cumulative count and reads k from the graph"
     },
     {
      "label": "c",
@@ -1322,7 +1363,9 @@
      "review": "agreed",
      "sub": [
       "SL4.2.cumfreq-build"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(A1)A1: reads two cumulative values from the graph and subtracts to complete the frequency table"
     },
     {
      "label": "d",
@@ -1347,7 +1390,9 @@
      ],
      "subPassB": [
       "SL4.5.expected-occurrences"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(A1)A1: reads the proportion above 15 hours and scales it to the whole population"
     },
     {
      "label": "e",
@@ -1359,7 +1404,9 @@
      "sub": [
       "SL4.1.bias-reliability",
       "SL4.1.sampling-technique"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "R1R1: explains why one year group is a biased sample and names stratified sampling"
     }
    ],
    "confidence": "high"
@@ -1570,7 +1617,9 @@
      "sub": [
       "SL4.4.regression-y-on-x",
       "SL4.4.pearson-r"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1A1: reads the regression coefficients and r from the GDC"
     },
     {
      "label": "b",
@@ -1581,7 +1630,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.interpret-ab"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "R1: states the gradient as the increase per extra customer. Practice t4-regression-interpret is at levels 2, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -1592,7 +1643,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution of x = 7 into the regression line"
     }
    ],
    "confidence": "high"
@@ -1692,7 +1745,9 @@
      ],
      "subPassB": [
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: uses the addition rule with the neither region, or a labelled Venn diagram, to find the intersection"
     },
     {
      "label": "b",
@@ -1703,7 +1758,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: subtracts the intersection from P(T) using the Venn diagram"
     },
     {
      "label": "c",
@@ -1722,7 +1779,9 @@
      },
      "sub": [
       "SL4.11.multiplication-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: rearranges the conditional definition to P(G and T) = P(T|G)P(G) and multiplies"
     },
     {
      "label": "d",
@@ -1741,7 +1800,9 @@
      ],
      "sub": [
       "SL4.11.test-independence"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1R1: compares P(G)P(T) with P(G and T), or P(T|G) with P(T), and concludes. Practice t4-independence has levels 1, 3, 4 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -1992,7 +2053,9 @@
      ],
      "sub": [
       "SL4.12.unknown-mean-or-sd"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "M1(A1)A1: inverse normal for z, then sets up (82 - 75)/sigma = z and solves for the unknown sigma"
     },
     {
      "label": "b",
@@ -2003,7 +2066,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC normal cdf evaluation above 80"
     },
     {
      "label": "c",
@@ -2016,7 +2081,9 @@
      "sub": [
       "SL4.11.conditional-distributions",
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)(A1)A1: identifies the interval event and divides two normal probabilities. Practice t4-conditional-probability has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "d",
@@ -2037,7 +2104,9 @@
      "subPassB": [
       "SL4.8.mean-variance",
       "SL4.5.expected-occurrences"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: recognises a binomial with p from (b) and computes np"
     },
     {
      "label": "e",
@@ -2056,7 +2125,9 @@
      ],
      "subPassB": [
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: rewrites P(X > 6) as 1 - P(X <= 6) and evaluates on the GDC"
     }
    ],
    "confidence": "high"
@@ -2073,7 +2144,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.find-k"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one subtraction so the probabilities sum to 1"
     },
     {
      "label": "b",
@@ -2085,7 +2158,9 @@
      "sub": [
       "SL4.7.expected-value",
       "SL4.7.fair-game"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1R1: routine E(D) from the table, then compares it with the ticket price to judge fairness"
     },
     {
      "label": "c",
@@ -2130,7 +2205,9 @@
      "subPassB": [
       "SL4.7.expected-value",
       "SL1.3.find-n"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(A1)(A1)A1(M1)A1: models E(D) with a doubling prize, solves E(D) > 2 for the first week and finds the profit. Practice t4-expected-value is at levels 2, 3; this part adds a geometric model and a least-n solve"
     }
    ],
    "confidence": "high"
@@ -2292,7 +2369,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: two-branch tree over the box choice, summing the two products for P(R)"
     },
     {
      "label": "b",
@@ -2305,7 +2384,9 @@
      "sub": [
       "SL4.11.test-independence",
       "SL4.6.independent"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A2: compares P(A)P(R) with P(A and R), or the conditionals, and concludes. Practice t4-independence has levels 1, 3, 4 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -2688,7 +2769,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.pearson-r"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: reads r from the GDC"
     },
     {
      "label": "b",
@@ -2699,7 +2782,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.regression-y-on-x"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: reads the regression coefficients from the GDC"
     },
     {
      "label": "c",
@@ -2717,7 +2802,9 @@
      "subPassB": [
       "SL4.4.interpret-ab",
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: multiplies the gradient by 5 to interpret the change in score in context"
     }
    ],
    "confidence": "high"
@@ -2812,7 +2899,9 @@
      "sub": [
       "SL4.8.identify",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)A1: recognises B(30, 0.05) and uses 1 - P(X = 0) for at least one"
     },
     {
      "label": "b",
@@ -2825,7 +2914,9 @@
      "sub": [
       "SL4.11.conditional-distributions",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)A1: writes the conditional in context, finds P(1 <= X <= 2) and divides by P(X >= 1). Practice t4-conditional-probability has levels 1, 2, 4 only; this part sits between them"
     }
    ],
    "confidence": "medium"
@@ -3172,7 +3263,9 @@
      "sub": [
       "SL4.12.standardise",
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: standardises the symbolic bounds to P(-1.5 < Z < 1.5) and evaluates"
     },
     {
      "label": "b",
@@ -3191,7 +3284,9 @@
      ],
      "sub": [
       "SL4.12.unknown-mean-and-sd"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)(A1)(M1)A1: two inverse normal z values, two equations in mu and sigma, solved simultaneously"
     },
     {
      "label": "c",
@@ -3217,7 +3312,9 @@
      ],
      "subPassB": [
       "SL4.11.conditional-distributions"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1A1: rescales the three remaining category probabilities by 0.96, one idea repeated"
     },
     {
      "label": "d",
@@ -3244,7 +3341,9 @@
      "subPassB": [
       "SL4.7.expected-value",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1: builds expected revenue per avocado, sets net profit against the target and solves a linear inequality for the least n"
     }
    ],
    "confidence": "medium"
@@ -3352,7 +3451,9 @@
      "sub": [
       "SL4.2.box-plot",
       "SL4.2.outlier-test"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: reads the IQR from the box plot and computes Q3 + 1.5 IQR"
     },
     {
      "label": "b",
@@ -3376,7 +3477,9 @@
       "SL4.10.choose-line",
       "SL4.10.mean-point-intersection",
       "SL4.4.mean-point"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1: picks the c on a line to predict, then uses that the mean point lies on both lines and solves the pair. The second idea is not signposted"
     }
    ],
    "confidence": "medium"
@@ -3753,7 +3856,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.mean-median-mode"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: uses the median position with the total frequency to find the missing frequency"
     },
     {
      "label": "b",
@@ -3764,7 +3869,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.sd-variance"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A2: one GDC stat calculation of a frequency table's standard deviation. Practice t4-grouped-data is at levels 2, 4; the exam asks one step of the chain it asks whole"
     }
    ],
    "confidence": "high"
@@ -3824,7 +3931,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.find-k"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1AG: sums the table to 1 and rearranges to the given quadratic"
     },
     {
      "label": "b",
@@ -3850,7 +3959,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: routine E(X) from the table after substituting the valid k"
     }
    ],
    "confidence": "high"
@@ -3941,7 +4052,9 @@
      "subPassB": [
       "SL4.6.venn",
       "SL4.11.independence-unknown"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "A1A1M1A1A1: writes P(A) and P(B) from the Venn diagram, sets x = P(A)P(B) and solves the resulting quadratic"
     },
     {
      "label": "b",
@@ -3954,7 +4067,9 @@
      "sub": [
       "SL4.11.conditional-formula",
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises P(A'|B') = P(A') for independent events and reads it off. Practice t4-independence has levels 1, 3, 4 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -4103,7 +4218,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC normal cdf evaluation below 61"
     },
     {
      "label": "b",
@@ -4115,7 +4232,9 @@
      "sub": [
       "SL4.8.exact-probability",
       "SL4.8.binomial-in-context"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises B(12, p) with p from (a) and evaluates P(X = 5)"
     },
     {
      "label": "c",
@@ -4150,7 +4269,9 @@
       "SL4.9.normal-probability",
       "SL4.6.tree",
       "SL4.11.conditional-formula"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)(A1)A1(M1)(A1)A1: a second normal probability, total probability over two muffin types, then the conditional. Chained skills, the calculator only evaluates"
     },
     {
      "label": "d",
@@ -4172,7 +4293,9 @@
      "sub": [
       "SL4.12.unknown-mean-or-sd",
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(M1)A2: reverses the total-probability equation for P(C < 61), then solves for the unknown sigma by GDC or inverse normal"
     }
    ],
    "confidence": "high"
@@ -4564,7 +4687,9 @@
      "sub": [
       "SL4.7.find-k",
       "SL4.7.unknowns-from-mean"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1A1AG: forms linear equations from sum = 1 and E(X) = 2 and solves them simultaneously. Show-that with the conditions in the stem"
     },
     {
      "label": "b",
@@ -4575,7 +4700,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.table-probabilities"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: adds two table values for P(X > 2)"
     },
     {
      "label": "c",
@@ -4598,7 +4725,9 @@
       "SL4.6.independent",
       "SL4.6.mutually-exclusive",
       "SL4.7.table-probabilities"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1A1A1: sees the last two rolls must total 6 or more, lists the pairs and sums products. Practice t4-sample-space is at levels 1, 2; this part adds an unsignposted target and independent products"
     },
     {
      "label": "d",
@@ -4623,7 +4752,9 @@
      ],
      "subPassB": [
       "SL4.6.sample-space-grid"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: matches the largest red sum 3 + b to the yellow maximum of 8"
     },
     {
      "label": "e",
@@ -4643,7 +4774,9 @@
      ],
      "subPassB": [
       "SL4.6.sample-space-grid"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1A1: matches a sum probability to a + k, or eliminates cases, with justification. Practice t4-sample-space is at levels 1, 2; this part adds reasoning back from the distribution to an unknown face"
     }
    ],
    "confidence": "medium"
@@ -4743,7 +4876,9 @@
      "sub": [
       "SL4.4.regression-y-on-x",
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(A1)A1AG: GDC regression of salary on year, predicts 2021 and compares with (a)"
     }
    ],
    "confidence": "medium"
@@ -4764,7 +4899,9 @@
       "SL4.11.independence-unknown",
       "SL4.6.union",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(M1)(A1)(M1)A2: substitutes P(A)P(B) and 3P(B) into the union rule, solves the quadratic and rejects the value above 1"
     }
    ],
    "confidence": "medium"
@@ -4781,7 +4918,9 @@
      "review": "agreed",
      "sub": [
       "SL4.2.box-plot"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: reads the median from the box plot"
     },
     {
      "label": "b",
@@ -4802,7 +4941,9 @@
      "sub": [
       "SL4.2.outlier-test",
       "SL4.3.quartiles-discrete"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(A1)R1AG: reads the quartiles, computes the upper fence and compares. A show-that with routine steps"
     },
     {
      "label": "c",
@@ -4815,7 +4956,9 @@
      "sub": [
       "SL4.2.box-plot",
       "SL4.3.choose-measure"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "R1: states the positive skew shown by the box plot"
     },
     {
      "label": "d",
@@ -4834,7 +4977,9 @@
      ],
      "sub": [
       "SL4.2.compare-distributions"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "R1: one comparison of medians or quartiles in context"
     }
    ],
    "confidence": "medium"
@@ -5088,7 +5233,9 @@
      ],
      "sub": [
       "SL4.12.unknown-mean-or-sd"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(M1)A2: sets up P(T > 40) = 0.25 and solves for the unknown sigma by GDC graph, table or inverse normal"
     },
     {
      "label": "b",
@@ -5099,7 +5246,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC normal cdf evaluation above 45"
     },
     {
      "label": "c",
@@ -5120,7 +5269,9 @@
       "SL4.8.binomial-in-context",
       "SL4.8.cumulative-probability",
       "SL4.5.complement"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)A1: recognises B(5, p) with p from (b) and uses 1 - P(L = 0)"
     },
     {
      "label": "d",
@@ -5141,7 +5292,9 @@
      "subPassB": [
       "SL4.11.conditional-distributions",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)(A1)A1: writes the conditional in context, finds the intersection event and divides binomial probabilities. Practice t4-conditional-probability has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "e",
@@ -5153,7 +5306,9 @@
      "sub": [
       "SL4.8.binomial-in-context",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1: deduces from context that at most one more late day is allowed in six, then B(6, p) with P(X <= 1)"
     }
    ],
    "confidence": "high"
@@ -5346,7 +5501,9 @@
      "sub": [
       "SL4.11.independence-unknown",
       "SL4.6.independent"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: one product of the two given probabilities for independent events"
     },
     {
      "label": "b",
@@ -5364,7 +5521,9 @@
      ],
      "subPassB": [
       "SL4.6.union"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1: union in terms of the intersection, then the unsignposted bound P(A u B) <= 1 gives the minimum"
     },
     {
      "label": "c",
@@ -5382,7 +5541,9 @@
      "subPassB": [
       "SL4.6.venn",
       "SL4.6.mutually-exclusive"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "R1A1: reason that A sits inside B so the intersection is at most P(A), following the bound idea of part (b)"
     }
    ],
    "confidence": "high"
@@ -5599,7 +5760,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.regression-y-on-x"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: GDC linear regression of y on x from the table, data entry and two coefficients"
     },
     {
      "label": "b",
@@ -5610,7 +5773,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.pearson-r"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read r from the same GDC regression"
     },
     {
      "label": "c",
@@ -5621,7 +5786,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution into their regression line"
     }
    ],
    "confidence": "high"
@@ -5952,7 +6119,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC normal cdf for a single tail"
     },
     {
      "label": "b",
@@ -5973,7 +6142,9 @@
      "sub": [
       "SL4.6.independent",
       "SL4.8.binomial-in-context"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: product of three failures and a success from their (a), routine independent-trials step"
     },
     {
      "label": "c",
@@ -5997,7 +6168,9 @@
      "subPassB": [
       "SL4.11.conditional-distributions",
       "SL4.8.exact-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)A1(M1)(A1)A1: conditional normal ratio, then a binomial with that p, two chained skills the GDC only evaluates. Practice t4-conditional-probability has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "d",
@@ -6016,7 +6189,9 @@
      ],
      "sub": [
       "SL4.9.inverse-normal"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(M1)(A1)A1: student sets up x + 0.904 + 2x = 1 from the stated tail ratio, then inverse normal for a"
     }
    ],
    "confidence": "medium"
@@ -6144,7 +6319,9 @@
      "sub": [
       "SL4.5.relative-frequency",
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: probability from the frequency table and E(X) as a weighted sum, two routine steps by hand"
     },
     {
      "label": "b",
@@ -6155,7 +6332,9 @@
      "review": "agreed",
      "sub": [
       "SL4.5.expected-occurrences"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: scale their E(X) to 1000 visitors and divide by ride capacity, routine"
     }
    ],
    "confidence": "medium"
@@ -6749,7 +6928,9 @@
      ],
      "subPassB": [
       "SL4.10.x-on-y-line"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: recognise x on y is needed, then GDC regression, one skill"
     },
     {
      "label": "c",
@@ -6760,7 +6941,9 @@
      "review": "agreed",
      "sub": [
       "SL4.10.predict-x"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution of the (a) value into their regression line"
     }
    ],
    "confidence": "medium"
@@ -6791,7 +6974,9 @@
       "SL4.12.unknown-mean-or-sd",
       "SL4.9.inverse-normal",
       "SL4.3.quartiles-from-iqr"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)(A2)A1: quartiles from the IQR, area 0.25 in each tail, equation in sigma set up and solved with inverse normal"
     }
    ],
    "confidence": "high"
@@ -6964,7 +7149,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.sample-space-grid"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: two missing table entries from row and column totals. Practice t4-venn-addition-rule is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -6992,7 +7179,9 @@
      ],
      "subPassB": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)(A1)A1: three-factor product without replacement, one routine skill"
     },
     {
      "label": "c",
@@ -7005,7 +7194,9 @@
      "sub": [
       "SL4.11.conditional-formula",
       "SL4.6.conditional-diagram"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(A1)A1A1: conditional equation x/(48+x) = 1/3 set up and solved by hand, then P(A n M). Practice t4-conditional-probability has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "d",
@@ -7033,7 +7224,9 @@
      ],
      "subPassB": [
       "SL4.11.test-independence"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)R1A1: compare P(A|M) with P(A) or a product with the intersection, a routine independence test. Practice t4-independence has levels 1, 3, 4 only; this part sits between them"
     },
     {
      "label": "e",
@@ -7045,7 +7238,9 @@
      "sub": [
       "SL4.8.identify",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)(M1)A1: p from the table, B(10, 0.55) and a complement, one routine Paper 2 skill"
     }
    ],
    "confidence": "high"
@@ -7204,7 +7399,9 @@
      "subPassB": [
       "SL4.7.find-k",
       "SL1.2.sum"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)(A1)A1: middle terms from d, then probabilities sum to 1 to find k, two chained skills by hand"
     }
    ],
    "confidence": "high"
@@ -7288,7 +7485,9 @@
      "subPassB": [
       "SL4.11.multiplication-rule",
       "SL4.6.union"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)(M1)A1A1: union and conditional formulas combined into one equation in P(B), unsignposted strategy with no sub-steps"
     }
    ],
    "confidence": "high"
@@ -7594,7 +7793,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.regression-y-on-x"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: GDC regression line of h on d from the table"
     },
     {
      "label": "b",
@@ -7605,7 +7806,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.pearson-r"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: read r from the GDC"
     },
     {
      "label": "c",
@@ -7616,7 +7819,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution into their regression line"
     }
    ],
    "confidence": "high"
@@ -7730,7 +7935,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC normal cdf"
     },
     {
      "label": "b",
@@ -7747,7 +7954,9 @@
      ],
      "subPassB": [
       "SL4.9.symmetry-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: complement using the given middle probability and their tail, short routine step"
     },
     {
      "label": "c",
@@ -7758,7 +7967,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.inverse-normal"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one inverse normal keystroke with known mean and SD. Practice t4-inverse-normal is at levels 2, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "d",
@@ -7778,7 +7989,9 @@
      "subPassB": [
       "SL4.8.identify",
       "SL4.8.exact-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognise B(10, p) with p from (b), then one binomial pdf"
     }
    ],
    "confidence": "high"
@@ -8064,7 +8277,9 @@
      "sub": [
       "SL4.6.tree",
       "SL4.5.equally-likely"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1: probabilities in terms of n, product without replacement, routine algebra"
     },
     {
      "label": "b",
@@ -8075,7 +8290,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1AG: show-that by substituting n = 25 into the product, steps clear"
     },
     {
      "label": "c",
@@ -8086,7 +8303,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: extend the (b) product by one more factor. Practice t4-tree-diagram is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "d",
@@ -8107,7 +8326,9 @@
      "sub": [
       "SL4.5.complement",
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: at least one green as the complement of three reds"
     },
     {
      "label": "e",
@@ -8121,7 +8342,9 @@
       "SL4.7.build-distribution",
       "SL4.7.expected-value",
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)(M1)(A1)(M1)A1: build the score distribution, E per game, then an inequality for the least number of games. Practice t4-expected-value is at levels 2, 3; this part adds the least-k inequality"
     }
    ],
    "confidence": "high"
@@ -8239,7 +8462,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.union"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: one substitution into the addition rule. Practice t4-venn-addition-rule is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -8267,7 +8492,9 @@
      ],
      "subPassB": [
       "SL4.6.union"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1: recognise the neither region as the complement of the union"
     }
    ],
    "confidence": "high"
@@ -8382,7 +8609,9 @@
      "sub": [
       "SL4.3.grouped-mean",
       "SL4.2.frequency-histogram"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: missing frequency from the total and the modal class, two look-ups. Practice t4-grouped-data is at levels 2, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -8394,7 +8623,9 @@
      "sub": [
       "SL4.2.cumfreq-quartiles",
       "SL4.2.cumfreq-count"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(A1)(A1)A1: read median, then 80% of capacity and a count from the cumulative frequency curve"
     },
     {
      "label": "c",
@@ -8406,7 +8637,9 @@
      "sub": [
       "SL4.1.bias-reliability",
       "SL4.1.sampling-technique"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1A1: reason for bias, systematic interval and naming quota sampling, short recall with one division"
     },
     {
      "label": "d",
@@ -8426,7 +8659,9 @@
      ],
      "subPassB": [
       "SL4.2.box-plot"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: 75% of the total from the box plot and a quartile value read off"
     },
     {
      "label": "e",
@@ -8445,7 +8680,9 @@
      "subPassB": [
       "SL4.3.constant-changes",
       "SL4.3.mean-totals"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1A1: add a constant to the mean, variance unchanged, routine"
     }
    ],
    "confidence": "medium"
@@ -8825,7 +9062,9 @@
       "SL4.7.find-k",
       "SL4.7.unknowns-from-mean",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)(M1)(M1)A1: sum to 1 and E(X) equations set up, then GDC solve of the resulting cubic system. Practice t4-expected-value is at levels 2, 3; this part adds a GDC solve of a system the student sets up"
     }
    ],
    "confidence": "high"
@@ -9001,7 +9240,9 @@
      ],
      "subPassB": [
       "SL4.9.properties"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: probabilities sum to 1, one subtraction"
     },
     {
      "label": "b",
@@ -9020,7 +9261,9 @@
      ],
      "sub": [
       "SL4.12.unknown-mean-and-sd"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(A1)(M1)A1: two inverse normal equations in mu and sigma set up and solved on the GDC"
     },
     {
      "label": "c",
@@ -9053,7 +9296,9 @@
      "subPassB": [
       "SL4.8.exact-probability",
       "SL4.11.conditional-distributions"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(A1)(M1)(A1)A1: binomial pdf, then a conditional ratio over a binomial cdf, two chained skills the GDC only evaluates"
     },
     {
      "label": "d",
@@ -9092,7 +9337,9 @@
      "subPassB": [
       "SL4.12.unknown-mean-or-sd",
       "SL4.9.inverse-normal"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)(M1)A1: quartiles as mean +- 2.26, tail 0.25 equation in the unknown SD solved with inverse normal or a graph"
     }
    ],
    "confidence": "high"
@@ -9210,7 +9457,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.union"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: one substitution into the addition rule. Practice t4-venn-addition-rule is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -9230,7 +9479,9 @@
      "subPassB": [
       "SL4.6.venn",
       "SL4.5.complement"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1: recognise the neither region as the complement of the union"
     }
    ],
    "confidence": "high"
@@ -9337,7 +9588,9 @@
      "sub": [
       "SL4.3.grouped-mean",
       "SL4.2.frequency-histogram"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: missing frequency from the total and the modal class, two look-ups. Practice t4-grouped-data is at levels 2, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -9349,7 +9602,9 @@
      "sub": [
       "SL4.2.cumfreq-quartiles",
       "SL4.2.cumfreq-count"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(A1)(A1)A1: read median, then 80% of capacity and a count from the cumulative frequency curve"
     },
     {
      "label": "c",
@@ -9361,7 +9616,9 @@
      "sub": [
       "SL4.1.bias-reliability",
       "SL4.1.sampling-technique"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1A1: reason for bias, systematic interval and naming quota sampling, short recall with one division"
     },
     {
      "label": "d",
@@ -9381,7 +9638,9 @@
      "subPassB": [
       "SL4.2.box-plot",
       "SL4.3.quartiles-discrete"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: 75% of the total from the box plot and a quartile value read off"
     },
     {
      "label": "e",
@@ -9400,7 +9659,9 @@
      "subPassB": [
       "SL4.3.constant-changes",
       "SL4.3.mean-totals"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1A1: add a constant to the mean, variance unchanged, routine"
     }
    ],
    "confidence": "high"
@@ -9770,7 +10031,9 @@
      "subPassB": [
       "SL4.7.find-k",
       "SL4.7.unknowns-from-mean"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)(M1)(M1)A1: sum to 1 and E(X) equations set up, then GDC solve of the resulting cubic system. Practice t4-expected-value is at levels 2, 3; this part adds a GDC solve of a system the student sets up"
     }
    ],
    "confidence": "high"
@@ -9922,7 +10185,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.symmetry-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: probabilities sum to 1, one subtraction. Practice t4-normal-properties is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -9941,7 +10206,9 @@
      ],
      "sub": [
       "SL4.12.unknown-mean-and-sd"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(A1)(M1)A1: two inverse normal equations in mu and sigma set up and solved on the GDC"
     },
     {
      "label": "c",
@@ -9967,7 +10234,9 @@
       "SL4.8.binomial-in-context",
       "SL4.8.exact-probability",
       "SL4.11.conditional-distributions"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(A1)(M1)(A1)A1: binomial pdf, then a conditional ratio over a binomial cdf, two chained skills the GDC only evaluates"
     },
     {
      "label": "d",
@@ -9988,7 +10257,9 @@
      "sub": [
       "SL4.12.unknown-mean-or-sd",
       "SL4.9.central-interval"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)(M1)A1: quartiles as mean +- 2.41, tail 0.25 equation in the unknown SD solved with inverse normal or a graph"
     }
    ],
    "confidence": "high"
@@ -10037,7 +10308,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.mean-totals"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1(M1)A1: two equations from the total and the mean, solved simultaneously by hand. Practice t4-grouped-data has levels 2, 4 only; this part sits between them"
     },
     {
      "label": "b",
@@ -10048,7 +10321,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.constant-changes"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: scaling every value scales the mean, one fact"
     }
    ],
    "confidence": "high"
@@ -10417,7 +10692,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: update the bag contents and write the second-draw branch probabilities"
     },
     {
      "label": "b",
@@ -10428,7 +10705,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1AG: add two tree products, show-that with steps clear"
     },
     {
      "label": "c",
@@ -10458,7 +10737,9 @@
      "subPassB": [
       "SL4.11.conditional-formula",
       "SL4.6.conditional-diagram"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: P(RR)/P(same) using the (b) result, signposted conditional"
     },
     {
      "label": "d",
@@ -10478,7 +10759,9 @@
      ],
      "subPassB": [
       "SL4.7.table-probabilities"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: two distribution entries from products on the tree"
     },
     {
      "label": "e",
@@ -10489,7 +10772,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: E(X) from the completed table, routine"
     },
     {
      "label": "f",
@@ -10510,7 +10795,9 @@
      "sub": [
       "SL4.5.equally-likely",
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: one probability from the stated bag contents"
     },
     {
      "label": "g",
@@ -10523,7 +10810,9 @@
      "sub": [
       "SL4.6.tree",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)(M1)(A1)A1: general telescoping product for n - 1 reds then blue, equated and solved as a quadratic, unsignposted. Practice t4-tree-diagram is at levels 2, 3; this part adds a general-n product and a quadratic"
     }
    ],
    "confidence": "medium"
@@ -10551,7 +10840,9 @@
      "sub": [
       "SL4.2.box-plot",
       "SL4.3.quartiles-discrete"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1(A1)A1: read median and quartiles off the box plot, one subtraction"
     },
     {
      "label": "b",
@@ -10578,7 +10869,9 @@
      "subPassB": [
       "SL4.2.compare-distributions",
       "SL4.3.choose-measure"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "R1A1R1A1: compare medians and IQRs and interpret each in context. Practice t4-summary-statistics has levels 1, 3 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -10690,7 +10983,9 @@
      ],
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: translate 1.5 SD above the mean to a bound, then one normal cdf"
     },
     {
      "label": "b",
@@ -10703,7 +10998,9 @@
      "sub": [
       "SL4.12.z-score",
       "SL4.9.inverse-normal"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: upper tail 0.1 to an inverse normal z-value, one keystroke after the set-up"
     }
    ],
    "confidence": "medium"
@@ -10796,7 +11093,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.pearson-r"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A2: r read straight from the GDC's linear regression on the given data, one keystroke"
     },
     {
      "label": "b",
@@ -10807,7 +11106,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "R1: names extrapolation as the reason a prediction is unreliable, one recalled fact. Practice t4-regression-interpret is at levels 2, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -10828,7 +11129,9 @@
       "SL4.10.choose-line",
       "SL4.10.x-on-y-line",
       "SL4.10.predict-x"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "R1 (M1)A1A1AG: says y-on-x cannot predict x, then finds x-on-y on the GDC and substitutes, one routine regression skill"
     }
    ],
    "confidence": "high"
@@ -11276,7 +11579,9 @@
      ],
      "subPassB": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: fills the complementary branches 1-k and 1-k/2 on a tree, one step each. Practice t4-tree-diagram is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -11295,7 +11600,9 @@
      },
      "sub": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1AG R1: multiplies the two not-nesting branches, expands to the given quadratic by hand, then rejects the root above 1, a familiar show-that plus a validity check"
     }
    ],
    "confidence": "medium"
@@ -11683,7 +11990,9 @@
      "subPassB": [
       "SL4.3.mean-median-mode",
       "SL4.3.quartiles-discrete"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1 (A1)A1: median, quartiles and IQR of a small list on the GDC, one routine statistics skill. Practice t4-summary-statistics has levels 1, 3 only; this part sits between them"
     },
     {
      "label": "b",
@@ -11704,7 +12013,9 @@
      "sub": [
       "SL4.2.outlier-test",
       "SL4.3.quartiles-discrete"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)R1AG: upper fence Q3 + 1.5 IQR from the earlier quartiles and a comparison, a routine outlier check"
     }
    ],
    "confidence": "high"
@@ -11751,7 +12062,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.mean-point"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1AG: substitutes the given mean x into the given regression line, one substitution"
     },
     {
      "label": "b",
@@ -11771,7 +12084,9 @@
      ],
      "sub": [
       "SL4.3.mean-totals"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1: forms p + q = 37 from the mean of y and solves it with q = p + 3, two chained skills done by hand"
     }
    ],
    "confidence": "high"
@@ -11939,7 +12254,9 @@
       "SL4.8.find-n-or-p",
       "SL4.8.cumulative-probability",
       "SL1.7.solve-with-logs"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)(A2)A1: builds 1 - 0.75^n > 0.99 from P(X >= 1) and solves it on the GDC or by table for the least n, the calculator does the solve"
     }
    ],
    "confidence": "high"
@@ -11956,7 +12273,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.properties"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: adds mu and sigma, one step. Practice t4-normal-properties is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -11967,7 +12286,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC normal cdf evaluation with the given mean and sd"
     },
     {
      "label": "c",
@@ -11978,7 +12299,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.inverse-normal"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: inverse normal for the length exceeded by 99 percent, choosing the tail correctly, one routine GDC skill"
     },
     {
      "label": "d",
@@ -11994,7 +12317,9 @@
       "SL4.5.expected-occurrences",
       "SL4.8.binomial-in-context",
       "SL4.8.exact-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1 (M1)A1: interval normal probability times 100, then recognises B(100, p) and evaluates P(X = 95), two chained skills. Practice t4-normal-probability has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "e",
@@ -12013,7 +12338,9 @@
      ],
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: turns a length rounded to 0.1 cm into the interval 45.55 to 45.65 before a normal cdf, key idea not signposted. Practice t4-normal-probability has levels 1, 2, 4 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -12237,7 +12564,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.mean-median-mode"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1A1: mode, range and median read from an ordered list, three one-step recalls"
     },
     {
      "label": "b",
@@ -12248,7 +12577,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.quartiles-discrete"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: finds both quartiles of the list and subtracts, one routine procedure. Practice t4-summary-statistics has levels 1, 3 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -12297,7 +12628,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.union"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: rearranges the addition rule for P(A and B) with given values, one routine skill"
     },
     {
      "label": "b",
@@ -12319,7 +12652,9 @@
      "sub": [
       "SL4.11.conditional-formula",
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: P(A' and B') as 1 - P(A or B), then the conditional formula with P(B'), a short routine chain"
     }
    ],
    "confidence": "high"
@@ -12791,7 +13126,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.find-k"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: sets the probabilities summing to 1 and solves the linear equation for k, one routine skill"
     },
     {
      "label": "b",
@@ -12802,7 +13139,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: substitutes k into the table and applies the expected value formula, one routine skill"
     }
    ],
    "confidence": "high"
@@ -12890,7 +13229,9 @@
      "review": "agreed",
      "sub": [
       "SL4.5.relative-frequency"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: adds two table rows and divides by the total, one step"
     },
     {
      "label": "b",
@@ -12910,7 +13251,9 @@
      "subPassB": [
       "SL4.8.identify",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)A1: recognises B(1000, p) with p from (a) and finds P(X < 150) as P(X <= 149) on the GDC, one routine skill"
     },
     {
      "label": "c",
@@ -12932,7 +13275,9 @@
      "sub": [
       "SL4.6.conditional-diagram",
       "SL4.11.conditional-formula"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)(A1)A1: writes the conditional in context and divides the two table counts, one routine skill"
     },
     {
      "label": "d",
@@ -12943,7 +13288,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.grouped-mean"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: writes down the mid-interval values. Practice t4-grouped-data is at levels 2, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "e",
@@ -12955,7 +13302,9 @@
      "sub": [
       "SL4.3.grouped-mean",
       "SL4.3.sd-variance"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1 (M1)A1: GDC one-variable statistics on mid-intervals for the mean, then squares the sd for the variance, one routine skill"
     },
     {
      "label": "f",
@@ -12977,7 +13326,9 @@
      "sub": [
       "SL4.3.sd-variance",
       "SL4.9.properties"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: compares the two means and variances to pick the diagram and the dotted curve, one idea applied twice"
     }
    ],
    "confidence": "medium"
@@ -12995,7 +13346,9 @@
      "sub": [
       "SL4.4.regression-y-on-x",
       "SL4.4.interpret-ab"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1 R1: regression coefficients on the GDC and the gradient read as a yearly rate of change in context, one routine skill"
     },
     {
      "label": "b",
@@ -13006,7 +13359,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: says the year is outside the data range, one recalled fact. Practice t4-regression-interpret is at levels 2, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -13243,7 +13598,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.mean-median-mode"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1A1: mode, range and median read from an ordered list, three one-step recalls"
     },
     {
      "label": "b",
@@ -13254,7 +13611,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.quartiles-discrete"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: finds both quartiles of the list and subtracts, one routine procedure. Practice t4-summary-statistics has levels 1, 3 only; this part sits between them"
     }
    ],
    "confidence": "high"
@@ -13303,7 +13662,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.union"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: rearranges the addition rule for P(A and B) with given values, one routine skill"
     },
     {
      "label": "b",
@@ -13325,7 +13686,9 @@
      "sub": [
       "SL4.11.conditional-formula",
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: P(A' and B') as 1 - P(A or B), then the conditional formula with P(B'), a short routine chain"
     }
    ],
    "confidence": "high"
@@ -13804,7 +14167,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.find-k"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: sets the probabilities summing to 1 and solves the linear equation for k, one routine skill"
     },
     {
      "label": "b",
@@ -13815,7 +14180,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: substitutes k into the table and applies the expected value formula, one routine skill"
     }
    ],
    "confidence": "high"
@@ -13918,7 +14285,9 @@
      "review": "agreed",
      "sub": [
       "SL4.5.relative-frequency"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: adds two table rows and divides by the total, one step"
     },
     {
      "label": "b",
@@ -13938,7 +14307,9 @@
      "subPassB": [
       "SL4.8.identify",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)A1: recognises B(1000, p) with p from (a) and finds P(X < 200) as P(X <= 199) on the GDC, one routine skill"
     },
     {
      "label": "c",
@@ -13951,7 +14322,9 @@
      "sub": [
       "SL4.6.conditional-diagram",
       "SL4.11.conditional-formula"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)(A1)A1: writes the conditional in context and divides the two table counts, one routine skill"
     },
     {
      "label": "d",
@@ -13962,7 +14335,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.grouped-mean"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: writes down the mid-interval values. Practice t4-grouped-data is at levels 2, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "e",
@@ -13974,7 +14349,9 @@
      "sub": [
       "SL4.3.grouped-mean",
       "SL4.3.sd-variance"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1 (M1)A1: GDC one-variable statistics on mid-intervals for the mean, then squares the sd for the variance, one routine skill"
     },
     {
      "label": "f",
@@ -13994,7 +14371,9 @@
      "subPassB": [
       "SL4.9.properties",
       "SL4.3.sd-variance"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: compares the two means and variances to pick the diagram and the dotted curve, one idea applied twice"
     }
    ],
    "confidence": "medium"
@@ -14012,7 +14391,9 @@
      "sub": [
       "SL4.4.regression-y-on-x",
       "SL4.4.interpret-ab"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1 R1: regression coefficients on the GDC and the gradient read as a yearly rate of change in context, one routine skill"
     },
     {
      "label": "b",
@@ -14023,7 +14404,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: says the year is outside the data range, one recalled fact. Practice t4-regression-interpret is at levels 2, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -14404,7 +14787,9 @@
      ],
      "subPassB": [
       "SL4.11.multiplication-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: P(A) from the context, then rearranges the conditional formula for P(A and B), one routine skill"
     },
     {
      "label": "b",
@@ -14417,7 +14802,9 @@
      "sub": [
       "SL4.11.test-independence",
       "SL4.6.union"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "M1A1R1: addition rule for P(B), then a formal independence test against P(A)P(B), two chained skills by hand"
     }
    ],
    "confidence": "medium"
@@ -14458,7 +14845,9 @@
      "sub": [
       "SL4.3.mean-median-mode",
       "SL1.3.nth-term"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: sees the median of ten geometric areas is the mean of the 5th and 6th, then factorises into the required form by hand"
     }
    ],
    "confidence": "medium"
@@ -14919,7 +15308,9 @@
      "subPassB": [
       "SL4.10.choose-line",
       "SL4.10.predict-x"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: chooses the A-on-F line and substitutes, choice of line is the only decision"
     },
     {
      "label": "b",
@@ -14948,7 +15339,9 @@
      "sub": [
       "SL4.10.mean-point-intersection",
       "SL4.4.mean-point"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1: equates the two given regression lines and solves for the mean point, signposted by the stem, two chained steps"
     },
     {
      "label": "c",
@@ -14969,7 +15362,9 @@
      "subPassB": [
       "SL4.12.unknown-mean-or-sd",
       "SL4.9.symmetry-probability"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)A1: uses symmetry to set P(H < 153) = 0.06, inverse normal for z and solves for the unknown sigma, student-built GDC solve"
     }
    ],
    "confidence": "medium"
@@ -15042,7 +15437,9 @@
      ],
      "subPassB": [
       "SL4.6.sample-space-grid"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1AG: counts the ten cells with difference one out of 36, one count"
     },
     {
      "label": "b",
@@ -15062,7 +15459,9 @@
      ],
      "subPassB": [
       "SL4.6.sample-space-grid"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: counts the zero-score outcomes or subtracts the other two probabilities from 1, short routine step. Practice t4-probability-basic is at levels 1, 3, 4, 5; this part sits between 1 and 3"
     },
     {
      "label": "c",
@@ -15074,7 +15473,9 @@
      "sub": [
       "SL4.7.build-distribution",
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)(A1)A1: completes the three-value distribution and applies the expected value formula, one routine skill"
     },
     {
      "label": "d",
@@ -15093,7 +15494,9 @@
      ],
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: multiplies E(X) from (c) by 90, one step. Practice t4-expected-value is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "e",
@@ -15129,7 +15532,9 @@
      "subPassB": [
       "SL4.6.independent",
       "SL4.5.equally-likely"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)A1: sees a prize needs five 10s or four 10s and a 5, then multiplies with the 5 arrangements, unsignposted case split done by hand"
     }
    ],
    "confidence": "medium"
@@ -15662,7 +16067,9 @@
      "sub": [
       "SL4.7.find-k",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1R1AG: sums to 1 giving 6k^2 + k - 1 = 0, factorises and rejects the negative root, several steps by hand"
     },
     {
      "label": "b",
@@ -15681,7 +16088,9 @@
      ],
      "sub": [
       "SL4.7.table-probabilities"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: adds three probabilities or uses 1 - P(X = 3a) with k = 1/3, one routine step"
     },
     {
      "label": "c",
@@ -15703,7 +16112,9 @@
      "sub": [
       "SL4.11.conditional-distributions",
       "SL4.7.table-probabilities"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: identifies the overlap X = a or 2a inside X < 3a, then divides by P(X < 3a), conditional by hand with a set step. Practice t4-conditional-probability has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "d",
@@ -15721,7 +16132,9 @@
      "subPassB": [
       "SL4.7.unknowns-from-mean",
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: writes E(X) in terms of a, sets it to 20 and solves the linear equation, one routine skill"
     }
    ],
    "confidence": "high"
@@ -15942,7 +16355,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.regression-y-on-x"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: regression coefficients read from the GDC, one keystroke"
     },
     {
      "label": "b",
@@ -15953,7 +16368,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: substitutes x = 20 into the regression line, one substitution"
     }
    ],
    "confidence": "high"
@@ -16254,7 +16671,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC normal cdf evaluation"
     },
     {
      "label": "b",
@@ -16265,7 +16684,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.inverse-normal"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: inverse normal for the upper 20 percent, choosing the tail correctly, one routine GDC skill"
     },
     {
      "label": "c",
@@ -16276,7 +16697,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC normal cdf between two values, written as a percentage"
     },
     {
      "label": "d",
@@ -16288,7 +16711,9 @@
      "sub": [
       "SL4.8.binomial-in-context",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: recognises B(40, p) with p from (c) and finds P(X >= 30) on the GDC, one routine skill"
     },
     {
      "label": "e",
@@ -16300,7 +16725,9 @@
      "sub": [
       "SL4.8.binomial-in-context",
       "SL4.8.exact-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: B(10, p) with p from (d) and P(Y = 4) on the GDC, one routine skill"
     },
     {
      "label": "f",
@@ -16320,7 +16747,9 @@
      ],
      "subPassB": [
       "SL4.12.unknown-mean-and-sd"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)(A1)(A1)(M1)A1: tail probabilities from the new condition, two inverse-normal z values and simultaneous equations for the unknown mu and sigma"
     }
    ],
    "confidence": "high"
@@ -16420,7 +16849,9 @@
      "sub": [
       "SL4.3.quartiles-discrete",
       "SL4.2.box-plot"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: reads Q1 and Q3 from the box plot and subtracts, a graph reading"
     },
     {
      "label": "b",
@@ -16447,7 +16878,9 @@
      "subPassB": [
       "SL4.2.box-plot",
       "SL4.2.cumfreq-count"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises 25 percent lie between median and Q3 and takes 25 percent of 80, one routine step"
     }
    ],
    "confidence": "high"
@@ -16676,7 +17109,9 @@
      "subPassB": [
       "SL4.9.symmetry-probability",
       "SL4.12.compare-z"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: equal sds so b sits as far above 7 as 22 is above 19, one idea with a short calculation"
     },
     {
      "label": "b",
@@ -16687,7 +17122,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.properties"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: recalls about 0.68 lies within one sd of the mean. Practice t4-normal-properties is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -16714,7 +17151,9 @@
      "subPassB": [
       "SL4.9.properties",
       "SL4.9.symmetry-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: sees 22 is one sd above 19 and uses symmetry with 0.68 for 0.84, a short routine chain"
     }
    ],
    "confidence": "medium"
@@ -17054,7 +17493,9 @@
      "sub": [
       "SL4.7.find-k",
       "SL4.3.mean-median-mode"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: sums the table to 1 and solves a linear equation for a, then reads the mode; one routine skill on Paper 2"
     },
     {
      "label": "b",
@@ -17065,7 +17506,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: expected value by formula or GDC from the completed table; routine single skill on Paper 2"
     },
     {
      "label": "c",
@@ -17076,7 +17519,9 @@
      "review": "agreed",
      "sub": [
       "SL4.1.sampling-technique"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: names the sampling method; recall"
     }
    ],
    "confidence": "high"
@@ -17251,7 +17696,9 @@
      "review": "agreed",
      "sub": [
       "SL4.8.identify"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: states two binomial conditions; recall"
     },
     {
      "label": "b",
@@ -17277,7 +17724,9 @@
      "subPassB": [
       "SL4.5.expected-occurrences",
       "SL4.8.mean-variance"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: one product n times p; one substitution. Practice t4-expected-occurrences is at level 2; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -17289,7 +17738,9 @@
      "sub": [
       "SL4.8.exact-probability",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: binomial pdf and an inclusive range as a difference of two cdf values on the GDC; routine single skill"
     },
     {
      "label": "d",
@@ -17320,7 +17771,9 @@
      "subPassB": [
       "SL4.11.conditional-distributions",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)A1: sets up a conditional whose numerator is a new binomial range, GDC only evaluates; two chained skills. Practice t4-conditional-probability has levels 1, 2, 4 only; this part sits between them"
     },
     {
      "label": "e",
@@ -17346,7 +17799,9 @@
      },
      "sub": [
       "SL4.6.independent"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one product of two given probabilities for independent events; one step"
     },
     {
      "label": "f",
@@ -17365,7 +17820,9 @@
      ],
      "sub": [
       "SL4.8.find-n-or-p"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)A2: finds the unknown n from a cumulative binomial value by table, guess-and-check or inverse binomial; least-n style GDC search"
     }
    ],
    "confidence": "medium"
@@ -17536,7 +17993,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.union"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(A1)A1: one substitution into the addition rule; recall"
     },
     {
      "label": "b",
@@ -17547,7 +18006,9 @@
      "review": "agreed",
      "sub": [
       "SL4.11.test-independence"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1AG: one product compared with the given intersection; one step"
     },
     {
      "label": "c",
@@ -17560,7 +18021,9 @@
      "sub": [
       "SL4.11.conditional-formula",
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1: finds P(A and not B) by hand, then conditional given a complement; two chained steps on Paper 1, complement step not signposted"
     }
    ],
    "confidence": "high"
@@ -18019,7 +18482,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: one standard normal cdf keystroke"
     },
     {
      "label": "b",
@@ -18030,7 +18495,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.properties"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: shades the region between a and 1.7 with a left of the mean; one sketch"
     },
     {
      "label": "c",
@@ -18041,7 +18508,9 @@
      "review": "agreed",
      "sub": [
       "SL4.9.inverse-normal"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: turns the central probability into P(Z<a) then inverse normal; routine single skill on Paper 2"
     }
    ],
    "confidence": "medium"
@@ -18058,7 +18527,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.mean-median-mode"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: mean of listed x values on the GDC; one keystroke"
     },
     {
      "label": "b",
@@ -18071,7 +18542,9 @@
      "sub": [
       "SL4.4.mean-point",
       "SL4.3.mean-totals"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1: regression line through the mean point gives y-bar, then total from the mean gives the missing value; two chained skills, key idea not signposted"
     },
     {
      "label": "c",
@@ -18082,7 +18555,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.pearson-r"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: reads r from the GDC; one keystroke"
     }
    ],
    "confidence": "high"
@@ -18177,7 +18652,9 @@
      "subPassB": [
       "SL4.8.exact-probability",
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)(A1)A1: recognises binomial and weights two binomial pdfs by machine; total probability over two cases, GDC only evaluates"
     },
     {
      "label": "b",
@@ -18199,7 +18676,9 @@
      "subPassB": [
       "SL4.11.conditional-distributions",
       "SL4.11.reverse-conditional"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: reverse conditional as one branch over the total from part a; routine once a is done"
     }
    ],
    "confidence": "high"
@@ -18559,7 +19038,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.find-k"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: probabilities sum to 1 gives k in one step; recall"
     },
     {
      "label": "b",
@@ -18570,7 +19051,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.table-probabilities"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: picks the values satisfying the inequality for a discrete X and adds, or uses the complement; routine"
     },
     {
      "label": "c",
@@ -18581,7 +19064,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: expected value by hand from the completed table; one routine skill"
     }
    ],
    "confidence": "high"
@@ -18637,7 +19122,9 @@
      "review": "agreed",
      "sub": [
       "SL4.11.multiplication-rule"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one rearrangement of the conditional formula, one product; recall"
     },
     {
      "label": "b",
@@ -18650,7 +19137,9 @@
      "sub": [
       "SL4.11.conditional-formula",
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)(A1)A1: complement of B and P(A and not B) by hand, then conditional given the complement; several steps in a familiar Paper 1 form"
     }
    ],
    "confidence": "high"
@@ -18952,7 +19441,9 @@
      "sub": [
       "SL4.4.mean-point",
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1: means on the GDC, then gradient y-bar over x-bar for the line through the origin; a short routine chain"
     },
     {
      "label": "b",
@@ -18963,7 +19454,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.regression-y-on-x"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: y-on-x regression coefficients from the GDC; one keystroke"
     },
     {
      "label": "c",
@@ -18974,7 +19467,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution into the regression line"
     }
    ],
    "confidence": "medium"
@@ -19082,7 +19577,9 @@
      "subPassB": [
       "SL4.3.mean-median-mode",
       "SL4.2.box-plot"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "R1: explains the new values fall either side of the median; one fact"
     },
     {
      "label": "b",
@@ -19093,7 +19590,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.mean-totals"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(A1)(M1)A1: builds sum and difference equations from two means and the range, then solves; model set up from context and solved by the student"
     }
    ],
    "confidence": "high"
@@ -19159,7 +19658,9 @@
      ],
      "sub": [
       "SL4.12.z-score"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: upper-tail probability to inverse normal z and writes the standardised relation; routine single skill"
     },
     {
      "label": "b",
@@ -19170,7 +19671,9 @@
      "review": "agreed",
      "sub": [
       "SL4.12.unknown-mean-and-sd"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)(M1)A1: writes the new parameters, a second standardised equation from inverse normal, and solves simultaneously for mu and sigma"
     }
    ],
    "confidence": "high"
@@ -19597,7 +20100,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1(A1)A1AG: adds the two regions of A over a common denominator to the given expression; steps clear"
     },
     {
      "label": "b",
@@ -19629,7 +20134,9 @@
       "SL4.11.independence-unknown",
       "SL4.6.venn",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)(A1)A1(M1)A1: forms P(B), sets the independence product equal to the overlap, expands to a quadratic and solves by hand; combines conditions, unsignposted"
     }
    ],
    "confidence": "medium"
@@ -19927,7 +20434,9 @@
      "review": "agreed",
      "sub": [
       "SL4.2.cumfreq-quartiles"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: reads the curve at half the total; one graph reading"
     },
     {
      "label": "b",
@@ -19949,7 +20458,9 @@
      "sub": [
       "SL4.3.grouped-mean",
       "SL4.2.cumfreq-build"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)(M1)A1: differences cumulative readings for missing frequencies, then grouped mean from midpoints; two chained skills"
     }
    ],
    "confidence": "medium"
@@ -20067,7 +20578,9 @@
      "sub": [
       "SL4.12.unknown-mean-and-sd",
       "SL4.11.conditional-distributions"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(M1)(A1)(A1)(M1)A1: turns a conditional into an unconditional tail, two inverse normal z-values and a simultaneous solve for mu and sigma"
     }
    ],
    "confidence": "high"
@@ -20217,7 +20730,9 @@
      "review": "agreed",
      "sub": [
       "SL4.5.equally-likely"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1AG: proportion of yellow gives the total, then the red count; short show-that with a clear method"
     },
     {
      "label": "b",
@@ -20229,7 +20744,9 @@
      "sub": [
       "SL4.8.identify",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)A1: recognises B(10, 0.4) and an at-least value via the complement on the GDC; routine single skill"
     },
     {
      "label": "c",
@@ -20240,7 +20757,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.build-distribution"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: one value, prize minus cost; recall"
     },
     {
      "label": "d",
@@ -20252,7 +20771,9 @@
      "sub": [
       "SL4.7.find-k",
       "SL4.7.unknowns-from-mean"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)A1(M1)(A1)A1: missing probability from the total, then sets E>0 as an inequality in the prize and takes the least integer; builds the condition from context"
     },
     {
      "label": "e",
@@ -20282,7 +20803,9 @@
      "subPassB": [
       "SL4.5.complement",
       "SL1.7.solve-with-logs"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(M1)A1: writes 1 minus p to the n, solves the inequality or tables values and takes the least n"
     }
    ],
    "confidence": "medium"
@@ -20663,7 +21186,9 @@
      ],
      "subPassB": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: writes two branch probabilities from counts; one step"
     },
     {
      "label": "b",
@@ -20674,7 +21199,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.tree"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1AG: multiplies along two branches and adds to the given value; routine"
     },
     {
      "label": "c",
@@ -20696,7 +21223,9 @@
      "subPassB": [
       "SL4.11.reverse-conditional",
       "SL4.6.conditional-diagram"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: reverse conditional as one path over the given total; method clear from the tree and part b"
     },
     {
      "label": "d",
@@ -20728,7 +21257,9 @@
       "SL4.7.build-distribution",
       "SL4.7.find-k",
       "SL4.8.binomial-in-context"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1: product of three round probabilities, then the missing entry by counting arrangements or from the total of 1; several steps by hand"
     },
     {
      "label": "e",
@@ -20739,7 +21270,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.table-probabilities"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: interprets the modal score in context; one reading"
     },
     {
      "label": "f",
@@ -20757,7 +21290,9 @@
      "subPassB": [
       "SL4.7.expected-value",
       "SL4.7.unknowns-from-mean"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1: expected value by hand, then n from n times E(X) equal to the total; two chained skills on Paper 1"
     }
    ],
    "confidence": "medium"
@@ -20859,7 +21394,9 @@
      "review": "agreed",
      "sub": [
       "SL4.3.mean-median-mode"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: mode from the table; one reading"
     },
     {
      "label": "b",
@@ -20871,7 +21408,9 @@
      "sub": [
       "SL4.3.mean-median-mode",
       "SL4.3.sd-variance"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1A1: mean, median and sd from one GDC stats run; one keystroke"
     },
     {
      "label": "c",
@@ -20884,7 +21423,9 @@
      "sub": [
       "SL4.2.box-plot",
       "SL4.3.quartiles-discrete"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1: box plot from min, max and quartiles; routine single skill"
     }
    ],
    "confidence": "high"
@@ -20901,7 +21442,9 @@
      "review": "agreed",
      "sub": [
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: fills Venn regions from totals by subtraction; routine"
     },
     {
      "label": "b",
@@ -20923,7 +21466,9 @@
      "sub": [
       "SL4.5.equally-likely",
       "SL4.6.venn"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: overlap count over the total; one step"
     },
     {
      "label": "c",
@@ -20936,7 +21481,9 @@
      "sub": [
       "SL4.11.test-independence",
       "SL4.6.independent"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1AG: compares P(G)P(H) with the overlap, or a conditional with the marginal; routine independence test"
     }
    ],
    "confidence": "medium"
@@ -21107,7 +21654,9 @@
      "sub": [
       "SL4.8.mean-variance",
       "SL4.8.find-n-or-p"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "A1(M1)A1: builds np equal to three times the binomial sd from the stem and solves for p; equation set up by the student and solved"
     },
     {
      "label": "b",
@@ -21130,7 +21679,9 @@
      "subPassB": [
       "SL4.11.conditional-distributions",
       "SL4.8.cumulative-probability"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: conditional as a binomial point value over an upper tail, GDC only evaluates; two chained skills"
     }
    ],
    "confidence": "high"
@@ -21233,7 +21784,9 @@
      "sub": [
       "SL4.9.normal-probability",
       "SL4.11.conditional-distributions"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1(M1)(A1)A1: two normal cdf values then a conditional from them; GDC only evaluates, conditional chained on"
     },
     {
      "label": "b",
@@ -21259,7 +21812,9 @@
      ],
      "subPassB": [
       "SL4.12.unknown-mean-and-sd"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)(A1)(A1)(M1)A1: builds two cumulative values, inverse normal to two z-values and a simultaneous solve for mu and sigma"
     },
     {
      "label": "c",
@@ -21272,7 +21827,9 @@
      "sub": [
       "SL4.5.complement",
       "SL4.6.independent"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: at least one via 1 minus the product of two earlier probabilities; routine single skill"
     }
    ],
    "confidence": "medium"
@@ -21371,7 +21928,9 @@
      "review": "agreed",
      "sub": [
       "SL4.1.stratified-numbers"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one proportional allocation product; one substitution"
     },
     {
      "label": "b",
@@ -21382,7 +21941,9 @@
      "review": "agreed",
      "sub": [
       "SL4.2.box-plot"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: reads the median from the box plot"
     },
     {
      "label": "c",
@@ -21404,7 +21965,9 @@
      "sub": [
       "SL4.3.quartiles-from-iqr",
       "SL4.2.box-plot"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: adds the given IQR to the read lower quartile; one step"
     },
     {
      "label": "d",
@@ -21415,7 +21978,9 @@
      "review": "agreed",
      "sub": [
       "SL4.2.outlier-test"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: lower fence Q1 minus 1.5 IQR and interprets the boundary as not an outlier; recall plus interpretation"
     }
    ],
    "confidence": "medium"
@@ -21799,7 +22364,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.regression-y-on-x"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: regression gradient and intercept from the GDC; one keystroke"
     },
     {
      "label": "b",
@@ -21810,7 +22377,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.pearson-r"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: reads r from the GDC; one keystroke"
     },
     {
      "label": "c",
@@ -21821,7 +22390,9 @@
      "review": "agreed",
      "sub": [
       "SL4.4.predict"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution into the regression line"
     }
    ],
    "confidence": "high"
@@ -21982,7 +22553,9 @@
      ],
      "subPassB": [
       "SL1.3.nth-term"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: writes two entries by halving the neighbour; one step each"
     },
     {
      "label": "b",
@@ -21993,7 +22566,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.find-k"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: probabilities sum to 1 (or match a given entry) and solve linear in k; routine"
     },
     {
      "label": "c",
@@ -22004,7 +22579,9 @@
      "review": "agreed",
      "sub": [
       "SL4.7.expected-value"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: expected value from the completed table; routine single skill on Paper 2"
     }
    ],
    "confidence": "medium"
@@ -22183,7 +22760,9 @@
      "sub": [
       "SL4.12.unknown-mean-and-sd",
       "SL4.9.normal-probability"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(A1)(M1)A1(M1)A1: two tail probabilities to z-values, simultaneous solve for mu and sigma, then an interval probability"
     },
     {
      "label": "b",
@@ -22197,7 +22776,9 @@
       "SL4.8.identify",
       "SL4.8.cumulative-probability",
       "SL4.11.conditional-distributions"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)A1(M1)(A1)(A1)A1: binomial at-least value, then a conditional between binomial ranges; GDC only evaluates, two chained skills"
     }
    ],
    "confidence": "high"
