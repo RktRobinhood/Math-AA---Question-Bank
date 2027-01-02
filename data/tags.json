@@ -6,7 +6,8 @@
    "1",
    "2",
    "3",
-   "4"
+   "4",
+   "5"
   ],
   "batches": [
    {
@@ -40,6 +41,14 @@
     "by": "Curriculum Author agent (Paperclip FAL-2282), from each part's markscheme",
     "approval": "Owner decision on wasteland-academy#726 (Paperclip FAL-2238, card d02b0508): agent-assigned and checked against Practice, no owner review",
     "calibration": "48 Practice items rated blind: 30 exact (62.5%), 46 within one level (96%). 174 of 224 parts linked to a Practice type with levels sit at one of its levels; the other 50 say why in their reason"
+   },
+   {
+    "topic": "5",
+    "parts": 239,
+    "date": "2027-01-02",
+    "by": "Curriculum Author agent (Paperclip FAL-2283), from each part's markscheme",
+    "approval": "Owner decision on wasteland-academy#726 (Paperclip FAL-2238, card d02b0508): agent-assigned and checked against Practice, no owner review",
+    "calibration": "48 Practice items rated blind: 26 exact (54%), 48 within one level (100%). 148 of 172 parts linked to a Practice type with levels sit at one of its levels; the other 24 say why in their reason"
    }
   ]
  },
@@ -231,7 +240,9 @@
      "review": "agreed",
      "sub": [
       "SL5.3.power-rule"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: differentiates a squared bracket in one step"
     },
     {
      "label": "b",
@@ -244,7 +255,9 @@
      "sub": [
       "SL5.4.tangency-condition",
       "SL5.6.standard-derivatives"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(M1)A1: equal gradients at the common tangent, g'(3) = f'(3), rearranged to the given h. The common-tangent condition must be turned into an equation"
     },
     {
      "label": "c",
@@ -255,7 +268,9 @@
      "review": "agreed",
      "sub": [
       "SL5.4.tangency-condition"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1: equal function values at x = 3 with h substituted, then exact algebra in e to the given k. Show-that with the target stated"
     }
    ],
    "confidence": "medium"
@@ -376,7 +391,9 @@
      "sub": [
       "SL5.2.increasing-decreasing-intervals",
       "SL2.6.vertex"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1: combines f(x) < 0 and f'(x) > 0 using the roots and vertex from earlier parts to get 1 < x < 2. Two conditions, signposted by hence"
     }
    ],
    "confidence": "medium"
@@ -394,7 +411,9 @@
      "sub": [
       "SL5.6.quotient-rule",
       "SL5.6.show-derivative-form"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: quotient or product rule on ln x / x^4 and simplify to the given derivative. One rule, result given"
     },
     {
      "label": "b",
@@ -423,7 +442,9 @@
      ],
      "subPassB": [
       "SL5.8.find-stationary-points"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1(M1)A1: sets the given derivative to zero, solves ln x = 1/4 exactly and substitutes back for y. Two chained steps by hand"
     },
     {
      "label": "c",
@@ -445,7 +466,9 @@
      "sub": [
       "SL5.8.classify-stationary-points",
       "SL5.7.find-second-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1R1: substitutes into the given f'' and reads the sign for a maximum. Routine second derivative test"
     },
     {
      "label": "d",
@@ -589,7 +612,9 @@
      "review": "agreed",
      "sub": [
       "SL5.5.antidiff-power"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1A1: integrates a linear function term by term with +c"
     },
     {
      "label": "b",
@@ -600,7 +625,9 @@
      "review": "agreed",
      "sub": [
       "SL5.5.boundary-condition"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: substitutes the given point into the antiderivative and solves for c"
     }
    ],
    "confidence": "high"
@@ -769,7 +796,9 @@
      "sub": [
       "SL5.9.rest-and-direction",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: sets v = 0 and solves on the GDC, taking the first time only"
     },
     {
      "label": "b",
@@ -782,7 +811,9 @@
      "sub": [
       "SL5.9.total-distance",
       "SL5.11.area-with-negative-regions"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: total distance as the integral of |v| evaluated on the GDC. Routine single skill"
     },
     {
      "label": "c",
@@ -801,7 +832,9 @@
      },
      "sub": [
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: acceleration as v'(7), one GDC derivative keystroke"
     }
    ],
    "confidence": "medium"
@@ -1059,7 +1092,9 @@
      "subPassB": [
       "SL5.4.parallel-or-perpendicular",
       "SL5.6.standard-derivatives"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(M1)A1A1: differentiates the exponential, sets it equal to -1 and solves exactly with logs for both coordinates. Two chained skills by hand"
     },
     {
      "label": "c",
@@ -1070,7 +1105,9 @@
      "review": "agreed",
      "sub": [
       "SL5.4.tangent-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: substitutes Q and gradient -1 into a line equation to reach the given form"
     },
     {
      "label": "d",
@@ -1099,7 +1136,9 @@
      "sub": [
       "SL5.11.area-between-curves",
       "SL2.1.intersection-lines"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(M1)(A1)(A1)A1: finds where L meets y = x, then splits the region into two integrals of differences with limits from earlier parts, evaluated on the GDC. The GDC only evaluates"
     },
     {
      "label": "e",
@@ -1292,7 +1331,9 @@
       "SL5.6.chain-rule",
       "SL5.4.read-from-tangent",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1M1A1(M1)A1: chain rule on ln(x^2 - 16), sets it equal to 1/3, solves the quadratic and rejects the root outside the domain"
     }
    ],
    "confidence": "medium"
@@ -1453,7 +1494,9 @@
      ],
      "subPassB": [
       "SL5.11.evaluate-definite"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1(M1)A1: integrates 6 + 6cos x between the limits from (a) and evaluates exactly to the given area. One skill, limits and answer given"
     },
     {
      "label": "c",
@@ -1514,7 +1557,9 @@
      ],
      "subPassB": [
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: factorises s(t) = 0 and takes the nonzero root"
     },
     {
      "label": "b",
@@ -1540,7 +1585,9 @@
      ],
      "subPassB": [
       "SL5.9.rest-and-direction"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: direction change at the vertex or v = 0, then substitutes into s. Routine two short steps"
     },
     {
      "label": "c",
@@ -1557,7 +1604,9 @@
      ],
      "subPassB": [
       "SL5.9.displacement-from-velocity"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution s(10) and take its size. Practice t5-kinematics-distance is at levels 2, 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "d",
@@ -1576,7 +1625,9 @@
      ],
      "sub": [
       "SL5.9.total-distance"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: totals distance out and back using the turning point and earlier values"
     },
     {
      "label": "e",
@@ -1599,7 +1650,9 @@
      "sub": [
       "SL5.9.total-distance",
       "SL5.11.evaluate-definite"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "M1(A1)(A1)A1: sets the distance of a second particle with an unknown end time past its turning point equal to d and solves by hand. The split at the direction change and the unknown limit are not signposted"
     }
    ],
    "confidence": "medium"
@@ -1688,7 +1741,9 @@
      "sub": [
       "SL5.8.find-stationary-points",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: local maximum found as one GDC feature"
     }
    ],
    "confidence": "medium"
@@ -2278,7 +2333,9 @@
      "sub": [
       "SL5.10.linear-composites",
       "SL5.10.find-function-from-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)(M1)A1: integrates cos(x - pi/4) and uses the given point to find c. Routine antiderivative with condition"
     }
    ],
    "confidence": "high"
@@ -2403,7 +2460,9 @@
      "review": "agreed",
      "sub": [
       "SL5.4.tangent-gradient"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: reads f'(4) as the gradient of the given tangent"
     },
     {
      "label": "b",
@@ -2452,7 +2511,9 @@
       "SL5.6.chain-rule",
       "SL5.6.rules-with-values",
       "SL5.4.tangent-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1: chain rule on a composite using values from earlier parts, then the tangent equation. Two chained skills with the chain rule unsignposted"
     }
    ],
    "confidence": "medium"
@@ -2541,7 +2602,9 @@
       "SL5.8.optimise-given-function",
       "SL5.9.displacement-from-velocity",
       "SL5.5.antidiff-power"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1A1(M1)A1: finds the time of maximum velocity, then integrates v and substitutes to the given distance. Two chained skills by hand"
     },
     {
      "label": "b",
@@ -2579,7 +2642,9 @@
      "sub": [
       "SL5.9.total-distance",
       "SL5.11.area-with-negative-regions"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1(M1)A1: splits the integral of v at the root t = 2, integrates by hand and adds the sizes for total distance"
     }
    ],
    "confidence": "medium"
@@ -2706,7 +2771,9 @@
      "sub": [
       "SL5.2.sign-from-graph",
       "SL5.2.increasing-decreasing-intervals"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1R1: reads where f' is positive from the graph and justifies it"
     },
     {
      "label": "b",
@@ -2726,7 +2793,9 @@
      "subPassB": [
       "SL5.8.classify-stationary-points",
       "SL5.7.f-from-derivative-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: reads the local maximum of f where f' crosses from positive to negative. Practice t5-derivative-graph is at levels 2, 3; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -2740,7 +2809,9 @@
       "SL5.8.classify-stationary-points",
       "SL5.8.points-of-inflexion",
       "SL5.7.f-from-derivative-graph"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1R1A2R1: minimum and all three inflexion points from the f' graph with reasons, including the touching point where f' has a turning point"
     },
     {
      "label": "d",
@@ -2752,7 +2823,9 @@
      "sub": [
       "SL5.11.area-with-negative-regions",
       "SL5.11.integral-properties"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "M1(M1)(M1)(A1)(A1)A1: links the total area under f' to differences of f, negates the part below the axis and uses f(p) + f(t) = 4 to find f(0). Unsignposted strategy combining conditions"
     }
    ],
    "confidence": "high"
@@ -3120,7 +3193,9 @@
      "subPassB": [
       "SL5.8.optimisation-modelling",
       "SL3.3.multi-triangle"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)A1(M1)A1A1: builds the travel time T(x) from the diagram and speeds, then minimises it on the GDC. Model from context with GDC optimisation"
     },
     {
      "label": "c",
@@ -3140,7 +3215,9 @@
      ],
      "subPassB": [
       "SL5.8.optimisation-modelling"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)A1A1: builds the cost function from the two hourly rates and the time model, then minimises it on the GDC. Model from context with GDC optimisation"
     }
    ],
    "confidence": "medium"
@@ -3416,7 +3493,9 @@
       "SL5.10.hence-from-derivative",
       "SL5.10.standard-integrals",
       "SL5.11.evaluate-definite"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1(M1)A1: integrates the rewritten power form from (a) and evaluates between 1 and 9. Method set by the earlier part"
     }
    ],
    "confidence": "high"
@@ -3544,7 +3623,9 @@
       "SL5.6.product-rule",
       "SL5.6.chain-rule",
       "SL5.4.parallel-or-perpendicular"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1(M1)A1: product rule with parameter k, then equates the gradient at x = 1 to the tangent's gradient to find k"
     }
    ],
    "confidence": "high"
@@ -3650,7 +3731,9 @@
      "sub": [
       "SL5.7.find-second-derivative",
       "SL5.3.power-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1: differentiates f' and substitutes x = 0"
     },
     {
      "label": "d",
@@ -3663,7 +3746,9 @@
      "sub": [
       "SL5.7.sketch-match-graphs",
       "SL2.3.sketch-from-equation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: sketches the straight line f'' found in (c) with its intercepts. Copies an earlier result"
     },
     {
      "label": "e",
@@ -3684,7 +3769,9 @@
      "subPassB": [
       "SL5.7.concavity",
       "SL5.7.f-from-derivative-graph"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1R1: inflexion where f'' = 0 and concave down where f'' < 0, read from the line in (d) with a reason"
     }
    ],
    "confidence": "high"
@@ -3794,7 +3881,9 @@
       "SL5.10.inspection-substitution",
       "SL5.11.evaluate-definite",
       "SL3.8.solve-basic"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(M1)A1A1(M1)(M1)(A1)(A1)A1: integrates by inspection or substitution to the given result, then uses it with complementary limits to form sin^7 m = 1/128 and solve exactly. Multi-step with an unsignposted link between the two integrals"
     }
    ],
    "confidence": "medium"
@@ -3980,7 +4069,9 @@
      "sub": [
       "SL5.9.rest-and-direction",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: sets v = 0 and solves on the GDC within the domain"
     },
     {
      "label": "b",
@@ -4002,7 +4093,9 @@
       "SL5.9.rest-and-direction",
       "SL5.9.velocity-acceleration"
      ],
-     "rationale": "December 2026: 5.6 removed. The derivative is found with technology and no differentiation rule earns a mark, so the marks are for reading the derivative as a rate."
+     "rationale": "December 2026: 5.6 removed. The derivative is found with technology and no differentiation rule earns a mark, so the marks are for reading the derivative as a rate.",
+     "difficulty": 2,
+     "difficultyReason": "(M1)A2: uses the time from (a) as the direction change and evaluates v' there on the GDC"
     },
     {
      "label": "c",
@@ -4015,7 +4108,9 @@
      "sub": [
       "SL5.9.total-distance",
       "SL5.11.area-with-negative-regions"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: total distance as the integral of |v| evaluated on the GDC"
     }
    ],
    "confidence": "medium"
@@ -4136,7 +4231,9 @@
      "subPassB": [
       "SL5.8.optimisation-modelling",
       "SL5.3.negative-powers"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)A1(M1)(M1)A1: writes volume and surface area of the cuboid, eliminates y to get S(x) and minimises on the GDC. Model from context with GDC optimisation"
     }
    ],
    "confidence": "high"
@@ -4201,7 +4298,9 @@
      "subPassB": [
       "SL2.4.intersection",
       "SL5.11.area-between-curves"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)(A1)A1: finds the intersections of f and its inverse, then sets up the area between them and evaluates on the GDC. Two chained skills, the GDC only evaluates"
     }
    ],
    "confidence": "medium"
@@ -4576,7 +4675,9 @@
      "sub": [
       "SL5.4.tangent-equation",
       "SL5.3.gradient-at-point"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(A1)A1: differentiates f, evaluates at x = 5 and writes the tangent. Routine procedure"
     },
     {
      "label": "d",
@@ -4606,7 +4707,9 @@
      "subPassB": [
       "SL5.2.parameter-for-monotonic",
       "SL2.7.discriminant"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(R1)A1: g increasing for all x needs f(x) - d > 0 everywhere, so the vertex height gives d < 4. Short, but the key idea is not signposted"
     },
     {
      "label": "e",
@@ -4625,7 +4728,9 @@
      ],
      "sub": [
       "SL5.7.concavity"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(R1)A1: recognises g'' = f' and solves f'(x) > 0. Short, but the link to f' is not signposted"
     }
    ],
    "confidence": "medium"
@@ -4669,7 +4774,9 @@
       "SL5.11.unknown-limit-or-parameter",
       "SL5.11.evaluate-definite",
       "SL5.10.linear-composites"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(R1)(A1)(A1)(A1)(M1)A1(M1)(M1)A1A1: splits the region at x = 5 into a triangle and an integral with unknown upper limit k, integrates 1/(x - 4) and matches log and non-log terms to find k and p. Combines conditions with an unsignposted strategy"
     }
    ],
    "confidence": "medium"
@@ -4836,7 +4943,9 @@
      "subPassB": [
       "SL5.5.boundary-condition",
       "SL5.10.standard-integrals"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)(A1)(M1)A1: integrates a polynomial plus exponential term and uses the given point for C. Routine antiderivative with condition"
     }
    ],
    "confidence": "high"
@@ -5004,7 +5113,9 @@
      ],
      "sub": [
       "SL5.9.rest-and-direction"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: direction change where v = 0, solved on the GDC"
     },
     {
      "label": "b",
@@ -5023,7 +5134,9 @@
       "SL5.9.velocity-acceleration",
       "SL5.6.product-rule"
      ],
-     "rationale": "December 2026: 5.6 removed. The derivative is found with technology and no differentiation rule earns a mark, so the marks are for reading the derivative as a rate."
+     "rationale": "December 2026: 5.6 removed. The derivative is found with technology and no differentiation rule earns a mark, so the marks are for reading the derivative as a rate.",
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: graphs v' and solves v' = -1.9 on the GDC in the domain. GDC solve of a given equation"
     },
     {
      "label": "c",
@@ -5045,7 +5158,9 @@
      "sub": [
       "SL5.9.max-speed",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1: recognises the greatest speed is at the endpoint t = 3 from |v|, then evaluates v'(3). Short, but the endpoint reading is not signposted"
     }
    ],
    "confidence": "medium"
@@ -5208,7 +5323,9 @@
      "subPassB": [
       "SL5.6.standard-derivatives",
       "SL2.10.inequality-graphical"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(M1)(A1)(A1)(M1)A1: compares the two growth rates, solves h_A'(t) = h_B'(t) on the GDC, identifies the intervals and totals them over the nine weeks. Multi-step contextual GDC work"
     }
    ],
    "confidence": "medium"
@@ -5379,7 +5496,9 @@
      "subPassB": [
       "SL5.6.chain-rule",
       "SL5.6.standard-derivatives"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A2)(M1)A1: chain rule on e^(x^2 + 1) and substitute x = -1"
     }
    ],
    "confidence": "high"
@@ -5474,7 +5593,9 @@
       "SL5.10.inspection-substitution",
       "SL5.10.find-function-from-derivative",
       "SL5.5.boundary-condition"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1(M1)A1: integrates 6x/(x^2 + 1) by recognising the inner derivative, then uses the given point for c. Two chained skills by hand"
     }
    ],
    "confidence": "high"
@@ -5713,7 +5834,9 @@
       "SL5.6.chain-rule",
       "SL5.8.find-stationary-points",
       "SL3.8.solve-basic"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)(A1)A1A1A1: chain rule on cos^2 and sin^2, solves f'(x) = 0 on the interval and finds all three coordinates exactly"
     },
     {
      "label": "c",
@@ -5863,7 +5986,9 @@
      "review": "agreed",
      "sub": [
       "SL5.11.area-with-negative-regions"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A2: total area as the integral of |f| from 0 to 2 on the GDC, or two integrals split at B"
     }
    ],
    "confidence": "medium"
@@ -5966,7 +6091,9 @@
      ],
      "subPassB": [
       "NEW:SL5.9.initial-displacement|Find initial displacement from s(0)"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one substitution s(0). Practice t5-kinematics-distance is at levels 2, 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -5985,7 +6112,9 @@
      ],
      "sub": [
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: velocity as s'(2), one GDC derivative keystroke"
     },
     {
      "label": "c",
@@ -6005,7 +6134,9 @@
      ],
      "subPassB": [
       "SL5.9.rest-and-direction"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1A1: finds the three direction-change times on the GDC and gives the intervals where s' > 0 as moving away from P. Several steps with interpretation"
     },
     {
      "label": "d",
@@ -6026,7 +6157,9 @@
      "subPassB": [
       "SL5.9.velocity-acceleration",
       "SL5.9.max-speed"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)A1A1: acceleration zero at the turning points of v, found on the GDC"
     },
     {
      "label": "e",
@@ -6039,7 +6172,9 @@
      "sub": [
       "SL5.9.total-distance",
       "SL5.11.area-with-negative-regions"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A2: total distance as the integral of |v| between b and c on the GDC"
     }
    ],
    "confidence": "medium"
@@ -6515,7 +6650,9 @@
      ],
      "subPassB": [
       "SL5.6.product-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: product rule on 2x e^x, a routine single rule"
     },
     {
      "label": "c",
@@ -6526,7 +6663,9 @@
      "review": "agreed",
      "sub": [
       "SL5.8.find-stationary-points"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1(M1)A1: sets h'(x) = 0, factorises out e^x to get x = -1, then substitutes back for the exact y; several hand steps in a familiar stationary-point form"
     },
     {
      "label": "d",
@@ -6550,7 +6689,9 @@
       "SL5.7.find-second-derivative",
       "SL5.7.concavity",
       "SL5.6.product-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1A1AG(M1)A1: product rule again to reach the given h'', then uses e^x > 0 to solve h'' > 0 for the concave-up interval; a show-that chained with an inequality, steps given in the stem"
     }
    ],
    "confidence": "high"
@@ -6656,7 +6797,9 @@
      "subPassB": [
       "SL5.9.displacement-from-velocity",
       "SL5.5.antidiff-power"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A2M1A1: integrates a cubic velocity term by term with C = 0 from the origin condition and substitutes t = 1; one routine skill by hand"
     },
     {
      "label": "b",
@@ -6676,7 +6819,9 @@
      "subPassB": [
       "SL5.9.velocity-acceleration",
       "SL5.3.power-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: differentiates the cubic velocity to get a(t); one routine procedure"
     },
     {
      "label": "c",
@@ -6709,7 +6854,9 @@
      "subPassB": [
       "SL5.9.max-speed",
       "SL5.8.find-stationary-points"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)(A1)(M1)A1: sets a(t) = 0, solves the quadratic by hand, picks the local maximum t = 2 and evaluates v there; two chained skills in a familiar form"
     },
     {
      "label": "d",
@@ -6738,7 +6885,9 @@
      "subPassB": [
       "SL5.9.max-speed",
       "SL5.8.closed-interval-extremes"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1: checks the endpoint t = 4 and sees that speed 10 from a negative velocity beats the local maximum; short, but the endpoint and speed-versus-velocity idea is not signposted"
     },
     {
      "label": "e",
@@ -6761,7 +6910,9 @@
       "SL5.9.total-distance",
       "SL5.9.rest-and-direction",
       "SL5.11.area-with-negative-regions"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(A1)A1: finds both intervals where speed increases, including after rest where v < 0 and falling, and writes the distance integral with |v|; combines sign conditions on v and a with no method given"
     }
    ],
    "confidence": "medium"
@@ -7051,7 +7202,9 @@
      },
      "sub": [
       "SL5.1.gradient-from-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A2: one GDC derivative keystroke for H'(3). Practice t5-derivative-model-gdc is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -7062,7 +7215,9 @@
      "review": "agreed",
      "sub": [
       "SL5.1.interpret-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A2: interprets H'(3) with time, direction (cooling) and rate with units; a routine three-point interpretation"
     },
     {
      "label": "d",
@@ -7132,7 +7287,9 @@
      ],
      "sub": [
       "SL5.1.estimate-limit"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: reasons from the flattening exponential or from H' for large t that the limit of H' is 0; a short routine argument"
     }
    ],
    "confidence": "medium"
@@ -7313,7 +7470,9 @@
      "sub": [
       "SL5.5.total-change-from-rate",
       "SL5.5.definite-integral-gdc"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "A1(M1)(A1)A1A1: builds the gutter volume as 600 times the cross-section, models 60 s of rainfall as an integral of R' on the GDC and compares to decide on overflow; a model from context with an unsignposted comparison"
     }
    ],
    "confidence": "medium"
@@ -7508,7 +7667,9 @@
       "SL5.10.inspection-substitution",
       "SL5.11.unknown-limit-or-parameter",
       "SL1.7.log-laws"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)(M1)A1A1: integrates x/(x^2+2) by substitution to (1/2)ln(x^2+2), applies the limits, uses log laws to reach (c^2+2)/2 = 9 and rejects c = -4; two chained skills by hand in a familiar form"
     }
    ],
    "confidence": "medium"
@@ -7606,7 +7767,9 @@
      ],
      "subPassB": [
       "SL5.4.normal-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)(M1)A1A1: differentiates the parabola, evaluates f'(0) = 1, takes the negative reciprocal and writes the normal; several hand steps in a familiar form"
     },
     {
      "label": "e",
@@ -7750,7 +7913,9 @@
      "review": "agreed",
      "sub": [
       "SL5.8.optimisation-modelling"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: reads base 2y and height x + 3 from the diagram and substitutes into one half base times height, with (a) giving y. Practice t5-optimisation-modelling is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -7763,7 +7928,9 @@
       "SL5.6.product-rule",
       "SL5.6.chain-rule",
       "SL5.6.show-derivative-form"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)A1A1AG: product and chain rule on (x+3)sqrt(9-x^2), then a common denominator to reach the given derivative; a show-that with the target given"
     },
     {
      "label": "d",
@@ -7776,7 +7943,9 @@
      "sub": [
       "SL5.8.find-stationary-points",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)(A1)A1(M1)A1: sets the given derivative to 0, solves the quadratic, rejects x = -3 and takes the negative root for R; several hand steps signposted by hence"
     }
    ],
    "confidence": "medium"
@@ -8056,7 +8225,9 @@
      },
      "sub": [
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises a = 0 at the local maximum of v and finds it on the GDC; one routine skill"
     },
     {
      "label": "b",
@@ -8078,7 +8249,9 @@
      "sub": [
       "SL5.9.rest-and-direction",
       "SL2.4.zeros-intercepts"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: solves v = 0 on the GDC and takes the second root; one routine skill"
     },
     {
      "label": "c",
@@ -8091,7 +8264,9 @@
      "sub": [
       "SL5.9.total-distance",
       "SL5.11.area-with-negative-regions"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: writes the integral of |v| between t1 and t2 and evaluates it on the GDC; one routine skill with the limits from (a) and (b)"
     }
    ],
    "confidence": "medium"
@@ -8137,7 +8312,9 @@
      "review": "agreed",
      "sub": [
       "SL5.11.area-between-curves"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: integrates h minus its inverse between the intersections from (b) on the GDC. Practice t5-area-between-curves is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "d",
@@ -8148,7 +8325,9 @@
      "review": "agreed",
      "sub": [
       "SL5.6.chain-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: chain rule on sqrt(4x-2); one routine rule"
     },
     {
      "label": "e",
@@ -8178,7 +8357,9 @@
       "SL5.6.chain-rule",
       "SL5.3.power-rule",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)(M1)A1: differentiates the inverse, equates it to h' and solves the equation on the GDC. Practice t5-tangent-condition is at levels 2, 3; this part adds a GDC solve of a set-up equation"
     }
    ],
    "confidence": "medium"
@@ -8769,7 +8950,9 @@
       "SL5.6.quotient-rule",
       "SL5.6.chain-rule",
       "SL5.6.show-derivative-form"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1A1AG: quotient or product rule with a chain rule inside, then factorises to the given form; a show-that with the target given"
     },
     {
      "label": "b",
@@ -8780,7 +8963,9 @@
      "review": "agreed",
      "sub": [
       "SL5.10.inspection-substitution"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)A1: integrates 12x/(x^2+2)^3 by substitution or inspection to -3(x^2+2)^-2 + c; a reverse chain rule in several hand steps"
     },
     {
      "label": "c",
@@ -8811,7 +8996,9 @@
       "SL5.11.area-between-curves",
       "SL5.11.unknown-limit-or-parameter",
       "SL5.10.find-function-from-derivative"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "A1(M1)(A1)(A1)A1: infers g = f + k from equal derivatives, reduces the area to the integral of k over 0 to 3 and takes both signs of k; the key idea is not signposted"
     }
    ],
    "confidence": "medium"
@@ -8830,7 +9017,9 @@
      "sub": [
       "SL5.4.normal-equation",
       "SL5.3.gradient-at-point"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: evaluates f' at the point for a quadratic and takes the negative reciprocal; a short routine procedure"
     },
     {
      "label": "b",
@@ -8849,7 +9038,9 @@
      ],
      "sub": [
       "SL5.4.normal-equation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: writes the normal through the point with the gradient from (a); one substitution into a line"
     },
     {
      "label": "c",
@@ -8862,7 +9053,9 @@
      "sub": [
       "SL5.4.tangent-meets-axes-or-curve",
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: intersects the curve with the normal from (b) on the GDC and takes the second point. Practice t5-normal-meets-curve is at level 4 only; the exam asks one step of the chain it asks whole"
     }
    ],
    "confidence": "high"
@@ -9022,7 +9215,9 @@
      "subPassB": [
       "SL5.9.rest-and-direction",
       "SL5.6.chain-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises rest as ds/dt = 0 or the minimum of s and finds it on the GDC; one routine skill"
     },
     {
      "label": "b",
@@ -9042,7 +9237,9 @@
      ],
      "subPassB": [
       "SL5.9.total-distance"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: integrates |ds/dt| from 0 to q on the GDC, or subtracts displacements at the ends; one routine skill with q from (a)"
     }
    ],
    "confidence": "medium"
@@ -9106,7 +9303,9 @@
      "sub": [
       "SL5.8.find-stationary-points",
       "SL5.3.negative-powers"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1A1(M1)(A1)A1: differentiates S, sets it to 0 and solves by hand for the exact cube-root value of a; two chained skills in a familiar optimisation form"
     },
     {
      "label": "c",
@@ -9128,7 +9327,9 @@
       "SL5.8.classify-stationary-points",
       "SL5.8.optimise-given-function",
       "SL5.7.find-second-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1(M1)A1(M1)A1: finds the second derivative, shows it is positive at a and evaluates S there on the GDC; each routine step is laid out by the sub-parts"
     }
    ],
    "confidence": "high"
@@ -9728,7 +9929,9 @@
       "SL5.6.quotient-rule",
       "SL5.6.chain-rule",
       "SL5.6.show-derivative-form"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1A1AG: quotient or product rule with a chain rule inside, then factorises to the given form; a show-that with the target given"
     },
     {
      "label": "b",
@@ -9739,7 +9942,9 @@
      "review": "agreed",
      "sub": [
       "SL5.10.inspection-substitution"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)A1: integrates 8x/(x^2+1)^3 by substitution or inspection to -2(x^2+1)^-2 + c; a reverse chain rule in several hand steps"
     },
     {
      "label": "c",
@@ -9761,7 +9966,9 @@
       "SL5.11.area-between-curves",
       "SL5.11.unknown-limit-or-parameter",
       "SL5.10.find-function-from-derivative"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "A1(M1)(A1)(A1)A1: infers g = f + k from equal derivatives, reduces the area to the integral of k over 0 to 3 and takes both signs of k; the key idea is not signposted"
     }
    ],
    "confidence": "medium"
@@ -9780,7 +9987,9 @@
      "sub": [
       "SL5.4.normal-equation",
       "SL5.3.gradient-at-point"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: evaluates f' at the point for a quadratic and takes the negative reciprocal; a short routine procedure"
     },
     {
      "label": "b",
@@ -9791,7 +10000,9 @@
      "review": "agreed",
      "sub": [
       "SL5.4.normal-equation"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: writes the normal through the point with the gradient from (a); one substitution into a line"
     },
     {
      "label": "c",
@@ -9813,7 +10024,9 @@
      "sub": [
       "SL5.4.tangent-meets-axes-or-curve",
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: intersects the curve with the normal from (b) on the GDC and takes the second point. Practice t5-normal-meets-curve is at level 4 only; the exam asks one step of the chain it asks whole"
     }
    ],
    "confidence": "medium"
@@ -9983,7 +10196,9 @@
      "subPassB": [
       "SL5.9.rest-and-direction",
       "SL5.6.chain-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises rest as ds/dt = 0 or the minimum of s and finds it on the GDC; one routine skill"
     },
     {
      "label": "b",
@@ -10002,7 +10217,9 @@
      },
      "sub": [
       "SL5.9.total-distance"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: integrates |ds/dt| from 0 to q on the GDC, or subtracts displacements at the ends; one routine skill with q from (a)"
     }
    ],
    "confidence": "medium"
@@ -10073,7 +10290,9 @@
      "sub": [
       "SL5.8.find-stationary-points",
       "SL5.3.negative-powers"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1A1(M1)(A1)A1: differentiates S, sets it to 0 and solves by hand for the exact cube-root value of a; two chained skills in a familiar optimisation form"
     },
     {
      "label": "c",
@@ -10087,7 +10306,9 @@
       "SL5.7.find-second-derivative",
       "SL5.8.classify-stationary-points",
       "SL5.8.optimise-given-function"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1(M1)A1(M1)A1: finds the second derivative, shows it is positive at a and evaluates S there on the GDC; each routine step is laid out by the sub-parts"
     }
    ],
    "confidence": "high"
@@ -10438,7 +10659,9 @@
      ],
      "subPassB": [
       "SL5.11.area-between-curves"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1M1A1: integrates cos x - sin 2x between pi/2 and 5 pi/6 and evaluates the exact trig values; several hand steps in a familiar form"
     }
    ],
    "confidence": "high"
@@ -10497,7 +10720,9 @@
      "sub": [
       "SL5.3.power-rule",
       "SL5.7.find-second-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: first and second derivatives of a cubic; one routine procedure"
     },
     {
      "label": "b",
@@ -10520,7 +10745,9 @@
      "subPassB": [
       "SL5.8.find-stationary-points",
       "SL5.8.classify-stationary-points"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1M1R1(M1)A1: solves the quadratic f' = 0, uses the sign of f'' to pick the maximum and substitutes for the exact y; several hand steps in a familiar form"
     },
     {
      "label": "c",
@@ -10539,7 +10766,9 @@
      },
      "sub": [
       "SL5.8.points-of-inflexion"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: sets 6x - 2 = 0 for the inflexion point; recall of the condition plus a linear solve"
     },
     {
      "label": "d",
@@ -10550,7 +10779,9 @@
      "review": "agreed",
      "sub": [
       "SL5.4.normal-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: evaluates the derivative from (a) at x = 0, takes the negative reciprocal and writes the line; routine with the derivative already found"
     }
    ],
    "confidence": "high"
@@ -11035,7 +11266,9 @@
      "subPassB": [
       "SL5.9.rest-and-direction",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises a change of direction at v = 0 and solves on the GDC; one routine skill"
     },
     {
      "label": "b",
@@ -11055,7 +11288,9 @@
      "subPassB": [
       "SL5.9.rest-and-direction",
       "SL2.10.inequality-graphical"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises displacement increases where v > 0 and reads the interval between the GDC roots; one routine skill"
     },
     {
      "label": "c",
@@ -11076,7 +11311,9 @@
      "sub": [
       "SL5.9.displacement-from-velocity",
       "SL5.5.definite-integral-gdc"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC definite integral of v from 0 to 10. Practice t5-kinematics-distance is at levels 2, 3, 4; the exam asks one step of the chain it asks whole"
     }
    ],
    "confidence": "medium"
@@ -11290,7 +11527,9 @@
      "subPassB": [
       "SL5.1.interpret-derivative",
       "SL5.6.chain-rule"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "(M1)A1: one GDC derivative keystroke for H'(13)"
     },
     {
      "label": "d",
@@ -11808,7 +12047,9 @@
       "SL5.6.quotient-rule",
       "SL5.6.show-derivative-form",
       "SL5.7.find-second-derivative"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(M1)A1A1A1AG A1R1: writes down x = -1, uses the quotient rule to reach the given f'' and shows f''(-1) > 0; a show-that chained with a second-derivative test, steps laid out in the stem"
     },
     {
      "label": "c",
@@ -11828,7 +12069,9 @@
      "sub": [
       "SL5.10.inspection-substitution",
       "SL5.10.find-function-from-derivative"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1: integrates f'/f to ln(x^2+2x+2) and finds c = 3 from f(2); two chained skills by hand"
     },
     {
      "label": "d",
@@ -11839,7 +12082,9 @@
      "review": "agreed",
      "sub": [
       "SL5.4.normal-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1M1A1: substitutes x = 2 into the given f', takes the negative reciprocal and writes the normal; routine with f' given"
     }
    ],
    "confidence": "medium"
@@ -12045,7 +12290,9 @@
      "review": "agreed",
      "sub": [
       "SL5.11.area-between-curves"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: integrates the difference of the curves between the intersections from (a) on the GDC. Practice t5-area-between-curves is at levels 3, 4; the exam asks one step of the chain it asks whole"
     }
    ],
    "confidence": "high"
@@ -12182,7 +12429,9 @@
      ],
      "subPassB": [
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: substitutes t = 2 into v"
     },
     {
      "label": "b",
@@ -12204,7 +12453,9 @@
      "sub": [
       "SL5.9.max-speed",
       "SL5.8.optimise-given-function"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: uses v' = 0 or the GDC maximum to find the greatest velocity; one routine skill"
     },
     {
      "label": "c",
@@ -12225,7 +12476,9 @@
      "sub": [
       "SL5.9.rest-and-direction",
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)A1: finds t where v = 0 on the GDC, then evaluates the derivative of v at that t; two chained GDC steps, each evaluation only"
     }
    ],
    "confidence": "medium"
@@ -12396,7 +12649,9 @@
      ],
      "sub": [
       "SL5.8.optimisation-modelling"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)M1A1AG: weights the rectangle and semicircle areas by their light rates, substitutes h from (b) and simplifies to the given L; a show-that built from context with the target given"
     },
     {
      "label": "d",
@@ -12430,7 +12685,9 @@
       "SL5.8.optimisation-modelling",
       "SL5.8.classify-stationary-points",
       "SL5.3.power-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1R1(M1)A1: differentiates L, solves the linear dL/dx = 0, justifies the maximum and substitutes back for h; several routine steps laid out by the sub-parts, with the model already given"
     }
    ],
    "confidence": "medium"
@@ -12790,7 +13047,9 @@
      "review": "agreed",
      "sub": [
       "SL5.11.area-between-curves"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1AG: subtracts the line from the parabola to write the given area integral. Practice t5-area-between-curves is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "d",
@@ -12811,7 +13070,9 @@
      "sub": [
       "SL5.11.evaluate-definite",
       "SL5.5.antidiff-power"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: integrates the given quadratic and substitutes the limits by hand"
     },
     {
      "label": "e",
@@ -12832,7 +13093,9 @@
      "subPassB": [
       "SL5.4.parallel-or-perpendicular",
       "SL5.3.point-with-given-gradient"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(M1)A1A1A1: differentiates g, sets it equal to the line's gradient and finds both coordinates of the point, two chained skills"
     }
    ],
    "confidence": "medium"
@@ -12965,7 +13228,9 @@
      "review": "agreed",
      "sub": [
       "SL5.3.power-rule"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: differentiates a two-term polynomial in r"
     },
     {
      "label": "d",
@@ -12976,7 +13241,9 @@
      "review": "agreed",
      "sub": [
       "SL5.8.find-stationary-points"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: sets the given dV/dr to zero and solves for r in the surd form asked. Practice t5-optimisation-modelling is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "e",
@@ -12987,7 +13254,9 @@
      "review": "agreed",
      "sub": [
       "SL5.8.optimise-given-function"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1(A1)A1: substitutes the surd r into V and simplifies to find q. Practice t5-optimisation-modelling is at levels 3, 4; the exam asks one step of the chain it asks whole"
     }
    ],
    "confidence": "medium"
@@ -13087,7 +13356,9 @@
      "subPassB": [
       "SL5.10.standard-integrals",
       "SL5.10.linear-composites"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: integrates e^(3x) and a constant term, with +c"
     },
     {
      "label": "b",
@@ -13109,7 +13380,9 @@
      "sub": [
       "SL5.5.boundary-condition",
       "SL5.10.find-function-from-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: integrates h' and uses one given point to find c, method made clear by (a)"
     }
    ],
    "confidence": "high"
@@ -13446,7 +13719,9 @@
      },
      "sub": [
       "SL5.1.gradient-from-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: two GDC derivative values at t = 40. Practice t5-derivative-model-gdc is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "g",
@@ -13457,7 +13732,9 @@
      "review": "agreed",
      "sub": [
       "SL5.1.interpret-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1R1: compares the two rates and interprets the larger one in context"
     }
    ],
    "confidence": "medium"
@@ -13550,7 +13827,9 @@
      "sub": [
       "SL5.6.chain-rule",
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: chain rule on the cosine velocity, then reads the maximum acceleration as the coefficient of sine"
     },
     {
      "label": "f",
@@ -13581,7 +13860,9 @@
      "subPassB": [
       "SL5.9.total-distance",
       "SL5.5.definite-integral-gdc"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: sees that the gap between bumps is the integral of v over one period and evaluates it on the GDC. The key idea is not signposted"
     }
    ],
    "confidence": "medium"
@@ -13806,7 +14087,9 @@
      "review": "agreed",
      "sub": [
       "SL5.11.area-between-curves"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1AG: subtracts the line from the parabola to write the given area integral. Practice t5-area-between-curves is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "d",
@@ -13827,7 +14110,9 @@
      "sub": [
       "SL5.11.evaluate-definite",
       "SL5.5.antidiff-power"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: integrates the given quadratic and substitutes the limits by hand. Practice t5-area-between-curves is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "e",
@@ -13857,7 +14142,9 @@
      "subPassB": [
       "SL5.4.parallel-or-perpendicular",
       "SL5.3.point-with-given-gradient"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(M1)A1A1A1: differentiates g, sets it equal to the line's gradient and finds both coordinates of the point, two chained skills"
     }
    ],
    "confidence": "high"
@@ -13993,7 +14280,9 @@
      "review": "agreed",
      "sub": [
       "SL5.3.power-rule"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: differentiates a two-term polynomial in r"
     },
     {
      "label": "d",
@@ -14004,7 +14293,9 @@
      "review": "agreed",
      "sub": [
       "SL5.8.find-stationary-points"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: sets the given dV/dr to zero and solves for r in the surd form asked. Practice t5-optimisation-modelling is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "e",
@@ -14015,7 +14306,9 @@
      "review": "agreed",
      "sub": [
       "SL5.8.optimise-given-function"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1(A1)A1: substitutes the surd r into V and simplifies to find q. Practice t5-optimisation-modelling is at levels 3, 4; the exam asks one step of the chain it asks whole"
     }
    ],
    "confidence": "medium"
@@ -14122,7 +14415,9 @@
      "subPassB": [
       "SL5.10.standard-integrals",
       "SL5.10.linear-composites"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: integrates e^(4x) and a constant term, with +c"
     },
     {
      "label": "b",
@@ -14150,7 +14445,9 @@
      },
      "sub": [
       "SL5.10.find-function-from-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: integrates h' and uses one given point to find c, method made clear by (a)"
     }
    ],
    "confidence": "medium"
@@ -14480,7 +14777,9 @@
      },
      "sub": [
       "SL5.1.gradient-from-graph"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: two GDC derivative values at t = 75. Practice t5-derivative-model-gdc is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "g",
@@ -14491,7 +14790,9 @@
      "review": "agreed",
      "sub": [
       "SL5.1.interpret-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1R1: compares the two rates and interprets the larger one in context"
     }
    ],
    "confidence": "medium"
@@ -14592,7 +14893,9 @@
      "sub": [
       "SL5.6.chain-rule",
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: chain rule on the cosine velocity, then reads the maximum acceleration as the coefficient of sine"
     },
     {
      "label": "f",
@@ -14614,7 +14917,9 @@
      "sub": [
       "SL5.9.displacement-from-velocity",
       "SL5.5.definite-integral-gdc"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: sees that the gap between bumps is the integral of v over one period and evaluates it on the GDC. The key idea is not signposted"
     }
    ],
    "confidence": "medium"
@@ -14678,7 +14983,9 @@
      "sub": [
       "SL5.8.find-stationary-points",
       "SL5.3.power-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(M1)A1(M1)A1: differentiates the cubic, solves f'(x) = 0, keeps the positive root and substitutes for q, several steps by hand"
     }
    ],
    "confidence": "high"
@@ -14753,7 +15060,9 @@
      "sub": [
       "SL5.11.area-between-curves",
       "SL5.10.standard-integrals"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1: sets up the area between e^x and -e^x from the stated bounds with no diagram and evaluates it exactly by hand"
     }
    ],
    "confidence": "high"
@@ -14866,7 +15175,9 @@
      "sub": [
       "SL5.9.max-speed",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1: substitutes t = 1 for the maximum velocity and sees that the maximum speed is at the endpoint t = 5"
     },
     {
      "label": "b",
@@ -14889,7 +15200,9 @@
      "sub": [
       "SL5.9.total-distance",
       "SL5.11.evaluate-definite"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1(M1)A1: reads T from the graph and integrates the quadratic velocity from 0 to T by hand"
     },
     {
      "label": "c",
@@ -14912,7 +15225,9 @@
      "sub": [
       "SL5.9.displacement-from-velocity",
       "SL5.11.evaluate-definite"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1R1: finds the displacement over the whole interval and reasons from its sign whether the object passes its start. The strategy is not signposted"
     }
    ],
    "confidence": "medium"
@@ -15145,7 +15460,9 @@
      "subPassB": [
       "SL5.10.standard-integrals",
       "SL5.10.hence-from-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1A1: integrates the rewritten form from (a) term by term, including ln|x|"
     }
    ],
    "confidence": "medium"
@@ -15273,7 +15590,9 @@
       "SL5.5.definite-integral-gdc",
       "SL5.5.total-change-from-rate",
       "SL2.9.exp-model"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(A1)(A1)(M1)A1: integrates the rate from t = 0 to 4 on the GDC and adds the initial population, the time limits read from context"
     }
    ],
    "confidence": "medium"
@@ -15390,7 +15709,9 @@
      "subPassB": [
       "SL5.6.chain-rule",
       "SL5.4.tangent-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: chain rule on the cosine to give the gradient in terms of k"
     },
     {
      "label": "b",
@@ -15411,7 +15732,9 @@
      "subPassB": [
       "SL5.4.parallel-or-perpendicular",
       "SL3.8.graphical"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)A1: turns the angle pi/8 into a gradient of -tan(pi/8) and solves h'(k) = that value on the GDC for two roots. Practice t5-tangent-condition is at levels 2, 3; this part adds an unsignposted angle condition and a GDC solve of a set-up equation"
     }
    ],
    "confidence": "medium"
@@ -15811,7 +16134,9 @@
      "sub": [
       "SL5.3.power-rule",
       "SL5.3.gradient-at-point"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: differentiates the cubic and evaluates at x = 1"
     },
     {
      "label": "b",
@@ -15822,7 +16147,9 @@
      "review": "agreed",
      "sub": [
       "SL5.4.tangent-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: finds f(1) and writes the tangent with the gradient from (a)"
     }
    ],
    "confidence": "high"
@@ -15852,7 +16179,9 @@
       "SL5.10.standard-integrals",
       "SL5.10.linear-composites",
       "SL5.10.find-function-from-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1(M1)A1: integrates cos x + e^(2x) and uses the given point to find C, one skill with a clear method"
     }
    ],
    "confidence": "high"
@@ -16048,7 +16377,9 @@
       "SL5.8.find-stationary-points",
       "SL5.6.chain-rule",
       "SL5.6.product-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)(M1)A1A1A1: minimises the distance by chain and product rules, then solves the log equation and rejects x = 0"
     }
    ],
    "confidence": "medium"
@@ -16226,7 +16557,9 @@
      "subPassB": [
       "SL5.6.chain-rule",
       "SL5.8.points-of-inflexion"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)A1: chain rule on the height model, then finds where h' is least to locate the fastest decrease"
     }
    ],
    "confidence": "medium"
@@ -16338,7 +16671,9 @@
       "SL5.11.evaluate-definite",
       "SL5.10.linear-composites",
       "SL1.6.identity-lhs-rhs"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(A1)A1(M1)A1A1(M1)A1: shows the given algebraic form, then integrates to a ln term and evaluates the exact area by hand"
     }
    ],
    "confidence": "medium"
@@ -16449,7 +16784,9 @@
      "sub": [
       "SL5.2.increasing-decreasing-intervals",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: finds the roots of f' on the GDC and states where f' < 0"
     },
     {
      "label": "b",
@@ -16470,7 +16807,9 @@
      "subPassB": [
       "SL5.7.concavity",
       "SL5.7.find-second-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(M1)A1: finds where f'' = 0, or the maximum of f', and states where f'' > 0"
     }
    ],
    "confidence": "medium"
@@ -16509,7 +16848,9 @@
      "sub": [
       "SL5.9.max-speed",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: reads the greatest |v| from the GDC graph, the minimum of v"
     },
     {
      "label": "b",
@@ -16522,7 +16863,9 @@
      "sub": [
       "SL5.9.total-distance",
       "SL5.11.area-with-negative-regions"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: sets up the integral of |v| over the interval and evaluates it on the GDC"
     },
     {
      "label": "c",
@@ -16546,7 +16889,9 @@
       "SL5.9.rest-and-direction",
       "SL5.9.velocity-acceleration",
       "SL3.8.compound-angle"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: finds the second zero of v on the GDC, then the acceleration there, two chained steps"
     }
    ],
    "confidence": "medium"
@@ -17030,7 +17375,9 @@
      ],
      "subPassB": [
       "SL5.10.linear-composites"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A2: uses the identity from (a) and integrates cos 2x with +c"
     }
    ],
    "confidence": "high"
@@ -17177,7 +17524,9 @@
      ],
      "sub": [
       "SL5.8.optimisation-modelling"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1: writes the total area as 8xy = 60 from the diagram and rearranges for y. Practice t5-optimisation-modelling is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "b",
@@ -17195,7 +17544,9 @@
      ],
      "sub": [
       "SL5.8.optimisation-modelling"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)A1AG: counts the rope lengths from the diagram and substitutes y to reach the given T. Practice t5-optimisation-modelling is at levels 3, 4; the exam asks one step of the chain it asks whole"
     },
     {
      "label": "c",
@@ -17206,7 +17557,9 @@
      "review": "agreed",
      "sub": [
       "SL5.3.negative-powers"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: differentiates 12x + 75/x term by term"
     },
     {
      "label": "d",
@@ -17225,7 +17578,9 @@
      "subPassB": [
       "SL5.8.optimisation-modelling",
       "SL5.8.find-stationary-points"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1(A1)A1(M1)A1(M1)A1: solves dT/dx = 0, keeps the positive root and substitutes for T and y by hand, several steps"
     },
     {
      "label": "e",
@@ -17238,7 +17593,9 @@
      "sub": [
       "SL5.7.find-second-derivative",
       "SL5.8.classify-stationary-points"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1R1: finds the second derivative and uses its sign at k to justify a minimum"
     }
    ],
    "confidence": "medium"
@@ -17569,7 +17926,9 @@
      "sub": [
       "SL5.6.quotient-rule",
       "SL5.6.chain-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: quotient rule with the chain rule on both powers, in terms of a, two chained rules by hand"
     },
     {
      "label": "b",
@@ -17582,7 +17941,9 @@
      "sub": [
       "SL5.4.tangency-condition",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)A1A1: turns the 70 degree angle into a gradient of tan 70, sets f'(1) equal to it and solves on the GDC for two values of a. Practice t5-tangent-condition is at levels 2, 3; this part adds an unsignposted angle condition and a GDC solve of a set-up equation"
     }
    ],
    "confidence": "medium"
@@ -17648,7 +18009,9 @@
      "sub": [
       "SL5.4.tangent-equation",
       "SL2.1.parallel-perpendicular"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: finds the perpendicular gradient and writes the normal line through the given point"
     },
     {
      "label": "e",
@@ -17679,7 +18042,9 @@
      "review": "agreed",
      "sub": [
       "SL5.11.area-between-curves"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: forms the area between L1 and f from x = 1 to B with |L1 - f| because the curves cross inside, and evaluates on the GDC"
     }
    ],
    "confidence": "medium"
@@ -17849,7 +18214,9 @@
      "subPassB": [
       "SL2.10.solve-gdc",
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1(M1)A1: one GDC value of v(1), then a GDC solve of v(t) = 5"
     },
     {
      "label": "b",
@@ -17870,7 +18237,9 @@
      "sub": [
       "SL5.9.velocity-acceleration",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises a = v' and solves v'(t) = 4 on the GDC"
     },
     {
      "label": "c",
@@ -17891,7 +18260,9 @@
      "subPassB": [
       "SL5.1.estimate-limit",
       "SL2.2.function-model"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1R1: reads the limit of v for large t and gives a reason it fails in context"
     },
     {
      "label": "d",
@@ -17922,7 +18293,9 @@
      "subPassB": [
       "SL5.9.displacement-from-velocity",
       "SL5.5.total-change-from-rate"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(M1)(A1)(M1)(M1)A1: sets the integral of v to 200 and solves for Fiona's time on the GDC, then integrates w to that time and subtracts from 200"
     }
    ],
    "confidence": "medium"
@@ -18064,7 +18437,9 @@
      "subPassB": [
       "SL5.11.area-between-curves",
       "SL5.5.antidiff-power"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1: subtracts the line from the parabola and integrates from 0 to 3 by hand for the shaded area"
     }
    ],
    "confidence": "high"
@@ -18275,7 +18650,9 @@
      "subPassB": [
       "SL5.8.find-stationary-points",
       "SL2.7.solve-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(M1)A1: sets f'(x) = 0 and solves the quadratic for a and b"
     },
     {
      "label": "b",
@@ -18288,7 +18665,9 @@
      "sub": [
       "SL5.8.classify-stationary-points",
       "SL5.2.increasing-decreasing-intervals"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1R1: reads the sign change of f' at a from the diagram to state a maximum"
     },
     {
      "label": "c",
@@ -18308,7 +18687,9 @@
      "subPassB": [
       "SL5.7.find-second-derivative",
       "SL5.3.power-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(A1)A1: differentiates f' and solves f''(c) = 0"
     },
     {
      "label": "d",
@@ -18321,7 +18702,9 @@
      "sub": [
       "SL5.8.points-of-inflexion",
       "SL5.7.concavity"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1R1: reads the sign change of f'' at c from the diagram to state an inflexion"
     },
     {
      "label": "e",
@@ -18333,7 +18716,9 @@
      "sub": [
       "SL5.5.antidiff-power",
       "SL5.5.boundary-condition"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)(M1)A1: integrates the quadratic f' and uses the given point to find C"
     }
    ],
    "confidence": "high"
@@ -18708,7 +19093,9 @@
      "review": "agreed",
      "sub": [
       "SL5.6.quotient-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1A1: quotient rule on a linear over linear function by hand, simplified. A routine Paper 2 part using one skill"
     },
     {
      "label": "c",
@@ -18719,7 +19106,9 @@
      "review": "agreed",
      "sub": [
       "SL5.2.show-always-increasing"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: argues f'(x) < 0 for every x from the squared denominator. One short step from the derivative in (b)"
     },
     {
      "label": "d",
@@ -18743,7 +19132,9 @@
      ],
      "subPassB": [
       "SL5.8.optimisation-modelling"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: writes the distance from a fixed point to a general point on the curve with the distance formula. One routine substitution of the curve into a familiar formula"
     },
     {
      "label": "e",
@@ -18756,7 +19147,9 @@
      "sub": [
       "SL5.8.optimise-given-function",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: minimises the distance function from (d) on the GDC and evaluates f there. The function is already built, so the GDC only finds one minimum"
     }
    ],
    "confidence": "medium"
@@ -18863,7 +19256,9 @@
      "sub": [
       "SL5.1.interpret-derivative",
       "SL5.1.gradient-from-graph"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: recognises the rate as F'(15) and evaluates it on the GDC. One derivative value at a point, with the context naming the rate"
     },
     {
      "label": "e",
@@ -18907,7 +19302,9 @@
      "subPassB": [
       "SL5.8.points-of-inflexion",
       "SL5.7.interpret-second-derivative"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1: recognises the fastest growth as the maximum of G' or G'' = 0, then finds t on the GDC. Short, but the key idea is not signposted"
     },
     {
      "label": "g",
@@ -18944,7 +19341,9 @@
      "review": "agreed",
      "sub": [
       "SL5.9.velocity-acceleration"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: substitutes t = 0 into each velocity function"
     },
     {
      "label": "b",
@@ -18965,7 +19364,9 @@
      "subPassB": [
       "SL2.10.solve-gdc",
       "SL5.9.motion-graphs"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: sets the two velocities equal and solves on the GDC, then substitutes back. A given equation solved with one keystroke and a substitution"
     },
     {
      "label": "c",
@@ -18978,7 +19379,9 @@
      "sub": [
       "SL5.9.displacement-from-velocity",
       "SL5.10.linear-composites"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(A1)(M1)(M1)(A1)A1: integrates both velocities, uses the 100 m head start to fix the constant and forms the gap function. A model built from context with no steps laid out"
     },
     {
      "label": "d",
@@ -19000,7 +19403,9 @@
      "sub": [
       "SL5.9.displacement-from-velocity",
       "SL2.10.solve-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: solves the gap function from (c) equal to zero on the GDC. One GDC solve of an equation already set up"
     },
     {
      "label": "e",
@@ -19021,7 +19426,9 @@
      "subPassB": [
       "SL5.9.total-distance",
       "SL5.5.definite-integral-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)A1: integrates the car velocity to the meeting time from (d). One definite integral, with the earlier part making the method clear"
     }
    ],
    "confidence": "medium"
@@ -19086,7 +19493,9 @@
       "SL5.10.standard-integrals",
       "SL5.10.find-function-from-derivative",
       "SL5.5.boundary-condition"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1(M1)A1: integrates two trig terms and uses the given point to find the constant; one routine skill, as in the other antiderivative-with-a-point parts"
     }
    ],
    "confidence": "high"
@@ -19326,7 +19735,9 @@
      "sub": [
       "SL5.4.normal-equation",
       "SL5.3.gradient-at-point"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "A1A1A1(M1)A1: differentiates, finds the gradient at x = -3, takes the negative reciprocal and forms the normal to the given line. Several familiar steps by hand towards a stated result"
     },
     {
      "label": "d",
@@ -19355,7 +19766,9 @@
      "subPassB": [
       "SL5.11.composite-region-area",
       "SL5.5.antidiff-power"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A2(M1)A1: sets up the area between the parabola and the normal as one integral, integrates and evaluates exactly. Several steps by hand in a familiar exam form"
     }
    ],
    "confidence": "high"
@@ -19401,7 +19814,9 @@
      "sub": [
       "SL5.6.quotient-rule",
       "SL5.6.show-derivative-form"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1AG: quotient rule on an exponential quotient, expanded and simplified to the given form. One rule applied in a few routine steps to a stated answer"
     },
     {
      "label": "d",
@@ -19414,7 +19829,9 @@
      "sub": [
       "SL5.8.find-stationary-points",
       "SL2.7.hidden-quadratic"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(M1)A1(M1)A1A1AG: sets f' = 0, divides by e^x to get a quadratic in e^x, solves it and rejects the negative root to reach the stated q. An unsignposted disguised quadratic with a rejection condition"
     }
    ],
    "confidence": "medium"
@@ -19811,7 +20228,9 @@
      "sub": [
       "SL5.9.max-speed",
       "SL2.4.max-min"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1(M1)(M1)A1: finds the first maximum on the GDC, then recognises the greatest velocity is the gradient at t = 0 and evaluates ds/dt there. The velocity step is not signposted"
     },
     {
      "label": "b",
@@ -19831,7 +20250,9 @@
      "subPassB": [
       "SL2.4.max-min",
       "SL5.9.motion-graphs"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: finds the first minimum on the GDC and substitutes t = 3.5. Two separate GDC readings"
     },
     {
      "label": "c",
@@ -19842,7 +20263,9 @@
      "review": "agreed",
      "sub": [
       "SL5.9.total-distance"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: adds the distances out and back through the maximum and minimum, or integrates |ds/dt|. The total-distance idea is not signposted and the GDC only evaluates"
     },
     {
      "label": "d",
@@ -19905,7 +20328,9 @@
      "review": "agreed",
      "sub": [
       "SL5.6.standard-derivatives"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1A1: differentiates 2x + sin x term by term. One standard result for each term"
     },
     {
      "label": "b",
@@ -19916,7 +20341,9 @@
      "review": "agreed",
      "sub": [
       "SL5.4.tangent-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(A1)(A1)(M1)A1: finds f(pi) and f'(pi) and writes the tangent line. A routine tangent from the derivative in (a)"
     }
    ],
    "confidence": "high"
@@ -19980,7 +20407,9 @@
      "sub": [
       "SL5.10.linear-composites",
       "SL5.10.standard-integrals"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: integrates 1/(t + 1) and e^-t. Two standard antiderivatives with a linear inside"
     },
     {
      "label": "b",
@@ -20006,7 +20435,9 @@
      ],
      "subPassB": [
       "SL5.9.displacement-from-velocity"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)M1A1: uses s(0) = 0 with the antiderivative from (a) to find the displacement function. One routine step to fix the constant"
     }
    ],
    "confidence": "medium"
@@ -20204,7 +20635,9 @@
      "sub": [
       "SL5.8.stationary-point-conditions",
       "SL5.7.find-second-derivative"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(A1)M1A1A1(M1)A1AG: uses f''(-2) = 0 and the point on the curve to form two equations in a and b and solves them to the given values. A show-that combining two conditions with no steps laid out"
     },
     {
      "label": "b",
@@ -20242,7 +20675,9 @@
       "SL5.8.classify-stationary-points",
       "SL2.7.solve-equation",
       "SL5.7.find-second-derivative"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1AG(A1)(M1)A1A1A1: uses f'(-3) = 0 to confirm c, solves f'(k) = 0 for the other stationary point and classifies it with f''. Several familiar steps by hand"
     },
     {
      "label": "c",
@@ -20254,7 +20689,9 @@
      "sub": [
       "SL5.4.tangent-meets-axes-or-curve",
       "SL5.4.vertical-horizontal-tangent"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1AG: recognises that the tangent at x = -3 is horizontal at height f(-3) and shows f(-3) = d. A short check once the stationary point is known"
     }
    ],
    "confidence": "medium"
@@ -20355,7 +20792,9 @@
       "SL5.6.quotient-rule",
       "SL5.6.show-derivative-form",
       "SL3.8.solve-basic"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1AG M1A1M1A1(A1)A1: differentiates F by the quotient or chain rule to a given form, sets it to zero, reduces to tan alpha = sqrt3 and evaluates F exactly. Two chained skills by hand in a familiar optimisation form"
     }
    ],
    "confidence": "medium"
@@ -20479,7 +20918,9 @@
      "sub": [
       "SL5.2.increasing-decreasing-intervals",
       "SL2.7.inequality"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)(R1)A1: finds the zeros of the given f' on the GDC and takes the interval where f' < 0. A routine Paper 2 part using one skill"
     }
    ],
    "confidence": "high"
@@ -20559,7 +21000,9 @@
      "sub": [
       "SL5.11.area-between-curves",
       "SL2.1.equation-of-line"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)(A1)A1: finds the line through A and B, then the enclosed area between it and the curve on the GDC. Two chained skills with the GDC only evaluating"
     }
    ],
    "confidence": "medium"
@@ -20927,7 +21370,9 @@
      "sub": [
       "SL5.11.evaluate-definite",
       "SL5.10.linear-composites"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1M1A1: definite integral of 3 + cos(x/2) from 0 to 2pi by hand. One skill in a few routine steps"
     }
    ],
    "confidence": "medium"
@@ -21026,7 +21471,9 @@
      "subPassB": [
       "SL5.6.chain-rule",
       "SL5.6.standard-derivatives"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1: chain rule on (2x + 5)^(1/2). One rule in a few routine steps"
     },
     {
      "label": "b",
@@ -21058,7 +21505,9 @@
      "subPassB": [
       "SL5.4.tangent-gradient",
       "SL2.1.gradient"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(M1)A1: evaluates g'(-1) and uses tan theta = gradient to find the angle exactly. Short, but linking gradient to angle is not signposted"
     }
    ],
    "confidence": "medium"
@@ -21355,7 +21804,9 @@
       "SL5.8.optimise-given-function",
       "SL5.6.chain-rule",
       "SL3.8.quadratic-in-trig"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "A1A1M1M1A1A1: differentiates the area, sets it to zero, uses the double-angle identity to get a quadratic in cos theta, then finds the exact maximum. An unsignposted identity step inside a Paper 1 optimisation"
     },
     {
      "label": "d",
@@ -21377,7 +21828,9 @@
      "sub": [
       "SL5.1.estimate-limit",
       "SL3.5.exact-special"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: describes the limiting shape and gives k from the triangle area. Two short readings of the diagram"
     }
    ],
    "confidence": "medium"
@@ -21584,7 +22037,9 @@
      "review": "agreed",
      "sub": [
       "SL5.9.use-velocity-model"
-     ]
+     ],
+     "difficulty": 1,
+     "difficultyReason": "A1: reads the velocity at t = 0"
     },
     {
      "label": "b",
@@ -21610,7 +22065,9 @@
      "subPassB": [
       "SL5.9.total-distance",
       "SL5.5.definite-integral-gdc"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: integral of |v| from 0 to 5 on the GDC. One GDC evaluation once distance is recognised as the integral of speed"
     },
     {
      "label": "c",
@@ -21636,7 +22093,9 @@
      "subPassB": [
       "SL5.9.velocity-acceleration",
       "SL5.6.chain-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: solves v'(t) = 19.3 on the GDC on the given interval. One GDC solve of an equation the stem gives"
     }
    ],
    "confidence": "medium"
@@ -21862,7 +22321,9 @@
      "sub": [
       "SL5.6.product-rule",
       "SL5.6.chain-rule"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "M1A1A1: product rule on e^x sin 2x. One rule in a few routine steps"
     },
     {
      "label": "c",
@@ -21877,7 +22338,9 @@
       "SL5.7.find-second-derivative",
       "SL5.8.points-of-inflexion",
       "SL5.6.product-rule"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1AG(M1)A1: differentiates again by the product rule to the given h'', then finds the inflection point on the GDC. Two chained skills, with the GDC only reading a root"
     },
     {
      "label": "d",
@@ -21890,7 +22353,9 @@
      "sub": [
       "SL5.11.area-between-curves",
       "SL2.4.intersection"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)(M1)A1: finds the second intersection with the horizontal line on the GDC and the area between them. Two chained steps, with the GDC only evaluating"
     },
     {
      "label": "e",
@@ -21911,7 +22376,9 @@
      "subPassB": [
       "SL5.11.unknown-limit-or-parameter",
       "SL5.5.definite-integral-gdc"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)A1: sets up an integral with unknown upper limit k equal to twice the area from (d) and solves it on the GDC. A GDC solve of an equation the student set up"
     }
    ],
    "confidence": "medium"
@@ -22114,7 +22581,9 @@
      "sub": [
       "SL5.6.chain-rule",
       "SL5.6.standard-derivatives"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "A1A1: differentiates x^4 - sin 4x. Two standard terms, one with the chain rule"
     },
     {
      "label": "b",
@@ -22126,7 +22595,9 @@
      "sub": [
       "SL5.10.hence-from-derivative",
       "SL5.10.inspection-substitution"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(A1)A1: integrates by inspection or substitution, spotting the derivative from (a) inside and adjusting the factor 1/4. Signposted by (a), but the reverse chain and the constant are a step beyond routine"
     }
    ],
    "confidence": "high"
@@ -22294,7 +22765,9 @@
       "SL5.11.area-between-curves",
       "SL5.11.evaluate-definite",
       "SL5.10.linear-composites"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1(M1)A1A1: area between sin 2x and 1 - cos 2x from pi/4 to pi by hand, with exact trig values. Several steps in a familiar exam form"
     }
    ],
    "confidence": "high"
@@ -22312,7 +22785,9 @@
      "sub": [
       "SL5.6.quotient-rule",
       "SL5.6.show-derivative-form"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1A1A1AG: quotient or product rule on (e^(2x) + x)/x, simplified to the given form. One rule in a few routine steps"
     },
     {
      "label": "b",
@@ -22323,7 +22798,9 @@
      "review": "agreed",
      "sub": [
       "SL5.2.increasing-decreasing-intervals"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1: solves h'(x) > 0 using e^(2x) > 0 and x > 0. One short sign argument from the factorised derivative"
     },
     {
      "label": "c",
@@ -22334,7 +22811,9 @@
      "review": "agreed",
      "sub": [
       "SL5.4.normal-equation"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)(A1)(M1)A1: evaluates h'(1), takes the negative reciprocal and writes the normal. A routine normal from the derivative in (a)"
     },
     {
      "label": "d",
@@ -22347,7 +22826,9 @@
      "sub": [
       "SL5.8.points-of-inflexion",
       "SL2.7.discriminant"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)(R1)M1A1AG: sets the given h'' to zero, divides out e^(2x) and shows the quadratic has a negative discriminant. A show-that chaining two familiar skills"
     }
    ],
    "confidence": "high"
@@ -22649,7 +23130,9 @@
       "SL5.9.rest-and-direction",
       "SL5.9.displacement-from-velocity",
       "SL5.5.definite-integral-gdc"
-     ]
+     ],
+     "difficulty": 4,
+     "difficultyReason": "(M1)(A1)(M1)A1: recognises the maximum displacement where v = 0, finds that time on the GDC and integrates v to it. A kinematics chain solved on the GDC with the strategy not signposted"
     },
     {
      "label": "b",
@@ -22662,7 +23145,9 @@
      "sub": [
       "SL5.9.velocity-acceleration",
       "SL5.2.increasing-decreasing-intervals"
-     ]
+     ],
+     "difficulty": 3,
+     "difficultyReason": "(M1)A1A1: recognises acceleration is negative where v is decreasing and finds the turning points of v on the GDC, giving two intervals. The link from a < 0 to v is not signposted"
     }
    ],
    "confidence": "medium"
@@ -22741,7 +23226,9 @@
       "SL5.8.optimise-given-function",
       "SL5.8.classify-stationary-points",
       "SL5.7.find-second-derivative"
-     ]
+     ],
+     "difficulty": 2,
+     "difficultyReason": "(M1)A1(M1)A1R1AG: finds the minimum of the given area function on the GDC, evaluates the second derivative there and states that it is positive. Routine GDC readings of a function already built"
     }
    ],
    "confidence": "medium"
